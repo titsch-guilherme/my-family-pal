@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-RECEITA-010-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-ALI-RECEITA-010
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: cf6c13d245a9663c
-atualizado: 2026-12-24
+base: e0767898f873bca1
+atualizado: 2026-12-25
 ---
 
 # RF-ALI-RECEITA-010 · web-app — Ver as receitas do app e adicionar à família
@@ -25,11 +25,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r19 (2026-12-19) |
-| Auditoria de prontidão do RF | ⛔ | Contratos no catálogo: pendente (cat. ali) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | Receitas |
 | Componentes do design system em `3-aprovado` | ✅ | 20 componentes |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -40,7 +41,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 3. Contratos
 
-Sem contrato próprio. Matriz: pendente (cat. ali).
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `QRY-SearchBaseRecipes` | consulta (`GET`); respeita a consistência eventual | [SearchBaseRecipes.v1.json](../../../../codigo/contratos/nutrition/queries/SearchBaseRecipes.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md) |
+| `QRY-GetBaseRecipe` | consulta (`GET`); respeita a consistência eventual | [GetBaseRecipe.v1.json](../../../../codigo/contratos/nutrition/queries/GetBaseRecipe.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md) |
+| `CMD-AddRecipeToFamily` | envia (`POST`, com `Idempotency-Key` por tentativa) | [AddRecipeToFamily.v1.json](../../../../codigo/contratos/nutrition/commands/AddRecipeToFamily.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md) |
+
+Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `@mfp/contracts`.
 
 ## 4. Interface: telas, design system e fluxos
 
@@ -56,6 +63,8 @@ Sem contrato próprio. Matriz: pendente (cat. ali).
 | Receitas | medium | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | Receitas | expanded | NavigationRail (5 estado(s) diferem) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | Receitas | large | rail expandido (gaveta) (4 estado(s) diferem) | 1 | 3 colunas | botão alinhado ao fim | o próprio |
+
+- Receitas: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -140,6 +149,13 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - Receitas: `.sx-row`: gap 12px
 - Receitas: `.sx-fab-space`: height 72px
 
+**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `receitas-do-app` | Receitas `catalogoBase` | compact, medium, expanded, large | — |
+| `receitas-do-app-detalhe` | Receitas `detalheBase` | compact, medium, expanded, large | — |
+
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-036** (2026-12-12): Selo e capturas do `00-compartilhado`. (1) O selo de Família (RF-APP-NAV-006) conta os convites expirados, que o administrador precisa gerar de novo; a tela Família publica o selo quando os dados chegam (guardados ou atualizados), então ele aparece depois da primeira abertura de Família na sessão. (2) Personas dos a…
@@ -197,6 +213,8 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1542** (2026-12-24): **O PR 572 entra com a suíte E2E do assistente no web sem execução.** A jornada `04-assistente-ia/02-cartoes-de-visualizacao` cobre C05, C06 e C07 do RF-IA-CONVERSA-016 e precisa do modelo real, que a AWS ainda bloqueia na conta de dev. A exceção vale só para essa jornada e só para este PR: qualquer outro bloqueio d…
 - **DEC-1563** (2026-12-24): **Os favoritos de alimentos e receitas são da família, não de cada membro.** O que um membro marca ou desmarca vale para todos; os recentes continuam de cada membro. O C03 do `RF-ALI-DIARIO-009` passa de "Favoritos são de cada membro" para "Favoritos são da família" e continua pedindo captura. Escolhas da thread, di… _(vigente; as escolhas da thread estão a revisar)_
 - **DEC-1565** (2026-12-24): **O alimento do catálogo base que o gerador põe no cardápio entra com o nome no idioma do app.** Estende a DEC-347 ao `CMD-GenerateWeeklyMenu`, que passa a receber `locale` (opcional): sem ele, fica o nome do USDA. A lista de compras copia o nome do cardápio, então segue junto; trocar ou duplicar uma refeição mantém… _(vigente; a revisar pelo Guilherme)_
+- **DEC-1676** (2026-12-24): **Escolhas de desenho das receitas do app, no serviço e no web.** (a) "Do app" é um filtro que liga e desliga ao lado das refeições: as refeições filtram as receitas do app; "Todas" e "Favoritas" voltam às da família. (b) Depois de "Adicionar à família", a pessoa continua na receita do app, e o botão vira "Ver na fa…
+- **DEC-1677** (2026-12-24): **A família sem receitas chega às receitas do app pela tela vazia.** O estado `vazio` de Receitas ganha o botão "Ver receitas do app" ao lado de "Criar receita"
 - **DEC-1691** (2026-12-24): **`ci-web-app` e `ci-servicos` rodam num job só cada**, no lugar de um job por pacote mais `changes`, `matrix complete` e `resultado`. Rodam os mesmos pacotes e as mesmas checagens, e o job se chama `resultado`. O motivo é a fila do GitHub: 522 jobs à espera em 2026-12-24, 207 deles do `ci-web-app`. A revisar pelo r…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
@@ -230,7 +248,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm --filter "./apps/web-app/**" run "/^(typecheck|test|lint)$/"` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/02-alimentacao/catalogo-de-receitas/RF-ALI-RECEITA-010.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ALI-RECEITA-010 --componentes ali,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
+- **Registro de validação:** [RF-ALI-RECEITA-010.md](../../../../06-qualidade/validacoes/02-alimentacao/catalogo-de-receitas/RF-ALI-RECEITA-010.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ALI-RECEITA-010 --componentes ali,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-app.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -247,7 +265,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Ver uma receita do app` | `a1cd7f2bd0c0ae30` |
 | RN | `RN-ALI-RECEITA-011` | `e891117b37373a08` |
 | RN | `RN-ALI-RECEITA-012` | `80836bf87e9d21a7` |
-| Tela | `alimentacao/Receitas` | `8a15d005f4e57c3e` |
+| Contrato | `codigo/contratos/nutrition/commands/AddRecipeToFamily.v1.json` | `e3c6e789a718ab26` |
+| Contrato | `codigo/contratos/nutrition/events/RecipeCreated.v1.json` | `23987f975eb68651` |
+| Contrato | `codigo/contratos/nutrition/queries/GetBaseRecipe.v1.json` | `7f48d623f5a95c13` |
+| Contrato | `codigo/contratos/nutrition/queries/SearchBaseRecipes.v1.json` | `706531866e2fc4ae` |
+| Tela | `alimentacao/Receitas` | `e99fd27af1962b96` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -281,3 +303,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
+| 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/commands/AddRecipeToFamily.v1.json` (novo); Contrato `codigo/contratos/nutrition/events/RecipeCreated.v1.json` (novo); Contrato `codigo/contratos/nutrition/queries/GetBaseRecipe.v1.json` (novo); Contrato `codigo/contratos/nutrition/queries/SearchBaseRecipes.v1.json` (novo); Tela `alimentacao/Receitas` (8a15d005→e99fd27a) |
+| 2026-12-25 | status a fazer → implementada |  |

@@ -39,8 +39,8 @@
       "descricao": "Fim de puxar para atualizar: a lista fica no mesmo lugar",
       "roteiro": "dados-atualizado",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:36",
       "origem": "roborazzi"
     },
     {
@@ -79,8 +79,8 @@
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:37",
       "origem": "roborazzi"
     },
     {
@@ -193,8 +193,8 @@
       "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
       "roteiro": "nav-barra",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:37",
       "origem": "roborazzi"
     },
     {
@@ -236,8 +236,8 @@
       "descricao": "A Lia, com a conta vinculada de dependente: os mesmos cinco destinos e Família sem ações",
       "roteiro": "nav-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:37",
       "origem": "roborazzi"
     },
     {
@@ -279,8 +279,8 @@
       "descricao": "Tela de entrada (convite recebido) sem barra, rail nem gaveta",
       "roteiro": "nav-entrada",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:37",
       "origem": "roborazzi"
     },
     {
@@ -300,8 +300,8 @@
       "descricao": "Tela de entrada (convite recebido) sem barra, rail nem gaveta",
       "roteiro": "nav-entrada",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:37",
       "origem": "roborazzi"
     },
     {
@@ -321,8 +321,8 @@
       "descricao": "Fonte do sistema em 200% (no navegador, zoom de 200% numa janela de 640 px): os rótulos da barra ficam inteiros, em uma linha",
       "roteiro": "nav-fonte-grande",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:37",
       "origem": "roborazzi"
     },
     {
@@ -346,8 +346,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:37",
       "origem": "roborazzi"
     },
     {
@@ -392,8 +392,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:37",
       "origem": "roborazzi"
     },
     {
@@ -434,8 +434,8 @@
       "descricao": "Saúde aberta a partir de \"Mais\": \"Mais\" fica ativo na barra (teste com sete destinos; o app tem cinco)",
       "roteiro": "nav-mais-atual",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:37",
       "origem": "roborazzi"
     },
     {
@@ -455,8 +455,8 @@
       "descricao": "Entrada \"Personalizar navegação\" nas Preferências do próprio perfil (r27 do 01, IDF-P-25)",
       "roteiro": "nav-mais-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:37",
       "origem": "roborazzi"
     },
     {
@@ -497,8 +497,8 @@
       "descricao": "Ordem salva: a confirmação é a mesma com e sem conexão",
       "roteiro": "nav-ordem-salva",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:37",
       "origem": "roborazzi"
     },
     {
@@ -519,8 +519,8 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:37",
       "origem": "roborazzi"
     },
     {
@@ -564,8 +564,8 @@
       "descricao": "Rail na largura média (foldable, tablet em retrato)",
       "roteiro": "nav-rail",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:37",
       "origem": "roborazzi"
     },
     {
@@ -606,8 +606,8 @@
       "descricao": "Alimentação com as seções Cardápio, Diário, Receitas e Alimentos",
       "roteiro": "nav-secoes-alimentacao",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:37",
       "origem": "roborazzi"
     },
     {
@@ -627,8 +627,8 @@
       "descricao": "Saúde com as seções Treinos, Objetivos e Medidas no topo",
       "roteiro": "nav-secoes",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:37",
       "origem": "roborazzi"
     },
     {
@@ -667,8 +667,8 @@
       "descricao": "Seções de Saúde listadas na gaveta",
       "roteiro": "nav-secoes-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:37",
       "origem": "roborazzi"
     },
     {
@@ -688,8 +688,8 @@
       "descricao": "Selo \"1\" em Família pelo convite expirado da Ana, anunciado como \"Família, 1 convite falhou\"",
       "roteiro": "nav-selo",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:37",
       "origem": "roborazzi"
     },
     {
@@ -730,8 +730,8 @@
       "descricao": "Tela interna no celular: sem a barra de navegação",
       "roteiro": "nav-tela-interna",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:37",
       "origem": "roborazzi"
     },
     {
@@ -770,8 +770,8 @@
       "descricao": "Tela interna em janela larga: o rail ou a gaveta continuam",
       "roteiro": "nav-tela-interna-larga",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:37",
       "origem": "roborazzi"
     },
     {
@@ -791,8 +791,8 @@
       "descricao": "Folha acompanhando o dedo",
       "roteiro": "tela-folha-arrastando",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:37",
       "origem": "roborazzi"
     },
     {
@@ -810,8 +810,8 @@
       "descricao": "Folha de ações da receita aberta",
       "roteiro": "tela-folha",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:37",
       "origem": "roborazzi"
     },
     {
@@ -831,8 +831,8 @@
       "descricao": "Folha com campo acima do teclado",
       "roteiro": "tela-folha-teclado",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:38",
       "origem": "roborazzi"
     },
     {
@@ -852,8 +852,8 @@
       "descricao": "Folha com campo acima do teclado",
       "roteiro": "tela-folha-teclado",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:38",
       "origem": "roborazzi"
     },
     {
@@ -871,8 +871,8 @@
       "descricao": "Formulário sem teclado: ação principal no rodapé",
       "roteiro": "tela-formulario",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:38",
       "origem": "roborazzi"
     },
     {
@@ -892,8 +892,8 @@
       "descricao": "Teclado aberto: ação encostada nele e campo inteiro",
       "roteiro": "tela-formulario-teclado",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:38",
       "origem": "roborazzi"
     },
     {
@@ -913,8 +913,8 @@
       "descricao": "Série em edição durante o descanso, com o teclado numérico",
       "roteiro": "tela-treino-teclado",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:38",
       "origem": "roborazzi"
     },
     {
@@ -934,8 +934,8 @@
       "descricao": "Série em edição durante o descanso, com o teclado numérico",
       "roteiro": "tela-treino-teclado",
       "dados": "app com adaptadores simulados",
-      "sha": "2a28fb3ff",
-      "capturado_em": "2026-12-24T14:15:34",
+      "sha": "dccfbd3a4",
+      "capturado_em": "2026-12-24T14:25:38",
       "origem": "roborazzi"
     },
     {
@@ -1101,6 +1101,50 @@
       "sha": "8f7a8c8a",
       "capturado_em": "2026-12-12T16:33:12",
       "origem": "maestro"
+    },
+    {
+      "arquivo": "ios-dados-primeira-vez-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "DadosEConexao",
+      "estado": "primeiraVez",
+      "rfs": [
+        "RF-APP-DADOS-001"
+      ],
+      "criterios": [
+        "C02",
+        "C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Primeira vez no aparelho: o esqueleto da lista de membros; a captura sai com \"reduzir movimento\" ligado, para o brilho não mudar a imagem",
+      "roteiro": "dados-primeira-vez",
+      "dados": "app com adaptadores simulados",
+      "sha": "0767f5887",
+      "capturado_em": "2026-12-24T21:01:24",
+      "origem": "xctest-render"
+    },
+    {
+      "arquivo": "ios-dados-primeira-vez-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "DadosEConexao",
+      "estado": "primeiraVez",
+      "rfs": [
+        "RF-APP-DADOS-001"
+      ],
+      "criterios": [
+        "C02",
+        "C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Primeira vez no aparelho: o esqueleto da lista de membros; a captura sai com \"reduzir movimento\" ligado, para o brilho não mudar a imagem",
+      "roteiro": "dados-primeira-vez",
+      "dados": "app com adaptadores simulados",
+      "sha": "0767f5887",
+      "capturado_em": "2026-12-24T21:01:24",
+      "origem": "xctest-render"
     },
     {
       "arquivo": "ios-dados-sem-conexao-compact-escuro-nativo.png",

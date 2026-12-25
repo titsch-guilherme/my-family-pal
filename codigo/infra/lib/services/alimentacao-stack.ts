@@ -43,8 +43,8 @@ export interface AlimentacaoStackProps extends StackProps {
 const SLUG = 'nutrition';
 /** Served by the operators' functions of the base catalog; the families' functions keep the rest of the slug. */
 const BASE_CATALOG_OPERATIONS: NonNullable<ManagementFunctions['operations']> = {
-  commands: ['AdminApplyCatalogBatch', 'AdminCreateCatalogBatchUpload', 'AdminSubmitCatalogBatch', 'AdminUndoCatalogBatch', 'AdminUpdateBaseFood'],
-  queries: ['AdminGetBaseFood', 'AdminGetCatalogBatch', 'AdminListCatalogBatches', 'AdminSearchBaseFoods'],
+  commands: ['AdminApplyCatalogBatch', 'AdminCreateCatalogBatchUpload', 'AdminExportBaseFoods', 'AdminReviewFoodSuggestions', 'AdminSubmitCatalogBatch', 'AdminUndoCatalogBatch', 'AdminUpdateBaseFood'],
+  queries: ['AdminGetBaseFood', 'AdminGetCatalogBatch', 'AdminListCatalogBatches', 'AdminListFoodSuggestions', 'AdminSearchBaseFoods'],
 };
 const SOURCE = eventSource(SERVICE);
 /** Identity events: the projector keeps the family directory the service authorizes on (DEC-070 item 5). */
@@ -161,15 +161,15 @@ export class AlimentacaoStack extends Stack {
       const admin = managementFunctions(this, fn, props.management, { service: SERVICE, slug: SLUG, writeTable: props.writeTable, readTable: props.readTable, pseudonym, catalog: true, queryMemorySize: searchMemory });
       readBranded(admin.command, { searches: false });
       readBranded(admin.query, { searches: true });
-      const recipes = this.baseCatalogManagement(config, props.management, props, fn, pseudonym);
-      // A recipe with a corrected item may have a branded product too, and all its ingredients are read again.
-      readBranded(recipes, { searches: false });
+      // A recipe with a corrected item may have a branded product too, and all its ingredients are read again; a code of a
+      // branded product is no suggestion.
+      for (const follower of this.baseCatalogManagement(config, props.management, props, fn, pseudonym)) readBranded(follower, { searches: false });
     }
   }
 
   /**
    * The operators' functions (RF-BKO-CATBASE-*, ADR-0061): apart from the families' ones, with only the base catalog in reach.
-   * Answers the function that follows a correction in the families' recipes.
+   * Answers the functions that follow the bus: a correction in the families' recipes, and the products the families register.
    */
   private baseCatalogManagement(
     config: EnvConfig,
@@ -177,7 +177,7 @@ export class AlimentacaoStack extends Stack {
     { writeTable, key, bus, alarms }: AlimentacaoStackProps,
     fn: ServiceFunctionFactory,
     pseudonym: ReturnType<typeof pseudonymSecretAccess>,
-  ): lambda.Function {
+  ): lambda.Function[] {
     const batches = catalogBatches(this, {
       prefix: `mfp-${config.name}-${SERVICE}`,
       origins: (config.backoffice?.logouts ?? []).map((url) => new URL(url).origin),
@@ -205,11 +205,11 @@ export class AlimentacaoStack extends Stack {
           conditions: { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': partitions } },
         }),
       );
-    allow(command, ['GetItem', 'PutItem', 'DeleteItem', 'UpdateItem'], ['CATALOG#*', 'IDEMP#*']);
+    allow(command, ['GetItem', 'BatchGetItem', 'Query', 'PutItem', 'BatchWriteItem', 'DeleteItem', 'UpdateItem'], ['CATALOG#*', 'IDEMP#*']);
     allow(worker, ['GetItem', 'BatchGetItem', 'Query', 'PutItem', 'BatchWriteItem', 'DeleteItem'], ['CATALOG#*']);
     allow(query, ['GetItem', 'BatchGetItem', 'Query'], ['CATALOG#*']);
     managementRoutes(management, SLUG, { command, query, operations: BASE_CATALOG_OPERATIONS });
-    return this.baseFoodRecipes(config, { writeTable, bus, alarms }, fn, pseudonym);
+    return [this.baseFoodRecipes(config, { writeTable, bus, alarms }, fn, pseudonym), this.foodSuggestions(config, { writeTable, bus, alarms }, fn, pseudonym)];
   }
 
   /**
@@ -239,5 +239,31 @@ export class AlimentacaoStack extends Stack {
     });
     dlqAlarm(this, alarms, 'BaseFoodRecipesDlqAlarm', dlq, `${SERVICE}-base-food-recipes`);
     return recipes;
+  }
+
+  /** RF-BKO-CATBASE-006: the products the families register go to the operators' queue when the base catalog has no such code. */
+  private foodSuggestions(
+    config: EnvConfig,
+    { writeTable, bus, alarms }: Pick<AlimentacaoStackProps, 'writeTable' | 'bus' | 'alarms'>,
+    fn: ServiceFunctionFactory,
+    pseudonym: ReturnType<typeof pseudonymSecretAccess>,
+  ): lambda.Function {
+    const prefix = `mfp-${config.name}-${SERVICE}`;
+    const collector = fn('FoodSuggestions', serviceDist(SERVICE, 'command-side', 'food-suggestions'), 'index.handler', { TABLE_NAME: writeTable.tableName, ...pseudonym.variables }, 30);
+    writeTable.grantReadWriteData(collector);
+    pseudonym.grantRead(collector);
+    const secure = { encryption: sqs.QueueEncryption.SQS_MANAGED, enforceSSL: true };
+    const dlq = new sqs.Queue(this, 'FoodSuggestionsDlq', { queueName: `${prefix}-food-suggestions-dlq`, retentionPeriod: Duration.days(14), ...secure });
+    const queue = new sqs.Queue(this, 'FoodSuggestionsQueue', { queueName: `${prefix}-food-suggestions`, visibilityTimeout: Duration.minutes(3), ...secure, deadLetterQueue: { queue: dlq, maxReceiveCount: 5 } });
+    collector.addEventSource(new SqsEventSource(queue, { batchSize: 10, maxConcurrency: 2, reportBatchItemFailures: true }));
+    new events.Rule(this, 'FamilyFoodCreated', {
+      ruleName: `${prefix}-food-suggestions`,
+      eventBus: bus,
+      // Also the copies of a base item, which the function skips: CloudFormation takes no `null` to filter them here.
+      eventPattern: { source: [SOURCE], detailType: ['mfp.nutrition.FoodCreated.v1'] },
+      targets: [new targets.SqsQueue(queue)],
+    });
+    dlqAlarm(this, alarms, 'FoodSuggestionsDlqAlarm', dlq, `${SERVICE}-food-suggestions`);
+    return collector;
   }
 }

@@ -128,11 +128,19 @@ public final class RecipesListModel {
     var searchTask: Task<Void, Never>?
     var debounce: Duration = .milliseconds(300)
     private var seenVersion: Int
+    /// The search the results on screen answer: a reload of the same one keeps them meanwhile.
+    private var answered: String?
     public let useCases: RecipesUseCases
     public let changes: RecipesChanges
 
     /// Group the list opens on (RF-ALI-CARDAPIO-013 C02, the menu guide's "Adicionar").
-    let opening: Filter?
+    private(set) var opening: Filter?
+    /// The search typed while the list still loads: the first list opens on it.
+    private(set) var openingText = ""
+
+    /// What the search field and the chips show, also before the list arrives.
+    var shownText: String { current?.text ?? openingText }
+    var shownFilter: Filter? { if let s = current { s.filter } else { opening } }
 
     /// `meal`: `breakfast`, `lunchAndDinner` or `snacks`; an unknown one is "Todas".
     public init(useCases: RecipesUseCases, changes: RecipesChanges, meal: String? = nil) {
@@ -142,14 +150,19 @@ public final class RecipesListModel {
 
     var current: State? { state.value }
 
-    /// On appearing: the first load, or a refresh when something changed under another screen.
+    /// On appearing: the first load, or a refresh when something changed under another screen. The change
+    /// counts as seen only once read: after a read that failed, or was cancelled by leaving the screen, the next time
+    /// reads it again.
     public func load() async {
-        guard current != nil else { return await loadAll() }
-        guard changes.version != seenVersion else { return }
-        seenVersion = changes.version
-        await refresh()
+        guard let s = current else { return await loadAll() }
+        let version = changes.version
+        let changed = version != seenVersion
+        guard changed || s.results == .loading else { return }
+        if await refresh() { seenVersion = version }
+        guard changed, !Task.isCancelled else { return }
         try? await Task.sleep(for: .seconds(1))
-        await refresh()
+        if Task.isCancelled { return }
+        if await refresh() { seenVersion = version }
     }
 
     public func retry() async { await loadAll() }
@@ -159,10 +172,11 @@ public final class RecipesListModel {
         do {
             let ctx = try await useCases.context()
             let all = try await useCases.search(ctx)
-            state = .ready(State(context: ctx, all: all, filter: opening, results: .ready(all)))
+            state = .ready(State(context: ctx, all: all, text: openingText, filter: opening, results: .ready(all)))
+            if current?.searching == true { await search(debounced: false) }
             await loadExtras(ctx)
         } catch {
-            state = .failed(asRecipesError(error))
+            if !Task.isCancelled { state = .failed(asRecipesError(error)) }
         }
     }
 
@@ -177,34 +191,60 @@ public final class RecipesListModel {
         state = .ready(s)
     }
 
-    private func refresh() async {
-        guard let s = current else { return }
-        if let all = try? await useCases.search(s.context) { update { $0.all = all } }
-        await search(debounced: false)
+    /// Whether the list and the search on screen were read.
+    private func refresh() async -> Bool {
+        guard let s = current else { return false }
+        let all = try? await useCases.search(s.context)
+        if let all { update { $0.all = all } }
+        let found = await search(debounced: false)
         await loadExtras(s.context)
+        return all != nil && found
     }
 
-    public func setFilter(_ filter: Filter?) { update { $0.filter = $0.filter == filter ? nil : filter } }
+    public func setFilter(_ filter: Filter?) {
+        guard current != nil else {
+            opening = opening == filter ? nil : filter
+            return
+        }
+        update { $0.filter = $0.filter == filter ? nil : filter }
+    }
 
     public func setText(_ text: String) {
+        guard current != nil else {
+            openingText = text
+            return
+        }
         update { $0.text = text }
         searchTask?.cancel()
-        searchTask = Task { await search(debounced: true) }
+        searchTask = Task { _ = await search(debounced: true) }
     }
 
-    private func search(debounced: Bool) async {
+    /// Whether the answer arrived and is on screen.
+    @discardableResult
+    private func search(debounced: Bool) async -> Bool {
         if debounced {
             try? await Task.sleep(for: debounce)
-            if Task.isCancelled { return }
+            if Task.isCancelled { return false }
         }
-        guard let s = current else { return }
-        guard s.searching else { return update { $0.results = .ready($0.all) } }
-        update { $0.results = .loading }
+        guard let s = current else { return false }
+        guard s.searching else {
+            answered = nil
+            update { $0.results = .ready($0.all) }
+            return true
+        }
+        let text = RecipesUseCases.searchText(s.text)
+        // Data already shown is never covered (RN-APP-DADOS-007): the results stay while the same search is read again,
+        // even if that read fails.
+        let reload = !debounced && s.results.value != nil && answered == text
+        if !reload { update { $0.results = .loading } }
         let result: Load<[RecipeSummary]>
         do { result = .ready(try await useCases.search(s.context, text: s.text)) } catch { result = .failed(asRecipesError(error)) }
-        if Task.isCancelled { return }
-        guard current?.text == s.text else { return }
+        if Task.isCancelled { return false }
+        guard let now = current, RecipesUseCases.searchText(now.text) == text else { return false }
+        if reload, result.value == nil { return false }
+        answered = text
         update { $0.results = result }
+        return result.value != nil
     }
 }
 

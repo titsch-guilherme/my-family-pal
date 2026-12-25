@@ -34,6 +34,9 @@ class CognitoSessionProvider(
 
     override val session: StateFlow<Session?> = state.asStateFlow()
 
+    private val blockedState = MutableStateFlow(false)
+    override val blocked: StateFlow<Boolean> = blockedState.asStateFlow()
+
     /** [reauthenticate] adds `prompt=login`: the managed login asks for the sign-in again instead of reusing the session. */
     fun authorizeUrl(challenge: String, stateValue: String, reauthenticate: Boolean = false): String {
         val params = linkedMapOf(
@@ -65,6 +68,7 @@ class CognitoSessionProvider(
         query["error"]?.let { error ->
             val description = query["error_description"].orEmpty()
             return when {
+                AccountBlockedException.isRefusal(description) -> refuseBlocked()
                 description.contains("not invited", ignoreCase = true) -> SignInOutcome.Restricted
                 error == "access_denied" -> SignInOutcome.Cancelled
                 else -> SignInOutcome.Failed
@@ -73,7 +77,7 @@ class CognitoSessionProvider(
         val code = query["code"] ?: return SignInOutcome.Failed
         val response = runCatching {
             endpoint.token(mapOf("grant_type" to "authorization_code", "code" to code, "redirect_uri" to config.redirectUri, "code_verifier" to verifier))
-        }.getOrNull() ?: return SignInOutcome.Failed
+        }.getOrElse { return if (it is AccountBlockedException) refuseBlocked() else SignInOutcome.Failed } ?: return SignInOutcome.Failed
         mutex.withLock { apply(response, previousRefresh = null) }
         return SignInOutcome.Success
     }
@@ -81,7 +85,8 @@ class CognitoSessionProvider(
     /** RF-IDF-TESTE-002: same session and claims as the Google sign-in; one outcome for every refusal. */
     override suspend fun signInWithPassword(email: String, password: String): SignInOutcome {
         val api = passwords ?: return SignInOutcome.Failed
-        val response = runCatching { api.signIn(email, password) }.getOrNull() ?: return SignInOutcome.Failed
+        val response = runCatching { api.signIn(email, password) }
+            .getOrElse { return if (it is AccountBlockedException) refuseBlocked() else SignInOutcome.Failed } ?: return SignInOutcome.Failed
         mutex.withLock { apply(response, previousRefresh = null, viaApi = true) }
         return SignInOutcome.Success
     }
@@ -94,7 +99,8 @@ class CognitoSessionProvider(
             if (current.viaApi) (passwords ?: return@withLock clear()).refresh(refresh)
             else endpoint.token(mapOf("grant_type" to "refresh_token", "refresh_token" to refresh))
         }
-            .getOrElse { return@withLock null } // no network: keeps the session, the call fails and can be retried
+            // No network: keeps the session, the call fails and can be retried.
+            .getOrElse { return@withLock if (it is AccountBlockedException) clear(blocked = true) else null }
             ?: return@withLock clear() // refresh refused: session ended
         apply(response, previousRefresh = refresh, viaApi = current.viaApi).accessToken
     }
@@ -104,18 +110,34 @@ class CognitoSessionProvider(
         refresh?.let { endpoint.revoke(it) }
     }
 
+    /** RN-IDF-AUTH-015: a late refusal, after the session ended, does not bring the blocked screen back. */
+    override suspend fun block() {
+        val refresh = mutex.withLock { (tokens ?: return).refreshToken.also { clear(blocked = true) } }
+        refresh?.let { endpoint.revoke(it) }
+    }
+
+    /** Blocked account at the sign-in; a live session (reauthentication) ends with it. */
+    private suspend fun refuseBlocked(): SignInOutcome {
+        val refresh = mutex.withLock { tokens?.refreshToken.also { clear(blocked = true) } }
+        refresh?.let { endpoint.revoke(it) }
+        return SignInOutcome.Blocked
+    }
+
     private fun apply(response: TokenResponse, previousRefresh: String?, viaApi: Boolean = false): Tokens {
         val expiresAt = Claims.expiresAtMillis(response.accessToken).takeIf { it > 0 } ?: (now() + response.expiresInSeconds * 1000)
         val next = Tokens(response.accessToken, response.idToken, response.refreshToken ?: previousRefresh, expiresAt, viaApi)
         tokens = next
         store.save(next)
+        blockedState.value = false
         state.value = Claims.session(next.accessToken, next.idToken)
         return next
     }
 
-    private fun clear(): String? {
+    private fun clear(blocked: Boolean = false): String? {
         tokens = null
         store.save(null)
+        // Before the session: whoever watches both never sees "signed out" on the way to "blocked".
+        blockedState.value = blocked
         state.value = null
         return null
     }

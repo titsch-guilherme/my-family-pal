@@ -61,6 +61,14 @@ describe('approving an action of the MCP', () => {
     expect((await api.approve('rafa', { signedInAgo: MINUTE / 2 })).statusCode).toBe(200);
   });
 
+  it('[RF-BKO-MCP-004] C03 does not take the password with the code for the passkey (RN-BKO-ACESSO-005)', async () => {
+    const api = await asked();
+    const answer = await api.approve('rafa', { claims: { amr: '[pwd otp mfa]' } });
+    expect([answer.statusCode, answer.json().code]).toEqual([401, 'reauth_required']);
+    expect((await api.read()).json().approved).toBe(false);
+    expect((await api.approve()).statusCode).toBe(200);
+  });
+
   it('[RF-BKO-MCP-004] C05 does not exist for another operator nor after 5 minutes', async () => {
     const api = await asked();
     for (const answer of [await api.read('bia'), await api.approve('bia')]) expect([answer.statusCode, answer.json().code]).toEqual([404, 'action_request_not_found']);

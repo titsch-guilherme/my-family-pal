@@ -5,9 +5,9 @@
   "itens": {
     "TELA:Busca": "9b8e191e457bf4fb",
     "TELA:Catalogo": "af71bcc9588d1375",
-    "TELA:Entrar": "ff5fc097ed875b9f",
-    "TELA:FichaFamilia": "221e9bcaa51beee1",
-    "TELA:FichaUsuario": "fd40ed3c977efed5",
+    "TELA:Entrar": "a9fc864af0d7113d",
+    "TELA:FichaFamilia": "8643ac4ed53aaf42",
+    "TELA:FichaUsuario": "1ba0fe2ef9cb9f11",
     "TELA:Lotes": "c1ad74388587549b",
     "TELA:Operadores": "0fde62b8e6c4bebc",
     "TELA:Trilha": "8b066feaa9960b2b",
@@ -225,7 +225,7 @@
     "TEXTO:opsFamily.familyPausedUntil": "f72e7ce7ac04a2d0",
     "TEXTO:opsFamily.goal": "d9c00f508a0aba0a",
     "TEXTO:opsFamily.goalNone": "db595ae57b0e3467",
-    "TEXTO:opsFamily.hidden": "3dc32c7e4cca3e98",
+    "TEXTO:opsFamily.hidden": "dbdcbdb507a7c75d",
     "TEXTO:opsFamily.hideNow": "f529f73cbd7637f1",
     "TEXTO:opsFamily.inviteFrom": "4aee24205c49686e",
     "TEXTO:opsFamily.inviteSent": "dbd5220796ec2bc0",
@@ -303,7 +303,6 @@
     "TEXTO:opsLogin.backToPasskey": "9f707ea55d6d9475",
     "TEXTO:opsLogin.backup": "fbac72af56b60df2",
     "TEXTO:opsLogin.backupOptions": "fc63819d170c6539",
-    "TEXTO:opsLogin.backupRequired": "65a7c178eff4cb9d",
     "TEXTO:opsLogin.client": "730669e3ce6b80ed",
     "TEXTO:opsLogin.clientBody": "d085c463e6c207dd",
     "TEXTO:opsLogin.clientNote": "c7b2011f71814733",
@@ -314,7 +313,7 @@
     "TEXTO:opsLogin.codeInvalid": "10b96de791b87b82",
     "TEXTO:opsLogin.codeTitle": "5ac184e3eda440d3",
     "TEXTO:opsLogin.createPasskey": "c8f13c1bae4206cf",
-    "TEXTO:opsLogin.createPasskeyBody": "35891d0e28247213",
+    "TEXTO:opsLogin.createPasskeyBody": "a059d9c9e13113f4",
     "TEXTO:opsLogin.createPasskeyTitle": "c8a9deefdb575f90",
     "TEXTO:opsLogin.expiredBody": "2bd16620b85a2eef",
     "TEXTO:opsLogin.expiredTitle": "5f0146383e7e7855",
@@ -579,7 +578,7 @@
     "TEXTO:opsUser.unblockedDone": "95da7d5ccab76ecd",
     "TEXTO:opsUser.who": "f4db6382af0e9d10",
     "DADOS": "7d9392d50c0a88ed",
-    "ROTEIRO": "3f08676855611b42",
+    "ROTEIRO": "d7f92bc79144b9ae",
     "TEXTO:ops.checkingSession": "d9724679517030de",
     "TEXTO:ops.finishingSignIn": "23201bdc45c4b663",
     "TEXTO:ops.notFoundBody": "26027df98bb3b0b8",
@@ -620,6 +619,7 @@
     "TEXTO:opsAudit.opSearchAuditLog": "1b68d0176c6984b7",
     "TEXTO:opsAudit.opSignOutEverywhere": "33ca4cc21d5e2778",
     "TEXTO:opsAudit.refused": "3acb76bec8bdf3d8",
+    "TEXTO:opsLogin.passkeyRequired": "7e2920c93b66a352",
     "TEXTO:opsLogin.approvalGoneBody": "b2a8538a64909371",
     "TEXTO:opsLogin.approvalGoneTitle": "e93c49a4c0f54348",
     "TEXTO:opsLogin.approvalRefusedBody": "f02204aba47421c9",
@@ -782,7 +782,137 @@
     "TEXTO:opsFamily.noAdmin": "7bf633cd925d8d43",
     "TEXTO:opsUser.units": "2fcfc192db1e1315",
     "TEXTO:opsUser.unitsImperial": "d5440c74cdc8b5a1",
-    "TEXTO:opsUser.unitsMetric": "7e48811eb7d73609"
+    "TEXTO:opsUser.unitsMetric": "7e48811eb7d73609",
+    "TEXTO:opsFamily.assessments": "880d7a984c7c041e",
+    "TEXTO:opsFamily.countAndLast": "5cf9c38d132bcf59",
+    "TEXTO:opsFamily.familyFoods": "79d76b0582db80dd",
+    "TEXTO:opsFamily.measureOf": "997c69e740b754ab",
+    "TEXTO:opsFamily.measureOn": "7648fd055db5736f",
+    "TEXTO:opsFamily.menuApproved": "e46ba55a587cd44d",
+    "TEXTO:opsFamily.menuDraft": "6e2217858fcd60bb",
+    "TEXTO:opsFamily.menuNone": "eaae7cfc944ab832",
+    "TEXTO:opsFamily.planCycle": "2060e367f4b45fe8",
+    "TEXTO:opsFamily.planNone": "088de02622faebd9",
+    "TEXTO:opsFamily.planWeekly": "ea6b639ca40b48dc",
+    "TEXTO:opsFamily.previousMenus": "c35746ce3d7dba74",
+    "TEXTO:opsFamily.recentSessions": "38bb0330ff41facf",
+    "TEXTO:opsFamily.recipesOne": "f886959fb435abf2",
+    "TEXTO:opsFamily.revealing": "588ec362b4c14a9d",
+    "TEXTO:opsFamily.targetNone": "899c4607e3d86b27",
+    "TEXTO:opsFamily.todayDiaryOne": "c70ed790dc9a5018",
+    "TEXTO:opsTimeline.about": "01275135ea8c65b4",
+    "TEXTO:opsTimeline.all": "2b43283b568a2046",
+    "TEXTO:opsTimeline.byAssistant": "429abde6511e56c4",
+    "TEXTO:opsTimeline.empty": "01e77b09bb0d6f61",
+    "TEXTO:opsTimeline.eventAccountLinkedToMember": "6101f2f246730d92",
+    "TEXTO:opsTimeline.eventAccountUnlinkedFromMember": "440926e4bd5eb039",
+    "TEXTO:opsTimeline.eventAdminBlockFamily": "187580cd62669669",
+    "TEXTO:opsTimeline.eventAdminBlockUser": "c7e19b7b8e86fc3f",
+    "TEXTO:opsTimeline.eventAdminCreateFood": "2d81a72be7eb59df",
+    "TEXTO:opsTimeline.eventAdminCreateGoal": "1cc15a0709626b88",
+    "TEXTO:opsTimeline.eventAdminCreateRecipe": "b0ac79e2349c2aab",
+    "TEXTO:opsTimeline.eventAdminCreateWorkout": "f6200a49256e4362",
+    "TEXTO:opsTimeline.eventAdminDeleteFood": "9cf1a898f71821bc",
+    "TEXTO:opsTimeline.eventAdminDeleteGoal": "bb401d34bdb33b61",
+    "TEXTO:opsTimeline.eventAdminDeleteRecipe": "518bafb15411fc31",
+    "TEXTO:opsTimeline.eventAdminDeleteUserAccount": "f256d84569f03c03",
+    "TEXTO:opsTimeline.eventAdminDeleteWorkout": "7692e1cf0cf7eb7a",
+    "TEXTO:opsTimeline.eventAdminDemoteMember": "649d9397fc7bb24d",
+    "TEXTO:opsTimeline.eventAdminEndUserSessions": "6c15a2ed2d6eda4c",
+    "TEXTO:opsTimeline.eventAdminExportUserData": "9ab8d33e591aecc2",
+    "TEXTO:opsTimeline.eventAdminGenerateWeeklyMenu": "b9a2a97ee021df38",
+    "TEXTO:opsTimeline.eventAdminGrantMemberMcpAccess": "0690afcd0eb48552",
+    "TEXTO:opsTimeline.eventAdminPromoteMember": "fc6be7cb9fe56fb7",
+    "TEXTO:opsTimeline.eventAdminRemoveFamilyAssistantCapException": "6d2a79d6a1706968",
+    "TEXTO:opsTimeline.eventAdminRemoveMember": "0302835351f274f6",
+    "TEXTO:opsTimeline.eventAdminResumeAssistant": "829490aa9a4b2683",
+    "TEXTO:opsTimeline.eventAdminRevealSensitiveData": "751f629858f163ee",
+    "TEXTO:opsTimeline.eventAdminRevokeInvite": "fe8bd06012becf81",
+    "TEXTO:opsTimeline.eventAdminRevokeMemberMcpAccess": "684410ae610e56b3",
+    "TEXTO:opsTimeline.eventAdminSetDietaryRestrictions": "81efb37b7aa8e16a",
+    "TEXTO:opsTimeline.eventAdminSetFamilyAssistantCapException": "9671ccc60ec0cd99",
+    "TEXTO:opsTimeline.eventAdminSetMemberMacroTargets": "1b7412d0528bf12b",
+    "TEXTO:opsTimeline.eventAdminSetWorkoutPlan": "7080ee3e60178800",
+    "TEXTO:opsTimeline.eventAdminSuspendAssistant": "b384b2d14f291f49",
+    "TEXTO:opsTimeline.eventAdminUnblockFamily": "8770e09fc53794d9",
+    "TEXTO:opsTimeline.eventAdminUnblockUser": "8a0218d24241f687",
+    "TEXTO:opsTimeline.eventAdminUpdateFood": "2c09b82e6fc832a4",
+    "TEXTO:opsTimeline.eventAdminUpdateGoal": "57cc5173e52a8553",
+    "TEXTO:opsTimeline.eventAdminUpdateMenuMeal": "580a35873b168d9f",
+    "TEXTO:opsTimeline.eventAdminUpdateRecipe": "b0ced2fb699be4cb",
+    "TEXTO:opsTimeline.eventAdminUpdateWorkout": "e72af4a51ee1d4ac",
+    "TEXTO:opsTimeline.eventBodyAssessmentDeleted": "ca8ac341c4ebf4a2",
+    "TEXTO:opsTimeline.eventBodyAssessmentRecorded": "64718699426d5335",
+    "TEXTO:opsTimeline.eventCustomExerciseCreated": "3e50e562a72ada71",
+    "TEXTO:opsTimeline.eventCustomExerciseDeleted": "a14d4cfb807e68ef",
+    "TEXTO:opsTimeline.eventCustomExerciseUpdated": "f0ae6487f90d4d0b",
+    "TEXTO:opsTimeline.eventDependentAdded": "6a74149fc3e72761",
+    "TEXTO:opsTimeline.eventDependentConvertedToAdult": "1f04962a68f300de",
+    "TEXTO:opsTimeline.eventDiaryEntriesLogged": "148178bc18f0007c",
+    "TEXTO:opsTimeline.eventDiaryEntryDeleted": "e1eea193e0a21496",
+    "TEXTO:opsTimeline.eventDiaryEntryUpdated": "d157dc9cf42ae674",
+    "TEXTO:opsTimeline.eventDietaryRestrictionsSet": "81efb37b7aa8e16a",
+    "TEXTO:opsTimeline.eventFamilyCreated": "6e7659ea220178c5",
+    "TEXTO:opsTimeline.eventFamilyRenamed": "056ca2cfefbbcd2e",
+    "TEXTO:opsTimeline.eventFoodCreated": "2d81a72be7eb59df",
+    "TEXTO:opsTimeline.eventFoodDeleted": "9cf1a898f71821bc",
+    "TEXTO:opsTimeline.eventFoodUpdated": "2c09b82e6fc832a4",
+    "TEXTO:opsTimeline.eventGoalCreated": "1cc15a0709626b88",
+    "TEXTO:opsTimeline.eventGoalDeleted": "bb401d34bdb33b61",
+    "TEXTO:opsTimeline.eventGoalUpdated": "57cc5173e52a8553",
+    "TEXTO:opsTimeline.eventHealthProfileUpdated": "60edf503c7c5a328",
+    "TEXTO:opsTimeline.eventInviteAccepted": "f342a791f341a553",
+    "TEXTO:opsTimeline.eventInviteCreated": "3cf70edd40238c4f",
+    "TEXTO:opsTimeline.eventInviteExpired": "cadcc62400fe4875",
+    "TEXTO:opsTimeline.eventInviteRevoked": "fe8bd06012becf81",
+    "TEXTO:opsTimeline.eventMacroTargetsDeleted": "d6188ebea0feed8c",
+    "TEXTO:opsTimeline.eventMacroTargetsSet": "1b7412d0528bf12b",
+    "TEXTO:opsTimeline.eventMcpClientDisconnected": "5b6fecb1503b6f90",
+    "TEXTO:opsTimeline.eventMcpNoticeAccepted": "f0fdef87713a7e17",
+    "TEXTO:opsTimeline.eventMcpNoticeWithdrawn": "6ae147d5109f65ed",
+    "TEXTO:opsTimeline.eventMemberJoined": "f637ca996b14b6ab",
+    "TEXTO:opsTimeline.eventMemberLeft": "2260127c72182e67",
+    "TEXTO:opsTimeline.eventMemberProfileUpdated": "7f8ad7c344abcecf",
+    "TEXTO:opsTimeline.eventMemberRemoved": "0302835351f274f6",
+    "TEXTO:opsTimeline.eventMemberRoleChanged": "33eec89941565f7d",
+    "TEXTO:opsTimeline.eventProgressEntryDeleted": "775ce7e7f97d2ad8",
+    "TEXTO:opsTimeline.eventProgressEntryUpdated": "f20e507a7b3c52bd",
+    "TEXTO:opsTimeline.eventProgressRecorded": "54801e62312d3259",
+    "TEXTO:opsTimeline.eventRecipeCreated": "b0ac79e2349c2aab",
+    "TEXTO:opsTimeline.eventRecipeDeleted": "518bafb15411fc31",
+    "TEXTO:opsTimeline.eventRecipeUpdated": "b0ced2fb699be4cb",
+    "TEXTO:opsTimeline.eventSignedIn": "9600105c0791061b",
+    "TEXTO:opsTimeline.eventTrainingDefaultsSet": "002fdf8cc8ce47c9",
+    "TEXTO:opsTimeline.eventUserAccountRegistered": "accd219a2d19f687",
+    "TEXTO:opsTimeline.eventUserPreferencesUpdated": "e55ff7efaed28283",
+    "TEXTO:opsTimeline.eventUserTermsAccepted": "92035b85483f7649",
+    "TEXTO:opsTimeline.eventWeeklyMenuApproved": "545347be427b840e",
+    "TEXTO:opsTimeline.eventWeeklyMenuGenerated": "b9a2a97ee021df38",
+    "TEXTO:opsTimeline.eventWeeklyMenuUpdated": "580a35873b168d9f",
+    "TEXTO:opsTimeline.eventWorkoutCopied": "0e5fca83ba0b4381",
+    "TEXTO:opsTimeline.eventWorkoutCreated": "f6200a49256e4362",
+    "TEXTO:opsTimeline.eventWorkoutDeleted": "7692e1cf0cf7eb7a",
+    "TEXTO:opsTimeline.eventWorkoutPlanArchived": "e8febb5dd35e7439",
+    "TEXTO:opsTimeline.eventWorkoutPlanDeleted": "9e13e1591faa0807",
+    "TEXTO:opsTimeline.eventWorkoutPlanSet": "7080ee3e60178800",
+    "TEXTO:opsTimeline.eventWorkoutSessionCompleted": "31a264f677c0475b",
+    "TEXTO:opsTimeline.eventWorkoutSessionDeleted": "a4eb003d437b1b3f",
+    "TEXTO:opsTimeline.eventWorkoutSessionDiscarded": "b0eef14428b65e1f",
+    "TEXTO:opsTimeline.eventWorkoutSessionStarted": "aa7e8645058d7908",
+    "TEXTO:opsTimeline.eventWorkoutSessionUpdated": "151108184f267237",
+    "TEXTO:opsTimeline.eventWorkoutUpdated": "e72af4a51ee1d4ac",
+    "TEXTO:opsTimeline.filter": "2f5cc84a0edfbaa7",
+    "TEXTO:opsTimeline.other": "363e8bd6c7a1599b",
+    "TEXTO:opsTimeline.reason": "2ce94a8b9e791a23",
+    "TEXTO:opsTimeline.system": "1a5217d7838f48f3",
+    "TEXTO:opsTimeline.team": "b4daf13ac8a088b6",
+    "TEXTO:opsTimeline.typeAccount": "4479db1b08f32f6f",
+    "TEXTO:opsTimeline.typeFamily": "90676f5c27491917",
+    "TEXTO:opsTimeline.typeHealth": "c4408dd18ca059aa",
+    "TEXTO:opsTimeline.typeNutrition": "80a76cef40724f27",
+    "TEXTO:opsTimeline.typeTeam": "846f1d181cf64757",
+    "TEXTO:opsTimeline.unknown": "63784a45c721829c",
+    "TEXTO:opsFamily.guardiansLine": "5228f2b40f32c1d1"
   },
   "mudancas": [
     {
@@ -2703,6 +2833,51 @@
       "para": "cc1bf30d184c4c53"
     },
     {
+      "item": "TEXTO:opsLogin.createPasskeyBody",
+      "classe": "decisao",
+      "ref": "DEC-1210",
+      "em": "2026-12-24T14:13:58",
+      "sha": "d3eaa721e",
+      "de": "35891d0e28247213",
+      "para": "a059d9c9e13113f4"
+    },
+    {
+      "item": "TEXTO:opsLogin.passkeyRequired",
+      "classe": "decisao",
+      "ref": "DEC-1210",
+      "em": "2026-12-24T14:14:00",
+      "sha": "d3eaa721e",
+      "de": "",
+      "para": "7e2920c93b66a352"
+    },
+    {
+      "item": "TEXTO:opsLogin.backupRequired",
+      "classe": "decisao",
+      "ref": "DEC-1210",
+      "em": "2026-12-24T14:14:01",
+      "sha": "d3eaa721e",
+      "de": "65a7c178eff4cb9d",
+      "para": ""
+    },
+    {
+      "item": "TELA:Entrar",
+      "classe": "decisao",
+      "ref": "DEC-1210",
+      "em": "2026-12-24T14:14:03",
+      "sha": "d3eaa721e",
+      "de": "4aa8c8c0fc2ed122",
+      "para": "3939a5201efb1cf7"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1209",
+      "em": "2026-12-24T14:14:04",
+      "sha": "d3eaa721e",
+      "de": "8dba1802fa6f2262",
+      "para": "e3b1d613387dc97f"
+    },
+    {
       "item": "DADOS",
       "classe": "mecanica",
       "ref": "DIV-1463",
@@ -3297,6 +3472,24 @@
       "para": "4505af71876b9e4d"
     },
     {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1210",
+      "em": "2026-12-24T22:02:06",
+      "sha": "fca593759",
+      "de": "f89f1bb766887a7f",
+      "para": "3855c376b036e3d3"
+    },
+    {
+      "item": "TELA:Entrar",
+      "classe": "mecanica",
+      "ref": "DIV-1210",
+      "em": "2026-12-24T22:02:08",
+      "sha": "fca593759",
+      "de": "ff5fc097ed875b9f",
+      "para": "a9fc864af0d7113d"
+    },
+    {
       "item": "DADOS",
       "classe": "mecanica",
       "ref": "DIV-1404",
@@ -3450,6 +3643,1221 @@
       "para": "ce9923f84021c1ee"
     },
     {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DEC-1489",
+      "em": "2026-12-24T22:37:59",
+      "sha": "b32a66613a",
+      "de": "ce9923f84021c1ee",
+      "para": "917ff61bca1ecc4c"
+    },
+    {
+      "item": "TELA:FichaFamilia",
+      "classe": "decisao",
+      "ref": "DEC-1409",
+      "em": "2026-12-24T22:38:06",
+      "sha": "b32a66613a",
+      "de": "221e9bcaa51beee1",
+      "para": "8643ac4ed53aaf42"
+    },
+    {
+      "item": "TELA:FichaUsuario",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:07",
+      "sha": "b32a66613a",
+      "de": "fd40ed3c977efed5",
+      "para": "1ba0fe2ef9cb9f11"
+    },
+    {
+      "item": "TEXTO:opsFamily.assessments",
+      "classe": "decisao",
+      "ref": "DEC-1409",
+      "em": "2026-12-24T22:38:08",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "880d7a984c7c041e"
+    },
+    {
+      "item": "TEXTO:opsFamily.countAndLast",
+      "classe": "decisao",
+      "ref": "DEC-1409",
+      "em": "2026-12-24T22:38:09",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "5cf9c38d132bcf59"
+    },
+    {
+      "item": "TEXTO:opsFamily.familyFoods",
+      "classe": "decisao",
+      "ref": "DEC-1409",
+      "em": "2026-12-24T22:38:10",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "79d76b0582db80dd"
+    },
+    {
+      "item": "TEXTO:opsFamily.hidden",
+      "classe": "decisao",
+      "ref": "DEC-1409",
+      "em": "2026-12-24T22:38:12",
+      "sha": "b32a66613a",
+      "de": "3dc32c7e4cca3e98",
+      "para": "dbdcbdb507a7c75d"
+    },
+    {
+      "item": "TEXTO:opsFamily.measureOf",
+      "classe": "decisao",
+      "ref": "DEC-1409",
+      "em": "2026-12-24T22:38:13",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "997c69e740b754ab"
+    },
+    {
+      "item": "TEXTO:opsFamily.measureOn",
+      "classe": "decisao",
+      "ref": "DEC-1409",
+      "em": "2026-12-24T22:38:14",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "7648fd055db5736f"
+    },
+    {
+      "item": "TEXTO:opsFamily.menuApproved",
+      "classe": "decisao",
+      "ref": "DEC-1409",
+      "em": "2026-12-24T22:38:15",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "e46ba55a587cd44d"
+    },
+    {
+      "item": "TEXTO:opsFamily.menuDraft",
+      "classe": "decisao",
+      "ref": "DEC-1409",
+      "em": "2026-12-24T22:38:16",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "6e2217858fcd60bb"
+    },
+    {
+      "item": "TEXTO:opsFamily.menuNone",
+      "classe": "decisao",
+      "ref": "DEC-1409",
+      "em": "2026-12-24T22:38:17",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "eaae7cfc944ab832"
+    },
+    {
+      "item": "TEXTO:opsFamily.planCycle",
+      "classe": "decisao",
+      "ref": "DEC-1409",
+      "em": "2026-12-24T22:38:18",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "2060e367f4b45fe8"
+    },
+    {
+      "item": "TEXTO:opsFamily.planNone",
+      "classe": "decisao",
+      "ref": "DEC-1409",
+      "em": "2026-12-24T22:38:19",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "088de02622faebd9"
+    },
+    {
+      "item": "TEXTO:opsFamily.planWeekly",
+      "classe": "decisao",
+      "ref": "DEC-1409",
+      "em": "2026-12-24T22:38:21",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "ea6b639ca40b48dc"
+    },
+    {
+      "item": "TEXTO:opsFamily.previousMenus",
+      "classe": "decisao",
+      "ref": "DEC-1409",
+      "em": "2026-12-24T22:38:22",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "c35746ce3d7dba74"
+    },
+    {
+      "item": "TEXTO:opsFamily.recentSessions",
+      "classe": "decisao",
+      "ref": "DEC-1409",
+      "em": "2026-12-24T22:38:23",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "38bb0330ff41facf"
+    },
+    {
+      "item": "TEXTO:opsFamily.recipesOne",
+      "classe": "decisao",
+      "ref": "DEC-1409",
+      "em": "2026-12-24T22:38:24",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "f886959fb435abf2"
+    },
+    {
+      "item": "TEXTO:opsFamily.revealing",
+      "classe": "decisao",
+      "ref": "DEC-1409",
+      "em": "2026-12-24T22:38:25",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "588ec362b4c14a9d"
+    },
+    {
+      "item": "TEXTO:opsFamily.targetNone",
+      "classe": "decisao",
+      "ref": "DEC-1409",
+      "em": "2026-12-24T22:38:26",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "899c4607e3d86b27"
+    },
+    {
+      "item": "TEXTO:opsFamily.todayDiaryOne",
+      "classe": "decisao",
+      "ref": "DEC-1409",
+      "em": "2026-12-24T22:38:27",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "c70ed790dc9a5018"
+    },
+    {
+      "item": "TEXTO:opsTimeline.about",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:28",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "01275135ea8c65b4"
+    },
+    {
+      "item": "TEXTO:opsTimeline.all",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "2b43283b568a2046"
+    },
+    {
+      "item": "TEXTO:opsTimeline.byAssistant",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "429abde6511e56c4"
+    },
+    {
+      "item": "TEXTO:opsTimeline.empty",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "01e77b09bb0d6f61"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAccountLinkedToMember",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "6101f2f246730d92"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAccountUnlinkedFromMember",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "440926e4bd5eb039"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminBlockFamily",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "187580cd62669669"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminBlockUser",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "c7e19b7b8e86fc3f"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminCreateFood",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "2d81a72be7eb59df"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminCreateGoal",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "1cc15a0709626b88"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminCreateRecipe",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "b0ac79e2349c2aab"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminCreateWorkout",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "f6200a49256e4362"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminDeleteFood",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "9cf1a898f71821bc"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminDeleteGoal",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "bb401d34bdb33b61"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminDeleteRecipe",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "518bafb15411fc31"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminDeleteUserAccount",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "f256d84569f03c03"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminDeleteWorkout",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "7692e1cf0cf7eb7a"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminDemoteMember",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "649d9397fc7bb24d"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminEndUserSessions",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "6c15a2ed2d6eda4c"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminExportUserData",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "9ab8d33e591aecc2"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminGenerateWeeklyMenu",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "b9a2a97ee021df38"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminGrantMemberMcpAccess",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "0690afcd0eb48552"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminPromoteMember",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "fc6be7cb9fe56fb7"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminRemoveFamilyAssistantCapException",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "6d2a79d6a1706968"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminRemoveMember",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "0302835351f274f6"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminResumeAssistant",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "829490aa9a4b2683"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminRevealSensitiveData",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "751f629858f163ee"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminRevokeInvite",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "fe8bd06012becf81"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminRevokeMemberMcpAccess",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "684410ae610e56b3"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminSetDietaryRestrictions",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "81efb37b7aa8e16a"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminSetFamilyAssistantCapException",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "9671ccc60ec0cd99"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminSetMemberMacroTargets",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "1b7412d0528bf12b"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminSetWorkoutPlan",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "7080ee3e60178800"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminSuspendAssistant",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "b384b2d14f291f49"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminUnblockFamily",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "8770e09fc53794d9"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminUnblockUser",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "8a0218d24241f687"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminUpdateFood",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "2c09b82e6fc832a4"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminUpdateGoal",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "57cc5173e52a8553"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminUpdateMenuMeal",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "580a35873b168d9f"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminUpdateRecipe",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "b0ced2fb699be4cb"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventAdminUpdateWorkout",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "e72af4a51ee1d4ac"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventBodyAssessmentDeleted",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "ca8ac341c4ebf4a2"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventBodyAssessmentRecorded",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "64718699426d5335"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventCustomExerciseCreated",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "3e50e562a72ada71"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventCustomExerciseDeleted",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "a14d4cfb807e68ef"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventCustomExerciseUpdated",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "f0ae6487f90d4d0b"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventDependentAdded",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "6a74149fc3e72761"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventDependentConvertedToAdult",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "1f04962a68f300de"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventDiaryEntriesLogged",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "148178bc18f0007c"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventDiaryEntryDeleted",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "e1eea193e0a21496"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventDiaryEntryUpdated",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "d157dc9cf42ae674"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventDietaryRestrictionsSet",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "81efb37b7aa8e16a"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventFamilyCreated",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "6e7659ea220178c5"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventFamilyRenamed",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "056ca2cfefbbcd2e"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventFoodCreated",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "2d81a72be7eb59df"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventFoodDeleted",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "9cf1a898f71821bc"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventFoodUpdated",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "2c09b82e6fc832a4"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventGoalCreated",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "1cc15a0709626b88"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventGoalDeleted",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "bb401d34bdb33b61"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventGoalUpdated",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "57cc5173e52a8553"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventHealthProfileUpdated",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "60edf503c7c5a328"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventInviteAccepted",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "f342a791f341a553"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventInviteCreated",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "3cf70edd40238c4f"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventInviteExpired",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "cadcc62400fe4875"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventInviteRevoked",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "fe8bd06012becf81"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventMacroTargetsDeleted",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "d6188ebea0feed8c"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventMacroTargetsSet",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "1b7412d0528bf12b"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventMcpClientDisconnected",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "5b6fecb1503b6f90"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventMcpNoticeAccepted",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "f0fdef87713a7e17"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventMcpNoticeWithdrawn",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "6ae147d5109f65ed"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventMemberJoined",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "f637ca996b14b6ab"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventMemberLeft",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "2260127c72182e67"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventMemberProfileUpdated",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "7f8ad7c344abcecf"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventMemberRemoved",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "0302835351f274f6"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventMemberRoleChanged",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "33eec89941565f7d"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventProgressEntryDeleted",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "775ce7e7f97d2ad8"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventProgressEntryUpdated",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "f20e507a7b3c52bd"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventProgressRecorded",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "54801e62312d3259"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventRecipeCreated",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "b0ac79e2349c2aab"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventRecipeDeleted",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "518bafb15411fc31"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventRecipeUpdated",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "b0ced2fb699be4cb"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventSignedIn",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "9600105c0791061b"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventTrainingDefaultsSet",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "002fdf8cc8ce47c9"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventUserAccountRegistered",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "accd219a2d19f687"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventUserPreferencesUpdated",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "e55ff7efaed28283"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventUserTermsAccepted",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "92035b85483f7649"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventWeeklyMenuApproved",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "545347be427b840e"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventWeeklyMenuGenerated",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "b9a2a97ee021df38"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventWeeklyMenuUpdated",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "580a35873b168d9f"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventWorkoutCopied",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "0e5fca83ba0b4381"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventWorkoutCreated",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "f6200a49256e4362"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventWorkoutDeleted",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "7692e1cf0cf7eb7a"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventWorkoutPlanArchived",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "e8febb5dd35e7439"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventWorkoutPlanDeleted",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "9e13e1591faa0807"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventWorkoutPlanSet",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "7080ee3e60178800"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventWorkoutSessionCompleted",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "31a264f677c0475b"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventWorkoutSessionDeleted",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "a4eb003d437b1b3f"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventWorkoutSessionDiscarded",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "b0eef14428b65e1f"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventWorkoutSessionStarted",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "aa7e8645058d7908"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventWorkoutSessionUpdated",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "151108184f267237"
+    },
+    {
+      "item": "TEXTO:opsTimeline.eventWorkoutUpdated",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "e72af4a51ee1d4ac"
+    },
+    {
+      "item": "TEXTO:opsTimeline.filter",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "2f5cc84a0edfbaa7"
+    },
+    {
+      "item": "TEXTO:opsTimeline.other",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "363e8bd6c7a1599b"
+    },
+    {
+      "item": "TEXTO:opsTimeline.reason",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "2ce94a8b9e791a23"
+    },
+    {
+      "item": "TEXTO:opsTimeline.system",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "1a5217d7838f48f3"
+    },
+    {
+      "item": "TEXTO:opsTimeline.team",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "b4daf13ac8a088b6"
+    },
+    {
+      "item": "TEXTO:opsTimeline.typeAccount",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "4479db1b08f32f6f"
+    },
+    {
+      "item": "TEXTO:opsTimeline.typeFamily",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "90676f5c27491917"
+    },
+    {
+      "item": "TEXTO:opsTimeline.typeHealth",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "c4408dd18ca059aa"
+    },
+    {
+      "item": "TEXTO:opsTimeline.typeNutrition",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "80a76cef40724f27"
+    },
+    {
+      "item": "TEXTO:opsTimeline.typeTeam",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "846f1d181cf64757"
+    },
+    {
+      "item": "TEXTO:opsTimeline.unknown",
+      "classe": "decisao",
+      "ref": "DEC-1408",
+      "em": "2026-12-24T22:38:29",
+      "sha": "b32a66613a",
+      "de": "",
+      "para": "63784a45c721829c"
+    },
+    {
+      "item": "TEXTO:opsFamily.guardiansLine",
+      "classe": "mecanica",
+      "ref": "DIV-1406",
+      "em": "2026-12-24T22:46:50",
+      "sha": "e9565a3721",
+      "de": "",
+      "para": "5228f2b40f32c1d1"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DEC-1489",
+      "em": "2026-12-24T22:47:33",
+      "sha": "e9565a3721",
+      "de": "917ff61bca1ecc4c",
+      "para": "9e5b43aad3441333"
+    },
+    {
       "item": "DADOS",
       "classe": "mecanica",
       "ref": "DIV-1464",
@@ -3529,6 +4937,42 @@
       "sha": "a8f56d5b4",
       "de": "5c9d34a8f2859bd2",
       "para": "3f08676855611b42"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1210",
+      "em": "2026-12-25T01:34:20",
+      "sha": "b39edf5d7",
+      "de": "ce9923f84021c1ee",
+      "para": "19c3b6bcd57cf29b"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1401",
+      "em": "2026-12-25T01:39:52",
+      "sha": "59c470cda8",
+      "de": "9e5b43aad3441333",
+      "para": "045ede4e0bf94709"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1210",
+      "em": "2026-12-25T02:07:28",
+      "sha": "b7cdde727",
+      "de": "19c3b6bcd57cf29b",
+      "para": "993ec8f9b08f1d5b"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1402",
+      "em": "2026-12-25T02:45:41",
+      "sha": "ca106bece",
+      "de": "993ec8f9b08f1d5b",
+      "para": "d7f92bc79144b9ae"
     }
   ]
 }

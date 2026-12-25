@@ -13,6 +13,8 @@ public enum NutritionReadScopes {
         "GetDietaryRestrictions": ["restrictions"],
         "SearchRecipes": ["recipe"],
         "GetRecipe": ["recipe", "menu"],
+        "SearchBaseRecipes": ["recipe"],
+        "GetBaseRecipe": ["recipe"],
         "GetWeeklyMenu": ["menu", "menuwarnings"],
         "GetMenuSetupGuide": ["menu", "guide", "recipe", "targets"],
         "GetShoppingList": ["shopping"],

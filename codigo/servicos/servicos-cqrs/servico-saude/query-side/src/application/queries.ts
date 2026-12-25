@@ -242,6 +242,7 @@ const handlersOf = (deps: QueryDeps) => {
         .map(({ s, e }) => ({
           sessionId: s.id,
           performedAt: s.performedAt,
+          workoutName: s.workoutName,
           sets: e.sets.filter((set) => set.completedAt !== undefined),
           estimatedOneRepMaxKg: sessionOneRepMax(e),
           volumeKg: exerciseVolume(e),

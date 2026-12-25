@@ -37,7 +37,6 @@ atualizado: 2026-12-24
 | Situação | Mensagem (sugerida) |
 |---|---|
 | Passkey sem verificação | "Use uma passkey com biometria ou PIN." |
-| Convite vencido | "Convite vencido. Peça um novo ao administrador da plataforma." |
 | Sessão por inatividade | "Sua sessão terminou por inatividade." |
 | Último administrador | "É preciso manter um administrador da plataforma ativo." |
 | Conta bloqueada por tentativas | "Muitas tentativas. Aguarde um pouco e tente de novo." |

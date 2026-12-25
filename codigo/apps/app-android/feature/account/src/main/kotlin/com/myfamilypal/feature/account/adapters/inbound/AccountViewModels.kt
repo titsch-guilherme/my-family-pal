@@ -64,7 +64,8 @@ class IntroViewModel @Inject constructor(
             _busy.value = false
             when (result) {
                 SignInOutcome.Success -> go(MfpRoute.AccountStart, reset = true)
-                SignInOutcome.Cancelled -> Unit
+                // Blocked: the shell shows the blocked screen in place of the app (RF-IDF-AUTH-012).
+                SignInOutcome.Cancelled, SignInOutcome.Blocked -> Unit
                 SignInOutcome.Failed, SignInOutcome.Restricted -> _outcome.value = result
             }
         }
@@ -86,7 +87,22 @@ class IntroViewModel @Inject constructor(
             _testFailed.value = false
             val result = testSignIn.signIn(email.trim(), password)
             _testBusy.value = false
-            if (result == SignInOutcome.Success) go(MfpRoute.AccountStart, reset = true) else _testFailed.value = true
+            when (result) {
+                SignInOutcome.Success -> go(MfpRoute.AccountStart, reset = true)
+                SignInOutcome.Blocked -> Unit
+                else -> _testFailed.value = true
+            }
+        }
+    }
+}
+
+/** "Sua conta está bloqueada" (RF-IDF-AUTH-012): leaving it goes back to the intro, to sign in with another account. */
+@HiltViewModel
+class BlockedAccountViewModel @Inject constructor(private val session: SessionProvider) : AccountBaseViewModel() {
+    fun backToSignIn() {
+        viewModelScope.launch {
+            session.signOut()
+            go(MfpRoute.Intro, reset = true)
         }
     }
 }
