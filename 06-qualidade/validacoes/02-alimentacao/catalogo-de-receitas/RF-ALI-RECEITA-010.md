@@ -90,7 +90,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-25 | `2f656f1b2` | Local (Vitest) | passou | PR das receitas do app na família (branch `claude/project-thread-2eoqjc`), com a main do PR 655; command-side (367) e query-side (327) do `servico-alimentacao`, módulo `recipes` do web-app (56) e capturas do web refeitas |
 | E4 | 2026-12-25 | `e48c8e269` | Local (Vitest) | passou | PR da lista completa de receitas (branch `claude/project-thread-5rczgk`): módulo `recipes` do web-app (58), com o teste da lista que lê todas as páginas |
 | E5 | 2026-12-25 | `01963b600` | dev (Playwright, Chromium) | passou | mesmo PR: jornada `17-receitas-do-app` contra dev, com o PR 686 publicado; cobre C01 a C03 |
-| E6 | 2026-12-25 | `3489c2c48` | Local (macOS, Swift Testing; simulador iPhone, iOS 27.2) | passou | PR das receitas do app no iPhone (branch `claude/project-thread-ys3azg`); pacote `Recipes` do app-ios (46) e as 16 capturas de `receitas-do-app` e `receitas-do-app-detalhe` a 95% ou mais do protótipo |
+| E6 | 2026-12-25 | `136bdf645` | Local (macOS, Swift Testing; simulador iPhone, iOS 27.2) | passou | PR das receitas do app no iPhone (branch `claude/project-thread-ys3azg`); pacote `Recipes` do app-ios (52 testes e 14 de captura) e as 16 capturas de `receitas-do-app` e `receitas-do-app-detalhe` a 95% ou mais do protótipo |
 
 ## 3. RNF verificados junto
 
