@@ -493,6 +493,17 @@ import UIKit
     @Test("[RF-ALI-ALIMENTO-003] alimentos-detalhe-familia")
     func alimentosDetalheFamilia() async throws { try await detalhe("alimentos-detalhe-familia", await FoodsWorld().detail(paoDeQueijo)) }
 
+    @Test("[RF-ALI-RESTRICAO-005] C03 alimentos-detalhe-sem-alergenos")
+    func alimentosDetalheSemAlergenos() async throws {
+        // Prototype Alimentos `detalheSemAlergenos`: "Bolo de fubá da tia" registered without allergens, then opened.
+        let w = FoodsWorld()
+        let f = await w.form()
+        f.edit { $0.name = "Bolo de fubá da tia"; $0.kcal = "340"; $0.carbsG = "52"; $0.proteinG = "5"; $0.fatG = "12" }
+        #expect(await f.save() == nil)
+        let id = try #require(await w.state().family.first { $0.name == "Bolo de fubá da tia" }?.foodId)
+        try await detalhe("alimentos-detalhe-sem-alergenos", await w.detail(id))
+    }
+
     @Test("[RF-ALI-ALIMENTO-006] alimentos-acoes")
     func alimentosAcoes() async throws {
         let m = await FoodsWorld().detail(paoDeQueijo)

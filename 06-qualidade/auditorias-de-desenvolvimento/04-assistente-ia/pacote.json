@@ -341,7 +341,7 @@
     "TEXTO:exercises.recordMostReps": "022240fc605675c7",
     "TEXTO:exercises.recordVolume": "b096f0d39860f00d",
     "TEXTO:health.durationMinutes": "fd17085aa0ffcb1a",
-    "TEXTO:health.unitLb": "917fb7fa80b16215",
+    "TEXTO:health.unitLb": "a8bde1eb45d94dff",
     "TEXTO:workouts.countExercises": "329ef4ccb79aa551",
     "TEXTO:workouts.countExercisesOne": "3893c1aa21cb16e2",
     "TEXTO:workouts.freeWorkout": "64fd3443f77a5320",
@@ -2088,6 +2088,15 @@
       "sha": "362bafbc6e",
       "de": "778f8ffdcc895dd1",
       "para": "43b2524291d55bea"
+    },
+    {
+      "item": "TEXTO:health.unitLb",
+      "classe": "mecanica",
+      "ref": "DIV-348",
+      "em": "2026-12-24T23:53:06",
+      "sha": "aca7ca0a4",
+      "de": "917fb7fa80b16215",
+      "para": "a8bde1eb45d94dff"
     }
   ]
 }

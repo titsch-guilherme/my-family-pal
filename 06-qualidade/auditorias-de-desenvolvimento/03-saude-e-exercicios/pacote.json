@@ -654,7 +654,7 @@
     "TEXTO:workouts.useThisPlan": "b31211e381d61575",
     "TEXTO:health.unitCm": "e10482d1e48fa973",
     "TEXTO:health.unitIn": "09abe2902a8c329c",
-    "TEXTO:health.unitLb": "08fae8b38356f77e",
+    "TEXTO:health.unitLb": "a8bde1eb45d94dff",
     "TEXTO:workouts.continueWorkout": "5a9d88f2235a22f4",
     "TEXTO:workouts.logDone": "1131e02561831f57",
     "TEXTO:workouts.logDoneAction": "8a41eae5fd4516bb",
@@ -6739,6 +6739,15 @@
       "sha": "d21d72d18",
       "de": "eb3a3c7718a2428b",
       "para": "ca0607055726dc10"
+    },
+    {
+      "item": "TEXTO:health.unitLb",
+      "classe": "mecanica",
+      "ref": "DIV-348",
+      "em": "2026-12-24T23:53:05",
+      "sha": "aca7ca0a4",
+      "de": "08fae8b38356f77e",
+      "para": "a8bde1eb45d94dff"
     }
   ]
 }
