@@ -7019,34 +7019,6 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
-          "regra": "DEC-054: destino novo não muda o texto aprovado",
-          "divergencias": [
-            "DIV-1944"
-          ],
-          "hash": "a8afdd987da28a11",
-          "hash_anterior": "5c664a41ce4e24e8",
-          "feedback": "correção mecânica (DEC-054: destino novo não muda o texto aprovado); DIV-1944"
-        },
-        {
-          "rodada": "2026-12-24-r41",
-          "data": "2026-12-25",
-          "revisor": "Guilherme",
-          "decisao": "aprovado",
-          "classe": "mecanica",
-          "regra": "DEC-054: destino novo não muda o texto aprovado",
-          "divergencias": [
-            "DIV-1944"
-          ],
-          "hash": "751b14f36487bebb",
-          "hash_anterior": "a8afdd987da28a11",
-          "feedback": "correção mecânica (DEC-054: destino novo não muda o texto aprovado); DIV-1944"
-        },
-        {
-          "rodada": "2026-12-24-r41",
-          "data": "2026-12-25",
-          "revisor": "Guilherme",
-          "decisao": "aprovado",
-          "classe": "mecanica",
           "regra": "DEC-054: os textos aprovados não mudam",
           "divergencias": [
             "DIV-1302"
@@ -7173,6 +7145,48 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: destino novo não muda o texto aprovado",
+          "divergencias": [
+            "DIV-1944"
+          ],
+          "hash": "a8afdd987da28a11",
+          "hash_anterior": "5c664a41ce4e24e8",
+          "feedback": "correção mecânica (DEC-054: destino novo não muda o texto aprovado); DIV-1944"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destino novo não muda o texto aprovado",
+          "divergencias": [
+            "DIV-1944"
+          ],
+          "hash": "751b14f36487bebb",
+          "hash_anterior": "a8afdd987da28a11",
+          "feedback": "correção mecânica (DEC-054: destino novo não muda o texto aprovado); DIV-1944"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destino novo não muda o texto aprovado",
+          "divergencias": [
+            "DIV-1944"
+          ],
+          "hash": "3ff4d422020fd527",
+          "hash_anterior": "8c7cc5a1bf82adff",
+          "feedback": "correção mecânica (DEC-054: destino novo não muda o texto aprovado); DIV-1944"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: só o destino Android de textos já aprovados",
           "divergencias": [
             "DIV-1971"
@@ -7222,6 +7236,20 @@
           "hash": "7529fd6f1508cf95",
           "hash_anterior": "a9febbca60f2d564",
           "feedback": "correção mecânica (DEC-054: só o destino Android de textos já aprovados); DIV-1972"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só destinos de plataforma e notas mudaram; nenhum texto mudou",
+          "divergencias": [
+            "DIV-1972"
+          ],
+          "hash": "bfa4e043779877a1",
+          "hash_anterior": "3ff4d422020fd527",
+          "feedback": "correção mecânica (DEC-054: só destinos de plataforma e notas mudaram; nenhum texto mudou); DIV-1972"
         }
       ],
       "decisao": "aprovado",
@@ -7229,7 +7257,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "751b14f36487bebb"
+      "hash": "bfa4e043779877a1"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",

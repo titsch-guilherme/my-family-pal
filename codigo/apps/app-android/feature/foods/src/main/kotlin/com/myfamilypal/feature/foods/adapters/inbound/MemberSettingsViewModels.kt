@@ -38,6 +38,8 @@ data class MemberData<T>(val context: FoodsContext, val memberId: String, val da
 abstract class MemberDataViewModel<T>(protected val diary: DiaryUseCases, useCases: FoodsUseCases, changes: FoodsChanges) : FoodsBaseViewModel(useCases, changes) {
     private val _state = MutableStateFlow<Load<MemberData<T>>>(Load.Loading)
     val state: StateFlow<Load<MemberData<T>>> = _state.asStateFlow()
+    /** The member of the route, and the one on the screen, which the chips change. */
+    private var opened: String? = null
     private var asked: String? = null
     private var loaded = false
 
@@ -47,9 +49,11 @@ abstract class MemberDataViewModel<T>(protected val diary: DiaryUseCases, useCas
         reloadOnChanges { if (loaded) refresh() }
     }
 
+    /** Runs again when the person comes back to the screen: the member picked in the chips stays. */
     fun load(memberId: String) {
-        if (asked == memberId && loaded) return
-        asked = memberId
+        if (opened == memberId && loaded) return
+        if (opened != memberId) asked = memberId
+        opened = memberId
         _state.value = Load.Loading
         refresh()
     }
@@ -67,10 +71,13 @@ abstract class MemberDataViewModel<T>(protected val diary: DiaryUseCases, useCas
     fun pick(memberId: String) {
         if (memberId == current()?.memberId) return
         loaded = false
-        load(memberId)
+        asked = memberId
+        _state.value = Load.Loading
+        refresh()
     }
 
     private fun refresh() {
+        val wanted = asked
         viewModelScope.launch {
             val r = useCases.context()
             if (r is MfpResult.Failure) {
@@ -78,8 +85,11 @@ abstract class MemberDataViewModel<T>(protected val diary: DiaryUseCases, useCas
                 return@launch
             }
             val ctx = (r as MfpResult.Success).value
-            val member = diary.memberOf(ctx, asked)
-            _state.value = when (val d = fetch(ctx, member)) {
+            val member = diary.memberOf(ctx, wanted)
+            val d = fetch(ctx, member)
+            // Another member was picked meanwhile: this answer is late.
+            if (wanted != asked) return@launch
+            _state.value = when (d) {
                 is MfpResult.Failure -> Load.Failed(d.error)
                 is MfpResult.Success -> Load.Ready(MemberData(ctx, member, d.value)).also { loaded = true }
             }

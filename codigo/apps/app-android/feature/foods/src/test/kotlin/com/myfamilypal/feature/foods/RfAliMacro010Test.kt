@@ -221,4 +221,18 @@ class RfAliMacro010Test : FoodsScreenTest() {
         s.click("Calcular uma sugestão")
         assertEquals(2, s.world.navigator.routes.size)
     }
+
+    @Test
+    fun `(RF-ALI-MACRO-010) C04 a faixa do gasto em repouso é a do perfil de saúde (DEC-1951)`() {
+        s.guilherme { it.copy(restingKcal = 600) }
+        s.click("Manter peso")
+        s.idle(1)
+        assertTrue(s.enabled("Usar esta meta"))
+        s.type("Gasto em repouso (kcal", "4200")
+        s.idle(1)
+        assertTrue(s.enabled("Usar esta meta"))
+        s.type("Gasto em repouso (kcal", "499")
+        s.idle(1)
+        assertFalse(s.enabled("Usar esta meta"))
+    }
 }
