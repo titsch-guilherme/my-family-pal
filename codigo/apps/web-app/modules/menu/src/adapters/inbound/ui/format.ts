@@ -2,7 +2,7 @@
 // macro bar and the service's warning codes (DEC-104).
 
 import type { Macro } from '@mfp/ui';
-import { effectiveUnits, fromSi, getMemberPreferences, shownFood, storedFood, uiLocale } from '@mfp/web-navigation';
+import { effectiveUnits, fromSi, getMemberPreferences, shownFood, storedFood, uiLocale, withoutThousands } from '@mfp/web-navigation';
 import { addDays, AMOUNT_MAX, daysBetween, parseAmount, parseWarning, type FlexibleIngredient, type FoodServing, type Macros, type Meal, type MenuWarning, type Member } from '../../../domain/menu.ts';
 import { ALLERGENS, DIETS, MEASURE_KINDS, RESTRICTIONS, UNIVERSAL_MEASURES } from '../../../domain/reference-names.generated.ts';
 import type { ShoppingAmount } from '../../../domain/shopping.ts';
@@ -78,7 +78,7 @@ export const ingredientQuantity = (value: number, unit: 'g' | 'mL'): string =>
   new Intl.NumberFormat(lang(), { maximumFractionDigits: foodSystem() === 'us' ? 1 : 0, useGrouping: false }).format(shownFood(value, foodSystem(), unit));
 /** The amount typed for an ingredient, in g or mL; null when invalid. The limit is what the service stores: 400 oz fits the field and does not fit it. */
 export function typedIngredient(text: string, unit: 'g' | 'mL'): number | null {
-  const typed = parseAmount(text);
+  const typed = parseAmount(withoutThousands(text));
   const stored = typed === null ? null : storedFood(typed, foodSystem(), unit);
   return stored !== null && stored <= AMOUNT_MAX ? stored : null;
 }

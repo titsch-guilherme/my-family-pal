@@ -3,7 +3,7 @@
 // its own, as in the prototype Diario `editar`.
 
 import { ActionDock, Banner, Button, EmptyState, Field, Screen, SelectField, useOnlineStatus, useSnackbar } from '@mfp/ui';
-import { routes } from '@mfp/web-navigation';
+import { routes, withoutThousands } from '@mfp/web-navigation';
 import { uiLocale } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
@@ -36,7 +36,7 @@ export function measureOption(m: Measure, unit: 'g' | 'mL'): string {
 }
 
 export const parseQuantity = (text: string): number | null => {
-  const n = Number(text.replace(',', '.'));
+  const n = Number(withoutThousands(text).replace(',', '.'));
   return text.trim() !== '' && Number.isFinite(n) && n > 0 && n <= 9999 ? Math.round(n * 100) / 100 : null;
 };
 

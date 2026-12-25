@@ -4,7 +4,7 @@
 // back as the ingredient to measure (RF-003 C05, DIV-197).
 
 import { ActionDock, Banner, Button, Checkbox, EmptyState, Field, FoodBadge, FoodItem, ListItem, Screen, SelectField, foodItemLinkStyle, useSnackbar } from '@mfp/ui';
-import { routes } from '@mfp/web-navigation';
+import { routes, withoutThousands } from '@mfp/web-navigation';
 import { useEffect, useId, useState } from 'react';
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useRecipesGateway } from '../../../di/recipes-dependencies.tsx';
@@ -342,7 +342,7 @@ function QuantityForm(props: { readonly food: FoodDetail; readonly editing: Reci
   const canFlex = food.per100.kcal > 0;
   const [tried, setTried] = useState(false);
   const measure = measures.find((m) => m.measureId === measureId)!;
-  const typed = parseQuantity(quantity);
+  const typed = parseQuantity(withoutThousands(quantity));
   const q = typed === null ? null : editing && quantity === initialText && measureId === editing.measureId ? editing.quantity : storedQuantity(typed, measureId);
   const computed = q === null ? null : ingredientValues(food, measure, q);
 
