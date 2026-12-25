@@ -308,7 +308,8 @@
       "cenario": "C02",
       "titulo": "Edição de cardápio aprovado",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "22-avisos-e-copias-do-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-005",
@@ -511,7 +512,8 @@
       "cenario": "C04",
       "titulo": "Vários avisos viram um",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "22-avisos-e-copias-do-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-009",
@@ -533,7 +535,8 @@
       "cenario": "C05",
       "titulo": "Dispensar um aviso",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "22-avisos-e-copias-do-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-009",
@@ -555,7 +558,8 @@
       "cenario": "C06",
       "titulo": "O aviso dispensado volta quando o cardápio muda",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "22-avisos-e-copias-do-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-009",
@@ -577,7 +581,8 @@
       "cenario": "C01",
       "titulo": "Replicar uma refeição",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "22-avisos-e-copias-do-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-010",
@@ -599,7 +604,8 @@
       "cenario": "C02",
       "titulo": "Cópia independente",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "22-avisos-e-copias-do-cardapio"
     },
     {
       "rf": "RF-ALI-CARDAPIO-010",
