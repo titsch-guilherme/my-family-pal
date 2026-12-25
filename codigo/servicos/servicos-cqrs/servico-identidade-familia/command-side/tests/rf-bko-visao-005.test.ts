@@ -59,7 +59,7 @@ describe('[RF-BKO-VISAO-005] reveal of the sensitive data of a member', () => {
     expect(saved).toMatchObject([{ reveal: data, event: { type: 'SensitiveDataRevealed', data }, meta: { actorType: 'admin' } }]);
     expect(trail.records.map((r) => r.result)).toEqual(['requested', 'done']);
     const record = trail.records.at(-1);
-    expect(record).toMatchObject({ operatorId: 'bia', familyId: ids.familyId, target: { type: 'member', id: ids.marinaId }, reason: REASON });
+    expect(record).toMatchObject({ operatorId: 'bia', familyId: ids.familyId, target: { type: 'member', id: ids.marinaId, label: 'Marina' }, reason: REASON });
     expect(record?.changes).toEqual([{ field: 'revealedData', after: expect.arrayContaining(['macroTargets', 'workoutHistory']) }]);
     expect(logs.join('')).not.toMatch(/meta errada|Marina/);
   });
@@ -70,6 +70,7 @@ describe('[RF-BKO-VISAO-005] reveal of the sensitive data of a member', () => {
     await reveal(ids.liaId);
     expect(saved).toHaveLength(1);
     expect(trail.records.at(-1)?.changes).toContainEqual({ field: 'dependentData', after: true });
+    expect(trail.records.at(-1)?.target).toEqual({ type: 'member', id: ids.liaId });
   });
 
   it('reveals nothing without the confirmation, nor for a member who is not in the family', async () => {
