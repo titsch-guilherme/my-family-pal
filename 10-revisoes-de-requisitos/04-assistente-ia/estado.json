@@ -1592,14 +1592,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "01d9c76a92f934b2"
+        },
+        {
+          "rodada": "2026-12-25-r20",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6893cb69092701f7"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r17",
-      "data": "2026-12-24",
+      "rodada": "2026-12-25-r20",
+      "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "01d9c76a92f934b2"
+      "hash": "6893cb69092701f7"
     },
     "RF:RF-IA-LIMITES-001": {
       "tipo": "RF",
@@ -5081,7 +5089,11 @@
       "rodada": "2026-12-25-r20",
       "gerada_em": "2026-12-25T03:44:06",
       "itens": 224,
-      "registrada_em": null
+      "registrada_em": "2026-12-25T03:50:23",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0
     }
   ],
   "auditorias": [
