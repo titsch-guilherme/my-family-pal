@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.foods.adapters.inbound
 
+import android.content.res.Resources
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.FlowRow
@@ -100,19 +101,18 @@ private fun nutrientRows(sums: List<NutrientSum>, totals: Macros): List<MfpNutri
     return rows
 }
 
-@Composable
-private fun partialNotes(sums: List<NutrientSum>): List<String> {
-    // As the web (RN-ALI-DIARIO-013, DIV-199): one note when every starred nutrient lacks the data in the same number of
-    // items; otherwise one line per count, naming its nutrients ("1 item sem sódio", "2 itens sem fibras e açúcares").
-    val res = LocalContext.current.resources
-    val counts = sums.filter { it.missing > 0 }.map { it.missing }.distinct().sorted()
-    if (counts.isEmpty()) return emptyList()
+/**
+ * The notes under the starred values: how many items lack the data, per nutrient (RN-ALI-DIARIO-013, DIV-199, DIV-1302).
+ * One note when all starred nutrients lack it in the same number of items; otherwise one per count, with its nutrients.
+ */
+internal fun partialNotes(res: Resources, sums: List<NutrientSum>): List<String> {
+    val counts = sums.filter { it.missing > 0 }.groupBy { it.missing }.toSortedMap()
     if (counts.size == 1) {
-        val n = counts[0]
-        return listOf(if (n == 1) res.getString(R.string.diary_partial_items, "1") else res.getString(R.string.diary_partial_items_many, n.toString()))
+        val n = counts.firstKey()
+        return listOf(res.getString(if (n == 1) R.string.diary_partial_items else R.string.diary_partial_items_many, n.toString()))
     }
-    return counts.map { n ->
-        val names = FoodsFormat.joinNames(sums.filter { it.missing == n }.map { FoodsFormat.lower(FoodsFormat.nutrientName(it.id)) })
+    return counts.map { (n, of) ->
+        val names = FoodsFormat.joinNames(of.map { FoodsFormat.lower(FoodsFormat.nutrientName(it.id)) })
         if (n == 1) res.getString(R.string.diary_partial_item_of, names) else res.getString(R.string.diary_partial_items_of, n.toString(), names)
     }
 }
@@ -120,7 +120,7 @@ private fun partialNotes(sums: List<NutrientSum>): List<String> {
 /** The partial notes under the table, each its own paragraph in the panel (mfp-nutrition-facts__note: 12 sp, 8 dp above). */
 @Composable
 private fun PartialNotes(sums: List<NutrientSum>) {
-    partialNotes(sums).forEach { Text(it, Modifier.padding(top = 8.dp), color = MfpTheme.colors.textSecondary, fontSize = 12.sp, lineHeight = 16.8.sp) }
+    partialNotes(LocalContext.current.resources, sums).forEach { Text(it, Modifier.padding(top = 8.dp), color = MfpTheme.colors.textSecondary, fontSize = 12.sp, lineHeight = 16.8.sp) }
 }
 
 /** Loads the day of the diary for a detail page and shows [content] once it is there. */

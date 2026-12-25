@@ -19,14 +19,18 @@ import com.myfamilypal.feature.recipes.domain.RecipesGateway
 import java.text.Normalizer
 
 /** Who uses the fake: the adult Guilherme, the dependent Lia, or an adult whose family has no recipes yet. */
-enum class FakeRecipesPersona { Adult, Dependent, EmptyFamily }
+enum class FakeRecipesPersona {
+    Adult, Dependent, EmptyFamily,
+    /** The curry with flexible chicken and rice, as in the prototype's `detalheFlexivel` (RF-ALI-RECEITA-012). */
+    Flexible,
+}
 
 /** Mutable state of the fake (the same example family as the web-app fake). Tests read and change it directly. */
 class FakeRecipesState(persona: FakeRecipesPersona = FakeRecipesPersona.Adult) {
     var context: RecipesContext? =
         if (persona == FakeRecipesPersona.Dependent) RecipesContext(FAMILY, "lia", "Lia", canEdit = false)
         else RecipesContext(FAMILY, "guilherme", "Guilherme", canEdit = true)
-    var recipes: List<RecipeDetail> = if (persona == FakeRecipesPersona.EmptyFamily) emptyList() else FAKE_RECIPES
+    var recipes: List<RecipeDetail> = if (persona == FakeRecipesPersona.EmptyFamily) emptyList() else FAKE_RECIPES.map { if (persona == FakeRecipesPersona.Flexible && it.recipeId == FLEXIBLE_RECIPE) flexible(it) else it }
     var foods: List<FoodDetail> = FAKE_RECIPE_FOODS
 
     /** The family of the prototype has the rice already (badge "Na família"), though its list does not show it: here the button opens the feijoada. */
@@ -48,6 +52,9 @@ class FakeRecipesState(persona: FakeRecipesPersona = FakeRecipesPersona.Adult) {
 
     companion object {
         const val FAMILY = "familia-guilherme"
+        private const val FLEXIBLE_RECIPE = "receita-frango-ao-curry-com-arroz"
+        private val FLEXIBLE_FOODS = setOf("alimento-peito-de-frango", "alimento-arroz-branco-cru")
+        private fun flexible(r: RecipeDetail) = r.copy(ingredients = r.ingredients.map { it.copy(flexible = it.foodId in FLEXIBLE_FOODS) })
         /** The curry is on the approved menu of 7 to 13 December (prototype Cardapio). */
         const val MENU_RECIPE = "receita-frango-ao-curry-com-arroz"
 
@@ -108,7 +115,7 @@ class FakeRecipesGateway(val state: FakeRecipesState = FakeRecipesState()) : Rec
         val f = state.foods.firstOrNull { it.foodId == i.foodId } ?: fail("food-not-found")
         val m = fakeMeasures(f).firstOrNull { it.measureId == i.measureId } ?: fail("invalid-measure")
         val (base, values) = RecipeRules.ingredientValues(f, m, i.quantity)
-        return RecipeIngredient(f.foodId, f.name, i.quantity, values, m.measureId, m.name ?: m.kind, base, f.liquid, f.allergens)
+        return RecipeIngredient(f.foodId, f.name, i.quantity, values, m.measureId, m.name ?: m.kind, base, f.liquid, f.allergens, i.flexible && f.per100.kcal > 0)
     }
 
     private fun derive(r: RecipeDetail): RecipeDetail {

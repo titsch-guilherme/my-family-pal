@@ -4,6 +4,7 @@ import com.myfamilypal.feature.foods.domain.DiaryRules
 import com.myfamilypal.feature.foods.domain.Meal
 import com.myfamilypal.feature.foods.domain.PlannedMeal
 import com.myfamilypal.feature.foods.fake.DIARY_TODAY
+import com.myfamilypal.feature.foods.adapters.inbound.DiaryRoute
 import com.myfamilypal.feature.foods.domain.EntryKind
 import com.myfamilypal.feature.foods.adapters.inbound.DiaryFormat
 import com.myfamilypal.feature.foods.adapters.inbound.FoodsFormat
@@ -132,5 +133,17 @@ class RfAliDiario006Test : FoodsScreenTest() {
                 Locale.setDefault(before)
             }
         }
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-006) C01 Comi o planejado - voltar ao diário mostra o cardápio aprovado depois da primeira leitura (DIV-1179)`() {
+        val approved = s.world.state.diary.planned.toMap()
+        s.world.state.diary.planned.clear()
+        val vm = s.diary()
+        s.absent("Comi o planejado")
+        s.world.state.diary.planned.putAll(approved)
+        s.show { DiaryRoute(null, null, vm) }
+        s.idle(1_000)
+        s.exists("Comi o planejado")
     }
 }

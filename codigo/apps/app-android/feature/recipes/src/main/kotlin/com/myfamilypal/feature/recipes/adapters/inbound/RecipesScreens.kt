@@ -38,6 +38,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.common.code
 import com.myfamilypal.core.designsystem.components.MfpActionDock
+import com.myfamilypal.core.designsystem.components.MfpBadge
 import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
@@ -415,13 +416,19 @@ private fun DetailSecondary(r: RecipeDetail, onIngredient: (RecipeIngredient) ->
 private fun IngredientsPanel(r: RecipeDetail, onIngredient: ((RecipeIngredient) -> Unit)?) {
     Panel {
         PanelHeading(stringResource(R.string.recipes_ingredients))
+        if (r.ingredients.any { it.flexible }) Note(stringResource(R.string.recipes_flexible_note))
         // mfp-list: bordered items 8 dp apart.
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             r.ingredients.forEach { i ->
                 MfpListItem(
                     title = i.name,
                     meta = RecipesFormat.ingredientMeta(i),
-                    trailing = { Text("${RecipesFormat.kcal(i.values.kcal)} kcal", color = MfpTheme.colors.textSecondary, fontSize = 14.sp) },
+                    trailing = {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            if (i.flexible) MfpBadge(stringResource(R.string.recipes_flexible), tone = MfpTone.Info)
+                            Text("${RecipesFormat.kcal(i.values.kcal)} kcal", color = MfpTheme.colors.textSecondary, fontSize = 14.sp)
+                        }
+                    },
                     onClick = onIngredient?.let { open -> { open(i) } },
                 )
             }

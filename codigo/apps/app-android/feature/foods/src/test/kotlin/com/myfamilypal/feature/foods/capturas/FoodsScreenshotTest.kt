@@ -1,6 +1,7 @@
 package com.myfamilypal.feature.foods.capturas
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import com.myfamilypal.feature.foods.domain.Macros
 import com.myfamilypal.feature.foods.FoodsScreens
 import com.myfamilypal.feature.foods.FoodsWorld
 import com.myfamilypal.feature.foods.latte
@@ -247,6 +248,16 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 targetsEdit()
                 click("Calorias e %")
             },
+            // C02: the prototype does not draw it, so the capture is only evidence (105%, as on the web).
+            adicionar("RF-ALI-MACRO-009", "meta-nutricional-soma") {
+                targetsEdit()
+                click("Calorias e %")
+                type("Carboidrato", "50")
+                type("Proteína", "25")
+                type("Gordura", "30")
+                exists("Ajuste para somar 100%")
+                top()
+            },
             adicionar("RF-ALI-MACRO-010", "meta-nutricional-sugerida") { targetsSuggest() },
             adicionar("RF-ALI-MACRO-012", "meta-nutricional-antiga") { staleTarget().targets() },
             // The dependent's target in grams, as the prototype draws it (MetaNutricional `dependente`): 30 g of protein.
@@ -314,6 +325,13 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 // The prototype opens it later, without "Alimento salvo.".
                 world.changes.take()
                 detail(world.state.family.first { it.name == "Bolo de fubá da tia" }.foodId)
+            },
+            // C02: the prototype does not draw it, so the capture is only evidence: no split of the calories.
+            alimentos("RF-ALI-ALIMENTO-014", "alimentos-detalhe-sem-macros") {
+                val water = world.state.family.first().copy(foodId = "agua-com-gas", name = "Água com gás", liquid = true, per100 = Macros.Zero, allergens = emptyList(), notForDiets = emptyList())
+                world.state.family = world.state.family + water
+                detail(water.foodId)
+                absent("Origem das calorias")
             },
             alimentos("RF-ALI-ALIMENTO-003", "alimentos-detalhe-dependente") { detail(PAO_DE_QUEIJO) },
             alimentos("RF-ALI-ALIMENTO-006", "alimentos-acoes") {

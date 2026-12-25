@@ -7417,6 +7417,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -7428,6 +7429,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -7440,6 +7442,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -15782,6 +15785,7 @@
       "en-US": "Flexible amount",
       "pt-BR": "Quantidade flexível",
       "destinos": [
+        "android:recipes",
         "web:recipes"
       ],
       "nota": "Ingrediente flexível (RF-ALI-RECEITA-012, RN-ALI-RECEITA-014; protótipo Receitas, estados ingrediente, ingredienteFlexivel e detalheFlexivel). Android e iPhone entram no PR de cada plataforma."
@@ -15790,6 +15794,7 @@
       "en-US": "The menu can increase or decrease this ingredient to reach each person's target. The others stay as in the recipe.",
       "pt-BR": "O cardápio pode aumentar ou diminuir este ingrediente para chegar à meta de cada pessoa. Os outros ficam como na receita.",
       "destinos": [
+        "android:recipes",
         "web:recipes"
       ],
       "nota": "Ingrediente flexível (RF-ALI-RECEITA-012, RN-ALI-RECEITA-014; protótipo Receitas, estados ingrediente, ingredienteFlexivel e detalheFlexivel). Android e iPhone entram no PR de cada plataforma."
@@ -15798,6 +15803,7 @@
       "en-US": "Flexible",
       "pt-BR": "Flexível",
       "destinos": [
+        "android:recipes",
         "web:recipes"
       ],
       "nota": "Ingrediente flexível (RF-ALI-RECEITA-012, RN-ALI-RECEITA-014; protótipo Receitas, estados ingrediente, ingredienteFlexivel e detalheFlexivel). Android e iPhone entram no PR de cada plataforma."
@@ -15806,6 +15812,7 @@
       "en-US": "The menu adjusts the flexible ones to each person's target. These are the recipe's amounts.",
       "pt-BR": "O cardápio ajusta os flexíveis à meta de cada pessoa. Aqui estão as quantidades da receita.",
       "destinos": [
+        "android:recipes",
         "web:recipes"
       ],
       "nota": "Ingrediente flexível (RF-ALI-RECEITA-012, RN-ALI-RECEITA-014; protótipo Receitas, estados ingrediente, ingredienteFlexivel e detalheFlexivel). Android e iPhone entram no PR de cada plataforma."

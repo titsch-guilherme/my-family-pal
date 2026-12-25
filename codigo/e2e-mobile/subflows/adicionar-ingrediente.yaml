@@ -12,22 +12,21 @@ name: "adicionar um ingrediente à receita em edição"
     timeout: 15000
 - tapOn: "Buscar alimento"
 - inputText: ${BUSCA}
-- extendedWaitUntil:
-    visible: ${ALIMENTO}
-    timeout: 20000
 - runFlow: fechar-teclado.yaml
 - scrollUntilVisible:
     element: ${ALIMENTO}
     direction: DOWN
+    timeout: 30000
 - tapOn: ${ALIMENTO}
 - extendedWaitUntil:
     visible: "Quanto\\?"
     timeout: 15000
 - runFlow:
     file: escolher-gramas.yaml
-- tapOn:
-    text: "Quanto\\?"
-    index: 1
+- runFlow:
+    file: tocar-campo.yaml
+    env:
+      CAMPO: "Quanto\\?"
 - inputText: ${GRAMAS}
 - runFlow: fechar-teclado.yaml
 - tapOn: "Adicionar"

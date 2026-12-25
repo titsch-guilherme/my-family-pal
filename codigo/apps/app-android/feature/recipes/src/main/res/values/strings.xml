@@ -150,4 +150,8 @@
     <string name="recipes_view_in_family">View in family</string>
     <string name="recipes_added_to_family">Added to the family</string>
     <string name="recipes_view_from_app">See recipes from the app</string>
+    <string name="recipes_flexible_quantity">Flexible amount</string>
+    <string name="recipes_flexible_quantity_hint">The menu can increase or decrease this ingredient to reach each person\'s target. The others stay as in the recipe.</string>
+    <string name="recipes_flexible">Flexible</string>
+    <string name="recipes_flexible_note">The menu adjusts the flexible ones to each person\'s target. These are the recipe\'s amounts.</string>
 </resources>

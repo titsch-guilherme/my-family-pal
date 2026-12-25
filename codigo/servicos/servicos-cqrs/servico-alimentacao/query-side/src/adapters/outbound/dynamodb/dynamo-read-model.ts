@@ -294,7 +294,8 @@ export class DynamoBrandedProducts implements BrandedProducts {
   }
 
   async existing(foodIds: ReadonlyArray<string>): Promise<ReadonlySet<string>> {
-    return new Set((await readBaseItems(this.#client, this.#table, foodIds, false, brandedKey)).keys());
+    const products = await readBaseItems(this.#client, this.#table, foodIds, false, brandedKey);
+    return new Set([...products.values()].flatMap(({ data: { foodId, active } }) => (active === false ? [] : [foodId])));
   }
 }
 

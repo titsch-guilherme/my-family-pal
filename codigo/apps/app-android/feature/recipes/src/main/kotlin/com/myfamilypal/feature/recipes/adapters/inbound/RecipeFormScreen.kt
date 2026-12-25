@@ -188,9 +188,9 @@ private fun FormStep(title: String, s: RecipeFormViewModel.State, busy: Boolean,
 
 @Composable
 private fun foodMacros(m: Macros) = listOf(
-    MfpFoodMacro(stringResource(R.string.foods_carbs_short, RecipesFormat.num(m.carbsG, 0)), MfpMacro.Kind.Carboidrato),
-    MfpFoodMacro(stringResource(R.string.foods_protein_short, RecipesFormat.num(m.proteinG, 0)), MfpMacro.Kind.Proteina),
-    MfpFoodMacro(stringResource(R.string.foods_fat_short, RecipesFormat.num(m.fatG, 0)), MfpMacro.Kind.Gordura),
+    MfpFoodMacro(stringResource(R.string.foods_carbs_short, RecipesFormat.grams(m.carbsG)), MfpMacro.Kind.Carboidrato),
+    MfpFoodMacro(stringResource(R.string.foods_protein_short, RecipesFormat.grams(m.proteinG)), MfpMacro.Kind.Proteina),
+    MfpFoodMacro(stringResource(R.string.foods_fat_short, RecipesFormat.grams(m.fatG)), MfpMacro.Kind.Gordura),
 )
 
 @Composable
@@ -235,7 +235,7 @@ private fun IngredientSearch(s: RecipeFormViewModel.State, snackbar: SnackbarHos
 @Composable
 private fun IngredientQuantity(s: RecipeFormViewModel.State, step: Step.Quantity, snackbar: SnackbarHostState, vm: RecipeFormViewModel) {
     BackHandler { vm.stepBack() }
-    val title = step.editing?.name ?: stringResource(R.string.recipes_ingredient)
+    val title = stringResource(R.string.recipes_ingredient)
     when (val f = s.food) {
         is Load.Ready -> QuantityForm(title, f.value, step.editing, s.form.ingredients.any { it.foodId == step.foodId && it.foodId != step.editing?.foodId }, snackbar, vm)
         else -> RecipesFrame(title, snackbar, onBack = vm::stepBack) {
@@ -251,6 +251,9 @@ private fun QuantityForm(title: String, food: FoodDetail, editing: RecipeIngredi
     var measureId by remember(food) { mutableStateOf(if (measures.any { it.measureId == preferred }) preferred else measures.first().measureId) }
     var quantity by remember(food) { mutableStateOf(editing?.let { RecipesFormat.fieldQuantity(it.quantity) }.orEmpty()) }
     var tried by remember(food) { mutableStateOf(false) }
+    // An ingredient without calories does not help with any target (RN-ALI-RECEITA-014).
+    val canFlex = food.per100.kcal > 0
+    var flexible by remember(food) { mutableStateOf(editing?.flexible == true) }
     val measure = measures.first { it.measureId == measureId }
     val q = RecipeRules.parseQuantity(quantity)
     val computed = q?.let { RecipeRules.ingredientValues(food, measure, it) }
@@ -259,7 +262,7 @@ private fun QuantityForm(title: String, food: FoodDetail, editing: RecipeIngredi
     val done = {
         tried = true
         if (q != null && computed != null && !duplicate) {
-            vm.doneIngredient(RecipeIngredient(food.foodId, food.name, q, computed.second, measureId, measure.name ?: measure.kind, computed.first, food.liquid, food.allergens))
+            vm.doneIngredient(RecipeIngredient(food.foodId, food.name, q, computed.second, measureId, measure.name ?: measure.kind, computed.first, food.liquid, food.allergens, canFlex && flexible))
         }
     }
     RecipesFrame(
@@ -304,6 +307,9 @@ private fun QuantityForm(title: String, food: FoodDetail, editing: RecipeIngredi
                     "${RecipesFormat.num(computed.first, 1)} $unit", RecipesFormat.kcal(v.kcal), RecipesFormat.num(v.carbsG, 0), RecipesFormat.num(v.proteinG, 0), RecipesFormat.num(v.fatG, 0),
                 ),
             )
+        }
+        if (canFlex) {
+            MfpCheckbox(stringResource(R.string.recipes_flexible_quantity), flexible, { flexible = it }, description = stringResource(R.string.recipes_flexible_quantity_hint))
         }
     }
 }

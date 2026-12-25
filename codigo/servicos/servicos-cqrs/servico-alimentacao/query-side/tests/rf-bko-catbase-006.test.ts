@@ -37,7 +37,7 @@ describe('RF-BKO-CATBASE-006: fila de sugestões', () => {
     const client = {
       send: async ({ input }: { input: { RequestItems: Record<string, { Keys: { PK: string; SK: string }[] }> } }) => {
         asked.push(input.RequestItems);
-        return { Responses: { branded: [{ data: { foodId: 'off-00078000000002' } }] } };
+        return { Responses: { branded: [{ data: { foodId: 'off-00078000000002', active: true } }, { data: { foodId: 'off-00078000000003', active: false } }] } };
       },
     };
     const queue = new MemoryFoodSuggestions([suggestion(1), suggestion(2), suggestion(3), suggestion(4, { barcode: null })]);

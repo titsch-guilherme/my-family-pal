@@ -202,7 +202,7 @@ const memberData = (service: string, open = false) =>
       };
 
 /** Opens a record; `records` lists what was asked to the API, with the reason. */
-async function openRecord(path: string, over: { readonly user?: object; readonly family?: object; readonly roles?: Parameters<typeof operator>[0]; readonly command?: (init?: RequestInit) => Response | Promise<Response>; readonly timeline?: (params: URLSearchParams) => object | Response; readonly data?: (service: string, reason: unknown) => object | Response } = {}) {
+async function openRecord(path: string, over: { readonly access?: () => Response; readonly user?: object; readonly family?: object; readonly roles?: Parameters<typeof operator>[0]; readonly command?: (init?: RequestInit) => Response | Promise<Response>; readonly timeline?: (params: URLSearchParams) => object | Response; readonly data?: (service: string, reason: unknown) => object | Response } = {}) {
   const records: { readonly name: string; readonly id: string | null; readonly reason: unknown }[] = [];
   const { requests } = await open(path, (address, init) => {
     const url = new URL(address, 'http://localhost');
@@ -218,7 +218,7 @@ async function openRecord(path: string, over: { readonly user?: object; readonly
       return answer instanceof Response ? answer : Response.json(answer);
     }
     if (name === 'AdminSearchAccounts') return Response.json(page([{ ...GUILHERME, id: USER.userId, name: USER.name, email: USER.email }]));
-    if (name !== 'AdminGetUser' && name !== 'AdminGetFamily') return operator(over.roles ?? ['support']);
+    if (name !== 'AdminGetUser' && name !== 'AdminGetFamily') return over.access?.() ?? operator(over.roles ?? ['support']);
     const id = url.searchParams.get(name === 'AdminGetUser' ? 'userId' : 'familyId');
     records.push({ name, id, reason: decode(new Headers(init?.headers).get('x-mfp-admin-params')).reason });
     if (name === 'AdminGetUser') return id === USER.userId ? Response.json({ ...USER, ...over.user }) : problem(404, 'user-not-found');
@@ -532,6 +532,23 @@ describe('Revelar dados sensíveis', () => {
     expect(commands[1]?.key).toBe('conf-1');
     await userEvent.click(screen.getByRole('button', { name: 'Esconder agora' }));
     expect(button()).toBeTruthy();
+  });
+
+  it('[RF-BKO-ACESSO-008] C02 closes the dashboard when the reveal is the first to be refused', async () => {
+    let over = false;
+    const refused = () => problem(403, 'operator_inactive');
+    await openRecord('/families/fam_7Q2K', {
+      access: () => (over ? refused() : operator(['support'])),
+      command: () => {
+        over = true;
+        return refused();
+      },
+    });
+    await giveReason();
+    await userEvent.click(await screen.findByRole('button', { name: 'Marina' }));
+    await reveal();
+    expect(await screen.findByRole('heading', { name: 'Sem acesso ao backoffice' })).toBeTruthy();
+    expect(screen.queryByRole('heading', { level: 1, name: 'Família de Guilherme' })).toBeNull();
   });
 
   it('[RF-BKO-VISAO-005] C01 keeps the data revealed while the operator visits another area', async () => {
