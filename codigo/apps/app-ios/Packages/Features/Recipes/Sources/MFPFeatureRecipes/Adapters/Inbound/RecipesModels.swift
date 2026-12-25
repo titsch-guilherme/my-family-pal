@@ -707,7 +707,7 @@ public struct IngredientQuantity: Equatable, Sendable {
         self.measures = measures
         let preferred = editing?.measureId ?? food.defaultMeasureId ?? (food.liquid ? "milliliter" : "gram")
         measureId = measures.contains { $0.measureId == preferred } ? preferred : measures[0].measureId
-        text = editing.map { RFmt.num($0.quantity, 2) } ?? ""
+        text = editing.map { RFmt.typed($0.quantity) } ?? ""
         flexible = editing?.flexible ?? false
     }
 
