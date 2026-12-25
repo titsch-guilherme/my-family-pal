@@ -154,14 +154,14 @@ export function createHttpAssistantGateway(http: StreamingHttpClient, api: HttpC
       return { url, expiresAt, name: invite.invitedName, type: invite.type };
     },
 
-    async *send({ text, photo, ...request }, { onUploaded, ...options } = {}) {
+    async *send({ text, photo, dictated, ...request }, { onUploaded, ...options } = {}) {
       const attachmentId = photo && (await sendPhoto(photo, options.signal));
       options.signal?.throwIfAborted();
       onUploaded?.();
       const events = http.stream<AnswerEvent>({
         method: 'POST',
         path: `${PATH}/commands/SendMessage`,
-        body: { ...request, ...(request.choice || !text ? {} : { text }), ...(attachmentId ? { attachmentId } : {}), inputMode: 'text' },
+        body: { ...request, ...(request.choice || !text ? {} : { text }), ...(attachmentId ? { attachmentId } : {}), inputMode: dictated ? 'voice' : 'text' },
         idempotencyKey: request.clientMessageId,
         ...options,
       });

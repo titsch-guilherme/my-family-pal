@@ -1,8 +1,8 @@
 {
   "modulo": "01-identidade-e-familia",
-  "sha": "df7aa76b7",
-  "base": "cc67c9d13b59bd8d0d584253ace88697b45616ec",
-  "gerado_em": "2026-12-24T17:37:53",
+  "sha": "440b83eaed",
+  "base": "38ea7ac03593de26641f29ea32c4a7e16a9087d5",
+  "gerado_em": "2026-12-25T00:54:42",
   "telas": {
     "AceitarConvite": {
       "hash": "2afdb0cd774a4d9c",
@@ -417,34 +417,34 @@
       "mudou": {}
     },
     "InicioDependente": {
-      "hash": "97c1671d94862cb7",
+      "hash": "a57c64f1e5793837",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
           "paineis": 1,
-          "grade": 1,
-          "dock": "total",
-          "estados_diferentes": 1
+          "grade": 2,
+          "dock": "",
+          "estados_diferentes": 0
         },
         "medium": {
           "nav": "rail",
           "paineis": 1,
-          "grade": 3,
-          "dock": "fim",
+          "grade": 2,
+          "dock": "",
           "estados_diferentes": 0
         },
         "expanded": {
           "nav": "rail",
           "paineis": 1,
           "grade": 2,
-          "dock": "fim",
+          "dock": "",
           "estados_diferentes": 0
         },
         "large": {
           "nav": "gaveta",
           "paineis": 1,
           "grade": 2,
-          "dock": "fim",
+          "dock": "",
           "estados_diferentes": 0
         }
       },
@@ -482,11 +482,7 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {
-        "carregando": [
-          "expanded"
-        ]
-      }
+      "mudou": {}
     },
     "LoginComSenha": {
       "hash": "5b0af13c7987fa19",
@@ -731,52 +727,8 @@
       "mudou": {}
     }
   },
-  "escopo": {
-    "Login": {
-      "rfs": [
-        "RF-IDF-AUTH-002",
-        "RF-IDF-AUTH-003",
-        "RF-IDF-AUTH-004",
-        "RF-IDF-AUTH-005",
-        "RF-IDF-AUTH-006",
-        "RF-IDF-AUTH-007",
-        "RF-IDF-AUTH-009"
-      ],
-      "capacidades": [
-        "autenticacao-google"
-      ],
-      "telas_sem_mudanca": [
-        "ContaBloqueada",
-        "CriarFamilia",
-        "LoginComSenha",
-        "PerfilAdulto",
-        "Termos"
-      ]
-    }
-  },
+  "escopo": {},
   "achados": [
-    {
-      "checagem": "parcial",
-      "tela": "Login",
-      "detalhe": "`mfp-spinner`: largura/posição/fonte (0, 14, 16) → (1, 14, 16) (vigésimos da tela, px) em Login: carregando@expanded; continua como era em CriarFamilia: criando@expanded",
-      "onde": [
-        "CriarFamilia:criando@expanded"
-      ],
-      "ocorrencias": 1,
-      "bloqueia": false
-    },
-    {
-      "checagem": "tamanho",
-      "tela": "Login",
-      "detalhe": "mudou só em expanded (1 estado(s): carregando); compact, medium, large iguais à base",
-      "onde": [
-        "Login:carregando@compact",
-        "Login:carregando@large",
-        "Login:carregando@medium"
-      ],
-      "ocorrencias": 3,
-      "bloqueia": false
-    },
     {
       "checagem": "irmao",
       "tela": "Dependente",
@@ -814,10 +766,10 @@
   "aceitos": [],
   "resumo": {
     "telas": 21,
-    "celulas": 640,
-    "telas_mudadas": 1,
+    "celulas": 644,
+    "telas_mudadas": 0,
     "bloqueios": 0,
-    "conferir": 5,
+    "conferir": 3,
     "aceitos": 0
   }
 }
