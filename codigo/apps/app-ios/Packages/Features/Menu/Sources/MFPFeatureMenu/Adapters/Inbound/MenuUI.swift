@@ -117,13 +117,57 @@ extension MenuPage where Dock == EmptyView {
     }
 }
 
+/// First load of a menu screen: nothing for 300 ms, then the skeleton of its own content (RF-APP-DADOS-001 C02 to C04,
+/// RN-APP-DADOS-007). `what` names it for VoiceOver.
 struct MenuLoading: View {
+    let shape: MenuSkeleton.Shape
+    var what: String = T.navMenuSection
     var body: some View {
-        ProgressView().controlSize(.large).tint(MfpColor.actionPrimaryBg)
-            .frame(maxWidth: .infinity).padding(.vertical, 48)
-            .accessibilityLabel(T.commonLoading)
+        MfpFirstLoad { MenuSkeleton(shape: shape, label: T.shellLoadingModule(what)) }
     }
 }
+
+/// `week`: the coverage panel and the day's meal cards, side by side where the page draws them so; `day`: the title and
+/// the cards; `meal`: one meal; `list`: the rows of a sheet.
+struct MenuSkeleton: View {
+    enum Shape { case week, day, meal, list }
+    let shape: Shape
+    let label: String
+
+    var body: some View {
+        switch shape {
+        case .list: MfpSkeletonList(label: label, leading: false, chip: false)
+        case .meal: MfpSkeletonDetail(label: label)
+        case .day: MfpSkeleton(label: label) { dayCards }
+        case .week:
+            MenuViewport { viewport in
+                MfpSkeleton(label: label) {
+                    if viewport >= menuSplitWidth {
+                        HStack(alignment: .top, spacing: MfpSpace.s4) {
+                            coverage.frame(width: menuCoverageWidth(viewport))
+                            VStack(alignment: .leading, spacing: MfpSpace.s3) { dayCards }
+                        }
+                    } else {
+                        coverage
+                        dayCards
+                    }
+                }
+            }
+        }
+    }
+
+    private var coverage: some View { MfpSkeletonShapeView(.block, height: 180) }
+
+    @ViewBuilder private var dayCards: some View {
+        MfpSkeletonShapeView(.title)
+        ForEach(0..<3, id: \.self) { _ in MfpSkeletonCard() }
+    }
+}
+
+/// From 840 of window (760 of page beside the rail) the coverage sits beside the meals (`mfp-nutri-split`).
+let menuSplitWidth: CGFloat = 760
+/// Width of the coverage there: 2fr, at least 300.
+func menuCoverageWidth(_ viewport: CGFloat) -> CGFloat { max(300, (min(viewport - 2 * MfpSpace.s6, 720) - MfpSpace.s4) * 2 / 5) }
 
 struct MenuLoadError: View {
     var retry: (() -> Void)?

@@ -32,6 +32,7 @@ export interface FakeFood {
   readonly defaultQuantity?: number;
   readonly active?: boolean;
   readonly composition?: Composition;
+  readonly dataSource?: FoodDetail['dataSource'];
 }
 
 export interface FakeFoodsState {
@@ -140,6 +141,7 @@ function detail(f: FakeFood, source: 'base' | 'family', menuMeals: readonly Menu
     menuMeals,
     ...(f.createdBy ? { createdBy: f.createdBy, createdAt: f.createdAt! } : {}),
     ...(f.composition ? { composition: f.composition } : {}),
+    ...(f.dataSource ? { dataSource: f.dataSource } : {}),
   };
 }
 

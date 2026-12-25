@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DynamoAuditReader, DynamoAuditWriter, DynamoConfirmationStore, operatorEnvironment } from '../src/aws/index.ts';
+import { DynamoAuditReader, DynamoAuditWriter, DynamoConfirmationStore, DynamoConnectionStore, operatorEnvironment } from '../src/aws/index.ts';
 import { START } from './helpers.ts';
 
 type Input = Record<string, unknown>;
@@ -61,6 +61,50 @@ describe('tables of the management API', () => {
     expect(await store.approve('c1', 'rafa', START)).toBe(true);
     expect((await store.find('c1', 'rafa', START))?.approval?.approved).toBe(true);
     expect(await store.consume('c1', 'rafa', 'f', START, { approved: true })).toBe(true);
+  });
+
+  it('notes the use of a connection and refuses it once it is revoked, in one write', async () => {
+    const items: Record<string, unknown> = {};
+    let writes = 0;
+    const client = {
+      async send(command: unknown): Promise<unknown> {
+        const { constructor, input } = command as Command;
+        if (constructor.name === 'GetCommand') return { Item: Object.keys(items).length > 0 ? { PK: (input.Key as Input).PK, ...items } : undefined };
+        writes += 1;
+        const values = input.ExpressionAttributeValues as Record<string, unknown>;
+        if (input.ReturnValues === 'ALL_OLD') {
+          const Attributes = { ...items };
+          Object.assign(items, { signedOutAt: values[':at'], expiresAt: values[':expiresAt'] });
+          return { Attributes };
+        }
+        const { '#connection': connection, '#revoked': revoked } = input.ExpressionAttributeNames as Record<string, string>;
+        const using = (input.ConditionExpression as string).startsWith('attribute_not_exists(#revoked) AND');
+        const signedOut = 'signedOutAt' in items && (items.signedOutAt as string) >= (values[':connectedAt'] as string);
+        if (using ? revoked! in items || signedOut : !(connection! in items)) throw Object.assign(new Error('condition'), { name: 'ConditionalCheckFailedException' });
+        if (using) return void Object.assign(items, { [connection!]: values[':connection'], expiresAt: values[':expiresAt'] });
+        delete items[connection!];
+        items[revoked!] = values[':yes'];
+        return undefined;
+      },
+    };
+    const store = new DynamoConnectionStore(client, 'control');
+    const connection = { id: 'j-1', operatorId: 'rafa', clientId: 'c', channel: 'mcp', connectedAt: START, lastUsedAt: new Date(START.getTime() + 60_000) } as const;
+    expect(await store.list('rafa', START)).toEqual([]);
+    expect(await store.use(connection)).toBe(true);
+    expect(writes).toBe(1);
+    expect(items.expiresAt).toBe(connection.lastUsedAt.getTime() / 1000 + 8 * 3600);
+    expect(await store.list('rafa', START)).toEqual([connection]);
+    expect(await store.list('rafa', new Date(START.getTime() + 8 * 3600_000))).toEqual([]);
+    expect(await store.revoke('rafa', 'j-1')).toBe(true);
+    expect([await store.use(connection), await store.revoke('rafa', 'j-1'), await store.list('rafa', START)]).toEqual([false, false, []]);
+
+    const [open, unseen] = [{ ...connection, id: 'j-2' }, { ...connection, id: 'j-3' }];
+    await store.use(open);
+    expect(await store.revokeAll('rafa', open.lastUsedAt)).toBe(1);
+    expect(items.expiresAt).toBe(open.lastUsedAt.getTime() / 1000 + 8 * 3600);
+    expect([await store.use(open), await store.use(unseen), await store.list('rafa', START)]).toEqual([false, false, []]);
+    const next = { ...connection, id: 'j-4', connectedAt: new Date(open.lastUsedAt.getTime() + 1000) };
+    expect([await store.use(next), await store.list('rafa', START)]).toEqual([true, [next]]);
   });
 
   it('only adds to the trail, in the partition of the day, for two years', async () => {

@@ -28,6 +28,7 @@ import com.myfamilypal.feature.workouts.domain.HealthViewer
 import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.LoggedSet
 import com.myfamilypal.feature.workouts.domain.PlanModel
+import com.myfamilypal.feature.workouts.domain.QuickLog
 import com.myfamilypal.feature.workouts.domain.SetTarget
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
@@ -455,6 +456,20 @@ class HttpHealthStore(
                 knownWorkouts += ids
                 CopyResult(a.aggregateId ?: ids.firstOrNull().orEmpty(), ids, planId)
             }
+        }
+
+        override suspend fun logDone(log: QuickLog): MfpResult<Unit> = withFamily { familyId ->
+            val body = buildJsonObject {
+                put("familyId", familyId)
+                put("memberId", log.memberId)
+                put("sessionId", log.sessionId)
+                put("workoutId", log.workoutId)
+                put("performedAt", log.performedAt.toString())
+                log.durationMinutes?.let { put("durationMinutes", it) }
+            }
+            // The service knows the session by its id and answers a repeated one with the saved session. The id is not the
+            // idempotency key: sent again with another duration after a lost answer, the key would be refused (409) for good.
+            send("LogWorkoutSession", body).map { }
         }
     }
 

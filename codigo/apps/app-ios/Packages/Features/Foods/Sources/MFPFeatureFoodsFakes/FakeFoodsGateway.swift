@@ -115,6 +115,11 @@ public actor FakeFoodsGateway: FoodsGateway {
 
     public func update(_ change: @Sendable (inout FakeFoodsState) -> Void) { change(&state) }
     public func fail(with error: FoodsError?) { failure = error }
+    /// The searches never answer, until the task that asked is cancelled.
+    private var searchHangs = false
+    public func setSearchHangs(_ value: Bool) { searchHangs = value; searchWaiting = false }
+    /// A search is waiting for the answer that does not come.
+    public private(set) var searchWaiting = false
 
     private func check() throws { if let failure { throw failure } }
     private func newId(_ prefix: String) -> String { defer { state.nextId += 1 }; return "fake-\(prefix)-\(state.nextId)" }
@@ -134,6 +139,7 @@ public actor FakeFoodsGateway: FoodsGateway {
     public func context() async throws -> FoodsContext? { try check(); return state.context }
 
     public func searchFoods(familyId: String, text: String?, category: String?, cursor: String?) async throws -> FoodPage {
+        if searchHangs { searchWaiting = true; try await Task.sleep(for: .seconds(3600)) }
         try check()
         let needle = text.map(normalize) ?? ""
         if let text, !text.isEmpty, needle.count < 2 { throw refused("search-too-short") }

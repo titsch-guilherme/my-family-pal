@@ -3,6 +3,7 @@
 // "today" = 2026-12-12 as in the data. Synthetic: no real data. Warnings are recomputed from the restrictions.
 
 import type {
+  DailyFood,
   ActivityLevel,
   DiaryEntry,
   DietaryRestrictions,
@@ -844,6 +845,34 @@ export const TARGETS: Record<
     ],
   },
   lia: { targets: null, history: [] },
+};
+
+/** Prototype MetaNutricional, state `diaADia`: 191 kcal a day (ART-DADOS-EXEMPLO, "alimento composto"). */
+export const DAILY_FOODS: Record<string, readonly DailyFood[]> = {
+  guilherme: [
+    {
+      foodId: "alimento-cafe-com-leite",
+      name: "Café com leite",
+      composite: true,
+      measureId: "medida-xicara",
+      measureName: "xícara",
+      quantity: 1,
+      baseAmount: 210,
+      baseUnit: "g",
+      values: { kcal: 72.7, proteinG: 1.8, carbsG: 12.9, fatG: 1.7 },
+    },
+    {
+      foodId: "alimento-whey-protein",
+      name: "Whey protein",
+      composite: false,
+      measureId: "gram",
+      measureName: "gram",
+      quantity: 30,
+      baseAmount: 30,
+      baseUnit: "g",
+      values: { kcal: 117.9, proteinG: 24, carbsG: 2.4, fatG: 1.2 },
+    },
+  ],
 };
 
 export const RESTRICTIONS: Record<string, DietaryRestrictions> = {
