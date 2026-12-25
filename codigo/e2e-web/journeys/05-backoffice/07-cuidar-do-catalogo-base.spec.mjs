@@ -280,18 +280,25 @@ test('[RF-BKO-CATBASE-001][RF-BKO-CATBASE-002][RF-BKO-CATBASE-003][RF-BKO-CATBAS
     await expect(card(page, granola.name).getByText('Verificado', { exact: true })).toHaveCount(0);
   });
 
+  /** The app from the start, without what it had read, and a search in the foods of the family and of the base catalog. */
+  const searchInApp = async (name) => {
+    await app.goto(new URL('foods', `${appEnv.appUrl.replace(/\/$/, '')}/`).href);
+    await app.getByRole('searchbox', { name: 'Buscar alimento' }).fill(name);
+    return app.getByRole('main').getByRole('link', { name: new RegExp(`^${name}`) });
+  };
   await test.step('RF-BKO-CATBASE-004 C01: desativa os três por lote; somem da busca da família, e a cópia dela fica', async () => {
+    // The beans show that the item leaves: the family has no copy of them. The copy of the rice hides its base item always.
+    await expect(async () => expect(await searchInApp(beans.name)).toHaveCount(1, { timeout: 5_000 })).toPass(ARRIVES);
     await send(page, 'desativar.csv', csv(['op', 'baseFoodId', 'barcode'], [rice, beans, granola].map(({ code }) => ['deactivate', '', code])));
     await expect(applyButton(page)).toHaveText('Aplicar 3 linhas válidas', ARRIVES);
     await apply(page);
     await openItem(page, rice);
     await expect(card(page, rice.name).getByText('Desativado', { exact: true })).toBeVisible();
     await expect(async () => {
-      await app.goto(new URL('foods', `${appEnv.appUrl.replace(/\/$/, '')}/`).href);
-      await app.getByRole('searchbox', { name: 'Buscar alimento' }).fill(rice.name);
-      // Only the copy of the family: the item of the base catalog no longer comes with it.
-      await expect(app.getByRole('main').getByRole('link', { name: new RegExp(`^${rice.name}`) })).toHaveCount(1, { timeout: 5_000 });
+      await searchInApp(beans.name);
+      await expect(app.getByText(`Nada encontrado para “${beans.name}”`)).toBeVisible({ timeout: 5_000 });
     }).toPass(ARRIVES);
+    await expect(await searchInApp(rice.name)).toHaveCount(1);
     await context.close();
   });
 });
