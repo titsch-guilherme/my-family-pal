@@ -19,10 +19,10 @@ export interface BaseFoodRow {
 
 const READ_SIZE = 100;
 
-export const readBaseItems = async (client: DocumentClientLike, table: string, ids: ReadonlyArray<string>, consistent = false): Promise<Map<string, BaseFoodRow>> => {
+export const readBaseItems = async (client: DocumentClientLike, table: string, ids: ReadonlyArray<string>, consistent = false, keyOf = foodKey): Promise<Map<string, BaseFoodRow>> => {
   const found = new Map<string, BaseFoodRow>();
   for (let i = 0; i < ids.length; i += READ_SIZE) {
-    let keys: Record<string, unknown>[] | undefined = ids.slice(i, i + READ_SIZE).map(foodKey);
+    let keys: Record<string, unknown>[] | undefined = ids.slice(i, i + READ_SIZE).map(keyOf);
     for (let attempt = 0; keys && keys.length > 0 && attempt < 5; attempt++) {
       const out = (await client.send(new BatchGetCommand({ RequestItems: { [table]: { Keys: keys, ...(consistent ? { ConsistentRead: true } : {}) } } }))) as {
         Responses?: Record<string, BaseFoodRow[]>;

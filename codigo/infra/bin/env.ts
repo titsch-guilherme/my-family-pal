@@ -88,7 +88,7 @@ const svcData = stack('svc-identidade-familia-data', 'data', 'servico-identidade
 // Operational feature flags (ADR-0013): AWS AppConfig, with the values of `codigo/contratos/flags/flags.json`.
 const flags = stack('flags', 'service', 'platform', 'internal', (id) => new FlagsStack(app, id, config, { env }));
 const identity = stack('identity', 'identity', 'platform', 'personal', (id) =>
-  new IdentityStack(app, id, config, { env, key: data.key, readTable: svcData.readTable, writeTable: svcData.writeTable, flags }),
+  new IdentityStack(app, id, config, { env, key: data.key, readTable: svcData.readTable, writeTable: svcData.writeTable, timelineTable: svcData.timelineTable, flags }),
 );
 let managementAccess: ManagementAccess | undefined;
 if (config.backoffice) {
@@ -132,6 +132,7 @@ stack('svc-identidade-familia', 'service', 'servico-identidade-familia', 'person
     key: data.key,
     writeTable: svcData.writeTable,
     readTable: svcData.readTable,
+    timelineTable: svcData.timelineTable,
     bus: messaging.bus,
     api: api.api,
     authorizer: api.authorizer,
@@ -190,6 +191,7 @@ stack('svc-alimentacao', 'service', 'servico-alimentacao', 'personal', (id) =>
     key: data.key,
     writeTable: svcAlimentacaoData.writeTable,
     readTable: svcAlimentacaoData.readTable,
+    brandedTable: svcAlimentacaoData.brandedTable,
     bus: messaging.bus,
     alarms: observability.alarms,
     api: api.api,

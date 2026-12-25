@@ -110,7 +110,7 @@ jobs:
           - { name: dev, app: 'node bin/env.ts', context: '-c env=dev', stacks: '--all', account: MFP_AWS_ACCOUNT_DEV }
           - { name: org, app: 'node bin/org.ts', context: '', stacks: '--all', account: MFP_AWS_ACCOUNT_MANAGEMENT }
           - { name: security, app: 'node bin/platform.ts', context: '', stacks: 'mfp-security-audit', account: MFP_AWS_ACCOUNT_SECURITY }
-          - { name: shared, app: 'node bin/platform.ts', context: '', stacks: 'mfp-shared-dns', account: MFP_AWS_ACCOUNT_SHARED }
+          - { name: shared, app: 'node bin/platform.ts', context: '', stacks: 'mfp-shared-dns mfp-shared-loads', account: MFP_AWS_ACCOUNT_SHARED }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/infra-setup

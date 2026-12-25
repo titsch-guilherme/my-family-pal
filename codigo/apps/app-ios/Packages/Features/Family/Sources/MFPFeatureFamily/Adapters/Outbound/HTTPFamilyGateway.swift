@@ -14,11 +14,10 @@ public actor HTTPFamilyGateway: FamilyGateway {
     private var me: String?
     private var versioned = 0
 
-    public init(client: APIClient, wait: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
-                versions: ReadYourWrites? = nil) {
+    public init(client: APIClient, wait: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) }) {
         self.client = client
         self.wait = wait
-        self.versions = versions ?? ReadYourWrites(wait: wait)
+        self.versions = client.written
     }
 
     public func versionedCommands() async -> Int { versioned }
@@ -53,9 +52,7 @@ public actor HTTPFamilyGateway: FamilyGateway {
         let client = client
         return try await mapped {
             try await versions.read(aggregateId) { minVersion in
-                var all = params
-                if let minVersion { all["minVersion"] = String(minVersion) }
-                return try await client.send(.query(path, queryItems: all.sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
+                try await client.send(.query(path, queryItems: params.withMinVersion(minVersion).sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
             }
         }
     }
