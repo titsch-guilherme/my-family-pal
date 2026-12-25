@@ -7,28 +7,8 @@ name: "trocar a receita do jantar de um dia do cardápio"
     env:
       DIA: ${DIA}
 - runFlow: ajustar-ultima-refeicao.yaml
-- scrollUntilVisible:
-    element: "Trocar a receita"
-    direction: DOWN
-- tapOn: "Trocar a receita"
-- extendedWaitUntil:
-    visible: "Escolher a receita"
-    timeout: 15000
-- tapOn:
-    text: ${RECEITA}
-    below: "Escolher a receita"
 - runFlow:
-    when:
-      true: ${typeof MESMO_ASSIM !== 'undefined' && MESMO_ASSIM == 'sim'}
-    commands:
-      - extendedWaitUntil:
-          visible: "Usar mesmo assim"
-          timeout: 15000
-      - tapOn: "Usar mesmo assim"
-- extendedWaitUntil:
-    visible: "Trocar a receita"
-    timeout: 15000
-- tapOn: "Salvar"
-- extendedWaitUntil:
-    visible: "Refeição salva\\."
-    timeout: 20000
+    file: escolher-receita-da-refeicao.yaml
+    env:
+      RECEITA: ${RECEITA}
+      MESMO_ASSIM: "${typeof MESMO_ASSIM === 'undefined' ? '' : MESMO_ASSIM}"

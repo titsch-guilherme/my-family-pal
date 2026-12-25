@@ -96,7 +96,7 @@ onFlowComplete:
     visible: "Nada para comprar"
     timeout: 20000
 - assertVisible: "Aprove o cardápio da semana e os ingredientes aparecem aqui, ou escreva um item\\."
-- takeScreenshot: ${PLAT}-e2e-20-lista-vazia
+- takeScreenshot: ${PLAT}-e2e-02-20-lista-vazia
 
 # Três itens seguidos, com o campo aberto e vazio entre eles; confirmar vazio fecha o campo (COMPRAS-004 C01 e C02).
 - tapOn: "Adicionar item"
@@ -251,7 +251,7 @@ onFlowComplete:
 - assertVisible:
     text: "Papel toalha"
     below: "Uvas"
-- takeScreenshot: ${PLAT}-e2e-20-comprados
+- takeScreenshot: ${PLAT}-e2e-02-20-comprados
 - tapOn: "Uvas"
 - extendedWaitUntil:
     visible: "Mover Uvas"
@@ -416,7 +416,7 @@ onFlowComplete:
 - assertVisible:
     text: "Mover Frango, peito, sem pele, sem osso, só a carne, grelhado"
     below: "Mover Esponja 3 unidades"
-- takeScreenshot: ${PLAT}-e2e-20-lista-do-cardapio
+- takeScreenshot: ${PLAT}-e2e-02-20-lista-do-cardapio
 
 # Remover a banana: um ajuste na mesma semana não a traz de volta (COMPRAS-003 C04).
 - runFlow:
@@ -548,7 +548,7 @@ onFlowComplete:
     env:
       ITEM: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
       QUANTIDADE: "2,7 kg"
-- takeScreenshot: ${PLAT}-e2e-20-lista-da-proxima-semana
+- takeScreenshot: ${PLAT}-e2e-02-20-lista-da-proxima-semana
 
 # Trocar o jantar de terça, de frango para banana, diminui uma linha e aumenta a outra, sem trocar de lugar (COMPRAS-003
 # C01).
@@ -700,7 +700,7 @@ onFlowComplete:
     env:
       ITEM: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
       QUANTIDADE: "7,1 oz"
-- takeScreenshot: ${PLAT}-e2e-20-lista-em-oncas
+- takeScreenshot: ${PLAT}-e2e-02-20-lista-em-oncas
 - runFlow: ../../subflows/voltar.yaml
 - waitForAnimationToEnd
 - runFlow:
