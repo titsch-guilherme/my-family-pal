@@ -118,7 +118,7 @@ internal fun TargetsSplit(t: Targets) {
 
 /** Blocks of one `sx-stack`: 12 dp apart. */
 @Composable
-private fun Stack(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) =
+internal fun Stack(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) =
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
 
 /** RF-ALI-MACRO-003 (see), -005 (remove); links to change (-001, -002, -004) and the history (-008). */

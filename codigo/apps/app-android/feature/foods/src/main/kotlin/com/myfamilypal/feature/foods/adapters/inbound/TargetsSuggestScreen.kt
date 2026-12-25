@@ -22,6 +22,7 @@ import com.myfamilypal.core.common.nutrition.NutritionNames
 import com.myfamilypal.core.designsystem.components.MfpActionDock
 import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpButton
+import com.myfamilypal.core.designsystem.components.MfpButtonSize
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpCheckboxCard
 import com.myfamilypal.core.designsystem.components.MfpDateField
@@ -69,8 +70,8 @@ fun TargetsSuggestRoute(memberId: String, viewModel: TargetsSuggestViewModel = h
         remember { SnackbarHostState() },
         viewModel::retry,
         dock = if (choices == null) null else ({ _ ->
-            MfpActionDock {
-                MfpButton(stringResource(R.string.targets_use_this), { viewModel.use(targetName) }, Modifier.fillMaxWidth(), enabled = result?.suggested != null && !calculating, busy = busy)
+            MfpActionDock(nutri = true) {
+                MfpButton(stringResource(R.string.targets_use_this), { viewModel.use(targetName) }, Modifier.fillMaxWidth(), enabled = result?.suggested != null && !calculating, busy = busy, size = MfpButtonSize.Large)
             }
         }),
     ) { s ->
@@ -78,42 +79,43 @@ fun TargetsSuggestRoute(memberId: String, viewModel: TargetsSuggestViewModel = h
             MfpEmptyState(title = stringResource(R.string.targets_dependent_no_suggestion))
             return@MemberFrame
         }
-        Note(stringResource(R.string.targets_suggestion_intro))
-        GoalChoice(choices.goal) { goal -> viewModel.choose { it.copy(goal = goal, pace = null) } }
-        // RF-ALI-MACRO-010 C03 (DIV-232): with the weight goal of the health area, its target is on the screen.
-        if (choices.goal != WeightGoal.Maintain && choices.prefill.hasWeightGoal) Note(stringResource(R.string.targets_from_weight_goal, s.data.goalTitle ?: targetName))
-        WeightFields(choices, viewModel::type)
-        result?.problem?.let { problem ->
-            val text = if (problem == SuggestionProblem.TargetNotBelow) R.string.targets_target_not_below else R.string.targets_target_not_above
-            MfpBanner(stringResource(text, WeightFormat.text(choices.weightKg ?: 0.0), WeightFormat.unit()), tone = MfpTone.Warning)
-        }
-        PaceField(choices) { pace -> viewModel.choose { it.copy(pace = pace) } }
-        RestingEnergy(choices, viewModel::choose, viewModel::type)
-        ProfileFields(choices, result?.missingProfile.orEmpty(), viewModel.today, viewModel::choose, viewModel::type)
-        PickerField(
-            stringResource(R.string.targets_activity_level),
-            choices.activityLevel,
-            NutritionNames.activityLevels.map { it.id to it.name() },
-            { id -> viewModel.choose { it.copy(activityLevel = id) } },
-            select = true,
-        )
-        val suggested = result?.suggested
-        if (suggested != null) {
-            SuggestionPanel(result!!, suggested, choices) {
-                val split = splitOf(suggested)
-                navigator.navigate(MfpRoute.MacroTargetsEdit(s.memberId, SuggestedTarget((suggested.kcal ?: 0.0).toInt(), split.carbs, split.protein, split.fat)))
+        Stack {
+            Note(stringResource(R.string.targets_suggestion_intro))
+            GoalChoice(choices.goal) { goal -> viewModel.choose { it.copy(goal = goal, pace = null) } }
+            // RF-ALI-MACRO-010 C03 (DIV-232): with the weight goal of the health area, its target is on the screen.
+            if (choices.goal != WeightGoal.Maintain && choices.prefill.hasWeightGoal) Note(stringResource(R.string.targets_from_weight_goal, s.data.goalTitle ?: targetName))
+            WeightFields(choices, viewModel::type)
+            result?.problem?.let { problem ->
+                val text = if (problem == SuggestionProblem.TargetNotBelow) R.string.targets_target_not_below else R.string.targets_target_not_above
+                MfpBanner(stringResource(text, WeightFormat.text(choices.weightKg ?: 0.0), WeightFormat.unit()), tone = MfpTone.Warning)
             }
-        } else if (calculating && result == null) {
-            FoodsLoading()
+            PaceField(choices) { pace -> viewModel.choose { it.copy(pace = pace) } }
+            RestingEnergy(choices, viewModel::choose, viewModel::type)
+            ProfileFields(choices, result?.missingProfile.orEmpty(), viewModel.today, viewModel::choose, viewModel::type)
+            PickerField(
+                stringResource(R.string.targets_activity_level),
+                choices.activityLevel,
+                NutritionNames.activityLevels.map { it.id to it.name() },
+                { id -> viewModel.choose { it.copy(activityLevel = id) } },
+            )
+            val suggested = result?.suggested
+            if (suggested != null) {
+                SuggestionPanel(result!!, suggested, choices) {
+                    val split = splitOf(suggested)
+                    navigator.navigate(MfpRoute.MacroTargetsEdit(s.memberId, SuggestedTarget((suggested.kcal ?: 0.0).toInt(), split.carbs, split.protein, split.fat)))
+                }
+            } else if (calculating && result == null) {
+                FoodsLoading()
+            }
+            error?.let { MfpBanner(commandErrorText(it), tone = MfpTone.Danger) }
         }
-        error?.let { MfpBanner(commandErrorText(it), tone = MfpTone.Danger) }
     }
 }
 
 @Composable
 private fun GoalChoice(goal: WeightGoal, onChoose: (WeightGoal) -> Unit) {
     val label = stringResource(R.string.targets_goal)
-    FormGroup(label)
+    NutriGroup(label)
     Column(Modifier.fillMaxWidth().selectableGroup().semantics { contentDescription = label }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         WeightGoal.entries.forEach { MfpCheckboxCard(it.catalog.name(), it == goal, { _ -> onChoose(it) }, description = it.catalog.description(), radio = true) }
     }
@@ -153,7 +155,7 @@ private fun PaceField(choices: SuggestionChoices, onChoose: (Double) -> Unit) {
         val percent = FoodsFormat.num(p, 2)
         p.toString() to (choices.weightKg?.let { stringResource(R.string.targets_pace_option, percent, perWeek(p, it), WeightFormat.unit()) } ?: stringResource(R.string.targets_pace_of_weight, percent))
     }
-    PickerField(stringResource(R.string.targets_pace_per_week), pace.toString(), options, { onChoose(it.toDouble()) }, select = true)
+    PickerField(stringResource(R.string.targets_pace_per_week), pace.toString(), options, { onChoose(it.toDouble()) })
     Note(stringResource(R.string.targets_recommended_pace, FoodsFormat.num(choices.recommendedPace ?: pace, 2)))
 }
 
@@ -162,7 +164,7 @@ private fun perWeek(pace: Double, weightKg: Double) = WeightFormat.text(pace / 1
 @Composable
 private fun RestingEnergy(choices: SuggestionChoices, onChoose: ((SuggestionForm) -> SuggestionForm) -> Unit, onType: ((SuggestionForm) -> SuggestionForm) -> Unit) {
     val label = stringResource(R.string.targets_resting_energy)
-    FormGroup(label)
+    NutriGroup(label)
     Column(Modifier.fillMaxWidth().selectableGroup().semantics { contentDescription = label }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         MfpCheckboxCard(stringResource(R.string.targets_from_profile), !choices.informResting, { _ -> onChoose { it.copy(informResting = false) } }, description = stringResource(R.string.targets_from_profile_hint), radio = true)
         MfpCheckboxCard(stringResource(R.string.targets_enter_resting), choices.informResting, { _ -> onChoose { it.copy(informResting = true) } }, description = stringResource(R.string.targets_enter_resting_hint), radio = true)
@@ -189,7 +191,7 @@ private fun ProfileFields(choices: SuggestionChoices, missing: List<ProfileField
     }
     if (ProfileField.Sex in asked) {
         val names = listOf(Sex.Female.wire to stringResource(R.string.assessment_female), Sex.Male.wire to stringResource(R.string.assessment_male))
-        PickerField(stringResource(R.string.assessment_sex), choices.form.sex?.wire.orEmpty(), names, { id -> onChoose { it.copy(sex = Sex.entries.first { s -> s.wire == id }) } }, select = true)
+        PickerField(stringResource(R.string.assessment_sex), choices.form.sex?.wire.orEmpty(), names, { id -> onChoose { it.copy(sex = Sex.entries.first { s -> s.wire == id }) } })
     }
     if (ProfileField.BirthDate in asked) {
         MfpDateField(

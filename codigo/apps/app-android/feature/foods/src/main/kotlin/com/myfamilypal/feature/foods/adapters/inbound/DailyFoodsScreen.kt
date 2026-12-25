@@ -22,6 +22,7 @@ import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpIconButton
+import com.myfamilypal.core.designsystem.components.MfpList
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.navigation.LocalMfpNavigator
@@ -80,7 +81,7 @@ fun DailyFoodsRoute(memberId: String, viewModel: DailyFoodsViewModel = hiltViewM
                 }
             }
             if (!daily?.items.isNullOrEmpty()) {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                MfpList {
                     daily.items.forEach { food ->
                         MfpListItem(
                             title = food.name,
