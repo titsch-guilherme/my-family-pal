@@ -139,8 +139,31 @@ const workoutToStart = async (read: Read, memberId: string, { workoutId, free }:
   return id === undefined ? undefined : { id };
 };
 
+/** The phone was already asked to start one in this request. The context is one for each request. */
+const startingOnDevice = new WeakSet<ToolContext>();
+
+const STARTING = rejected('The app is starting the workout on the phone, so nothing else can be done on it in this answer. Ask the person to say it again once the panel is open.');
+
+/** The session lives on the phone (ADR-0065): the app makes it there, with this id, and the next request brings it. */
+const startOnDevice = (context: ToolContext, workoutId: string | null, name: string, target: Target | undefined): Change => {
+  const title = textOf('session.startWorkout', context.locale);
+  return {
+    line: `${title}: ${name}`,
+    ...(target ? { target } : {}),
+    make: () => {
+      startingOnDevice.add(context);
+      return Promise.resolve({
+        state: 'done',
+        card: { type: 'session_action', sessionId: randomUUID(), sessionRevision: 0, action: 'start', workoutId, ...(target ? { target } : {}), titleKey: 'session.startWorkout', meta: name.slice(0, 120), state: 'proposed' },
+        data: { workout: name, ...(target ? { of: target.displayName } : {}), started: 'The app was asked to start it on the phone, and shows whether it did. Do not say that it has started.' },
+      });
+    },
+  };
+};
+
 const start: Build = async (read, context, args, services) => {
   const { locale, caller, conversationId, member } = context;
+  if (startingOnDevice.has(context)) return STARTING;
   const found = await findWorkout(read, context, args);
   const { memberId } = found;
   if (found.at !== 'nowhere') {
@@ -154,6 +177,7 @@ const start: Build = async (read, context, args, services) => {
     chosen.id === null ? { name: textOf('workouts.freeWorkout', locale) } : read<{ readonly name: string }>('health', 'GetWorkout', { workoutId: chosen.id }),
   ]);
   if (isRefusal(whose)) return outcomeOf(whose);
+  if (caller.platform !== 'web') return startOnDevice(context, chosen.id, workout.name, whose.target);
   const body = { familyId: member.familyId, memberId, sessionId: randomUUID(), workoutId: chosen.id };
   return {
     line: `${textOf('session.startWorkout', locale)}: ${workout.name}`,
@@ -255,6 +279,7 @@ const setToLog = ({ sets }: SessionExercise, args: Args, current: number | undef
 const logSet: Build = async (read, context, args, services) => {
   const { locale, caller, conversationId, member } = context;
   if (alreadyLogged.has(context)) return rejected('Only one set for each request. Say which one was logged, and ask the person to say the next one after doing it.');
+  if (startingOnDevice.has(context)) return STARTING;
   alreadyLogged.add(context);
   const found = await findWorkout(read, context, args);
   if (found.at === 'nowhere') return NO_WORKOUT;

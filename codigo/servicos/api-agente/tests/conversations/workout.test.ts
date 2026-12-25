@@ -124,6 +124,44 @@ describe('starting', () => {
     expect(await sessions()).toHaveLength(1);
   });
 
+  describe('on a phone, where the app starts it', () => {
+    const sayOn = (platform: string, text: string) => world.send({ text }, guilherme, { 'x-client-platform': platform });
+
+    it.each(['android', 'ios'])('[RF-IA-TREINO-001] C01 Começar por pedido (%s)', async (platform) => {
+      await plan();
+      model.add(call('start_workout_session'), say('Abrindo o Puxar 1.'));
+      const { events } = await sayOn(platform, 'começa meu treino');
+      expect(partsOf(events)).toEqual([{ type: 'session_action', sessionId: expect.any(String), sessionRevision: 0, action: 'start', workoutId, titleKey: 'session.startWorkout', meta: 'Puxar 1', state: 'proposed' }]);
+      expect(answered().data).toMatchObject({ workout: 'Puxar 1', started: expect.stringContaining('Do not say that it has started') });
+      expect(sentTo('StartWorkoutSession')).toBe(0);
+      expect(await sessions()).toEqual([]);
+      await expectContract(events);
+    });
+
+    it('says whose it is, and that it is a free one', async () => {
+      model.add(call('start_workout_session', { memberId: world.family.liaId, free: true }), say('Abrindo.'));
+      const { events } = await sayOn('android', 'começa um treino livre da lia');
+      expect(partsOf(events)).toMatchObject([{ action: 'start', workoutId: null, target: { memberId: world.family.liaId, displayName: 'Lia' }, meta: 'Treino livre' }]);
+      await expectContract(events);
+    });
+
+    it('does nothing else on it in the same answer', async () => {
+      model.add(call('start_workout_session', { workoutId }), call('log_workout_set', { reps: 10 }), say('Diga de novo com o painel aberto.'));
+      const { events } = await sayOn('ios', 'começa o puxar 1, já fiz dez');
+      expect(partsOf(events)).toMatchObject([{ action: 'start' }]);
+      expect(answered().message).toContain('once the panel is open');
+      expect(sentTo('LogWorkoutSet')).toBe(0);
+    });
+
+    it('never asks for a second one', async () => {
+      await startOnScreen();
+      model.add(call('start_workout_session', { workoutId }), say('Já tem um.'));
+      const { events } = await sayOn('android', 'começa meu treino');
+      expect(partsOf(events)).toEqual([]);
+      expect(answered().message).toContain('already in progress');
+    });
+  });
+
   it('never starts a second one', async () => {
     await startOnScreen();
     model.add(call('start_workout_session', { workoutId }), say('Já tem um.'));
