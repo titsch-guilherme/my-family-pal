@@ -171,23 +171,25 @@ export function CompositeFoodForm(props: {
         <Button variant="secondary" type="button" icon={<PlusIcon />} onClick={() => setPicking(true)}>
           {t.recipes.addIngredient}
         </Button>
-        <Field
-          id={`${formId}-servings`}
-          label={t.recipes.yieldField}
-          inputMode="numeric"
-          value={makes}
-          error={submitted && servings === undefined ? t.recipes.servingsInvalid : undefined}
-          onChange={(e) => setMakes(e.target.value)}
-        />
-        <Field
-          id={`${formId}-servingName`}
-          label={t.foods.servingName}
-          value={servingName}
-          maxLength={40}
-          help={composed ? servingHelp : undefined}
-          error={submitted && !input.servingName ? t.foods.errorServingNameRequired : undefined}
-          onChange={(e) => setServingName(e.target.value)}
-        />
+        <div className="mfp-nutri-fields">
+          <Field
+            id={`${formId}-servings`}
+            label={t.recipes.yieldField}
+            inputMode="numeric"
+            value={makes}
+            error={submitted && servings === undefined ? t.recipes.servingsInvalid : undefined}
+            onChange={(e) => setMakes(e.target.value)}
+          />
+          <Field
+            id={`${formId}-servingName`}
+            label={t.foods.servingName}
+            value={servingName}
+            maxLength={40}
+            help={composed ? servingHelp : undefined}
+            error={submitted && !input.servingName ? t.foods.errorServingNameRequired : undefined}
+            onChange={(e) => setServingName(e.target.value)}
+          />
+        </div>
         {composed ? (
           <section className="mfp-nutri-panel" aria-label={t.nutrition.calories}>
             <p className="mfp-nutri-note">{t.foods.compositeServing(input.servingName || t.nutrition.serving, servingAmount)}</p>
