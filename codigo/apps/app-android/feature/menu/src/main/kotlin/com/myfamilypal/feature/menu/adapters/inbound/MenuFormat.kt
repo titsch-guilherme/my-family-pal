@@ -3,6 +3,7 @@ package com.myfamilypal.feature.menu.adapters.inbound
 import android.content.res.Resources
 import com.myfamilypal.core.common.nutrition.NutritionNames
 import com.myfamilypal.core.common.nutrition.nameOf
+import com.myfamilypal.core.navigation.FoodUnits
 import com.myfamilypal.core.navigation.UnitConversion
 import com.myfamilypal.feature.menu.R
 import com.myfamilypal.feature.menu.domain.FoodServing
@@ -100,11 +101,18 @@ internal object MenuFormat {
         return res.getString(if (one) R.string.nutrition_serving else R.string.nutrition_servings)
     }
 
-    /** One serving of a food of the menu: "1 xícara", "2 fatias", "100 g" (RF-ALI-ALIMENTO-019). */
+    /** One serving of a food of the menu: "1 xícara", "2 fatias", "100 g", or "3,5 oz" in the units of the preferences (RF-ALI-ALIMENTO-019, RN-ALI-ALIMENTO-011). */
     fun foodPortion(res: Resources, s: FoodServing): String {
+        if (FoodUnits.plain(s.measureName)) {
+            val liquid = s.measureName == "milliliter"
+            val unit = when {
+                FoodUnits.us -> res.getString(if (liquid) R.string.nutrition_unit_fl_oz else R.string.nutrition_unit_oz)
+                liquid -> "mL"
+                else -> "g"
+            }
+            return "${num(FoodUnits.shown(s.quantity, liquid))} $unit"
+        }
         val q = num(s.quantity)
-        if (s.measureName == "gram") return "$q g"
-        if (s.measureName == "milliliter") return "$q mL"
         // A measure of the food has its own name; a kind or a universal one comes as an id, in the language of the app.
         val known = NutritionNames.measureKinds.firstOrNull { it.id == s.measureName }?.name(locale())
             ?: NutritionNames.universalMeasures.firstOrNull { it.id == s.measureName }?.name(locale())

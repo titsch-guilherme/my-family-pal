@@ -30,6 +30,7 @@ import com.myfamilypal.core.designsystem.components.MfpFoodMacro
 import com.myfamilypal.core.designsystem.components.MfpMacro
 import com.myfamilypal.core.designsystem.components.MfpModule
 import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.navigation.FoodUnits
 import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.CompositeRules
 import com.myfamilypal.feature.foods.domain.FoodDetail

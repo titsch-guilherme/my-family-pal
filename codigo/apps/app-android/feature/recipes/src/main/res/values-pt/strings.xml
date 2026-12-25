@@ -96,6 +96,10 @@
     <string name="recipes_deleted">Receita excluída.</string>
     <string name="recipes_add_one_ingredient">Adicione ao menos um ingrediente.</string>
 
+    <string name="nutrition_unit_oz">oz</string>
+    <string name="nutrition_unit_fl_oz">fl oz</string>
+    <string name="nutrition_ounces">onças</string>
+    <string name="nutrition_fluid_ounces">onças fluidas</string>
     <string name="nutrition_serving">porção</string>
     <string name="nutrition_servings">porções</string>
 

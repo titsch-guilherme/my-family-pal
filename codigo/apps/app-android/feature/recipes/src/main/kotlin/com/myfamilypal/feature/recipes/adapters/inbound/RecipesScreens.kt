@@ -340,7 +340,7 @@ internal fun RecipeDetailScreen(
             Note(
                 stringResource(
                     R.string.recipes_ingredient_per_serving,
-                    base?.let { "${RecipesFormat.num(it, 1)} ${RecipesFormat.unit(i.liquid)}" } ?: RecipesFormat.ingredientMeta(i),
+                    base?.let { RecipesFormat.amount(res, it, i.liquid) } ?: RecipesFormat.ingredientMeta(res, i),
                     RecipesFormat.kcal(values.kcal),
                     RecipesFormat.num(values.carbsG, 1),
                     RecipesFormat.num(values.proteinG, 1),
@@ -414,6 +414,7 @@ private fun DetailSecondary(r: RecipeDetail, onIngredient: (RecipeIngredient) ->
 /** [onIngredient] null: the items only show the quantity and the calories. */
 @Composable
 private fun IngredientsPanel(r: RecipeDetail, onIngredient: ((RecipeIngredient) -> Unit)?) {
+    val res = LocalContext.current.resources
     Panel {
         PanelHeading(stringResource(R.string.recipes_ingredients))
         if (r.ingredients.any { it.flexible }) Note(stringResource(R.string.recipes_flexible_note))
@@ -422,7 +423,7 @@ private fun IngredientsPanel(r: RecipeDetail, onIngredient: ((RecipeIngredient) 
             r.ingredients.forEach { i ->
                 MfpListItem(
                     title = i.name,
-                    meta = RecipesFormat.ingredientMeta(i),
+                    meta = RecipesFormat.ingredientMeta(res, i),
                     trailing = {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                             if (i.flexible) MfpBadge(stringResource(R.string.recipes_flexible), tone = MfpTone.Info)
