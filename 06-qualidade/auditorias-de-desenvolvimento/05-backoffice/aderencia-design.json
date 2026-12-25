@@ -207,8 +207,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "c4ca140ea",
-      "comparado_em": "2026-12-25T02:43:54"
+      "sha": "87d8d78f7a",
+      "comparado_em": "2026-12-25T04:31:23"
     },
     {
       "arquivo": "web-bko-catalogo-desativar-large.png",
@@ -230,8 +230,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "c4ca140ea",
-      "comparado_em": "2026-12-25T02:43:56"
+      "sha": "87d8d78f7a",
+      "comparado_em": "2026-12-25T04:31:25"
     },
     {
       "arquivo": "web-bko-catalogo-editar-expanded.png",
@@ -253,8 +253,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "c4ca140ea",
-      "comparado_em": "2026-12-25T02:43:58"
+      "sha": "87d8d78f7a",
+      "comparado_em": "2026-12-25T04:31:27"
     },
     {
       "arquivo": "web-bko-catalogo-editar-large.png",
@@ -276,8 +276,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "c4ca140ea",
-      "comparado_em": "2026-12-25T02:44:00"
+      "sha": "87d8d78f7a",
+      "comparado_em": "2026-12-25T04:31:29"
     },
     {
       "arquivo": "web-bko-catalogo-leitura-expanded.png",
@@ -299,8 +299,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "c4ca140ea",
-      "comparado_em": "2026-12-25T02:44:02"
+      "sha": "87d8d78f7a",
+      "comparado_em": "2026-12-25T04:31:31"
     },
     {
       "arquivo": "web-bko-catalogo-leitura-large.png",
@@ -322,8 +322,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "c4ca140ea",
-      "comparado_em": "2026-12-25T02:44:04"
+      "sha": "87d8d78f7a",
+      "comparado_em": "2026-12-25T04:31:33"
     },
     {
       "arquivo": "web-bko-catalogo-lista-expanded.png",
@@ -345,8 +345,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "c4ca140ea",
-      "comparado_em": "2026-12-25T02:44:05"
+      "sha": "87d8d78f7a",
+      "comparado_em": "2026-12-25T04:31:35"
     },
     {
       "arquivo": "web-bko-catalogo-lista-large.png",
@@ -368,8 +368,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "c4ca140ea",
-      "comparado_em": "2026-12-25T02:44:07"
+      "sha": "87d8d78f7a",
+      "comparado_em": "2026-12-25T04:31:37"
     },
     {
       "arquivo": "web-bko-catalogo-recusar-expanded.png",
@@ -391,8 +391,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "c4ca140ea",
-      "comparado_em": "2026-12-25T02:44:09"
+      "sha": "87d8d78f7a",
+      "comparado_em": "2026-12-25T04:31:39"
     },
     {
       "arquivo": "web-bko-catalogo-recusar-large.png",
@@ -414,8 +414,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "c4ca140ea",
-      "comparado_em": "2026-12-25T02:44:11"
+      "sha": "87d8d78f7a",
+      "comparado_em": "2026-12-25T04:31:41"
     },
     {
       "arquivo": "web-bko-catalogo-salvo-expanded.png",
@@ -437,8 +437,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "c4ca140ea",
-      "comparado_em": "2026-12-25T02:44:13"
+      "sha": "87d8d78f7a",
+      "comparado_em": "2026-12-25T04:31:43"
     },
     {
       "arquivo": "web-bko-catalogo-salvo-large.png",
@@ -451,17 +451,17 @@
       "prototipo": "05-design/telas/3-aprovado/backoffice/Catalogo/Catalogo.dc.html",
       "prototipo_img": "proto-Catalogo-salvo-large-light-web-bko-catalogo-salvo.png",
       "diff_img": "diff-web-bko-catalogo-salvo-large.png",
-      "ssim": 0.9768,
+      "ssim": 0.9766,
       "layout": 0.9969,
       "cor": 0.9967,
-      "conteudo": 0.4292,
-      "aderencia": 0.9868,
+      "conteudo": 0.4293,
+      "aderencia": 0.9867,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "c4ca140ea",
-      "comparado_em": "2026-12-25T02:44:15"
+      "sha": "87d8d78f7a",
+      "comparado_em": "2026-12-25T04:31:45"
     },
     {
       "arquivo": "web-bko-catalogo-sugestoes-expanded.png",
@@ -483,8 +483,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "c4ca140ea",
-      "comparado_em": "2026-12-25T02:44:17"
+      "sha": "87d8d78f7a",
+      "comparado_em": "2026-12-25T04:31:47"
     },
     {
       "arquivo": "web-bko-catalogo-sugestoes-large.png",
@@ -506,8 +506,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "c4ca140ea",
-      "comparado_em": "2026-12-25T02:44:18"
+      "sha": "87d8d78f7a",
+      "comparado_em": "2026-12-25T04:31:49"
     },
     {
       "arquivo": "web-bko-conta-clientes-expanded.png",
