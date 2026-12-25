@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-BKO-CATBASE-001-web-admin-app
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-BKO-CATBASE-001
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: 2624b785511aeed5
+base: 473ec43643610103
 atualizado: 2026-12-25
 ---
 
@@ -25,13 +25,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r01 (2026-12-13) |
-| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Auditoria de prontidão do RF | ⛔ | Telas aprovadas: Catalogo (alterada depois da aprovação) |
 | Telas em `3-aprovado` | ✅ | Catalogo |
 | Componentes do design system em `3-aprovado` | ✅ | 13 componentes |
 | Fluxos em `3-aprovado` | ✅ | 02-lote-do-catalogo |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 
-**Pronta.**
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 
@@ -64,6 +64,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Catalogo | medium | NavigationRail | 1 | 2 colunas | — | o próprio |
 | Catalogo | expanded | NavigationRail | 1 | 2 colunas | — | o próprio |
 | Catalogo | large | rail expandido (gaveta) (2 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
+
+- Catalogo: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -174,7 +176,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminExportBaseFoods.v1.json` | `9ed95384e277c2f5` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json` | `89baa3f3c95eaf90` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminSearchBaseFoods.v1.json` | `b13beba0713c1114` |
-| Tela | `backoffice/Catalogo` | `d881a67d8084a30d` |
+| Tela | `backoffice/Catalogo` | `3bf4356688dbe177` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -188,7 +190,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
 | Componente | `Snackbar` | `4043294fb5739ed8` |
-| Fluxo | `backoffice/02-lote-do-catalogo` | `37b4080fe8225c20` |
+| Fluxo | `backoffice/02-lote-do-catalogo` | `6dbac9d963be604a` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -207,3 +209,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json` (aa6676aa→2b4226e8); Contrato `codigo/contratos/nutrition/admin/queries/AdminSearchBaseFoods.v1.json` (13a84a7c→b13beba0) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json` (2b4226e8→89baa3f3) |
 | 2026-12-25 | base alterada | Tela `backoffice/Catalogo` (002b9821→d881a67d) |
+| 2026-12-25 | base alterada | Fluxo `backoffice/02-lote-do-catalogo` (37b4080f→6dbac9d9); Tela `backoffice/Catalogo` (d881a67d→3bf43566) |

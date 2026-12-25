@@ -50,11 +50,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Corrigir | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-005.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Corrigir | admin |  |  |  |  |  |
+| C01 Corrigir | admin | mockado | `codigo/apps/web-admin-app/tests/base-catalog.test.tsx` | Local (Vitest) | E3 | passou |
+| C01 Corrigir | admin | screenshot (Chromium, captura `bko-catalogo-editar`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
 | C02 Alimento já copiado pela família | ali | — | N/A — a função dos operadores só alcança as partições do catálogo base, conferido em `codigo/infra/test/environment-stacks.test.ts` (RN-BKO-CATBASE-001); o caso é da tela e da jornada E2E | — | — | N/A |
-| C02 Alimento já copiado pela família | admin |  |  |  |  |  |
+| C02 Alimento já copiado pela família | admin | mockado | `codigo/apps/web-admin-app/tests/base-catalog.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Selo cai ao editar valores | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-005.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Selo cai ao editar valores | admin |  |  |  |  |  |
+| C03 Selo cai ao editar valores | admin | mockado | `codigo/apps/web-admin-app/tests/base-catalog.test.tsx` | Local (Vitest) | E3 | passou |
+| C03 Selo cai ao editar valores | admin | screenshot (Chromium, captura `bko-catalogo-salvo`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
 
 ## 2. Execuções
 
@@ -64,6 +66,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `e86b63d31` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#597; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E2 | 2026-12-24 | `faa59b036` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#639; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E3 | 2026-12-24 | `000000000` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#PENDENTE; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 

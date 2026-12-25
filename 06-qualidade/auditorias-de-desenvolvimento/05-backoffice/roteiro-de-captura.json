@@ -188,12 +188,41 @@
         "web"
       ],
       "web": {
-        "rota": "catalog?state=lista",
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "catalog-curator"
+            }
+          },
+          {
+            "ir": "catalog"
+          },
+          {
+            "preencher": {
+              "campo": "Nome, marca, código de barras ou id",
+              "valor": "arroz"
+            }
+          },
+          {
+            "esperar": "124 itens para"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head a[href*=\"Lotes\"]"
+      ]
     },
     {
       "id": "bko-catalogo-editar",
@@ -211,12 +240,59 @@
         "web"
       ],
       "web": {
-        "rota": "catalog?state=editar",
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "catalog-curator"
+            }
+          },
+          {
+            "ir": "catalog"
+          },
+          {
+            "preencher": {
+              "campo": "Nome, marca, código de barras ou id",
+              "valor": "arroz"
+            }
+          },
+          {
+            "esperar": "124 itens para"
+          },
+          {
+            "clicar": {
+              "texto": "Corrigir",
+              "exato": true
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Proteína",
+              "valor": "2,7"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Correção pela tabela TACO, sugestão de família"
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head a[href*=\"Lotes\"]"
+      ]
     },
     {
       "id": "bko-catalogo-salvo",
@@ -233,12 +309,62 @@
         "web"
       ],
       "web": {
-        "rota": "catalog?state=salvo",
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "catalog-curator"
+            }
+          },
+          {
+            "ir": "catalog"
+          },
+          {
+            "preencher": {
+              "campo": "Nome, marca, código de barras ou id",
+              "valor": "arroz"
+            }
+          },
+          {
+            "esperar": "124 itens para"
+          },
+          {
+            "clicar": {
+              "texto": "Corrigir",
+              "exato": true
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Proteína",
+              "valor": "2,7"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Correção pela tabela TACO, sugestão de família"
+            }
+          },
+          {
+            "clicar": "Salvar versão 5"
+          },
+          {
+            "topo": "tudo"
+          },
+          {
+            "esperar": "versão 5 salva"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head a[href*=\"Lotes\"]"
+      ]
     },
     {
       "id": "bko-catalogo-desativar",
@@ -253,12 +379,53 @@
         "web"
       ],
       "web": {
-        "rota": "catalog?state=desativar",
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "catalog-curator"
+            }
+          },
+          {
+            "ir": "catalog"
+          },
+          {
+            "preencher": {
+              "campo": "Nome, marca, código de barras ou id",
+              "valor": "arroz"
+            }
+          },
+          {
+            "esperar": "124 itens para"
+          },
+          {
+            "clicar": {
+              "texto": "Desativar",
+              "exato": true
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Item repetido no catálogo"
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head a[href*=\"Lotes\"]"
+      ]
     },
     {
       "id": "bko-catalogo-sugestoes",
@@ -277,12 +444,38 @@
         "web"
       ],
       "web": {
-        "rota": "catalog?state=sugestoes",
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "catalog-curator"
+            }
+          },
+          {
+            "ir": "catalog"
+          },
+          {
+            "clicar": {
+              "texto": "Sugestões das famílias",
+              "papel": "tab"
+            }
+          },
+          {
+            "esperar": "Granola"
+          },
+          {
+            "desfocar": true
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head a[href*=\"Lotes\"]"
+      ]
     },
     {
       "id": "bko-catalogo-recusar",
@@ -297,12 +490,46 @@
         "web"
       ],
       "web": {
-        "rota": "catalog?state=recusar",
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "catalog-curator"
+            }
+          },
+          {
+            "ir": "catalog"
+          },
+          {
+            "clicar": {
+              "texto": "Sugestões das famílias",
+              "papel": "tab"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Recusar"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Valores não batem com o rótulo"
+            }
+          },
+          {
+            "desfocar": true
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head a[href*=\"Lotes\"]"
+      ]
     },
     {
       "id": "bko-catalogo-leitura",
@@ -317,12 +544,47 @@
         "web"
       ],
       "web": {
-        "rota": "catalog?state=leitura",
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "read-only"
+            }
+          },
+          {
+            "ir": "catalog"
+          },
+          {
+            "preencher": {
+              "campo": "Nome, marca, código de barras ou id",
+              "valor": "arroz"
+            }
+          },
+          {
+            "esperar": "124 itens para"
+          },
+          {
+            "ausente": "Corrigir"
+          },
+          {
+            "ausente": "Sugestões das famílias"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head a[href*=\"Lotes\"]"
+      ]
     },
     {
       "id": "bko-entrar-entrar",

@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-BKO-CATBASE-008-web-admin-app
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-BKO-CATBASE-008
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: c7eca085f05b5223
+base: 47a703a8668d2563
 atualizado: 2026-12-25
 ---
 
@@ -25,13 +25,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r01 (2026-12-13) |
-| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Auditoria de prontidão do RF | ⛔ | Telas aprovadas: Catalogo (alterada depois da aprovação), Lotes (alterada depois da aprovação) |
 | Telas em `3-aprovado` | ✅ | Catalogo, Lotes |
 | Componentes do design system em `3-aprovado` | ✅ | 16 componentes |
 | Fluxos em `3-aprovado` | ✅ | 02-lote-do-catalogo |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 4 publicados |
 
-**Pronta.**
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 
@@ -56,7 +56,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
 | [Catalogo](../../../../05-design/telas/3-aprovado/backoffice/Catalogo/README.md) | `lista`, `editar`, `salvo`, `desativar`, `sugestoes`, `recusar`, `leitura` | compact, medium, expanded, large | [Catalogo.dc.html](../../../../05-design/telas/3-aprovado/backoffice/Catalogo/Catalogo.dc.html) | 3-aprovado |
-| [Lotes](../../../../05-design/telas/3-aprovado/backoffice/Lotes/README.md) | `lista`, `enviar`, `validando`, `recusado`, `previa`, `vencida`, `aplicando`, `aplicado`, `desfazer` | compact, medium, expanded, large | [Lotes.dc.html](../../../../05-design/telas/3-aprovado/backoffice/Lotes/Lotes.dc.html) | 3-aprovado |
+| [Lotes](../../../../05-design/telas/3-aprovado/backoffice/Lotes/README.md) | `lista`, `enviar`, `validando`, `recusado`, `previa`, `vencida`, `aplicando`, `parado`, `aplicado`, `desfazer` | compact, medium, expanded, large | [Lotes.dc.html](../../../../05-design/telas/3-aprovado/backoffice/Lotes/Lotes.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -70,6 +70,9 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Lotes | medium | NavigationRail | 1 | — | — | o próprio |
 | Lotes | expanded | NavigationRail | 1 | 5 colunas | — | o próprio |
 | Lotes | large | rail expandido (gaveta) | 1 | 5 colunas | — | o próprio |
+
+- Catalogo: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+- Lotes: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -201,8 +204,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json` | `89baa3f3c95eaf90` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetCatalogBatch.v1.json` | `6c0d910a1630c9d3` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminListCatalogBatches.v1.json` | `89f1957edc29d479` |
-| Tela | `backoffice/Catalogo` | `d881a67d8084a30d` |
-| Tela | `backoffice/Lotes` | `11d746c15108445d` |
+| Tela | `backoffice/Catalogo` | `3bf4356688dbe177` |
+| Tela | `backoffice/Lotes` | `b5a65dce612acdbd` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -219,7 +222,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Sheet` | `3bc0c698c67722db` |
 | Componente | `Snackbar` | `4043294fb5739ed8` |
 | Componente | `StatGroup` | `cc5cce7564c42049` |
-| Fluxo | `backoffice/02-lote-do-catalogo` | `37b4080fe8225c20` |
+| Fluxo | `backoffice/02-lote-do-catalogo` | `6dbac9d963be604a` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -239,3 +242,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetCatalogBatch.v1.json` (b18c4d70→6c0d910a); Contrato `codigo/contratos/nutrition/admin/queries/AdminListCatalogBatches.v1.json` (d605a1e4→89f1957e) |
 | 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/admin/commands/AdminUpdateBaseFood.v1.json` (a4de2eb3→58967d74); Contrato `codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json` (2b4226e8→89baa3f3) |
 | 2026-12-25 | base alterada | Tela `backoffice/Catalogo` (002b9821→d881a67d); Tela `backoffice/Lotes` (e1c18978→11d746c1) |
+| 2026-12-25 | base alterada | Fluxo `backoffice/02-lote-do-catalogo` (37b4080f→6dbac9d9); Tela `backoffice/Catalogo` (d881a67d→3bf43566); Tela `backoffice/Lotes` (11d746c1→b5a65dce) |

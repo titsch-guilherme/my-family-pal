@@ -52,13 +52,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Aprovar | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-006.test.ts` | Local (Vitest) | E2 | passou |
 | C01 Aprovar | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-006.test.ts` | Local (Vitest) | E2 | passou |
-| C01 Aprovar | admin |  |  |  |  |  |
+| C01 Aprovar | admin | mockado | `codigo/apps/web-admin-app/tests/base-catalog.test.tsx` | Local (Vitest) | E3 | passou |
 | C02 Duplicata | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-006.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Duplicata | admin |  |  |  |  |  |
+| C02 Duplicata | admin | mockado | `codigo/apps/web-admin-app/tests/base-catalog.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Sem identificação | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-006.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Sem identificação | admin |  |  |  |  |  |
+| C03 Sem identificação | admin | mockado | `codigo/apps/web-admin-app/tests/base-catalog.test.tsx` | Local (Vitest) | E3 | passou |
+| C03 Sem identificação | admin | screenshot (Chromium, captura `bko-catalogo-sugestoes`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
 | C04 Em lote | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-006.test.ts` | Local (Vitest) | E1 | passou |
-| C04 Em lote | admin |  |  |  |  |  |
+| C04 Em lote | admin | — | N/A — a aprovação em lote é pelo MCP; a tela decide uma sugestão por vez | — | — | N/A |
 
 ## 2. Execuções
 
@@ -68,6 +69,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `f4f8062d5` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#652; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E2 | 2026-12-24 | `f4f8062d5` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#652; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E3 | 2026-12-24 | `000000000` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#PENDENTE; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -90,4 +92,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-O serviço prova o seu lado com os adaptadores em memória (linhas `ali`). As telas do painel vêm nos próximos PRs. Faltam a prova com o DynamoDB, o S3 e o SQS reais em dev e a jornada E2E.
+O serviço prova o seu lado com os adaptadores em memória (linhas `ali`). A tela prova o lado dela com a API simulada e com as capturas (linhas `admin`). Faltam a prova com o DynamoDB, o S3 e o SQS reais em dev e a jornada E2E.
