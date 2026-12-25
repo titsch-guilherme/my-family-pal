@@ -68,6 +68,8 @@ export interface RecipeIngredient {
   readonly baseAmount?: number;
   readonly baseUnit?: 'g' | 'mL';
   readonly allergens?: readonly string[];
+  /** The menu may change its amount to reach each member's target (RN-ALI-RECEITA-014). */
+  readonly flexible?: boolean;
 }
 
 export interface RecipeDetail {
@@ -92,6 +94,7 @@ export interface IngredientInput {
   readonly foodId: string;
   readonly measureId: string;
   readonly quantity: number;
+  readonly flexible?: boolean;
 }
 
 export interface RecipeInput {
@@ -247,7 +250,7 @@ export function formInput(form: RecipeForm): RecipeInput {
     name: form.name.trim(),
     servings: integer(form.servings),
     meals: mealsOfGroups(form.groups),
-    ingredients: form.ingredients.map((i) => ({ foodId: i.foodId, measureId: i.measureId ?? (i.baseUnit === 'mL' ? 'milliliter' : 'gram'), quantity: i.quantity })),
+    ingredients: form.ingredients.map((i) => ({ foodId: i.foodId, measureId: i.measureId ?? (i.baseUnit === 'mL' ? 'milliliter' : 'gram'), quantity: i.quantity, flexible: i.flexible === true })),
     ...(instructions ? { instructions } : {}),
     ...(prep ? { prepMinutes: integer(prep) } : {}),
   };

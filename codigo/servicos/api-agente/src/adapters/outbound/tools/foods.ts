@@ -137,28 +137,37 @@ interface Ingredient {
   readonly foodId: string;
   readonly measureId: string;
   readonly quantity: number;
+  /** The menu may change its amount (RN-ALI-RECEITA-014). Not said: it stays as it was. */
+  readonly flexible?: boolean;
 }
 
 interface Recipe {
   readonly name: string;
   readonly servings: number;
   readonly meals: readonly Meal[];
-  readonly ingredients: ReadonlyArray<Ingredient & { readonly name: string; readonly measureName: string }>;
+  readonly ingredients: ReadonlyArray<Ingredient & { readonly name: string; readonly measureName: string; readonly values: Values }>;
   readonly instructions?: string | null;
   readonly prepMinutes?: number | null;
 }
 
-/** What comes in, what goes out and what has another amount. Names and measures come from the catalogs. */
+/** What comes in, what goes out, what has another amount and what turns flexible or fixed. Names and measures come from the catalogs. */
 const ingredientChanges = async (read: Read, before: Recipe['ingredients'], after: readonly Ingredient[], context: ToolContext): Promise<string[] | Refusal> => {
   const lines: string[] = [];
+  const flexible = textOf('recipes.flexible', context.locale);
   for (const ingredient of after) {
     const known = before.find(({ foodId }) => foodId === ingredient.foodId);
+    // The service ignores the mark on a food without calories: the card does not promise it.
+    if (known && known.values.kcal > 0 && ingredient.flexible !== undefined && ingredient.flexible !== (known.flexible ?? false)) lines.push(`${known.name}: ${ingredient.flexible ? '+' : '−'} ${flexible}`);
     if (known?.measureId === ingredient.measureId && known.quantity === ingredient.quantity) continue;
     const measure = known?.measureId === ingredient.measureId ? { name: known.measureName } : await measureNameOf(read, { sourceId: ingredient.foodId }, ingredient.measureId);
     if (isRefusal(measure)) return measure;
-    const name = known?.name ?? (await read<Food>('nutrition', 'GetFood', { foodId: ingredient.foodId })).name;
     const portion = portionLabel(ingredient.quantity, measure.name, context);
-    lines.push(known ? `${name} ${portionLabel(known.quantity, known.measureName, context)} → ${portion}` : `+ ${name} ${portion}`);
+    if (known) {
+      lines.push(`${known.name} ${portionLabel(known.quantity, known.measureName, context)} → ${portion}`);
+      continue;
+    }
+    const { name, per100 } = await read<Food>('nutrition', 'GetFood', { foodId: ingredient.foodId });
+    lines.push(`+ ${name} ${portion}${ingredient.flexible && per100.kcal > 0 ? ` (${flexible})` : ''}`);
   }
   return [...lines, ...before.filter(({ foodId }) => !after.some((each) => each.foodId === foodId)).map(({ name }) => `− ${name}`)];
 };

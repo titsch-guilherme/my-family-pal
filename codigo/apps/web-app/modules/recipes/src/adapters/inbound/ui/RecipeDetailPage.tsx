@@ -1,8 +1,8 @@
-// RF-ALI-RECEITA-002, -005, -006, -009: one recipe (prototype Receitas, states "detalhe", "acoes", "excluir",
+// RF-ALI-RECEITA-002, -005, -006, -009, -012: one recipe (prototype Receitas, states "detalhe", "acoes", "excluir",
 // "excluida"). Values per serving, ingredients with their quantity (tapping one shows its share of a serving), the
 // nutrients per serving, the user's restriction warning (RF-ALI-RESTRICAO-005), favorite and delete.
 
-import { ActionDock, Banner, Button, Dialog, EmptyState, IconButton, ListItem, NutritionFacts, Screen, Sheet, useSnackbar } from '@mfp/ui';
+import { ActionDock, Badge, Banner, Button, Dialog, EmptyState, IconButton, ListItem, NutritionFacts, Screen, Sheet, useSnackbar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
@@ -166,10 +166,23 @@ export function RecipeDetailPage() {
         <div className="mfp-nutri-stack">
           <section className="mfp-nutri-panel">
             <h2>{t.recipes.ingredients}</h2>
+            {r.ingredients.some((i) => i.flexible) ? <p className="mfp-nutri-note">{t.recipes.flexibleNote}</p> : null}
             <ul className="mfp-list">
               {r.ingredients.map((i) => (
                 <li key={i.foodId}>
-                  <ListItem as="button" className="mfp-list-item--interactive" title={i.name} meta={ingredientMeta(i)} trailing={`${kcal(i.values.kcal)} kcal`} onClick={() => setIngredient(i)} />
+                  <ListItem
+                    as="button"
+                    className="mfp-list-item--interactive"
+                    title={i.name}
+                    meta={ingredientMeta(i)}
+                    trailing={
+                      <>
+                        {i.flexible ? <Badge tone="info">{t.recipes.flexible}</Badge> : null}
+                        {`${kcal(i.values.kcal)} kcal`}
+                      </>
+                    }
+                    onClick={() => setIngredient(i)}
+                  />
                 </li>
               ))}
             </ul>
