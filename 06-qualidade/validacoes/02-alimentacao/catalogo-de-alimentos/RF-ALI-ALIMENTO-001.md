@@ -61,18 +61,19 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Busca encontra itens do catálogo base e da família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-001.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Busca encontra itens do catálogo base e da família | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento001Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Busca encontra itens do catálogo base e da família | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento001Test.kt` | Local (JVM, Gradle) | E7 | passou |
 | C01 Busca encontra itens do catálogo base e da família | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento001Tests.swift` | Local (swift test, macOS) | E6 | passou |
 | C01 Busca encontra itens do catálogo base e da família | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-001.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Busca sem resultado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-001.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Busca sem resultado | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento001Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Busca sem resultado | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento001Test.kt` | Local (JVM, Gradle) | E7 | passou |
 | C02 Busca sem resultado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento001Tests.swift` | Local (swift test, macOS) | E6 | passou |
 | C02 Busca sem resultado | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-001.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Busca curta demais | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-001.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Busca curta demais | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento001Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C03 Busca curta demais | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento001Test.kt` | Local (JVM, Gradle) | E7 | passou |
 | C03 Busca curta demais | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento001Tests.swift` | Local (swift test, macOS) | E6 | passou |
 | C03 Busca curta demais | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-001.test.tsx` | Local (Vitest) | E1 | passou |
-| C04 Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742) | ali, and |  |  |  |  |  |
+| C04 Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742) | ali | — | N/A — cenário de tela: o aplicativo ordena, sem command nem consulta própria no serviço (DEC-117) | — | — | — |
+| C04 Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742) | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento001Test.kt` | Local (JVM, Gradle) | E7 | passou |
 | C04 Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742) | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-001.test.tsx` | Local (Vitest) | E3 | passou |
 | C04 Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento001Tests.swift` | Local (swift test, macOS) | E6 | passou |
 
@@ -88,6 +89,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-23 | `f66b9ae04` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#402; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E5 | 2026-12-24 | `525285d88` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#402 (merge da main com o PR 315); anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E6 | 2026-12-25 | `84f99b281` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#402 (merge da main de 2026-12-25, cenário C04 e tela AdicionarAlimento novos); anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E7 | 2026-12-25 | `7b431539b` | Local (JVM, Gradle) | passou | PR do aviso de meta mudada e do selo "Meta atendida" (branch `claude/project-thread-wd46ha`): suíte `unit-jvm` inteira do app Android |
 
 ## 3. RNF verificados junto
 

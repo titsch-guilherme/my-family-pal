@@ -34,10 +34,10 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-ALI-CARDAPIO-017` | `3ef32615a20fc815` | E2 |
 | RN | `RN-ALI-CARDAPIO-018` | `721f23686c2651bc` | E2 |
 | Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `3a8813e230071cd8` | E2 |
-| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `cf00d232e700eda2` | E2 |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `d973f4eabe4f64a3` | E6 |
 | Contrato | `codigo/contratos/nutrition/commands/LogPlannedMeal.v1.json` | `48ccb430b8c257b7` | E2 |
 | Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `1bfd143954422b0b` | E2 |
-| Tela | `alimentacao/Cardapio` | `c3860d37b297df52` | E2 |
+| Tela | `alimentacao/Cardapio` | `e7483a7e2f2c5d33` | E6 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E2 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
@@ -85,32 +85,32 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Membro sem meta | and | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
 | C06 Membro sem meta | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C06 Membro sem meta | web | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
-| C07 Ver as próprias quantidades | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio014Test.kt` | Local (JVM, Gradle) | E5 | passou |
+| C07 Ver as próprias quantidades | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio014Test.kt` | Local (JVM, Gradle) | E7 | passou |
 | C07 Ver as próprias quantidades | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C07 Ver as próprias quantidades | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-014.test.tsx` | Local (Vitest) | E2 | passou |
-| C08 Ver as quantidades de todos e o total a preparar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio014Test.kt` | Local (JVM, Gradle) | E5 | passou |
+| C07 Ver as próprias quantidades | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-014.test.tsx` | Local (Vitest) | E6 | passou |
+| C08 Ver as quantidades de todos e o total a preparar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio014Test.kt` | Local (JVM, Gradle) | E7 | passou |
 | C08 Ver as quantidades de todos e o total a preparar | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C08 Ver as quantidades de todos e o total a preparar | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-014.test.tsx` | Local (Vitest) | E2 | passou |
-| C09 Mudar uma quantidade à mão | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio014Test.kt` | Local (JVM, Gradle) | E5 | passou |
+| C08 Ver as quantidades de todos e o total a preparar | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-014.test.tsx` | Local (Vitest) | E6 | passou |
+| C09 Mudar uma quantidade à mão | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio014Test.kt` | Local (JVM, Gradle) | E7 | passou |
 | C09 Mudar uma quantidade à mão | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C09 Mudar uma quantidade à mão | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-014.test.tsx` | Local (Vitest) | E2 | passou |
+| C09 Mudar uma quantidade à mão | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-014.test.tsx` | Local (Vitest) | E6 | passou |
 | C10 Registrar o que estava no cardápio | and | N/A | N/A — regra do serviço, provada em `ali`; no aplicativo entra na jornada Maestro 02/19, do ingrediente flexível | — | — | — |
 | C10 Registrar o que estava no cardápio | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C10 Registrar o que estava no cardápio | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/18-ingrediente-flexivel.spec.mjs` | dev | E3 | passou |
-| C11 Receita sem ingrediente flexível | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio014Test.kt` | Local (JVM, Gradle) | E5 | passou |
+| C11 Receita sem ingrediente flexível | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio014Test.kt` | Local (JVM, Gradle) | E7 | passou |
 | C11 Receita sem ingrediente flexível | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C11 Receita sem ingrediente flexível | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-014.test.tsx` | Local (Vitest) | E2 | passou |
-| C01 Ajuste distribuído no dia | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-014.test.ts` | Local (Vitest) | E2 | passou |
-| C02 Dia que já atende a meta | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-014.test.ts` | Local (Vitest) | E2 | passou |
-| C03 Só o que precisa muda | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-014.test.ts` | Local (Vitest) | E2 | passou |
-| C04 Diminuir quando passa da meta | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-014.test.ts` | Local (Vitest) | E2 | passou |
-| C05 Limite do ajuste | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-014.test.ts` | Local (Vitest) | E2 | passou |
-| C06 Membro sem meta | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-014.test.ts` | Local (Vitest) | E2 | passou |
+| C11 Receita sem ingrediente flexível | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-014.test.tsx` | Local (Vitest) | E6 | passou |
+| C01 Ajuste distribuído no dia | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-014.test.ts` | Local (Vitest) | E6 | passou |
+| C02 Dia que já atende a meta | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-014.test.ts` | Local (Vitest) | E6 | passou |
+| C03 Só o que precisa muda | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-014.test.ts` | Local (Vitest) | E6 | passou |
+| C04 Diminuir quando passa da meta | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-014.test.ts` | Local (Vitest) | E6 | passou |
+| C05 Limite do ajuste | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-014.test.ts` | Local (Vitest) | E6 | passou |
+| C06 Membro sem meta | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-014.test.ts` | Local (Vitest) | E6 | passou |
 | C07 Ver as próprias quantidades | ali | N/A | N/A — a quantidade do membro sai em `QRY-GetWeeklyMenu` (C08); mostrar no cartão é das telas | — | — | — |
-| C08 Ver as quantidades de todos e o total a preparar | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-014.test.ts` | Local (Vitest) | E2 | passou |
-| C09 Mudar uma quantidade à mão | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-014.test.ts` | Local (Vitest) | E2 | passou |
-| C10 Registrar o que estava no cardápio | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-014.test.ts` | Local (Vitest) | E2 | passou |
-| C11 Receita sem ingrediente flexível | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-014.test.ts` | Local (Vitest) | E2 | passou |
+| C08 Ver as quantidades de todos e o total a preparar | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-014.test.ts` | Local (Vitest) | E6 | passou |
+| C09 Mudar uma quantidade à mão | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-014.test.ts` | Local (Vitest) | E6 | passou |
+| C10 Registrar o que estava no cardápio | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-014.test.ts` | Local (Vitest) | E6 | passou |
+| C11 Receita sem ingrediente flexível | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-014.test.ts` | Local (Vitest) | E6 | passou |
 
 ## 2. Execuções
 
@@ -123,6 +123,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-25 | `3e07b4dfe` | dev (Playwright, web-app publicado) | passou | Jornada web `18-ingrediente-flexivel`: C01, C07, C08, C09 e C10, contra o web e o serviço de dev |
 | E4 | 2026-12-25 | `5a4a81466` | Local (JVM, Gradle) | passou | PR do Android do cardápio (branch `claude/project-thread-wd46ha`): suíte `unit-jvm` do app Android; capturas do Cardápio no Android em 95% ou mais |
 | E5 | 2026-12-25 | `5366f0d51` | Local (JVM, Gradle) | passou | O mesmo PR, com a main dos PRs 735, 737 e 738 e o limite de 10.000 g conferido depois da conversão das onças: suíte `unit-jvm` inteira e capturas do Cardápio refeitas |
+| E6 | 2026-12-25 | `7b431539b` | Local (Vitest) | passou | PR do aviso de meta mudada e do selo "Meta atendida" (branch `claude/project-thread-wd46ha`): command-side e query-side do `servico-alimentacao`, módulos do web-app e `ui-web` |
+| E7 | 2026-12-25 | `7b431539b` | Local (JVM, Gradle) | passou | PR do aviso de meta mudada e do selo "Meta atendida" (branch `claude/project-thread-wd46ha`): suíte `unit-jvm` inteira do app Android |
 
 ## 3. RNF verificados junto
 
@@ -136,6 +138,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-25 | validação inicial | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11 | — | E2 |
+| V2 | 2026-12-25 | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` cf00d232→d973f4ea; Tela `alimentacao/Cardapio` c3860d37→e7483a7e | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11 | — | E6 |
 
 ## 5. Critérios retirados
 
