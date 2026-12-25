@@ -298,7 +298,6 @@ onFlowComplete:
     env:
       CAMPO: "Sódio, mg"
       VALOR: "70"
-      LARGO: "sim"
 - scrollUntilVisible:
     element: "Salvar"
     direction: DOWN
@@ -399,7 +398,6 @@ onFlowComplete:
     env:
       CAMPO: "Porção do rótulo, g"
       VALOR: "30"
-      LARGO: "sim"
 - runFlow:
     file: ../../subflows/tocar-campo.yaml
     env:

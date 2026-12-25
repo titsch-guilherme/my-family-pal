@@ -56,7 +56,6 @@ onFlowComplete:
     env:
       CAMPO: "Proteína, g"
       VALOR: "120"
-      LARGO: "sim"
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Meta diária"

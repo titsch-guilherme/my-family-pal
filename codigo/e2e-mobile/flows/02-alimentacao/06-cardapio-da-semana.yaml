@@ -191,13 +191,11 @@ onFlowComplete:
     env:
       CAMPO: "Carboidrato, g"
       VALOR: "200"
-      LARGO: "sim"
 - runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
       CAMPO: "Proteína, g"
       VALOR: "120"
-      LARGO: "sim"
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Meta diária"

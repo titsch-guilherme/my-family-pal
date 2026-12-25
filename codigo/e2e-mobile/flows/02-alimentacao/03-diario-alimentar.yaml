@@ -356,7 +356,6 @@ onFlowComplete:
     env:
       CAMPO: "Calorias, kcal"
       VALOR: "0"
-      LARGO: "sim"
 - tapOn: "Registrar"
 - extendedWaitUntil:
     visible: "Informe de 1 a 5.000 kcal."
@@ -366,7 +365,6 @@ onFlowComplete:
     env:
       CAMPO: "Calorias, kcal"
       VALOR: "5001"
-      LARGO: "sim"
 - tapOn: "Registrar"
 - extendedWaitUntil:
     visible: "Informe de 1 a 5.000 kcal."
@@ -376,7 +374,6 @@ onFlowComplete:
     env:
       CAMPO: "Calorias, kcal"
       VALOR: "250"
-      LARGO: "sim"
 - tapOn: "Registrar"
 - extendedWaitUntil:
     visible: "Café na padaria registrado no almoço."
