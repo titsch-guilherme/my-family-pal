@@ -8,7 +8,7 @@ import { routes } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
-import { DEFAULT_SPLIT, effectiveKcal, gramsFromPercent, type Targets, type TargetsInput } from '../../../../domain/diary.ts';
+import { effectiveKcal, gramsFromPercent, type Targets, type TargetsInput } from '../../../../domain/diary.ts';
 import { calorieSplit } from '../../../../domain/food.ts';
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
@@ -20,7 +20,7 @@ import { RestoreIcon, TargetIcon } from '../icons.tsx';
 import { kcal } from './diary-format.ts';
 import { dailyFoodsMeta } from './DailyFoodsPage.tsx';
 import { MemberChips } from './MemberChips.tsx';
-import { useDiaryParams, useMemberTargets, useRememberSavedTargets } from './use-diary.ts';
+import { useDiaryParams, useGoalSplit, useMemberTargets, useRememberSavedTargets } from './use-diary.ts';
 
 type Split = { readonly carbs: number; readonly protein: number; readonly fat: number };
 
@@ -261,6 +261,7 @@ export function TargetsEditPage() {
   const snackbar = useSnackbar();
   const action = useFoodAction();
   const remember = useRememberSavedTargets();
+  const goalSplit = useGoalSplit(params);
   const current = query.data?.targets ?? null;
   const [mode, setMode] = useState<'grams' | 'percent' | null>(null);
   const [g, setG] = useState<{ carbs: string; protein: string; fat: string } | null>(null);
@@ -274,7 +275,7 @@ export function TargetsEditPage() {
   const start = fromSuggestion ?? current;
   const m = mode ?? start?.mode ?? 'grams';
   const grams = g ?? { carbs: toText(start?.carbsG), protein: toText(start?.proteinG), fat: toText(start?.fatG) };
-  const startSplit = start ? splitOf(start) : DEFAULT_SPLIT;
+  const startSplit = start ? splitOf(start) : goalSplit;
   const pct = p ?? { kcal: toText(effectiveKcal(start) ?? 2000), carbs: String(startSplit.carbs), protein: String(startSplit.protein), fat: String(startSplit.fat) };
 
   const gc = parseInt0(grams.carbs);
@@ -309,7 +310,7 @@ export function TargetsEditPage() {
       input = { mode: 'grams', kcal: null, carbsG: gc as number | null, proteinG: gp as number | null, fatG: gf as number | null, origin: 'manual' };
     } else {
       if (!kcalOk || sum !== 100 || !fromPct) return;
-      input = { mode: 'percent', kcal: pk as number, ...fromPct, percent: split, origin: split.carbs === DEFAULT_SPLIT.carbs && split.protein === DEFAULT_SPLIT.protein && split.fat === DEFAULT_SPLIT.fat ? 'default_split' : 'manual' };
+      input = { mode: 'percent', kcal: pk as number, ...fromPct, percent: split, origin: split.carbs === goalSplit.carbs && split.protein === goalSplit.protein && split.fat === goalSplit.fat ? 'default_split' : 'manual' };
     }
     const done = await action.run(async () => {
       await gateway.setMemberMacroTargets(params.context!.familyId, params.memberId, input);
@@ -321,7 +322,7 @@ export function TargetsEditPage() {
     void navigate(viewLink);
   };
 
-  const restorable = split.carbs !== DEFAULT_SPLIT.carbs || split.protein !== DEFAULT_SPLIT.protein || split.fat !== DEFAULT_SPLIT.fat;
+  const restorable = split.carbs !== goalSplit.carbs || split.protein !== goalSplit.protein || split.fat !== goalSplit.fat;
   return (
     <Screen
       centered
@@ -388,8 +389,8 @@ export function TargetsEditPage() {
             </p>
           )}
           {restorable ? (
-            <Button variant="text" icon={<RestoreIcon />} onClick={() => setP({ ...pct, carbs: String(DEFAULT_SPLIT.carbs), protein: String(DEFAULT_SPLIT.protein), fat: String(DEFAULT_SPLIT.fat) })}>
-              {t.targets.restoreSplit(splitText(DEFAULT_SPLIT))}
+            <Button variant="text" icon={<RestoreIcon />} onClick={() => setP({ ...pct, carbs: String(goalSplit.carbs), protein: String(goalSplit.protein), fat: String(goalSplit.fat) })}>
+              {t.targets.restoreSplit(splitText(goalSplit))}
             </Button>
           ) : null}
         </>

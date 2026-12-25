@@ -71,7 +71,7 @@ export function FoodFormPage() {
     );
   }
   const done = (id: string) =>
-    editing ? routes.foods.food(id) : returnTo ? `${returnTo}?food=${encodeURIComponent(id)}` : fromDiary ? diaryAddFrom(searchParams, { food: id })! : routes.foods.root();
+    editing ? routes.foods.food(id) : returnTo ? `${returnTo}?food=${encodeURIComponent(id)}` : fromDiary ? diaryAddFrom(searchParams, codeParam ? { food: id } : { createdFood: id })! : routes.foods.root();
   const common = { context: context.data, title, back, done, replace: !!returnTo };
   if (byIngredients || food.data?.composition) {
     return (
