@@ -76,10 +76,22 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Alérgenos que a fonte não informa | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Alérgenos que a fonte não informa | and, ios | — | N/A — a tela vem nos PRs do Android e do iPhone; o serviço entra primeiro (DEC-1711) | — | — | pendente |
 | C04 Alimento genérico antes do produto de marca | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E2 | passou |
+| C04 Alimento genérico antes do produto de marca | web | N/A | N/A — a ordem da busca é do serviço; a tela mostra a ordem que recebe | — | — | — |
+| C04 Alimento genérico antes do produto de marca | and | N/A | N/A — a ordem da busca é do serviço; a tela mostra a ordem que recebe | — | — | — |
+| C04 Alimento genérico antes do produto de marca | ios | N/A | N/A — a ordem da busca é do serviço; a tela mostra a ordem que recebe | — | — | — |
 | C05 Mesmo código nas duas fontes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Mesmo código nas duas fontes | web | N/A | N/A — quem escolhe o item do código é o serviço | — | — | — |
+| C05 Mesmo código nas duas fontes | and | N/A | N/A — quem escolhe o item do código é o serviço | — | — | — |
+| C05 Mesmo código nas duas fontes | ios | N/A | N/A — quem escolhe o item do código é o serviço | — | — | — |
 | C06 Nome do produto em português | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E1 | passou |
 | C06 Nome do produto em português | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Nome do produto em português | web | N/A | N/A — o nome no idioma do app vem pronto do serviço | — | — | — |
+| C06 Nome do produto em português | and | N/A | N/A — o nome no idioma do app vem pronto do serviço | — | — | — |
+| C06 Nome do produto em português | ios | N/A | N/A — o nome no idioma do app vem pronto do serviço | — | — | — |
 | C07 Produto com dados ruins fica fora | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E1 | passou |
+| C07 Produto com dados ruins fica fora | web | N/A | N/A — a geração da carga não passa pela tela | — | — | — |
+| C07 Produto com dados ruins fica fora | and | N/A | N/A — a geração da carga não passa pela tela | — | — | — |
+| C07 Produto com dados ruins fica fora | ios | N/A | N/A — a geração da carga não passa pela tela | — | — | — |
 
 ## 2. Execuções
 

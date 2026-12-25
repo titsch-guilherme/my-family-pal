@@ -33465,6 +33465,90 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-alimentos-detalhe-marca-familia-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "detalheMarca",
+      "rfs": [
+        "RF-ALI-ALIMENTO-020"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-020:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "A cópia da família de um produto de marca mostra a mesma fonte (o protótipo não desenha este estado)",
+      "roteiro": "alimentos-detalhe-marca-familia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 8057)",
+      "sha": "2025240b0",
+      "capturado_em": "2026-12-25T01:52:27",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-detalhe-marca-familia-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "detalheMarca",
+      "rfs": [
+        "RF-ALI-ALIMENTO-020"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-020:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "A cópia da família de um produto de marca mostra a mesma fonte (o protótipo não desenha este estado)",
+      "roteiro": "alimentos-detalhe-marca-familia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 8057)",
+      "sha": "2025240b0",
+      "capturado_em": "2026-12-25T01:52:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-detalhe-marca-familia-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "detalheMarca",
+      "rfs": [
+        "RF-ALI-ALIMENTO-020"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-020:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "A cópia da família de um produto de marca mostra a mesma fonte (o protótipo não desenha este estado)",
+      "roteiro": "alimentos-detalhe-marca-familia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 8057)",
+      "sha": "2025240b0",
+      "capturado_em": "2026-12-25T01:52:40",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-detalhe-marca-familia-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "detalheMarca",
+      "rfs": [
+        "RF-ALI-ALIMENTO-020"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-020:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "A cópia da família de um produto de marca mostra a mesma fonte (o protótipo não desenha este estado)",
+      "roteiro": "alimentos-detalhe-marca-familia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 8057)",
+      "sha": "2025240b0",
+      "capturado_em": "2026-12-25T01:52:31",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-alimentos-detalhe-marca-large.png",
       "tipo": "imagem",
       "plataforma": "web",
