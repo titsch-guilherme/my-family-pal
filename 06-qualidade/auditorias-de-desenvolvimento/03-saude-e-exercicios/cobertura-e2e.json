@@ -1088,7 +1088,8 @@
       "cenario": "C02",
       "titulo": "Dependente com conta",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-familia-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-EXECUCAO-011",
@@ -1932,7 +1933,8 @@
       "cenario": "C03",
       "titulo": "Histórico de outro membro",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-familia-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-EXERCICIO-006",
@@ -2530,7 +2532,8 @@
       "cenario": "C03",
       "titulo": "Dependente com conta vinculada",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-familia-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-PROGRESSO-001",
@@ -2758,7 +2761,8 @@
       "cenario": "C02",
       "titulo": "Dependente com conta vinculada",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-familia-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-PROGRESSO-004",
@@ -2915,7 +2919,8 @@
       "cenario": "C02",
       "titulo": "Dependente com conta registra o próprio",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-familia-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-PROGRESSO-006",
@@ -2936,7 +2941,8 @@
       "cenario": "C03",
       "titulo": "Dependente não registra de outro",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-familia-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-PROGRESSO-006",
@@ -2957,7 +2963,8 @@
       "cenario": "C04",
       "titulo": "Quem não é da família",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-familia-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-PROGRESSO-007",
@@ -3774,7 +3781,8 @@
       "cenario": "C03",
       "titulo": "Quem não é responsável",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-familia-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-TREINO-010",
@@ -4240,7 +4248,8 @@
       "cenario": "C01",
       "titulo": "Copiar para outro adulto",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-familia-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-TREINO-016",
@@ -4305,7 +4314,8 @@
       "cenario": "C04",
       "titulo": "Sem permissão",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-familia-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-TREINO-017",
@@ -4524,7 +4534,8 @@
       "cenario": "C05",
       "titulo": "Responsável define os do dependente",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-familia-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-TREINO-019",
@@ -4567,7 +4578,8 @@
       "cenario": "C07",
       "titulo": "Outro adulto não muda os padrões",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-familia-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-TREINO-019",
