@@ -161,7 +161,7 @@ struct TargetsView: View {
                 MfpBanner(T.targetsStaleBanner(s.data.history.first.map { Fmt.shortDate($0.changedAt) } ?? "",
                                                Fmt.num(FoodWeight.shown(s.data.suggestionWeightKg ?? 0), 1),
                                                Fmt.num(FoodWeight.shown(s.data.currentWeightKg ?? 0), 1), FoodWeight.unit),
-                          tone: .warning, onDismiss: nil) {
+                          tone: .warning, glyph: MfpGlyph.refresh, onDismiss: nil) {
                     MfpButton(T.targetsRecalculate, variant: .text, fullWidth: false) { onNavigate(.targetsCalculate) }
                     MfpButton(T.targetsKeep, variant: .text, fullWidth: false) { model.keep(staleKey) }
                 }
@@ -335,12 +335,15 @@ struct TargetsHistoryView: View {
 
     var body: some View {
         MemberPage(title: T.targetsHistoryTitle, model: model, snackbar: nil, onBack: onBack) { s in
-            VStack(spacing: 4) {
-                ForEach(Array(s.data.history.enumerated()), id: \.offset) { _, h in
+            // 8 pt between the rows, as the prototype `historico`.
+            VStack(spacing: MfpSpace.s2) {
+                ForEach(Array(s.data.history.enumerated()), id: \.offset) { i, h in
                     let t = h.targets
+                    // The first target, set in grams, reads as the prototype: "Meta criada: 250 g C…" (as on Android).
+                    let first = i == s.data.history.count - 1 && !t.percentMode
                     let title: String = {
                         if t.carbsG == nil && t.proteinG == nil && t.fatG == nil { return T.targetsRemovedEntry }
-                        if let total = t.effectiveKcal { return "\(DiaryFmt.kcal(total)) kcal · \(splitText(splitOf(t)))" }
+                        if !first, let total = t.effectiveKcal { return "\(DiaryFmt.kcal(total)) kcal · \(splitText(splitOf(t)))" }
                         return T.targetsCreated(t.carbsG.map(wholeText) ?? "—", t.proteinG.map(wholeText) ?? "—", t.fatG.map(wholeText) ?? "—")
                     }()
                     let meta = [Fmt.shortDate(h.changedAt), s.who(h.changedBy, you: T.diaryYouLower), t.origin == .suggested ? T.targetsSuggestedByGoal : nil]
