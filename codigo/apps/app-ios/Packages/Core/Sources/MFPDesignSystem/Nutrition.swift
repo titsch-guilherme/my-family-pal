@@ -160,7 +160,9 @@ public struct MfpMacroSplit: View {
                     HStack(spacing: MfpSpace.s3) {
                         HStack(spacing: MfpSpace.s2) {
                             Circle().fill(r.kind.tint).frame(width: 10, height: 10)
-                            Text(r.label).font(sans(14, .medium)).foregroundStyle(MfpColor.textPrimary)
+                            // One line, as the prototype's legend: in a narrow column the name shrinks a little instead of
+                            // breaking into "Carboi / drato".
+                            Text(r.label).font(sans(14, .medium)).foregroundStyle(MfpColor.textPrimary).lineLimit(1).minimumScaleFactor(0.8)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         Text(r.percentText).font(sans(14, .medium)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
