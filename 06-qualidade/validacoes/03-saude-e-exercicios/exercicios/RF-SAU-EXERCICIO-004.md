@@ -86,8 +86,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2026-12-17 | `e92ea47c4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#287 |
 | E9 | 2026-12-17 | `ece153794` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E10 | 2026-12-17 | `b78968cee` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
-| E11 | 2026-12-25 | `d0bde4fb0` | Local (Vitest e captura do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#PRNUM; o toque em "Excluir" durante a contagem não se perde (DIV-2016): workouts 407, ui-web 135, teclado 16 |
-| E12 | 2026-12-25 | `d0bde4fb0` | Local Linux (nuvem): Vitest (serviço) | passou | PR titsch-guilherme/my-family-pal#PRNUM; command-side 300 |
+| E11 | 2026-12-25 | `d0bde4fb0` | Local (Vitest e captura do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#767; o toque em "Excluir" durante a contagem não se perde (DIV-2016): workouts 407, ui-web 135, teclado 16 |
+| E12 | 2026-12-25 | `d0bde4fb0` | Local Linux (nuvem): Vitest (serviço) | passou | PR titsch-guilherme/my-family-pal#767; command-side 300 |
 | E13 | 2026-12-25 | `41ff5dcc4` | CI ci-app-android (JVM, na `main`) | passou | [run 51693362647](https://github.com/titsch-guilherme/my-family-pal/actions/runs/51693362647); anterior só ao campo opcional `timerMode` no contrato de editar (PR 516), que este app não precisa mandar; protótipo e componentes da tela sem mudança desde então |
 | E14 | 2026-12-24 | `dbccb5e13` | Local (swift test, macOS) | passou | [PR 598](https://github.com/titsch-guilherme/my-family-pal/pull/598); Workouts 262; anterior só ao campo opcional `timerMode` no contrato de editar (PR 516), que este app não precisa mandar; protótipo e componentes da tela sem mudança desde então |
 
