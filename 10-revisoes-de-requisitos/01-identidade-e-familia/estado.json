@@ -4609,6 +4609,14 @@
           "hash": "ab27610d2cc9cea0"
         },
         {
+          "rodada": "2026-12-19-r31",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "32cf1337bd497186"
+        },
+        {
           "rodada": "2026-12-24-r33",
           "data": "2026-12-24",
           "revisor": "Guilherme",
@@ -8023,12 +8031,34 @@
           "hash": "13acab7c0159a51c"
         },
         {
+          "rodada": "2026-12-19-r31",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f2c2e9c74bdcf09c"
+        },
+        {
           "rodada": "2026-12-23-r32",
           "data": "2026-12-23",
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6c7f89bbcd96bd05"
+        },
+        {
+          "rodada": "2026-12-23-r32",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1021: cinco itens, na ordem aprovada pelo Guilherme",
+          "divergencias": [
+            "DIV-526"
+          ],
+          "hash": "6bdab0738a8efbc5",
+          "hash_anterior": "6c7f89bbcd96bd05",
+          "feedback": "correção mecânica (DEC-1021: cinco itens, na ordem aprovada pelo Guilherme); DIV-526"
         }
       ],
       "decisao": "aprovado",
@@ -8036,10 +8066,13 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6c7f89bbcd96bd05",
+      "hash": "6bdab0738a8efbc5",
       "rfs_hash": {
+        "RF-APP-NAV-010": null,
         "RF-IDF-MEMBRO-011": "ae7d8fdff7de9219",
-        "RF-IDF-MEMBRO-012": "c01cb4a24f9ea60d"
+        "RF-IDF-MEMBRO-012": "c01cb4a24f9ea60d",
+        "RF-SAU-EXECUCAO-014": null,
+        "RF-SAU-TREINO-019": null
       }
     },
     "RF:RF-IDF-AUTH-012": {
@@ -8582,6 +8615,20 @@
       "propagado": {
         "em": "2026-12-19T08:04:19",
         "confirmado_por": "Guilherme, thread do módulo 03 (cmsg_01BhvHafZXCXoX3zaoHyXggyTCqTUxiLovH7z5zy1xSSN1), 2026-12-19 12:25 UTC: Sim, aprovado, pode alterar"
+      }
+    },
+    {
+      "rodada": "2026-12-19-r31",
+      "gerada_em": "2026-12-19T11:01:42",
+      "itens": 237,
+      "registrada_em": "2026-12-19T11:18:35",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-19T11:18:35",
+        "confirmado_por": "Guilherme, thread do módulo 03 (cmsg_01BhvHafZXCXoX3zaoHyXggy8GbHgfuMhXd4rXyv2igiyX), 2026-12-19 16:18 UTC: \"Ambos aprovados\""
       }
     },
     {

@@ -3822,6 +3822,60 @@
         "web:family"
       ]
     },
+    "preferences.restSound": {
+      "en-US": "Rest end sound",
+      "pt-BR": "Som do fim do descanso",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.restSoundBody": {
+      "en-US": "Plays in the last 3 seconds of a rest. To turn it off, use the workout session menu.",
+      "pt-BR": "Toca nos últimos 3 segundos do descanso. Para desligar, use o menu da execução do treino.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.restSoundClassic": {
+      "en-US": "Classic",
+      "pt-BR": "Clássico",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.restSoundClassicDetail": {
+      "en-US": "Three beeps and a long tone at the end. This is the default.",
+      "pt-BR": "Três toques e um sinal longo no fim. É o padrão.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.restSoundLow": {
+      "en-US": "Low",
+      "pt-BR": "Grave",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "preferences.restSoundLowDetail": {
+      "en-US": "The same beeps, in lower tones.",
+      "pt-BR": "Os mesmos toques, em tons mais baixos.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
     "preferences.training": {
       "en-US": "Workout defaults",
       "pt-BR": "Padrões de treino",

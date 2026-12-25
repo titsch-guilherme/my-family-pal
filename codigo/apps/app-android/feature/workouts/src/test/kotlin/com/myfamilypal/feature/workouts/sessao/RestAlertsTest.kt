@@ -50,6 +50,7 @@ class RestAlertsTest {
     @After
     fun reset() {
         alerts.setSound(true)
+        com.myfamilypal.core.navigation.RestSoundInUse.set(com.myfamilypal.core.navigation.RestSound.Classic)
         AndroidRestAlerts.ongoing.value = null
     }
 
@@ -99,5 +100,23 @@ class RestAlertsTest {
         assertTrue(n.extras.getCharSequence(Notification.EXTRA_TEXT).toString().endsWith(" · Puxar 1"))
         assertTrue(n.extras.getCharSequence(Notification.EXTRA_TEXT).toString().contains("em pausa", ignoreCase = true), n.extras.getCharSequence(Notification.EXTRA_TEXT).toString())
         assertTrue(n.actions.isNullOrEmpty())
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-014) C01 Som padrão - sem escolha toca o Clássico, os quatro segundos`() {
+        assertEquals(com.myfamilypal.core.navigation.RestSound.Classic, com.myfamilypal.core.navigation.RestSoundInUse.current)
+        val classic = com.myfamilypal.core.designsystem.sound.MfpRestSound.raw(low = false)
+        assertEquals("rest_countdown", app.resources.getResourceEntryName(classic))
+        assertEquals("rest_countdown_grave", app.resources.getResourceEntryName(com.myfamilypal.core.designsystem.sound.MfpRestSound.raw(low = true)))
+        AndroidRestAlerts.restEnded(app, resting)
+        assertNotNull(shadowOf(audio).lastAudioFocusRequest, "the sound plays")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-014) C04 Som desligado na execução - com o Grave escolhido, nada toca`() {
+        com.myfamilypal.core.navigation.RestSoundInUse.set(com.myfamilypal.core.navigation.RestSound.Low)
+        alerts.setSound(false)
+        AndroidRestAlerts.restEnded(app, resting)
+        assertNull(shadowOf(audio).lastAudioFocusRequest, "no sound")
     }
 }

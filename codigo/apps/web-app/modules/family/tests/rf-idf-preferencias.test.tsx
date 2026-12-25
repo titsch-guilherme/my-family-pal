@@ -79,3 +79,23 @@ describe('RF-IDF-MEMBRO-012 Unidades de medida', () => {
     expect((await row('Unidades')).textContent).toContain('Personalizado');
   });
 });
+
+describe('RF-SAU-EXECUCAO-014 Escolher o som do fim do descanso', () => {
+  it('[RF-SAU-EXECUCAO-014] C01 Som padrão: sem escolha, Preferências mostra o Clássico', async () => {
+    await renderFamily('/family/preferences');
+    expect((await row('Som do fim do descanso')).textContent).toContain('Clássico');
+    fireEvent.click(await row('Som do fim do descanso'));
+    const s = await sheet();
+    expect(within(s).getByText('Toca nos últimos 3 segundos do descanso. Para desligar, use o menu da execução do treino.')).toBeTruthy();
+    expect((within(s).getByRole('radio', { name: /Clássico/ }) as HTMLInputElement).checked).toBe(true);
+  });
+
+  it('[RF-SAU-EXECUCAO-014] C02 Escolher o som grave grava na conta, sem botão de salvar', async () => {
+    await renderFamily('/family/preferences');
+    fireEvent.click(await row('Som do fim do descanso'));
+    fireEvent.click(within(await sheet()).getByRole('radio', { name: /Grave/ }));
+    expect(getMemberPreferences().preferences.restSound?.value).toBe('low');
+    await waitFor(() => expect(sent.at(-1)?.restSound?.value).toBe('low'));
+    expect((await row('Som do fim do descanso')).textContent).toContain('Grave');
+  });
+});

@@ -16,7 +16,7 @@
 // Without a session and without `workout`, it goes back to the plan.
 
 import { Banner, Button, Chip, Dialog, EmptyState, Field, ListItem, ListItemIcon, RestTimer, Screen, SetRow, SetTable, Sheet, Spinner, StepProgress, iconButtonClass, useCountdown, useFooterPanelFits, useKeyboardOpen, useSnackbar, type SetCell } from '@mfp/ui';
-import { routes } from '@mfp/web-navigation';
+import { restSoundChoice, routes } from '@mfp/web-navigation';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
 import { useProtoState, useSessionUseCases } from '../../../di/workouts-dependencies.tsx';
@@ -396,6 +396,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
   const restFits = useFooterPanelFits(pane, restPanel, resting || restEnded || session.timer?.exercise === index);
   const pulsed = useRef<number | null>(null);
   const notified = useRef<number | null>(null);
+  const completed = useRef<number | null>(null);
   const restExercise = ex;
   const restSetIndex = current;
   useEffect(() => {
@@ -403,7 +404,12 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
     if (!rest || rest.paused) return;
     if (remaining > 0 && remaining <= 3 && pulsed.current !== remaining) {
       pulsed.current = remaining;
-      device.pulse();
+      device.pulse(restSoundChoice());
+    }
+    // The long "rest complete" tone when the rest ends (RN-SAU-EXECUCAO-013), once per rest.
+    if (remaining <= 0 && completed.current !== rest.endsAt && pulsed.current !== null) {
+      completed.current = rest.endsAt;
+      device.restComplete(restSoundChoice());
     }
     if (remaining <= 0 && notified.current !== rest.endsAt && restExercise && restSetIndex >= 0) {
       notified.current = rest.endsAt;

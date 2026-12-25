@@ -36,6 +36,7 @@ Membro adulto e administrador (as próprias sessões e, sem delegação, as de o
 | RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | 1ª rodada de feedbacks (FB-EXE-02); DEC-528 | aprovado |
 | RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | 1ª rodada de feedbacks (FB-EXE-11); DEC-528 | aprovado |
 | RF-SAU-EXECUCAO-013 | Carga na unidade do usuário | 1ª rodada de feedbacks (CFG-02, unidades no treino); ADR-0082 | aprovado |
+| RF-SAU-EXECUCAO-014 | Escolher o som do fim do descanso | Pedido do Guilherme em 2026-12-19 (revisão r29) | aprovado |
 | RF-SAU-EXECUCAO-015 | Treino em andamento à vista nas telas principais | 1ª rodada de feedbacks (TRE-04) | aprovado |
 | RF-SAU-EXECUCAO-016 | Marcar a série por tempo com cronômetro ou contagem regressiva | pedido (2026-12-24) | aprovado |
 | RF-SAU-EXECUCAO-017 | Atualizar o treino pelo resumo de um treino já salvo | derivado (`RF-IA-TREINO-007` C06); decidido em 2026-12-24, PQ-1532 | aprovado |

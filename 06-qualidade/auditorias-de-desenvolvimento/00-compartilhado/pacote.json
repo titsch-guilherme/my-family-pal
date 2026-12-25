@@ -4,7 +4,7 @@
   "sha": "0d8c8a972",
   "itens": {
     "TELA:DadosEConexao": "025b2951c1eb445e",
-    "TELA:NavegacaoPrincipal": "ac513d4c61af2479",
+    "TELA:NavegacaoPrincipal": "0c1053d92ff36da2",
     "TELA:TecladoEFolhas": "5d77bc65d6cc0df2",
     "TEXTO:common.back": "9e6fd4d0027fdbd6",
     "TEXTO:common.cancel": "79493de11dd68b32",
@@ -330,6 +330,15 @@
       "sha": "82f77d2ea",
       "de": "54b9922dcbb00295",
       "para": "594410d15a44acd5"
+    },
+    {
+      "item": "TELA:NavegacaoPrincipal",
+      "classe": "decisao",
+      "ref": "DEC-1021",
+      "em": "2026-12-24T16:14:18",
+      "sha": "e0f470816",
+      "de": "ac513d4c61af2479",
+      "para": "0c1053d92ff36da2"
     },
     {
       "item": "TEXTO:shell.loadingModule",

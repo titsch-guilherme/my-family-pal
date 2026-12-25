@@ -1,8 +1,8 @@
 {
   "modulo": "01-identidade-e-familia",
-  "sha": "440b83eaed",
-  "base": "38ea7ac03593de26641f29ea32c4a7e16a9087d5",
-  "gerado_em": "2026-12-25T00:54:42",
+  "sha": "0def37dc3",
+  "base": "origin/main",
+  "gerado_em": "2026-12-24T22:35:35",
   "telas": {
     "AceitarConvite": {
       "hash": "2afdb0cd774a4d9c",
@@ -591,7 +591,7 @@
       "mudou": {}
     },
     "Preferencias": {
-      "hash": "418663da94a411b4",
+      "hash": "aba89e33aac1370d",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -622,7 +622,56 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "adulto": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "iphone": [
+          "compact",
+          "medium",
+          "large",
+          "expanded"
+        ],
+        "dependente": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ],
+        "idioma": [
+          "compact",
+          "expanded",
+          "medium",
+          "large"
+        ],
+        "unidades": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "unidadesGranular": [
+          "compact",
+          "expanded",
+          "large",
+          "medium"
+        ],
+        "treinos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "treinosErro": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "SobreApp": {
       "hash": "191845bd061605be",
@@ -727,7 +776,24 @@
       "mudou": {}
     }
   },
-  "escopo": {},
+  "escopo": {
+    "Preferencias": {
+      "rfs": [
+        "RF-IDF-MEMBRO-011",
+        "RF-IDF-MEMBRO-012"
+      ],
+      "capacidades": [
+        "cadastro-de-membros"
+      ],
+      "telas_sem_mudanca": [
+        "Convite",
+        "Dependente",
+        "InicioDependente",
+        "MembroPendente",
+        "PerfilAdulto"
+      ]
+    }
+  },
   "achados": [
     {
       "checagem": "irmao",
@@ -766,8 +832,8 @@
   "aceitos": [],
   "resumo": {
     "telas": 21,
-    "celulas": 644,
-    "telas_mudadas": 0,
+    "celulas": 648,
+    "telas_mudadas": 1,
     "bloqueios": 0,
     "conferir": 3,
     "aceitos": 0

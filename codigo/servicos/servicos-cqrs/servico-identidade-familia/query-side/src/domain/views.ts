@@ -102,6 +102,7 @@ export interface PreferencesView {
         readonly food: 'metric' | 'us';
       } | null>
     | undefined;
+  readonly restSound?: TimedView<'classic' | 'low' | null> | undefined;
   readonly homeBestStreak?: TimedView<number> | undefined;
   readonly notices?: ReadonlyArray<{ readonly key: string; readonly dismissed: boolean; readonly updatedAt: string }> | undefined;
 }
@@ -115,6 +116,7 @@ export const myPreferences = (p: PreferencesView | undefined) => ({
     : {}),
   ...(p?.language ? { language: { value: p.language.value, updatedAt: p.language.updatedAt } } : {}),
   ...(p?.units ? { units: { value: p.units.value, updatedAt: p.units.updatedAt } } : {}),
+  ...(p?.restSound ? { restSound: { value: p.restSound.value, updatedAt: p.restSound.updatedAt } } : {}),
   ...(p?.homeBestStreak ? { homeBestStreak: { value: p.homeBestStreak.value, updatedAt: p.homeBestStreak.updatedAt } } : {}),
   dismissedNotices: (p?.notices ?? []).filter((n) => n.dismissed).map((n) => ({ key: n.key, dismissedAt: n.updatedAt })),
 });
