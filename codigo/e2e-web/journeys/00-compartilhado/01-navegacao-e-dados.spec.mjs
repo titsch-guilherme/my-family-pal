@@ -16,17 +16,15 @@
 //   RF-APP-DADOS-001 · C01 Abrir com o que está guardado
 //   RF-APP-DADOS-002 · C04 Computador
 //   RF-APP-DADOS-003 · C03 Com conexão, sem aviso de dado antigo
-// The journey does not depend on "Assistente": its module is being hidden in the dev web-app (PR 174), so the
-// journey neither opens it nor counts it in the order. The cases that need the five destinations, or a module that
-// is not there, are not covered, with the reason in the matrix.
+// The dev web-app shows the five destinations, "Assistente" included (DEC-1651).
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 
 const ADMIN = 'Ana Teste';
-const DEFAULT = ['Início', 'Alimentação', 'Saúde', 'Família'];
-const NOT_DESTINATIONS = ['Treinos', 'Objetivos', 'Medidas', 'Cardápio', 'Diário', 'Receitas', 'Alimentos', 'Assistente'];
+const DEFAULT = ['Início', 'Alimentação', 'Saúde', 'Assistente', 'Família'];
+const NOT_DESTINATIONS = ['Treinos', 'Objetivos', 'Medidas', 'Cardápio', 'Diário', 'Receitas', 'Alimentos'];
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
 const dest = (page, name) => nav(page).getByRole('link', { name, exact: true });
-/** The destinations of the main navigation, in the order shown, without the sections of the open destination and without "Assistente" (see above). */
+/** The destinations of the main navigation, in the order shown, without the sections of the open destination. */
 const destinations = async (page) => (await nav(page).getByRole('link').allInnerTexts()).map((t) => t.trim()).filter((t) => !NOT_DESTINATIONS.includes(t));
 const sections = (page) => page.getByRole('navigation', { name: 'Seções de saúde' });
 const whose = (page) => page.getByRole('group', { name: /^De quem são/ });
@@ -67,7 +65,7 @@ test('[RF-APP-NAV-001][RF-APP-NAV-003][RF-APP-NAV-004][RF-APP-NAV-005][RF-APP-NA
     // sections: the person answers it first.
     await page.getByRole('region', { name: 'Consentimento de cookies' }).getByRole('button', { name: 'Recusar' }).click();
     await expect(page.getByRole('region', { name: 'Consentimento de cookies' })).toHaveCount(0);
-    for (const [name, url] of [['Alimentação', 'diary'], ['Saúde', 'workouts'], ['Família', 'family'], ['Início', 'home']]) {
+    for (const [name, url] of [['Alimentação', 'diary'], ['Saúde', 'workouts'], ['Assistente', 'assistant'], ['Família', 'family'], ['Início', 'home']]) {
       await dest(page, name).click();
       await expect(page).toHaveURL(new RegExp(`${app}${url}$`));
       await expect(nav(page)).toBeVisible();
@@ -281,7 +279,7 @@ test('[RF-APP-NAV-001][RF-APP-NAV-003][RF-APP-NAV-004][RF-APP-NAV-005][RF-APP-NA
     await expect(page.getByRole('button', { name: 'Restaurar padrão' })).toBeDisabled();
     await page.getByRole('button', { name: 'Mover Saúde para cima' }).click();
     await page.getByRole('button', { name: 'Salvar' }).click();
-    const custom = ['Início', 'Saúde', 'Alimentação', 'Família'];
+    const custom = ['Início', 'Saúde', 'Alimentação', 'Assistente', 'Família'];
     await expect.poll(() => destinations(page)).toEqual(custom);
     await page.reload();
     await expect(nav(page)).toBeVisible();

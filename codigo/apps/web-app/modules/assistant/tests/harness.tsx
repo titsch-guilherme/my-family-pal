@@ -10,7 +10,7 @@ import { ActionsPage } from '../src/adapters/inbound/ui/ActionsPage.tsx';
 import { AssistantPage } from '../src/adapters/inbound/ui/AssistantPage.tsx';
 import { ConversationsPage } from '../src/adapters/inbound/ui/ConversationsPage.tsx';
 import { AssistantDependenciesProvider } from '../src/di/assistant-dependencies.tsx';
-import type { AssistantAction, AssistantGateway, AssistantRequest, AssistantStart, ConversationSummary } from '../src/domain/assistant-gateway.ts';
+import type { AssistantAction, AssistantGateway, AssistantRequest, AssistantStart, ConversationSummary, SharedInvite } from '../src/domain/assistant-gateway.ts';
 import type { AnswerEvent, Conversation, Decision, Feedback, NoticePart, Resolution, UndoResult } from '../src/domain/conversation.ts';
 import type { Workout, WorkoutSet, WorkoutSummary } from '../src/domain/workout.ts';
 import type { WorkoutDevice, WorkoutGateway } from '../src/domain/workout-gateway.ts';
@@ -142,6 +142,12 @@ export class ScriptedGateway implements AssistantGateway {
   undo = (actionId: string) => {
     this.undone.push(actionId);
     return this.undoResult;
+  };
+  readonly invitesRead: string[] = [];
+  inviteAnswer: SharedInvite | Error = new Error('not scripted');
+  invite = (inviteId: string) => {
+    this.invitesRead.push(inviteId);
+    return this.inviteAnswer instanceof Error ? Promise.reject(this.inviteAnswer) : Promise.resolve(this.inviteAnswer);
   };
   readonly ratings: [string, Feedback][] = [];
   rateResult: () => Promise<void> = () => Promise.resolve();

@@ -17,7 +17,7 @@ import { count, longDay, shortDay, suggestionText } from './labels.ts';
 import { t } from './texts.ts';
 import { useCoach } from './use-coach.ts';
 import { usePhoto } from './use-photo.tsx';
-import { isBlocked, useAssistantStart, useTalk } from './use-talk.ts';
+import { isBlocked, useAssistantStart, useEffectsOf, useTalk } from './use-talk.ts';
 import { WorkoutPanel } from './WorkoutPanel.tsx';
 import './assistant.css';
 
@@ -61,6 +61,7 @@ export function AssistantPage() {
   const online = useOnlineStatus();
   const { data: start, error: startError, isFetching: checking, refetch } = useAssistantStart();
   const { talk, conversation } = useTalk(online);
+  useEffectsOf(conversation);
   const { coach, state: workout } = useCoach(conversation, online);
   const typing = useKeyboardOpen();
   const session = useOptionalSession();

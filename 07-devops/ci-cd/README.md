@@ -49,9 +49,9 @@ flowchart LR
 | `ci-servicos.yml` | `codigo/servicos/servicos-cqrs/**`, `codigo/pacotes/service-kit/**`, `codigo/contratos/**`, base | Linux + DynamoDB Local | Todos os lados de todos os serviços num **job só** (`DEC-1691`); seção 3.2 |
 | `ci-api-agente.yml` | `codigo/servicos/api-agente/**`, `service-kit`, contratos, base | Linux | Seção 3.3 |
 | `ci-mcp-backoffice.yml` | `codigo/servicos/mcp-backoffice/**`, serviços, `service-kit`, contratos, base | Linux | Typecheck, test e pacote do Lambda |
-| `ci-contratos.yml` | `codigo/contratos/**` | Linux | Seção 3.6 |
-| `ci-infra.yml` | `codigo/infra/**` | Linux | Seção 3.5 |
-| `ci-docs.yml` | `**/*.md`, `.github/**` | Linux | Links relativos e front matter (templates de PR são exceção) |
+| `ci-contratos.yml` | `codigo/contratos/**` | Linux | Seção 3.6. Na `main`, só quando um caminho do filtro muda (`on.push.paths`); uma execução roda e só a mais nova espera (`DEC-1693`) |
+| `ci-infra.yml` | `codigo/infra/**` | Linux | Seção 3.5. Na `main`, só quando um caminho do filtro muda (`on.push.paths`); uma execução roda e só a mais nova espera (`DEC-1693`) |
+| `ci-docs.yml` | `**/*.md`, `.github/**` | Linux | Links relativos e front matter (templates de PR são exceção). Na `main`, uma execução roda e só a mais nova espera (`DEC-1693`) |
 | `deploy-dev.yml` | push em `main` | Linux | Seção 4 |
 | `deploy-prod.yml` | manual | Linux | Seção 4 |
 | `deploy-platform.yml` | manual | Linux | Apps `org` (conta de gerenciamento) e `platform` (`mfp-security`, `mfp-shared`): synth, diff no resumo e deploy com aprovação no Environment `org` ou `platform` (seção 3.5) |

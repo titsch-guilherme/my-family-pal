@@ -7,13 +7,15 @@ import { BRANDED_MANIFEST } from '../src/main/branded-catalog-load.ts';
 import { assertNoLocalCode } from '../../../scripts/lambda-guard.ts';
 
 // `lambda`: the families' command API. `admin-command`: the families' data for the operators. `management`: the operators' base catalog (ADR-0061).
-// `catalog-batch`: goes through the lines of the operators' batches. `base-catalog-load`: the loads applied at deploy (ADR-0074), with the artifacts next to it.
+// `catalog-batch`: goes through the lines of the operators' batches. `base-food-recipes`: the families' recipes after a correction of the base catalog.
+// `base-catalog-load`: the loads applied at deploy (ADR-0074), with the artifacts next to it.
 // `branded-catalog-load`: the same for the branded products, whose artifact is in S3 and only the manifest goes along.
 const functions = {
   lambda: 'src/main/lambda.ts',
   'admin-command': 'src/main/admin-lambda.ts',
   management: 'src/main/management-lambda.ts',
   'catalog-batch': 'src/main/catalog-batch-lambda.ts',
+  'base-food-recipes': 'src/main/base-food-recipes-lambda.ts',
   'base-catalog-load': 'src/main/base-catalog-load-lambda.ts',
   'branded-catalog-load': 'src/main/branded-catalog-load-lambda.ts',
 } as const;
