@@ -563,6 +563,258 @@
       "origem": "maestro"
     },
     {
+      "arquivo": "and-conta-bloqueada-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "ContaBloqueada",
+      "estado": "padrao",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Sua conta está bloqueada",
+      "roteiro": "conta-bloqueada",
+      "dados": "app com adaptadores simulados",
+      "sha": "6243567424",
+      "capturado_em": "2026-12-25T01:23:36",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-conta-bloqueada-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "ContaBloqueada",
+      "estado": "padrao",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sua conta está bloqueada",
+      "roteiro": "conta-bloqueada",
+      "dados": "app com adaptadores simulados",
+      "sha": "6243567424",
+      "capturado_em": "2026-12-25T01:23:36",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-conta-bloqueada-copiado-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "ContaBloqueada",
+      "estado": "copiado",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Endereço do suporte copiado",
+      "roteiro": "conta-bloqueada-copiado",
+      "dados": "app com adaptadores simulados",
+      "sha": "6243567424",
+      "capturado_em": "2026-12-25T01:23:36",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-conta-bloqueada-copiado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "ContaBloqueada",
+      "estado": "copiado",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Endereço do suporte copiado",
+      "roteiro": "conta-bloqueada-copiado",
+      "dados": "app com adaptadores simulados",
+      "sha": "6243567424",
+      "capturado_em": "2026-12-25T01:23:36",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-conta-bloqueada-copiado-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "ContaBloqueada",
+      "estado": "copiado",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Endereço do suporte copiado",
+      "roteiro": "conta-bloqueada-copiado",
+      "dados": "app com adaptadores simulados",
+      "sha": "6243567424",
+      "capturado_em": "2026-12-25T01:23:36",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-conta-bloqueada-copiado-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "ContaBloqueada",
+      "estado": "copiado",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Endereço do suporte copiado",
+      "roteiro": "conta-bloqueada-copiado",
+      "dados": "app com adaptadores simulados",
+      "sha": "6243567424",
+      "capturado_em": "2026-12-25T01:23:36",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-conta-bloqueada-copiado-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "ContaBloqueada",
+      "estado": "copiado",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Endereço do suporte copiado",
+      "roteiro": "conta-bloqueada-copiado",
+      "dados": "app com adaptadores simulados",
+      "sha": "6243567424",
+      "capturado_em": "2026-12-25T01:23:36",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-conta-bloqueada-copiado-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "ContaBloqueada",
+      "estado": "copiado",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Endereço do suporte copiado",
+      "roteiro": "conta-bloqueada-copiado",
+      "dados": "app com adaptadores simulados",
+      "sha": "6243567424",
+      "capturado_em": "2026-12-25T01:23:36",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-conta-bloqueada-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "ContaBloqueada",
+      "estado": "padrao",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Sua conta está bloqueada",
+      "roteiro": "conta-bloqueada",
+      "dados": "app com adaptadores simulados",
+      "sha": "6243567424",
+      "capturado_em": "2026-12-25T01:23:36",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-conta-bloqueada-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "ContaBloqueada",
+      "estado": "padrao",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Sua conta está bloqueada",
+      "roteiro": "conta-bloqueada",
+      "dados": "app com adaptadores simulados",
+      "sha": "6243567424",
+      "capturado_em": "2026-12-25T01:23:36",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-conta-bloqueada-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "ContaBloqueada",
+      "estado": "padrao",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Sua conta está bloqueada",
+      "roteiro": "conta-bloqueada",
+      "dados": "app com adaptadores simulados",
+      "sha": "6243567424",
+      "capturado_em": "2026-12-25T01:23:36",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-conta-bloqueada-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "ContaBloqueada",
+      "estado": "padrao",
+      "rfs": [
+        "RF-IDF-AUTH-012"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-012:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Sua conta está bloqueada",
+      "roteiro": "conta-bloqueada",
+      "dados": "app com adaptadores simulados",
+      "sha": "6243567424",
+      "capturado_em": "2026-12-25T01:23:36",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-adicionar-dependente-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
