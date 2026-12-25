@@ -10,5 +10,7 @@ status: ativo
 - **Telas:** prontas em branch local, com os protótipos das fichas alinhados aos requisitos (DIV-1400, DEC-1400) e a r20 aprovada pelo responsável em 2026-12-24 11:42 UTC. Entram no PR seguinte.
 - 2026-12-24 12:55 UTC: `main` trazida com o `@mfp/admin-kit` (PR 523); o PR deste serviço fica pronto para revisão.
 - **Revelar e dados do membro, nos serviços:** `AdminRevealSensitiveData` na identidade (dois passos, 30 minutos, evento `SensitiveDataRevealed`) e `AdminGetMemberData` na alimentação e na saúde, que guardam a cópia da revelação (DEC-1410, a revisar pelo responsável). As telas vêm nos PRs seguintes.
-- **Falta:** os PRs das telas e da linha do tempo e as jornadas E2E.
+- **Forma de entrar na ficha:** a revisão do PR 521 achou que a ficha dizia sempre "Google"; agora vem do login de cada conta (DEC-1411), no PR das telas.
+- **Telas da busca e das fichas:** no PR delas, com 18 capturas entre 95% e 99%. O protótipo da ficha da família perdeu o botão da ficha do usuário para dependente sem conta (DIV-1405), e a captura `bko-ficha-usuario-ficha` encerra um dos adiamentos da DEC-1467.
+- **Falta:** o PR do revelar, da linha do tempo e dos dados do membro, e as jornadas E2E.
 - Faixa desta frente: 1400 a 1419 para DEC, DIV e PQ; rodadas r20 a r29.

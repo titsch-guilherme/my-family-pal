@@ -1,7 +1,7 @@
 {
   "modulo": "01-identidade-e-familia",
-  "sha": "753234b5",
-  "gerado_em": "2026-12-14T12:41:45",
+  "sha": "df7aa76b7",
+  "gerado_em": "2026-12-24T17:38:08",
   "tamanhos": [
     "compact",
     "medium",
@@ -90,6 +90,25 @@
         "catalogo": 44,
         "dado": 4,
         "fora": 1
+      },
+      "bloqueios": 0
+    },
+    "ContaBloqueada": {
+      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/ContaBloqueada/ContaBloqueada.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "89fac528de053e9f",
+      "estados": [
+        "padrao",
+        "copiado"
+      ],
+      "renderizacoes": 8,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 9,
+        "dado": 0,
+        "fora": 0
       },
       "bloqueios": 0
     },
@@ -224,7 +243,7 @@
     "Dependente": {
       "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Dependente/Dependente.dc.html",
       "etapa": "3-aprovado",
-      "hash": "d54e82b53c7cd05c",
+      "hash": "07a2769fb91d2788",
       "estados": [
         "criado",
         "semConta",
@@ -234,14 +253,15 @@
         "confirmarDesvincular",
         "confirmarConverter",
         "confirmarRemover",
-        "editarNome"
+        "editarNome",
+        "padroesTreino"
       ],
-      "renderizacoes": 36,
+      "renderizacoes": 40,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 52,
+        "catalogo": 60,
         "dado": 1,
         "fora": 0
       },
@@ -295,7 +315,7 @@
     "FamiliaAdaptativa": {
       "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html",
       "etapa": "3-aprovado",
-      "hash": "e534cb1f71418dc1",
+      "hash": "fa766047a0ca5341",
       "estados": [
         "nenhum",
         "guilherme",
@@ -318,23 +338,18 @@
         }
       ],
       "aceitos": [],
-      "textos_fora": [
-        {
-          "texto": "guilherme@example.test",
-          "estado": "guilherme"
-        }
-      ],
+      "textos_fora": [],
       "textos": {
-        "catalogo": 67,
+        "catalogo": 75,
         "dado": 5,
-        "fora": 1
+        "fora": 0
       },
       "bloqueios": 1
     },
     "InicioDependente": {
       "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/InicioDependente.dc.html",
       "etapa": "3-aprovado",
-      "hash": "ff26a0437dc53e43",
+      "hash": "97c1671d94862cb7",
       "estados": [
         "inicio",
         "salvo",
@@ -347,7 +362,7 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 43,
+        "catalogo": 45,
         "dado": 4,
         "fora": 0
       },
@@ -356,17 +371,16 @@
     "Login": {
       "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Login/Login.dc.html",
       "etapa": "3-aprovado",
-      "hash": "c779fc9595559c67",
+      "hash": "320b0647ca63f6dc",
       "estados": [
         "primeiro",
         "comFamilia",
         "carregando",
         "erro",
         "sessao",
-        "bloqueada",
         "devRestrito"
       ],
-      "renderizacoes": 28,
+      "renderizacoes": 24,
       "achados": [
         {
           "checagem": "estado",
@@ -380,7 +394,7 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 13,
+        "catalogo": 11,
         "dado": 0,
         "fora": 0
       },
@@ -455,7 +469,7 @@
     "PerfilAdulto": {
       "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html",
       "etapa": "3-aprovado",
-      "hash": "229b991fe99d31c4",
+      "hash": "5f1c77950dd9f3fb",
       "estados": [
         "adminVeMembro",
         "adminVeAdmin",
@@ -485,18 +499,39 @@
       "aceitos": [],
       "textos_fora": [
         {
-          "texto": "guilherme@example.test",
-          "estado": "proprioAdmin"
-        },
-        {
           "texto": "marina@example.test",
           "estado": "proprioMembro"
         }
       ],
       "textos": {
-        "catalogo": 74,
-        "dado": 2,
-        "fora": 2
+        "catalogo": 82,
+        "dado": 3,
+        "fora": 1
+      },
+      "bloqueios": 0
+    },
+    "Preferencias": {
+      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Preferencias/Preferencias.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "418663da94a411b4",
+      "estados": [
+        "adulto",
+        "iphone",
+        "dependente",
+        "idioma",
+        "unidades",
+        "unidadesGranular",
+        "treinos",
+        "treinosErro"
+      ],
+      "renderizacoes": 32,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 53,
+        "dado": 0,
+        "fora": 0
       },
       "bloqueios": 0
     },
@@ -586,9 +621,9 @@
     }
   },
   "resumo": {
-    "telas": 19,
-    "estados": 151,
-    "renderizacoes": 604,
+    "telas": 21,
+    "estados": 161,
+    "renderizacoes": 644,
     "bloqueios": 5,
     "aceitos": 0,
     "por_checagem": {
@@ -599,9 +634,9 @@
       "estado": 5
     },
     "textos": {
-      "catalogo": 678,
-      "dado": 31,
-      "fora": 12
+      "catalogo": 764,
+      "dado": 32,
+      "fora": 10
     }
   }
 }

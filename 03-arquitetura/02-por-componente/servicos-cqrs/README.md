@@ -112,7 +112,7 @@ Convenção em [ADR-0036](../../01-sistema/02-decisoes-adr/0036-workflows-github
 
 | Item | Definição |
 |---|---|
-| Workflow | `.github/workflows/ci-servicos.yml` com **matriz por serviço** (`servico-identidade-familia`, `servico-alimentacao`, `servico-saude`, mais o `_template-servico`), filtro de caminho `codigo/servicos/servicos-cqrs/**` e `codigo/pacotes/service-kit/**`; só os serviços alterados entram na matriz (mudança no `service-kit` roda todos). `ci-contratos.yml` valida `codigo/contratos/**` e roda os serviços que dependem do contrato alterado. Usa `_node.yml` |
+| Workflow | `.github/workflows/ci-servicos.yml` num **job só** com todos os serviços e o `_template-servico`, achados pelo caminho (`DEC-1691`), filtro de caminho `codigo/servicos/servicos-cqrs/**` e `codigo/pacotes/service-kit/**`; quando um desses caminhos muda, rodam todos. `ci-contratos.yml` valida `codigo/contratos/**` e roda os serviços que dependem do contrato alterado. Usa `_node.yml` |
 | Na CI | Tudo: checagem de arquitetura (`lint`), `typecheck`, testes de domínio/aplicação, testes HTTP com `app.inject` e adaptadores em memória, testes do adaptador DynamoDB contra DynamoDB local (container no runner), `build` (esbuild) |
 | Só local | Nada obrigatório |
 | Template de PR | `.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md` (Definition of Done: contrato no catálogo e em `codigo/contratos/`, idempotência, autorização, logs sem PII) |
