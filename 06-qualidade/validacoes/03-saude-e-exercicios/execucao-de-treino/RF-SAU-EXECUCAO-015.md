@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-
 afeta: []
 rf: RF-SAU-EXECUCAO-015
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # Validação — RF-SAU-EXECUCAO-015 Treino em andamento à vista nas telas principais
@@ -27,7 +27,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Tela larga` | `ad0485f10249bb2e` | E1 |
 | Cenário | `Sessão de outro membro` | `46eb3984ba3436d1` | E1 |
 | Cenário | `Leitor de tela` | `e1afa37463292873` | E1 |
-| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `6f96ab9e4556e274` | E1 |
+| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `b83463a6528ec41e` | E4 |
 | Tela | `saude-e-exercicios/Objetivos` | `d41b5bf0cb2d1786` | E1 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
@@ -55,39 +55,39 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Cartão Continuar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E2 | passou |
-| C01 Cartão Continuar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Cartão Continuar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E4 | passou |
+| C01 Cartão Continuar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E4 | passou |
 | C01 Cartão Continuar | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
-| C01 Cartão Continuar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao015Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C01 Cartão Continuar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSessionBarTest.kt` | Local (JVM, Gradle) | E3 | passou |
-| C01 Cartão Continuar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/NavigationSectionsMockedTest.kt` | Local (JVM, Gradle) | E3 | passou |
-| C01 Cartão Continuar | and | screenshot (Roborazzi) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/capturas/GoalsScreenshotTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C01 Cartão Continuar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao015Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C01 Cartão Continuar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSessionBarTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C01 Cartão Continuar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/NavigationSectionsMockedTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C01 Cartão Continuar | and | screenshot (Roborazzi) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/capturas/GoalsScreenshotTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C01 Cartão Continuar | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
-| C02 Onde não aparece | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E2 | passou |
-| C02 Onde não aparece | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E2 | passou |
-| C02 Onde não aparece | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao015Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C02 Onde não aparece | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/NavigationSectionsMockedTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 Onde não aparece | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E4 | passou |
+| C02 Onde não aparece | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E4 | passou |
+| C02 Onde não aparece | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao015Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C02 Onde não aparece | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/NavigationSectionsMockedTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C02 Onde não aparece | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
-| C03 Descanso correndo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Descanso correndo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E4 | passou |
 | C03 Descanso correndo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
-| C03 Descanso correndo | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao015Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C03 Descanso correndo | and | screenshot (Roborazzi) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/capturas/GoalsScreenshotTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C03 Descanso correndo | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao015Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C03 Descanso correndo | and | screenshot (Roborazzi) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/capturas/GoalsScreenshotTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C03 Descanso correndo | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
-| C04 Pausado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E2 | passou |
-| C04 Pausado | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao015Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C04 Pausado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E4 | passou |
+| C04 Pausado | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao015Test.kt` | Local (JVM, Gradle) | E4 | passou |
 | C04 Pausado | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
-| C05 Tela larga | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Tela larga | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E4 | passou |
 | C05 Tela larga | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
-| C05 Tela larga | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSessionBarTest.kt` | Local (JVM, Gradle) | E3 | passou |
-| C05 Tela larga | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/NavigationSectionsMockedTest.kt` | Local (JVM, Gradle) | E3 | passou |
-| C05 Tela larga | and | screenshot (Roborazzi) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/capturas/GoalsScreenshotTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C05 Tela larga | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSessionBarTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C05 Tela larga | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/NavigationSectionsMockedTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C05 Tela larga | and | screenshot (Roborazzi) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/capturas/GoalsScreenshotTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C05 Tela larga | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
-| C06 Sessão de outro membro | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E2 | passou |
-| C06 Sessão de outro membro | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao015Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C06 Sessão de outro membro | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E4 | passou |
+| C06 Sessão de outro membro | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao015Test.kt` | Local (JVM, Gradle) | E4 | passou |
 | C06 Sessão de outro membro | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
-| C07 Leitor de tela | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E2 | passou |
-| C07 Leitor de tela | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao015Test.kt` | Local (JVM, Gradle) | E3 | passou |
-| C07 Leitor de tela | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSessionBarTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C07 Leitor de tela | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-015.test.tsx` | Local (Vitest) | E4 | passou |
+| C07 Leitor de tela | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao015Test.kt` | Local (JVM, Gradle) | E4 | passou |
+| C07 Leitor de tela | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpSessionBarTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C07 Leitor de tela | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
 
 ## 2. Execuções
@@ -99,6 +99,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-23 | `da03318d4` | Local Linux (nuvem): Vitest (web-app: workouts 310, shell 138, ui-web 94, web-navigation 56), teclado 16 e capturas no Chromium | passou | branch `claude/cartao-continuar` (TRE-04, cartão Continuar no web); [PR 441](https://github.com/titsch-guilherme/my-family-pal/pull/441) |
 | E2 | 2026-12-24 | `e58a3fcd4` | Local Linux (nuvem): Vitest (web-app: workouts 316, shell 150, ui-web 119, web-navigation 60), teclado 16 e capturas no Chromium | passou | [PR 441](https://github.com/titsch-guilherme/my-family-pal/pull/441), com a main de 2026-12-24 |
 | E3 | 2026-12-24 | `657179fcf` | Local Linux (nuvem), JVM/Gradle: suíte do 03 (811) e do 00 com o app (1307); 6 capturas Roborazzi de Objetivos, de 98,7% a 99,2% do protótipo | passou | [PR 545](https://github.com/titsch-guilherme/my-family-pal/pull/545), só o Android |
+| E4 | 2026-12-25 | `750860444` | Local Linux (nuvem), com a main de 2026-12-25: JVM/Gradle (suíte do 03 827, do 00 com o app 1333), 6 capturas Roborazzi de 98,7% a 99,2%; Vitest do web-app (workouts 400, shell 156). As capturas do web não foram refeitas (seguem na E2): o contrato só mudou o máximo de `durationSeconds`, que o cartão não mostra | passou | [PR 545](https://github.com/titsch-guilherme/my-family-pal/pull/545) |
 
 ## 3. RNF verificados junto
 
@@ -113,6 +114,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 |---|---|---|---|---|---|
 | V1 | 2026-12-23 | validação inicial | C01, C02, C03, C04, C05, C06, C07 | — | E1 |
 | V2 | 2026-12-24 | Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03, C04, C05, C06, C07 | — | E2 |
+| V3 | 2026-12-25 | Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` 6f96ab9e→b83463a6 | C01, C02, C03, C04, C05, C06, C07 | — | E4 |
 
 ## 5. Critérios retirados
 
