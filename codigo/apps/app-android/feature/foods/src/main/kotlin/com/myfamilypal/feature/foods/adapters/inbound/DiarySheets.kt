@@ -118,7 +118,7 @@ internal fun EditEntryScreen(
     onClose: () -> Unit,
 ) {
     val res = LocalContext.current.resources
-    var quantity by remember(entry.entryId) { mutableStateOf(FoodsFormat.num(entry.quantity ?: 1.0, 2)) }
+    var quantity by remember(entry.entryId) { mutableStateOf(FoodsFormat.fieldQuantity(entry.quantity ?: 1.0)) }
     var measureId by remember(entry.entryId) { mutableStateOf(entry.measureId.orEmpty()) }
     var meal by remember(entry.entryId) { mutableStateOf(entry.meal) }
     val hasQuantity = entry.kind != EntryKind.Quick

@@ -5,8 +5,12 @@ import com.myfamilypal.feature.foods.domain.Meal
 import com.myfamilypal.feature.foods.domain.PlannedMeal
 import com.myfamilypal.feature.foods.fake.DIARY_TODAY
 import com.myfamilypal.feature.foods.domain.EntryKind
+import com.myfamilypal.feature.foods.adapters.inbound.DiaryFormat
+import com.myfamilypal.feature.foods.adapters.inbound.FoodsFormat
+import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 class RfAliDiario006Test : FoodsScreenTest() {
     private fun planned(member: String) = s.world.state.diary.entries.filter { it.memberId == member && it.entry.kind == EntryKind.Planned && it.entry.name == "Omelete de legumes" }
@@ -97,5 +101,36 @@ class RfAliDiario006Test : FoodsScreenTest() {
         assertEquals(270.0, DiaryRules.swapQuantity(350.0, 1.3, DiaryRules.quantityStep("gram"), 100.0))
         assertEquals(0.25, DiaryRules.swapQuantity(5.0, 115.0, 0.25, 1.0))
         assertEquals(100.0, DiaryRules.swapQuantity(0.0, 1.3, 5.0, 100.0))
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-006) C05 Trocar um item - acima de mil gramas a sugestão registra a quantidade inteira`() {
+        val dinner = s.world.state.diary.planned.getValue("guilherme").getValue(DIARY_TODAY).single()
+        s.world.state.diary.planned["guilherme"] = mapOf(DIARY_TODAY to listOf(dinner.copy(portion = 3.0, kcal = 4000.0)))
+        s.diary()
+        s.click("Comi o planejado")
+        s.tap("Trocar Omelete de legumes")
+        s.type("Buscar alimento ou receita", "arroz")
+        s.click("Arroz branco cozido")
+        s.click("Medida")
+        s.clickLast("gramas")
+        // Without the thousands separator, which the field would read back as a decimal.
+        val suggested = s.valueOf("Quantidade")
+        assertTrue(suggested.toDouble() > 1_000, suggested)
+        s.click("Registrar tudo")
+        assertEquals(suggested.toDouble(), s.world.state.diary.entries.last().entry.quantity)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-008) a quantidade no campo não leva separador de milhar`() {
+        for (language in listOf("pt-BR", "en-US")) {
+            val before = Locale.getDefault()
+            try {
+                Locale.setDefault(Locale.forLanguageTag(language))
+                for (q in listOf(1_250.0, 9_999.0, 1.25, 0.5, 100.0)) assertEquals(q, DiaryFormat.parseQuantity(FoodsFormat.fieldQuantity(q)), "$language $q")
+            } finally {
+                Locale.setDefault(before)
+            }
+        }
     }
 }

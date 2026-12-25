@@ -222,8 +222,10 @@ internal fun DiaryScreen(
                 if (day.canLog) {
                     MfpListItem(title = stringResource(R.string.diary_copy_meal_from_other_day), onClick = {
                         moreOpen = false
-                        actions.loadCopySources(day.meal)
-                        copyTo = day.meal
+                        if (actions.canChange()) {
+                            actions.loadCopySources(day.meal)
+                            copyTo = day.meal
+                        }
                     })
                 }
             }

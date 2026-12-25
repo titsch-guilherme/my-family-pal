@@ -37,6 +37,17 @@ internal object FoodsFormat {
         roundingMode = RoundingMode.HALF_UP // as the web-app and the service; Java's default goes to the even neighbor
     }.format(value)
 
+    /**
+     * A quantity inside its field: as [num], without the thousands separator, which `DiaryFormat.parseQuantity` would read
+     * back as a decimal ("1.250" as 1,25).
+     */
+    fun fieldQuantity(value: Double): String = NumberFormat.getNumberInstance(locale()).apply {
+        maximumFractionDigits = 2
+        minimumFractionDigits = 0
+        isGroupingUsed = false
+        roundingMode = RoundingMode.HALF_UP
+    }.format(value)
+
     /** Grams on a list or legend: whole grams from 1 g, one decimal below ("25 g", "0,3 g"). */
     fun grams(value: Double): String = num(value, if (abs(value) < 1 && value != 0.0) 1 else 0)
 
