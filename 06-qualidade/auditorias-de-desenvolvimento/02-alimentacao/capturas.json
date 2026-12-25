@@ -33369,8 +33369,8 @@
       "descricao": "Ações da receita",
       "roteiro": "receitas-acoes",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:47",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:01:58",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33389,8 +33389,8 @@
       "descricao": "Ações da receita",
       "roteiro": "receitas-acoes",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:47",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:01:58",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33409,8 +33409,8 @@
       "descricao": "Ações da receita",
       "roteiro": "receitas-acoes",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:47",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:01:58",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33429,8 +33429,8 @@
       "descricao": "Ações da receita",
       "roteiro": "receitas-acoes",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:47",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:01:58",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33449,8 +33449,8 @@
       "descricao": "Ações da receita",
       "roteiro": "receitas-acoes",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:47",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:01:58",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33469,8 +33469,8 @@
       "descricao": "Ações da receita",
       "roteiro": "receitas-acoes",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:47",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:01:58",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33489,8 +33489,8 @@
       "descricao": "Ações da receita",
       "roteiro": "receitas-acoes",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:01:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33509,8 +33509,8 @@
       "descricao": "Ações da receita",
       "roteiro": "receitas-acoes",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:01:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33531,8 +33531,8 @@
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:01:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33553,8 +33553,8 @@
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:01:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33575,8 +33575,8 @@
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:01:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33597,8 +33597,8 @@
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:01:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33619,8 +33619,8 @@
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:01:59",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33641,8 +33641,8 @@
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33663,8 +33663,8 @@
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33685,8 +33685,8 @@
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33709,8 +33709,8 @@
       "descricao": "Receita: ingredientes, valores e nutrientes por porção",
       "roteiro": "receitas-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33733,8 +33733,8 @@
       "descricao": "Receita: ingredientes, valores e nutrientes por porção",
       "roteiro": "receitas-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33757,8 +33757,8 @@
       "descricao": "Receita: ingredientes, valores e nutrientes por porção",
       "roteiro": "receitas-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:00",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33781,8 +33781,8 @@
       "descricao": "Receita: ingredientes, valores e nutrientes por porção",
       "roteiro": "receitas-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33802,8 +33802,8 @@
       "descricao": "Receita com o selo nos ingredientes flexíveis",
       "roteiro": "receitas-detalhe-flexivel",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:13",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33823,8 +33823,8 @@
       "descricao": "Receita com o selo nos ingredientes flexíveis",
       "roteiro": "receitas-detalhe-flexivel",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:13",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33844,8 +33844,8 @@
       "descricao": "Receita com o selo nos ingredientes flexíveis",
       "roteiro": "receitas-detalhe-flexivel",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:14",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33865,8 +33865,8 @@
       "descricao": "Receita com o selo nos ingredientes flexíveis",
       "roteiro": "receitas-detalhe-flexivel",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:14",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33886,8 +33886,8 @@
       "descricao": "Receita com o selo nos ingredientes flexíveis",
       "roteiro": "receitas-detalhe-flexivel",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:14",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33907,8 +33907,8 @@
       "descricao": "Receita com o selo nos ingredientes flexíveis",
       "roteiro": "receitas-detalhe-flexivel",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:14",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33928,8 +33928,8 @@
       "descricao": "Receita com o selo nos ingredientes flexíveis",
       "roteiro": "receitas-detalhe-flexivel",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:14",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:01",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33949,8 +33949,8 @@
       "descricao": "Receita com o selo nos ingredientes flexíveis",
       "roteiro": "receitas-detalhe-flexivel",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:15",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33973,8 +33973,8 @@
       "descricao": "Receita: ingredientes, valores e nutrientes por porção",
       "roteiro": "receitas-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -33997,8 +33997,8 @@
       "descricao": "Receita: ingredientes, valores e nutrientes por porção",
       "roteiro": "receitas-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34021,8 +34021,8 @@
       "descricao": "Receita: ingredientes, valores e nutrientes por porção",
       "roteiro": "receitas-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34045,8 +34045,8 @@
       "descricao": "Receita: ingredientes, valores e nutrientes por porção",
       "roteiro": "receitas-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34066,8 +34066,8 @@
       "descricao": "Receitas do app, para adicionar à família",
       "roteiro": "receitas-do-app",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:16",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34087,8 +34087,8 @@
       "descricao": "Receitas do app, para adicionar à família",
       "roteiro": "receitas-do-app",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:16",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:02",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34108,8 +34108,8 @@
       "descricao": "Receita do app: ingredientes e valores, só leitura",
       "roteiro": "receitas-do-app-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:16",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34129,8 +34129,8 @@
       "descricao": "Receita do app: ingredientes e valores, só leitura",
       "roteiro": "receitas-do-app-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:17",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34150,8 +34150,8 @@
       "descricao": "Receita do app: ingredientes e valores, só leitura",
       "roteiro": "receitas-do-app-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:17",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34171,8 +34171,8 @@
       "descricao": "Receita do app: ingredientes e valores, só leitura",
       "roteiro": "receitas-do-app-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:17",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34192,8 +34192,8 @@
       "descricao": "Receita do app: ingredientes e valores, só leitura",
       "roteiro": "receitas-do-app-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:18",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34213,8 +34213,8 @@
       "descricao": "Receita do app: ingredientes e valores, só leitura",
       "roteiro": "receitas-do-app-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:18",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34234,8 +34234,8 @@
       "descricao": "Receita do app: ingredientes e valores, só leitura",
       "roteiro": "receitas-do-app-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:19",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34255,8 +34255,8 @@
       "descricao": "Receita do app: ingredientes e valores, só leitura",
       "roteiro": "receitas-do-app-detalhe",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:19",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34276,8 +34276,8 @@
       "descricao": "Receitas do app, para adicionar à família",
       "roteiro": "receitas-do-app",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:19",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:03",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34297,8 +34297,8 @@
       "descricao": "Receitas do app, para adicionar à família",
       "roteiro": "receitas-do-app",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:20",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34318,8 +34318,8 @@
       "descricao": "Receitas do app, para adicionar à família",
       "roteiro": "receitas-do-app",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:21",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34339,8 +34339,8 @@
       "descricao": "Receitas do app, para adicionar à família",
       "roteiro": "receitas-do-app",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:21",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34360,8 +34360,8 @@
       "descricao": "Receitas do app, para adicionar à família",
       "roteiro": "receitas-do-app",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:21",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34381,8 +34381,8 @@
       "descricao": "Receitas do app, para adicionar à família",
       "roteiro": "receitas-do-app",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:21",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34402,8 +34402,8 @@
       "descricao": "Editar receita",
       "roteiro": "receitas-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34423,8 +34423,8 @@
       "descricao": "Editar receita",
       "roteiro": "receitas-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:04",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34444,8 +34444,8 @@
       "descricao": "Editar receita",
       "roteiro": "receitas-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34465,8 +34465,8 @@
       "descricao": "Editar receita",
       "roteiro": "receitas-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34486,8 +34486,8 @@
       "descricao": "Editar receita",
       "roteiro": "receitas-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34507,8 +34507,8 @@
       "descricao": "Editar receita",
       "roteiro": "receitas-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34528,8 +34528,8 @@
       "descricao": "Editar receita",
       "roteiro": "receitas-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34549,8 +34549,8 @@
       "descricao": "Editar receita",
       "roteiro": "receitas-editar",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34570,8 +34570,8 @@
       "descricao": "Receita excluída",
       "roteiro": "receitas-excluida",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:05",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34591,8 +34591,8 @@
       "descricao": "Receita excluída",
       "roteiro": "receitas-excluida",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34612,8 +34612,8 @@
       "descricao": "Receita excluída",
       "roteiro": "receitas-excluida",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34633,8 +34633,8 @@
       "descricao": "Receita excluída",
       "roteiro": "receitas-excluida",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34654,8 +34654,8 @@
       "descricao": "Receita excluída",
       "roteiro": "receitas-excluida",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34675,8 +34675,8 @@
       "descricao": "Receita excluída",
       "roteiro": "receitas-excluida",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34696,8 +34696,8 @@
       "descricao": "Receita excluída",
       "roteiro": "receitas-excluida",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:48",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34717,8 +34717,8 @@
       "descricao": "Receita excluída",
       "roteiro": "receitas-excluida",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:06",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34738,8 +34738,8 @@
       "descricao": "Excluir receita que está no cardápio",
       "roteiro": "receitas-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:07",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34759,8 +34759,8 @@
       "descricao": "Excluir receita que está no cardápio",
       "roteiro": "receitas-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:07",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34780,8 +34780,8 @@
       "descricao": "Excluir receita que está no cardápio",
       "roteiro": "receitas-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:07",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34801,8 +34801,8 @@
       "descricao": "Excluir receita que está no cardápio",
       "roteiro": "receitas-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:07",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34822,8 +34822,8 @@
       "descricao": "Excluir receita que está no cardápio",
       "roteiro": "receitas-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:07",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34843,8 +34843,8 @@
       "descricao": "Excluir receita que está no cardápio",
       "roteiro": "receitas-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:07",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34864,8 +34864,8 @@
       "descricao": "Excluir receita que está no cardápio",
       "roteiro": "receitas-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:07",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34885,8 +34885,8 @@
       "descricao": "Excluir receita que está no cardápio",
       "roteiro": "receitas-excluir",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:07",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34908,8 +34908,8 @@
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:08",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34931,8 +34931,8 @@
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:08",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34954,8 +34954,8 @@
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:08",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34977,8 +34977,8 @@
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:08",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -34998,8 +34998,8 @@
       "descricao": "Ingrediente marcado como flexível",
       "roteiro": "receitas-ingrediente-flexivel",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:30",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:08",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35019,8 +35019,8 @@
       "descricao": "Ingrediente marcado como flexível",
       "roteiro": "receitas-ingrediente-flexivel",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:30",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:08",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35040,8 +35040,8 @@
       "descricao": "Ingrediente marcado como flexível",
       "roteiro": "receitas-ingrediente-flexivel",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:30",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:08",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35061,8 +35061,8 @@
       "descricao": "Ingrediente marcado como flexível",
       "roteiro": "receitas-ingrediente-flexivel",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:30",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:08",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35082,8 +35082,8 @@
       "descricao": "Ingrediente marcado como flexível",
       "roteiro": "receitas-ingrediente-flexivel",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:31",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35103,8 +35103,8 @@
       "descricao": "Ingrediente marcado como flexível",
       "roteiro": "receitas-ingrediente-flexivel",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:31",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35124,8 +35124,8 @@
       "descricao": "Ingrediente marcado como flexível",
       "roteiro": "receitas-ingrediente-flexivel",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:31",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35145,8 +35145,8 @@
       "descricao": "Ingrediente marcado como flexível",
       "roteiro": "receitas-ingrediente-flexivel",
       "dados": "app com adaptadores simulados",
-      "sha": "715fce194",
-      "capturado_em": "2026-12-25T01:50:32",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35168,8 +35168,8 @@
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35191,8 +35191,8 @@
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35214,8 +35214,8 @@
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:09",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35237,8 +35237,8 @@
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35261,8 +35261,8 @@
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35285,8 +35285,8 @@
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35309,8 +35309,8 @@
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35333,8 +35333,8 @@
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35357,8 +35357,8 @@
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35381,8 +35381,8 @@
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35405,8 +35405,8 @@
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35429,8 +35429,8 @@
       "descricao": "Receitas da família, com aviso de restrição",
       "roteiro": "receitas-lista",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:11",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35450,8 +35450,8 @@
       "descricao": "Sem receitas",
       "roteiro": "receitas-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:11",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35471,8 +35471,8 @@
       "descricao": "Sem receitas",
       "roteiro": "receitas-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:11",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35492,8 +35492,8 @@
       "descricao": "Sem receitas",
       "roteiro": "receitas-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:11",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35513,8 +35513,8 @@
       "descricao": "Sem receitas",
       "roteiro": "receitas-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:11",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35534,8 +35534,8 @@
       "descricao": "Sem receitas",
       "roteiro": "receitas-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:49",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:11",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35555,8 +35555,8 @@
       "descricao": "Sem receitas",
       "roteiro": "receitas-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:50",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:12",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35576,8 +35576,8 @@
       "descricao": "Sem receitas",
       "roteiro": "receitas-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:50",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:12",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -35597,8 +35597,8 @@
       "descricao": "Sem receitas",
       "roteiro": "receitas-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "d4a0246bf",
-      "capturado_em": "2026-12-25T02:40:50",
+      "sha": "7f8ba1786",
+      "capturado_em": "2026-12-25T08:02:12",
       "origem": "swift-snapshot-testing"
     },
     {
