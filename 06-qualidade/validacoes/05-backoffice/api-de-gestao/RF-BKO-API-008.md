@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/api-de-gestao/his
 afeta: [servico-identidade-familia, servico-alimentacao, servico-saude, web-admin-app]
 rf: RF-BKO-API-008
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # Validação — RF-BKO-API-008 Erros, limites e repetição segura
@@ -33,18 +33,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Repetição com a mesma chave | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E2 | passou |
-| C01 Repetição com a mesma chave | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E2 | passou |
-| C01 Repetição com a mesma chave | sau | mockado | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E2 | passou |
-| C02 Limite de chamadas | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E2 | passou |
-| C02 Limite de chamadas | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E2 | passou |
-| C02 Limite de chamadas | sau | mockado | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E2 | passou |
-| C03 Formato de erro | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E2 | passou |
-| C03 Formato de erro | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E2 | passou |
-| C03 Formato de erro | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E2 | passou |
-| C03 Formato de erro | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E2 | passou |
-| C03 Formato de erro | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E2 | passou |
-| C03 Formato de erro | sau | mockado | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E2 | passou |
+| C01 Repetição com a mesma chave | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Repetição com a mesma chave | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Repetição com a mesma chave | sau | mockado | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Limite de chamadas | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Limite de chamadas | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Limite de chamadas | sau | mockado | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Formato de erro | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Formato de erro | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Formato de erro | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Formato de erro | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Formato de erro | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Formato de erro | sau | mockado | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Repetição com a mesma chave | admin | N/A | N/A — o RF não tem tela (API e MCP) | — | — | N/A |
 | C02 Limite de chamadas | admin | N/A | N/A — o RF não tem tela (API e MCP) | — | — | N/A |
 | C03 Formato de erro | admin | N/A | N/A — o RF não tem tela (API e MCP) | — | — | N/A |
@@ -55,8 +55,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-24 | `e305580bc` | Local (Vitest) | passou | PR do limite de chamadas da API de gestão; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
-| E2 | 2026-12-24 | `406c54270` | Local (Vitest) | passou | PR do limite de chamadas, já com a main do PR 610 e as ações de família; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E1 | 2026-12-25 | `c65a6b6c1` | Local (Vitest) | passou | PR do limite de chamadas da API de gestão; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -69,7 +68,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
-| V1 | 2026-12-24 | validação inicial | C01, C02, C03 | — | E1 |
+| V1 | 2026-12-25 | validação inicial | C01, C02, C03 | — | E1 |
 
 ## 5. Critérios retirados
 
