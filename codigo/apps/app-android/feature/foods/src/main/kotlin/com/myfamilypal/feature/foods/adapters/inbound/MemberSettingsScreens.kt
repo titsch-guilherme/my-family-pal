@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.common.nutrition.NutritionNames
+import com.myfamilypal.core.common.typedNumber
 import com.myfamilypal.core.designsystem.components.MfpActionDock
 import com.myfamilypal.core.designsystem.components.MfpBadge
 import com.myfamilypal.core.designsystem.components.MfpBanner
@@ -260,7 +261,7 @@ private fun DailyFoodsRow(s: MemberData<MemberTargets>, onClick: () -> Unit) =
 private fun RemoveRow(onClick: () -> Unit) =
     MfpListItem(stringResource(R.string.targets_remove), titleColor = MfpTheme.colors.dangerFg, onClick = onClick)
 
-private fun parseWhole(s: String): Double? = if (s.isBlank()) null else s.trim().replace(',', '.').toDoubleOrNull()?.takeIf { it >= 0 && it == Math.floor(it) } ?: Double.NaN
+private fun parseWhole(s: String): Double? = if (s.isBlank()) null else typedNumber(s).toDoubleOrNull()?.takeIf { it >= 0 && it == Math.floor(it) } ?: Double.NaN
 private fun text(v: Double?) = v?.let { if (it == Math.floor(it)) it.toLong().toString() else it.toString() }.orEmpty()
 
 /** RF-ALI-MACRO-001, -002, -004 (grams), -009 (calories and %), -011 (restore the goal's split). */
