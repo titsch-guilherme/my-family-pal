@@ -136,6 +136,23 @@ import Testing
         #expect(done.allSatisfy { ex(to).logType.hasDuration ? $0.durationSeconds != nil && $0.reps == nil : $0.reps != nil && $0.durationSeconds == nil })
     }
 
+    @Test("[RF-SAU-EXECUCAO-005] C02 Trocar na hora entre repetição e tempo: vale a última sessão, senão o padrão")
+    func swapBetweenRepsAndTimeValues() async throws {
+        let w = await World()
+        let start = try await w.start("w-pull1")
+        func swapped(_ from: String, _ to: String, _ last: LoggedSet?) -> [LoggedSet] {
+            var s = start
+            SessionRules.addExercise(&s, ex(from), id: "troca", history: nil)
+            let history = last.map { [ExerciseHistoryEntry(sessionId: "h", date: w.clock.now, workoutName: "A", sets: [$0])] }
+            SessionRules.swap(&s, to: ex(to), history: history)
+            return s.current?.sets.map(\.value) ?? []
+        }
+        #expect(swapped("barbell-bent-over-row", "plank", nil).map(\.durationSeconds) == [60, 60, 60])
+        #expect(swapped("barbell-bent-over-row", "plank", LoggedSet(durationSeconds: 40)).map(\.durationSeconds) == [40, 40, 40])
+        #expect(swapped("plank", "barbell-bent-over-row", nil).map(\.reps) == [12, 12, 12])
+        #expect(swapped("plank", "barbell-bent-over-row", LoggedSet(loadKg: 30, reps: 8)) == Array(repeating: LoggedSet(loadKg: 30, reps: 8), count: 3))
+    }
+
     @Test("[RF-SAU-EXECUCAO-005] C03 Trocar o exercício adicionado hoje: continua como adicionado")
     func swapOfAnAddedExerciseStaysAdded() async throws {
         let w = await World()

@@ -384,7 +384,7 @@ public enum SessionRules {
 
     /// Trocar só hoje (RN-SAU-EXECUCAO-006): a sessão segue com o equivalente, o treino não muda, e as séries já feitas ficam.
     /// Entre repetição e tempo, nada passa para o novo: o serviço recusa o treino inteiro com uma série feita sem o valor que
-    /// o tipo de registro pede. O novo começa com o mesmo número de séries e o alvo padrão do tipo dele.
+    /// o tipo de registro pede. As séries recomeçam por fazer, com o valor da última sessão ou o padrão (DIV-1584).
     public static func swap(_ s: inout WorkoutSession, to exercise: Exercise, history: [ExerciseHistoryEntry]?) {
         guard var ex = s.current else { return }
         let original = ex.swappedFrom ?? ex.exercise
@@ -392,7 +392,12 @@ public enum SessionRules {
         var item = WorkoutRules.swap(WorkoutItem(id: ex.id, exercise: ex.exercise, sets: ex.sets.map(\.target), restSeconds: ex.restSeconds,
                                                  supersetId: ex.supersetId), to: exercise)
         if !sameKind, let target = WorkoutRules.newSessionItem(id: ex.id, exercise: exercise).sets.first {
-            item.sets = Array(repeating: target, count: ex.sets.count)
+            let last = history?.max { $0.date < $1.date }?.sets
+            item.sets = ex.sets.indices.map { i in
+                let known = last.flatMap { $0.indices.contains(i) ? $0[i] : $0.last }
+                return exercise.logType.hasDuration ? SetTarget(durationSeconds: known?.durationSeconds ?? target.durationSeconds)
+                    : SetTarget(reps: known?.reps ?? target.reps)
+            }
         }
         var swapped = sessionExercise(id: ex.id, item: item, history: history ?? [])
         if history == nil { swapped.historyRead = false }
