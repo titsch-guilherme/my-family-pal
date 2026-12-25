@@ -14,8 +14,8 @@ Sessão dos frontends web: porta `SessionProvider`, sessão **só em memória**,
 
 | Export | Assinatura / papel |
 |---|---|
-| `SessionProvider` (porta) | `getSnapshot(): SessionSnapshot`, `subscribe(fn): () => void`, `initialize()`, `getAccessToken(): Promise<string \| null>`, `signIn({ returnTo? })`, `handleRedirectCallback(url): Promise<{ returnTo }>`, `signOut()` |
-| `SessionSnapshot` | `{ status: 'unknown' \| 'anonymous' \| 'authenticated', session: Session \| null }` (objeto estável entre mudanças — compatível com `useSyncExternalStore`) |
+| `SessionProvider` (porta) | `getSnapshot(): SessionSnapshot`, `subscribe(fn): () => void`, `initialize()`, `getAccessToken(): Promise<string \| null>`, `signIn({ returnTo? })`, `handleRedirectCallback(url): Promise<{ returnTo }>`, `signOut()`, `block()` (um serviço recusou a sessão por conta bloqueada, RF-IDF-AUTH-012) |
+| `SessionSnapshot` | `{ status: 'unknown' \| 'anonymous' \| 'authenticated' \| 'blocked', session: Session \| null }` (objeto estável entre mudanças — compatível com `useSyncExternalStore`) |
 | `Session` | `{ accessToken, expiresAt (epoch ms), user: { subject, name?, email?, pictureUrl? } }` |
 | `createInMemorySessionStore()` | `{ getSnapshot, subscribe, set(session \| null), reset() }` — base para novos adaptadores |
 | `createCognitoSessionProvider(opts)` | `opts: { domain, clientId, redirectUri, logoutUri, scopes, identityProvider?, fetch?, transientStorage?, navigate?, now?, refreshSkewMs? = 60000 }` |
