@@ -112,7 +112,28 @@ import Testing
         #expect(s.exercises[i].exercise.id == "one-arm-dumbbell-row" && s.exercises[i].sets.count == 3)
         #expect(s.exercises[i].sets[0].done && s.exercises[i].sets[0].value == done.value && s.exercises[i].sets[0].completedAt == done.completedAt)
         #expect(!s.exercises[i].sets[0].record)
+        // O alvo não é o do exercício de antes: com outro equipamento, a carga dele não vale (RN-SAU-TREINO-014).
+        #expect(s.exercises[i].sets[0].target.loadKg == nil)
         #expect(s.exercises[i].currentSetIndex == 1 && s.exercises[i].sets[1].value.loadKg == nil)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-005] C02 Trocar na hora entre repetição e tempo: toda série feita tem o valor que o serviço pede",
+          arguments: [("barbell-bent-over-row", "plank"), ("plank", "barbell-bent-over-row")])
+    func swapBetweenRepsAndTime(from: String, to: String) async throws {
+        let w = await World()
+        var s = try await w.start("w-pull1")
+        SessionRules.addExercise(&s, ex(from), id: "troca", history: nil)
+        SessionRules.logCurrentSet(&s, at: w.clock.now)
+        #expect(s.exercises.first { $0.id == "troca" }?.doneCount == 1)
+        SessionRules.go(&s, to: try #require(s.exercises.firstIndex { $0.id == "troca" }))
+        SessionRules.swap(&s, to: ex(to), history: nil)
+        #expect(s.current?.exercise.id == to && s.current?.sets.count == 3 && s.current?.doneCount == 0)
+        // Registrar com os valores mostrados, como o botão faz, também manda o que o tipo do novo pede.
+        SessionRules.logCurrentSet(&s, at: w.clock.now)
+        let sent = try #require(HTTPWorkoutsGateway.finishRequest(s, familyId: "f-1", options: .init()).exercises.first { $0.exerciseId == to })
+        let done = sent.sets.filter { $0.completedAt != nil }
+        #expect(done.count == 1)
+        #expect(done.allSatisfy { ex(to).logType.hasDuration ? $0.durationSeconds != nil && $0.reps == nil : $0.reps != nil && $0.durationSeconds == nil })
     }
 
     @Test("[RF-SAU-EXECUCAO-005] C03 Trocar o exercício adicionado hoje: continua como adicionado")

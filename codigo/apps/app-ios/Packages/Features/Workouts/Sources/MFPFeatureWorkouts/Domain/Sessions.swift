@@ -383,11 +383,17 @@ public enum SessionRules {
     }
 
     /// Trocar só hoje (RN-SAU-EXECUCAO-006): a sessão segue com o equivalente, o treino não muda, e as séries já feitas ficam.
+    /// Entre repetição e tempo, nada passa para o novo: o serviço recusa o treino inteiro com uma série feita sem o valor que
+    /// o tipo de registro pede. O novo começa com o mesmo número de séries e o alvo padrão do tipo dele.
     public static func swap(_ s: inout WorkoutSession, to exercise: Exercise, history: [ExerciseHistoryEntry]?) {
         guard var ex = s.current else { return }
         let original = ex.swappedFrom ?? ex.exercise
-        let item = WorkoutRules.swap(WorkoutItem(id: ex.id, exercise: ex.exercise, sets: ex.sets.map(\.target), restSeconds: ex.restSeconds,
+        let sameKind = ex.exercise.logType.hasDuration == exercise.logType.hasDuration
+        var item = WorkoutRules.swap(WorkoutItem(id: ex.id, exercise: ex.exercise, sets: ex.sets.map(\.target), restSeconds: ex.restSeconds,
                                                  supersetId: ex.supersetId), to: exercise)
+        if !sameKind, let target = WorkoutRules.newSessionItem(id: ex.id, exercise: exercise).sets.first {
+            item.sets = Array(repeating: target, count: ex.sets.count)
+        }
         var swapped = sessionExercise(id: ex.id, item: item, history: history ?? [])
         if history == nil { swapped.historyRead = false }
         // O que entrou hoje continua "adicionado hoje": não havia outro no treino para dizer de onde veio.
@@ -395,10 +401,11 @@ public enum SessionRules {
         swapped.swappedFrom = ex.addedToday || original.id == exercise.id ? nil : original
         swapped.note = ex.note
         swapped.restChanged = ex.restChanged
-        for i in ex.sets.indices where ex.sets[i].done && swapped.sets.indices.contains(i) {
-            swapped.sets[i] = ex.sets[i]
-            // O recorde era do exercício de antes; o do novo sai do histórico dele.
-            swapped.sets[i].record = false
+        // Do que foi feito vai só o registro: o alvo é o do novo, e o recorde sai do histórico dele.
+        for i in ex.sets.indices where sameKind && ex.sets[i].done && swapped.sets.indices.contains(i) {
+            swapped.sets[i].value = ex.sets[i].value
+            swapped.sets[i].done = true
+            swapped.sets[i].completedAt = ex.sets[i].completedAt
         }
         ex = swapped
         s.exercises[s.currentIndex] = ex
