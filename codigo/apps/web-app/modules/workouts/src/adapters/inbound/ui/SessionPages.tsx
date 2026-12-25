@@ -847,7 +847,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
             setEditing(null);
             setFocusSet(null);
             if (overlay.kind === 'swap') clearDrafts(index);
-            if (overlay.kind === 'swap') void change((x) => swapExercise(x, index, choice.exercise));
+            if (overlay.kind === 'swap') void change((x) => swapExercise(x, index, choice.exercise, choice.last ?? {}));
             else
               void change((x) => {
                 const added = addExerciseAfter(x, index, { ...choice.exercise, restSeconds: 90 }, choice.last ?? {});

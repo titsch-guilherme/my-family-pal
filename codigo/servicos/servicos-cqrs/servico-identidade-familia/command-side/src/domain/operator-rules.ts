@@ -1,8 +1,8 @@
 import { ConflictError, NotFoundError } from '@mfp/service-kit/errors';
 import type { Draft } from './draft.ts';
 import type { AccountInFamily } from './events.ts';
-import { admins, isAdmin, type Block, type Family, type Member, type MemberRole, type UserAccount } from './model.ts';
-import { cancelInvite, inviteOf, memberOf, setRole, takeOut } from './rules.ts';
+import { activeAdults, admins, isAdmin, type Block, type Family, type Member, type MemberRole, type UserAccount } from './model.ts';
+import { cancelInvite, eraseAccount, inviteOf, memberOf, setRole, takeOut } from './rules.ts';
 
 // What an operator of the backoffice does to an account or a family (CAP-BKO-ACAO). Their role was already checked; here
 // are the rules, the same of the families where there is one (RN-BKO-ACAO-004).
@@ -97,4 +97,12 @@ export const removeMember = (d: Draft, memberId: string): void => {
   const family = familyOf(d);
   assertAnotherActiveAdmin(d, family, memberOf(family, memberId));
   takeOut(d, family, memberId);
+};
+
+/** RF-BKO-ACAO-008: in the app the only admin may end the family; an operator promotes another adult first, when there is one. */
+export const deleteAccount = (d: Draft, userId: string): void => {
+  const user = accountOf(d, userId);
+  const member = d.family?.members.find(({ memberId }) => memberId === user.memberId);
+  if (d.family && member && activeAdults(d.family).length > 1) assertAnotherActiveAdmin(d, d.family, member);
+  eraseAccount(d, user);
 };
