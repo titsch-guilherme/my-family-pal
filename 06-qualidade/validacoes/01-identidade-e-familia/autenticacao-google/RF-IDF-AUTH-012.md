@@ -82,8 +82,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `7567bf194c` | Local (Linux, nuvem): Vitest (shell 156, web-auth 27, serviço identidade query-side 135) e seis capturas do web a 100% do protótipo | passou | PR titsch-guilherme/my-family-pal#619 |
-| E2 | 2026-12-25 | `6243567424` | Local (Linux, nuvem): suítes unitárias e de Compose do Android, Lint e 12 capturas de 99,1% a 99,8% do protótipo | passou | PR titsch-guilherme/my-family-pal#PRNUM |
-| E3 | 2026-12-25 | `d619c775c` | dev (web publicado): conta de teste bloqueada pelo comando do backoffice; a tela apareceu pelo uso e pelo login com e-mail e senha, e a conta entrou de novo depois do desbloqueio | passou | PR titsch-guilherme/my-family-pal#PRNUM |
+| E2 | 2026-12-25 | `6243567424` | Local (Linux, nuvem): suítes unitárias e de Compose do Android, Lint e 12 capturas de 99,1% a 99,8% do protótipo | passou | PR titsch-guilherme/my-family-pal#662 |
+| E3 | 2026-12-25 | `d619c775c` | dev (web publicado): conta de teste bloqueada pelo comando do backoffice; a tela apareceu pelo uso e pelo login com e-mail e senha, e a conta entrou de novo depois do desbloqueio | passou | PR titsch-guilherme/my-family-pal#662 |
 
 ## 3. RNF verificados junto
 
