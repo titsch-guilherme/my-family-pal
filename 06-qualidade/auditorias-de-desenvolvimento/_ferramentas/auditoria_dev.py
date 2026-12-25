@@ -1978,7 +1978,9 @@ def juntar_rodada_parcial(antes: tuple[str, dict] | None, arq: str, meta: dict, 
 
     `antes`: (texto do XML, meta) da rodada anterior; `pedidas`: títulos das jornadas desta. O resultado antigo delas sai
     mesmo que a rodada nova não tenha chegado a escrever o dela. Cada jornada guarda o SHA da própria rodada
-    (`jornadas`); o `sha` do conjunto continua o da rodada completa, para a suíte envelhecer por ela.
+    (`jornadas`); o `sha` do conjunto continua o da rodada completa, para a suíte envelhecer por ela, até que nenhum
+    resultado dela sobre. `saida_de`: as jornadas da rodada parcial que terminou com erro sem teste que falhasse (ex.: o
+    pré-voo); a saída dela sai quando todas rodam de novo.
     """
     desta = {"sha": meta["sha"], "data": meta["data"]}
     novos = ET.parse(arq).getroot() if casos_junit(arq) else None
@@ -1999,10 +2001,17 @@ def juntar_rodada_parcial(antes: tuple[str, dict] | None, arq: str, meta: dict, 
         suite.append(tc)
         shas[tc.get("name", "")] = desta
     ET.ElementTree(raiz_xml).write(arq, encoding="utf-8", xml_declaration=True)
-    # A saída de antes continua valendo quando nenhuma jornada a explica (ex.: o aparelho caiu) ou quando a que falhou ficou.
-    saida_velha = velho.get("codigo_saida") or 0
-    saida = meta["codigo_saida"] or (saida_velha if saida_velha and (sobrou_falha or not falhou_antes) else 0)
-    return {**meta, "sha": velho.get("sha") or meta["sha"], "codigo_saida": saida, "jornadas": shas}
+    if all(v is desta for v in shas.values()):   # nada da rodada anterior sobrou: ela não conta mais
+        velho = {}
+    # A saída de antes continua valendo quando a jornada que falhou ficou ou quando nenhuma das repetidas a explica (ex.: o aparelho caiu).
+    de = set(velho.get("saida_de") or [])
+    fica = bool(velho.get("codigo_saida")) and (sobrou_falha or (not de <= pedidas if de else not falhou_antes))
+    if meta["codigo_saida"] and not resumo_junit([arq])["falhou"] and (de or not fica):
+        de = (de if fica else set()) | pedidas
+    elif not fica:
+        de = set()
+    return {**meta, "sha": velho.get("sha") or meta["sha"], "codigo_saida": meta["codigo_saida"] or (velho["codigo_saida"] if fica else 0),
+            "jornadas": shas, **({"saida_de": sorted(de)} if de else {})}
 
 
 def estado_da_suite(mod: str, s: dict) -> tuple[list[str], bool]:

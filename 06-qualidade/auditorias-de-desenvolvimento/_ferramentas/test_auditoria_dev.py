@@ -433,12 +433,13 @@ class PartialRunTest(unittest.TestCase):
     def xml(self, **casos):
         return "<testsuites><testsuite>" + "".join(f'<testcase name="[{RF_A}] {n}">{x}</testcase>' for n, x in casos.items()) + "</testsuite></testsuites>"
 
-    def join(self, antes, novo, pedidas, saida=0, saida_antes=0, jornadas=None):
+    def join(self, antes, novo, pedidas, saida=0, saida_antes=0, jornadas=None, saida_de=None):
         with tempfile.TemporaryDirectory() as pasta:
             arq = os.path.join(pasta, "s.xml")
             if novo is not None:
                 Path(arq).write_text(novo, encoding="utf-8")
-            velho = {"sha": "old", "data": "d1", "codigo_saida": saida_antes, **({"jornadas": jornadas} if jornadas else {})}
+            velho = {"sha": "old", "data": "d1", "codigo_saida": saida_antes, **({"jornadas": jornadas} if jornadas else {}),
+                     **({"saida_de": [f"[{RF_A}] {x}" for x in saida_de]} if saida_de else {})}
             meta = ad.juntar_rodada_parcial((antes, velho) if antes else None, arq, {"sha": "new", "data": "d2", "codigo_saida": saida},
                                             {f"[{RF_A}] {x}" for x in pedidas})
             return meta, {c["nome"].split("] ")[1]: c["status"] for c in ad.casos_junit(arq)}
@@ -463,6 +464,23 @@ class PartialRunTest(unittest.TestCase):
 
     def test_an_old_exit_code_that_no_journey_explains_still_counts(self):
         self.assertEqual(self.join(self.xml(a="", b=""), self.xml(a=""), "a", saida_antes=1)[0]["codigo_saida"], 1)
+
+    def test_the_exit_code_of_a_run_that_did_not_start_goes_away_when_its_journeys_run_again(self):
+        meta, _ = self.join(self.xml(a="", b="", c=""), None, "b", saida=2)
+        self.assertEqual((meta["codigo_saida"], meta["saida_de"]), (2, [f"[{RF_A}] b"]))
+        again = {"saida_antes": 2, "saida_de": "b"}
+        meta, _ = self.join(self.xml(a="", c=""), self.xml(b=""), "b", **again)
+        self.assertEqual((meta["codigo_saida"], "saida_de" in meta), (0, False))
+        meta, _ = self.join(self.xml(a="", c=""), self.xml(a=""), "a", **again)   # another journey does not clear it
+        self.assertEqual((meta["codigo_saida"], meta["saida_de"]), (2, [f"[{RF_A}] b"]))
+        meta, _ = self.join(self.xml(a="", c=self.FAIL), self.xml(b=""), "b", **again)   # nor hides an old failure
+        self.assertEqual(meta["codigo_saida"], 2)
+        meta, _ = self.join(self.xml(a="", c=""), None, "a", saida=2, saida_antes=1)   # the exit code of the whole suite stays unexplained
+        self.assertNotIn("saida_de", meta)
+
+    def test_the_suite_takes_the_new_sha_when_every_journey_ran_again(self):
+        meta, _ = self.join(self.xml(a="", b=""), self.xml(a="", b=""), "ab", saida_antes=1)
+        self.assertEqual((meta["sha"], meta["codigo_saida"]), ("new", 0))
 
     def test_a_first_partial_run_does_not_stand_for_the_suite(self):
         meta, casos = self.join(None, self.xml(b=""), "b")
