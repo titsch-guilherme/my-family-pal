@@ -36,4 +36,14 @@ describe('RF-ALI-ALIMENTO-011 Alimento líquido em mililitros', () => {
     const sent = h.calls.updateRecipe.mock.calls[0]![2] as { ingredients: Array<{ foodId: string; quantity: number }> };
     expect(sent.ingredients.find((i) => i.foodId === 'alimento-peito-de-frango')!.quantity).toBe(500);
   });
+
+  it('[RF-ALI-ALIMENTO-011] C02 Unidade imperial - o limite da quantidade vale em gramas, não no número digitado em oz', async () => {
+    await useUnits();
+    await renderRecipes(`/recipes/${CURRY}/edit`);
+    fireEvent.click(await screen.findByRole('button', { name: /Peito de frango/ }));
+    // 400 oz are 11,340 g, above the 10,000 the service takes.
+    fireEvent.change(await screen.findByLabelText('Quanto?'), { target: { value: '400' } });
+    await click('Salvar');
+    expect(await screen.findByText('Informe uma quantidade maior que 0.')).toBeTruthy();
+  });
 });

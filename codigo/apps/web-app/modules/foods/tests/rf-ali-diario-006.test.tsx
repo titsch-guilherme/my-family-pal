@@ -110,4 +110,23 @@ describe('RF-ALI-DIARIO-006 Registrar a refeição planejada no cardápio ("Comi
     await waitFor(async () => expect(within(await meal('Jantar')).queryByRole('button', { name: 'Comi o planejado' })).toBeNull());
     expect((await meal('Jantar')).textContent).toContain('do cardápio');
   });
+
+  it('[RF-ALI-DIARIO-006] C05 Trocar um item: uma sugestão acima do limite do serviço pede outra quantidade', async () => {
+    const h = await renderFoods('/diary');
+    fireEvent.click(within(await openSheet()).getByRole('button', { name: 'Trocar Omelete de legumes' }));
+    const search = await screen.findByRole('dialog', { name: 'Trocar Omelete de legumes' });
+    fireEvent.change(within(search).getByRole('searchbox'), { target: { value: 'café coado' } });
+    fireEvent.click(await within(search).findByRole('button', { name: /^Café coado/ }));
+    const sheet = await screen.findByRole('dialog', { name: 'Registrar jantar' });
+    fireEvent.change(within(sheet).getByRole('combobox', { name: 'Medida' }), { target: { value: 'milliliter' } });
+    // The omelet's calories in black coffee are more than 10,000 mL.
+    const quantity = within(sheet).getByLabelText('Quantidade') as HTMLInputElement;
+    expect(Number(quantity.value.replace(/\./g, '').replace(',', '.'))).toBeGreaterThan(10_000);
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Registrar tudo' }));
+    expect(await within(sheet).findByText('Informe uma quantidade maior que 0.')).toBeTruthy();
+    expect(h.calls.logPlannedMeal).not.toHaveBeenCalled();
+    fireEvent.change(quantity, { target: { value: '200' } });
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Registrar tudo' }));
+    await waitFor(() => expect(h.calls.logPlannedMeal).toHaveBeenCalled());
+  });
 });

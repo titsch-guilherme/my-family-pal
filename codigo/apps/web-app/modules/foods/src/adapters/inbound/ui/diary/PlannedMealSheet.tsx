@@ -13,7 +13,7 @@ import { commandErrorText } from '../error-text.ts';
 import { foodMeta } from '../FoodsListPage.tsx';
 import { SearchIcon } from '../icons.tsx';
 import { amount, lower, num } from '../format.ts';
-import { plainMeasureBase, storedQuantity, typedQuantity, useUnitsChange } from '../food-units.ts';
+import { MAX_QUANTITY, plainMeasureBase, storedQuantity, typedQuantity, useUnitsChange } from '../food-units.ts';
 import { t } from '../texts.ts';
 import { useFoodAction, useFoodSearch, useRecipeSearch } from '../use-foods.ts';
 import { kcal, mealName, measureLabel, plannedPortion, plannedUnit, servingsText } from './diary-format.ts';
@@ -76,9 +76,8 @@ export function PlannedMealSheet(props: {
   const [submitted, setSubmitted] = useState(false);
   const change = (i: number, next: Partial<Line>) => setLines((all) => all.map((l, k) => (k === i ? { ...l, ...next } : l)));
 
-  const invalid = (line: Line) => {
-    return line.swap ? line.kept === null : !validServings(line.kept);
-  };
+  /** The suggestion of an item with almost no calories may pass the limit: the member types another quantity. */
+  const invalid = (line: Line) => (line.swap ? line.kept === null || line.kept > MAX_QUANTITY : !validServings(line.kept));
   const chosen = lines.filter((l) => l.checked);
 
   /** RN-ALI-DIARIO-020: the new item comes with the quantity that keeps the calories of the one it replaces. */
