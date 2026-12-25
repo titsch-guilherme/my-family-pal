@@ -58,6 +58,17 @@ import Testing
         #expect(m.menu != nil)
     }
 
+    @Test("[RF-ALI-CARDAPIO-013] C05 O guia some com o primeiro cardápio - outra semana sem cardápio fica sem o guia")
+    func rfAliCardapio013C05() async throws {
+        let m = await MenuWorld(.firstMenu).week()
+        #expect(m.s?.guide?.visible == true)
+        let monday = fakeMenuToday.adding(days: -5)
+        #expect(await m.generate(replaceExisting: false, includeLateSnack: false) == .generated(monday))
+        await m.goWeek(monday.adding(days: 7))
+        #expect(m.s?.menu == .ready(nil))
+        #expect(try #require(m.s?.guide).visible == false) // MenuViews shows the empty week, as after "Dispensar"
+    }
+
     @Test("[RF-ALI-CARDAPIO-013] C06 Dispensar o guia - volta a semana vazia e não aparece mais para o membro")
     func rfAliCardapio013C06() async throws {
         let world = MenuWorld(.firstMenu)
