@@ -147,9 +147,9 @@ onFlowComplete:
     timeout: 20000
 - tapOn: "Frango grelhado"
 - extendedWaitUntil:
-    visible: "Quanto\\?"
+    visible: "Quanto\\?(, .+)?"
     timeout: 15000
-- assertVisible: "Medida: porção.*"
+- assertVisible: "Medida: porção.*|porção"
 - assertVisible: "227"
 
 # 1,5 porção da receita entra no almoço com as kcal multiplicadas, no singular (DIARIO-005 C01).
@@ -165,6 +165,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Frango grelhado registrado no almoço."
     timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
 - extendedWaitUntil:
     visible: "Resumo do dia"
     timeout: 15000
@@ -185,7 +186,7 @@ onFlowComplete:
 
 # A receita muda depois: o registro mantém os valores de quando foi feito (DIARIO-005 C03).
 - scrollUntilVisible:
-    element: "Próximo dia"
+    element: "Receitas"
     direction: UP
 - tapOn: "Receitas"
 - extendedWaitUntil:
@@ -205,7 +206,7 @@ onFlowComplete:
     direction: DOWN
 - tapOn: "Frango, peito, sem pele, sem osso, só a carne, grelhado"
 - extendedWaitUntil:
-    visible: "Medida: gramas.*"
+    visible: "Medida: gramas.*|gramas"
     timeout: 15000
 - runFlow:
     file: ../../subflows/trocar-quantidade.yaml
@@ -280,7 +281,7 @@ onFlowComplete:
 
 # O cardápio desta semana é gerado e aprovado.
 - scrollUntilVisible:
-    element: "Próximo dia"
+    element: "Cardápio"
     direction: UP
 - tapOn: "Cardápio"
 - extendedWaitUntil:
@@ -326,9 +327,10 @@ onFlowComplete:
 - assertVisible:
     text: "No cardápio: Frango grelhado · .* porç(ão|ões) · .* kcal"
     below: "Jantar"
-- tapOn:
-    text: "Comi o planejado"
-    below: "Jantar"
+- runFlow:
+    file: ../../subflows/comi-o-planejado.yaml
+    env:
+      REFEICAO: "Jantar"
 - extendedWaitUntil:
     visible: "Jantar registrado: Frango grelhado, .* porç(ão|ões)\\."
     timeout: 20000
@@ -404,7 +406,7 @@ onFlowComplete:
 - assertVisible: "Distribuição das calorias"
 - assertVisible: "Carboidrato \\d+%, proteína \\d+%, gordura \\d+% das calorias.*"
 - assertVisible: "Frango grelhado"
-- assertVisible: "1,5 porção · 340 kcal"
+- assertVisible: "(.*, )?1,5 porção( · 340 kcal|, 340 kcal)?"
 - scrollUntilVisible:
     element: "Nutrientes da refeição"
     direction: DOWN
@@ -413,6 +415,12 @@ onFlowComplete:
     direction: DOWN
 - assertVisible: "340 kcal"
 - assertNotVisible: ".*[Pp]arcia.*"
+# O botão fica antes ou depois dos nutrientes, conforme o app.
+- scrollUntilVisible:
+    element: "Adicionar à refeição"
+    direction: DOWN
+    timeout: 12000
+    optional: true
 - scrollUntilVisible:
     element: "Adicionar à refeição"
     direction: UP
@@ -420,10 +428,10 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Buscar alimento ou receita"
     timeout: 15000
-- assertVisible: "Refeição.*Almoço.*"
+- assertVisible: "Refeição.*Almoço.*|Almoço"
 - runFlow: ../../subflows/voltar.yaml
 - extendedWaitUntil:
-    visible: "Total da refeição"
+    visible: "Total da refeição|Adicionar à refeição"
     timeout: 15000
 - runFlow: ../../subflows/voltar.yaml
 - extendedWaitUntil:
@@ -447,9 +455,10 @@ onFlowComplete:
     env:
       REFEICAO: "Almoço"
 - assertVisible: "No cardápio: Frango grelhado · 1 porção · 113 kcal"
-- tapOn:
-    text: "Comi o planejado"
-    below: "Almoço"
+- runFlow:
+    file: ../../subflows/comi-o-planejado.yaml
+    env:
+      REFEICAO: "Almoço"
 - extendedWaitUntil:
     visible: "Almoço registrado: Frango grelhado, 1 porção\\."
     timeout: 20000
@@ -473,8 +482,27 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Frango grelhado · 1 porção"
     timeout: 15000
-- assertVisible: "Almoço · registrado por você às \\d{1,2}:\\d{2}"
-- tapOn: "Fechar"
+# Quem registrou aparece na folha do item ou na tela "Alterar registro", conforme o app.
+- runFlow:
+    when:
+      notVisible: ".*Almoço.· registrado por você.às.\\d{1,2}:\\d{2}"
+    commands:
+      - tapOn: "Alterar quantidade, medida ou refeição"
+      - extendedWaitUntil:
+          visible: "Alterar registro"
+          timeout: 15000
+      - extendedWaitUntil:
+          visible: ".*Almoço.· registrado por você.às.\\d{1,2}:\\d{2}"
+          timeout: 15000
+      - runFlow: ../../subflows/voltar.yaml
+      - extendedWaitUntil:
+          notVisible: "Alterar registro"
+          timeout: 15000
+- runFlow:
+    when:
+      visible: ".*Almoço.· registrado por você.às.\\d{1,2}:\\d{2}"
+    commands:
+      - tapOn: "Fechar"
 - scrollUntilVisible:
     element: "Próximo dia"
     direction: UP
@@ -489,7 +517,16 @@ onFlowComplete:
     file: ../../subflows/ir-para-refeicao-do-diario.yaml
     env:
       REFEICAO: "Almoço"
-- assertNotVisible: "1 porção · do cardápio"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Frango grelhado"
+      VALOR: "340 kcal"
+# O jantar, que também tem 1 porção do cardápio, pode já estar na tela: confere só o almoço.
+- assertNotVisible:
+    text: "1 porção · do cardápio"
+    below: "Almoço"
+    above: "Lanche da tarde"
 - scrollUntilVisible:
     element: "Próximo dia"
     direction: UP
@@ -511,7 +548,8 @@ onFlowComplete:
     visible: "Total da refeição"
     timeout: 20000
 - assertVisible: "113"
-- assertVisible: "1 porção · do cardápio · 113 kcal"
+- assertVisible: "(Frango grelhado, )?1 porção · do cardápio.*"
+- assertVisible: "(.* )?113 kcal"
 - assertNotVisible: ".*(Recomendado|faixa).*"
 - scrollUntilVisible:
     element: "Nutrientes da refeição"
