@@ -8900,6 +8900,12 @@
         "em": "2026-12-24T21:06:08",
         "confirmado_por": "Guilherme, thread \"Carregar produtos de marca do Open Food Facts\", 2026-12-24 21:04 UTC (cartão: \"Aprovar tudo\")"
       }
+    },
+    {
+      "rodada": "2026-12-25-r26",
+      "gerada_em": "2026-12-25T00:25:29",
+      "itens": 299,
+      "registrada_em": null
     }
   ],
   "auditorias": [
