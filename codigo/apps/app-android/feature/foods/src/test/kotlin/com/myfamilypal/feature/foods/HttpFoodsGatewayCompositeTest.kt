@@ -87,4 +87,12 @@ class HttpFoodsGatewayCompositeTest {
         assertEquals("1 xícara", composition?.servingName)
         assertEquals(listOf(sugar), composition?.ingredients)
     }
+
+    @Test
+    fun `RF-ALI-ALIMENTO-020 a product of Open Food Facts is told apart by its data source`() = runTest {
+        fun food(source: String) = """{"foodId":"food-1","source":"family","name":"Bar",$source"state":"solid","per100":{"kcal":450,"proteinG":8,"carbsG":65,"fatG":17.5},"measures":[],"split":{"carbs":0,"protein":0,"fat":0},"verified":false,"menuMeals":[]}"""
+        suspend fun branded(source: String) = assertIs<MfpResult.Success<com.myfamilypal.feature.foods.domain.FoodDetail>>(gateway(food(source)).getFood("f-1", "food-1")).value.branded
+        assertTrue(branded(""""dataSource":"open-food-facts","""))
+        assertEquals(listOf(false, false), listOf(branded(""""dataSource":"usda","""), branded("")))
+    }
 }

@@ -64,6 +64,8 @@ data class FoodDetailDto(
     val notForDiets: List<String>? = null,
     val verified: Boolean = false,
     val barcode: String? = null,
+    /** `open-food-facts` when the food, or the item it was copied from, came from there (RN-ALI-ALIMENTO-022). */
+    val dataSource: String? = null,
     val createdBy: String? = null,
     val createdAt: String? = null,
     /** Meals where the generated menu may use the food (RF-ALI-ALIMENTO-019), in the day's order. */
