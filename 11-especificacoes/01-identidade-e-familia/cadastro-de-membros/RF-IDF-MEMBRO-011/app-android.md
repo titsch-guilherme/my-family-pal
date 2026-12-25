@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-IDF-MEMBRO-011-app-android
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-MEMBRO-011
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: f8b57bcad52a5a0a
+base: f03bbad3f61bb45e
 atualizado: 2026-12-24
 ---
 
@@ -25,13 +25,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-17-r28 (2026-12-18) |
-| Auditoria de prontidão do RF | ⛔ | Telas aprovadas: Preferencias (alterada depois da aprovação) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | InicioDependente, PerfilAdulto, Preferencias |
-| Componentes do design system em `3-aprovado` | ✅ | 17 componentes |
+| Componentes do design system em `3-aprovado` | ✅ | 16 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IDF-P-26, IDF-P-28, IDF-P-29 |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -53,7 +53,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [InicioDependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/README.md) | `inicio`, `salvo`, `familia`, `editarMeta`, `semPermissao` | compact, medium, expanded, large | [InicioDependente.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/InicioDependente.dc.html) | 3-aprovado |
+| [InicioDependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/README.md) | `inicio`, `vazio`, `carregando`, `erro`, `familia`, `semPermissao` | compact, medium, expanded, large | [InicioDependente.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/InicioDependente.dc.html) | 3-aprovado |
 | [PerfilAdulto](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/README.md) | `adminVeMembro`, `adminVeAdmin`, `membroVeOutro`, `proprioAdmin`, `proprioUltimoAdmin`, `proprioUnicoAdulto`, `proprioMembro`, `semFamilia`, `proprioComSenha`, `confirmarPromover`, `confirmarRebaixar`, `confirmarRemover`, `confirmarSair`, `sairBloqueado`, `confirmarSairUnico`, `confirmarSairConta`, `confirmarSairContaUltimoAdmin`, `confirmarExcluirConta`, `confirmarExcluirContaUnico`, `confirmarExcluirContaUltimoAdmin`, `proprioUltimoAdmin`, `editarNome` | compact, medium, expanded, large | [PerfilAdulto.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html) | 3-aprovado |
 | [Preferencias](../../../../05-design/telas/3-aprovado/identidade-e-familia/Preferencias/README.md) | `adulto`, `iphone`, `dependente`, `idioma`, `unidades`, `unidadesGranular`, `somDescanso`, `treinos`, `treinosErro` | compact, medium, expanded, large | [Preferencias.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Preferencias/Preferencias.dc.html) | 3-aprovado |
 
@@ -61,10 +61,10 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Tamanho | Navegação | Painéis | Grade de cartões | ActionDock | Protótipo que vale |
 |---|---|---|---|---|---|---|
-| InicioDependente | compact | TabBar (inferior) (1 estado(s) diferem) | 1 | — | botão de largura total | o próprio |
-| InicioDependente | medium | NavigationRail | 1 | 3 colunas | botão alinhado ao fim | o próprio |
-| InicioDependente | expanded | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
-| InicioDependente | large | rail expandido (gaveta) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+| InicioDependente | compact | TabBar (inferior) | 1 | 2 colunas | — | o próprio |
+| InicioDependente | medium | NavigationRail | 1 | 2 colunas | — | o próprio |
+| InicioDependente | expanded | NavigationRail | 1 | 2 colunas | — | o próprio |
+| InicioDependente | large | rail expandido (gaveta) | 1 | 2 colunas | — | o próprio |
 | PerfilAdulto | compact | sem navegação | 1 | — | — | o próprio |
 | PerfilAdulto | medium | NavigationRail | 1 | — | — | o próprio |
 | PerfilAdulto | expanded | NavigationRail | 2 (lado a lado) | — | botão alinhado ao fim | FamiliaAdaptativa |
@@ -80,7 +80,6 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Componente | Spec na plataforma | Etapa do design |
 |---|---|---|
-| ActionDock | [ActionDock/app-android.md](../../../00-design-system/ActionDock/app-android.md) | 3-aprovado |
 | Avatar | [Avatar/app-android.md](../../../00-design-system/Avatar/app-android.md) | 3-aprovado |
 | Badge | [Badge/app-android.md](../../../00-design-system/Badge/app-android.md) | 3-aprovado |
 | Banner | [Banner/app-android.md](../../../00-design-system/Banner/app-android.md) | 3-aprovado |
@@ -94,7 +93,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | NavigationRail | [NavigationRail/app-android.md](../../../00-design-system/NavigationRail/app-android.md) | 3-aprovado |
 | SegmentedControl | [SegmentedControl/app-android.md](../../../00-design-system/SegmentedControl/app-android.md) | 3-aprovado |
 | Sheet | [Sheet/app-android.md](../../../00-design-system/Sheet/app-android.md) | 3-aprovado |
-| Snackbar | [Snackbar/app-android.md](../../../00-design-system/Snackbar/app-android.md) | 3-aprovado |
+| Skeleton | [Skeleton/app-android.md](../../../00-design-system/Skeleton/app-android.md) | 3-aprovado |
 | TabBar | [TabBar/app-android.md](../../../00-design-system/TabBar/app-android.md) | 3-aprovado |
 | TopBar | [TopBar/app-android.md](../../../00-design-system/TopBar/app-android.md) | 3-aprovado |
 
@@ -102,18 +101,15 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
 |---|---|---|---|---|
-| InicioDependente | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
 | InicioDependente | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-4` | `MfpAvatar` | ✓ |
 | InicioDependente | `mfp-badge` | `info` | `MfpBadge` | ✓ |
-| InicioDependente | `mfp-banner` | `info` | `MfpBanner` | ✓ |
-| InicioDependente | `mfp-button` | `lg`, `outline`, `primary`, `sm` | `MfpButton` | ✓ |
+| InicioDependente | `mfp-button` | `outline`, `sm`, `text` | `MfpButton` | ✓ |
 | InicioDependente | `mfp-card` | — | `MfpCard` | ✓ |
 | InicioDependente | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
-| InicioDependente | `mfp-field` | `unit` | `MfpField` | ✓ |
 | InicioDependente | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
 | InicioDependente | `mfp-list-item` | `compact` | `MfpListItem` | ✓ |
 | InicioDependente | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
-| InicioDependente | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
+| InicioDependente | `mfp-skeleton` | — | `MfpSkeleton` | ✓ |
 | InicioDependente | `mfp-tab-bar` | — | `MfpTabBar` | ✓ |
 | InicioDependente | `mfp-top-bar` | `large` | `MfpTopBar` | ✓ |
 | PerfilAdulto | `mfp-avatar` | `lg`, `tone-` | `MfpAvatar` | ✓ |
@@ -152,6 +148,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
+| `perfil-proprio` | PerfilAdulto `proprioUltimoAdmin` | compact | — |
 | `preferencias` | Preferencias `adulto` | compact | — |
 | `preferencias-idioma` | Preferencias `idioma` | compact | — |
 | `preferencias-dependente` | Preferencias `dependente` | compact | — |
@@ -186,10 +183,16 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-743** (2026-12-18): **Meta sugerida agora, num PR próprio (gatilho da DEC-070 cumprido).** O `servico-saude` já publica peso, objetivo e perfil de saúde, então o adiamento do item 2 da DEC-070 acaba: `RF-ALI-MACRO-010` e `-012` entram em PRs próprios, lendo peso e objetivo da Saúde, e a tela de ver a meta no web chega a 95% com a linha…
 - **DEC-751** (2026-12-23): **Aviso (snackbar) do Android na posição dos protótipos nas janelas largas.** O aviso fica no centro da janela inteira, contando o trilho e a gaveta, como o `proto-snackbar` dos protótipos aprovados (`left: 16px; right: 16px`, centralizado), e não no centro do painel do conteúdo. A altura é a que cada protótipo pede…
 - **DEC-761** (2026-12-18): **As telas do 01 aprovadas na r27 e na r28 valem nos protótipos de outros módulos que as repetem.** São três pontos. "Personalizar navegação" fica dentro de Preferências (protótipo `Preferencias`, IDF-P-25), e não no fim do próprio perfil. O perfil de outro adulto leva as ações destrutivas para a zona de perigo (`Pe…
+- **DEC-1021** (2026-12-24): **A tela Preferências tem cinco itens, nesta ordem: Idioma, Unidades, Som do fim do descanso, Personalizar navegação e Padrões de treino.** A r31 aprovou o som e a r32 os padrões de treino, cada uma sobre uma tela de quatro itens; a ordem de cada rodada fica como estava. O dependente com conta não vê Padrões de treino
 - **DEC-1151** (2026-12-23): **O responsável muda os padrões do dependente no perfil dele**, no item "Padrões de treino", logo abaixo de "Treinos", com a mesma folha das Preferências. Não há tela Preferências para dependente sem conta
 - **DEC-1160** (2026-12-23): (Faixa DEC-1160 a DEC-1179 para a thread do passivo de E2E.) **O PR 467 entra na `main` com o visual do Android da Alimentação abaixo de 95%**, como exceção ao portão G0 só para este PR. Os bloqueios do `gate` são todos de aderência ao protótipo; os de teste, caso, captura e pacote continuam valendo. Nenhuma captura…
+- **DEC-1340** (2026-12-24): **O Início do dependente com conta vinculada entra no web (r31 do módulo 01, `IDF-P-35` a `IDF-P-38`).** (1) A tela `InicioDependente` vale também no web, com as mesmas permissões. (2) "Ajustar metas" abre a Meta nutricional do módulo 02. (3) A linha do plano mostra o próximo treino. (4) Cada cartão carrega, falha e…
 - **DEC-1520** (2026-12-24): **Foto HEIC é convertida para JPEG no aparelho.** O modelo no Bedrock lê JPEG e PNG, e não HEIC (pergunta em aberto do ADR-0055). O app já redesenha toda foto para reduzi-la a 2.048 px e tirar os metadados, e grava o resultado em JPEG. O contrato continua listando `image/heic`, mas o serviço recusa o pedido de envio…
 - **DEC-1550** (2026-12-24): **O app diz de que plataforma é o pedido ao assistente, num cabeçalho.** `X-Client-Platform` com `web`, `android` ou `ios`, no mesmo formato do `X-Time-Zone` (DEC-120); sem ele vale `web`, e outro valor é 400. O serviço usa para duas regras já aprovadas: o botão "Abrir leitor" só sai no Android e no iOS, porque o we…
+- **DEC-1563** (2026-12-24): **Os favoritos de alimentos e receitas são da família, não de cada membro.** O que um membro marca ou desmarca vale para todos; os recentes continuam de cada membro. O C03 do `RF-ALI-DIARIO-009` passa de "Favoritos são de cada membro" para "Favoritos são da família" e continua pedindo captura. Escolhas da thread, di… _(vigente; as escolhas da thread estão a revisar)_
+- **DEC-1660** (2026-12-24): **O web da tela "Sua conta está bloqueada" (`RF-IDF-AUTH-012`) começa com o módulo 01 em "não pronto" (a revisar pelo Guilherme).** `auditoria_dev.py pronto 01` ainda acusa 27 bloqueios, nenhum deste RF nem da tela `ContaBloqueada`. A exceção à regra 20 vale só para o `RF-IDF-AUTH-012`. Bloqueios antigos e dono de c… _(vigente até a revisão)_
+- **DEC-1661** (2026-12-24): **81 estados dos protótipos do módulo 01 ficam sem captura no roteiro (a revisar pelo Guilherme).** Nenhum cenário da tabela de casos de teste aprovada pede captura deles; a prova é o teste na camada declarada. A lista, por tela, está em `estados_sem_captura` da `config.json` do módulo. Os estados de `InicioDependen… _(vigente até a revisão)_
+- **DEC-1662** (2026-12-25): **Nove RFs do módulo 01 não pedem captura em uma segunda tela, e o estado `comFamilia` do Login desenha o mesmo que `primeiro` (a revisar pelo Guilherme).** Cada um desses RFs (senha 001 a 006 e 009, teste 002 e membro 011) já tem captura na tela principal dele; na outra, a tabela de casos de teste aprovada pede só… _(vigente até a revisão)_
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -247,10 +250,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-MEMBRO-016` | `497c86e35228a8f0` |
 | Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `329a359eae524fbb` |
 | Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `722503cfd1825a56` |
-| Tela | `identidade-e-familia/InicioDependente` | `6a35252022f46420` |
-| Tela | `identidade-e-familia/PerfilAdulto` | `b56b3a4305d54ac9` |
+| Tela | `identidade-e-familia/InicioDependente` | `fcd3d32468175919` |
+| Tela | `identidade-e-familia/PerfilAdulto` | `9b3085dbc4bcba13` |
 | Tela | `identidade-e-familia/Preferencias` | `6bdab0738a8efbc5` |
-| Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -264,7 +266,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `NavigationRail` | `6018bfc482d1154d` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
-| Componente | `Snackbar` | `4043294fb5739ed8` |
+| Componente | `Skeleton` | `8c231d77db883013` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 <!-- gerado:fim -->
@@ -284,3 +286,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-19 | base alterada | Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (9ec3e07a→63000250) |
 | 2026-12-23 | base alterada | Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (0064ea24→8430c174); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (63000250→f599c32f) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (8430c174→329a359e); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (f599c32f→722503cf); Tela `identidade-e-familia/Preferencias` (f2c2e9c7→6bdab073) |
+| 2026-12-24 | base alterada | Componente `ActionDock` (removido); Componente `Skeleton` (novo); Componente `Snackbar` (removido); Tela `identidade-e-familia/InicioDependente` (6a352520→fcd3d324); Tela `identidade-e-familia/PerfilAdulto` (b56b3a43→9b3085db) |

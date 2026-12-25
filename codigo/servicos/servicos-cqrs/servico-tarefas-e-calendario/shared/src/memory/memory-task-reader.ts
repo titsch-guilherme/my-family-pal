@@ -1,7 +1,7 @@
 import { parseKey } from '../keys.ts';
-import type { AnyDoc, DocKind, DocMap, TaskMark, TaskSeries } from '../model.ts';
+import type { AnyDoc, DocKind, DocMap, Reward, RewardRequest, StarBalance, StarEntry, TaskMark, TaskSeries, TaskTemplate } from '../model.ts';
 import { shownOn } from '../occurrences.ts';
-import type { TaskReader } from '../window.ts';
+import type { StatementPage, TaskReader } from '../window.ts';
 
 /** In-memory reader (tests and the `memory` local profile), with the same answers as the DynamoDB one. */
 export class MemoryTaskReader implements TaskReader {
@@ -39,5 +39,26 @@ export class MemoryTaskReader implements TaskReader {
 
   marks(familyId: string, keys: ReadonlyArray<string>): Promise<TaskMark[]> {
     return Promise.resolve(this.#all(familyId, 'MARK').filter((m) => keys.includes(m.id)));
+  }
+
+  templates(familyId: string): Promise<TaskTemplate[]> {
+    return Promise.resolve(this.#all(familyId, 'TEMPLATE').filter((t) => !t.deleted));
+  }
+
+  balances(familyId: string): Promise<StarBalance[]> {
+    return Promise.resolve(this.#all(familyId, 'BALANCE'));
+  }
+
+  statement(familyId: string, { memberId, limit, after }: StatementPage): Promise<StarEntry[]> {
+    const lines = this.#all(familyId, 'STAR').filter((e) => e.memberId === memberId && (after === undefined || e.id < after));
+    return Promise.resolve(lines.sort((a, b) => (a.id < b.id ? 1 : -1)).slice(0, limit));
+  }
+
+  rewards(familyId: string): Promise<Reward[]> {
+    return Promise.resolve(this.#all(familyId, 'REWARD').filter((r) => !r.deleted));
+  }
+
+  requests(familyId: string, declinedSince: string): Promise<RewardRequest[]> {
+    return Promise.resolve(this.#all(familyId, 'REQUEST').filter((r) => r.status === 'waiting' || (r.status === 'declined' && (r.decidedAt ?? '') >= declinedSince)));
   }
 }

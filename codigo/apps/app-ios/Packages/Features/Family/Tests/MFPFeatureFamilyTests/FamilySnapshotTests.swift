@@ -45,6 +45,20 @@ import MFPFeatureFamilyFakes
         try await Captura.gravar("familia-carregando", moldura: .destino, tamanhos: [.compact, .medium]) { FamilyListView(model: model, navigator: navigator()) }
     }
 
+    /// DadosEConexao · primeiraVez: nothing stored; the family is known and the skeleton stands for its members, still.
+    @Test("[RF-APP-DADOS-001] C02 C03 dados-primeira-vez")
+    func primeiraVez() async throws {
+        let w = World()
+        await w.gateway.setMembersHang(true)
+        let model = FamilyListModel(useCases: w.useCases, flash: w.flash)
+        let load = Task { await model.refresh() }
+        defer { load.cancel() }
+        while model.opening == nil { await Task.yield() }
+        try await Captura.gravar("dados-primeira-vez", moldura: .destino, tamanhos: [.compact]) {
+            FamilyListView(model: model, navigator: navigator()).environment(\.mfpSkeletonPinned, true)
+        }
+    }
+
     /// "Nome da família" dialog (the app's Dialog, drawn over the screen): column in compact/medium, list-detail in
     /// expanded (FamiliaAdaptativa `renomear`, with Marina open).
     @Test("[RF-IDF-FAMILIA-003] familia-renomear")
@@ -128,13 +142,35 @@ import MFPFeatureFamilyFakes
     @Test("[RF-IDF-MEMBRO-011] C07 Dependente com conta vinculada escolhe o próprio idioma: preferencias-dependente")
     func preferenciasDependente() async throws { try await preferencias("preferencias-dependente", dependente: true) }
 
+    private static let treinos = TrainingDefaults(sets: 4, reps: 10, durationSeconds: 45, restSeconds: 120)
+
+    @Test("[RF-SAU-TREINO-019] C01 Mudar os padrões: preferencias-treinos")
+    func preferenciasTreinos() async throws { try await preferencias("preferencias-treinos", treinos: .fixed(Self.treinos), treinosAberto: true) }
+
+    /// 25 series and "Salvar": the field says the limit.
+    @Test("[RF-SAU-TREINO-019] C06 Valor fora do limite: preferencias-treinos-erro")
+    func preferenciasTreinosErro() async throws {
+        let erro = TrainingDefaultsModel.fixed(Self.treinos, typed: TrainingDraft(sets: "25", reps: "10", duration: "45", rest: "2:00"))
+        try await preferencias("preferencias-treinos-erro", treinos: erro, treinosAberto: true)
+    }
+
+    @Test("[RF-SAU-TREINO-019] C05 Responsável define os do dependente: dependente-padroes-treino")
+    func dependentePadroesTreino() async throws {
+        let model = await World().loaded("m-lia1")
+        let treinos = try #require(model.trainingDefaults())
+        await treinos.load()
+        try await Captura.gravar("dependente-padroes-treino", tamanhos: [.compact]) { MemberView(model: model, navigator: navigator(), training: treinos) }
+    }
+
     private func preferencias(_ caso: String, tamanhos: [Captura.Tamanho] = [.compact], dependente: Bool = false,
-                              unidades: Bool = false, escolha: UnitChoice? = nil, som: Bool = false) async throws {
+                              unidades: Bool = false, escolha: UnitChoice? = nil, som: Bool = false,
+                              treinos: TrainingDefaultsModel? = nil, treinosAberto: Bool = false) async throws {
         let store = MemberPreferencesStore()
         if let escolha { store.update(units: .set(escolha)) }
+        let padroes = treinos ?? .fixed(TrainingDefaults(sets: 3, reps: 12, durationSeconds: 60, restSeconds: 90))
         try await Captura.gravar(caso, tamanhos: tamanhos) {
-            PreferencesView(model: .fixed(dependent: dependente), preferences: store, navigator: navigator(),
-                            systemLanguage: .portuguese, unitsOpen: unidades, soundOpen: som)
+            PreferencesView(model: .fixed(dependent: dependente, training: dependente ? nil : padroes), preferences: store, navigator: navigator(),
+                            systemLanguage: .portuguese, unitsOpen: unidades, soundOpen: som, trainingOpen: treinosAberto)
         }
     }
 

@@ -26,11 +26,11 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-BKO-API-002` | `933161c47de7b3c4` | E1 |
 | RN | `RN-BKO-API-003` | `190af76fb9438660` | E1 |
 | RN | `RN-BKO-API-004` | `5ac71c2723639dca` | E1 |
-| Contrato | `codigo/contratos/nutrition/admin/commands/AdminCreateRecipe.v1.json` | `6295844eab09c7c7` | E1 |
+| Contrato | `codigo/contratos/nutrition/admin/commands/AdminCreateRecipe.v1.json` | `7c2ed6f0ccc13d8e` | E4 |
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminDeleteRecipe.v1.json` | `4c261bf1ba785438` | E1 |
-| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetRecipe.v1.json` | `0f10a52f7eeefd7b` | E1 |
+| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetRecipe.v1.json` | `11da8e300c33c822` | E4 |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminSearchRecipes.v1.json` | `183cb8e9f3285797` | E1 |
-| Contrato | `codigo/contratos/nutrition/admin/commands/AdminUpdateRecipe.v1.json` | `accc12c06305e47b` | E1 |
+| Contrato | `codigo/contratos/nutrition/admin/commands/AdminUpdateRecipe.v1.json` | `7ae7c4c6c38a69af` | E4 |
 
 ## 1. Critérios de aceite → testes
 
@@ -60,6 +60,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `bfcb2da91` | Local (Vitest) | passou | PR das receitas na API de gestão; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-24 | `edac3e745` | Local (Vitest) | passou | PR dos alimentos, das metas e das restrições na API de gestão. Idioma dos ingredientes nos comandos de receita (`locale`, PR 508), com teste novo no C01; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E3 | 2026-12-24 | `a7b552f07` | dev | passou | PR de treinos e objetivos na API de gestão. As cinco operações chamadas no painel de dev por um operador de teste (`support`, primeiro acesso com passkey), sobre uma família de teste: criar, corrigir, ler, buscar e excluir, o app lendo o mesmo registro, 400 sem motivo e com o motivo na URL, 409 com a confirmação errada ou já usada, e a mesma resposta ao repetir a chave. As contas foram apagadas no fim. Não conferido: o registro na trilha |
+| E4 | 2026-12-24 | `29f2def97` | Local (Vitest) | passou | PR de treinos e objetivos na API de gestão. Ingrediente flexível nos contratos de receita (PR 614): criar, corrigir e ler passam pelo mesmo caso de uso; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -73,6 +76,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-24 | validação inicial | C01, C02, C03 | — | E1 |
+| V2 | 2026-12-24 | Contrato `codigo/contratos/nutrition/admin/commands/AdminCreateRecipe.v1.json` 6295844e→eb4c5210; Contrato `codigo/contratos/nutrition/admin/commands/AdminUpdateRecipe.v1.json` accc12c0→7c60c88b | C01, C02, C03 | — | E2 |
+| V3 | 2026-12-24 | Contrato `codigo/contratos/nutrition/admin/commands/AdminCreateRecipe.v1.json` eb4c5210→7c2ed6f0; Contrato `codigo/contratos/nutrition/admin/queries/AdminGetRecipe.v1.json` 0f10a52f→11da8e30; Contrato `codigo/contratos/nutrition/admin/commands/AdminUpdateRecipe.v1.json` 7c60c88b→7ae7c4c6 | C01, C02, C03 | — | E4 |
 
 ## 5. Critérios retirados
 

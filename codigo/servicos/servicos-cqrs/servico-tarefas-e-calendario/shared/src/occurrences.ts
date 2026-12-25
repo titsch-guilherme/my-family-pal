@@ -28,6 +28,8 @@ export interface Occurrence {
   readonly closesOn: string | null;
   /** The occurrence before this one, for the same slot. */
   readonly previousKey: string | null;
+  /** Only when that one is of the series this one goes on from: where its cycle ends. */
+  readonly previousClosesOn?: string;
   /** After completion only: the slot of the chain and the position in it. */
   readonly chain: { readonly slot: string; readonly link: ChainLink } | null;
 }
@@ -103,16 +105,23 @@ const withAdded = (series: TaskSeries, own: ReadonlyArray<Occurrence>): Occurren
   return [...own, ...addedTo(series).filter((o) => !keys.has(o.key))];
 };
 
+/** The slot of an owner, as the chain names it. */
+export const slotOfOwner = ({ assignment }: Pick<TaskSeries, 'assignment'>, memberId: string | null): string =>
+  assignment.kind === ROTATION ? ROTATION : (memberId ?? OPEN);
+
 const partsOf = (series: TaskSeries): ReadonlyArray<DayPart | null> => (series.type === 'routine' ? series.dayParts : [null]);
 
 const occurrencesIn = (series: TaskSeries, directory: FamilyDirectory, cycles: Cycles, cycle: Cycle): Occurrence[] => {
   const next = cyclesOf(series, false)?.at(cycle.index + 1);
   const previous = cycles.at(cycle.index - 1);
-  const before = (memberId: string | null, dayPart: DayPart | null): string | null => {
-    if (!previous) return null;
+  const before = (memberId: string | null, dayPart: DayPart | null): Pick<Occurrence, 'previousKey' | 'previousClosesOn'> => {
+    if (!previous) {
+      const last = series.continues?.[slotOfOwner(series, memberId)];
+      return last ? { previousKey: last.key, previousClosesOn: last.closesOn } : { previousKey: null };
+    }
     const owner = series.assignment.kind === ROTATION ? turnAt(series, directory, previous.index, cycles) : memberId;
     const key = occurrenceKey({ seriesId: series.id, date: previous.date, memberId: owner, dayPart });
-    return series.exceptions[slotOf(key)]?.deleted ? null : key;
+    return { previousKey: series.exceptions[slotOf(key)]?.deleted ? null : key };
   };
   return ownersAt(series, directory, cycle.date, () => turnAt(series, directory, cycle.index, cycles)).flatMap((memberId) =>
     partsOf(series).flatMap((dayPart) => changed({
@@ -122,7 +131,7 @@ const occurrencesIn = (series: TaskSeries, directory: FamilyDirectory, cycles: C
       memberId,
       dayPart,
       closesOn: next?.date ?? null,
-      previousKey: before(memberId, dayPart),
+      ...before(memberId, dayPart),
       chain: null,
     })),
   );
@@ -264,6 +273,7 @@ export const canCompleteOn = (o: Occurrence, marks: Marks, date: string, today: 
   if (isClosed(o, today)) return date >= o.date && date < (o.closesOn as string);
   // The current cycle, even when this time was moved ahead: the one before it is over.
   if (o.date <= today || (o.originalDate as string) <= today) return true;
-  if (o.previousKey === null || isHandled(marks.get(o.previousKey))) return cyclesOf(o.series)?.from(addDays(today, 1))?.date === o.originalDate;
+  const over = o.previousClosesOn !== undefined && o.previousClosesOn <= today;
+  if (o.previousKey === null || over || isHandled(marks.get(o.previousKey))) return cyclesOf(o.series)?.from(addDays(today, 1))?.date === o.originalDate;
   return false;
 };

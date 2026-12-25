@@ -77,6 +77,8 @@ fun MfpApp(
     signedIn: Boolean,
     deepLink: MfpRoute?,
     onDeepLinkConsumed: () -> Unit,
+    /** The account is blocked: its screen takes the place of the whole app (RF-IDF-AUTH-012). */
+    blocked: Boolean = false,
     navigationOrderStore: NavigationOrderStore? = null,
     /** Member preferences (ADR-0070): Home shortcuts in Personalizar navegação. */
     memberPreferences: com.myfamilypal.core.navigation.MemberPreferencesStore? = null,
@@ -85,7 +87,7 @@ fun MfpApp(
     onExit: () -> Unit = {},
 ) {
     // Introdução, "AccountStart" ou a tela do convite (MfpLaunch; RF-IDF-AUTH-001/-005/-006, RF-IDF-CONVITE-009).
-    val start = MfpLaunch.start(signedIn, deepLink)
+    val start = MfpLaunch.start(signedIn, deepLink, blocked)
     val nav = rememberSaveable(saver = MfpNavState.Saver) { MfpNavState(start) }
 
     val navigator = remember(nav) {
@@ -100,8 +102,9 @@ fun MfpApp(
     }
 
     // Sessão encerrada (sair, excluir conta, token inválido): volta à introdução, exceto na tela de convite.
-    LaunchedEffect(signedIn) {
-        MfpLaunch.afterSessionChange(signedIn, nav.top)?.let(nav::reset)
+    // Conta bloqueada: a tela dela, inclusive por cima do convite.
+    LaunchedEffect(signedIn, blocked) {
+        MfpLaunch.afterSessionChange(signedIn, nav.top, blocked)?.let(nav::reset)
         navigationOrderStore?.onSessionChange(signedIn)
         if (!signedIn) MfpDestinationMember.select(null)
     }
@@ -109,7 +112,7 @@ fun MfpApp(
     // Deep link (ex.: /invite/{token}) entra por cima da pilha atual.
     LaunchedEffect(deepLink) {
         if (deepLink != null) {
-            if (nav.top != deepLink) nav.navigate(deepLink)
+            if (nav.top != deepLink && !blocked) nav.navigate(deepLink)
             onDeepLinkConsumed()
         }
     }
@@ -130,6 +133,7 @@ fun MfpApp(
     val homeShortcuts = com.myfamilypal.core.navigation.HomeShortcuts.resolve(preferences.preferences.homeShortcuts?.value, order)
     val badges by MfpDestinationBadges.badges.collectAsStateWithLifecycle()
     var moreOpen by remember { mutableStateOf(false) }
+    LaunchedEffect(blocked) { if (blocked) moreOpen = false }
 
     @Composable
     fun item(d: MfpDestination): MfpNavDestination {

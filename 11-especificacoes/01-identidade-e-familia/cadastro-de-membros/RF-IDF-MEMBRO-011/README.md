@@ -17,10 +17,10 @@ Requisito: [RF-IDF-MEMBRO-011](../../../../01-requisitos-funcionais/01-identidad
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a atualizar | bloqueada |
-| `app-android` | [app-android.md](app-android.md) | a fazer | bloqueada |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | bloqueada |
-| `web-app` | [web-app.md](web-app.md) | a atualizar | bloqueada |
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a atualizar | pronta |
+| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 
@@ -34,4 +34,4 @@ Requisito: [RF-IDF-MEMBRO-011](../../../../01-requisitos-funcionais/01-identidad
 
 ## Design
 
-[InicioDependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/README.md), [PerfilAdulto](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/README.md), [Preferencias](../../../../05-design/telas/3-aprovado/identidade-e-familia/Preferencias/README.md) · componentes do design system: ActionDock, Avatar, Badge, Banner, Button, Card, Checkbox, EmptyState, Field, IconButton, ListItem, NavigationRail, SegmentedControl, Sheet, Snackbar, TabBar, TopBar
+[InicioDependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/README.md), [PerfilAdulto](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/README.md), [Preferencias](../../../../05-design/telas/3-aprovado/identidade-e-familia/Preferencias/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Checkbox, EmptyState, Field, IconButton, ListItem, NavigationRail, SegmentedControl, Sheet, Skeleton, TabBar, TopBar

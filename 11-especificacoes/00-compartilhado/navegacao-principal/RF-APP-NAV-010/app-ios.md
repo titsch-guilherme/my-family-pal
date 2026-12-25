@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-APP-NAV-010-app-ios
 status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-APP-NAV-010
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/historias-de-usuario, 10-revisoes-de-requisitos/00-compartilhado]
 afeta: [app-ios]
-base: b37273dbf010db9a
+base: 48d39b44583a6fe9
 atualizado: 2026-12-24
 ---
 
@@ -25,12 +25,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-10-r02 (2026-12-10) |
-| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Auditoria de prontidão do RF | ⛔ | Telas aprovadas: NavegacaoPrincipal (alterada depois da aprovação) |
 | Telas em `3-aprovado` | ✅ | NavegacaoPrincipal |
 | Componentes do design system em `3-aprovado` | ✅ | 15 componentes |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: APP-P-05, APP-P-07, APP-P-08 |
 
-**Pronta.**
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 
@@ -248,7 +248,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-APP-NAV-001` | `ed793803da8316fa` |
 | RN | `RN-APP-NAV-002` | `73402bc0b4462379` |
 | RN | `RN-APP-NAV-013` | `cb8054b35b19df22` |
-| Tela | `compartilhado/NavegacaoPrincipal` | `8f563b472ca7464f` |
+| Tela | `compartilhado/NavegacaoPrincipal` | `277dd7c82ff9c878` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -286,3 +286,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Componente `Chip` (novo); Componente `ProgressBar` (novo); Tela `compartilhado/NavegacaoPrincipal` (5bd0f43f→43a54089) |
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-24 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Componente `Snackbar` (40edabe7→4043294f); Tela `compartilhado/NavegacaoPrincipal` (43a54089→8f563b47) |
+| 2026-12-24 | base alterada | Tela `compartilhado/NavegacaoPrincipal` (8f563b47→277dd7c8) |

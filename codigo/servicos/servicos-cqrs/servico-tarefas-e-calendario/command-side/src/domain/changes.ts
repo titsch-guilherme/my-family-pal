@@ -9,11 +9,14 @@ import {
   DAY_PARTS,
   daysBetween,
   firstLinks,
+  isTimeZone,
+  localDateOf,
   occurrenceKey,
   occurrenceOf,
   occurrencesOf,
   parseKey,
   shiftTime,
+  slotOfOwner,
   slotOf,
   timeOf,
   type Assignment,
@@ -26,7 +29,7 @@ import {
 } from '@mfp/servico-tarefas-e-calendario-shared';
 import { ConflictError, DomainError, NotFoundError } from '@mfp/service-kit/errors';
 import { advance, hasEnded, settle } from './marks.ts';
-import { checkChore, checkRule, checkTime, invalid } from './tasks.ts';
+import { assertRoom, checkChore, checkRule, checkTime, invalid } from './tasks.ts';
 import type { Work } from './work.ts';
 
 export interface TaskChanges {
@@ -209,6 +212,7 @@ interface Split {
   readonly links: TaskSeries['chain'];
   /** Changes to one occurrence only that go on in the new series. */
   readonly exceptions: Exceptions;
+  readonly continues?: TaskSeries['continues'] | undefined;
 }
 
 const activeOf = (series: TaskSeries, window: Window, date: string | null): string[] =>
@@ -270,6 +274,14 @@ const splitChain = (series: TaskSeries, window: Window, only: string | null): Sp
   };
 };
 
+/** The last occurrence before a cut, of each slot: the first one after it waits for that one (RN-TAR-CHORE-010). */
+const lastBefore = (series: TaskSeries, window: Window, cycles: Cycles, from: string): TaskSeries['continues'] => {
+  const last = series.type === 'chore' ? cycles.upTo(addDays(from, -1)) : undefined;
+  if (!last) return series.continues;
+  const own = occurrencesOf(series, window.directory, last.date, last.date, window.today).filter((o) => o.originalDate === last.date && !o.change?.added);
+  return Object.fromEntries(own.map((o) => [slotOfOwner(series, parseKey(o.key)?.memberId ?? null), { key: o.key, closesOn: from }]));
+};
+
 /** Separates a repetition on dates, from the date of the occurrence or, if its time is over, from the current one. */
 const splitDates = (series: TaskSeries, window: Window, target: Occurrence, only: string | null): Split => {
   const cycles = new Cycles(series.recurrence as ConstructorParameters<typeof Cycles>[0], series.date as string, series.endsBefore);
@@ -304,6 +316,7 @@ const splitDates = (series: TaskSeries, window: Window, target: Occurrence, only
           ? { kind: 'members', memberIds: only === null ? active : [only] }
           : { kind: 'rotation', memberIds: [...order.slice(start), ...order.slice(0, start)].filter((id) => active.includes(id)) },
     links: null,
+    continues: lastBefore(series, window, cycles, from),
     exceptions: { ...Object.fromEntries(later), ...Object.fromEntries(Object.keys(added).map((slot) => [slot, { deleted: true as const }])) },
   };
 };
@@ -313,15 +326,30 @@ const splitOf = (series: TaskSeries, window: Window, target: Occurrence | undefi
   return series.recurrence.mode === 'scheduled' ? splitDates(series, window, target as Occurrence, only) : splitChain(series, window, only);
 };
 
-/** The fields of the series from the cut on. */
-const next = (series: TaskSeries, split: Split, changes: TaskChanges, today: string): Partial<TaskSeries> => {
+/** Whether the task repeats on other dates. The zone comes and goes with the hour, and changes no date. */
+const repeatsAnew = (series: TaskSeries, { recurrence }: TaskChanges): boolean => {
+  const datesOnly = (rule: Recurrence | null) =>
+    JSON.stringify(rule && Object.entries(rule).filter(([field]) => field !== 'timeZone').map(([field, value]) => [field, Array.isArray(value) ? [...value].sort() : value]).sort());
+  return recurrence !== undefined && datesOnly(recurrence) !== datesOnly(series.recurrence);
+};
+
+/** The hour that was sent, on the date the series starts: it comes on the day the person sees, which is another one if
+ * the task is late, was moved only that time or was opened on a day that went by. */
+const startTime = (time: string, seen: string | null, date: string | null, recurrence: Recurrence | null): string => {
+  const zone = recurrence?.mode === 'scheduled' ? recurrence.timeZone : undefined;
+  if (seen === null || date === null || (zone && isTimeZone(zone) && localDateOf(time, zone) === date)) return new Date(time).toISOString();
+  return shiftTime(time, daysBetween(seen, date), zone && isTimeZone(zone) ? zone : undefined);
+};
+
+/** The fields of the series from the cut on. @param seen date of the occurrence the person opened. */
+const next = (series: TaskSeries, split: Split, changes: TaskChanges, today: string, seen: string | null): Partial<TaskSeries> => {
   const recurrence = changes.recurrence === undefined ? series.recurrence : changes.recurrence;
   const { from } = split;
-  // A new repetition does not bring back days that already went by.
-  const date = changes.date !== undefined ? changes.date : changes.recurrence && series.recurrence && from !== null && from < today ? today : from;
+  // A new repetition does not bring back days that already went by. One that stops repeating is still late (RN-TAR-CHORE-005).
+  const date = changes.date !== undefined ? changes.date : recurrence && repeatsAnew(series, changes) && series.recurrence && from !== null && from < today ? today : from;
   const zone = series.recurrence?.mode === 'scheduled' ? series.recurrence.timeZone : undefined;
   const shifted = series.time && series.date && date ? shiftTime(series.time, daysBetween(series.date, date), zone) : null;
-  const time = changes.time === undefined ? shifted : changes.time && new Date(changes.time).toISOString();
+  const time = changes.time ? startTime(changes.time, changes.date ?? seen, date, recurrence) : changes.time === null ? null : shifted;
   const assignment = changes.assignment ?? split.assignment;
   // The zone of the device only exists next to an hour (TAR-P-19).
   const rule = recurrence?.mode === 'scheduled' && !time && changes.recurrence === undefined ? withoutZone(recurrence) : recurrence;
@@ -361,8 +389,8 @@ const withoutZone = (rule: Extract<Recurrence, { mode: 'scheduled' }>): Recurren
 };
 
 /** Changes to one occurrence only, after a change to all: the fields that were just changed follow the series again. */
-const carried = (exceptions: Exceptions, changes: TaskChanges): Exceptions => {
-  if (changes.date !== undefined || changes.recurrence !== undefined || changes.assignment !== undefined || changes.dayParts !== undefined) {
+const carried = (series: TaskSeries, exceptions: Exceptions, changes: TaskChanges): Exceptions => {
+  if (changes.date !== undefined || repeatsAnew(series, changes) || changes.assignment !== undefined || changes.dayParts !== undefined) {
     // On other dates only the ones already done matter, so that nobody is asked twice.
     return Object.fromEntries(Object.entries(exceptions).filter(([, change]) => change.deleted));
   }
@@ -377,7 +405,7 @@ const checkStart = (series: TaskSeries, from: string, date: string, today: strin
   }
 };
 
-const changeFollowing = (work: Work, window: Window, series: TaskSeries, target: Occurrence | undefined, input: UpdateInput): string | null => {
+const changeFollowing = (work: Work, window: Window, series: TaskSeries, target: Occurrence | undefined, input: UpdateInput, activeTasks: number): string | null => {
   const { changes } = input;
   // The member of the series, even if that time was given to someone else.
   const owner = (target && parseKey(target.key)?.memberId) ?? null;
@@ -385,14 +413,16 @@ const changeFollowing = (work: Work, window: Window, series: TaskSeries, target:
   const only = input.memberScope === 'one' && series.assignment.kind === 'members' && !(active.length === 1 && active[0] === owner) ? owner : null;
   const split = splitOf(series, window, target, only);
   if (split.cut && changes.date && target && !target.chain) checkStart(series, split.from as string, changes.date, window.today);
-  const fields = { ...next(series, split, changes, window.today), exceptions: carried(split.exceptions, changes) };
+  const fields = { ...next(series, split, changes, window.today, target?.date ?? series.date), exceptions: carried(series, split.exceptions, changes) };
   if (!split.cut) {
     settle(work, window, store(work, window, series, fields));
     return null;
   }
+  // For one member only, both go on.
+  if (only !== null && !split.old.finished) assertRoom(activeTasks);
   store(work, window, series, split.old);
   const id = work.ctx.newId();
-  store(work, window, { ...series, id, version: 0, finished: false, createdAt: work.now }, fields);
+  store(work, window, { ...series, id, version: 0, follows: series.id, finished: false, continues: split.continues ?? {}, createdAt: work.now }, fields);
   // Who had taken an open one keeps it, if it is still on the same date.
   for (const mark of window.marks.values()) {
     if (mark.seriesId !== series.id || !mark.claimedBy || mark.completion || mark.skip) continue;
@@ -405,7 +435,7 @@ const changeFollowing = (work: Work, window: Window, series: TaskSeries, target:
 };
 
 /** RF-TAR-QUADRO-007. */
-export const updateTask = (work: Work, window: Window, input: UpdateInput): { seriesId: string; newSeriesId: string | null } => {
+export const updateTask = (work: Work, window: Window, input: UpdateInput, activeTasks: number): { seriesId: string; newSeriesId: string | null } => {
   assertAdult(work.actor);
   const series = find(work, input.seriesId);
   const { changes, scope, seriesId } = input;
@@ -416,7 +446,7 @@ export const updateTask = (work: Work, window: Window, input: UpdateInput): { se
   let newSeriesId: string | null = null;
   // In a task that does not repeat, "only this" and "this and the next ones" are the same thing.
   if (scope === 'this' && series.recurrence) changeOne(work, window, series, target as Occurrence, input);
-  else newSeriesId = changeFollowing(work, window, series, target, input);
+  else newSeriesId = changeFollowing(work, window, series, target, input, activeTasks);
   work.emit('TaskUpdated', { seriesId, scope, ...(newSeriesId ? { newSeriesId } : {}) }, seriesId);
   return { seriesId, newSeriesId };
 };

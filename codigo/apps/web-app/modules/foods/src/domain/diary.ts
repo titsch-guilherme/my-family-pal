@@ -2,7 +2,7 @@
 // ListRecentAndFavoriteItems, GetMemberMacroTargets, GetDietaryRestrictions and their commands). Pure: the meal of
 // the hour, day arithmetic and the summary numbers the screens show (RN-ALI-DIARIO-002, -003, -004).
 
-import type { Macros } from './food.ts';
+import type { FoodIngredient, Macros } from './food.ts';
 
 export const MEALS = ['breakfast', 'lunch', 'afternoon_snack', 'dinner', 'late_snack'] as const;
 export type Meal = (typeof MEALS)[number];
@@ -117,6 +117,17 @@ export interface TargetsHistoryItem {
   readonly changedAt: string;
 }
 
+/** Foods the member eats every day outside the menu, which takes them off the target (RN-ALI-MACRO-017). */
+export interface DailyFoods {
+  readonly totals: Macros;
+  readonly items: readonly DailyFood[];
+}
+
+export interface DailyFood extends FoodIngredient {
+  /** Made of other foods (RF-ALI-ALIMENTO-018). */
+  readonly composite: boolean;
+}
+
 export interface MemberTargets {
   readonly targets: Targets | null;
   /** RN-ALI-MACRO-016: the weight moved 2 kg or more since the suggested target was calculated. */
@@ -127,6 +138,8 @@ export interface MemberTargets {
   /** Target of the active weight goal, for the note of a suggested target ("a partir do objetivo"). */
   readonly weightGoalTargetKg?: number | null;
   readonly history?: readonly TargetsHistoryItem[];
+  /** Only with a target and at least one food. */
+  readonly dailyFoods?: DailyFoods;
 }
 
 export type WeightGoal = 'lose' | 'maintain' | 'gain';
