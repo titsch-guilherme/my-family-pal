@@ -43,6 +43,18 @@ test('[RF-BKO-ACESSO-002][RF-BKO-ACESSO-005][RF-BKO-ACESSO-006][RF-BKO-ACESSO-00
     await expect(rowOf(page, bia.email)).toContainText('Curador');
   });
 
+  await test.step('RF-BKO-ACESSO-006 C01: convida o Caio, que fica com o convite pendente', async () => {
+    const email = operators.newAddress();
+    await page.getByRole('button', { name: 'Convidar operador' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Convidar operador' });
+    await dialog.getByLabel('Nome', { exact: true }).fill('Caio Teste');
+    await dialog.getByLabel('E-mail de trabalho').fill(email);
+    await decide(page, { reason: 'Jornada E2E', confirm: 'Enviar convite' });
+    await expect(page.getByText(`Convite enviado para ${email}.`)).toBeVisible();
+    await expect(rowOf(page, email)).toContainText('Leitura');
+    await expect(rowOf(page, email)).toContainText('Convite enviado');
+  });
+
   await test.step('RF-BKO-ACESSO-006 C05: quem é do suporte não vê Operadores', async () => {
     await givePasskeyDevice(other);
     await firstAccess(other, env, bia);
