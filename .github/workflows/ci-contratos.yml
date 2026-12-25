@@ -16,6 +16,9 @@ on:
       - codigo/pnpm-lock.yaml
       - codigo/tsconfig.base.json
       - codigo/.nvmrc
+      # Read by the tests: the exercise catalog and the sample answers of the assistant.
+      - 01-requisitos-funcionais/_artefatos/catalogo-de-exercicios/catalogo-de-exercicios.json
+      - 01-requisitos-funcionais/_artefatos/dados-de-exemplo/04-assistente-ia.json
       - .github/workflows/ci-contratos.yml
       - .github/actions/node-setup/**
 
@@ -45,7 +48,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" != "pull_request" ]; then echo "contracts=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           changed=$(git diff --name-only "$BASE" HEAD)
-          if echo "$changed" | grep -qE '^(codigo/contratos/|codigo/(package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml|tsconfig\.base\.json|\.nvmrc)$|\.github/workflows/ci-contratos\.yml$|\.github/actions/node-setup/)'; then
+          if echo "$changed" | grep -qE '^(codigo/contratos/|codigo/(package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml|tsconfig\.base\.json|\.nvmrc)$|01-requisitos-funcionais/_artefatos/(catalogo-de-exercicios/catalogo-de-exercicios|dados-de-exemplo/04-assistente-ia)\.json$|\.github/workflows/ci-contratos\.yml$|\.github/actions/node-setup/)'; then
             echo "contracts=true" >> "$GITHUB_OUTPUT"
           else
             echo "contracts=false" >> "$GITHUB_OUTPUT"
