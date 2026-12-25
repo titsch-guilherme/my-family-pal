@@ -198,6 +198,7 @@ struct MenuWeekView: View {
                 }
             }
         }
+        .tightBody()
     }
 
     @ViewBuilder private func body(_ s: MenuWeekModel.State, _ menu: WeeklyMenu) -> some View {

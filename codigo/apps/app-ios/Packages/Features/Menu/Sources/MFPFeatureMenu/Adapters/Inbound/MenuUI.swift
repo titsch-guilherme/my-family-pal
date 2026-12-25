@@ -68,8 +68,9 @@ struct MenuPage<Content: View, Dock: View>: View {
             page(margin: margin, viewport: geo.size.width, leading: sizeClass != .regular ? 0 : geo.size.width >= 1000 ? 320 : 80)
         }
         .background(MfpColor.bgApp)
-        // The food prototypes keep the snackbar 84 above the window's bottom edge, also beside the rail (DEC-751).
-        .environment(\.mfpSnackbarBottom, 84)
+        // The food prototypes keep the snackbar 84 above the window's bottom edge, also beside the rail (DEC-751), or lower
+        // in a screen that keeps no room for the tab bar (`proto-snackbar--no-tabbar`).
+        .environment(\.mfpSnackbarBottom, snackbarBottom ?? 84)
     }
 
     private func page(margin: CGFloat, viewport: CGFloat, leading: CGFloat) -> some View {
