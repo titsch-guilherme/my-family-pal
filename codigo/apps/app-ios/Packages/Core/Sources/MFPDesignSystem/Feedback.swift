@@ -535,7 +535,8 @@ public final class MfpSnackbarCenter {
 
     public func dismiss() { timer?.cancel(); current = nil; action = nil }
 
-    func performAction() { let run = action; dismiss(); run?() }
+    /// What the button of the message does.
+    public func performAction() { let run = action; dismiss(); run?() }
 
     private static var voiceOverRunning: Bool {
         #if canImport(UIKit)
@@ -580,6 +581,7 @@ struct MfpSnackbarView: View {
         .foregroundStyle(MfpColor.textInverse)
         .padding(.leading, MfpSpace.s4).padding(.trailing, 6).padding(.vertical, 6)
         .frame(minHeight: 48)
+        .fixedSize(horizontal: false, vertical: true)  // 56 with an action, also over a screen that offers it no height
         .background(MfpColor.bgInverse, in: .rect(cornerRadius: MfpRadius.md))
         .shadow(color: .black.opacity(0.12), radius: 6, y: 4)
     }

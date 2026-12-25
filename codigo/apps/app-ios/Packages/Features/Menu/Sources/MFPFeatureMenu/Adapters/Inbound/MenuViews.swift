@@ -61,18 +61,28 @@ func guideSteps(_ s: MenuWeekModel.State, _ guide: MenuGuide, onLink: ((MenuLink
     }
 }
 
+/// The message of an action; approving the menu fills the shopping list, and "Ver lista" opens it (RF-ALI-COMPRAS-002 C01).
+@MainActor func showMenuNotice(_ notice: MenuNotice, _ snackbar: MfpSnackbarCenter, onList: @escaping () -> Void) {
+    if case .approved = notice {
+        snackbar.show(MfpSnackbarMessage(noticeText(notice), actionLabel: T.shoppingViewList), action: onList)
+    } else {
+        snackbar.show(MfpSnackbarMessage(noticeText(notice)))
+    }
+}
+
 struct MenuWeekView: View {
     @Bindable var model: MenuWeekModel
     let sectionNav: AnyView?
     let snackbar: MfpSnackbarCenter
     let onAdjust: (MenuMeal) -> Void
     let onLink: ((MenuLink) -> Void)?
+    var onList: () -> Void = {}
 
     var body: some View {
         let s = model.state.value
         let menu = model.menu
         MenuPage(title: T.navMenuSection, onMore: s.flatMap { $0.context.canEdit && menu != nil && !$0.past ? { model.sheet = .more } : nil },
-                 sectionNav: sectionNav, snackbar: snackbar) {
+                 onList: onList, sectionNav: sectionNav, snackbar: snackbar) {
             if let s { week(s, menu) }
             if case .failed = model.state { MenuLoadError { Task { await model.retry() } } }
             // One loading for the family and the week, so the skeleton neither restarts nor is announced twice.
@@ -85,7 +95,7 @@ struct MenuWeekView: View {
         .task { await model.load() }
     }
 
-    private func show(_ notice: MenuNotice?) { if let notice { snackbar.show(MfpSnackbarMessage(noticeText(notice))) } }
+    private func show(_ notice: MenuNotice?) { if let notice { showMenuNotice(notice, snackbar, onList: onList) } }
 
     @ViewBuilder private func week(_ s: MenuWeekModel.State, _ menu: WeeklyMenu?) -> some View {
         // The banners name `onDismiss: nil` so the trailing closure goes to `actions`: without it, it became the banner's

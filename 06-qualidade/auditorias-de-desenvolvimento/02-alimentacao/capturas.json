@@ -31370,6 +31370,1550 @@
       "origem": "swift-snapshot-testing"
     },
     {
+      "arquivo": "ios-compras-adicionar-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "adicionar",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Escrever um item",
+      "roteiro": "compras-adicionar",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:46",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-adicionar-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "adicionar",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Escrever um item",
+      "roteiro": "compras-adicionar",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:46",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-adicionar-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "adicionar",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Escrever um item",
+      "roteiro": "compras-adicionar",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:47",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-adicionar-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "adicionar",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Escrever um item",
+      "roteiro": "compras-adicionar",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:47",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-adicionar-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "adicionar",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C01"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Escrever um item",
+      "roteiro": "compras-adicionar",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:47",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-adicionar-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "adicionar",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Escrever um item",
+      "roteiro": "compras-adicionar",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:48",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-adicionar-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "adicionar",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Escrever um item",
+      "roteiro": "compras-adicionar",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:48",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-adicionar-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "adicionar",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Escrever um item",
+      "roteiro": "compras-adicionar",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:49",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-comprados-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "comprados",
+      "rfs": [
+        "RF-ALI-COMPRAS-005",
+        "RF-ALI-COMPRAS-007"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-005:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Comprados abertos",
+      "roteiro": "compras-comprados",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:49",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-comprados-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "comprados",
+      "rfs": [
+        "RF-ALI-COMPRAS-005",
+        "RF-ALI-COMPRAS-007"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-005:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Comprados abertos",
+      "roteiro": "compras-comprados",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:50",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-comprados-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "comprados",
+      "rfs": [
+        "RF-ALI-COMPRAS-005",
+        "RF-ALI-COMPRAS-007"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-005:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Comprados abertos",
+      "roteiro": "compras-comprados",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:50",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-comprados-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "comprados",
+      "rfs": [
+        "RF-ALI-COMPRAS-005",
+        "RF-ALI-COMPRAS-007"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-005:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Comprados abertos",
+      "roteiro": "compras-comprados",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:50",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-comprados-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "comprados",
+      "rfs": [
+        "RF-ALI-COMPRAS-005",
+        "RF-ALI-COMPRAS-007"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-005:C02"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Comprados abertos",
+      "roteiro": "compras-comprados",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:51",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-comprados-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "comprados",
+      "rfs": [
+        "RF-ALI-COMPRAS-005",
+        "RF-ALI-COMPRAS-007"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-005:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Comprados abertos",
+      "roteiro": "compras-comprados",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:51",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-comprados-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "comprados",
+      "rfs": [
+        "RF-ALI-COMPRAS-005",
+        "RF-ALI-COMPRAS-007"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-005:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Comprados abertos",
+      "roteiro": "compras-comprados",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:51",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-comprados-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "comprados",
+      "rfs": [
+        "RF-ALI-COMPRAS-005",
+        "RF-ALI-COMPRAS-007"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-005:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Comprados abertos",
+      "roteiro": "compras-comprados",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:51",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-editar-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "editar",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Editar ou remover um item",
+      "roteiro": "compras-editar",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:51",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-editar-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "editar",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Editar ou remover um item",
+      "roteiro": "compras-editar",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:52",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-editar-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "editar",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Editar ou remover um item",
+      "roteiro": "compras-editar",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:52",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-editar-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "editar",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Editar ou remover um item",
+      "roteiro": "compras-editar",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:52",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-editar-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "editar",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C03"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Editar ou remover um item",
+      "roteiro": "compras-editar",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:53",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-editar-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "editar",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Editar ou remover um item",
+      "roteiro": "compras-editar",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:53",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-editar-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "editar",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Editar ou remover um item",
+      "roteiro": "compras-editar",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:53",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-editar-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "editar",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Editar ou remover um item",
+      "roteiro": "compras-editar",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:54",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-limpo-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "limpo",
+      "rfs": [
+        "RF-ALI-COMPRAS-007"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-007:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Comprados apagados, com Desfazer",
+      "roteiro": "compras-limpo",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:54",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-limpo-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "limpo",
+      "rfs": [
+        "RF-ALI-COMPRAS-007"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-007:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Comprados apagados, com Desfazer",
+      "roteiro": "compras-limpo",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:54",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-limpo-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "limpo",
+      "rfs": [
+        "RF-ALI-COMPRAS-007"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-007:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Comprados apagados, com Desfazer",
+      "roteiro": "compras-limpo",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:54",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-limpo-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "limpo",
+      "rfs": [
+        "RF-ALI-COMPRAS-007"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-007:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Comprados apagados, com Desfazer",
+      "roteiro": "compras-limpo",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:54",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-limpo-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "limpo",
+      "rfs": [
+        "RF-ALI-COMPRAS-007"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-007:C01"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Comprados apagados, com Desfazer",
+      "roteiro": "compras-limpo",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:55",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-limpo-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "limpo",
+      "rfs": [
+        "RF-ALI-COMPRAS-007"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-007:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Comprados apagados, com Desfazer",
+      "roteiro": "compras-limpo",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:55",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-limpo-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "limpo",
+      "rfs": [
+        "RF-ALI-COMPRAS-007"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-007:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Comprados apagados, com Desfazer",
+      "roteiro": "compras-limpo",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:55",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-limpo-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "limpo",
+      "rfs": [
+        "RF-ALI-COMPRAS-007"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-007:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Comprados apagados, com Desfazer",
+      "roteiro": "compras-limpo",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:55",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-lista-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "lista",
+      "rfs": [
+        "RF-ALI-COMPRAS-001",
+        "RF-ALI-COMPRAS-002",
+        "RF-ALI-COMPRAS-003",
+        "RF-ALI-COMPRAS-005"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-002:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "O que falta comprar",
+      "roteiro": "compras-lista",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-lista-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "lista",
+      "rfs": [
+        "RF-ALI-COMPRAS-001",
+        "RF-ALI-COMPRAS-002",
+        "RF-ALI-COMPRAS-003",
+        "RF-ALI-COMPRAS-005"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-002:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "O que falta comprar",
+      "roteiro": "compras-lista",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-lista-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "lista",
+      "rfs": [
+        "RF-ALI-COMPRAS-001",
+        "RF-ALI-COMPRAS-002",
+        "RF-ALI-COMPRAS-003",
+        "RF-ALI-COMPRAS-005"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-002:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "O que falta comprar",
+      "roteiro": "compras-lista",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-lista-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "lista",
+      "rfs": [
+        "RF-ALI-COMPRAS-001",
+        "RF-ALI-COMPRAS-002",
+        "RF-ALI-COMPRAS-003",
+        "RF-ALI-COMPRAS-005"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-002:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "O que falta comprar",
+      "roteiro": "compras-lista",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:56",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-lista-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "lista",
+      "rfs": [
+        "RF-ALI-COMPRAS-001",
+        "RF-ALI-COMPRAS-002",
+        "RF-ALI-COMPRAS-003",
+        "RF-ALI-COMPRAS-005"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-002:C01"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "O que falta comprar",
+      "roteiro": "compras-lista",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:57",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-lista-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "lista",
+      "rfs": [
+        "RF-ALI-COMPRAS-001",
+        "RF-ALI-COMPRAS-002",
+        "RF-ALI-COMPRAS-003",
+        "RF-ALI-COMPRAS-005"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-002:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "O que falta comprar",
+      "roteiro": "compras-lista",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:57",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-lista-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "lista",
+      "rfs": [
+        "RF-ALI-COMPRAS-001",
+        "RF-ALI-COMPRAS-002",
+        "RF-ALI-COMPRAS-003",
+        "RF-ALI-COMPRAS-005"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-002:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "O que falta comprar",
+      "roteiro": "compras-lista",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:57",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-lista-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "lista",
+      "rfs": [
+        "RF-ALI-COMPRAS-001",
+        "RF-ALI-COMPRAS-002",
+        "RF-ALI-COMPRAS-003",
+        "RF-ALI-COMPRAS-005"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-002:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "O que falta comprar",
+      "roteiro": "compras-lista",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:57",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-mover-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "mover",
+      "rfs": [
+        "RF-ALI-COMPRAS-006"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-006:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Mover sem arrastar",
+      "roteiro": "compras-mover",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:58",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-mover-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "mover",
+      "rfs": [
+        "RF-ALI-COMPRAS-006"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-006:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Mover sem arrastar",
+      "roteiro": "compras-mover",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:58",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-mover-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "mover",
+      "rfs": [
+        "RF-ALI-COMPRAS-006"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-006:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Mover sem arrastar",
+      "roteiro": "compras-mover",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:58",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-mover-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "mover",
+      "rfs": [
+        "RF-ALI-COMPRAS-006"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-006:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Mover sem arrastar",
+      "roteiro": "compras-mover",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:59",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-mover-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "mover",
+      "rfs": [
+        "RF-ALI-COMPRAS-006"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-006:C02"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Mover sem arrastar",
+      "roteiro": "compras-mover",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:59",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-mover-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "mover",
+      "rfs": [
+        "RF-ALI-COMPRAS-006"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-006:C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Mover sem arrastar",
+      "roteiro": "compras-mover",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:04:59",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-mover-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "mover",
+      "rfs": [
+        "RF-ALI-COMPRAS-006"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-006:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Mover sem arrastar",
+      "roteiro": "compras-mover",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:05:00",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-mover-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "mover",
+      "rfs": [
+        "RF-ALI-COMPRAS-006"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-006:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Mover sem arrastar",
+      "roteiro": "compras-mover",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:05:00",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-removido-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "removido",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Item removido, com Desfazer",
+      "roteiro": "compras-removido",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:05:00",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-removido-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "removido",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Item removido, com Desfazer",
+      "roteiro": "compras-removido",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:05:00",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-removido-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "removido",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Item removido, com Desfazer",
+      "roteiro": "compras-removido",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:05:01",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-removido-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "removido",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Item removido, com Desfazer",
+      "roteiro": "compras-removido",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:05:01",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-removido-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "removido",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C05"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Item removido, com Desfazer",
+      "roteiro": "compras-removido",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:05:01",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-removido-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "removido",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C05"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Item removido, com Desfazer",
+      "roteiro": "compras-removido",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:05:01",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-removido-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "removido",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Item removido, com Desfazer",
+      "roteiro": "compras-removido",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:05:01",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-removido-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "removido",
+      "rfs": [
+        "RF-ALI-COMPRAS-004"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-004:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Item removido, com Desfazer",
+      "roteiro": "compras-removido",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:05:02",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-sem-conexao-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-ALI-COMPRAS-001"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-001:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Sem conexão, só leitura",
+      "roteiro": "compras-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:05:02",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-sem-conexao-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-ALI-COMPRAS-001"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-001:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem conexão, só leitura",
+      "roteiro": "compras-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:05:02",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-sem-conexao-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-ALI-COMPRAS-001"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-001:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Sem conexão, só leitura",
+      "roteiro": "compras-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:05:02",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-sem-conexao-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-ALI-COMPRAS-001"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-001:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Sem conexão, só leitura",
+      "roteiro": "compras-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:05:03",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-sem-conexao-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-ALI-COMPRAS-001"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-001:C05"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Sem conexão, só leitura",
+      "roteiro": "compras-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:05:03",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-sem-conexao-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-ALI-COMPRAS-001"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-001:C05"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Sem conexão, só leitura",
+      "roteiro": "compras-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:05:03",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-sem-conexao-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-ALI-COMPRAS-001"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-001:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Sem conexão, só leitura",
+      "roteiro": "compras-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:05:03",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-sem-conexao-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-ALI-COMPRAS-001"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-001:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Sem conexão, só leitura",
+      "roteiro": "compras-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:05:03",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-vazia-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "vazia",
+      "rfs": [
+        "RF-ALI-COMPRAS-001"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-001:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Nada para comprar",
+      "roteiro": "compras-vazia",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:05:03",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-vazia-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "vazia",
+      "rfs": [
+        "RF-ALI-COMPRAS-001"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-001:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Nada para comprar",
+      "roteiro": "compras-vazia",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:05:04",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-vazia-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "vazia",
+      "rfs": [
+        "RF-ALI-COMPRAS-001"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-001:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Nada para comprar",
+      "roteiro": "compras-vazia",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:05:04",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-vazia-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "vazia",
+      "rfs": [
+        "RF-ALI-COMPRAS-001"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-001:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Nada para comprar",
+      "roteiro": "compras-vazia",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:05:04",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-vazia-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "vazia",
+      "rfs": [
+        "RF-ALI-COMPRAS-001"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-001:C03"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Nada para comprar",
+      "roteiro": "compras-vazia",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:05:04",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-vazia-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "vazia",
+      "rfs": [
+        "RF-ALI-COMPRAS-001"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-001:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Nada para comprar",
+      "roteiro": "compras-vazia",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:05:05",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-vazia-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "vazia",
+      "rfs": [
+        "RF-ALI-COMPRAS-001"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-001:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Nada para comprar",
+      "roteiro": "compras-vazia",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:05:05",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-compras-vazia-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "ListaDeCompras",
+      "estado": "vazia",
+      "rfs": [
+        "RF-ALI-COMPRAS-001"
+      ],
+      "criterios": [
+        "RF-ALI-COMPRAS-001:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Nada para comprar",
+      "roteiro": "compras-vazia",
+      "dados": "app com adaptadores simulados",
+      "sha": "28c8c35c6",
+      "capturado_em": "2026-12-25T00:05:05",
+      "origem": "swift-snapshot-testing"
+    },
+    {
       "arquivo": "ios-meta-nutricional-antiga-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",

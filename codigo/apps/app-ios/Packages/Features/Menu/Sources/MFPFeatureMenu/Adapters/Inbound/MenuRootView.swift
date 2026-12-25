@@ -1,10 +1,14 @@
 import MFPDesignSystem
+import MFPNetworking
 import SwiftUI
 
-/// Root of Food → Cardápio: the week with the section selector, and the meal adjust and today's menu stacked over it.
+/// Root of Food → Cardápio: the week with the section selector, and the meal adjust, today's menu and the shopping list
+/// stacked over it.
 /// `onDepthChange` tells the app when it leaves the root (the TabBar hides on stacked screens, RN-APP-NAV-006).
 public struct MenuRootView: View {
     let useCases: MenuUseCases
+    let shopping: ShoppingUseCases
+    let connectivity: any ConnectivityMonitor
     let changes: MenuChanges
     let flow: MenuFlow
     let sectionNav: AnyView?
@@ -17,9 +21,10 @@ public struct MenuRootView: View {
     @State private var snackbar = MfpSnackbarCenter()
 
     /// - Parameter onLink: the recipes, a new recipe or a member's targets (nil hides the buttons that lead there).
-    public init(useCases: MenuUseCases, changes: MenuChanges, flow: MenuFlow = MenuFlow(), sectionNav: AnyView? = nil,
+    public init(useCases: MenuUseCases, shopping: ShoppingUseCases, connectivity: any ConnectivityMonitor, changes: MenuChanges,
+                flow: MenuFlow = MenuFlow(), sectionNav: AnyView? = nil,
                 onLink: ((MenuLink) -> Void)? = nil, onDepthChange: @escaping (Bool) -> Void = { _ in }) {
-        self.useCases = useCases; self.changes = changes; self.flow = flow; self.sectionNav = sectionNav
+        self.useCases = useCases; self.shopping = shopping; self.connectivity = connectivity; self.changes = changes; self.flow = flow; self.sectionNav = sectionNav
         self.onLink = onLink; self.onDepthChange = onDepthChange
         _week = State(initialValue: MenuWeekModel(useCases: useCases, changes: changes))
     }
@@ -35,17 +40,23 @@ public struct MenuRootView: View {
 
     private func prepare() {
         models.prepare(flow.stack, useCases: useCases, changes: changes)
-        if flow.stack.isEmpty, let notice = changes.take() { snackbar.show(MfpSnackbarMessage(noticeText(notice))) }
+        models.prepareShopping(flow.stack) { ShoppingModel(useCases: shopping, connectivity: connectivity) }
+        if flow.stack.isEmpty, let notice = changes.take() { showMenuNotice(notice, snackbar, onList: openList) }
     }
+
+    private func openList() { if flow.screen != .shopping { flow.push(.shopping) } }
 
     @ViewBuilder private var screen: some View {
         switch flow.screen {
         case nil:
-            MenuWeekView(model: week, sectionNav: sectionNav, snackbar: snackbar, onAdjust: { flow.push(.meal($0.date, $0.meal)) }, onLink: onLink)
+            MenuWeekView(model: week, sectionNav: sectionNav, snackbar: snackbar, onAdjust: { flow.push(.meal($0.date, $0.meal)) }, onLink: onLink,
+                         onList: openList)
         case .meal:
             if let m = models.meal { MenuMealView(model: m, snackbar: snackbar, onBack: { flow.pop() }).id(ObjectIdentifier(m)) } // DIV-1304
         case .today:
             if let t = models.today { MenuTodayView(model: t, onBack: { flow.pop() }, onOpenWeek: { flow.stack = [] }, onAdjust: { flow.push(.meal($0.date, $0.meal)) }) }
+        case .shopping:
+            if let s = models.shopping { ShoppingView(model: s, snackbar: snackbar, onBack: { flow.pop() }) }
         }
     }
 }
@@ -55,6 +66,7 @@ public struct MenuRootView: View {
 final class MenuScreenModels {
     var meal: MenuMealModel?
     var today: MenuTodayModel?
+    var shopping: ShoppingModel?
 
     func prepare(_ stack: [MenuScreen], useCases: MenuUseCases, changes: MenuChanges) {
         if case .meal(let d, let m) = stack.last {
@@ -63,5 +75,9 @@ final class MenuScreenModels {
             meal = nil
         }
         if stack.contains(.today) { if today == nil { today = MenuTodayModel(useCases: useCases) } } else { today = nil }
+    }
+
+    func prepareShopping(_ stack: [MenuScreen], _ make: () -> ShoppingModel) {
+        if stack.contains(.shopping) { if shopping == nil { shopping = make() } } else { shopping = nil }
     }
 }
