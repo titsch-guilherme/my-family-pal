@@ -109,7 +109,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E6 | 2026-12-23 | `1cd9593a3` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#444 |
 | E7 | 2026-12-23 | `2e832ef29` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#444 |
 | E8 | 2026-12-24 | `bde4bf257` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#444; depois da main: workouts 346, command-side 268, query-side 143 |
-| E9 | 2026-12-25 | `51a8c5bc` | Local (Vitest e capturas do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#PRNUM; carga digitada antes de a unidade chegar (DIV-2001): workouts 406, ui-web 135, teclado 16 |
+| E9 | 2026-12-25 | `51a8c5bc` | Local (Vitest e capturas do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#750; carga digitada antes de a unidade chegar (DIV-2001): workouts 406, ui-web 135, teclado 16 |
 
 ## 3. RNF verificados junto
 

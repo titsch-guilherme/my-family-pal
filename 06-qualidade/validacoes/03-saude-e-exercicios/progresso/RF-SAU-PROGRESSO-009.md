@@ -94,7 +94,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-19 | `5cd996321` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#375 |
 | E2 | 2026-12-19 | `39aa33f38` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#375 |
-| E3 | 2026-12-25 | `51a8c5bc` | Local (Vitest e capturas do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#PRNUM; peso e medida digitados antes de a unidade chegar (DIV-2001): goals 126, ui-web 135, teclado 16 |
+| E3 | 2026-12-25 | `51a8c5bc` | Local (Vitest e capturas do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#750; peso e medida digitados antes de a unidade chegar (DIV-2001): goals 126, ui-web 135, teclado 16 |
 
 ## 3. RNF verificados junto
 
