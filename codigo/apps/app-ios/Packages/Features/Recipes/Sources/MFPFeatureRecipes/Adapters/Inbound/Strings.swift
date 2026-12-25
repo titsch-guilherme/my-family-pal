@@ -19,6 +19,7 @@ enum T {
     static var commonLoadError: String { pick("Não foi possível carregar", "Couldn't load") }
     static var recipesTitle: String { pick("Receitas", "Recipes") }
     static var navNutrition: String { pick("Alimentação", "Nutrition") }
+    static func shellLoadingModule(_ module: String) -> String { pick("Carregando \(module)…", "Loading \(module)…") }
     static var recipesEmpty: String { pick("Nenhuma receita ainda", "No recipes yet") }
     static var recipesPlaceholderBody: String { pick("Catálogo de receitas.", "Recipe catalog.") }
     static var nutritionBreakfast: String { pick("Café da manhã", "Breakfast") }

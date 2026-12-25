@@ -17,7 +17,7 @@ private struct MemberPage<Value: Equatable & Sendable, Content: View, Dock: View
     var body: some View {
         FoodsPage(title: title, onBack: onBack, maxWidth: 560, snackbar: snackbar) {
             switch model.state {
-            case .loading: FoodsLoading()
+            case .loading: FoodsLoading(shape: .item, what: title)
             case .failed: FoodsLoadError { Task { await model.retry() } }
             case .ready(let s): content(s)
             }

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-CARDAPIO-013
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # RF-ALI-CARDAPIO-013 — Guia de primeiro uso do cardápio

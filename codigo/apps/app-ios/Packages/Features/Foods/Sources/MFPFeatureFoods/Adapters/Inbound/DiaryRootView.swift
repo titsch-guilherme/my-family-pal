@@ -98,7 +98,7 @@ public struct DiaryRootView: View {
         case .detail, .create, .edit, .measures, .allergens:
             FoodsCatalogScreen(screen: flow.screen!, models: models, snackbar: snackbar, flow: flow)
         default:
-            FoodsPage(title: T.navDiary, onBack: { flow.pop() }) { FoodsLoading() }
+            FoodsPage(title: T.navDiary, onBack: { flow.pop() }) { FoodsLoading(shape: .item, what: T.navDiary) }
         }
     }
 }

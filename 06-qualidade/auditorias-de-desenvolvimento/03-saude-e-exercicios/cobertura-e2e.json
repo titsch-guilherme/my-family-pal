@@ -1234,7 +1234,8 @@
       "cenario": "C01",
       "titulo": "Iniciar a contagem regressiva",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1255,7 +1256,8 @@
       "cenario": "C02",
       "titulo": "Contagem chega ao fim",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1276,7 +1278,8 @@
       "cenario": "C03",
       "titulo": "Parar antes do fim",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1297,7 +1300,8 @@
       "cenario": "C04",
       "titulo": "Um lado de cada vez",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1318,7 +1322,8 @@
       "cenario": "C05",
       "titulo": "Registrar com o cronômetro",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1339,7 +1344,8 @@
       "cenario": "C07",
       "titulo": "Pausar o relógio da série",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1360,7 +1366,8 @@
       "cenario": "C08",
       "titulo": "Cancelar sem registrar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1381,7 +1388,8 @@
       "cenario": "C09",
       "titulo": "Digitar o tempo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1402,7 +1410,8 @@
       "cenario": "C12",
       "titulo": "App fechado durante a contagem",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-017",
@@ -1691,7 +1700,8 @@
       "cenario": "C03",
       "titulo": "Como o tempo é contado (proposta, 2026-12-24)",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXERCICIO-003",
@@ -1800,7 +1810,8 @@
       "cenario": "C05",
       "titulo": "Exercício por tempo (proposta, 2026-12-24)",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXERCICIO-004",

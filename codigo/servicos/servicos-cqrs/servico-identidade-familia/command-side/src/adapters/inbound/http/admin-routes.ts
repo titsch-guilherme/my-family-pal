@@ -1,5 +1,6 @@
 import AdminBlockFamily from '@mfp/contracts/family/admin/commands/AdminBlockFamily.v1.json' with { type: 'json' };
 import AdminBlockUser from '@mfp/contracts/family/admin/commands/AdminBlockUser.v1.json' with { type: 'json' };
+import AdminDeleteUserAccount from '@mfp/contracts/family/admin/commands/AdminDeleteUserAccount.v1.json' with { type: 'json' };
 import AdminDemoteMember from '@mfp/contracts/family/admin/commands/AdminDemoteMember.v1.json' with { type: 'json' };
 import AdminEndUserSessions from '@mfp/contracts/family/admin/commands/AdminEndUserSessions.v1.json' with { type: 'json' };
 import AdminPromoteMember from '@mfp/contracts/family/admin/commands/AdminPromoteMember.v1.json' with { type: 'json' };
@@ -33,4 +34,5 @@ export const registerAdminCommands = (admin: AdminApi, { actions, revealSensitiv
   admin.command(AdminPromoteMember, actions.promoteMember, aboutMember);
   admin.command(AdminDemoteMember, actions.demoteMember, aboutMember);
   admin.command(AdminRemoveMember, actions.removeMember, aboutMember);
+  admin.command(AdminDeleteUserAccount, actions.deleteUserAccount, aboutUser);
 };

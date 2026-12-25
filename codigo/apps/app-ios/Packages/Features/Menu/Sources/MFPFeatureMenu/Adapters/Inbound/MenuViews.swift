@@ -73,11 +73,10 @@ struct MenuWeekView: View {
         let menu = model.menu
         MenuPage(title: T.navMenuSection, onMore: s.flatMap { $0.context.canEdit && menu != nil && !$0.past ? { model.sheet = .more } : nil },
                  sectionNav: sectionNav, snackbar: snackbar) {
-            switch model.state {
-            case .loading: MenuLoading()
-            case .failed: MenuLoadError { Task { await model.retry() } }
-            case .ready(let s): week(s, menu)
-            }
+            if let s { week(s, menu) }
+            if case .failed = model.state { MenuLoadError { Task { await model.retry() } } }
+            // One loading for the family and the week, so the skeleton neither restarts nor is announced twice.
+            if model.loadingWeek { MenuLoading(shape: .week) }
         }
         // The sheets go over the whole window, tab bar and rail included, like the dialogs (Sheet README, item 1).
         .mfpSheet(item: model.sheet) { kind in if let s = model.state.value { sheet(kind, s, model.menu) } }
@@ -127,7 +126,7 @@ struct MenuWeekView: View {
             }
         } else {
             switch s.menu {
-            case .loading: MenuLoading()
+            case .loading: EmptyView()
             case .failed: MenuLoadError { Task { await model.retryWeek() } }
             case .ready(nil) where s.canEdit && s.guide?.visible == true:
                 if let guide = s.guide { setupGuide(s, guide) }
@@ -208,9 +207,9 @@ struct MenuWeekView: View {
             if meals.isEmpty { Note(T.menuNoMealsDay) }
             ForEach(meals, id: \.meal) { m in FamilyMealCard(meal: m, context: s.context, onAdjust: s.canEdit ? { onAdjust(m) } : nil) }
         }
-        if viewport >= 760 {
+        if viewport >= menuSplitWidth {
             HStack(alignment: .top, spacing: MfpSpace.s4) {
-                coverage.frame(width: max(300, (min(viewport - 2 * MfpSpace.s6, 720) - MfpSpace.s4) * 2 / 5))
+                coverage.frame(width: menuCoverageWidth(viewport))
                 dayMeals
             }
         } else {
@@ -231,7 +230,7 @@ struct MenuWeekView: View {
                 // mfp-list, 8 apart: the weeks before the one on screen, the current week included (DIV-206).
                 VStack(spacing: MfpSpace.s2) {
                     switch model.pastWeeks {
-                    case .loading: MenuLoading()
+                    case .loading: MenuLoading(shape: .list)
                     case .failed: Note(T.commonLoadError).padding(.horizontal, MfpSpace.s4)
                     case .ready(let weeks):
                         if weeks.isEmpty { Note(T.menuNoPastWeeks).padding(.horizontal, MfpSpace.s4) }
@@ -339,7 +338,7 @@ struct MenuTodayView: View {
     var body: some View {
         MenuPage(title: T.nutritionToday, onBack: onBack) {
             switch model.state {
-            case .loading: MenuLoading()
+            case .loading: MenuLoading(shape: .day)
             case .failed: MenuLoadError { Task { await model.load() } }
             case .ready(let t):
                 let days = [(t.today, T.nutritionToday), (t.tomorrow, T.nutritionTomorrow)]
