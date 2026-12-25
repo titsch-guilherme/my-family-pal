@@ -35,13 +35,13 @@ import { FactsPanel, isBranded, restrictionOf, sourceLine } from '../food-view.t
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
 import { foodMacros, foodMeta } from '../FoodsListPage.tsx';
-import { allergenName, amount, restrictionName, categoryName, grams, joinNames, lower, measureName, nutrientName, nutrientUnit, num, percent } from '../format.ts';
+import { allergenName, amount, restrictionName, categoryName, grams, joinNames, lower, measureName, nutrientName, nutrientUnit, fieldQuantity, num, percent } from '../format.ts';
 import { BarcodeIcon, barcodeLink } from '../BarcodePage.tsx';
 import { BoltIcon, PlusIcon as ChipPlusIcon, SearchIcon, WARNING_PATH } from '../icons.tsx';
 import { t } from '../texts.ts';
 import { searchText, useFood, useFoodAction, useFoodSearch, useRecipeHit, useRecipeSearch } from '../use-foods.ts';
 import { baseAmountText, kcal, macroLines, macroPercent, mealName, measureLabel, quantityText, summaryNumbers } from './diary-format.ts';
-import { plainMeasureBase, storedQuantity, typedQuantity, useFoodUnits } from '../food-units.ts';
+import { plainMeasureBase, storedQuantity, typedQuantity, useFoodUnits, useUnitsChange } from '../food-units.ts';
 import { measureOption, parseQuantity, recordableMeasures } from './EditEntryPage.tsx';
 import { useDiaryParams, useFoodDiary, useQuickItems, useRestrictions } from './use-diary.ts';
 
@@ -186,6 +186,8 @@ export function AddFoodPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const fromRecipe = useRecipeHit(context, searchParams.get('recipe') ?? '');
   const fromCode = useFood(context, searchParams.get('food') ?? '');
+  const createdFood = useFood(context, searchParams.get('createdFood') ?? '');
+  const createdRecipe = useRecipeHit(context, searchParams.get('createdRecipe') ?? '');
   const [tab, setTab] = useState<Tab>('recent');
   const tabsRef = useRef<HTMLDivElement>(null);
   const [chosen, setChosen] = useState<readonly Chosen[]>([]);
@@ -193,6 +195,7 @@ export function AddFoodPage() {
   const [createOpen, setCreateOpen] = useState(false);
   const [discardOpen, setDiscardOpen] = useState(false);
   const diaryLink = `${routes.diary.root()}${params.query()}`;
+  const createLink = (root: string) => `${root}/new${params.query({ from: 'diary', meal })}`;
   // Opened from a recipe ("Registrar no diário"): its "Quanto?" opens with 1 serving.
   useEffect(() => {
     if (!fromRecipe.data) return;
@@ -211,6 +214,18 @@ export function AddFoodPage() {
       return p;
     }, { replace: true });
   }, [fromCode.data, setSearchParams]);
+
+  // Back from "Cadastrar": the search shows the new item (RF-ALI-DIARIO-003 C04).
+  const createdName = createdFood.data?.name ?? createdRecipe.data?.name;
+  useEffect(() => {
+    if (!createdName) return;
+    setText(createdName);
+    setSearchParams((p) => {
+      p.delete('createdFood');
+      p.delete('createdRecipe');
+      return p;
+    }, { replace: true });
+  }, [createdName, setSearchParams]);
 
   const back = () => (chosen.length > 0 ? setDiscardOpen(true) : void navigate(diaryLink));
   const topBar = (
@@ -378,8 +393,8 @@ export function AddFoodPage() {
           actions={
             context.canEdit ? (
               <>
-                <Button onClick={() => void navigate(`${routes.foods.root()}/new`)}>{t.foods.createFood}</Button>
-                <Button variant="outline" onClick={() => void navigate(`${routes.recipes.root()}/new`)}>{t.addFood.createRecipe}</Button>
+                <Button onClick={() => void navigate(createLink(routes.foods.root()))}>{t.foods.createFood}</Button>
+                <Button variant="outline" onClick={() => void navigate(createLink(routes.recipes.root()))}>{t.addFood.createRecipe}</Button>
               </>
             ) : undefined
           }
@@ -509,10 +524,10 @@ export function AddFoodPage() {
           <Sheet open={createOpen} title={t.addFood.createWhat} onClose={() => setCreateOpen(false)} closeLabel={t.common.close}>
             <ul className="mfp-list">
               <li>
-                <ListItem as="button" leading={<ChipPlusIcon />} title={t.addFood.newFood} meta={t.addFood.newFoodHint} onClick={() => void navigate(`${routes.foods.root()}/new`)} />
+                <ListItem as="button" leading={<ChipPlusIcon />} title={t.addFood.newFood} meta={t.addFood.newFoodHint} onClick={() => void navigate(createLink(routes.foods.root()))} />
               </li>
               <li>
-                <ListItem as="button" leading={<ChipPlusIcon />} title={t.addFood.newRecipe} meta={t.addFood.newRecipeHint} onClick={() => void navigate(`${routes.recipes.root()}/new`)} />
+                <ListItem as="button" leading={<ChipPlusIcon />} title={t.addFood.newRecipe} meta={t.addFood.newRecipeHint} onClick={() => void navigate(createLink(routes.recipes.root()))} />
               </li>
             </ul>
           </Sheet>
@@ -581,12 +596,16 @@ function HowMuchScreen(props: {
   const unit = food.data?.state === 'liquid' ? 'mL' : 'g';
   const initialMeasure = item.measureId ?? measures.find((m) => m.name === item.measureName || m.kind === item.measureName)?.measureId ?? food.data?.defaultMeasureId ?? measures[0]?.measureId ?? '';
   const [measureId, setMeasureId] = useState<string>('');
-  useFoodUnits();
   // Grams and millilitres are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
-  const initialText = num(typedQuantity(item.quantity, item.measureId ?? item.measureName), 2);
+  const initialText = fieldQuantity(typedQuantity(item.quantity, item.measureId ?? item.measureName));
   const [quantity, setQuantity] = useState(initialText);
   const [confirm, setConfirm] = useState(false);
   const chosenMeasureId = measureId || initialMeasure;
+  useUnitsChange(() => {
+    if (!plainMeasureBase(chosenMeasureId || item.measureName)) return;
+    setQuantity(initialText);
+    setMeasureId('');
+  });
   const measure = measures.find((m) => m.measureId === chosenMeasureId);
   const typed = parseQuantity(quantity);
   // Untouched, the kept quantity stays exact: 100 g shown as 3,5 oz does not come back as 99,22 g.

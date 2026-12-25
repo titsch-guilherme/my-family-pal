@@ -1,11 +1,11 @@
 package com.myfamilypal.feature.foods.adapters.inbound
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -14,6 +14,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -27,8 +28,9 @@ import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpFieldKind
 import com.myfamilypal.core.designsystem.components.MfpSegmentedControl
-import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
+import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.navigation.FoodUnits
 import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.FieldError
 import com.myfamilypal.feature.foods.domain.FoodForm
@@ -54,9 +56,11 @@ fun FoodFormRoute(foodId: String?, viewModel: FoodFormViewModel = hiltViewModel(
     val snackbar = remember { SnackbarHostState() }
     val step by viewModel.picker.state.collectAsStateWithLifecycle()
     CollectEffects(viewModel.effects, snackbar)
+    // Before the picker: the units may change with it open.
+    OnUnitsChange(FoodUnits.us) { viewModel.edit { it.copy(servingAmount = "") } }
     step?.let { s ->
         val chosen = (state as? Load.Ready)?.value?.form?.ingredients.orEmpty().map { it.foodId }.toSet()
-        FoodPickerScreens(s, viewModel.picker, stringResource(R.string.recipes_ingredient), chosen, snackbar, viewModel::ingredientChosen)
+        FoodPickerScreens(s, viewModel.picker, stringResource(R.string.recipes_ingredient), chosen, snackbar, onDone = viewModel::ingredientChosen)
         return
     }
     FoodFormScreen(foodId != null, state, busy, error, snackbar, viewModel::edit, viewModel::addIngredient, viewModel::save)
@@ -80,15 +84,14 @@ internal fun FoodFormScreen(
         title = stringResource(if (editing) R.string.foods_edit_food else R.string.foods_create_food),
         snackbar = snackbar,
         gap = 12.dp,
-        nutritionBar = true,
         dock = if (state is Load.Ready) ({
-            MfpActionDock(Modifier.semantics { contentDescription = mainLabel }) {
-                MfpButton(stringResource(R.string.common_save), { save() }, Modifier.widthIn(min = 280.dp), large = true, enabled = state.value.canSave, busy = busy)
+            MfpActionDock(nutri = true, modifier = Modifier.semantics { contentDescription = mainLabel }) {
+                MfpButton(stringResource(R.string.common_save), { save() }, large = true, enabled = state.value.canSave, busy = busy)
             }
         }) else null,
     ) {
         when (state) {
-            Load.Loading -> FoodsLoading()
+            Load.Loading -> FoodsLoading(FoodsShape.Item)
             is Load.Failed -> FoodsLoadError(null)
             is Load.Ready -> FormBody(state.value, error, focus, onEdit, onAddIngredient)
         }
@@ -113,7 +116,7 @@ private fun FormBody(c: FoodFormViewModel.Content, error: ActionError?, focus: M
     val form = c.form
     val errors = c.shownErrors
     val barcodeTaken = error?.code == "barcode-in-family"
-    val unit = FoodsFormat.unit(form.liquid)
+    val unit = FoodUnits.label(LocalContext.current.resources, form.liquid)
     val optional = stringResource(R.string.nutrition_optional)
     fun Modifier.at(field: FormField) = this.focusRequester(focus.getValue(field))
 
@@ -152,7 +155,6 @@ private fun FormBody(c: FoodFormViewModel.Content, error: ActionError?, focus: M
             value = form.category,
             options = listOf("" to "") + NutritionNames.categories.map { it.id to FoodsFormat.categoryName(it.id) },
             onPick = { v -> onEdit { it.copy(category = v) } },
-            select = true,
         )
     }
     val macros = @Composable {
@@ -184,7 +186,7 @@ private fun FormBody(c: FoodFormViewModel.Content, error: ActionError?, focus: M
             },
         )
         macros()
-        storedPreview(form, unit)?.let { Note(it) }
+        storedPreview(form)?.let { Note(it) }
     } else {
         name()
         category()
@@ -198,7 +200,7 @@ private fun FormBody(c: FoodFormViewModel.Content, error: ActionError?, focus: M
             )
         }
         macros()
-        FormGroup(stringResource(R.string.foods_other_nutrients_optional))
+        NutriGroup(stringResource(R.string.foods_other_nutrients_optional))
         val extra = (FORM_NUTRIENTS + c.initial.nutrients.keys).distinct()
         FieldGrid(*extra.map { id -> @Composable { NutrientField(id, form, optional, onEdit) } }.toTypedArray())
         barcode()
@@ -224,7 +226,7 @@ private fun MacroField(label: String, unit: String, value: String, error: FieldE
 
 /** Fields of the form (sx-fields): stacked on the phone, two columns from 600 dp, 16 dp apart. */
 @Composable
-private fun FieldGrid(vararg fields: @Composable () -> Unit) {
+internal fun FieldGrid(vararg fields: @Composable () -> Unit) {
     val columns = if (mfpCompactWindow()) 1 else 2
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         fields.toList().chunked(columns).forEach { row ->
@@ -237,13 +239,13 @@ private fun FieldGrid(vararg fields: @Composable () -> Unit) {
 
 /** "O app guarda por 100 g (217 kcal) e cria a medida “fatia = 30 g”." while the serving values are valid. */
 @Composable
-private fun storedPreview(form: FoodForm, unit: String): String? {
-    val serving = FoodRules.parseDecimal(form.servingAmount)?.takeIf { !it.isNaN() && it > 0 } ?: return null
+private fun storedPreview(form: FoodForm): String? {
+    val serving = FoodRules.parseDecimal(form.servingAmount)?.takeIf { !it.isNaN() && it > 0 }?.let { FoodUnits.stored(it, form.liquid) } ?: return null
     val carbs = FoodRules.parseDecimal(form.carbsG)?.takeUnless { it.isNaN() } ?: return null
     val protein = FoodRules.parseDecimal(form.proteinG)?.takeUnless { it.isNaN() } ?: return null
     val fat = FoodRules.parseDecimal(form.fatG)?.takeUnless { it.isNaN() } ?: return null
     val kcal = FoodRules.parseDecimal(form.kcal)?.takeUnless { it.isNaN() } ?: FoodRules.kcalFromMacros(protein, carbs, fat)
     val per100 = FoodRules.servingToPer100(Macros(kcal, protein, carbs, fat), serving)
-    val measure = stringResource(R.string.foods_measure_equals, form.servingName.trim().ifEmpty { stringResource(R.string.nutrition_serving) }, FoodsFormat.amount(serving, unit))
+    val measure = stringResource(R.string.foods_measure_equals, form.servingName.trim().ifEmpty { stringResource(R.string.nutrition_serving) }, FoodsFormat.amount(LocalContext.current.resources, serving, form.liquid))
     return stringResource(R.string.foods_stored_per100, FoodsFormat.num(per100.kcal, 0), measure)
 }

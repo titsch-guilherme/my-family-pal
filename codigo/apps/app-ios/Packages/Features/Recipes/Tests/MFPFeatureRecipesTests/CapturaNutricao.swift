@@ -12,7 +12,7 @@ struct CamadaDeDialogo: View {
 }
 
 /// Renderiza uma tela (numa `NavigationStack`, como no app) com swift-snapshot-testing em cada tamanho e tema. Cópia do
-/// `Captura` de Objetivos com a moldura de Alimentação (destino "nutrition" e as seções Cardápio, Diário, Receitas e
+/// `Captura` de Objetivos com a moldura de Alimentação (destino "nutrition" e as seções Diário, Cardápio, Receitas e
 /// Alimentos).
 @MainActor
 enum Captura {
@@ -49,7 +49,8 @@ enum Captura {
     enum Moldura { case destino, detalhe, nenhuma }
 
     /// Seções de Alimentação (RF-APP-NAV-007), na ordem do app: Cardápio · Diário · Receitas · Alimentos.
-    static let nomesDasSecoes = ["Cardápio", "Diário", "Receitas", "Alimentos"]
+    /// Desde a r17 do 00 o Diário vem primeiro: Diário · Cardápio · Receitas · Alimentos.
+    static let nomesDasSecoes = ["Diário", "Cardápio", "Receitas", "Alimentos"]
 
     /// Seções de Alimentação na gaveta (`large`), com a da tela em destaque.
     static func secoes(_ i: Int) -> [MfpNavRail.Section] {
@@ -61,7 +62,7 @@ enum Captura {
         AnyView(MfpSectionNav(label: "Seções de alimentação", sections: nomesDasSecoes.enumerated().map { ($0.element, $0.offset == i) }, onSelect: { _ in }))
     }
 
-    /// `secao`: a seção de Alimentação da tela (0 Cardápio, 1 Diário, 2 Receitas, 3 Alimentos), em destaque na gaveta.
+    /// `secao`: a seção de Alimentação da tela (0 Diário, 1 Cardápio, 2 Receitas, 3 Alimentos), em destaque na gaveta.
     static func gravar<V: View>(_ id: String, moldura: Moldura = .detalhe, secao: Int = 0, tamanhos: [Tamanho] = Tamanho.allCases, largo: (() -> AnyView)? = nil,
                                 @ViewBuilder _ tela: () -> V) async throws {
         let pasta = ProcessInfo.processInfo.environment["MFP_SNAPSHOTS_DIR"].map { URL(fileURLWithPath: $0) }

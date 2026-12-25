@@ -5,7 +5,7 @@ modulo: alimentacao
 componentes: [Button, IconButton, Banner, Badge, Avatar, Card, Chip, Field, Checkbox, ListItem, EmptyState, ProgressBar, SegmentedControl, TopBar, TabBar, NavigationRail, ActionDock, Sheet, Snackbar, MealCard, SetupGuide, BannerStack]
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/telas/alimentacao.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 aprovado_em: 2026-12-19
 ---
 
@@ -15,7 +15,7 @@ Protótipo: [`Cardapio.dc.html`](Cardapio.dc.html) (abrir por um servidor local,
 
 | | |
 |---|---|
-| Estados (`?state=`) | `semana`, `semanaFlexivel`, `guia`, `vazio`, `gerar`, `gerando`, `rascunho`, `avisos`, `doisAvisos`, `aprovar`, `aprovado`, `refeicao`, `refeicaoFlexivel`, `trocarReceita`, `duplicarRefeicao`, `duplicarSemana`, `semanaPassada`, `hoje`, `hojeFlexivel` |
+| Estados (`?state=`) | `semana`, `semanaAtendida`, `semanaFlexivel`, `guia`, `vazio`, `gerar`, `gerando`, `rascunho`, `avisos`, `doisAvisos`, `aprovar`, `aprovado`, `refeicao`, `refeicaoFlexivel`, `trocarReceita`, `duplicarRefeicao`, `duplicarSemana`, `semanaPassada`, `hoje`, `hojeFlexivel` |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): uma coluna no celular; a partir de `expanded`, a cobertura das metas fica à esquerda e as refeições do dia à direita; NavigationRail a partir de `medium` |
 | Requisitos | RF-ALI-CARDAPIO-001 a -014; RF-ALI-COMPRAS-001, -002; RF-ALI-RESTRICAO-004; RF-ALI-MACRO-007; decisões ALI-P-04, ALI-P-20, ALI-P-26, ALI-P-35 |
 | Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Card](../../../../design-system/componentes/3-aprovado/Card/README.md), [Chip](../../../../design-system/componentes/3-aprovado/Chip/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [Checkbox](../../../../design-system/componentes/3-aprovado/Checkbox/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md), [ProgressBar](../../../../design-system/componentes/3-aprovado/ProgressBar/README.md), [SegmentedControl](../../../../design-system/componentes/3-aprovado/SegmentedControl/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [MealCard](../../../../design-system/componentes/3-aprovado/MealCard/README.md), [SetupGuide](../../../../design-system/componentes/3-aprovado/SetupGuide/README.md), [BannerStack](../../../../design-system/componentes/3-aprovado/BannerStack/README.md) |
@@ -48,6 +48,12 @@ Ingredientes flexíveis (feedback ALI-09, `RF-ALI-CARDAPIO-014`):
 - `refeicaoFlexivel` ganha o painel "Ingredientes flexíveis": a quantidade da receita por porção, a de cada membro (editável) e o total a preparar. O frango é flexível e ficou como na receita, porque a proteína do dia já entrou na faixa.
 - Sem ingrediente flexível, as telas continuam como em `semana`, `refeicao` e `hoje`.
 - A decidir na revisão: `ALI-P-38` a `ALI-P-41`.
+
+Selo "Meta atendida" (`ALI-P-57`, opção B escolhida pelo responsável em 2026-12-25, `RN-ALI-CARDAPIO-005`):
+
+- Em todo painel de cobertura, cada macro entre 90% e 110% da meta ganha ✓ e a cor de sucesso. O leitor de tela diz "Atendido".
+- `semanaAtendida` é a semana com o dia de Marina fechado: calorias e todos os macros na faixa, com o selo "Meta atendida" (Badge de sucesso) ao lado da porcentagem.
+- Com um macro fora da faixa não há selo, mesmo com as calorias na faixa (`semana`: Marina com 101% das calorias e gordura em 127%).
 
 Lista de compras (pedido do responsável em 2026-12-24, `RF-ALI-COMPRAS-001`, `-002`):
 

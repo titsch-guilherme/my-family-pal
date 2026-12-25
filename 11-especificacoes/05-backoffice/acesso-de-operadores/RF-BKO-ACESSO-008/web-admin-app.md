@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-ACESSO-008-web-admin-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-ACESSO-008
@@ -8,7 +8,7 @@ componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
 base: 0d7738394ac95ae4
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-ACESSO-008 · web-admin-app — Recuperar o acesso quando perde a passkey
@@ -220,3 +220,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Componente `Avatar` (novo); Componente `Checkbox` (novo); Componente `DataTable` (novo); Componente `NavigationRail` (novo); Componente `SegmentedControl` (novo); Componente `Snackbar` (novo); Tela `backoffice/Entrar` (de6084d4→b5ab2be2); Tela `backoffice/Operadores` (novo) |
 | 2026-12-24 | base alterada | Tela `backoffice/Entrar` (b5ab2be2→38b3e4fb) |
 | 2026-12-24 | base alterada | Tela `backoffice/Entrar` (38b3e4fb→537eeb11) |
+| 2026-12-25 | status a fazer → implementada |  |

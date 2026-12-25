@@ -15,6 +15,8 @@
     <string name="foods_title">Foods</string>
     <string name="nav_nutrition">Nutrition</string>
 
+    <string name="shell_loading_module">Loading %1$s…</string>
+
     <string name="foods_empty">No foods yet</string>
 
     <string name="data_offline_action">Offline. Try again when you\'re online</string>
@@ -77,6 +79,7 @@
     <string name="add_food_discard_body">%1$s have not been logged yet.</string>
     <string name="add_food_keep_choosing">Keep selecting</string>
     <string name="add_food_discard">Discard</string>
+    <string name="add_food_overline">Diary · %1$s</string>
     <string name="add_food_log_count">Log %1$s items</string>
     <string name="add_food_logged_count">%1$s items logged to %2$s.</string>
     <string name="add_food_view_diary">View diary</string>
@@ -175,6 +178,14 @@
     <string name="diary_copy_from_other_day">Copy from another day</string>
     <string name="diary_from_menu">from the menu</string>
     <string name="diary_on_the_menu">On the menu</string>
+    <string name="diary_planned_sheet_title">Log %1$s</string>
+    <string name="diary_log_all">Log all</string>
+    <string name="diary_from_menu_item">From the menu · %1$s kcal</string>
+    <string name="diary_instead_of">Instead of %1$s · %2$s kcal</string>
+    <string name="diary_servings_invalid">Enter 0.25 to 3 servings, in steps of 0.25.</string>
+    <string name="diary_swap">Swap</string>
+    <string name="diary_swap_for">Swap %1$s</string>
+    <string name="diary_swap_suggested">Suggested quantity to keep the calories. You can change it.</string>
     <string name="diary_ate_planned">I ate what was planned</string>
     <string name="diary_previous_day">Previous day</string>
     <string name="diary_next_day">Next day</string>
@@ -186,6 +197,9 @@
     <string name="diary_items">Items</string>
     <string name="diary_meal_nutrients">Meal nutrients</string>
     <string name="diary_partial_items">* Partial: %1$s item without this data</string>
+    <string name="diary_partial_items_many">* Partial: %1$s items without this data</string>
+    <string name="diary_partial_item_of">* Partial: 1 item without %1$s</string>
+    <string name="diary_partial_items_of">* Partial: %1$s items without %2$s</string>
     <string name="diary_partial_items_family_food">* Partial: %1$s item without this data (%2$s, created by the family with calories and macros only).</string>
     <string name="diary_add_to_meal">Add to meal</string>
     <string name="diary_copy_to_other_day">Copy to another day</string>
@@ -224,11 +238,20 @@
     <string name="restrictions_title">Diet and allergies</string>
 
     <string name="targets_daily">Daily target</string>
+    <string name="targets_from_weight_goal">Your weight goal: “%1$s”.</string>
     <string name="targets_defined_by_percent_suggested">Set by calories and %%. Suggested on %1$s from the goal “%2$s”.</string>
     <string name="targets_who_sees">Who can see</string>
     <string name="targets_who_sees_body">Adults in the family see and change each other\'s targets. Dependents only see their own.</string>
     <string name="targets_change">Change the target</string>
     <string name="targets_calculate_suggested">Calculate a suggested target</string>
+    <string name="targets_daily_foods">Daily foods</string>
+    <string name="targets_daily_foods_one">1 food · %1$s kcal per day</string>
+    <string name="targets_daily_foods_count">%1$s foods · %2$s kcal per day</string>
+    <string name="targets_daily_foods_note">What you eat every day outside the menu\'s meals. The menu takes these calories off your target.</string>
+    <string name="targets_daily_foods_note_of">What %1$s eats every day outside the menu\'s meals. The menu takes these calories off the target.</string>
+    <string name="targets_composite_food">composite food</string>
+    <string name="targets_error_too_many_daily_foods">The list takes up to 20 foods.</string>
+    <string name="targets_error_targets_required">Set the target before adding daily foods.</string>
     <string name="targets_history">Change history</string>
     <string name="targets_remove">Remove the target</string>
     <string name="targets_empty_title">You don\'t have a target yet</string>
@@ -292,6 +315,10 @@
     <string name="recipes_add_ingredient">Add ingredient</string>
     <string name="recipes_ingredient">Ingredient</string>
 
+    <string name="nutrition_unit_oz">oz</string>
+    <string name="nutrition_unit_fl_oz">fl oz</string>
+    <string name="nutrition_ounces">ounces</string>
+    <string name="nutrition_fluid_ounces">fluid ounces</string>
     <string name="nutrition_serving">serving</string>
     <string name="nutrition_servings">servings</string>
 
@@ -390,4 +417,29 @@
     <string name="recipes_choose_ingredient">Choose the ingredient</string>
 
     <string name="foods_error_in_recipes">This food is in the recipes %1$s. Take it out of them before deleting.</string>
+
+    <string name="health_unit_kg">kg</string>
+    <string name="health_unit_lb">lb</string>
+
+    <string name="goals_default_name_reach">Reach %1$s</string>
+
+    <string name="assessment_sex">Sex for the formula</string>
+    <string name="assessment_male">Male</string>
+    <string name="assessment_female">Female</string>
+    <string name="assessment_birth_date">Date of birth</string>
+
+    <string name="targets_current_weight_field">Current weight (%1$s)</string>
+    <string name="targets_current_weight_hint">Becomes a weight record in the health area.</string>
+    <string name="targets_target_weight_field">Target weight (%1$s)</string>
+    <string name="targets_target_weight_hint">Creates the weight goal in the health area.</string>
+    <string name="targets_pace_option">%1$s%% of body weight · %2$s %3$s</string>
+    <string name="targets_resting_kcal_field">Resting energy (kcal a day)</string>
+    <string name="targets_profile_for_calculation">To calculate from the profile, the app needs height, sex and date of birth. What you enter here is kept in your health profile.</string>
+    <string name="targets_height_field">Height (cm)</string>
+    <string name="targets_missing_profile">Without this information, the calculation isn\'t done. You can still set the target by hand.</string>
+    <string name="targets_estimate_maintain">Estimated energy use %1$s kcal a day (%2$s at rest × %3$s, %4$s)</string>
+    <string name="targets_estimate_gain">Estimated energy use %1$s kcal a day (%2$s at rest × %3$s, %4$s), plus %5$s kcal for the pace (%6$s%% of %7$s %9$s = %8$s %9$s a week)</string>
+    <string name="targets_floor_applied">The app doesn\'t suggest less than %1$s kcal a day. A slower pace keeps the calculation above this floor.</string>
+    <string name="targets_target_not_below">To lose weight, the target must be below your current weight (%1$s %2$s).</string>
+    <string name="targets_target_not_above">To gain weight, the target must be above your current weight (%1$s %2$s).</string>
 </resources>

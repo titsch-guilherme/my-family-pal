@@ -70,10 +70,14 @@ public final class DiaryModel: FoodsCommandModel {
     /// The family or its day is being read, with nothing of it on screen yet.
     var loadingDay: Bool { if let day { day.diary == .loading } else { state == .loading } }
 
-    /// Opens the diary of `memberId` (or the user) on `date` (or today); a later call only reloads after a change.
+    /// Opens the diary of `memberId` (or the user) on `date` (or today). A later call, back on the diary, rereads the day: the menu
+    /// or another member may have changed it meanwhile (as the web); after a change made here it rereads twice.
     public func load(memberId: String? = nil, date: DiaryDay? = nil) async {
         if let day {
-            if changes.version != seenVersion { seenVersion = changes.version; await fetch(day) }
+            let changed = changes.version != seenVersion
+            seenVersion = changes.version
+            await fetch(day)
+            if changed { rereadSoon() }
             return
         }
         asked = (memberId, date)
@@ -112,6 +116,11 @@ public final class DiaryModel: FoodsCommandModel {
 
     func refresh() async { if let d = day { await fetch(d) } }
 
+    private func rereadSoon() {
+        rereadTask?.cancel()
+        rereadTask = rereadLater(after: rereadDelay) { [weak self] in await self?.refresh() }
+    }
+
     private func fetch(_ d: Day) async {
         let result: Result<FoodDiary, Error>
         do { result = .success(try await useCases.day(d.context, member: d.memberId, date: d.date)) } catch { result = .failure(error) }
@@ -129,21 +138,44 @@ public final class DiaryModel: FoodsCommandModel {
         changes.changed()
         seenVersion = changes.version
         await refresh()
+        rereadSoon()
+    }
+
+    /// One checked line of "Registrar <refeição>": `servings` of the planned recipe or the `replacement` eaten in its place.
+    public struct PlannedPick: Equatable, Sendable {
+        public let servings: Double?, replacement: PlannedReplacement?
+        /// What the Snackbar names: the item and its amount ("Omelete de legumes", "1,25 porção").
+        public let name: String, amount: String
+        public init(servings: Double? = nil, replacement: PlannedReplacement? = nil, name: String, amount: String) {
+            self.servings = servings; self.replacement = replacement; self.name = name; self.amount = amount
+        }
     }
 
     /// RF-ALI-DIARIO-006: "Comi o planejado" logs the menu's recipe with the member's portion; the Snackbar undoes it.
     public func atePlanned(_ plan: PlannedMeal) async {
-        guard let d = day, canChange() else { return }
-        var result: LogResult?
-        guard await run({ result = try await useCases.logPlanned(d.context, member: d.memberId, date: d.date, meal: plan.meal) }) else { return }
+        await logPlanned(plan.meal, [PlannedPick(name: plan.recipeName, amount: DiaryFmt.plannedPortion(plan.portion))])
+    }
+
+    /// RF-ALI-DIARIO-006, RN-ALI-DIARIO-020: "Registrar tudo" logs one entry per checked item; "Desfazer" removes them all.
+    @discardableResult
+    public func logPlanned(_ meal: Meal, _ picks: [PlannedPick]) async -> Bool {
+        guard let d = day, !picks.isEmpty, canChange() else { return false }
+        var ids: [String] = []
+        guard await run({
+            for p in picks {
+                ids += try await useCases.logPlanned(d.context, member: d.memberId, date: d.date, meal: meal, servings: p.servings, replacement: p.replacement).entryIds
+            }
+        }) else {
+            if !ids.isEmpty { await changed() }
+            return false
+        }
         await changed()
-        let entryId = result?.entryIds.first
-        onNotice(.plannedLogged(meal: plan.meal, recipe: plan.recipeName, portion: plan.portion), entryId.map { id in
-            { [weak self] in Task { @MainActor in
-                guard let self else { return }
-                if await self.run({ try await self.useCases.remove(d.context, entryId: id) }) { await self.changed() }
-            } }
-        })
+        let notice: FoodsNotice = picks.count == 1 ? .plannedLogged(meal: meal, recipe: picks[0].name, amount: picks[0].amount) : .logged(count: picks.count, name: nil, meal: meal)
+        onNotice(notice, ids.isEmpty ? nil : { [weak self, ids] in Task { @MainActor in
+            guard let self else { return }
+            if await self.run({ for id in ids { try await self.useCases.remove(d.context, entryId: id) } }) { await self.changed() }
+        } })
+        return true
     }
 
     /// RF-ALI-DIARIO-008 C03: removes the entry; "Desfazer" logs it again from its source.

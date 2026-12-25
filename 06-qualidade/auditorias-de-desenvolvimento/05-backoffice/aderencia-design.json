@@ -23,8 +23,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:01:30"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:09:38"
     },
     {
       "arquivo": "web-bko-busca-leitura-large.png",
@@ -46,8 +46,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:01:32"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:09:40"
     },
     {
       "arquivo": "web-bko-busca-resultados-expanded.png",
@@ -667,8 +667,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:01:49"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:10:01"
     },
     {
       "arquivo": "web-bko-conta-sair-de-todos-large.png",
@@ -690,8 +690,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:01:51"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:10:03"
     },
     {
       "arquivo": "web-bko-conta-so-este-expanded.png",
@@ -897,8 +897,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:01:45"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:09:42"
     },
     {
       "arquivo": "web-bko-entrar-entrar-large.png",
@@ -920,8 +920,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:01:47"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:09:44"
     },
     {
       "arquivo": "web-bko-entrar-pedido-invalido-expanded.png",
@@ -989,8 +989,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:02:43"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:09:46"
     },
     {
       "arquivo": "web-bko-entrar-primeiro-acesso-large.png",
@@ -1012,8 +1012,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:02:45"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:09:48"
     },
     {
       "arquivo": "web-bko-entrar-recuperar-expanded.png",
@@ -1035,8 +1035,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:02:47"
+      "sha": "6296511e8b",
+      "comparado_em": "2026-12-25T06:20:38"
     },
     {
       "arquivo": "web-bko-entrar-recuperar-large.png",
@@ -1058,8 +1058,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:02:49"
+      "sha": "6296511e8b",
+      "comparado_em": "2026-12-25T06:20:40"
     },
     {
       "arquivo": "web-bko-entrar-sem-acesso-expanded.png",
@@ -1081,8 +1081,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:02:51"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:09:50"
     },
     {
       "arquivo": "web-bko-entrar-sem-acesso-large.png",
@@ -1104,8 +1104,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:02:53"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:09:51"
     },
     {
       "arquivo": "web-bko-entrar-sessao-expirada-expanded.png",
@@ -1127,8 +1127,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:02:54"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:09:53"
     },
     {
       "arquivo": "web-bko-entrar-sessao-expirada-large.png",
@@ -1150,8 +1150,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:02:56"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:09:55"
     },
     {
       "arquivo": "web-bko-ficha-familia-assistente-pausado-expanded.png",
@@ -2093,8 +2093,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:05:19"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:09:57"
     },
     {
       "arquivo": "web-bko-ficha-usuario-ficha-large.png",
@@ -2116,8 +2116,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:05:21"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:09:59"
     },
     {
       "arquivo": "web-bko-ficha-usuario-linha-do-tempo-expanded.png",
@@ -2774,17 +2774,17 @@
       "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
       "prototipo_img": "proto-Operadores-convidado-expanded-light-web.png",
       "diff_img": "diff-web-bko-operadores-convidado-expanded.png",
-      "ssim": 0.9608,
+      "ssim": 0.9686,
       "layout": 0.9985,
       "cor": 0.9957,
-      "conteudo": 0.5186,
-      "aderencia": 0.9791,
+      "conteudo": 0.5167,
+      "aderencia": 0.983,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:05:35"
+      "sha": "768e2f0105",
+      "comparado_em": "2026-12-25T07:01:42"
     },
     {
       "arquivo": "web-bko-operadores-convidado-large.png",
@@ -2797,17 +2797,17 @@
       "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
       "prototipo_img": "proto-Operadores-convidado-large-light-web.png",
       "diff_img": "diff-web-bko-operadores-convidado-large.png",
-      "ssim": 0.9579,
+      "ssim": 0.9645,
       "layout": 0.9976,
       "cor": 0.9969,
-      "conteudo": 0.4278,
-      "aderencia": 0.9776,
+      "conteudo": 0.4267,
+      "aderencia": 0.9809,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:05:37"
+      "sha": "768e2f0105",
+      "comparado_em": "2026-12-25T07:01:44"
     },
     {
       "arquivo": "web-bko-operadores-convidar-expanded.png",
@@ -2829,8 +2829,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:05:39"
+      "sha": "768e2f0105",
+      "comparado_em": "2026-12-25T07:01:46"
     },
     {
       "arquivo": "web-bko-operadores-convidar-large.png",
@@ -2852,8 +2852,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:05:41"
+      "sha": "768e2f0105",
+      "comparado_em": "2026-12-25T07:01:48"
     },
     {
       "arquivo": "web-bko-operadores-desativado-expanded.png",
@@ -2866,17 +2866,17 @@
       "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
       "prototipo_img": "proto-Operadores-desativado-expanded-light-web.png",
       "diff_img": "diff-web-bko-operadores-desativado-expanded.png",
-      "ssim": 0.9629,
+      "ssim": 0.9703,
       "layout": 0.9986,
-      "cor": 0.9961,
-      "conteudo": 0.5488,
-      "aderencia": 0.9802,
+      "cor": 0.996,
+      "conteudo": 0.5469,
+      "aderencia": 0.9839,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:06:25"
+      "sha": "768e2f0105",
+      "comparado_em": "2026-12-25T07:02:27"
     },
     {
       "arquivo": "web-bko-operadores-desativado-large.png",
@@ -2889,17 +2889,17 @@
       "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
       "prototipo_img": "proto-Operadores-desativado-large-light-web.png",
       "diff_img": "diff-web-bko-operadores-desativado-large.png",
-      "ssim": 0.9599,
+      "ssim": 0.9662,
       "layout": 0.9977,
-      "cor": 0.9972,
-      "conteudo": 0.4488,
-      "aderencia": 0.9787,
+      "cor": 0.9971,
+      "conteudo": 0.4477,
+      "aderencia": 0.9818,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:06:27"
+      "sha": "768e2f0105",
+      "comparado_em": "2026-12-25T07:02:29"
     },
     {
       "arquivo": "web-bko-operadores-desativar-expanded.png",
@@ -2921,8 +2921,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:06:29"
+      "sha": "768e2f0105",
+      "comparado_em": "2026-12-25T07:02:31"
     },
     {
       "arquivo": "web-bko-operadores-desativar-large.png",
@@ -2935,7 +2935,7 @@
       "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
       "prototipo_img": "proto-Operadores-desativar-large-light-web.png",
       "diff_img": "diff-web-bko-operadores-desativar-large.png",
-      "ssim": 0.9878,
+      "ssim": 0.9879,
       "layout": 0.999,
       "cor": 0.9983,
       "conteudo": 0.4283,
@@ -2944,8 +2944,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:06:31"
+      "sha": "768e2f0105",
+      "comparado_em": "2026-12-25T07:02:33"
     },
     {
       "arquivo": "web-bko-operadores-lista-expanded.png",
@@ -2958,17 +2958,17 @@
       "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
       "prototipo_img": "proto-Operadores-lista-expanded-light-web.png",
       "diff_img": "diff-web-bko-operadores-lista-expanded.png",
-      "ssim": 0.9722,
+      "ssim": 0.9801,
       "layout": 0.9984,
       "cor": 0.9997,
-      "conteudo": 0.5102,
-      "aderencia": 0.9856,
+      "conteudo": 0.5083,
+      "aderencia": 0.9895,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:06:32"
+      "sha": "768e2f0105",
+      "comparado_em": "2026-12-25T07:01:50"
     },
     {
       "arquivo": "web-bko-operadores-lista-large.png",
@@ -2981,17 +2981,17 @@
       "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
       "prototipo_img": "proto-Operadores-lista-large-light-web.png",
       "diff_img": "diff-web-bko-operadores-lista-large.png",
-      "ssim": 0.9646,
+      "ssim": 0.9716,
       "layout": 0.9976,
       "cor": 0.9998,
-      "conteudo": 0.4105,
-      "aderencia": 0.9816,
+      "conteudo": 0.4095,
+      "aderencia": 0.985,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:06:34"
+      "sha": "768e2f0105",
+      "comparado_em": "2026-12-25T07:01:52"
     },
     {
       "arquivo": "web-bko-operadores-mudar-papel-expanded.png",
@@ -3013,8 +3013,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:06:36"
+      "sha": "768e2f0105",
+      "comparado_em": "2026-12-25T07:01:54"
     },
     {
       "arquivo": "web-bko-operadores-mudar-papel-large.png",
@@ -3036,8 +3036,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:06:39"
+      "sha": "768e2f0105",
+      "comparado_em": "2026-12-25T07:01:56"
     },
     {
       "arquivo": "web-bko-operadores-papel-mudado-expanded.png",
@@ -3050,17 +3050,17 @@
       "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
       "prototipo_img": "proto-Operadores-papelMudado-expanded-light-web.png",
       "diff_img": "diff-web-bko-operadores-papel-mudado-expanded.png",
-      "ssim": 0.9634,
+      "ssim": 0.9705,
       "layout": 0.9986,
       "cor": 0.9962,
-      "conteudo": 0.5653,
-      "aderencia": 0.9805,
+      "conteudo": 0.5634,
+      "aderencia": 0.9841,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:06:40"
+      "sha": "768e2f0105",
+      "comparado_em": "2026-12-25T07:02:34"
     },
     {
       "arquivo": "web-bko-operadores-papel-mudado-large.png",
@@ -3073,17 +3073,17 @@
       "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
       "prototipo_img": "proto-Operadores-papelMudado-large-light-web.png",
       "diff_img": "diff-web-bko-operadores-papel-mudado-large.png",
-      "ssim": 0.9604,
+      "ssim": 0.9666,
       "layout": 0.9977,
-      "cor": 0.9973,
-      "conteudo": 0.4601,
-      "aderencia": 0.979,
+      "cor": 0.9972,
+      "conteudo": 0.4589,
+      "aderencia": 0.9821,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:06:42"
+      "sha": "768e2f0105",
+      "comparado_em": "2026-12-25T07:02:36"
     },
     {
       "arquivo": "web-bko-operadores-redefinido-expanded.png",
@@ -3105,8 +3105,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:06:44"
+      "sha": "6296511e8b",
+      "comparado_em": "2026-12-25T06:20:42"
     },
     {
       "arquivo": "web-bko-operadores-redefinido-large.png",
@@ -3128,8 +3128,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:06:46"
+      "sha": "6296511e8b",
+      "comparado_em": "2026-12-25T06:20:44"
     },
     {
       "arquivo": "web-bko-operadores-redefinir-expanded.png",
@@ -3151,8 +3151,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:07:03"
+      "sha": "6296511e8b",
+      "comparado_em": "2026-12-25T06:20:46"
     },
     {
       "arquivo": "web-bko-operadores-redefinir-large.png",
@@ -3174,8 +3174,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:07:05"
+      "sha": "6296511e8b",
+      "comparado_em": "2026-12-25T06:20:48"
     },
     {
       "arquivo": "web-bko-operadores-sem-permissao-expanded.png",
@@ -3197,8 +3197,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:07:07"
+      "sha": "768e2f0105",
+      "comparado_em": "2026-12-25T07:02:38"
     },
     {
       "arquivo": "web-bko-operadores-sem-permissao-large.png",
@@ -3220,8 +3220,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:07:09"
+      "sha": "768e2f0105",
+      "comparado_em": "2026-12-25T07:02:40"
     },
     {
       "arquivo": "web-bko-trilha-exportar-expanded.png",

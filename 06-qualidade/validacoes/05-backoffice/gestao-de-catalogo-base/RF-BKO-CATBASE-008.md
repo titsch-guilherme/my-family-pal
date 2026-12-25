@@ -56,9 +56,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Histórico do item | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-catbase-008.test.ts` | Local (Vitest) | E3 | passou |
 | C01 Histórico do item | admin | mockado | `codigo/apps/web-admin-app/tests/base-catalog.test.tsx` | Local (Vitest) | E4 | passou |
 | C01 Histórico do item | admin | screenshot (Chromium, captura `bko-catalogo-lista`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E4 | passou |
+| C01 Histórico do item | admin | E2E (Playwright contra dev, conta de teste) | `codigo/e2e-web/journeys/05-backoffice/07-cuidar-do-catalogo-base.spec.mjs` | dev | E6 | passou |
 | C02 Lista de lotes | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-catbase-lotes.test.ts` | Local (Vitest) | E2 | passou |
 | C02 Lista de lotes | admin | mockado | `codigo/apps/web-admin-app/tests/catalog-batches.test.tsx` | Local (Vitest) | E5 | passou |
 | C02 Lista de lotes | admin | screenshot (Chromium, captura `bko-lotes-lista`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E5 | passou |
+| C02 Lista de lotes | admin | E2E (Playwright contra dev, conta de teste) | `codigo/e2e-web/journeys/05-backoffice/07-cuidar-do-catalogo-base.spec.mjs` | dev | E6 | passou |
 
 ## 2. Execuções
 
@@ -71,6 +73,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-24 | `084e8b956` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#628; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E4 | 2026-12-25 | `60572771a` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#678; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E5 | 2026-12-25 | `54f6d5864` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#706; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E6 | 2026-12-25 | `923949336` | dev (Playwright, Chromium) | passou | PR titsch-guilherme/my-family-pal#726: jornada `07-cuidar-do-catalogo-base`, com o PR 718 publicado; cobre C01, C02 |
 
 ## 3. RNF verificados junto
 

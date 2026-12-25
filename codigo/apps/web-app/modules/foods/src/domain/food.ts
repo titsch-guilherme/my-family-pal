@@ -108,6 +108,8 @@ export interface FoodDetail {
   readonly dataSource?: 'usda' | 'open-food-facts';
   /** Meals the family marked for the generated menu, on a base item too; none is "Não usado" (RN-ALI-ALIMENTO-021). */
   readonly menuMeals?: readonly MenuMealId[];
+  /** Only on a base item: the family already has a copy of it (RF-ALI-ALIMENTO-004 C02). */
+  readonly inFamily?: boolean;
   readonly createdBy?: string;
   readonly createdAt?: string;
   /** Only in a composite food (RF-ALI-ALIMENTO-018). */
@@ -303,8 +305,9 @@ export function validateFoodForm(form: FoodForm): { errors: FormErrors; input?: 
 }
 
 /** Form filled from a family food (edit, RF-ALI-ALIMENTO-006): always per 100. */
-export const formFromFood = (food: FoodDetail): FoodForm => {
-  const text = (n: number) => String(n).replace('.', ',');
+export const formFromFood = (food: FoodDetail, decimal: ',' | '.'): FoodForm => {
+  // The decimal mark of the language: "1,125" would be read as a thousand in English (DEC-2011).
+  const text = (n: number) => String(n).replace('.', decimal);
   return {
     ...emptyForm(food.barcode ?? ''),
     name: food.name,

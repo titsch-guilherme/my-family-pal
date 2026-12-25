@@ -4,7 +4,7 @@
 // back as the ingredient to measure (RF-003 C05, DIV-197).
 
 import { ActionDock, Banner, Button, Checkbox, EmptyState, Field, FoodBadge, FoodItem, ListItem, Screen, SelectField, foodItemLinkStyle, useSnackbar } from '@mfp/ui';
-import { routes } from '@mfp/web-navigation';
+import { routes, withoutThousands } from '@mfp/web-navigation';
 import { useEffect, useId, useState } from 'react';
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useRecipesGateway } from '../../../di/recipes-dependencies.tsx';
@@ -24,8 +24,8 @@ import {
   type RecipeIngredient,
 } from '../../../domain/recipe.ts';
 import { commandErrorText } from './error-text.ts';
-import { foodAmount, groupName, ingredientMeasures, ingredientMeta, kcal, measureOption, num, weeksText } from './format.ts';
-import { storedQuantity, typedQuantity, useFoodUnits } from './food-units.ts';
+import { foodAmount, groupName, ingredientMeasures, ingredientMeta, kcal, measureOption, fieldQuantity, num, weeksText } from './format.ts';
+import { plainMeasureBase, storedQuantity, typedQuantity, useFoodUnits, useUnitsChange } from './food-units.ts';
 import { PlusIcon, SearchIcon } from './icons.tsx';
 import { Loading, RecipeBar } from './RecipeBar.tsx';
 import { clearDraft, loadDraft, saveDraft } from './recipe-draft.ts';
@@ -45,12 +45,21 @@ const FIELD_TEXT: Record<FormField, () => string> = {
   ingredients: () => t.recipes.addOneIngredient,
 };
 
+/** "Adicionar alimento" of the diary that opened this form (`?from=diary`), or null (RF-ALI-DIARIO-003 C04). */
+function diaryAdd(params: URLSearchParams, extra: Record<string, string> = {}): string | null {
+  if (params.get('from') !== 'diary') return null;
+  const kept = ['member', 'date', 'meal'].flatMap((k) => (params.get(k) ? [[k, params.get(k)!]] : []));
+  const query = new URLSearchParams([...kept, ...Object.entries(extra)]).toString();
+  return `${routes.diary.root()}/add${query ? `?${query}` : ''}`;
+}
+
 export function RecipeFormPage() {
   const { recipeId } = useParams();
+  const [params] = useSearchParams();
   const context = useRecipesContext();
   const recipe = useRecipe(context.data, recipeId ?? '');
   const draftId = recipeId ?? 'new';
-  const back = recipeId ? routes.recipes.recipe(recipeId) : routes.recipes.root();
+  const back = recipeId ? routes.recipes.recipe(recipeId) : (diaryAdd(params) ?? routes.recipes.root());
   const title = recipeId ? t.recipes.editTitle : t.recipes.newRecipeTitle;
 
   if (context.isPending || (recipeId && recipe.isPending)) {
@@ -114,7 +123,8 @@ function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: 
     if (!done.ok) return;
     clearDraft(draftId);
     snackbar({ text: t.recipes.saved });
-    void navigate(routes.recipes.recipe(done.value), { replace: true, state: { fresh: true } });
+    const toDiary = recipeId ? null : diaryAdd(params, { createdRecipe: done.value });
+    void navigate(toDiary ?? routes.recipes.recipe(done.value), { replace: true, state: { fresh: true } });
   };
 
   if (step.kind === 'search') {
@@ -317,17 +327,22 @@ function QuantityForm(props: { readonly food: FoodDetail; readonly editing: Reci
   const unit = food.state === 'liquid' ? 'mL' : 'g';
   const measures = ingredientMeasures(food);
   const preferred = editing?.measureId ?? food.defaultMeasureId ?? (unit === 'mL' ? 'milliliter' : 'gram');
-  const [measureId, setMeasureId] = useState(measures.some((m) => m.measureId === preferred) ? preferred : measures[0]!.measureId);
-  useFoodUnits();
+  const initialMeasure = measures.some((m) => m.measureId === preferred) ? preferred : measures[0]!.measureId;
+  const [measureId, setMeasureId] = useState(initialMeasure);
   // Grams and millilitres are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
-  const initialText = editing ? num(typedQuantity(editing.quantity, editing.measureId), 2) : '';
+  const initialText = editing ? fieldQuantity(typedQuantity(editing.quantity, editing.measureId)) : '';
   const [quantity, setQuantity] = useState(initialText);
+  useUnitsChange(() => {
+    if (!plainMeasureBase(measureId)) return;
+    setQuantity(initialText);
+    setMeasureId(initialMeasure);
+  });
   const [flexible, setFlexible] = useState(editing?.flexible === true);
   // An ingredient without calories does not help with any target (RN-ALI-RECEITA-014).
   const canFlex = food.per100.kcal > 0;
   const [tried, setTried] = useState(false);
   const measure = measures.find((m) => m.measureId === measureId)!;
-  const typed = parseQuantity(quantity);
+  const typed = parseQuantity(withoutThousands(quantity));
   const q = typed === null ? null : editing && quantity === initialText && measureId === editing.measureId ? editing.quantity : storedQuantity(typed, measureId);
   const computed = q === null ? null : ingredientValues(food, measure, q);
 

@@ -200,6 +200,10 @@ private struct IngredientQuantityStep: View {
                     PickerField(label: T.nutritionMeasure, value: q.measureId, options: options(q)) { picking = true }.frame(maxWidth: .infinity)
                 }
                 if let text = quantityValuesText(q) { Note(text) }
+                if q.canFlex {
+                    MfpCheckbox(T.recipesFlexibleQuantity, isOn: Binding(get: { model.quantity?.flexible ?? false }, set: { model.quantity?.flexible = $0 }),
+                                description: T.recipesFlexibleQuantityHint)
+                }
             } dock: {
                 MfpActionDock {
                     if editing != nil {

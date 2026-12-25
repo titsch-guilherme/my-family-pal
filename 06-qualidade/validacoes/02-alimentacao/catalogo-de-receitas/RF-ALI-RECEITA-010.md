@@ -62,17 +62,27 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Ver as receitas do app | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-receita-010.test.ts` | Local (Vitest) | E3 | passou |
 | C01 Ver as receitas do app | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-010.test.tsx` | Local (Vitest) | E4 | passou |
 | C01 Ver as receitas do app | web | E2E (Playwright) | `codigo/e2e-web/journeys/02-alimentacao/17-receitas-do-app.spec.mjs` | dev | E5 | passou |
+| C01 Ver as receitas do app | ios | unidade | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliReceita010Tests.swift` | Local (macOS, Swift Testing) | E7 | passou |
 | C02 Ver uma receita do app | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-receita-010.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Ver uma receita do app | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-010.test.tsx` | Local (Vitest) | E4 | passou |
 | C02 Ver uma receita do app | web | E2E (Playwright) | `codigo/e2e-web/journeys/02-alimentacao/17-receitas-do-app.spec.mjs` | dev | E5 | passou |
+| C02 Ver uma receita do app | ios | unidade | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliReceita010Tests.swift` | Local (macOS, Swift Testing) | E7 | passou |
 | C03 Adicionar à família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-010.test.ts` | Local (Vitest) | E3 | passou |
 | C03 Adicionar à família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-receita-010.test.ts` | Local (Vitest) | E3 | passou |
 | C03 Adicionar à família | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-010.test.tsx` | Local (Vitest) | E4 | passou |
 | C03 Adicionar à família | web | E2E (Playwright) | `codigo/e2e-web/journeys/02-alimentacao/17-receitas-do-app.spec.mjs` | dev | E5 | passou |
+| C03 Adicionar à família | ios | unidade | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliReceita010Tests.swift` | Local (macOS, Swift Testing) | E7 | passou |
 | C04 A cópia é da família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-010.test.ts` | Local (Vitest) | E3 | passou |
 | C04 A cópia é da família | web | N/A | N/A — a cópia é do serviço; o web edita a receita da família como qualquer outra (RF-ALI-RECEITA-004) | — | — | — |
+| C04 A cópia é da família | ios | unidade | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliReceita010Tests.swift` | Local (macOS, Swift Testing) | E7 | passou |
 | C05 Receita do app fora do cardápio | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-010.test.ts` | Local (Vitest) | E3 | passou |
 | C05 Receita do app fora do cardápio | web | N/A | N/A — quem escolhe as receitas do cardápio é o gerador do serviço; o web só mostra o que ele devolve | — | — | — |
+| C01 Ver as receitas do app | and | unidade | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/HttpRecipesGatewayAppTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C02 Ver uma receita do app | and | unidade | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/HttpRecipesGatewayAppTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C03 Adicionar à família | and | unidade | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/HttpRecipesGatewayAppTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C04 A cópia é da família | and | N/A | N/A — a cópia é do serviço; o app edita a receita da família como qualquer outra (RF-ALI-RECEITA-004) | — | — | — |
+| C05 Receita do app fora do cardápio | and | N/A | N/A — quem escolhe as receitas do cardápio é o gerador do serviço; o app só mostra o que ele devolve | — | — | — |
+| C05 Receita do app fora do cardápio | ios | N/A | N/A — quem escolhe as receitas do cardápio é o gerador do serviço; o iPhone só mostra o que ele devolve | — | — | — |
 
 ## 2. Execuções
 
@@ -85,6 +95,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-25 | `2f656f1b2` | Local (Vitest) | passou | PR das receitas do app na família (branch `claude/project-thread-2eoqjc`), com a main do PR 655; command-side (367) e query-side (327) do `servico-alimentacao`, módulo `recipes` do web-app (56) e capturas do web refeitas |
 | E4 | 2026-12-25 | `e48c8e269` | Local (Vitest) | passou | PR da lista completa de receitas (branch `claude/project-thread-5rczgk`): módulo `recipes` do web-app (58), com o teste da lista que lê todas as páginas |
 | E5 | 2026-12-25 | `01963b600` | dev (Playwright, Chromium) | passou | mesmo PR: jornada `17-receitas-do-app` contra dev, com o PR 686 publicado; cobre C01 a C03 |
+| E6 | 2026-12-25 | `dbf4f2310` | Local (JVM, Gradle) | passou | branch claude/project-thread-qha5fg (PR do RF-ALI-RECEITA-010 no Android); anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E7 | 2026-12-25 | `715fce194` | Local (macOS, Swift Testing; simulador iPhone, iOS 27.2) | passou | PR das receitas do app no iPhone (branch `claude/project-thread-ys3azg`); pacote `Recipes` do app-ios (60 testes e 14 de captura) e as 16 capturas de `receitas-do-app` e `receitas-do-app-detalhe` a 95% ou mais do protótipo |
 
 ## 3. RNF verificados junto
 

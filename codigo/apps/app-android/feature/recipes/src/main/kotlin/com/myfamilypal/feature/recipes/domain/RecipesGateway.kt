@@ -13,6 +13,13 @@ interface RecipesGateway {
     suspend fun updateRecipe(familyId: String, recipeId: String, input: RecipeInput): MfpResult<Unit>
     suspend fun deleteRecipe(familyId: String, recipeId: String): MfpResult<Unit>
 
+    /** QRY-SearchBaseRecipes: the recipes of the app, ordered by name (RF-ALI-RECEITA-010). */
+    suspend fun searchAppRecipes(familyId: String, text: String? = null): MfpResult<List<AppRecipeSummary>>
+    suspend fun getAppRecipe(familyId: String, baseRecipeId: String): MfpResult<AppRecipeDetail>
+
+    /** CMD-AddRecipeToFamily: copies it to the family and returns the copy's id; `already-in-family` while there is one. */
+    suspend fun addAppRecipeToFamily(familyId: String, baseRecipeId: String): MfpResult<String>
+
     /** QRY-SearchFoods, for the ingredients. */
     suspend fun searchFoods(familyId: String, text: String): MfpResult<List<FoodSummary>>
     suspend fun getFood(familyId: String, foodId: String): MfpResult<FoodDetail>

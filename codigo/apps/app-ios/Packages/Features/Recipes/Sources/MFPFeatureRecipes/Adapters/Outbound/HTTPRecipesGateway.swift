@@ -73,11 +73,25 @@ public actor HTTPRecipesGateway: RecipesGateway {
 
     // MARK: Recipes
 
+    /// The service answers 50 recipes a page, and the lists filter by meal and favorite on the device: they need them all.
+    private func allPages<Item>(_ params: [String: String], _ read: ([String: String]) async throws -> (items: [Item], nextCursor: String?)) async throws -> [Item] {
+        var out: [Item] = []
+        var params = params
+        while true {
+            let page = try await read(params)
+            out += page.items
+            guard let next = page.nextCursor, next != params["cursor"] else { return out }
+            params["cursor"] = next
+        }
+    }
+
     public func searchRecipes(familyId: String, text: String?) async throws -> [RecipeSummary] {
         var p = ["familyId": familyId]
         if let text, !text.isEmpty { p["text"] = text }
-        let page: RecipePageDTO = try await query(NutritionContracts.searchRecipes, p)
-        return page.items.map {
+        return try await allPages(p) { p in
+            let page: RecipePageDTO = try await query(NutritionContracts.searchRecipes, p)
+            return (page.items, page.nextCursor)
+        }.map {
             RecipeSummary(recipeId: $0.recipeId, name: $0.name, perServing: Self.macros($0.perServing), servings: $0.servings,
                           meals: Self.meals($0.meals), prepMinutes: $0.prepMinutes, allergens: $0.allergens ?? [])
         }
@@ -87,10 +101,7 @@ public actor HTTPRecipesGateway: RecipesGateway {
         let r: RecipeDetailDTO = try await query(NutritionContracts.getRecipe, ["familyId": familyId, "recipeId": recipeId])
         return RecipeDetail(
             recipeId: r.recipeId, name: r.name, servings: r.servings, meals: Self.meals(r.meals),
-            ingredients: (r.ingredients ?? []).map {
-                RecipeIngredient(foodId: $0.foodId, name: $0.name, quantity: $0.quantity, values: Self.macros($0.values), measureId: $0.measureId,
-                                 measureName: $0.measureName, baseAmount: $0.baseAmount, liquid: $0.baseUnit == "mL", allergens: $0.allergens ?? [])
-            },
+            ingredients: Self.ingredients(r.ingredients),
             perServing: Self.macros(r.perServing), nutrientsPerServing: r.nutrientsPerServing ?? [:], partialNutrients: r.partialNutrients ?? [],
             instructions: r.instructions, prepMinutes: r.prepMinutes, allergens: r.allergens ?? [], notForDiets: r.notForDiets ?? [],
             createdBy: r.createdBy, menuWeeks: r.menuWeeks ?? [])
@@ -116,6 +127,35 @@ public actor HTTPRecipesGateway: RecipesGateway {
 
     public func deleteRecipe(familyId: String, recipeId: String) async throws {
         try await command(NutritionContracts.deleteRecipe, RecipeRefBody(familyId: familyId, recipeId: recipeId))
+    }
+
+    // MARK: Recipes of the app
+
+    public func searchAppRecipes(familyId: String, text: String?) async throws -> [AppRecipeSummary] {
+        var p = ["familyId": familyId, "locale": locale]
+        if let text, !text.isEmpty { p["text"] = text }
+        return try await allPages(p) { p in
+            let page: BaseRecipePageDTO = try await query(NutritionContracts.searchBaseRecipes, p)
+            return (page.items, page.nextCursor)
+        }.map {
+            AppRecipeSummary(recipe: RecipeSummary(recipeId: $0.baseRecipeId, name: $0.name, perServing: Self.macros($0.perServing), servings: $0.servings,
+                                                   meals: Self.meals($0.meals), allergens: $0.allergens ?? []),
+                             familyRecipeId: $0.familyRecipeId)
+        }
+    }
+
+    public func appRecipe(familyId: String, baseRecipeId: String) async throws -> AppRecipe {
+        let r: BaseRecipeDetailDTO = try await query(NutritionContracts.getBaseRecipe, ["familyId": familyId, "baseRecipeId": baseRecipeId, "locale": locale])
+        return AppRecipe(recipe: RecipeDetail(recipeId: r.baseRecipeId, name: r.name, servings: r.servings, meals: Self.meals(r.meals),
+                                              ingredients: Self.ingredients(r.ingredients), perServing: Self.macros(r.perServing),
+                                              allergens: r.allergens ?? [], notForDiets: r.notForDiets ?? []),
+                         familyRecipeId: r.familyRecipeId)
+    }
+
+    public func addAppRecipeToFamily(familyId: String, baseRecipeId: String) async throws -> String {
+        let data = try await command(NutritionContracts.addRecipeToFamily, AddRecipeToFamilyBody(familyId: familyId, baseRecipeId: baseRecipeId, locale: locale))
+        guard let r = try? JSONDecoder().decode(CommandReply<RecipeIdResult>.self, from: data) else { throw RecipesError(.network, "invalid-response") }
+        return r.result.recipeId
     }
 
     // MARK: Foods of the ingredients
@@ -157,5 +197,14 @@ public actor HTTPRecipesGateway: RecipesGateway {
 
     static func macros(_ m: MacrosDTO) -> Macros { Macros(m.kcal, m.proteinG, m.carbsG, m.fatG) }
     static func meals(_ list: [String]?) -> [Meal] { (list ?? []).compactMap(Meal.init(rawValue:)) }
-    static func ingredient(_ i: IngredientInput) -> IngredientInputDTO { IngredientInputDTO(foodId: i.foodId, measureId: i.measureId, quantity: i.quantity) }
+    static func ingredients(_ list: [RecipeIngredientDTO]?) -> [RecipeIngredient] {
+        (list ?? []).map {
+            RecipeIngredient(foodId: $0.foodId, name: $0.name, quantity: $0.quantity, values: macros($0.values), measureId: $0.measureId,
+                             measureName: $0.measureName, baseAmount: $0.baseAmount, liquid: $0.baseUnit == "mL", allergens: $0.allergens ?? [],
+                             flexible: $0.flexible == true)
+        }
+    }
+    static func ingredient(_ i: IngredientInput) -> IngredientInputDTO {
+        IngredientInputDTO(foodId: i.foodId, measureId: i.measureId, quantity: i.quantity, flexible: i.flexible)
+    }
 }
