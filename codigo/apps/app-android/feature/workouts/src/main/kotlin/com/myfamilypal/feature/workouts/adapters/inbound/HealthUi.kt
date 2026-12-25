@@ -123,6 +123,10 @@ internal fun clock(seconds: Int): String = "${seconds / 60}:${"%02d".format(seco
 @Composable
 internal fun longDate(date: LocalDate): String = formatDate(date, "dMMMM")
 
+/** "15 de dez." (day and short month in the app language). */
+@Composable
+internal fun mediumDate(date: LocalDate): String = formatDate(date, "dMMM")
+
 /** "2/12" (chart labels and records). */
 @Composable
 internal fun shortDate(date: LocalDate): String {

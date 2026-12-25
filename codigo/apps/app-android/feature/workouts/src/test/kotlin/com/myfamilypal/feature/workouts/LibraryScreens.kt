@@ -8,6 +8,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
@@ -50,6 +52,9 @@ class LibraryScreens(private val compose: ComposeContentTestRule, val world: Hea
     val store: FakeHealthStore get() = world.store
     val navigated = mutableListOf<MfpRoute>()
     var backs = 0
+    /** Links handed to the system, which opens them outside the app. */
+    val opened = mutableListOf<String>()
+    private val uriHandler = object : UriHandler { override fun openUri(uri: String) { opened += uri } }
     private var shown = false
     private var content by androidx.compose.runtime.mutableStateOf<@Composable () -> Unit>({})
 
@@ -61,7 +66,7 @@ class LibraryScreens(private val compose: ComposeContentTestRule, val world: Hea
     private fun show(screen: @Composable () -> Unit) {
         if (!shown) {
             Locale.setDefault(Locale.forLanguageTag("pt-BR"))
-            compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides navigator) { MfpTheme { Surface(Modifier.fillMaxSize()) { androidx.compose.runtime.key(content) { content() } } } } }
+            compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides navigator, LocalUriHandler provides uriHandler) { MfpTheme { Surface(Modifier.fillMaxSize()) { androidx.compose.runtime.key(content) { content() } } } } }
             shown = true
         }
         compose.runOnIdle { content = screen }

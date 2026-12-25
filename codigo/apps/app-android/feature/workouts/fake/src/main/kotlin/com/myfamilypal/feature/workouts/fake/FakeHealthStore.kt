@@ -14,6 +14,7 @@ import com.myfamilypal.feature.workouts.domain.ExerciseDraft
 import com.myfamilypal.feature.workouts.domain.ExerciseOrigin
 import com.myfamilypal.feature.workouts.domain.ExerciseRepository
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
+import com.myfamilypal.feature.workouts.domain.ExerciseVideo
 import com.myfamilypal.feature.workouts.domain.HealthMember
 import com.myfamilypal.feature.workouts.domain.HealthMembers
 import com.myfamilypal.feature.workouts.domain.HealthViewer
@@ -48,6 +49,12 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
         HealthMember(THEO, "Theo", tone = 3, dependent = true, guardedByViewer = true),
     )
     val family = mutableListOf<Exercise>()
+
+    /** The family's video of each exercise (RF-SAU-EXERCICIO-007), by exercise id. */
+    val videos = mutableMapOf<String, ExerciseVideo>()
+
+    /** Makes the next change of a video fail, as the service refusing or not answering. */
+    var videoFailure: MfpError? = null
     val workouts = linkedMapOf<String, Workout>()
     val plans = linkedMapOf<String, WorkoutPlan>()
     val history = mutableMapOf<Pair<String, String>, MutableList<ExerciseSession>>()
@@ -192,6 +199,12 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
             return MfpResult.Success(Unit)
         }
         override suspend fun workoutsUsing(exerciseId: String) = MfpResult.Success(workoutsUsingNow(exerciseId))
+        override suspend fun video(exerciseId: String) = MfpResult.Success(videos[exerciseId])
+        override suspend fun setVideo(exerciseId: String, url: String?): MfpResult<ExerciseVideo?> {
+            videoFailure?.let { videoFailure = null; return MfpResult.Failure(it) }
+            if (url == null) videos.remove(exerciseId) else videos[exerciseId] = ExerciseVideo(url, viewerId, java.time.LocalDate.now(clock))
+            return MfpResult.Success(videos[exerciseId])
+        }
     }
 
     private fun workoutsUsingNow(exerciseId: String) = workouts.values.count { w -> w.exercises.any { it.exerciseId == exerciseId } }

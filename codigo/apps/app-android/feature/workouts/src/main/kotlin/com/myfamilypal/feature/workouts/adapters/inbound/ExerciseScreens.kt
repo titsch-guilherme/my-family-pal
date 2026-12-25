@@ -25,6 +25,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.ui.unit.Dp
@@ -61,6 +62,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.designsystem.components.MfpSkeletonList
+import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import com.myfamilypal.core.designsystem.components.MfpFirstLoad
 import com.myfamilypal.core.designsystem.components.MfpActionDock
 import com.myfamilypal.core.designsystem.components.MfpBadge
@@ -366,21 +368,27 @@ internal fun SearchField(value: String, onChange: (String) -> Unit, label: Strin
 fun ExerciseDetailRoute(route: MfpRoute.ExerciseDetail, viewModel: ExerciseDetailViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val deleting by viewModel.deleting.collectAsStateWithLifecycle()
+    val videoSheet by viewModel.videoSheet.collectAsStateWithLifecycle()
+    val videoBusy by viewModel.videoBusy.collectAsStateWithLifecycle()
+    val snackbar = remember { SnackbarHostState() }
+    val videoFailed = stringResource(R.string.exercises_video_failed)
     CollectHealthEffects(viewModel.effect)
+    LaunchedEffect(viewModel, videoFailed) { viewModel.videoFailed.collect { snackbar.showSnackbar(MfpSnackbarVisuals(videoFailed, error = true)) } }
     LaunchedEffect(route) { viewModel.load(route.exerciseId, route.memberId) }
     val ready = (state as? Load.Ready)?.value
     HealthFrame(
         title = ready?.exercise?.name.orEmpty(),
         overline = stringResource(R.string.health_overline_workouts),
-        snackbar = null,
+        snackbar = snackbar,
         actions = if (ready?.canEdit == true) ({
             MfpIconButton(MfpGlyphs.Edit, stringResource(R.string.common_edit), viewModel::duplicateOrEdit)
             MfpIconButton(WorkoutGlyphs.Trash, stringResource(R.string.common_delete), viewModel::askDelete)
         }) else null,
         dock = if (ready != null) ({ MfpActionDock { MfpButton(stringResource(R.string.exercises_add_to_workout), viewModel::addToWorkout, large = true) } }) else null,
     ) {
-        LoadBody(state) { o -> DetailBody(o, viewModel) }
+        LoadBody(state) { o -> DetailBody(o, videoBusy, viewModel) }
     }
+    videoSheet?.let { ExerciseVideoSheet(it, videoBusy, viewModel::typeVideoLink, viewModel::saveVideo, viewModel::closeVideo) }
     val count = deleting
     if (count != null && ready != null) {
         MfpDialog(
@@ -400,7 +408,7 @@ fun ExerciseDetailRoute(route: MfpRoute.ExerciseDetail, viewModel: ExerciseDetai
 }
 
 @Composable
-private fun DetailBody(o: ExerciseOverview, vm: ExerciseDetailViewModel) {
+private fun DetailBody(o: ExerciseOverview, videoBusy: Boolean, vm: ExerciseDetailViewModel) {
     val e = o.exercise
     val v = o.catalog.vocabulary
     val left: @Composable () -> Unit = {
@@ -412,6 +420,7 @@ private fun DetailBody(o: ExerciseOverview, vm: ExerciseDetailViewModel) {
             ) {
                 Icon(exerciseGlyph(e.equipment), contentDescription = stringResource(R.string.exercises_illustration_label), tint = MfpTheme.colors.moduleSaudeFg, modifier = Modifier.size(96.dp))
             }
+            o.video?.let { ExerciseVideoCard(it, videoBusy, vm::editVideo, vm::removeVideo) }
             Facts(listOf(
                 stringResource(R.string.exercises_equipment) to (if (e.perDumbbell) stringResource(R.string.exercises_equipment_per_dumbbell, v.equipment(e.equipment)) else v.equipment(e.equipment)),
                 stringResource(R.string.exercises_log_type) to v.logType(e.logType),

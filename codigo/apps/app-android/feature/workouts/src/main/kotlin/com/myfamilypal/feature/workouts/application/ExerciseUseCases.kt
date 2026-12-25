@@ -10,12 +10,14 @@ import com.myfamilypal.feature.workouts.domain.ExerciseQuery
 import com.myfamilypal.feature.workouts.domain.ExerciseRepository
 import com.myfamilypal.feature.workouts.domain.ExerciseSearch
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
+import com.myfamilypal.feature.workouts.domain.ExerciseVideo
 import com.myfamilypal.feature.workouts.domain.HealthAccess
 import com.myfamilypal.feature.workouts.domain.HealthMembers
 import com.myfamilypal.feature.workouts.domain.HealthViewer
 import com.myfamilypal.feature.workouts.domain.Equipment
 import com.myfamilypal.feature.workouts.domain.PersonalRecord
 import com.myfamilypal.feature.workouts.domain.Strength
+import com.myfamilypal.feature.workouts.domain.VideoLink
 import java.time.Instant
 
 /** What the library screen needs to search: catalog, the member's usage and who is looking. */
@@ -24,12 +26,18 @@ data class LibraryData(val catalog: ExerciseCatalog, val lastUsed: Map<String, I
 }
 
 /** Exercise detail (RF-SAU-EXERCICIO-002): the exercise, the member's last session with it and its estimated 1RM. */
-data class ExerciseOverview(val exercise: Exercise, val catalog: ExerciseCatalog, val last: ExerciseSession?, val lastOneRepMax: Double?, val canEdit: Boolean)
+data class ExerciseOverview(val exercise: Exercise, val catalog: ExerciseCatalog, val last: ExerciseSession?, val lastOneRepMax: Double?, val canEdit: Boolean, val video: FamilyVideo? = null)
+
+/**
+ * "Vídeo da família" of the detail (RF-SAU-EXERCICIO-007). [addedBy] is the name of who added it, or null when that
+ * person left the family; only adults change it ([canChange], RN-SAU-EXERCICIO-009).
+ */
+data class FamilyVideo(val video: ExerciseVideo?, val addedBy: String?, val canChange: Boolean)
 
 /** History and records of a member with one exercise (RF-SAU-EXERCICIO-005/-006). */
 data class ExerciseProgress(val exercise: Exercise, val sessions: List<ExerciseSession>, val records: List<PersonalRecord>, val memberId: String, val viewer: HealthViewer)
 
-/** Use cases of the exercise library (RF-SAU-EXERCICIO-001 to -006). */
+/** Use cases of the exercise library (RF-SAU-EXERCICIO-001 to -007). */
 class ExerciseUseCases(private val exercises: ExerciseRepository, private val members: HealthMembers) {
 
     suspend fun library(memberId: String?): MfpResult<LibraryData> {
@@ -48,7 +56,26 @@ class ExerciseUseCases(private val exercises: ExerciseRepository, private val me
         val exercise = exercises.get(exerciseId).orFail { return it }
         val history = if (HealthAccess.canManage(viewer, member)) exercises.history(member, exerciseId).orFail { return it } else emptyList()
         val last = history.maxByOrNull { it.date }
-        return MfpResult.Success(ExerciseOverview(exercise, catalog, last, last?.let { Strength.sessionOneRepMax(it.sets) }, canEdit(viewer, exercise)))
+        return MfpResult.Success(ExerciseOverview(exercise, catalog, last, last?.let { Strength.sessionOneRepMax(it.sets) }, canEdit(viewer, exercise), video(viewer, exerciseId)))
+    }
+
+    /** The card is left out when there is nothing to show: a dependent without a video, or the video could not be read. */
+    private suspend fun video(viewer: HealthViewer, exerciseId: String): FamilyVideo? = when (val v = exercises.video(exerciseId)) {
+        is MfpResult.Failure -> null
+        is MfpResult.Success -> familyVideo(viewer, v.value)
+    }
+
+    private fun familyVideo(viewer: HealthViewer, video: ExerciseVideo?): FamilyVideo? =
+        if (video == null && viewer.self.dependent) null
+        else FamilyVideo(video, video?.let { viewer.member(it.addedBy)?.name }, canChange = !viewer.self.dependent)
+
+    /** Adds, changes or takes away (null) the family's video (RF-SAU-EXERCICIO-007 C01, C03, C05). */
+    suspend fun setVideo(exerciseId: String, link: String?): MfpResult<FamilyVideo?> {
+        val viewer = members.viewer().orFail { return it }
+        if (viewer.self.dependent) return MfpResult.Failure(MfpError.Forbidden(FORBIDDEN))
+        val url = link?.let { VideoLink.normalize(it) ?: return MfpResult.Failure(MfpError.Validation(code = INVALID_VIDEO)) }
+        val saved = exercises.setVideo(exerciseId, url).orFail { return it }
+        return MfpResult.Success(familyVideo(viewer, saved))
     }
 
     /** History of another member only for who manages their workouts (RF-SAU-EXERCICIO-005 C03, RN-SAU-TREINO-002). */
@@ -100,6 +127,7 @@ class ExerciseUseCases(private val exercises: ExerciseRepository, private val me
     companion object {
         const val FORBIDDEN = "HEALTH_FORBIDDEN"
         const val INVALID = "EXERCISE_INVALID"
+        const val INVALID_VIDEO = "EXERCISE_VIDEO_INVALID"
         const val BASE_READ_ONLY = "EXERCISE_BASE_READ_ONLY"
     }
 }
