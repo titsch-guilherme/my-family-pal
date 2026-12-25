@@ -66,9 +66,10 @@ Tela de outro módulo (`01-identidade-e-familia`), onde ela é revisada e aprova
 | Dependente | medium | NavigationRail | 1 | — | — | o próprio |
 | Dependente | expanded | NavigationRail | 2 (lado a lado) | — | botão alinhado ao fim | FamiliaAdaptativa |
 | Dependente | large | NavigationRail | 2 (lado a lado) | — | botão alinhado ao fim | FamiliaAdaptativa |
-
-- Dependente: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
-- Preferencias: sem medição por tamanho (rode `auditoria_dev.py consistencia <modulo>`).
+| Preferencias | compact | sem navegação | 1 | — | — | o próprio |
+| Preferencias | medium | NavigationRail | 1 | — | — | o próprio |
+| Preferencias | expanded | NavigationRail | 1 | — | — | o próprio |
+| Preferencias | large | rail expandido (gaveta) | 1 | — | — | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 

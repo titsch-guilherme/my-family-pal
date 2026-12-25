@@ -1,8 +1,10 @@
-import { actingMember, assertToday, loadWindow, occurrencesOf, parseKey, type AnyDoc, type TaskSeries, type TaskTemplate, type Window } from '@mfp/servico-tarefas-e-calendario-shared';
+import { actingMember, assertToday, loadWindow, occurrencesOf, parseKey, type AnyDoc, type RewardRequest, type TaskSeries, type TaskTemplate, type Window } from '@mfp/servico-tarefas-e-calendario-shared';
 import type { Actor, CommandOutput, IdempotencyContext } from '@mfp/service-kit';
 import { ConflictError, ForbiddenError } from '@mfp/service-kit/errors';
 import * as changes from '../domain/changes.ts';
 import * as marks from '../domain/marks.ts';
+import * as rewards from '../domain/rewards.ts';
+import * as stars from '../domain/stars.ts';
 import * as tasks from '../domain/tasks.ts';
 import * as templates from '../domain/templates.ts';
 import { versionsOf } from '../domain/versions.ts';
@@ -107,6 +109,25 @@ export const createCommandHandlers = (deps: CommandDeps) => {
       apply,
     );
 
+  type OnRewards = { readonly count: number; readonly waiting: ReadonlyArray<RewardRequest> };
+  /** A command about stars or rewards: reads the balances, the rewards (at most 50) and the requests without an answer. */
+  const onRewards = (env: CommandEnvelope, familyId: string, requestId: string | undefined, apply: (work: Work, read: OnRewards) => Outcome) =>
+    run(
+      deps,
+      env,
+      familyId,
+      async () => {
+        const [balances, all, requests, asked] = await Promise.all([
+          repo.balances(familyId),
+          repo.rewards(familyId),
+          repo.requests(familyId, LAST_DAY),
+          requestId ? repo.get(familyId, 'REQUEST', requestId) : undefined,
+        ]);
+        return { docs: [...balances, ...all, ...requests, ...(asked ? [asked] : [])], read: { count: all.length, waiting: requests } };
+      },
+      apply,
+    );
+
   /** A command about one occurrence: reads the board of today and the documents of that occurrence. */
   const onOccurrence = (env: CommandEnvelope, body: OnOccurrence, apply: (work: Work, window: Window) => object) => {
     assertToday(body.today, clock.now());
@@ -117,14 +138,15 @@ export const createCommandHandlers = (deps: CommandDeps) => {
       env,
       familyId,
       async (directory) => {
-        const [board, series, ...days] = await Promise.all([
+        const [board, series, balances, ...days] = await Promise.all([
           loadWindow(repo, directory, { from: today, to: today, today }, [occurrenceKey]),
           repo.get(familyId, 'TASK', seriesId),
+          repo.balances(familyId),
           ...directory.members.filter((m) => m.status === 'active').map((m) => repo.get(familyId, 'DAYDONE', `${today}~${m.memberId}`)),
         ]);
         // The board has only the active ones, and there it already dropped the links to occurrences that are gone.
         const read: Window = series && !series.deleted ? { ...board, tasks: new Map([[series.id, series], ...board.tasks]) } : board;
-        return { docs: [...read.tasks.values(), ...read.marks.values(), ...days.filter((d) => d !== undefined)], read };
+        return { docs: [...read.tasks.values(), ...read.marks.values(), ...balances, ...days.filter((d) => d !== undefined)], read };
       },
       (work, window) => ({ aggregateId: seriesId, result: apply(work, window) }),
     );
@@ -181,6 +203,24 @@ export const createCommandHandlers = (deps: CommandDeps) => {
       onTemplates(env, body.familyId, undefined, (work) => {
         templates.deleteTemplate(work, body.templateId);
         return { aggregateId: body.templateId };
+      }),
+    adjustStars: (env: CommandEnvelope, body: Fam & stars.AdjustInput) => onRewards(env, body.familyId, undefined, (work) => ({ aggregateId: body.memberId, result: stars.adjustStars(work, body) })),
+    saveReward: (env: CommandEnvelope, body: Fam & rewards.SaveRewardInput) =>
+      onRewards(env, body.familyId, undefined, (work, { count }) => {
+        const rewardId = rewards.saveReward(work, count, body);
+        return { aggregateId: rewardId, result: { rewardId } };
+      }),
+    deleteReward: (env: CommandEnvelope, body: Fam & { readonly rewardId: string }) =>
+      onRewards(env, body.familyId, undefined, (work, { waiting }) => {
+        rewards.deleteReward(work, waiting, body.rewardId);
+        return { aggregateId: body.rewardId };
+      }),
+    redeemReward: (env: CommandEnvelope, body: Fam & rewards.RedeemInput) =>
+      onRewards(env, body.familyId, undefined, (work, { waiting }) => ({ aggregateId: body.rewardId, result: rewards.redeem(work, waiting, body) })),
+    decideRewardRequest: (env: CommandEnvelope, body: Fam & { readonly requestId: string; readonly decision: 'accept' | 'decline' }) =>
+      onRewards(env, body.familyId, body.requestId, (work) => {
+        rewards.decideRequest(work, body.requestId, body.decision);
+        return { aggregateId: body.requestId };
       }),
     completeTaskOccurrence: (env: CommandEnvelope, body: OnOccurrence & marks.CompleteInput) => onOccurrence(env, body, (work, window) => marks.complete(work, window, body)),
     reopenTaskOccurrence: (env: CommandEnvelope, body: OnOccurrence) => onOccurrence(env, body, (work, window) => marks.reopen(work, window, body.occurrenceKey)),

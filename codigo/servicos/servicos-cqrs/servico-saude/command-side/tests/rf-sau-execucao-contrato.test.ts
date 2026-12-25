@@ -183,3 +183,49 @@ describe('RF-SAU-OBJETIVO-006 Corrigir o valor inicial pelo primeiro registro', 
     expect(await h.refused(PEOPLE.guilherme, 'UpdateProgressEntry', { entryId: goal.initialEntryId, value: 80 })).toBe('target-equals-initial');
   });
 });
+
+describe('RF-SAU-EXECUCAO-016 Marcar a série por tempo com cronômetro ou contagem regressiva', () => {
+  const started = async (exerciseId: string, durations: number[]) => {
+    const h = await makeHarness();
+    const workoutId = await h.created(PEOPLE.guilherme, 'CreateWorkout', {
+      memberId: 'guilherme',
+      name: 'Cardio e core',
+      exercises: [{ exerciseId, sets: durations.map((durationSeconds) => ({ durationSeconds })), restSeconds: 60 }],
+    });
+    await h.ok(PEOPLE.guilherme, 'StartWorkoutSession', { memberId: 'guilherme', sessionId: 'S-1', workoutId });
+    const log = (setIndex: number, durationSeconds: number) =>
+      h.send(PEOPLE.guilherme, 'LogWorkoutSet', { sessionId: 'S-1', exerciseIndex: 0, setIndex, durationSeconds });
+    const done = () => h.doc<Session>('SESSION', 'S-1')?.exercises[0]?.sets.filter((s) => s.completedAt).map((s) => s.durationSeconds);
+    return { h, log, done };
+  };
+
+  it('[RF-SAU-EXECUCAO-016] C02 Contagem chega ao fim', async () => {
+    const { h, done } = await started(EX.plank, [30, 30, 30]);
+    const result = await h.ok<{ restSeconds: number }>(PEOPLE.guilherme, 'LogWorkoutSet', { sessionId: 'S-1', exerciseIndex: 0, setIndex: 0, durationSeconds: 30 });
+    expect(result.restSeconds).toBe(60);
+    expect(done()).toEqual([30]);
+  });
+
+  it('[RF-SAU-EXECUCAO-016] C03 Parar antes do fim', async () => {
+    const { log, done } = await started(EX.plank, [30, 30, 30]);
+    expect((await log(0, 22)).status).toBeLessThan(300);
+    expect(done()).toEqual([22]);
+  });
+
+  it('[RF-SAU-EXECUCAO-016] C05 Registrar com o cronômetro', async () => {
+    const { log, done } = await started(EX.running, [1200]);
+    expect((await log(0, 23 * 60 + 41)).status).toBeLessThan(300);
+    expect(done()).toEqual([1421]);
+    // Uma série vai de 1 s a 6 h (RN-SAU-EXECUCAO-017): uma corrida longa cabe, e o que passa disso é recusado.
+    expect((await log(0, 21_600)).status).toBeLessThan(300);
+    expect((await log(0, 21_601)).status).toBe(400);
+    expect((await log(0, 0)).status).toBe(400);
+    expect(done()).toEqual([21_600]);
+  });
+
+  it('[RF-SAU-EXECUCAO-016] C09 Digitar o tempo', async () => {
+    const { log, done } = await started(EX.plank, [30, 30, 30]);
+    expect((await log(0, 45)).status).toBeLessThan(300);
+    expect(done()).toEqual([45]);
+  });
+});
