@@ -4,6 +4,7 @@ import android.content.res.Resources
 import com.myfamilypal.core.common.nutrition.NutritionNames
 import com.myfamilypal.core.common.typedNumber
 import com.myfamilypal.core.designsystem.components.MfpMacro
+import com.myfamilypal.core.navigation.FoodUnits
 import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.DiaryEntry
 import com.myfamilypal.feature.foods.domain.EntryKind
