@@ -38,8 +38,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Ler o cardápio | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-api-003.test.ts` | Local (Vitest) | E5 | passou |
-| C02 Trocar uma refeição | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-003.test.ts` | Local (Vitest) | E5 | passou |
-| C02 Trocar uma refeição | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-003.test.ts` | Local (Vitest) | E5 | passou |
+| C02 Trocar uma refeição | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-003.test.ts` | Local (Vitest) | E6 | passou |
+| C02 Trocar uma refeição | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-003.test.ts` | Local (Vitest) | E6 | passou |
 | C03 Gerar de novo | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-003.test.ts` | Local (Vitest) | E5 | passou |
 | C04 Regra do domínio recusa | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-003.test.ts` | Local (Vitest) | E5 | passou |
 | C04 Regra do domínio recusa | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-003.test.ts` | Local (Vitest) | E5 | passou |
@@ -67,6 +67,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-25 | `f8e004866` | dev | passou | PR da revalidação do cardápio. Com operador e família de teste, apagados no fim: ler (igual ao app), trocar o jantar de um cardápio aprovado (continua aprovado, e a lista de compras muda), gerar de novo (rascunho) e receita de fora da família (422). O registro na trilha não foi conferido |
 | E4 | 2026-12-25 | `9382f11b6` | dev | passou | PR da prova em dev da API de gestão. Com operador e família de teste, apagados no fim: as mesmas chamadas da E3, agora com o PR 611; repetir a troca responde que a receita fica como está |
 | E5 | 2026-12-25 | `50390f1d3` | Local (Vitest) | passou | PR da prova em dev da API de gestão: contratos do cardápio mudados na main; command-side 399 e query-side 326; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E6 | 2026-12-25 | `3c58b105b` | Local (Vitest) | passou | PR da troca com o aviso de alimento não marcado para a refeição: um teste novo no C02; command-side 415 e query-side 334; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
