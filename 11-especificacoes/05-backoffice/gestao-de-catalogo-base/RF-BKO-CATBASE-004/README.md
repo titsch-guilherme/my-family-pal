@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-CATBASE-004
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base]
 afeta: [servico-alimentacao, web-admin-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-CATBASE-004 — Desativar, reativar e verificar itens em lote
@@ -17,7 +17,7 @@ Requisito: [RF-BKO-CATBASE-004](../../../../01-requisitos-funcionais/05-backoffi
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a fazer | pronta |
+| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | em implementação | pronta |
 | `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)

@@ -61,7 +61,7 @@ export const listRecipes = async (store: WriteStore, familyId: string): Promise<
  * foods just changed, not stored yet.
  */
 export const loadFoods = async (
-  deps: RecipeDeps,
+  deps: Pick<RecipeDeps, 'store' | 'baseCatalog'>,
   familyId: string,
   inputs: ReadonlyArray<Pick<IngredientInput, 'foodId'>>,
   existing: ReadonlyMap<string, string>,

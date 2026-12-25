@@ -72,6 +72,12 @@ DEFS["baseFood"]["properties"]["origin"] = DEFS["baseOrigin"]
 DEFS["baseFoodChanges"]["minProperties"] = 1
 # Names of the loaded sources go past the 80 characters of a family food; an operator's correction keeps the 80.
 DEFS["baseFood"]["properties"]["name"] = {"type": "string", "minLength": 1, "maxLength": 200}
+# Measures of the loaded sources: names up to 60 characters and a whole turkey of 5.7 kg. A family's own measure keeps 40 and 5,000.
+_BASE_MEASURES = json.loads(json.dumps(_FOOD_FIELDS["measures"]))
+_BASE_MEASURES["items"]["properties"]["name"].update(maxLength=60, description="1 a 60 caracteres, sem espaços nas pontas.")
+_BASE_MEASURES["items"]["properties"]["baseAmount"].update(maximum=10000)
+for _def in ("baseFood", "baseFoodChanges"):
+    DEFS[_def]["properties"]["measures"] = _BASE_MEASURES
 # `null` takes the brand or the barcode off the item.
 for _field in ("brand", "barcode"):
     DEFS["baseFoodChanges"]["properties"][_field] = {"oneOf": [_FOOD_FIELDS[_field], {"type": "null"}]}

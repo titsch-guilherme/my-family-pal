@@ -69,7 +69,9 @@ export class DynamoCatalogBatchStore implements CatalogBatchStore {
   }
 
   async find(batchId: string): Promise<CatalogBatch | undefined> {
-    return (await this.#get<{ batch: CatalogBatch }>(batchKey(batchId)))?.batch;
+    const batch = (await this.#get<{ batch: CatalogBatch }>(batchKey(batchId)))?.batch;
+    // `43` gives the key of `L-0043`, but the lines are under the whole id.
+    return batch?.batchId === batchId ? batch : undefined;
   }
 
   async create(batch: CatalogBatch, idempotency: IdempotencyRecord): Promise<void> {
