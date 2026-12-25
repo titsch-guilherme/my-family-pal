@@ -540,7 +540,7 @@ struct CopyMealSheet: View {
             MfpContainedSheet(title, closeLabel: T.commonClose, busy: model.busy, onDismiss: close) {
                 VStack(alignment: .leading, spacing: MfpSpace.s3) {
                     // Prototype Diario `copiarRefeicao`: the hint inset from the rows and 24 pt above them.
-                    Note(T.diaryCopyHint).padding(.horizontal, 15).padding(.bottom, MfpSpace.s3)
+                    Note(T.diaryCopyHint).padding(.horizontal, 15).padding(.top, MfpSpace.s2).padding(.bottom, MfpSpace.s3)
                     if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
                     if other {
                         let (dayTitle, subtitle) = DiaryFmt.dayTitle(otherDate, today: day.today)

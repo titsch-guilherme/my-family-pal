@@ -485,7 +485,7 @@ struct AllergiesView: View {
                     }
                 }
             }
-            Note(T.restrictionsExplain)
+            // The explanation lives on the restrictions page only, as the prototype and the web.
             if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
         } dock: { s in
             FoodsDock(title: T.commonSave, busy: model.busy) { Task { await model.save(diet: s.data.diet, restrictions: value(s.data)) } }
