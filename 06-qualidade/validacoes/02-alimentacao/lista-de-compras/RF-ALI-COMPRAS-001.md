@@ -85,9 +85,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Quem não é da família | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C06 Quem não é da família | and | N/A | N/A — regra do serviço, provada em `ali`; no Android entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C06 Quem não é da família | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
-| C01 Abrir a lista pelo Cardápio | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras001Test.kt` | Local (JVM, Gradle) | E7 | passou |
-| C03 Lista vazia | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras001Test.kt` | Local (JVM, Gradle) | E7 | passou |
-| C04 Dependente com conta usa a lista | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras001Test.kt` | Local (JVM, Gradle) | E7 | passou |
+| C01 Abrir a lista pelo Cardápio | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras001Test.kt` | Local (JVM, Gradle) | E8 | passou |
+| C03 Lista vazia | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras001Test.kt` | Local (JVM, Gradle) | E8 | passou |
+| C04 Dependente com conta usa a lista | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras001Test.kt` | Local (JVM, Gradle) | E8 | passou |
 | C05 Sem conexão | and | mockado | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras001Test.kt` | Local (JVM, Gradle) | E7 | passou |
 
 ## 2. Execuções
@@ -103,6 +103,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-25 | `b6611159` | dev | passou | PR titsch-guilherme/my-family-pal#634; suíte web do 02 no site de dev (entrega `d619c775`), 15 de 15, com a jornada `14-lista-de-compras` |
 | E6 | 2026-12-25 | `2ca8c40b6` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#702; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E7 | 2026-12-25 | `5f0e528e8` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#717; suíte `unit-jvm` do 02 com 2502 testes; teste novo da cópia apagada para quem saiu da família; capturas da lista acima de 99% |
+| E8 | 2026-12-25 | `f5f123be5` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#741; suíte `unit-jvm` do 02 com 2792 testes; teste novo da cópia apagada para quem trocou de família. O protótipo do Cardápio só ganhou as marcas de meta atendida (rodada r28), sem mudar a lista |
 
 ## 3. RNF verificados junto
 
