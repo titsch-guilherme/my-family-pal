@@ -3,6 +3,9 @@ package com.myfamilypal.feature.foods.fake
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.foods.domain.BarcodeLookup
+import com.myfamilypal.feature.foods.domain.CompositeFoodInput
+import com.myfamilypal.feature.foods.domain.CompositeRules
+import com.myfamilypal.feature.foods.domain.Composition
 import com.myfamilypal.feature.foods.domain.FamilyMember
 import com.myfamilypal.feature.foods.domain.FoodChanges
 import com.myfamilypal.feature.foods.domain.FoodDetail
@@ -40,6 +43,8 @@ data class FakeFood(
     /** Display preference of the example data ("3 colheres de sopa"). */
     val defaultQuantity: Double? = null,
     val active: Boolean = true,
+    /** Only in a composite food (RF-ALI-ALIMENTO-018). */
+    val composition: Composition? = null,
 )
 
 /** Who uses the fake: the adult Guilherme, the dependent Lia, or an adult whose family has no foods yet. */
@@ -117,13 +122,14 @@ private fun FakeFood.detail(source: FoodSource) = FoodDetail(
     barcode = barcode,
     createdBy = createdBy,
     createdAt = createdAt,
+    composition = composition,
 )
 
 private fun fail(code: String, details: List<String> = emptyList()): MfpResult.Failure = MfpResult.Failure(
     when (code) {
         "food-not-found", "base-food-not-found", "entry-not-found", "recipe-not-found", "planned-meal-not-found" -> MfpError.NotFound(code)
         "adult-required", "dependent-own-data-only", "not-a-family-member" -> MfpError.Forbidden(code)
-        "already-in-family", "barcode-in-family", "food-in-recipe" -> MfpError.Conflict(code, details)
+        "already-in-family", "barcode-in-family", "food-in-recipe", "food-in-composite", "composite-cycle" -> MfpError.Conflict(code, details)
         else -> MfpError.Validation(code = code)
     },
 )
@@ -197,6 +203,46 @@ class FakeFoodsGateway(val state: FakeFoodsState = FakeFoodsState()) : FoodsGate
         return MfpResult.Success(food.foodId)
     }
 
+    /** What a composite food takes from its ingredients (RN-ALI-ALIMENTO-020); [servingId] is its default measure's id. */
+    private fun FakeFood.composedOf(input: CompositeFoodInput, servingId: String): FakeFood? {
+        val foods = input.ingredients.map { i -> (state.family + state.base + state.extra).firstOrNull { it.foodId == i.foodId } ?: return null }
+        val ingredients = input.ingredients.zip(foods).map { (i, f) ->
+            val measure = recordableMeasures(f).firstOrNull { it.measureId == i.measureId } ?: return null
+            CompositeRules.ingredient(f.detail(FoodSource.Base), measure, i.quantity)
+        }
+        val serving = CompositeRules.serving(ingredients)
+        fun per100(value: Double) = FoodRules.round2(value * 100 / serving.amount)
+        return copy(
+            name = input.name,
+            category = input.category ?: category,
+            per100 = with(serving.values) { Macros(per100(kcal), per100(proteinG), per100(carbsG), per100(fatG)) },
+            measures = listOf(Measure(servingId, "serving", input.servingName.replace(Regex("^1\\s+"), ""), serving.amount)) + measures.drop(1),
+            allergens = foods.flatMap { it.allergens }.distinct(),
+            notForDiets = foods.flatMap { it.notForDiets }.distinct(),
+            composition = Composition(input.servingName, serving.amount, ingredients),
+        )
+    }
+
+    override suspend fun createCompositeFood(familyId: String, input: CompositeFoodInput): MfpResult<String> {
+        if (state.context?.canEdit != true) return fail("adult-required")
+        val servingId = id()
+        val food = FakeFood(
+            foodId = id(), name = input.name, brand = null, barcode = null, liquid = false, category = input.category,
+            per100 = Macros.Zero, nutrientsPer100 = emptyMap(), measures = emptyList(), allergens = emptyList(), notForDiets = emptyList(),
+            verified = false, createdBy = state.context?.memberId ?: "guilherme", createdAt = "2026-12-08T12:00:00.000Z",
+        ).composedOf(input, servingId) ?: return fail("food-not-found")
+        state.family = state.family + food
+        if (input.menuMeals.isNotEmpty()) state.menuMeals = state.menuMeals + (food.foodId to input.menuMeals)
+        return MfpResult.Success(food.foodId)
+    }
+
+    override suspend fun updateCompositeFood(familyId: String, foodId: String, input: CompositeFoodInput): MfpResult<Unit> {
+        if (input.ingredients.any { it.foodId == foodId }) return fail("composite-cycle")
+        val current = familyFood(foodId) ?: return fail("food-not-found")
+        val changed = current.composedOf(input, current.measures.first().measureId) ?: return fail("food-not-found")
+        return edit(foodId) { changed }
+    }
+
     override suspend fun addFoodToFamilyCatalog(familyId: String, baseFoodId: String, defaultMeasure: NewMeasure?): MfpResult<String> {
         if (state.context?.canEdit != true) return fail("adult-required")
         val b = (state.base + state.extra).firstOrNull { it.foodId == baseFoodId } ?: return fail("base-food-not-found")
@@ -226,6 +272,8 @@ class FakeFoodsGateway(val state: FakeFoodsState = FakeFoodsState()) : FoodsGate
         if (state.context?.canEdit != true) return fail("adult-required")
         val using = state.recipesUsing[foodId].orEmpty()
         if (using.isNotEmpty()) return fail("food-in-recipe", using)
+        val composites = state.family.filter { f -> f.composition?.ingredients.orEmpty().any { it.foodId == foodId } }.map { it.name }
+        if (composites.isNotEmpty()) return fail("food-in-composite", composites)
         state.family = state.family.filter { it.foodId != foodId }
         return MfpResult.Success(Unit)
     }

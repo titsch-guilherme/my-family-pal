@@ -1,6 +1,6 @@
 // Meta nutricional (RF-ALI-MACRO-001 to -005, -008, -009, -011): see the member's daily target, change it in grams
-// or by calories and %, restore the goal's split, see the history and remove it. Prototype MetaNutricional, states
-// `ver`, `sem`, `antiga`, `gramas`, `percentual`, `dependente`, `outroAdulto`, `historico` and `remover`. The suggested
+// or by calories and %, restore the goal's split, see the history, remove it and list the daily foods the menu takes off
+// it (RF-ALI-MACRO-013, DailyFoodsPage). Prototype MetaNutricional, states `ver`, `sem`, `antiga`, `gramas`, `percentual`, `dependente`, `outroAdulto`, `historico` and `remover`. The suggested
 // target (RF-ALI-MACRO-010) has its own page (TargetsSuggestPage); a stale one is flagged here (RF-ALI-MACRO-012).
 
 import { ActionDock, Banner, Button, Dialog, EmptyState, Field, ListItem, ListItemContent, MacroSplit, Screen, SegmentedControl, listItemClass, useSnackbar } from '@mfp/ui';
@@ -18,6 +18,7 @@ import { useFoodAction } from '../use-foods.ts';
 import { shownWeight, useFoodUnits, weightUnitLabel } from '../food-units.ts';
 import { RestoreIcon, TargetIcon } from '../icons.tsx';
 import { kcal } from './diary-format.ts';
+import { dailyFoodsMeta } from './DailyFoodsPage.tsx';
 import { MemberChips } from './MemberChips.tsx';
 import { useDiaryParams, useMemberTargets, useRememberSavedTargets } from './use-diary.ts';
 
@@ -44,7 +45,7 @@ function TargetsSplit({ targets }: { readonly targets: Targets }) {
   );
 }
 
-function useTargetsScreen(history = false) {
+export function useTargetsScreen(history = false) {
   const params = useDiaryParams();
   const { context, memberId } = params;
   const query = useMemberTargets(context?.familyId, memberId, history);
@@ -107,6 +108,14 @@ export function TargetsPage() {
       </Screen>
     );
   }
+  // RN-ALI-MACRO-017: whoever sees and changes the target sees and changes the daily foods.
+  const dailyRow = (
+    <li>
+      <Link to={`${routes.diary.targets()}/daily${q}`} className={listItemClass()}>
+        <ListItemContent title={t.targets.dailyFoods} meta={dailyFoodsMeta(query.data.dailyFoods)} />
+      </Link>
+    </li>
+  );
   const total = effectiveKcal(targets);
   const last = query.data.history?.[0];
   const staleKey = `${params.context.familyId}|${params.memberId}|${query.data.currentWeightKg ?? ''}`;
@@ -209,6 +218,7 @@ export function TargetsPage() {
                   <ListItemContent title={t.targets.calculateSuggested} />
                 </Link>
               </li>
+              {dailyRow}
               <li>
                 <Link to={`${routes.diary.targets()}/history${q}`} className={listItemClass()}>
                   <ListItemContent title={t.targets.history} />
@@ -221,11 +231,14 @@ export function TargetsPage() {
           </div>
         ) : null}
         {/* RF-ALI-MACRO-005: the responsible adult also removes a dependent's target. */}
-        {!params.self && params.member?.kind === 'dependent' ? (
+        {!params.self ? (
           <ul className="mfp-list">
-            <li>
-              <ListItem as="button" className="mfp-nutri-danger-row" title={t.targets.remove} onClick={() => setRemoveOpen(true)} />
-            </li>
+            {dailyRow}
+            {params.member?.kind === 'dependent' ? (
+              <li>
+                <ListItem as="button" className="mfp-nutri-danger-row" title={t.targets.remove} onClick={() => setRemoveOpen(true)} />
+              </li>
+            ) : null}
           </ul>
         ) : null}
       </div>

@@ -110,7 +110,7 @@ export function calorieSplit(per: Macros): { carbs: number; protein: number; fat
 export const defaultMeasureOf = (food: FoodValues): Measure | undefined =>
   food.measures.find((m) => m.measureId === food.defaultMeasureId);
 
-const scale = (per100: Macros, amount: number): Macros => ({
+export const scale = (per100: Macros, amount: number): Macros => ({
   kcal: round1((per100.kcal * amount) / 100),
   proteinG: round1((per100.proteinG * amount) / 100),
   carbsG: round1((per100.carbsG * amount) / 100),

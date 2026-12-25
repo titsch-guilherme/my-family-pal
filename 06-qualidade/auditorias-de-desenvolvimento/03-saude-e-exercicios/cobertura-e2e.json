@@ -1217,7 +1217,7 @@
       "titulo": "Iniciar a contagem regressiva",
       "plataforma": "web",
       "situacao": "coberto",
-      "jornada": "13-exercicios-por-tempo"
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1239,7 +1239,7 @@
       "titulo": "Contagem chega ao fim",
       "plataforma": "web",
       "situacao": "coberto",
-      "jornada": "13-exercicios-por-tempo"
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1261,7 +1261,7 @@
       "titulo": "Parar antes do fim",
       "plataforma": "web",
       "situacao": "coberto",
-      "jornada": "13-exercicios-por-tempo"
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1283,7 +1283,7 @@
       "titulo": "Um lado de cada vez",
       "plataforma": "web",
       "situacao": "coberto",
-      "jornada": "13-exercicios-por-tempo"
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1305,7 +1305,7 @@
       "titulo": "Registrar com o cronômetro",
       "plataforma": "web",
       "situacao": "coberto",
-      "jornada": "13-exercicios-por-tempo"
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1327,7 +1327,7 @@
       "titulo": "Pausar o relógio da série",
       "plataforma": "web",
       "situacao": "coberto",
-      "jornada": "13-exercicios-por-tempo"
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1349,7 +1349,7 @@
       "titulo": "Cancelar sem registrar",
       "plataforma": "web",
       "situacao": "coberto",
-      "jornada": "13-exercicios-por-tempo"
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1371,7 +1371,7 @@
       "titulo": "Digitar o tempo",
       "plataforma": "web",
       "situacao": "coberto",
-      "jornada": "13-exercicios-por-tempo"
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1393,7 +1393,7 @@
       "titulo": "App fechado durante a contagem",
       "plataforma": "web",
       "situacao": "coberto",
-      "jornada": "13-exercicios-por-tempo"
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-017",
@@ -1682,7 +1682,7 @@
       "titulo": "Como o tempo é contado (proposta, 2026-12-24)",
       "plataforma": "web",
       "situacao": "coberto",
-      "jornada": "13-exercicios-por-tempo"
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXERCICIO-003",
@@ -1792,7 +1792,7 @@
       "titulo": "Exercício por tempo (proposta, 2026-12-24)",
       "plataforma": "web",
       "situacao": "coberto",
-      "jornada": "13-exercicios-por-tempo"
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXERCICIO-004",
@@ -4449,7 +4449,7 @@
       "titulo": "Exercício por tempo",
       "plataforma": "web",
       "situacao": "coberto",
-      "jornada": "13-exercicios-por-tempo"
+      "jornada": "14-padroes-de-treino"
     },
     {
       "rf": "RF-SAU-TREINO-019",
@@ -4471,7 +4471,7 @@
       "titulo": "Sem preferência",
       "plataforma": "web",
       "situacao": "coberto",
-      "jornada": "13-exercicios-por-tempo"
+      "jornada": "14-padroes-de-treino"
     },
     {
       "rf": "RF-SAU-TREINO-019",
@@ -4536,7 +4536,7 @@
       "titulo": "Valor fora do limite",
       "plataforma": "web",
       "situacao": "coberto",
-      "jornada": "13-exercicios-por-tempo"
+      "jornada": "14-padroes-de-treino"
     },
     {
       "rf": "RF-SAU-TREINO-019",
@@ -4579,7 +4579,7 @@
       "titulo": "Exercício com cronômetro (proposta, 2026-12-24)",
       "plataforma": "web",
       "situacao": "coberto",
-      "jornada": "13-exercicios-por-tempo"
+      "jornada": "14-padroes-de-treino"
     }
   ]
 }

@@ -141,11 +141,11 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
     await results(page).getByRole('link').filter({ has: page.getByText('Supino reto com barra', { exact: true }) }).click();
     await video.getByRole('button', { name: 'Adicionar vídeo' }).click();
     await save('https://www.youtube.com/watch?v=abc123XYZ_0&si=origem');
-    await expect(video.getByText(/^youtu\.be\/abc123XYZ_0 · adicionado por /)).toBeVisible();
+    await expect(video.getByText(/^youtu\.be\/abc123XYZ_0 · adicionado por Ana Teste em /)).toBeVisible();
     await staysAfterReload((within) => expect(video.getByRole('link', { name: 'Ver vídeo' })).toHaveAttribute('href', 'https://youtu.be/abc123XYZ_0', within));
     await video.getByRole('button', { name: 'Trocar vídeo' }).click();
     await save('https://m.youtube.com/shorts/outro_VID-1');
-    await expect(video.getByText(/^youtu\.be\/outro_VID-1 · adicionado por /)).toBeVisible();
+    await expect(video.getByText(/^youtu\.be\/outro_VID-1 · adicionado por Ana Teste em /)).toBeVisible();
     await staysAfterReload((within) => expect(video.getByRole('link', { name: 'Ver vídeo' })).toHaveAttribute('href', 'https://youtu.be/outro_VID-1', within));
     await video.getByRole('button', { name: 'Tirar vídeo' }).click();
     await expect(video.getByRole('button', { name: 'Adicionar vídeo' })).toBeVisible();

@@ -17,6 +17,10 @@ interface FoodsGateway {
     suspend fun lookupFoodByBarcode(familyId: String, barcode: String): MfpResult<BarcodeLookup>
     suspend fun createFood(familyId: String, input: FoodInput): MfpResult<String>
 
+    /** CMD-CreateCompositeFood, CMD-UpdateCompositeFood: a food made of others (RF-ALI-ALIMENTO-018). */
+    suspend fun createCompositeFood(familyId: String, input: CompositeFoodInput): MfpResult<String>
+    suspend fun updateCompositeFood(familyId: String, foodId: String, input: CompositeFoodInput): MfpResult<Unit>
+
     /** `defaultMeasure`: the portion picked on the detail (RF-ALI-ALIMENTO-004 C01); null keeps the base item's. */
     suspend fun addFoodToFamilyCatalog(familyId: String, baseFoodId: String, defaultMeasure: NewMeasure? = null): MfpResult<String>
     suspend fun updateFood(familyId: String, foodId: String, changes: FoodChanges): MfpResult<Unit>
