@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "1f6483f6e29e58e5",
-    "ROTEIRO": "faf8027cd85f0981",
+    "ROTEIRO": "81ba711fd8c07a7c",
     "TEXTO:common.back": "9e6fd4d0027fdbd6",
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "4351bdcbe2a974a9",
@@ -623,7 +623,9 @@
     "TEXTO:foods.errorServingTooLarge": "9d627b55d7cafb07",
     "TEXTO:foods.errorCompositeCycle": "73aaac2096cbb76f",
     "TEXTO:foods.errorCompositeFood": "a8289726e0dc1447",
-    "TEXTO:foods.errorInComposites": "8b5043088ba11323"
+    "TEXTO:foods.errorInComposites": "8b5043088ba11323",
+    "TEXTO:foods.sourceOff": "953f737287c96540",
+    "TEXTO:foods.sourceOffVerified": "735c298bef026b78"
   },
   "mudancas": [
     {
@@ -5566,6 +5568,33 @@
       "sha": "3ce56a367",
       "de": "4ce5f7249a118321",
       "para": "ebcc17faa91ec410"
+    },
+    {
+      "item": "TEXTO:foods.sourceOff",
+      "classe": "mecanica",
+      "ref": "DIV-1711",
+      "em": "2026-12-25T01:30:02",
+      "sha": "c76d49768",
+      "de": "",
+      "para": "953f737287c96540"
+    },
+    {
+      "item": "TEXTO:foods.sourceOffVerified",
+      "classe": "mecanica",
+      "ref": "DIV-1711",
+      "em": "2026-12-25T01:30:03",
+      "sha": "c76d49768",
+      "de": "",
+      "para": "735c298bef026b78"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1711",
+      "em": "2026-12-25T01:30:04",
+      "sha": "c76d49768",
+      "de": "faf8027cd85f0981",
+      "para": "81ba711fd8c07a7c"
     }
   ]
 }
