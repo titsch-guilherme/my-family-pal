@@ -106,3 +106,12 @@ export interface AuditRecord {
 export interface AuditWriter {
   append(record: AuditRecord): Promise<void>;
 }
+
+/** What was done to one family or account, for its timeline (RN-BKO-VISAO-006). The whole trail is read by servico-backoffice. */
+export interface AuditReader {
+  /** Newest first, only the records before the position `<at>#<id>` when there is one. */
+  about(id: string, before?: string): AsyncIterable<AuditRecord>;
+}
+
+/** The family a record is about, or the account when it has none. */
+export const aboutOf = ({ familyId, target }: AuditRecord): string | undefined => familyId ?? (target?.type === 'family' || target?.type === 'user' ? target.id : undefined);

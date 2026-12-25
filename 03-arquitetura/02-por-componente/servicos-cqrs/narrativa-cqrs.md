@@ -200,7 +200,7 @@ Código: [`read-your-writes.ts`](../../../codigo/pacotes/web-networking/src/read
 | **[31]** | Alarmes → SNS → e-mail | Por conta: erro e throttle de Lambda e falha de regra. Da API: 5xx acima de 5% e p95 acima de 1 s. DLQ com mensagem, só em prod ([ADR-0073](../../../03-arquitetura/01-sistema/02-decisoes-adr/0073-alarmes-agregados-por-conta.md)) |
 | **[32]** | Regras agendadas → rotinas da identidade | Convites vencidos a cada 6 h; cadastros não confirmados e contas de teste (só dev) a cada dia |
 | **[33]** | SES → SNS → SQS → Notifications | E-mail devolvido ou reclamação apaga a inscrição da lista de espera e grava o evento no outbox |
-| **[34]** | Deploy → BaseCatalogLoad | Aplica o catálogo base depois que as funções sobem, quando o artefato muda ([ADR-0074](../../../03-arquitetura/01-sistema/02-decisoes-adr/0074-cargas-de-dados-como-artefato-aplicado-no-deploy.md)). Não vira evento |
+| **[34]** | Deploy → BaseCatalogLoad | Aplica o catálogo base depois que as funções sobem, quando o artefato muda ([ADR-0074](../../../03-arquitetura/01-sistema/02-decisoes-adr/0074-cargas-de-dados-como-artefato-aplicado-no-deploy.md)). Não vira evento. Onde o ambiente tem produtos de marca (`brandedFoods`, só `dev`), a BrandedCatalogLoad faz o mesmo a partir do bucket de cargas da `mfp-shared`, numa tabela à parte |
 
 ### Permissões por função
 

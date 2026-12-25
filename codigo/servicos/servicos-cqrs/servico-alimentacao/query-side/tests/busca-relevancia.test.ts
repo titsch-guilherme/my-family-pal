@@ -2,7 +2,8 @@
 // a change of the relevance rules (`RELEVANCE` in base-index.ts) that makes them worse fails here.
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { BaseSearchIndex, buildIndex, nameHead, readArtifact, searchTerm } from '../src/adapters/outbound/search/base-index.ts';
+import { BaseSearchIndex, buildIndex, nameHead, readArtifact } from '../src/adapters/outbound/search/base-index.ts';
+import { searchTerm } from '../src/adapters/outbound/search/terms.ts';
 import { normalize } from '../src/domain/food-view.ts';
 
 const ARTIFACT = new URL('../../../../../ferramentas-de-carga/alimentos/artefato/alimentos-base.jsonl.gz', import.meta.url);
