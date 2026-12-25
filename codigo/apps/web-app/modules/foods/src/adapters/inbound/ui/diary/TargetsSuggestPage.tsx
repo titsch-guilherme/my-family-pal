@@ -17,7 +17,7 @@ import { FoodBar, Loading } from '../FoodBar.tsx';
 import { lower, num, percent } from '../format.ts';
 import { t } from '../texts.ts';
 import { useFoodAction } from '../use-foods.ts';
-import { shownWeight, storedWeight, useUnitsChange, weightUnitLabel } from '../food-units.ts';
+import { shownWeight, storedWeight, useUnitsChange, weightUnit, weightUnitLabel } from '../food-units.ts';
 import { kcal } from './diary-format.ts';
 import { goalOf, useDiaryParams, useRememberSavedTargets, useSuggestionPrefill } from './use-diary.ts';
 
@@ -66,7 +66,7 @@ export function TargetsSuggestPage() {
   useUnitsChange(() => {
     setWeightText('');
     setTargetText('');
-  });
+  }, weightUnit);
   const [heightText, setHeightText] = useState('');
   const [sex, setSex] = useState<'male' | 'female' | ''>('');
   const [birthDate, setBirthDate] = useState('');

@@ -63,9 +63,11 @@ export function useFoodUnits(): 'metric' | 'us' {
 
 /** Calls `restart` when the units change with a form open (the preference read after it, or another tab): a number typed in
  * grams would become ounces, and a weight in kg, pounds. The form goes back to the amount it opened with, in the new
- * unit; a field that opened empty is empty again. */
-export function useUnitsChange(restart: () => void): void {
-  const units = `${useFoodUnits()} ${weightUnit()}`;
+ * unit; a field that opened empty is empty again. `unitOfForm` is the unit the form is typed in: the food one, or
+ * `weightUnit`, since each has its own preference. */
+export function useUnitsChange(restart: () => void, unitOfForm: () => string = foodSystem): void {
+  useFoodUnits();
+  const units = unitOfForm();
   const [seen, setSeen] = useState(units);
   if (units === seen) return;
   setSeen(units);
