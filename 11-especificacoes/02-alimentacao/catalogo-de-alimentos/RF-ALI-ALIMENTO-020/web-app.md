@@ -206,14 +206,6 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - Alimentos: `.sx-row`: gap 12px
 - Alimentos: `.sx-fab-space`: height 72px
 
-**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
-
-| Captura | Tela e estado | Tamanhos | Observação |
-|---|---|---|---|
-| `adicionar-alimento-detalhe-marca` | AdicionarAlimento `detalheMarca` | compact, medium, expanded, large | — |
-| `alimentos-detalhe-marca` | Alimentos `detalheMarca` | compact, medium, expanded, large | — |
-| `alimentos-detalhe-marca-familia` | Alimentos `detalheMarca` | compact, medium, expanded, large | só evidência, sem nota |
-
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-036** (2026-12-12): Selo e capturas do `00-compartilhado`. (1) O selo de Família (RF-APP-NAV-006) conta os convites expirados, que o administrador precisa gerar de novo; a tela Família publica o selo quando os dados chegam (guardados ou atualizados), então ele aparece depois da primeira abertura de Família na sessão. (2) Personas dos a…

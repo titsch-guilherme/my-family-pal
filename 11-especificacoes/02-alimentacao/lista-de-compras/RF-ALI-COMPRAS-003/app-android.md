@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-COMPRAS-003-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Levar a lista de compras ao Android e iPhone
 rf: RF-ALI-COMPRAS-003
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/lista-de-compras/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
-base: ba5018b3ae4ff821
-atualizado: 2026-12-25
+base: f59e99e77eb9b587
+atualizado: 2026-12-24
 ---
 
 # RF-ALI-COMPRAS-003 · app-android — Manter a lista em dia quando o cardápio muda
@@ -206,7 +206,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-COMPRAS-009` | `898969f399e6786a` |
 | Contrato | `codigo/contratos/nutrition/commands/ApproveWeeklyMenu.v1.json` | `5dd29ca38f080cbc` |
 | Contrato | `codigo/contratos/nutrition/commands/DuplicateMeal.v1.json` | `2d15cb2914617cb5` |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `1bfd143954422b0b` |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` | `ea8f890840e3caf9` |
 | Contrato | `codigo/contratos/nutrition/events/WeeklyMenuUpdated.v1.json` | `f5bce5987cfa1fcc` |
 | Contrato | `codigo/contratos/nutrition/queries/GetShoppingList.v1.json` | `319a093f23fa5c47` |
 | Tela | `alimentacao/ListaDeCompras` | `4c24bbb93344952c` |
@@ -228,7 +228,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+- O código fica em `:feature:menu`, e não num `:feature:lista-de-compras`: a lista abre pelo Cardápio e usa a mesma porta `MenuGateway`, e um módulo de feature não pode depender de outro.
+- Cada mudança aparece na hora e vai ao serviço em fila, uma por vez; a lista é relida quando a última é respondida.
 <!-- manual:fim -->
 
 ## Histórico
@@ -237,4 +238,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Tela `alimentacao/ListaDeCompras` (97830bac→4c24bbb9) |
-| 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` (ea8f8908→1bfd1439) |
+| 2026-12-24 | status a fazer → em implementação | Levar a lista de compras ao Android e iPhone |
