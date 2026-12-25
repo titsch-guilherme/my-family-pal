@@ -1,7 +1,8 @@
 // Fixtures of a journey of the backoffice: test operators created in the pre-flight and deleted at the end, pass or fail,
 // and a device with a passkey authenticator, as the phone or the computer of a person has (RF-BKO-ACESSO-001).
 import { test as base, expect } from '@playwright/test';
-import { loadAdminEnv } from './env.mjs';
+import { loadAdminEnv, loadEnv } from './env.mjs';
+import { createTestAccount, deleteTestAccount } from './test-accounts.mjs';
 import { createTestOperator, deleteTestOperator } from './test-operators.mjs';
 
 export const test = base.extend({
@@ -17,6 +18,20 @@ export const test = base.extend({
       },
     });
     for (const operator of created) await deleteTestOperator(env, operator.email);
+  },
+  /** The app the family uses, for a journey that goes from one side to the other. */
+  appEnv: [async ({}, use) => use(loadEnv()), { scope: 'worker' }],
+  /** `await accounts.create('Marina Teste')`: a person of the app, as in `journey.mjs`. */
+  accounts: async ({ appEnv }, use) => {
+    const created = [];
+    await use({
+      create: async (displayName) => {
+        const account = await createTestAccount(appEnv, displayName);
+        created.push(account);
+        return account;
+      },
+    });
+    for (const account of created) await deleteTestAccount(appEnv, account.email);
   },
 });
 
