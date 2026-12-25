@@ -49,11 +49,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Desfazer | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-007.test.ts` | Local (Vitest) | E2 | passou |
 | C01 Desfazer | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-lotes.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Desfazer | admin |  |  |  |  |  |
+| C01 Desfazer | admin | mockado | `codigo/apps/web-admin-app/tests/catalog-batches.test.tsx` | Local (Vitest) | E3 | passou |
 | C02 Item mudou depois do lote | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-lotes.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Item mudou depois do lote | admin |  |  |  |  |  |
+| C02 Item mudou depois do lote | admin | mockado | `codigo/apps/web-admin-app/tests/catalog-batches.test.tsx` | Local (Vitest) | E3 | passou |
+| C02 Item mudou depois do lote | admin | screenshot (Chromium, captura `bko-lotes-desfazer`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
 | C03 Prazo | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-lotes.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Prazo | admin |  |  |  |  |  |
+| C03 Prazo | admin | mockado | `codigo/apps/web-admin-app/tests/catalog-batches.test.tsx` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
 
@@ -63,6 +64,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `1a22a388b` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#621; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E2 | 2026-12-24 | `1a22a388b` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#621; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E3 | 2026-12-24 | `000000000` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#PENDENTE; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -85,4 +87,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-O serviço prova o seu lado com os adaptadores em memória (linhas `ali`). As telas do painel vêm nos próximos PRs. Faltam a prova com o DynamoDB, o S3 e o SQS reais em dev e a jornada E2E.
+O serviço prova o seu lado com os adaptadores em memória (linhas `ali`). A tela prova o lado dela com a API simulada e com as capturas (linhas `admin`). Faltam a prova com o DynamoDB, o S3 e o SQS reais em dev e a jornada E2E.

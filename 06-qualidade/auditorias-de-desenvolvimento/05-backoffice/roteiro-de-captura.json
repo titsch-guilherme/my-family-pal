@@ -1,5 +1,5 @@
 {
-  "descricao": "O que capturar do backoffice (web-admin-app). As rotas usam os dados de exemplo do build local (`?state=` escolhe o caso) e só existem nele (ADR-0067). Só `expanded` e `large`: o painel não tem layout próprio para telas estreitas. O módulo ainda não tem código; a rota é conferida na implementação de cada capacidade. Nas capturas de Operadores e da Trilha, `prototipo_ocultar` tira do protótipo o que ainda não foi construído (Lotes e a aba Clientes MCP e API): tirar cada seletor quando a área dele for entregue. O código do autenticador não tem captura: a página é do login gerenciado do Cognito (DEC-1201).",
+  "descricao": "O que capturar do backoffice (web-admin-app). As rotas usam os dados de exemplo do build local (`?state=` escolhe o caso) e só existem nele (ADR-0067). Só `expanded` e `large`: o painel não tem layout próprio para telas estreitas. O módulo ainda não tem código; a rota é conferida na implementação de cada capacidade. Nas capturas de Operadores, `prototipo_ocultar` tira do protótipo o que ainda não foi construído (a aba Clientes MCP e API): tirar o seletor quando ela for entregue. O código do autenticador não tem captura: a página é do login gerenciado do Cognito (DEC-1201).",
   "capturas": [
     {
       "id": "bko-busca-resultados",
@@ -41,10 +41,7 @@
           "expanded",
           "large"
         ]
-      },
-      "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]"
-      ]
+      }
     },
     {
       "id": "bko-busca-vazio",
@@ -70,10 +67,7 @@
           "expanded",
           "large"
         ]
-      },
-      "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]"
-      ]
+      }
     },
     {
       "id": "bko-busca-sem-resultados",
@@ -113,10 +107,7 @@
           "expanded",
           "large"
         ]
-      },
-      "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]"
-      ]
+      }
     },
     {
       "id": "bko-busca-leitura",
@@ -165,10 +156,7 @@
           "expanded",
           "large"
         ]
-      },
-      "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]"
-      ]
+      }
     },
     {
       "id": "bko-catalogo-lista",
@@ -218,11 +206,7 @@
           "expanded",
           "large"
         ]
-      },
-      "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".bko-head a[href*=\"Lotes\"]"
-      ]
+      }
     },
     {
       "id": "bko-catalogo-editar",
@@ -288,11 +272,7 @@
           "expanded",
           "large"
         ]
-      },
-      "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".bko-head a[href*=\"Lotes\"]"
-      ]
+      }
     },
     {
       "id": "bko-catalogo-salvo",
@@ -360,11 +340,7 @@
           "expanded",
           "large"
         ]
-      },
-      "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".bko-head a[href*=\"Lotes\"]"
-      ]
+      }
     },
     {
       "id": "bko-catalogo-desativar",
@@ -421,11 +397,7 @@
           "expanded",
           "large"
         ]
-      },
-      "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".bko-head a[href*=\"Lotes\"]"
-      ]
+      }
     },
     {
       "id": "bko-catalogo-sugestoes",
@@ -471,11 +443,7 @@
           "expanded",
           "large"
         ]
-      },
-      "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".bko-head a[href*=\"Lotes\"]"
-      ]
+      }
     },
     {
       "id": "bko-catalogo-recusar",
@@ -525,11 +493,7 @@
           "expanded",
           "large"
         ]
-      },
-      "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".bko-head a[href*=\"Lotes\"]"
-      ]
+      }
     },
     {
       "id": "bko-catalogo-leitura",
@@ -580,11 +544,7 @@
           "expanded",
           "large"
         ]
-      },
-      "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".bko-head a[href*=\"Lotes\"]"
-      ]
+      }
     },
     {
       "id": "bko-entrar-entrar",
@@ -959,7 +919,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".bko-head > .bko-row",
         ".bko-col:first-child > .bko-row",
         ".bko-col:first-child > .mfp-card > .mfp-data-table__wrap",
@@ -1033,7 +992,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".bko-head > .bko-row",
         ".bko-col:first-child > .bko-row",
         ".bko-col:first-child > .mfp-card > .mfp-data-table__wrap",
@@ -1179,7 +1137,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".bko-head > .bko-row",
         ".bko-col:first-child > .bko-row",
         ".bko-col:first-child > .mfp-card > .mfp-data-table__wrap",
@@ -1543,7 +1500,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".bko-head > .bko-row:nth-child(2)",
         ".mfp-tabs",
         ".bko-col:nth-child(2)"
@@ -1579,10 +1535,7 @@
           "expanded",
           "large"
         ]
-      },
-      "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]"
-      ]
+      }
     },
     {
       "id": "bko-ficha-usuario-confirmar-bloqueio",
@@ -1937,7 +1890,20 @@
         "web"
       ],
       "web": {
-        "rota": "catalog/batches?state=lista",
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "catalog-curator"
+            }
+          },
+          {
+            "ir": "batches"
+          },
+          {
+            "esperar": "L-0044"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
@@ -1961,7 +1927,26 @@
         "web"
       ],
       "web": {
-        "rota": "catalog/batches?state=enviar",
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "catalog-curator"
+            }
+          },
+          {
+            "ir": "batches/new"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Revisão de dezembro pela tabela TACO"
+            }
+          },
+          {
+            "desfocar": true
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
@@ -1982,7 +1967,20 @@
         "web"
       ],
       "web": {
-        "rota": "catalog/batches?state=validando",
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "catalog-curator"
+            }
+          },
+          {
+            "ir": "batches/validating"
+          },
+          {
+            "esperar": "420 de 1.200"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
@@ -2005,7 +2003,20 @@
         "web"
       ],
       "web": {
-        "rota": "catalog/batches?state=recusado",
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "catalog-curator"
+            }
+          },
+          {
+            "ir": "batches/refused"
+          },
+          {
+            "esperar": "Arquivo recusado"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
@@ -2029,7 +2040,20 @@
         "web"
       ],
       "web": {
-        "rota": "catalog/batches?state=previa",
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "catalog-curator"
+            }
+          },
+          {
+            "ir": "batches/preview"
+          },
+          {
+            "esperar": "Página 1 de 12"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
@@ -2051,7 +2075,20 @@
         "web"
       ],
       "web": {
-        "rota": "catalog/batches?state=vencida",
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "catalog-curator"
+            }
+          },
+          {
+            "ir": "batches/expired"
+          },
+          {
+            "esperar": "A prévia venceu"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
@@ -2071,7 +2108,61 @@
         "web"
       ],
       "web": {
-        "rota": "catalog/batches?state=aplicando",
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "catalog-curator"
+            }
+          },
+          {
+            "ir": "batches/applying"
+          },
+          {
+            "esperar": "767 de 1.198"
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-lotes-parado",
+      "tela": "Lotes",
+      "estado": "parado",
+      "rfs": [
+        "RF-BKO-CATBASE-003"
+      ],
+      "criterios": [
+        "RF-BKO-CATBASE-003:C05"
+      ],
+      "descricao": "Aplicação parada",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "catalog-curator"
+            }
+          },
+          {
+            "ir": "batches/applying"
+          },
+          {
+            "esperar": "767 de 1.198"
+          },
+          {
+            "pausa": 181000
+          },
+          {
+            "esperar": "A aplicação parou de avançar"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
@@ -2094,7 +2185,26 @@
         "web"
       ],
       "web": {
-        "rota": "catalog/batches?state=aplicado",
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "catalog-curator"
+            }
+          },
+          {
+            "ir": "batches/preview"
+          },
+          {
+            "clicar": "Aplicar 1.198 linhas válidas"
+          },
+          {
+            "pausa": 9000
+          },
+          {
+            "esperar": "Lote L-0043 aplicado"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
@@ -2117,7 +2227,35 @@
         "web"
       ],
       "web": {
-        "rota": "catalog/batches?state=desfazer",
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "catalog-curator"
+            }
+          },
+          {
+            "ir": "batches/L-0043"
+          },
+          {
+            "esperar": "Página 1 de 12"
+          },
+          {
+            "clicar": {
+              "texto": "Desfazer lote",
+              "exato": true
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Valores de sódio vieram em mg, não em g"
+            }
+          },
+          {
+            "desfocar": true
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
@@ -2150,7 +2288,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".mfp-tabs__tab:nth-child(2)"
       ]
     },
@@ -2201,7 +2338,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".mfp-tabs__tab:nth-child(2)"
       ]
     },
@@ -2261,7 +2397,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".mfp-tabs__tab:nth-child(2)"
       ]
     },
@@ -2305,7 +2440,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".mfp-tabs__tab:nth-child(2)"
       ]
     },
@@ -2354,7 +2488,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".mfp-tabs__tab:nth-child(2)"
       ]
     },
@@ -2398,7 +2531,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".mfp-tabs__tab:nth-child(2)"
       ]
     },
@@ -2447,7 +2579,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".mfp-tabs__tab:nth-child(2)"
       ]
     },
@@ -2488,7 +2619,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".mfp-tabs__tab:nth-child(2)"
       ]
     },
@@ -2534,7 +2664,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".mfp-tabs__tab:nth-child(2)"
       ]
     },
@@ -2571,10 +2700,7 @@
           "expanded",
           "large"
         ]
-      },
-      "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]"
-      ]
+      }
     },
     {
       "id": "bko-operadores-clientes",
@@ -2628,10 +2754,7 @@
           "expanded",
           "large"
         ]
-      },
-      "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]"
-      ]
+      }
     },
     {
       "id": "bko-trilha-filtrada",
@@ -2671,10 +2794,7 @@
           "expanded",
           "large"
         ]
-      },
-      "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]"
-      ]
+      }
     },
     {
       "id": "bko-trilha-exportar",
@@ -2714,10 +2834,7 @@
           "expanded",
           "large"
         ]
-      },
-      "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]"
-      ]
+      }
     },
     {
       "id": "bko-trilha-proprias",
@@ -2753,10 +2870,7 @@
           "expanded",
           "large"
         ]
-      },
-      "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]"
-      ]
+      }
     },
     {
       "id": "bko-uso-do-assistente-painel",
@@ -2786,7 +2900,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(4)",
         ".mfp-tabs__tab:nth-child(5)",
@@ -2825,7 +2938,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(4)",
         ".mfp-tabs__tab:nth-child(5)",
@@ -2883,7 +2995,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(4)",
         ".mfp-tabs__tab:nth-child(5)",
@@ -2941,7 +3052,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(4)",
         ".mfp-tabs__tab:nth-child(5)",
@@ -2999,7 +3109,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(4)",
         ".mfp-tabs__tab:nth-child(5)",
@@ -3065,7 +3174,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(4)",
         ".mfp-tabs__tab:nth-child(5)",
@@ -3131,7 +3239,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(4)",
         ".mfp-tabs__tab:nth-child(5)",
@@ -3173,7 +3280,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(4)",
         ".mfp-tabs__tab:nth-child(5)",
@@ -3206,7 +3312,6 @@
         ]
       },
       "prototipo_ocultar": [
-        ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(4)",
         ".mfp-tabs__tab:nth-child(5)",

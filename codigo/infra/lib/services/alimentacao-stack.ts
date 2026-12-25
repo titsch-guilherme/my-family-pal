@@ -14,8 +14,10 @@ import type * as kms from 'aws-cdk-lib/aws-kms';
 import type * as lambda from 'aws-cdk-lib/aws-lambda';
 import { SqsEventSource } from 'aws-cdk-lib/aws-lambda-event-sources';
 import * as sqs from 'aws-cdk-lib/aws-sqs';
+import * as ssm from 'aws-cdk-lib/aws-ssm';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
+import { catalogFilesParameter } from '../backoffice-web-stack.ts';
 import { serviceDist } from '../paths.ts';
 import { SERVICE } from './alimentacao-data-stack.ts';
 import { BATCH_WORKER_TIMEOUT, catalogBatches } from './catalog-batches.ts';
@@ -142,6 +144,8 @@ export class AlimentacaoStack extends Stack {
       alarms,
       service: SERVICE,
     });
+    // The dashboard lets its page reach this bucket.
+    new ssm.StringParameter(this, 'CatalogFilesParameter', { parameterName: catalogFilesParameter(config.name), stringValue: batches.variables.BATCH_BUCKET });
     const variables = { ...managementVariables(this, management), ...batches.variables, ...pseudonym.variables };
     const command = fn('ManagementCommand', serviceDist(SERVICE, 'command-side', 'management'), 'index.handler', { TABLE_NAME: writeTable.tableName, ...variables });
     const query = fn('ManagementQuery', serviceDist(SERVICE, 'query-side', 'management'), 'index.handler', { TABLE_NAME: writeTable.tableName, WRITE_TABLE_NAME: writeTable.tableName, ...variables }, 20);

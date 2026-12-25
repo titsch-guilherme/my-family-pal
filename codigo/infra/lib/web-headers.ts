@@ -13,6 +13,8 @@ export interface SiteHeaders {
   readonly photoOrigin?: string | undefined;
   /** Managed login of a site that does not sign in with the families' pool (the backoffice). */
   readonly cognitoPrefix?: string;
+  /** Buckets its pages send files straight to. */
+  readonly uploadOrigins?: readonly string[];
   /** Kept out of the search engines in every environment, prod included. */
   readonly noIndex?: boolean;
 }
@@ -24,14 +26,14 @@ export interface SiteHeaders {
  * while components set inline styles. GA4 (RN-LND-COOKIES-002) is not configured yet: when the landing gets its
  * measurement id, its origins go here.
  */
-export const contentSecurityPolicy = (config: EnvConfig, { agentOrigin, photoOrigin, cognitoPrefix }: SiteHeaders = {}): string =>
+export const contentSecurityPolicy = (config: EnvConfig, { agentOrigin, photoOrigin, cognitoPrefix, uploadOrigins = [] }: SiteHeaders = {}): string =>
   [
     "default-src 'self'",
     "script-src 'self'",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self' data:",
-    `connect-src 'self' ${cognitoLoginOrigin(config, cognitoPrefix)} https://cognito-idp.${config.region}.amazonaws.com https://dataplane.rum.${config.region}.amazonaws.com${[agentOrigin, photoOrigin].map((origin) => (origin ? ` ${origin}` : '')).join('')}`,
+    `connect-src 'self' ${cognitoLoginOrigin(config, cognitoPrefix)} https://cognito-idp.${config.region}.amazonaws.com https://dataplane.rum.${config.region}.amazonaws.com${[agentOrigin, photoOrigin, ...uploadOrigins].map((origin) => (origin ? ` ${origin}` : '')).join('')}`,
     // A compression worker of the telemetry SDK starts from a blob URL.
     "worker-src 'self' blob:",
     "object-src 'none'",
