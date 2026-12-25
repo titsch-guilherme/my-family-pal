@@ -171,14 +171,9 @@ export function newWorkoutExercise(exercise: ExerciseSummary, defaults: Training
   };
 }
 
-/** Measured by its seconds, not by repetitions. */
-const timed = (e: Pick<WorkoutExercise, 'logType'>): boolean => e.logType === 'duration' || e.logType === 'distance_duration';
-const usualTarget = (e: Pick<WorkoutExercise, 'logType'>): SetTarget => (timed(e) ? { durationSeconds: 60 } : { reps: 12 });
-
 /**
  * Swap (RN-SAU-TREINO-014): the new exercise keeps the number of sets and the rep or duration targets; the target load
- * stays only when the equipment is the same. From repetitions to time, or back, there is no target to keep: each set gets
- * the usual one, 60 s or 12 repetitions (DIV-1584).
+ * stays only when the equipment is the same.
  */
 export function swapExercise(current: WorkoutExercise, replacement: ExerciseSummary): WorkoutExercise {
   const sameEquipment = current.equipment === replacement.equipment;
@@ -188,7 +183,7 @@ export function swapExercise(current: WorkoutExercise, replacement: ExerciseSumm
     exerciseName: replacement.name,
     logType: replacement.logType,
     equipment: replacement.equipment,
-    sets: current.sets.map((s) => (timed(current) !== timed(replacement) ? usualTarget(replacement) : sameEquipment ? s : withLoad(s, undefined))),
+    sets: current.sets.map((s) => (sameEquipment ? s : withLoad(s, undefined))),
   };
 }
 
