@@ -8680,6 +8680,7 @@
       "en-US": "Makes (servings)",
       "pt-BR": "Rende (porções)",
       "destinos": [
+        "android:foods",
         "android:recipes",
         "ios:recipes",
         "web:foods",
@@ -9634,6 +9635,7 @@
         "amount"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Porções do alimento composto (RF-ALI-ALIMENTO-021, RN-ALI-ALIMENTO-023; protótipo Alimentos, estados criarCompostoPorcoes e criarCompostoErro, rodada r30). Android e iPhone entram no PR de cada plataforma."
@@ -10459,6 +10461,7 @@
       "en-US": "Enter 1 to 50 servings.",
       "pt-BR": "Informe de 1 a 50 porções.",
       "destinos": [
+        "android:foods",
         "android:recipes",
         "ios:recipes",
         "web:foods",
