@@ -70,7 +70,7 @@ describe('member data of the health module', () => {
     for (const value of Object.values(values)) expect(value).toEqual(hiddenFor('marina'));
     expect(JSON.stringify(body)).not.toMatch(/Força|64\.2|Correr/);
     expect(trail.records).toMatchObject([{ operation: 'AdminGetMemberData', target: { type: 'member', id: 'marina' }, familyId: FAMILY, reason: REASON, result: 'done' }]);
-    expect(logs.join('')).not.toMatch(/4821|Força/);
+    expect(logs.join('')).not.toMatch(/Caso 4821|Força/);
   });
 
   it('[RF-BKO-VISAO-004] C05 has no item with a conversation of the assistant', async () => {

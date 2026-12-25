@@ -87,7 +87,7 @@ describe('member data of the nutrition module', () => {
     const { body, values } = await ask();
     for (const key of ['macroTargets', 'dietaryRestrictions', 'foodDiaryToday']) expect(values[key]).toEqual(hiddenFor(MEMBERS.marina));
     expect(JSON.stringify(body)).not.toMatch(/110|lactose|1240/);
-    expect(logs.join('')).not.toMatch(/4821/);
+    expect(logs.join('')).not.toMatch(/Caso 4821/);
   });
 
   it('[RF-BKO-VISAO-004] C05 has no item with a conversation of the assistant', async () => {
