@@ -149,6 +149,14 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - Receitas: `.sx-row`: gap 12px
 - Receitas: `.sx-fab-space`: height 72px
 
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `receitas-detalhe-flexivel` | Receitas `detalheFlexivel` | compact | — |
+| `receitas-ingrediente` | Receitas `ingrediente` | compact | — |
+| `receitas-ingrediente-flexivel` | Receitas `ingredienteFlexivel` | compact | — |
+
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)

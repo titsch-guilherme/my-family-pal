@@ -1,4 +1,4 @@
-import type { AppRecipeDetail, AppRecipeSummary, FoodDetail, FoodSummary, Meal, MemberRestrictions, RecipeDetail, RecipeInput, RecipePage, RecipesContext } from './recipe.ts';
+import type { AppRecipeDetail, AppRecipeSummary, FoodDetail, FoodSummary, Meal, MemberRestrictions, RecipeDetail, RecipeInput, RecipeSummary, RecipesContext } from './recipe.ts';
 
 export interface Call {
   readonly signal?: AbortSignal;
@@ -8,7 +8,7 @@ export interface Call {
 export interface RecipesGateway {
   getContext(call?: Call): Promise<RecipesContext | null>;
   /** QRY-SearchRecipes; without text it lists them all, ordered by name. */
-  searchRecipes(familyId: string, params: { readonly text?: string; readonly meal?: Meal; readonly cursor?: string }, call?: Call): Promise<RecipePage>;
+  searchRecipes(familyId: string, params: { readonly text?: string; readonly meal?: Meal }, call?: Call): Promise<{ readonly items: readonly RecipeSummary[] }>;
   getRecipe(familyId: string, recipeId: string, call?: Call): Promise<RecipeDetail>;
   /** QRY-SearchBaseRecipes: the recipes of the app, ordered by name (RF-ALI-RECEITA-010). */
   searchAppRecipes(familyId: string, params: { readonly text?: string }, call?: Call): Promise<{ readonly items: readonly AppRecipeSummary[] }>;

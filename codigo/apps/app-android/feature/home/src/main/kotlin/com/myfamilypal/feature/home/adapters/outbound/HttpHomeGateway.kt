@@ -11,6 +11,7 @@ import com.myfamilypal.core.contracts.NutritionContracts
 import com.myfamilypal.core.contracts.ServiceSlug
 import com.myfamilypal.core.contracts.WeeklyMenuResponse
 import com.myfamilypal.core.networking.ApiClient
+import com.myfamilypal.core.networking.NutritionApi
 import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.networking.ReadYourWrites.Companion.withMinVersion
 import com.myfamilypal.feature.home.domain.FailedInvite
@@ -32,6 +33,7 @@ import kotlinx.serialization.json.JsonElement
  * wait for the version of the family this run wrote (ADR-0078).
  */
 class HttpHomeGateway @Inject constructor(private val api: ApiClient, private val versions: ReadYourWrites) : HomeGateway {
+    private val nutrition = NutritionApi(api, versions)
 
     override suspend fun myContext(): MfpResult<HomeContext> =
         api.query<MyContextDto>(FamilyContracts.getMyContextPath).map { c ->
@@ -39,7 +41,7 @@ class HttpHomeGateway @Inject constructor(private val api: ApiClient, private va
         }
 
     override suspend fun weekMenu(familyId: String, weekStart: LocalDate): MfpResult<WeekMenu?> =
-        api.query<WeeklyMenuResponse>(NutritionContracts.getWeeklyMenu, mapOf("familyId" to familyId, "weekStart" to weekStart.toString())).map { r ->
+        nutrition.query<WeeklyMenuResponse>(NutritionContracts.getWeeklyMenu, mapOf("familyId" to familyId, "weekStart" to weekStart.toString())).map { r ->
             r.menu?.let { m ->
                 WeekMenu(
                     menuId = m.menuId,
@@ -74,7 +76,7 @@ class HttpHomeGateway @Inject constructor(private val api: ApiClient, private va
         }
 
     override suspend fun recipes(familyId: String): MfpResult<Int> =
-        api.query<Page>(NutritionContracts.searchRecipes, mapOf("familyId" to familyId)).map { it.items.size }
+        nutrition.query<Page>(NutritionContracts.searchRecipes, mapOf("familyId" to familyId)).map { it.items.size }
 
     override suspend fun ownWorkouts(familyId: String, memberId: String): MfpResult<Int> =
         api.query<Page>(ApiPaths.query(ServiceSlug.Health, 1, "ListWorkouts"), mapOf("familyId" to familyId, "memberId" to memberId, "limit" to "1")).map { it.items.size }

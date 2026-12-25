@@ -147,7 +147,9 @@ test('[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEIT
     await page.getByRole('button', { name: 'Mais ações' }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Editar' }).click();
     await list(page).getByRole('button', { name: /^Bananas, cruas/ }).click();
-    await expect(page.getByRole('heading', { level: 1, name: 'Bananas, cruas' })).toBeVisible();
+    // The food is the title of the screen, or its first line since the flexible ingredient (PR 699).
+    await expect(page.getByLabel('Quanto?')).toHaveValue('240');
+    await expect(list(page)).toContainText('Bananas, cruas');
     const units = page.getByRole('combobox', { name: 'Medida' }).getByRole('option');
     await expect(units.filter({ hasText: 'gramas' })).toHaveCount(1);
     await expect(units.filter({ hasText: /colher de sopa|tbsp/i })).toHaveCount(0);
