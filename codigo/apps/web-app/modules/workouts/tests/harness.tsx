@@ -7,6 +7,7 @@ import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
 import { act, configure, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useNavigate } from 'react-router';
+import { forgetNewWorkoutDraft } from '../src/adapters/inbound/ui/PlanPages.tsx';
 import { WorkoutsDependenciesProvider } from '../src/di/workouts-dependencies.tsx';
 import { createFakeWorkouts, type FakeWorkouts } from '../src/di/local-adapters.local.ts';
 import workoutsModule from '../src/module.tsx';
@@ -31,6 +32,7 @@ export async function renderWorkouts(
   options: { readonly variant?: string | null; readonly fake?: FakeWorkouts; readonly protoStates?: boolean; readonly edit?: (fake: FakeWorkouts) => void } = {},
 ): Promise<FakeWorkouts> {
   forgetEndedSessions();
+  forgetNewWorkoutDraft();
   const fake = options.fake ?? createFakeWorkouts(options.variant ?? new URL(path, 'http://x').searchParams.get('state'));
   options.edit?.(fake);
   const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} });

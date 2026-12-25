@@ -65,18 +65,33 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Fonte do produto no detalhe | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Fonte do produto no detalhe | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Fonte do produto no detalhe | and, ios, web | — | N/A — a tela vem no próximo PR do web e nos do Android e do iPhone; o serviço entra primeiro (DEC-1711) | — | — | pendente |
+| C01 Fonte do produto no detalhe | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E4 | passou |
+| C01 Fonte do produto no detalhe | and, ios | — | N/A — a tela vem nos PRs do Android e do iPhone; o serviço entra primeiro (DEC-1711) | — | — | pendente |
 | C02 A cópia da família mantém a fonte | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E1 | passou |
 | C02 A cópia da família mantém a fonte | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E1 | passou |
-| C02 A cópia da família mantém a fonte | and, ios, web | — | N/A — a tela vem no próximo PR do web e nos do Android e do iPhone; o serviço entra primeiro (DEC-1711) | — | — | pendente |
+| C02 A cópia da família mantém a fonte | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E4 | passou |
+| C02 A cópia da família mantém a fonte | and, ios | — | N/A — a tela vem nos PRs do Android e do iPhone; o serviço entra primeiro (DEC-1711) | — | — | pendente |
 | C03 Alérgenos que a fonte não informa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Alérgenos que a fonte não informa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Alérgenos que a fonte não informa | and, ios, web | — | N/A — a tela vem no próximo PR do web e nos do Android e do iPhone; o serviço entra primeiro (DEC-1711) | — | — | pendente |
+| C03 Alérgenos que a fonte não informa | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E4 | passou |
+| C03 Alérgenos que a fonte não informa | and, ios | — | N/A — a tela vem nos PRs do Android e do iPhone; o serviço entra primeiro (DEC-1711) | — | — | pendente |
 | C04 Alimento genérico antes do produto de marca | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E2 | passou |
+| C04 Alimento genérico antes do produto de marca | web | N/A | N/A — a ordem da busca é do serviço; a tela mostra a ordem que recebe | — | — | — |
+| C04 Alimento genérico antes do produto de marca | and | N/A | N/A — a ordem da busca é do serviço; a tela mostra a ordem que recebe | — | — | — |
+| C04 Alimento genérico antes do produto de marca | ios | N/A | N/A — a ordem da busca é do serviço; a tela mostra a ordem que recebe | — | — | — |
 | C05 Mesmo código nas duas fontes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Mesmo código nas duas fontes | web | N/A | N/A — quem escolhe o item do código é o serviço | — | — | — |
+| C05 Mesmo código nas duas fontes | and | N/A | N/A — quem escolhe o item do código é o serviço | — | — | — |
+| C05 Mesmo código nas duas fontes | ios | N/A | N/A — quem escolhe o item do código é o serviço | — | — | — |
 | C06 Nome do produto em português | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E1 | passou |
 | C06 Nome do produto em português | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Nome do produto em português | web | N/A | N/A — o nome no idioma do app vem pronto do serviço | — | — | — |
+| C06 Nome do produto em português | and | N/A | N/A — o nome no idioma do app vem pronto do serviço | — | — | — |
+| C06 Nome do produto em português | ios | N/A | N/A — o nome no idioma do app vem pronto do serviço | — | — | — |
 | C07 Produto com dados ruins fica fora | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E1 | passou |
+| C07 Produto com dados ruins fica fora | web | N/A | N/A — a geração da carga não passa pela tela | — | — | — |
+| C07 Produto com dados ruins fica fora | and | N/A | N/A — a geração da carga não passa pela tela | — | — | — |
+| C07 Produto com dados ruins fica fora | ios | N/A | N/A — a geração da carga não passa pela tela | — | — | — |
 
 ## 2. Execuções
 
@@ -87,6 +102,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-24 | `1aa29d300` | Local (Vitest) | passou | PR #636, da carga e do serviço; suítes inteiras do `servico-alimentacao`: 265 testes no command-side e 272 no query-side |
 | E2 | 2026-12-24 | `468e50c78` | Local (Vitest) | passou | PR #636, na revisão, com a marca escrita com uma palavra de ligação; suítes inteiras do `servico-alimentacao` |
 | E3 | 2026-12-25 | `f247cec08` | Local (Vitest) | passou | revisão do PR titsch-guilherme/my-family-pal#655, na nuvem, junto com a main do PR 636: suítes inteiras do `servico-alimentacao` (357 testes no command-side e 320 no query-side) |
+| E4 | 2026-12-25 | `15ca50700` | Local (Vitest) | passou | PR do web; módulo `foods` do web-app: 216 testes; capturas de `Alimentos` e `AdicionarAlimento` refeitas, com `detalheMarca` entre 96,5% e 99,0% de aderência |
 
 ## 3. RNF verificados junto
 
