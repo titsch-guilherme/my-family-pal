@@ -48,6 +48,10 @@ O ADR-0018 define o JSON Schema como **fonte** dos contratos (`codigo/contratos/
 | `PSEUDONYM_SECRET` | — | segredo do HMAC de `actor_hash`/`family_hash` (obrigatório em `prod`) |
 | `SERVICE_VERSION`, `LOG_LEVEL`, `PORT` | `dev`, por ambiente, `3000` | |
 
+## Exportação dos dados do titular
+
+Reação `data-export` (`src/main/data-export-lambda.ts`): consome `EVT-UserDataExportRequested` e grava no bucket das exportações a parte deste serviço nos dados da pessoa (`RF-BKO-ACAO-007`, `DEC-1490`), com fila, retentativa e DLQ. Só lê as tabelas do serviço, e só existe em ambiente com backoffice.
+
 ## Testes (`pnpm test`)
 
 `domain.test.ts` (regras puras), `create-item.test.ts` (caso de uso + outbox em memória), `http.test.ts` (`app.inject()`: sucesso, idempotência, `Idempotency-Key` ausente, validação, 403, 401), `dynamo-item-repository.test.ts` (client mockado: chaves por família, transação única, conflitos), `lambda.test.ts` (evento do HTTP API com claims), `architecture.test.ts` (domain/application/ports sem Fastify/AWS SDK; AWS SDK só em `adapters/outbound/dynamodb`).

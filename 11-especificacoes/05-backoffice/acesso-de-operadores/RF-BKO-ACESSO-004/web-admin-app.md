@@ -7,7 +7,7 @@ rf: RF-BKO-ACESSO-004
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: 5327ba465785336f
+base: 92570f60ab45c6b0
 atualizado: 2026-12-25
 ---
 
@@ -27,7 +27,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r01 (2026-12-13) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | Entrar, FichaUsuario |
-| Componentes do design system em `3-aprovado` | ✅ | 12 componentes |
+| Componentes do design system em `3-aprovado` | ✅ | 13 componentes |
 | Fluxos em `3-aprovado` | ✅ | 01-atender-suporte |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 14 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: BKO-P-22 |
@@ -67,7 +67,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
 | [Entrar](../../../../05-design/telas/3-aprovado/backoffice/Entrar/README.md) | `entrar`, `primeiroAcesso`, `codigoReserva`, `recuperar`, `autorizarCliente`, `aprovarAcao`, `acaoAprovada`, `acaoRecusada`, `pedidoInvalido`, `reautenticar`, `sessaoExpirada`, `semAcesso` | compact, medium, expanded, large | [Entrar.dc.html](../../../../05-design/telas/3-aprovado/backoffice/Entrar/Entrar.dc.html) | 3-aprovado |
-| [FichaUsuario](../../../../05-design/telas/3-aprovado/backoffice/FichaUsuario/README.md) | `ficha`, `motivo`, `confirmarBloqueio`, `bloqueado`, `confirmarDesbloqueio`, `encerrarSessoes`, `sessoesEncerradas`, `exportar`, `excluir`, `linhaDoTempo`, `mcpNaoLiberado`, `liberarMcp`, `mcpLiberado`, `retirarMcp`, `mcpRetirado`, `mcpDependente`, `mcpSuporte` | compact, medium, expanded, large | [FichaUsuario.dc.html](../../../../05-design/telas/3-aprovado/backoffice/FichaUsuario/FichaUsuario.dc.html) | 3-aprovado |
+| [FichaUsuario](../../../../05-design/telas/3-aprovado/backoffice/FichaUsuario/README.md) | `ficha`, `motivo`, `confirmarBloqueio`, `bloqueado`, `confirmarDesbloqueio`, `encerrarSessoes`, `sessoesEncerradas`, `exportar`, `excluir`, `linhaDoTempo`, `linhaDoTempoFiltrada`, `mcpNaoLiberado`, `liberarMcp`, `mcpLiberado`, `retirarMcp`, `mcpRetirado`, `mcpDependente`, `mcpSuporte` | compact, medium, expanded, large | [FichaUsuario.dc.html](../../../../05-design/telas/3-aprovado/backoffice/FichaUsuario/FichaUsuario.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -80,9 +80,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | FichaUsuario | compact | NavigationRail | 1 | — | — | o próprio |
 | FichaUsuario | medium | NavigationRail | 1 | 2 colunas | — | o próprio |
 | FichaUsuario | expanded | NavigationRail | 1 | 2 colunas | — | o próprio |
-| FichaUsuario | large | rail expandido (gaveta) (4 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
-
-- Entrar: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+| FichaUsuario | large | rail expandido (gaveta) (5 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -93,6 +91,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Banner | [Banner/web-app.md](../../../00-design-system/Banner/web-app.md) | 3-aprovado |
 | Button | [Button/web-app.md](../../../00-design-system/Button/web-app.md) | 3-aprovado |
 | Card | [Card/web-app.md](../../../00-design-system/Card/web-app.md) | 3-aprovado |
+| Chip | [Chip/web-app.md](../../../00-design-system/Chip/web-app.md) | 3-aprovado |
 | DataTable | [DataTable/web-app.md](../../../00-design-system/DataTable/web-app.md) | 3-aprovado |
 | Field | [Field/web-app.md](../../../00-design-system/Field/web-app.md) | 3-aprovado |
 | InlineConfirm | [InlineConfirm/web-app.md](../../../00-design-system/InlineConfirm/web-app.md) | 3-aprovado |
@@ -113,10 +112,11 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Entrar | `mfp-field` | — | `Field` | ✓ |
 | Entrar | `mfp-segmented` | — | `Segmented` | falta |
 | FichaUsuario | `mfp-avatar` | `lg`, `tone-` | `Avatar` | ✓ |
-| FichaUsuario | `mfp-badge` | `danger`, `success`, `warning` | `Badge` | ✓ |
+| FichaUsuario | `mfp-badge` | `danger`, `info`, `success`, `warning` | `Badge` | ✓ |
 | FichaUsuario | `mfp-banner` | `danger`, `warning` | `Banner` | ✓ |
 | FichaUsuario | `mfp-button` | `danger`, `outline`, `primary`, `sm`, `text` | `Button` | ✓ |
 | FichaUsuario | `mfp-card` | — | `Card` | ✓ |
+| FichaUsuario | `mfp-chip` | — | `Chip` | ✓ |
 | FichaUsuario | `mfp-data-table` | `compact` | `DataTable` | falta |
 | FichaUsuario | `mfp-dialog` | — | `Dialog` | ✓ |
 | FichaUsuario | `mfp-field` | — | `Field` | ✓ |
@@ -149,8 +149,10 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1203** (2026-12-24): **O painel mostra só o que o papel e a situação do operador permitem.** Quem abre o endereço de `Operadores` sem ser Administrador da plataforma vê "Seu papel não permite esta ação.". A linha de quem está desativado não tem ações; para voltar, a pessoa é convidada de novo (DEC-1018). O Suporte vê "Catálogo", só para…
 - **DEC-1210** (2026-12-24): **Nenhum operador passa do primeiro acesso sem a passkey, e só a passkey conta como passkey recente.** O login gerenciado deixa pular o cadastro ("Not now"); o painel então mostra só "Crie sua passkey", que abre o cadastro no Cognito, e "Sair". O texto diz que a reserva já está cadastrada, porque o Cognito pede o au…
 - **DEC-1211** (2026-12-24): **Quem tenta usar um convite vencido é recusado pelo login gerenciado, sem mensagem do painel.** A senha provisória é digitada na página do Cognito, que o painel não desenha nem consulta (DEC-1201). "Perdi minha passkey", na tela Entrar, diz que só um administrador da plataforma gera um convite novo, e a lista Opera…
+- **DEC-1212** (2026-12-24): **A cópia imutável da trilha do backoffice é um objeto por registro, num bucket da `mfp-security` com Object Lock.** Uma função do ambiente lê o Stream da tabela da trilha e só pode acrescentar objetos; a política do bucket recusa gravar por cima. Em prod o modo é `COMPLIANCE` por 731 dias: nem a raiz da conta nem a…
 - **DEC-1400** (2026-12-24): **O motivo de abrir uma ficha é pedido num diálogo antes dela, e o membro escolhido na tabela da família leva à ficha dele.** O diálogo tem o tipo (cinco opções da `RN-BKO-VISAO-002`) e o texto; nada da ficha é pedido ao serviço antes dele. Quem vem da ficha de uma pessoa encontra essa pessoa já escolhida na família…
 - **DEC-1406** (2026-12-24): **As ações da equipe vêm da trilha, por um índice por família ou conta.** A função da identidade só consulta esse índice; a trilha inteira continua lida só pelo `servico-backoffice`. A linha do tempo mostra as ações concluídas, com o motivo e sem o nome do operador, e deixa as consultas na trilha. O filtro "Conta e…
+- **DEC-1408** (2026-12-24): **A linha do tempo diz o fato com o mesmo nome nas duas fichas.** O evento vem na forma do requisito ("Convite criado", "Meta de macros alterada"), quem fez vem ao lado, e as ações da equipe levam a marca "Equipe My Family Pal" e o motivo. Na ficha da família ela é um cartão com o filtro numa lista; na do usuário, u…
 - **DEC-1410** (2026-12-24): **Cada módulo decide sozinho se o dado sensível está revelado.** Alimentação e saúde guardam uma cópia da revelação, por membro e operador, que expira junto com os 30 minutos; sem ela, a consulta nem lê o dado. A tela só consulta a saúde depois da revelação e tenta de novo por até 15 segundos enquanto a cópia chega.… _(vigente, a revisar pelo responsável)_
 - **DEC-1411** (2026-12-24): **A ficha do usuário diz com que a conta entra: Google, e-mail e senha, ou os dois.** O gatilho de token do Cognito grava a forma de entrar junto com o último acesso, e `AdminGetUser` responde `loginProviders`, uma lista, no lugar de `loginProvider`, que só aceitava `google` (ADR-0071). Conta que ainda não entrou de… _(vigente, a revisar pelo responsável)_
 - **DEC-1426** (2026-12-24): **Um nome novo no catálogo base tira a tradução automática do nome antigo.** O operador corrige o nome principal do item; os apps em pt-BR mostram a tradução feita pela carga, que descreve o nome que deixou de valer. Sem tirá-la, a correção não chegaria a essas famílias. O item renomeado passa a ter um nome só, o qu…
@@ -211,9 +213,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/agent/admin/commands/AdminResumeAssistant.v1.json` | `c14ce522ccc6de6b` |
 | Contrato | `codigo/contratos/agent/admin/commands/AdminSetAssistantMonthlyCap.v1.json` | `8b785f786480afd8` |
 | Contrato | `codigo/contratos/agent/admin/commands/AdminSetAssistantRequestLimits.v1.json` | `feabb072a6282f19` |
-| Contrato | `codigo/contratos/agent/admin/commands/AdminSetFamilyAssistantCapException.v1.json` | `55d0eac6d2c69676` |
+| Contrato | `codigo/contratos/agent/admin/commands/AdminSetFamilyAssistantCapException.v1.json` | `93a24d437d0d9fd4` |
 | Contrato | `codigo/contratos/agent/admin/commands/AdminSetToolConfirmationOverride.v1.json` | `18575a1d74940651` |
-| Contrato | `codigo/contratos/agent/admin/commands/AdminSuspendAssistant.v1.json` | `1562e207bce5554e` |
+| Contrato | `codigo/contratos/agent/admin/commands/AdminSuspendAssistant.v1.json` | `5f4ea2c53394dd74` |
 | Contrato | `codigo/contratos/backoffice/admin/commands/AdminApproveActionRequest.v1.json` | `dd22639c356b08d2` |
 | Contrato | `codigo/contratos/backoffice/admin/commands/AdminDeactivateOperator.v1.json` | `b8f15275bbbf6ed0` |
 | Contrato | `codigo/contratos/backoffice/admin/commands/AdminResetOperatorFactors.v1.json` | `c00b9e47613141e3` |
@@ -222,12 +224,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/family/admin/commands/AdminGrantMemberMcpAccess.v1.json` | `b8d31b323a66533c` |
 | Contrato | `codigo/contratos/family/admin/commands/AdminRemoveMember.v1.json` | `d9869123666d822e` |
 | Tela | `backoffice/Entrar` | `537eeb110e209a8a` |
-| Tela | `backoffice/FichaUsuario` | `14dd3083115a4fa2` |
+| Tela | `backoffice/FichaUsuario` | `b81ded374c2d4230` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Card` | `45548f5420e11dbb` |
+| Componente | `Chip` | `7b4bc821aeb40fc0` |
 | Componente | `DataTable` | `37cd167958beaa19` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `InlineConfirm` | `77a0f4211b0b008b` |
@@ -257,3 +260,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/agent/admin/commands/AdminSetAssistantMonthlyCap.v1.json` (36ef17cd→8b785f78); Contrato `codigo/contratos/agent/admin/commands/AdminSetAssistantRequestLimits.v1.json` (8b09df6a→feabb072); Contrato `codigo/contratos/agent/admin/commands/AdminSetFamilyAssistantCapException.v1.json` (feb73e0d→55d0eac6) |
 | 2026-12-24 | base alterada | Tela `backoffice/FichaUsuario` (3391510e→14dd3083) |
 | 2026-12-25 | base alterada | Tela `backoffice/Entrar` (38b3e4fb→537eeb11) |
+| 2026-12-25 | base alterada | Componente `Chip` (novo); Contrato `codigo/contratos/agent/admin/commands/AdminSetFamilyAssistantCapException.v1.json` (55d0eac6→93a24d43); Contrato `codigo/contratos/agent/admin/commands/AdminSuspendAssistant.v1.json` (1562e207→5f4ea2c5); Tela `backoffice/FichaUsuario` (14dd3083→b81ded37) |

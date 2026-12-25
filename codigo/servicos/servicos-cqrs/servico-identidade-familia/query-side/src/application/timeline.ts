@@ -24,6 +24,9 @@ export const createTimelineProjector = (timeline: TimelineStore) => async (event
   const owner = family ?? account;
   if (!entry || !owner) return 'ignored';
   await timeline.put(owner, entry);
+  // The queue does not keep the order: this event may come after the deletion. The mark is written before the entries are
+  // read to be deleted, and looked for after the entry is written, so one of the two always removes it.
+  if (await timeline.wasDeleted(owner)) await timeline.delete(owner);
   return 'applied';
 };
 
@@ -60,6 +63,7 @@ interface Item {
     readonly actor: { readonly type: 'user' | 'operator' | 'system' | 'agent'; readonly name: string | null };
     readonly channel: 'app' | 'web' | 'agent' | 'api' | 'mcp' | null;
     readonly subjectMemberId: string | null;
+    readonly subjectName: string | null;
     readonly reason: AuditRecord['reason'] | null;
   };
 }
@@ -108,7 +112,8 @@ export const createTimelineQuery = ({ directory, timeline, trail, clock, devices
   if (familyId && !family) throw new NotFoundError('Family not found.', 'family-not-found');
 
   const accounts = userId ? [userId] : (family?.members ?? []).flatMap((m) => (m.userId ? [m.userId] : []));
-  const nameOf = new Map((family?.members ?? []).flatMap((m) => (m.userId ? [[m.userId, m.displayName] as const] : [])));
+  /** By account and by member. */
+  const nameOf = new Map((family?.members ?? []).flatMap((m) => [m.memberId, ...(m.userId ? [m.userId] : [])].map((id) => [id, m.displayName] as const)));
   if (user && !nameOf.has(user.userId)) nameOf.set(user.userId, user.displayName);
   const before = cursor ? positionOf(cursor) : undefined;
   const test = isTestOperator(operator.email);
@@ -122,7 +127,10 @@ export const createTimelineQuery = ({ directory, timeline, trail, clock, devices
   const doneByTheTeam = async function* (about: string): AsyncGenerator<Item> {
     for await (const record of trail.about(about, before)) {
       // Real operators do not see what the test ones did (RN-BKO-ACESSO-011).
-      if (record.result === 'done' && !isConsultation(record.operation) && (record.test ?? false) === test) yield ofRecord(record);
+      const shown = record.result === 'done' && !isConsultation(record.operation) && (record.test ?? false) === test;
+      // What is not shown still comes out, found by no filter: it counts as read, and ends the page at 12 months.
+      const item = ofRecord(record, nameOf);
+      yield shown ? item : { ...item, types: [] };
     }
   };
   const owners: TimelineOwner[] = [...(family ? [{ familyId: family.familyId }] : []), ...accounts.map((id) => ({ userId: id }))];
@@ -168,13 +176,14 @@ const ofEntry = (entry: TimelineEntry, nameOf: ReadonlyMap<string, string>, devi
       actor: { type: actorType === 'assistant' ? 'agent' : actorType, name: (actorId && nameOf.get(actorId)) || null },
       channel: actorType === 'assistant' ? 'agent' : device ? (device === 'web' ? 'web' : 'app') : null,
       subjectMemberId: memberId ?? null,
+      subjectName: (memberId && nameOf.get(memberId)) || null,
       reason: null,
     },
   };
 };
 
 /** The team signs as one: which operator it was is for the audit trail, which has its own rule (RN-BKO-AUDIT-003). */
-const ofRecord = ({ id, at, operation, target, channel, reason }: AuditRecord): Item => ({
+const ofRecord = ({ id, at, operation, target, channel, reason }: AuditRecord, nameOf: ReadonlyMap<string, string>): Item => ({
   key: keyOf(at.toISOString(), id),
   about: [target?.id],
   types: ACCESS_OPERATIONS.has(operation) ? ['team', 'account'] : ['team'],
@@ -186,6 +195,7 @@ const ofRecord = ({ id, at, operation, target, channel, reason }: AuditRecord): 
     actor: { type: 'operator', name: null },
     channel: channel ?? null,
     subjectMemberId: target?.type === 'member' ? target.id : null,
+    subjectName: (target?.type === 'member' && nameOf.get(target.id)) || null,
     reason: reason ?? null,
   },
 });

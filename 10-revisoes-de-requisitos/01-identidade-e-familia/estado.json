@@ -4753,6 +4753,20 @@
           "hash": "5682560132093126",
           "hash_anterior": "2e6579a83578f548",
           "feedback": "correção mecânica (DEC-054: correção mecânica, soma de partes já aprovadas); DIV-1663"
+        },
+        {
+          "rodada": "2026-12-25-r34",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados; a soma da ficha foi aprovada pelo Guilherme em 2026-12-25",
+          "divergencias": [
+            "DIV-1457"
+          ],
+          "hash": "a750a15a76e44ad3",
+          "hash_anterior": "5682560132093126",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados; a soma da ficha foi aprovada pelo Guilherme em 2026-12-25); DIV-1457"
         }
       ],
       "decisao": "aprovado",
@@ -4760,7 +4774,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5682560132093126"
+      "hash": "a750a15a76e44ad3"
     },
     "PQ:IDF-P-19": {
       "tipo": "PQ",
