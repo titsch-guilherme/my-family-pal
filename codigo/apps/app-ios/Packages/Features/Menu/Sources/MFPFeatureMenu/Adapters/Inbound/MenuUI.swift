@@ -301,9 +301,12 @@ struct CoverageRow: Equatable, Identifiable {
     /// Accessible name of the bar ("Marina: 101% da meta"); nil without a target.
     let barLabel: String?
     let progress: Double?
-    let macros: String?
+    let macros: [Macro]
     let note: String?
+    /// "Meta atendida": the calories and every macro of the target are met (RN-ALI-CARDAPIO-005, DEC-1954).
     let met: Bool
+
+    struct Macro: Equatable { let text: String, met: Bool }
 }
 
 func coverageRows(_ context: MenuContext, _ coverage: [Coverage], date: MenuDay) -> [CoverageRow] {
@@ -311,15 +314,16 @@ func coverageRows(_ context: MenuContext, _ coverage: [Coverage], date: MenuDay)
     return visible.map { m in
         let name = MFmt.memberName(context, m.memberId, me: context.memberId)
         guard let c = coverage.first(where: { $0.memberId == m.memberId && $0.date == date }) else {
-            return CoverageRow(id: m.memberId, name: name, value: T.menuNoTarget, barLabel: nil, progress: nil, macros: nil,
+            return CoverageRow(id: m.memberId, name: name, value: T.menuNoTarget, barLabel: nil, progress: nil, macros: [],
                                note: T.menuNoTargetNote(m.displayName), met: false)
         }
         let pct = MFmt.pct(c.kcal)
-        let macros = [c.protein.map { T.menuProteinCoverage(MFmt.pct($0)) }, c.carbs.map { T.menuCarbsCoverage(MFmt.pct($0)) },
-                      c.fat.map { T.menuFatCoverage(MFmt.pct($0)) }].compactMap { $0 }
+        let macros = [(c.protein, T.menuProteinCoverage), (c.carbs, T.menuCarbsCoverage), (c.fat, T.menuFatCoverage)].compactMap { percent, text in
+            percent.map { CoverageRow.Macro(text: text(MFmt.pct($0)), met: MenuRules.isMet($0)) }
+        }
         return CoverageRow(id: m.memberId, name: name, value: T.menuCoveragePercent(pct), barLabel: T.menuMemberCoverage(name, pct),
-                           progress: min(max(c.kcal / 100, 0), 1), macros: macros.isEmpty ? nil : macros.joined(separator: " · "), note: nil,
-                           met: MenuRules.isMet(c.kcal))
+                           progress: min(max(c.kcal / 100, 0), 1), macros: macros, note: nil,
+                           met: MenuRules.isMet(c.kcal) && macros.allSatisfy(\.met))
     }
 }
 
@@ -337,16 +341,51 @@ struct CoveragePanel: View {
                     HStack {
                         Text(r.name).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textPrimary)
                         Spacer()
-                        Text(r.value).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+                        if r.met {
+                            // Badge and percent side by side, 8 apart; one over the other when they do not fit (`sx-seal`).
+                            ViewThatFits(in: .horizontal) {
+                                HStack(spacing: MfpSpace.s2) { MfpBadge(T.menuTargetMet, tone: .success); value(r) }
+                                VStack(alignment: .trailing, spacing: 4) { MfpBadge(T.menuTargetMet, tone: .success); value(r) }
+                            }
+                            .padding(.bottom, 4)
+                        } else {
+                            value(r)
+                        }
                     }
                     .frame(minHeight: 21)
                     if let p = r.progress, let label = r.barLabel { MfpProgressBar(label, value: p, showLabel: false).padding(.top, 2) }
-                    if let m = r.macros { Note(m).padding(.top, 4) }
+                    if !r.macros.isEmpty { CoverageMacros(macros: r.macros).padding(.top, 4) }
                     if let n = r.note { Note(n).padding(.top, 14) }
                 }
                 .padding(.top, 1)
             }
         }
+    }
+
+    private func value(_ r: CoverageRow) -> some View {
+        Text(r.value).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+    }
+}
+
+/// "✓ Prot. 95% · Carb. 82% · Gord. 127%": the macros that are met in the success color, with the check read as "Atendido".
+private struct CoverageMacros: View {
+    let macros: [CoverageRow.Macro]
+
+    var body: some View {
+        MfpCluster(spacing: 0) {
+            ForEach(Array(macros.enumerated()), id: \.offset) { i, m in
+                HStack(spacing: 0) {
+                    if m.met {
+                        MfpStrokeIcon("M5 12.5l4.5 4.5L19 7.5", size: 14, lineWidth: 1.75).foregroundStyle(MfpColor.successFg).padding(.trailing, 2)
+                    }
+                    Text(m.text).font(MfpFont.sans(13, .footnote, m.met ? .bold : .regular)).foregroundStyle(m.met ? MfpColor.successFg : MfpColor.textSecondary)
+                    if i < macros.count - 1 { Text(verbatim: " · ").font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary) }
+                }
+                .mfpLineHeight(1.4, size: 13)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(macros.map { $0.met ? "\(T.menuMacroMet), \($0.text)" : $0.text }.joined(separator: " · "))
     }
 }
 

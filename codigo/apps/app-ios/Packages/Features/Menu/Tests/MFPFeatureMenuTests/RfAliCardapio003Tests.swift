@@ -10,9 +10,25 @@ import Testing
         let m = await MenuWorld().week()
         #expect(T.menuCoverageToday == "Cobertura das metas hoje")
         let marina = try #require(m.coverage.first { $0.id == "marina" })
-        #expect(marina.met)
         #expect(marina.value == "101% da meta")
-        #expect(marina.macros == "Prot. 95% · Carb. 82% · Gord. 127%")
+        #expect(marina.macros.map(\.text) == ["Prot. 95%", "Carb. 82%", "Gord. 127%"])
+        #expect(marina.macros.map(\.met) == [true, false, false])
+        #expect(!marina.met)  // the calories are met, but not every macro (DEC-1954)
+        #expect(T.menuMacroMet == "Atendido")
+    }
+
+    @Test("[RF-ALI-CARDAPIO-003] C01 Cobertura do dia - Meta atendida só com as calorias e todos os macros da meta na faixa")
+    func rfAliCardapio003C01Met() async throws {
+        let ctx = MenuContext(familyId: "familia-exemplo", memberId: "guilherme", canEdit: true, members: fakeMenuMembers)
+        func met(_ kcal: Double, _ protein: Double?, _ carbs: Double?, _ fat: Double?) -> Bool? {
+            coverageRows(ctx, [Coverage("marina", week, kcal: kcal, protein: protein, carbs: carbs, fat: fat)], date: week).first { $0.id == "marina" }?.met
+        }
+        #expect(met(101, 95, 98, 104) == true)
+        #expect(met(90, 110, 90, 110) == true)
+        #expect(met(101, 95, 98, 127) == false)
+        #expect(met(89, 95, 98, 104) == false)
+        #expect(met(101, 95, nil, nil) == true)  // only the macros the target sets count
+        #expect(T.menuTargetMet == "Meta atendida")
     }
 
     @Test("[RF-ALI-CARDAPIO-003] C02 Valores da meta não aparecem - o adulto vê a cobertura percentual da outra adulta")
@@ -21,7 +37,7 @@ import Testing
         let labels = m.coverage.compactMap(\.barLabel)
         #expect(labels.contains("Marina: 101% da meta"))
         #expect(labels.contains("Você: 97% da meta"))
-        let texts = m.coverage.map { [$0.value, $0.macros ?? ""].joined(separator: " ") }.joined(separator: " ")
+        let texts = m.coverage.map { ([$0.value] + $0.macros.map(\.text)).joined(separator: " ") }.joined(separator: " ")
         #expect(texts.range(of: #"\d+ g\b"#, options: .regularExpression) == nil)
     }
 

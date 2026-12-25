@@ -28,6 +28,18 @@ import UIKit
     @Test("[RF-ALI-CARDAPIO-001] cardapio-semana")
     func cardapioSemana() async throws { try await semana("cardapio-semana", await MenuWorld().week()) }
 
+    @Test("[RF-ALI-CARDAPIO-003] cardapio-semana-atendida")
+    func cardapioSemanaAtendida() async throws {
+        let w = MenuWorld()
+        await w.edit { s in
+            for i in s.menus[week]!.coverage.indices where s.menus[week]!.coverage[i].memberId == "marina" {
+                s.menus[week]!.coverage[i].carbs = 98
+                s.menus[week]!.coverage[i].fat = 104
+            }
+        }
+        try await semana("cardapio-semana-atendida", await w.week())
+    }
+
     @Test("[RF-ALI-CARDAPIO-001] cardapio-vazio")
     func cardapioVazio() async throws { try await semana("cardapio-vazio", await MenuWorld().week(nextWeek)) }
 

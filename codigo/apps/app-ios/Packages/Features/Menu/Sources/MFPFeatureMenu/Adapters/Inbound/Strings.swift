@@ -67,6 +67,8 @@ enum T {
     static var menuStatusDraft: String { pick("Rascunho", "Draft") }
     static var menuCoverageToday: String { pick("Cobertura das metas hoje", "Target coverage today") }
     static func menuCoveragePercent(_ percent: String) -> String { pick("\(percent)% da meta", "\(percent)% of target") }
+    static var menuTargetMet: String { pick("Meta atendida", "Target met") }
+    static var menuMacroMet: String { pick("Atendido", "Met") }
     static func menuMemberCoverage(_ name: String, _ percent: String) -> String { pick("\(name): \(percent)% da meta", "\(name): \(percent)% of target") }
     static var menuNoTarget: String { pick("sem meta", "no target") }
     static func menuNoTargetNote(_ name: String) -> String { pick("\(name): sem meta, sem cobertura. Cada adulto vê a cobertura de todos os membros.", "\(name): no target, no coverage. Every adult sees the coverage of all members.") }
