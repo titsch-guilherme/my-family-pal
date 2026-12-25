@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/AddRecipeToFamily.v1.json",
+  "title": "AddRecipeToFamily",
+  "description": "Copia uma receita do app para a família: nome, rendimento, refeições e ingredientes. A cópia é uma receita da família como as outras.",
+  "x-contract": {
+    "id": "CMD-AddRecipeToFamily",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/AddRecipeToFamily",
+    "authorization": "adulto da família",
+    "events": [
+      "EVT-RecipeCreated"
+    ],
+    "requirements": [
+      "RF-ALI-RECEITA-010"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Copia uma receita do app para a família: nome, rendimento, refeições e ingredientes. A cópia é uma receita da família como as outras."
+  },
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "recipeId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Identificador opaco (ULID)."
+      }
+    },
+    "required": [
+      "recipeId"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "baseRecipeId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Receita do app: id do catálogo base de receitas."
+    },
+    "locale": {
+      "type": "string",
+      "enum": [
+        "pt-BR",
+        "en-US"
+      ],
+      "description": "Idioma do app (DEC-347): a cópia recebe o nome da receita e dos ingredientes nesse idioma (pt-BR quando há tradução, senão en-US). Ausente: en-US."
+    }
+  },
+  "required": [
+    "familyId",
+    "baseRecipeId"
+  ]
+}
