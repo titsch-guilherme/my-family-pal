@@ -709,7 +709,8 @@
       "cenario": "C07",
       "titulo": "Mudar o superset na sessão",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-execucao-guiada"
     },
     {
       "rf": "RF-SAU-EXECUCAO-005",
@@ -774,7 +775,8 @@
       "cenario": "C02",
       "titulo": "Nota geral",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "15-treino-salvo-e-libras"
     },
     {
       "rf": "RF-SAU-EXECUCAO-007",
@@ -1173,7 +1175,8 @@
       "cenario": "C02",
       "titulo": "Registrar em libras",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "15-treino-salvo-e-libras"
     },
     {
       "rf": "RF-SAU-EXECUCAO-015",
@@ -1414,7 +1417,8 @@
       "cenario": "C01",
       "titulo": "Abrir o resumo do treino salvo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "15-treino-salvo-e-libras"
     },
     {
       "rf": "RF-SAU-EXECUCAO-017",
@@ -1435,7 +1439,8 @@
       "cenario": "C02",
       "titulo": "Levar as mudanças para o treino",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "15-treino-salvo-e-libras"
     },
     {
       "rf": "RF-SAU-EXECUCAO-017",
@@ -1456,7 +1461,8 @@
       "cenario": "C03",
       "titulo": "Usar as cargas de hoje",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "15-treino-salvo-e-libras"
     },
     {
       "rf": "RF-SAU-EXECUCAO-017",
@@ -1477,7 +1483,8 @@
       "cenario": "C08",
       "titulo": "Resumo de um dependente",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "15-treino-salvo-e-libras"
     },
     {
       "rf": "RF-SAU-EXERCICIO-001",
@@ -1813,7 +1820,8 @@
       "cenario": "C01",
       "titulo": "Editar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "15-treino-salvo-e-libras"
     },
     {
       "rf": "RF-SAU-EXERCICIO-004",
@@ -1967,7 +1975,8 @@
       "cenario": "C02",
       "titulo": "Lista de recordes",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "15-treino-salvo-e-libras"
     },
     {
       "rf": "RF-SAU-EXERCICIO-006",
@@ -3231,7 +3240,8 @@
       "cenario": "C02",
       "titulo": "Registrar peso em libras",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "15-treino-salvo-e-libras"
     },
     {
       "rf": "RF-SAU-TREINO-001",
