@@ -1,4 +1,4 @@
-import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryConfirmationStore, MemoryReveals, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
+import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryConfirmationStore, MemoryConnectionStore, MemoryReveals, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
 import { MemoryBaseCatalog } from '../src/adapters/outbound/memory/memory-write-store.ts';
 import { buildAdminApp } from '../src/main/admin-app.ts';
@@ -27,6 +27,7 @@ export const makeAdminHarness = async (baseFoods = seedBaseFoods()) => {
         operators: localOperatorAccounts,
         channels: { [LOCAL_WEB_CLIENT]: 'web' },
         confirmations: new MemoryConfirmationStore(),
+        connections: new MemoryConnectionStore(),
         trail,
         clock: { now: () => new Date(NOW) },
         ids: { next: () => `ADM${String(++seq).padStart(23, '0')}` },

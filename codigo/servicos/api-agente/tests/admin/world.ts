@@ -1,4 +1,4 @@
-import { devClaims, DEV_CLAIMS_HEADER, headerClaims, LOCAL_WEB_CLIENT, localOperatorAccounts, MemoryAuditWriter, MemoryConfirmationStore } from '@mfp/admin-kit/local';
+import { devClaims, DEV_CLAIMS_HEADER, headerClaims, LOCAL_WEB_CLIENT, localOperatorAccounts, MemoryAuditWriter, MemoryConfirmationStore, MemoryConnectionStore } from '@mfp/admin-kit/local';
 import { ulid, type IdempotencyStore } from '@mfp/service-kit';
 import { MemorySettingsStore } from '../../src/adapters/outbound/memory/memory-settings-store.ts';
 import { MemoryUsageRepository } from '../../src/adapters/outbound/memory/memory-usage-repository.ts';
@@ -30,6 +30,7 @@ export const makeAdmin = ({ settings, usage }: Stores = { settings: new MemorySe
     operators: localOperatorAccounts,
     channels: { [LOCAL_WEB_CLIENT]: 'web' as const },
     confirmations: new MemoryConfirmationStore(),
+    connections: new MemoryConnectionStore(),
     trail,
     clock: { now: () => NOW },
     ids: { next: () => ulid() },

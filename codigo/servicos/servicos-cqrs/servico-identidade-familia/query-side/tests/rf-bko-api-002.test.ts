@@ -3,7 +3,7 @@ import AdminGetFamily from '@mfp/contracts/family/admin/queries/AdminGetFamily.v
 import AdminGetUser from '@mfp/contracts/family/admin/queries/AdminGetUser.v1.json' with { type: 'json' };
 import AdminSearchAccounts from '@mfp/contracts/family/admin/queries/AdminSearchAccounts.v1.json' with { type: 'json' };
 import { queryOperation } from '@mfp/admin-kit';
-import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
+import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryConfirmationStore, MemoryConnectionStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { ulid } from '@mfp/service-kit';
 import { describe, expect, it } from 'vitest';
 import { buildAdminApp } from '../src/main/admin-app.ts';
@@ -23,7 +23,7 @@ const setup = async () => {
       config: { ...testConfig, logLevel: 'info' },
       directory: h.views,
       devices: {},
-      admin: { claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, confirmations: new MemoryConfirmationStore(), trail, clock, ids: { next: () => ulid() } },
+      admin: { claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, confirmations: new MemoryConfirmationStore(), connections: new MemoryConnectionStore(), trail, clock, ids: { next: () => ulid() } },
     },
     { logStream: { write: (line) => void logs.push(line) } },
   );
