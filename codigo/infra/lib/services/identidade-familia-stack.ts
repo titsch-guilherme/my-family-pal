@@ -219,7 +219,7 @@ export class IdentidadeFamiliaStack extends Stack {
       // Timeline (RF-BKO-VISAO-006): the events of the three services -> SQS (+ DLQ) -> a table of its own, that only
       // this function and the sign-in trigger write.
       const timeline = fn('Timeline', serviceDist(SERVICE, 'query-side', 'timeline'), 'index.handler', { TIMELINE_TABLE: props.timelineTable.tableName, ...pseudonym.variables }, 30);
-      props.timelineTable.grant(timeline, 'dynamodb:PutItem', 'dynamodb:Query', 'dynamodb:BatchWriteItem');
+      props.timelineTable.grant(timeline, 'dynamodb:PutItem', 'dynamodb:ConditionCheckItem', 'dynamodb:Query', 'dynamodb:BatchWriteItem');
       props.key.grantEncryptDecrypt(timeline);
       pseudonym.grantRead(timeline);
       const { queue: timelineQueue, dlq: timelineDlq } = projectorQueue(this, prefix, timeline, 'Timeline');
