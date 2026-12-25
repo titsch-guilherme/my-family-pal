@@ -1,0 +1,36 @@
+// What the app tells the module: a module knows neither the app nor the other modules (R1), so the app fills this in.
+import { createContext, useContext, useState, type ReactNode } from 'react';
+import { createReasonBook, type ReasonBook } from '../domain/reason.ts';
+
+/** The family whose record is open, for a card another module puts there. */
+export interface OpenFamily {
+  readonly familyId: string;
+  readonly name: string;
+  readonly members: readonly { readonly memberId: string; readonly name: string; readonly userId: string | null; readonly dependent: boolean }[];
+}
+
+export interface UsersFamiliesHost {
+  /** The operator only reads: no action and no sensitive data (matrix in the README of the module 05). */
+  readonly readOnly: boolean;
+  /** The assistant card of the family record, from the module of the assistant usage; nothing is drawn without it. */
+  readonly assistantCard?: ((family: OpenFamily) => ReactNode) | undefined;
+}
+
+interface HostContext extends UsersFamiliesHost {
+  /** Here, above every area: a reason lasts 30 minutes also when the operator visits another one (RN-BKO-VISAO-002). */
+  readonly reasons: ReasonBook;
+}
+
+const Context = createContext<HostContext | null>(null);
+
+export function UsersFamiliesHostProvider(props: UsersFamiliesHost & { readonly children?: ReactNode }) {
+  const { children, ...host } = props;
+  const [reasons] = useState(() => createReasonBook(() => Date.now()));
+  return <Context.Provider value={{ ...host, reasons }}>{children}</Context.Provider>;
+}
+
+export function useUsersFamiliesHost(): HostContext {
+  const value = useContext(Context);
+  if (!value) throw new Error('UsersFamiliesHostProvider missing');
+  return value;
+}

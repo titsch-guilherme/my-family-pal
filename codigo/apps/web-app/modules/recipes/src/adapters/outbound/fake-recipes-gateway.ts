@@ -299,11 +299,12 @@ export function createFakeRecipesGateway(state: FakeRecipesState, delayMs = 0): 
         if (!f) throw new RecipesError('food-not-found');
         return f;
       }),
-    listFavoriteRecipes: (_familyId, memberId) => wait(() => state.favorites[memberId] ?? []),
+    listFavoriteRecipes: () => wait(() => [...new Set(Object.values(state.favorites).flat())]),
     setFavoriteRecipe: (_familyId, memberId, recipeId, favorite) =>
       wait(() => {
-        const list = (state.favorites[memberId] ?? []).filter((id) => id !== recipeId);
-        state.favorites[memberId] = favorite ? [...list, recipeId] : list;
+        // The family's (DEC-1563): unmarking takes it out for everyone.
+        for (const [who, ids] of Object.entries(state.favorites)) state.favorites[who] = ids.filter((id) => id !== recipeId);
+        if (favorite) state.favorites[memberId] = [...(state.favorites[memberId] ?? []), recipeId];
       }),
     getDietaryRestrictions: (_familyId, memberId) => wait(() => state.restrictions[memberId] ?? { diet: null, restrictions: [], excludedAllergens: [] }),
   };
