@@ -9,6 +9,7 @@ import com.myfamilypal.feature.menu.domain.FoodServing
 import com.myfamilypal.feature.menu.domain.Macros
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.Member
+import com.myfamilypal.feature.menu.domain.MenuRules
 import com.myfamilypal.feature.menu.domain.MenuWarning
 import com.myfamilypal.feature.menu.domain.ShoppingAmount
 import java.math.RoundingMode
@@ -203,34 +204,52 @@ internal object MenuFormat {
     fun memberName(res: Resources, members: List<Member>, memberId: String, me: String) =
         if (memberId == me) res.getString(R.string.nutrition_you) else members.firstOrNull { it.memberId == memberId }?.displayName ?: memberId
 
-    /** One banner per kind of warning, the coverage ones grouped by member and macro (prototype Cardapio, `avisos`). */
-    data class WarningView(val key: String, val title: String, val body: String, val targetOf: String? = null, val recipes: Boolean = false, val setTargets: Boolean = false)
+    /** One banner per kind of warning, the coverage ones grouped by member and macro (prototype Cardapio, `avisos`);
+     * [codes] are the service's codes it stands for, dismissed together (RN-ALI-CARDAPIO-015). */
+    data class WarningView(
+        val key: String,
+        val title: String,
+        val body: String,
+        val codes: List<String>,
+        val targetOf: String? = null,
+        val recipes: Boolean = false,
+        val setTargets: Boolean = false,
+    )
 
-    fun warningViews(res: Resources, warnings: List<MenuWarning>, members: List<Member>, me: String): List<WarningView> {
+    /**
+     * The banners in the order of RN-ALI-CARDAPIO-015: nobody has a target, empty meal, target not met (by day and
+     * member), few recipes for the restrictions, few recipes to vary. Codes the app does not know are left out.
+     */
+    fun warningViews(res: Resources, codes: List<String>, members: List<Member>, me: String): List<WarningView> {
+        val all = codes.mapNotNull { code -> MenuRules.parseWarning(code)?.let { code to it } }
+        val few = res.getString(R.string.menu_few_compatible_recipes)
         val out = mutableListOf<WarningView>()
-        warnings.filterIsInstance<MenuWarning.Low>().groupBy { "${it.memberId}:${it.macro}" }.forEach { (key, list) ->
-            val first = list.first()
-            val name = memberName(res, members, first.memberId, "")
-            val macro = macroName(res, first.macro)
-            val body = listOfNotNull(
-                res.getString(R.string.menu_target_not_met_body, macro, name, first.percent.roundToInt().toString(), dayLong(res, first.date)),
-                if (list.size > 1) res.getString(R.string.menu_more_days_not_met, (list.size - 1).toString()) else null,
-                res.getString(R.string.menu_target_not_met_hint),
-            ).joinToString(" ")
-            out += WarningView("coverage:$key", res.getString(R.string.menu_target_not_met_title, macro, name), body, first.memberId.takeIf { it != me }, recipes = true)
+        val noTargets = all.filter { it.second == MenuWarning.NoTargets }.map { it.first }
+        if (noTargets.isNotEmpty()) {
+            out += WarningView("no-targets", res.getString(R.string.menu_no_targets_title), res.getString(R.string.menu_no_targets_body), noTargets, setTargets = true)
         }
-        warnings.filterIsInstance<MenuWarning.Restrictions>().firstOrNull()?.let { r ->
-            out += WarningView("restrictions", res.getString(R.string.menu_few_compatible_recipes), res.getString(R.string.menu_restrictions_limited, r.codes.joinToString(", ") { restrictionCodeName(it) }), recipes = true)
+        all.forEach { (code, w) ->
+            if (w is MenuWarning.NoRecipes) out += WarningView("no-recipes:${w.meal.wire}", few, res.getString(R.string.menu_no_recipes_for_meal, mealInText(res, w.meal)), listOf(code), recipes = true)
         }
-        warnings.filterIsInstance<MenuWarning.NoRecipes>().forEach { w ->
-            out += WarningView("no-recipes:${w.meal.wire}", res.getString(R.string.menu_few_compatible_recipes), res.getString(R.string.menu_no_recipes_for_meal, mealInText(res, w.meal)), recipes = true)
+        all.mapNotNull { (code, w) -> (w as? MenuWarning.Low)?.let { code to it } }
+            .sortedWith(compareBy<Pair<String, MenuWarning.Low>> { it.second.date }.thenBy { (_, w) -> members.indexOfFirst { it.memberId == w.memberId } })
+            .groupBy { (_, w) -> "${w.memberId}:${w.macro}" }
+            .forEach { (key, list) ->
+                val first = list.first().second
+                val name = memberName(res, members, first.memberId, "")
+                val macro = macroName(res, first.macro)
+                val body = listOfNotNull(
+                    res.getString(R.string.menu_target_not_met_body, macro, name, first.percent.roundToInt().toString(), dayLong(res, first.date)),
+                    if (list.size > 1) res.getString(R.string.menu_more_days_not_met, (list.size - 1).toString()) else null,
+                    res.getString(R.string.menu_target_not_met_hint),
+                ).joinToString(" ")
+                out += WarningView("coverage:$key", res.getString(R.string.menu_target_not_met_title, macro, name), body, list.map { it.first }, first.memberId.takeIf { it != me }, recipes = true)
+            }
+        all.forEach { (code, w) ->
+            if (w is MenuWarning.Restrictions) out += WarningView("restrictions", few, res.getString(R.string.menu_restrictions_limited, w.codes.joinToString(", ") { restrictionCodeName(it) }), listOf(code), recipes = true)
         }
-        if (warnings.any { it == MenuWarning.RepeatedRecipes }) {
-            out += WarningView("repeated", res.getString(R.string.menu_few_compatible_recipes), res.getString(R.string.menu_repeated_recipes), recipes = true)
-        }
-        if (warnings.any { it == MenuWarning.NoTargets }) {
-            out += WarningView("no-targets", res.getString(R.string.menu_no_targets_title), res.getString(R.string.menu_no_targets_body), setTargets = true)
-        }
+        val repeated = all.filter { it.second == MenuWarning.RepeatedRecipes }.map { it.first }
+        if (repeated.isNotEmpty()) out += WarningView("repeated", few, res.getString(R.string.menu_repeated_recipes), repeated, recipes = true)
         return out
     }
 }

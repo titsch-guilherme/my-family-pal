@@ -30,6 +30,13 @@ internal object RecipesFormat {
         roundingMode = RoundingMode.HALF_UP // as the web-app and the service; Java's default goes to the even neighbor
     }.format(value)
 
+    /** A quantity as its field shows it: without the thousands separator, which the field reads back as a decimal ("1.250" as 1,25). */
+    fun fieldQuantity(value: Double): String = NumberFormat.getNumberInstance(locale()).apply {
+        maximumFractionDigits = 2
+        roundingMode = RoundingMode.HALF_UP
+        isGroupingUsed = false
+    }.format(value)
+
     fun kcal(value: Double) = num(value, 0)
     fun grams(value: Double): String = num(value, if (abs(value) < 1 && value != 0.0) 1 else 0)
     fun percent(value: Int): String = NumberFormat.getPercentInstance(locale()).format(value / 100.0)

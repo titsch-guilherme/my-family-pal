@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.selection.selectableGroup
@@ -204,7 +205,7 @@ internal fun foodMacros(item: FoodSummary): List<MfpFoodMacro> {
 /** "1 unidade · 40 g · 120 kcal", or "100 g · 61 kcal" without a measure. */
 @Composable
 internal fun foodMeta(item: FoodSummary): String {
-    val total = FoodsFormat.amount(item.baseAmount, FoodsFormat.unit(item.liquid))
+    val total = FoodsFormat.amount(LocalContext.current.resources, item.baseAmount, item.liquid)
     val kcal = FoodsFormat.num(item.perDefault.kcal, 0)
     val measure = item.defaultMeasure ?: return "$total · $kcal kcal"
     val line = stringResource(R.string.foods_measure_line, FoodsFormat.num(item.defaultQuantity ?: 1.0, 2), FoodsFormat.defaultMeasureName(measure))

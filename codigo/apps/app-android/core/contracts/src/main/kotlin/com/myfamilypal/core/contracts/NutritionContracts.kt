@@ -3,6 +3,7 @@ package com.myfamilypal.core.contracts
 import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -225,7 +226,65 @@ data class QuickItemDto(
 @Serializable data class SetFavoriteItemBody(val familyId: String, val memberId: String, val itemKind: String, val itemId: String, val favorite: Boolean)
 
 @Serializable data class TargetsHistoryItemDto(val targets: TargetsDto, val changedBy: String = "", val changedAt: String = "")
-@Serializable data class MemberTargetsDto(val targets: TargetsDto? = null, val staleSuggestion: Boolean = false, val history: List<TargetsHistoryItemDto>? = null)
+/** A food eaten every day outside the menu (RF-ALI-MACRO-013); [measureName] is a name, a kind or a universal id. */
+@Serializable
+data class DailyFoodDto(
+    val foodId: String,
+    val name: String,
+    val composite: Boolean = false,
+    val measureId: String,
+    val measureName: String,
+    val quantity: Double,
+    val baseAmount: Double,
+    val baseUnit: String,
+    val values: MacrosDto,
+)
+
+@Serializable data class DailyFoodsDto(val totals: MacrosDto, val items: List<DailyFoodDto> = emptyList())
+
+@Serializable
+data class MemberTargetsDto(
+    val targets: TargetsDto? = null,
+    val staleSuggestion: Boolean = false,
+    val suggestionWeightKg: Double? = null,
+    val currentWeightKg: Double? = null,
+    val weightGoalTargetKg: Double? = null,
+    val history: List<TargetsHistoryItemDto>? = null,
+    val dailyFoods: DailyFoodsDto? = null,
+)
+
+/** What the health area already knows of the member (DEC-744), so the screen asks only the rest. */
+@Serializable
+data class SuggestionPrefillDto(
+    val goal: String? = null,
+    val currentWeightKg: Double? = null,
+    val targetWeightKg: Double? = null,
+    val hasWeightGoal: Boolean = false,
+    val activityLevel: String? = null,
+    val restingKcal: Int? = null,
+)
+
+@Serializable
+data class SuggestionExplanationDto(val bmrKcal: Int, val factor: Double, val adjustmentKcal: Int, val floorApplied: Boolean, val maintenanceKcal: Int? = null)
+
+@Serializable
+data class SuggestionDto(
+    val suggested: TargetsDto? = null,
+    val explanation: SuggestionExplanationDto? = null,
+    val missingProfile: List<String> = emptyList(),
+    val prefill: SuggestionPrefillDto = SuggestionPrefillDto(),
+    val problem: String? = null,
+)
+
+/**
+ * The body of SetDailyFood. `amount` null takes the food off the list and the contract requires the key, which the
+ * app's client leaves out when null: it goes as a [JsonElement] (see [SetMemberMacroTargetsBody]). Build it with
+ * [dailyFoodAmount].
+ */
+@Serializable data class SetDailyFoodBody(val familyId: String, val memberId: String, val foodId: String, val amount: JsonElement)
+
+fun dailyFoodAmount(measureId: String, quantity: Double): JsonElement = buildJsonObject { put("measureId", measureId); put("quantity", quantity) }
+
 /**
  * The body of SetMemberMacroTargets. `targets` goes as a [JsonObject] because the contract requires `proteinG`,
  * `carbsG`, `fatG` and `mode` even when null or equal to the default, and the app's client leaves out both (review of
@@ -316,6 +375,34 @@ data class UpdateRecipeBody(
 @Serializable data class RecipeRefBody(val familyId: String, val recipeId: String)
 @Serializable data class RecipeIdResult(val recipeId: String)
 
+/** A recipe of the app (base recipe catalog); [familyRecipeId] is the family's copy, while there is one (RF-ALI-RECEITA-010). */
+@Serializable
+data class BaseRecipeItemDto(
+    val baseRecipeId: String,
+    val name: String,
+    val perServing: MacrosDto,
+    val servings: Int,
+    val meals: List<String> = emptyList(),
+    val allergens: List<String>? = null,
+    val familyRecipeId: String? = null,
+)
+
+@Serializable data class BaseRecipePageDto(val items: List<BaseRecipeItemDto> = emptyList(), val nextCursor: String? = null)
+
+@Serializable
+data class BaseRecipeDetailDto(
+    val baseRecipeId: String,
+    val name: String,
+    val servings: Int,
+    val meals: List<String> = emptyList(),
+    val ingredients: List<RecipeIngredientDto> = emptyList(),
+    val perServing: MacrosDto,
+    val allergens: List<String>? = null,
+    val familyRecipeId: String? = null,
+)
+
+@Serializable data class AddRecipeToFamilyBody(val familyId: String, val baseRecipeId: String, val locale: String? = null)
+
 // ------------------------------------------------------------------------------------------------- menu
 
 @Serializable data class MenuServingDto(val memberId: String, val servings: Double, val manual: Boolean? = null)
@@ -354,6 +441,9 @@ data class WeeklyMenuDto(
 @Serializable data class MenuGuideStepDto(val step: String, val done: Boolean, val count: Int, val required: Int, val memberId: String? = null)
 @Serializable data class MenuSetupGuideDto(val visible: Boolean, val completedSteps: Int = 0, val steps: List<MenuGuideStepDto> = emptyList())
 @Serializable data class DismissMenuSetupGuideBody(val familyId: String)
+
+/** CMD-DismissMenuWarnings (RN-ALI-CARDAPIO-015): only for the member, until the menu changes. */
+@Serializable data class DismissMenuWarningsBody(val familyId: String, val menuId: String, val warnings: List<String>)
 
 // ------------------------------------------------------------------------------------------------- shopping list
 
@@ -401,6 +491,8 @@ object NutritionContracts {
     val getMemberMacroTargets = q("GetMemberMacroTargets")
     val setMemberMacroTargets = c("SetMemberMacroTargets")
     val deleteMemberMacroTargets = c("DeleteMemberMacroTargets")
+    val calculateSuggestedMacroTargets = q("CalculateSuggestedMacroTargets")
+    val setDailyFood = c("SetDailyFood")
     val getDietaryRestrictions = q("GetDietaryRestrictions")
     val setDietaryRestrictions = c("SetDietaryRestrictions")
 
@@ -409,6 +501,9 @@ object NutritionContracts {
     val createRecipe = c("CreateRecipe")
     val updateRecipe = c("UpdateRecipe")
     val deleteRecipe = c("DeleteRecipe")
+    val searchBaseRecipes = q("SearchBaseRecipes")
+    val getBaseRecipe = q("GetBaseRecipe")
+    val addRecipeToFamily = c("AddRecipeToFamily")
 
     val getWeeklyMenu = q("GetWeeklyMenu")
     val generateWeeklyMenu = c("GenerateWeeklyMenu")
@@ -418,6 +513,7 @@ object NutritionContracts {
     val duplicateWeeklyMenu = c("DuplicateWeeklyMenu")
     val getMenuSetupGuide = q("GetMenuSetupGuide")
     val dismissMenuSetupGuide = c("DismissMenuSetupGuide")
+    val dismissMenuWarnings = c("DismissMenuWarnings")
 
     val getShoppingList = q("GetShoppingList")
     val prepareShoppingList = c("PrepareShoppingList")

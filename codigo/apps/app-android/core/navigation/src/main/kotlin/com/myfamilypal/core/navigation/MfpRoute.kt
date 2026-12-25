@@ -3,6 +3,9 @@ package com.myfamilypal.core.navigation
 import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
 
+/** A suggested target on its way to the form: calories and the % of each macro (RN-ALI-MACRO-011). */
+@Serializable data class SuggestedTarget(val kcal: Int, val carbs: Int, val protein: Int, val fat: Int)
+
 /**
  * Contrato de rotas entre módulos. Cada `feature` registra a tela do seu destino em
  * [NavEntryInstaller]; quem quer navegar para outro domínio usa só estas rotas, nunca a classe do outro módulo.
@@ -74,8 +77,12 @@ sealed interface MfpRoute : NavKey {
 
     /** Meta nutricional de um membro: ver, editar e histórico. */
     @Serializable data class MacroTargets(val memberId: String) : MfpRoute
-    @Serializable data class MacroTargetsEdit(val memberId: String) : MfpRoute
+    /** `suggested`: "Ajustar" opens the form with the suggested target (RF-ALI-MACRO-010 C01). */
+    @Serializable data class MacroTargetsEdit(val memberId: String, val suggested: SuggestedTarget? = null) : MfpRoute
+    @Serializable data class MacroTargetsSuggest(val memberId: String) : MfpRoute
     @Serializable data class MacroTargetsHistory(val memberId: String) : MfpRoute
+    /** Daily foods the menu takes off the target (RF-ALI-MACRO-013). */
+    @Serializable data class MacroTargetsDaily(val memberId: String) : MfpRoute
 
     /** Dieta e alergias de um membro: resumo, dieta e alergias. */
     @Serializable data class Restrictions(val memberId: String) : MfpRoute
@@ -89,6 +96,8 @@ sealed interface MfpRoute : NavKey {
 
     /** Receitas da família (módulo 02): detalhe, criação e edição. */
     @Serializable data class RecipeDetail(val recipeId: String) : MfpRoute
+    /** A recipe of the app, to add to the family (RF-ALI-RECEITA-010). */
+    @Serializable data class AppRecipeDetail(val baseRecipeId: String) : MfpRoute
     @Serializable data object RecipeCreate : MfpRoute
     @Serializable data class RecipeEdit(val recipeId: String) : MfpRoute
     @Serializable data object Menu : MfpRoute

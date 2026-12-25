@@ -53,9 +53,12 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.theme.MfpTheme
@@ -165,46 +168,60 @@ fun MfpFoodItem(
 /** One row of the MacroSplit legend: the macro, its whole percent of the calories and the written texts. */
 data class MfpMacroSplitRow(val kind: MfpMacro.Kind, val label: String, val percent: Int, val percentText: String, val amount: String)
 
-/** Donut of the calorie split per macro (96 dp) with its legend. Hide it when the three are 0 (RF-ALI-ALIMENTO-014 C02). */
+/**
+ * Donut of the calorie split per macro (96 dp) with its legend. Hide it when the three are 0 (RF-ALI-ALIMENTO-014 C02).
+ * [center] is for a split that does not add up to 100%: the text goes in the hole and the ring keeps the proportions.
+ */
 @Composable
-fun MfpMacroSplit(rows: List<MfpMacroSplitRow>, label: String, modifier: Modifier = Modifier) {
+fun MfpMacroSplit(rows: List<MfpMacroSplitRow>, label: String, modifier: Modifier = Modifier, center: String? = null) {
     val c = MfpTheme.colors
     val order = listOf(MfpMacro.Kind.Carboidrato, MfpMacro.Kind.Proteina, MfpMacro.Kind.Gordura)
     val colors = order.associateWith { macroColor(it) }
-    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
-        Canvas(Modifier.size(96.dp).semantics { contentDescription = label; role = Role.Image }) {
-            // mask radial-gradient(circle, transparent 54%, #000 55%): the hole is 54% of the distance to the corner.
-            val outer = size.minDimension / 2
-            val thickness = outer * (1f - 0.545f * 1.4142f)
-            var start = -90f
-            order.forEach { kind ->
-                val sweep = (rows.firstOrNull { it.kind == kind }?.percent ?: 0) * 3.6f
-                if (sweep > 0f) {
-                    drawArc(colors.getValue(kind), start, sweep, useCenter = false, topLeft = Offset(thickness / 2, thickness / 2), size = Size(size.width - thickness, size.height - thickness), style = Stroke(thickness))
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        // The 300 dp column of the wide screens has no room for the name of the macro at the usual gaps.
+        val tight = maxWidth < 290.dp
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(if (tight) 8.dp else 16.dp), verticalAlignment = Alignment.CenterVertically) {
+            val turn = 360f / if (center == null) 100 else rows.sumOf { it.percent }.coerceAtLeast(1)
+            val centerText = rememberTextMeasurer()
+            val centerStyle = sans(16f, 1.3f, FontWeight.Bold, tabular = true).copy(color = c.textPrimary)
+            Canvas(Modifier.size(96.dp).semantics { contentDescription = label; role = Role.Image }) {
+                // mask radial-gradient(circle, transparent 54%, #000 55%): the hole is 54% of the distance to the corner.
+                val outer = size.minDimension / 2
+                val thickness = outer * (1f - 0.545f * 1.4142f)
+                var start = -90f
+                order.forEach { kind ->
+                    val sweep = (rows.firstOrNull { it.kind == kind }?.percent ?: 0) * turn
+                    if (sweep > 0f) {
+                        drawArc(colors.getValue(kind), start, sweep, useCenter = false, topLeft = Offset(thickness / 2, thickness / 2), size = Size(size.width - thickness, size.height - thickness), style = Stroke(thickness))
+                    }
+                    start += sweep
                 }
-                start += sweep
+                if (center != null) {
+                    val text = centerText.measure(center, centerStyle)
+                    drawText(text, topLeft = Offset((size.width - text.size.width) / 2, (size.height - text.size.height) / 2))
+                }
             }
-        }
-        MacroSplitLegend(Modifier.weight(1f).clearAndSetSemantics {}) {
-            rows.forEach { r ->
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(10.dp).background(macroColor(r.kind), CircleShape))
-                    Text(r.label, style = sans(14f, 1.3f, FontWeight.Medium), color = c.textPrimary)
+            MacroSplitLegend(if (tight) 4.dp else 12.dp, Modifier.weight(1f).clearAndSetSemantics {}) {
+                rows.forEach { r ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(if (tight) 4.dp else 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(if (tight) 8.dp else 10.dp).background(macroColor(r.kind), CircleShape))
+                        Text(r.label, style = sans(14f, 1.3f, FontWeight.Medium), color = c.textPrimary)
+                    }
+                    Text(r.percentText, style = sans(14f, 1.3f, FontWeight.Medium, tabular = true), color = c.textPrimary)
+                    Text(r.amount, style = sans(14f, 1.3f, FontWeight.Medium, tabular = true), color = c.textSecondary)
                 }
-                Text(r.percentText, style = sans(14f, 1.3f, FontWeight.Medium, tabular = true), color = c.textPrimary)
-                Text(r.amount, style = sans(14f, 1.3f, FontWeight.Medium, tabular = true), color = c.textSecondary)
             }
         }
     }
 }
 
 /**
- * Grid of the legend (.mfp-macro-split__legend: minmax(0, 1fr) auto auto, gap 6 x 12): three cells per row, the percents
+ * Grid of the legend (.mfp-macro-split__legend: minmax(0, 1fr) auto auto, gap 6 x [columnGap]): three cells per row, the percents
  * and the amounts as wide as the widest of their column and aligned to its end.
  */
 @Composable
-private fun MacroSplitLegend(modifier: Modifier, cells: @Composable () -> Unit) = Layout(cells, modifier) { measurables, constraints ->
-    val gapX = 12.dp.roundToPx()
+private fun MacroSplitLegend(columnGap: Dp, modifier: Modifier, cells: @Composable () -> Unit) = Layout(cells, modifier) { measurables, constraints ->
+    val gapX = columnGap.roundToPx()
     val gapY = 6.dp.roundToPx()
     val free = constraints.copy(minWidth = 0, minHeight = 0)
     val rows = measurables.chunked(3)
@@ -604,15 +621,14 @@ fun MfpMealCard(
         if (macros.isNotEmpty()) {
             val total = macros.sumOf { it.fraction.toDouble().coerceAtLeast(0.0) }.toFloat().takeIf { it > 0f } ?: 1f
             Row(
-                Modifier.padding(top = 8.dp).fillMaxWidth().height(8.dp).clip(CircleShape).semantics { if (macrosLabel != null) contentDescription = macrosLabel; role = Role.Image },
+                Modifier.padding(top = 7.dp).fillMaxWidth().height(12.dp).clip(CircleShape).semantics { if (macrosLabel != null) contentDescription = macrosLabel; role = Role.Image },
                 horizontalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 macros.filter { it.fraction > 0f }.forEach { Box(Modifier.weight(it.fraction / total).fillMaxHeight().background(macroColor(it.kind))) }
             }
         }
         if (servings.isNotEmpty()) {
-            // 10 above the chips, as the prototype Cardapio's MealCard (the chips sit 2 lower than a plain 8 gap).
-            FlowRow(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            FlowRow(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 servings.forEach { s ->
                     Row(
                         Modifier
@@ -622,7 +638,7 @@ fun MfpMealCard(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        MfpAvatar(s.name, tone = s.tone, size = MfpAvatarSize.Small, modifier = Modifier.size(24.dp))
+                        MfpAvatar(s.name, tone = s.tone, diameter = 24.dp)
                         Text(s.servings, style = sans(13f, 1.4f, FontWeight.Medium), color = c.textPrimary)
                     }
                 }
