@@ -49,6 +49,16 @@ describe('RF-ALI-ALIMENTO-021 Dividir o alimento composto em porções', () => {
     expect(await screen.findByText(/1 porção.*200 g/)).toBeTruthy();
   });
 
+  it('[RF-ALI-ALIMENTO-021] C02 Registrar uma porção no diário: a busca traz a porção, não a panela', async () => {
+    const h = await renderFoods('/foods');
+    await h.gateway.createCompositeFood('f', { ...POT, servings: 5 });
+    cleanup();
+    await renderFoods('/diary/add', { state: h.state });
+    fireEvent.change(await screen.findByLabelText('Buscar alimento ou receita'), { target: { value: 'café da pan' } });
+    // The pot has 645 kcal.
+    expect(await screen.findByText(/1 porção.*200 g.*129 kcal/)).toBeTruthy();
+  });
+
   it('[RF-ALI-ALIMENTO-021] C03 Uma porção quando nada é informado', async () => {
     const h = await renderFoods('/foods/new');
     await formReady();
