@@ -14,6 +14,11 @@ export interface CommandCall {
   readonly idempotency: IdempotencyContext;
 }
 
+/** Who is calling, for what Cognito only does for the holder of the token. Never keep it nor write it in a log. */
+export interface Caller {
+  readonly accessToken: string;
+}
+
 export interface AdminCommandOutput<TResult = unknown> extends CommandOutput<TResult> {
   /** What the trail keeps of the change made. It never goes in the answer. */
   readonly changes?: ReadonlyArray<AuditChange>;
@@ -23,8 +28,9 @@ export interface AdminCommandOutput<TResult = unknown> extends CommandOutput<TRe
 
 /** A management command. The contract says whether it takes two steps: then `preview` is required, and checks the same rules. */
 export interface AdminCommand<TBody, TResult = unknown> {
-  preview?(body: TBody, session: Session): Promise<Effect>;
-  execute(body: TBody, session: Session, call: CommandCall): Promise<AdminCommandOutput<TResult>>;
+  /** The API always gives the `caller`; only who calls a command by hand may leave it out. */
+  preview?(body: TBody, session: Session, caller?: Caller): Promise<Effect>;
+  execute(body: TBody, session: Session, call: CommandCall & Caller): Promise<AdminCommandOutput<TResult>>;
 }
 
 export type TwoStepCommand<TBody, TResult = unknown> = AdminCommand<TBody, TResult> & Required<Pick<AdminCommand<TBody, TResult>, 'preview'>>;
