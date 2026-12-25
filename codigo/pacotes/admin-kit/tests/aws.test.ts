@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DynamoAuditWriter, DynamoConfirmationStore, operatorEnvironment } from '../src/aws/index.ts';
+import { DynamoAuditReader, DynamoAuditWriter, DynamoConfirmationStore, operatorEnvironment } from '../src/aws/index.ts';
 import { START } from './helpers.ts';
 
 type Input = Record<string, unknown>;
@@ -75,6 +75,27 @@ describe('tables of the management API', () => {
     });
     const { expiresAt } = db.sent[0]?.Item as { expiresAt: number };
     expect(new Date(expiresAt * 1000).toISOString().slice(0, 7)).toBe('2028-12');
+  });
+
+  it('finds what was done to one family or account through the index, newest first', async () => {
+    const db = fakeDynamo();
+    const writer = new DynamoAuditWriter(db.client, 'audit');
+    const record = { at: START, operatorId: 'bia', roles: ['support' as const], channel: 'web' as const, clientId: 'c', operation: 'AdminBlockUser', result: 'done' as const, correlationId: 'x' };
+    await writer.append({ ...record, id: 'r1', target: { type: 'member', id: 'm' }, familyId: 'fam' });
+    await writer.append({ ...record, id: 'r2', target: { type: 'user', id: 'u' } });
+    await writer.append({ ...record, id: 'r3', target: { type: 'operator', id: 'rafa' } });
+    expect(db.sent.map((input) => (input.Item as Input).about)).toEqual(['fam', 'u', undefined]);
+
+    const pages = [{ Items: [db.sent[0]?.Item], LastEvaluatedKey: { PK: 'next' } }, { Items: [] }];
+    const asked: Input[] = [];
+    const reader = new DynamoAuditReader({ send: async (command: unknown) => (asked.push((command as Command).input), pages.shift()) }, 'audit');
+    const found = [];
+    for await (const one of reader.about('fam', '2027')) found.push(one);
+    expect(found).toEqual([{ ...record, id: 'r1', target: { type: 'member', id: 'm' }, familyId: 'fam' }]);
+    expect(asked).toMatchObject([
+      { IndexName: 'about', ScanIndexForward: false, ExpressionAttributeValues: { ':about': 'fam', ':before': '2027' } },
+      { ExclusiveStartKey: { PK: 'next' } },
+    ]);
   });
 });
 
