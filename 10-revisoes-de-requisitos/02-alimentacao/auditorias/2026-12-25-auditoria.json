@@ -3,10 +3,10 @@
   "titulo": "02-alimentacao",
   "sigla": "ALI",
   "data": "2026-12-25",
-  "gerado_em": "2026-12-25T11:28:43",
+  "gerado_em": "2026-12-25T12:34:46",
   "total_rf": 87,
-  "prontos": 73,
-  "percentual": 83.9,
+  "prontos": 87,
+  "percentual": 100.0,
   "rfs": [
     {
       "id": "RF-ALI-CARDAPIO-001",
@@ -819,8 +819,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-19-r18 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 1, Screenshot 2, E2E 2)"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-25-r27; cenários por camada: Unitário 1, Screenshot 2, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -907,9 +907,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-CARDAPIO-009",
@@ -1722,8 +1722,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-19-r18 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 3, Screenshot 3, E2E 4)"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-25-r27; cenários por camada: Unitário 3, Screenshot 3, E2E 4"
         },
         {
           "grupo": "Requisito",
@@ -1810,9 +1810,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-002",
@@ -2088,8 +2088,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-12-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -2197,9 +2197,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-005",
@@ -3636,8 +3636,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-12-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -3657,8 +3657,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-14-r12 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 2, Screenshot 1, E2E 3)"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-25-r27; cenários por camada: Unitário 2, Screenshot 1, E2E 3"
         },
         {
           "grupo": "Requisito",
@@ -3745,9 +3745,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-017",
@@ -4152,8 +4152,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-24-r25 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -4261,9 +4261,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-RECEITA-001",
@@ -4281,8 +4281,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-12-r03 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -4390,9 +4390,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-RECEITA-002",
@@ -5184,8 +5184,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-12-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -5293,9 +5293,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-RECEITA-010",
@@ -7398,8 +7398,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-14-r12 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 5, Screenshot 4, E2E 5)"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-25-r27; cenários por camada: Unitário 5, Screenshot 4, E2E 5"
         },
         {
           "grupo": "Requisito",
@@ -7486,9 +7486,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-DIARIO-015",
@@ -7506,8 +7506,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-12-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -7527,8 +7527,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-14-r12 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 1, Screenshot 2, E2E 3)"
+          "status": "aviso",
+          "detalhe": "aprovados na rodada 2026-12-25-r27; cenários por camada: Unitário 1, Screenshot 2, E2E 3; componente(s) do RF sem nenhum caso: ali"
         },
         {
           "grupo": "Requisito",
@@ -7615,9 +7615,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 2,
-      "avisos": 0,
-      "pronto": false
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
     },
     {
       "id": "RF-ALI-DIARIO-016",
@@ -9054,8 +9054,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-12-r07 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -9163,9 +9163,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-MACRO-004",
@@ -9183,8 +9183,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-12-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -9204,8 +9204,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-14-r12 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 2, Mockado 1, Screenshot 1, E2E 1)"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-25-r27; cenários por camada: Unitário 2, Mockado 1, Screenshot 1, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -9292,9 +9292,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-MACRO-005",
@@ -9828,8 +9828,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-12-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -9937,9 +9937,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-MACRO-010",
@@ -10086,8 +10086,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-12-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -10107,8 +10107,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-14-r12 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 1, E2E 1)"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-25-r27; cenários por camada: Unitário 1, E2E 1"
         },
         {
           "grupo": "Requisito",
@@ -10195,9 +10195,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-MACRO-012",
@@ -11118,8 +11118,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-12-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -11139,8 +11139,8 @@
           "grupo": "Requisito",
           "chave": "casos",
           "rotulo": "Casos de teste com camada",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-14-r12 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 1, E2E 2)"
+          "status": "ok",
+          "detalhe": "aprovados na rodada 2026-12-25-r27; cenários por camada: Unitário 1, E2E 2"
         },
         {
           "grupo": "Requisito",
@@ -11227,242 +11227,12 @@
           "detalhe": ""
         }
       ],
-      "falhas": 2,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     }
   ],
-  "bloqueios": [
-    {
-      "chave": "PQ:ALI-P-56",
-      "tipo": "PQ",
-      "rotulo": "ALI-P-56 — Um produto de marca, ou a cópia dele no catálogo da família, mostra o **selo de dieta** (\"",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-ALI-ALIMENTO-020"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:ALI-P-57",
-      "tipo": "PQ",
-      "rotulo": "ALI-P-57 — Na cobertura do cardápio, o app **marca o macro atendido** (entre 90% e 110% da meta)? Hoj",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-ALI-CARDAPIO-003"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "RF:RF-ALI-ALIMENTO-004",
-      "tipo": "RF",
-      "rotulo": "RF-ALI-ALIMENTO-004 — Adicionar alimento do catálogo base ao catálogo da família",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-ALI-ALIMENTO-004"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-ALI-ALIMENTO-016",
-      "tipo": "RF",
-      "rotulo": "RF-ALI-ALIMENTO-016 — Cadastrar alimento com os valores de uma porção do rótulo",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-ALI-ALIMENTO-016"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-ALI-ALIMENTO-020",
-      "tipo": "RF",
-      "rotulo": "RF-ALI-ALIMENTO-020 — Usar um produto de marca do Open Food Facts",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-ALI-ALIMENTO-020"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-ALI-DIARIO-015",
-      "tipo": "RF",
-      "rotulo": "RF-ALI-DIARIO-015 — Adicionar pelo botão principal, escolhendo a refeição",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-ALI-DIARIO-015"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-ALI-MACRO-003",
-      "tipo": "RF",
-      "rotulo": "RF-ALI-MACRO-003 — Ver meta de macros",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-ALI-MACRO-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-ALI-MACRO-004",
-      "tipo": "RF",
-      "rotulo": "RF-ALI-MACRO-004 — Alterar meta de macros",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-ALI-MACRO-004"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-ALI-MACRO-009",
-      "tipo": "RF",
-      "rotulo": "RF-ALI-MACRO-009 — Definir a meta por calorias e distribuição em %",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-ALI-MACRO-009"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-ALI-MACRO-011",
-      "tipo": "RF",
-      "rotulo": "RF-ALI-MACRO-011 — Restaurar a distribuição padrão",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-ALI-MACRO-011"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-ALI-RECEITA-001",
-      "tipo": "RF",
-      "rotulo": "RF-ALI-RECEITA-001 — Listar e buscar receitas da família",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-ALI-RECEITA-001"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-ALI-RECEITA-009",
-      "tipo": "RF",
-      "rotulo": "RF-ALI-RECEITA-009 — Valores por ingrediente e nutrientes por porção",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-ALI-RECEITA-009"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RF:RF-ALI-RESTRICAO-006",
-      "tipo": "RF",
-      "rotulo": "RF-ALI-RESTRICAO-006 — Marcar alérgenos e dietas de um alimento da família",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-ALI-RESTRICAO-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "CT:RF-ALI-ALIMENTO-001",
-      "tipo": "CT",
-      "rotulo": "Casos de teste de RF-ALI-ALIMENTO-001",
-      "situacao": "alterados depois da aprovação",
-      "rfs": [
-        "RF-ALI-ALIMENTO-001"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "CT:RF-ALI-ALIMENTO-016",
-      "tipo": "CT",
-      "rotulo": "Casos de teste de RF-ALI-ALIMENTO-016",
-      "situacao": "alterados depois da aprovação",
-      "rfs": [
-        "RF-ALI-ALIMENTO-016"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "CT:RF-ALI-CARDAPIO-008",
-      "tipo": "CT",
-      "rotulo": "Casos de teste de RF-ALI-CARDAPIO-008",
-      "situacao": "alterados depois da aprovação",
-      "rfs": [
-        "RF-ALI-CARDAPIO-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "CT:RF-ALI-DIARIO-014",
-      "tipo": "CT",
-      "rotulo": "Casos de teste de RF-ALI-DIARIO-014",
-      "situacao": "alterados depois da aprovação",
-      "rfs": [
-        "RF-ALI-DIARIO-014"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "CT:RF-ALI-DIARIO-015",
-      "tipo": "CT",
-      "rotulo": "Casos de teste de RF-ALI-DIARIO-015",
-      "situacao": "alterados depois da aprovação",
-      "rfs": [
-        "RF-ALI-DIARIO-015"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "CT:RF-ALI-MACRO-004",
-      "tipo": "CT",
-      "rotulo": "Casos de teste de RF-ALI-MACRO-004",
-      "situacao": "alterados depois da aprovação",
-      "rfs": [
-        "RF-ALI-MACRO-004"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "CT:RF-ALI-MACRO-011",
-      "tipo": "CT",
-      "rotulo": "Casos de teste de RF-ALI-MACRO-011",
-      "situacao": "alterados depois da aprovação",
-      "rfs": [
-        "RF-ALI-MACRO-011"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "CT:RF-ALI-RESTRICAO-006",
-      "tipo": "CT",
-      "rotulo": "Casos de teste de RF-ALI-RESTRICAO-006",
-      "situacao": "alterados depois da aprovação",
-      "rfs": [
-        "RF-ALI-RESTRICAO-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    }
-  ],
+  "bloqueios": [],
   "por_tipo": {
     "MOD": {
       "total": 1,
@@ -11474,30 +11244,28 @@
     },
     "PQ": {
       "total": 53,
-      "aprovado": 50,
-      "em_revisao": 3,
+      "aprovado": 52,
+      "em_revisao": 1,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 40,
+      "rev_aprovado": 42,
       "invalidado": 1
     },
     "RF": {
       "total": 87,
-      "aprovado": 76,
-      "em_revisao": 11,
+      "aprovado": 87,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 76,
-      "invalidado": 11
+      "rev_aprovado": 87
     },
     "CAP": {
       "total": 7,
-      "aprovado": 4,
-      "em_revisao": 3,
+      "aprovado": 7,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 4,
-      "invalidado": 3
+      "rev_aprovado": 7
     },
     "ART": {
       "total": 7,
@@ -11509,12 +11277,11 @@
     },
     "CT": {
       "total": 87,
-      "aprovado": 79,
-      "em_revisao": 8,
+      "aprovado": 87,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 79,
-      "invalidado": 8
+      "rev_aprovado": 87
     },
     "TELA": {
       "total": 8,
@@ -11549,22 +11316,8 @@
       "rev_aprovado": 14
     }
   },
-  "falhas_por_check": {
-    "Casos de teste com camada": 8,
-    "Requisito aprovado": 11
-  },
-  "pqs_abertas": [
-    {
-      "id": "ALI-P-56",
-      "titulo": "Um produto de marca, ou a cópia dele no catálogo da família, mostra o **selo de dieta** (\"Vegano\", \"Vegetariano\")?",
-      "sugestao": "**Sugestão:** não. A fonte muitas vezes não diz se o produto serve à dieta, e o app não separa esse silêncio do que a família marcou. O que a família marcar vale para os avisos e para o cardápio, e a tela do web já funciona assim. Mostrar pede um campo novo no serviço, que diga quem marcou (PQ-1940)"
-    },
-    {
-      "id": "ALI-P-57",
-      "titulo": "Na cobertura do cardápio, o app **marca o macro atendido** (entre 90% e 110% da meta)? Hoje a tela aprovada mostra só a porcentagem: 97% e 80% aparecem do mesmo jeito",
-      "sugestao": "**Sugestão:** Sim. O selo de sucesso \"Meta atendida\", que já existe no design system, entra ao lado da porcentagem nos três apps e responde de relance se o dia está bom. O protótipo `Cardapio` e o texto voltam para aprovação antes do código. Se a resposta for não, sai do cenário e da regra a frase que pede a marca (PQ-1950)"
-    }
-  ],
+  "falhas_por_check": {},
+  "pqs_abertas": [],
   "adiadas": [
     {
       "id": "ADI-005",
@@ -11635,204 +11388,6 @@
       "decisao": "rejeitado",
       "rodada": "2026-12-12-r01",
       "invalida_aprovacao": false
-    },
-    {
-      "chave": "RF:RF-ALI-ALIMENTO-004",
-      "tipo": "RF",
-      "id": "RF-ALI-ALIMENTO-004",
-      "titulo": "Adicionar alimento do catálogo base ao catálogo da família",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r02",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-ALI-ALIMENTO-016",
-      "tipo": "RF",
-      "id": "RF-ALI-ALIMENTO-016",
-      "titulo": "Cadastrar alimento com os valores de uma porção do rótulo",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r02",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-ALI-ALIMENTO-020",
-      "tipo": "RF",
-      "id": "RF-ALI-ALIMENTO-020",
-      "titulo": "Usar um produto de marca do Open Food Facts",
-      "decisao": "aprovado",
-      "rodada": "2026-12-24-r25",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CAP:catalogo-de-alimentos",
-      "tipo": "CAP",
-      "id": "CAP-ALI-ALIMENTO",
-      "titulo": "catalogo-de-alimentos",
-      "decisao": "aprovado",
-      "rodada": "2026-12-24-r25",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-ALI-RECEITA-001",
-      "tipo": "RF",
-      "id": "RF-ALI-RECEITA-001",
-      "titulo": "Listar e buscar receitas da família",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r03",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-ALI-RECEITA-009",
-      "tipo": "RF",
-      "id": "RF-ALI-RECEITA-009",
-      "titulo": "Valores por ingrediente e nutrientes por porção",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r02",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-ALI-DIARIO-015",
-      "tipo": "RF",
-      "id": "RF-ALI-DIARIO-015",
-      "titulo": "Adicionar pelo botão principal, escolhendo a refeição",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r02",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CAP:diario-alimentar",
-      "tipo": "CAP",
-      "id": "CAP-ALI-DIARIO",
-      "titulo": "diario-alimentar",
-      "decisao": "aprovado",
-      "rodada": "2026-12-25-r26",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-ALI-MACRO-003",
-      "tipo": "RF",
-      "id": "RF-ALI-MACRO-003",
-      "titulo": "Ver meta de macros",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r07",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-ALI-MACRO-004",
-      "tipo": "RF",
-      "id": "RF-ALI-MACRO-004",
-      "titulo": "Alterar meta de macros",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r02",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-ALI-MACRO-009",
-      "tipo": "RF",
-      "id": "RF-ALI-MACRO-009",
-      "titulo": "Definir a meta por calorias e distribuição em %",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r02",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-ALI-MACRO-011",
-      "tipo": "RF",
-      "id": "RF-ALI-MACRO-011",
-      "titulo": "Restaurar a distribuição padrão",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r02",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CAP:macros-por-membro",
-      "tipo": "CAP",
-      "id": "CAP-ALI-MACRO",
-      "titulo": "macros-por-membro",
-      "decisao": "aprovado",
-      "rodada": "2026-12-19-r19",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "RF:RF-ALI-RESTRICAO-006",
-      "tipo": "RF",
-      "id": "RF-ALI-RESTRICAO-006",
-      "titulo": "Marcar alérgenos e dietas de um alimento da família",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r02",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CT:RF-ALI-CARDAPIO-008",
-      "tipo": "CT",
-      "id": "RF-ALI-CARDAPIO-008 · casos de teste",
-      "titulo": "Navegar entre semanas e consultar semanas passadas",
-      "decisao": "aprovado",
-      "rodada": "2026-12-19-r18",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CT:RF-ALI-ALIMENTO-001",
-      "tipo": "CT",
-      "id": "RF-ALI-ALIMENTO-001 · casos de teste",
-      "titulo": "Buscar alimento por nome",
-      "decisao": "aprovado",
-      "rodada": "2026-12-19-r18",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CT:RF-ALI-ALIMENTO-016",
-      "tipo": "CT",
-      "id": "RF-ALI-ALIMENTO-016 · casos de teste",
-      "titulo": "Cadastrar alimento com os valores de uma porção do rótulo",
-      "decisao": "aprovado",
-      "rodada": "2026-12-14-r12",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CT:RF-ALI-DIARIO-014",
-      "tipo": "CT",
-      "id": "RF-ALI-DIARIO-014 · casos de teste",
-      "titulo": "Resumo do dia: consumido, restante e por macro",
-      "decisao": "aprovado",
-      "rodada": "2026-12-14-r12",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CT:RF-ALI-DIARIO-015",
-      "tipo": "CT",
-      "id": "RF-ALI-DIARIO-015 · casos de teste",
-      "titulo": "Adicionar pelo botão principal, escolhendo a refeição",
-      "decisao": "aprovado",
-      "rodada": "2026-12-14-r12",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CT:RF-ALI-MACRO-004",
-      "tipo": "CT",
-      "id": "RF-ALI-MACRO-004 · casos de teste",
-      "titulo": "Alterar meta de macros",
-      "decisao": "aprovado",
-      "rodada": "2026-12-14-r12",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CT:RF-ALI-MACRO-011",
-      "tipo": "CT",
-      "id": "RF-ALI-MACRO-011 · casos de teste",
-      "titulo": "Restaurar a distribuição padrão",
-      "decisao": "aprovado",
-      "rodada": "2026-12-14-r12",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "CT:RF-ALI-RESTRICAO-006",
-      "tipo": "CT",
-      "id": "RF-ALI-RESTRICAO-006 · casos de teste",
-      "titulo": "Marcar alérgenos e dietas de um alimento da família",
-      "decisao": "aprovado",
-      "rodada": "2026-12-14-r12",
-      "invalida_aprovacao": true
     }
   ],
   "telas_a_atualizar": [
@@ -12100,6 +11655,8 @@
     "PQ:ALI-P-53": "decidida (registrada no módulo)",
     "PQ:ALI-P-54": "decidida (registrada no módulo)",
     "PQ:ALI-P-55": "decidida (registrada no módulo)",
+    "PQ:ALI-P-56": "decidida (registrada no módulo)",
+    "PQ:ALI-P-57": "decidida (registrada no módulo)",
     "RF:RF-ALI-CARDAPIO-001": "aprovado na rodada 2026-12-19-r18",
     "RF:RF-ALI-CARDAPIO-002": "aprovado na rodada 2026-12-12-r03",
     "RF:RF-ALI-CARDAPIO-003": "aprovado na rodada 2026-12-12-r02",
@@ -12117,6 +11674,7 @@
     "RF:RF-ALI-ALIMENTO-001": "aprovado na rodada 2026-12-25-r26",
     "RF:RF-ALI-ALIMENTO-002": "aprovado na rodada 2026-12-12-r02",
     "RF:RF-ALI-ALIMENTO-003": "aprovado na rodada 2026-12-12-r02",
+    "RF:RF-ALI-ALIMENTO-004": "aprovado na rodada 2026-12-25-r27",
     "RF:RF-ALI-ALIMENTO-005": "aprovado na rodada 2026-12-12-r02",
     "RF:RF-ALI-ALIMENTO-006": "aprovado na rodada 2026-12-12-r02",
     "RF:RF-ALI-ALIMENTO-007": "aprovado na rodada 2026-12-12-r02",
@@ -12128,15 +11686,20 @@
     "RF:RF-ALI-ALIMENTO-013": "aprovado na rodada 2026-12-12-r02",
     "RF:RF-ALI-ALIMENTO-014": "aprovado na rodada 2026-12-12-r02",
     "RF:RF-ALI-ALIMENTO-015": "aprovado na rodada 2026-12-12-r02",
+    "RF:RF-ALI-ALIMENTO-016": "aprovado na rodada 2026-12-25-r27",
     "RF:RF-ALI-ALIMENTO-017": "aprovado na rodada 2026-12-14-r15",
     "RF:RF-ALI-ALIMENTO-018": "aprovado na rodada 2026-12-19-r19",
     "RF:RF-ALI-ALIMENTO-019": "aprovado na rodada 2026-12-19-r19",
+    "RF:RF-ALI-ALIMENTO-020": "aprovado na rodada 2026-12-25-r27",
+    "CAP:catalogo-de-alimentos": "aprovado na rodada 2026-12-25-r27",
+    "RF:RF-ALI-RECEITA-001": "aprovado na rodada 2026-12-25-r27",
     "RF:RF-ALI-RECEITA-002": "aprovado na rodada 2026-12-12-r03",
     "RF:RF-ALI-RECEITA-003": "aprovado na rodada 2026-12-12-r03",
     "RF:RF-ALI-RECEITA-004": "aprovado na rodada 2026-12-12-r02",
     "RF:RF-ALI-RECEITA-005": "aprovado na rodada 2026-12-12-r02",
     "RF:RF-ALI-RECEITA-006": "aprovado na rodada 2026-12-12-r02",
     "RF:RF-ALI-RECEITA-008": "aprovado na rodada 2026-12-12-r02",
+    "RF:RF-ALI-RECEITA-009": "aprovado na rodada 2026-12-25-r27",
     "RF:RF-ALI-RECEITA-010": "aprovado na rodada 2026-12-19-r19",
     "RF:RF-ALI-RECEITA-011": "aprovado na rodada 2026-12-19-r19",
     "RF:RF-ALI-RECEITA-012": "aprovado na rodada 2026-12-22-r20",
@@ -12155,8 +11718,10 @@
     "RF:RF-ALI-DIARIO-012": "aprovado na rodada 2026-12-12-r07",
     "RF:RF-ALI-DIARIO-013": "aprovado na rodada 2026-12-12-r02",
     "RF:RF-ALI-DIARIO-014": "aprovado na rodada 2026-12-12-r03",
+    "RF:RF-ALI-DIARIO-015": "aprovado na rodada 2026-12-25-r27",
     "RF:RF-ALI-DIARIO-016": "aprovado na rodada 2026-12-12-r07",
     "RF:RF-ALI-DIARIO-017": "aprovado na rodada 2026-12-12-r02",
+    "CAP:diario-alimentar": "aprovado na rodada 2026-12-25-r27",
     "RF:RF-ALI-COMPRAS-001": "aprovado na rodada 2026-12-24-r22",
     "RF:RF-ALI-COMPRAS-002": "aprovado na rodada 2026-12-24-r22",
     "RF:RF-ALI-COMPRAS-003": "aprovado na rodada 2026-12-24-r22",
@@ -12167,18 +11732,24 @@
     "CAP:lista-de-compras": "aprovado na rodada 2026-12-24-r22",
     "RF:RF-ALI-MACRO-001": "aprovado na rodada 2026-12-12-r02",
     "RF:RF-ALI-MACRO-002": "aprovado na rodada 2026-12-12-r02",
+    "RF:RF-ALI-MACRO-003": "aprovado na rodada 2026-12-25-r27",
+    "RF:RF-ALI-MACRO-004": "aprovado na rodada 2026-12-25-r27",
     "RF:RF-ALI-MACRO-005": "aprovado na rodada 2026-12-12-r02",
     "RF:RF-ALI-MACRO-006": "aprovado na rodada 2026-12-12-r03",
     "RF:RF-ALI-MACRO-007": "aprovado na rodada 2026-12-12-r02",
     "RF:RF-ALI-MACRO-008": "aprovado na rodada 2026-12-12-r02",
+    "RF:RF-ALI-MACRO-009": "aprovado na rodada 2026-12-25-r27",
     "RF:RF-ALI-MACRO-010": "aprovado na rodada 2026-12-12-r02",
+    "RF:RF-ALI-MACRO-011": "aprovado na rodada 2026-12-25-r27",
     "RF:RF-ALI-MACRO-012": "aprovado na rodada 2026-12-12-r07",
     "RF:RF-ALI-MACRO-013": "aprovado na rodada 2026-12-19-r19",
+    "CAP:macros-por-membro": "aprovado na rodada 2026-12-25-r27",
     "RF:RF-ALI-RESTRICAO-001": "aprovado na rodada 2026-12-12-r07",
     "RF:RF-ALI-RESTRICAO-002": "aprovado na rodada 2026-12-12-r02",
     "RF:RF-ALI-RESTRICAO-003": "aprovado na rodada 2026-12-12-r02",
     "RF:RF-ALI-RESTRICAO-004": "aprovado na rodada 2026-12-12-r03",
     "RF:RF-ALI-RESTRICAO-005": "aprovado na rodada 2026-12-12-r02",
+    "RF:RF-ALI-RESTRICAO-006": "aprovado na rodada 2026-12-25-r27",
     "CAP:preferencias-e-restricoes": "aprovado na rodada 2026-12-12-r03",
     "ART:catalogo-de-categorias-de-alimentos": "aprovado na rodada 2026-12-12-r02",
     "ART:catalogo-de-medidas": "aprovado na rodada 2026-12-10-r03 de 03-saude-e-exercicios",
@@ -12193,12 +11764,14 @@
     "CT:RF-ALI-CARDAPIO-004": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-CARDAPIO-005": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-CARDAPIO-006": "aprovado na rodada 2026-12-14-r12",
+    "CT:RF-ALI-CARDAPIO-008": "aprovado na rodada 2026-12-25-r27",
     "CT:RF-ALI-CARDAPIO-009": "aprovado na rodada 2026-12-19-r19",
     "CT:RF-ALI-CARDAPIO-010": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-CARDAPIO-012": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-CARDAPIO-011": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-CARDAPIO-013": "aprovado na rodada 2026-12-19-r18",
     "CT:RF-ALI-CARDAPIO-014": "aprovado na rodada 2026-12-22-r20",
+    "CT:RF-ALI-ALIMENTO-001": "aprovado na rodada 2026-12-25-r27",
     "CT:RF-ALI-ALIMENTO-002": "aprovado na rodada 2026-12-17-r17",
     "CT:RF-ALI-ALIMENTO-003": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-ALIMENTO-004": "aprovado na rodada 2026-12-14-r12",
@@ -12213,6 +11786,7 @@
     "CT:RF-ALI-ALIMENTO-013": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-ALIMENTO-014": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-ALIMENTO-015": "aprovado na rodada 2026-12-14-r12",
+    "CT:RF-ALI-ALIMENTO-016": "aprovado na rodada 2026-12-25-r27",
     "CT:RF-ALI-ALIMENTO-017": "aprovado na rodada 2026-12-14-r15",
     "CT:RF-ALI-ALIMENTO-018": "aprovado na rodada 2026-12-19-r19",
     "CT:RF-ALI-ALIMENTO-019": "aprovado na rodada 2026-12-19-r19",
@@ -12241,6 +11815,8 @@
     "CT:RF-ALI-DIARIO-011": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-DIARIO-012": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-DIARIO-013": "aprovado na rodada 2026-12-14-r12",
+    "CT:RF-ALI-DIARIO-014": "aprovado na rodada 2026-12-25-r27",
+    "CT:RF-ALI-DIARIO-015": "aprovado na rodada 2026-12-25-r27",
     "CT:RF-ALI-DIARIO-016": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-DIARIO-017": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-COMPRAS-001": "aprovado na rodada 2026-12-24-r22",
@@ -12253,12 +11829,14 @@
     "CT:RF-ALI-MACRO-001": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-MACRO-002": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-MACRO-003": "aprovado na rodada 2026-12-14-r12",
+    "CT:RF-ALI-MACRO-004": "aprovado na rodada 2026-12-25-r27",
     "CT:RF-ALI-MACRO-005": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-MACRO-006": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-MACRO-007": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-MACRO-008": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-MACRO-009": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-MACRO-010": "aprovado na rodada 2026-12-14-r12",
+    "CT:RF-ALI-MACRO-011": "aprovado na rodada 2026-12-25-r27",
     "CT:RF-ALI-MACRO-012": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-MACRO-013": "aprovado na rodada 2026-12-19-r19",
     "CT:RF-ALI-RESTRICAO-001": "aprovado na rodada 2026-12-14-r12",
@@ -12266,6 +11844,7 @@
     "CT:RF-ALI-RESTRICAO-003": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-RESTRICAO-004": "aprovado na rodada 2026-12-14-r12",
     "CT:RF-ALI-RESTRICAO-005": "aprovado na rodada 2026-12-14-r12",
+    "CT:RF-ALI-RESTRICAO-006": "aprovado na rodada 2026-12-25-r27",
     "TELA:alimentacao/AdicionarAlimento": "aprovado na rodada 2026-12-24-r25",
     "TELA:alimentacao/Alimentos": "aprovado na rodada 2026-12-24-r25",
     "TELA:alimentacao/Cardapio": "aprovado na rodada 2026-12-24-r22",

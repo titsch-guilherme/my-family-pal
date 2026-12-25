@@ -8833,6 +8833,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b3a74ff4b484fee6"
+        },
+        {
+          "rodada": "2026-12-25-r27",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1953: perguntas aprovadas na r27 pelo Guilherme em 2026-12-25",
+          "divergencias": [
+            "DIV-1959"
+          ],
+          "hash": "392e0f48d8b1a366",
+          "hash_anterior": "b3a74ff4b484fee6",
+          "feedback": "correção mecânica (DEC-1953: perguntas aprovadas na r27 pelo Guilherme em 2026-12-25); DIV-1959"
         }
       ],
       "decisao": "aprovado",
@@ -8840,7 +8854,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b3a74ff4b484fee6"
+      "hash": "392e0f48d8b1a366"
     },
     "PQ:ALI-P-57": {
       "tipo": "PQ",
@@ -8854,6 +8868,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8ea3db4182203841"
+        },
+        {
+          "rodada": "2026-12-25-r27",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1953: perguntas aprovadas na r27 pelo Guilherme em 2026-12-25",
+          "divergencias": [
+            "DIV-1959"
+          ],
+          "hash": "fd57556523d596b3",
+          "hash_anterior": "8ea3db4182203841",
+          "feedback": "correção mecânica (DEC-1953: perguntas aprovadas na r27 pelo Guilherme em 2026-12-25); DIV-1959"
         }
       ],
       "decisao": "aprovado",
@@ -8861,7 +8889,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8ea3db4182203841"
+      "hash": "fd57556523d596b3"
     }
   },
   "rodadas": [
@@ -9337,19 +9365,19 @@
     },
     {
       "data": "2026-12-25",
-      "gerado_em": "2026-12-25T11:28:43",
+      "gerado_em": "2026-12-25T12:34:46",
       "total_rf": 87,
-      "prontos": 73,
-      "percentual": 83.9,
-      "bloqueios": 21,
+      "prontos": 87,
+      "percentual": 100.0,
+      "bloqueios": 0,
       "arquivo": "2026-12-25-auditoria.html",
       "aprovados": {
         "MOD": 1,
-        "PQ": 50,
-        "RF": 76,
-        "CAP": 4,
+        "PQ": 52,
+        "RF": 87,
+        "CAP": 7,
         "ART": 7,
-        "CT": 79,
+        "CT": 87,
         "TELA": 8,
         "FLUXO": 3,
         "COMP": 32,
