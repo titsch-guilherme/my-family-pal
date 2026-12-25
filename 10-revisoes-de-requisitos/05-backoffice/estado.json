@@ -7145,12 +7145,68 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: destino novo não muda o texto aprovado",
+          "divergencias": [
+            "DIV-1944"
+          ],
+          "hash": "a8afdd987da28a11",
+          "hash_anterior": "5c664a41ce4e24e8",
+          "feedback": "correção mecânica (DEC-054: destino novo não muda o texto aprovado); DIV-1944"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destino novo não muda o texto aprovado",
+          "divergencias": [
+            "DIV-1944"
+          ],
+          "hash": "751b14f36487bebb",
+          "hash_anterior": "a8afdd987da28a11",
+          "feedback": "correção mecânica (DEC-054: destino novo não muda o texto aprovado); DIV-1944"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destino novo não muda o texto aprovado",
+          "divergencias": [
+            "DIV-1944"
+          ],
+          "hash": "3ff4d422020fd527",
+          "hash_anterior": "8c7cc5a1bf82adff",
+          "feedback": "correção mecânica (DEC-054: destino novo não muda o texto aprovado); DIV-1944"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: o destino do texto segue a tela aprovada de cada plataforma",
           "divergencias": [
             "DIV-1961"
           ],
           "hash": "9c0d7b1aed80f323",
           "hash_anterior": "8c7cc5a1bf82adff",
+          "feedback": "correção mecânica (DEC-054: o destino do texto segue a tela aprovada de cada plataforma); DIV-1961"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o destino do texto segue a tela aprovada de cada plataforma",
+          "divergencias": [
+            "DIV-1961"
+          ],
+          "hash": "ca96ce09b3cfe6f1",
+          "hash_anterior": "3ff4d422020fd527",
           "feedback": "correção mecânica (DEC-054: o destino do texto segue a tela aprovada de cada plataforma); DIV-1961"
         }
       ],
@@ -7159,7 +7215,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "9c0d7b1aed80f323"
+      "hash": "ca96ce09b3cfe6f1"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
