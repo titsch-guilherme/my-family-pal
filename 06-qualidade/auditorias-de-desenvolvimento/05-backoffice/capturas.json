@@ -739,8 +739,8 @@
       "descricao": "Perdi minha passkey",
       "roteiro": "bko-entrar-recuperar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:02:03",
+      "sha": "6296511e8b",
+      "capturado_em": "2026-12-25T06:20:19",
       "origem": "playwright"
     },
     {
@@ -763,8 +763,8 @@
       "descricao": "Perdi minha passkey",
       "roteiro": "bko-entrar-recuperar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:02:07",
+      "sha": "6296511e8b",
+      "capturado_em": "2026-12-25T06:20:23",
       "origem": "playwright"
     },
     {
@@ -2886,8 +2886,8 @@
       "descricao": "Métodos redefinidos",
       "roteiro": "bko-operadores-redefinido",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:06:18",
+      "sha": "6296511e8b",
+      "capturado_em": "2026-12-25T06:20:32",
       "origem": "playwright"
     },
     {
@@ -2905,8 +2905,8 @@
       "descricao": "Métodos redefinidos",
       "roteiro": "bko-operadores-redefinido",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:06:22",
+      "sha": "6296511e8b",
+      "capturado_em": "2026-12-25T06:20:36",
       "origem": "playwright"
     },
     {
@@ -2926,8 +2926,8 @@
       "descricao": "Redefinir métodos: confirmação",
       "roteiro": "bko-operadores-redefinir",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:06:50",
+      "sha": "6296511e8b",
+      "capturado_em": "2026-12-25T06:20:26",
       "origem": "playwright"
     },
     {
@@ -2947,8 +2947,8 @@
       "descricao": "Redefinir métodos: confirmação",
       "roteiro": "bko-operadores-redefinir",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:06:53",
+      "sha": "6296511e8b",
+      "capturado_em": "2026-12-25T06:20:29",
       "origem": "playwright"
     },
     {

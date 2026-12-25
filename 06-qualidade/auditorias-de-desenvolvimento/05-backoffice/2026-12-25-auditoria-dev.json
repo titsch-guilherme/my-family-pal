@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
   "titulo": "05-backoffice",
-  "gerado_em": "2026-12-25T06:08:04",
-  "sha": "5092e48886",
+  "gerado_em": "2026-12-25T06:19:53",
+  "sha": "6296511e8b",
   "rfs": [
     {
       "id": "RF-BKO-ACESSO-001",
@@ -304,7 +304,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Entrar com passkey",
-          "motivo": "sem jornada"
+          "motivo": "jornada `02-confirmar-com-a-passkey` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -320,7 +320,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Passkey sem verificação do usuário",
-          "motivo": "sem jornada"
+          "motivo": "jornada `03-sem-a-passkey` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C03",
@@ -328,7 +328,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Sem passkey no aparelho",
-          "motivo": "sem jornada"
+          "motivo": "jornada `03-sem-a-passkey` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -746,7 +746,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Configuração obrigatória",
-          "motivo": "sem jornada"
+          "motivo": "jornada `03-sem-a-passkey` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C02",
@@ -754,7 +754,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Desistir no meio",
-          "motivo": "sem jornada"
+          "motivo": "jornada `03-sem-a-passkey` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         },
         {
           "caso": "C03",
@@ -762,7 +762,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Convite vencido",
-          "motivo": "sem jornada"
+          "motivo": "a jornada não alcança (`tempo`): mude a camada na tabela ou adie, com o responsável"
         }
       ],
       "casos_tabela": [
@@ -2271,7 +2271,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Ociosidade",
-          "motivo": "sem jornada"
+          "motivo": "a jornada não alcança (`tempo`): mude a camada na tabela ou adie, com o responsável"
         },
         {
           "caso": "C02",
@@ -2287,7 +2287,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Prazo máximo",
-          "motivo": "sem jornada"
+          "motivo": "a jornada não alcança (`tempo`): mude a camada na tabela ou adie, com o responsável"
         },
         {
           "caso": "C03",
@@ -2295,7 +2295,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Sair",
-          "motivo": "sem jornada"
+          "motivo": "jornada `01-equipe-com-acesso` sem resultado contra dev"
         }
       ],
       "casos_tabela": [
@@ -2941,7 +2941,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Mudar papel",
-          "motivo": "sem jornada"
+          "motivo": "jornada `01-equipe-com-acesso` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -2949,7 +2949,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Desativar operador",
-          "motivo": "sem jornada"
+          "motivo": "jornada `01-equipe-com-acesso` sem resultado contra dev"
         },
         {
           "caso": "C04",
@@ -2957,7 +2957,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Último administrador",
-          "motivo": "sem jornada"
+          "motivo": "jornada `01-equipe-com-acesso` sem resultado contra dev"
         },
         {
           "caso": "C05",
@@ -2965,7 +2965,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Sem permissão",
-          "motivo": "sem jornada"
+          "motivo": "jornada `01-equipe-com-acesso` sem resultado contra dev"
         }
       ],
       "casos_tabela": [
@@ -3366,7 +3366,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Frontend esconde o que o papel não permite",
-          "motivo": "sem jornada"
+          "motivo": "jornada `06-atender-uma-familia` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -3502,7 +3502,7 @@
         {
           "componente": "web-admin-app",
           "caminho": "11-especificacoes/05-backoffice/acesso-de-operadores/RF-BKO-ACESSO-008/web-admin-app.md",
-          "status": "a fazer",
+          "status": "implementada",
           "prontidao": "pronta"
         }
       ],
@@ -3532,6 +3532,14 @@
           "onde": "Local (Vitest)",
           "resultado": "passou",
           "evidencia": "PR das correções das fichas e da perda de acesso no painel; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
+        },
+        {
+          "id": "E4",
+          "data": "2026-12-25",
+          "sha": "22dcd17d4",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR da jornada de quem perdeu os métodos; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
         }
       ],
       "a_revalidar": null,
@@ -3720,6 +3728,24 @@
               "onde": "Local (Vitest)",
               "execucao": "E3",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Perdeu os dois métodos",
+              "componente": "admin",
+              "nivel": "mockado",
+              "teste": "`codigo/apps/web-admin-app/tests/audit.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E4",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Perdeu os dois métodos",
+              "componente": "admin",
+              "nivel": "mockado",
+              "teste": "`codigo/apps/web-admin-app/tests/users-families.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E4",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [],
@@ -3781,8 +3807,8 @@
         {
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
-          "status": "falha",
-          "detalhe": "servico-backoffice: em implementação; Backoffice: a fazer"
+          "status": "aviso",
+          "detalhe": "servico-backoffice: em implementação"
         },
         {
           "chave": "registro",
@@ -3794,7 +3820,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "aviso",
-          "detalhe": "7/10 linhas critério × componente"
+          "detalhe": "9/12 linhas critério × componente"
         },
         {
           "chave": "status_teste",
@@ -3858,7 +3884,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Perdeu os dois métodos",
-          "motivo": "sem jornada"
+          "motivo": "jornada `05-perdeu-os-metodos` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -3866,7 +3892,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Sem autoatendimento",
-          "motivo": "sem jornada"
+          "motivo": "jornada `03-sem-a-passkey` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
         }
       ],
       "casos_tabela": [
@@ -4432,7 +4458,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Criado pelo pré-voo",
-          "motivo": "sem jornada"
+          "motivo": "jornada `01-equipe-com-acesso` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -4440,7 +4466,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Grupos separados",
-          "motivo": "sem jornada"
+          "motivo": "jornada `01-equipe-com-acesso` sem resultado contra dev"
         },
         {
           "caso": "C04",
@@ -15847,6 +15873,14 @@
           "onde": "Local (Vitest e Chromium)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#678; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
+        },
+        {
+          "id": "E4",
+          "data": "2026-12-25",
+          "sha": "d70d5cc38",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#711; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
         }
       ],
       "a_revalidar": null,
@@ -16379,6 +16413,14 @@
           "onde": "Local (Vitest e Chromium)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#678; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
+        },
+        {
+          "id": "E4",
+          "data": "2026-12-25",
+          "sha": "d70d5cc38",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#711; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
         }
       ],
       "a_revalidar": null,
@@ -16463,7 +16505,7 @@
               "nivel": "mockado",
               "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-006.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E2",
+              "execucao": "E4",
               "resultado": "passou"
             },
             {
@@ -16493,7 +16535,7 @@
               "nivel": "mockado",
               "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-006.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E1",
+              "execucao": "E4",
               "resultado": "passou"
             },
             {
@@ -16523,7 +16565,7 @@
               "nivel": "mockado",
               "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-006.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E1",
+              "execucao": "E4",
               "resultado": "passou"
             },
             {
@@ -16562,7 +16604,7 @@
               "nivel": "mockado",
               "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-006.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E1",
+              "execucao": "E4",
               "resultado": "passou"
             },
             {
@@ -21803,7 +21845,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Filtros",
-          "motivo": "sem jornada"
+          "motivo": "jornada `01-equipe-com-acesso` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -21811,7 +21853,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Próprias ações",
-          "motivo": "sem jornada"
+          "motivo": "jornada `01-equipe-com-acesso` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -21819,7 +21861,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Exportar para o titular",
-          "motivo": "sem jornada"
+          "motivo": "jornada `01-equipe-com-acesso` sem resultado contra dev"
         }
       ],
       "casos_tabela": [
@@ -26819,7 +26861,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Busca por e-mail",
-          "motivo": "sem jornada"
+          "motivo": "jornada `06-atender-uma-familia` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -26827,7 +26869,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Busca por nome",
-          "motivo": "sem jornada"
+          "motivo": "jornada `06-atender-uma-familia` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -26835,7 +26877,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Busca por identificador",
-          "motivo": "sem jornada"
+          "motivo": "jornada `06-atender-uma-familia` sem resultado contra dev"
         },
         {
           "caso": "C04",
@@ -26843,7 +26885,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Nada encontrado",
-          "motivo": "sem jornada"
+          "motivo": "jornada `06-atender-uma-familia` sem resultado contra dev"
         },
         {
           "caso": "C05",
@@ -26875,7 +26917,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Busca registrada sem o termo na telemetria",
-          "motivo": "sem jornada"
+          "motivo": "jornada `06-atender-uma-familia` sem resultado contra dev"
         }
       ],
       "casos_tabela": [
@@ -27532,7 +27574,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Ficha",
-          "motivo": "sem jornada"
+          "motivo": "jornada `06-atender-uma-familia` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -27540,7 +27582,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Motivo pedido uma vez por atendimento",
-          "motivo": "sem jornada"
+          "motivo": "jornada `06-atender-uma-familia` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -27548,7 +27590,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Papel sem acesso",
-          "motivo": "sem jornada"
+          "motivo": "jornada `06-atender-uma-familia` sem resultado contra dev"
         }
       ],
       "casos_tabela": [
@@ -28099,7 +28141,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Ficha",
-          "motivo": "sem jornada"
+          "motivo": "jornada `06-atender-uma-familia` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -28107,7 +28149,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Dependente sem dado sensível à vista",
-          "motivo": "sem jornada"
+          "motivo": "jornada `06-atender-uma-familia` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -28899,7 +28941,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Alimentação da família",
-          "motivo": "sem jornada"
+          "motivo": "jornada `06-atender-uma-familia` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -28915,7 +28957,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Dados de saúde escondidos",
-          "motivo": "sem jornada"
+          "motivo": "jornada `06-atender-uma-familia` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -28923,7 +28965,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Saúde e exercícios",
-          "motivo": "sem jornada"
+          "motivo": "jornada `06-atender-uma-familia` sem resultado contra dev"
         },
         {
           "caso": "C04",
@@ -28931,7 +28973,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Só leitura",
-          "motivo": "sem jornada"
+          "motivo": "jornada `06-atender-uma-familia` sem resultado contra dev"
         },
         {
           "caso": "C05",
@@ -28939,7 +28981,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Conteúdo de conversa nunca aparece",
-          "motivo": "sem jornada"
+          "motivo": "jornada `06-atender-uma-familia` sem resultado contra dev"
         }
       ],
       "casos_tabela": [
@@ -29833,7 +29875,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Revelar",
-          "motivo": "sem jornada"
+          "motivo": "jornada `06-atender-uma-familia` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -29849,7 +29891,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Dependente",
-          "motivo": "sem jornada"
+          "motivo": "jornada `06-atender-uma-familia` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -29857,7 +29899,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Papel Leitura",
-          "motivo": "sem jornada"
+          "motivo": "jornada `06-atender-uma-familia` sem resultado contra dev"
         },
         {
           "caso": "C04",
@@ -29865,7 +29907,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Prazo vencido",
-          "motivo": "sem jornada"
+          "motivo": "a jornada não alcança (`tempo`): mude a camada na tabela ou adie, com o responsável"
         }
       ],
       "casos_tabela": [
@@ -30728,7 +30770,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Eventos da família",
-          "motivo": "sem jornada"
+          "motivo": "jornada `06-atender-uma-familia` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -30736,7 +30778,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Ações da equipe",
-          "motivo": "sem jornada"
+          "motivo": "jornada `06-atender-uma-familia` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -30752,7 +30794,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Filtro",
-          "motivo": "sem jornada"
+          "motivo": "jornada `06-atender-uma-familia` sem resultado contra dev"
         },
         {
           "caso": "C04",
@@ -30768,7 +30810,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Sem conteúdo sensível",
-          "motivo": "sem jornada"
+          "motivo": "jornada `06-atender-uma-familia` sem resultado contra dev"
         }
       ],
       "casos_tabela": [
@@ -30951,8 +30993,8 @@
       "specs": {
         "rotulo": "Specs implementadas em todos os componentes",
         "ok": 1,
-        "aviso": 19,
-        "falha": 43,
+        "aviso": 20,
+        "falha": 42,
         "na": 0,
         "adiado": 0
       },
@@ -38749,55 +38791,55 @@
       "id": "05/acesso-de-operadores",
       "completos": 0,
       "total": 9,
-      "faltam": 83
+      "faltam": 104
     },
     {
       "id": "05/acesso-mcp-de-membros",
       "completos": 0,
       "total": 3,
-      "faltam": 75
+      "faltam": 76
     },
     {
       "id": "05/acoes-de-familia",
       "completos": 0,
       "total": 9,
-      "faltam": 189
+      "faltam": 190
     },
     {
       "id": "05/api-de-gestao",
       "completos": 0,
       "total": 9,
-      "faltam": 110
+      "faltam": 111
     },
     {
       "id": "05/gestao-de-catalogo-base",
       "completos": 0,
       "total": 8,
-      "faltam": 82
+      "faltam": 83
     },
     {
       "id": "05/servidor-mcp",
       "completos": 0,
       "total": 8,
-      "faltam": 51
+      "faltam": 52
     },
     {
       "id": "05/trilha-de-auditoria",
       "completos": 0,
       "total": 3,
-      "faltam": 50
+      "faltam": 51
     },
     {
       "id": "05/uso-do-assistente",
       "completos": 0,
       "total": 8,
-      "faltam": 101
+      "faltam": 103
     },
     {
       "id": "05/visao-do-usuario-e-da-familia",
       "completos": 0,
       "total": 6,
-      "faltam": 85
+      "faltam": 104
     }
   ]
 }
