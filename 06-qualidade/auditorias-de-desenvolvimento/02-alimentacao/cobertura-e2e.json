@@ -755,7 +755,8 @@
       "cenario": "C05",
       "titulo": "O guia some com o primeiro cardápio",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-CARDAPIO-013",
