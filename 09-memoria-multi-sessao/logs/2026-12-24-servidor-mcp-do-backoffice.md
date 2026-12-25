@@ -14,3 +14,4 @@ status: ativo
 - **Clientes conectados (PR 657) e a correção seguinte:** "Sair de todos" e desativar guardam o instante da saída, então cortam também o login que ainda não tinha chamado a API; redefinir os métodos passa a cortar os clientes da conta antiga, que saem da lista na hora.
 - **r52 aprovada pelo responsável (2026-12-25):** a RN-BKO-MCP-003 e o C03 do RF-BKO-MCP-003 dizem o que o código já faz, a lista segue os papéis que a API tem naquele momento (DEC-1469, confirmada).
 - **Provado em `dev` com um cliente MCP real e um operador de teste (2026-12-25):** conectar com o login do painel, listar só as ferramentas do papel, receber 403 fora dele e ser desconectado em "Minha conta" com a recusa na chamada seguinte.
+- **Confirmado pelo responsável em `dev` (2026-12-25 02:56 UTC):** com o login dele, o cliente MCP lista as operações e as famílias. Fecha a prova da correção do PR 599.
