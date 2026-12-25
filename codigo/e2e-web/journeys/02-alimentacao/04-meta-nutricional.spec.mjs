@@ -145,7 +145,7 @@ test('[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][R
     await expect(versions).toHaveCount(3);
     await expect(versions.nth(0)).toHaveText(/1\.800 kcal · 50\/20\/30\s*\d+ (de )?\S+ · você$/);
     await expect(versions.nth(1)).toHaveText(/2\.000 kcal · 50\/20\/30\s*\d+ (de )?\S+ · você$/);
-    await expect(versions.nth(2)).toHaveText(/2\.470 kcal · 49\/26\/25\s*\d+ (de )?\S+ · você$/);
+    await expect(versions.nth(2)).toHaveText(/Meta criada: 300 g C · 160 g P · 70 g G\s*\d+ (de )?\S+ · você$/);
     await page.goBack();
   });
 
