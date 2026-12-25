@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "05-backoffice",
+  "rodada": "2026-12-25-r33",
+  "gerado_em": "2026-12-25T06:15:43",
+  "exportado_em": "2026-12-25T06:17:00Z",
+  "revisor": "Thread do catálogo base, por delegação do Guilherme",
+  "comentario_geral": "Decidido pela thread do catálogo base, por delegação do Guilherme no chat do projeto (2026-12-25 04:25 UTC: \"tome as decisões necessárias, aprove as revisões que aparecerem, não espere por mim\"). A revisar por ele (DEC-1434).",
+  "itens": {
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5325995257b1fcbc",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    }
+  }
+}

@@ -7012,14 +7012,22 @@
           "hash": "5c664a41ce4e24e8",
           "hash_anterior": "35aeb514ebac0093",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1221"
+        },
+        {
+          "rodada": "2026-12-25-r33",
+          "data": "2026-12-25",
+          "revisor": "Thread do catálogo base, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5325995257b1fcbc"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r41",
+      "rodada": "2026-12-25-r33",
       "data": "2026-12-25",
-      "revisor": "Guilherme",
+      "revisor": "Thread do catálogo base, por delegação do Guilherme",
       "feedback": "",
-      "hash": "5c664a41ce4e24e8"
+      "hash": "5325995257b1fcbc"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
@@ -7588,6 +7596,20 @@
       "propagado": {
         "em": "2026-12-25T02:54:24",
         "confirmado_por": "Guilherme, thread Implementar o servidor MCP do backoffice, 2026-12-25 02:53 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-25-r33",
+      "gerada_em": "2026-12-25T06:15:43",
+      "itens": 195,
+      "registrada_em": "2026-12-25T06:16:14",
+      "revisor": "Thread do catálogo base, por delegação do Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-25T06:16:14",
+        "confirmado_por": "Thread do catálogo base, por delegação do Guilherme (chat do projeto, 2026-12-25 04:25 UTC, \"aprove as revisões que aparecerem, não espere por mim, em nenhuma thread\"); a revisar pelo Guilherme"
       }
     }
   ],
