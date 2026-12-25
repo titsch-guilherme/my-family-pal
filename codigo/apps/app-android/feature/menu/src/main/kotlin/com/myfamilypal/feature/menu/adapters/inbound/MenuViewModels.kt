@@ -247,7 +247,7 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         val s = current() ?: return
         val monday = MenuRules.mondayOf(weekStart)
         val d = day?.takeIf { MenuRules.mondayOf(it) == monday } ?: if (MenuRules.mondayOf(s.today) == monday) s.today else monday
-        _state.value = Load.Ready(s.copy(weekStart = monday, day = d, menu = if (monday == s.weekStart) s.menu else Load.Loading))
+        _state.value = Load.Ready(s.copy(weekStart = monday, day = d, menu = if (monday == s.weekStart) s.menu else Load.Loading, dismissError = if (monday == s.weekStart) s.dismissError else null))
         if (monday != s.weekStart) viewModelScope.launch { fetch(monday) }
     }
 
@@ -308,10 +308,21 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         _state.value = Load.Ready(s.copy(closing = s.closing + codes, dismissError = null))
         viewModelScope.launch {
             val r = useCases.dismissWarnings(s.context, menu.menuId, codes)
-            if (r is MfpResult.Success) fetch(s.weekStart)
+            if (r is MfpResult.Success) {
+                forget(menu.menuId, codes)
+                fetch(s.weekStart)
+            }
             val now = current() ?: return@launch
-            _state.value = Load.Ready(now.copy(closing = now.closing - codes.toSet(), dismissError = (r as? MfpResult.Failure)?.let { errorCode(it.error) }))
+            val refused = (r as? MfpResult.Failure)?.takeIf { now.weekStart == s.weekStart }?.let { errorCode(it.error) }
+            _state.value = Load.Ready(now.copy(closing = now.closing - codes.toSet(), dismissError = refused ?: now.dismissError))
         }
+    }
+
+    /** The service saved the dismissal: the warnings stay closed even if the week cannot be read again now. */
+    private fun forget(menuId: String, codes: List<String>) {
+        val s = current() ?: return
+        val menu = (s.menu as? Load.Ready)?.value?.takeIf { it.menuId == menuId } ?: return
+        _state.value = Load.Ready(s.copy(menu = Load.Ready(menu.copy(warnings = menu.warnings - codes.toSet()))))
     }
 
     fun approve(onDone: () -> Unit) {

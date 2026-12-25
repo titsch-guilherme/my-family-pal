@@ -236,11 +236,20 @@
     <string name="restrictions_title">Dieta e alergias</string>
 
     <string name="targets_daily">Meta diária</string>
+    <string name="targets_from_weight_goal">Seu objetivo de peso: “%1$s”.</string>
     <string name="targets_defined_by_percent_suggested">Definida por calorias e %%. Sugerida em %1$s a partir do objetivo “%2$s”.</string>
     <string name="targets_who_sees">Quem vê</string>
     <string name="targets_who_sees_body">Os adultos da família veem e alteram as metas uns dos outros. Os dependentes veem só a própria.</string>
     <string name="targets_change">Alterar a meta</string>
     <string name="targets_calculate_suggested">Calcular uma meta sugerida</string>
+    <string name="targets_daily_foods">Alimentos do dia a dia</string>
+    <string name="targets_daily_foods_one">1 alimento · %1$s kcal por dia</string>
+    <string name="targets_daily_foods_count">%1$s alimentos · %2$s kcal por dia</string>
+    <string name="targets_daily_foods_note">O que você come todo dia fora das refeições do cardápio. O cardápio desconta essas calorias da sua meta.</string>
+    <string name="targets_daily_foods_note_of">O que %1$s come todo dia fora das refeições do cardápio. O cardápio desconta essas calorias da meta.</string>
+    <string name="targets_composite_food">alimento composto</string>
+    <string name="targets_error_too_many_daily_foods">A lista aceita até 20 alimentos.</string>
+    <string name="targets_error_targets_required">Defina a meta antes de adicionar alimentos do dia a dia.</string>
     <string name="targets_history">Histórico de alterações</string>
     <string name="targets_remove">Remover a meta</string>
     <string name="targets_empty_title">Você ainda não tem meta</string>
@@ -402,4 +411,29 @@
     <string name="recipes_choose_ingredient">Escolha o ingrediente</string>
 
     <string name="foods_error_in_recipes">Este alimento está nas receitas %1$s. Tire-o delas antes de excluir.</string>
+
+    <string name="health_unit_kg">kg</string>
+    <string name="health_unit_lb">lb</string>
+
+    <string name="goals_default_name_reach">Chegar a %1$s</string>
+
+    <string name="assessment_sex">Sexo para a equação</string>
+    <string name="assessment_male">Masculino</string>
+    <string name="assessment_female">Feminino</string>
+    <string name="assessment_birth_date">Data de nascimento</string>
+
+    <string name="targets_current_weight_field">Peso atual (%1$s)</string>
+    <string name="targets_current_weight_hint">Vira um registro de peso na área de saúde.</string>
+    <string name="targets_target_weight_field">Peso alvo (%1$s)</string>
+    <string name="targets_target_weight_hint">Cria o objetivo de peso na área de saúde.</string>
+    <string name="targets_pace_option">%1$s%% do peso · %2$s %3$s</string>
+    <string name="targets_resting_kcal_field">Gasto em repouso (kcal por dia)</string>
+    <string name="targets_profile_for_calculation">Para a conta pelo perfil, o app precisa de altura, sexo e data de nascimento. O que você informar aqui fica no seu perfil de saúde.</string>
+    <string name="targets_height_field">Altura (cm)</string>
+    <string name="targets_missing_profile">Sem esses dados, o cálculo não é feito. A meta manual continua disponível.</string>
+    <string name="targets_estimate_maintain">Gasto estimado %1$s kcal por dia (%2$s em repouso × %3$s, %4$s)</string>
+    <string name="targets_estimate_gain">Gasto estimado %1$s kcal por dia (%2$s em repouso × %3$s, %4$s), mais %5$s kcal pelo ritmo (%6$s%% de %7$s %9$s = %8$s %9$s por semana)</string>
+    <string name="targets_floor_applied">O app não sugere menos que %1$s kcal por dia. Com um ritmo menor, a conta fica acima desse piso.</string>
+    <string name="targets_target_not_below">Para perder peso, o alvo precisa ser menor que o peso atual (%1$s %2$s).</string>
+    <string name="targets_target_not_above">Para ganhar peso, o alvo precisa ser maior que o peso atual (%1$s %2$s).</string>
 </resources>

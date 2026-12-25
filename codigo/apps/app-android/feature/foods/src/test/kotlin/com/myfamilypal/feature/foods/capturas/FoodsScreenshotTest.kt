@@ -1,6 +1,7 @@
 package com.myfamilypal.feature.foods.capturas
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import com.myfamilypal.feature.foods.domain.Macros
 import com.myfamilypal.feature.foods.FoodsScreens
 import com.myfamilypal.feature.foods.FoodsWorld
 import com.myfamilypal.feature.foods.latte
@@ -8,6 +9,7 @@ import com.myfamilypal.feature.foods.UNKNOWN_CODE
 import com.myfamilypal.feature.foods.YOGURT_CODE
 import com.myfamilypal.feature.foods.fake.FakePersona
 import com.myfamilypal.feature.foods.noTarget
+import com.myfamilypal.feature.foods.staleTarget
 import com.myfamilypal.feature.foods.openFood
 import com.myfamilypal.feature.foods.openReader
 import org.junit.Rule
@@ -229,28 +231,50 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             // ------------------------------------------------------------------ Meta nutricional
             adicionar("RF-ALI-MACRO-003", "meta-nutricional-ver") { targets() },
             adicionar("RF-ALI-MACRO-001", "meta-nutricional-sem") { noTarget().targets() },
-            adicionar("RF-ALI-MACRO-004", "meta-nutricional-gramas") { targetsEdit() },
+            adicionar("RF-ALI-MACRO-004", "meta-nutricional-gramas") {
+                // The prototype writes round grams: 250, 140 and 70.
+                targetsEdit()
+                click("Gramas")
+                type("Carboidrato", "250")
+                type("Proteína", "140")
+                type("Gordura", "70")
+            },
             adicionar("RF-ALI-MACRO-009", "meta-nutricional-percentual") {
                 targetsEdit()
                 click("Calorias e %")
             },
-            // RF-ALI-MACRO-010 and -012 adjourned (DEC-070): the target screen, as on the web and iOS.
-            adicionar("RF-ALI-MACRO-003", "meta-nutricional-sugerida") { targets() },
-            adicionar("RF-ALI-MACRO-003", "meta-nutricional-antiga") { targets() },
+            // C02: the prototype does not draw it, so the capture is only evidence (105%, as on the web).
+            adicionar("RF-ALI-MACRO-009", "meta-nutricional-soma") {
+                targetsEdit()
+                click("Calorias e %")
+                type("Carboidrato", "50")
+                type("Proteína", "25")
+                type("Gordura", "30")
+                exists("Ajuste para somar 100%")
+                top()
+            },
+            adicionar("RF-ALI-MACRO-010", "meta-nutricional-sugerida") { targetsSuggest() },
+            adicionar("RF-ALI-MACRO-012", "meta-nutricional-antiga") { staleTarget().targets() },
             // The dependent's target in grams, as the prototype draws it (MetaNutricional `dependente`): 30 g of protein.
             adicionar("RF-ALI-MACRO-002", "meta-nutricional-dependente") {
                 targetsEdit(member = "lia")
                 type("Proteína", "30")
             },
             adicionar("RF-ALI-MACRO-003", "meta-nutricional-outro-adulto") { targets(member = "marina") },
+            adicionar("RF-ALI-MACRO-013", "meta-nutricional-dia-a-dia") { dailyFoods() },
             adicionar("RF-ALI-MACRO-008", "meta-nutricional-historico") { targetsHistory() },
             adicionar("RF-ALI-MACRO-005", "meta-nutricional-remover") {
                 targets()
                 click("Remover a meta")
+                // The prototype draws the dialog over the top of the target.
+                top()
             },
             // ------------------------------------------------------------------ Restrições
             adicionar("RF-ALI-RESTRICAO-001", "restricoes-ver") { restrictions() },
-            adicionar("RF-ALI-RESTRICAO-001", "restricoes-dieta") { diet() },
+            adicionar("RF-ALI-RESTRICAO-001", "restricoes-dieta") {
+                diet()
+                click("Vegetariana")
+            },
             adicionar("RF-ALI-RESTRICAO-002", "restricoes-alergias") { allergies() },
             adicionar("RF-ALI-RESTRICAO-002", "restricoes-salvo") {
                 val r = world.state.diary.restrictions.getValue("guilherme")
@@ -290,6 +314,13 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 // The prototype opens it later, without "Alimento salvo.".
                 world.changes.take()
                 detail(world.state.family.first { it.name == "Bolo de fubá da tia" }.foodId)
+            },
+            // C02: the prototype does not draw it, so the capture is only evidence: no split of the calories.
+            alimentos("RF-ALI-ALIMENTO-014", "alimentos-detalhe-sem-macros") {
+                val water = world.state.family.first().copy(foodId = "agua-com-gas", name = "Água com gás", liquid = true, per100 = Macros.Zero, allergens = emptyList(), notForDiets = emptyList())
+                world.state.family = world.state.family + water
+                detail(water.foodId)
+                absent("Origem das calorias")
             },
             alimentos("RF-ALI-ALIMENTO-003", "alimentos-detalhe-dependente") { detail(PAO_DE_QUEIJO) },
             alimentos("RF-ALI-ALIMENTO-006", "alimentos-acoes") {

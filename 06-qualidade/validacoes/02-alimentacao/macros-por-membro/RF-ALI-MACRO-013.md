@@ -59,11 +59,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Marcar um alimento do dia a dia | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-013.test.tsx` | Local (Vitest) | E6 | passou |
 | C02 O cardápio desconta da meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E6 | passou |
 | C02 O cardápio desconta da meta | web | N/A | N/A — quem calcula as porções e a cobertura é o serviço; o web só mostra o que ele devolve | — | — | — |
+| C02 O cardápio desconta da meta | and | N/A | N/A — quem calcula as porções e a cobertura é o serviço; o app só mostra o que ele devolve | — | — | — |
 | C03 Membro sem meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E6 | passou |
 | C03 Membro sem meta | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-013.test.tsx` | Local (Vitest) | E6 | passou |
 | C04 Tirar um alimento | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E6 | passou |
 | C04 Tirar um alimento | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-013.test.ts` | Local (Vitest) | E6 | passou |
 | C04 Tirar um alimento | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-013.test.tsx` | Local (Vitest) | E6 | passou |
+| C01 Marcar um alimento do dia a dia | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro013Test.kt` | Local (JVM, Gradle) | E7 | passou |
+| C03 Membro sem meta | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro013Test.kt` | Local (JVM, Gradle) | E7 | passou |
+| C04 Tirar um alimento | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro013Test.kt` | Local (JVM, Gradle) | E7 | passou |
 
 ## 2. Execuções
 
@@ -77,6 +81,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-25 | `759a824f2` | Local (Vitest) | passou | PR dos alimentos do dia a dia (branch `claude/project-thread-2eoqjc`), com a main dos PRs 595, 610, 612 e 613; command-side e query-side do `servico-alimentacao`, módulos `foods` e `menu` do web-app, capturas do web refeitas |
 | E5 | 2026-12-25 | `2f656f1b2` | Local (Vitest) | passou | PR das receitas do app na família (branch `claude/project-thread-2eoqjc`): o alimento que a família excluiu não conta mais no limite de 20; command-side do `servico-alimentacao` |
 | E6 | 2026-12-25 | `67cca4d92` | Local (Vitest) | passou | revisão do PR 686, com a main dos PRs 444, 673, 675, 677 e 679: command-side (405) e query-side (333) do `servico-alimentacao`, módulos `foods` (217) e `menu` (101) do web-app |
+| E7 | 2026-12-25 | `99bd39875` | Local (JVM, Gradle) | passou | branch `claude/project-thread-qha5fg` (PR da meta sugerida e do dia a dia no Android); suíte `app-android/unit-jvm` do 02 e capturas do roteiro; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
