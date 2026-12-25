@@ -180,6 +180,30 @@ describe('platform', () => {
     });
     t.hasResourceProperties('AWS::AccessAnalyzer::Analyzer', { Type: 'ORGANIZATION' });
   });
+  it('lets EventBridge use the audit key only for the alert topic, and publish to it', () => {
+    const t = template((app) => new SecurityAuditStack(app, 'a', config, { env: { account: config.accounts.security, region: 'us-east-1' } }));
+    type Statement = { Principal: { Service?: string }; Action: unknown; Condition?: { StringEquals?: Record<string, unknown> } };
+    const fromEventBridge = (statements: Statement[]) => statements.filter((s) => s.Principal.Service === 'events.amazonaws.com');
+    const [key] = Object.values(t.findResources('AWS::KMS::Key'));
+    const keyStatements = fromEventBridge(key!.Properties.KeyPolicy.Statement);
+    expect(keyStatements).toHaveLength(1);
+    expect(keyStatements[0]!.Condition?.StringEquals).toHaveProperty(['kms:EncryptionContext:aws:sns:topicArn']);
+    const [policy] = Object.values(t.findResources('AWS::SNS::TopicPolicy'));
+    expect(fromEventBridge(policy!.Properties.PolicyDocument.Statement)).toMatchObject([{ Effect: 'Allow', Action: 'sns:Publish' }]);
+  });
+  it('[RF-BKO-AUDIT-003] C01/C02 keeps the operators\' trail for 2 years, written once by the archiver of the environment', () => {
+    const t = template((app) => new SecurityAuditStack(app, 'a', config, { env: { account: config.accounts.security, region: 'us-east-1' } }));
+    const locked = (Mode: string, Days: number) => ({ ObjectLockEnabled: true, ObjectLockConfiguration: { ObjectLockEnabled: 'Enabled', Rule: { DefaultRetention: { Mode, Days } } } });
+    t.hasResourceProperties('AWS::S3::Bucket', { BucketName: `mfp-security-backoffice-audit-prod-${config.accounts.security}`, ...locked('COMPLIANCE', 731) });
+    t.hasResourceProperties('AWS::S3::Bucket', { BucketName: `mfp-security-backoffice-audit-dev-${config.accounts.security}`, ...locked('GOVERNANCE', 30) });
+    const writers = Object.values(t.findResources('AWS::S3::BucketPolicy'))
+      .flatMap(({ Properties }) => Properties.PolicyDocument.Statement)
+      .filter(({ Sid }) => Sid === 'ArchiverWrites');
+    expect(writers).toHaveLength(2);
+    for (const { Action, Condition } of writers) expect({ Action, Condition }).toMatchObject({ Action: 's3:PutObject', Condition: { Null: { 's3:if-none-match': 'false' } } });
+    const short = { ...config, security: { ...config.security, backofficeAudit: { ...config.security.backofficeAudit, prod: { mode: 'GOVERNANCE', retentionDays: 731 } } } } as OrgConfig;
+    expect(() => validateOrg(short)).toThrow(/RN-BKO-AUDIT-004/);
+  });
   it('keeps the load artifacts private, read by the environments and written only by the approved workflow', () => {
     const t = template((app) => new SharedLoadStack(app, 'l', config, { env: { account: config.accounts.shared, region: 'us-east-1' } }));
     t.hasResourceProperties('AWS::S3::Bucket', {

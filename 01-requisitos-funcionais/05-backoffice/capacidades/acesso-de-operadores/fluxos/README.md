@@ -38,7 +38,7 @@ As telas do backoffice v1 ainda não foram desenhadas no design system.
 
 **Alternativos**
 - A1 — Fecha antes de terminar: a conta segue Convidado; o próximo acesso recomeça no passo 2.
-- A2 — Convite vencido: mensagem e pedido de novo convite.
+- A2 — Convite vencido: o login gerenciado recusa a senha provisória, e a tela de entrada diz a quem pedir um convite novo.
 
 ### FL-BKO-ACESSO-03 — Conectar um cliente MCP ou um script
 

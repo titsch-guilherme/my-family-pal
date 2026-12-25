@@ -22,9 +22,9 @@ export const headerClaims: ClaimsSource = (request) => {
   }
 };
 
-/** Value of the header for an operator who signed in at `signedInAt`. */
-export const devClaims = (operatorId: string, signedInAt: Date, clientId = LOCAL_WEB_CLIENT): string =>
-  JSON.stringify({ sub: operatorId, client_id: clientId, token_use: 'access', auth_time: String(Math.floor(signedInAt.getTime() / 1000)), origin_jti: `${operatorId}-${clientId}` });
+/** Value of the header for an operator who signed in at `signedInAt`, by default in the dashboard and with a passkey. */
+export const devClaims = (operatorId: string, signedInAt: Date, clientId = LOCAL_WEB_CLIENT, amr = '[swk]'): string =>
+  JSON.stringify({ sub: operatorId, client_id: clientId, token_use: 'access', auth_time: String(Math.floor(signedInAt.getTime() / 1000)), amr, origin_jti: `${operatorId}-${clientId}` });
 
 const operator = (operatorId: string, name: string, roles: Operator['roles']): Operator => ({
   operatorId,
@@ -106,9 +106,11 @@ export class MemoryConfirmationStore implements ConfirmationStore {
 export class MemoryConnectionStore implements ConnectionStore {
   readonly #connections = new Map<string, Connection>();
   readonly #revoked = new Set<string>();
+  readonly #signedOutAt = new Map<string, Date>();
 
   async use(connection: Connection): Promise<boolean> {
-    if (this.#revoked.has(connection.id)) return false;
+    const signedOutAt = this.#signedOutAt.get(connection.operatorId);
+    if (this.#revoked.has(connection.id) || (signedOutAt && connection.connectedAt <= signedOutAt)) return false;
     this.#connections.set(connection.id, connection);
     return true;
   }
@@ -121,6 +123,13 @@ export class MemoryConnectionStore implements ConnectionStore {
     if (this.#connections.get(id)?.operatorId !== operatorId) return false;
     this.#revoked.add(id);
     return this.#connections.delete(id);
+  }
+
+  async revokeAll(operatorId: string, at: Date): Promise<number> {
+    const open = await this.list(operatorId, at);
+    for (const { id } of open) this.#connections.delete(id);
+    this.#signedOutAt.set(operatorId, at);
+    return open.length;
   }
 }
 
@@ -135,3 +144,5 @@ export class MemoryReveals implements Reveals {
     return Promise.resolve(this.#open.get(`${familyId}|${memberId}|${operatorId}`));
   }
 }
+
+export { recordedTrail, yearsKept, type TrailWrite } from './trail-table.ts';

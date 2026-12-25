@@ -80,6 +80,18 @@ describe('a command with two steps', () => {
     expect((await api.confirm('rafa', 'AdminBlockFamily', body)).statusCode).toBe(200);
   });
 
+  it.each([['[pwd otp mfa]', 'reauth_required'], ['', 'reauth_required'], ['[hwk]', undefined]])(
+    'counts only a passkey as recent, not the password with the code (RN-BKO-ACESSO-005): %s',
+    async (amr, code) => {
+      const api = makeCommands();
+      api.login.amr = amr;
+      const answer = await api.confirm('rafa', 'AdminRemoveMember', { ...body, memberId: 'm-1' });
+      expect(answer.json().code).toBe(code);
+      expect(api.done).toHaveLength(code ? 0 : 1);
+      expect((await api.confirm('rafa', 'AdminBlockFamily', body)).statusCode).toBe(200);
+    },
+  );
+
   it('[RF-BKO-MCP-004] C03 in the MCP needs the approval of that action, and never takes the sign-in for it (DEC-1460)', async () => {
     const api = makeCommands(LOCAL_MCP_CLIENT);
     const remove = { ...body, memberId: 'm-1' };

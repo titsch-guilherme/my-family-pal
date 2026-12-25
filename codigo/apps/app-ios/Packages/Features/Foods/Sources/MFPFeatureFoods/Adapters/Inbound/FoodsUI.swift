@@ -105,7 +105,37 @@ struct FoodsDock: View {
     }
 }
 
+/// First load of a food screen: nothing for 300 ms, then the skeleton of its own content (RF-APP-DADOS-001 C02 to C04,
+/// RN-APP-DADOS-007). `what` names it for VoiceOver.
 struct FoodsLoading: View {
+    var shape: FoodsSkeleton.Shape = .list
+    var what: String = T.foodsTitle
+    var body: some View {
+        MfpFirstLoad { FoodsSkeleton(shape: shape, label: T.shellLoadingModule(what)) }
+    }
+}
+
+/// `list`: the rows of foods; `item`: the panel, the title and its lines; `day`: the day's summary and the meals.
+struct FoodsSkeleton: View {
+    enum Shape { case list, item, day }
+    let shape: Shape
+    let label: String
+
+    var body: some View {
+        switch shape {
+        case .list: MfpSkeleton(label: label) { ForEach(0..<5, id: \.self) { _ in MfpSkeletonCard() } }
+        case .item: MfpSkeletonDetail(label: label)
+        case .day:
+            MfpSkeleton(label: label) {
+                MfpSkeletonShapeView(.block, height: 180)
+                ForEach(0..<4, id: \.self) { _ in MfpSkeletonCard() }
+            }
+        }
+    }
+}
+
+/// An action in progress over content already on screen (the lookup of a scanned code).
+struct FoodsWorking: View {
     var body: some View {
         ProgressView().controlSize(.large).tint(MfpColor.actionPrimaryBg)
             .frame(maxWidth: .infinity).padding(.vertical, 48)

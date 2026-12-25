@@ -41,7 +41,7 @@ import '@mfp/ui/styles.css';
 | `ViewCard({ kind, header, title, subtitle?, badge?, target?, empty?, energy?, macros?, stats?, rows?, tags?, steps?, trend?, actions? })` | `mfp-view-card`; dados de uma consulta, com os números do serviço, nunca do modelo |
 | `ModuleScene({ scene, still? })` | `mfp-module-scene`; cena decorativa de um módulo (`welcome`, `family`, `nutrition`, `health`, `tasks-calendar`, `assistant`) |
 | `useModal(open, onClose, dismissible)` | foco preso, Esc e volta do foco para uma tela cheia por cima do app; devolve a `ref` do contêiner |
-| `Composer({ value, onChange, onSend, responding?, onStop?, labels, context?, overLimit?, attachment?, waiting?, … })` | `mfp-composer`; Enter envia, Shift+Enter quebra linha; "Enviar" vira "Parar" durante a resposta; `attachment` (foto) vai sem texto, e `waiting` segura o envio enquanto ela é preparada |
+| `Composer({ value, onChange, onSend, responding?, onStop?, labels, context?, overLimit?, attachment?, waiting?, status?, … })` | `mfp-composer`; Enter envia, Shift+Enter quebra linha; "Enviar" vira "Parar" durante a resposta; `attachment` (foto) vai sem texto, e `waiting` segura o envio enquanto ela é preparada |
 
 Próximos componentes seguem o índice de `05-design/design-system/componentes/README.md` (TopBar, ListItem, Avatar, Badge, TabBar/NavigationRail como componentes React etc.). O shell do web-app ainda usa as classes `mfp-tab-bar`/`mfp-nav-rail`/`mfp-list-item` diretamente.
 
