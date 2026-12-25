@@ -73,7 +73,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Membro sem meta | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario006Test.kt` | Local (JVM, Gradle) | E6 | passou |
 | C04 Membro sem meta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario006Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C04 Membro sem meta | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-006.test.tsx` | Local (Vitest) | E2 | passou |
-| C05 Trocar um item (decidido em 2026-12-16, DEC-526) | ali, and, ios, web |  |  |  |  |  |
+| C05 Trocar um item (decidido em 2026-12-16, DEC-526) | ios |  |  |  |  |  |
 | C05 Trocar um item (decidido em 2026-12-16, DEC-526) | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-006.test.ts` | Local (Vitest) | E3 | passou |
 | C05 Trocar um item (decidido em 2026-12-16, DEC-526) | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-006.test.tsx` | Local (Vitest) | E4 | passou |
 | C05 Trocar um item (decidido em 2026-12-16, DEC-526) | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/HttpFoodsGatewayTest.kt` | Local (JVM, Gradle) | E6 | passou |
