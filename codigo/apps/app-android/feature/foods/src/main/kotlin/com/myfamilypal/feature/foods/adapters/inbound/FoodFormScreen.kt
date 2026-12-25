@@ -88,7 +88,7 @@ internal fun FoodFormScreen(
         }) else null,
     ) {
         when (state) {
-            Load.Loading -> FoodsLoading()
+            Load.Loading -> FoodsLoading(FoodsShape.Item)
             is Load.Failed -> FoodsLoadError(null)
             is Load.Ready -> FormBody(state.value, error, focus, onEdit, onAddIngredient)
         }
