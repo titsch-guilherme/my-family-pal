@@ -33,7 +33,7 @@ A área de desenho tem 320 × 280 unidades e cresce sem distorcer. Não há text
 | `tasks-calendar` | Página de calendário com três itens |
 | `assistant` | Conversa com o assistente digitando |
 
-Os números de cada cena ficam em [`scenes.json`](scenes.json), que é a fonte para as três plataformas. O trecho do CSS e os dados do iPhone (`ModuleScenes.swift`) são gerados: depois de mudar o arquivo, rode `python3 -I 05-design/_ferramentas/gerar_cenas.py gerar`.
+Os números de cada cena ficam em [`scenes.json`](scenes.json), que é a fonte para as três plataformas. O trecho do CSS é gerado: depois de mudar o arquivo, rode `python3 -I 05-design/_ferramentas/gerar_cenas.py gerar`.
 
 ## Movimento
 
@@ -54,5 +54,5 @@ Decorativa: fica escondida do leitor de tela (`aria-hidden="true"`). O que ela m
 | Plataforma | Implementação |
 |---|---|
 | Android | `Canvas` em Compose, com `animateFloatAsState` por medida e `spring` equivalente; lê `ANIMATOR_DURATION_SCALE` |
-| iOS | `MfpModuleScene` (`MFPDesignSystem`): uma `Shape` animável por forma num `ZStack` do SwiftUI, com `.timingCurve` e o atraso de cada forma; lê `accessibilityReduceMotion` |
+| iOS | `RoundedRectangle` em `ZStack` no SwiftUI, com `withAnimation(.timingCurve)`; lê `accessibilityReduceMotion` |
 | Web | `<svg>` com oito `<rect>` e as classes acima |
