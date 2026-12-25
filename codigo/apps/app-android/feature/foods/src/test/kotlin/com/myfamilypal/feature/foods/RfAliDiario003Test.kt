@@ -23,7 +23,7 @@ class RfAliDiario003Test : FoodsScreenTest() {
         assertEquals(Meal.Breakfast, entry.meal)
         assertEquals(2.0, entry.quantity)
         assertEquals("medida-fatia", entry.measureId)
-        assertEquals(1, s.world.navigator.backs)
+        assertEquals(0, s.world.navigator.backs)
     }
 
     @Test
@@ -91,7 +91,8 @@ class RfAliDiario003Test : FoodsScreenTest() {
     fun `(RF-ALI-DIARIO-003) C06 Alimento com restrição do membro`() {
         s.add(member = "lia")
         s.openFood("paçoca", "Paçoca")
-        s.exists("Contém amendoim, que está nas alergias de Lia")
+        // DEC-740: the same warning as the food detail and the web; the scenario's text went to the 02 round (DIV-310).
+        s.exists("Contém amendoim: atenção à alergia a amendoim de Lia")
         s.clickLast("Registrar")
         s.exists("está marcado com amendoim", substring = true)
         s.clickLast("Registrar")

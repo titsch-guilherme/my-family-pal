@@ -8,6 +8,7 @@ import com.myfamilypal.core.networking.MfpHttpClient
 import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.feature.foods.adapters.outbound.HttpFoodsGateway
+import com.myfamilypal.feature.foods.domain.ItemKind
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpHeaders
@@ -66,6 +67,16 @@ class Adr0078FoodsTest {
         gateway.addFoodToFamilyCatalog("FAM-1", "B-1", null)
         gateway.getDietaryRestrictions("FAM-1", "MEM-1")
         assertEquals(listOf<Pair<String, String?>>("GetDietaryRestrictions" to null), reads)
+    }
+
+    /** DIV-1625: the heart stayed marked because the read after unmarking came from before the write. */
+    @Test
+    fun `(RNF-CQRS-CONS-001) ADR-0078 the favorites wait for the item just unmarked`() = runTest {
+        val gateway = gateway("""{"commandId":"c-1","status":"accepted","aggregateId":"M-1","versions":[{"aggregateId":"favorite/family#food#F-1","version":2}]}""", """{"recent":[],"favorites":[]}""")
+        behind = 1
+        assertIs<MfpResult.Success<Unit>>(gateway.setFavoriteItem("FAM-1", "M-1", ItemKind.Food, "F-1", favorite = false))
+        assertIs<MfpResult.Success<*>>(gateway.listRecentAndFavoriteItems("FAM-1", "M-1"))
+        assertEquals(List(2) { "ListRecentAndFavoriteItems" to "favorite/family#food#F-1:2" }, reads.map { it.first to it.second.orEmpty() })
     }
 
     /** Every command of the gateway keeps what it wrote: one sent around `NutritionApi` would leave the list behind again. */
