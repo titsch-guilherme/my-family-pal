@@ -1,8 +1,11 @@
 // RF-BKO-CATBASE-001: o operador acha um item do catálogo base por texto, código ou id, e filtra.
 import AdminGetBaseFood from '@mfp/contracts/nutrition/admin/queries/AdminGetBaseFood.v1.json' with { type: 'json' };
 import AdminSearchBaseFoods from '@mfp/contracts/nutrition/admin/queries/AdminSearchBaseFoods.v1.json' with { type: 'json' };
+import { Ajv2020 } from 'ajv/dist/2020.js';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { originOf } from '../src/domain/base-catalog.ts';
+import { readArtifact } from '../src/adapters/outbound/search/base-index.ts';
+import { detailOf, originOf } from '../src/domain/base-catalog.ts';
 import { LOADED, makeManagement, managedFood } from './management-helpers.ts';
 
 const YOGURT = managedFood({ foodId: 'yogurt', name: 'Yogurt, plain, whole milk', brand: 'Fazenda', barcode: '012345678905', per100: { kcal: 61.34, proteinG: 3.52, carbsG: 4.68, fatG: 2.91 } });
@@ -27,6 +30,13 @@ describe('RF-BKO-CATBASE-001: consultar o catálogo base', () => {
     expect(body.item).toMatchObject({ values: { kcal: 61.3, proteinG: 3.5, carbsG: 4.7, fatG: 2.9 }, origin: 'usda', status: 'active', verified: true, updatedAt: LOADED });
     expect(Object.keys(body.item).filter((field) => !(field in AdminGetBaseFood.properties.result.properties.item.properties))).toEqual([]);
     for (const field of AdminSearchBaseFoods.properties.result.properties.items.items.required) expect(found.body.items[0]).toHaveProperty(field);
+  });
+
+  it('C01: todo item da carga cabe no contrato da ficha, também as medidas de nome longo', () => {
+    const fits = new Ajv2020({ strict: false, validateFormats: false, multipleOfPrecision: 6 }).compile(AdminGetBaseFood.properties.result.properties.item);
+    const gz = readFileSync(new URL('../../../../../ferramentas-de-carga/alimentos/artefato/alimentos-base.jsonl.gz', import.meta.url));
+    const wrong = readArtifact(gz).filter((food) => !fits(detailOf(managedFood({ ...food, origin: 'usda' }))));
+    expect(wrong.map(({ foodId }) => foodId)).toEqual([]);
   });
 
   it('acha por palavras do nome e da marca, em qualquer ordem e sem acentos, e pelo id', async () => {

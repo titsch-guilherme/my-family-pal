@@ -45,6 +45,12 @@
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
     },
     {
+      "componente": "web-app",
+      "nome": "home",
+      "pasta": "codigo/apps/web-app/modules/home",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
       "componente": "landing-page",
       "nome": "landing",
       "pasta": "codigo/apps/landing-page",
@@ -279,7 +285,11 @@
       ],
       "decisao": "DEC-020",
       "gatilho": "início do módulo 07-inicio",
-      "motivo": "A tela depende de metas, cardápio e treinos de outros módulos (Guilherme, 2026-12-12)."
+      "motivo": "A tela depende de metas, cardápio e treinos de outros módulos (Guilherme, 2026-12-12). No web ela entrou com a r31 (DEC-1340).",
+      "componentes": [
+        "app-android",
+        "app-ios"
+      ]
     },
     {
       "rf": "RF-IDF-SOBRE-001",
@@ -331,6 +341,41 @@
     }
   ],
   "cenarios_sem_estado": [
+    {
+      "rf": "RF-IDF-AUTH-012",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "O login termina na mesma tela de C01; o que muda é não criar sessão. Provado por teste, sem estado próprio no protótipo (tabela de casos de teste do RF, r33)."
+    },
+    {
+      "rf": "RF-IDF-AUTH-012",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Mesma tela e mesmo texto de C01: o código da recusa é um só (RN-BKO-ACAO-003). Provado por teste, sem estado próprio no protótipo (tabela de casos de teste do RF, r33)."
+    },
+    {
+      "rf": "RF-IDF-AUTH-012",
+      "criterios": [
+        "C05"
+      ],
+      "motivo": "Leva à introdução, que é a tela Login (item `login`). Provado por teste, sem estado próprio no protótipo (tabela de casos de teste do RF, r33)."
+    },
+    {
+      "rf": "RF-IDF-AUTH-012",
+      "criterios": [
+        "C06"
+      ],
+      "motivo": "Leva ao destino do RF-IDF-AUTH-005, que já tem as próprias capturas. Provado por teste, sem estado próprio no protótipo (tabela de casos de teste do RF, r33)."
+    },
+    {
+      "rf": "RF-IDF-AUTH-012",
+      "criterios": [
+        "C07"
+      ],
+      "motivo": "Prova que a tela não aparece: não há estado próprio. Provado por teste, sem estado próprio no protótipo (tabela de casos de teste do RF, r33)."
+    },
     {
       "rf": "RF-IDF-SOBRE-001",
       "criterios": [

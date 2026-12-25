@@ -29,7 +29,7 @@ export const serviceDist = (service: string, side: 'command-side' | 'query-side'
 };
 
 /** Lambda bundles of the assistant (`pnpm --filter @mfp/api-agente build`). */
-export const agentDist = (fn: 'lambda' | 'account-erasure' = 'lambda'): string => {
+export const agentDist = (fn: 'lambda' | 'account-erasure' | 'admin-commands' | 'admin-queries' = 'lambda'): string => {
   const path = join(CODIGO, 'servicos', 'api-agente', 'dist', fn);
   if (!existsSync(join(path, 'index.mjs'))) throw new Error(`Lambda bundle not found at ${path}: run \`pnpm --filter @mfp/api-agente build\` first.`);
   return withoutMocks(path);

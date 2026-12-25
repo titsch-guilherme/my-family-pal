@@ -8,6 +8,7 @@ interface MyContext {
   readonly displayName: string;
   readonly family: {
     readonly familyId: string;
+    readonly name: string;
     readonly memberId: string;
     readonly kind: 'adult' | 'dependent';
     readonly role: 'admin' | 'member' | null;
@@ -39,8 +40,8 @@ export class HttpMemberContextReader implements DependentsReader, MemberContextR
     const context = (await this.#services.query(caller, 'family', 'GetMyContext')) as MyContext | undefined;
     if (!context?.family) return undefined;
     const units = ((await preferred) as MyPreferences | undefined)?.units?.value;
-    const { familyId, memberId, kind, role } = context.family;
-    return { familyId, memberId, displayName: context.displayName, role: kind === 'dependent' ? 'dependent' : (role ?? 'member'), ...(units ? { units } : {}) };
+    const { familyId, name, memberId, kind, role } = context.family;
+    return { familyId, familyName: name, memberId, displayName: context.displayName, role: kind === 'dependent' ? 'dependent' : (role ?? 'member'), ...(units ? { units } : {}) };
   }
 
   async dependentsOf(caller: Caller, { familyId }: MemberContext): Promise<readonly string[]> {

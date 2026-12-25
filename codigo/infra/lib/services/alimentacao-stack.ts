@@ -12,13 +12,16 @@ import * as targets from 'aws-cdk-lib/aws-events-targets';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import type * as kms from 'aws-cdk-lib/aws-kms';
 import type * as lambda from 'aws-cdk-lib/aws-lambda';
+import { SqsEventSource } from 'aws-cdk-lib/aws-lambda-event-sources';
+import * as sqs from 'aws-cdk-lib/aws-sqs';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import { serviceDist } from '../paths.ts';
 import { SERVICE } from './alimentacao-data-stack.ts';
+import { BATCH_WORKER_TIMEOUT, catalogBatches } from './catalog-batches.ts';
 import { eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, type ServiceFunctionFactory } from './cqrs-service.ts';
 import { grantManagement, managementFunctions, managementRoutes, managementVariables, type ManagementAccess, type ManagementFunctions } from './management-access.ts';
-import type { AlarmTarget } from '../observability/alarms.ts';
+import { dlqAlarm, type AlarmTarget } from '../observability/alarms.ts';
 
 export interface AlimentacaoStackProps extends StackProps {
   readonly key: kms.IKey;
@@ -37,8 +40,8 @@ export interface AlimentacaoStackProps extends StackProps {
 const SLUG = 'nutrition';
 /** Served by the operators' functions of the base catalog; the families' functions keep the rest of the slug. */
 const BASE_CATALOG_OPERATIONS: NonNullable<ManagementFunctions['operations']> = {
-  commands: ['AdminUpdateBaseFood'],
-  queries: ['AdminGetBaseFood', 'AdminSearchBaseFoods'],
+  commands: ['AdminApplyCatalogBatch', 'AdminCreateCatalogBatchUpload', 'AdminSubmitCatalogBatch', 'AdminUndoCatalogBatch', 'AdminUpdateBaseFood'],
+  queries: ['AdminGetBaseFood', 'AdminGetCatalogBatch', 'AdminListCatalogBatches', 'AdminSearchBaseFoods'],
 };
 const SOURCE = eventSource(SERVICE);
 /** Identity events: the projector keeps the family directory the service authorizes on (DEC-070 item 5). */
@@ -83,7 +86,7 @@ export class AlimentacaoStack extends Stack {
 
     // Base food catalog load (RF-ALI-ALIMENTO-017, ADR-0074 item 3): applied at deploy, after the functions are up,
     // whenever the artifact packaged with it changes; the same artifact in dev and prod. It writes only `CATALOG#base`
-    // items, which the outbox Pipe does not forward (only `entity = Event`).
+    // and `CATALOG#recipes-base` items (ADR-0074 item 8), which the outbox Pipe does not forward (only `entity = Event`).
     const baseLoad = fn('BaseCatalogLoad', serviceDist(SERVICE, 'command-side', 'base-catalog-load'), 'index.handler', { TABLE_NAME: props.writeTable.tableName }, 900);
     props.writeTable.grantReadWriteData(baseLoad);
     new triggers.Trigger(this, 'BaseCatalogLoadTrigger', { handler: baseLoad, executeAfter: [command, query], timeout: Duration.minutes(15) });
@@ -120,25 +123,37 @@ export class AlimentacaoStack extends Stack {
     // The data of a family, for the operators (RF-BKO-API-004, ADR-0061).
     // The same queries answer what a member has in this module (RF-BKO-VISAO-004).
     if (props.management) {
-      managementFunctions(this, fn, props.management, { service: SERVICE, slug: SLUG, writeTable: props.writeTable, readTable: props.readTable, pseudonym });
-      this.baseCatalogManagement(props.management, props.writeTable, fn, pseudonym);
+      managementFunctions(this, fn, props.management, { service: SERVICE, slug: SLUG, writeTable: props.writeTable, readTable: props.readTable, pseudonym, catalog: true });
+      this.baseCatalogManagement(config, props.management, props, fn, pseudonym);
     }
   }
 
   /** The operators' functions (RF-BKO-CATBASE-*, ADR-0061): apart from the families' ones, with only the base catalog in reach. */
   private baseCatalogManagement(
+    config: EnvConfig,
     management: ManagementAccess,
-    writeTable: dynamodb.ITableV2,
+    { writeTable, key, bus, alarms }: AlimentacaoStackProps,
     fn: ServiceFunctionFactory,
     pseudonym: ReturnType<typeof pseudonymSecretAccess>,
   ): void {
-    const variables = { ...managementVariables(this, management), ...pseudonym.variables };
+    const batches = catalogBatches(this, {
+      prefix: `mfp-${config.name}-${SERVICE}`,
+      origins: (config.backoffice?.logouts ?? []).map((url) => new URL(url).origin),
+      alarms,
+      service: SERVICE,
+    });
+    const variables = { ...managementVariables(this, management), ...batches.variables, ...pseudonym.variables };
     const command = fn('ManagementCommand', serviceDist(SERVICE, 'command-side', 'management'), 'index.handler', { TABLE_NAME: writeTable.tableName, ...variables });
     const query = fn('ManagementQuery', serviceDist(SERVICE, 'query-side', 'management'), 'index.handler', { TABLE_NAME: writeTable.tableName, WRITE_TABLE_NAME: writeTable.tableName, ...variables }, 20);
     for (const [side, handler] of [['command', command], ['query', query]] as const) {
       grantManagement(handler, side, management);
       pseudonym.grantRead(handler);
     }
+    batches.grantStart(command);
+    batches.grantReports(query);
+    const worker = fn('CatalogBatch', serviceDist(SERVICE, 'command-side', 'catalog-batch'), 'index.handler', { TABLE_NAME: writeTable.tableName, ...batches.variables, ...pseudonym.variables }, BATCH_WORKER_TIMEOUT);
+    batches.runWith(worker, key);
+    pseudonym.grantRead(worker);
     // Operators sign in to another pool: whatever goes wrong here, no family's partition is in reach.
     const allow = (handler: lambda.Function, actions: string[], partitions: string[]) =>
       handler.addToRolePolicy(
@@ -148,8 +163,38 @@ export class AlimentacaoStack extends Stack {
           conditions: { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': partitions } },
         }),
       );
-    allow(command, ['GetItem', 'PutItem', 'DeleteItem'], ['CATALOG#*', 'IDEMP#*']);
+    allow(command, ['GetItem', 'PutItem', 'DeleteItem', 'UpdateItem'], ['CATALOG#*', 'IDEMP#*']);
+    allow(worker, ['GetItem', 'BatchGetItem', 'Query', 'PutItem', 'BatchWriteItem', 'DeleteItem'], ['CATALOG#*']);
     allow(query, ['GetItem', 'BatchGetItem', 'Query'], ['CATALOG#*']);
     managementRoutes(management, SLUG, { command, query, operations: BASE_CATALOG_OPERATIONS });
+    this.baseFoodRecipes(config, { writeTable, bus, alarms }, fn, pseudonym);
+  }
+
+  /**
+   * RN-BKO-CATBASE-004: after a correction, the composite foods and recipes that use the item. It waits a minute for more of
+   * them, because finding who uses them costs the same for one item or for a batch.
+   */
+  private baseFoodRecipes(
+    config: EnvConfig,
+    { writeTable, bus, alarms }: Pick<AlimentacaoStackProps, 'writeTable' | 'bus' | 'alarms'>,
+    fn: ServiceFunctionFactory,
+    pseudonym: ReturnType<typeof pseudonymSecretAccess>,
+  ): void {
+    const prefix = `mfp-${config.name}-${SERVICE}`;
+    const recipes = fn('BaseFoodRecipes', serviceDist(SERVICE, 'command-side', 'base-food-recipes'), 'index.handler', { TABLE_NAME: writeTable.tableName, ...pseudonym.variables }, 300);
+    writeTable.grantReadWriteData(recipes);
+    pseudonym.grantRead(recipes);
+    const secure = { encryption: sqs.QueueEncryption.SQS_MANAGED, enforceSSL: true };
+    const dlq = new sqs.Queue(this, 'BaseFoodRecipesDlq', { queueName: `${prefix}-base-food-recipes-dlq`, retentionPeriod: Duration.days(14), ...secure });
+    const queue = new sqs.Queue(this, 'BaseFoodRecipesQueue', { queueName: `${prefix}-base-food-recipes`, visibilityTimeout: Duration.minutes(31), ...secure, deadLetterQueue: { queue: dlq, maxReceiveCount: 5 } });
+    recipes.addEventSource(new SqsEventSource(queue, { batchSize: 1000, maxBatchingWindow: Duration.minutes(1), maxConcurrency: 2 }));
+    new events.Rule(this, 'BaseFoodCorrected', {
+      ruleName: `${prefix}-base-food-recipes`,
+      eventBus: bus,
+      // The seal and the state of an item change no recipe (RN-BKO-CATBASE-005).
+      eventPattern: { source: [SOURCE], detailType: ['mfp.nutrition.BaseFoodChanged.v1'], detail: { data: { change: ['updated'] } } },
+      targets: [new targets.SqsQueue(queue)],
+    });
+    dlqAlarm(this, alarms, 'BaseFoodRecipesDlqAlarm', dlq, `${SERVICE}-base-food-recipes`);
   }
 }
