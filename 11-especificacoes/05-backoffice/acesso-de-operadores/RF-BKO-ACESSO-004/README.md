@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-ACESSO-004
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores]
 afeta: [servico-backoffice, web-admin-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-ACESSO-004 — Reautenticar antes de ação irreversível
@@ -17,7 +17,7 @@ Requisito: [RF-BKO-ACESSO-004](../../../../01-requisitos-funcionais/05-backoffic
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-backoffice` | [servico-backoffice.md](servico-backoffice.md) | em implementação | pronta |
+| `servico-backoffice` | [servico-backoffice.md](servico-backoffice.md) | a atualizar | pronta |
 | `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
@@ -32,4 +32,4 @@ Requisito: [RF-BKO-ACESSO-004](../../../../01-requisitos-funcionais/05-backoffic
 
 ## Design
 
-[Entrar](../../../../05-design/telas/3-aprovado/backoffice/Entrar/README.md), [FichaUsuario](../../../../05-design/telas/3-aprovado/backoffice/FichaUsuario/README.md) · fluxos: [01-atender-suporte](../../../../05-design/fluxos/3-aprovado/backoffice/01-atender-suporte/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, DataTable, Field, InlineConfirm, NavigationRail, SegmentedControl, Sheet, Snackbar
+[Entrar](../../../../05-design/telas/3-aprovado/backoffice/Entrar/README.md), [FichaUsuario](../../../../05-design/telas/3-aprovado/backoffice/FichaUsuario/README.md) · fluxos: [01-atender-suporte](../../../../05-design/fluxos/3-aprovado/backoffice/01-atender-suporte/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Chip, DataTable, Field, InlineConfirm, NavigationRail, SegmentedControl, Sheet, Snackbar

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-MCP-001
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp]
 afeta: [mcp-backoffice, web-admin-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-MCP-001 — Conectar um cliente MCP com o login do operador

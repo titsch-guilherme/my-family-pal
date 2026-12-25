@@ -78,6 +78,8 @@ test('[RF-ALI-ALIMENTO-018] 15 alimento composto', async ({ page, env, accounts 
     await expect(page.getByRole('region', { name: 'Calorias' })).toContainText('73');
     for (const group of ['Café da manhã', 'Lanches']) await tick(page.getByRole('checkbox', { name: group }));
     await save(page).click();
+    // Saving goes back to the list by itself: a search typed before that is lost.
+    await expect(page.getByRole('heading', { level: 1, name: 'Alimentos' })).toBeVisible();
     await openFood(page, LATTE);
     await expect(main(page)).toContainText('1 xícara · 210 g');
     await expect(page.getByRole('region', { name: 'Calorias' })).toContainText('73');

@@ -15,7 +15,7 @@ import type { EnvConfig } from '../envs/_schema.ts';
 import { existsSync, readdirSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { webDist } from './paths.ts';
-import { contentSecurityPolicy, NO_INDEX_HEADER, NO_INDEX_ROBOTS, noIndex, PERMISSIONS_POLICY } from './web-headers.ts';
+import { contentSecurityPolicy, NO_INDEX_HEADER, NO_INDEX_ROBOTS, noIndex, permissionsPolicy } from './web-headers.ts';
 
 export interface EdgeStackProps extends StackProps {
   readonly zone: route53.IHostedZone;
@@ -123,7 +123,7 @@ function handler(event) {
       },
       customHeadersBehavior: {
         customHeaders: [
-          { header: 'Permissions-Policy', value: PERMISSIONS_POLICY, override: true },
+          { header: 'Permissions-Policy', value: permissionsPolicy({ microphone: true }), override: true },
           ...(noIndex(config) ? [{ header: 'X-Robots-Tag', value: NO_INDEX_HEADER, override: true }] : []),
         ],
       },

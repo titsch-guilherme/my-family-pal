@@ -115,6 +115,17 @@ O `servico-tarefas-e-calendario` autoriza pela própria cópia da família, alim
 
 **Prazo em `prod`:** o arquivo do barramento guarda 30 dias. Os eventos de 2026-12-13 começam a sair por volta de 2027-01-12, então o primeiro deploy deste serviço em `prod` precisa acontecer antes. Depois disso, seria preciso uma carga própria a partir do serviço de identidade.
 
+### 3.6 Ligar a cópia imutável da trilha do backoffice num ambiente
+
+A cópia (`DEC-1212`) fica na `mfp-security`, em `mfp-security-backoffice-audit-<env>-<conta>`. O bucket vem antes da função que escreve nele. Em prod, depois do primeiro registro, ninguém apaga nada por 2 anos, nem a AWS: confira o prazo e o modo em `envs/org.ts` antes do passo 1.
+
+1. Com o ok do responsável, implantar a `mfp-security-audit` pelo `deploy-platform.yml` (alvo `security`).
+2. Num PR, pôr `auditArchiveAccount: envVar('MFP_AWS_ACCOUNT_SECURITY', PLACEHOLDER_ACCOUNTS.security)` no `backoffice` de `envs/<env>.ts`. O merge liga o Stream da tabela e a função `mfp-<env>-backoffice-audit-archiver`.
+3. Fazer uma ação no painel. **Passa** se o registro aparecer no bucket em até um minuto, em `<ano>/<mês>/<dia>/`, com `aws s3api get-object-retention` mostrando o prazo.
+4. Tentar apagar essa versão com `aws s3api delete-object --version-id`. **Passa** se a resposta for `AccessDenied`.
+
+O Stream só entrega o que foi gravado depois de ligado. Se a fila `mfp-<env>-backoffice-audit-archiver-dlq` tiver mensagem, corrija a causa e copie de novo os registros do período: a tabela guarda tudo, na partição `DAY#<data>`, e copiar um registro que já está lá não muda nada.
+
 ## 4. Backups e recuperação
 
 - DynamoDB: PITR nas tabelas de `prod` (35 dias); backups sob demanda antes de migrações.

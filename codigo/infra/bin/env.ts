@@ -95,7 +95,9 @@ let backofficeWeb: BackofficeWebStack | undefined;
 if (config.backoffice) {
   const { backoffice } = config;
   const operators = stack('backoffice-identity', 'identity', 'web-admin-app', 'personal', (id) => new BackofficeIdentityStack(app, id, config, backoffice, { env }));
-  const backofficeData = stack('backoffice-data', 'data', 'servico-backoffice', 'personal', (id) => new BackofficeDataStack(app, id, config, data.key, { env }));
+  const backofficeData = stack('backoffice-data', 'data', 'servico-backoffice', 'personal', (id) =>
+    new BackofficeDataStack(app, id, config, data.key, { env, alarms: observability.alarms }),
+  );
   const management = stack('backoffice-api', 'service', 'servico-backoffice', 'personal', (id) =>
     new BackofficeStack(app, id, config, backoffice, {
       env,
@@ -145,7 +147,7 @@ stack('svc-identidade-familia', 'service', 'servico-identidade-familia', 'person
     webAppClient: identity.clients['web-app'],
     managedLoginDomain: identity.domainUrl,
     devices: { android: identity.clients.android, ios: identity.clients.ios, web: identity.clients['web-app'] },
-    management: managementAccess,
+    management: managementAccess && svcData.exports && { ...managementAccess, exports: svcData.exports },
   }),
 );
 const saudeData = stack('svc-saude-data', 'data', 'servico-saude', 'sensitive-health', (id) =>
@@ -158,6 +160,7 @@ stack('svc-saude', 'service', 'servico-saude', 'sensitive-health', (id) =>
     writeTable: saudeData.writeTable,
     readTable: saudeData.readTable,
     bus: messaging.bus,
+    exports: svcData.exports,
     api: api.api,
     authorizer: api.authorizer,
     version,
@@ -195,6 +198,7 @@ const svcAlimentacao = stack('svc-alimentacao', 'service', 'servico-alimentacao'
     readTable: svcAlimentacaoData.readTable,
     brandedTable: svcAlimentacaoData.brandedTable,
     bus: messaging.bus,
+    exports: svcData.exports,
     alarms: observability.alarms,
     api: api.api,
     authorizer: api.authorizer,
@@ -216,6 +220,7 @@ stack('svc-tarefas-e-calendario', 'service', 'servico-tarefas-e-calendario', 'pe
     writeTable: plannerData.writeTable,
     readTable: plannerData.readTable,
     bus: messaging.bus,
+    exports: svcData.exports,
     api: api.api,
     authorizer: api.authorizer,
     version,
@@ -239,6 +244,7 @@ const agentStack = agent
         clients: Object.values(identity.clients),
         apiBaseUrl: api.api.apiEndpoint,
         bus: messaging.bus,
+        exports: svcData.exports,
         alarms: observability.alarms,
         version,
         settings: agent.settings,
