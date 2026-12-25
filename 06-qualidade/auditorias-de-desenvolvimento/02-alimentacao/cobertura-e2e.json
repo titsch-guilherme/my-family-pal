@@ -755,7 +755,8 @@
       "cenario": "C05",
       "titulo": "O guia some com o primeiro cardápio",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-cardapio-da-semana"
     },
     {
       "rf": "RF-ALI-CARDAPIO-013",
@@ -1922,7 +1923,8 @@
       "cenario": "C01",
       "titulo": "Fonte do produto no detalhe",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "19-produto-de-marca"
     },
     {
       "rf": "RF-ALI-ALIMENTO-020",
@@ -1943,7 +1945,8 @@
       "cenario": "C02",
       "titulo": "A cópia da família mantém a fonte",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "19-produto-de-marca"
     },
     {
       "rf": "RF-ALI-ALIMENTO-020",
@@ -1964,7 +1967,8 @@
       "cenario": "C03",
       "titulo": "Alérgenos que a fonte não informa",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "19-produto-de-marca"
     },
     {
       "rf": "RF-ALI-ALIMENTO-020",
@@ -1985,7 +1989,8 @@
       "cenario": "C04",
       "titulo": "Alimento genérico antes do produto de marca",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "19-produto-de-marca"
     },
     {
       "rf": "RF-ALI-RECEITA-001",

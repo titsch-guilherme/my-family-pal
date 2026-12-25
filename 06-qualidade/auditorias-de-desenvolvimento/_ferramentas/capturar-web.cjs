@@ -119,8 +119,8 @@ const puxar = (alvo) => alvo.evaluate(async (el) => {
 
 async function passo(page, p, base) {
   if (p.clicar) return (await localizar(page, p.clicar)).click();
-  // Campo de busca (`type="search"`) tem o papel searchbox.
-  if (p.preencher) return page.getByRole('textbox', { name: p.preencher.campo, exact: true }).or(page.getByRole('searchbox', { name: p.preencher.campo, exact: true })).or(page.locator('input[list]').and(page.getByRole('combobox', { name: p.preencher.campo, exact: true }))).first().fill(p.preencher.valor);
+  // Campo de busca (`type="search"`) tem o papel searchbox. O campo de data não tem papel: vale o rótulo, com o valor `AAAA-MM-DD`.
+  if (p.preencher) return page.getByRole('textbox', { name: p.preencher.campo, exact: true }).or(page.getByRole('searchbox', { name: p.preencher.campo, exact: true })).or(page.locator('input[list]').and(page.getByRole('combobox', { name: p.preencher.campo, exact: true }))).or(page.locator('input[type="date"]').and(page.getByLabel(p.preencher.campo, { exact: true }))).first().fill(p.preencher.valor);
   if (p.marcar) {
     const cb = page.getByRole('checkbox', { name: p.marcar }).or(page.getByRole('switch', { name: p.marcar })).first();
     return cb.check({ force: true }).catch(() => page.getByText(p.marcar, { exact: true }).first().click());
@@ -154,6 +154,10 @@ async function passo(page, p, base) {
   if (p.tocar) return (await localizar(page, p.tocar)).click({ force: true });
   // `{"puxar": "Texto na tela"}`: puxa a lista para atualizar, com o dedo sobre esse texto.
   if (p.puxar) return puxar(page.getByText(p.puxar).first());
+  // `{"opcoes": "Campo"}`: abre a lista de um `select` na própria página. A lista nativa é desenhada pelo sistema, fora da imagem.
+  if (p.opcoes) return page.getByRole('combobox', { name: p.opcoes, exact: true }).evaluate((el) => { el.size = el.options.length; el.style.height = 'auto'; });
+  // `{"voltar": true}`: o voltar do navegador, sem recarregar a página (o que o cenário mudou nos dados simulados continua).
+  if (p.voltar) return page.goBack();
   if (p.ir) return page.goto(/^https?:/.test(p.ir) ? p.ir : base.replace(/\/$/, '') + '/' + p.ir.replace(/^\//, ''), { waitUntil: 'networkidle' });
   if (p.capturar) return undefined; // marca de onde sai a imagem; tratada no laço principal
   throw new Error('passo desconhecido: ' + JSON.stringify(p));
