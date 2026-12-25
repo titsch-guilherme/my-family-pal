@@ -9,6 +9,7 @@ import com.myfamilypal.feature.foods.FoodsWorld
 import com.myfamilypal.feature.foods.latte
 import com.myfamilypal.feature.foods.UNKNOWN_CODE
 import com.myfamilypal.feature.foods.YOGURT_CODE
+import com.myfamilypal.feature.foods.fake.DIARY_TODAY
 import com.myfamilypal.feature.foods.fake.FakePersona
 import com.myfamilypal.feature.foods.noTarget
 import com.myfamilypal.feature.foods.staleTarget
@@ -133,6 +134,19 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             },
             diario("RF-ALI-DIARIO-002", "diario-ontem") { diary(date = "2026-12-11") },
             diario("RF-ALI-DIARIO-002", "diario-futuro") { diary(date = "2026-12-13") },
+            diario("RF-ALI-DIARIO-002", "diario-futuro-sem-cardapio") { diary(member = "marina", date = "2026-12-14") },
+            // The day picked in the platform calendar.
+            diario("RF-ALI-DIARIO-002", "diario-outra-data") {
+                diary()
+                tap("Escolher outra data", substring = true)
+                click("10 de dezembro", substring = true)
+                click("Escolher")
+                top()
+            },
+            diario("RF-ALI-DIARIO-001", "diario-vazio") {
+                world.state.diary.entries = world.state.diary.entries.filterNot { it.memberId == "guilherme" && it.date == DIARY_TODAY }
+                diary()
+            },
             diario("RF-ALI-DIARIO-014", "diario-acima") {
                 world.state.diary.aboveTarget()
                 diary(member = "marina")
@@ -392,6 +406,13 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             alimentos("RF-ALI-ALIMENTO-007", "alimentos-excluir") {
                 detail(PAO_DE_QUEIJO)
                 tap("Mais ações")
+                click("Excluir")
+            },
+            // A food in use: the refusal names the recipes that have it.
+            alimentos("RF-ALI-ALIMENTO-007", "alimentos-excluir-em-uso") {
+                detail(PAO_DE_QUEIJO)
+                tap("Mais ações")
+                click("Excluir")
                 click("Excluir")
             },
         )

@@ -9,6 +9,7 @@ import com.myfamilypal.feature.menu.NEXT_WEEK
 import com.myfamilypal.feature.menu.adapters.inbound.Load
 import com.myfamilypal.feature.menu.adapters.inbound.MenuWeekViewModel
 import com.myfamilypal.feature.menu.domain.Meal
+import com.myfamilypal.feature.menu.domain.MenuStatus
 import com.myfamilypal.feature.menu.domain.ShoppingList
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Rule
@@ -111,6 +112,10 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
             },
             semana("RF-ALI-CARDAPIO-008", "cardapio-semana-passada") { week(LocalDate.of(2026, 11, 30)) },
             interna("RF-ALI-CARDAPIO-011", "cardapio-hoje") { today() },
+            interna("RF-ALI-CARDAPIO-011", "cardapio-hoje-rascunho") {
+                world.state.menus = world.state.menus.mapValues { it.value.copy(status = MenuStatus.Draft) }
+                today()
+            },
             interna("RF-ALI-COMPRAS-002", "compras-lista") { shopping() },
             interna("RF-ALI-COMPRAS-004", "compras-adicionar", comFoco = true) {
                 shopping()

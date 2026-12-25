@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.foods
 
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performTextInput
 import com.myfamilypal.feature.foods.adapters.inbound.FoodsListViewModel
@@ -47,6 +48,16 @@ class RfAliAlimento001Test : FoodsScreenTest() {
         type("i")
         s.exists("Da família (3)")
         s.absent("Nada encontrado", substring = true)
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-001) C04 Favoritos primeiro no Adicionar alimento (DEC-742)`() {
+        s.add(meal = "afternoon_snack")
+        s.type("Buscar alimento ou receita", "iogurte")
+        // The favorite first, then the order of the search, by name.
+        val shown = listOf("Iogurte grego natural", "Iogurte desnatado", "Iogurte natural integral")
+            .sortedBy { compose.onAllNodesWithText(it)[0].fetchSemanticsNode().positionInRoot.y }
+        assertEquals(listOf("Iogurte natural integral", "Iogurte desnatado", "Iogurte grego natural"), shown)
     }
 
     @Test
