@@ -76,6 +76,18 @@
    "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
   },
   {
+   "componente": "servico-tarefas-e-calendario",
+   "nome": "tarefas-command-side",
+   "pasta": "codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side",
+   "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+  },
+  {
+   "componente": "servico-tarefas-e-calendario",
+   "nome": "tarefas-query-side",
+   "pasta": "codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/query-side",
+   "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+  },
+  {
    "componente": "api-agente",
    "nome": "api-agente",
    "pasta": "codigo/servicos/api-agente",
@@ -139,22 +151,6 @@
    "decisao": "DEC-1467",
    "gatilho": "botões de excluir e bloquear na ficha do usuário (frente Implementar as ações de família no backoffice)",
    "motivo": "É a captura `bko-entrar-reautenticar`, que abre pela confirmação de uma ação irreversível."
-  },
-  {
-   "rf": "RF-BKO-ACESSO-004",
-   "componentes": [
-    "web-admin-app"
-   ],
-   "telas": [
-    "FichaUsuario"
-   ],
-   "verificacoes": [
-    "visual",
-    "design"
-   ],
-   "decisao": "DEC-1467",
-   "gatilho": "telas da ficha do usuário (frente Implementar busca e fichas do backoffice)",
-   "motivo": "É a captura `bko-ficha-usuario-ficha`, da tela que o painel ainda não tem."
   },
   {
    "rf": "RF-BKO-CATBASE-001",

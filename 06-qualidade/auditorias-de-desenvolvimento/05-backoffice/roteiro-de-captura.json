@@ -18,12 +18,33 @@
         "web"
       ],
       "web": {
-        "rota": "families?state=resultados",
+        "rota": "families",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome, e-mail, id da família ou do usuário",
+              "valor": "guilherme"
+            }
+          },
+          {
+            "tecla": "Enter"
+          },
+          {
+            "esperar": "3 resultados"
+          },
+          {
+            "desfocar": true
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]"
+      ]
     },
     {
       "id": "bko-busca-vazio",
@@ -38,12 +59,21 @@
         "web"
       ],
       "web": {
-        "rota": "families?state=vazio",
+        "rota": "families",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "esperar": "Busque um usuário"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]"
+      ]
     },
     {
       "id": "bko-busca-sem-resultados",
@@ -60,12 +90,33 @@
         "web"
       ],
       "web": {
-        "rota": "families?state=semResultados",
+        "rota": "families",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome, e-mail, id da família ou do usuário",
+              "valor": "joana"
+            }
+          },
+          {
+            "tecla": "Enter"
+          },
+          {
+            "esperar": "Nada encontrado"
+          },
+          {
+            "desfocar": true
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]"
+      ]
     },
     {
       "id": "bko-busca-leitura",
@@ -83,12 +134,41 @@
         "web"
       ],
       "web": {
-        "rota": "families?state=leitura",
+        "rota": "",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "read-only"
+            }
+          },
+          {
+            "ir": "families"
+          },
+          {
+            "preencher": {
+              "campo": "Nome, e-mail, id da família ou do usuário",
+              "valor": "guilherme"
+            }
+          },
+          {
+            "tecla": "Enter"
+          },
+          {
+            "esperar": "3 resultados"
+          },
+          {
+            "desfocar": true
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]"
+      ]
     },
     {
       "id": "bko-catalogo-lista",
@@ -570,17 +650,135 @@
         "RF-BKO-VISAO-003:C01",
         "RF-BKO-USOIA-005:C01"
       ],
-      "descricao": "Ficha (Marina selecionada)",
+      "descricao": "Ficha (Marina selecionada), aberta pela ficha dela",
       "plataformas": [
         "web"
       ],
       "web": {
-        "rota": "families/fam_7Q2K?state=ficha",
+        "rota": "families/users/usr_M4R1",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "clicar": {
+              "texto": "Família de Guilherme",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Membros (5)"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head > .bko-row",
+        ".bko-col:first-child > .bko-row",
+        ".bko-col:first-child > .mfp-card > .mfp-data-table__wrap",
+        ".bko-col:first-child > .mfp-card .mfp-button--secondary",
+        ".bko-col:first-child > .mfp-card > .mfp-text-body-sm",
+        ".bko-col:nth-child(2) > .mfp-card:nth-child(n+2)"
+      ]
+    },
+    {
+      "id": "bko-ficha-familia-sem-administrador",
+      "tela": "FichaFamilia",
+      "estado": "semAdministrador",
+      "rfs": [
+        "RF-BKO-VISAO-003"
+      ],
+      "criterios": [
+        "RF-BKO-VISAO-003:C03"
+      ],
+      "descricao": "Família sem administrador ativo",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.users-families": "no-active-admin"
+            }
+          },
+          {
+            "ir": "families/users/usr_M4R1"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "clicar": {
+              "texto": "Família de Guilherme",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Membros (5)"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head > .bko-row",
+        ".bko-col:first-child > .bko-row",
+        ".bko-col:first-child > .mfp-card > .mfp-data-table__wrap",
+        ".bko-col:first-child > .mfp-card .mfp-button--secondary",
+        ".bko-col:first-child > .mfp-card > .mfp-text-body-sm",
+        ".bko-col:nth-child(2) > .mfp-card:nth-child(n+2)"
+      ]
     },
     {
       "id": "bko-ficha-familia-membro",
@@ -667,12 +865,65 @@
         "web"
       ],
       "web": {
-        "rota": "families/fam_7Q2K?state=dependente",
+        "rota": "families/users/usr_M4R1",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "clicar": {
+              "texto": "Família de Guilherme",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Membros (5)"
+          },
+          {
+            "clicar": {
+              "texto": "Lia",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Dado de dependente"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head > .bko-row",
+        ".bko-col:first-child > .bko-row",
+        ".bko-col:first-child > .mfp-card > .mfp-data-table__wrap",
+        ".bko-col:first-child > .mfp-card > .mfp-card__actions",
+        ".bko-col:nth-child(2) > .mfp-card:nth-child(n+2)"
+      ]
     },
     {
       "id": "bko-ficha-familia-bloquear-familia",
@@ -1001,12 +1252,75 @@
         "web"
       ],
       "web": {
-        "rota": "families/users/usr_M4R1?state=ficha",
+        "rota": "families/users/usr_M4R1",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head > .bko-row:nth-child(2)",
+        ".mfp-tabs",
+        ".bko-col:nth-child(2)"
+      ]
+    },
+    {
+      "id": "bko-ficha-usuario-motivo",
+      "tela": "FichaUsuario",
+      "estado": "motivo",
+      "rfs": [
+        "RF-BKO-VISAO-002"
+      ],
+      "criterios": [],
+      "descricao": "Abrir a ficha: motivo",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/users/usr_M4R1",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "desfocar": true
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]"
+      ]
     },
     {
       "id": "bko-ficha-usuario-confirmar-bloqueio",

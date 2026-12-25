@@ -14,7 +14,7 @@ export const putFood = (food: FamilyFood, expectedVersion: number): Put => ({
   expectedVersion,
 });
 
-export const foodEvent = (deps: RecipeDeps, food: FamilyFood, type: 'FoodUpdated' | 'FoodCreated', extra: Record<string, unknown> = {}): DomainEvent =>
+export const foodEvent = (deps: Pick<RecipeDeps, 'ids' | 'clock'>, food: FamilyFood, type: 'FoodUpdated' | 'FoodCreated', extra: Record<string, unknown> = {}): DomainEvent =>
   event(type, { eventId: deps.ids.next(), kind: 'food', aggregateId: food.foodId, familyId: food.familyId, now: deps.clock.now(), data: { foodId: food.foodId, ...extra } });
 
 type Made = { readonly kind: 'food'; readonly stored: StoredRecord<FamilyFood> } | { readonly kind: 'recipe'; readonly stored: StoredRecord<Recipe> };

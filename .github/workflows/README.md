@@ -14,7 +14,7 @@ Estrutura **planejada** dos workflows do GitHub Actions. Decisão: [ADR-0036](..
 
 ## Arquivos previstos
 
-| Arquivo | Tipo | Caminhos que o acionam (job `changes`) | Resumo |
+| Arquivo | Tipo | Caminhos que o acionam | Resumo |
 |---|---|---|---|
 | `ci-web-app.yml` | CI | `codigo/apps/web-app/**`, pacotes web, contratos, base | **Ativo** (2026-12-14, cr01 TRV-011). Um job só (`resultado`, `DEC-1691`): shell, cada remote e os pacotes web, achados pelo caminho; typecheck, test, lint (arquitetura, onde existe), build. Chamado também pelo `deploy-dev`. A fazer: contrato de remote, bundle, E2E headless |
 | `ci-e2e.yml` | CI | todo PR e `push` em `main` | **Ativo** (2026-12-14, ADR-0066). Job `caixa-preta`: roda `check-black-box.mjs` de `codigo/e2e-mobile` (com `--base` no PR: a lista LEGACY de fluxos mock só diminui; fluxo fora dela tem de entrar com a conta de teste) e de `codigo/e2e-web`. Só lê arquivos, sem aparelho nem segredo. |
@@ -40,6 +40,7 @@ Estrutura **planejada** dos workflows do GitHub Actions. Decisão: [ADR-0036](..
 
 - Runner **Linux** em todos; nenhum runner macOS e nenhum emulador/simulador. Testes com dispositivo, builds iOS e builds de loja são **locais**, com evidência no PR (templates em [`../PULL_REQUEST_TEMPLATE/`](../PULL_REQUEST_TEMPLATE/)).
 - Apps móveis **não** têm workflow de deploy: distribuição pela Play Console e pelo TestFlight a partir da máquina do desenvolvedor.
-- Filtro de caminho por job `changes` (não por `on.paths`); job final `resultado` sempre reporta e é o check obrigatório. Ele usa `if: ${{ !cancelled() }}`, não `always()`: com `always()`, a execução cancelada por um push mais novo continua na fila até conseguir um runner para esse job. Suíte nova segue igual.
+- Suíte nova nasce num job só, `resultado`, que sempre reporta e é o check obrigatório: um passo olha os caminhos (não `on.paths`) e os seguintes usam `if: ${{ !cancelled() && steps.filter.outputs.<saída> == 'true' }}` (`DEC-1691` e `DEC-1692`). O `ci-infra` e o `ci-app-android` mantêm os jobs `changes`, de verificação e `resultado`; neles, o `resultado` usa `if: ${{ !cancelled() }}`, não `always()`: com `always()`, a execução cancelada por um push mais novo continua na fila até conseguir um runner para esse job.
+- Na `main`, nenhuma suíte cancela a execução em andamento: `cancel-in-progress: ${{ github.event_name == 'pull_request' }}`. Uma roda até o fim e só a mais nova espera, com as mudanças das que ela substituiu (`DEC-1693`).
 - Ações de terceiros fixadas por SHA; `permissions:` mínimas; OIDC sem chaves de acesso (ADR-0009).
 - Prefixo `_` = reutilizável (`workflow_call`); `ci-<componente>` usa o nome do componente igual ao das demais pastas.

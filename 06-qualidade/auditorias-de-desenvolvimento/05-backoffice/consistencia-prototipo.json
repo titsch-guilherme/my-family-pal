@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
-  "sha": "3bbbae168",
-  "base": "d619c775c73dbc16a3012a0d9327dfaf9497fa4f",
-  "gerado_em": "2026-12-25T00:18:05",
+  "sha": "efd9ba479",
+  "base": "c263632469e7080a5f8643716fe8f55a75137a33",
+  "gerado_em": "2026-12-25T00:24:30",
   "telas": {
     "Busca": {
       "hash": "9b8e191e457bf4fb",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "Catalogo": {
-      "hash": "19c81e12b20c6902",
+      "hash": "af71bcc9588d1375",
       "por_tamanho": {
         "compact": {
           "nav": "rail",
@@ -70,7 +70,50 @@
           "estados_diferentes": 2
         }
       },
-      "mudou": {}
+      "mudou": {
+        "lista": [
+          "medium",
+          "compact",
+          "large",
+          "expanded"
+        ],
+        "editar": [
+          "compact",
+          "expanded",
+          "large",
+          "medium"
+        ],
+        "salvo": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "desativar": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "sugestoes": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "recusar": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "leitura": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "Entrar": {
       "hash": "ff5fc097ed875b9f",
@@ -107,7 +150,7 @@
       "mudou": {}
     },
     "FichaFamilia": {
-      "hash": "844ffc4df0d57d5f",
+      "hash": "221e9bcaa51beee1",
       "por_tamanho": {
         "compact": {
           "nav": "rail",
@@ -135,13 +178,13 @@
           "paineis": 2,
           "grade": 2,
           "dock": "",
-          "estados_diferentes": 0
+          "estados_diferentes": 1
         }
       },
       "mudou": {}
     },
     "FichaUsuario": {
-      "hash": "84bc558a04100204",
+      "hash": "fd40ed3c977efed5",
       "por_tamanho": {
         "compact": {
           "nav": "rail",
@@ -169,13 +212,13 @@
           "paineis": 2,
           "grade": 2,
           "dock": "",
-          "estados_diferentes": 3
+          "estados_diferentes": 4
         }
       },
       "mudou": {}
     },
     "Lotes": {
-      "hash": "491098cdc60ae14e",
+      "hash": "c1ad74388587549b",
       "por_tamanho": {
         "compact": {
           "nav": "rail",
@@ -206,41 +249,14 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
-    },
-    "MinhaConta": {
-      "hash": "9b28b985ce3a0902",
-      "por_tamanho": {
-        "compact": {
-          "nav": "rail",
-          "paineis": 1,
-          "grade": 1,
-          "dock": "",
-          "estados_diferentes": 0
-        },
-        "medium": {
-          "nav": "rail",
-          "paineis": 1,
-          "grade": 1,
-          "dock": "",
-          "estados_diferentes": 0
-        },
-        "expanded": {
-          "nav": "rail",
-          "paineis": 1,
-          "grade": 1,
-          "dock": "",
-          "estados_diferentes": 0
-        },
-        "large": {
-          "nav": "gaveta",
-          "paineis": 1,
-          "grade": 1,
-          "dock": "",
-          "estados_diferentes": 0
-        }
-      },
-      "mudou": {}
+      "mudou": {
+        "lista": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "Operadores": {
       "hash": "0fde62b8e6c4bebc",
@@ -345,15 +361,84 @@
       "mudou": {}
     }
   },
-  "escopo": {},
-  "achados": [],
+  "escopo": {
+    "Catalogo": {
+      "rfs": [
+        "RF-BKO-CATBASE-001",
+        "RF-BKO-CATBASE-005",
+        "RF-BKO-CATBASE-006",
+        "RF-BKO-CATBASE-008"
+      ],
+      "capacidades": [
+        "gestao-de-catalogo-base"
+      ],
+      "telas_sem_mudanca": []
+    },
+    "Lotes": {
+      "rfs": [
+        "RF-BKO-CATBASE-002",
+        "RF-BKO-CATBASE-003",
+        "RF-BKO-CATBASE-004",
+        "RF-BKO-CATBASE-007",
+        "RF-BKO-CATBASE-008"
+      ],
+      "capacidades": [
+        "gestao-de-catalogo-base"
+      ],
+      "telas_sem_mudanca": []
+    }
+  },
+  "achados": [
+    {
+      "checagem": "parcial",
+      "tela": "Catalogo",
+      "detalhe": "`mfp-card` \"Arroz branco cozido Energia 128 kcal / 100 g Proteína 2,5 g Carboidrat…\": saiu em Catalogo: salvo@compact, salvo@expanded, salvo@large, salvo@medium; continua como era em Catalogo: desativar@compact, desativar@expanded, desativar@large, desativar@medium, leitura@compact, leitura@expanded (+6)",
+      "onde": [
+        "Catalogo:desativar@compact",
+        "Catalogo:desativar@expanded",
+        "Catalogo:desativar@large",
+        "Catalogo:desativar@medium",
+        "Catalogo:leitura@compact",
+        "Catalogo:leitura@expanded",
+        "Catalogo:leitura@large",
+        "Catalogo:leitura@medium",
+        "Catalogo:lista@compact",
+        "Catalogo:lista@expanded",
+        "Catalogo:lista@large",
+        "Catalogo:lista@medium"
+      ],
+      "ocorrencias": 12,
+      "bloqueia": false
+    },
+    {
+      "checagem": "parcial",
+      "tela": "Catalogo",
+      "detalhe": "`mfp-text-caption` \"ali_00231 · USDA · versão 4\": saiu em Catalogo: salvo@compact, salvo@expanded, salvo@large, salvo@medium; continua como era em Catalogo: desativar@compact, desativar@expanded, desativar@large, desativar@medium, editar@compact, editar@expanded (+10)",
+      "onde": [
+        "Catalogo:desativar@compact",
+        "Catalogo:desativar@expanded",
+        "Catalogo:desativar@large",
+        "Catalogo:desativar@medium",
+        "Catalogo:editar@compact",
+        "Catalogo:editar@expanded",
+        "Catalogo:editar@large",
+        "Catalogo:editar@medium",
+        "Catalogo:leitura@compact",
+        "Catalogo:leitura@expanded",
+        "Catalogo:leitura@large",
+        "Catalogo:leitura@medium"
+      ],
+      "ocorrencias": 16,
+      "bloqueia": false
+    }
+  ],
   "aceitos": [],
   "resumo": {
-    "telas": 10,
-    "celulas": 420,
-    "telas_mudadas": 0,
+    "telas": 9,
+    "celulas": 412,
+    "telas_mudadas": 2,
     "bloqueios": 0,
-    "conferir": 0,
+    "conferir": 2,
     "aceitos": 0
   }
 }
