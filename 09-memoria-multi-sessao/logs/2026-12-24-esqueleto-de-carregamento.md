@@ -11,5 +11,6 @@ resumo: "Esqueleto de carregamento nas telas de alimentação: pronto no web (52
 - **Validação:** execuções E10 (web) e E11 (Android na nuvem, iOS no Mac), que também fecharam o que faltava revalidar desde 2026-12-17.
 - **iPhone (PR 544):** as mesmas telas; execuções E12 a E14.
 - **Android (2026-12-25):** o código do PR 528 foi juntado às telas novas do Android (PRs 708, 732 e 734) e entra pelo PR 738. O filtro "Do app" também vale durante a primeira carga. A barra de seções, a busca e o cabeçalho aparecem desde o começo; recarregar a mesma busca mantém a lista na tela. Execução E15, DIV-1601 e rodada r20 do 00, que só aplica a DEC-1600 às seis linhas do Android.
+- **Achado 3 da revisão do PR 738, corrigido depois:** na Família, o diálogo de renomear aberto durante a primeira carga sumia se a leitura dos membros falhasse. Agora fica aberto, com o que foi digitado. Execução E16.
 - **Falta:** o esqueleto do Início, com a thread dos widgets.
 - Faixa desta thread: 1600 a 1609 para DEC, DIV e PQ.

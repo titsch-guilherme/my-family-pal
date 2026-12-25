@@ -2,7 +2,7 @@
 // default of the app language (RN-IDF-MEMBRO-018). The service keeps grams and millilitres; the screen converts on the
 // way out and on the way in. Nutrients (g, mg, kcal) keep their units.
 
-import { useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { effectiveUnits, getMemberPreferences, shownFood, storedFood, subscribeMemberPreferences, uiLocale, type FoodBase } from '@mfp/web-navigation';
 
 import { t } from './texts.ts';
@@ -47,4 +47,14 @@ export const plainMeasureBase = (measureId: string | undefined): FoodBase | null
 export function useFoodUnits(): 'metric' | 'us' {
   useSyncExternalStore(subscribeMemberPreferences, choice, choice);
   return foodSystem();
+}
+
+/** Calls `restart` when the units change with a form open (the preference read after it, or another tab): a number typed in
+ * grams would become ounces, so the form goes back to the amount it opened with, in the new unit. */
+export function useUnitsChange(restart: () => void): void {
+  const units = useFoodUnits();
+  const [seen, setSeen] = useState(units);
+  if (units === seen) return;
+  setSeen(units);
+  restart();
 }
