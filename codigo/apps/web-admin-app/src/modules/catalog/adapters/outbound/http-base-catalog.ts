@@ -1,5 +1,4 @@
 // The base catalog in the management API (codigo/contratos/nutrition/admin).
-import { queryPath } from '@mfp/contracts';
 import { command, query, type HttpClient } from '@mfp/web-networking';
 import {
   PAGE_SIZE,
@@ -109,15 +108,6 @@ const suggestionOf = (dto: SuggestionDto): FoodSuggestion => {
   };
 };
 
-/** JSON in base64url: the term may be personal data, and the URL is kept by logs and by the browser (DEC-437). */
-const headerParams = (params: object): string => {
-  const bytes = new TextEncoder().encode(JSON.stringify(params));
-  return btoa(String.fromCharCode(...bytes))
-    .replaceAll('+', '-')
-    .replaceAll('/', '_')
-    .replaceAll('=', '');
-};
-
 export function createHttpBaseCatalog(http: HttpClient): BaseCatalog {
   const bodyOf = ({ itemId, version, changes, labelChecked, reason }: ItemRevision) => ({
     baseFoodId: itemId,
@@ -129,14 +119,15 @@ export function createHttpBaseCatalog(http: HttpClient): BaseCatalog {
   return {
     async search(filter, options) {
       const { term, ...criteria } = filter;
-      const { data } = await http.request<{ readonly items: readonly SummaryDto[]; readonly total: number; readonly nextCursor: string | null }>({
-        method: 'GET',
-        path: queryPath('nutrition', 1, 'AdminSearchBaseFoods'),
-        query: { ...criteria, limit: options?.limit ?? PAGE_SIZE, ...(options?.cursor ? { cursor: options.cursor } : {}) },
-        ...(term ? { headers: { 'X-Mfp-Admin-Params': headerParams({ term }) } } : {}),
+      const page = await query<{ readonly items: readonly SummaryDto[]; readonly total: number; readonly nextCursor: string | null }>(http, {
+        service: 'nutrition',
+        name: 'AdminSearchBaseFoods',
+        params: { ...criteria, limit: options?.limit ?? PAGE_SIZE, ...(options?.cursor ? { cursor: options.cursor } : {}) },
+        // The term may be personal data, and logs keep the URL (DEC-437).
+        ...(term ? { sensitiveParams: { term } } : {}),
         ...(options?.signal ? { signal: options.signal } : {}),
       });
-      return { ...data, items: data.items.map(summaryOf) };
+      return { ...page, items: page.items.map(summaryOf) };
     },
     async get(itemId, options) {
       const { item, history } = await query<{ readonly item: ItemDto; readonly history: readonly EntryDto[] }>(http, {
