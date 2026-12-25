@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar
 afeta: []
 rf: RF-ALI-DIARIO-008
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-13
+atualizado: 2026-12-25
 ---
 
 # Validação — RF-ALI-DIARIO-008 Editar e remover um registro
@@ -63,7 +63,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Editar a quantidade | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-008.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Editar a quantidade | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario008Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C01 Editar a quantidade | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario008Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C01 Editar a quantidade | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-008.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Editar a quantidade | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-008.test.tsx` | Local (Vitest) | E3 | passou |
 | C02 Mover para outra refeição | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-008.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Mover para outra refeição | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario008Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C02 Mover para outra refeição | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario008Tests.swift` | Local (swift test, macOS) | E2 | passou |
@@ -81,6 +81,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2026-12-25 | `34865fcf` | Local (Vitest e capturas do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#737; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

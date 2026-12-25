@@ -61,6 +61,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Semana passada | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio008Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C02 Semana passada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio008Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Semana passada | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-008.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Deslizar para mudar a semana (decidido em 2026-12-16, DEC-526) | ali | — | N/A — cenário de tela, sem command nem consulta própria no serviço (DEC-117) | — | — | — |
 | C03 Deslizar para mudar a semana (decidido em 2026-12-16, DEC-526) | and, ios |  |  |  |  |  |
 | C03 Deslizar para mudar a semana (decidido em 2026-12-16, DEC-526) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio008Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C03 Deslizar para mudar a semana (decidido em 2026-12-16, DEC-526) | web | N/A | N/A — o gesto é só dos apps (tabela de casos de teste); no web, as setas e o seletor mudam a semana | — | — | — |

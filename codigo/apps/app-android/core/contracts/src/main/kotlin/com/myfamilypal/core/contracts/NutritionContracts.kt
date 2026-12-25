@@ -375,6 +375,34 @@ data class UpdateRecipeBody(
 @Serializable data class RecipeRefBody(val familyId: String, val recipeId: String)
 @Serializable data class RecipeIdResult(val recipeId: String)
 
+/** A recipe of the app (base recipe catalog); [familyRecipeId] is the family's copy, while there is one (RF-ALI-RECEITA-010). */
+@Serializable
+data class BaseRecipeItemDto(
+    val baseRecipeId: String,
+    val name: String,
+    val perServing: MacrosDto,
+    val servings: Int,
+    val meals: List<String> = emptyList(),
+    val allergens: List<String>? = null,
+    val familyRecipeId: String? = null,
+)
+
+@Serializable data class BaseRecipePageDto(val items: List<BaseRecipeItemDto> = emptyList(), val nextCursor: String? = null)
+
+@Serializable
+data class BaseRecipeDetailDto(
+    val baseRecipeId: String,
+    val name: String,
+    val servings: Int,
+    val meals: List<String> = emptyList(),
+    val ingredients: List<RecipeIngredientDto> = emptyList(),
+    val perServing: MacrosDto,
+    val allergens: List<String>? = null,
+    val familyRecipeId: String? = null,
+)
+
+@Serializable data class AddRecipeToFamilyBody(val familyId: String, val baseRecipeId: String, val locale: String? = null)
+
 // ------------------------------------------------------------------------------------------------- menu
 
 @Serializable data class MenuServingDto(val memberId: String, val servings: Double, val manual: Boolean? = null)
@@ -413,6 +441,9 @@ data class WeeklyMenuDto(
 @Serializable data class MenuGuideStepDto(val step: String, val done: Boolean, val count: Int, val required: Int, val memberId: String? = null)
 @Serializable data class MenuSetupGuideDto(val visible: Boolean, val completedSteps: Int = 0, val steps: List<MenuGuideStepDto> = emptyList())
 @Serializable data class DismissMenuSetupGuideBody(val familyId: String)
+
+/** CMD-DismissMenuWarnings (RN-ALI-CARDAPIO-015): only for the member, until the menu changes. */
+@Serializable data class DismissMenuWarningsBody(val familyId: String, val menuId: String, val warnings: List<String>)
 
 // ------------------------------------------------------------------------------------------------- shopping list
 
@@ -470,6 +501,9 @@ object NutritionContracts {
     val createRecipe = c("CreateRecipe")
     val updateRecipe = c("UpdateRecipe")
     val deleteRecipe = c("DeleteRecipe")
+    val searchBaseRecipes = q("SearchBaseRecipes")
+    val getBaseRecipe = q("GetBaseRecipe")
+    val addRecipeToFamily = c("AddRecipeToFamily")
 
     val getWeeklyMenu = q("GetWeeklyMenu")
     val generateWeeklyMenu = c("GenerateWeeklyMenu")
@@ -479,6 +513,7 @@ object NutritionContracts {
     val duplicateWeeklyMenu = c("DuplicateWeeklyMenu")
     val getMenuSetupGuide = q("GetMenuSetupGuide")
     val dismissMenuSetupGuide = c("DismissMenuSetupGuide")
+    val dismissMenuWarnings = c("DismissMenuWarnings")
 
     val getShoppingList = q("GetShoppingList")
     val prepareShoppingList = c("PrepareShoppingList")
