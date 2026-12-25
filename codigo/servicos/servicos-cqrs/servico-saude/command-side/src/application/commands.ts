@@ -1,15 +1,17 @@
 import { normalizeVideoLink } from '@mfp/contracts/health/video-link.ts';
 import type { Actor, CommandOutput, IdempotencyContext } from '@mfp/service-kit';
 import { ConflictError, DomainError, ForbiddenError } from '@mfp/service-kit/errors';
-import { actingMember } from '../domain/access.ts';
+import { actingMember, assertFamilyExists } from '../domain/access.ts';
 import * as exercises from '../domain/exercises.ts';
 import * as goals from '../domain/goals.ts';
 import type { Locale } from '../domain/catalogs.ts';
 import type { AnyDoc, DirectoryMember, DocKey, DocKind, FamilyDirectory, Session, SessionExercise, SessionSet } from '../domain/model.ts';
+import { compareInstants } from '../domain/local-date.ts';
 import * as profiles from '../domain/profile.ts';
 import { setTrainingDefaults, type TrainingDefaultsInput } from '../domain/training-defaults.ts';
 import * as sessions from '../domain/sessions.ts';
 import { finishSummary } from '../domain/summary.ts';
+import { TEAM } from '../domain/team.ts';
 import { versionsOf } from '../domain/versions.ts';
 import { Work, type Change } from '../domain/work.ts';
 import { logPlansInForce } from '../domain/plan-log.ts';
@@ -31,6 +33,11 @@ export interface CommandDeps {
   readonly directory: MemberDirectory;
   readonly clock: Clock;
   readonly ids: IdGenerator;
+  /**
+   * Set only by the operators' mirrors (`admin-mirror.ts`): the same use cases, for an operator the management API already
+   * let in instead of for a member of the family (ADR-0061 item 2).
+   */
+  readonly actsAs?: 'team';
 }
 
 /** What every command receives from the HTTP adapter. */
@@ -123,6 +130,13 @@ const commitChange = async (
 /** For commands whose contract answers only `aggregateId`. */
 const none = (): undefined => undefined;
 
+/** Who acts in the family. In a mirror of the operators, the team stands for an adult. */
+const memberActing = ({ actsAs }: CommandDeps, directory: FamilyDirectory | undefined, actor: Actor): DirectoryMember => {
+  if (actsAs !== 'team') return actingMember(directory, actor.userId);
+  assertFamilyExists(directory);
+  return TEAM;
+};
+
 /**
  * Runs one command: authorizes the acting member on the service's own family projection, reads the documents,
  * applies the rule and commits documents + outbox + idempotency in one transaction. A concurrent change is retried on
@@ -130,12 +144,12 @@ const none = (): undefined => undefined;
  */
 const run = async <R>(deps: CommandDeps, envelope: CommandEnvelope, plan: Plan<R>): Promise<CommandOutput> => {
   const { actor } = envelope;
-  if (actor.type !== 'user' && actor.type !== 'assistant') {
+  if (deps.actsAs !== 'team' && actor.type !== 'user' && actor.type !== 'assistant') {
     throw new ForbiddenError('Operação permitida só a membros da família.', 'user-required');
   }
   for (let attempt = 1; ; attempt += 1) {
     const directory = await deps.directory.get(plan.familyId);
-    const member = actingMember(directory, actor.userId);
+    const member = memberActing(deps, directory, actor);
     const docs = (await plan.load(deps.repo)).filter((d): d is AnyDoc => d !== undefined);
     const work = new Work({ now: deps.clock.now(), timeZone: envelope.timeZone, newId: () => deps.ids.next() }, plan.familyId, docs);
     const result = plan.apply(work, directory as FamilyDirectory, member);
@@ -212,7 +226,7 @@ const lastSetsByExercise = (docs: ReadonlyArray<AnyDoc>, memberId: string): Map<
   const last = new Map<string, ReadonlyArray<SessionSet>>();
   const done = docs
     .filter((d) => d.kind === 'SESSION' && d.memberId === memberId && d.status === 'completed')
-    .sort((a, b) => ((a as { performedAt: string }).performedAt < (b as { performedAt: string }).performedAt ? -1 : 1));
+    .sort((a, b) => compareInstants((a as { performedAt: string }).performedAt, (b as { performedAt: string }).performedAt));
   for (const doc of done) {
     if (doc.kind !== 'SESSION') continue;
     for (const e of doc.exercises) {
