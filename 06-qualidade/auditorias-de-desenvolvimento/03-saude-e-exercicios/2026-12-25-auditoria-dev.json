@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
   "titulo": "03-saude-e-exercicios",
-  "gerado_em": "2026-12-25T03:45:02",
-  "sha": "81fe34cda6",
+  "gerado_em": "2026-12-25T03:45:45",
+  "sha": "89d66efae2",
   "rfs": [
     {
       "id": "RF-SAU-EXERCICIO-001",
@@ -10953,12 +10953,19 @@
           "onde": "Local (JVM, Gradle)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#282"
+        },
+        {
+          "id": "E10",
+          "data": "2026-12-25",
+          "sha": "81fe34cda",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "[PR 695](https://github.com/titsch-guilherme/my-family-pal/pull/695); `createdBy` no plano ativo do `GetWorkoutPlan`; command-side 299, query-side 177"
         }
       ],
       "a_revalidar": [
         "app-android",
         "app-ios",
-        "servico-saude",
         "web-app"
       ],
       "base_adiada": {},
@@ -10966,7 +10973,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: RN `RN-SAU-TREINO-010` 063a3319→1642deef; Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` 605ca1d8→0e14380c; Tela `saude-e-exercicios/TreinosPlano` b6970de6→ae9fbef8; Componente `ActionDock` falta em ios; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em ios; Componente `SetRow` falta em ios; Componente `Sheet` falta em ios; Componente `Snackbar` 40edabe7→4043294f → critérios C01, C02, C03, C04"
+        "a revalidar: RN `RN-SAU-TREINO-010` falta em and, ios, web; Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` falta em and, ios, web; Tela `saude-e-exercicios/TreinosPlano` falta em and, ios, web; Componente `ActionDock` falta em ios; Componente `Chip` falta em and, ios, web; Componente `NavigationRail` falta em ios; Componente `SetRow` falta em ios; Componente `Sheet` falta em ios; Componente `Snackbar` falta em and, ios, web → critérios C01, C02, C03, C04"
       ],
       "testes": {
         "servico-saude": [
@@ -11163,7 +11170,7 @@
               "nivel": "unidade",
               "teste": "`codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E3",
+              "execucao": "E10",
               "resultado": "passou"
             },
             {
@@ -11239,7 +11246,7 @@
               "nivel": "unidade",
               "teste": "`codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E3",
+              "execucao": "E10",
               "resultado": "passou"
             },
             {
@@ -11315,7 +11322,7 @@
               "nivel": "unidade",
               "teste": "`codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E3",
+              "execucao": "E10",
               "resultado": "passou"
             },
             {
@@ -11391,7 +11398,7 @@
               "nivel": "unidade",
               "teste": "`codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E3",
+              "execucao": "E10",
               "resultado": "passou"
             },
             {
@@ -11453,7 +11460,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: RN `RN-SAU-TREINO-010` 063a3319→1642deef; Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` 605ca1d8→0e14380c; Tela `saude-e-exercicios/TreinosPlano` b6970de6→ae9fbef8; Componente `ActionDock` falta em ios; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em ios; Componente `SetRow` falta em ios; Componente `Sheet` falta em ios; Componente `Snackbar` 40edabe7→4043294f → critérios C01, C02, C03, C04"
+          "detalhe": "a revalidar: RN `RN-SAU-TREINO-010` falta em and, ios, web; Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` falta em and, ios, web; Tela `saude-e-exercicios/TreinosPlano` falta em and, ios, web; Componente `ActionDock` falta em ios; Componente `Chip` falta em and, ios, web; Componente `NavigationRail` falta em ios; Componente `SetRow` falta em ios; Componente `Sheet` falta em ios; Componente `Snackbar` falta em and, ios, web → critérios C01, C02, C03, C04"
         },
         {
           "chave": "criterios",
@@ -11471,7 +11478,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: RN `RN-SAU-TREINO-010` 063a3319→1642deef; Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` 605ca1d8→0e14380c; Tela `saude-e-exercicios/TreinosPlano` b6970de6→ae9fbef8"
+          "detalhe": "a revalidar: RN `RN-SAU-TREINO-010` falta em and, ios, web; Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` falta em and, ios, web; Tela `saude-e-exercicios/TreinosPlano` falta em and, ios, web"
         },
         {
           "chave": "execucao",
@@ -13131,12 +13138,19 @@
           "onde": "Local (JVM, Gradle)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#282"
+        },
+        {
+          "id": "E11",
+          "data": "2026-12-25",
+          "sha": "81fe34cda",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "[PR 695](https://github.com/titsch-guilherme/my-family-pal/pull/695); `createdBy` no plano ativo do `GetWorkoutPlan`; command-side 299, query-side 177"
         }
       ],
       "a_revalidar": [
         "app-android",
         "app-ios",
-        "servico-saude",
         "web-app"
       ],
       "base_adiada": {},
@@ -13144,7 +13158,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` 041a970c→719619f9; Contrato `codigo/contratos/health/queries/ListWorkouts.v1.json` e97b21aa→7eb3bb68; Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` a7987878→836b0155; Tela `saude-e-exercicios/TreinosPlano` b6970de6→ae9fbef8; Componente `ActionDock` falta em ios; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em ios; Componente `SetRow` falta em ios; Componente `Sheet` falta em ios; Componente `Snackbar` 40edabe7→4043294f → critérios C01, C02, C03"
+        "a revalidar: Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` falta em and, ios, web; Contrato `codigo/contratos/health/queries/ListWorkouts.v1.json` falta em and, ios, web; Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` falta em and, ios, web; Tela `saude-e-exercicios/TreinosPlano` falta em and, ios, web; Componente `ActionDock` falta em ios; Componente `Chip` falta em and, ios, web; Componente `NavigationRail` falta em ios; Componente `SetRow` falta em ios; Componente `Sheet` falta em ios; Componente `Snackbar` falta em and, ios, web → critérios C01, C02, C03"
       ],
       "testes": {
         "servico-saude": [
@@ -13235,7 +13249,7 @@
               "nivel": "unidade",
               "teste": "`codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E4",
+              "execucao": "E11",
               "resultado": "passou"
             },
             {
@@ -13302,7 +13316,7 @@
               "nivel": "unidade",
               "teste": "`codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E4",
+              "execucao": "E11",
               "resultado": "passou"
             },
             {
@@ -13356,7 +13370,7 @@
               "nivel": "unidade",
               "teste": "`codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E4",
+              "execucao": "E11",
               "resultado": "passou"
             },
             {
@@ -13418,7 +13432,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` 041a970c→719619f9; Contrato `codigo/contratos/health/queries/ListWorkouts.v1.json` e97b21aa→7eb3bb68; Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` a7987878→836b0155; Tela `saude-e-exercicios/TreinosPlano` b6970de6→ae9fbef8; Componente `ActionDock` falta em ios; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em ios; Componente `SetRow` falta em ios; Componente `Sheet` falta em ios; Componente `Snackbar` 40edabe7→4043294f → critérios C01, C02, C03"
+          "detalhe": "a revalidar: Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` falta em and, ios, web; Contrato `codigo/contratos/health/queries/ListWorkouts.v1.json` falta em and, ios, web; Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` falta em and, ios, web; Tela `saude-e-exercicios/TreinosPlano` falta em and, ios, web; Componente `ActionDock` falta em ios; Componente `Chip` falta em and, ios, web; Componente `NavigationRail` falta em ios; Componente `SetRow` falta em ios; Componente `Sheet` falta em ios; Componente `Snackbar` falta em and, ios, web → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -13436,7 +13450,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` 041a970c→719619f9; Contrato `codigo/contratos/health/queries/ListWorkouts.v1.json` e97b21aa→7eb3bb68; Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` a7987878→836b0155"
+          "detalhe": "a revalidar: Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` falta em and, ios, web; Contrato `codigo/contratos/health/queries/ListWorkouts.v1.json` falta em and, ios, web; Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` falta em and, ios, web"
         },
         {
           "chave": "execucao",
@@ -14000,12 +14014,19 @@
           "onde": "Local Linux (nuvem): Vitest (serviço: command-side 245, query-side 100; web-app: workouts 301, goals 116, ui-web 92), teclado e capturas no Chromium",
           "resultado": "passou",
           "evidencia": "branch `claude/treinos-novo-treino` (TRE-06 a TRE-09 e TRE-12 no serviço e no web); PR a abrir"
+        },
+        {
+          "id": "E12",
+          "data": "2026-12-25",
+          "sha": "81fe34cda",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "[PR 695](https://github.com/titsch-guilherme/my-family-pal/pull/695); `createdBy` no plano ativo do `GetWorkoutPlan`; command-side 299, query-side 177"
         }
       ],
       "a_revalidar": [
         "app-android",
         "app-ios",
-        "servico-saude",
         "web-app"
       ],
       "base_adiada": {},
@@ -14013,7 +14034,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` 47967893→0e14380c; Componente `Snackbar` 40edabe7→4043294f → critérios C01, C02, C03, C04, C05, C06, C07, C08, C09"
+        "a revalidar: Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` falta em and, ios, web; Componente `Snackbar` falta em and, ios, web → critérios C01, C02, C03, C04, C05, C06, C07, C08, C09"
       ],
       "testes": {
         "servico-saude": [
@@ -14302,7 +14323,7 @@
               "nivel": "unidade",
               "teste": "`codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E11",
+              "execucao": "E12",
               "resultado": "passou"
             },
             {
@@ -14379,7 +14400,7 @@
               "nivel": "unidade",
               "teste": "`codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E11",
+              "execucao": "E12",
               "resultado": "passou"
             },
             {
@@ -14433,7 +14454,7 @@
               "nivel": "unidade",
               "teste": "`codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E11",
+              "execucao": "E12",
               "resultado": "passou"
             },
             {
@@ -14487,7 +14508,7 @@
               "nivel": "unidade",
               "teste": "`codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E11",
+              "execucao": "E12",
               "resultado": "passou"
             },
             {
@@ -14564,7 +14585,7 @@
               "nivel": "unidade",
               "teste": "`codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E11",
+              "execucao": "E12",
               "resultado": "passou"
             },
             {
@@ -14618,7 +14639,7 @@
               "nivel": "unidade",
               "teste": "`codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E11",
+              "execucao": "E12",
               "resultado": "passou"
             },
             {
@@ -14672,7 +14693,7 @@
               "nivel": "unidade",
               "teste": "`codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E11",
+              "execucao": "E12",
               "resultado": "passou"
             },
             {
@@ -14726,7 +14747,7 @@
               "nivel": "unidade",
               "teste": "`codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts`",
               "onde": "Local (Vitest)",
-              "execucao": "E11",
+              "execucao": "E12",
               "resultado": "passou"
             },
             {
@@ -14854,7 +14875,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` 47967893→0e14380c; Componente `Snackbar` 40edabe7→4043294f → critérios C01, C02, C03, C04, C05, C06, C07, C08, C09"
+          "detalhe": "a revalidar: Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` falta em and, ios, web; Componente `Snackbar` falta em and, ios, web → critérios C01, C02, C03, C04, C05, C06, C07, C08, C09"
         },
         {
           "chave": "criterios",
@@ -14872,7 +14893,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` 47967893→0e14380c; Componente `Snackbar` 40edabe7→4043294f"
+          "detalhe": "a revalidar: Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` falta em and, ios, web; Componente `Snackbar` falta em and, ios, web"
         },
         {
           "chave": "execucao",
