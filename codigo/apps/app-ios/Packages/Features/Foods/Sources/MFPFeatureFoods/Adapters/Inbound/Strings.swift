@@ -20,8 +20,10 @@ enum T {
     static var commonMainAction: String { pick("Ação principal", "Main action") }
     static var foodsTitle: String { pick("Alimentos", "Foods") }
     static var navNutrition: String { pick("Alimentação", "Nutrition") }
+    static func shellLoadingModule(_ module: String) -> String { pick("Carregando \(module)…", "Loading \(module)…") }
     static var foodsEmpty: String { pick("Nenhum alimento cadastrado", "No foods yet") }
     static var foodsPlaceholderBody: String { pick("Catálogo de alimentos e macros por membro.", "Food catalog and macros per member.") }
+    static var dataOfflineAction: String { pick("Sem conexão. Tente quando estiver online", "Offline. Try again when you're online") }
     static var nutritionBreakfast: String { pick("Café da manhã", "Breakfast") }
     static var nutritionLunch: String { pick("Almoço", "Lunch") }
     static var nutritionAfternoonSnack: String { pick("Lanche da tarde", "Afternoon snack") }
@@ -129,6 +131,8 @@ enum T {
     static var foodsEmptyFamilyBody: String { pick("Busque no catálogo base ou cadastre um alimento com os valores do rótulo.", "Search the base catalog or create a food with the values on the label.") }
     static var foodsLiquidHint: String { pick("líquido, medido em mililitros", "liquid, measured in milliliters") }
     static var foodsSourceBaseVerified: String { pick("Fonte: catálogo base (USDA FoodData Central, domínio público), conferido pela equipe.", "Source: base catalog (USDA FoodData Central, public domain), reviewed by our team.") }
+    static var foodsSourceOff: String { pick("Fonte: Open Food Facts (ODbL).", "Source: Open Food Facts (ODbL).") }
+    static var foodsSourceOffVerified: String { pick("Fonte: Open Food Facts (ODbL), conferido pela equipe.", "Source: Open Food Facts (ODbL), reviewed by our team.") }
     static var foodsSourceBase: String { pick("Fonte: USDA FoodData Central (domínio público).", "Source: USDA FoodData Central (public domain).") }
     static var foodsBaseReadOnly: String { pick("Alimentos do catálogo base não podem ser alterados. Adicione à família para usar com as suas medidas e marcar alérgenos.", "Base catalog foods can't be changed. Add it to the family to use your own measures and mark allergens.") }
     static var foodsAddToFamily: String { pick("Adicionar ao catálogo da família", "Add to the family catalog") }

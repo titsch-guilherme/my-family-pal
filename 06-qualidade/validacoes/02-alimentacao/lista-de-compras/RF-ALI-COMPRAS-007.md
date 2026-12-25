@@ -52,14 +52,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Limpar e desfazer | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C01 Limpar e desfazer | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-007.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Limpar não pede tudo de novo | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-007.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Limpar não pede tudo de novo | and | N/A | N/A — regra do serviço, provada em `ali` | — | — | — |
 | C02 Limpar não pede tudo de novo | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C02 Limpar não pede tudo de novo | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C03 Comprado antigo some sozinho | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-007.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Comprado antigo some sozinho | and | N/A | N/A — regra do serviço, provada em `ali` | — | — | — |
 | C03 Comprado antigo some sozinho | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C03 Comprado antigo some sozinho | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
-| C01 Limpar e desfazer | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras007Test.kt` | Local (JVM, Gradle) | E3 | passou |
 
 ## 2. Execuções
 
@@ -69,7 +66,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `0289b969` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475; `command-side` 214 de 214 e `query-side` 190 de 190 |
 | E2 | 2026-12-24 | `0793f8e7` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475; módulo `menu` do web-app 84 de 84 |
-| E3 | 2026-12-24 | `550f48a51` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#601; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2026-12-24 | `40ab6e4d` | dev | passou | PR titsch-guilherme/my-family-pal#634; site e API de dev (entrega `a7b552f0`): jornada web `14-lista-de-compras` passou inteira, com os casos E2E deste RF no web |
+| E4 | 2026-12-25 | `b6611159` | dev | passou | PR titsch-guilherme/my-family-pal#634; suíte web do 02 no site de dev (entrega `d619c775`), 15 de 15, com a jornada `14-lista-de-compras` |
 
 ## 3. RNF verificados junto
 

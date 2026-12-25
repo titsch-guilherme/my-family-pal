@@ -7,7 +7,7 @@ rf: RF-TAR-ESTRELA-002
 componente: web-app
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/estrelas-e-recompensas/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [web-app]
-base: f9270d2c1930d036
+base: 65e6ef9ab1af4b3b
 atualizado: 2026-12-24
 ---
 
@@ -298,7 +298,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm --filter "./apps/web-app/**" run "/^(typecheck|test|lint)$/"` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/08-tarefas-e-calendario/estrelas-e-recompensas/RF-TAR-ESTRELA-002.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-TAR-ESTRELA-002 --componentes tar,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
+- **Registro de validação:** [RF-TAR-ESTRELA-002.md](../../../../06-qualidade/validacoes/08-tarefas-e-calendario/estrelas-e-recompensas/RF-TAR-ESTRELA-002.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-TAR-ESTRELA-002 --componentes tar,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-app.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -318,7 +318,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-TAR-ESTRELA-004` | `95de167a5d8032af` |
 | RN | `RN-TAR-ESTRELA-005` | `a09b679c9f39c20c` |
 | Contrato | `codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json` | `f9902715ccd367d0` |
-| Contrato | `codigo/contratos/planner/commands/ReopenTaskOccurrence.v1.json` | `ebcad12e4181b5df` |
+| Contrato | `codigo/contratos/planner/commands/ReopenTaskOccurrence.v1.json` | `0f73be24b99c9645` |
 | Contrato | `codigo/contratos/planner/events/StarsChanged.v1.json` | `fc2accd63338b6b7` |
 | Tela | `tarefas-e-calendario/Estrelas` | `859a521bc4944eba` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -348,3 +348,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json` (fc52644c→f9902715) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/planner/commands/ReopenTaskOccurrence.v1.json` (ebcad12e→0f73be24) |

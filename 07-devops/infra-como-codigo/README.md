@@ -9,7 +9,7 @@ aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 
 # Infraestrutura como código
 
-Como a infraestrutura descrita em [`03-arquitetura/01-sistema/07-infraestrutura`](../../03-arquitetura/01-sistema/07-infraestrutura/README.md) é provisionada. Ferramenta: **AWS CDK v2 em TypeScript** ([ADR-0008](../../03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md); confirmada pelo responsável, PQ-106). Região única: **`us-east-1`** ([ADR-0002](../../03-arquitetura/01-sistema/02-decisoes-adr/0002-regiao-aws-primaria.md), PQ-067). Orçamentos: **`dev` US$ 20/mês, `prod` US$ 50/mês** (PQ-068, RNF-CUSTOS-009). Código em [`codigo/infra`](../../codigo/infra/README.md).
+Como a infraestrutura descrita em [`03-arquitetura/01-sistema/07-infraestrutura`](../../03-arquitetura/01-sistema/07-infraestrutura/README.md) é provisionada. Ferramenta: **AWS CDK v2 em TypeScript** ([ADR-0008](../../03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md); confirmada pelo responsável, PQ-106). Região única: **`us-east-1`** ([ADR-0002](../../03-arquitetura/01-sistema/02-decisoes-adr/0002-regiao-aws-primaria.md), PQ-067). Orçamentos: **`dev` US$ 40/mês, `prod` US$ 50/mês** (PQ-068, RNF-CUSTOS-009). Código em [`codigo/infra`](../../codigo/infra/README.md).
 
 ## 1. Princípios
 
@@ -108,6 +108,7 @@ A organização, as contas, os permission sets e os Budgets foram criados pelo c
 | 6 | Log archive, GuardDuty, Access Analyzer e alarmes na `mfp-security` (antes da trilha) | `deploy-platform.yml` com `target: security` |
 | 7 | OIDC e CI da conta de gerenciamento, trilha organizacional e alarmes | `npx cdk deploy -a "node bin/org.ts" mfp-org-management` (depois, `deploy-platform.yml` com `target: org`) |
 | 8 | Zona apex na `mfp-shared` com a delegação de `dev` | `deploy-platform.yml` com `target: shared`. A troca dos servidores de nome no GoDaddy é outro passo, com `--dry-run` e ok ([`dominio-e-dns`](../dominio-e-dns/README.md)) |
+| 8.1 | Bucket das cargas grandes na `mfp-shared` (`mfp-shared-loads`, ADR-0074), antes da primeira execução do `publicar-carga.yml` | `deploy-platform.yml` com `target: shared` |
 | 9 | Guardrails: criar sem anexar, depois `nonprod`, observar alguns dias, depois `all` | `mfp-org-guardrails` com `guardrails.stage` em `envs/org.ts` (`detached` → `nonprod` → `all`), cada estágio num PR com ok |
 | 10 | Tags de alocação de custo (`env`, `component`, `layer`), quando já houver custo com elas | `aws ce update-cost-allocation-tags-status --profile mfp-management ...` |
 
@@ -203,4 +204,4 @@ Se esses recursos crescerem, avaliar OpenTofu só para eles (novo ADR).
 
 1. E-mails raiz das contas AWS (um alias por conta) e quem os recebe.
 2. Transferir o registro do domínio para o Route 53 Domains?
-3. ~~Valores iniciais de orçamento por ambiente.~~ Respondida (PQ-068): `dev` US$ 20/mês, `prod` US$ 50/mês.
+3. ~~Valores iniciais de orçamento por ambiente.~~ Respondida (PQ-068): `dev` US$ 40/mês, `prod` US$ 50/mês.

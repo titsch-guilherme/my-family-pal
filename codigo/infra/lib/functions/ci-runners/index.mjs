@@ -10,6 +10,10 @@ const MAX = Number(process.env.MAX_RUNNERS);
 const TYPES = process.env.INSTANCE_TYPES.split(',');
 const SUBNETS = process.env.SUBNETS.split(',');
 
+const PAGE = 50;
+/** Runs looked at in a minute: 40 are 2,400 calls an hour, of the 5,000 the token has. */
+const MAX_READ = 40;
+
 const ec2 = new EC2Client({});
 const secrets = new SecretsManagerClient({});
 
@@ -31,17 +35,27 @@ const github = (token) => async (method, path, body) => {
   return response.status === 204 ? undefined : response.json();
 };
 
-/** Stops at MAX: more would not change what is started. */
+/** Runs of one status, oldest first, the order in which GitHub hands them out. It lists the newest first, in pages. */
+const oldestRuns = async function* (api, status) {
+  const page = (n) => api('GET', `actions/workflows/${WORKFLOW}/runs?status=${status}&per_page=${PAGE}&page=${n}`);
+  const first = await page(1);
+  for (let n = Math.ceil(first.total_count / PAGE); n > 0; n -= 1) {
+    const { workflow_runs: runs } = n === 1 ? first : await page(n);
+    yield* runs.toReversed();
+  }
+};
+
+/** Stops at MAX, since more would not change what is started, and at MAX_READ, to stay under the hourly limit of the token. */
 const queuedJobs = async (api) => {
   let queued = 0;
-  for (const status of ['queued', 'in_progress']) {
-    const { workflow_runs: runs } = await api('GET', `actions/workflows/${WORKFLOW}/runs?status=${status}&per_page=50`);
-    // Oldest first, the order in which GitHub hands them out.
-    for (const run of runs.reverse()) {
+  let read = 0;
+  for (const status of ['in_progress', 'queued']) {
+    for await (const run of oldestRuns(api, status)) {
       if (run.head_repository?.full_name !== REPOSITORY) continue;
       const { jobs } = await api('GET', `actions/runs/${run.id}/jobs?per_page=100`);
       queued += wantedJobs(run, jobs, { repository: REPOSITORY, label: LABEL }).length;
-      if (queued >= MAX) return queued;
+      read += 1;
+      if (queued >= MAX || read >= MAX_READ) return queued;
     }
   }
   return queued;

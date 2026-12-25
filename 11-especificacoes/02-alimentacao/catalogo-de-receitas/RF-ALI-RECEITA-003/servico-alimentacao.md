@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-RECEITA-003-servico-alimentacao
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: thread Implementar módulo de alimentação
 rf: RF-ALI-RECEITA-003
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: e2d3cc621a1f069d
-atualizado: 2026-12-13
+base: 103204fa858f58c3
+atualizado: 2026-12-25
 ---
 
 # RF-ALI-RECEITA-003 · servico-alimentacao — Criar receita
@@ -98,8 +98,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-RECEITA-002` | `1736e8a53488fd98` |
 | RN | `RN-ALI-RECEITA-003` | `bc6f9f5ccc756bae` |
 | RN | `RN-ALI-RECEITA-007` | `4517d3a412af9bbc` |
-| Contrato | `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` | `14214927ee611ab4` |
-| Contrato | `codigo/contratos/nutrition/events/RecipeCreated.v1.json` | `bc8c2e71650df47b` |
+| Contrato | `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` | `2e1fd4831be42988` |
+| Contrato | `codigo/contratos/nutrition/events/RecipeCreated.v1.json` | `23987f975eb68651` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -115,3 +115,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` (7ec318fb→14214927) |
 | 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |
+| 2026-12-18 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` (14214927→75b812f8) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` (75b812f8→2e1fd483) |
+| 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/events/RecipeCreated.v1.json` (bc8c2e71→23987f97) |

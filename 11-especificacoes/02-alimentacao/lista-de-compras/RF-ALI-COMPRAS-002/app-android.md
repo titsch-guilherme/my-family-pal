@@ -63,14 +63,12 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|---|---|
 | Cardapio | compact | TabBar (inferior) (6 estado(s) diferem) | 1 | — | botão de largura total | o próprio |
 | Cardapio | medium | NavigationRail | 1 | 3 colunas | botão alinhado ao fim | o próprio |
-| Cardapio | expanded | NavigationRail (7 estado(s) diferem) | 1 | 3 colunas | botão alinhado ao fim | o próprio |
-| Cardapio | large | rail expandido (gaveta) (7 estado(s) diferem) | 1 | 3 colunas | botão alinhado ao fim | o próprio |
+| Cardapio | expanded | NavigationRail (8 estado(s) diferem) | 1 | 3 colunas | botão alinhado ao fim | o próprio |
+| Cardapio | large | rail expandido (gaveta) (8 estado(s) diferem) | 1 | 3 colunas | botão alinhado ao fim | o próprio |
 | ListaDeCompras | compact | sem navegação | 1 | — | — | o próprio |
 | ListaDeCompras | medium | NavigationRail | 1 | — | — | o próprio |
 | ListaDeCompras | expanded | NavigationRail | 1 | — | — | o próprio |
 | ListaDeCompras | large | rail expandido (gaveta) | 1 | — | — | o próprio |
-
-- Cardapio: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -221,6 +219,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-1220** (2026-12-23): (Faixa DEC-1220 a DEC-1239 da lista de compras.) **Lista de compras automática, simples como uma nota de lista.** Os ingredientes entram sozinhos quando o cardápio da semana é aprovado. Todo membro com conta, inclusive o dependente, edita a lista. Marcar exige conexão, como no resto do app. Os alimentos do dia a dia…
 - **DEC-1520** (2026-12-24): **Foto HEIC é convertida para JPEG no aparelho.** O modelo no Bedrock lê JPEG e PNG, e não HEIC (pergunta em aberto do ADR-0055). O app já redesenha toda foto para reduzi-la a 2.048 px e tirar os metadados, e grava o resultado em JPEG. O contrato continua listando `image/heic`, mas o serviço recusa o pedido de envio…
 - **DEC-1550** (2026-12-24): **O app diz de que plataforma é o pedido ao assistente, num cabeçalho.** `X-Client-Platform` com `web`, `android` ou `ios`, no mesmo formato do `X-Time-Zone` (DEC-120); sem ele vale `web`, e outro valor é 400. O serviço usa para duas regras já aprovadas: o botão "Abrir leitor" só sai no Android e no iOS, porque o we…
+- **DEC-1563** (2026-12-24): **Os favoritos de alimentos e receitas são da família, não de cada membro.** O que um membro marca ou desmarca vale para todos; os recentes continuam de cada membro. O C03 do `RF-ALI-DIARIO-009` passa de "Favoritos são de cada membro" para "Favoritos são da família" e continua pedindo captura. Escolhas da thread, di… _(vigente; as escolhas da thread estão a revisar)_
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 

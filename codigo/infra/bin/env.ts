@@ -88,13 +88,15 @@ const svcData = stack('svc-identidade-familia-data', 'data', 'servico-identidade
 // Operational feature flags (ADR-0013): AWS AppConfig, with the values of `codigo/contratos/flags/flags.json`.
 const flags = stack('flags', 'service', 'platform', 'internal', (id) => new FlagsStack(app, id, config, { env }));
 const identity = stack('identity', 'identity', 'platform', 'personal', (id) =>
-  new IdentityStack(app, id, config, { env, key: data.key, readTable: svcData.readTable, writeTable: svcData.writeTable, flags }),
+  new IdentityStack(app, id, config, { env, key: data.key, readTable: svcData.readTable, writeTable: svcData.writeTable, timelineTable: svcData.timelineTable, flags }),
 );
 let managementAccess: ManagementAccess | undefined;
 if (config.backoffice) {
   const { backoffice } = config;
   const operators = stack('backoffice-identity', 'identity', 'web-admin-app', 'personal', (id) => new BackofficeIdentityStack(app, id, config, backoffice, { env }));
-  const backofficeData = stack('backoffice-data', 'data', 'servico-backoffice', 'personal', (id) => new BackofficeDataStack(app, id, config, data.key, { env }));
+  const backofficeData = stack('backoffice-data', 'data', 'servico-backoffice', 'personal', (id) =>
+    new BackofficeDataStack(app, id, config, data.key, { env, alarms: observability.alarms }),
+  );
   const management = stack('backoffice-api', 'service', 'servico-backoffice', 'personal', (id) =>
     new BackofficeStack(app, id, config, backoffice, {
       env,
@@ -104,6 +106,7 @@ if (config.backoffice) {
       mcpClients: operators.mcpClients,
       controlTable: backofficeData.controlTable,
       auditTable: backofficeData.auditTable,
+      exportBucket: backofficeData.exportBucket,
       version,
     }),
   );
@@ -131,6 +134,7 @@ stack('svc-identidade-familia', 'service', 'servico-identidade-familia', 'person
     key: data.key,
     writeTable: svcData.writeTable,
     readTable: svcData.readTable,
+    timelineTable: svcData.timelineTable,
     bus: messaging.bus,
     api: api.api,
     authorizer: api.authorizer,
@@ -141,7 +145,7 @@ stack('svc-identidade-familia', 'service', 'servico-identidade-familia', 'person
     webAppClient: identity.clients['web-app'],
     managedLoginDomain: identity.domainUrl,
     devices: { android: identity.clients.android, ios: identity.clients.ios, web: identity.clients['web-app'] },
-    management: managementAccess,
+    management: managementAccess && svcData.exports && { ...managementAccess, exports: svcData.exports },
   }),
 );
 const saudeData = stack('svc-saude-data', 'data', 'servico-saude', 'sensitive-health', (id) =>
@@ -154,10 +158,12 @@ stack('svc-saude', 'service', 'servico-saude', 'sensitive-health', (id) =>
     writeTable: saudeData.writeTable,
     readTable: saudeData.readTable,
     bus: messaging.bus,
+    exports: svcData.exports,
     api: api.api,
     authorizer: api.authorizer,
     version,
     alarms: observability.alarms,
+    management: managementAccess,
   }),
 );
 
@@ -188,11 +194,14 @@ stack('svc-alimentacao', 'service', 'servico-alimentacao', 'personal', (id) =>
     key: data.key,
     writeTable: svcAlimentacaoData.writeTable,
     readTable: svcAlimentacaoData.readTable,
+    brandedTable: svcAlimentacaoData.brandedTable,
     bus: messaging.bus,
+    exports: svcData.exports,
     alarms: observability.alarms,
     api: api.api,
     authorizer: api.authorizer,
     version,
+    management: managementAccess,
   }),
 );
 
@@ -207,6 +216,7 @@ stack('svc-tarefas-e-calendario', 'service', 'servico-tarefas-e-calendario', 'pe
     writeTable: plannerData.writeTable,
     readTable: plannerData.readTable,
     bus: messaging.bus,
+    exports: svcData.exports,
     api: api.api,
     authorizer: api.authorizer,
     version,
@@ -224,14 +234,17 @@ const agentStack = agent
         env,
         key: data.key,
         table: agent.data.table,
+        sharedTable: agent.data.sharedTable,
         photos: agent.data.photos,
         userPool: identity.userPool,
         clients: Object.values(identity.clients),
         apiBaseUrl: api.api.apiEndpoint,
         bus: messaging.bus,
+        exports: svcData.exports,
         alarms: observability.alarms,
         version,
         settings: agent.settings,
+        management: managementAccess,
       }),
     )
   : undefined;

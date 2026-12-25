@@ -9,11 +9,14 @@ import getMenuSetupGuide from '@mfp/contracts/nutrition/queries/GetMenuSetupGuid
 import getHomeNutritionSummary from '@mfp/contracts/nutrition/queries/GetHomeNutritionSummary.v1.json' with { type: 'json' };
 import getShoppingList from '@mfp/contracts/nutrition/queries/GetShoppingList.v1.json' with { type: 'json' };
 import getRecipe from '@mfp/contracts/nutrition/queries/GetRecipe.v1.json' with { type: 'json' };
+import getBaseRecipe from '@mfp/contracts/nutrition/queries/GetBaseRecipe.v1.json' with { type: 'json' };
+import searchBaseRecipes from '@mfp/contracts/nutrition/queries/SearchBaseRecipes.v1.json' with { type: 'json' };
 import searchRecipes from '@mfp/contracts/nutrition/queries/SearchRecipes.v1.json' with { type: 'json' };
 import calculateSuggestedMacroTargets from '@mfp/contracts/nutrition/queries/CalculateSuggestedMacroTargets.v1.json' with { type: 'json' };
 import searchFoods from '@mfp/contracts/nutrition/queries/SearchFoods.v1.json' with { type: 'json' };
 import { timeZoneOf } from '../../../domain/local-date.ts';
 import { registerQuery, type JsonSchema, type ServiceApp } from '@mfp/service-kit';
+import type { Locale } from '../../../domain/food-view.ts';
 import type { Meal } from '../../../domain/recipe-view.ts';
 import type { SuggestionQuery } from '../../../application/suggested-queries.ts';
 import type { QueryHandlers } from '../../../main/container.ts';
@@ -27,6 +30,7 @@ interface SearchParams {
   readonly text?: string;
   readonly category?: string;
   readonly cursor?: string;
+  readonly locale?: 'pt-BR' | 'en-US';
 }
 
 /** HTTP inbound adapter: query string -> use case. No business rule here. */
@@ -38,7 +42,7 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers): v
     querySchema: params(searchFoods),
     handler: ({ actor, query }) => handlers.searchFoods({ actor, ...query }),
   });
-  registerQuery<{ familyId: string; foodId: string }, unknown>(app, {
+  registerQuery<{ familyId: string; foodId: string; locale?: 'pt-BR' | 'en-US' }, unknown>(app, {
     ...base,
     name: 'GetFood',
     querySchema: params(getFood),
@@ -56,13 +60,13 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers): v
     querySchema: params(getFoodDiary),
     handler: ({ actor, query, request }) => handlers.getFoodDiary({ actor, timeZone: timeZoneOf(request.headers['x-time-zone']), ...query }),
   });
-  registerQuery<{ familyId: string; memberId: string }, unknown>(app, {
+  registerQuery<{ familyId: string; memberId: string; locale?: 'pt-BR' | 'en-US' }, unknown>(app, {
     ...base,
     name: 'ListRecentAndFavoriteItems',
     querySchema: params(listRecentAndFavoriteItems),
     handler: ({ actor, query, request }) => handlers.listRecentAndFavoriteItems({ actor, timeZone: timeZoneOf(request.headers['x-time-zone']), ...query }),
   });
-  registerQuery<{ familyId: string; memberId: string; includeHistory?: boolean }, unknown>(app, {
+  registerQuery<{ familyId: string; memberId: string; includeHistory?: boolean; locale?: 'pt-BR' | 'en-US' }, unknown>(app, {
     ...base,
     name: 'GetMemberMacroTargets',
     querySchema: params(getMemberMacroTargets),
@@ -91,6 +95,18 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers): v
     name: 'GetRecipe',
     querySchema: params(getRecipe),
     handler: ({ actor, query, request }) => handlers.getRecipe({ actor, timeZone: timeZoneOf(request.headers['x-time-zone']), ...query }),
+  });
+  registerQuery<{ familyId: string; text?: string; meal?: Meal; cursor?: string; locale?: Locale }, unknown>(app, {
+    ...base,
+    name: 'SearchBaseRecipes',
+    querySchema: params(searchBaseRecipes),
+    handler: ({ actor, query }) => handlers.searchBaseRecipes({ actor, ...query }),
+  });
+  registerQuery<{ familyId: string; baseRecipeId: string; locale?: Locale }, unknown>(app, {
+    ...base,
+    name: 'GetBaseRecipe',
+    querySchema: params(getBaseRecipe),
+    handler: ({ actor, query }) => handlers.getBaseRecipe({ actor, ...query }),
   });
   registerQuery<{ familyId: string; weekStart?: string; date?: string }, unknown>(app, {
     ...base,

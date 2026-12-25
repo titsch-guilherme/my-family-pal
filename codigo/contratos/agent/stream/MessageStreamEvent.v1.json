@@ -1081,11 +1081,44 @@
                 "action": {
                   "type": "string",
                   "enum": [
+                    "start",
                     "log_set",
                     "finish",
                     "discard"
                   ],
                   "description": "O que o app aplica na sessão de treino."
+                },
+                "workoutId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "description": "Só em `start`: o treino a começar; `null` é treino livre. O app cria a sessão com `sessionId` (DEC-1539)."
+                },
+                "target": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "memberId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "description": "Identificador opaco (ULID)."
+                    },
+                    "displayName": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60,
+                      "description": "Nome de exibição do membro."
+                    }
+                  },
+                  "required": [
+                    "memberId",
+                    "displayName"
+                  ],
+                  "description": "Só em `start`: de quem é o treino, quando não é do próprio usuário do chat."
                 },
                 "set": {
                   "type": "object",
@@ -1102,7 +1135,7 @@
                     "weightKg": {
                       "type": "number",
                       "minimum": 0,
-                      "maximum": 1000
+                      "maximum": 999
                     },
                     "reps": {
                       "type": "integer",

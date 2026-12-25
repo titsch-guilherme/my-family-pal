@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-TAR-QUADRO-005-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Escrever o módulo de tarefas e calendário da família
 rf: RF-TAR-QUADRO-005
 componente: web-app
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/quadro-de-tarefas/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [web-app]
-base: f2a999c91e0cac9e
+base: 6280f2074f64485f
 atualizado: 2026-12-24
 ---
 
@@ -337,7 +337,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-TAR-QUADRO-012` | `4546c39752440606` |
 | RN | `RN-TAR-QUADRO-013` | `e120ca7a1e1b0834` |
 | Contrato | `codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json` | `f9902715ccd367d0` |
-| Contrato | `codigo/contratos/planner/commands/ReopenTaskOccurrence.v1.json` | `ebcad12e4181b5df` |
+| Contrato | `codigo/contratos/planner/commands/ReopenTaskOccurrence.v1.json` | `0f73be24b99c9645` |
 | Contrato | `codigo/contratos/planner/events/TaskOccurrenceCompleted.v1.json` | `6c953cf0b9429135` |
 | Contrato | `codigo/contratos/planner/events/TaskOccurrenceReopened.v1.json` | `c5fbf3ed8c79b0a3` |
 | Tela | `tarefas-e-calendario/QuadroTarefas` | `5aa19e79dfaea0e1` |
@@ -375,3 +375,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/planner/commands/CompleteTaskOccurrence.v1.json` (fc52644c→f9902715) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/planner/commands/ReopenTaskOccurrence.v1.json` (ebcad12e→0f73be24) |
+| 2026-12-24 | status a fazer → em implementação | Escrever o módulo de tarefas e calendário da família |

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-API-005
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/api-de-gestao]
 afeta: [servico-identidade-familia, servico-alimentacao, servico-saude, web-admin-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-API-005 — Gerir alimentos, metas e restrições pela API
@@ -18,7 +18,7 @@ Requisito: [RF-BKO-API-005](../../../../01-requisitos-funcionais/05-backoffice/c
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | pronta |
-| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a fazer | pronta |
+| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a atualizar | pronta |
 | `servico-saude` | [servico-saude.md](servico-saude.md) | a fazer | pronta |
 | `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | pronta |
 

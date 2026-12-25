@@ -1,10 +1,11 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { CONTENT_NOTICE, downloadsIn, type Answer, type Download } from '../domain/answer.ts';
 import type { CallBudget } from '../domain/call-budget.ts';
-import { ToolFailure, failureOf, passkeyRequired, rateLimited, reasonRequired, serviceUnavailable } from '../domain/failure.ts';
+import { ToolFailure, failureOf, passkeyMissing, rateLimited, reasonRequired, serviceUnavailable } from '../domain/failure.ts';
 import type { Operation, Tool } from '../domain/tool.ts';
 import type { ManagementApi } from '../ports/management-api.ts';
 import type { Operator } from '../ports/operator-authenticator.ts';
+import type { OperatorPasskeys } from '../ports/operator-passkeys.ts';
 
 export type Arguments = Readonly<Record<string, unknown>>;
 
@@ -38,15 +39,27 @@ const operationFor = (tool: Tool, args: Arguments): [Operation, Arguments] => {
   return [operation, rest];
 };
 
+export interface CallToolDeps {
+  readonly api: ManagementApi;
+  readonly passkeys: OperatorPasskeys;
+  readonly budget: CallBudget;
+  /** Page of the dashboard that approves the action of a confirmation. */
+  readonly approvalUrl: (confirmationId: string) => string;
+  readonly now?: (() => number) | undefined;
+}
+
 /**
  * Runs a tool as one call to the management API, with the operator's own token. There is no rule here: the API checks the
  * role, the reason, the confirmation and the passkey again, and a refusal is in its audit trail.
  */
 export const createCallTool =
-  (api: ManagementApi, budget: CallBudget, now: () => number = Date.now) =>
+  ({ api, passkeys, budget, approvalUrl, now = Date.now }: CallToolDeps) =>
   async ({ tool, args, operator, correlationId, traceparent }: Call): Promise<CallOutcome> => {
     const wait = budget.spend(operator.id, now());
     if (wait !== undefined) throw rateLimited(wait);
+
+    // The login lets the operator skip the passkey, so whoever has none yet is stopped here, as in the panel (DEC-1210).
+    if (!(await passkeys.has(operator, { correlationId, traceparent }))) throw passkeyMissing();
 
     const [operation, parameters] = operationFor(tool, args);
     if (operation.reasonRequired && !parameters.reason) throw reasonRequired();
@@ -55,8 +68,6 @@ export const createCallTool =
     const twoStep = operation.confirmation === 'two-step';
     const confirmationId = twoStep && typeof parameters.confirmationId === 'string' ? parameters.confirmationId : undefined;
     const isPreview = twoStep && confirmationId === undefined;
-    // The API would take a recent sign-in of the client, which is good for any action. Here the passkey is for one (DEC-1460).
-    if (operation.needsPasskey && !isPreview) throw passkeyRequired();
 
     const send = () => {
       if (operation.method === 'GET') {
@@ -70,7 +81,7 @@ export const createCallTool =
 
     const answer = await send();
     if (!answer) throw serviceUnavailable(confirmationId !== undefined);
-    if (answer.status !== 200) throw failureOf(answer, operation, confirmationId !== undefined);
+    if (answer.status !== 200) throw failureOf(answer, operation, confirmationId === undefined ? undefined : approvalUrl(confirmationId));
 
     const data = operation.method === 'GET' ? answer.body : ((answer.body as { readonly result?: unknown } | undefined)?.result ?? {});
     return { answer: { kind: isPreview ? 'preview' : 'result', notice: CONTENT_NOTICE, data }, downloads: isPreview ? [] : downloadsIn(data) };

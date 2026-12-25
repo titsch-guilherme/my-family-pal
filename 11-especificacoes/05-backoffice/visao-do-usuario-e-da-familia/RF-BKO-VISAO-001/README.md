@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-VISAO-001
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/visao-do-usuario-e-da-familia]
 afeta: [servico-identidade-familia, servico-alimentacao, servico-saude, web-admin-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-VISAO-001 — Buscar usuário ou família
@@ -20,7 +20,7 @@ Requisito: [RF-BKO-VISAO-001](../../../../01-requisitos-funcionais/05-backoffice
 | `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | em implementação | pronta |
 | `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a fazer | pronta |
 | `servico-saude` | [servico-saude.md](servico-saude.md) | a fazer | pronta |
-| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | pronta |
+| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | em implementação | pronta |
 
 ## Contratos (costura entre componentes)
 

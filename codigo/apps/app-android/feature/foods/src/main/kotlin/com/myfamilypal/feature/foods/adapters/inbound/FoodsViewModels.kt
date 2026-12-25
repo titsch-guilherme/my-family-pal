@@ -13,6 +13,7 @@ import com.myfamilypal.feature.foods.application.FoodsUseCases
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
 import com.myfamilypal.feature.foods.domain.FoodDetail
 import com.myfamilypal.feature.foods.domain.FoodForm
+import com.myfamilypal.feature.foods.domain.FoodIngredient
 import com.myfamilypal.feature.foods.domain.FoodSource
 import com.myfamilypal.feature.foods.domain.FoodSummary
 import com.myfamilypal.feature.foods.domain.FoodsContext
@@ -20,6 +21,7 @@ import com.myfamilypal.feature.foods.domain.FormField
 import com.myfamilypal.feature.foods.domain.Measure
 import com.myfamilypal.feature.foods.domain.MenuMealGroup
 import com.myfamilypal.feature.foods.domain.NewMeasure
+import com.myfamilypal.feature.foods.domain.compositeErrors
 import com.myfamilypal.feature.foods.domain.validate
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -65,6 +67,9 @@ sealed interface FoodsNotice {
     data object TargetsRemoved : FoodsNotice
     data object RestrictionsSaved : FoodsNotice
     data class Logged(val count: Int, val name: String?, val meal: com.myfamilypal.feature.foods.domain.Meal) : FoodsNotice
+
+    /** A change tapped offline (RN-ALI-DIARIO-019): "Sem conexão. Tente quando estiver online"; nothing is queued. */
+    data object Offline : FoodsNotice
 }
 
 sealed interface FoodsEffect {
@@ -335,17 +340,21 @@ class FoodDetailViewModel @Inject constructor(private val diary: DiaryUseCases, 
 
 // ----------------------------------------------------------------------------------------------- form
 
-/** RF-ALI-ALIMENTO-005, -006, -011, -016: one form for create (per 100 or per label serving) and edit (per 100). */
+/** RF-ALI-ALIMENTO-005, -006, -011, -016, -018: one form for create (per 100, per label serving or by ingredients) and edit. */
 @HiltViewModel
 class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: FoodsChanges, private val createdFood: CreatedFood) : FoodsBaseViewModel(useCases, changes) {
     data class Content(val context: FoodsContext, val foodId: String?, val initial: FoodForm, val form: FoodForm, val submitted: Boolean = false) {
         val editing get() = foodId != null
-        val validation get() = form.validate()
-        val shownErrors get() = if (submitted) validation.errors else emptyMap()
+        val errors get() = if (form.composite) form.compositeErrors() else form.validate().errors
+        val shownErrors get() = if (submitted) errors else emptyMap()
+
+        /** A composite food needs an ingredient (RF-ALI-ALIMENTO-018 C06). */
+        val canSave get() = !form.composite || form.ingredients.isNotEmpty()
     }
 
     private val _state = MutableStateFlow<Load<Content>>(Load.Loading)
     val state: StateFlow<Load<Content>> = _state.asStateFlow()
+    val picker = FoodPicker(useCases, viewModelScope)
     private var loaded = false
     private var barcode: String? = null
     private var forRecipe = false
@@ -384,16 +393,26 @@ class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: Fo
         _state.value = Load.Ready(c.copy(form = change(c.form)))
     }
 
+    /** "Adicionar ingrediente" (RF-ALI-ALIMENTO-018): opens the picker without the food being edited. */
+    fun addIngredient() {
+        val c = (state.value as? Load.Ready)?.value ?: return
+        picker.open(c.context, exclude = c.foodId)
+    }
+
+    fun ingredientChosen(ingredient: FoodIngredient) {
+        edit { it.copy(ingredients = it.ingredients + ingredient) }
+        picker.close()
+    }
+
     /** Validates; returns the first field with an error, for the screen to focus, or saves. */
     fun save(): FormField? {
         val c = (state.value as? Load.Ready)?.value ?: return null
         _state.value = Load.Ready(c.copy(submitted = true))
-        val validation = c.form.validate()
-        if (validation.input == null) return validation.errors.keys.firstOrNull()
+        if (!c.canSave || c.errors.isNotEmpty()) return c.errors.keys.firstOrNull()
         run({ useCases.save(c.context, c.form, c.foodId) }) { id ->
             val code = barcode
             if (forRecipe) createdFood.give(id)
-            changes.changed(if (code != null && c.foodId == null && c.form.barcode.trim() == code) FoodsNotice.CreatedWithCode(code) else FoodsNotice.Saved)
+            changes.changed(if (code != null && c.foodId == null && !c.form.composite && c.form.barcode.trim() == code) FoodsNotice.CreatedWithCode(code) else FoodsNotice.Saved)
             emit(FoodsEffect.Back)
         }
         return null

@@ -1,4 +1,5 @@
 import type { AnswerEvent, Choice, Conversation, Decision, Feedback, Resolution, UndoResult } from './conversation.ts';
+import type { SessionContext } from './workout.ts';
 
 export interface AssistantStart {
   readonly availability: 'available' | 'limit_reached' | 'paused' | 'unavailable';
@@ -7,6 +8,8 @@ export interface AssistantStart {
   readonly actingAs: { readonly memberId: string; readonly displayName: string };
   /** Ids of the suggestions the role allows, in the order to show them (RN-IA-CONVERSA-007). */
   readonly suggestions: readonly string[];
+  /** Whether this person can send photos in this environment (RN-IA-CONVERSA-018). */
+  readonly photoInput: boolean;
 }
 
 export interface ConversationSummary {
@@ -35,11 +38,27 @@ export interface AssistantRequest {
   readonly conversationId?: string;
   /** Same id when sending again: the service answers the same request once. */
   readonly clientMessageId: string;
+  /** Empty only with a photo. */
   readonly text: string;
+  /** Already reduced on the device, without metadata. Sent each time the request is: the service deletes it once read. */
+  readonly photo?: Blob;
+  /** The text came from the dictation, reviewed by the person. No audio is ever sent (ADR-0064). */
+  readonly dictated?: boolean;
   readonly suggestionId?: string;
   /** The touch on a button: `text` is what it says, and only shows on the screen. */
   readonly choice?: Choice;
   readonly locale: 'pt-BR' | 'en-US';
+  /** What is on the workout panel, only in the workout mode (ADR-0065). */
+  readonly sessionContext?: SessionContext;
+}
+
+/** An invite to be sent by the person. */
+export interface SharedInvite {
+  readonly url: string;
+  readonly name: string;
+  /** `link`: to join the account of a dependent to the profile they already have. */
+  readonly type: 'join' | 'link';
+  readonly expiresAt: string;
 }
 
 /** The person has no family, or was removed from it: the assistant is not for them (RF-IA-CONVERSA-001). */
@@ -65,7 +84,14 @@ export interface AssistantGateway {
   deleteConversation(conversationId: string): Promise<void>;
   deleteAllConversations(): Promise<void>;
   /** The answer as it arrives. Fails when the request is not accepted or the connection falls, with `ConversationGoneError` as above. */
-  send(request: AssistantRequest, options?: { readonly signal?: AbortSignal }): AsyncIterable<AnswerEvent>;
+  send(
+    request: AssistantRequest,
+    options?: {
+      readonly signal?: AbortSignal;
+      /** The photo is up and the request goes out: until here the service has heard nothing, and nothing after an abort. */
+      readonly onUploaded?: () => void;
+    },
+  ): AsyncIterable<AnswerEvent>;
   /** The touch on a confirmation card. Safe to repeat: the service carries out an action only once. */
   decide(pendingActionId: string, decision: Decision): Promise<Resolution>;
   /** The touch on "Desfazer" (RF-IA-CONVERSA-005). Safe to repeat. Fails when no answer came back. */
@@ -73,4 +99,6 @@ export interface AssistantGateway {
   /** What the person says of an answer (RF-IA-CONVERSA-017). The last one counts. */
   rate(conversationId: string, messageId: string, feedback: Feedback): Promise<void>;
   stop(conversationId: string, messageId: string): Promise<void>;
+  /** The invite as it is now, from the family service. Fails when it is no longer open. Never kept: the link lets someone in. */
+  invite(inviteId: string): Promise<SharedInvite>;
 }

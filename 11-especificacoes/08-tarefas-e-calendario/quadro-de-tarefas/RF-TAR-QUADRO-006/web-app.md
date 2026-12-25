@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-TAR-QUADRO-006-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Escrever o módulo de tarefas e calendário da família
 rf: RF-TAR-QUADRO-006
 componente: web-app
 deriva_de: [01-requisitos-funcionais/08-tarefas-e-calendario/capacidades/quadro-de-tarefas/historias-de-usuario, 10-revisoes-de-requisitos/08-tarefas-e-calendario]
 afeta: [web-app]
-base: df89fff81be97921
+base: 7b24cbf6f582c539
 atualizado: 2026-12-24
 ---
 
@@ -324,7 +324,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-TAR-QUADRO-012` | `4546c39752440606` |
 | RN | `RN-TAR-QUADRO-014` | `3faa1a4cf3c9976e` |
 | Contrato | `codigo/contratos/planner/commands/SkipTaskOccurrence.v1.json` | `294695353adc8f83` |
-| Contrato | `codigo/contratos/planner/commands/UnskipTaskOccurrence.v1.json` | `e77269fd065e2376` |
+| Contrato | `codigo/contratos/planner/commands/UnskipTaskOccurrence.v1.json` | `a4b2e1ce3385fd75` |
 | Contrato | `codigo/contratos/planner/events/TaskOccurrenceSkipped.v1.json` | `e5a52c53e5b62c85` |
 | Contrato | `codigo/contratos/planner/events/TaskOccurrenceUnskipped.v1.json` | `2736fdff7e142519` |
 | Tela | `tarefas-e-calendario/QuadroTarefas` | `5aa19e79dfaea0e1` |
@@ -361,3 +361,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/planner/commands/UnskipTaskOccurrence.v1.json` (e77269fd→a4b2e1ce) |
+| 2026-12-24 | status a fazer → em implementação | Escrever o módulo de tarefas e calendário da família |

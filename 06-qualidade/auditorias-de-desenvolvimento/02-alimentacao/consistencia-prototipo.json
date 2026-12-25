@@ -1,8 +1,8 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "24377bfa",
-  "base": "92c3ed8754fcf9fde4022c45c5042e4658dc2d2f",
-  "gerado_em": "2026-12-24T01:32:17",
+  "sha": "1d0f86b8b",
+  "base": "cc67c9d13b59bd8d0d584253ace88697b45616ec",
+  "gerado_em": "2026-12-24T18:23:03",
   "telas": {
     "AdicionarAlimento": {
       "hash": "4ce5f7249a118321",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "Alimentos": {
-      "hash": "cac2a6052f7035ce",
+      "hash": "70ae8866c55df257",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -73,7 +73,7 @@
       "mudou": {}
     },
     "Cardapio": {
-      "hash": "98c94f9c2aca4eaf",
+      "hash": "ea2c7b820db276a5",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -94,90 +94,17 @@
           "paineis": 1,
           "grade": 3,
           "dock": "fim",
-          "estados_diferentes": 7
+          "estados_diferentes": 8
         },
         "large": {
           "nav": "gaveta",
           "paineis": 1,
           "grade": 3,
           "dock": "fim",
-          "estados_diferentes": 7
+          "estados_diferentes": 8
         }
       },
-      "mudou": {
-        "semana": [
-          "medium",
-          "compact",
-          "large",
-          "expanded"
-        ],
-        "semanaFlexivel": [
-          "medium",
-          "compact",
-          "expanded",
-          "large"
-        ],
-        "guia": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "vazio": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "gerar": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "gerando": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "rascunho": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "avisos": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "aprovar": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "aprovado": [
-          "compact",
-          "expanded",
-          "medium",
-          "large"
-        ],
-        "duplicarSemana": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "semanaPassada": [
-          "medium",
-          "compact",
-          "expanded",
-          "large"
-        ]
-      }
+      "mudou": {}
     },
     "Diario": {
       "hash": "04b9e991ec94c159",
@@ -248,7 +175,7 @@
       "mudou": {}
     },
     "MetaNutricional": {
-      "hash": "439d4fec58239aa7",
+      "hash": "1ec1fd1f9300bb04",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -269,7 +196,7 @@
           "paineis": 1,
           "grade": 2,
           "dock": "fim",
-          "estados_diferentes": 2
+          "estados_diferentes": 3
         },
         "large": {
           "nav": "gaveta",
@@ -279,7 +206,20 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "antiga": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ],
+        "outroAdulto": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "Receitas": {
       "hash": "41cb05fc534336ca",
@@ -351,50 +291,51 @@
     }
   },
   "escopo": {
-    "Cardapio": {
+    "MetaNutricional": {
       "rfs": [
+        "RF-ALI-MACRO-001",
+        "RF-ALI-MACRO-002",
+        "RF-ALI-MACRO-003",
+        "RF-ALI-MACRO-004",
+        "RF-ALI-MACRO-005",
+        "RF-ALI-MACRO-006",
         "RF-ALI-MACRO-007",
-        "RF-ALI-RESTRICAO-004",
-        "RF-ALI-CARDAPIO-001",
-        "RF-ALI-CARDAPIO-002",
-        "RF-ALI-CARDAPIO-003",
-        "RF-ALI-CARDAPIO-004",
-        "RF-ALI-CARDAPIO-005",
-        "RF-ALI-CARDAPIO-006",
-        "RF-ALI-CARDAPIO-008",
-        "RF-ALI-CARDAPIO-009",
-        "RF-ALI-CARDAPIO-010",
-        "RF-ALI-CARDAPIO-012",
-        "RF-ALI-CARDAPIO-011",
-        "RF-ALI-CARDAPIO-013",
-        "RF-ALI-CARDAPIO-014",
-        "RF-ALI-COMPRAS-001",
-        "RF-ALI-COMPRAS-002"
+        "RF-ALI-MACRO-008",
+        "RF-ALI-MACRO-009",
+        "RF-ALI-MACRO-010",
+        "RF-ALI-MACRO-011",
+        "RF-ALI-MACRO-012",
+        "RF-ALI-MACRO-013"
       ],
       "capacidades": [
-        "macros-por-membro",
-        "preferencias-e-restricoes",
-        "cardapio-semanal",
-        "lista-de-compras"
+        "macros-por-membro"
       ],
       "telas_sem_mudanca": [
-        "AdicionarAlimento",
-        "Alimentos",
-        "Diario",
-        "ListaDeCompras",
-        "MetaNutricional",
-        "Receitas",
-        "Restricoes"
+        "Cardapio"
       ]
     }
   },
-  "achados": [],
+  "achados": [
+    {
+      "checagem": "regra",
+      "tela": "AdicionarAlimento",
+      "detalhe": "em compact o ActionDock tem o botão alinhado ao fim; adaptatividade.md 3.6 pede botão de largura total",
+      "onde": [
+        "AdicionarAlimento:aviso@compact",
+        "AdicionarAlimento:detalhe@compact",
+        "AdicionarAlimento:liquido@compact",
+        "AdicionarAlimento:receita@compact"
+      ],
+      "ocorrencias": 4,
+      "bloqueia": true
+    }
+  ],
   "aceitos": [],
   "resumo": {
     "telas": 8,
-    "celulas": 448,
+    "celulas": 452,
     "telas_mudadas": 1,
-    "bloqueios": 0,
+    "bloqueios": 1,
     "conferir": 0,
     "aceitos": 0
   }

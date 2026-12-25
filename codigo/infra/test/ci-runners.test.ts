@@ -83,8 +83,8 @@ describe('stack', () => {
     (policy) => policy['Properties'].PolicyDocument.Statement as { Action: string | string[]; Condition?: object }[],
   );
 
-  it('keeps at most two machines and one launch at a time', () => {
-    template.hasResourceProperties('AWS::Lambda::Function', { Environment: { Variables: { MAX_RUNNERS: '2' } } });
+  it('keeps at most six machines and one launch at a time', () => {
+    template.hasResourceProperties('AWS::Lambda::Function', { Environment: { Variables: { MAX_RUNNERS: '6' } } });
     template.hasResourceProperties('AWS::Events::Rule', { ScheduleExpression: 'rate(1 minute)' });
   });
 
@@ -110,6 +110,8 @@ describe('stack', () => {
     const of = (action: string) => statements.filter(({ Action }) => [Action].flat().includes(action));
     expect(of('ec2:TerminateInstances')).toMatchObject([{ Condition: { StringEquals: { 'ec2:ResourceTag/Name': 'mfp-dev-ci-runner' } } }]);
     expect(of('ec2:RunInstances')[0]).toMatchObject({ Condition: { StringEquals: { 'aws:RequestTag/Name': 'mfp-dev-ci-runner', 'ec2:MetadataHttpTokens': 'required' } } });
+    expect(of('ec2:RunInstances')).toHaveLength(3);
+    expect(of('ec2:RunInstances')[2]).toMatchObject({ Condition: { StringEquals: { 'ec2:Owner': ['099720109477', 'amazon'] } } });
     expect(of('ec2:CreateTags')).toMatchObject([{ Condition: { StringEquals: { 'ec2:CreateAction': 'RunInstances' } } }]);
   });
 

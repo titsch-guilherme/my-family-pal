@@ -2,7 +2,7 @@
 id: VAL-RF-BKO-USOIA-006
 status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/uso-do-assistente/historias-de-usuario]
-afeta: [web-admin-app]
+afeta: [web-admin-app, api-agente]
 rf: RF-BKO-USOIA-006
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-24
@@ -46,7 +46,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Histórico | admin | mockado | `codigo/apps/web-admin-app/tests/assistant-usage.test.tsx` | Local (Vitest) | E1 | passou |
 | C01 Histórico | admin | screenshot (Chromium, captura `bko-uso-do-assistente-config`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E1 | passou |
+| C01 Histórico | agente | unitário | `codigo/servicos/api-agente/tests/admin/rf-bko-usoia.test.ts` | Local (Vitest) | E2 | passou |
 | C02 Voltar ao valor anterior | admin | mockado | `codigo/apps/web-admin-app/tests/assistant-usage.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Voltar ao valor anterior | agente | unitário | `codigo/servicos/api-agente/tests/admin/rf-bko-usoia.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Voltar ao valor anterior | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/assistant-usage.test.ts` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
 
@@ -55,6 +58,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `d4caee5e3` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#517; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-24 | `c44985021` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#585 |
+| E3 | 2026-12-25 | `453da5a1e` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#648 |
 
 ## 3. RNF verificados junto
 
@@ -77,4 +82,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-O painel prova o histórico e a volta ao valor anterior com a API simulada. Faltam o serviço no `api-agente`, a prova em dev e a jornada E2E.
+O painel prova o histórico e a volta ao valor anterior com a API simulada, e a `api-agente` prova o serviço. Faltam a prova em dev e a jornada E2E.

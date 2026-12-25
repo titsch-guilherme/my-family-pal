@@ -1,5 +1,6 @@
 import { ConversationGoneError, type AssistantGateway, type AssistantRequest } from '../domain/assistant-gateway.ts';
-import { answerInProgress, asked, cut, cutId, decided, EMPTY_CONVERSATION, forgotten, gone, isAnswering, isBusy, notSent, rated, readAgain, received, undoing, undone, type Conversation, type Decision, type Feedback, type Rating, type Resolution, type UndoResult } from '../domain/conversation.ts';
+import { answerInProgress, asked, cut, cutId, decided, EMPTY_CONVERSATION, forgotten, gone, isAnswering, isBusy, notSent, rated, readAgain, received, undoing, undone, workoutDone, type Conversation, type Decision, type Feedback, type Rating, type Resolution, type UndoResult } from '../domain/conversation.ts';
+import type { WorkoutSummary } from '../domain/workout.ts';
 
 export type AskRequest = Omit<AssistantRequest, 'conversationId'>;
 
@@ -21,6 +22,8 @@ export interface Talk {
   readonly reload: () => Promise<void>;
   /** Goes on with a conversation of the history (RF-IA-CONVERSA-009). Fails when it cannot be read. */
   readonly resume: (conversationId: string) => Promise<void>;
+  /** Shows the workout just saved on the panel. */
+  readonly workoutDone: (summary: WorkoutSummary) => void;
   /** Empty again. An answer still being written ends on the service, out of sight. */
   readonly restart: () => void;
 }
@@ -31,6 +34,8 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
   let live: AbortController | undefined;
   /** Stopped before the service said which answer it is: heard only until then, to stop it there too. */
   let stopping: AbortController | undefined;
+  /** The request whose photo is still going up: the service has not heard of it. */
+  let uploading: string | undefined;
   /** One at a time, in the order of the touches: the last one is what counts. */
   let rating: Promise<void> = Promise.resolve();
   /** By answer: the ratings still on their way, and the last one the service took. */
@@ -43,6 +48,7 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
   const hangUp = () => {
     live?.abort();
     live = undefined;
+    uploading = undefined;
   };
 
   return {
@@ -57,11 +63,12 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
       const mine = new AbortController();
       live = mine;
       const { conversationId } = conversation;
-      set(asked(conversation, request.clientMessageId, request.text, request.choice));
+      set(asked(conversation, request));
+      uploading = request.photo && request.clientMessageId;
       let answered = false;
       let failure: unknown;
       try {
-        for await (const event of gateway.send({ ...request, ...(conversationId ? { conversationId } : {}) }, { signal: mine.signal })) {
+        for await (const event of gateway.send({ ...request, ...(conversationId ? { conversationId } : {}) }, { signal: mine.signal, onUploaded: () => (uploading = undefined) })) {
           if (stopping === mine && event.type === 'message.started') {
             stopping = undefined;
             // Nothing else was asked meanwhile: what the service did in a new conversation can then be read.
@@ -79,6 +86,7 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
       }
       if (live !== mine) return;
       live = undefined;
+      uploading = undefined;
       // With no event at all, the request can be sent again: the service answers the same id only once.
       if (!answered) {
         const unsent = notSent(conversation, request.clientMessageId);
@@ -92,6 +100,13 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
     async stop() {
       const answer = answerInProgress(conversation);
       const { conversationId } = conversation;
+      // Only the photo was on its way: nothing was asked, and the message stays to be sent again.
+      if (uploading) {
+        const unsent = notSent(conversation, uploading);
+        hangUp();
+        set(unsent);
+        return;
+      }
       if (answer) hangUp();
       else {
         stopping = live;
@@ -161,6 +176,8 @@ export function createTalk(gateway: AssistantGateway, initial: Conversation = EM
       // Its last answer may still be being written: it is read again until it ends.
       set(stored.messages.some((message) => message.state === 'streaming') ? cut(stored) : stored);
     },
+
+    workoutDone: (summary) => set(workoutDone(conversation, summary)),
 
     restart() {
       hangUp();

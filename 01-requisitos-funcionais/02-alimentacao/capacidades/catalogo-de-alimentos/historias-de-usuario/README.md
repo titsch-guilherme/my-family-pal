@@ -33,9 +33,9 @@ Cenário: Busca curta demais
   Então a busca não é executada
 
 Cenário: Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742)
-  Dado que "Iogurte natural integral" é favorito de "Marina"
+  Dado que "Iogurte natural integral" é favorito da família
   Quando ela busca por "iogurte" no Adicionar alimento do diário
-  Então, em cada grupo da lista, os favoritos dela aparecem antes dos outros itens
+  Então, em cada grupo da lista, os favoritos aparecem antes dos outros itens
 ```
 
 **Casos de teste**
@@ -603,3 +603,59 @@ Cenário: Alimento com restrição de um membro
 | C03 O cardápio usa o alimento nas refeições marcadas | ali | — | — | and, ios, web |
 | C04 Alimento sem refeição marcada | ali | — | — | — |
 | C05 Alimento com restrição de um membro | ali | — | — | — |
+
+### RF-ALI-ALIMENTO-020 — Usar um produto de marca do Open Food Facts
+
+**Como** membro adulto, **quero** achar pelo código de barras ou pelo nome um produto de marca que o USDA não traz, sabendo de onde vêm os dados, **para** registrar o que está na embalagem sem digitar o rótulo.
+
+- Origem: feedback CAR-02 da primeira rodada (produtos de marca com código de barras); completa a carga do `RF-ALI-ALIMENTO-017` (cenário "Open Food Facts em partição separada") com o que a pessoa vê; ADR-0046 (atribuição no detalhe do alimento). Regras: `RN-ALI-ALIMENTO-022`, `-006`, `-007`, `-013`, `-019`; `RN-ALI-RESTRICAO-003`. Telas: `Alimentos` e `AdicionarAlimento` (estado `detalheMarca`).
+
+```gherkin
+Cenário: Fonte do produto no detalhe
+  Dado o produto "Honey oat granola bar", da marca "Green Field", carregado do Open Food Facts com o código 0078000000017
+  Quando o usuário lê ou digita esse código
+  Então vê o nome, a marca, o código, a porção do rótulo e os valores por 100 g
+  E vê "Fonte: Open Food Facts (ODbL)." no lugar da fonte do USDA
+
+Cenário: A cópia da família mantém a fonte
+  Quando o usuário adiciona "Honey oat granola bar" ao catálogo da família
+  Então o alimento da família continua mostrando "Fonte: Open Food Facts (ODbL)."
+
+Cenário: Alérgenos que a fonte não informa
+  Dado que o Open Food Facts não traz alérgenos para "Honey oat granola bar"
+  Quando o usuário abre o detalhe
+  Então vê "Alérgenos não informados", e nunca que o produto não tem alérgenos
+
+Cenário: Alimento genérico antes do produto de marca
+  Dado que o catálogo base tem "Granola" do USDA e produtos de marca com "granola" no nome
+  Quando o usuário busca "granola"
+  Então o alimento genérico aparece antes dos produtos de marca
+  E a busca por "green field granola" traz primeiro os produtos dessa marca
+
+Cenário: Mesmo código nas duas fontes
+  Dado um código de barras que existe no USDA e no Open Food Facts
+  Quando o usuário lê esse código
+  Então o app abre o item do USDA
+
+Cenário: Nome do produto em português
+  Dado que o app está em pt-BR
+  Quando o usuário abre um produto de marca
+  Então vê o nome em português que a fonte traz ou, se não houver, o nome da embalagem, sem tradução automática
+
+Cenário: Produto com dados ruins fica fora
+  Dado um produto da fonte sem nome, sem calorias ou macros, com código inválido ou com valores impossíveis
+  Quando a equipe gera o artefato
+  Então o produto não entra e o relatório da carga conta o motivo
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Fonte do produto no detalhe | ali | — | and, ios, web | and, ios, web |
+| C02 A cópia da família mantém a fonte | ali | — | and, ios, web | and, ios, web |
+| C03 Alérgenos que a fonte não informa | ali | — | and, ios, web | and, ios, web |
+| C04 Alimento genérico antes do produto de marca | ali | — | — | and, ios, web |
+| C05 Mesmo código nas duas fontes | ali | — | — | — |
+| C06 Nome do produto em português | ali | — | — | — |
+| C07 Produto com dados ruins fica fora | ali | — | — | — |

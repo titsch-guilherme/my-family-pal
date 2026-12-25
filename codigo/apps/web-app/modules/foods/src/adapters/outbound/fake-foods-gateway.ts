@@ -1,8 +1,9 @@
 // Fake FoodsGateway (dev with `dev.fakeAdapters`, standalone, tests and captures). Follows the service's rules
 // (search, family first, split, per-100 storage) over the prototype's example data.
 
-import { calorieSplit, round2, scaleMacros, servingToPer100, type FoodDetail, type FoodState, type FoodSummary, type FoodsContext, type Macros, type Measure, type MenuMealId } from '../../domain/food.ts';
+import { calorieSplit, round2, scaleMacros, servingOf, servingToPer100, type CompositeFoodInput, type Composition, type FoodDetail, type FoodState, type FoodSummary, type FoodsContext, type Macros, type Measure, type MenuMealId } from '../../domain/food.ts';
 import { FoodsError, type FoodsGateway } from '../../domain/foods-gateway.ts';
+import { UNIVERSAL_MEASURES } from '../../domain/reference-names.generated.ts';
 import { createFakeDiaryState, fakeDiaryMethods, type FakeDiaryState } from './fake-diary.ts';
 import { ABOVE_TARGET_ENTRIES, STALE_WEIGHTS } from './fake-diary-data.ts';
 import { DIARY_FOODS } from './fake-diary-foods.ts';
@@ -30,6 +31,8 @@ export interface FakeFood {
   /** Display preference of the example data ("3 colheres de sopa"). */
   readonly defaultQuantity?: number;
   readonly active?: boolean;
+  readonly composition?: Composition;
+  readonly dataSource?: FoodDetail['dataSource'];
 }
 
 export interface FakeFoodsState {
@@ -54,8 +57,17 @@ export const FAKE_MEMBERS = [
   { memberId: 'lia', displayName: 'Lia', kind: 'dependent' },
 ] as const;
 
-/** `aboveTarget`: Marina past her target today (prototype Diario, state `acima`); `noTarget`: Guilherme without a target (MetaNutricional, `sem`). */
-export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'aboveTarget' | 'noTarget' | 'emptyDay' | 'staleTarget';
+/**
+ * `aboveTarget`: Marina past her target today (prototype Diario, state `acima`); `noTarget`: Guilherme without a target
+ * (MetaNutricional, `sem`); `alreadyInFamily`: the family already copied "Arroz branco cozido" (RF-ALI-ALIMENTO-004 C02).
+ */
+export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'aboveTarget' | 'noTarget' | 'alreadyInFamily' | 'emptyDay' | 'staleTarget';
+
+/** The family's copy of a base item, as CMD-AddFoodToFamilyCatalog writes it. */
+const copyOfBase = (baseFoodId: string): FakeFood[] => {
+  const base = BASE_FOODS.find((f) => f.foodId === baseFoodId);
+  return base ? [{ ...structuredClone(base), foodId: `copia-${baseFoodId}`, fromBaseFoodId: baseFoodId, createdBy: 'marina', createdAt: '2026-12-08T12:00:00.000Z' }] : [];
+};
 
 export function createFakeFoodsState(persona: FakePersona = 'adult'): FakeFoodsState {
   return {
@@ -67,7 +79,7 @@ export function createFakeFoodsState(persona: FakePersona = 'adult'): FakeFoodsS
       members: persona === 'dependent' ? FAKE_MEMBERS.filter((m) => m.memberId === 'lia') : [...FAKE_MEMBERS],
     },
     base: structuredClone(BASE_FOODS),
-    family: persona === 'emptyFamily' ? [] : structuredClone(FAMILY_FOODS),
+    family: persona === 'emptyFamily' ? [] : [...structuredClone(FAMILY_FOODS), ...(persona === 'alreadyInFamily' ? copyOfBase('alimento-arroz-branco-cozido') : [])],
     extra: structuredClone(DIARY_FOODS),
     diary: diaryFor(persona),
     menuMeals: persona === 'emptyFamily' ? {} : { 'alimento-pao-de-queijo-da-vo': ['breakfast', 'afternoon_snack', 'late_snack'] },
@@ -128,6 +140,8 @@ function detail(f: FakeFood, source: 'base' | 'family', menuMeals: readonly Menu
     barcode: f.barcode,
     menuMeals,
     ...(f.createdBy ? { createdBy: f.createdBy, createdAt: f.createdAt! } : {}),
+    ...(f.composition ? { composition: f.composition } : {}),
+    ...(f.dataSource ? { dataSource: f.dataSource } : {}),
   };
 }
 
@@ -144,6 +158,28 @@ export function createFakeFoodsGateway(state: FakeFoodsState = createFakeFoodsSt
     state.family = state.family.map((x) => (x === f ? { ...change(f), verified: false } : x));
   };
   const id = () => `fake-food-${state.nextId++}`;
+  const anyFood = (foodId: string) => [...state.family, ...state.base, ...state.extra].find((f) => f.foodId === foodId);
+  /** What a composite food takes from its ingredients (RN-ALI-ALIMENTO-020). */
+  const compose = (input: Pick<CompositeFoodInput, 'servingName' | 'ingredients'>, servingMeasureId: string) => {
+    const ingredients = input.ingredients.map(({ foodId, measureId, quantity }) => {
+      const f = anyFood(foodId);
+      if (!f) throw new FoodsError('food-not-found');
+      const measure = [...measures(f), ...UNIVERSAL_MEASURES.map((m) => ({ measureId: m.id, kind: 'custom' as const, name: m.id, baseAmount: m.baseAmount }))].find((m) => m.measureId === measureId);
+      if (!measure) throw new FoodsError('measure-not-found');
+      const baseAmount = round2(measure.baseAmount * quantity);
+      return { foodId, measureId, quantity, name: f.name, measureName: measure.name ?? measure.kind, values: scaleMacros(f.per100, baseAmount), baseAmount, baseUnit: f.state === 'liquid' ? ('mL' as const) : ('g' as const) };
+    });
+    const { amount, values } = servingOf(ingredients);
+    const of = (list: 'allergens' | 'notForDiets') => [...new Set(ingredients.flatMap((i) => anyFood(i.foodId)![list]))];
+    return {
+      state: 'solid',
+      per100: { kcal: round2((values.kcal * 100) / amount), proteinG: round2((values.proteinG * 100) / amount), carbsG: round2((values.carbsG * 100) / amount), fatG: round2((values.fatG * 100) / amount) },
+      serving: { measureId: servingMeasureId, kind: 'serving' as const, name: input.servingName.replace(/^1\s+/, ''), baseAmount: amount },
+      allergens: of('allergens'),
+      notForDiets: of('notForDiets'),
+      composition: { servingName: input.servingName, servingAmount: amount, ingredients, partialNutrients: [] },
+    };
+  };
   return {
     async getContext() {
       await wait(latencyMs);
@@ -207,6 +243,36 @@ export function createFakeFoodsGateway(state: FakeFoodsState = createFakeFoodsSt
       state.family = [...state.family, food];
       return { foodId: food.foodId };
     },
+    async createCompositeFood(_familyId, input) {
+      await wait(latencyMs);
+      const { serving, ...composed } = compose(input, id());
+      const food: FakeFood = {
+        foodId: id(),
+        name: input.name,
+        brand: null,
+        barcode: null,
+        category: input.category ?? null,
+        nutrientsPer100: {},
+        ...composed,
+        measures: [serving],
+        verified: false,
+        createdBy: state.context?.memberId ?? 'guilherme',
+        createdAt: '2026-12-08T12:00:00.000Z',
+        fromBaseFoodId: null,
+      };
+      state.family = [...state.family, food];
+      if (input.menuMeals?.length) state.menuMeals = { ...state.menuMeals, [food.foodId]: [...input.menuMeals] };
+      return { foodId: food.foodId };
+    },
+    async updateCompositeFood(_familyId, foodId, changes) {
+      await wait(latencyMs);
+      if (changes.ingredients.some((i) => i.foodId === foodId)) throw new FoodsError('composite-cycle');
+      edit(foodId, (f) => {
+        const [current, ...others] = measures(f);
+        const { serving, ...composed } = compose(changes, current!.measureId);
+        return { ...f, name: changes.name, category: changes.category ?? f.category, ...composed, measures: [serving, ...others] };
+      });
+    },
     async addFoodToFamilyCatalog(_familyId, baseFoodId, defaultMeasure) {
       await wait(latencyMs);
       const b = [...state.base, ...state.extra].find((x) => x.foodId === baseFoodId);
@@ -238,6 +304,8 @@ export function createFakeFoodsGateway(state: FakeFoodsState = createFakeFoodsSt
       family(foodId);
       const using = state.recipesUsing[foodId] ?? [];
       if (using.length > 0) throw new FoodsError('food-in-recipe', 'food-in-recipe', using);
+      const composites = state.family.filter((f) => f.composition?.ingredients.some((i) => i.foodId === foodId)).map((f) => f.name);
+      if (composites.length > 0) throw new FoodsError('food-in-composite', 'food-in-composite', composites);
       state.family = state.family.filter((f) => f.foodId !== foodId);
       delete state.menuMeals[foodId];
     },

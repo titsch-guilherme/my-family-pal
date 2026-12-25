@@ -44,11 +44,13 @@ export class FakeDynamo implements DocumentClientLike {
         const values = input.ExpressionAttributeValues as Record<string, string>;
         const [pk, from, to] = [values[':pk'], values[':from'] as string, values[':to']];
         const inside = (sk: string) => (to === undefined ? sk.startsWith(from) : sk >= from && sk <= to);
-        const after = input.ExclusiveStartKey ? String((input.ExclusiveStartKey as Item).SK) : '';
+        const back = input.ScanIndexForward === false;
+        const start = input.ExclusiveStartKey ? String((input.ExclusiveStartKey as Item).SK) : undefined;
+        const later = (sk: string) => start === undefined || (back ? sk < start : sk > start);
         const found = [...this.table(input.TableName as string).values()]
-          .filter((item) => item.PK === pk && inside(String(item.SK)) && String(item.SK) > after)
-          .sort((a, b) => (String(a.SK) < String(b.SK) ? -1 : 1));
-        const page = found.slice(0, this.pageSize);
+          .filter((item) => item.PK === pk && inside(String(item.SK)) && later(String(item.SK)))
+          .sort((a, b) => (String(a.SK) < String(b.SK) === back ? 1 : -1));
+        const page = found.slice(0, Math.min(this.pageSize, Number(input.Limit ?? Infinity)));
         const last = page.at(-1);
         return { Items: page, ...(found.length > page.length && last ? { LastEvaluatedKey: { PK: last.PK, SK: last.SK } } : {}) };
       }
@@ -76,13 +78,13 @@ export class FakeDynamo implements DocumentClientLike {
         const failure = this.failNextWrite;
         this.failNextWrite = undefined;
         if (failure) throw failure;
-        const writes = (input.TransactItems as Array<{ Put?: Write; Delete?: Write }>).map((w) => (w.Put ?? w.Delete) as Write);
+        const writes = (input.TransactItems as Array<{ Put?: Write; Delete?: Write; ConditionCheck?: Write }>).map((w) => (w.Put ?? w.Delete ?? w.ConditionCheck) as Write);
         if (new Set(writes.map((w) => id(w.Item ?? w.Key))).size !== writes.length) throw new Error('Transaction request cannot include multiple operations on one item');
         const reasons = writes.map((w) => (this.#allowed(w) ? { Code: 'None' } : { Code: 'ConditionalCheckFailed' }));
         if (reasons.some((r) => r.Code !== 'None')) throw Object.assign(new Error('canceled'), { name: 'TransactionCanceledException', CancellationReasons: reasons });
         for (const w of writes) {
           if (w.Item) this.table(w.TableName).set(id(w.Item), w.Item);
-          else this.table(w.TableName).delete(id(w.Key));
+          else if (!w.ConditionExpression) this.table(w.TableName).delete(id(w.Key));
         }
         return {};
       }

@@ -22,4 +22,5 @@ dependencies {
     testImplementation(libs.ktor.client.mock)
     // In-memory adapters of the tests and captures (ADR-0051).
     testImplementation(project(":feature:menu:fake"))
+    testImplementation(libs.ktor.client.mock)
 }

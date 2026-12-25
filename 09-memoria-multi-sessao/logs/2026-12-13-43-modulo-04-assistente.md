@@ -6,6 +6,7 @@ data: 2026-12-13
 executado_por: agente (Claude Code, Mac do responsável, worktree peaceful-blackwell-b4e547)
 pedido: thread "Escrever o módulo do assistente" ([prompt](../../98-prompt/2026-12-13-008-modulo-04-assistente.md))
 atualizado: 2026-12-13
+resumo: "Módulo 04 (assistente) escrito no formato do pacote: 37 RFs e 164 cenários em 7 capacidades, contratos `agent`, ADR-0052 a 0056 (propostos), 3 telas geradas de conversas gravadas, ProposalCard, e a **avaliação do assistente como contexto de qualidade próprio** (113 casos, limiares estatísticos, rubricas; portão GA). `pronto` passa em tudo menos na aprovação; rodada r01 aguarda o responsável"
 ---
 
 # Iteração 43 — Módulo 04 (assistente): requisitos, ADRs, contratos, design e avaliação como contexto próprio

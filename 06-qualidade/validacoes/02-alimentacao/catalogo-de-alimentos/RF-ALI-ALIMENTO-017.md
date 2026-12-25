@@ -31,13 +31,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Gerar o artefato | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Open Food Facts em partição separada | servico-alimentacao | — | N/A — o Branded Foods com GTIN e o Open Food Facts entram no segundo PR da carga (artefato grande no S3, ADR-0074 item 2; `DEC-540`) | — | — | pendente |
-| C03 Carga aplicada no deploy | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Carga aplicada no deploy | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E2 | passou |
-| C04 Deploy com a mesma versão do artefato | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E1 | passou |
-| C05 Versão nova do artefato | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E1 | passou |
-| C06 Item corrigido no backoffice | servico-alimentacao | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Open Food Facts em partição separada | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E8 | passou |
+| C02 Open Food Facts em partição separada | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E8 | passou |
+| C03 Carga aplicada no deploy | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E2 | passou |
+| C01 Gerar o artefato | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E8 | passou |
+| C03 Carga aplicada no deploy | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E8 | passou |
+| C04 Deploy com a mesma versão do artefato | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E8 | passou |
+| C05 Versão nova do artefato | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E8 | passou |
+| C06 Item corrigido no backoffice | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-017.test.ts` | Local (Vitest) | E8 | passou |
 
 ## 2. Execuções
 
@@ -51,6 +52,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-15 | `135f4976` | prod | passou | Carga aplicada no deploy (C03): versão `2026-12-14.1`, 8.157 itens gravados, 0 conflitos, às 00:28 UTC; log da função de carga, [deploy-prod 49428211995](https://github.com/titsch-guilherme/my-family-pal/actions/runs/49428211995) |
 | E5 | 2026-12-15 | `7264bfb2` | prod | passou | Deploy com a mesma versão (C04): `already-applied`, nada regravado, às 20:23 UTC; log da função de carga, [deploy-prod 49637119378](https://github.com/titsch-guilherme/my-family-pal/actions/runs/49637119378) |
 | E6 | 2026-12-20 | `56c70ac6` | prod | passou | Deploy com a mesma versão do artefato (C04, CAR-01): versão `2026-12-14.1`, 8.157 itens no manifesto do commit; o passo de carga (`BaseCatalogLoadTrigger`) terminou sem erro às 19:46 UTC e a fumaça de prod passou em 5 de 5, [deploy-prod 50669112443](https://github.com/titsch-guilherme/my-family-pal/actions/runs/50669112443). Conferido em 2026-12-23 pelo log do deploy, só leitura; o relatório da função de carga (`already-applied`) não foi lido nesta execução |
+| E7 | 2026-12-24 | `3de11e003` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#315; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E8 | 2026-12-24 | `1aa29d300` | Local (Vitest) | passou | PR dos produtos de marca (carga e serviço, DEC-1711); suítes inteiras do command-side e do query-side do `servico-alimentacao` |
 
 ## 3. RNF verificados junto
 

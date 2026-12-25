@@ -13,7 +13,7 @@
 // `web.pagina_inteira` (captura a página inteira, não só a primeira tela: páginas longas como a landing).
 // No roteiro, por item: `web.cookies` = "recusar" (padrão: fecha o aviso), "aceitar" ou "manter" (o aviso é o estado
 // capturado); `web.flags` = flags somadas ao /config.json só nesta captura; `web.userAgent` = navegador simulado (ex.: celular Android, para a página que muda por aparelho); `web.idioma` = idioma do navegador (padrão pt-BR; ex.: en-US, ou pt-BR numa página en-US para a sugestão de idioma).
-// Passos: clicar, preencher, marcar, esperar, tecla, pausa, topo, desfocar, ir; `capturar` marca onde a imagem é tirada num fluxo com vídeo.
+// Passos: clicar, preencher, marcar, esperar, ausente, tecla, pausa, topo, desfocar, ir; `capturar` marca onde a imagem é tirada num fluxo com vídeo.
 // Precisa do pacote `playwright` resolvível (global, NODE_PATH ou `pnpm dlx`). Dados sempre sintéticos.
 //
 // Prova de origem: antes de capturar, o script confere que o servidor em `localhost` roda a partir DESTA worktree
@@ -126,11 +126,22 @@ async function passo(page, p, base) {
     return cb.check({ force: true }).catch(() => page.getByText(p.marcar, { exact: true }).first().click());
   }
   if (p.esperar) return page.getByText(p.esperar).first().waitFor({ timeout: 8000 });
+  // `{"ausente": "Nome"}`: falha a captura se houver um controle ou texto com esse nome (a ação que o cenário não oferece).
+  if (p.ausente) {
+    const n = (await page.getByRole('button', { name: p.ausente, exact: true }).count()) + (await page.getByText(p.ausente, { exact: true }).count());
+    if (n) throw new Error(`"${p.ausente}" não devia estar na tela`);
+    return undefined;
+  }
   if (p.tecla) return page.keyboard.press(p.tecla);
   if (p.pausa) return page.waitForTimeout(p.pausa);
   // `{"topo": true}`: volta ao topo a página e cada área rolada (um clique pode ter rolado a tela para alcançar o alvo).
   // `{"topo": "tudo"}` desfaz também a rolagem horizontal (ex.: a tabela que rolou para o clique na última coluna).
   if (p.topo) return page.evaluate((tudo) => { window.scrollTo(0, 0); document.querySelectorAll('*').forEach((e) => { if (e.scrollTop > 0) e.scrollTop = 0; if (tudo && e.scrollLeft > 0) e.scrollLeft = 0; }); }, p.topo === 'tudo');
+  // `{"teclado": "Campo"}`: foca o campo como se o teclado do celular tivesse aberto. A imagem é a área acima do teclado.
+  if (p.teclado) {
+    await page.evaluate(() => Object.defineProperty(window, 'innerHeight', { configurable: true, get: () => window.visualViewport.height + 300 }));
+    return page.getByRole('textbox', { name: p.teclado, exact: true }).focus();
+  }
   // `desfocar`: tira o foco do campo preenchido, como no protótipo, que desenha o campo em repouso.
   if (p.desfocar) return page.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur());
   // `{"offline": true}` corta a rede da página (estados sem conexão, RF-APP-DADOS-003); `false` religa.
@@ -187,7 +198,12 @@ async function fecharCookies(page, modo = 'recusar') {
   const falhas = [];
   for (const c of roteiro.capturas) {
     if (!(c.plataformas || []).includes('web') || (so && !so.has(c.id))) continue;
-    const web = c.web || {};
+    if (!c.web) {
+      // Item escrito antes da tela existir (DEC-1661): sem `web.rota`, a foto seria a da raiz do app, com o nome desta tela.
+      console.log(`- web-${c.id}: sem \`web\` no roteiro; não capturado`);
+      continue;
+    }
+    const web = c.web;
     for (const tam of web.tamanhos || ['compact', 'large']) {
       const [w, h] = TAMANHOS[tam];
       const ctx = await browser.newContext({

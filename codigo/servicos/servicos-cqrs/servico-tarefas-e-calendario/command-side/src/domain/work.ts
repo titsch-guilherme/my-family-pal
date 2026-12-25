@@ -7,9 +7,18 @@ export interface Put {
   readonly before: AnyDoc | undefined;
 }
 
+/** A document the command only read and that decided what it wrote: it has to be the same when the command commits. */
+export interface Unchanged {
+  readonly kind: DocKind;
+  readonly id: string;
+  /** `undefined`: it did not exist. */
+  readonly version: number | undefined;
+}
+
 /** What a command changed, ready for one atomic commit (documents, outbox and idempotency). */
 export interface Change {
   readonly puts: ReadonlyArray<Put>;
+  readonly unchanged: ReadonlyArray<Unchanged>;
   readonly events: ReadonlyArray<AnyDomainEvent>;
 }
 
@@ -32,6 +41,7 @@ export class Work {
   readonly actor: DirectoryMember;
   readonly #read = new Map<string, AnyDoc>();
   readonly #puts = new Map<string, AnyDoc>();
+  readonly #relied = new Map<string, Unchanged>();
   readonly #events: AnyDomainEvent[] = [];
 
   constructor(ctx: Ctx, directory: FamilyDirectory, actor: DirectoryMember, docs: Iterable<AnyDoc>) {
@@ -55,6 +65,12 @@ export class Work {
     this.#puts.set(keyOf(doc.kind, doc.id), { ...doc, familyId: this.directory.familyId, version: (before?.version ?? 0) + 1 } as unknown as AnyDoc);
   }
 
+  /** What this command writes depends on a document it does not write. */
+  relyOn(kind: DocKind, id: string): void {
+    const key = keyOf(kind, id);
+    this.#relied.set(key, { kind, id, version: this.#read.get(key)?.version });
+  }
+
   /** The period a command read, with what it changed so far. */
   window(read: Window): Window {
     const tasks = new Map(read.tasks);
@@ -66,12 +82,20 @@ export class Work {
     return { ...read, tasks, marks };
   }
 
-  emit<N extends EventName>(type: N, data: EventDataMap[N], aggregateId: string): void {
+  /** @returns the id of the event. */
+  emit<N extends EventName>(type: N, data: EventDataMap[N], aggregateId: string): string {
     const { familyId } = this.directory;
-    this.#events.push({ type, major: 1, eventId: this.ctx.newId(), subject: `family/${familyId}`, aggregateId, familyId, occurredAt: this.now, data } as AnyDomainEvent);
+    const eventId = this.ctx.newId();
+    this.#events.push({ type, major: 1, eventId, subject: `family/${familyId}`, aggregateId, familyId, occurredAt: this.now, data } as AnyDomainEvent);
+    return eventId;
   }
 
   change(): Change {
-    return { puts: [...this.#puts].map(([key, doc]) => ({ doc, before: this.#read.get(key) })), events: [...this.#events] };
+    return {
+      puts: [...this.#puts].map(([key, doc]) => ({ doc, before: this.#read.get(key) })),
+      // A document it writes already has the version checked.
+      unchanged: [...this.#relied].flatMap(([key, doc]) => (this.#puts.has(key) ? [] : [doc])),
+      events: [...this.#events],
+    };
   }
 }

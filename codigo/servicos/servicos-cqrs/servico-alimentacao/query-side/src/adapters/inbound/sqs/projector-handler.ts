@@ -33,6 +33,7 @@ export const createProjectorHandler = (project: Projector, worker: Worker = sile
       worker,
       projection: 'foods',
       parse: parseCloudEvent,
+      noFamily: 'none', // changes of the base catalog
     },
     (event) => project(event),
   );

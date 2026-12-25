@@ -1,13 +1,15 @@
 import { ConflictError, ForbiddenError } from '@mfp/service-kit/errors';
-import type { Conversation, Message, MessagePart } from '../domain/conversation.ts';
+import { MAX_PARTS, type Conversation, type Message, type MessagePart } from '../domain/conversation.ts';
 import { NOTICES, notSaved, type NoticePart } from '../domain/notices.ts';
-import { executingUntil, filled, isExpired, withCard, type ActionStep, type PendingAction, type PendingCommand, type ProposalContent, type ProposalLink, type SavedLink } from '../domain/pending-action.ts';
+import { currentCards, executingUntil, filled, isExpired, withCard, type ActionStep, type PendingAction, type PendingCommand, type ProposalContent, type ProposalLink, type SavedLink } from '../domain/pending-action.ts';
 import { actionIdOf, entryOf, type ActionEntry } from '../domain/action-record.ts';
+import { pauseInForce } from '../domain/team-controls.ts';
 import type { ActionLog } from '../ports/action-log.ts';
 import type { Alert } from '../ports/alert.ts';
 import type { Caller } from '../ports/caller.ts';
 import type { Clock, ConversationRepository } from '../ports/conversation-repository.ts';
 import type { MemberContext, MemberContextReader } from '../ports/member-context.ts';
+import type { TeamControlsReader } from '../ports/team-controls.ts';
 import type { CommandSender, ToolOutcome } from '../ports/tools.ts';
 import { recordedOutcome, recorderFor } from './action-recorder.ts';
 
@@ -17,6 +19,8 @@ export interface ResolvePendingActionDeps {
   readonly commands: CommandSender;
   readonly clock: Clock;
   readonly actions: ActionLog;
+  /** Pauses of the team (RF-BKO-USOIA-007). */
+  readonly controls: TeamControlsReader;
 }
 
 export interface Resolution {
@@ -59,6 +63,13 @@ const unfinished = (action: PendingAction, made: ReadonlySet<number>, failure: T
   ];
 };
 
+/** What was done always shows. In the longest lists the last buttons do not fit: those go on from the screen of the member. */
+const withParts = (message: Message, parts: readonly MessagePart[]): Message => {
+  let over = message.parts.length + parts.length - MAX_PARTS;
+  const thatFit = parts.toReversed().filter(({ type }) => type !== 'device_action' || over-- <= 0).toReversed();
+  return { ...message, parts: [...message.parts, ...thatFit] };
+};
+
 /** The message without what the last failure said, for this touch to say how it ended. */
 const retried = (message: Message, { pendingActionId, steps }: PendingAction): Message => {
   const made = new Set(steps.map((_, index) => actionIdOf(pendingActionId, index)));
@@ -66,7 +77,7 @@ const retried = (message: Message, { pendingActionId, steps }: PendingAction): M
 };
 
 /** CMD-ResolvePendingAction: a touch on the card, the only way an action is confirmed (RF-IA-LIMITES-005). */
-export const resolvePendingActionHandler = ({ members, conversations, commands, clock, actions }: ResolvePendingActionDeps) => {
+export const resolvePendingActionHandler = ({ members, conversations, commands, clock, actions, controls }: ResolvePendingActionDeps) => {
   const recorder = recorderFor({ actions, clock });
 
   interface Shown extends Pick<Conversation, 'updatedAt'> {
@@ -79,10 +90,12 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     return found && message ? { message, updatedAt: found.updatedAt } : undefined;
   };
 
-  /** Whoever left that family meanwhile confirms nothing in it. */
+  /** Whoever left that family meanwhile confirms nothing in it, nor does who the team paused: the card waits (RF-IA-CONVERSA-018 C04). */
   const memberOf = async (caller: Caller, action: PendingAction): Promise<MemberContext> => {
     const member = await members.read(caller);
     if (member?.familyId !== action.familyId) throw new ForbiddenError('The assistant needs a family.', 'not-a-family-member');
+    const { pauses } = await controls.controlsOf(member.familyId, caller.userId);
+    if (pauseInForce(pauses, clock.now())) throw new ForbiddenError('The assistant is paused.', 'assistant-paused');
     return member;
   };
 
@@ -91,8 +104,8 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     const { pendingActionId, proposal, undoneTimes = 0 } = action;
     const notice = failure === 'denied' || !proposal ? NOTICES.permission : NOT_SAVED[proposal.kind];
     const again = withCard(message, pendingActionId, { state: 'pending' });
-    const parts = [...again.parts, ...(made.size > 0 ? unfinished(action, made, failure, buttons) : [notice])];
-    await conversations.finishAction(userId, { ...action, state: 'pending', ...(undone ? { undoneTimes: undoneTimes + 1 } : {}) }, { ...again, parts }, updatedAt);
+    const said = withParts(again, made.size > 0 ? unfinished(action, made, failure, buttons) : [notice]);
+    await conversations.finishAction(userId, { ...action, state: 'pending', ...(undone ? { undoneTimes: undoneTimes + 1 } : {}) }, said, updatedAt);
   };
 
   /** The service checks again who may do this, with the token of now (RN-IA-LIMITES-007, -012). */
@@ -144,7 +157,7 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     await Promise.all(entries.map((entry, index) => record(actionIdOf(pendingActionId, index), entry)));
     if (!failure) {
       const saved = proposal ? withCard(message, pendingActionId, { state: 'saved', link: linkOf(proposal.link, created) }) : message;
-      await conversations.finishAction(userId, { ...action, state: 'done' }, { ...saved, parts: [...saved.parts, ...cards, ...toGoOn(action, buttons), ...notices] });
+      await conversations.finishAction(userId, { ...action, state: 'done' }, withParts(saved, [...cards, ...toGoOn(action, buttons), ...notices]));
       return { state: decidedAs(action, true) };
     }
     if (proposal && made.size > 0) alert('proposal.not_undone', { pending_action_id: pendingActionId, left: made.size });
@@ -154,15 +167,22 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     }
     // Another touch would save it twice.
     const over = proposal ? withCard(message, pendingActionId, { state: 'discarded' }) : message;
-    await conversations.finishAction(userId, { ...action, state: 'failed' }, { ...over, parts: [...over.parts, ...cards, ...unfinished(action, made, failure, buttons), ...notices] });
+    await conversations.finishAction(userId, { ...action, state: 'failed' }, withParts(over, [...cards, ...unfinished(action, made, failure, buttons), ...notices]));
     return { state: 'failed' };
+  };
+
+  const isShownExpired = async (userId: string, { conversationId, pendingActionId }: PendingAction): Promise<boolean> => {
+    const found = await conversations.find(userId, conversationId);
+    const parts = found ? currentCards(found, clock.now()).flatMap((message) => message.parts) : [];
+    return parts.some((part) => part.pendingActionId === pendingActionId && part.state === 'expired');
   };
 
   /** The touch came after another one: the answer is what already happened. */
   const alreadyDecided = async (caller: Caller, action: PendingAction, decision: 'confirm' | 'reject', alert: Alert): Promise<Resolution> => {
     switch (action.state) {
-      // Replaced by another request.
+      // Another request came after it: the touch is told what the conversation shows.
       case 'pending':
+        return { state: action.proposal && (await isShownExpired(caller.userId, action)) ? 'expired' : decidedAs(action, false) };
       case 'cancelled':
         return { state: decidedAs(action, false) };
       case 'done':
