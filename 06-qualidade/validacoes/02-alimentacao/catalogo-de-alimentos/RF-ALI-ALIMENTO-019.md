@@ -102,6 +102,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E13 | 2026-12-24 | `03ee353cb` | Local (JVM, Gradle) | passou | PR do Android que manda `locale` em `CMD-GenerateWeeklyMenu` (DEC-1565), na nuvem; suíte JVM inteira do Android, 2316 testes, com `HttpMenuGatewayTest` novo, e capturas refeitas; no manifesto só mudaram o SHA e a data |
 | E14 | 2026-12-25 | `5079ec81e` | Local (Vitest) | passou | revisão do PR titsch-guilherme/my-family-pal#636, na nuvem, junto com a main (PRs 639, 646 e 516): o `QRY-GetFood` ganhou `dataSource`; command-side e query-side do `servico-alimentacao`, módulos `foods` e `menu` do web-app |
 | E15 | 2026-12-25 | `759a824f2` | Local (Vitest) | passou | PR dos alimentos do dia a dia (branch `claude/project-thread-2eoqjc`), com a main dos PRs 595, 610, 612 e 613; command-side e query-side do `servico-alimentacao`, módulos `foods` e `menu` do web-app, capturas do web refeitas |
+| E16 | 2026-12-25 | `afc2cfe12` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#675: o `QRY-GetWeeklyMenu` ganhou as quantidades dos ingredientes flexíveis; command-side e query-side do `servico-alimentacao` |
 
 ## 3. RNF verificados junto
 
