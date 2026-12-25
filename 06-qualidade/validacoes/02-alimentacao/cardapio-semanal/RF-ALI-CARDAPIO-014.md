@@ -93,7 +93,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C08 Ver as quantidades de todos e o total a preparar | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-014.test.tsx` | Local (Vitest) | E2 | passou |
 | C09 Mudar uma quantidade à mão | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio014Test.kt` | Local (JVM, Gradle) | E5 | passou |
 | C09 Mudar uma quantidade à mão | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C09 Mudar uma quantidade à mão | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-014.test.tsx` | Local (Vitest) | E2 | passou |
+| C09 Mudar uma quantidade à mão | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-014.test.tsx` | Local (Vitest) | E6 | passou |
 | C10 Registrar o que estava no cardápio | and | N/A | N/A — regra do serviço, provada em `ali`; no aplicativo entra na jornada Maestro 02/19, do ingrediente flexível | — | — | — |
 | C10 Registrar o que estava no cardápio | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C10 Registrar o que estava no cardápio | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/18-ingrediente-flexivel.spec.mjs` | dev | E3 | passou |
@@ -123,6 +123,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-25 | `3e07b4dfe` | dev (Playwright, web-app publicado) | passou | Jornada web `18-ingrediente-flexivel`: C01, C07, C08, C09 e C10, contra o web e o serviço de dev |
 | E4 | 2026-12-25 | `5a4a81466` | Local (JVM, Gradle) | passou | PR do Android do cardápio (branch `claude/project-thread-wd46ha`): suíte `unit-jvm` do app Android; capturas do Cardápio no Android em 95% ou mais |
 | E5 | 2026-12-25 | `5366f0d51` | Local (JVM, Gradle) | passou | O mesmo PR, com a main dos PRs 735, 737 e 738 e o limite de 10.000 g conferido depois da conversão das onças: suíte `unit-jvm` inteira e capturas do Cardápio refeitas |
+| E6 | 2026-12-25 | `efb554738` | Local (Vitest) | passou | PR do aviso de meta mudada (branch `claude/project-thread-wd46ha`): command-side e query-side do `servico-alimentacao`, módulos do web-app e `ui-web` |
 
 ## 3. RNF verificados junto
 
