@@ -99,10 +99,8 @@ describe('management operations of the identity service', () => {
     const triggers = Object.values(identity.findResources('AWS::Lambda::Function')).map((f) => f['Properties']);
     expect(triggers.filter((f) => f.Environment?.Variables.TIMELINE_TABLE).map((f) => f.Handler)).toEqual(['index.preTokenGeneration']);
     // Both writers look for the mark of a deletion in the transaction that writes the entry (DEC-1413).
-    const checking = (from: Template) =>
-      Object.entries(from.findResources('AWS::IAM::Policy')).filter(([, policy]) => JSON.stringify(policy['Properties'].PolicyDocument).includes('dynamodb:ConditionCheckItem')).map(([id]) => id);
-    expect(checking(identity).filter((id) => id.startsWith('PreToken'))).toHaveLength(1);
-    expect(checking(template).filter((id) => id.startsWith('Timeline'))).toHaveLength(1);
+    expect(actionsOn(identity, 'PreToken', 'TimelineTable').sort()).toEqual(['dynamodb:ConditionCheckItem', 'dynamodb:PutItem']);
+    expect(actionsOn(template, 'Timeline', 'TimelineTable').sort()).toEqual(['dynamodb:BatchWriteItem', 'dynamodb:ConditionCheckItem', 'dynamodb:PutItem', 'dynamodb:Query']);
   });
 
   it('has no function where the environment has no backoffice', () => {
