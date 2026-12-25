@@ -1,8 +1,8 @@
 {
   "modulo": "02-alimentacao",
   "titulo": "02-alimentacao",
-  "gerado_em": "2026-12-25T07:45:01",
-  "sha": "6a94543c7",
+  "gerado_em": "2026-12-25T07:46:58",
+  "sha": "f2034719c",
   "rfs": [
     {
       "id": "RF-ALI-ALIMENTO-001",
@@ -85,16 +85,6 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
-          {
-            "nome": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
-            "classe": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
-            "status": "passou",
-            "tempo": "532.295",
-            "criterios": [],
-            "suite": "e2e",
-            "sha": "61375619a3eaa858245caf291b411600e66ab4ce",
-            "sha_publicado": ""
-          },
           {
             "nome": "(RF-ALI-ALIMENTO-001) C02 Busca sem resultado",
             "classe": "com.myfamilypal.feature.foods.RfAliAlimento001Test",
@@ -1319,7 +1309,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "65 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "64 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -1365,7 +1355,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Busca encontra itens do catálogo base e da família",
-          "motivo": "jornada `01-catalogo-de-alimentos` rodou antes da última mudança nela"
+          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
         },
         {
           "caso": "C01",
@@ -1389,7 +1379,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Busca sem resultado",
-          "motivo": "jornada `01-catalogo-de-alimentos` rodou antes da última mudança nela"
+          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -1413,7 +1403,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Busca curta demais",
-          "motivo": "jornada `01-catalogo-de-alimentos` rodou antes da última mudança nela"
+          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -2478,16 +2468,6 @@
       "testes": {
         "app-android": [
           {
-            "nome": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
-            "classe": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
-            "status": "passou",
-            "tempo": "532.295",
-            "criterios": [],
-            "suite": "e2e",
-            "sha": "61375619a3eaa858245caf291b411600e66ab4ce",
-            "sha_publicado": ""
-          },
-          {
             "nome": "(RF-ALI-ALIMENTO-003) C01 Detalhes",
             "classe": "com.myfamilypal.feature.foods.RfAliAlimento003Test",
             "status": "passou",
@@ -3270,7 +3250,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "40 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "39 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -3300,7 +3280,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Detalhes",
-          "motivo": "jornada `01-catalogo-de-alimentos` rodou antes da última mudança nela"
+          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
         },
         {
           "caso": "C01",
@@ -4373,16 +4353,6 @@
       "testes": {
         "app-android": [
           {
-            "nome": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
-            "classe": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
-            "status": "passou",
-            "tempo": "532.295",
-            "criterios": [],
-            "suite": "e2e",
-            "sha": "61375619a3eaa858245caf291b411600e66ab4ce",
-            "sha_publicado": ""
-          },
-          {
             "nome": "(RF-ALI-ALIMENTO-005) C01 Cadastro válido - um macro de 0 g vai no pedido (DIV-1162)",
             "classe": "com.myfamilypal.feature.foods.HttpFoodsGatewayTest",
             "status": "passou",
@@ -5132,7 +5102,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "36 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "35 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -5162,7 +5132,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Cadastro válido",
-          "motivo": "jornada `01-catalogo-de-alimentos` rodou antes da última mudança nela"
+          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
         },
         {
           "caso": "C01",
@@ -5194,7 +5164,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Dados obrigatórios ausentes",
-          "motivo": "jornada `01-catalogo-de-alimentos` rodou antes da última mudança nela"
+          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -5218,7 +5188,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Valores impossíveis",
-          "motivo": "jornada `01-catalogo-de-alimentos` rodou antes da última mudança nela"
+          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -5405,16 +5375,6 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
-          {
-            "nome": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
-            "classe": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
-            "status": "passou",
-            "tempo": "532.295",
-            "criterios": [],
-            "suite": "e2e",
-            "sha": "61375619a3eaa858245caf291b411600e66ab4ce",
-            "sha_publicado": ""
-          },
           {
             "nome": "(RF-ALI-ALIMENTO-006) C02 Item do catálogo base",
             "classe": "com.myfamilypal.feature.foods.RfAliAlimento006Test",
@@ -5842,7 +5802,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "16 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "15 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -5896,7 +5856,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Item do catálogo base",
-          "motivo": "jornada `01-catalogo-de-alimentos` rodou antes da última mudança nela"
+          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -6037,16 +5997,6 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
-          {
-            "nome": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
-            "classe": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
-            "status": "passou",
-            "tempo": "532.295",
-            "criterios": [],
-            "suite": "e2e",
-            "sha": "61375619a3eaa858245caf291b411600e66ab4ce",
-            "sha_publicado": ""
-          },
           {
             "nome": "(RF-ALI-ALIMENTO-007) C01 Exclusão de alimento sem uso",
             "classe": "com.myfamilypal.feature.foods.RfAliAlimento007Test",
@@ -6474,7 +6424,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "17 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "16 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -6504,7 +6454,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Exclusão de alimento sem uso",
-          "motivo": "jornada `01-catalogo-de-alimentos` rodou antes da última mudança nela"
+          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
         },
         {
           "caso": "C01",
@@ -7353,16 +7303,6 @@
       "testes": {
         "app-android": [
           {
-            "nome": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
-            "classe": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
-            "status": "passou",
-            "tempo": "532.295",
-            "criterios": [],
-            "suite": "e2e",
-            "sha": "61375619a3eaa858245caf291b411600e66ab4ce",
-            "sha_publicado": ""
-          },
-          {
             "nome": "(RF-ALI-ALIMENTO-010) C02 Medida de volume do catálogo",
             "classe": "com.myfamilypal.feature.foods.RfAliAlimento010Test",
             "status": "passou",
@@ -7971,7 +7911,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "19 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "18 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -8049,7 +7989,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Adicionar uma medida a um alimento da família",
-          "motivo": "jornada `01-catalogo-de-alimentos` rodou antes da última mudança nela"
+          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -8239,16 +8179,6 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
-          {
-            "nome": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
-            "classe": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
-            "status": "passou",
-            "tempo": "532.295",
-            "criterios": [],
-            "suite": "e2e",
-            "sha": "61375619a3eaa858245caf291b411600e66ab4ce",
-            "sha_publicado": ""
-          },
           {
             "nome": "(RF-ALI-ALIMENTO-011) C01 Cadastrar em mL",
             "classe": "com.myfamilypal.feature.foods.RfAliAlimento011Test",
@@ -8755,7 +8685,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "20 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "19 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -8785,7 +8715,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Cadastrar em mL",
-          "motivo": "jornada `01-catalogo-de-alimentos` rodou antes da última mudança nela"
+          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
         },
         {
           "caso": "C01",
@@ -8980,16 +8910,6 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
-          {
-            "nome": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
-            "classe": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
-            "status": "passou",
-            "tempo": "532.295",
-            "criterios": [],
-            "suite": "e2e",
-            "sha": "61375619a3eaa858245caf291b411600e66ab4ce",
-            "sha_publicado": ""
-          },
           {
             "nome": "(RF-ALI-ALIMENTO-012) C01 Escolher a categoria",
             "classe": "com.myfamilypal.feature.foods.RfAliAlimento012Test",
@@ -9361,7 +9281,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "9 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "8 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -9391,7 +9311,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Escolher a categoria",
-          "motivo": "jornada `01-catalogo-de-alimentos` rodou antes da última mudança nela"
+          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
         },
         {
           "caso": "C01",
@@ -9415,7 +9335,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Filtrar a busca",
-          "motivo": "jornada `01-catalogo-de-alimentos` rodou antes da última mudança nela"
+          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -9571,16 +9491,6 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
-          {
-            "nome": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
-            "classe": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
-            "status": "passou",
-            "tempo": "532.295",
-            "criterios": [],
-            "suite": "e2e",
-            "sha": "61375619a3eaa858245caf291b411600e66ab4ce",
-            "sha_publicado": ""
-          },
           {
             "nome": "(RF-ALI-ALIMENTO-013) C03 Cadastrar nutrientes opcionais",
             "classe": "com.myfamilypal.feature.foods.RfAliAlimento013Test",
@@ -10130,7 +10040,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "11 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "10 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -10184,7 +10094,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Nutriente não informado",
-          "motivo": "jornada `01-catalogo-de-alimentos` rodou antes da última mudança nela"
+          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -10208,7 +10118,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Cadastrar nutrientes opcionais",
-          "motivo": "jornada `01-catalogo-de-alimentos` rodou antes da última mudança nela"
+          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -10404,16 +10314,6 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
-          {
-            "nome": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
-            "classe": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
-            "status": "passou",
-            "tempo": "532.295",
-            "criterios": [],
-            "suite": "e2e",
-            "sha": "61375619a3eaa858245caf291b411600e66ab4ce",
-            "sha_publicado": ""
-          },
           {
             "nome": "(RF-ALI-ALIMENTO-014) C01 Distribuição no detalhe",
             "classe": "com.myfamilypal.feature.foods.RfAliAlimento014Test",
@@ -10769,7 +10669,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "8 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "7 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -10799,7 +10699,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Distribuição no detalhe",
-          "motivo": "jornada `01-catalogo-de-alimentos` rodou antes da última mudança nela"
+          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
         },
         {
           "caso": "C01",
@@ -11015,16 +10915,6 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
-          {
-            "nome": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
-            "classe": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
-            "status": "passou",
-            "tempo": "532.295",
-            "criterios": [],
-            "suite": "e2e",
-            "sha": "61375619a3eaa858245caf291b411600e66ab4ce",
-            "sha_publicado": ""
-          },
           {
             "nome": "(RF-ALI-ALIMENTO-015) C02 Alimento da família",
             "classe": "com.myfamilypal.feature.foods.RfAliAlimento015Test",
@@ -11544,7 +11434,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "10 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "9 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -11574,7 +11464,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Item curado do catálogo base",
-          "motivo": "jornada `01-catalogo-de-alimentos` rodou antes da última mudança nela"
+          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
         },
         {
           "caso": "C01",
@@ -11598,7 +11488,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Alimento da família",
-          "motivo": "jornada `01-catalogo-de-alimentos` rodou antes da última mudança nela"
+          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -11767,16 +11657,6 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
-          {
-            "nome": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
-            "classe": "[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALIMENTO-006][RF-ALI-ALIMENTO-007][RF-ALI-ALIMENTO-010][RF-ALI-ALIMENTO-011][RF-ALI-ALIMENTO-012][RF-ALI-ALIMENTO-013][RF-ALI-ALIMENTO-014][RF-ALI-ALIMENTO-015][RF-ALI-ALIMENTO-016] 01 catálogo de alimentos",
-            "status": "passou",
-            "tempo": "532.295",
-            "criterios": [],
-            "suite": "e2e",
-            "sha": "61375619a3eaa858245caf291b411600e66ab4ce",
-            "sha_publicado": ""
-          },
           {
             "nome": "(RF-ALI-ALIMENTO-016) C01 Valores por porção",
             "classe": "com.myfamilypal.feature.foods.RfAliAlimento016Test",
@@ -12245,7 +12125,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "19 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "18 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -12275,7 +12155,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Valores por porção",
-          "motivo": "jornada `01-catalogo-de-alimentos` rodou antes da última mudança nela"
+          "motivo": "jornada `01-catalogo-de-alimentos` sem resultado contra dev"
         },
         {
           "caso": "C01",
@@ -17032,16 +16912,6 @@
       "testes": {
         "app-android": [
           {
-            "nome": "[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEITA-004][RF-ALI-RECEITA-005][RF-ALI-RECEITA-008][RF-ALI-RECEITA-009] 02 receitas da família",
-            "classe": "[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEITA-004][RF-ALI-RECEITA-005][RF-ALI-RECEITA-008][RF-ALI-RECEITA-009] 02 receitas da família",
-            "status": "passou",
-            "tempo": "400.747",
-            "criterios": [],
-            "suite": "e2e",
-            "sha": "61375619a3eaa858245caf291b411600e66ab4ce",
-            "sha_publicado": ""
-          },
-          {
             "nome": "(RF-ALI-RECEITA-001) C01 Lista com filtro - o chip mostra só as receitas da refeição, com refeições, tempo, porções e macros por porção",
             "classe": "com.myfamilypal.feature.recipes.RfAliReceita001Test",
             "status": "passou",
@@ -17630,7 +17500,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "26 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "25 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -17660,7 +17530,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Lista com filtro",
-          "motivo": "jornada `02-receitas-da-familia` rodou antes da última mudança nela"
+          "motivo": "jornada `02-receitas-da-familia` sem resultado contra dev"
         },
         {
           "caso": "C01",
@@ -17684,7 +17554,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Busca por nome",
-          "motivo": "jornada `02-receitas-da-familia` rodou antes da última mudança nela"
+          "motivo": "jornada `02-receitas-da-familia` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -17911,16 +17781,6 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
-          {
-            "nome": "[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEITA-004][RF-ALI-RECEITA-005][RF-ALI-RECEITA-008][RF-ALI-RECEITA-009] 02 receitas da família",
-            "classe": "[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEITA-004][RF-ALI-RECEITA-005][RF-ALI-RECEITA-008][RF-ALI-RECEITA-009] 02 receitas da família",
-            "status": "passou",
-            "tempo": "400.747",
-            "criterios": [],
-            "suite": "e2e",
-            "sha": "61375619a3eaa858245caf291b411600e66ab4ce",
-            "sha_publicado": ""
-          },
           {
             "nome": "(RF-ALI-RECEITA-002) C01 Detalhe - refeições, tempo, porções, ingredientes com quantidades, preparo e valores por porção",
             "classe": "com.myfamilypal.feature.recipes.RfAliReceita002Test",
@@ -18360,7 +18220,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "21 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "20 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -18390,7 +18250,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Detalhe",
-          "motivo": "jornada `02-receitas-da-familia` rodou antes da última mudança nela"
+          "motivo": "jornada `02-receitas-da-familia` sem resultado contra dev"
         },
         {
           "caso": "C01",
@@ -18597,16 +18457,6 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
-          {
-            "nome": "[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEITA-004][RF-ALI-RECEITA-005][RF-ALI-RECEITA-008][RF-ALI-RECEITA-009] 02 receitas da família",
-            "classe": "[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEITA-004][RF-ALI-RECEITA-005][RF-ALI-RECEITA-008][RF-ALI-RECEITA-009] 02 receitas da família",
-            "status": "passou",
-            "tempo": "400.747",
-            "criterios": [],
-            "suite": "e2e",
-            "sha": "61375619a3eaa858245caf291b411600e66ab4ce",
-            "sha_publicado": ""
-          },
           {
             "nome": "(RF-ALI-ALIMENTO-005) C01 Cadastro válido - aberto por uma receita, o alimento salvo volta para ela (RF-ALI-RECEITA-003 C05)",
             "classe": "com.myfamilypal.feature.foods.RfAliAlimento005Test",
@@ -19414,7 +19264,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "33 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "32 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -19444,7 +19294,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Receita válida",
-          "motivo": "jornada `02-receitas-da-familia` rodou antes da última mudança nela"
+          "motivo": "jornada `02-receitas-da-familia` sem resultado contra dev"
         },
         {
           "caso": "C01",
@@ -19540,7 +19390,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Ingrediente inexistente",
-          "motivo": "jornada `02-receitas-da-familia` rodou antes da última mudança nela"
+          "motivo": "jornada `02-receitas-da-familia` sem resultado contra dev"
         },
         {
           "caso": "C05",
@@ -19803,16 +19653,6 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
-          {
-            "nome": "[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEITA-004][RF-ALI-RECEITA-005][RF-ALI-RECEITA-008][RF-ALI-RECEITA-009] 02 receitas da família",
-            "classe": "[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEITA-004][RF-ALI-RECEITA-005][RF-ALI-RECEITA-008][RF-ALI-RECEITA-009] 02 receitas da família",
-            "status": "passou",
-            "tempo": "400.747",
-            "criterios": [],
-            "suite": "e2e",
-            "sha": "61375619a3eaa858245caf291b411600e66ab4ce",
-            "sha_publicado": ""
-          },
           {
             "nome": "(RF-ALI-RECEITA-004) C02 Cardápios existentes - ao editar, o app informa que o cardápio mantém os valores e pode ser gerado de novo",
             "classe": "com.myfamilypal.feature.recipes.RfAliReceita004Test",
@@ -20262,7 +20102,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "21 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "20 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -20292,7 +20132,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Alterar ingrediente",
-          "motivo": "jornada `02-receitas-da-familia` rodou antes da última mudança nela"
+          "motivo": "jornada `02-receitas-da-familia` sem resultado contra dev"
         },
         {
           "caso": "C01",
@@ -20457,16 +20297,6 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
-          {
-            "nome": "[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEITA-004][RF-ALI-RECEITA-005][RF-ALI-RECEITA-008][RF-ALI-RECEITA-009] 02 receitas da família",
-            "classe": "[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEITA-004][RF-ALI-RECEITA-005][RF-ALI-RECEITA-008][RF-ALI-RECEITA-009] 02 receitas da família",
-            "status": "passou",
-            "tempo": "400.747",
-            "criterios": [],
-            "suite": "e2e",
-            "sha": "61375619a3eaa858245caf291b411600e66ab4ce",
-            "sha_publicado": ""
-          },
           {
             "nome": "(RF-ALI-RECEITA-005) C01 Exclusão confirmada - a receita deixa o catálogo",
             "classe": "com.myfamilypal.feature.recipes.RfAliReceita005Test",
@@ -20983,7 +20813,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "22 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "21 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -21013,7 +20843,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Exclusão confirmada",
-          "motivo": "jornada `02-receitas-da-familia` rodou antes da última mudança nela"
+          "motivo": "jornada `02-receitas-da-familia` sem resultado contra dev"
         },
         {
           "caso": "C01",
@@ -21447,16 +21277,6 @@
       "testes": {
         "app-android": [
           {
-            "nome": "[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEITA-004][RF-ALI-RECEITA-005][RF-ALI-RECEITA-008][RF-ALI-RECEITA-009] 02 receitas da família",
-            "classe": "[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEITA-004][RF-ALI-RECEITA-005][RF-ALI-RECEITA-008][RF-ALI-RECEITA-009] 02 receitas da família",
-            "status": "passou",
-            "tempo": "400.747",
-            "criterios": [],
-            "suite": "e2e",
-            "sha": "61375619a3eaa858245caf291b411600e66ab4ce",
-            "sha_publicado": ""
-          },
-          {
             "nome": "(RF-ALI-RECEITA-008) C02 Medida que o alimento não tem - sólido sem densidade não oferece colher de sopa",
             "classe": "com.myfamilypal.feature.recipes.RfAliReceita008Test",
             "status": "passou",
@@ -21877,7 +21697,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "20 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "19 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -21939,7 +21759,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Medida que o alimento não tem",
-          "motivo": "jornada `02-receitas-da-familia` rodou antes da última mudança nela"
+          "motivo": "jornada `02-receitas-da-familia` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -22108,16 +21928,6 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
-          {
-            "nome": "[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEITA-004][RF-ALI-RECEITA-005][RF-ALI-RECEITA-008][RF-ALI-RECEITA-009] 02 receitas da família",
-            "classe": "[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEITA-004][RF-ALI-RECEITA-005][RF-ALI-RECEITA-008][RF-ALI-RECEITA-009] 02 receitas da família",
-            "status": "passou",
-            "tempo": "400.747",
-            "criterios": [],
-            "suite": "e2e",
-            "sha": "61375619a3eaa858245caf291b411600e66ab4ce",
-            "sha_publicado": ""
-          },
           {
             "nome": "(RF-ALI-RECEITA-009) C02 Nutrientes por porção - soma dos ingredientes, marcada como parcial se falta em algum",
             "classe": "com.myfamilypal.feature.recipes.RfAliReceita009Test",
@@ -22417,7 +22227,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "8 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "7 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -22471,7 +22281,7 @@
           "abrev": "and",
           "componente": "app-android",
           "titulo": "Nutrientes por porção",
-          "motivo": "jornada `02-receitas-da-familia` rodou antes da última mudança nela"
+          "motivo": "jornada `02-receitas-da-familia` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -25185,6 +24995,16 @@
       "testes": {
         "app-android": [
           {
+            "nome": "[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional",
+            "classe": "[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional",
+            "status": "passou",
+            "tempo": "277.755",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
+          {
             "nome": "(RF-ALI-MACRO-001) C02 Meta parcial - o macro em branco vai como nulo no pedido (DIV-1170)",
             "classe": "com.myfamilypal.feature.foods.HttpFoodsGatewayTest",
             "status": "passou",
@@ -25695,7 +25515,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "20 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "21 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -25713,7 +25533,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "6/15 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "9/15 caso × componente com teste na camada; faltam: C01 E2E × ios, C01 E2E × web, C02 E2E × ios, C02 E2E × web, C03 E2E × ios, C03 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -25722,14 +25542,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Meta completa",
-          "motivo": "jornada `04-meta-nutricional` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Meta completa",
@@ -25746,14 +25558,6 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Meta parcial",
-          "motivo": "jornada `04-meta-nutricional` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Meta parcial",
@@ -25766,14 +25570,6 @@
           "componente": "web-app",
           "titulo": "Meta parcial",
           "motivo": "jornada `04-meta-nutricional` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Valor inválido",
-          "motivo": "jornada `04-meta-nutricional` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -25820,7 +25616,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -25846,7 +25642,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -25872,7 +25668,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -26805,6 +26601,16 @@
       "testes": {
         "app-android": [
           {
+            "nome": "[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional",
+            "classe": "[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional",
+            "status": "passou",
+            "tempo": "277.755",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
+          {
             "nome": "(RF-ALI-MACRO-003) C01 Ver a própria meta - a última alteração sai no dia de quem lê, não em UTC (DIV-1172)",
             "classe": "com.myfamilypal.feature.foods.RfAliMacro003Test",
             "status": "passou",
@@ -27535,7 +27341,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "41 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "42 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -27553,20 +27359,12 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "8/14 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
+          "detalhe": "9/14 caso × componente com teste na camada; faltam: C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Ver a própria meta",
-          "motivo": "jornada `04-meta-nutricional` sem resultado contra dev"
-        },
         {
           "caso": "C01",
           "camada": "e2e",
@@ -27636,7 +27434,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -28255,6 +28053,16 @@
       "testes": {
         "app-android": [
           {
+            "nome": "[RF-ALI-CARDAPIO-005][RF-ALI-MACRO-005] 09 aprovar o cardápio e remover a meta",
+            "classe": "[RF-ALI-CARDAPIO-005][RF-ALI-MACRO-005] 09 aprovar o cardápio e remover a meta",
+            "status": "passou",
+            "tempo": "301.638",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
+          {
             "nome": "(RF-ALI-MACRO-005) C01 Remoção",
             "classe": "com.myfamilypal.feature.foods.RfAliMacro005Test",
             "status": "passou",
@@ -28539,7 +28347,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "12 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "13 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -28557,20 +28365,12 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "1/4 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web"
+          "detalhe": "2/4 caso × componente com teste na camada; faltam: C01 E2E × ios, C01 E2E × web"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Remoção",
-          "motivo": "jornada `09-aprovar-o-cardapio-e-remover-a-meta` sem resultado contra dev"
-        },
         {
           "caso": "C01",
           "camada": "e2e",
@@ -28602,7 +28402,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -29046,6 +28846,16 @@
       "testes": {
         "app-android": [
           {
+            "nome": "[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional",
+            "classe": "[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional",
+            "status": "passou",
+            "tempo": "277.755",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
+          {
             "nome": "(RF-ALI-MACRO-008) C01 Histórico",
             "classe": "com.myfamilypal.feature.foods.RfAliMacro008Test",
             "status": "passou",
@@ -29330,7 +29140,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "12 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "13 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -29348,20 +29158,12 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "4/7 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web"
+          "detalhe": "5/7 caso × componente com teste na camada; faltam: C01 E2E × ios, C01 E2E × web"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Histórico",
-          "motivo": "jornada `04-meta-nutricional` sem resultado contra dev"
-        },
         {
           "caso": "C01",
           "camada": "e2e",
@@ -29407,7 +29209,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -29503,6 +29305,16 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
+          {
+            "nome": "[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional",
+            "classe": "[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional",
+            "status": "passou",
+            "tempo": "277.755",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
           {
             "nome": "(RF-ALI-MACRO-009) C02 Soma diferente de 100%",
             "classe": "com.myfamilypal.feature.foods.RfAliMacro009Test",
@@ -30082,7 +29894,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "21 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "22 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -30100,7 +29912,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "11/25 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Screenshot × and, C02 Screenshot × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web…"
+          "detalhe": "13/25 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Screenshot × and, C02 Screenshot × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web…"
         }
       ],
       "sem_linha": [],
@@ -30173,14 +29985,6 @@
         {
           "caso": "C03",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Mudar só as calorias",
-          "motivo": "jornada `04-meta-nutricional` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Mudar só as calorias",
@@ -30193,14 +29997,6 @@
           "componente": "web-app",
           "titulo": "Mudar só as calorias",
           "motivo": "jornada `04-meta-nutricional` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
-        },
-        {
-          "caso": "C04",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Trocar de modo",
-          "motivo": "jornada `04-meta-nutricional` sem resultado contra dev"
         },
         {
           "caso": "C04",
@@ -30313,7 +30109,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -30353,7 +30149,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -32265,6 +32061,16 @@
       "testes": {
         "app-android": [
           {
+            "nome": "[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional",
+            "classe": "[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional",
+            "status": "passou",
+            "tempo": "277.755",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
+          {
             "nome": "(RF-ALI-MACRO-011) C02 Meta calculada",
             "classe": "com.myfamilypal.feature.foods.RfAliMacro011Test",
             "status": "passou",
@@ -32559,7 +32365,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "6 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "7 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -32577,20 +32383,12 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "2/8 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
+          "detalhe": "3/8 caso × componente com teste na camada; faltam: C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Restaurar",
-          "motivo": "jornada `04-meta-nutricional` sem resultado contra dev"
-        },
         {
           "caso": "C01",
           "camada": "e2e",
@@ -32646,7 +32444,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -36696,6 +36494,16 @@
       "testes": {
         "app-android": [
           {
+            "nome": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "classe": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "status": "passou",
+            "tempo": "771.084",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
+          {
             "nome": "(RF-ALI-RESTRICAO-004) C04 Troca manual de receita - avisa a restrição de quem come e pede confirmação antes de trocar",
             "classe": "com.myfamilypal.feature.menu.RfAliRestricao004Test",
             "status": "passou",
@@ -37254,7 +37062,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "12 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "13 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -37272,7 +37080,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "7/19 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "11/19 caso × componente com teste na camada; faltam: C01 E2E × ios, C01 E2E × web, C02 E2E × ios, C02 E2E × web, C03 E2E × ios, C03 E2E × web, C04 E2E × ios, C04 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -37281,14 +37089,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Receita com alérgeno fica de fora",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Receita com alérgeno fica de fora",
@@ -37305,14 +37105,6 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Dieta de um membro",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Dieta de um membro",
@@ -37329,14 +37121,6 @@
         {
           "caso": "C03",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Poucas receitas compatíveis",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Poucas receitas compatíveis",
@@ -37349,14 +37133,6 @@
           "componente": "web-app",
           "titulo": "Poucas receitas compatíveis",
           "motivo": "jornada `06-cardapio-da-semana` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
-        },
-        {
-          "caso": "C04",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Troca manual de receita",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
         },
         {
           "caso": "C04",
@@ -37389,7 +37165,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -37415,7 +37191,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -37455,7 +37231,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -37481,7 +37257,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -39188,6 +38964,26 @@
       "testes": {
         "app-android": [
           {
+            "nome": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "classe": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "status": "passou",
+            "tempo": "409.967",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional",
+            "classe": "[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional",
+            "status": "passou",
+            "tempo": "277.755",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
+          {
             "nome": "(RF-ALI-DIARIO-001) C04 Dia vazio",
             "classe": "com.myfamilypal.feature.foods.RfAliDiario001Test",
             "status": "passou",
@@ -40058,7 +39854,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "32 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "34 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -40076,7 +39872,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "14/28 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "18/28 caso × componente com teste na camada; faltam: C01 E2E × ios, C01 E2E × web, C02 E2E × ios, C02 E2E × web, C03 E2E × ios, C03 E2E × web, C04 Screenshot × and, C04 Screenshot × ios…"
         }
       ],
       "sem_linha": [],
@@ -40085,14 +39881,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Dia com registros e meta completa",
-          "motivo": "jornada `04-meta-nutricional` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Dia com registros e meta completa",
@@ -40109,14 +39897,6 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Acima da meta",
-          "motivo": "jornada `04-meta-nutricional` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Acima da meta",
@@ -40129,14 +39909,6 @@
           "componente": "web-app",
           "titulo": "Acima da meta",
           "motivo": "jornada `04-meta-nutricional` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Membro sem meta",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -40169,14 +39941,6 @@
           "componente": "app-ios",
           "titulo": "Dia vazio",
           "motivo": ""
-        },
-        {
-          "caso": "C04",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Dia vazio",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
         },
         {
           "caso": "C04",
@@ -40223,7 +39987,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -40263,7 +40027,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -40303,7 +40067,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -40343,7 +40107,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -40431,6 +40195,16 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
+          {
+            "nome": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "classe": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "status": "passou",
+            "tempo": "409.967",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
           {
             "nome": "(RF-ALI-DIARIO-002) C04 Planejado não conta como consumido",
             "classe": "com.myfamilypal.feature.foods.RfAliDiario002Test",
@@ -41291,7 +41065,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "33 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "34 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -41309,7 +41083,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "10/31 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Screenshot × and, C02 Screenshot × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web…"
+          "detalhe": "13/31 caso × componente com teste na camada; faltam: C01 E2E × ios, C01 E2E × web, C02 Screenshot × and, C02 Screenshot × ios, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
         }
       ],
       "sem_linha": [
@@ -41334,14 +41108,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Dia anterior pelas setas",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Dia anterior pelas setas",
@@ -41370,14 +41136,6 @@
           "componente": "app-ios",
           "titulo": "Escolher a data no calendário",
           "motivo": ""
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Escolher a data no calendário",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -41458,14 +41216,6 @@
           "componente": "app-ios",
           "titulo": "Dia futuro sem cardápio",
           "motivo": ""
-        },
-        {
-          "caso": "C05",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Dia futuro sem cardápio",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
         },
         {
           "caso": "C05",
@@ -41522,7 +41272,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -41556,7 +41306,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -41656,7 +41406,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -41760,6 +41510,16 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
+          {
+            "nome": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "classe": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "status": "passou",
+            "tempo": "409.967",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
           {
             "nome": "(RF-ALI-DIARIO-003) C01 Registro com a medida do alimento",
             "classe": "com.myfamilypal.feature.foods.RfAliDiario003Test",
@@ -43014,7 +42774,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "53 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "54 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -43032,7 +42792,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "15/33 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "18/33 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × ios, C02 E2E × web, C03 E2E × ios, C03 E2E × web, C04 E2E × and…"
         }
       ],
       "sem_linha": [],
@@ -43065,14 +42825,6 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Trocar a medida",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Trocar a medida",
@@ -43085,14 +42837,6 @@
           "componente": "web-app",
           "titulo": "Trocar a medida",
           "motivo": "jornada `03-diario-alimentar` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Escolher outra refeição",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -43133,14 +42877,6 @@
           "componente": "web-app",
           "titulo": "Cadastrar a partir da busca",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C05",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Quantidade inválida",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
         },
         {
           "caso": "C05",
@@ -43237,7 +42973,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -43263,7 +42999,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -43329,7 +43065,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -46513,6 +46249,16 @@
       "testes": {
         "app-android": [
           {
+            "nome": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "classe": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "status": "passou",
+            "tempo": "409.967",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
+          {
             "nome": "(RF-ALI-DIARIO-007) C02 Com macros",
             "classe": "com.myfamilypal.feature.foods.RfAliDiario007Test",
             "status": "passou",
@@ -46980,7 +46726,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "18 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "19 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -46998,7 +46744,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "3/12 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "6/12 caso × componente com teste na camada; faltam: C01 E2E × ios, C01 E2E × web, C02 E2E × ios, C02 E2E × web, C03 E2E × ios, C03 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -47007,14 +46753,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Calorias rápidas",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Calorias rápidas",
@@ -47031,14 +46769,6 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Com macros",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Com macros",
@@ -47051,14 +46781,6 @@
           "componente": "web-app",
           "titulo": "Com macros",
           "motivo": "jornada `03-diario-alimentar` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Valor fora do limite",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -47091,7 +46813,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -47117,7 +46839,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -47143,7 +46865,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -47231,6 +46953,16 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
+          {
+            "nome": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "classe": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "status": "passou",
+            "tempo": "409.967",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
           {
             "nome": "(RF-ALI-DIARIO-008) C01 Editar a quantidade",
             "classe": "com.myfamilypal.feature.foods.RfAliDiario008Test",
@@ -48108,7 +47840,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "38 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "39 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -48126,7 +47858,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "2/11 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "5/11 caso × componente com teste na camada; faltam: C01 E2E × ios, C01 E2E × web, C02 E2E × ios, C02 E2E × web, C03 E2E × ios, C03 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -48135,14 +47867,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Editar a quantidade",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Editar a quantidade",
@@ -48159,14 +47883,6 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Mover para outra refeição",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Mover para outra refeição",
@@ -48179,14 +47895,6 @@
           "componente": "web-app",
           "titulo": "Mover para outra refeição",
           "motivo": "jornada `03-diario-alimentar` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Remover",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -48219,7 +47927,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -48245,7 +47953,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -48265,7 +47973,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -48353,6 +48061,16 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
+          {
+            "nome": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "classe": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "status": "passou",
+            "tempo": "409.967",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
           {
             "nome": "(RF-ALI-DIARIO-009) favoritos vão com o idioma do app (DEC-347)",
             "classe": "com.myfamilypal.feature.foods.HttpFoodsGatewayTest",
@@ -49072,7 +48790,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "33 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "34 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -49090,20 +48808,12 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "12/21 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "14/21 caso × componente com teste na camada; faltam: C01 E2E × ios, C01 E2E × web, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios, C03 E2E × web"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Marcar favorito",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
-        },
         {
           "caso": "C01",
           "camada": "e2e",
@@ -49119,14 +48829,6 @@
           "componente": "web-app",
           "titulo": "Marcar favorito",
           "motivo": "jornada `03-diario-alimentar` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Recentes",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -49197,7 +48899,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -49237,7 +48939,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -49365,6 +49067,16 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
+          {
+            "nome": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "classe": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "status": "passou",
+            "tempo": "409.967",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
           {
             "nome": "(RF-ALI-DIARIO-010) C02 Refeição de destino já tem itens",
             "classe": "com.myfamilypal.feature.foods.RfAliDiario010Test",
@@ -49920,7 +49632,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "23 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "24 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -49938,20 +49650,12 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "2/8 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
+          "detalhe": "4/8 caso × componente com teste na camada; faltam: C01 E2E × ios, C01 E2E × web, C02 E2E × ios, C02 E2E × web"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Copiar o café da manhã de ontem",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
-        },
         {
           "caso": "C01",
           "camada": "e2e",
@@ -49967,14 +49671,6 @@
           "componente": "web-app",
           "titulo": "Copiar o café da manhã de ontem",
           "motivo": "jornada `03-diario-alimentar` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Refeição de destino já tem itens",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -50007,7 +49703,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -50033,7 +49729,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -51330,6 +51026,16 @@
       "testes": {
         "app-android": [
           {
+            "nome": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "classe": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "status": "passou",
+            "tempo": "409.967",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
+          {
             "nome": "(RF-ALI-DIARIO-012) C02 Nutriente com dado parcial",
             "classe": "com.myfamilypal.feature.foods.RfAliDiario012Test",
             "status": "passou",
@@ -51756,7 +51462,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "17 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "18 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -51774,20 +51480,12 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "7/13 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
+          "detalhe": "8/13 caso × componente com teste na camada; faltam: C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Nutrientes somados",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
-        },
         {
           "caso": "C01",
           "camada": "e2e",
@@ -51857,7 +51555,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -51979,6 +51677,26 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
+          {
+            "nome": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "classe": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "status": "passou",
+            "tempo": "409.967",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional",
+            "classe": "[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional",
+            "status": "passou",
+            "tempo": "277.755",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
           {
             "nome": "(RF-ALI-DIARIO-013) C03 Sem meta de calorias",
             "classe": "com.myfamilypal.feature.foods.RfAliDiario013Test",
@@ -52466,7 +52184,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "11 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "13 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -52484,20 +52202,12 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "9/20 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Screenshot × ios, C02 Screenshot × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web…"
+          "detalhe": "11/20 caso × componente com teste na camada; faltam: C01 E2E × ios, C01 E2E × web, C02 Screenshot × ios, C02 Screenshot × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × ios…"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Faixa no jantar",
-          "motivo": "jornada `04-meta-nutricional` sem resultado contra dev"
-        },
         {
           "caso": "C01",
           "camada": "e2e",
@@ -52557,14 +52267,6 @@
         {
           "caso": "C03",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Sem meta de calorias",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Sem meta de calorias",
@@ -52607,7 +52309,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -52681,7 +52383,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -52769,6 +52471,26 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
+          {
+            "nome": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "classe": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "status": "passou",
+            "tempo": "409.967",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional",
+            "classe": "[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][RF-ALI-MACRO-011][RF-ALI-DIARIO-001][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014] 04 meta nutricional",
+            "status": "passou",
+            "tempo": "277.755",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
           {
             "nome": "(RF-ALI-DIARIO-014) C05 Resumo compacto ao adicionar",
             "classe": "com.myfamilypal.feature.foods.RfAliDiario014AddTest",
@@ -53644,7 +53366,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "25 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "27 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -53662,20 +53384,12 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "16/32 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Unitário × ali, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and…"
+          "detalhe": "19/32 caso × componente com teste na camada; faltam: C01 E2E × ios, C01 E2E × web, C02 Unitário × ali, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios, C03 E2E × web…"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Resumo com meta",
-          "motivo": "jornada `04-meta-nutricional` sem resultado contra dev"
-        },
         {
           "caso": "C01",
           "camada": "e2e",
@@ -53699,14 +53413,6 @@
           "componente": "servico-alimentacao",
           "titulo": "Ajustar a meta pelo resumo",
           "motivo": ""
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Ajustar a meta pelo resumo",
-          "motivo": "jornada `04-meta-nutricional` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -53747,14 +53453,6 @@
           "componente": "web-app",
           "titulo": "Acima da meta",
           "motivo": "jornada `23-planejado-no-diario-e-metas` sem resultado contra dev"
-        },
-        {
-          "caso": "C04",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Sem meta",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
         },
         {
           "caso": "C04",
@@ -53825,7 +53523,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -53851,7 +53549,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -53931,7 +53629,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -54051,6 +53749,16 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
+          {
+            "nome": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "classe": "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar",
+            "status": "passou",
+            "tempo": "409.967",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
           {
             "nome": "(RF-ALI-DIARIO-015) C03 Exercício",
             "classe": "com.myfamilypal.feature.foods.RfAliDiario015Test",
@@ -54506,7 +54214,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "15 teste(s) passaram; sem resultado de: servico-alimentacao, iOS"
+          "detalhe": "16 teste(s) passaram; sem resultado de: servico-alimentacao, iOS"
         },
         {
           "chave": "visual",
@@ -54524,20 +54232,12 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "4/16 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 Screenshot × ios, C02 Screenshot × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web…"
+          "detalhe": "5/16 caso × componente com teste na camada; faltam: C01 E2E × ios, C01 E2E × web, C02 Screenshot × ios, C02 Screenshot × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 Unitário × ali…"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Escolher a refeição",
-          "motivo": "jornada `03-diario-alimentar` sem resultado contra dev"
-        },
         {
           "caso": "C01",
           "camada": "e2e",
@@ -54649,7 +54349,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -56540,6 +56240,16 @@
       "testes": {
         "app-android": [
           {
+            "nome": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "classe": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "status": "passou",
+            "tempo": "771.084",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
+          {
             "nome": "(RF-ALI-CARDAPIO-001) C01 Ver um dia - refeições do dia com receita, kcal por porção, porções de cada membro e o selo",
             "classe": "com.myfamilypal.feature.menu.RfAliCardapio001Test",
             "status": "passou",
@@ -57048,7 +56758,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "22 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "23 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -57066,7 +56776,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "8/13 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios"
+          "detalhe": "9/13 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × ios"
         }
       ],
       "sem_linha": [],
@@ -57095,14 +56805,6 @@
           "componente": "web-app",
           "titulo": "Ver um dia",
           "motivo": "jornada `22-guia-e-cardapio-de-dois-adultos` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Semana sem cardápio",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -57175,7 +56877,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -57263,6 +56965,16 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
+          {
+            "nome": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "classe": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "status": "passou",
+            "tempo": "771.084",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
           {
             "nome": "(RF-ALI-CARDAPIO-002) C02 Sem permissão - o dependente não vê Gerar cardápio nem o ajuste das refeições",
             "classe": "com.myfamilypal.feature.menu.RfAliCardapio002Test",
@@ -57794,7 +57506,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "17 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "18 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -57812,20 +57524,12 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "8/15 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios"
+          "detalhe": "10/15 caso × componente com teste na camada; faltam: C01 E2E × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × ios"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Geração",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
-        },
         {
           "caso": "C01",
           "camada": "e2e",
@@ -57857,14 +57561,6 @@
           "componente": "web-app",
           "titulo": "Sem permissão",
           "motivo": "jornada `24-dependente-com-conta-e-alergias` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Sem receitas",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -57903,7 +57599,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -57955,7 +57651,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -58043,6 +57739,16 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
+          {
+            "nome": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "classe": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "status": "passou",
+            "tempo": "771.084",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
           {
             "nome": "(RF-ALI-CARDAPIO-003) C01 Cobertura do dia - percentual por macro e atendido entre 90 e 110 por cento",
             "classe": "com.myfamilypal.feature.menu.RfAliCardapio003Test",
@@ -58498,7 +58204,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "13 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "14 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -58516,7 +58222,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "13/21 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios"
+          "detalhe": "14/21 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × ios"
         }
       ],
       "sem_linha": [],
@@ -58569,14 +58275,6 @@
           "componente": "web-app",
           "titulo": "Valores da meta não aparecem",
           "motivo": "jornada `22-guia-e-cardapio-de-dois-adultos` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Membro sem meta",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -58695,7 +58393,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -58791,6 +58489,16 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
+          {
+            "nome": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "classe": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "status": "passou",
+            "tempo": "771.084",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
           {
             "nome": "(RF-ALI-CARDAPIO-004) C01 Trocar a receita - o jantar de quarta passa a usar a receita escolhida",
             "classe": "com.myfamilypal.feature.menu.RfAliCardapio004Test",
@@ -59291,7 +58999,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "21 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "22 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -59309,7 +59017,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "6/12 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C02 E2E × and, C02 E2E × ios, C03 E2E × and, C03 E2E × ios"
+          "detalhe": "9/12 caso × componente com teste na camada; faltam: C01 E2E × ios, C02 E2E × ios, C03 E2E × ios"
         }
       ],
       "sem_linha": [],
@@ -59318,14 +59026,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Trocar a receita",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Trocar a receita",
@@ -59334,25 +59034,9 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Ajustar porção manualmente",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Ajustar porção manualmente",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Receita de categoria incompatível",
           "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
         },
         {
@@ -59378,7 +59062,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -59404,7 +59088,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -59430,7 +59114,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -59518,6 +59202,16 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
+          {
+            "nome": "[RF-ALI-CARDAPIO-005][RF-ALI-MACRO-005] 09 aprovar o cardápio e remover a meta",
+            "classe": "[RF-ALI-CARDAPIO-005][RF-ALI-MACRO-005] 09 aprovar o cardápio e remover a meta",
+            "status": "passou",
+            "tempo": "301.638",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
           {
             "nome": "(RF-ALI-CARDAPIO-005) C02 Edição de cardápio aprovado - ajustar uma refeição mantém o cardápio Aprovado",
             "classe": "com.myfamilypal.feature.menu.RfAliCardapio005Test",
@@ -60086,7 +59780,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "25 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "26 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -60104,20 +59798,12 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "3/8 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
+          "detalhe": "4/8 caso × componente com teste na camada; faltam: C01 E2E × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Aprovação",
-          "motivo": "jornada `09-aprovar-o-cardapio-e-remover-a-meta` sem resultado contra dev"
-        },
         {
           "caso": "C01",
           "camada": "e2e",
@@ -60165,7 +59851,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -60279,6 +59965,16 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
+          {
+            "nome": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "classe": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "status": "passou",
+            "tempo": "771.084",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
           {
             "nome": "(RF-ALI-CARDAPIO-006) C01 Substituição com confirmação - avisa a substituição, só gera depois de confirmar e nasce em Rascunho",
             "classe": "com.myfamilypal.feature.menu.RfAliCardapio006Test",
@@ -60638,7 +60334,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "13 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "14 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -60656,7 +60352,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "3/7 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C02 E2E × and, C02 E2E × ios"
+          "detalhe": "5/7 caso × componente com teste na camada; faltam: C01 E2E × ios, C02 E2E × ios"
         }
       ],
       "sem_linha": [],
@@ -60665,25 +60361,9 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Substituição com confirmação",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Substituição com confirmação",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Cancelar",
           "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
         },
         {
@@ -60709,7 +60389,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -60729,7 +60409,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -60817,6 +60497,16 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
+          {
+            "nome": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "classe": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "status": "passou",
+            "tempo": "771.084",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
           {
             "nome": "(RF-ALI-CARDAPIO-008) C01 Navegação - a semana seguinte mostra o cardápio dela ou Ainda não há cardápio para esta semana",
             "classe": "com.myfamilypal.feature.menu.RfAliCardapio008Test",
@@ -61291,7 +60981,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "16 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "17 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -61309,7 +60999,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "8/15 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios"
+          "detalhe": "9/15 caso × componente com teste na camada; faltam: C01 E2E × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios"
         }
       ],
       "sem_linha": [
@@ -61331,14 +61021,6 @@
       ],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Navegação",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
-        },
         {
           "caso": "C01",
           "camada": "e2e",
@@ -61410,7 +61092,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -61562,6 +61244,16 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
+          {
+            "nome": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "classe": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "status": "passou",
+            "tempo": "771.084",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
           {
             "nome": "(RF-ALI-CARDAPIO-009) C01 Cobertura baixa - Meta de proteína de Marina não atendida e sugere receitas ou a meta",
             "classe": "com.myfamilypal.feature.menu.RfAliCardapio009Test",
@@ -62350,7 +62042,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "28 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "29 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -62368,7 +62060,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "17/29 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C02 E2E × and, C02 E2E × ios, C03 E2E × and, C03 E2E × ios, C04 E2E × and, C04 E2E × ios…"
+          "detalhe": "20/29 caso × componente com teste na camada; faltam: C01 E2E × ios, C02 E2E × ios, C03 E2E × ios, C04 E2E × and, C04 E2E × ios, C05 E2E × and, C05 E2E × ios, C06 E2E × and…"
         }
       ],
       "sem_linha": [],
@@ -62377,14 +62069,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Cobertura baixa",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Cobertura baixa",
@@ -62393,25 +62077,9 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Ninguém tem meta",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Ninguém tem meta",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Poucas receitas",
           "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
         },
         {
@@ -62499,7 +62167,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -62525,7 +62193,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -62551,7 +62219,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -63269,6 +62937,16 @@
       "testes": {
         "app-android": [
           {
+            "nome": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "classe": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "status": "passou",
+            "tempo": "771.084",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
+          {
             "nome": "(RF-ALI-CARDAPIO-012) C01 Replicar a semana passada - a semana atual recebe as refeições copiadas, em Rascunho",
             "classe": "com.myfamilypal.feature.menu.RfAliCardapio012Test",
             "status": "passou",
@@ -63595,7 +63273,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "12 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "13 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -63613,20 +63291,12 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "2/4 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios"
+          "detalhe": "3/4 caso × componente com teste na camada; faltam: C01 E2E × ios"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Replicar a semana passada",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
-        },
         {
           "caso": "C01",
           "camada": "e2e",
@@ -63650,7 +63320,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -64317,6 +63987,16 @@
       "testes": {
         "app-android": [
           {
+            "nome": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "classe": "[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-002][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-004][RF-ALI-CARDAPIO-006][RF-ALI-CARDAPIO-008][RF-ALI-CARDAPIO-009][RF-ALI-CARDAPIO-012][RF-ALI-CARDAPIO-013][RF-ALI-RESTRICAO-004] 06 cardápio da semana",
+            "status": "passou",
+            "tempo": "771.084",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+            "sha_publicado": ""
+          },
+          {
             "nome": "RF-ALI-CARDAPIO-013 C02 Receitas on a meal group is still the Receitas section",
             "classe": "com.myfamilypal.core.navigation.MfpNavigationRulesTest",
             "status": "passou",
@@ -64981,7 +64661,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "26 teste(s) passaram; sem resultado de: iOS"
+          "detalhe": "27 teste(s) passaram; sem resultado de: iOS"
         },
         {
           "chave": "visual",
@@ -64999,7 +64679,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "9/25 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios, C03 E2E × web…"
+          "detalhe": "10/25 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios, C03 E2E × web…"
         }
       ],
       "sem_linha": [
@@ -65173,14 +64853,6 @@
         {
           "caso": "C06",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Dispensar o guia",
-          "motivo": "jornada `06-cardapio-da-semana` sem resultado contra dev"
-        },
-        {
-          "caso": "C06",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Dispensar o guia",
@@ -65341,7 +65013,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -73253,16 +72925,17 @@
       "componente": "app-android",
       "nome": "e2e",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/testes/app-android__e2e.xml",
-      "passou": 2,
+      "passou": 4,
       "falhou": 0,
       "pulou": 0,
-      "total": 2,
-      "sha": "61375619a3eaa858245caf291b411600e66ab4ce",
-      "data": "2026-12-25T01:23:58-05:00",
-      "comando": "maestro test codigo/e2e-mobile/flows/02-alimentacao/01-catalogo-de-alimentos.yaml codigo/e2e-mobile/flows/02-alimentacao/02-receitas-da-familia.yaml (app de dev compilado em 61375619a, flows do PR 501)",
+      "total": 4,
+      "sha": "d55fb59fbf084a4859972cc959e6c2665b005c01",
+      "data": "2026-12-25T02:30:55-05:00",
+      "comando": "maestro --platform android test, jornadas 02/03, 02/04, 02/06 e 02/09, uma execução por jornada (app de dev e flows de d55fb59fb)",
       "codigo_saida": 0,
       "maquina": "MMB000194USA",
-      "aparelho": "Android Emulator MFP_E2E (emulator-5554)"
+      "aparelho": "Android Emulator MFP_E2E (emulator-5554)",
+      "observacao": "Quatro resultados reais juntados num arquivo só. A 02/03 passou na segunda tentativa. As jornadas 02/01 e 02/02 rodaram em 61375619a."
     },
     {
       "componente": "app-android",
@@ -175433,43 +175106,43 @@
       "id": "02/catalogo-de-alimentos",
       "completos": 0,
       "total": 20,
-      "faltam": 850
+      "faltam": 849
     },
     {
       "id": "02/catalogo-de-receitas",
       "completos": 1,
       "total": 11,
-      "faltam": 241
+      "faltam": 240
     },
     {
       "id": "02/macros-por-membro",
       "completos": 0,
       "total": 13,
-      "faltam": 376
+      "faltam": 366
     },
     {
       "id": "02/preferencias-e-restricoes",
       "completos": 0,
       "total": 6,
-      "faltam": 333
+      "faltam": 328
     },
     {
       "id": "02/diario-alimentar",
       "completos": 0,
       "total": 17,
-      "faltam": 930
+      "faltam": 902
     },
     {
       "id": "02/cardapio-semanal",
       "completos": 0,
       "total": 13,
-      "faltam": 352
+      "faltam": 335
     },
     {
       "id": "02/lista-de-compras",
       "completos": 0,
       "total": 7,
-      "faltam": 158
+      "faltam": 157
     }
   ]
 }
