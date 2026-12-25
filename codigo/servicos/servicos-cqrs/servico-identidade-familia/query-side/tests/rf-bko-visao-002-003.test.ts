@@ -152,12 +152,17 @@ describe('last access', () => {
   it('never fails or holds a sign-in', async () => {
     const { h } = await setup();
     const errors: unknown[] = [];
-    for (const recordAccess of [() => Promise.reject(new Error('throttled')), () => new Promise<void>(() => {})]) {
-      const recorder = createAccessRecorder({ recordAccess }, new MemoryTimeline(), () => new Date(), (error) => errors.push(error), 5);
-      const { response } = await createPreTokenHandler(h.views, open, undefined, undefined, recorder)(token(PEOPLE.marina.userId));
-      expect(response).toHaveProperty('claimsAndScopeOverrideDetails');
+    const kept = async () => {};
+    for (const broken of [() => Promise.reject(new Error('throttled')), () => new Promise<void>(() => {})]) {
+      // Either the last use of the app or the sign-in of the timeline (RF-BKO-VISAO-006) cannot be written.
+      for (const [recordAccess, put] of [[broken, kept], [kept, broken]] as const) {
+        const recorder = createAccessRecorder({ recordAccess }, { put }, () => new Date(), (error) => errors.push(error), 5);
+        const signIn = { ...token(PEOPLE.marina.userId), triggerSource: 'TokenGeneration_HostedAuth' };
+        const { response } = await createPreTokenHandler(h.views, open, undefined, undefined, recorder)(signIn);
+        expect(response).toHaveProperty('claimsAndScopeOverrideDetails');
+      }
     }
-    expect(errors).toHaveLength(2);
+    expect(errors).toHaveLength(4);
   });
 
   it('is stored next to the account and deleted before it', async () => {
