@@ -5,7 +5,6 @@ import com.myfamilypal.feature.foods.fake.FakePersona
 import java.time.ZoneId
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 
 class RfAliDiario011Test : FoodsScreenTest() {
     @Test
@@ -28,5 +27,8 @@ class RfAliDiario011Test : FoodsScreenTest() {
         s.click("Lia")
         s.exists("Diário da Lia. Todo adulto da família é responsável por ela", substring = true)
         s.exists("Paçoca", substring = true)
+        // What another adult logged says who; the viewer's own records and Lia's do not.
+        assertEquals(1, s.count("registrou", substring = true))
+        s.exists("Marina registrou", substring = true)
     }
 }

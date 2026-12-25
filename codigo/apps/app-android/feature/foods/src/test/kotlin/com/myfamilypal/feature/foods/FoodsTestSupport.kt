@@ -25,6 +25,8 @@ import com.myfamilypal.core.networking.FixedConnectivity
 import com.myfamilypal.feature.foods.adapters.inbound.FamilyFoodViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.FoodAllergensRoute
 import com.myfamilypal.feature.foods.adapters.inbound.FoodMenuMealsRoute
+import com.myfamilypal.feature.foods.adapters.inbound.FoodBarcodeRoute
+import com.myfamilypal.feature.foods.adapters.inbound.FoodBarcodeViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.FoodDetailRoute
 import com.myfamilypal.feature.foods.adapters.inbound.FoodDetailViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.FoodFormRoute
@@ -36,6 +38,7 @@ import com.myfamilypal.feature.foods.adapters.inbound.FoodsRoute
 import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
 import com.myfamilypal.feature.foods.adapters.inbound.DiaryRoute
+import com.myfamilypal.feature.foods.adapters.inbound.EditEntryRoute
 import com.myfamilypal.feature.foods.adapters.inbound.AddFoodRoute
 import com.myfamilypal.feature.foods.adapters.inbound.TargetsRoute
 import com.myfamilypal.feature.foods.adapters.inbound.TargetsEditRoute
@@ -147,7 +150,8 @@ class FoodsScreens(
         idle()
     }
 
-    fun list() = FoodsListViewModel(world.useCases, world.changes).also { vm -> show { FoodsRoute(vm) } }
+    fun list() = FoodsListViewModel(world.diary, world.useCases, world.changes).also { vm -> show { FoodsRoute(vm) } }
+    fun barcode() = FoodBarcodeViewModel(world.diary, world.useCases, world.changes).also { vm -> show { FoodBarcodeRoute(vm) } }
     fun detail(id: String) = FoodDetailViewModel(world.diary, world.useCases, world.changes).also { vm -> show { FoodDetailRoute(id, vm) } }
     fun form(id: String? = null, barcode: String? = null, forRecipe: Boolean = false) =
         FoodFormViewModel(world.useCases, world.changes, world.createdFood).also { vm -> show { FoodFormRoute(id, vm, barcode, forRecipe) } }
@@ -157,6 +161,10 @@ class FoodsScreens(
     fun diary(member: String? = null, date: String? = null) = DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity).also { vm -> show { DiaryRoute(member, date, vm) } }
     fun meal(meal: String, member: String = "guilherme", date: String = "2026-12-12") =
         DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity).also { vm -> show { MealDetailRoute(member, date, meal, vm) } }
+    /** Follows the last "Alterar registro" the diary opened (MfpRoute.DiaryEntryEdit). */
+    fun edit() = (world.navigator.routes.last() as com.myfamilypal.core.navigation.MfpRoute.DiaryEntryEdit).let { r ->
+        DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity).also { vm -> show { EditEntryRoute(r.memberId, r.date, r.entryId, vm) } }
+    }
     fun nutrients(member: String = "guilherme", date: String = "2026-12-12") =
         DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity).also { vm -> show { NutrientsRoute(member, date, vm) } }
     private fun targetsVm() = TargetsViewModel(world.diary, world.useCases, world.changes)
@@ -182,6 +190,20 @@ class FoodsScreens(
     fun type(label: String, text: String) {
         compose.onAllNodes(hasContentDescription(label, substring = true) and hasSetTextAction())[0].performTextReplacement(text)
         idle(400)
+    }
+
+    /** Back to the top of the screen's scroll, as the prototype states draw it after a tap further down. */
+    fun top() {
+        // Every scroll on screen: in the wide layouts the day's column is not the first one (the section tabs scroll too).
+        val scrolls = compose.onAllNodes(androidx.compose.ui.test.hasScrollToIndexAction() or androidx.compose.ui.test.hasScrollAction())
+        // Only lists and columns scrolled down: a sheet's drag also answers ScrollBy, and scrolling it would close it.
+        scrolls.fetchSemanticsNodes().forEachIndexed { i, node ->
+            val range = node.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange) { null }
+            if (range != null && range.value() > 0f) {
+                scrolls[i].performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.ScrollBy) { it(0f, -100_000f) }
+            }
+        }
+        idle()
     }
 
     /** Runs what is due on the main looper, moving the clock [ms] forward (debounce, reloads). */

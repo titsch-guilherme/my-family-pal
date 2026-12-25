@@ -50,7 +50,7 @@ internal fun FoodPickerScreens(state: FoodPicker.State, picker: FoodPicker, titl
     }
     when (val food = state.food) {
         is Load.Ready -> QuantityStep(food.value, title, food.value.foodId in duplicates, picker, snackbar, onDone)
-        else -> FoodsFrame(title, snackbar, onBack = picker::back, nutritionBar = true) {
+        else -> FoodsFrame(title, snackbar, onBack = picker::back) {
             if (food is Load.Failed) FoodsLoadError { picker.choose(state.foodId) } else FoodsLoading()
         }
     }
@@ -58,7 +58,7 @@ internal fun FoodPickerScreens(state: FoodPicker.State, picker: FoodPicker, titl
 
 @Composable
 private fun SearchStep(search: FoodPicker.Search, picker: FoodPicker, snackbar: SnackbarHostState) {
-    FoodsFrame(stringResource(R.string.recipes_choose_ingredient), snackbar, onBack = picker::back, nutritionBar = true) {
+    FoodsFrame(stringResource(R.string.recipes_choose_ingredient), snackbar, onBack = picker::back) {
         val placeholder = stringResource(R.string.foods_search_placeholder)
         MfpField(placeholder, search.text, picker::setText, placeholder = placeholder, kind = MfpFieldKind.Search, leadingIcon = FoodIcons.Search, hideLabel = true)
         when (val r = search.results) {
@@ -112,7 +112,6 @@ private fun QuantityStep(food: FoodDetail, title: String, duplicate: Boolean, pi
         snackbar = snackbar,
         onBack = picker::back,
         gap = 12.dp,
-        nutritionBar = true,
         dock = {
             MfpActionDock(Modifier.semantics { contentDescription = mainLabel }) {
                 MfpButton(stringResource(R.string.nutrition_add), {
@@ -129,7 +128,7 @@ private fun QuantityStep(food: FoodDetail, title: String, duplicate: Boolean, pi
                 stringResource(R.string.add_food_how_much), quantity, { quantity = it }, Modifier.width(120.dp),
                 kind = MfpFieldKind.Decimal, error = if (tried && typed == null) stringResource(R.string.add_food_quantity_invalid) else null,
             )
-            PickerField(stringResource(R.string.nutrition_measure), measure.measureId, measures.map { it.measureId to DiaryFormat.measureOption(res, it, food.liquid) }, { measureId = it }, Modifier.weight(1f), select = true)
+            PickerField(stringResource(R.string.nutrition_measure), measure.measureId, measures.map { it.measureId to DiaryFormat.measureOption(res, it, food.liquid) }, { measureId = it }, Modifier.weight(1f))
         }
         if (ingredient != null) {
             val v = ingredient.values

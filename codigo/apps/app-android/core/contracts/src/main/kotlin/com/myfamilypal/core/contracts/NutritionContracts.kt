@@ -157,6 +157,8 @@ data class DiaryEntryDto(
     val warnings: List<String>? = null,
     val baseAmount: Double? = null,
     val baseUnit: String? = null,
+    /** Logged with "Comi o planejado", also when swapped for a food (RN-ALI-DIARIO-020). */
+    val fromMenu: Boolean = false,
 )
 
 @Serializable data class PercentDto(val carbs: Int, val protein: Int, val fat: Int)
@@ -217,7 +219,8 @@ data class QuickItemDto(
 @Serializable data class EntryIdsResult(val entryIds: List<String> = emptyList(), val warnings: List<String> = emptyList())
 @Serializable data class UpdateDiaryEntryBody(val familyId: String, val entryId: String, val meal: String? = null, val measureId: String? = null, val quantity: Double? = null)
 @Serializable data class DiaryEntryRefBody(val familyId: String, val entryId: String)
-@Serializable data class LogPlannedMealBody(val familyId: String, val memberId: String, val date: String, val meal: String)
+/** `servings` changes the planned portion; `replacement` logs another food or recipe in its place (RN-ALI-DIARIO-020). */
+@Serializable data class LogPlannedMealBody(val familyId: String, val memberId: String, val date: String, val meal: String, val servings: Double? = null, val replacement: LogItemDto? = null, val locale: String? = null)
 @Serializable data class CopyDiaryMealBody(val familyId: String, val memberId: String, val fromDate: String, val fromMeal: String, val toDate: String, val toMeal: String)
 @Serializable data class SetFavoriteItemBody(val familyId: String, val memberId: String, val itemKind: String, val itemId: String, val favorite: Boolean)
 

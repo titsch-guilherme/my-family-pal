@@ -8,6 +8,10 @@ import com.myfamilypal.core.networking.MfpHttpClient
 import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.feature.foods.adapters.outbound.HttpFoodsGateway
+import com.myfamilypal.feature.foods.domain.LogItem
+import com.myfamilypal.feature.foods.domain.LogResult
+import com.myfamilypal.feature.foods.domain.Meal
+import java.time.LocalDate
 import com.myfamilypal.feature.foods.domain.FoodInput
 import com.myfamilypal.feature.foods.domain.Macros
 import com.myfamilypal.feature.foods.domain.TargetsInput
@@ -48,6 +52,24 @@ class HttpFoodsGatewayTest {
         assertIs<MfpResult.Success<String>>(result)
         val values = Json.parseToJsonElement(sent).jsonObject.getValue("values").jsonObject
         assertEquals(mapOf("kcal" to 110.0, "proteinG" to 23.0, "carbsG" to 0.0, "fatG" to 2.0), values.mapValues { it.value.jsonPrimitive.double })
+    }
+
+    /** CMD-LogPlannedMeal: the swapped item goes in `replacement`, and the entry it makes still counts as the menu's. */
+    @Test
+    fun `(RF-ALI-DIARIO-006) C05 Trocar um item - o pedido leva o alimento no lugar do planejado`() = runTest {
+        var sent = ""
+        val engine = MockEngine { request ->
+            sent = request.body.toByteArray().decodeToString()
+            respond("""{"result":{"entryIds":["E-1"]},"version":1}""", HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "application/json"))
+        }
+        val api = ApiClient(MfpHttpClient.create(AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true), FakeSessionProvider(), engine, timeZone = { "America/Sao_Paulo" }))
+
+        val result = HttpFoodsGateway(api, ReadYourWrites()).logPlannedMeal("FAM-1", "MEM-1", LocalDate.parse("2026-12-12"), Meal.Dinner, null, LogItem.Food("FOOD-1", "skimmer", 3.0))
+
+        assertIs<MfpResult.Success<LogResult>>(result)
+        val body = Json.parseToJsonElement(sent).jsonObject
+        assertEquals(setOf("familyId", "memberId", "date", "meal", "replacement", "locale"), body.keys)
+        assertEquals("""{"kind":"food","foodId":"FOOD-1","measureId":"skimmer","quantity":3.0}""", body.getValue("replacement").toString())
     }
 
     /** CMD-SetMemberMacroTargets requires the mode: a target in grams says so, it is not left out (DIV-1170). */
