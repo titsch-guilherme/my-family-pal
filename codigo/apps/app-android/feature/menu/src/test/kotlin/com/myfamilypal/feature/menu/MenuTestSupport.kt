@@ -111,6 +111,9 @@ class MemoryShoppingSnapshots(var stored: ShoppingSnapshot? = null) : ShoppingSn
     override suspend fun write(snapshot: ShoppingSnapshot) {
         stored = snapshot
     }
+    override suspend fun clear() {
+        stored = null
+    }
 }
 
 /** Menu screens rendered on the JVM with Robolectric, in pt-BR and compact, over the example family. */
