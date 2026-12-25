@@ -26,7 +26,7 @@ Cenário: Busca por nome
 
 Cenário: Catálogo vazio
   Dado que a família não tem receitas
-  Então o app mostra "Nenhuma receita ainda" e o botão "Nova receita" (adultos)
+  Então o app mostra "Nenhuma receita ainda" e o botão "Criar receita" (adultos)
 ```
 
 **Casos de teste**
@@ -217,7 +217,7 @@ Cenário: Medida que o alimento não tem
 Cenário: Conteúdo por porção
   Dado a receita "Strogonoff leve de frango" com 4 porções
   Quando "Marina" abre a receita
-  Então vê, para cada ingrediente, a quantidade por porção, as kcal e os gramas de carboidrato, proteína, gordura e fibras
+  Então vê, para cada ingrediente, a quantidade por porção, as kcal e os gramas de carboidrato, proteína e gordura
   E vê a distribuição das calorias por macro da porção
 
 Cenário: Nutrientes por porção
