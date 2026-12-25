@@ -7,7 +7,7 @@ import AdminListBodyAssessments from '@mfp/contracts/health/admin/queries/AdminL
 import AdminListGoals from '@mfp/contracts/health/admin/queries/AdminListGoals.v1.json' with { type: 'json' };
 import AdminListWorkouts from '@mfp/contracts/health/admin/queries/AdminListWorkouts.v1.json' with { type: 'json' };
 import type { OperatorAccounts } from '@mfp/admin-kit';
-import { DEV_CLAIMS_HEADER, LOCAL_OPERATORS, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
+import { DEV_CLAIMS_HEADER, LOCAL_OPERATORS, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, MemoryConnectionStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { ulid } from '@mfp/service-kit';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import { describe, expect, it, vi } from 'vitest';
@@ -45,7 +45,7 @@ const setup = async () => {
   const app = buildAdminApp({
     config: testConfig,
     read: h.read,
-    admin: { claims: headerClaims, operators, channels: { [LOCAL_WEB_CLIENT]: 'web' }, calls: new MemoryCallCounter(), confirmations: new MemoryConfirmationStore(), trail, clock: h.clock, ids: { next: () => ulid() } },
+    admin: { claims: headerClaims, operators, channels: { [LOCAL_WEB_CLIENT]: 'web' }, calls: new MemoryCallCounter(), confirmations: new MemoryConfirmationStore(), connections: new MemoryConnectionStore(), trail, clock: h.clock, ids: { next: () => ulid() } },
   });
   for (const memberId of ['guilherme', THEO]) {
     await h.save(

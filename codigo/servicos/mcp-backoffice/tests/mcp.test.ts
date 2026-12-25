@@ -300,14 +300,14 @@ describe('transport', () => {
   const LIST = { jsonrpc: '2.0', id: 1, method: 'tools/list' };
   const CALL = { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'get_my_operator', arguments: {} } };
 
-  it.each([['call', CALL], ['list', LIST]])('asks the client to sign in again when the API no longer takes the token (%s)', async (_name, message) => {
+  it.each([['call', CALL], ['list', LIST]])('[RF-BKO-MCP-007] C02 Desconectar: asks the client to sign in again when the API no longer takes the token (%s)', async (_name, message) => {
     const app = testApp({ api: fakeApi({ AdminGetMyOperator: () => problem(401, 'unauthenticated') }).client });
     const response = await post(app, message);
     expect(response.status).toBe(401);
     expect(response.headers.get('www-authenticate')).toContain('error="invalid_token"');
   });
 
-  it('stops at once for an operator who was deactivated', async () => {
+  it('[RF-BKO-MCP-007] C03 Desconectar de outro operador: stops at once for an operator who was deactivated', async () => {
     const app = testApp({ api: fakeApi({ AdminGetMyOperator: () => problem(403, 'operator_inactive', 'Acesso desativado.') }).client });
     expect(textOf(await call(await connect(app), 'get_my_operator'))).toMatchObject({ code: 'operator_inactive', nextStep: 'ask-operator' });
   });

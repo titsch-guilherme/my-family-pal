@@ -1,5 +1,6 @@
-import type { AuditRecord, Session } from '@mfp/admin-kit/core';
 import { S3Client } from '@aws-sdk/client-s3';
+import type { AuditRecord, Session } from '@mfp/admin-kit/core';
+import { MemoryConnectionStore } from '@mfp/admin-kit/local';
 import { describe, expect, it } from 'vitest';
 import { CognitoOperatorDirectory } from '../src/adapters/outbound/cognito/cognito-operator-directory.ts';
 import { CognitoPasskeyCounter } from '../src/adapters/outbound/cognito/cognito-passkey-counter.ts';
@@ -181,7 +182,7 @@ describe('operators in Cognito', () => {
     await operators.resetFactors(await operators.invite(admin));
     (users.get('sub-2') as User).status = 'CONFIRMED';
     const { adminLock, activity } = createDynamoControlStores(fakeDynamo().client, 'control');
-    const command = deactivateOperator({ operators, adminLock, activity });
+    const command = deactivateOperator({ operators, adminLock, activity, connections: new MemoryConnectionStore(), clock: { now: () => START } });
     const execute = (body: { operatorId: string }) => command.execute(body, { operator: admin } as unknown as Session, {} as never);
     await expect(execute({ operatorId: 'sub-1' })).rejects.toMatchObject({ code: 'last_platform_admin' });
     for (const operatorId of ['sub-2', admin.email]) await expect(execute({ operatorId })).rejects.toMatchObject({ code: 'operator_not_found' });
@@ -299,7 +300,7 @@ describe('trail in DynamoDB', () => {
     return { client, items, queries };
   };
   const record = (id: string, msAgo: number): AuditRecord => ({
-    id, at: new Date(START.getTime() - msAgo), operatorId: 'bia', roles: ['support'], channel: 'web', clientId: 'c', operation: 'AdminGetUser', result: 'done', correlationId: id,
+    id, at: new Date(START.getTime() - msAgo), operatorId: 'bia', roles: ['support'], channel: 'web', clientId: 'c', operation: 'AdminGetUser', familyId: 'fam', result: 'done', correlationId: id,
   });
 
   it('RF-BKO-AUDIT-002 C01: reads what was written, newest first, across days and pages, both ends included', async () => {

@@ -52,7 +52,7 @@ describe('managing operators (RF-BKO-ACESSO-006)', () => {
     const api = await makeApi();
     expect((await api.query('bia', 'AdminGetMyOperator')).statusCode).toBe(200);
     const before = api.trail.records.filter((r) => r.operatorId === 'bia').length;
-    expect((await api.confirm('rafa', 'AdminDeactivateOperator', { operatorId: 'bia', reason: REASON })).json().result).toEqual({ revokedClients: 0 });
+    expect((await api.confirm('rafa', 'AdminDeactivateOperator', { operatorId: 'bia', reason: REASON })).json().result).toEqual({ revokedClients: 1 });
     expect(api.operators.signedOut).toEqual(['bia']);
     const refused = await api.query('bia', 'AdminGetMyOperator');
     expect([refused.statusCode, refused.json().code]).toEqual([403, 'operator_inactive']);
@@ -181,8 +181,10 @@ describe('session', () => {
 
   it('RF-BKO-ACESSO-003 C04 signs the operator out of every device and client', async () => {
     const api = await makeApi();
-    expect((await api.confirm('bia', 'AdminSignOutEverywhere', {})).statusCode).toBe(200);
+    expect((await api.confirm('bia', 'AdminSignOutEverywhere', {})).json().result).toEqual({ revokedClients: 1 });
     expect(api.operators.signedOut).toEqual(['bia']);
+    // The access token still has minutes left, and no longer opens the session.
+    expect((await api.query('bia', 'AdminGetMyOperator')).statusCode).toBe(401);
   });
 });
 
