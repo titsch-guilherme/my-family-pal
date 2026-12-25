@@ -15,3 +15,5 @@ name: "fechar o teclado numérico de uma folha"
       - swipe:
           start: "50%,46%"
           end: "50%,38%"
+      # O teclado leva um instante para descer e a folha se move junto: um toque nesse meio cai em outro botão.
+      - waitForAnimationToEnd
