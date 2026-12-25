@@ -1837,6 +1837,22 @@
           "hash": "28f70454ab3afdb9"
         },
         {
+          "rodada": "2026-12-24-r30",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "949a73f583a24f95"
+        },
+        {
+          "rodada": "2026-12-24-r31",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "edf16024bed7975d"
+        },
+        {
           "rodada": "2026-12-24-r40",
           "data": "2026-12-24",
           "revisor": "Guilherme",
@@ -1885,14 +1901,6 @@
           "hash": "722b2acc5bb7f26d",
           "hash_anterior": "c1119ea8cf920087",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (DEC-1220)); DIV-1450"
-        },
-        {
-          "rodada": "2026-12-24-r30",
-          "data": "2026-12-24",
-          "revisor": "Guilherme",
-          "decisao": "aprovado",
-          "feedback": "",
-          "hash": "949a73f583a24f95"
         },
         {
           "rodada": "2026-12-24-r30",
@@ -2071,14 +2079,28 @@
           "hash": "f4d5eeb98ee2838c",
           "hash_anterior": "f0b47fa347cacf2a",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados; forma de entrar pela DEC-1411); DIV-1404"
+        },
+        {
+          "rodada": "2026-12-24-r31",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de exemplos aprovados em rodadas separadas",
+          "divergencias": [
+            "DIV-1421"
+          ],
+          "hash": "9e2343ee0df6375e",
+          "hash_anterior": "edf16024bed7975d",
+          "feedback": "correção mecânica (DEC-054: soma de exemplos aprovados em rodadas separadas); DIV-1421"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r50",
+      "rodada": "2026-12-24-r31",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f4d5eeb98ee2838c"
+      "hash": "9e2343ee0df6375e"
     },
     "ADR:ADR-0060": {
       "tipo": "ADR",
@@ -2188,14 +2210,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "002b982165b48090"
+        },
+        {
+          "rodada": "2026-12-24-r31",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d881a67d8084a30d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r30",
+      "rodada": "2026-12-24-r31",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "002b982165b48090",
+      "hash": "d881a67d8084a30d",
       "rfs_hash": {
         "RF-BKO-CATBASE-001": "ff00f281c394f69f",
         "RF-BKO-CATBASE-005": "d4020f4568e2fd9a",
@@ -2419,14 +2449,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e1c189787c351640"
+        },
+        {
+          "rodada": "2026-12-24-r31",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "11d746c15108445d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r30",
+      "rodada": "2026-12-24-r31",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e1c189787c351640",
+      "hash": "11d746c15108445d",
       "rfs_hash": {
         "RF-BKO-CATBASE-002": "198cb25a1349020b",
         "RF-BKO-CATBASE-003": "dc55e612a3e8ddbd",
@@ -5968,6 +6006,20 @@
       "propagado": {
         "em": "2026-12-24T11:39:05",
         "confirmado_por": "Guilherme, cartão da r50 na thread \"Implementar o servidor MCP do backoffice\", 2026-12-24 11:38 UTC (\"Aprovar os 7 itens\")"
+      }
+    },
+    {
+      "rodada": "2026-12-24-r31",
+      "gerada_em": "2026-12-24T12:06:36",
+      "itens": 191,
+      "registrada_em": "2026-12-24T12:14:24",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T12:14:24",
+        "confirmado_por": "Guilherme, cartão da r31, 2026-12-24 12:12 UTC"
       }
     }
   ],
