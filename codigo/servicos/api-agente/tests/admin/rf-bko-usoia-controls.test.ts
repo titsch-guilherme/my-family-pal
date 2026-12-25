@@ -75,6 +75,15 @@ describe('RF-BKO-USOIA-003 Definir uma exceção de teto para uma família', () 
     expect(body.items).toMatchObject([{ ...line, previous: 6, current: null }, { ...line, previous: null, current: 6 }]);
   });
 
+  it('an exception that is over is not the previous value of the next one, in the history nor in the trail', async () => {
+    const { admin, moveTo } = await world();
+    await admin.change('rafa', EXCEPTION, { ...FAMILY, monthlyCapUsd: 6, until: '2026-12-20' });
+    moveTo('2026-12-21');
+    await admin.change('rafa', EXCEPTION, { ...FAMILY, monthlyCapUsd: 5 });
+    expect((await admin.query('bia', 'AdminListAssistantSettingChanges')).body.items[0]).toMatchObject({ previous: null, current: 5 });
+    expect(admin.trail.records.findLast(({ operation }) => operation === EXCEPTION)).toMatchObject({ changes: [{ field: 'monthlyCapUsd', before: null, after: 5 }, { field: 'until', before: null, after: null }] });
+  });
+
   it('[RF-BKO-USOIA-003] C04 Suporte não define exceção', async () => {
     const { admin } = await world();
     for (const name of [EXCEPTION, NO_EXCEPTION]) expect(await admin.preview('bia', name, { familyId: 'fam-1', ...(name === EXCEPTION ? { monthlyCapUsd: 6 } : {}) })).toMatchObject({ status: 403, body: { code: 'role_not_allowed' } });

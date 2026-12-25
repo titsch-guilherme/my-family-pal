@@ -25,14 +25,14 @@ const refusePast = (inForce: boolean): void => {
 
 const familyTarget = ({ familyId, familyName }: { readonly familyId: string; readonly familyName?: string | undefined }): AuditTarget => ({ type: 'family', id: familyId, ...(familyName ? { label: familyName } : {}) });
 
-/** The line of the change in the history of the settings (RN-BKO-USOIA-005). An exception that is over counts as none. */
-const entryOf = (previous: CapException | undefined, current: number | null, familyId: string, reason: Reason, { operator, channel }: Session, now: Date): SettingChange => ({
+/** The line of the change in the history of the settings (RN-BKO-USOIA-005). */
+const entryOf = (before: CapException | undefined, current: number | null, familyId: string, reason: Reason, { operator, channel }: Session, now: Date): SettingChange => ({
   at: now.toISOString(),
   by: operator.name,
   setting: 'familyException',
   field: null,
   familyId,
-  previous: previous && isExceptionInForce(previous, now) ? previous.monthlyCapUsd : null,
+  previous: before?.monthlyCapUsd ?? null,
   current,
   channel,
   reason: reason.text,
@@ -66,15 +66,17 @@ export const setCapException = ({ controls, settings, clock, ids }: ControlsDeps
       const now = clock.now();
       refusePast(isExceptionInForce({ until: until ?? null }, now));
       const previous = await controls.exceptionOf(familyId);
+      // One that is over counts as none, in the history and in the trail.
+      const before = previous && isExceptionInForce(previous, now) ? previous : undefined;
       const exception: CapException = { familyId, familyName: familyName ?? previous?.familyName ?? familyId, monthlyCapUsd, until: until ?? null, ...decisionOf(reason, session, now) };
       const result = { exception };
-      const entry = entryOf(previous, monthlyCapUsd, familyId, reason, session, now);
+      const entry = entryOf(before, monthlyCapUsd, familyId, reason, session, now);
       if (!(await controls.setException(exception, { previous, idempotency: idempotency.recordFor({ result }), changeId: ids.next(), entry }))) throw changedMeanwhile();
       return {
         result,
         changes: [
-          { field: 'monthlyCapUsd', before: previous?.monthlyCapUsd ?? null, after: monthlyCapUsd },
-          { field: 'until', before: previous?.until ?? null, after: exception.until },
+          { field: 'monthlyCapUsd', before: before?.monthlyCapUsd ?? null, after: monthlyCapUsd },
+          { field: 'until', before: before?.until ?? null, after: exception.until },
         ],
       };
     },
