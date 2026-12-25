@@ -9,25 +9,35 @@ import type { SessionEnd } from '../../../domain/session-policy.ts';
 const ACCESS_KEY = 'operator-access';
 
 /** The session ended, or the operator was deactivated or invited again. Any other 403 is about the action asked for. */
-const isAccessOver = (error: unknown): boolean =>
-  error instanceof HttpError && (error.status === 401 || (error.status === 403 && error.problem?.code === 'operator_inactive'));
+const isAccessOver = (error: unknown): boolean => {
+  if (error instanceof HttpError) return error.status === 401 || (error.status === 403 && error.problem?.code === 'operator_inactive');
+  // The modules turn the answer of a command into a refusal of their own, and keep the answer as its cause.
+  return error instanceof Error && error.cause !== undefined && isAccessOver(error.cause);
+};
 
 /**
  * The signed-in operator. Refetched on window focus, so a change of role or a deactivation shows without a new sign-in, and
- * when the API refuses another read because the access is over: it may have been ended elsewhere (RN-BKO-MCP-007).
+ * when the API refuses another read or a command because the access is over: it may have been ended elsewhere (RN-BKO-MCP-007).
  */
 export function useOperatorAccess() {
   const { directory } = useOperatorAccessDependencies();
   const { session } = useSession();
   const queries = useQueryClient();
-  useEffect(
-    () =>
-      queries.getQueryCache().subscribe((event) => {
-        if (event.type !== 'updated' || event.action.type !== 'error') return;
-        if (isAccessOver(event.action.error)) void queries.invalidateQueries({ queryKey: [ACCESS_KEY] });
-      }),
-    [queries],
-  );
+  useEffect(() => {
+    const onError = (error: unknown) => {
+      if (isAccessOver(error)) void queries.invalidateQueries({ queryKey: [ACCESS_KEY] });
+    };
+    const stopReads = queries.getQueryCache().subscribe((event) => {
+      if (event.type === 'updated' && event.action.type === 'error') onError(event.action.error);
+    });
+    const stopCommands = queries.getMutationCache().subscribe((event) => {
+      if (event.type === 'updated' && event.action.type === 'error') onError(event.action.error);
+    });
+    return () => {
+      stopReads();
+      stopCommands();
+    };
+  }, [queries]);
   return useQuery({
     queryKey: [ACCESS_KEY, session?.user.subject],
     queryFn: ({ signal }) => directory.current({ signal }),
