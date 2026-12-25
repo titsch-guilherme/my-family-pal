@@ -61,6 +61,7 @@ function shortcutLabel(s: ShortcutOption): string {
     health: t.nav.workouts,
     assistant: t.nav.assistant,
     family: t.nav.family,
+    tasks: t.tasks.title,
   };
   return destinations[s.destination] ?? s.destination;
 }

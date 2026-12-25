@@ -148,11 +148,11 @@ op(kind="Q", svc="family", name="AdminSearchAccounts", desc="Busca usuários e f
 op(kind="Q", svc="family", name="AdminGetUser", desc="Ficha do usuário: conta, família e papel, estado e sessões ativas (tipo de aparelho e último uso, sem IP completo).",
    roles=R_SAL, reason=True, cls="read", tool="get_user",
    params=obj({"userId": ID}),
-   result=obj({"userId": ID, "name": s(120), "email": s(254), "loginProvider": enum("google"), "createdAt": nullable(DT), "lastAccessAt": nullable(DT), "status": enum("active", "blocked"),
+   result=obj({"userId": ID, "name": s(120), "email": s(254), "loginProviders": dict(arr(enum("google", "password"), 2), uniqueItems=True), "createdAt": nullable(DT), "lastAccessAt": nullable(DT), "status": enum("active", "blocked"),
               "block": nullable(obj({"since": DT, "by": s(120), "reasonCategory": d("reasonCategory")})), "locale": s(20), "unitSystem": enum("metric", "imperial"),
               "family": nullable(obj({"familyId": ID, "name": s(120), "role": enum("admin", "member", "dependent"), "joinedAt": DT})),
               "sessions": arr(obj({"device": enum("android", "ios", "web"), "lastUsedAt": DT}), 50),
-              "openPrivacyRequests": arr(d("privacyRequest"), 20)}, ["userId", "name", "email", "loginProvider", "createdAt", "lastAccessAt", "status", "block", "locale", "unitSystem", "family", "sessions", "openPrivacyRequests"]),
+              "openPrivacyRequests": arr(d("privacyRequest"), 20)}, ["userId", "name", "email", "loginProviders", "createdAt", "lastAccessAt", "status", "block", "locale", "unitSystem", "family", "sessions", "openPrivacyRequests"]),
    rfs=["RF-BKO-VISAO-002", "RF-BKO-API-002"])
 op(kind="Q", svc="family", name="AdminGetFamily", desc="Ficha da família: estado, membros (tipo, papel, situação, conta vinculada, responsáveis) e convites pendentes, sem o link.",
    roles=R_SAL, reason=True, cls="read", tool="get_family",

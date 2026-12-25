@@ -86,7 +86,7 @@ export class AlimentacaoStack extends Stack {
 
     // Base food catalog load (RF-ALI-ALIMENTO-017, ADR-0074 item 3): applied at deploy, after the functions are up,
     // whenever the artifact packaged with it changes; the same artifact in dev and prod. It writes only `CATALOG#base`
-    // items, which the outbox Pipe does not forward (only `entity = Event`).
+    // and `CATALOG#recipes-base` items (ADR-0074 item 8), which the outbox Pipe does not forward (only `entity = Event`).
     const baseLoad = fn('BaseCatalogLoad', serviceDist(SERVICE, 'command-side', 'base-catalog-load'), 'index.handler', { TABLE_NAME: props.writeTable.tableName }, 900);
     props.writeTable.grantReadWriteData(baseLoad);
     new triggers.Trigger(this, 'BaseCatalogLoadTrigger', { handler: baseLoad, executeAfter: [command, query], timeout: Duration.minutes(15) });
@@ -123,7 +123,7 @@ export class AlimentacaoStack extends Stack {
     // The data of a family, for the operators (RF-BKO-API-004, ADR-0061).
     // The same queries answer what a member has in this module (RF-BKO-VISAO-004).
     if (props.management) {
-      managementFunctions(this, fn, props.management, { service: SERVICE, slug: SLUG, writeTable: props.writeTable, readTable: props.readTable, pseudonym });
+      managementFunctions(this, fn, props.management, { service: SERVICE, slug: SLUG, writeTable: props.writeTable, readTable: props.readTable, pseudonym, catalog: true });
       this.baseCatalogManagement(config, props.management, props, fn, pseudonym);
     }
   }

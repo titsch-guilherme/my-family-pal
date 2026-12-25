@@ -1,28 +1,34 @@
 {
   "modulo": "05-backoffice",
-  "sha": "09b8ac1604",
-  "data": "2026-12-24T20:27:28",
+  "sha": "67a4a6391",
+  "data": "2026-12-25T00:19:09",
   "pronto": false,
-  "bloqueios": 15,
+  "bloqueios": 5,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [],
+      "bloqueios": [
+        "1 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): ART-DADOS-EXEMPLO"
+      ],
       "avisos": [],
       "resumo": "63 de 63 RFs prontos"
     },
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
-      "bloqueios": [],
+      "bloqueios": [
+        "a auditoria do protótipo é anterior ao protótipo atual de: Catalogo, FichaFamilia, FichaUsuario, Lotes (rode de novo)"
+      ],
       "avisos": [],
       "resumo": "400 renderizações em 9 telas"
     },
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
-      "bloqueios": [],
+      "bloqueios": [
+        "a consistência dos protótipos é anterior ao protótipo atual de: Catalogo, FichaFamilia, FichaUsuario, Lotes (rode de novo)"
+      ],
       "avisos": [
         "Trilha [parcial] `mfp-badge` \"web\": 3× → 1×, ou com outra forma em Trilha: filtrada@compact, filtrada@expanded, filtrada@large, filtrada@medium; continua como era em Trilha: proprias@compact, proprias@expanded, proprias@large, proprias@medium",
         "Trilha [parcial] `mfp-button` \"Revelou dados sensíveis\": saiu em Trilha: filtrada@compact, filtrada@expanded, filtrada@large, filtrada@medium; continua como era em Trilha: exportar@compact, exportar@expanded, exportar@large, exportar@medium, lista@compact, lista@expanded (+6)",
@@ -47,7 +53,9 @@
     {
       "chave": "matriz",
       "titulo": "Matriz cenário → estado → item do roteiro",
-      "bloqueios": [],
+      "bloqueios": [
+        "1 estado(s) de protótipo sem item no roteiro nem em `estados_sem_captura`, ex.: FichaFamilia `motivo`"
+      ],
       "avisos": [
         "RF-BKO-ACAO-004: cita regras ou requisitos de IDF (telas: FichaFamilia); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-BKO-ACAO-005: cita regras ou requisitos de IDF (telas: FichaFamilia); se a tela só fecha com esse módulo, registre um adiamento",
@@ -61,22 +69,7 @@
     {
       "chave": "dados",
       "titulo": "Dados de exemplo do módulo, válidos contra o contrato",
-      "bloqueios": [
-        "AdminGetFamily[ficha].result: falta o campo obrigatório `hasActiveAdmin`",
-        "AdminGetFamily[ficha].result.members[0]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[ficha].result.members[1]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[ficha].result.members[2]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[ficha].result.members[3]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[ficha].result.members[4]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[bloqueada].result: falta o campo obrigatório `hasActiveAdmin`",
-        "AdminGetFamily[bloqueada].result.members[0]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[bloqueada].result.members[1]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[bloqueada].result.members[2]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[bloqueada].result.members[3]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[bloqueada].result.members[4]: falta o campo obrigatório `accountStatus`",
-        "AdminGetFamily[promovida].result: falta o campo obrigatório `hasActiveAdmin`",
-        "AdminGetFamily[promovida].result.members[0]: falta o campo obrigatório `accountStatus`"
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": "21 de 21 consultas com resposta de exemplo"
     },

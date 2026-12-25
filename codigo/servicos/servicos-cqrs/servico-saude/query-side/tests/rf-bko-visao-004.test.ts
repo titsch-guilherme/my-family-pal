@@ -94,6 +94,14 @@ describe('member data of the health module', () => {
     expect((await ask('marina', 'rafa')).values.goals).toEqual(hiddenFor('marina'));
   });
 
+  it('[RF-BKO-VISAO-005] C01 the last session is the last in time, also when it came with another offset', async () => {
+    const { h, ask, reveal } = await setup();
+    // Both on the 8th by their text, and the first one later: in Sao Paulo it was still the 7th.
+    await h.save(session('S-LAST', 'marina', '2026-12-08T04:00:00Z', []), session('S-FIRST', 'marina', '2026-12-08T09:00:00+09:00', []));
+    await reveal('bia');
+    expect((await ask()).values.recentSessions).toEqual({ days: 30, count: 3, lastDate: '2026-12-08' });
+  });
+
   it('[RF-BKO-VISAO-005] C02 opens the data of a dependent only with a reveal of that dependent', async () => {
     const { ask, reveal } = await setup();
     await reveal('bia', 30, 'marina');
