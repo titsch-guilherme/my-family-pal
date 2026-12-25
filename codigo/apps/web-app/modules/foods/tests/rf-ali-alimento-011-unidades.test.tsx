@@ -141,4 +141,35 @@ describe('RF-ALI-ALIMENTO-011 Alimento líquido em mililitros', () => {
     await waitFor(() => expect(h.calls.logPlannedMeal).toHaveBeenCalled());
     expect(h.calls.logPlannedMeal.mock.calls[0]![1]).toMatchObject({ replacement: { foodId: 'granola', measureId: 'gram', quantity: 130 } });
   });
+
+  // A field that opens empty is empty again: the number typed so far was in the other unit.
+  it('[RF-ALI-ALIMENTO-011] C02 Unidade imperial - a preferência que chega ao escolher um alimento limpa a quantidade digitada', async () => {
+    await renderFoods('/diary/targets/daily');
+    await click('Adicionar alimento');
+    type('Buscar alimento', 'Maçã');
+    await click(/^Maçã/);
+    await field('Quanto?');
+    type('Quanto?', '100');
+    await act(() => useUnits());
+    expect((await field('Quanto?')).value).toBe('');
+  });
+
+  it('[RF-ALI-ALIMENTO-011] C02 Unidade imperial - a preferência que chega com a medida nova aberta limpa a equivalência digitada', async () => {
+    await renderFoods('/foods/alimento-pao-de-queijo-da-vo/measures');
+    await formReady();
+    type('Equivale a', '100');
+    await act(() => useUnits());
+    expect((screen.getByLabelText('Equivale a') as HTMLInputElement).value).toBe('');
+  });
+
+  it('[RF-ALI-ALIMENTO-011] C02 Unidade imperial - a preferência que chega com o cadastro aberto limpa a porção digitada', async () => {
+    await renderFoods('/foods/new');
+    await formReady();
+    type('Nome', 'Biscoito de aveia');
+    fireEvent.click(screen.getByRole('radio', { name: 'Por porção do rótulo' }));
+    type('Porção do rótulo', '30');
+    await act(() => useUnits());
+    expect((screen.getByLabelText('Porção do rótulo') as HTMLInputElement).value).toBe('');
+    expect((screen.getByLabelText('Nome') as HTMLInputElement).value).toBe('Biscoito de aveia');
+  });
 });

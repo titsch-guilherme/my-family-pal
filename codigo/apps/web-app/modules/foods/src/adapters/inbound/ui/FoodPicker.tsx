@@ -6,7 +6,7 @@ import { useState, type ReactNode } from 'react';
 import { round2, scaleMacros, type FoodDetail, type FoodIngredient, type FoodSource, type FoodSummary, type FoodsContext, type Macros } from '../../../domain/food.ts';
 import { measureOption, parseQuantity, recordableMeasures } from './diary/EditEntryPage.tsx';
 import { FoodBar, Loading } from './FoodBar.tsx';
-import { storedQuantity } from './food-units.ts';
+import { storedQuantity, useUnitsChange } from './food-units.ts';
 import { amount, basis, num, unitOf } from './format.ts';
 import { BackIcon, SearchIcon } from './icons.tsx';
 import { t } from './texts.ts';
@@ -134,6 +134,7 @@ function QuantityForm(props: QuantityProps & { readonly food: FoodDetail }) {
   const [measureId, setMeasureId] = useState(food.defaultMeasureId ?? (unit === 'mL' ? 'milliliter' : 'gram'));
   const [quantity, setQuantity] = useState('');
   const [tried, setTried] = useState(false);
+  useUnitsChange(() => setQuantity(''));
   const measure = measures.find((m) => m.measureId === measureId) ?? measures[0]!;
   // Grams and millilitres are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
   const typed = parseQuantity(quantity);

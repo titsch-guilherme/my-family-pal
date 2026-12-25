@@ -17,7 +17,7 @@ import { FoodBar, Loading } from '../FoodBar.tsx';
 import { lower, num, percent } from '../format.ts';
 import { t } from '../texts.ts';
 import { useFoodAction } from '../use-foods.ts';
-import { shownWeight, storedWeight, useFoodUnits, weightUnitLabel } from '../food-units.ts';
+import { shownWeight, storedWeight, useUnitsChange, weightUnitLabel } from '../food-units.ts';
 import { kcal } from './diary-format.ts';
 import { goalOf, useDiaryParams, useRememberSavedTargets, useSuggestionPrefill } from './use-diary.ts';
 
@@ -47,7 +47,6 @@ function SuggestionSplit({ targets }: { readonly targets: Targets }) {
 }
 
 export function TargetsSuggestPage() {
-  useFoodUnits();
   const params = useDiaryParams();
   const { context, memberId } = params;
   const gateway = useFoodsGateway();
@@ -64,6 +63,10 @@ export function TargetsSuggestPage() {
   const [restingText, setRestingText] = useState('');
   const [weightText, setWeightText] = useState('');
   const [targetText, setTargetText] = useState('');
+  useUnitsChange(() => {
+    setWeightText('');
+    setTargetText('');
+  });
   const [heightText, setHeightText] = useState('');
   const [sex, setSex] = useState<'male' | 'female' | ''>('');
   const [birthDate, setBirthDate] = useState('');
