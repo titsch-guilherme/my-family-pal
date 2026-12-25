@@ -234,8 +234,8 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient, private v
     override suspend fun deleteDiaryEntry(familyId: String, entryId: String) =
         nutrition.command<DiaryEntryRefBody, CommandAck>(N.deleteDiaryEntry, DiaryEntryRefBody(familyId, entryId)).map { }
 
-    override suspend fun logPlannedMeal(familyId: String, memberId: String, date: LocalDate, meal: Meal) =
-        nutrition.command<LogPlannedMealBody, CommandResult<EntryIdsResult>>(N.logPlannedMeal, LogPlannedMealBody(familyId, memberId, date.toString(), meal.wire)).map { LogResult(it.result.entryIds) }
+    override suspend fun logPlannedMeal(familyId: String, memberId: String, date: LocalDate, meal: Meal, servings: Double?, replacement: LogItem?) =
+        nutrition.command<LogPlannedMealBody, CommandResult<EntryIdsResult>>(N.logPlannedMeal, LogPlannedMealBody(familyId, memberId, date.toString(), meal.wire, servings, replacement?.dto(), appLocale())).map { LogResult(it.result.entryIds) }
 
     override suspend fun copyDiaryMeal(familyId: String, memberId: String, fromDate: LocalDate, fromMeal: Meal, toDate: LocalDate, toMeal: Meal) =
         nutrition.command<CopyDiaryMealBody, CommandResult<EntryIdsResult>>(N.copyDiaryMeal, CopyDiaryMealBody(familyId, memberId, fromDate.toString(), fromMeal.wire, toDate.toString(), toMeal.wire)).map { LogResult(it.result.entryIds) }
@@ -440,6 +440,7 @@ private fun DiaryEntryDto.toDomain() = DiaryEntry(
     warnings = warnings.orEmpty(),
     baseAmount = baseAmount,
     liquid = baseUnit == "mL",
+    fromMenu = fromMenu || kind == "planned",
 )
 
 private fun FoodDiaryDto.toDomain() = FoodDiary(

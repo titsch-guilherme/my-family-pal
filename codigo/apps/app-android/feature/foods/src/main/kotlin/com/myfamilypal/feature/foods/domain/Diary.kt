@@ -57,6 +57,8 @@ data class DiaryEntry(
     val warnings: List<String> = emptyList(),
     val baseAmount: Double? = null,
     val liquid: Boolean = false,
+    /** Logged with "Comi o planejado", also when a food took the place of the planned recipe. */
+    val fromMenu: Boolean = kind == EntryKind.Planned,
 )
 
 data class PercentSplit(val carbs: Int, val protein: Int, val fat: Int)
@@ -182,6 +184,18 @@ data class TargetsInput(
 data class LogResult(val entryIds: List<String>, val warnings: List<String> = emptyList())
 
 object DiaryRules {
+    /** Step of the suggested quantity: 5 g or mL, or a quarter of a measure (RN-ALI-DIARIO-020). */
+    fun quantityStep(measureId: String?) = if (measureId == "gram" || measureId == "milliliter") 5.0 else 0.25
+
+    /** The quantity of the new item closest to the calories of the one it replaces, at least one step (RN-ALI-DIARIO-020). */
+    fun swapQuantity(previousKcal: Double, kcalPerUnit: Double, step: Double, fallback: Double): Double {
+        if (previousKcal <= 0 || kcalPerUnit <= 0) return fallback
+        return ((previousKcal / kcalPerUnit / step).roundToInt().coerceAtLeast(1) * step * 100).roundToInt() / 100.0
+    }
+
+    /** A planned recipe or food is logged with 0.25 to 3 servings, in steps of 0.25 (CMD-LogPlannedMeal). */
+    fun validServings(q: Double?) = q != null && q in 0.25..3.0 && q * 4 == Math.floor(q * 4)
+
     /** Split of the "Manter peso" goal (catalogo-de-objetivos-nutricionais), used when the member has no weight goal. */
     val DEFAULT_SPLIT = PercentSplit(carbs = 50, protein = 20, fat = 30)
 

@@ -57,7 +57,7 @@ sealed interface FoodsNotice {
     data object MenuMealsSaved : FoodsNotice
     data object ItemRemoved : FoodsNotice
     data object EntryRestored : FoodsNotice
-    data class PlannedLogged(val meal: com.myfamilypal.feature.foods.domain.Meal, val recipeName: String, val portion: Double, val serving: com.myfamilypal.feature.foods.domain.FoodServing? = null) : FoodsNotice
+    data class PlannedLogged(val meal: com.myfamilypal.feature.foods.domain.Meal, val name: String, val amount: String) : FoodsNotice
     data class Copied(val count: Int, val meal: com.myfamilypal.feature.foods.domain.Meal) : FoodsNotice
 
     /** A food registered from "Cadastrar com este código" (RF-ALI-ALIMENTO-008); "Adicionar alimento" takes it. */
