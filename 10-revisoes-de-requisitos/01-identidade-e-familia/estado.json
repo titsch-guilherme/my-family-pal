@@ -4687,6 +4687,20 @@
           "hash": "3c5cba561eefb57b",
           "hash_anterior": "dd4dc3e0c89e5bc2",
           "feedback": "correção mecânica (DEC-054: vale o texto da tela aprovada na r30 (DEC-2030)); DIV-2030"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o texto da tela aprovada na r30 (DEC-2030)",
+          "divergencias": [
+            "DIV-2031"
+          ],
+          "hash": "27609941c8d915bf",
+          "hash_anterior": "3c5cba561eefb57b",
+          "feedback": "correção mecânica (DEC-054: vale o texto da tela aprovada na r30 (DEC-2030)); DIV-2031"
         }
       ],
       "decisao": "aprovado",
@@ -4694,7 +4708,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3c5cba561eefb57b"
+      "hash": "27609941c8d915bf"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
