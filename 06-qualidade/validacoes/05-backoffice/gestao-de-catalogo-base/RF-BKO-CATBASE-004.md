@@ -53,11 +53,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Desativar em lote | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-lotes.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Desativar em lote | admin | mockado | `codigo/apps/web-admin-app/tests/catalog-batches.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Desativar em lote | admin | E2E (Playwright contra dev, conta de teste) | `codigo/e2e-web/journeys/05-backoffice/07-cuidar-do-catalogo-base.spec.mjs` | dev | E4 | passou |
 | C02 Verificar em lote | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-lotes.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Verificar em lote | admin | mockado | `codigo/apps/web-admin-app/tests/catalog-batches.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Verificar em lote | admin | screenshot (Chromium, captura `bko-lotes-enviar`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C02 Verificar em lote | admin | E2E (Playwright contra dev, conta de teste) | `codigo/e2e-web/journeys/05-backoffice/07-cuidar-do-catalogo-base.spec.mjs` | dev | E3 | passou |
 | C03 Sem exclusão | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-lotes.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Sem exclusão | admin | mockado | `codigo/apps/web-admin-app/tests/catalog-batches.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Sem exclusão | admin | E2E (Playwright contra dev, conta de teste) | `codigo/e2e-web/journeys/05-backoffice/07-cuidar-do-catalogo-base.spec.mjs` | dev | E3 | passou |
 
 ## 2. Execuções
 
@@ -67,6 +70,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `1a22a388b` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#621; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E2 | 2026-12-25 | `54f6d5864` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#706; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E3 | 2026-12-25 | `923949336` | dev (Playwright, Chromium) | passou | PR titsch-guilherme/my-family-pal#726: jornada `07-cuidar-do-catalogo-base`, com o PR 718 publicado; cobre C01, C02, C03 |
+| E4 | 2026-12-25 | `f4d1cdc70` | dev (Playwright, Chromium) | passou | PR titsch-guilherme/my-family-pal#726, na revisão: a jornada `07-cuidar-do-catalogo-base` confere que o item desativado some da busca da família; cobre C01 |
 
 ## 3. RNF verificados junto
 
@@ -89,4 +94,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-O serviço prova o seu lado com os adaptadores em memória (linhas `ali`). A tela prova o lado dela com a API simulada e com as capturas (linhas `admin`). Faltam a prova com o DynamoDB, o S3 e o SQS reais em dev e a jornada E2E.
+O serviço prova o seu lado com os adaptadores em memória (linhas `ali`). A tela prova o lado dela com a API simulada e com as capturas (linhas `admin`). A jornada E2E prova os dois juntos em dev, com o DynamoDB, o S3 e o SQS reais (2026-12-25).
