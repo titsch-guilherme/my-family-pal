@@ -2397,6 +2397,30 @@
       "aderencia": 0.9475,
       "regioes": [],
       "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
+    },
+    {
+      "arquivo": "ios-meta-nutricional-sugerida-large-nativo.png",
+      "decisao": "DEC-1984",
+      "tela": "MetaNutricional",
+      "estado": "sugerida",
+      "tamanho": "large",
+      "tema": "claro",
+      "aderencia": 0.9406,
+      "regioes": [],
+      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)",
+      "prototipo_hash": "1ec1fd1f9300bb04"
+    },
+    {
+      "arquivo": "ios-meta-nutricional-sugerida-medium-nativo.png",
+      "decisao": "DEC-1984",
+      "tela": "MetaNutricional",
+      "estado": "sugerida",
+      "tamanho": "medium",
+      "tema": "claro",
+      "aderencia": 0.933,
+      "regioes": [],
+      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)",
+      "prototipo_hash": "1ec1fd1f9300bb04"
     }
   ],
   "telas_por_plataforma": [],
