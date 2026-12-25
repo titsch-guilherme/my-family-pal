@@ -337,16 +337,35 @@ object SessionRules {
     fun goTo(s: WorkoutSession, exercise: Int, now: Instant): WorkoutSession =
         if (exercise !in s.exercises.indices) s else s.copy(current = exercise, lastActivityAt = now)
 
-    /** "Trocar só hoje": the workout does not change (RN-SAU-EXECUCAO-006), and the sets already logged stay. */
+    /**
+     * "Trocar só hoje": the workout does not change (RN-SAU-EXECUCAO-006), and the sets already logged stay. From
+     * repetitions to time, or back, nothing logged fits the new exercise and the service would refuse the whole session:
+     * its sets start again, to do (DIV-1584).
+     */
     fun swap(s: WorkoutSession, exercise: Int, replacement: WorkoutExercise, history: List<ExerciseSession>, now: Instant): WorkoutSession {
         val old = s.exercises[exercise]
         val fresh = snapshot(replacement, history, if (old.origin == SessionOrigin.Added) SessionOrigin.Added else SessionOrigin.Swapped, if (old.origin == SessionOrigin.Added) null else old.swappedFrom ?: old.item.name)
+        val sameMeasure = old.timed == fresh.timed
         val swapped = fresh.copy(
-            sets = old.sets.mapIndexed { i, set -> if (set.done) set else (fresh.sets.getOrNull(i) ?: fresh.sets.lastOrNull() ?: SessionSet(reps = set.reps)) },
+            sets = old.sets.mapIndexed { i, set ->
+                val start = fresh.sets.getOrNull(i) ?: fresh.sets.lastOrNull() ?: SessionSet(reps = set.reps)
+                when {
+                    !sameMeasure -> restarted(fresh, start, i)
+                    // The record was of the exercise before: the new one's comes from its own history.
+                    set.done -> set.copy(record = false)
+                    else -> start
+                }
+            },
             setsChanged = old.setsChanged, restChanged = old.restChanged,
         )
         val list = s.exercises.toMutableList().also { it[exercise] = swapped }
-        return s.copy(exercises = list, lastActivityAt = now)
+        return markRecords(s.copy(exercises = list, lastActivityAt = now), exercise, history, now)
+    }
+
+    /** A set of an exercise with no target in its measure: the last session's value, or the usual one (never empty). */
+    private fun restarted(e: SessionExercise, start: SessionSet, i: Int): SessionSet {
+        val last = e.last?.sets?.let { it.getOrNull(i) ?: it.lastOrNull() }
+        return if (e.timed) SessionSet(durationSeconds = last?.durationSeconds ?: 60) else SessionSet(reps = last?.reps ?: 12, loadKg = start.loadKg)
     }
 
     /** "Adicionar exercício depois deste": after the current one, with 3 sets (RN-SAU-EXECUCAO-005 C03). */
