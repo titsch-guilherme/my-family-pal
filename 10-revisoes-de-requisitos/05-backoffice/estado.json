@@ -7145,13 +7145,13 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
-          "regra": "DEC-054: só destinos de plataforma mudaram; nenhum texto mudou",
+          "regra": "DEC-054: só destinos de plataforma e notas mudaram; nenhum texto mudou",
           "divergencias": [
             "DIV-1971"
           ],
           "hash": "4c891a4cad8b3039",
           "hash_anterior": "7a92b747b85f1305",
-          "feedback": "correção mecânica (DEC-054: só destinos de plataforma mudaram; nenhum texto mudou); DIV-1971"
+          "feedback": "correção mecânica (DEC-054: só destinos de plataforma e notas mudaram; nenhum texto mudou); DIV-1971"
         }
       ],
       "decisao": "aprovado",
