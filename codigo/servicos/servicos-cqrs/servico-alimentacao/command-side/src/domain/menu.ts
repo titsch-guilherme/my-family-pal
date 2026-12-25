@@ -6,7 +6,8 @@
 import { DomainError } from '@mfp/service-kit/errors';
 import { addDays, isDate } from './dates.ts';
 import { MEALS, computeFromBasis, foodSnapshot, restrictionWarnings, type DishIngredient, type Meal, type PlannedFood, type RecipeSnapshot } from './diary.ts';
-import type { FamilyFood, FoodValues } from './food.ts';
+import type { DailyFood } from './daily-foods.ts';
+import type { FamilyFood, FoodValues, Macros } from './food.ts';
 import type { Targets } from './member-data.ts';
 import type { Ingredient, Recipe } from './recipe.ts';
 import { buyingMeasure } from './shopping.ts';
@@ -77,6 +78,8 @@ export interface WeeklyMenu {
   readonly warnings: ReadonlyArray<string>;
   /** Targets used, frozen when the menu is approved (RN-ALI-CARDAPIO-010). */
   readonly approvedTargets: Readonly<Record<string, Targets>> | null;
+  /** Daily foods used, by member, frozen like the targets (RN-ALI-CARDAPIO-016). */
+  readonly approvedDailyFoods?: Readonly<Record<string, ReadonlyArray<PricedDailyFood>>>;
   readonly approvedAt: string | null;
   readonly approvedBy: string | null;
   /** Changes made after the approval (RN-ALI-CARDAPIO-002: an approved menu stays approved, the change is recorded). */
@@ -87,10 +90,17 @@ export interface WeeklyMenu {
   readonly version: number;
 }
 
+/** A daily food with what it was worth when the menu used it. */
+export interface PricedDailyFood extends DailyFood {
+  readonly values: Macros;
+}
+
 /** A member of the family as the menu sees it: the target, when there is one. */
 export interface MenuMember {
   readonly memberId: string;
   readonly targets: Targets | null;
+  /** What the member eats every day outside the menu (RN-ALI-CARDAPIO-016). */
+  readonly dailyFoods?: ReadonlyArray<PricedDailyFood>;
   /** Diet and excluded allergens (RN-ALI-RESTRICAO-004): the generation leaves out what this member cannot eat. */
   readonly restrictions?: { readonly excludedAllergens: ReadonlyArray<string>; readonly diet: string | null } | undefined;
 }
@@ -131,6 +141,14 @@ export const effectiveKcal = (t: Targets | null): number | null => {
   if (t.kcal !== null) return t.kcal;
   if (t.proteinG === null || t.carbsG === null || t.fatG === null) return null;
   return 4 * t.proteinG + 4 * t.carbsG + 9 * t.fatG;
+};
+
+const dailyTotal = (m: MenuMember, key: keyof Macros): number => (m.dailyFoods ?? []).reduce((sum, f) => sum + f.values[key], 0);
+
+/** RN-ALI-CARDAPIO-016: what is left of a target for the menu's meals. Zero or less gives the minimum serving. */
+const leftForMenu = (m: MenuMember, key: 'kcal' | 'proteinG'): number | null => {
+  const target = key === 'kcal' ? effectiveKcal(m.targets) : (m.targets?.proteinG ?? null);
+  return target === null ? null : target - dailyTotal(m, key);
 };
 
 /** What the generation chooses from: a recipe, or a marked food as a recipe of one serving (RN-ALI-ALIMENTO-021). */
@@ -222,14 +240,16 @@ export const snapshotOf = (r: Dish): RecipeSnapshot => ({
 
 /**
  * RN-ALI-CARDAPIO-004: the automatic serving of a member with a target is the meal's share of the calorie target over
- * the recipe's calories per serving (by protein when the target has no calories), rounded to 0.25 within 0.5 to 3.
+ * the recipe's calories per serving (by protein when the target has no calories), rounded to 0.25 within 0.5 to 3. The
+ * member's daily foods come off the target first (RN-ALI-CARDAPIO-016).
  */
-export function autoServing(targets: Targets | null, recipe: Pick<RecipeSnapshot, 'perServing'>, meal: Meal, withLateSnack: boolean): number {
-  if (!targets) return 1;
+export function autoServing(member: MenuMember, recipe: Pick<RecipeSnapshot, 'perServing'>, meal: Meal, withLateSnack: boolean): number {
+  if (!member.targets) return 1;
   const share = MEAL_SHARE[withLateSnack ? 'withLateNightSnack' : 'withoutLateNightSnack'][meal] / 100;
-  const kcal = effectiveKcal(targets);
+  const kcal = leftForMenu(member, 'kcal');
   if (kcal !== null && recipe.perServing.kcal > 0) return clamp(roundStep((kcal * share) / recipe.perServing.kcal));
-  if (targets.proteinG !== null && recipe.perServing.proteinG > 0) return clamp(roundStep((targets.proteinG * share) / recipe.perServing.proteinG));
+  const proteinG = leftForMenu(member, 'proteinG');
+  if (proteinG !== null && recipe.perServing.proteinG > 0) return clamp(roundStep((proteinG * share) / recipe.perServing.proteinG));
   return 1;
 }
 
@@ -237,11 +257,11 @@ export function autoServing(targets: Targets | null, recipe: Pick<RecipeSnapshot
 export function servingsFor(members: ReadonlyArray<MenuMember>, recipe: RecipeSnapshot, meal: Meal, withLateSnack: boolean, keep: ReadonlyArray<MemberServing> = []): MemberServing[] {
   return members.map((m) => {
     const manual = keep.find((s) => s.memberId === m.memberId && s.manual);
-    return manual ?? { memberId: m.memberId, servings: autoServing(m.targets, recipe, meal, withLateSnack), manual: false };
+    return manual ?? { memberId: m.memberId, servings: autoServing(m, recipe, meal, withLateSnack), manual: false };
   });
 }
 
-/** RN-ALI-CARDAPIO-005: coverage of each member with a target, per day of the week. */
+/** RN-ALI-CARDAPIO-005, -016: coverage of each member with a target, per day of the week: the meals and the daily foods. */
 export function coverageOf(meals: ReadonlyArray<MenuMeal>, members: ReadonlyArray<MenuMember>, weekStart: string): Coverage[] {
   const out: Coverage[] = [];
   for (const m of members) {
@@ -249,7 +269,7 @@ export function coverageOf(meals: ReadonlyArray<MenuMeal>, members: ReadonlyArra
     if (!t) continue;
     const kcalTarget = effectiveKcal(t);
     for (const date of weekDays(weekStart)) {
-      const sum = { kcal: 0, proteinG: 0, carbsG: 0, fatG: 0 };
+      const sum = { kcal: dailyTotal(m, 'kcal'), proteinG: dailyTotal(m, 'proteinG'), carbsG: dailyTotal(m, 'carbsG'), fatG: dailyTotal(m, 'fatG') };
       for (const meal of meals.filter((x) => x.date === date)) {
         const s = meal.servings.find((x) => x.memberId === m.memberId)?.servings ?? 0;
         sum.kcal += s * meal.recipe.perServing.kcal;
@@ -353,7 +373,7 @@ export function planMeals(input: {
 }): { meals: MenuMeal[]; warnings: string[] } {
   const slots = [...PLANNED_MEALS, ...(input.includeLateSnack ? [LATE_SNACK] : [])];
   const withTargets = input.members.filter((m) => effectiveKcal(m.targets) !== null);
-  const avgKcal = withTargets.length ? withTargets.reduce((a, m) => a + effectiveKcal(m.targets)!, 0) / withTargets.length : 2000;
+  const avgKcal = withTargets.length ? withTargets.reduce((a, m) => a + leftForMenu(m, 'kcal')!, 0) / withTargets.length : 2000;
   const shares = MEAL_SHARE[input.includeLateSnack ? 'withLateNightSnack' : 'withoutLateNightSnack'];
   const uses = new Map<string, number>();
   const meals: MenuMeal[] = [];
@@ -581,10 +601,11 @@ export function copyOfWeek(
 export function approve(menu: WeeklyMenu, members: ReadonlyArray<MenuMember>, by: string, now: Date): WeeklyMenu {
   if (menu.status === 'approved') fail('already-approved', 'The menu is already approved.', 409);
   const fresh = withCoverage(menu, members);
-  const approvedTargets: Record<string, Targets> = {};
-  for (const m of members) if (m.targets) approvedTargets[m.memberId] = m.targets;
+  const withTargets = members.filter((m) => m.targets);
+  const approvedTargets = Object.fromEntries(withTargets.map((m) => [m.memberId, m.targets!]));
+  const approvedDailyFoods = Object.fromEntries(withTargets.filter((m) => m.dailyFoods?.length).map((m) => [m.memberId, m.dailyFoods!]));
   const at = now.toISOString();
-  return { ...fresh, status: 'approved', approvedTargets, approvedAt: at, approvedBy: by, updatedAt: at, version: menu.version + 1 };
+  return { ...fresh, status: 'approved', approvedTargets, approvedDailyFoods, approvedAt: at, approvedBy: by, updatedAt: at, version: menu.version + 1 };
 }
 
 /** The member's serving in a planned meal (RF-ALI-DIARIO-006): 1 when the member is not in it. */

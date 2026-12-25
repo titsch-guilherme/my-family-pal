@@ -1,4 +1,4 @@
-import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
+import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, MemoryConnectionStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { MemoryManagedBaseCatalog } from '../src/adapters/outbound/memory/memory-managed-base-catalog.ts';
 import { MemoryBatchReports, MemoryCatalogBatches } from '../src/adapters/outbound/memory/memory-catalog-batches.ts';
 import type { HistoryEntry, ManagedBaseFood } from '../src/domain/base-catalog.ts';
@@ -25,7 +25,7 @@ export const makeManagement = (foods: ReadonlyArray<ManagedBaseFood>, history: R
   const logs: string[] = [];
   const app = buildManagementApp(
     { ...testConfig, logLevel: 'info' },
-    { claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, calls: new MemoryCallCounter(), confirmations: new MemoryConfirmationStore(), trail, clock: { now: () => NOW }, catalog, batches, reports: new MemoryBatchReports() },
+    { claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, calls: new MemoryCallCounter(), confirmations: new MemoryConfirmationStore(), connections: new MemoryConnectionStore(), trail, clock: { now: () => NOW }, catalog, batches, reports: new MemoryBatchReports() },
     { logStream: { write: (line) => void logs.push(line) } },
   );
   /** `inHeader`: parameters the contract keeps out of the URL. */
