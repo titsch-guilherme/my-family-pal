@@ -2,6 +2,7 @@ package com.myfamilypal.feature.menu.application
 
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.common.code
 import com.myfamilypal.feature.menu.domain.MenuGateway
 import com.myfamilypal.feature.menu.domain.ShoppingChange
 import com.myfamilypal.feature.menu.domain.ShoppingSnapshot
@@ -16,7 +17,12 @@ class ShoppingUseCases(private val gateway: MenuGateway, private val snapshots: 
     suspend fun stored(): ShoppingSnapshot? = snapshots.read()
 
     /** Reads the list of the member's family; one that does not exist yet is prepared first (RN-ALI-COMPRAS-003). */
-    suspend fun read(): MfpResult<ShoppingSnapshot> {
+    suspend fun read(): MfpResult<ShoppingSnapshot> = readFamilyList().also { r ->
+        // The copy is of a family the person has left: without a connection, it would show again.
+        if (r is MfpResult.Failure && r.error.code == "family-not-found") snapshots.clear()
+    }
+
+    private suspend fun readFamilyList(): MfpResult<ShoppingSnapshot> {
         val context = when (val r = gateway.getContext()) {
             is MfpResult.Success -> r.value ?: return MfpResult.Failure(MfpError.NotFound("family-not-found"))
             is MfpResult.Failure -> return r

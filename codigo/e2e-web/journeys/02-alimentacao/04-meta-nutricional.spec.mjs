@@ -7,13 +7,13 @@
 //   RF-ALI-MACRO-001   · C01 Meta completa; C02 Meta parcial; C03 Valor inválido
 //   RF-ALI-MACRO-003   · C01 Ver a própria meta
 //   RF-ALI-MACRO-008   · C01 Histórico
-//   RF-ALI-MACRO-009   · C03 Mudar só as calorias; C04 Trocar de modo
+//   RF-ALI-MACRO-009   · C02 Soma diferente de 100%; C03 Mudar só as calorias; C04 Trocar de modo
 //   RF-ALI-MACRO-011   · C01 Restaurar
 //   RF-ALI-DIARIO-001  · C01 Dia com registros e meta completa; C02 Acima da meta
 //   RF-ALI-DIARIO-013  · C01 Faixa no jantar
 //   RF-ALI-DIARIO-014  · C01 Resumo com meta; C02 Ajustar a meta pelo resumo
-// Out of this list: the 105% of a split that does not add up (DIV-200), the text without a target (DIV-201), the kcal
-// of each macro (DIV-202), the menu after removing the target and the color of "Acima" (no journey checks them yet).
+// Out of this list: the text without a target (DIV-201), the kcal of each macro (DIV-202), the menu
+// after removing the target and the color of "Acima" (no journey checks them yet).
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
@@ -93,7 +93,9 @@ test('[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][R
     await page.getByRole('textbox', { name: 'Carboidrato', exact: true }).fill('50');
     await page.getByRole('textbox', { name: 'Proteína', exact: true }).fill('25');
     await page.getByRole('textbox', { name: 'Gordura', exact: true }).fill('30');
-    // No ring or total shows the 105% (DIV-200): MACRO-009 C02 stays out.
+    // The ring stays with the sum in its center and in its name (MACRO-009 C02).
+    await expect(main(page).getByRole('img', { name: '105%. Carboidrato 50%, proteína 25%, gordura 30% das calorias' })).toBeVisible();
+    await expect(main(page).getByText('105%', { exact: true })).toBeVisible();
     await expect(main(page)).toContainText('Ajuste para somar 100%');
     await expect(page.getByRole('button', { name: 'Salvar' })).toBeDisabled();
     await page.getByRole('textbox', { name: 'Proteína', exact: true }).fill('20');
@@ -145,7 +147,8 @@ test('[RF-ALI-MACRO-001][RF-ALI-MACRO-003][RF-ALI-MACRO-008][RF-ALI-MACRO-009][R
     await expect(versions).toHaveCount(3);
     await expect(versions.nth(0)).toHaveText(/1\.800 kcal · 50\/20\/30\s*\d+ (de )?\S+ · você$/);
     await expect(versions.nth(1)).toHaveText(/2\.000 kcal · 50\/20\/30\s*\d+ (de )?\S+ · você$/);
-    await expect(versions.nth(2)).toHaveText(/2\.470 kcal · 49\/26\/25\s*\d+ (de )?\S+ · você$/);
+    // The first target was typed in grams, so it reads as it was created.
+    await expect(versions.nth(2)).toHaveText(/^Meta criada: 300 g C · 160 g P · 70 g G\s*\d+ (de )?\S+ · você$/);
     await page.goBack();
   });
 
