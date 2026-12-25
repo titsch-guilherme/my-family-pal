@@ -644,7 +644,8 @@
       "cenario": "C01",
       "titulo": "Hoje",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-cardapio-meta-e-diario-do-dia"
     },
     {
       "rf": "RF-ALI-CARDAPIO-011",
@@ -667,7 +668,8 @@
       "cenario": "C02",
       "titulo": "Cardápio em rascunho",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-cardapio-meta-e-diario-do-dia"
     },
     {
       "rf": "RF-ALI-CARDAPIO-011",
@@ -2860,7 +2862,8 @@
       "cenario": "C03",
       "titulo": "Dia futuro mostra o planejado",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-cardapio-meta-e-diario-do-dia"
     },
     {
       "rf": "RF-ALI-DIARIO-002",
@@ -2883,7 +2886,8 @@
       "cenario": "C04",
       "titulo": "Planejado não conta como consumido",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-cardapio-meta-e-diario-do-dia"
     },
     {
       "rf": "RF-ALI-DIARIO-002",
@@ -3768,7 +3772,8 @@
       "cenario": "C02",
       "titulo": "Lanche da noite desligado",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-cardapio-meta-e-diario-do-dia"
     },
     {
       "rf": "RF-ALI-DIARIO-013",
@@ -3863,7 +3868,8 @@
       "cenario": "C03",
       "titulo": "Acima da meta",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-cardapio-meta-e-diario-do-dia"
     },
     {
       "rf": "RF-ALI-DIARIO-014",
@@ -3910,7 +3916,8 @@
       "cenario": "C05",
       "titulo": "Resumo compacto ao adicionar",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-cardapio-meta-e-diario-do-dia"
     },
     {
       "rf": "RF-ALI-DIARIO-014",
@@ -3957,7 +3964,8 @@
       "cenario": "C02",
       "titulo": "Lanche da noite desligado",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-cardapio-meta-e-diario-do-dia"
     },
     {
       "rf": "RF-ALI-DIARIO-015",
