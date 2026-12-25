@@ -46,7 +46,7 @@ export type ServiceOutcome =
   | { readonly state: 'failed' };
 
 const isBlocked = (response: Response): Promise<boolean> =>
-  response.json().then((problem: { readonly code?: unknown } | null) => problem?.code === BLOCKED, () => false);
+  response.json().then((problem) => (problem as { readonly code?: unknown } | null)?.code === BLOCKED, () => false);
 
 /**
  * Only way out to the CQRS services: published contracts, on the one configured origin, with the user's own token
