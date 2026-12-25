@@ -1,0 +1,300 @@
+appId: ${APP_ID}
+name: "[RF-ALI-MACRO-010][RF-ALI-MACRO-012] 29 meta pelo perfil e peso novo"
+tags:
+  - 02-alimentacao
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 29 — A meta calculada pelo perfil e o aviso de peso novo (módulo 02, Android). Caixa preta contra dev (ADR-0066):
+# uma conta de teste vazia cria a família com a dependente Lia, define a meta à mão, registra o peso em Saúde, troca a
+# meta pela sugerida, bate no piso de segurança e registra um peso 2 kg menor. Nada é simulado. Porte da parte da
+# jornada web 02/08 que a jornada 08 do Android deixa de fora.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-MACRO-010 · C01 Perder peso; C07 Piso de segurança; C09 Dependente
+#   RF-ALI-MACRO-012 · C01 Peso mudou; C02 Meta manual
+#
+# No iPhone a tela da conta chega com o PR 402. O que falta para a marca `ios`: escolher a data de nascimento no
+# calendário dela, que está em português (o escolher-data-ios lê os meses em inglês).
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos, cria a família e acrescenta a dependente Lia.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- tapOn: "Família"
+- extendedWaitUntil:
+    visible: "Adicionar membro"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/adicionar-dependente.yaml
+    env:
+      NOME: "Lia"
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 15000
+- tapOn: "Alimentação"
+- tapOn: "Diário"
+
+# A meta definida à mão: 2.230 kcal.
+- extendedWaitUntil:
+    visible: "Definir meta"
+    timeout: 30000
+- tapOn: "Definir meta"
+- extendedWaitUntil:
+    visible: "Você ainda não tem meta"
+    timeout: 20000
+- tapOn: "Definir em gramas"
+- extendedWaitUntil:
+    visible: "Alterar meta"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: "250"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "150"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, g"
+      VALOR: "70"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Meta diária"
+    timeout: 20000
+- assertVisible: "2\\.230.*"
+- runFlow: ../../subflows/voltar.yaml
+
+# O peso registrado em Saúde chega à alimentação por um evento: a conta para de pedi-lo. Com ele lá, a meta manual não
+# mostra aviso de recálculo (MACRO-012 C02).
+- runFlow:
+    file: ../../subflows/registrar-peso.yaml
+    env:
+      KG: "72"
+- runFlow: ../../subflows/abrir-a-propria-meta.yaml
+- scrollUntilVisible:
+    element: "Calcular uma meta sugerida"
+    direction: DOWN
+- tapOn: "Calcular uma meta sugerida"
+- extendedWaitUntil:
+    visible: "Peso alvo \\(kg\\).*"
+    timeout: 20000
+- repeat:
+    times: 8
+    while:
+      visible: "Peso atual \\(kg\\).*"
+    commands:
+      - runFlow: ../../subflows/voltar.yaml
+      - runFlow: ../../subflows/voltar.yaml
+      - runFlow: ../../subflows/abrir-a-propria-meta.yaml
+      - scrollUntilVisible:
+          element: "Calcular uma meta sugerida"
+          direction: DOWN
+      - tapOn: "Calcular uma meta sugerida"
+      - extendedWaitUntil:
+          visible: "Peso alvo \\(kg\\).*"
+          timeout: 20000
+- assertNotVisible: "Peso atual \\(kg\\).*"
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Meta nutricional"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "2\\.230.*"
+    direction: UP
+- assertNotVisible: ".*Quer recalcular\\?"
+- assertNotVisible: "Recalcular"
+- takeScreenshot: ${PLAT}-e2e-02-29-meta-manual-sem-aviso
+
+# A conta pelo perfil: 72 kg, alvo de 68 kg, 165 cm, 35 anos, atividade moderada (MACRO-010 C01).
+- scrollUntilVisible:
+    element: "Calcular uma meta sugerida"
+    direction: DOWN
+- tapOn: "Calcular uma meta sugerida"
+- extendedWaitUntil:
+    visible: "Peso alvo \\(kg\\).*"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Peso alvo \\(kg\\), kg"
+      VALOR: "68"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Altura \\(cm\\), cm"
+      VALOR: "165"
+- scrollUntilVisible:
+    element: "Sexo para a equação:.*"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Sexo para a equação:.*"
+- extendedWaitUntil:
+    visible: "Feminino"
+    timeout: 15000
+- tapOn: "Feminino"
+- extendedWaitUntil:
+    visible: "Sexo para a equação: Feminino"
+    timeout: 15000
+# Quem fez 35 anos no mês passado.
+- evalScript: ${var d = new Date(); d = new Date(d.getFullYear() - 35, d.getMonth() - 1, 15); output.nascimento = '15' + ('0' + (d.getMonth() + 1)).slice(-2) + d.getFullYear()}
+- scrollUntilVisible:
+    element: "Data de nascimento,.*"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Data de nascimento,.*"
+- tapOn: "Usar o modo de entrada de texto"
+- eraseText: 12
+- inputText: ${output.nascimento}
+- tapOn: "OK"
+- scrollUntilVisible:
+    element: "Gasto estimado 2\\.190 kcal por dia \\(1\\.415 em repouso × 1,55, moderado\\), menos 396 kcal pelo ritmo \\(0,5% de 72 kg = 0,36 kg por semana\\)"
+    direction: DOWN
+    timeout: 40000
+- scrollUntilVisible:
+    element: "1\\.800.*"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Carboidrato 45%, proteína 25%, gordura 30% das calorias.*"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Ajustar"
+    direction: DOWN
+- takeScreenshot: ${PLAT}-e2e-02-29-conta-pelo-perfil
+- tapOn: "Usar esta meta"
+- extendedWaitUntil:
+    visible: "Meta diária"
+    timeout: 30000
+- extendedWaitUntil:
+    visible: "1\\.800.*"
+    timeout: 20000
+- scrollUntilVisible:
+    element: ".*Sugerida em .* a partir do objetivo “Chegar a 68 kg”\\."
+    direction: DOWN
+
+# Sedentária, a 1% por semana, a conta fica abaixo do piso: o app sugere o piso e indica um ritmo menor (MACRO-010 C07).
+- scrollUntilVisible:
+    element: "Calcular uma meta sugerida"
+    direction: DOWN
+- tapOn: "Calcular uma meta sugerida"
+- extendedWaitUntil:
+    visible: "Seu objetivo de peso: “Chegar a 68 kg”\\."
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Ritmo por semana:.*"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Ritmo por semana:.*"
+- extendedWaitUntil:
+    visible: "1% do peso · 0,72 kg"
+    timeout: 15000
+- tapOn: "1% do peso · 0,72 kg"
+- extendedWaitUntil:
+    visible: "Ritmo por semana: 1% do peso · 0,72 kg"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Nível de atividade:.*"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Nível de atividade:.*"
+- extendedWaitUntil:
+    visible: "Sedentário"
+    timeout: 15000
+- tapOn: "Sedentário"
+- extendedWaitUntil:
+    visible: "Nível de atividade: Sedentário"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "O app não sugere menos que 1\\.200 kcal por dia\\. Com um ritmo menor, a conta fica acima desse piso\\."
+    direction: DOWN
+    timeout: 40000
+- assertVisible: "1\\.200.*"
+- takeScreenshot: ${PLAT}-e2e-02-29-piso-de-seguranca
+# Sair sem usar a sugestão deixa a meta como estava.
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Meta nutricional"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "1\\.800.*"
+    direction: UP
+- runFlow: ../../subflows/voltar.yaml
+
+# Com 70 kg registrados, a tela da meta avisa que a conta usou 72 kg, oferece recalcular ou manter, e a meta não muda
+# sozinha (MACRO-012 C01).
+- runFlow:
+    file: ../../subflows/registrar-peso.yaml
+    env:
+      KG: "70"
+- runFlow: ../../subflows/abrir-a-propria-meta.yaml
+- repeat:
+    times: 8
+    while:
+      notVisible: "Sua meta sugerida usou o peso de .*"
+    commands:
+      - runFlow: ../../subflows/voltar.yaml
+      - runFlow: ../../subflows/abrir-a-propria-meta.yaml
+      - waitForAnimationToEnd
+- assertVisible: "Sua meta sugerida usou o peso de .+ \\(72 kg\\)\\. Hoje o registro é 70 kg\\. Quer recalcular\\?"
+- assertVisible: "Manter"
+- assertVisible: "1\\.800.*"
+- takeScreenshot: ${PLAT}-e2e-02-29-aviso-de-peso-novo
+- tapOn: "Recalcular"
+- extendedWaitUntil:
+    visible: "Calcular meta"
+    timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Manter"
+    timeout: 20000
+- tapOn: "Manter"
+- extendedWaitUntil:
+    notVisible: "Sua meta sugerida usou o peso de .*"
+    timeout: 15000
+- assertVisible: "1\\.800.*"
+- runFlow: ../../subflows/voltar.yaml
+
+# A meta da dependente Lia não oferece a conta e diz por quê (MACRO-010 C09).
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Lia"
+    direction: UP
+- tapOn: "Lia"
+- extendedWaitUntil:
+    visible: "Definir meta"
+    timeout: 20000
+- tapOn: "Definir meta"
+- extendedWaitUntil:
+    visible: "Alterar a meta da Lia"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Para dependentes o app não calcula sugestão: a meta é a que um adulto da família definir\\."
+    direction: DOWN
+- assertNotVisible: "Calcular uma .*"
+- takeScreenshot: ${PLAT}-e2e-02-29-dependente-sem-conta
