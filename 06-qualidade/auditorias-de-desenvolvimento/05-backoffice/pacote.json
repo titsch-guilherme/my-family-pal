@@ -579,7 +579,7 @@
     "TEXTO:opsUser.unblockedDone": "95da7d5ccab76ecd",
     "TEXTO:opsUser.who": "f4db6382af0e9d10",
     "DADOS": "7a35c6b9c88310ad",
-    "ROTEIRO": "9e5b43aad3441333",
+    "ROTEIRO": "045ede4e0bf94709",
     "TEXTO:ops.checkingSession": "d9724679517030de",
     "TEXTO:ops.finishingSignIn": "23201bdc45c4b663",
     "TEXTO:ops.notFoundBody": "26027df98bb3b0b8",
@@ -4492,6 +4492,15 @@
       "sha": "efd9ba479",
       "de": "491098cdc60ae14e",
       "para": "c1ad74388587549b"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1401",
+      "em": "2026-12-25T01:39:52",
+      "sha": "59c470cda8",
+      "de": "9e5b43aad3441333",
+      "para": "045ede4e0bf94709"
     }
   ]
 }

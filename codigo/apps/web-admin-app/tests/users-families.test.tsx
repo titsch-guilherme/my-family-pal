@@ -682,6 +682,15 @@ describe('Linha do tempo', () => {
     expect(asked).toEqual(['familyId=fam_7Q2K', 'familyId=fam_7Q2K&types=account', 'familyId=fam_7Q2K&types=account&cursor=older']);
   });
 
+  it('[RF-BKO-VISAO-006] C03 goes on past a page where the filter found nothing yet', async () => {
+    await openRecord('/families/fam_7Q2K', { timeline: (params) => (params.get('cursor') ? page(EVENTS.slice(4)) : page([], 'older')) });
+    await giveReason();
+    const more = await card().findByRole('button', { name: 'Carregar mais' });
+    expect(card().queryByText('Nada por aqui nos últimos 12 meses.')).toBeNull();
+    await userEvent.click(more);
+    expect(await items()).toHaveLength(1);
+  });
+
   it('[RF-BKO-VISAO-006] C04 shows only the fact, even if an answer carried a value', async () => {
     await openRecord('/families/fam_7Q2K', { timeline: () => page([event('MacroTargetsSet', '2026-12-13T12:00:00Z', { type: 'nutrition', proteinG: 137 })]) });
     await giveReason();
