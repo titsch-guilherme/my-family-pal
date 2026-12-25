@@ -1,25 +1,25 @@
-import { TeamRefusal, type OperatorTeam, type PendingActionStore, type TeamAction } from '../domain/team.ts';
+import { ActionRefusal, type PendingActionStore, type SensitiveActions } from '../domain/sensitive-action.ts';
 
 /** `sign-in`: the action waits in the store until the operator signs in again; `resume` then executes it. */
 export type ConfirmOutcome = { readonly status: 'done' } | { readonly status: 'sign-in'; readonly confirmationId: string };
 
-export interface ConfirmTeamAction {
-  confirm(action: TeamAction): Promise<ConfirmOutcome>;
+export interface ConfirmAction<TAction> {
+  confirm(action: TAction): Promise<ConfirmOutcome>;
   /** The action that waited for this sign-in, or `null` when there is none for it. */
-  waiting(confirmationId: string | null): TeamAction | null;
-  resume(action: TeamAction, confirmationId: string): Promise<void>;
+  waiting(confirmationId: string | null): TAction | null;
+  resume(action: TAction, confirmationId: string): Promise<void>;
 }
 
-const signInNeeded = (error: unknown): boolean => error instanceof TeamRefusal && error.reason === 'sign-in-needed';
+const signInNeeded = (error: unknown): boolean => error instanceof ActionRefusal && error.reason === 'sign-in-needed';
 
-export function createConfirmTeamAction(deps: { readonly team: OperatorTeam; readonly pending: PendingActionStore; readonly now: () => number }): ConfirmTeamAction {
-  const { team, pending, now } = deps;
+export function createConfirmAction<TAction>(deps: { readonly actions: SensitiveActions<TAction>; readonly pending: PendingActionStore<TAction>; readonly now: () => number }): ConfirmAction<TAction> {
+  const { actions, pending, now } = deps;
   return {
     async confirm(action) {
-      const { id, expiresAt, signInNeeded: needed } = await team.prepare(action);
+      const { id, expiresAt, signInNeeded: needed } = await actions.prepare(action);
       if (!needed) {
         try {
-          await team.execute(action, id);
+          await actions.execute(action, id);
           return { status: 'done' };
         } catch (error) {
           // The recent sign-in ran out between the two steps: the API keeps the confirmation for the next one.
@@ -36,10 +36,10 @@ export function createConfirmTeamAction(deps: { readonly team: OperatorTeam; rea
     },
     async resume(action, confirmationId) {
       try {
-        await team.execute(action, confirmationId);
+        await actions.execute(action, confirmationId);
       } catch (error) {
         // Asking to sign in again here could go round in circles: tell the operator that nothing changed.
-        throw signInNeeded(error) ? new TeamRefusal('not-done', { cause: error }) : error;
+        throw signInNeeded(error) ? new ActionRefusal('not-done', { cause: error }) : error;
       }
     },
   };

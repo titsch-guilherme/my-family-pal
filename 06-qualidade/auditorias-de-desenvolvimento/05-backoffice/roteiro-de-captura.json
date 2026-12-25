@@ -5031,10 +5031,12 @@
       "tela": "MinhaConta",
       "estado": "lista",
       "rfs": [
-        "RF-BKO-MCP-007"
+        "RF-BKO-MCP-007",
+        "RF-BKO-ACESSO-008"
       ],
       "criterios": [
-        "RF-BKO-MCP-007:C01"
+        "RF-BKO-MCP-007:C01",
+        "RF-BKO-ACESSO-008:C04"
       ],
       "descricao": "Clientes conectados",
       "plataformas": [
@@ -5172,6 +5174,146 @@
           },
           {
             "topo": "tudo"
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-conta-passkey-cadastrada",
+      "tela": "MinhaConta",
+      "estado": "passkeyCadastrada",
+      "rfs": [
+        "RF-BKO-ACESSO-008"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-008:C01"
+      ],
+      "descricao": "Passkey nova cadastrada",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.passkeys": "two"
+            }
+          },
+          {
+            "ir": "account?passkeys=1"
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-conta-duas-passkeys",
+      "tela": "MinhaConta",
+      "estado": "duasPasskeys",
+      "rfs": [
+        "RF-BKO-ACESSO-008"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-008:C01"
+      ],
+      "descricao": "Duas passkeys",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.passkeys": "two"
+            }
+          },
+          {
+            "ir": "account"
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-conta-remover-passkey",
+      "tela": "MinhaConta",
+      "estado": "removerPasskey",
+      "rfs": [
+        "RF-BKO-ACESSO-008"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-008:C01"
+      ],
+      "descricao": "Remover passkey: confirmação",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.passkeys": "two"
+            }
+          },
+          {
+            "ir": "account"
+          },
+          {
+            "clicar": "Remover: Windows Hello, 12/11/2026, 09:05"
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      }
+    },
+    {
+      "id": "bko-conta-passkey-removida",
+      "tela": "MinhaConta",
+      "estado": "passkeyRemovida",
+      "rfs": [
+        "RF-BKO-ACESSO-008"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-008:C01"
+      ],
+      "descricao": "Passkey removida",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.passkeys": "two"
+            }
+          },
+          {
+            "ir": "account"
+          },
+          {
+            "clicar": "Remover: Windows Hello, 12/11/2026, 09:05"
+          },
+          {
+            "clicar": "Remover"
           }
         ],
         "tamanhos": [
