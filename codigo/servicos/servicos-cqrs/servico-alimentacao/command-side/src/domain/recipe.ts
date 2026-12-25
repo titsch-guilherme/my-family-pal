@@ -19,10 +19,17 @@ export interface IngredientInput {
   readonly foodId: string;
   readonly measureId: string;
   readonly quantity: number;
+  /**
+   * The menu may change its amount to reach each member's target (RN-ALI-RECEITA-014). Missing in an edit: the recipe
+   * keeps the mark it had, so an app that does not know it yet does not clear it (DEC-1700).
+   */
+  readonly flexible?: boolean | undefined;
 }
 
 /** Ingredient as stored: the input plus the values of the whole quantity, computed from the food. */
 export interface Ingredient extends IngredientInput {
+  /** Only when marked; an ingredient without calories never is. */
+  readonly flexible?: true;
   readonly name: string;
   readonly measureName: string;
   readonly baseAmount: number;
@@ -122,6 +129,7 @@ export function ingredientOf(food: IngredientFood, input: IngredientInput): Ingr
     values: computed.values,
     nutrients: computed.nutrients,
     allergens: [...food.allergens],
+    ...(input.flexible && food.per100.kcal > 0 ? { flexible: true } : {}),
   };
 }
 
@@ -209,7 +217,8 @@ export function newRecipe(input: {
  */
 export function updateRecipe(recipe: Recipe, changes: RecipeChanges, foods: ReadonlyMap<string, IngredientFood>, now: Date, automatic = false): Recipe {
   const servings = changes.servings === undefined ? recipe.servings : checkServings(changes.servings);
-  const inputs = changes.ingredients ?? recipe.ingredients.map(({ foodId, measureId, quantity }) => ({ foodId, measureId, quantity }));
+  const marked = new Set(recipe.ingredients.filter((i) => i.flexible).map((i) => i.foodId));
+  const inputs = (changes.ingredients ?? recipe.ingredients).map(({ foodId, measureId, quantity, flexible = marked.has(foodId) }) => ({ foodId, measureId, quantity, flexible }));
   const ingredients = buildIngredients(inputs, foods, automatic);
   return {
     ...recipe,

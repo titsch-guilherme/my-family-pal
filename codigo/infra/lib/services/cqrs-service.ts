@@ -118,7 +118,7 @@ export const accountErasure = (
   scope: Stack,
   prefix: string,
   erasure: lambda.Function,
-  props: { bus: events.IEventBus; alarms: AlarmTarget; service: string },
+  props: { bus: events.IEventBus; alarms: AlarmTarget; service: string; /** Prefixes of other events the function also takes. */ alsoOf?: readonly string[] },
 ): void => {
   const dlq = new sqs.Queue(scope, 'AccountErasureDlq', {
     queueName: `${prefix}-account-erasure-dlq`,
@@ -137,7 +137,7 @@ export const accountErasure = (
   new events.Rule(scope, 'AccountDeleted', {
     ruleName: `${prefix}-account-erasure`,
     eventBus: props.bus,
-    eventPattern: { source: [eventSource(FAMILY_SERVICE)], detailType: [{ prefix: 'mfp.family.UserAccountDeleted.' }] as unknown as string[] },
+    eventPattern: { source: [eventSource(FAMILY_SERVICE)], detailType: ['mfp.family.UserAccountDeleted.', ...(props.alsoOf ?? [])].map((prefix) => ({ prefix })) as unknown as string[] },
     targets: [new targets.SqsQueue(queue)],
   });
   dlqAlarm(scope, props.alarms, 'AccountErasureDlqAlarm', dlq, `${props.service}-account-erasure`);

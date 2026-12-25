@@ -58,6 +58,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Ações da equipe | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-visao-006.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Filtro | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-visao-006.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Sem conteúdo sensível | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-visao-006.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Eventos da família | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-visao-006.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Ações da equipe | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-visao-006.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Eventos da família | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-visao-006.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Eventos da família | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-bko-visao-006.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Ações da equipe | ali | N/A | N/A — a linha do tempo é da identidade; o serviço só diz no evento o que houve e quem fez | — | — | N/A |
@@ -77,7 +79,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-24 | `3ef2abc97` | Local (Vitest) | passou | PR do serviço da linha do tempo; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E1 | 2026-12-25 | `841ae3b10` | Local (Vitest) | passou | PR do serviço da linha do tempo; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E2 | 2026-12-24 | `1a4839f7b` | Local (Vitest) | passou | PR das telas do revelar, dos dados do membro e da linha do tempo; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto

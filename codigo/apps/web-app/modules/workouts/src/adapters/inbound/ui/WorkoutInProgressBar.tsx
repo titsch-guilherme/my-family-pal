@@ -35,7 +35,7 @@ function Bar() {
   const household = useHousehold().data;
   const members = household ? followed(household) : [];
   const reads = useQueries({
-    queries: members.map((m) => ({ queryKey: keys.session(m.memberId), queryFn: ({ signal }: { signal: AbortSignal }) => uc.getActiveSession(m.memberId, { signal }), staleTime: FRESH_MS })),
+    queries: members.map((m) => ({ queryKey: keys.session(m.memberId), queryFn: ({ signal }: { signal: AbortSignal }) => uc.getSessionProgress(m.memberId, { signal }), staleTime: FRESH_MS })),
   });
   // A dependent's workout is theirs only when they lead it: another guardian, or the dependent, may be the one in it (C06).
   const at = reads.findIndex((r, i) => r.data && (members[i]?.memberId === household?.viewerMemberId || r.data.recordedBy === household?.viewerMemberId));

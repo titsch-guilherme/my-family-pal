@@ -125,21 +125,29 @@ export interface FinishResult {
 
 /* --------------------------------------------------------------------------------------------- sets */
 
+/**
+ * How far the session in progress is, for the screens that only point to it (Treinos, the card of the main navigation):
+ * without what the library and the records say about each exercise.
+ */
+export interface SessionProgress extends Omit<ActiveSession, 'exercises'> {
+  readonly exercises: ReadonlyArray<Pick<SessionExercise, 'exerciseId' | 'sets' | 'skipped'>>;
+}
+
 export const isDone = (set: SessionSet): boolean => !!set.completedAt;
 export const weighted = (ex: Pick<SessionExercise, 'logType'>): boolean => ex.logType === 'weight_reps';
 export const perDumbbell = (ex: Pick<SessionExercise, 'equipment'>): boolean => ex.equipment === 'dumbbell_pair';
 
-export const doneSets = (ex: SessionExercise): number => ex.sets.filter(isDone).length;
-export const pendingSet = (ex: SessionExercise): number => ex.sets.findIndex((s) => !isDone(s));
-export const isFinished = (ex: SessionExercise): boolean => !!ex.skipped || pendingSet(ex) < 0;
+export const doneSets = (ex: Pick<SessionExercise, 'sets'>): number => ex.sets.filter(isDone).length;
+export const pendingSet = (ex: Pick<SessionExercise, 'sets'>): number => ex.sets.findIndex((s) => !isDone(s));
+export const isFinished = (ex: Pick<SessionExercise, 'sets' | 'skipped'>): boolean => !!ex.skipped || pendingSet(ex) < 0;
 
 /** Sets of the session; of a skipped exercise only the ones done count, so the total is never below the sets done. */
 export const totalSetCount = (s: ActiveSession): number => s.exercises.reduce((n, e) => n + (e.skipped ? doneSets(e) : e.sets.length), 0);
 export const doneSetCount = (s: ActiveSession): number => s.exercises.reduce((n, e) => n + doneSets(e), 0);
-export const doneExerciseCount = (s: ActiveSession): number => s.exercises.filter((e) => !e.skipped && e.sets.length > 0 && pendingSet(e) < 0).length;
+export const doneExerciseCount = (s: SessionProgress): number => s.exercises.filter((e) => !e.skipped && e.sets.length > 0 && pendingSet(e) < 0).length;
 
 /** Exercise to show when the session opens: the saved one, else the first with sets to do. */
-export function currentExercise(s: ActiveSession): number {
+export function currentExercise(s: SessionProgress): number {
   if (s.current !== undefined && s.current >= 0 && s.current < s.exercises.length) return s.current;
   const i = s.exercises.findIndex((e) => !isFinished(e));
   return i < 0 ? Math.max(0, s.exercises.length - 1) : i;

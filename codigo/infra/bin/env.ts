@@ -237,6 +237,7 @@ const agentStack = agent
         alarms: observability.alarms,
         version,
         settings: agent.settings,
+        management: managementAccess,
       }),
     )
   : undefined;
