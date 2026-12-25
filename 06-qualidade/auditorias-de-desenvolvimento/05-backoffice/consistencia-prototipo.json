@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
-  "sha": "59c470cda8",
-  "base": "41a1cdf650cae565b7c91b3ef1f8417a5c5781e8",
-  "gerado_em": "2026-12-25T01:44:23",
+  "sha": "ca106bece",
+  "base": "origin/main",
+  "gerado_em": "2026-12-25T02:53:00",
   "telas": {
     "Busca": {
       "hash": "9b8e191e457bf4fb",
@@ -73,7 +73,7 @@
       "mudou": {}
     },
     "Entrar": {
-      "hash": "ff5fc097ed875b9f",
+      "hash": "a9fc864af0d7113d",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -140,10 +140,10 @@
       },
       "mudou": {
         "ficha": [
-          "compact",
           "large",
           "expanded",
-          "medium"
+          "medium",
+          "compact"
         ],
         "semAdministrador": [
           "compact",
@@ -152,26 +152,26 @@
           "large"
         ],
         "membro": [
-          "medium",
           "compact",
+          "medium",
           "expanded",
           "large"
         ],
         "revelar": [
-          "compact",
           "medium",
+          "compact",
           "expanded",
           "large"
         ],
         "revelado": [
           "compact",
           "medium",
-          "expanded",
-          "large"
+          "large",
+          "expanded"
         ],
         "dependente": [
-          "medium",
           "compact",
+          "medium",
           "expanded",
           "large"
         ],
@@ -237,15 +237,15 @@
         ],
         "assistentePausado": [
           "compact",
-          "expanded",
           "medium",
+          "expanded",
           "large"
         ],
         "pausaPessoa": [
           "compact",
           "medium",
-          "large",
-          "expanded"
+          "expanded",
+          "large"
         ],
         "retomarAssistente": [
           "compact",
@@ -254,8 +254,8 @@
           "large"
         ],
         "pausaSuporte": [
-          "medium",
           "compact",
+          "medium",
           "expanded",
           "large"
         ]
@@ -330,6 +330,40 @@
           "nav": "gaveta",
           "paineis": 1,
           "grade": 5,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "MinhaConta": {
+      "hash": "9b28b985ce3a0902",
+      "por_tamanho": {
+        "compact": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 1,
           "dock": "",
           "estados_diferentes": 0
         }
@@ -487,6 +521,7 @@
       "telas_sem_mudanca": [
         "Busca",
         "Entrar",
+        "MinhaConta",
         "Operadores",
         "UsoDoAssistente"
       ]
@@ -495,8 +530,8 @@
   "achados": [],
   "aceitos": [],
   "resumo": {
-    "telas": 9,
-    "celulas": 416,
+    "telas": 10,
+    "celulas": 436,
     "telas_mudadas": 2,
     "bloqueios": 0,
     "conferir": 0,

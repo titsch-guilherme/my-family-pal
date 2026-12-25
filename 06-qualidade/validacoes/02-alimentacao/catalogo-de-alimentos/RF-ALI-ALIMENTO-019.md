@@ -32,7 +32,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `f958d6b7b83b8491` | E1 |
 | Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `02a8cf1e7fd041b5` | E4 |
 | Contrato | `codigo/contratos/nutrition/commands/SetFoodMenuMeals.v1.json` | `12a70637b792fabd` | E1 |
-| Tela | `alimentacao/Alimentos` | `b02ff1dfa0b29eab` | E10 |
+| Tela | `alimentacao/Alimentos` | `93d74113a7a1614b` | E12 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E1 |
@@ -101,6 +101,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2026-12-24 | `6464213e` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#610, na nuvem, pela thread autora, antes de trazer a main do PR 580; os testes do RF nos módulos `feature:foods` e `feature:menu`. O contrato só ganhou um campo opcional, que o Android ainda não manda |
 | E13 | 2026-12-24 | `03ee353cb` | Local (JVM, Gradle) | passou | PR do Android que manda `locale` em `CMD-GenerateWeeklyMenu` (DEC-1565), na nuvem; suíte JVM inteira do Android, 2316 testes, com `HttpMenuGatewayTest` novo, e capturas refeitas; no manifesto só mudaram o SHA e a data |
 | E14 | 2026-12-25 | `5079ec81e` | Local (Vitest) | passou | revisão do PR titsch-guilherme/my-family-pal#636, na nuvem, junto com a main (PRs 639, 646 e 516): o `QRY-GetFood` ganhou `dataSource`; command-side e query-side do `servico-alimentacao`, módulos `foods` e `menu` do web-app |
+| E15 | 2026-12-25 | `759a824f2` | Local (Vitest) | passou | PR dos alimentos do dia a dia (branch `claude/project-thread-2eoqjc`), com a main dos PRs 595, 610, 612 e 613; command-side e query-side do `servico-alimentacao`, módulos `foods` e `menu` do web-app, capturas do web refeitas |
 
 ## 3. RNF verificados junto
 
@@ -128,6 +129,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V13 | 2026-12-24 | só and: Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` falta em and | C01, C02, C03, C05 | C04: N/A no Android | E12 |
 | V14 | 2026-12-25 | só ali, web: Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` 73d0541b→486cb941 | C01, C02, C03, C04, C05 | — | E14 |
 | V15 | 2026-12-25 | só and: Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` falta em and | — | C01: o QRY-GetFood ganhou só o campo opcional dataSource, que o Android ainda não lê (o leitor ignora campos desconhecidos); C02: o QRY-GetFood ganhou só o campo opcional dataSource, que o Android ainda não lê (o leitor ignora campos desconhecidos); C03: o QRY-GetFood ganhou só o campo opcional dataSource, que o Android ainda não lê (o leitor ignora campos desconhecidos); C04: o QRY-GetFood ganhou só o campo opcional dataSource, que o Android ainda não lê (o leitor ignora campos desconhecidos); C05: o QRY-GetFood ganhou só o campo opcional dataSource, que o Android ainda não lê (o leitor ignora campos desconhecidos) | E13 |
+| V16 | 2026-12-25 | só web: Tela `alimentacao/Alimentos` b02ff1df→93d74113 | C01, C02, C03, C04, C05 | — | E15 |
+| V17 | 2026-12-25 | só and: Tela `alimentacao/Alimentos` falta em and | — | C01: o protótipo só mudou o formulário do alimento composto (DEC-1675), sem mudar os estados deste RF; C02: o protótipo só mudou o formulário do alimento composto (DEC-1675), sem mudar os estados deste RF; C03: o protótipo só mudou o formulário do alimento composto (DEC-1675), sem mudar os estados deste RF; C04: N/A no Android; C05: o protótipo só mudou o formulário do alimento composto (DEC-1675), sem mudar os estados deste RF | E12 |
 
 ## 5. Critérios retirados
 
