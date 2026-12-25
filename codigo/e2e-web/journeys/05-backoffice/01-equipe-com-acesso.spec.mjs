@@ -12,7 +12,7 @@ const decide = async (page, { reason, confirm }) => {
   await dialog.getByRole('button', { name: confirm, exact: true }).click();
 };
 
-test('[RF-BKO-ACESSO-002][RF-BKO-ACESSO-005][RF-BKO-ACESSO-006][RF-BKO-ACESSO-007][RF-BKO-ACESSO-009][RF-BKO-AUDIT-002] 01 equipe com acesso: primeiro acesso, papéis e saída', async ({ page, browser, env, operators }) => {
+test('[RF-BKO-ACESSO-002][RF-BKO-ACESSO-005][RF-BKO-ACESSO-006][RF-BKO-ACESSO-009][RF-BKO-AUDIT-002] 01 equipe com acesso: primeiro acesso, papéis e saída', async ({ page, browser, env, operators }) => {
   const rafa = await operators.create('Rafa Teste', ['platform-admin']);
   const bia = await operators.create('Bia Teste', ['support']);
   await givePasskeyDevice(page);
@@ -40,7 +40,7 @@ test('[RF-BKO-ACESSO-002][RF-BKO-ACESSO-005][RF-BKO-ACESSO-006][RF-BKO-ACESSO-00
     await expect(rowOf(page, bia.email)).toContainText('Curador');
   });
 
-  await test.step('RF-BKO-ACESSO-006 C05, RF-BKO-ACESSO-007 C01: quem é do suporte não vê Operadores', async () => {
+  await test.step('RF-BKO-ACESSO-006 C05: quem é do suporte não vê Operadores', async () => {
     const context = await browser.newContext();
     const other = await context.newPage();
     await givePasskeyDevice(other);

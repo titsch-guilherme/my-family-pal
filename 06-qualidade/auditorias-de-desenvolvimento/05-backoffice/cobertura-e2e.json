@@ -169,8 +169,7 @@
       "cenario": "C03",
       "titulo": "Desativar operador",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "01-equipe-com-acesso"
+      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-BKO-ACESSO-006",
@@ -194,7 +193,7 @@
       "titulo": "Frontend esconde o que o papel não permite",
       "plataforma": "web",
       "situacao": "coberto",
-      "jornada": "01-equipe-com-acesso"
+      "jornada": "06-atender-uma-familia"
     },
     {
       "rf": "RF-BKO-ACESSO-007",

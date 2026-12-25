@@ -10,6 +10,7 @@
 //   RF-BKO-VISAO-004 · C01 Alimentação da família; C02 Dados de saúde escondidos; C03 Saúde e exercícios; C04 Só leitura;
 //                      C05 Conteúdo de conversa nunca aparece
 //   RF-BKO-VISAO-005 · C01 Revelar; C02 Dependente; C03 Papel Leitura
+//   RF-BKO-ACESSO-007 · C01 Frontend esconde o que o papel não permite
 //   RF-BKO-VISAO-006 · C01 Eventos da família; C02 Ações da equipe; C03 Filtro; C04 Sem conteúdo sensível
 // Stays out: RF-BKO-VISAO-003 C03 (needs the only administrator blocked, an action of RF-BKO-ACAO-001) and
 // RF-BKO-VISAO-005 C04 (needs 30 minutes).
@@ -41,7 +42,7 @@ const dataOf = (page, name) => page.getByRole('row').filter({ has: page.getByRol
 const memberRow = (page, name) => page.getByRole('table', { name: /^Membros \(\d+\)$/ }).getByRole('row', { name: new RegExp(`^${name}`) });
 const timeline = (page) => page.getByRole('region', { name: 'Linha do tempo' }).or(page.locator('section').filter({ has: page.getByRole('heading', { name: 'Linha do tempo' }) })).last();
 
-test('[RF-BKO-VISAO-001][RF-BKO-VISAO-002][RF-BKO-VISAO-003][RF-BKO-VISAO-004][RF-BKO-VISAO-005][RF-BKO-VISAO-006] 06 atender uma família', async ({ page, browser, env, appEnv, operators, accounts }) => {
+test('[RF-BKO-VISAO-001][RF-BKO-VISAO-002][RF-BKO-VISAO-003][RF-BKO-VISAO-004][RF-BKO-VISAO-005][RF-BKO-VISAO-006][RF-BKO-ACESSO-007] 06 atender uma família', async ({ page, browser, env, appEnv, operators, accounts }) => {
   test.setTimeout(600_000);
   page.setDefaultTimeout(30_000);
   // A name of its own, so a search by name finds one person among the test accounts of other runs.
@@ -98,6 +99,11 @@ test('[RF-BKO-VISAO-001][RF-BKO-VISAO-002][RF-BKO-VISAO-003][RF-BKO-VISAO-004][R
   const bia = await operators.create('Bia Teste', ['support']);
   await givePasskeyDevice(page);
   await firstAccess(page, env, bia);
+
+  await test.step('RF-BKO-ACESSO-007 C01: o menu do suporte não tem Lotes nem Operadores', async () => {
+    await expect(menu(page).getByRole('link', { name: 'Busca' })).toBeVisible();
+    for (const area of ['Lotes', 'Operadores']) await expect(menu(page).getByRole('link', { name: area, exact: true })).toHaveCount(0);
+  });
   await menu(page).getByRole('link', { name: 'Busca' }).click();
 
   await test.step('RF-BKO-VISAO-001 C04: um e-mail que não existe não encontra nada', async () => {
@@ -178,7 +184,10 @@ test('[RF-BKO-VISAO-001][RF-BKO-VISAO-002][RF-BKO-VISAO-003][RF-BKO-VISAO-004][R
     await ask.getByLabel('Motivo', { exact: true }).fill('');
     await ask.getByRole('button', { name: 'Revelar por 30 min' }).click();
     await expect(ask.getByText('Informe o motivo.')).toBeVisible();
-    await ask.getByRole('button', { name: 'Cancelar' }).click();
+    await ask.getByLabel('Motivo', { exact: true }).fill(REASON);
+    await ask.getByRole('button', { name: 'Revelar por 30 min' }).click();
+    await expect(page.getByText(/^Visível até/)).toBeVisible();
+    await page.getByRole('button', { name: 'Esconder agora' }).click();
     await expect(page.getByText(/^Visível até/)).toHaveCount(0);
   });
 
@@ -190,7 +199,7 @@ test('[RF-BKO-VISAO-001][RF-BKO-VISAO-002][RF-BKO-VISAO-003][RF-BKO-VISAO-004][R
       await expect(timeline(page)).toContainText('Dados sensíveis revelados', { timeout: 5_000 });
     }).toPass(ARRIVES);
     for (const event of ['Família criada', `Dependente adicionado: ${DEPENDENT}`, 'Convite criado', 'Meta de macros alterada']) await expect(timeline(page)).toContainText(event);
-    const revealed = timeline(page).getByRole('listitem').filter({ hasText: 'Dados sensíveis revelados' });
+    const revealed = timeline(page).getByRole('listitem').filter({ hasText: 'Dados sensíveis revelados' }).first();
     await expect(revealed).toContainText('Equipe My Family Pal');
     await expect(revealed).toContainText(`Motivo: ${REASON}`);
     await expect(timeline(page)).not.toContainText('Bia Teste');
@@ -210,14 +219,31 @@ test('[RF-BKO-VISAO-001][RF-BKO-VISAO-002][RF-BKO-VISAO-003][RF-BKO-VISAO-004][R
     expect(leaked).toEqual([]);
   });
 
+  await test.step('RF-BKO-VISAO-001 C05, RF-BKO-VISAO-005 C01 e C02: a trilha guarda a busca e as revelações, e marca a do dependente', async () => {
+    await menu(page).getByRole('link', { name: 'Trilha' }).click();
+    const events = page.getByRole('table').getByRole('row').filter({ has: page.getByRole('cell') });
+    await expect(events.filter({ hasText: 'Buscou contas' }).first()).toBeVisible();
+    // The newest first: the dependent, and then the person who asked for help. The trail tells the member by the id.
+    const reveals = events.filter({ hasText: 'Revelou dados sensíveis' });
+    await expect(reveals).toHaveCount(2);
+    for (const reveal of await reveals.all()) await expect(reveal).toContainText(REASON);
+    const mark = page.getByText('dependentData: true', { exact: true });
+    await reveals.last().getByRole('button', { name: 'Revelou dados sensíveis' }).click();
+    await expect(page.getByRole('heading', { level: 2, name: 'Revelou dados sensíveis' })).toBeVisible();
+    await expect(mark).toHaveCount(0);
+    await reveals.first().getByRole('button', { name: 'Revelou dados sensíveis' }).click();
+    await expect(mark).toBeVisible();
+  });
+
   /** Another operator, in another computer. */
   const as = async (operatorName, role, use) => {
     const context = await browser.newContext();
     const other = await context.newPage();
     other.setDefaultTimeout(30_000);
     await givePasskeyDevice(other);
-    await firstAccess(other, env, await operators.create(operatorName, [role]));
-    await use(other);
+    const operator = await operators.create(operatorName, [role]);
+    await firstAccess(other, env, operator);
+    await use(other, operator);
     await context.close();
   };
 
@@ -234,10 +260,15 @@ test('[RF-BKO-VISAO-001][RF-BKO-VISAO-002][RF-BKO-VISAO-003][RF-BKO-VISAO-004][R
   });
 
   await test.step('RF-BKO-VISAO-002 C03: quem só cuida do catálogo não tem a busca nem as fichas', async () => {
-    await as('Caio Teste', 'catalog-curator', async (other) => {
+    await as('Caio Teste', 'catalog-curator', async (other, caio) => {
       await expect(menu(other)).toContainText('Caio Teste');
       await expect(menu(other).getByRole('link', { name: 'Busca' })).toHaveCount(0);
       await other.goto(`${env.adminUrl}/families/${familyId}`);
+      // An address typed by hand starts the panel again, and the sign-in still open at Cognito brings Caio back to it.
+      await other.getByLabel('E-mail de trabalho').fill(caio.email);
+      await other.getByRole('button', { name: 'Entrar com passkey' }).click();
+      await expect(other).toHaveURL(`${env.adminUrl}/families/${familyId}`);
+      await expect(other.getByText('Seu papel não permite esta ação.')).toBeVisible();
       await expect(other.getByText(name)).toHaveCount(0);
     });
   });
