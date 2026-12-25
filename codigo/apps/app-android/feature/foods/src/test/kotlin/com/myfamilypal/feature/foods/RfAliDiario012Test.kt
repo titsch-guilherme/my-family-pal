@@ -23,6 +23,8 @@ class RfAliDiario012Test : FoodsScreenTest() {
     fun `(RF-ALI-DIARIO-012) C02 Nutriente com dado parcial`() {
         s.nutrients()
         s.exists("* Parcial:", substring = true)
-        s.exists("item sem este dado", substring = true)
+        // DIV-199, as the web: the day's items lack different nutrients in different counts, so each count names them
+        // ("1 item sem fibras, gordura saturada e sódio"); one count alone gives "1 item sem este dado".
+        s.exists("* Parcial: 1 item sem", substring = true)
     }
 }

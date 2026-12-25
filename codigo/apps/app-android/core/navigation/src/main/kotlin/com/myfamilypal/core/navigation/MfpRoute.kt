@@ -47,6 +47,9 @@ sealed interface MfpRoute : NavKey {
     /** "Cadastrar alimento" from the ingredient search of a recipe: the new food goes back to it (RF-ALI-RECEITA-003 C05). */
     @Serializable data object FoodCreateForRecipe : MfpRoute
 
+    /** "Ler código de barras" of the food list: the reader, then the food found or "Cadastrar com este código" (RF-ALI-ALIMENTO-002). */
+    @Serializable data object FoodBarcode : MfpRoute
+
     /** "Cadastrar com este código" of the barcode reader: the form with the code filled in (RF-ALI-ALIMENTO-008). */
     @Serializable data class FoodCreateWithCode(val barcode: String) : MfpRoute
     @Serializable data class FoodEdit(val foodId: String) : MfpRoute
@@ -65,6 +68,9 @@ sealed interface MfpRoute : NavKey {
     @Serializable data class DiaryAdd(val memberId: String, val date: String, val meal: String, val recipeId: String? = null) : MfpRoute
     @Serializable data class DiaryMeal(val memberId: String, val date: String, val meal: String) : MfpRoute
     @Serializable data class DiaryNutrients(val memberId: String, val date: String) : MfpRoute
+
+    /** "Alterar registro" of one diary entry (RF-ALI-DIARIO-008; prototype Diario `editar`). */
+    @Serializable data class DiaryEntryEdit(val memberId: String, val date: String, val entryId: String) : MfpRoute
 
     /** Meta nutricional de um membro: ver, editar e histórico. */
     @Serializable data class MacroTargets(val memberId: String) : MfpRoute

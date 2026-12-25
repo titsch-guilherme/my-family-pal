@@ -56,7 +56,7 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
         private fun alimentos(rf: String, id: String, abas: Boolean = false, roteiro: FoodsScreens.() -> Unit) = Caso(listOf(rf), id, 3, abas, roteiro)
 
         private fun FoodsScreens.escolherDois() {
-            add(meal = "breakfast")
+            add(meal = "afternoon_snack")
             tap("Escolher Iogurte natural integral")
             tap("Escolher Granola")
         }
@@ -78,10 +78,12 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 diary()
                 click("Requeijão")
             },
-            diario("RF-ALI-DIARIO-008", "diario-editar") {
+            diario("RF-ALI-DIARIO-008", "diario-editar", abas = false) {
                 diary()
                 click("Requeijão")
                 click("Alterar quantidade, medida ou refeição")
+                edit()
+                type("Quantidade", "2")
             },
             diario("RF-ALI-DIARIO-008", "diario-removido") {
                 diary()
@@ -91,15 +93,20 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             diario("RF-ALI-DIARIO-006", "diario-comi-planejado") {
                 diary()
                 click("Comi o planejado")
+                top()
             },
             diario("RF-ALI-DIARIO-010", "diario-copiar-refeicao") {
                 diary()
                 clickAt("Copiar de outro dia", 2)
+                // The prototype draws the sheet over the top of the day.
+                top()
             },
             diario("RF-ALI-DIARIO-010", "diario-copiado") {
                 diary()
-                clickAt("Copiar de outro dia", 0)
-                click("Ontem · Café da manhã", substring = true)
+                // The prototype copies yesterday's afternoon snack: two items, 1.481 kcal in the day.
+                clickAt("Copiar de outro dia", 2)
+                click("Ontem · Lanche da tarde", substring = true)
+                top()
             },
             diario("RF-ALI-DIARIO-002", "diario-ontem") { diary(date = "2026-12-11") },
             diario("RF-ALI-DIARIO-002", "diario-futuro") { diary(date = "2026-12-13") },
@@ -115,13 +122,13 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 tap("Mais ações")
             },
             // ------------------------------------------------------------------ Adicionar alimento
-            adicionar("RF-ALI-DIARIO-003", "adicionar-alimento-busca") { add(meal = "breakfast") },
+            adicionar("RF-ALI-DIARIO-003", "adicionar-alimento-busca") { add(meal = "afternoon_snack") },
             adicionar("RF-ALI-ALIMENTO-001", "adicionar-alimento-resultados") {
-                add(meal = "breakfast")
+                add(meal = "afternoon_snack")
                 type("Buscar alimento ou receita", "iogurte")
             },
             adicionar("RF-ALI-DIARIO-009", "adicionar-alimento-favoritos") {
-                add(meal = "breakfast")
+                add(meal = "afternoon_snack")
                 click("Favoritos")
             },
             adicionar("RF-ALI-DIARIO-009", "adicionar-alimento-favoritos-familia") {
@@ -131,24 +138,26 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             adicionar("RF-ALI-DIARIO-017", "adicionar-alimento-escolhidos") {
                 escolherDois()
                 click("Escolhidos (2)")
+                top()
             },
             adicionar("RF-ALI-DIARIO-017", "adicionar-alimento-descartar") {
+                // The prototype leaves from the Escolhidos tab, the two chosen items behind the dialog.
                 escolherDois()
+                click("Escolhidos (2)")
+                top()
                 tap("Voltar")
             },
-            diario("RF-ALI-DIARIO-017", "adicionar-alimento-registrado") {
-                add(meal = "breakfast")
-                click("Maçã")
-                clickLast("Registrar")
-                diary()
+            adicionar("RF-ALI-DIARIO-017", "adicionar-alimento-registrado") {
+                escolherDois()
+                clickLast("Registrar 2 itens")
             },
             adicionar("RF-ALI-DIARIO-003", "adicionar-alimento-cadastrar") {
-                add(meal = "breakfast")
+                add(meal = "afternoon_snack")
                 click("Cadastrar")
             },
             adicionar("RF-ALI-ALIMENTO-001", "adicionar-alimento-sem-resultado") {
-                add(meal = "breakfast")
-                type("Buscar alimento ou receita", "xyzw")
+                add(meal = "afternoon_snack")
+                type("Buscar alimento ou receita", "bolo de fubá da tia")
             },
             adicionar("RF-ALI-DIARIO-003", "adicionar-alimento-detalhe") {
                 add(meal = "afternoon_snack")
@@ -160,15 +169,16 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             },
             adicionar("RF-ALI-DIARIO-005", "adicionar-alimento-receita") { add(meal = "afternoon_snack", recipe = CURRY) },
             adicionar("RF-ALI-RESTRICAO-005", "adicionar-alimento-aviso") {
-                add(meal = "breakfast")
+                add(meal = "afternoon_snack")
                 openFood("iogurte", "Iogurte natural integral")
                 clickLast("Registrar")
             },
-            adicionar("RF-ALI-DIARIO-004", "adicionar-alimento-leitor") { openReader(meal = "breakfast") },
+            adicionar("RF-ALI-DIARIO-004", "adicionar-alimento-leitor") { openReader(meal = "afternoon_snack") },
             adicionar("RF-ALI-DIARIO-004", "adicionar-alimento-digitar-codigo") {
-                openReader(meal = "breakfast")
+                // The prototype types the biscuit's code into the afternoon snack.
+                openReader(meal = "afternoon_snack")
                 click("Digitar o código")
-                type("Código de barras", YOGURT_CODE)
+                type("Código de barras", "7891000100103")
             },
             adicionar("RF-ALI-ALIMENTO-008", "adicionar-alimento-nao-encontrado") {
                 openReader(meal = "breakfast")
@@ -176,8 +186,10 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 idle()
             },
             adicionar("RF-ALI-DIARIO-007", "adicionar-alimento-calorias-rapidas") {
-                add(meal = "breakfast")
+                add(meal = "afternoon_snack")
                 click("Calorias rápidas")
+                type("Calorias", "300")
+                type("Descrição", "Festa na escola")
             },
             // ------------------------------------------------------------------ Meta nutricional
             adicionar("RF-ALI-MACRO-003", "meta-nutricional-ver") { targets() },
@@ -216,10 +228,11 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             alimentos("RF-ALI-ALIMENTO-001", "alimentos-lista", abas = true) { list() },
             alimentos("RF-ALI-ALIMENTO-001", "alimentos-vazio-familia", abas = true) { list() },
             alimentos("RF-ALI-ALIMENTO-003", "alimentos-detalhe-base") { detail(ARROZ) },
-            alimentos("RF-ALI-ALIMENTO-004", "alimentos-adicionado") {
+            // Added, the app goes back to the list with the snackbar (prototype Alimentos `adicionado`).
+            alimentos("RF-ALI-ALIMENTO-004", "alimentos-adicionado", abas = true) {
                 detail(ARROZ)
                 click("Adicionar ao catálogo da família")
-                detail(ARROZ)
+                list()
             },
             // RF-ALI-ALIMENTO-004 C02: the family already copied the item; the add is refused, the action goes away.
             alimentos("RF-ALI-ALIMENTO-004", "alimentos-ja-na-familia") {

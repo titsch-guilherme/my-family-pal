@@ -43,7 +43,7 @@ class RfAliDiario004Test : FoodsScreenTest() {
         val entry = s.loggedBy("marina").last()
         assertEquals("Iogurte natural integral", entry.name)
         assertEquals(Meal.Dinner, entry.meal)
-        assertEquals(1, s.world.navigator.backs)
+        assertEquals(0, s.world.navigator.backs)
     }
 
     @Test

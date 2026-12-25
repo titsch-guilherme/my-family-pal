@@ -77,6 +77,7 @@
     <string name="add_food_discard_body">%1$s ainda não foram registrados.</string>
     <string name="add_food_keep_choosing">Continuar escolhendo</string>
     <string name="add_food_discard">Descartar</string>
+    <string name="add_food_overline">Diário · %1$s</string>
     <string name="add_food_log_count">Registrar %1$s itens</string>
     <string name="add_food_logged_count">%1$s itens registrados no %2$s.</string>
     <string name="add_food_view_diary">Ver diário</string>
@@ -186,6 +187,9 @@
     <string name="diary_items">Itens</string>
     <string name="diary_meal_nutrients">Nutrientes da refeição</string>
     <string name="diary_partial_items">* Parcial: %1$s item sem este dado</string>
+    <string name="diary_partial_items_many">* Parcial: %1$s itens sem este dado</string>
+    <string name="diary_partial_item_of">* Parcial: 1 item sem %1$s</string>
+    <string name="diary_partial_items_of">* Parcial: %1$s itens sem %2$s</string>
     <string name="diary_partial_items_family_food">* Parcial: %1$s item sem este dado (%2$s, cadastrada pela família só com calorias e macros).</string>
     <string name="diary_add_to_meal">Adicionar à refeição</string>
     <string name="diary_copy_to_other_day">Copiar para outro dia</string>

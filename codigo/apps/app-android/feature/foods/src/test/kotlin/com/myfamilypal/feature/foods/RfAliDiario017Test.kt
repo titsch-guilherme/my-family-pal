@@ -21,10 +21,12 @@ class RfAliDiario017Test : FoodsScreenTest() {
         assertEquals(count + 2, s.before)
         assertEquals(listOf("Pão italiano", "Banana"), added.map { it.name })
         assertTrue(added.all { it.meal == Meal.Breakfast })
-        assertEquals(1, s.world.navigator.backs)
-        // Back in the diary, the snackbar says what was logged.
-        s.diary()
+        // The person stays in "Adicionar alimento" (prototype `registrado`); "Ver diário" goes back.
+        assertEquals(0, s.world.navigator.backs)
         s.exists("2 itens registrados no café da manhã.")
+        s.absent("Escolhidos (2)")
+        s.click("Ver diário")
+        assertEquals(1, s.world.navigator.backs)
     }
 
     @Test

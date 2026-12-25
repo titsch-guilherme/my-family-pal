@@ -41,7 +41,7 @@ internal fun CompositeFields(form: FoodForm, editing: Boolean, servingNameError:
     val res = LocalContext.current.resources
     val serving = CompositeRules.serving(form.ingredients)
     val amount = FoodsFormat.amount(serving.amount, "g")
-    FormGroup(stringResource(R.string.recipes_ingredients))
+    NutriGroup(stringResource(R.string.recipes_ingredients))
     if (form.ingredients.isNotEmpty()) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             form.ingredients.forEach { i ->
@@ -83,7 +83,7 @@ internal fun CompositeFields(form: FoodForm, editing: Boolean, servingNameError:
     }
     // An existing food has its own screen for this ("No cardápio", RF-ALI-ALIMENTO-019).
     if (!editing) {
-        FormGroup(stringResource(R.string.foods_menu_meals))
+        NutriGroup(stringResource(R.string.foods_menu_meals))
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             MenuMealGroup.entries.forEach { g ->
                 MfpCheckbox(FoodsFormat.menuGroupName(res, g), g in form.menuGroups, { on -> onEdit { it.copy(menuGroups = if (on) it.menuGroups + g else it.menuGroups - g) } })

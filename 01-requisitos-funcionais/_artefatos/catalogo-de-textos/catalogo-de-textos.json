@@ -6251,6 +6251,7 @@
         "meal"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -7407,6 +7408,7 @@
         "count"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -7417,6 +7419,7 @@
         "nutrients"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },
@@ -7428,6 +7431,7 @@
         "nutrients"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ]
     },

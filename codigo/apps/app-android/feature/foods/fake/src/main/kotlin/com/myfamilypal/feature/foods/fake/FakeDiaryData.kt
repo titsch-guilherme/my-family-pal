@@ -83,7 +83,8 @@ internal val DIARY_ENTRIES: List<FakeEntry> = listOf(
     FakeEntry("guilherme", LocalDate.parse("2026-12-11"), DiaryEntry(
         entryId = "registro-013", meal = Meal.AfternoonSnack, kind = EntryKind.Food, name = "Granola", values = Macros(130.0, 3.0, 20.0, 4.0),
         recordedBy = "guilherme", recordedAt = "2026-12-11T16:10:00-03:00", sourceId = "alimento-granola", quantity = 3.0, measureName = "colheres de sopa", measureId = "medida-colher-de-sopa",
-        nutrients = emptyMap(), baseAmount = 30.0, liquid = false,
+        // The fibre of the label, as the Recentes card of the prototype ("Fibras 2 g").
+        nutrients = mapOf("fiber" to 2.0), baseAmount = 30.0, liquid = false,
     )),
     FakeEntry("guilherme", LocalDate.parse("2026-12-11"), DiaryEntry(
         entryId = "registro-014", meal = Meal.Dinner, kind = EntryKind.Quick, name = "Jantar fora", values = Macros(584.0, 60.3, 60.0, 12.1),
@@ -189,11 +190,22 @@ internal val PLANNED_TOMORROW: List<PlannedMeal> = listOf(
     PlannedMeal(Meal.Dinner, "receita-omelete-de-legumes", "Omelete de legumes", 1.5, 615.0),
 )
 
+/** Per-serving macros of the planned recipes (kcal, protein, carbs, fat), as the menu fake: a future day's totals are
+ * the estimate of following the menu, macros included (RN-ALI-DIARIO-005, as the service). */
+internal val PLANNED_RECIPE_MACROS: Map<String, Macros> = mapOf(
+    "receita-omelete-de-legumes" to Macros(410.0, 36.0, 15.0, 23.0),
+    "receita-pao-integral-com-ovos-mexidos" to Macros(410.0, 24.0, 42.0, 16.0),
+    "receita-arroz-com-frango-grelhado" to Macros(620.0, 39.0, 62.0, 24.0),
+    "receita-mamao-com-aveia" to Macros(210.0, 7.0, 38.0, 4.0),
+)
+
 internal val FAVORITES: Map<String, List<QuickItem>> = mapOf(
     "guilherme" to listOf(
         QuickItem(ItemKind.Food, "alimento-pao-italiano", "Pão italiano", Macros(228.0, 8.0, 46.0, 1.0), verified = true, lastQuantity = 2.0, lastMeasureId = null, measureName = "fatias", baseAmount = 100.0, liquid = false, nutrients = mapOf("fiber" to 2.0)),
         QuickItem(ItemKind.Food, "alimento-iogurte-natural-integral", "Iogurte natural integral", Macros(104.0, 6.0, 8.0, 5.0), verified = true, lastQuantity = 1.0, lastMeasureId = null, measureName = "pote", baseAmount = 170.0, liquid = false, nutrients = emptyMap()),
         QuickItem(ItemKind.Food, "alimento-granola", "Granola", Macros(130.0, 3.0, 20.0, 4.0), verified = false, lastQuantity = 3.0, lastMeasureId = null, measureName = "colheres de sopa", baseAmount = 30.0, liquid = false, nutrients = mapOf("fiber" to 2.0)),
+        // The family's Granola caseira carries the Favorito badge on the Alimentos list (prototype Alimentos `lista`).
+        QuickItem(ItemKind.Food, "alimento-granola-caseira", "Granola caseira", Macros(130.0, 3.0, 20.0, 4.0), verified = false, lastQuantity = 3.0, lastMeasureId = null, measureName = "colheres de sopa", baseAmount = 30.0, liquid = false, nutrients = mapOf("fiber" to 2.0)),
     ),
 )
 

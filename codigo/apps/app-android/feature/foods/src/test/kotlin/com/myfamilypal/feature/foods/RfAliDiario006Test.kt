@@ -11,11 +11,11 @@ class RfAliDiario006Test : FoodsScreenTest() {
     fun `(RF-ALI-DIARIO-006) C01 Comi o planejado - o jantar ganha a receita com a porção do cardápio e a marca do cardápio`() {
         s.diary()
         s.exists("Omelete de legumes", substring = true)
-        s.exists("1,25 porções", substring = true)
+        s.exists("1,25 porção", substring = true)
         s.click("Comi o planejado")
-        s.exists("Jantar registrado: Omelete de legumes, 1,25 porções.")
+        s.exists("Jantar registrado: Omelete de legumes, 1,25 porção.")
         s.absent("Comi o planejado")
-        s.exists("1,25 porções · do cardápio")
+        s.exists("1,25 porção · do cardápio")
         assertEquals(1, planned("guilherme").size)
     }
 
@@ -25,11 +25,13 @@ class RfAliDiario006Test : FoodsScreenTest() {
         s.click("Comi o planejado")
         s.click("Omelete de legumes")
         s.click("Alterar quantidade, medida ou refeição")
+        s.edit()
         s.fill(compose, "Quantidade", "1")
         s.click("Salvar")
         val entry = planned("guilherme").single().entry
         assertEquals(1.0, entry.quantity)
         assertEquals(410.0, entry.values.kcal)
+        s.diary()
         s.exists("1 porção · do cardápio")
     }
 

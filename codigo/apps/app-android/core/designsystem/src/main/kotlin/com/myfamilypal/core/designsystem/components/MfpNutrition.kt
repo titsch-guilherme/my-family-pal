@@ -10,6 +10,9 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -51,6 +54,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.theme.MfpTheme
@@ -339,7 +343,7 @@ fun MfpEnergySummary(
                         Column(
                             Modifier.weight(1f).fillMaxHeight().background(c.bgSurface, RoundedCornerShape(12.dp)).padding(if (narrow) 8.dp else 10.dp),
                         ) {
-                            Text(m.label, style = sans(13f, 1.3f, FontWeight.Medium), color = c.textSecondary)
+                            Text(m.label, style = sans(13f, 1.3f, FontWeight.Medium), color = c.textSecondary, softWrap = false, overflow = TextOverflow.Visible)
                             Text(m.text, style = sans(if (narrow) 13f else 14f, 1.25f, FontWeight.SemiBold, tabular = true), color = c.textPrimary, modifier = Modifier.padding(top = 2.dp, bottom = 8.dp))
                             Spacer(Modifier.weight(1f))
                             MacroBarTrack(m.percent, macroColor(m.kind), 6.dp, m.description)
@@ -358,8 +362,9 @@ private fun Side(side: Pair<String, String>?, narrow: Boolean, modifier: Modifie
     val c = MfpTheme.colors
     Column(modifier.semantics(mergeDescendants = true) {}, horizontalAlignment = Alignment.CenterHorizontally) {
         if (side != null) {
-            Text(side.first, style = sans(13f, 1.3f, FontWeight.Medium), color = c.moduleAlimentacaoFg, textAlign = TextAlign.Center)
-            Text(side.second, style = display(if (narrow) 18f else 22f, 1.2f), color = c.textPrimary)
+            // As the web, the side words do not wrap: in a 300 dp column "Consumido" passes its share and stays whole.
+            Text(side.first, style = sans(13f, 1.3f, FontWeight.Medium), color = c.moduleAlimentacaoFg, textAlign = TextAlign.Center, softWrap = false, overflow = TextOverflow.Visible)
+            Text(side.second, style = display(if (narrow) 18f else 22f, 1.2f), color = c.textPrimary, softWrap = false, overflow = TextOverflow.Visible)
         }
     }
 }
@@ -442,34 +447,30 @@ fun MfpMealLog(
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(16.dp)
     Column(modifier.fillMaxWidth().background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape).clip(shape)) {
-        Row(
+        Column(
             Modifier
                 .fillMaxWidth()
                 .then(if (onHeadClick != null) Modifier.clickable(role = Role.Button, onClick = onHeadClick) else Modifier)
                 .padding(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(name, style = sans(17f, 1.3f, FontWeight.Bold), color = c.textPrimary, modifier = Modifier.semantics { heading() })
-                if (range != null) Text(range, style = sans(13f, 1.35f), color = c.textSecondary)
-                if (status != null) {
-                    Text(
-                        status.text,
-                        style = sans(12f, 1.3f, FontWeight.SemiBold),
-                        color = if (status.within) c.successFg else c.textSecondary,
-                        modifier = Modifier.padding(top = 4.dp).background(if (status.within) c.successBg else c.bgSubtle, CircleShape).padding(horizontal = 8.dp, vertical = 2.dp),
-                    )
+            // Grid of the web (.mfp-meal-log__head): the total spans the name and the range only; the status comes below.
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(name, style = sans(17f, 1.3f, FontWeight.Bold), color = c.textPrimary, modifier = Modifier.semantics { heading() })
+                    if (range != null) Text(range, style = sans(13f, 1.35f), color = c.textSecondary)
+                }
+                Column(horizontalAlignment = Alignment.End) {
+                    Text(total, style = sans(17f, 1.2f, FontWeight.SemiBold, tabular = true), color = c.textPrimary)
+                    Text(unit, style = sans(12f, 1.3f), color = c.textSecondary)
                 }
             }
-            Column(horizontalAlignment = Alignment.End) {
-                Text(total, style = sans(17f, 1.2f, FontWeight.SemiBold, tabular = true), color = c.textPrimary)
-                Text(unit, style = sans(12f, 1.3f), color = c.textSecondary)
-            }
+            if (status != null) MfpMealStatusPill(status, Modifier.padding(top = 6.dp))
         }
         if (items.isNotEmpty()) {
             Rule(c.borderDefault)
-            MfpMealLogItems(items)
+            // As the prototypes draw it: each item is the first child of its own list entry, so `:first-child` drops
+            // every rule between items (.mfp-meal-log__item).
+            MfpMealLogItems(items, divided = false)
         }
         if (planned != null) {
             Canvas(Modifier.fillMaxWidth().height(1.dp)) {
@@ -486,7 +487,8 @@ fun MfpMealLog(
         }
         if (actions != null) {
             Rule(c.borderDefault)
-            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { actions() }
+            // The prototype's 8 px around 40 px buttons: the small buttons keep a 48 dp touch target and draw taller than the 40 px, so 1 dp here.
+            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 1.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { actions() }
         }
     }
 }
@@ -494,13 +496,28 @@ fun MfpMealLog(
 @Composable
 private fun Rule(color: Color) = Box(Modifier.fillMaxWidth().height(1.dp).background(color))
 
-/** Item list of a MealLog (also used alone on the meal detail): 52 dp rows divided by a 1 dp rule. */
+/** Situation pill of a meal (.mfp-meal-log__status): 12 sp 600, success pair when within the range, else neutral. */
 @Composable
-fun MfpMealLogItems(items: List<MfpMealLogItem>, modifier: Modifier = Modifier) {
+fun MfpMealStatusPill(status: MfpMealStatus, modifier: Modifier = Modifier) {
+    val c = MfpTheme.colors
+    Text(
+        status.text,
+        style = sans(12f, 1.3f, FontWeight.SemiBold),
+        color = if (status.within) c.successFg else c.textSecondary,
+        modifier = modifier.background(if (status.within) c.successBg else c.bgSubtle, CircleShape).padding(horizontal = 8.dp, vertical = 2.dp),
+    )
+}
+
+/**
+ * Item list of a MealLog (also used alone on the meal detail): 52 dp rows divided by a 1 dp rule; without [divided],
+ * as the meal detail's panel (.mfp-nutri-items), no rules.
+ */
+@Composable
+fun MfpMealLogItems(items: List<MfpMealLogItem>, modifier: Modifier = Modifier, divided: Boolean = true) {
     val c = MfpTheme.colors
     Column(modifier.fillMaxWidth()) {
         items.forEachIndexed { index, item ->
-            if (index > 0) Rule(c.borderDefault)
+            if (index > 0 && divided) Rule(c.borderDefault)
             Row(
                 Modifier
                     .fillMaxWidth()
@@ -679,6 +696,39 @@ fun MfpSegmentedControl(label: String, options: List<String>, selected: Int, onS
                 contentAlignment = Alignment.Center,
             ) {
                 Text(text, style = sans(14f, 1.2f, if (on) FontWeight.Bold else FontWeight.Medium), color = if (on) c.actionSecondaryFg else c.textSecondary, maxLines = if (wrap) 2 else 1, textAlign = TextAlign.Center)
+            }
+        }
+    }
+}
+
+/**
+ * Tabs (mfp-tabs, DS-COMP-TABS): a row over a 1 dp rule; each tab 48 dp high with 16 dp sides, 15 sp 500 secondary;
+ * the selected one 700 primary with a 3 dp underline in the primary action color. `selected` −1 leaves none selected
+ * (the search results replace the tabs' lists). Scrolls sideways when the tabs do not fit.
+ */
+@Composable
+fun MfpTabs(label: String, options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
+    val c = MfpTheme.colors
+    Row(
+        modifier
+            .fillMaxWidth()
+            .drawBehind { drawLine(c.borderDefault, Offset(0f, size.height - 0.5.dp.toPx()), Offset(size.width, size.height - 0.5.dp.toPx()), strokeWidth = 1.dp.toPx()) }
+            .horizontalScroll(rememberScrollState())
+            .semantics { contentDescription = label }
+            .selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        options.forEachIndexed { index, text ->
+            val on = index == selected
+            Box(
+                Modifier
+                    .heightIn(min = 48.dp)
+                    .selectable(selected = on, onClick = { onSelect(index) }, role = Role.Tab)
+                    .drawBehind { if (on) drawRect(c.actionPrimaryBg, Offset(0f, size.height - 3.dp.toPx()), Size(size.width, 3.dp.toPx())) }
+                    .padding(horizontal = 16.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(text, style = sans(15f, 1.2f, if (on) FontWeight.Bold else FontWeight.Medium), color = if (on) c.textPrimary else c.textSecondary, maxLines = 1)
             }
         }
     }

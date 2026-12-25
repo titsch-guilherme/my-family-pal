@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -59,8 +61,7 @@ private fun FamilyFoodFrame(
         title = title,
         snackbar = snackbar,
         gap = 16.dp,
-        maxWidth = 560.dp,
-        dock = if (state is Load.Ready) ({ MfpActionDock(Modifier.semantics { contentDescription = mainLabel }) { dock(busy) } }) else null,
+        dock = if (state is Load.Ready) ({ MfpActionDock(nutri = true, modifier = Modifier.semantics { contentDescription = mainLabel }) { dock(busy) } }) else null,
     ) {
         when (val s = state) {
             Load.Loading -> FoodsLoading()
@@ -114,8 +115,9 @@ fun FoodMeasuresRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltViewM
         }
         Panel {
             PanelHeading(stringResource(R.string.foods_new_measure))
+            // .mfp-nutri-qty: the measure 120 dp wide, the amount takes the rest.
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Box(Modifier.weight(1f)) {
+                Box(Modifier.width(120.dp)) {
                     PickerField(
                         label = stringResource(R.string.nutrition_measure),
                         value = kind,
@@ -170,14 +172,15 @@ fun FoodAllergensRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltView
     ) { c, error ->
         Note(stringResource(R.string.foods_allergens_hint, c.food.name))
         if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
-        GroupHeading(stringResource(R.string.foods_contains_heading))
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        // Fieldsets of the prototype: group label, then the 44 dp boxes 12 dp apart (56 dp a row).
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            NutriGroup(stringResource(R.string.foods_contains_heading), top = 0.dp)
             FamilyFoodViewModel.ALLERGEN_IDS.forEach { id ->
                 MfpCheckbox(FoodsFormat.allergenName(id), id in allergens, { on -> allergens = if (on) allergens + id else allergens - id })
             }
         }
-        GroupHeading(stringResource(R.string.foods_fits_diets))
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            NutriGroup(stringResource(R.string.foods_fits_diets), top = 0.dp)
             NutritionNames.diets.forEach { d ->
                 val conflict = FamilyFoodViewModel.conflictingAllergens(d.id, allergens)
                 MfpCheckbox(
