@@ -207,8 +207,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:47:27"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:58:58"
     },
     {
       "arquivo": "web-bko-catalogo-desativar-large.png",
@@ -230,8 +230,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:47:29"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:00"
     },
     {
       "arquivo": "web-bko-catalogo-editar-expanded.png",
@@ -253,8 +253,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:47:31"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:02"
     },
     {
       "arquivo": "web-bko-catalogo-editar-large.png",
@@ -276,8 +276,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:47:33"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:04"
     },
     {
       "arquivo": "web-bko-catalogo-leitura-expanded.png",
@@ -299,8 +299,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:47:35"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:06"
     },
     {
       "arquivo": "web-bko-catalogo-leitura-large.png",
@@ -322,8 +322,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:47:37"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:08"
     },
     {
       "arquivo": "web-bko-catalogo-lista-expanded.png",
@@ -345,8 +345,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:47:39"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:10"
     },
     {
       "arquivo": "web-bko-catalogo-lista-large.png",
@@ -368,8 +368,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:47:41"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:12"
     },
     {
       "arquivo": "web-bko-catalogo-recusar-expanded.png",
@@ -391,8 +391,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:47:42"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:14"
     },
     {
       "arquivo": "web-bko-catalogo-recusar-large.png",
@@ -414,8 +414,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:47:44"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:16"
     },
     {
       "arquivo": "web-bko-catalogo-salvo-expanded.png",
@@ -437,8 +437,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:47:46"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:18"
     },
     {
       "arquivo": "web-bko-catalogo-salvo-large.png",
@@ -451,17 +451,17 @@
       "prototipo": "05-design/telas/3-aprovado/backoffice/Catalogo/Catalogo.dc.html",
       "prototipo_img": "proto-Catalogo-salvo-large-light-web.png",
       "diff_img": "diff-web-bko-catalogo-salvo-large.png",
-      "ssim": 0.9769,
+      "ssim": 0.9771,
       "layout": 0.9969,
       "cor": 0.9967,
-      "conteudo": 0.4358,
-      "aderencia": 0.9869,
+      "conteudo": 0.4356,
+      "aderencia": 0.987,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:47:48"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:20"
     },
     {
       "arquivo": "web-bko-catalogo-sugestoes-expanded.png",
@@ -483,8 +483,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:47:50"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:22"
     },
     {
       "arquivo": "web-bko-catalogo-sugestoes-large.png",
@@ -506,8 +506,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:47:52"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:24"
     },
     {
       "arquivo": "web-bko-conta-clientes-expanded.png",
@@ -2268,17 +2268,17 @@
       "prototipo": "05-design/telas/3-aprovado/backoffice/Lotes/Lotes.dc.html",
       "prototipo_img": "proto-Lotes-aplicado-expanded-light-web.png",
       "diff_img": "diff-web-bko-lotes-aplicado-expanded.png",
-      "ssim": 0.9723,
+      "ssim": 0.9725,
       "layout": 0.9979,
       "cor": 0.9955,
       "conteudo": 0.4506,
-      "aderencia": 0.9846,
+      "aderencia": 0.9847,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:47:54"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:26"
     },
     {
       "arquivo": "web-bko-lotes-aplicado-large.png",
@@ -2291,17 +2291,17 @@
       "prototipo": "05-design/telas/3-aprovado/backoffice/Lotes/Lotes.dc.html",
       "prototipo_img": "proto-Lotes-aplicado-large-light-web.png",
       "diff_img": "diff-web-bko-lotes-aplicado-large.png",
-      "ssim": 0.9813,
+      "ssim": 0.981,
       "layout": 0.9966,
       "cor": 0.996,
-      "conteudo": 0.3107,
-      "aderencia": 0.9888,
+      "conteudo": 0.3108,
+      "aderencia": 0.9887,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:47:56"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:28"
     },
     {
       "arquivo": "web-bko-lotes-aplicando-expanded.png",
@@ -2323,8 +2323,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:47:58"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:30"
     },
     {
       "arquivo": "web-bko-lotes-aplicando-large.png",
@@ -2346,8 +2346,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:48:00"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:32"
     },
     {
       "arquivo": "web-bko-lotes-desfazer-expanded.png",
@@ -2369,8 +2369,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:48:02"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:34"
     },
     {
       "arquivo": "web-bko-lotes-desfazer-large.png",
@@ -2392,8 +2392,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:48:04"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:36"
     },
     {
       "arquivo": "web-bko-lotes-enviar-expanded.png",
@@ -2415,8 +2415,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:48:06"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:38"
     },
     {
       "arquivo": "web-bko-lotes-enviar-large.png",
@@ -2438,8 +2438,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:48:08"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:40"
     },
     {
       "arquivo": "web-bko-lotes-lista-expanded.png",
@@ -2461,8 +2461,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:48:10"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:42"
     },
     {
       "arquivo": "web-bko-lotes-lista-large.png",
@@ -2484,8 +2484,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:48:12"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:44"
     },
     {
       "arquivo": "web-bko-lotes-parado-expanded.png",
@@ -2507,8 +2507,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:48:14"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:46"
     },
     {
       "arquivo": "web-bko-lotes-parado-large.png",
@@ -2530,8 +2530,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:48:16"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:48"
     },
     {
       "arquivo": "web-bko-lotes-previa-expanded.png",
@@ -2553,8 +2553,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:48:18"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:50"
     },
     {
       "arquivo": "web-bko-lotes-previa-large.png",
@@ -2576,8 +2576,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:48:20"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:52"
     },
     {
       "arquivo": "web-bko-lotes-recusado-expanded.png",
@@ -2599,8 +2599,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:48:22"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:54"
     },
     {
       "arquivo": "web-bko-lotes-recusado-large.png",
@@ -2622,8 +2622,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:48:24"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:56"
     },
     {
       "arquivo": "web-bko-lotes-validando-expanded.png",
@@ -2645,8 +2645,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:48:26"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T20:59:58"
     },
     {
       "arquivo": "web-bko-lotes-validando-large.png",
@@ -2668,8 +2668,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:48:28"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T21:00:00"
     },
     {
       "arquivo": "web-bko-lotes-vencida-expanded.png",
@@ -2691,8 +2691,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:48:30"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T21:00:02"
     },
     {
       "arquivo": "web-bko-lotes-vencida-large.png",
@@ -2714,8 +2714,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e314aee76",
-      "comparado_em": "2026-12-25T06:48:32"
+      "sha": "7080867ac8",
+      "comparado_em": "2026-12-25T21:00:04"
     },
     {
       "arquivo": "web-bko-operadores-clientes-expanded.png",
