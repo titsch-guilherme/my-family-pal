@@ -14,7 +14,7 @@
 //   RF-ALI-DIARIO-003    · C01 Registro com a medida do alimento; C04 Cadastrar a partir da busca
 //   RF-ALI-DIARIO-004    · C03 Digitar o código; C04 Produto não encontrado
 //   RF-ALI-DIARIO-012    · C02 Nutriente com dado parcial
-//   RF-ALI-DIARIO-015    · C02 Lanche da noite desligado; C03 Exercício
+//   RF-ALI-DIARIO-015    · C02 Lanche da noite desligado
 //   RF-ALI-DIARIO-017    · C01 Juntar e registrar; C02 Desistir
 import { expect, test, tick, watchCommands } from '../../support/journey.mjs';
 import { escape, fillFood, main, nav, newFood, notice, openSection, startFamily } from '../../support/nutrition.mjs';
@@ -243,7 +243,8 @@ test('[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-002][RF-ALI-ALIMENTO-008][RF-ALI-ALI
     await expect.poll(async () => (await names())[0]).toBe(`Escolher ${BREAD}`);
   });
 
-  await test.step('exercício no botão Adicionar abre os treinos dela (DIARIO-015 C03)', async () => {
+  // DIARIO-015 C03 asks for the quick log on the date of the diary, which the app does not open yet (DIV-1953).
+  await test.step('exercício no botão Adicionar abre os treinos dela', async () => {
     await openSection(page, 'Diário');
     await main(page).getByRole('button', { name: 'Adicionar', exact: true }).click();
     await page.getByRole('dialog', { name: 'Adicionar em' }).getByRole('button', { name: /^Exercício/ }).click();
