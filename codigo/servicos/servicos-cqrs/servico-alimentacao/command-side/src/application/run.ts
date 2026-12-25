@@ -1,6 +1,6 @@
 import type { Actor, CommandOutput, IdempotencyContext } from '@mfp/service-kit';
 import { ConflictError, ForbiddenError } from '@mfp/service-kit/errors';
-import { actingMember, assertAdult as assertAdultMember, assertFamilyExists, assertMemberAccess } from '../domain/access.ts';
+import { actingMember, assertAdult as assertAdultMember, assertFamilyExists, assertMemberAccess, familyMember } from '../domain/access.ts';
 import { TEAM_AUTHOR } from '../domain/team.ts';
 import type { DirectoryMember, FamilyDirectory, MemberDirectory } from '../ports/directory.ts';
 import type { DomainEvent } from '../domain/events.ts';
@@ -78,15 +78,19 @@ export async function selfMember(deps: RunDeps, actor: Actor, familyId: string):
   return actingMember(await deps.directory.get(familyId), actor.userId);
 }
 
-/** Acting member and target member for a member's own data (diary, targets, restrictions, favorites). */
+/** Acting member and target member for a member's own data (diary, targets, restrictions, favorites). The team acts on any active member. */
 export async function memberAccess(
   deps: RunDeps,
   actor: Actor,
   familyId: string,
   targetMemberId: string,
-): Promise<{ readonly actor: DirectoryMember; readonly target: DirectoryMember; readonly directory: FamilyDirectory }> {
-  assertPerson(actor);
+): Promise<{ readonly actor: Pick<DirectoryMember, 'memberId'>; readonly target: DirectoryMember; readonly directory: FamilyDirectory }> {
   const directory = await deps.directory.get(familyId);
+  if (deps.actsAs === 'team') {
+    assertFamilyExists(directory);
+    return { actor: { memberId: TEAM_AUTHOR }, target: familyMember(directory, targetMemberId), directory };
+  }
+  assertPerson(actor);
   const acting = actingMember(directory, actor.userId);
   return { actor: acting, target: assertMemberAccess(directory as FamilyDirectory, acting, targetMemberId), directory: directory as FamilyDirectory };
 }
@@ -116,11 +120,12 @@ export async function run(deps: RunDeps, envelope: CommandEnvelope, decide: () =
           traceparent: envelope.traceparent,
           causationId: envelope.idempotency.key,
           actorType: envelope.actor.type,
+          actorId: envelope.actor.userId,
         },
         idempotency: envelope.idempotency.recordFor(output),
       });
       if (plan.followUp) {
-        const meta = { correlationId: envelope.correlationId, traceparent: envelope.traceparent, causationId: envelope.idempotency.key, actorType: envelope.actor.type };
+        const meta = { correlationId: envelope.correlationId, traceparent: envelope.traceparent, causationId: envelope.idempotency.key, actorType: envelope.actor.type, actorId: envelope.actor.userId };
         await plan.followUp((next) => deps.store.commit({ puts: next.puts, deletes: [], events: next.events, meta }));
       }
       return output;

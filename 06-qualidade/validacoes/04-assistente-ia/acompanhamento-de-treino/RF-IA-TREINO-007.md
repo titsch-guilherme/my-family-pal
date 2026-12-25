@@ -63,12 +63,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Todas as séries feitas | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Todas as séries feitas | and |  |  |  |  |  |
 | C01 Todas as séries feitas | ios |  |  |  |  |  |
-| C01 Todas as séries feitas | web |  |  |  |  |  |
+| C01 Todas as séries feitas | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Todas as séries feitas | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C02 Concluir pelo painel | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Concluir pelo painel | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Concluir pelo painel | and |  |  |  |  |  |
 | C02 Concluir pelo painel | ios |  |  |  |  |  |
-| C02 Concluir pelo painel | web |  |  |  |  |  |
+| C02 Concluir pelo painel | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Concluir pelo painel | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C03 Concluir com séries por fazer | sau | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
 | C03 Concluir com séries por fazer | agente | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
 | C03 Concluir com séries por fazer | and | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
@@ -83,12 +85,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Sem conexão ao concluir | agente | — | N/A — a história só pede teste nos apps | — | — | — |
 | C05 Sem conexão ao concluir | and |  |  |  |  |  |
 | C05 Sem conexão ao concluir | ios |  |  |  |  |  |
-| C05 Sem conexão ao concluir | web |  |  |  |  |  |
+| C05 Sem conexão ao concluir | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Sem conexão ao concluir | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C06 Opções de atualizar o treino | sau | — | N/A — a história só pede teste nos apps | — | — | — |
 | C06 Opções de atualizar o treino | agente | — | N/A — a história só pede teste nos apps | — | — | — |
 | C06 Opções de atualizar o treino | and |  |  |  |  |  |
 | C06 Opções de atualizar o treino | ios |  |  |  |  |  |
-| C06 Opções de atualizar o treino | web |  |  |  |  |  |
+| C06 Opções de atualizar o treino | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
+| C06 Opções de atualizar o treino | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 
 ## 2. Execuções
 
@@ -97,6 +101,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `f6665a10` | Local Linux (nuvem): Vitest do `api-agente` com o `servico-saude` real em memória | passou | PR titsch-guilherme/my-family-pal#509 |
+| E2 | 2026-12-24 | `c1aa1aaa` | Local Linux (nuvem): Vitest (web-app: assistant 156, ui-web 126) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#520; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

@@ -1,7 +1,8 @@
 // Pause of the guided session (RF-SAU-EXECUCAO-011, RN-SAU-EXECUCAO-014): pausing the workout stops its clock and the
-// rest; pausing only the rest leaves the workout's clock running. Paused time is not part of the duration. Pure (R2).
+// rest or the clock of the set; pausing only the rest leaves the workout's clock running. Paused time is not part of the duration. Pure (R2).
 
 import type { ActiveSession, RestState } from './session.ts';
+import { holdTimer, releaseTimer } from './session-timer.ts';
 
 /** Milliseconds paused up to `now`, the pause still running included. */
 export const pausedMs = (s: Pick<ActiveSession, 'pausedSeconds' | 'pausedAt'>, now: number): number =>
@@ -25,10 +26,10 @@ const release = (rest: RestState, now: number): RestState => {
 
 export function pauseWorkout(s: ActiveSession, now: number): ActiveSession {
   if (s.pausedAt) return s;
-  return { ...s, pausedAt: new Date(now).toISOString(), rest: s.rest ? hold(s.rest, 'workout', now) : (s.rest ?? null) };
+  return { ...s, pausedAt: new Date(now).toISOString(), rest: s.rest ? hold(s.rest, 'workout', now) : (s.rest ?? null), ...(s.timer ? { timer: holdTimer(s.timer, 'workout', now) } : {}) };
 }
 
-/** Resumes the workout; a rest the person had paused by itself stays paused. */
+/** Resumes the workout; a rest or a clock of a set the person had paused by itself stays paused. */
 export function resumeWorkout(s: ActiveSession, now: number): ActiveSession {
   if (!s.pausedAt) return s;
   return {
@@ -36,6 +37,7 @@ export function resumeWorkout(s: ActiveSession, now: number): ActiveSession {
     pausedSeconds: Math.round(pausedMs(s, now) / 1000),
     pausedAt: null,
     rest: s.rest?.paused?.by === 'workout' ? release(s.rest, now) : (s.rest ?? null),
+    ...(s.timer?.paused?.by === 'workout' ? { timer: releaseTimer(s.timer, now) } : {}),
   };
 }
 

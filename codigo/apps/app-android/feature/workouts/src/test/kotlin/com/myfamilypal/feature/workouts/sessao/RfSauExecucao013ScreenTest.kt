@@ -51,6 +51,14 @@ class RfSauExecucao013ScreenTest {
     }
 
     @Test
+    fun `(RF-SAU-EXECUCAO-013) C01 Registrar a carga sugerida em libras não a muda`() {
+        openedPullover()
+        // 30.9 lb read back would be 14,02 kg.
+        x.tap("Registrar série")
+        assertEquals(14.0, x.current.exercises[pullover].sets[0].loadKg)
+    }
+
+    @Test
     fun `(RF-SAU-EXECUCAO-013) C02 Registrar em libras`() {
         openedPullover()
         x.type("Carga da série 1", "135")

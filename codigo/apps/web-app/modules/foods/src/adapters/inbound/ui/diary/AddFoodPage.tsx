@@ -31,7 +31,7 @@ import { useNavigate, useSearchParams } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
 import { MEALS, type LogItem, type Meal, type QuickItem, type RecipeHit } from '../../../../domain/diary.ts';
 import { calorieSplit, hasSplit, type FoodDetail, type FoodSummary, type Macros } from '../../../../domain/food.ts';
-import { FactsPanel, restrictionOf } from '../food-view.tsx';
+import { FactsPanel, isBranded, restrictionOf, sourceLine } from '../food-view.tsx';
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
 import { foodMacros, foodMeta } from '../FoodsListPage.tsx';
@@ -362,7 +362,7 @@ export function AddFoodPage() {
   const searching = searchText(text) !== '';
   let list;
   if (searching) {
-    // DEC-742: in each group, the member's favorites come first, then the order of the search (by name).
+    // DEC-742: in each group, the family's favorites come first, then the order of the search (by name).
     const favFirst = <T,>(list: readonly T[], key: (x: T) => string) => [...list.filter((x) => favorites.has(key(x))), ...list.filter((x) => !favorites.has(key(x)))];
     const items = favFirst(search.data?.items ?? [], (i) => chosenFromSearch(i).key);
     const recipeItems = favFirst(recipes.data?.items ?? [], (r) => chosenFromRecipe(r).key);
@@ -622,7 +622,7 @@ function HowMuchScreen(props: {
         ? t.addFood.recipeSubtitle(String(item.servings), lower(allergenName(recipeConflict)), recipeRestriction ? lower(restrictionName(recipeRestriction)) : lower(allergenName(recipeConflict)), memberName)
         : null
       : food.data
-        ? [food.data.category ? categoryName(food.data.category) : null, food.data.state === 'liquid' ? t.foods.liquidHint : null].filter(Boolean).join(' · ')
+        ? [food.data.category ? categoryName(food.data.category) : null, ...(isBranded(food.data) ? [food.data.brand, food.data.barcode ? t.foods.barcodeLine(food.data.barcode) : null] : []), food.data.state === 'liquid' ? t.foods.liquidHint : null].filter(Boolean).join(' · ')
         : null;
 
   // "Quanto?" of one item is a screen of its own, as the prototype AdicionarAlimento (detalhe, liquido, receita):
@@ -687,15 +687,18 @@ function HowMuchScreen(props: {
     >
       <div className="mfp-nutri-stack">
         <div className="mfp-nutri-row">
-          <p className="mfp-nutri-note mfp-nutri-note--inline">
-            {note}
-            {food.data?.verified ? (
-              <>
-                {note ? ' · ' : null}
-                <FoodBadge kind="verified">{t.foods.verified}</FoodBadge>
-              </>
-            ) : null}
-          </p>
+          <div>
+            <p className="mfp-nutri-note mfp-nutri-note--inline">
+              {note}
+              {food.data?.verified ? (
+                <>
+                  {note ? ' · ' : null}
+                  <FoodBadge kind="verified">{t.foods.verified}</FoodBadge>
+                </>
+              ) : null}
+            </p>
+            {food.data && isBranded(food.data) && !food.data.allergens?.length ? <p className="mfp-nutri-note">{t.nutrition.allergensMissing}</p> : null}
+          </div>
           <IconButton label={props.favorite ? t.nutrition.unmarkFavorite : t.nutrition.markFavorite} aria-pressed={props.favorite} onClick={() => props.onFavorite(!props.favorite)}>
             <HeartIcon filled={props.favorite} />
           </IconButton>
@@ -734,7 +737,7 @@ function HowMuchScreen(props: {
             />
           ) : null}
         </section>
-        {food.data ? <FactsPanel food={food.data} note={food.data.source === 'base' ? (food.data.verified ? t.foods.sourceBaseVerified : t.foods.sourceBase) : undefined} /> : null}
+        {food.data ? <FactsPanel food={food.data} note={sourceLine(food.data)} /> : null}
         {props.error ? (
           <Banner tone="danger" role="alert">
             {commandErrorText(props.error)}

@@ -143,14 +143,19 @@ Com o veredito `aprovado` e a CI do head verde (ou no caso da `DEC-1655`, abaixo
    O `--admin` é necessário porque o ruleset da `main` só aceita o responsável. Se a permissão for negada, pare e peça a ele; não contorne.
 5. Confirme com `gh pr view <N> --json state,mergeCommit`.
 
-### Sem CI nova, depois de conflito só em arquivo gerado (`DEC-1655`)
+### Sem CI nova, depois de conflito só em arquivo gerado (`DEC-1655`, `DEC-1696`)
 
 Vale só com **todas** as condições; faltando uma, espere a CI do head:
 
-1. A CI ficou toda verde num commit anterior da branch. Depois dele só entraram a junção com a `main` e o log da revisão. CI vermelha, cancelada ou ainda na fila nesse commit não serve.
-2. O único conflito novo com a `main` foi em `pacote.json`, `estado.json`, `capturas.json` ou `aderencia-design.json`, e o `resolver_gerados.py` o resolveu. Linha `CONFLICT` ou `DISPUTED` na saída dele não conta como resolvida.
-3. Na árvore da junção passaram os testes das suítes tocadas, o portão (`auditoria_dev.py gate --base origin/main`) e o `gerar_indices.py`.
-4. O log do PR diz o SHA da CI verde, o SHA da `main` trazida, os arquivos em conflito e o resultado de cada item acima, e cita a `DEC-1655`.
+1. A CI ficou toda verde num commit anterior da branch. Depois dele só entraram a junção com a `main`, o recarimbo e as specs regeradas do item 2 e o log da revisão. CI vermelha, cancelada ou ainda na fila nesse commit não serve.
+2. Todo conflito novo com a `main` está num destes casos:
+   - **`pacote.json`, `estado.json`, `capturas.json` ou `aderencia-design.json`**, resolvido pelo `resolver_gerados.py`. No `estado.json`, ele soma o histórico dos dois lados; o mesmo item com a mesma decisão em duas rodadas do mesmo dia fica com a da `main` no topo. Como isso já não sai como `DISPUTED`, rode `revisao_requisitos.py reabrir <modulo>` (só leitura, sem `--propagar`) na junção: item aprovado que só apareça como alterado depois dela (os dados de exemplo, por exemplo) está fora desta regra e espera a CI, salvo o catálogo de textos, no caso seguinte.
+   - **Carimbo do catálogo de textos** (`ART:catalogo-de-textos`): se o `reabrir` o listar como alterado depois da junção, use `recarimbar` pela `DEC-054`, com a `DIV` cadastrada. Vale quando cada texto mudou de um lado só; compare chave a chave com os dois lados.
+   - **Specs geradas de `11-especificacoes`**: fique com a versão da `main` (`git checkout --theirs`), devolva à mão as "Notas de implementação" e as linhas de "Histórico" que só a branch tem, rode `especificacao.py gerar <modulo>`, depois `especificacao.py status` nas que a branch já tinha mudado de status, e `verificar`.
+
+   `CONFLICT` ou `DISPUTED` que sobre na saída do `resolver_gerados.py` não conta como resolvido: decisões diferentes sobre o mesmo item (aprovado de um lado, rejeitado ou invalidado do outro) e item removido de um lado e alterado no outro são do responsável. Conflito em fonte (requisito, protótipo, código, texto do catálogo) espera a CI.
+3. Na árvore da junção passaram os testes das suítes tocadas, o portão (`auditoria_dev.py gate --base origin/main`: ok, com exceção já aprovada por escrito, ou `N/A` pela seção 4 ou por uma `DEC` do responsável) e o `gerar_indices.py`.
+4. O log do PR diz o SHA da CI verde, o SHA da `main` trazida, os arquivos em conflito e o resultado de cada item acima, e cita a `DEC-1655` e, nos casos novos, a `DEC-1696`.
 
 CI vermelha no head nunca entra por esta regra.
 

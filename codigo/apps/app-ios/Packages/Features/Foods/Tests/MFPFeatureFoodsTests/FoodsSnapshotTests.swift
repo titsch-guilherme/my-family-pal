@@ -165,6 +165,13 @@ import UIKit
         try await adicionar("adicionar-alimento-favoritos", m)
     }
 
+    @Test("[RF-ALI-DIARIO-009] adicionar-alimento-favoritos-familia")
+    func adicionarFavoritosFamilia() async throws {
+        let m = await FoodsWorld().add(member: "marina", meal: .breakfast)
+        m.setTab(.favorites)
+        try await adicionar("adicionar-alimento-favoritos-familia", m)
+    }
+
     @Test("[RF-ALI-DIARIO-017] adicionar-alimento-escolhidos")
     func adicionarEscolhidos() async throws {
         let m = await FoodsWorld().add(meal: .breakfast)

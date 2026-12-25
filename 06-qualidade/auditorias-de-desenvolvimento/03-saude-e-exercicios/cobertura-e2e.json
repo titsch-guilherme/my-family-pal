@@ -1195,7 +1195,8 @@
       "cenario": "C01",
       "titulo": "Cartão Continuar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1216,7 +1217,8 @@
       "cenario": "C01",
       "titulo": "Iniciar a contagem regressiva",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1237,7 +1239,8 @@
       "cenario": "C02",
       "titulo": "Contagem chega ao fim",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1258,7 +1261,8 @@
       "cenario": "C03",
       "titulo": "Parar antes do fim",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1279,7 +1283,8 @@
       "cenario": "C04",
       "titulo": "Um lado de cada vez",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1300,7 +1305,8 @@
       "cenario": "C05",
       "titulo": "Registrar com o cronômetro",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1321,7 +1327,8 @@
       "cenario": "C07",
       "titulo": "Pausar o relógio da série",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1342,7 +1349,8 @@
       "cenario": "C08",
       "titulo": "Cancelar sem registrar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1363,7 +1371,8 @@
       "cenario": "C09",
       "titulo": "Digitar o tempo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1383,6 +1392,91 @@
       "rf": "RF-SAU-EXECUCAO-016",
       "cenario": "C12",
       "titulo": "App fechado durante a contagem",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "13-series-por-tempo"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C01",
+      "titulo": "Abrir o resumo do treino salvo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C01",
+      "titulo": "Abrir o resumo do treino salvo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C01",
+      "titulo": "Abrir o resumo do treino salvo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C02",
+      "titulo": "Levar as mudanças para o treino",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C02",
+      "titulo": "Levar as mudanças para o treino",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C02",
+      "titulo": "Levar as mudanças para o treino",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C03",
+      "titulo": "Usar as cargas de hoje",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C03",
+      "titulo": "Usar as cargas de hoje",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C03",
+      "titulo": "Usar as cargas de hoje",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C08",
+      "titulo": "Resumo de um dependente",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C08",
+      "titulo": "Resumo de um dependente",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C08",
+      "titulo": "Resumo de um dependente",
       "plataforma": "web",
       "situacao": "a-cobrir"
     },
@@ -1588,7 +1682,8 @@
       "cenario": "C03",
       "titulo": "Como o tempo é contado (proposta, 2026-12-24)",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXERCICIO-003",
@@ -1697,7 +1792,8 @@
       "cenario": "C05",
       "titulo": "Exercício por tempo (proposta, 2026-12-24)",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-series-por-tempo"
     },
     {
       "rf": "RF-SAU-EXERCICIO-004",
@@ -3557,7 +3653,8 @@
       "cenario": "C03",
       "titulo": "Dependente com conta vinculada",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-TREINO-007",
@@ -4306,7 +4403,8 @@
       "cenario": "C04",
       "titulo": "Escolher o plano guardado de outra pessoa",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-TREINO-019",
