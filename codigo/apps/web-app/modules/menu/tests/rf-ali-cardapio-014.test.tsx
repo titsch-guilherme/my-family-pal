@@ -87,6 +87,19 @@ describe('RF-ALI-CARDAPIO-014 Ajustar os ingredientes flexíveis à meta de cada
     expect(h.calls.updateMeal.mock.calls[0]![2].ingredientAmounts).toEqual([{ memberId: 'marina', foodId: RICE, amount: 56.7 }]);
   });
 
+  it('[RN-ALI-CARDAPIO-018] em onças, o limite vale para os gramas que o serviço guarda', async () => {
+    await useUnits();
+    await renderMenu(lunch, { persona: 'flexible' });
+    await panel();
+    const field = screen.getByRole<HTMLInputElement>('textbox', { name: 'Arroz branco cru para Marina, em onças' });
+    const save = () => screen.getByRole<HTMLButtonElement>('button', { name: 'Salvar' });
+    fireEvent.change(field, { target: { value: '400' } });
+    expect(screen.getByText('Informe uma quantidade, como 60.')).toBeTruthy();
+    expect(save().disabled).toBe(true);
+    fireEvent.change(field, { target: { value: '352' } });
+    expect(save().disabled).toBe(false);
+  });
+
   it('[RN-ALI-ALIMENTO-011] as unidades que chegam com a tela aberta mudam o painel na hora, e 50 g digitados não viram 50 onças', async () => {
     await renderMenu(lunch, { persona: 'flexible' });
     expect(words(await panel())).toContain('Em gramas');
