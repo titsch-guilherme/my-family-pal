@@ -4246,19 +4246,21 @@
       "tela": "Alimentos",
       "estado": "criarComposto",
       "rfs": [
-        "RF-ALI-ALIMENTO-018"
+        "RF-ALI-ALIMENTO-018",
+        "RF-ALI-ALIMENTO-021"
       ],
       "criterios": [
-        "C01",
-        "C03"
+        "RF-ALI-ALIMENTO-018:C01",
+        "RF-ALI-ALIMENTO-018:C03",
+        "RF-ALI-ALIMENTO-021:C03"
       ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Cadastrar alimento composto pelos ingredientes",
       "roteiro": "alimentos-criar-composto",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:54:51",
+      "sha": "bda818885",
+      "capturado_em": "2026-12-25T20:25:18",
       "origem": "roborazzi"
     },
     {
@@ -4268,19 +4270,189 @@
       "tela": "Alimentos",
       "estado": "criarComposto",
       "rfs": [
-        "RF-ALI-ALIMENTO-018"
+        "RF-ALI-ALIMENTO-018",
+        "RF-ALI-ALIMENTO-021"
       ],
       "criterios": [
-        "C01",
-        "C03"
+        "RF-ALI-ALIMENTO-018:C01",
+        "RF-ALI-ALIMENTO-018:C03",
+        "RF-ALI-ALIMENTO-021:C03"
       ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Cadastrar alimento composto pelos ingredientes",
       "roteiro": "alimentos-criar-composto",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:54:51",
+      "sha": "bda818885",
+      "capturado_em": "2026-12-25T20:25:19",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-criar-composto-erro-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "criarCompostoErro",
+      "rfs": [
+        "RF-ALI-ALIMENTO-021"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Alimento composto com número de porções inválido",
+      "roteiro": "alimentos-criar-composto-erro",
+      "dados": "app com adaptadores simulados",
+      "sha": "bda818885",
+      "capturado_em": "2026-12-25T20:25:19",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-criar-composto-erro-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "criarCompostoErro",
+      "rfs": [
+        "RF-ALI-ALIMENTO-021"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Alimento composto com número de porções inválido",
+      "roteiro": "alimentos-criar-composto-erro",
+      "dados": "app com adaptadores simulados",
+      "sha": "bda818885",
+      "capturado_em": "2026-12-25T20:25:19",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-criar-composto-erro-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "criarCompostoErro",
+      "rfs": [
+        "RF-ALI-ALIMENTO-021"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Alimento composto com número de porções inválido",
+      "roteiro": "alimentos-criar-composto-erro",
+      "dados": "app com adaptadores simulados",
+      "sha": "bda818885",
+      "capturado_em": "2026-12-25T20:25:19",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-criar-composto-erro-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "criarCompostoErro",
+      "rfs": [
+        "RF-ALI-ALIMENTO-021"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Alimento composto com número de porções inválido",
+      "roteiro": "alimentos-criar-composto-erro",
+      "dados": "app com adaptadores simulados",
+      "sha": "bda818885",
+      "capturado_em": "2026-12-25T20:25:19",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-criar-composto-erro-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "criarCompostoErro",
+      "rfs": [
+        "RF-ALI-ALIMENTO-021"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Alimento composto com número de porções inválido",
+      "roteiro": "alimentos-criar-composto-erro",
+      "dados": "app com adaptadores simulados",
+      "sha": "bda818885",
+      "capturado_em": "2026-12-25T20:25:19",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-criar-composto-erro-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "criarCompostoErro",
+      "rfs": [
+        "RF-ALI-ALIMENTO-021"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Alimento composto com número de porções inválido",
+      "roteiro": "alimentos-criar-composto-erro",
+      "dados": "app com adaptadores simulados",
+      "sha": "bda818885",
+      "capturado_em": "2026-12-25T20:25:19",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-criar-composto-erro-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "criarCompostoErro",
+      "rfs": [
+        "RF-ALI-ALIMENTO-021"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Alimento composto com número de porções inválido",
+      "roteiro": "alimentos-criar-composto-erro",
+      "dados": "app com adaptadores simulados",
+      "sha": "bda818885",
+      "capturado_em": "2026-12-25T20:25:19",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-criar-composto-erro-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "criarCompostoErro",
+      "rfs": [
+        "RF-ALI-ALIMENTO-021"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Alimento composto com número de porções inválido",
+      "roteiro": "alimentos-criar-composto-erro",
+      "dados": "app com adaptadores simulados",
+      "sha": "bda818885",
+      "capturado_em": "2026-12-25T20:25:19",
       "origem": "roborazzi"
     },
     {
@@ -4290,19 +4462,21 @@
       "tela": "Alimentos",
       "estado": "criarComposto",
       "rfs": [
-        "RF-ALI-ALIMENTO-018"
+        "RF-ALI-ALIMENTO-018",
+        "RF-ALI-ALIMENTO-021"
       ],
       "criterios": [
-        "C01",
-        "C03"
+        "RF-ALI-ALIMENTO-018:C01",
+        "RF-ALI-ALIMENTO-018:C03",
+        "RF-ALI-ALIMENTO-021:C03"
       ],
       "tamanho": "expanded",
       "tema": "escuro",
       "descricao": "Cadastrar alimento composto pelos ingredientes",
       "roteiro": "alimentos-criar-composto",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:54:51",
+      "sha": "bda818885",
+      "capturado_em": "2026-12-25T20:25:19",
       "origem": "roborazzi"
     },
     {
@@ -4312,19 +4486,21 @@
       "tela": "Alimentos",
       "estado": "criarComposto",
       "rfs": [
-        "RF-ALI-ALIMENTO-018"
+        "RF-ALI-ALIMENTO-018",
+        "RF-ALI-ALIMENTO-021"
       ],
       "criterios": [
-        "C01",
-        "C03"
+        "RF-ALI-ALIMENTO-018:C01",
+        "RF-ALI-ALIMENTO-018:C03",
+        "RF-ALI-ALIMENTO-021:C03"
       ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Cadastrar alimento composto pelos ingredientes",
       "roteiro": "alimentos-criar-composto",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:54:51",
+      "sha": "bda818885",
+      "capturado_em": "2026-12-25T20:25:19",
       "origem": "roborazzi"
     },
     {
@@ -4334,19 +4510,21 @@
       "tela": "Alimentos",
       "estado": "criarComposto",
       "rfs": [
-        "RF-ALI-ALIMENTO-018"
+        "RF-ALI-ALIMENTO-018",
+        "RF-ALI-ALIMENTO-021"
       ],
       "criterios": [
-        "C01",
-        "C03"
+        "RF-ALI-ALIMENTO-018:C01",
+        "RF-ALI-ALIMENTO-018:C03",
+        "RF-ALI-ALIMENTO-021:C03"
       ],
       "tamanho": "large",
       "tema": "escuro",
       "descricao": "Cadastrar alimento composto pelos ingredientes",
       "roteiro": "alimentos-criar-composto",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:54:51",
+      "sha": "bda818885",
+      "capturado_em": "2026-12-25T20:25:19",
       "origem": "roborazzi"
     },
     {
@@ -4356,19 +4534,21 @@
       "tela": "Alimentos",
       "estado": "criarComposto",
       "rfs": [
-        "RF-ALI-ALIMENTO-018"
+        "RF-ALI-ALIMENTO-018",
+        "RF-ALI-ALIMENTO-021"
       ],
       "criterios": [
-        "C01",
-        "C03"
+        "RF-ALI-ALIMENTO-018:C01",
+        "RF-ALI-ALIMENTO-018:C03",
+        "RF-ALI-ALIMENTO-021:C03"
       ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Cadastrar alimento composto pelos ingredientes",
       "roteiro": "alimentos-criar-composto",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:54:51",
+      "sha": "bda818885",
+      "capturado_em": "2026-12-25T20:25:19",
       "origem": "roborazzi"
     },
     {
@@ -4378,19 +4558,21 @@
       "tela": "Alimentos",
       "estado": "criarComposto",
       "rfs": [
-        "RF-ALI-ALIMENTO-018"
+        "RF-ALI-ALIMENTO-018",
+        "RF-ALI-ALIMENTO-021"
       ],
       "criterios": [
-        "C01",
-        "C03"
+        "RF-ALI-ALIMENTO-018:C01",
+        "RF-ALI-ALIMENTO-018:C03",
+        "RF-ALI-ALIMENTO-021:C03"
       ],
       "tamanho": "medium",
       "tema": "escuro",
       "descricao": "Cadastrar alimento composto pelos ingredientes",
       "roteiro": "alimentos-criar-composto",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:54:51",
+      "sha": "bda818885",
+      "capturado_em": "2026-12-25T20:25:19",
       "origem": "roborazzi"
     },
     {
@@ -4400,19 +4582,189 @@
       "tela": "Alimentos",
       "estado": "criarComposto",
       "rfs": [
-        "RF-ALI-ALIMENTO-018"
+        "RF-ALI-ALIMENTO-018",
+        "RF-ALI-ALIMENTO-021"
       ],
       "criterios": [
-        "C01",
-        "C03"
+        "RF-ALI-ALIMENTO-018:C01",
+        "RF-ALI-ALIMENTO-018:C03",
+        "RF-ALI-ALIMENTO-021:C03"
       ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Cadastrar alimento composto pelos ingredientes",
       "roteiro": "alimentos-criar-composto",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:54:51",
+      "sha": "bda818885",
+      "capturado_em": "2026-12-25T20:25:19",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-criar-composto-porcoes-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "criarCompostoPorcoes",
+      "rfs": [
+        "RF-ALI-ALIMENTO-021"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Alimento composto dividido em porções",
+      "roteiro": "alimentos-criar-composto-porcoes",
+      "dados": "app com adaptadores simulados",
+      "sha": "bda818885",
+      "capturado_em": "2026-12-25T20:25:19",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-criar-composto-porcoes-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "criarCompostoPorcoes",
+      "rfs": [
+        "RF-ALI-ALIMENTO-021"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Alimento composto dividido em porções",
+      "roteiro": "alimentos-criar-composto-porcoes",
+      "dados": "app com adaptadores simulados",
+      "sha": "bda818885",
+      "capturado_em": "2026-12-25T20:25:19",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-criar-composto-porcoes-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "criarCompostoPorcoes",
+      "rfs": [
+        "RF-ALI-ALIMENTO-021"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Alimento composto dividido em porções",
+      "roteiro": "alimentos-criar-composto-porcoes",
+      "dados": "app com adaptadores simulados",
+      "sha": "bda818885",
+      "capturado_em": "2026-12-25T20:25:19",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-criar-composto-porcoes-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "criarCompostoPorcoes",
+      "rfs": [
+        "RF-ALI-ALIMENTO-021"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Alimento composto dividido em porções",
+      "roteiro": "alimentos-criar-composto-porcoes",
+      "dados": "app com adaptadores simulados",
+      "sha": "bda818885",
+      "capturado_em": "2026-12-25T20:25:19",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-criar-composto-porcoes-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "criarCompostoPorcoes",
+      "rfs": [
+        "RF-ALI-ALIMENTO-021"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Alimento composto dividido em porções",
+      "roteiro": "alimentos-criar-composto-porcoes",
+      "dados": "app com adaptadores simulados",
+      "sha": "bda818885",
+      "capturado_em": "2026-12-25T20:25:19",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-criar-composto-porcoes-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "criarCompostoPorcoes",
+      "rfs": [
+        "RF-ALI-ALIMENTO-021"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Alimento composto dividido em porções",
+      "roteiro": "alimentos-criar-composto-porcoes",
+      "dados": "app com adaptadores simulados",
+      "sha": "bda818885",
+      "capturado_em": "2026-12-25T20:25:19",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-criar-composto-porcoes-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "criarCompostoPorcoes",
+      "rfs": [
+        "RF-ALI-ALIMENTO-021"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Alimento composto dividido em porções",
+      "roteiro": "alimentos-criar-composto-porcoes",
+      "dados": "app com adaptadores simulados",
+      "sha": "bda818885",
+      "capturado_em": "2026-12-25T20:25:19",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-criar-composto-porcoes-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "criarCompostoPorcoes",
+      "rfs": [
+        "RF-ALI-ALIMENTO-021"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Alimento composto dividido em porções",
+      "roteiro": "alimentos-criar-composto-porcoes",
+      "dados": "app com adaptadores simulados",
+      "sha": "bda818885",
+      "capturado_em": "2026-12-25T20:25:19",
       "origem": "roborazzi"
     },
     {
