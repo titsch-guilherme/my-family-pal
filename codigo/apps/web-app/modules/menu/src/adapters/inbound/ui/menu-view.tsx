@@ -1,13 +1,14 @@
 // Pieces shared by the menu screens: the meal card of the family menu and the coverage panel (prototype Cardapio).
 
-import { MealCard, ProgressBar, iconButtonClass, type AvatarTone } from '@mfp/ui';
+import { Badge, MealCard, ProgressBar, iconButtonClass, type AvatarTone } from '@mfp/ui';
 import { getMemberPreferences, subscribeMemberPreferences } from '@mfp/web-navigation';
 import { Fragment, useSyncExternalStore } from 'react';
 import { Link } from 'react-router';
-import { isMet, servingOf, type Coverage, type MenuContext, type MenuMeal } from '../../../domain/menu.ts';
+import { isMet, isTargetMet, servingOf, type Coverage, type MenuContext, type MenuMeal } from '../../../domain/menu.ts';
 import { foodPortion, kcalText, macroShares, mealName, memberName, ownAmounts, servingText, servingUnit } from './format.ts';
 import { MoreIcon } from './icons.tsx';
 import { t } from './texts.ts';
+import './menu.css';
 
 /** The units chosen by whoever uses the app: a food in grams shows in ounces in US (RN-ALI-ALIMENTO-011). */
 export const unitsChoice = () => getMemberPreferences().preferences.units?.value ?? null;
@@ -44,6 +45,19 @@ export function FamilyMealCard({ meal, context, adjustTo }: { readonly meal: Men
   );
 }
 
+/** A macro of the coverage: with the check and the success colour when it is met (RN-ALI-CARDAPIO-005). */
+function MacroCoverage({ percent, text }: { readonly percent: number; readonly text: string }) {
+  if (!isMet(percent)) return text;
+  return (
+    <span className="mfp-menu-met">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label={t.menu.macroMet}>
+        <path d="M5 12.5l4.5 4.5L19 7.5" />
+      </svg>
+      {text}
+    </span>
+  );
+}
+
 /** "Cobertura das metas hoje": one row per member; members without target say so (RF-ALI-CARDAPIO-008 C01). */
 export function CoveragePanel({ context, coverage, date, title }: { readonly context: MenuContext; readonly coverage: ReadonlyArray<Coverage>; readonly date: string; readonly title: string }) {
   const visible = context.canEdit ? context.members : context.members.filter((m) => m.memberId === context.memberId);
@@ -69,18 +83,36 @@ export function CoveragePanel({ context, coverage, date, title }: { readonly con
           );
         }
         const macros = [
-          c.percent.protein !== undefined ? t.menu.proteinCoverage(pct(c.percent.protein)) : null,
-          c.percent.carbs !== undefined ? t.menu.carbsCoverage(pct(c.percent.carbs)) : null,
-          c.percent.fat !== undefined ? t.menu.fatCoverage(pct(c.percent.fat)) : null,
-        ].filter(Boolean);
+          { percent: c.percent.protein, text: t.menu.proteinCoverage },
+          { percent: c.percent.carbs, text: t.menu.carbsCoverage },
+          { percent: c.percent.fat, text: t.menu.fatCoverage },
+        ].flatMap(({ percent, text }) => (percent === undefined ? [] : [{ percent, text: text(pct(percent)) }]));
+        const met = isTargetMet(c);
+        const ofTarget = <span className="mfp-nutri-note">{t.menu.coveragePercent(pct(c.percent.kcal))}</span>;
         return (
-          <div key={m.memberId} data-met={isMet(c.percent.kcal) ? 'true' : 'false'}>
+          <div key={m.memberId} data-met={met ? 'true' : 'false'}>
             <div className="mfp-nutri-row">
               <span>{name}</span>
-              <span className="mfp-nutri-note">{t.menu.coveragePercent(pct(c.percent.kcal))}</span>
+              {met ? (
+                <span className="mfp-menu-seal">
+                  <Badge tone="success">{t.menu.targetMet}</Badge>
+                  {ofTarget}
+                </span>
+              ) : (
+                ofTarget
+              )}
             </div>
             <ProgressBar value={Math.min(100, c.percent.kcal)} label={t.menu.memberCoverage(name, pct(c.percent.kcal))} />
-            {macros.length > 0 ? <p className="mfp-nutri-note mfp-nutri-note--after">{macros.join(' · ')}</p> : null}
+            {macros.length > 0 ? (
+              <p className="mfp-nutri-note mfp-nutri-note--after">
+                {macros.map((macro, i) => (
+                  <Fragment key={macro.text}>
+                    {i > 0 ? ' · ' : null}
+                    <MacroCoverage {...macro} />
+                  </Fragment>
+                ))}
+              </p>
+            ) : null}
           </div>
         );
       })}
