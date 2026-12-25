@@ -211,17 +211,17 @@ private fun ColumnScope.DetailBody(c: FoodDetailViewModel.Content, error: Action
         Panel {
             PanelHeading(stringResource(R.string.foods_measures))
             Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                val unit = FoodsFormat.unit(f.liquid)
+                val res = LocalContext.current.resources
                 f.measures.forEach { m ->
                     MfpListItem(
                         title = stringResource(R.string.foods_measure_line, "1", FoodsFormat.measureName(m)),
-                        meta = FoodsFormat.amount(m.baseAmount, unit),
+                        meta = FoodsFormat.amount(res, m.baseAmount, f.liquid),
                         selected = c.canEdit && c.selectedId == m.measureId,
                         onClick = if (c.canEdit) ({ onChoose(m.measureId) }) else null,
                     )
                 }
                 MfpListItem(
-                    title = FoodsFormat.amount(100.0, unit),
+                    title = FoodsFormat.basis(f.liquid),
                     meta = "${FoodsFormat.num(f.per100.kcal, 0)} kcal",
                     selected = c.canEdit && c.chosen == GRAMS_100,
                     onClick = if (c.canEdit) ({ onChoose(GRAMS_100) }) else null,
@@ -237,7 +237,7 @@ private fun ColumnScope.DetailBody(c: FoodDetailViewModel.Content, error: Action
         else -> stringResource(R.string.foods_source_base)
     }
     Panel {
-        PanelHeading(stringResource(R.string.nutrition_facts_per, FoodsFormat.amount(100.0, FoodsFormat.unit(f.liquid))))
+        PanelHeading(stringResource(R.string.nutrition_facts_per, FoodsFormat.basis(f.liquid)))
         MfpNutritionFacts(factsRows(f), note = note)
     }
 }
@@ -272,30 +272,30 @@ internal fun PanelHeading(text: String) {
 
 /** "115 kcal" (sx-big): Fraunces 600 34/1.1, the unit in DM Sans 500 14. */
 @Composable
-internal fun BigCalories(kcal: Double) {
-    BigNumber(FoodsFormat.num(kcal, 0))
-    Text("kcal", Modifier.padding(bottom = 5.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+internal fun BigCalories(kcal: Double, unit: String = "kcal") {
+    Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        BigNumber(FoodsFormat.num(kcal, 0))
+        Text(unit, Modifier.padding(bottom = 5.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+    }
 }
 
 /** Big calories of the default measure, its line, and the split (hidden when no macro has calories, RF-014 C02). */
 @Composable
 internal fun CaloriePanel(food: FoodDetail, measure: Measure?) {
-    val unit = FoodsFormat.unit(food.liquid)
+    val res = LocalContext.current.resources
     val base = measure?.baseAmount ?: 100.0
     val values = FoodRules.scale(food.per100, base)
     // "100 g" is a choice of the detail, not a measure of the food: it has no id and is said only once.
     val line = if (measure != null && measure.measureId.isNotEmpty()) {
-        stringResource(R.string.foods_measure_with_amount, stringResource(R.string.foods_measure_line, "1", FoodsFormat.measureName(measure)), FoodsFormat.amount(base, unit))
+        stringResource(R.string.foods_measure_with_amount, stringResource(R.string.foods_measure_line, "1", FoodsFormat.measureName(measure)), FoodsFormat.amount(res, base, food.liquid))
     } else {
-        FoodsFormat.amount(100.0, unit)
+        FoodsFormat.basis(food.liquid)
     }
     val s = food.split
     val caloriesLabel = stringResource(R.string.nutrition_calories)
     Panel(Modifier.semantics { contentDescription = caloriesLabel }) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                BigCalories(values.kcal)
-            }
+            BigCalories(values.kcal)
             Text(line, color = MfpTheme.colors.textSecondary, fontSize = 13.sp)
         }
         if (s.any) {

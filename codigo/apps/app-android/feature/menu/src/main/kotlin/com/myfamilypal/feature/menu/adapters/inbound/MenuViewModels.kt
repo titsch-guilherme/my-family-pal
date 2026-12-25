@@ -74,6 +74,8 @@ class MenuChanges @Inject constructor() {
     fun take(): MenuNotice? = notice.also { notice = null }
 }
 
+private fun errorCode(error: MfpError) = if (error is MfpError.Network) "network" else error.code ?: "unknown"
+
 abstract class MenuBaseViewModel(protected val useCases: MenuUseCases, protected val changes: MenuChanges) : ViewModel() {
     private val _effects = Channel<MenuEffect>(Channel.BUFFERED)
     val effects = _effects.receiveAsFlow()
@@ -99,7 +101,7 @@ abstract class MenuBaseViewModel(protected val useCases: MenuUseCases, protected
             when (val r = block()) {
                 is MfpResult.Success -> onDone(r.value)
                 is MfpResult.Failure -> {
-                    val code = if (r.error is MfpError.Network) "network" else r.error.code ?: "unknown"
+                    val code = errorCode(r.error)
                     _error.value = code
                     onError(code)
                 }
@@ -143,6 +145,10 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         val generating: Boolean = false,
         /** The first-use guide, read when the week has no menu and the member can edit (RF-ALI-CARDAPIO-013). */
         val guide: MenuGuide? = null,
+        /** Warnings just closed, hidden while the service saves it (RF-ALI-CARDAPIO-009 C05). */
+        val closing: Set<String> = emptySet(),
+        /** Code of a refused "Fechar aviso": the warning is back on screen. */
+        val dismissError: String? = null,
     ) {
         val past get() = MenuRules.isPastWeek(weekStart, today)
         val canEdit get() = context.canEdit && !past
@@ -236,7 +242,7 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         val s = current() ?: return
         val monday = MenuRules.mondayOf(weekStart)
         val d = day?.takeIf { MenuRules.mondayOf(it) == monday } ?: if (MenuRules.mondayOf(s.today) == monday) s.today else monday
-        _state.value = Load.Ready(s.copy(weekStart = monday, day = d, menu = if (monday == s.weekStart) s.menu else Load.Loading))
+        _state.value = Load.Ready(s.copy(weekStart = monday, day = d, menu = if (monday == s.weekStart) s.menu else Load.Loading, dismissError = if (monday == s.weekStart) s.dismissError else null))
         if (monday != s.weekStart) viewModelScope.launch { fetch(monday) }
     }
 
@@ -288,6 +294,30 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         run({ useCases.dismissGuide(s.context) }) {
             current()?.let { _state.value = Load.Ready(it.copy(guide = null)) }
         }
+    }
+
+    /** "Fechar aviso" (RF-ALI-CARDAPIO-009 C05): it leaves at once and comes back if the service refuses. */
+    fun dismissWarnings(codes: List<String>) {
+        val s = current() ?: return
+        val menu = (s.menu as? Load.Ready)?.value ?: return
+        _state.value = Load.Ready(s.copy(closing = s.closing + codes, dismissError = null))
+        viewModelScope.launch {
+            val r = useCases.dismissWarnings(s.context, menu.menuId, codes)
+            if (r is MfpResult.Success) {
+                forget(menu.menuId, codes)
+                fetch(s.weekStart)
+            }
+            val now = current() ?: return@launch
+            val refused = (r as? MfpResult.Failure)?.takeIf { now.weekStart == s.weekStart }?.let { errorCode(it.error) }
+            _state.value = Load.Ready(now.copy(closing = now.closing - codes.toSet(), dismissError = refused ?: now.dismissError))
+        }
+    }
+
+    /** The service saved the dismissal: the warnings stay closed even if the week cannot be read again now. */
+    private fun forget(menuId: String, codes: List<String>) {
+        val s = current() ?: return
+        val menu = (s.menu as? Load.Ready)?.value?.takeIf { it.menuId == menuId } ?: return
+        _state.value = Load.Ready(s.copy(menu = Load.Ready(menu.copy(warnings = menu.warnings - codes.toSet()))))
     }
 
     fun approve(onDone: () -> Unit) {
@@ -469,9 +499,9 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         }
     }
 
-    fun repeat(dates: List<LocalDate>, onDone: () -> Unit) {
+    fun repeat(dates: List<LocalDate>, target: Meal, onDone: () -> Unit) {
         val s = current() ?: return
-        run({ useCases.repeatMeal(s.context, s.menuId, s.meal, dates) }) {
+        run({ useCases.repeatMeal(s.context, s.menuId, s.meal, dates, target) }) {
             onDone()
             changes.changed()
             emit(MenuEffect.Snackbar(MenuNotice.MealRepeated(dates.size)))

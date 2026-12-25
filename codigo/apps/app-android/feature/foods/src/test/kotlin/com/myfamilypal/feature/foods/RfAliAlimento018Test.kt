@@ -97,6 +97,22 @@ class RfAliAlimento018Test : FoodsScreenTest() {
         assertEquals(listOf(Meal.Breakfast, Meal.AfternoonSnack, Meal.LateSnack), state.menuMeals[assertNotNull(latteFood()).foodId])
     }
 
+    /** The menu takes off what is on this list (the service's C04): the composite goes there as any food. */
+    @Test
+    fun `(RF-ALI-ALIMENTO-018) C04 Entra no cardápio como alimento do dia a dia`() {
+        val id = s.world.gateway.createLatte()
+        state.diary.dailyFoods["marina"] = emptyList()
+        s.dailyFoods("marina")
+        s.click("Adicionar alimento")
+        s.type("Buscar alimento", "Café com leite")
+        s.clickLast("Café com leite")
+        s.type("Quanto?", "1")
+        s.click("Adicionar")
+        s.idle(1_100)
+        s.exists("1 xícara (210 g) · 73 kcal · alimento composto")
+        assertEquals(listOf(id to 1.0), state.diary.dailyFoods["marina"]?.map { it.foodId to it.quantity })
+    }
+
     @Test
     fun `(RF-ALI-ALIMENTO-018) C06 Sem ingredientes`() {
         s.form()

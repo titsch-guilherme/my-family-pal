@@ -1,6 +1,12 @@
 package com.myfamilypal.feature.foods.adapters.inbound
 
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
+import com.myfamilypal.core.designsystem.components.MfpFilterChip
+import com.myfamilypal.core.designsystem.components.MfpMiniAvatar
+import com.myfamilypal.feature.foods.domain.FoodsContext
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -21,17 +27,12 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.text
@@ -44,20 +45,15 @@ import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
-import com.myfamilypal.core.designsystem.components.MfpField
-import com.myfamilypal.core.designsystem.components.MfpList
-import com.myfamilypal.core.designsystem.components.MfpListItem
+import com.myfamilypal.core.designsystem.components.MfpPickerField
 import com.myfamilypal.core.designsystem.components.MfpSectionNav
-import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
 import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
-import com.myfamilypal.core.designsystem.components.rememberMfpChoice
 import androidx.compose.material3.SnackbarResult
 import kotlinx.coroutines.launch
 import com.myfamilypal.core.designsystem.components.MfpSpinner
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.MfpTopBar
-import com.myfamilypal.core.designsystem.components.MfpIcons
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.components.mfpStrokeIcon
 import com.myfamilypal.core.designsystem.theme.MfpTheme
@@ -88,6 +84,7 @@ internal object FoodIcons {
     val Flash: ImageVector by lazy { mfpStrokeIcon("FoodFlash", "M13 3L5 14h6l-1 7 8-11h-6z") }
     val Keypad: ImageVector by lazy { mfpStrokeIcon("FoodKeypad", "M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M7 14h10") }
     val CopyDay: ImageVector by lazy { mfpStrokeIcon("FoodCopyDay", "M8 8h11v12H8zM5 16V4h11") }
+    val Restore: ImageVector by lazy { mfpStrokeIcon("FoodRestore", "M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7") }
     val Swap: ImageVector by lazy { mfpStrokeIcon("FoodSwap", "M4 7h13l-3-3M20 17H7l3 3") }
     val Trash: ImageVector by lazy { mfpStrokeIcon("FoodTrash", "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3") }
     val Plus: ImageVector by lazy { mfpStrokeIcon("FoodPlus", "M12 5v14M5 12h14") }
@@ -326,40 +323,16 @@ internal fun commandErrorText(error: ActionError): String = when (error.code) {
     "composite-cycle" -> stringResource(R.string.foods_error_composite_cycle)
     "composite-food" -> stringResource(R.string.foods_error_composite_food)
     "serving-too-large" -> stringResource(R.string.foods_error_serving_too_large)
+    "too-many-daily-foods" -> stringResource(R.string.targets_error_too_many_daily_foods)
+    "targets-required" -> stringResource(R.string.targets_error_targets_required)
     "already-in-family" -> stringResource(R.string.foods_already_in_family)
     else -> stringResource(R.string.foods_error_generic)
 }
 
-/**
- * A choice field (category, kind of measure): opens a sheet with the options, drawn as the prototypes' select, an
- * editable-looking field with no chevron.
- */
+/** A choice field (category, kind of measure), with the app's "Fechar". */
 @Composable
-internal fun PickerField(label: String, value: String, options: List<Pair<String, String>>, onPick: (String) -> Unit, modifier: Modifier = Modifier, onOpen: (() -> Unit)? = null) {
-    var open by remember { mutableStateOf(false) }
-    val choosing = rememberMfpChoice(value)
-    val shown = options.firstOrNull { it.first == value }?.second.orEmpty()
-    Box(modifier) {
-        MfpField(label = label, value = shown, onValueChange = {}, readOnly = true, select = true)
-        // Covers the field so a tap opens the options (the field itself is read-only); it hides the field from the
-        // screen reader, so it says the name and the value itself.
-        Box(Modifier.matchParentSize().clickable(interactionSource = null, indication = null, role = Role.DropdownList) { if (onOpen != null) onOpen() else open = true }
-            .semantics { contentDescription = if (shown.isEmpty()) label else "$label: $shown" })
-    }
-    if (open) {
-        MfpSheet(onDismiss = { open = false }, title = label, closeLabel = stringResource(R.string.common_close)) {
-            MfpList {
-                options.forEach { (id, name) ->
-                    MfpListItem(title = name.ifEmpty { "—" }, selected = id == value, onClick = {
-                        choosing()
-                        onPick(id)
-                        open = false
-                    })
-                }
-            }
-        }
-    }
-}
+internal fun PickerField(label: String, value: String, options: List<Pair<String, String>>, onPick: (String) -> Unit, modifier: Modifier = Modifier, onOpen: (() -> Unit)? = null) =
+    MfpPickerField(label, value, options, onPick, stringResource(R.string.common_close), modifier, onOpen)
 
 /**
  * Two columns of the Alimentação pages (.mfp-nutri-split / .sx-split): one column, or, from a 700 dp content column
@@ -386,6 +359,29 @@ internal fun NutriSplit(
                 Column(verticalArrangement = Arrangement.spacedBy(gap), content = left)
                 Column(verticalArrangement = Arrangement.spacedBy(gap), content = right)
             }
+        }
+    }
+}
+
+/** Whose data (prototypes' `sx-members`): one chip per member, 40 dp with 2 dp above and 4 dp below. */
+@Composable
+internal fun MemberChips(context: FoodsContext, memberId: String, onPick: (String) -> Unit) {
+    val members = context.members
+    if (members.size < 2) return
+    val whose = stringResource(R.string.nutrition_whose_data)
+    Row(
+        Modifier.fillMaxWidth().padding(top = 2.dp, bottom = 4.dp).chipRows().horizontalScroll(rememberScrollState()).selectableGroup().semantics { contentDescription = whose },
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        // Avatar tone by the member's place in the list, as in the health sections (prototype Diario).
+        members.forEachIndexed { i, m ->
+            MfpFilterChip(
+                text = if (m.memberId == context.memberId) stringResource(R.string.nutrition_you) else m.displayName,
+                selected = m.memberId == memberId,
+                onClick = { onPick(m.memberId) },
+                radio = true,
+                avatar = { MfpMiniAvatar(m.displayName, tone = i % 4 + 1) },
+            )
         }
     }
 }

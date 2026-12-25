@@ -2,6 +2,7 @@
 
 package com.myfamilypal.feature.foods.fake
 
+import com.myfamilypal.feature.foods.domain.DailyFood
 import com.myfamilypal.feature.foods.domain.DiaryEntry
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
 import com.myfamilypal.feature.foods.domain.EntryKind
@@ -238,6 +239,23 @@ internal val RESTRICTIONS: Map<String, DietaryRestrictions> = mapOf(
     "marina" to DietaryRestrictions("vegetarian", emptyList(), emptyList()),
     "lia" to DietaryRestrictions(null, listOf("allergy-peanut"), listOf("peanut")),
 )
+
+/** Prototype MetaNutricional, state `diaADia`: 191 kcal a day (ART-DADOS-EXEMPLO, "alimento composto"). */
+internal val DAILY_FOODS: Map<String, List<DailyFood>> = mapOf(
+    "guilherme" to listOf(
+        DailyFood("alimento-cafe-com-leite", "Café com leite", composite = true, "medida-xicara", "xícara", 1.0, 210.0, liquid = false, Macros(72.7, 1.8, 12.9, 1.7)),
+        DailyFood("alimento-whey-protein", "Whey protein", composite = false, "gram", "gram", 30.0, 30.0, liquid = false, Macros(117.9, 24.0, 2.4, 1.2)),
+    ),
+)
+
+/** What the health area keeps of each adult for the suggested target (DEC-744; MetaNutricional `ver` and `sugerida`). */
+internal val HEALTH: Map<String, FakeHealth> = mapOf(
+    "guilherme" to FakeHealth("male", LocalDate.parse("1983-05-10"), 178.0, "moderate", null, listOf(FakeWeight(LocalDate.parse("2026-11-20"), "2026-11-20T08:00:00-03:00", 80.0)), 78.0, null),
+    "marina" to FakeHealth("female", null, null, "light", null, listOf(FakeWeight(LocalDate.parse("2026-12-05"), "2026-12-05T08:00:00-03:00", 72.0)), null, null),
+)
+
+/** MetaNutricional `antiga`: the weight moved since the suggestion (RF-ALI-MACRO-012). */
+val STALE_WEIGHTS: List<FakeWeight> = listOf(FakeWeight(LocalDate.parse("2026-11-20"), "2026-11-20T08:00:00-03:00", 84.0), FakeWeight(LocalDate.parse("2026-12-12"), "2026-12-12T07:30:00-03:00", 81.4))
 
 /** Recipes the diary can record before the recipe catalog exists in the fake (servings only). */
 internal val FAKE_DIARY_RECIPES: List<FakeRecipe> = listOf(

@@ -51,6 +51,8 @@ data class RecipeIngredient(
     val baseAmount: Double? = null,
     val liquid: Boolean = false,
     val allergens: List<String> = emptyList(),
+    /** The menu may change its amount to reach each member's target (RN-ALI-RECEITA-014). */
+    val flexible: Boolean = false,
 )
 
 data class RecipeDetail(
@@ -71,7 +73,16 @@ data class RecipeDetail(
     val menuWeeks: List<String> = emptyList(),
 )
 
-data class IngredientInput(val foodId: String, val measureId: String, val quantity: Double)
+/**
+ * A recipe of the app on the list (RN-ALI-RECEITA-011): [recipe]'s id is the app's, and [familyRecipeId] the copy of the
+ * family, while it has one (RN-ALI-RECEITA-012).
+ */
+data class AppRecipeSummary(val recipe: RecipeSummary, val familyRecipeId: String?)
+
+/** QRY-GetBaseRecipe: read only and without preparation (DEC-521). */
+data class AppRecipeDetail(val recipe: RecipeDetail, val familyRecipeId: String?)
+
+data class IngredientInput(val foodId: String, val measureId: String, val quantity: Double, val flexible: Boolean = false)
 
 data class RecipeInput(
     val name: String,
@@ -184,7 +195,7 @@ object RecipeRules {
         name = form.name.trim(),
         servings = integer(form.servings) ?: 0,
         meals = mealsOfGroups(form.groups),
-        ingredients = form.ingredients.map { IngredientInput(it.foodId, it.measureId ?: if (it.liquid) "milliliter" else "gram", it.quantity) },
+        ingredients = form.ingredients.map { IngredientInput(it.foodId, it.measureId ?: if (it.liquid) "milliliter" else "gram", it.quantity, it.flexible) },
         instructions = form.instructions.trim().ifEmpty { null },
         prepMinutes = integer(form.prepMinutes),
     )

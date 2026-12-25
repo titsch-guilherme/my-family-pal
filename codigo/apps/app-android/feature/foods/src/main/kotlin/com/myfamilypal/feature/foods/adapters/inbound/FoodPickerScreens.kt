@@ -39,17 +39,17 @@ import com.myfamilypal.feature.foods.domain.Macros
 
 /**
  * The two steps of [FoodPicker], as the ingredient of a recipe (Receitas, `ingrediente`). [duplicates]: foods already
- * chosen, refused with a message.
+ * chosen, refused with a message. [searchTitle] and [title]: the name of each step.
  */
 @Composable
-internal fun FoodPickerScreens(state: FoodPicker.State, picker: FoodPicker, title: String, duplicates: Set<String>, snackbar: SnackbarHostState, onDone: (FoodIngredient) -> Unit) {
+internal fun FoodPickerScreens(state: FoodPicker.State, picker: FoodPicker, title: String, duplicates: Set<String>, snackbar: SnackbarHostState, searchTitle: String = stringResource(R.string.recipes_choose_ingredient), error: String? = null, busy: Boolean = false, onDone: (FoodIngredient) -> Unit) {
     BackHandler { picker.back() }
     if (state.foodId == null) {
-        SearchStep(state.search, picker, snackbar)
+        SearchStep(state.search, searchTitle, picker, snackbar)
         return
     }
     when (val food = state.food) {
-        is Load.Ready -> QuantityStep(food.value, title, food.value.foodId in duplicates, picker, snackbar, onDone)
+        is Load.Ready -> QuantityStep(food.value, title, food.value.foodId in duplicates, picker, snackbar, error, busy, onDone)
         else -> FoodsFrame(title, snackbar, onBack = picker::back) {
             if (food is Load.Failed) FoodsLoadError { picker.choose(state.foodId) } else FoodsLoading()
         }
@@ -57,8 +57,9 @@ internal fun FoodPickerScreens(state: FoodPicker.State, picker: FoodPicker, titl
 }
 
 @Composable
-private fun SearchStep(search: FoodPicker.Search, picker: FoodPicker, snackbar: SnackbarHostState) {
-    FoodsFrame(stringResource(R.string.recipes_choose_ingredient), snackbar, onBack = picker::back) {
+private fun SearchStep(search: FoodPicker.Search, title: String, picker: FoodPicker, snackbar: SnackbarHostState) {
+    val res = LocalContext.current.resources
+    FoodsFrame(title, snackbar, onBack = picker::back) {
         val placeholder = stringResource(R.string.foods_search_placeholder)
         MfpField(placeholder, search.text, picker::setText, placeholder = placeholder, kind = MfpFieldKind.Search, leadingIcon = FoodIcons.Search, hideLabel = true)
         when (val r = search.results) {
@@ -70,7 +71,7 @@ private fun SearchStep(search: FoodPicker.Search, picker: FoodPicker, snackbar: 
             } else {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     r.value.forEach { f ->
-                        PickedFood(f.name, f.source, f.verified, FoodsFormat.amount(f.baseAmount, FoodsFormat.unit(f.liquid)), f.perDefault) { picker.choose(f.foodId) }
+                        PickedFood(f.name, f.source, f.verified, FoodsFormat.amount(res, f.baseAmount, f.liquid), f.perDefault) { picker.choose(f.foodId) }
                     }
                 }
             }
@@ -96,16 +97,16 @@ private fun PickedFood(name: String, source: FoodSource, verified: Boolean, size
 }
 
 @Composable
-private fun QuantityStep(food: FoodDetail, title: String, duplicate: Boolean, picker: FoodPicker, snackbar: SnackbarHostState, onDone: (FoodIngredient) -> Unit) {
+private fun QuantityStep(food: FoodDetail, title: String, duplicate: Boolean, picker: FoodPicker, snackbar: SnackbarHostState, error: String?, busy: Boolean, onDone: (FoodIngredient) -> Unit) {
     val res = LocalContext.current.resources
     val measures = DiaryFormat.recordableMeasures(food)
     var measureId by rememberSaveable(food.foodId) { mutableStateOf(food.defaultMeasureId ?: if (food.liquid) "milliliter" else "gram") }
     var quantity by rememberSaveable(food.foodId) { mutableStateOf("") }
     var tried by rememberSaveable(food.foodId) { mutableStateOf(false) }
     val measure = measures.firstOrNull { it.measureId == measureId } ?: measures.first()
-    val typed = DiaryFormat.parseQuantity(quantity)
+    // Grams and milliliters are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
+    val typed = DiaryFormat.parseQuantity(quantity)?.let { FoodUnits.storedQuantity(it, measure.measureId) }
     val ingredient = typed?.let { CompositeRules.ingredient(food, measure, it) }
-    val unit = FoodsFormat.unit(food.liquid)
     val mainLabel = stringResource(R.string.common_main_action)
     FoodsFrame(
         title = title,
@@ -117,11 +118,12 @@ private fun QuantityStep(food: FoodDetail, title: String, duplicate: Boolean, pi
                 MfpButton(stringResource(R.string.nutrition_add), {
                     tried = true
                     if (ingredient != null && !duplicate) onDone(ingredient)
-                }, large = true)
+                }, large = true, busy = busy)
             }
         },
     ) {
-        PickedFood(food.name, food.source, food.verified, FoodsFormat.amount(100.0, unit), food.per100)
+        PickedFood(food.name, food.source, food.verified, FoodsFormat.basis(food.liquid), food.per100)
+        if (error != null) MfpBanner(error, tone = MfpTone.Danger)
         if (duplicate) MfpBanner(stringResource(R.string.foods_duplicate_ingredient), tone = MfpTone.Danger)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             MfpField(
@@ -135,7 +137,7 @@ private fun QuantityStep(food: FoodDetail, title: String, duplicate: Boolean, pi
             Note(
                 stringResource(
                     R.string.recipes_ingredient_values,
-                    FoodsFormat.amount(ingredient.baseAmount, unit), FoodsFormat.num(v.kcal, 0), FoodsFormat.num(v.carbsG, 0), FoodsFormat.num(v.proteinG, 0), FoodsFormat.num(v.fatG, 0),
+                    FoodsFormat.amount(res, ingredient.baseAmount, food.liquid), FoodsFormat.num(v.kcal, 0), FoodsFormat.num(v.carbsG, 0), FoodsFormat.num(v.proteinG, 0), FoodsFormat.num(v.fatG, 0),
                 ),
             )
         }

@@ -142,4 +142,16 @@
     <string name="menu_range_short_two_months">%1$s %2$s a %3$s %4$s</string>
 
     <string name="recipes_in_menu_edit_note">Esta receita está no cardápio de %1$s. Esse cardápio mantém os valores de quando ela entrou; gere de novo para usar a versão nova.</string>
+    <string name="recipes_from_app">Do app</string>
+    <string name="recipes_from_app_note">Receitas prontas do app. Adicione à família para usar no cardápio e editar.</string>
+    <string name="recipes_from_app_recipe_note">Receita do app. Adicione à família para usar no cardápio e mudar os ingredientes.</string>
+    <string name="recipes_in_family">Na família</string>
+    <string name="recipes_add_to_family">Adicionar à família</string>
+    <string name="recipes_view_in_family">Ver na família</string>
+    <string name="recipes_added_to_family">Adicionada à família</string>
+    <string name="recipes_view_from_app">Ver receitas do app</string>
+    <string name="recipes_flexible_quantity">Quantidade flexível</string>
+    <string name="recipes_flexible_quantity_hint">O cardápio pode aumentar ou diminuir este ingrediente para chegar à meta de cada pessoa. Os outros ficam como na receita.</string>
+    <string name="recipes_flexible">Flexível</string>
+    <string name="recipes_flexible_note">O cardápio ajusta os flexíveis à meta de cada pessoa. Aqui estão as quantidades da receita.</string>
 </resources>

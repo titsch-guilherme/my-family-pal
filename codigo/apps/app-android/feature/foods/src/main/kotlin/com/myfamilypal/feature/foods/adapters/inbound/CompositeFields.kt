@@ -38,12 +38,12 @@ import com.myfamilypal.feature.foods.domain.MenuMealGroup
 internal fun CompositeFields(form: FoodForm, editing: Boolean, servingNameError: FieldError?, servingNameModifier: Modifier, onEdit: ((FoodForm) -> FoodForm) -> Unit, onAddIngredient: () -> Unit) {
     val res = LocalContext.current.resources
     val serving = CompositeRules.serving(form.ingredients)
-    val amount = FoodsFormat.amount(serving.amount, "g")
+    val amount = FoodsFormat.amount(res, serving.amount, liquid = false)
     NutriGroup(stringResource(R.string.recipes_ingredients))
     if (form.ingredients.isNotEmpty()) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             form.ingredients.forEach { i ->
-                val quantity = "${FoodsFormat.num(i.quantity, 2)} ${DiaryFormat.measureLabel(res, i.measureName, i.quantity)}"
+                val quantity = DiaryFormat.quantityText(res, i.quantity, i.measureName)
                 MfpListItem(
                     title = i.name,
                     meta = "$quantity · ${FoodsFormat.num(i.values.kcal, 0)} kcal",
@@ -66,9 +66,7 @@ internal fun CompositeFields(form: FoodForm, editing: Boolean, servingNameError:
         // Read as one text when an ingredient changes the sum: serving, calories and macros.
         Panel(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {
             Note(stringResource(R.string.foods_composite_serving, form.servingName.trim().ifEmpty { stringResource(R.string.nutrition_serving) }, amount))
-            Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                BigCalories(serving.values.kcal)
-            }
+            BigCalories(serving.values.kcal)
             Note(stringResource(R.string.foods_macros_line, FoodsFormat.num(serving.values.carbsG, 0), FoodsFormat.num(serving.values.proteinG, 0), FoodsFormat.num(serving.values.fatG, 0)))
         }
     }

@@ -3,8 +3,11 @@ package com.myfamilypal.feature.recipes.adapters.outbound
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.map
-import com.myfamilypal.core.contracts.CommandResult
+import com.myfamilypal.core.contracts.AddRecipeToFamilyBody
+import com.myfamilypal.core.contracts.BaseRecipeDetailDto
+import com.myfamilypal.core.contracts.BaseRecipePageDto
 import com.myfamilypal.core.contracts.CommandAck
+import com.myfamilypal.core.contracts.CommandResult
 import com.myfamilypal.core.contracts.CreateRecipeBody
 import com.myfamilypal.core.contracts.DietaryRestrictionsDto
 import com.myfamilypal.core.contracts.FamilyContracts
@@ -18,6 +21,7 @@ import com.myfamilypal.core.contracts.NutritionContracts as N
 import com.myfamilypal.core.contracts.RecentAndFavoritesDto
 import com.myfamilypal.core.contracts.RecipeDetailDto
 import com.myfamilypal.core.contracts.RecipeIdResult
+import com.myfamilypal.core.contracts.RecipeIngredientDto
 import com.myfamilypal.core.contracts.RecipePageDto
 import com.myfamilypal.core.contracts.RecipeRefBody
 import com.myfamilypal.core.contracts.SetFavoriteItemBody
@@ -26,6 +30,8 @@ import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.NutritionApi
 import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.networking.ReadYourWrites.Companion.withMinVersion
+import com.myfamilypal.feature.recipes.domain.AppRecipeDetail
+import com.myfamilypal.feature.recipes.domain.AppRecipeSummary
 import com.myfamilypal.feature.recipes.domain.FoodDetail
 import com.myfamilypal.feature.recipes.domain.FoodSummary
 import com.myfamilypal.feature.recipes.domain.Macros
@@ -72,25 +78,47 @@ class HttpRecipesGateway @Inject constructor(private val api: ApiClient, private
         )
     }
 
+    /** Every page (50 recipes each): the screen filters the whole list on the device (RF-ALI-RECEITA-001). */
     override suspend fun searchRecipes(familyId: String, text: String?): MfpResult<List<RecipeSummary>> {
         val params = buildMap { put("familyId", familyId); if (!text.isNullOrEmpty()) put("text", text) }
-        return nutrition.query<RecipePageDto>(N.searchRecipes, params).map { page ->
+        return everyPage(params, RecipePageDto::nextCursor, { nutrition.query(N.searchRecipes, it) }) { page ->
             page.items.map { RecipeSummary(it.recipeId, it.name, it.perServing.toDomain(), it.servings, meals(it.meals), it.prepMinutes, it.allergens.orEmpty()) }
         }
+    }
+
+    /** A page that fails is an error, not a shorter list. */
+    private suspend fun <P, T> everyPage(
+        params: Map<String, String>,
+        cursorOf: (P) -> String?,
+        read: suspend (Map<String, String>) -> MfpResult<P>,
+        items: (P) -> List<T>,
+    ): MfpResult<List<T>> {
+        val all = mutableListOf<T>()
+        var cursor: String? = null
+        do {
+            when (val page = read(params + listOfNotNull(cursor?.let { "cursor" to it }))) {
+                is MfpResult.Failure -> return page
+                is MfpResult.Success -> {
+                    all += items(page.value)
+                    cursor = cursorOf(page.value)
+                }
+            }
+        } while (cursor != null)
+        return MfpResult.Success(all)
     }
 
     override suspend fun getRecipe(familyId: String, recipeId: String) =
         nutrition.query<RecipeDetailDto>(N.getRecipe, mapOf("familyId" to familyId, "recipeId" to recipeId)).map { it.toDomain() }
 
     override suspend fun createRecipe(familyId: String, input: RecipeInput): MfpResult<String> {
-        val body = CreateRecipeBody(familyId, input.name, input.servings, input.meals.map { it.wire }, input.ingredients.map { IngredientInputDto(it.foodId, it.measureId, it.quantity) }, input.instructions, input.prepMinutes, appLocale())
+        val body = CreateRecipeBody(familyId, input.name, input.servings, input.meals.map { it.wire }, input.ingredients.map { IngredientInputDto(it.foodId, it.measureId, it.quantity, it.flexible) }, input.instructions, input.prepMinutes, appLocale())
         return nutrition.command<CreateRecipeBody, CommandResult<RecipeIdResult>>(N.createRecipe, body).map { it.result.recipeId }
     }
 
     override suspend fun updateRecipe(familyId: String, recipeId: String, input: RecipeInput): MfpResult<Unit> {
         val body = UpdateRecipeBody(
             familyId, recipeId, input.name, input.servings, input.meals.map { it.wire },
-            input.ingredients.map { IngredientInputDto(it.foodId, it.measureId, it.quantity) },
+            input.ingredients.map { IngredientInputDto(it.foodId, it.measureId, it.quantity, it.flexible) },
             // An emptied text is sent as "" so the service clears it.
             input.instructions.orEmpty(), input.prepMinutes, appLocale(),
         )
@@ -99,6 +127,21 @@ class HttpRecipesGateway @Inject constructor(private val api: ApiClient, private
 
     override suspend fun deleteRecipe(familyId: String, recipeId: String) =
         nutrition.command<RecipeRefBody, CommandAck>(N.deleteRecipe, RecipeRefBody(familyId, recipeId)).map { }
+
+    override suspend fun searchAppRecipes(familyId: String, text: String?): MfpResult<List<AppRecipeSummary>> {
+        val params = buildMap { put("familyId", familyId); if (!text.isNullOrEmpty()) put("text", text); put("locale", appLocale()) }
+        return everyPage(params, BaseRecipePageDto::nextCursor, { nutrition.query(N.searchBaseRecipes, it) }) { page ->
+            page.items.map { AppRecipeSummary(RecipeSummary(it.baseRecipeId, it.name, it.perServing.toDomain(), it.servings, meals(it.meals), allergens = it.allergens.orEmpty()), it.familyRecipeId) }
+        }
+    }
+
+    override suspend fun getAppRecipe(familyId: String, baseRecipeId: String) =
+        nutrition.query<BaseRecipeDetailDto>(N.getBaseRecipe, mapOf("familyId" to familyId, "baseRecipeId" to baseRecipeId, "locale" to appLocale())).map { r ->
+            AppRecipeDetail(RecipeDetail(r.baseRecipeId, r.name, r.servings, meals(r.meals), r.ingredients.map { it.toDomain() }, r.perServing.toDomain(), allergens = r.allergens.orEmpty()), r.familyRecipeId)
+        }
+
+    override suspend fun addAppRecipeToFamily(familyId: String, baseRecipeId: String) =
+        nutrition.command<AddRecipeToFamilyBody, CommandResult<RecipeIdResult>>(N.addRecipeToFamily, AddRecipeToFamilyBody(familyId, baseRecipeId, appLocale())).map { it.result.recipeId }
 
     override suspend fun searchFoods(familyId: String, text: String) =
         nutrition.query<FoodPageDto>(N.searchFoods, mapOf("familyId" to familyId, "text" to text, "locale" to appLocale())).map { page ->
@@ -125,14 +168,15 @@ class HttpRecipesGateway @Inject constructor(private val api: ApiClient, private
 private fun MacrosDto.toDomain() = Macros(kcal, proteinG, carbsG, fatG)
 private fun meals(list: List<String>?) = list.orEmpty().mapNotNull { Meal.of(it) }
 
+private fun RecipeIngredientDto.toDomain() =
+    RecipeIngredient(foodId, name, quantity, values.toDomain(), measureId, measureName, baseAmount, baseUnit == "mL", allergens.orEmpty(), flexible == true)
+
 private fun RecipeDetailDto.toDomain() = RecipeDetail(
     recipeId = recipeId,
     name = name,
     servings = servings,
     meals = meals(meals),
-    ingredients = ingredients.map {
-        RecipeIngredient(it.foodId, it.name, it.quantity, it.values.toDomain(), it.measureId, it.measureName, it.baseAmount, it.baseUnit == "mL", it.allergens.orEmpty())
-    },
+    ingredients = ingredients.map { it.toDomain() },
     perServing = perServing.toDomain(),
     nutrientsPerServing = nutrientsPerServing.orEmpty(),
     partialNutrients = partialNutrients.orEmpty(),
