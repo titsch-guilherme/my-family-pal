@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-RECEITA-010-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-ALI-RECEITA-010
@@ -304,3 +304,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-24 | criada | gerada a partir do RF aprovado |
 | 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/commands/AddRecipeToFamily.v1.json` (novo); Contrato `codigo/contratos/nutrition/events/RecipeCreated.v1.json` (novo); Contrato `codigo/contratos/nutrition/queries/GetBaseRecipe.v1.json` (novo); Contrato `codigo/contratos/nutrition/queries/SearchBaseRecipes.v1.json` (novo); Tela `alimentacao/Receitas` (8a15d005→e99fd27a) |
+| 2026-12-25 | status a fazer → implementada |  |

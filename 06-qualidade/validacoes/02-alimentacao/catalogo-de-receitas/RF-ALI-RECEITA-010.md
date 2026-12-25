@@ -59,16 +59,16 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Ver as receitas do app | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-receita-010.test.ts` | Local (Vitest) | E2 | passou |
-| C01 Ver as receitas do app | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-010.test.tsx` | Local (Vitest) | E2 | passou |
-| C02 Ver uma receita do app | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-receita-010.test.ts` | Local (Vitest) | E2 | passou |
-| C02 Ver uma receita do app | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-010.test.tsx` | Local (Vitest) | E2 | passou |
-| C03 Adicionar à família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-010.test.ts` | Local (Vitest) | E2 | passou |
-| C03 Adicionar à família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-receita-010.test.ts` | Local (Vitest) | E2 | passou |
-| C03 Adicionar à família | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-010.test.tsx` | Local (Vitest) | E2 | passou |
-| C04 A cópia é da família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-010.test.ts` | Local (Vitest) | E2 | passou |
+| C01 Ver as receitas do app | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-receita-010.test.ts` | Local (Vitest) | E3 | passou |
+| C01 Ver as receitas do app | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-010.test.tsx` | Local (Vitest) | E3 | passou |
+| C02 Ver uma receita do app | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-receita-010.test.ts` | Local (Vitest) | E3 | passou |
+| C02 Ver uma receita do app | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-010.test.tsx` | Local (Vitest) | E3 | passou |
+| C03 Adicionar à família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-010.test.ts` | Local (Vitest) | E3 | passou |
+| C03 Adicionar à família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-receita-010.test.ts` | Local (Vitest) | E3 | passou |
+| C03 Adicionar à família | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-010.test.tsx` | Local (Vitest) | E3 | passou |
+| C04 A cópia é da família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-010.test.ts` | Local (Vitest) | E3 | passou |
 | C04 A cópia é da família | web | N/A | N/A — a cópia é do serviço; o web edita a receita da família como qualquer outra (RF-ALI-RECEITA-004) | — | — | — |
-| C05 Receita do app fora do cardápio | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-010.test.ts` | Local (Vitest) | E2 | passou |
+| C05 Receita do app fora do cardápio | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-010.test.ts` | Local (Vitest) | E3 | passou |
 | C05 Receita do app fora do cardápio | web | N/A | N/A — quem escolhe as receitas do cardápio é o gerador do serviço; o web só mostra o que ele devolve | — | — | — |
 
 ## 2. Execuções
@@ -79,6 +79,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `221421785` | Local (Vitest) | passou | branch claude/project-thread-2eoqjc (PR das receitas do app na família, serviço e web); anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-24 | `fdf3af0a9` | Local (Vitest) | passou | PR das receitas do app na família (branch `claude/project-thread-2eoqjc`), com a main dos PRs 315 e 580 e os alimentos do dia a dia; command-side, query-side, módulo `recipes` do web-app e capturas do web refeitas |
+| E3 | 2026-12-25 | `2f656f1b2` | Local (Vitest) | passou | PR das receitas do app na família (branch `claude/project-thread-2eoqjc`), com a main do PR 655; command-side (367) e query-side (327) do `servico-alimentacao`, módulo `recipes` do web-app (56) e capturas do web refeitas |
 
 ## 3. RNF verificados junto
 
