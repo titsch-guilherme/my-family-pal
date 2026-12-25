@@ -27,13 +27,13 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Mesmo código nas duas fontes` | `c21a826d415e156f` | E1 |
 | Cenário | `Nome do produto em português` | `9ba1418ccc23d37f` | E1 |
 | Cenário | `Produto com dados ruins fica fora` | `6881726b4a30b351` | E1 |
-| RN | `RN-ALI-ALIMENTO-022` | `b37368e6f8c738e7` | E8 |
+| RN | `RN-ALI-ALIMENTO-022` | `5995b58bb4b777bd` | E8 |
 | Contrato | `codigo/contratos/nutrition/commands/AddFoodToFamilyCatalog.v1.json` | `c0a34c6246897d96` | E1 |
 | Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `c549be9b9a2e823b` | E7 |
 | Contrato | `codigo/contratos/nutrition/queries/LookupFoodByBarcode.v1.json` | `986eab8274f2b607` | E1 |
 | Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `a656e74fefed95c9` | E1 |
 | Tela | `alimentacao/AdicionarAlimento` | `abb8ffcd6f04b711` | E1 |
-| Tela | `alimentacao/Alimentos` | `93d74113a7a1614b` | E3 |
+| Tela | `alimentacao/Alimentos` | `fa94ae5e082c454e` | E8 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E1 |
@@ -130,6 +130,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V2 | 2026-12-25 | Tela `alimentacao/Alimentos` b02ff1df→93d74113 | — | C01: o protótipo só mudou o formulário do alimento composto (DEC-1675), sem mudar os estados deste RF; C02: o protótipo só mudou o formulário do alimento composto (DEC-1675), sem mudar os estados deste RF; C03: o protótipo só mudou o formulário do alimento composto (DEC-1675), sem mudar os estados deste RF | E3 |
 | V3 | 2026-12-25 | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` 486cb941→c549be9b | C01, C02, C03, C04, C05, C06, C07 | — | E7 |
 | V4 | 2026-12-25 | Cenário `Fonte do produto no detalhe` f3ec0f08→52a33471; RN `RN-ALI-ALIMENTO-022` 9a1fa3c2→b37368e6 | C01, C02, C03, C04, C05, C06, C07 | — | E8 |
+| V5 | 2026-12-25 | RN `RN-ALI-ALIMENTO-022` b37368e6→5995b58b | — | C01: a regra só troca a marca "sugestão" da ALI-P-56 por "decidido em 2026-12-25" (rodada r29); C02: a regra só troca a marca "sugestão" da ALI-P-56 por "decidido em 2026-12-25" (rodada r29); C03: a regra só troca a marca "sugestão" da ALI-P-56 por "decidido em 2026-12-25" (rodada r29); C04: a regra só troca a marca "sugestão" da ALI-P-56 por "decidido em 2026-12-25" (rodada r29); C05: a regra só troca a marca "sugestão" da ALI-P-56 por "decidido em 2026-12-25" (rodada r29); C06: a regra só troca a marca "sugestão" da ALI-P-56 por "decidido em 2026-12-25" (rodada r29); C07: a regra só troca a marca "sugestão" da ALI-P-56 por "decidido em 2026-12-25" (rodada r29) | E8 |
+| V6 | 2026-12-25 | Tela `alimentacao/Alimentos` 93d74113→fa94ae5e | — | C01: o protótipo só mudou o formulário do alimento composto (rodada r30, RF-ALI-ALIMENTO-021), sem mudar os estados deste RF; C02: o protótipo só mudou o formulário do alimento composto (rodada r30, RF-ALI-ALIMENTO-021), sem mudar os estados deste RF; C03: o protótipo só mudou o formulário do alimento composto (rodada r30, RF-ALI-ALIMENTO-021), sem mudar os estados deste RF; C04: o protótipo só mudou o formulário do alimento composto (rodada r30, RF-ALI-ALIMENTO-021), sem mudar os estados deste RF; C05: o protótipo só mudou o formulário do alimento composto (rodada r30, RF-ALI-ALIMENTO-021), sem mudar os estados deste RF; C06: o protótipo só mudou o formulário do alimento composto (rodada r30, RF-ALI-ALIMENTO-021), sem mudar os estados deste RF; C07: o protótipo só mudou o formulário do alimento composto (rodada r30, RF-ALI-ALIMENTO-021), sem mudar os estados deste RF | E8 |
 
 ## 5. Critérios retirados
 

@@ -60,6 +60,24 @@ struct TargetsSplit: View {
     }
 }
 
+/// The split while it does not add up to 100% (RF-ALI-MACRO-009 C02): each macro takes its share of the ring and the
+/// center shows how much the three add up to, as in the web (`UnbalancedSplit`).
+struct UnbalancedSplit: View {
+    let split: PercentSplit
+    let sum: Int
+    var body: some View {
+        func row(_ kind: MfpMacroBar.Kind, _ label: String, _ v: Int) -> MfpMacroSplitRow {
+            MfpMacroSplitRow(kind, label: label, percent: Int((Double(v) * 100 / Double(sum)).rounded()), percentText: Fmt.percent(v), amount: "")
+        }
+        return ZStack(alignment: .leading) {
+            MfpMacroSplit([row(.carbs, T.nutritionCarbs, split.carbs), row(.protein, T.nutritionProtein, split.protein), row(.fat, T.nutritionFat, split.fat)],
+                          label: "\(Fmt.percent(sum)). \(T.nutritionSplitLabel(String(split.carbs), String(split.protein), String(split.fat)))")
+            Text(Fmt.percent(sum)).font(MfpFont.sans(15, .headline, .bold)).foregroundStyle(MfpColor.textPrimary)
+                .frame(width: 96, height: 96).accessibilityHidden(true)
+        }
+    }
+}
+
 /// RF-ALI-MACRO-003 (see), -005 (remove), -012 (stale suggestion); links to change (-001, -002, -004), to the suggested
 /// target (-010) and to the history (-008). Prototype MetaNutricional `ver`, `outroAdulto`, `dependente`, `antiga`, `sem`.
 struct TargetsView: View {
@@ -109,6 +127,8 @@ struct TargetsView: View {
     /// "Última alteração" on one's own target and on a dependent's; another adult's target leaves it out, as the
     /// prototype MetaNutricional `outroAdulto` (DIV-1722).
     static func showsLastChange(isSelf: Bool, dependent: Bool) -> Bool { isSelf || dependent }
+    /// "Calcular uma meta sugerida": never for a dependent, on the own target too (RN-ALI-MACRO-004, DIV-1955).
+    static func offersSuggestion(dependent: Bool) -> Bool { !dependent }
 
     private func dailyPanel(_ s: MemberData<MemberTargets>, _ targets: Targets) -> some View {
         Panel {
@@ -141,7 +161,7 @@ struct TargetsView: View {
                 MfpBanner(T.targetsStaleBanner(s.data.history.first.map { Fmt.shortDate($0.changedAt) } ?? "",
                                                Fmt.num(FoodWeight.shown(s.data.suggestionWeightKg ?? 0), 1),
                                                Fmt.num(FoodWeight.shown(s.data.currentWeightKg ?? 0), 1), FoodWeight.unit),
-                          tone: .warning, onDismiss: nil) {
+                          tone: .warning, glyph: MfpGlyph.refresh, onDismiss: nil) {
                     MfpButton(T.targetsRecalculate, variant: .text, fullWidth: false) { onNavigate(.targetsCalculate) }
                     MfpButton(T.targetsKeep, variant: .text, fullWidth: false) { model.keep(staleKey) }
                 }
@@ -157,7 +177,8 @@ struct TargetsView: View {
                         }
                         VStack(spacing: MfpSpace.s2) {
                             TapRow(title: T.targetsChange) { onNavigate(.targetsEdit) }
-                            TapRow(title: T.targetsCalculateSuggested) { onNavigate(.targetsCalculate) }
+                            // RN-ALI-MACRO-004 (DIV-1955): never for a dependent, not even on the own target.
+                            if TargetsView.offersSuggestion(dependent: s.dependent) { TapRow(title: T.targetsCalculateSuggested) { onNavigate(.targetsCalculate) } }
                             TapRow(title: T.targetsHistory) { onNavigate(.targetsHistory) }
                             DangerRow(title: T.targetsRemove) { model.clearError(); removeOpen = true }
                         }
@@ -196,6 +217,8 @@ struct TargetsEditView: View {
     let model: TargetsModel
     let onBack: () -> Void
     @State private var form: TargetsForm?
+    /// The form came from the suggestion's "Ajustar": its split stays (review of PR 752).
+    @State private var fromDraft = false
     @Environment(\.horizontalSizeClass) private var sizeClass
     private let percentFirst: Bool
 
@@ -221,7 +244,7 @@ struct TargetsEditView: View {
         } dock: { _ in
             FoodsDock(title: T.commonSave, busy: model.busy) {
                 guard var f = form else { return }
-                let input = f.input()
+                let input = f.input(goal: model.goalSplit)
                 form = f
                 if let input { Task { await model.save(input) } }
             }
@@ -230,12 +253,25 @@ struct TargetsEditView: View {
         // Watches the load, not the target: a member without one has nil before and after it (DIV-1303).
         .onChange(of: model.current != nil, initial: true) {
             if form == nil, let s = model.current {
-                var f = TargetsForm(model.takeDraft() ?? s.data.targets)
+                let draft = model.takeDraft()
+                fromDraft = draft != nil
+                var f = TargetsForm(draft ?? s.data.targets)
                 if percentFirst { f.switchMode(toPercent: true) }
                 form = f
             }
         }
         .onChange(of: model.saved) { _, saved in if saved { onBack() } }
+        // The goal's split (DIV-1952); a member without a target starts from it, as the web.
+        .task(id: model.current?.memberId) {
+            guard let s = model.current else { return }
+            await model.loadGoalSplit()
+            if Self.startsFromGoal(targets: s.data.targets, fromDraft: fromDraft, form: form) { form?.restoreSplit(model.goalSplit) }
+        }
+    }
+
+    /// A member without a target starts from the goal's split, unless the form came from "Ajustar" or was already changed.
+    static func startsFromGoal(targets: Targets?, fromDraft: Bool, form: TargetsForm?) -> Bool {
+        targets == nil && !fromDraft && form?.split == DiaryRules.defaultSplit
     }
 
     private func bind(_ key: WritableKeyPath<TargetsForm, String>) -> Binding<String> {
@@ -290,9 +326,12 @@ struct TargetsEditView: View {
                 }
             } else {
                 Text(T.targetsSumNot100).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.dangerFg)
+                // RF-ALI-MACRO-009 C02 (DIV-200): the ring keeps the real proportions and shows the sum in its center.
+                if f.sum > 0 { UnbalancedSplit(split: f.split, sum: f.sum) }
             }
-            if f.split != DiaryRules.defaultSplit {
-                MfpButton(T.targetsRestoreSplit(splitText(DiaryRules.defaultSplit)), variant: .text, glyph: MfpGlyph.refresh) { form?.restoreSplit() }
+            // RN-ALI-MACRO-012 (DIV-1952): the split of the member's weight goal, "Manter peso" without one.
+            if f.split != model.goalSplit {
+                MfpButton(T.targetsRestoreSplit(splitText(model.goalSplit)), variant: .text, glyph: MfpGlyph.refresh) { form?.restoreSplit(model.goalSplit) }
             }
         }
     }
@@ -305,12 +344,15 @@ struct TargetsHistoryView: View {
 
     var body: some View {
         MemberPage(title: T.targetsHistoryTitle, model: model, snackbar: nil, onBack: onBack) { s in
-            VStack(spacing: 4) {
-                ForEach(Array(s.data.history.enumerated()), id: \.offset) { _, h in
+            // 8 pt between the rows, as the prototype `historico`.
+            VStack(spacing: MfpSpace.s2) {
+                ForEach(Array(s.data.history.enumerated()), id: \.offset) { i, h in
                     let t = h.targets
+                    // The first target, set in grams, reads as the prototype: "Meta criada: 250 g C…" (as on Android).
+                    let first = i == s.data.history.count - 1 && !t.percentMode
                     let title: String = {
                         if t.carbsG == nil && t.proteinG == nil && t.fatG == nil { return T.targetsRemovedEntry }
-                        if let total = t.effectiveKcal { return "\(DiaryFmt.kcal(total)) kcal · \(splitText(splitOf(t)))" }
+                        if !first, let total = t.effectiveKcal { return "\(DiaryFmt.kcal(total)) kcal · \(splitText(splitOf(t)))" }
                         return T.targetsCreated(t.carbsG.map(wholeText) ?? "—", t.proteinG.map(wholeText) ?? "—", t.fatG.map(wholeText) ?? "—")
                     }()
                     let meta = [Fmt.shortDate(h.changedAt), s.who(h.changedBy, you: T.diaryYouLower), t.origin == .suggested ? T.targetsSuggestedByGoal : nil]

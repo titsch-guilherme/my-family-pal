@@ -352,6 +352,16 @@ import UIKit
         try await gravar("meta-nutricional-percentual") { TargetsEditView(model: m, onBack: {}, percent: true) }
     }
 
+    /// RF-ALI-MACRO-009 C02 (DIV-200): 50%, 25% and 30% add up to 105%; the ring shows the sum and the screen asks to adjust.
+    @Test("[RF-ALI-MACRO-009] C02 meta-nutricional-soma")
+    func metaSoma() async throws {
+        let m = await FoodsWorld().targets()
+        var f = TargetsForm(nil)
+        f.percentMode = true; f.kcal = "2200"
+        f.pctCarbs = "50"; f.pctProtein = "25"; f.pctFat = "30"
+        try await gravar("meta-nutricional-soma") { TargetsEditView(model: m, onBack: {}, form: f) }
+    }
+
     /// Calcular meta (DEC-748): o objetivo de peso da área de saúde, o ritmo recomendado e o perfil.
     @Test("[RF-ALI-MACRO-010] meta-nutricional-sugerida")
     func metaSugerida() async throws {
