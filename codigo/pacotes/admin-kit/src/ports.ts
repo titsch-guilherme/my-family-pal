@@ -56,6 +56,27 @@ export interface CallCounter {
 
 export type Channel = 'web' | 'api' | 'mcp';
 
+/** One sign-in of an operator with a client (RN-BKO-MCP-007). Every token renewed from it belongs to the same connection. */
+export interface Connection {
+  readonly id: string;
+  readonly operatorId: string;
+  readonly clientId: string;
+  readonly channel: Channel;
+  readonly connectedAt: Date;
+  readonly lastUsedAt: Date;
+}
+
+export interface ConnectionStore {
+  /** Notes the use of a connection, new or known; `false` when it was revoked. */
+  use(connection: Connection): Promise<boolean>;
+  /** The connections of an operator whose session may still be open. */
+  list(operatorId: string, now: Date): Promise<ReadonlyArray<Connection>>;
+  /** From now on `use` refuses it; `false` when the operator has no such connection. */
+  revoke(operatorId: string, id: string): Promise<boolean>;
+  /** From now on `use` refuses every sign-in made until `at`, also one never seen here. Returns how many connections it cut. */
+  revokeAll(operatorId: string, at: Date): Promise<number>;
+}
+
 export interface Reason {
   readonly category: string;
   readonly text: string;
@@ -106,3 +127,12 @@ export interface AuditRecord {
 export interface AuditWriter {
   append(record: AuditRecord): Promise<void>;
 }
+
+/** What was done to one family or account, for its timeline (RN-BKO-VISAO-006). The whole trail is read by servico-backoffice. */
+export interface AuditReader {
+  /** Newest first, only the records before the position `<at>#<id>` when there is one. */
+  about(id: string, before?: string): AsyncIterable<AuditRecord>;
+}
+
+/** The family a record is about, or the account when it has none. */
+export const aboutOf = ({ familyId, target }: AuditRecord): string | undefined => familyId ?? (target?.type === 'family' || target?.type === 'user' ? target.id : undefined);

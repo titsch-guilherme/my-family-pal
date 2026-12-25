@@ -117,20 +117,23 @@ export class DynamoTaskReader implements TaskReader {
   }
 
   async #batch<D>(familyId: string, sortKeys: ReadonlyArray<string>): Promise<D[]> {
-    const docs: D[] = [];
     const unique = [...new Set(sortKeys)];
-    for (let i = 0; i < unique.length; i += BATCH) {
-      let keys: Item[] = unique.slice(i, i + BATCH).map((SK) => ({ PK: familyPk(familyId), SK }));
-      for (let attempt = 1; keys.length > 0; attempt += 1) {
-        // Throttled keys come back in `UnprocessedKeys`; giving up silently would show a done task as not done.
-        if (attempt > MAX_ATTEMPTS) throw new Error('BatchGetItem left unprocessed keys.');
-        if (attempt > 1) await new Promise((resolve) => setTimeout(resolve, 25 * 2 ** attempt));
-        const out = (await this.client.send(
-          new BatchGetCommand({ RequestItems: { [this.table]: { Keys: keys, ConsistentRead: this.#consistent } } }),
-        )) as { Responses?: Record<string, Item[]>; UnprocessedKeys?: Record<string, { Keys?: Item[] }> } | undefined;
-        docs.push(...(out?.Responses?.[this.table] ?? []).map((item) => fromItem<D>(item) as D));
-        keys = out?.UnprocessedKeys?.[this.table]?.Keys ?? [];
-      }
+    const chunks = Array.from({ length: Math.ceil(unique.length / BATCH) }, (_, i) => unique.slice(i * BATCH, (i + 1) * BATCH));
+    return (await Promise.all(chunks.map((chunk) => this.#chunk<D>(familyId, chunk)))).flat();
+  }
+
+  async #chunk<D>(familyId: string, sortKeys: ReadonlyArray<string>): Promise<D[]> {
+    const docs: D[] = [];
+    let keys: Item[] = sortKeys.map((SK) => ({ PK: familyPk(familyId), SK }));
+    for (let attempt = 1; keys.length > 0; attempt += 1) {
+      // Throttled keys come back in `UnprocessedKeys`; giving up silently would show a done task as not done.
+      if (attempt > MAX_ATTEMPTS) throw new Error('BatchGetItem left unprocessed keys.');
+      if (attempt > 1) await new Promise((resolve) => setTimeout(resolve, 25 * 2 ** attempt));
+      const out = (await this.client.send(
+        new BatchGetCommand({ RequestItems: { [this.table]: { Keys: keys, ConsistentRead: this.#consistent } } }),
+      )) as { Responses?: Record<string, Item[]>; UnprocessedKeys?: Record<string, { Keys?: Item[] }> } | undefined;
+      docs.push(...(out?.Responses?.[this.table] ?? []).map((item) => fromItem<D>(item) as D));
+      keys = out?.UnprocessedKeys?.[this.table]?.Keys ?? [];
     }
     return docs;
   }

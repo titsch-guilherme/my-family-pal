@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ApiOperatorPasskeys } from '../src/adapters/outbound/http/api-operator-passkeys.ts';
 import type { OperatorRole } from '../src/domain/contract.ts';
 import { accepted, call, config, connect, fakeApi, fetchInto, operatorWith, preview, problem, REASON, samples, testApp, textOf, toolNamed, tools, type ApiHandler, type Mode } from './helpers.ts';
 
@@ -36,6 +37,33 @@ describe('roles', () => {
     expect(await names()).toContain('submit_catalog_batch');
     roles = ['support'];
     expect(await names()).not.toContain('submit_catalog_batch');
+  });
+});
+
+describe('operator without a passkey', () => {
+  const myOperator = (passkeys: number): ApiHandler => () => ({ body: { operator: { factors: { passkeys, totp: true } } } });
+  const asking = (api: ReturnType<typeof fakeApi>) => connect(testApp({ api: api.client, passkeys: new ApiOperatorPasskeys(api.client) }));
+
+  it('[RF-BKO-ACESSO-002] C01 Configuração obrigatória: no tool answers before the passkey exists', async () => {
+    let passkeys = 0;
+    const api = fakeApi({ AdminGetMyOperator: (request) => myOperator(passkeys)(request) });
+    const client = await asking(api);
+    const args = { familyId: 'f1', reason: REASON };
+    expect(textOf(await call(client, 'get_family', args))).toMatchObject({ code: 'reauth_required', message: expect.stringContaining('crie a passkey') });
+    expect(api.received.map(({ operation }) => operation)).toEqual(['AdminGetMyOperator']);
+
+    // The list gives the reason too: empty, it would look like an operator with no role.
+    await expect(client.listTools()).rejects.toThrow('crie a passkey');
+
+    passkeys = 1;
+    for (let turn = 0; turn < 2; turn += 1) expect((await call(client, 'get_family', args)).isError).toBeFalsy();
+    expect(api.received.map(({ operation }) => operation)).toEqual([...Array(3).fill('AdminGetMyOperator'), 'AdminGetFamily', 'AdminGetFamily']);
+  });
+
+  it('does not run the tool when the API cannot tell', async () => {
+    const api = fakeApi({ AdminGetMyOperator: () => problem(503, 'x') });
+    expect(textOf(await call(await asking(api), 'get_family', { familyId: 'f1', reason: REASON }))).toMatchObject({ code: 'service_unavailable', nextStep: 'wait' });
+    expect(api.received).toHaveLength(1);
   });
 });
 
@@ -272,14 +300,14 @@ describe('transport', () => {
   const LIST = { jsonrpc: '2.0', id: 1, method: 'tools/list' };
   const CALL = { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'get_my_operator', arguments: {} } };
 
-  it.each([['call', CALL], ['list', LIST]])('asks the client to sign in again when the API no longer takes the token (%s)', async (_name, message) => {
+  it.each([['call', CALL], ['list', LIST]])('[RF-BKO-MCP-007] C02 Desconectar: asks the client to sign in again when the API no longer takes the token (%s)', async (_name, message) => {
     const app = testApp({ api: fakeApi({ AdminGetMyOperator: () => problem(401, 'unauthenticated') }).client });
     const response = await post(app, message);
     expect(response.status).toBe(401);
     expect(response.headers.get('www-authenticate')).toContain('error="invalid_token"');
   });
 
-  it('stops at once for an operator who was deactivated', async () => {
+  it('[RF-BKO-MCP-007] C03 Desconectar de outro operador: stops at once for an operator who was deactivated', async () => {
     const app = testApp({ api: fakeApi({ AdminGetMyOperator: () => problem(403, 'operator_inactive', 'Acesso desativado.') }).client });
     expect(textOf(await call(await connect(app), 'get_my_operator'))).toMatchObject({ code: 'operator_inactive', nextStep: 'ask-operator' });
   });

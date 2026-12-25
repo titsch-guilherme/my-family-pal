@@ -17,7 +17,7 @@ const calling = (body: unknown, status = 200) => {
     sent.push(request);
     return Promise.resolve({ status, body, retryAfterSeconds: undefined });
   };
-  const callTool = createCallTool({ api: { send }, budget: new CallBudget(20), approvalUrl: (id) => `https://panel.test/approve/${id}` });
+  const callTool = createCallTool({ api: { send }, passkeys: { has: () => Promise.resolve(true) }, budget: new CallBudget(20), approvalUrl: (id) => `https://panel.test/approve/${id}` });
   const call = async (name: string, args: Record<string, unknown> = {}) =>
     (await callTool({ tool: toolNamed(name), args, operator, correlationId: 'cor-1', traceparent: 'tp' })).answer;
   return { call, sent };

@@ -3,6 +3,7 @@ import { ulid } from '@mfp/service-kit';
 import { approveActionRequest, getActionRequest } from '../application/action-requests.ts';
 import { exportAuditLog, searchAuditLog } from '../application/audit-log.ts';
 import { changeOperatorRoles, deactivateOperator, inviteOperator, resetOperatorFactors, signOutEverywhere } from '../application/commands.ts';
+import { listConnectedClients, revokeConnectedClient } from '../application/connected-clients.ts';
 import { getMyOperator, listOperators } from '../application/queries.ts';
 import { createTestOperatorHandlers, type TestOperatorHandlers } from '../application/test-operators.ts';
 import type { CommandHandlers } from '../adapters/inbound/http/command-routes.ts';
@@ -69,9 +70,11 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
   const clock = overrides.clock ?? { now: () => new Date() };
   const { operators, passkeys, stores, trail, exports, channels } = overrides.adapters ?? (await awsAdapters(config, clock));
   const ids = overrides.ids ?? { next: () => ulid() };
-  const commandDeps = { operators, adminLock: stores.adminLock };
+  const { connections } = stores;
+  const commandDeps = { operators, connections, clock, adminLock: stores.adminLock, activity: stores.activity };
+  const clientDeps = { operators, connections, clients: config.mcpClients, clock };
+  const actionDeps = { confirmations: stores.confirmations, clients: config.mcpClients, clock };
   const auditDeps = { trail, operators, clock };
-  const actionDeps = { confirmations: stores.confirmations, clientNames: config.clientNames, clock };
   const queryDeps = { operators, passkeys, activity: stores.activity, clock };
   return {
     config,
@@ -89,11 +92,13 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
       deactivate: deactivateOperator(commandDeps),
       resetFactors: resetOperatorFactors(commandDeps),
       signOut: signOutEverywhere(commandDeps),
+      revokeClient: revokeConnectedClient(clientDeps),
       exportAuditLog: exportAuditLog({ ...auditDeps, exports }),
     },
     queries: {
       getActionRequest: getActionRequest(actionDeps),
       getMyOperator: getMyOperator(queryDeps),
+      listConnectedClients: listConnectedClients(clientDeps),
       listOperators: listOperators(queryDeps),
       searchAuditLog: searchAuditLog(auditDeps),
     },

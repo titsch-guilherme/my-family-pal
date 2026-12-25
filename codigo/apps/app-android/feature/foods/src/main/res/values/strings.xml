@@ -129,6 +129,8 @@
     <string name="foods_empty_family_body">Search the base catalog or create a food with the values on the label.</string>
     <string name="foods_liquid_hint">liquid, measured in milliliters</string>
     <string name="foods_source_base_verified">Source: base catalog (USDA FoodData Central, public domain), reviewed by our team.</string>
+    <string name="foods_source_off">Source: Open Food Facts (ODbL).</string>
+    <string name="foods_source_off_verified">Source: Open Food Facts (ODbL), reviewed by our team.</string>
     <string name="foods_source_base">Source: USDA FoodData Central (public domain).</string>
     <string name="foods_base_read_only">Base catalog foods can\'t be changed. Add it to the family to use your own measures and mark allergens.</string>
     <string name="foods_add_to_family">Add to the family catalog</string>
@@ -286,6 +288,9 @@
 
     <string name="recipes_lunch_and_dinner">Lunch and dinner</string>
     <string name="recipes_snacks">Snacks</string>
+    <string name="recipes_ingredients">Ingredients</string>
+    <string name="recipes_add_ingredient">Add ingredient</string>
+    <string name="recipes_ingredient">Ingredient</string>
 
     <string name="nutrition_serving">serving</string>
     <string name="nutrition_servings">servings</string>
@@ -309,6 +314,17 @@
     <string name="foods_menu_meals_title">Use on the menu</string>
     <string name="foods_menu_meals_hint">The menu can suggest %1$s in the marked meals, in the default measure. With none marked, it only goes in through the diary.</string>
     <string name="foods_menu_meals_saved">Menu meals saved.</string>
+    <string name="foods_by_ingredients">By ingredients</string>
+    <string name="foods_composite_serving_help">The serving is the sum of the ingredients: %1$s.</string>
+    <string name="foods_composite_serving">%1$s (%2$s)</string>
+    <string name="foods_macros_line">Carbs %1$s g · Protein %2$s g · Fat %3$s g</string>
+    <string name="foods_remove_ingredient">Remove %1$s</string>
+    <string name="foods_duplicate_ingredient">This food is already one of the ingredients.</string>
+    <string name="foods_error_serving_name_required">Enter the serving name.</string>
+    <string name="foods_error_serving_too_large">The ingredients can add up to at most 5 kg.</string>
+    <string name="foods_error_composite_cycle">A food cannot be made of itself.</string>
+    <string name="foods_error_composite_food">The values and allergens of this food come from its ingredients.</string>
+    <string name="foods_error_in_composites">This food is an ingredient of %1$s. Take it out before deleting.</string>
     <string name="foods_edit_food">Edit food</string>
     <string name="foods_diet_badge_vegan">Vegan</string>
     <string name="foods_diet_badge_vegetarian">Vegetarian</string>
@@ -367,6 +383,11 @@
     <string name="targets_last_change">Last change: %1$s · %2$s</string>
 
     <string name="restrictions_health_notice">Warnings depend on the data entered for each food and do not replace medical guidance.</string>
+
+    <string name="recipes_ingredient_values">%1$s = %2$s kcal · C %3$s g · P %4$s g · F %5$s g</string>
+    <string name="recipes_food_line">%1$s · %2$s · %3$s kcal</string>
+    <string name="recipes_family_catalog">Family</string>
+    <string name="recipes_choose_ingredient">Choose the ingredient</string>
 
     <string name="foods_error_in_recipes">This food is in the recipes %1$s. Take it out of them before deleting.</string>
 </resources>

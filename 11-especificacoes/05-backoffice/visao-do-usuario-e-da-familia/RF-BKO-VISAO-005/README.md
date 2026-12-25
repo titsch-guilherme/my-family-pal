@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-VISAO-005
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/visao-do-usuario-e-da-familia]
 afeta: [servico-identidade-familia, servico-alimentacao, servico-saude, web-admin-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-VISAO-005 — Revelar dado sensível com motivo
@@ -17,10 +17,10 @@ Requisito: [RF-BKO-VISAO-005](../../../../01-requisitos-funcionais/05-backoffice
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | em implementação | bloqueada |
-| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | em implementação | bloqueada |
-| `servico-saude` | [servico-saude.md](servico-saude.md) | em implementação | bloqueada |
-| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | bloqueada |
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | em implementação | pronta |
+| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | em implementação | pronta |
+| `servico-saude` | [servico-saude.md](servico-saude.md) | em implementação | pronta |
+| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

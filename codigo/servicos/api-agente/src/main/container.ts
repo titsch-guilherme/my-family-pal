@@ -109,9 +109,9 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
     handlers: {
       getAssistantStart: getAssistantStartHandler({ members, availability, hasPhotos: photos !== undefined }),
       createAttachmentUpload: createAttachmentUploadHandler({ members, clock, newId: ulid, photos }),
-      conversations: createConversationHandlers({ conversations, clock }),
+      conversations: createConversationHandlers({ members, conversations, clock }),
       listMyActions,
-      rateMessage: rateMessageHandler({ conversations, clock }),
+      rateMessage: rateMessageHandler({ members, conversations, clock }),
       resolvePendingAction: resolvePendingActionHandler({ members, conversations, clock, actions, commands, controls }),
       undoAction: undoActionHandler({ members, conversations, clock, actions, commands }),
       sendMessage: sendMessageHandler({

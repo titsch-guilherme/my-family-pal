@@ -70,7 +70,7 @@ DEFS = {
 }
 DEFS["baseFood"]["properties"]["origin"] = DEFS["baseOrigin"]
 DEFS["baseFoodChanges"]["minProperties"] = 1
-# Names of the loaded sources go past the 80 characters of a family food; an operator's correction keeps the 80.
+# Names of the loaded sources go past the 80 characters of a family food; a new name an operator gives keeps the 80.
 DEFS["baseFood"]["properties"]["name"] = {"type": "string", "minLength": 1, "maxLength": 200}
 # Measures of the loaded sources: names up to 60 characters and a whole turkey of 5.7 kg. A family's own measure keeps 40 and 5,000.
 _BASE_MEASURES = json.loads(json.dumps(_FOOD_FIELDS["measures"]))
@@ -81,6 +81,10 @@ for _def in ("baseFood", "baseFoodChanges"):
 # `null` takes the brand or the barcode off the item.
 for _field in ("brand", "barcode"):
     DEFS["baseFoodChanges"]["properties"][_field] = {"oneOf": [_FOOD_FIELDS[_field], {"type": "null"}]}
+# A suggestion makes a new item: its name is a new one.
+DEFS["suggestionEdits"] = json.loads(json.dumps(DEFS["baseFoodChanges"]))
+# A line of a batch brings back the name the export wrote, whatever its size: the 80 are checked when the name changes.
+DEFS["baseFoodChanges"]["properties"]["name"] = dict(_FOOD_FIELDS["name"], maxLength=200, description="Nome novo: 1 a 80 caracteres, sem espaços nas pontas. O nome que o item já tem é aceito como está, até 200.")
 DEFS["batchLine"] = _o({"op": {"type": "string", "enum": ["create", "update", "deactivate", "reactivate", "verify"]},
                         "baseFoodId": _ID, "barcode": DEFS["barcode"], "origin": DEFS["baseOrigin"], "fields": DEFS["baseFoodChanges"]}, ["op"])
 DEFS["capException"] = _o({"familyId": _ID, "familyName": {"type": "string", "maxLength": 120}, "monthlyCapUsd": DEFS["usd"],
@@ -164,7 +168,7 @@ op(kind="Q", svc="family", name="AdminGetFamily", desc="Ficha da família: estad
 op(kind="Q", svc="family", name="AdminGetFamilyTimeline", desc="Linha do tempo da família e das contas: eventos dos três serviços e ações da equipe, do mais recente, sem valores sensíveis; últimos 12 meses.",
    roles=R_SAL, reason=True, cls="read", tool="get_family_timeline",
    params=obj({"familyId": ID, "userId": ID, "types": arr(enum("account", "family", "nutrition", "health", "team"), 5), "cursor": d("cursor")}, []),
-   result=obj({"items": arr(obj({"at": DT, "type": enum("account", "family", "nutrition", "health", "team"), "event": s(80), "summaryKey": s(120), "actor": obj({"type": enum("user", "operator", "system", "agent"), "name": nullable(s(120))}), "channel": nullable(enum("app", "web", "agent", "api", "mcp")), "subjectMemberId": nullable(ID)}, ["at", "type", "event", "summaryKey", "actor"]), 50), "nextCursor": nullable(d("cursor"))}),
+   result=obj({"items": arr(obj({"at": DT, "type": enum("account", "family", "nutrition", "health", "team"), "event": s(80), "summaryKey": s(120), "actor": obj({"type": enum("user", "operator", "system", "agent"), "name": nullable(s(120))}), "channel": nullable(enum("app", "web", "agent", "api", "mcp")), "subjectMemberId": nullable(ID), "reason": nullable(d("reason"))}, ["at", "type", "event", "summaryKey", "actor"]), 50), "nextCursor": nullable(d("cursor"))}),
    rfs=["RF-BKO-VISAO-006"], extra_desc="`familyId` ou `userId` (um dos dois).")
 op(kind="C", svc="family", name="AdminRevealSensitiveData", desc="Revela por 30 minutos, para o operador, os dados sensíveis de um membro (saúde ou dependente), em todos os canais.",
    roles=R_SA, reason=True, cls="reversible", tool="reveal_sensitive_data",
@@ -292,7 +296,7 @@ op(kind="Q", svc="nutrition", name="AdminListFoodSuggestions", desc="Fila de pro
    result=obj({"items": arr(obj({"suggestionId": ID, "barcode": nullable(d("barcode")), "name": s(120), "brand": nullable(s(80)), "energyKcalPer100": {"type": "number", "minimum": 0}, "proteinGPer100": {"type": "number", "minimum": 0}, "carbsGPer100": {"type": "number", "minimum": 0}, "fatGPer100": {"type": "number", "minimum": 0}, "state": enum("solid", "liquid"), "familiesCount": {"type": "integer", "minimum": 1}, "firstSeenAt": DT, "possibleDuplicateOf": nullable(ID)}, ["suggestionId", "name", "state", "familiesCount", "firstSeenAt", "possibleDuplicateOf"]), 100), "nextCursor": nullable(d("cursor"))}),
    rfs=["RF-BKO-CATBASE-006"])
 op(kind="C", svc="nutrition", name="AdminReviewFoodSuggestions", desc="Aprova (cria item `sugestao-revisada`), rejeita (com motivo) ou junta com um item existente uma ou várias sugestões; várias de uma vez viram um lote.", roles=R_CA, reason=True, cls="no-undo", tool="review_food_suggestions",
-   body=obj({"decisions": arr(obj({"suggestionId": ID, "decision": enum("approve", "reject", "duplicate"), "duplicateOf": ID, "edits": d("baseFoodChanges")}, ["suggestionId", "decision"]), 1000, 1)}),
+   body=obj({"decisions": arr(obj({"suggestionId": ID, "decision": enum("approve", "reject", "duplicate"), "duplicateOf": ID, "edits": d("suggestionEdits")}, ["suggestionId", "decision"]), 1000, 1)}),
    result=obj({"approved": INT0, "rejected": INT0, "merged": INT0, "batchId": nullable(ID)}), events=["EVT-BaseFoodChanged"], rfs=["RF-BKO-CATBASE-006"])
 op(kind="E", svc="nutrition", name="BaseFoodChanged", desc="Item do catálogo base criado, corrigido, desativado, reativado ou verificado (nova versão); receitas que usam o item recalculam.", data=obj({"baseFoodId": ID, "version": {"type": "integer", "minimum": 1}, "change": enum("created", "updated", "deactivated", "reactivated", "verified"), "batchId": nullable(ID)}), rfs=["RF-BKO-CATBASE-005"])
 op(kind="E", svc="nutrition", name="CatalogBatchApplied", desc="Lote do catálogo base terminou de aplicar (inclui o lote inverso do desfazer).", data=obj({"batchId": ID, "kind": enum("change", "undo", "suggestions"), "applied": INT0, "skipped": INT0}), rfs=["RF-BKO-CATBASE-003", "RF-BKO-CATBASE-007"])
@@ -377,7 +381,7 @@ op(kind="Q", svc="backoffice", name="AdminGetActionRequest", desc="A ação que 
    params=obj({"requestId": s(128)}), result=obj({"requestId": s(128), "client": s(80), "operation": s(80), "target": obj({"label": s(120)}), "effect": s(500), "reason": nullable(d("reason")), "approved": BOOL, "expiresAt": DT}), rfs=["RF-BKO-MCP-004", "RF-BKO-ACESSO-004"])
 op(kind="C", svc="backoffice", name="AdminApproveActionRequest", desc="Aprova com a passkey uma ação pedida por um cliente MCP. Vale só para aquele pedido, uma vez, até ele vencer; quem executa é o cliente, ao confirmar de novo.", roles=R_ALL, reason=False, cls="config", web_only=True,
    body=obj({"requestId": s(128)}), result=obj({"client": s(80), "expiresAt": DT}), events=[], rfs=["RF-BKO-MCP-004", "RF-BKO-ACESSO-004"])
-CLIENT = obj({"connectionId": ID, "operatorId": ID, "operatorName": s(120), "client": s(80), "kind": enum("frontend", "api", "mcp"), "device": nullable(s(120)), "connectedAt": DT, "lastUsedAt": nullable(DT)}, ["connectionId", "operatorId", "operatorName", "client", "kind", "connectedAt", "lastUsedAt"])
+CLIENT = obj({"connectionId": ID, "operatorId": ID, "operatorName": s(120), "client": s(80), "kind": enum("frontend", "api", "mcp"), "device": nullable(s(120)), "connectedAt": DT, "lastUsedAt": nullable(DT), "current": BOOL}, ["connectionId", "operatorId", "operatorName", "client", "kind", "connectedAt", "lastUsedAt", "current"])
 op(kind="Q", svc="backoffice", name="AdminListConnectedClients", desc="Conexões de clientes (frontend, scripts, clientes MCP): do próprio operador; de todos, para o administrador da plataforma.", roles=R_ALL, reason=False, cls="read", tool="list_connected_clients",
    params=obj({"operatorId": ID, "cursor": d("cursor")}, []), result=obj({"items": arr(CLIENT, 100), "registeredClients": arr(obj({"client": s(80), "kind": enum("api", "mcp"), "redirect": nullable(s(200))}), 20), "nextCursor": nullable(d("cursor"))}),
    rfs=["RF-BKO-MCP-007"])

@@ -187,7 +187,7 @@ describe('the cap exception', () => {
     await userEvent.clear(cap);
     if (typed) await userEvent.type(cap, typed);
     await press('Salvar exceção');
-    expect((await screen.findByRole('alert')).textContent).toBe('O teto precisa ficar entre USD 0,50 e USD 20,00');
+    expect((await within(await dialog()).findByRole('alert')).textContent).toBe('O teto precisa ficar entre USD 0,50 e USD 20,00');
     expect(calls).toEqual([]);
   });
 
@@ -291,7 +291,7 @@ describe('the pause', () => {
     const reason = within(await dialog()).getByRole('textbox', { name: 'Motivo' });
     await userEvent.clear(reason);
     await press('Pausar', within(await dialog()));
-    expect((await screen.findByRole('alert')).textContent).toBe('Informe o motivo.');
+    expect((await within(await dialog()).findByRole('alert')).textContent).toBe('Informe o motivo.');
     expect(calls).toEqual([]);
     await userEvent.type(reason, 'caso 4911');
     await press('Pausar', within(await dialog()));

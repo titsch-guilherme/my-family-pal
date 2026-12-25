@@ -33,9 +33,11 @@ export const getMyOperator =
     const now = clock.now();
     const { operatorId } = session.operator;
     // Only the token of the web may ask Cognito for the passkeys: the one of an AI client has no access to the account.
-    const counted = session.channel === 'web' ? await passkeys.count(accessToken) : (await activity.get(operatorId))?.passkeys;
-    const current = { lastAccessAt: now, passkeys: counted ?? 0 };
-    await activity.put(operatorId, current);
+    // It writes only the access: the zero it read could erase what the dashboard counts meanwhile, and lock the client out.
+    const isWeb = session.channel === 'web';
+    const counted = isWeb ? await passkeys.count(accessToken) : ((await activity.get(operatorId))?.passkeys ?? 0);
+    await activity.note(operatorId, { lastAccessAt: now, ...(isWeb ? { passkeys: counted } : {}) });
+    const current = { lastAccessAt: now, passkeys: counted };
     return {
       operator: view(session.operator, current),
       channel: session.channel,

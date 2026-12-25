@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-ACAO-002
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acoes-de-familia]
 afeta: [servico-identidade-familia, web-admin-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-ACAO-002 — Bloquear e desbloquear família
@@ -17,8 +17,8 @@ Requisito: [RF-BKO-ACAO-002](../../../../01-requisitos-funcionais/05-backoffice/
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | em implementação | bloqueada |
-| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | bloqueada |
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | em implementação | pronta |
+| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 

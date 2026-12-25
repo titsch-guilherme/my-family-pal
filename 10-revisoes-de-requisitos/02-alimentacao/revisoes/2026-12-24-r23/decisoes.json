@@ -1,0 +1,35 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-24-r23",
+  "gerado_em": "2026-12-24T18:28:42",
+  "exportado_em": "2026-12-24T18:33:18Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread \"Fazer os itens da alimentação da lista\" em 2026-12-24 18:33 UTC (\"r23 aprovado\"), em resposta à mensagem com a rodada e os três itens. Arquivo montado pela thread a partir dessa aprovação.",
+  "itens": {
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2a6fc8e86b1c570a",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "TELA:alimentacao/Alimentos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cab9c0f0cf3031b3",
+      "tipo": "TELA",
+      "id": "alimentacao/Alimentos",
+      "titulo": "Alimentos"
+    },
+    "TELA:alimentacao/MetaNutricional": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8159be00175bf881",
+      "tipo": "TELA",
+      "id": "alimentacao/MetaNutricional",
+      "titulo": "Meta nutricional"
+    }
+  }
+}
