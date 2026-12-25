@@ -22,3 +22,4 @@ status: ativo
 - 2026-12-24 12:35 UTC: r22 aprovada pelo Guilherme (2 itens: `FichaFamilia`, textos), registrada e propagada.
 - 2026-12-25 20:40 UTC: r23 aprovada pelo Guilherme (7 itens: textos da Trilha, `BKO-P-26`, troca da passkey em Minha conta), registrada.
 - **Trilha e troca de passkey, num PR só:** cada operação com o próprio nome na Trilha, o nome do alvo adulto (DEC-1415) e a parte "Passkeys" em Minha conta (`RF-BKO-ACESSO-008` C01 e C04, DEC-1414). Falta a jornada do C01, que espera o deploy em dev.
+- **Registro na trilha (`RF-BKO-AUDIT-001`):** a revisão do PR 783 pediu o requisito no portão. Ganhou registro de validação e testes nos três serviços, no painel e no MCP, e a trilha passou a guardar a família das ações numa conta (DIV-1408).
