@@ -120,6 +120,25 @@ describe('RF-SAU-EXERCICIO-002 Detalhe do exercício', () => {
     // 14 × (1 + 12/30) = 19,6 -> 19,5 (arredondado a 0,5 kg)
     expect(last.items).toEqual([expect.objectContaining({ sessionId: 'S2', estimatedOneRepMaxKg: 19.5 })]);
   });
+
+  it('[RF-SAU-EXERCICIO-002] C03 Como o tempo é contado (proposta, 2026-12-24)', async () => {
+    const h = await makeHarness();
+    await h.save(
+      customExercise('X-OLD', 'Cadeirinha antiga', { logType: 'duration' }),
+      customExercise('X-TRAIL', 'Trilha', { logType: 'distance_duration' }),
+      customExercise('X-ROW', 'Remo da garagem', { logType: 'duration', timerMode: 'stopwatch' }),
+      workout('W1', 'guilherme', 'Cardio e core', ['running', 'plank', 'X-ROW', 'dumbbell-pullover'].map((exerciseId) => ({ exerciseId }))),
+    );
+    const modeOf = async (exerciseId: string) => (await h.ok<{ timerMode?: string }>(PEOPLE.guilherme, 'GetExercise', { exerciseId })).timerMode;
+    expect([await modeOf('plank'), await modeOf('running'), await modeOf('dumbbell-pullover')]).toEqual(['countdown', 'stopwatch', undefined]);
+    // Exercícios da família de antes do modo: duração conta para baixo; distância e tempo, para cima.
+    expect([await modeOf('X-OLD'), await modeOf('X-TRAIL'), await modeOf('X-ROW')]).toEqual(['countdown', 'stopwatch', 'stopwatch']);
+
+    const detail = await h.ok<{ exercises: Array<{ timerMode?: string }> }>(PEOPLE.guilherme, 'GetWorkout', { workoutId: 'W1' });
+    expect(detail.exercises.map((e) => e.timerMode)).toEqual(['stopwatch', 'countdown', 'stopwatch', undefined]);
+    const found = await search(h, { text: 'cadeirinha antiga' });
+    expect(found[0]).toMatchObject({ exerciseId: 'X-OLD', timerMode: 'countdown' });
+  });
 });
 
 const sixSessions = (h: Harness, memberId = 'guilherme') =>

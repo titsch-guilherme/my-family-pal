@@ -5,6 +5,7 @@ import com.myfamilypal.core.config.AppConfig
 import com.myfamilypal.core.config.Environment
 import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.MfpHttpClient
+import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.feature.foods.adapters.outbound.HttpFoodsGateway
 import com.myfamilypal.feature.foods.domain.FoodInput
@@ -37,7 +38,7 @@ class HttpFoodsGatewayTest {
         }
         val api = ApiClient(MfpHttpClient.create(AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true), FakeSessionProvider(), engine, timeZone = { "America/Sao_Paulo" }))
 
-        val result = HttpFoodsGateway(api).createFood("FAM-1", FoodInput("Filé de frango", liquid = false, values = Macros(kcal = 110.0, proteinG = 23.0, carbsG = 0.0, fatG = 2.0)))
+        val result = HttpFoodsGateway(api, ReadYourWrites()).createFood("FAM-1", FoodInput("Filé de frango", liquid = false, values = Macros(kcal = 110.0, proteinG = 23.0, carbsG = 0.0, fatG = 2.0)))
 
         assertIs<MfpResult.Success<String>>(result)
         val values = Json.parseToJsonElement(sent).jsonObject.getValue("values").jsonObject
@@ -57,7 +58,7 @@ class HttpFoodsGatewayTest {
         try {
             for ((device, sent) in listOf("pt-BR" to "pt-BR", "en-US" to "en-US")) {
                 Locale.setDefault(Locale.forLanguageTag(device))
-                HttpFoodsGateway(api).listRecentAndFavoriteItems("FAM-1", "MEM-1")
+                HttpFoodsGateway(api, ReadYourWrites()).listRecentAndFavoriteItems("FAM-1", "MEM-1")
                 assertEquals(sent, locale)
             }
         } finally {
