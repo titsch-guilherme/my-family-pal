@@ -1,4 +1,4 @@
-import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryConfirmationStore, MemoryReveals, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
+import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryConfirmationStore, MemoryConnectionStore, MemoryReveals, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
 import { buildAdminApp } from '../src/main/admin-app.ts';
 import { FAMILY, commandUrl, makeHarness, minutes, testConfig } from './helpers.ts';
@@ -21,7 +21,7 @@ export const makeAdminHarness = async () => {
       directory,
       reveals,
       idempotencyStore: new InMemoryIdempotencyStore(),
-      admin: { claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, confirmations: new MemoryConfirmationStore(), trail, clock, ids },
+      admin: { claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, confirmations: new MemoryConfirmationStore(), connections: new MemoryConnectionStore(), trail, clock, ids },
     },
     { logStream: { write: (line) => void logs.push(line) } },
   );
