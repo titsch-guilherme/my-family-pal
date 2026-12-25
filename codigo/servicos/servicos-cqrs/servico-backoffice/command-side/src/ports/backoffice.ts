@@ -1,4 +1,4 @@
-import type { AuditRecord, AuditWriter, ConfirmationStore, Operator, OperatorAccounts, OperatorRole } from '@mfp/admin-kit/core';
+import type { AuditRecord, AuditWriter, CallCounter, ConfirmationStore, Operator, OperatorAccounts, OperatorRole } from '@mfp/admin-kit/core';
 import type { IdempotencyStore } from '@mfp/service-kit';
 
 /** What only reads the operators' pool. */
@@ -83,6 +83,7 @@ export interface ExportStore {
 
 export interface ControlStores {
   readonly activity: ActivityStore;
+  readonly calls: CallCounter;
   readonly confirmations: ConfirmationStore;
   readonly adminLock: AdminLock;
   readonly idempotency: IdempotencyStore;

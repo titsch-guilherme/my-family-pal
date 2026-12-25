@@ -39,6 +39,18 @@ describe('rules of the tools', () => {
     expect(upload).toMatchObject({ code: 'idempotency-key-reuse' });
   });
 
+  it('[RF-BKO-USOIA-001] C01 Tela de parâmetros: gives the values in force, with who changed them and the exceptions', async () => {
+    const change = { at: '2026-12-01T12:00:00.000Z', by: 'Rafa' };
+    const settings = { monthlyCapUsd: 3, requestLimits: { toolCalls: 12 }, exceptions: [{ familyId: 'f1', monthlyCapUsd: 5 }], lastChanges: { monthlyCap: change } };
+    expect((await callWith(settings, 'get_assistant_usage_settings', {})).answer).toMatchObject({ kind: 'result', data: settings });
+    expect(Object.keys(toolNamed('get_assistant_usage_settings').resultSchema?.properties ?? {})).toEqual(expect.arrayContaining(Object.keys(settings)));
+  });
+
+  it('[RF-BKO-USOIA-001] C02 Leitura não pode alterar: the reading role sees the values and no tool that changes them', () => {
+    expect(isForRoles(toolNamed('get_assistant_usage_settings'), ['read-only'])).toBe(true);
+    for (const name of ['set_assistant_monthly_cap', 'set_assistant_request_limits']) expect(isForRoles(toolNamed(name), ['read-only']), name).toBe(false);
+  });
+
   it('[RF-BKO-ACESSO-004] C01 sends the operator to the passkey when the API holds the deletion of an account', async () => {
     const callTool = createCallTool({
       api: { send: () => Promise.resolve({ status: 401, body: { code: 'reauth_required' }, retryAfterSeconds: undefined }) },

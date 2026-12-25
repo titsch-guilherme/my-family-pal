@@ -2,7 +2,7 @@
 // import it. The build of the services fails if it reaches a Lambda bundle.
 import type { ClaimsSource } from '../http/session-hook.ts';
 import type { Operator } from '../operator.ts';
-import type { AuditRecord, AuditWriter, Confirmation, ConfirmationStore, OperatorAccounts } from '../ports.ts';
+import type { AuditRecord, AuditWriter, CallCounter, Confirmation, ConfirmationStore, OperatorAccounts } from '../ports.ts';
 import type { Reveals } from '../reveal.ts';
 
 /** Header (JSON) with the claims of the access token in local runs and tests. */
@@ -52,6 +52,21 @@ export class MemoryAuditWriter implements AuditWriter {
   append(record: AuditRecord): Promise<void> {
     this.records.push(record);
     return Promise.resolve();
+  }
+}
+
+export class MemoryCallCounter implements CallCounter {
+  readonly #counts = new Map<string, number>();
+
+  add(subject: string, now: Date): Promise<{ readonly inSecond: number; readonly inDay: number }> {
+    const instant = now.toISOString();
+    return Promise.resolve({ inSecond: this.#count(`${subject}#${instant.slice(0, 19)}`), inDay: this.#count(`${subject}#${instant.slice(0, 10)}`) });
+  }
+
+  #count(key: string): number {
+    const count = (this.#counts.get(key) ?? 0) + 1;
+    this.#counts.set(key, count);
+    return count;
   }
 }
 

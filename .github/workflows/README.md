@@ -14,7 +14,7 @@ Estrutura **planejada** dos workflows do GitHub Actions. Decisão: [ADR-0036](..
 
 ## Arquivos previstos
 
-| Arquivo | Tipo | Caminhos que o acionam (job `changes`) | Resumo |
+| Arquivo | Tipo | Caminhos que o acionam | Resumo |
 |---|---|---|---|
 | `ci-web-app.yml` | CI | `codigo/apps/web-app/**`, pacotes web, contratos, base | **Ativo** (2026-12-14, cr01 TRV-011). Um job só (`resultado`, `DEC-1691`): shell, cada remote e os pacotes web, achados pelo caminho; typecheck, test, lint (arquitetura, onde existe), build. Chamado também pelo `deploy-dev`. A fazer: contrato de remote, bundle, E2E headless |
 | `ci-e2e.yml` | CI | todo PR e `push` em `main` | **Ativo** (2026-12-14, ADR-0066). Job `caixa-preta`: roda `check-black-box.mjs` de `codigo/e2e-mobile` (com `--base` no PR: a lista LEGACY de fluxos mock só diminui; fluxo fora dela tem de entrar com a conta de teste) e de `codigo/e2e-web`. Só lê arquivos, sem aparelho nem segredo. |
@@ -34,12 +34,14 @@ Estrutura **planejada** dos workflows do GitHub Actions. Decisão: [ADR-0036](..
 | `_cdk-deploy.yml` | Reutilizável | — | **Ativo.** Decifra o `cdk.out`, roda `verificar-sem-mock` nele (em prod, também os interruptores do login de teste do ADR-0066 desligados), OIDC `mfp-ci-deploy` da conta alvo, `cdk deploy` do assembly pronto |
 | `android-release.yml` | Release | `push` em `main` que toca o app Android (dev) ou `workflow_dispatch` (dev ou prod) | **Ativo** (ADR-0057). Build assinado: `devRelease` para o Firebase App Distribution (`dev-testers`) e, em prod, o AAB `prodRelease` como artefato para a Play Console e o APK `prodRelease` para o App Distribution do projeto de prod (`prod-testers`, DEC-455). Antes de distribuir: `verifyArchitecture`, os testes JVM (`testDevDebugUnitTest`, cr01 TRV-011), `NoTestSignInInProdTest` (prod) e `verificar-sem-mock` no APK/AAB ([ADR-0067](../../03-arquitetura/01-sistema/02-decisoes-adr/0067-nenhum-codigo-simulado-em-artefatos-de-dev-e-prod.md)) |
 | `deploy-platform.yml` | Deploy | `workflow_dispatch` (`org`, `security`, `shared`) | **Ativo.** Synth, `cdk diff` no resumo, aprovação no Environment `org` ou `platform`, deploy |
+| `publicar-carga.yml` | Carga | `workflow_dispatch` (versão `AAAA-MM-DD.N`) | **Ativo.** Gera a carga dos produtos de marca a partir do export do dia do Open Food Facts e grava no bucket de cargas da `mfp-shared`, com aprovação no Environment `platform` (ADR-0074, `DEC-1711`). O manifesto sai como artefato da execução e entra no repositório por PR; nada chega a um ambiente por aqui |
 | `_frontend-deploy.yml` | Reutilizável | — | `s3 sync` com cache correto, `config.json`, invalidação |
 
 ## Regras
 
 - Runner **Linux** em todos; nenhum runner macOS e nenhum emulador/simulador. Testes com dispositivo, builds iOS e builds de loja são **locais**, com evidência no PR (templates em [`../PULL_REQUEST_TEMPLATE/`](../PULL_REQUEST_TEMPLATE/)).
 - Apps móveis **não** têm workflow de deploy: distribuição pela Play Console e pelo TestFlight a partir da máquina do desenvolvedor.
-- Filtro de caminho por job `changes` (não por `on.paths`); job final `resultado` sempre reporta e é o check obrigatório. Ele usa `if: ${{ !cancelled() }}`, não `always()`: com `always()`, a execução cancelada por um push mais novo continua na fila até conseguir um runner para esse job. Suíte nova segue igual.
+- Suíte nova nasce num job só, `resultado`, que sempre reporta e é o check obrigatório: um passo olha os caminhos (não `on.paths`) e os seguintes usam `if: ${{ !cancelled() && steps.filter.outputs.<saída> == 'true' }}` (`DEC-1691` e `DEC-1692`). O `ci-infra` e o `ci-app-android` mantêm os jobs `changes`, de verificação e `resultado`; neles, o `resultado` usa `if: ${{ !cancelled() }}`, não `always()`: com `always()`, a execução cancelada por um push mais novo continua na fila até conseguir um runner para esse job.
+- Na `main`, nenhuma suíte cancela a execução em andamento: `cancel-in-progress: ${{ github.event_name == 'pull_request' }}`. Uma roda até o fim e só a mais nova espera, com as mudanças das que ela substituiu (`DEC-1693`).
 - Ações de terceiros fixadas por SHA; `permissions:` mínimas; OIDC sem chaves de acesso (ADR-0009).
 - Prefixo `_` = reutilizável (`workflow_call`); `ci-<componente>` usa o nome do componente igual ao das demais pastas.

@@ -114,11 +114,18 @@
           "minLength": 1,
           "maxLength": 254
         },
-        "loginProvider": {
-          "type": "string",
-          "enum": [
-            "google"
-          ]
+        "loginProviders": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "google",
+              "password"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 2,
+          "uniqueItems": true
         },
         "createdAt": {
           "oneOf": [
@@ -301,7 +308,7 @@
         "userId",
         "name",
         "email",
-        "loginProvider",
+        "loginProviders",
         "createdAt",
         "lastAccessAt",
         "status",

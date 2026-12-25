@@ -74,7 +74,8 @@ export class BackofficeStack extends Stack {
         authorizerError: '$context.authorizer.error',
       }),
     };
-    stage.defaultRouteSettings = { throttlingBurstLimit: 50, throttlingRateLimit: 20 };
+    // Of all the operators together. Each one has a limit of its own in the services (RN-BKO-API-006), which must come first.
+    stage.defaultRouteSettings = { throttlingBurstLimit: 200, throttlingRateLimit: 100 };
     const authorizer = new HttpJwtAuthorizer('Operators', props.userPool.userPoolProviderUrl, {
       authorizerName: 'operators',
       // A token of the web has no audience, and API Gateway then compares the app client; one of the MCP carries its address.
@@ -109,10 +110,13 @@ export class BackofficeStack extends Stack {
     grantManagement(query, 'query', this.management);
     onPool(command, ['cognito-idp:ListUsers', ...CHANGE_POOL]);
     onPool(query, ['cognito-idp:ListUsers']);
-    // The approval of one action of an MCP client (DEC-1460), and the last access of each operator, noted by a query.
+    // The approval of one action of an MCP client (DEC-1460), and the last access of each operator.
+    controlTable.grant(command, 'dynamodb:UpdateItem');
+    // The queries only note the last access: they never approve an action.
+    query.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:UpdateItem'], resources: [controlTable.tableArn], conditions: { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['ACTIVITY#*'] } } }));
     for (const target of [command, query]) {
       pseudonym.grantRead(target);
-      controlTable.grant(target, 'dynamodb:GetItem', 'dynamodb:UpdateItem');
+      controlTable.grant(target, 'dynamodb:GetItem');
       // Only here is the trail read; nobody may change or delete a record.
       auditTable.grant(target, 'dynamodb:Query');
     }
