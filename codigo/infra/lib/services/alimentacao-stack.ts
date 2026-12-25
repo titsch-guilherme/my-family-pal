@@ -195,7 +195,8 @@ export class AlimentacaoStack extends Stack {
 
   /**
    * The open copy of the branded products (RN-IDF-SOBRE-009): public, because the ODbL gives it to anyone. The query
-   * function redirects to a file of ~46 MB, so the route has a low limit of its own: at most ~400 GB a day leave the bucket.
+   * function redirects to a file of ~46 MB, so the route has a low limit of its own. It limits the signed addresses, not
+   * the bytes: each address can be downloaded any number of times in its 60 seconds.
    */
   private openCopyRoute(api: apigw.HttpApi, integration: HttpLambdaIntegration): void {
     const path = `/api/${SLUG}/v1/open-data/open-food-facts`;
