@@ -3,10 +3,11 @@ import AdminGetFamily from '@mfp/contracts/family/admin/queries/AdminGetFamily.v
 import AdminGetUser from '@mfp/contracts/family/admin/queries/AdminGetUser.v1.json' with { type: 'json' };
 import AdminSearchAccounts from '@mfp/contracts/family/admin/queries/AdminSearchAccounts.v1.json' with { type: 'json' };
 import { queryOperation } from '@mfp/admin-kit';
-import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
+import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { ulid } from '@mfp/service-kit';
 import { InMemoryExports } from '@mfp/service-kit/local';
 import { describe, expect, it } from 'vitest';
+import { MemoryTimeline } from '../src/adapters/outbound/memory/memory-timeline.ts';
 import { buildAdminApp } from '../src/main/admin-app.ts';
 import { PEOPLE, makeHarness, queryUrl, testConfig } from './helpers.ts';
 
@@ -25,7 +26,9 @@ const setup = async () => {
       directory: h.views,
       exports: new InMemoryExports(),
       devices: {},
-      admin: { claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, confirmations: new MemoryConfirmationStore(), trail, clock, ids: { next: () => ulid() } },
+      timeline: new MemoryTimeline(),
+      trail,
+      admin: { claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, calls: new MemoryCallCounter(), confirmations: new MemoryConfirmationStore(), trail, clock, ids: { next: () => ulid() } },
     },
     { logStream: { write: (line) => void logs.push(line) } },
   );

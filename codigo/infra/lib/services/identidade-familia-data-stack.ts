@@ -14,6 +14,8 @@ export class IdentidadeFamiliaDataStack extends Stack {
   readonly readTable: dynamodb.TableV2;
   /** Copies of the data of a person, at their request (RF-BKO-ACAO-007): only where there is a backoffice to make them. */
   readonly exports: s3.Bucket | undefined;
+  /** Timeline of the families and accounts, for the operators; an environment without the backoffice keeps none. */
+  readonly timelineTable: dynamodb.TableV2 | undefined;
 
   constructor(scope: Construct, id: string, config: EnvConfig, key: kms.IKey, props: StackProps) {
     super(scope, id, props);
@@ -48,6 +50,10 @@ export class IdentidadeFamiliaDataStack extends Stack {
           // Every file here is a copy: nothing is lost with it.
           removalPolicy: RemovalPolicy.DESTROY,
         })
+      : undefined;
+    // Each entry expires after 12 months (RN-BKO-VISAO-006).
+    this.timelineTable = config.backoffice
+      ? new dynamodb.TableV2(this, 'TimelineTable', { ...common, tableName: `mfp-${config.name}-${SERVICE}-timeline`, timeToLiveAttribute: 'expiresAt' })
       : undefined;
   }
 }

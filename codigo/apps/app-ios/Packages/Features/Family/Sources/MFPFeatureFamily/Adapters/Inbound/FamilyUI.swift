@@ -143,11 +143,11 @@ private final class InviteItem: NSObject, UIActivityItemSource {
 }
 #endif
 
-/// Quick notice (Snackbar) at the bottom, goes away on its own.
+/// Quick notice (Snackbar) at the bottom, goes away on its own: the `.mfp-snackbar` box, 16 pt from the sides, filling the
+/// width once the text wraps.
 struct ToastOverlay: ViewModifier {
     @Bindable var flash: FamilyFlash
-    /// Internal screens without the TabBar (About): the `.mfp-snackbar` box, 16 pt from the sides and 24 pt from the
-    /// bottom, filling the width once the text wraps (SobreApp `semConexao`, RF-APP-DADOS-004).
+    /// Internal screens without the TabBar (About): 24 pt from the bottom (SobreApp `semConexao`, RF-APP-DADOS-004).
     var internalScreen = false
     /// The action dock of the screen ("Adicionar membro"): the notice sits above the main button, never over it (DEC-630).
     @Environment(\.mfpDocks) private var docks
@@ -155,32 +155,19 @@ struct ToastOverlay: ViewModifier {
     func body(content: Content) -> some View {
         content.overlay(alignment: .bottom) {
             if let toast = flash.toast {
-                Group {
-                    if internalScreen {
-                        ViewThatFits(in: .horizontal) {
-                            bubble(Text(toast).fixedSize())
-                            bubble(Text(toast).frame(maxWidth: 560, alignment: .leading))
-                        }
-                        .padding(.horizontal, MfpSpace.s4)
-                        .padding(.bottom, MfpSpace.s6)
-                    } else {
-                        Text(toast)
-                            .font(MfpFont.bodySm)
-                            .foregroundStyle(MfpColor.bgApp)
-                            .padding(.horizontal, MfpSpace.s3)
-                            .padding(.vertical, 14)
-                            .background(MfpColor.textPrimary, in: .rect(cornerRadius: MfpRadius.md))
-                            .shadow(color: .black.opacity(0.12), radius: 6, y: 4)
-                            .padding(MfpSpace.s4)
-                            .padding(.bottom, max((docks?.height ?? 0) - 6, 0))
-                    }
+                ViewThatFits(in: .horizontal) {
+                    bubble(Text(toast).fixedSize())
+                    bubble(Text(toast).frame(maxWidth: 560, alignment: .leading))
                 }
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
-                    .task(id: toast) {
-                        try? await Task.sleep(for: .seconds(4))
-                        withAnimation { flash.toast = nil }
-                    }
-                    .accessibilityAddTraits(.isStaticText)
+                .padding(.horizontal, MfpSpace.s4)
+                .padding(.bottom, internalScreen ? MfpSpace.s6 : MfpSpace.s4 + max((docks?.height ?? 0) - 6, 0))
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+                .task(id: toast) {
+                    // Cancelled when the screen goes away before the time: the notice stays for when it is back.
+                    guard (try? await Task.sleep(for: .seconds(4))) != nil else { return }
+                    withAnimation { flash.toast = nil }
+                }
+                .accessibilityAddTraits(.isStaticText)
             }
         }
         .animation(.default, value: flash.toast)
@@ -190,9 +177,11 @@ struct ToastOverlay: ViewModifier {
         text
             .font(MfpFont.bodySm)
             .foregroundStyle(MfpColor.bgApp)
+            .mfpLineHeight(1.45, size: 14)
             .padding(.leading, MfpSpace.s4).padding(.trailing, 6).padding(.vertical, MfpSpace.s3)
             .frame(minHeight: 48)
             .background(MfpColor.textPrimary, in: .rect(cornerRadius: MfpRadius.md))
+            .shadow(color: .black.opacity(0.12), radius: 6, y: 4)
     }
 }
 

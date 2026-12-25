@@ -1,4 +1,4 @@
-import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryConfirmationStore, MemoryReveals, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
+import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, MemoryReveals, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
 import { MemoryBaseCatalog } from '../src/adapters/outbound/memory/memory-write-store.ts';
 import { buildAdminApp } from '../src/main/admin-app.ts';
@@ -26,6 +26,7 @@ export const makeAdminHarness = async (baseFoods = seedBaseFoods()) => {
         claims: headerClaims,
         operators: localOperatorAccounts,
         channels: { [LOCAL_WEB_CLIENT]: 'web' },
+        calls: new MemoryCallCounter(),
         confirmations: new MemoryConfirmationStore(),
         trail,
         clock: { now: () => new Date(NOW) },
@@ -36,7 +37,7 @@ export const makeAdminHarness = async (baseFoods = seedBaseFoods()) => {
   );
   const admin = async (as: string, name: string, body: object, idempotencyKey = `admin-key-${String(++seq).padStart(6, '0')}`) => {
     const answer = await app.inject({ method: 'POST', url: commandUrl(name), payload: body, headers: { [DEV_CLAIMS_HEADER]: devClaims(as, NOW), 'idempotency-key': idempotencyKey } });
-    return { status: answer.statusCode, body: answer.json() };
+    return { status: answer.statusCode, body: answer.json(), retryAfter: answer.headers['retry-after'] };
   };
   const preview = (as: string, name: string, body: object) => admin(as, name, { reason: REASON, ...body, dryRun: true });
   /** Both steps, as the frontend and the scripts do them. */

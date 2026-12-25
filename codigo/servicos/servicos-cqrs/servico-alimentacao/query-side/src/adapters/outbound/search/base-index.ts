@@ -6,6 +6,7 @@ import { gunzipSync } from 'node:zlib';
 import MiniSearch, { type SearchOptions } from 'minisearch';
 import { normalize } from '../../../domain/food-view.ts';
 import type { BaseSearch } from '../../../ports/read-model.ts';
+import { isPtStopWord, ptTerm, searchTerm, typedTerms } from './terms.ts';
 
 export interface IndexedFood {
   readonly foodId: string;
@@ -55,15 +56,6 @@ export const RELEVANCE = {
   familyWeight: 0.01,
 } as const;
 
-/** One word of a name or a search: no accents, lower case, simple English plural removed ("Bananas" = "banana"). */
-export function searchTerm(word: string): string | null {
-  const w = normalize(word).replace(/[^\p{L}\p{N}]+/gu, '');
-  if (w === '') return null;
-  if (w.length > 4 && w.endsWith('es') && !w.endsWith('ses')) return w.slice(0, -2);
-  if (w.length > 3 && w.endsWith('s') && !w.endsWith('ss')) return w.slice(0, -1);
-  return w;
-}
-
 /** The head of a name: its first two comma parts ("Oil, olive, salad or cooking" -> "Oil olive"). */
 export const nameHead = (name: string): string => name.split(',').slice(0, 2).join(' ');
 
@@ -81,16 +73,6 @@ const BOOST: Readonly<Record<'pt-BR' | 'en-US', { fields: string[]; boost: Recor
       name: RELEVANCE.synonymWeight,
     },
   },
-};
-/** Portuguese words that join the parts of a name ("Óleo de soja") and say nothing about the food. "para" stays out of the
- * list: without accents it is also "pará" ("castanha-do-pará"). */
-export const PT_STOP_WORDS: ReadonlySet<string> = new Set(['a', 'o', 'as', 'os', 'de', 'da', 'do', 'das', 'dos', 'e', 'em', 'na', 'no', 'nas', 'nos', 'com', 'ou', 'por']);
-const isPtStopWord = (t: string) => PT_STOP_WORDS.has(normalize(t));
-
-/** "Limões", "pimentões" -> "limao", "pimentao": the Portuguese plural the English rule of `searchTerm` does not reach. */
-const ptTerm = (word: string): string | null => {
-  const w = normalize(word);
-  return w.length > 4 && w.endsWith('oes') && w !== 'potatoes' && w !== 'tomatoes' ? `${w.slice(0, -3)}ao` : searchTerm(word);
 };
 
 const OPTIONS = {
@@ -179,17 +161,15 @@ export class BaseSearchIndex {
     this.#place = new Map(this.#order.map((n, place) => [n, place]));
   }
 
-  search(q: BaseSearch): { ids: string[]; total: number } {
+  /** `approximate`: nothing matched as typed, and these are likely typos. */
+  search(q: BaseSearch): { ids: string[]; total: number; approximate?: boolean } {
     const keep = (n: number) => {
       const [foodId, category] = this.#rows[n]!;
       return (q.category === undefined || category === q.category) && !q.exclude.has(foodId);
     };
-    // The same cut as the index: "couve-flor" is two words there, so it is two words here.
-    const typed = q.needle.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-    // "azeite de oliva": in pt-BR the joining words are left out of the search, unless they are all there is.
-    const meaningful = q.locale === 'pt-BR' && typed.some((w) => !isPtStopWord(w)) ? typed.filter((w) => !isPtStopWord(w)) : typed;
-    const words = meaningful.map(q.locale === 'pt-BR' ? ptTerm : searchTerm).filter((w): w is string => w !== null);
+    const words = typedTerms(q.needle, q.locale);
     let order: number[];
+    let approximate = false;
     if (words.length === 0) {
       order = this.#order.filter(keep);
     } else {
@@ -208,8 +188,9 @@ export class BaseSearchIndex {
       const exact = this.#ms.search(text, options);
       // Typos only when nothing matches as typed: "maminha" must not bring "marinha" (seaweed) above the beef cut.
       const found = exact.length > 0 ? exact : this.#ms.search(text, { ...options, fuzzy: (term) => (term.length >= RELEVANCE.fuzzyMinLength ? RELEVANCE.fuzzyDistance : false) });
+      approximate = exact.length === 0;
       order = found.sort((a, b) => b.score - a.score || place(a.id as number) - place(b.id as number)).map((r) => r.id as number);
     }
-    return { ids: order.slice(q.offset, q.offset + q.limit).map((n) => this.#rows[n]![0]), total: order.length };
+    return { ids: order.slice(q.offset, q.offset + q.limit).map((n) => this.#rows[n]![0]), total: order.length, ...(approximate ? { approximate } : {}) };
   }
 }
