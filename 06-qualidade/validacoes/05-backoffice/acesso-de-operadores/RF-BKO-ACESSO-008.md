@@ -87,4 +87,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Em C01, o painel leva quem perdeu a passkey ao login gerenciado; cadastrar a passkey nova e remover a antiga é do Cognito, e só a prova em dev alcança. O serviço prova o seu lado de C02 com o pool em memória, e o painel prova o dele com a API simulada. A jornada 05 prova C02 em dev, no painel e no cliente MCP, até o convite novo, que vai por e-mail. Falta a jornada do C01.
+Em C01, o painel leva quem perdeu a passkey ao login gerenciado; cadastrar a passkey nova e remover a antiga é do Cognito, e só a prova em dev alcança. O serviço prova o seu lado de C02 com o pool em memória, e o painel prova o dele com a API simulada. A jornada 05 prova C02 em dev, no painel e no cliente MCP, até o convite novo, que vai por e-mail. C01 está pela metade: quem perdeu a passkey entra com a senha e o código (jornada 03), mas o painel não oferece cadastrar outra a quem já tem uma, nem remover a antiga. Falta a tela, e com ela a jornada.

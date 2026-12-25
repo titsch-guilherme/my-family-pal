@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-ACESSO-008-web-admin-app
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-ACESSO-008
@@ -221,3 +221,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Tela `backoffice/Entrar` (b5ab2be2→38b3e4fb) |
 | 2026-12-24 | base alterada | Tela `backoffice/Entrar` (38b3e4fb→537eeb11) |
 | 2026-12-25 | status a fazer → implementada |  |
+| 2026-12-25 | status implementada → em implementação |  |
