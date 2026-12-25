@@ -2346,18 +2346,20 @@
       "tela": "MinhaConta",
       "estado": "lista",
       "rfs": [
-        "RF-BKO-MCP-007"
+        "RF-BKO-MCP-007",
+        "RF-BKO-ACESSO-008"
       ],
       "criterios": [
-        "RF-BKO-MCP-007:C01"
+        "RF-BKO-MCP-007:C01",
+        "RF-BKO-ACESSO-008:C04"
       ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Clientes conectados",
       "roteiro": "bko-conta-clientes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:12:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26631)",
+      "sha": "5cb6b19e19",
+      "capturado_em": "2026-12-25T20:48:53",
       "origem": "playwright"
     },
     {
@@ -2367,18 +2369,20 @@
       "tela": "MinhaConta",
       "estado": "lista",
       "rfs": [
-        "RF-BKO-MCP-007"
+        "RF-BKO-MCP-007",
+        "RF-BKO-ACESSO-008"
       ],
       "criterios": [
-        "RF-BKO-MCP-007:C01"
+        "RF-BKO-MCP-007:C01",
+        "RF-BKO-ACESSO-008:C04"
       ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Clientes conectados",
       "roteiro": "bko-conta-clientes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:12:41",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26631)",
+      "sha": "5cb6b19e19",
+      "capturado_em": "2026-12-25T20:48:55",
       "origem": "playwright"
     },
     {
@@ -2463,6 +2467,174 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
       "sha": "b6be2b451",
       "capturado_em": "2026-12-25T02:12:52",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-conta-duas-passkeys-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "MinhaConta",
+      "estado": "duasPasskeys",
+      "rfs": [
+        "RF-BKO-ACESSO-008"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-008:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Duas passkeys",
+      "roteiro": "bko-conta-duas-passkeys",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26631)",
+      "sha": "5cb6b19e19",
+      "capturado_em": "2026-12-25T20:49:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-conta-duas-passkeys-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "MinhaConta",
+      "estado": "duasPasskeys",
+      "rfs": [
+        "RF-BKO-ACESSO-008"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-008:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Duas passkeys",
+      "roteiro": "bko-conta-duas-passkeys",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26631)",
+      "sha": "5cb6b19e19",
+      "capturado_em": "2026-12-25T20:49:08",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-conta-passkey-cadastrada-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "MinhaConta",
+      "estado": "passkeyCadastrada",
+      "rfs": [
+        "RF-BKO-ACESSO-008"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-008:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Passkey nova cadastrada",
+      "roteiro": "bko-conta-passkey-cadastrada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26631)",
+      "sha": "5cb6b19e19",
+      "capturado_em": "2026-12-25T20:48:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-conta-passkey-cadastrada-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "MinhaConta",
+      "estado": "passkeyCadastrada",
+      "rfs": [
+        "RF-BKO-ACESSO-008"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-008:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Passkey nova cadastrada",
+      "roteiro": "bko-conta-passkey-cadastrada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26631)",
+      "sha": "5cb6b19e19",
+      "capturado_em": "2026-12-25T20:49:01",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-conta-passkey-removida-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "MinhaConta",
+      "estado": "passkeyRemovida",
+      "rfs": [
+        "RF-BKO-ACESSO-008"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-008:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Passkey removida",
+      "roteiro": "bko-conta-passkey-removida",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26631)",
+      "sha": "5cb6b19e19",
+      "capturado_em": "2026-12-25T20:51:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-conta-passkey-removida-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "MinhaConta",
+      "estado": "passkeyRemovida",
+      "rfs": [
+        "RF-BKO-ACESSO-008"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-008:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Passkey removida",
+      "roteiro": "bko-conta-passkey-removida",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26631)",
+      "sha": "5cb6b19e19",
+      "capturado_em": "2026-12-25T20:51:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-conta-remover-passkey-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "MinhaConta",
+      "estado": "removerPasskey",
+      "rfs": [
+        "RF-BKO-ACESSO-008"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-008:C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Remover passkey: confirmação",
+      "roteiro": "bko-conta-remover-passkey",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26631)",
+      "sha": "5cb6b19e19",
+      "capturado_em": "2026-12-25T20:49:12",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-bko-conta-remover-passkey-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "MinhaConta",
+      "estado": "removerPasskey",
+      "rfs": [
+        "RF-BKO-ACESSO-008"
+      ],
+      "criterios": [
+        "RF-BKO-ACESSO-008:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Remover passkey: confirmação",
+      "roteiro": "bko-conta-remover-passkey",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26631)",
+      "sha": "5cb6b19e19",
+      "capturado_em": "2026-12-25T20:49:16",
       "origem": "playwright"
     },
     {

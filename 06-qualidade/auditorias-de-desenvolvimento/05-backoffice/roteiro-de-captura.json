@@ -5313,7 +5313,17 @@
             "clicar": "Remover: Windows Hello, 12/11/2026, 09:05"
           },
           {
-            "clicar": "Remover"
+            "clicar": {
+              "texto": "Remover",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "topo": "tudo"
+          },
+          {
+            "esperar": "Passkey removida"
           }
         ],
         "tamanhos": [

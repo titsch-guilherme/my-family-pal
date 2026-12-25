@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-BKO-ACESSO-008-web-admin-app
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-BKO-ACESSO-008
@@ -247,3 +247,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-25 | status a fazer → implementada |  |
 | 2026-12-25 | status implementada → em implementação |  |
 | 2026-12-25 | base alterada; status em implementação → a atualizar | Cenário `A última passkey não sai` (novo); Contrato `codigo/contratos/backoffice/admin/commands/AdminRemoveMyPasskey.v1.json` (novo); Contrato `codigo/contratos/backoffice/admin/queries/AdminListMyPasskeys.v1.json` (novo); RN `RN-BKO-ACESSO-008` (c6823c01→cc9491fd); Tela `backoffice/MinhaConta` (novo) |
+| 2026-12-25 | status a atualizar → implementada |  |
