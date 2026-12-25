@@ -525,12 +525,12 @@ fun MfpMealLog(
                 drawLine(c.borderStrong, Offset(0f, 0f), Offset(size.width, 0f), strokeWidth = size.height, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4f, 3f)))
             }
             Row(
-                // The small button draws 8 dp of touch target above and below the prototype's 40 px, inside its 10 px here.
+                // The small button draws 8 dp of touch target above and below the prototype's 40 px, inside its 10 px here; the text keeps the 10 px.
                 Modifier.fillMaxWidth().background(c.bgSubtle).padding(horizontal = 16.dp, vertical = if (plannedAction != null) 2.dp else 10.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(planned, style = sans(13f, 1.35f), color = c.textSecondary, modifier = Modifier.weight(1f))
+                Text(planned, style = sans(13f, 1.35f), color = c.textSecondary, modifier = Modifier.weight(1f).padding(vertical = if (plannedAction != null) 8.dp else 0.dp))
                 plannedAction?.invoke()
             }
         }
