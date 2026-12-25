@@ -331,7 +331,7 @@ private fun ExerciseCard(e: SessionExercise, editing: SummaryEdit?, onEdit: ((In
 @Composable
 private fun EditSet(e: SessionExercise, x: SummaryEdit, vm: WorkoutSummaryViewModel) {
     val n = x.set + 1
-    val filled = (x.reps.toIntOrNull() ?: 0) > 0 && (!e.weighted || WorkoutSessionViewModel.parse(x.load) != null || e.sets[x.set].loadKg == null)
+    val filled = (x.reps.toIntOrNull() ?: 0) > 0 && WorkoutSessionViewModel.accepted(e, x.load, x.reps) && (!e.weighted || WorkoutSessionViewModel.parse(x.load) != null || e.sets[x.set].loadKg == null)
     Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
         if (e.weighted) MfpField(stringResource(R.string.summary_set_weight, n), x.load, { vm.editFields(it, x.reps) }, Modifier.weight(1f), kind = MfpFieldKind.Decimal, onSubmit = vm::saveEdit)
         MfpField(stringResource(R.string.health_col_reps), x.reps, { vm.editFields(x.load, it) }, Modifier.weight(1f), kind = MfpFieldKind.Integer, onSubmit = vm::saveEdit)

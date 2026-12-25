@@ -71,7 +71,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
   const { operators, passkeys, stores, trail, exports, channels } = overrides.adapters ?? (await awsAdapters(config, clock));
   const ids = overrides.ids ?? { next: () => ulid() };
   const { connections } = stores;
-  const commandDeps = { operators, connections, clock, adminLock: stores.adminLock };
+  const commandDeps = { operators, connections, clock, adminLock: stores.adminLock, activity: stores.activity };
   const clientDeps = { operators, connections, clients: config.mcpClients, clock };
   const actionDeps = { confirmations: stores.confirmations, clients: config.mcpClients, clock };
   const auditDeps = { trail, operators, clock };

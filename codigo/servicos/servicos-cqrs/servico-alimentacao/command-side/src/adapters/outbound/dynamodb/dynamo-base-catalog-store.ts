@@ -14,6 +14,7 @@ import { ConcurrentUpdateError } from '../../../ports/write-store.ts';
 import { toCloudEvent, toOutboxItem } from '../outbox/cloud-event.ts';
 import type { DocumentClientLike } from './document-client.ts';
 import { batchLineItem } from './dynamo-catalog-batch-store.ts';
+import { settleItems } from './dynamo-food-suggestions.ts';
 import { idempotencyPut } from './dynamo-idempotency-store.ts';
 import { BASE_PK } from './dynamo-write-store.ts';
 
@@ -70,7 +71,7 @@ export class DynamoBaseCatalogStore implements BaseCatalogStore {
     return (await this.#get<{ foodId: string }>(barcodeKey(barcode)))?.foodId;
   }
 
-  async write({ before, item, entry, event, meta, idempotency, line }: BaseItemWrite): Promise<void> {
+  async write({ before, item, entry, event, meta, idempotency, line, suggestion }: BaseItemWrite): Promise<void> {
     const TableName = this.#table;
     const now = this.#now();
     const { foodId, version, at } = entry;
@@ -105,6 +106,7 @@ export class DynamoBaseCatalogStore implements BaseCatalogStore {
       ...(line
         ? [put(batchLineItem(line.batchId, { index: line.index, line: line.settled }, now), { ConditionExpression: '#line.#result = :valid', ExpressionAttributeNames: { '#line': 'line', '#result': 'result' }, ExpressionAttributeValues: { ':valid': 'valid' } })]
         : []),
+      ...(suggestion ? settleItems(TableName, suggestion) : []),
       ...(idempotency ? [idempotencyPut(TableName, idempotency, now)] : []),
     ];
     try {
@@ -136,6 +138,19 @@ export class DynamoBaseCatalogStore implements BaseCatalogStore {
     const at = this.#now().getTime();
     if (this.#names && at - this.#names.at < NAMES_TTL_MS) return this.#names.byName;
     const byName = new Map<string, string>();
+    const fields = { ProjectionExpression: '#data.foodId, #data.#name, #data.brand', ExpressionAttributeNames: { '#data': 'data', '#name': 'name' } };
+    for await (const item of this.#items<Pick<BaseItem, 'foodId' | 'name' | 'brand'>>(fields)) byName.set(nameKey(item), item.foodId);
+    this.#names = { at, byName };
+    return byName;
+  }
+
+  async all(): Promise<ReadonlyArray<BaseItem>> {
+    const items: BaseItem[] = [];
+    for await (const item of this.#items<BaseItem>({ ProjectionExpression: '#data', ExpressionAttributeNames: { '#data': 'data' }, ConsistentRead: true })) items.push(item);
+    return items;
+  }
+
+  async *#items<T>(read: object): AsyncGenerator<T> {
     let start: Record<string, unknown> | undefined;
     do {
       const page = (await this.#client.send(
@@ -143,16 +158,13 @@ export class DynamoBaseCatalogStore implements BaseCatalogStore {
           TableName: this.#table,
           KeyConditionExpression: 'PK = :pk AND begins_with(SK, :food)',
           ExpressionAttributeValues: { ':pk': BASE_PK, ':food': 'FOOD#' },
-          ProjectionExpression: '#data.foodId, #data.#name, #data.brand',
-          ExpressionAttributeNames: { '#data': 'data', '#name': 'name' },
+          ...read,
           ExclusiveStartKey: start,
         }),
-      )) as { Items?: { data: Pick<BaseItem, 'foodId' | 'name' | 'brand'> }[]; LastEvaluatedKey?: Record<string, unknown> };
-      for (const { data } of page.Items ?? []) byName.set(nameKey(data), data.foodId);
+      )) as { Items?: { data: T }[]; LastEvaluatedKey?: Record<string, unknown> };
+      for (const { data } of page.Items ?? []) yield data;
       start = page.LastEvaluatedKey;
     } while (start);
-    this.#names = { at, byName };
-    return byName;
   }
 
   async #getMany<T>(keys: ReadonlyArray<{ PK: string; SK: string }>): Promise<T[]> {

@@ -9,7 +9,7 @@ import { canBeRated, hasPhoto, textOf, unsavedProposal, type Choice, type Choice
 import type { WorkoutSummary } from '../../../domain/workout.ts';
 import { ConfirmationCard } from './ConfirmationCard.tsx';
 import { DeviceAction } from './DeviceAction.tsx';
-import { Glyph } from './Glyph.tsx';
+import { Glyph, MICROPHONE } from './Glyph.tsx';
 import { cardText, count, noticeText, pathOf, statusText } from './labels.ts';
 import { PhotoThumb } from './PhotoThumb.tsx';
 import { ProposalView } from './ProposalView.tsx';
@@ -19,7 +19,6 @@ import { useExpired } from './use-expired.ts';
 import { summaryCard } from './summary-card.ts';
 import { ViewCardView, type StartWorkout } from './ViewCardView.tsx';
 
-const MICROPHONE = 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3';
 const DOMAIN_ICON: Readonly<Record<ResultCardPart['domain'], string>> = {
   health: 'M3 12h4l2-6 4 12 2-6h6',
   nutrition: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5',
