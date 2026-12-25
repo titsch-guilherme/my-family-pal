@@ -22904,6 +22904,26 @@
         "web:family"
       ]
     },
+    "about.offOpenCopyBody": {
+      "en-US": "The copy we use, with our adaptations, is open to download under the same license. It's a large file.",
+      "pt-BR": "A cópia que usamos, com as nossas adaptações, está aberta para baixar, sob a mesma licença. É um arquivo grande.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Segundo parágrafo do cartão do Open Food Facts (RN-IDF-SOBRE-009)."
+    },
+    "about.openDataLink": {
+      "en-US": "Download the data",
+      "pt-BR": "Baixar os dados",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Baixa o arquivo público da cópia aberta (RN-IDF-SOBRE-009)."
+    },
     "about.offline": {
       "en-US": "No connection. This page opens when you're back online.",
       "pt-BR": "Sem conexão. Esta página abre quando a internet voltar.",

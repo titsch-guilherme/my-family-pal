@@ -3,7 +3,7 @@ id: HU-IDF-SOBRE
 status: proposto
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-13
+atualizado: 2026-12-25
 ---
 
 # historias-de-usuario — sobre-o-app
@@ -195,9 +195,9 @@ Cenário: Sem conexão
 
 **Como** usuário, **quero** saber de onde vêm os dados nutricionais do catálogo, **para** confiar na informação; **como** equipe do produto, **quero** cumprir as atribuições exigidas pelas fontes.
 
-- Origem: pedido do responsável (2026-12-13, "eg open food database"); `BL-IDF-LIC-01`; ADR-0046 (atribuição "Fonte: Open Food Facts (ODbL)" no detalhe do alimento e na área de licenças); `RN-ALI-ALIMENTO-012`, `RN-ALI-ALIMENTO-019`. Regras: `RN-IDF-SOBRE-006`. Fluxo: `FL-IDF-SOBRE-03`.
+- Origem: pedido do responsável (2026-12-13, "eg open food database"); `BL-IDF-LIC-01`; ADR-0046 (atribuição "Fonte: Open Food Facts (ODbL)" no detalhe do alimento e na área de licenças); `RN-ALI-ALIMENTO-012`, `RN-ALI-ALIMENTO-019`; cópia aberta dos dados (decidido em 2026-12-24, ALI-P-55; `RN-ALI-ALIMENTO-022` g) e a frequência dela [sugestão IDF-P-39]. Regras: `RN-IDF-SOBRE-006`, `RN-IDF-SOBRE-009`. Fluxo: `FL-IDF-SOBRE-03`.
 - Tela: `SobreApp`, estado `licencas`.
-- Componentes: app-android, app-ios, web-app.
+- Componentes: app-android, app-ios, web-app; servico-alimentacao (o arquivo da cópia aberta).
 
 **Critérios de aceite**
 
@@ -224,6 +224,18 @@ Cenário: Links externos
 Cenário: Nova fonte de dados
   Dado que o catálogo passou a ter itens de uma fonte nova (ex.: TACO no Brasil)
   Então a fonte ganha um item na seção "Dados e conteúdo" antes de os itens chegarem a prod
+
+Cenário: Baixar a cópia aberta
+  Então o item "Open Food Facts" diz "A cópia que usamos, com as nossas adaptações, está aberta para baixar, sob a mesma licença. É um arquivo grande."
+  E tem também o link "Baixar os dados"
+  Quando a pessoa toca em "Baixar os dados"
+  Então o navegador do sistema baixa o arquivo, sem pedir conta nem cadastro
+  E, sem conexão, o app mostra o aviso de ação indisponível sem conexão (RF-APP-DADOS-004)
+
+Cenário: A cópia aberta acompanha o catálogo
+  Dado que há uma versão nova dos produtos do Open Food Facts para chegar a prod
+  Quando o arquivo público ainda não tem essa versão
+  Então a versão nova não chega a prod
 ```
 
 **Casos de teste**
@@ -235,6 +247,8 @@ Cenário: Nova fonte de dados
 | C03 USDA FoodData Central | — | — | and, ios, web | and, ios, web |
 | C04 Links externos | — | and, ios, web | and, ios, web | — |
 | C05 Nova fonte de dados | and, ios, web | — | — | — |
+| C06 Baixar a cópia aberta | — | and, ios, web | and, ios, web | and, ios, web |
+| C07 A cópia aberta acompanha o catálogo | ali | — | — | — |
 
 ### RF-IDF-SOBRE-006 — Perguntas frequentes sobre as funcionalidades
 
