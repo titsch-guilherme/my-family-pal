@@ -170,7 +170,7 @@ class HttpHealthStoreTest {
         val e = store.exercises
         assertEquals(ExerciseVideo("https://youtu.be/abc123XYZ_0", "m-mar", LocalDate.of(2026, 12, 7)), e.video("fam-1").ok(), "the day is the one of the person's time zone")
         val url = "https://youtu.be/zzz123XYZ_9"
-        assertEquals(ExerciseVideo(url, "m-gui", LocalDate.of(2026, 12, 8)), e.setVideo("fam-1", url).ok())
+        assertEquals(ExerciseVideo(url, "m-mar", LocalDate.of(2026, 12, 8)), e.setVideo("fam-1", url).ok(), "added by whoever is signed in")
         assertValid("SetExerciseVideo")
         assertEquals(JsonPrimitive(url), command("SetExerciseVideo").body!!.jsonObject["url"])
         assertNull(e.setVideo("fam-1", null).ok())
