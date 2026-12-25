@@ -1,5 +1,5 @@
 // Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020): a family food made of others. The serving is the sum of
-// the ingredients and has a name; no value is typed. Prototype Alimentos, state `criarComposto`; the ingredient is
+// the ingredients, divided by the servings they make (RF-ALI-ALIMENTO-021), and has a name; no value is typed. Prototype Alimentos, state `criarComposto`; the ingredient is
 // chosen and measured in two steps, as in a recipe (Receitas, `ingrediente`).
 
 import { ActionDock, Banner, Button, Checkbox, Field, IconButton, ListItem, Screen, SegmentedControl, SelectField, useSnackbar } from '@mfp/ui';
@@ -11,6 +11,7 @@ import {
   cleanName,
   mealsOfGroups,
   servingOf,
+  servingsFrom,
   type FoodDetail,
   type FoodForm,
   type FoodIngredient,
@@ -73,6 +74,7 @@ export function CompositeFoodForm(props: {
   const [name, setName] = useState(editing?.name ?? props.name);
   const [category, setCategory] = useState(editing?.category ?? props.category);
   const [servingName, setServingName] = useState(editing?.composition?.servingName ?? '');
+  const [makes, setMakes] = useState(String(editing?.composition?.servings ?? 1));
   const [ingredients, setIngredients] = useState<readonly FoodIngredient[]>(editing?.composition?.ingredients ?? []);
   const [groups, setGroups] = useState<readonly MenuMealGroup[]>([]);
   const [submitted, setSubmitted] = useState(false);
@@ -94,17 +96,24 @@ export function CompositeFoodForm(props: {
   }
 
   const input = { name: cleanName(name), servingName: cleanName(servingName) };
-  const serving = servingOf(ingredients);
+  const servings = servingsFrom(makes);
+  const serving = servingOf(ingredients, servings);
   const servingAmount = amount(serving.amount, 'g');
+  /** There is a serving to show: an invalid number of servings makes none. */
+  const composed = ingredients.length > 0 && servings !== undefined;
+  const servingHelp =
+    servings !== undefined && servings > 1
+      ? t.foods.compositeServingsHelp(amount(servingOf(ingredients).amount, 'g'), String(servings), servingAmount)
+      : t.foods.compositeServingHelp(servingAmount);
 
   const save = async () => {
     setSubmitted(true);
-    const missing = !input.name ? 'name' : !input.servingName ? 'servingName' : undefined;
-    if (missing) {
-      document.getElementById(`${formId}-${missing}`)?.focus();
+    const wrong = !input.name ? 'name' : servings === undefined ? 'servings' : !input.servingName ? 'servingName' : undefined;
+    if (wrong || servings === undefined) {
+      document.getElementById(`${formId}-${wrong}`)?.focus();
       return;
     }
-    const body = { ...input, ...(category ? { category } : {}), ingredients: ingredients.map(({ foodId, measureId, quantity }) => ({ foodId, measureId, quantity })) };
+    const body = { ...input, servings, ...(category ? { category } : {}), ingredients: ingredients.map(({ foodId, measureId, quantity }) => ({ foodId, measureId, quantity })) };
     const saved = await action.run(async () => {
       if (!editing) return (await gateway.createCompositeFood(context.familyId, { ...body, ...(groups.length > 0 ? { menuMeals: mealsOfGroups(groups) } : {}) })).foodId;
       await gateway.updateCompositeFood(context.familyId, editing.foodId, body);
@@ -163,15 +172,23 @@ export function CompositeFoodForm(props: {
           {t.recipes.addIngredient}
         </Button>
         <Field
+          id={`${formId}-servings`}
+          label={t.recipes.yieldField}
+          inputMode="numeric"
+          value={makes}
+          error={submitted && servings === undefined ? t.recipes.servingsInvalid : undefined}
+          onChange={(e) => setMakes(e.target.value)}
+        />
+        <Field
           id={`${formId}-servingName`}
           label={t.foods.servingName}
           value={servingName}
           maxLength={40}
-          help={ingredients.length > 0 ? t.foods.compositeServingHelp(servingAmount) : undefined}
+          help={composed ? servingHelp : undefined}
           error={submitted && !input.servingName ? t.foods.errorServingNameRequired : undefined}
           onChange={(e) => setServingName(e.target.value)}
         />
-        {ingredients.length > 0 ? (
+        {composed ? (
           <section className="mfp-nutri-panel" aria-label={t.nutrition.calories}>
             <p className="mfp-nutri-note">{t.foods.compositeServing(input.servingName || t.nutrition.serving, servingAmount)}</p>
             <p className="mfp-nutri-big">
