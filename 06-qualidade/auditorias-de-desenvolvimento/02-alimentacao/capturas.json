@@ -31434,9 +31434,9 @@
       "tema": "claro",
       "descricao": "Quanto? de um produto de marca",
       "roteiro": "adicionar-alimento-detalhe-marca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7118)",
-      "sha": "15ca50700",
-      "capturado_em": "2026-12-25T01:34:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13604)",
+      "sha": "b93d7c962",
+      "capturado_em": "2026-12-25T02:39:36",
       "origem": "playwright"
     },
     {
@@ -31456,9 +31456,9 @@
       "tema": "claro",
       "descricao": "Quanto? de um produto de marca",
       "roteiro": "adicionar-alimento-detalhe-marca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7118)",
-      "sha": "15ca50700",
-      "capturado_em": "2026-12-25T01:34:32",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13604)",
+      "sha": "b93d7c962",
+      "capturado_em": "2026-12-25T02:39:46",
       "origem": "playwright"
     },
     {
@@ -31478,9 +31478,9 @@
       "tema": "claro",
       "descricao": "Quanto? de um produto de marca",
       "roteiro": "adicionar-alimento-detalhe-marca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7118)",
-      "sha": "15ca50700",
-      "capturado_em": "2026-12-25T01:34:37",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13604)",
+      "sha": "b93d7c962",
+      "capturado_em": "2026-12-25T02:39:51",
       "origem": "playwright"
     },
     {
@@ -31500,9 +31500,9 @@
       "tema": "claro",
       "descricao": "Quanto? de um produto de marca",
       "roteiro": "adicionar-alimento-detalhe-marca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7118)",
-      "sha": "15ca50700",
-      "capturado_em": "2026-12-25T01:34:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13604)",
+      "sha": "b93d7c962",
+      "capturado_em": "2026-12-25T02:39:41",
       "origem": "playwright"
     },
     {
@@ -33613,9 +33613,9 @@
       "tema": "claro",
       "descricao": "Produto de marca do Open Food Facts",
       "roteiro": "alimentos-detalhe-marca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7118)",
-      "sha": "15ca50700",
-      "capturado_em": "2026-12-25T01:37:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13604)",
+      "sha": "b93d7c962",
+      "capturado_em": "2026-12-25T02:39:54",
       "origem": "playwright"
     },
     {
@@ -33635,9 +33635,9 @@
       "tema": "claro",
       "descricao": "Produto de marca do Open Food Facts",
       "roteiro": "alimentos-detalhe-marca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7118)",
-      "sha": "15ca50700",
-      "capturado_em": "2026-12-25T01:37:29",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13604)",
+      "sha": "b93d7c962",
+      "capturado_em": "2026-12-25T02:40:02",
       "origem": "playwright"
     },
     {
@@ -33656,9 +33656,9 @@
       "tema": "claro",
       "descricao": "A cópia da família de um produto de marca mostra a mesma fonte (o protótipo não desenha este estado)",
       "roteiro": "alimentos-detalhe-marca-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 8057)",
-      "sha": "2025240b0",
-      "capturado_em": "2026-12-25T01:52:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13604)",
+      "sha": "b93d7c962",
+      "capturado_em": "2026-12-25T02:40:10",
       "origem": "playwright"
     },
     {
@@ -33677,9 +33677,9 @@
       "tema": "claro",
       "descricao": "A cópia da família de um produto de marca mostra a mesma fonte (o protótipo não desenha este estado)",
       "roteiro": "alimentos-detalhe-marca-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 8057)",
-      "sha": "2025240b0",
-      "capturado_em": "2026-12-25T01:52:36",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13604)",
+      "sha": "b93d7c962",
+      "capturado_em": "2026-12-25T02:40:20",
       "origem": "playwright"
     },
     {
@@ -33698,9 +33698,9 @@
       "tema": "claro",
       "descricao": "A cópia da família de um produto de marca mostra a mesma fonte (o protótipo não desenha este estado)",
       "roteiro": "alimentos-detalhe-marca-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 8057)",
-      "sha": "2025240b0",
-      "capturado_em": "2026-12-25T01:52:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13604)",
+      "sha": "b93d7c962",
+      "capturado_em": "2026-12-25T02:40:24",
       "origem": "playwright"
     },
     {
@@ -33719,9 +33719,9 @@
       "tema": "claro",
       "descricao": "A cópia da família de um produto de marca mostra a mesma fonte (o protótipo não desenha este estado)",
       "roteiro": "alimentos-detalhe-marca-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 8057)",
-      "sha": "2025240b0",
-      "capturado_em": "2026-12-25T01:52:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13604)",
+      "sha": "b93d7c962",
+      "capturado_em": "2026-12-25T02:40:15",
       "origem": "playwright"
     },
     {
@@ -33741,9 +33741,9 @@
       "tema": "claro",
       "descricao": "Produto de marca do Open Food Facts",
       "roteiro": "alimentos-detalhe-marca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7118)",
-      "sha": "15ca50700",
-      "capturado_em": "2026-12-25T01:37:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13604)",
+      "sha": "b93d7c962",
+      "capturado_em": "2026-12-25T02:40:05",
       "origem": "playwright"
     },
     {
@@ -33763,9 +33763,9 @@
       "tema": "claro",
       "descricao": "Produto de marca do Open Food Facts",
       "roteiro": "alimentos-detalhe-marca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 7118)",
-      "sha": "15ca50700",
-      "capturado_em": "2026-12-25T01:37:26",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13604)",
+      "sha": "b93d7c962",
+      "capturado_em": "2026-12-25T02:39:58",
       "origem": "playwright"
     },
     {

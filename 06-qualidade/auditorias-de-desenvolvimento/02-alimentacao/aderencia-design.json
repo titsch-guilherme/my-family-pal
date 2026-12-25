@@ -41955,8 +41955,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "15ca50700",
-      "comparado_em": "2026-12-25T01:43:11"
+      "sha": "b93d7c962",
+      "comparado_em": "2026-12-25T02:40:27"
     },
     {
       "arquivo": "web-adicionar-alimento-detalhe-marca-expanded.png",
@@ -41978,8 +41978,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "15ca50700",
-      "comparado_em": "2026-12-25T01:43:12"
+      "sha": "b93d7c962",
+      "comparado_em": "2026-12-25T02:40:28"
     },
     {
       "arquivo": "web-adicionar-alimento-detalhe-marca-large.png",
@@ -42001,8 +42001,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "15ca50700",
-      "comparado_em": "2026-12-25T01:43:13"
+      "sha": "b93d7c962",
+      "comparado_em": "2026-12-25T02:40:30"
     },
     {
       "arquivo": "web-adicionar-alimento-detalhe-marca-medium.png",
@@ -42024,8 +42024,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "15ca50700",
-      "comparado_em": "2026-12-25T01:43:15"
+      "sha": "b93d7c962",
+      "comparado_em": "2026-12-25T02:40:31"
     },
     {
       "arquivo": "web-adicionar-alimento-detalhe-medium.png",
@@ -44002,8 +44002,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "15ca50700",
-      "comparado_em": "2026-12-25T01:44:56"
+      "sha": "b93d7c962",
+      "comparado_em": "2026-12-25T02:40:33"
     },
     {
       "arquivo": "web-alimentos-detalhe-marca-expanded.png",
@@ -44025,8 +44025,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "15ca50700",
-      "comparado_em": "2026-12-25T01:44:57"
+      "sha": "b93d7c962",
+      "comparado_em": "2026-12-25T02:40:34"
     },
     {
       "arquivo": "web-alimentos-detalhe-marca-large.png",
@@ -44048,8 +44048,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "15ca50700",
-      "comparado_em": "2026-12-25T01:44:58"
+      "sha": "b93d7c962",
+      "comparado_em": "2026-12-25T02:40:35"
     },
     {
       "arquivo": "web-alimentos-detalhe-marca-medium.png",
@@ -44071,8 +44071,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "15ca50700",
-      "comparado_em": "2026-12-25T01:45:00"
+      "sha": "b93d7c962",
+      "comparado_em": "2026-12-25T02:40:37"
     },
     {
       "arquivo": "web-alimentos-detalhe-sem-alergenos-compact.png",
