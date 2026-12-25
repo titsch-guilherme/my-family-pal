@@ -89,6 +89,8 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | `QRY-GetDietaryRestrictions` | self; outro adulto da família; guardian (dependente); dependent com conta (as próprias) | Dieta e alergias do membro, com o que cada uma exclui. | `get_dietary_restrictions` | RF-ALI-RESTRICAO-001, RF-ALI-RESTRICAO-002, RF-ALI-RESTRICAO-003, RF-ALI-RESTRICAO-005 |
 | `QRY-GetShoppingList` | qualquer membro da família com conta, inclusive o dependente | Lista de compras da família: o que falta comprar, na ordem da família, e os comprados dos últimos 30 dias, do marcado por último ao mais antigo. | `get_shopping_list` | RF-ALI-COMPRAS-001, RF-ALI-COMPRAS-002, RF-ALI-COMPRAS-003, RF-ALI-COMPRAS-004, RF-ALI-COMPRAS-005, RF-ALI-COMPRAS-006, RF-ALI-COMPRAS-007 |
 
+**Rota pública, fora do CQRS (`DEC-1714`):** `GET /api/nutrition/v1/open-data/open-food-facts` redireciona, sem login, para o arquivo da cópia aberta dos produtos de marca (`RN-IDF-SOBRE-009`, `RF-IDF-SOBRE-005`). Não lê nem devolve dado de família, e só existe onde há produtos de marca.
+
 ## Eventos
 
 | ID (`type` = `mfp.nutrition.<Nome>.v1`) | Quando | Campos principais de `data` | Consumidores previstos |
