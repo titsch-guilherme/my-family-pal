@@ -14,7 +14,7 @@ import { diaryAddFrom } from './BarcodePage.tsx';
 import { BasisControl, CompositeFoodForm } from './CompositeFoodForm.tsx';
 import { FoodBar, Loading } from './FoodBar.tsx';
 import { amount, categoryOptions, nutrientName, nutrientUnit, num } from './format.ts';
-import { foodUnitLabel, storedAmount, useFoodUnits } from './food-units.ts';
+import { foodUnitLabel, storedAmount, useUnitsChange } from './food-units.ts';
 import { t } from './texts.ts';
 import { commandErrorText } from './error-text.ts';
 import { useFood, useFoodAction, useFoodsContext } from './use-foods.ts';
@@ -59,6 +59,7 @@ export function FoodFormPage() {
   // What is typed so far, kept when the way to give the values changes between typing them and the ingredients.
   const [typed, setTyped] = useState<FoodForm>(() => emptyForm(codeParam));
   const [byIngredients, setByIngredients] = useState(false);
+  useUnitsChange(() => setTyped((f) => ({ ...f, servingAmount: '' })));
   const fromDiary = editing ? null : diaryAddFrom(searchParams);
   const back = editing ? routes.foods.food(foodId!) : (returnTo ?? fromDiary ?? routes.foods.root());
   const title = editing ? t.foods.editFood : t.foods.createFood;
@@ -123,7 +124,7 @@ function FoodFormView(props: {
   const [submitted, setSubmitted] = useState(false);
   const editing = !!props.foodId;
   const set = <K extends keyof FoodForm>(key: K) => (value: FoodForm[K]) => setForm((f) => ({ ...f, [key]: value }));
-  useFoodUnits();
+  useUnitsChange(() => set('servingAmount')(''));
   const unit = form.state === 'liquid' ? 'mL' : 'g';
   // The label serving is typed in oz or fl oz in US and kept in g or mL (RN-ALI-ALIMENTO-011).
   const typedServing = parseDecimal(form.servingAmount);
