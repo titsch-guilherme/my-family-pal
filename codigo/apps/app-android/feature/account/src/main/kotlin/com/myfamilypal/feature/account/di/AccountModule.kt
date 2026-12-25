@@ -3,6 +3,7 @@ package com.myfamilypal.feature.account.di
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
 import com.myfamilypal.feature.account.adapters.inbound.AccountStartRoute
+import com.myfamilypal.feature.account.adapters.inbound.BlockedAccountRoute
 import com.myfamilypal.feature.account.adapters.inbound.IntroRoute
 import com.myfamilypal.feature.account.adapters.inbound.ProfileRoute
 import com.myfamilypal.feature.account.adapters.inbound.TermsRoute
@@ -26,6 +27,7 @@ object AccountModule {
     @IntoSet
     fun provideNavEntries(): NavEntryInstaller = NavEntryInstaller { scope ->
         scope.entry<MfpRoute.Intro> { IntroRoute() }
+        scope.entry<MfpRoute.AccountBlocked> { BlockedAccountRoute() }
         scope.entry<MfpRoute.AccountStart> { AccountStartRoute() }
         scope.entry<MfpRoute.AccountTerms> { TermsRoute() }
         scope.entry<MfpRoute.Account> { ProfileRoute() }

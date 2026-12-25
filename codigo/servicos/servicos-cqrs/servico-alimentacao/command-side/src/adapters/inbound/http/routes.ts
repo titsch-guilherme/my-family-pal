@@ -2,6 +2,7 @@ import CopyDiaryMeal from '@mfp/contracts/nutrition/commands/CopyDiaryMeal.v1.js
 import DeleteDiaryEntry from '@mfp/contracts/nutrition/commands/DeleteDiaryEntry.v1.json' with { type: 'json' };
 import DeleteMemberMacroTargets from '@mfp/contracts/nutrition/commands/DeleteMemberMacroTargets.v1.json' with { type: 'json' };
 import LogFood from '@mfp/contracts/nutrition/commands/LogFood.v1.json' with { type: 'json' };
+import SetDailyFood from '@mfp/contracts/nutrition/commands/SetDailyFood.v1.json' with { type: 'json' };
 import SetDietaryRestrictions from '@mfp/contracts/nutrition/commands/SetDietaryRestrictions.v1.json' with { type: 'json' };
 import SetFavoriteItem from '@mfp/contracts/nutrition/commands/SetFavoriteItem.v1.json' with { type: 'json' };
 import SetMemberMacroTargets from '@mfp/contracts/nutrition/commands/SetMemberMacroTargets.v1.json' with { type: 'json' };
@@ -47,7 +48,7 @@ import type {
   UpdateFoodBody,
 } from '../../../application/food-commands.ts';
 import type { CopyDiaryMealBody, DiaryCommands, EntryRef, LogFoodBody, LogPlannedMealBody, SetFavoriteItemBody, UpdateDiaryEntryBody } from '../../../application/diary-commands.ts';
-import type { MemberCommands, MemberRef, SetDietaryRestrictionsBody, SetMemberMacroTargetsBody } from '../../../application/member-commands.ts';
+import type { MemberCommands, MemberRef, SetDailyFoodBody, SetDietaryRestrictionsBody, SetMemberMacroTargetsBody } from '../../../application/member-commands.ts';
 import type { CreateRecipeBody, RecipeCommands, RecipeRef, UpdateRecipeBody } from '../../../application/recipe-commands.ts';
 import type { DismissMenuWarningsBody, DuplicateMealBody, DuplicateWeeklyMenuBody, GenerateWeeklyMenuBody, MenuCommands, MenuRef, UpdateMenuMealBody } from '../../../application/menu-commands.ts';
 import type {
@@ -103,6 +104,7 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
   command<SetFavoriteItemBody>('SetFavoriteItem', SetFavoriteItem, handlers.setFavoriteItem);
   command<SetMemberMacroTargetsBody>('SetMemberMacroTargets', SetMemberMacroTargets, handlers.setMemberMacroTargets);
   command<MemberRef>('DeleteMemberMacroTargets', DeleteMemberMacroTargets, handlers.deleteMemberMacroTargets);
+  command<SetDailyFoodBody>('SetDailyFood', SetDailyFood, handlers.setDailyFood);
   command<CreateRecipeBody>('CreateRecipe', CreateRecipe, handlers.createRecipe);
   command<UpdateRecipeBody>('UpdateRecipe', UpdateRecipe, handlers.updateRecipe);
   command<RecipeRef>('DeleteRecipe', DeleteRecipe, handlers.deleteRecipe);

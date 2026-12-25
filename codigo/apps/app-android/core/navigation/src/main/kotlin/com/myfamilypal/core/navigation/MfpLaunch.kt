@@ -5,13 +5,17 @@ package com.myfamilypal.core.navigation
  * (`Theme.MyFamilyPal.Splash` theme); after it:
  * - without a session, the intro;
  * - with a session, "AccountStart", which decides terms, create family or Home (RF-IDF-AUTH-005);
+ * - with the account blocked, the blocked screen, over everything else (RF-IDF-AUTH-012);
  * - opened from an invite link, the invite screen, which handles login, terms and destination (RF-IDF-CONVITE-009).
  */
 object MfpLaunch {
-    fun start(signedIn: Boolean, deepLink: MfpRoute? = null): MfpRoute =
-        deepLink as? MfpRoute.Invite ?: if (signedIn) MfpRoute.AccountStart else MfpRoute.Intro
+    fun start(signedIn: Boolean, deepLink: MfpRoute? = null, blocked: Boolean = false): MfpRoute =
+        if (blocked) MfpRoute.AccountBlocked else deepLink as? MfpRoute.Invite ?: if (signedIn) MfpRoute.AccountStart else MfpRoute.Intro
 
     /** Session ended (sign out, delete account, expired or revoked session): back to the intro, except on the invite screen. */
-    fun afterSessionChange(signedIn: Boolean, top: Any?): MfpRoute? =
-        if (!signedIn && top !is MfpRoute.Invite && top != MfpRoute.Intro) MfpRoute.Intro else null
+    fun afterSessionChange(signedIn: Boolean, top: Any?, blocked: Boolean = false): MfpRoute? = when {
+        blocked -> MfpRoute.AccountBlocked.takeIf { top != it }
+        !signedIn && top !is MfpRoute.Invite && top != MfpRoute.Intro -> MfpRoute.Intro
+        else -> null
+    }
 }
