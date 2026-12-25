@@ -137,7 +137,7 @@ import ViewInspector
         #expect(m.state == .failed(.noFamily))
     }
 
-    @Test("[RF-APP-DADOS-001] C02 Primeira vez no aparelho: a lista mostra o esqueleto das linhas dela")
+    @Test("[RF-ALI-COMPRAS-001] primeira vez no aparelho - a lista mostra o esqueleto das linhas dela")
     func skeleton() throws {
         let w = ShoppingWorld()
         _ = try screen(w, w.closed()).find(MfpFirstLoad<ShoppingSkeleton>.self)
