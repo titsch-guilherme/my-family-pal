@@ -2,6 +2,7 @@
 // RF-SAU-EXERCICIO-005 — Histórico do exercício.
 import { cleanup, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
+import { GUILHERME } from '../src/adapters/outbound/fake-household.ts';
 import { lastSession } from '../src/domain/exercises.ts';
 import { sessionsAt } from '../src/adapters/outbound/fake-session-gateway.ts';
 import { renderWorkouts } from './harness.tsx';
@@ -46,5 +47,16 @@ describe('RF-SAU-EXERCICIO-005', () => {
     await heading('Pullover com halter');
     await click('Histórico');
     expect(await screen.findByText(/^Última vez, .*: 14 × 12 · 16,5 × 10 por halter\./)).toBeTruthy();
+  });
+
+  it('[RF-SAU-EXERCICIO-005] C01 Histórico: sessões de fusos diferentes seguem o instante', async () => {
+    // 22:00 in São Paulo is 01:00 UTC of the next day: that session is the last one, and its text comes first.
+    const at = (performedAt: string, loadKg: number) => ({ sessionId: `s-${loadKg}`, memberId: GUILHERME, workoutId: null, workoutName: 'Pernas 1', performedAt, planPosition: null, exercises: [{ exerciseId: 'back-squat', exerciseName: 'Agachamento livre', sets: [{ setIndex: 0, loadKg, reps: 1 }] }] });
+    const fake = await renderWorkouts('/workouts/exercises/back-squat/history', {
+      edit: (f) => void (f.state.library.sessions = [at('2026-12-05T22:00:00-03:00', 90), at('2026-12-05T23:00:00Z', 80)]),
+    });
+    expect((await screen.findByRole('img', { name: /1RM estimado/ })).getAttribute('aria-label')).toMatch(/de 80 kg em .* a 90 kg em/);
+    const history = await fake.library.getExerciseHistory(GUILHERME, 'back-squat');
+    expect(lastSession(history, fake.state.household.now)?.sessionId).toBe('s-90');
   });
 });

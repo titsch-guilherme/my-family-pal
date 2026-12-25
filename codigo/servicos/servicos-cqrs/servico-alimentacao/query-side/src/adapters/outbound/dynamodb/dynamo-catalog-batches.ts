@@ -35,7 +35,8 @@ export class DynamoCatalogBatches implements CatalogBatches {
 
   async get(batchId: string): Promise<StoredBatch | undefined> {
     const out = (await this.#client.send(new GetCommand({ TableName: this.#table, Key: { PK: BATCHES_PK, SK: batchSk(batchId) }, ConsistentRead: true }))) as { Item?: { batch: StoredBatch } } | undefined;
-    return out?.Item?.batch;
+    // `43` gives the key of `L-0043`, but the lines are under the whole id.
+    return out?.Item?.batch.batchId === batchId ? out.Item.batch : undefined;
   }
 
   async lines(batchId: string, { from, limit, results }: Parameters<CatalogBatches['lines']>[1]): ReturnType<CatalogBatches['lines']> {

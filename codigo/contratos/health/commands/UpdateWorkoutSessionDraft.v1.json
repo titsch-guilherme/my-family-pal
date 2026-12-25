@@ -80,7 +80,7 @@
                 "durationSeconds": {
                   "type": "integer",
                   "minimum": 1,
-                  "maximum": 7200,
+                  "maximum": 21600,
                   "description": "Duração em segundos."
                 },
                 "distanceMeters": {

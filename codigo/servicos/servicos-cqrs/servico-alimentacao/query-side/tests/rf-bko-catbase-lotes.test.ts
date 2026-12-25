@@ -75,6 +75,12 @@ describe('RF-BKO-CATBASE-002 e -003: um lote e as linhas dele', () => {
 });
 
 describe('DynamoCatalogBatches', () => {
+  it('só acha o lote pelo id inteiro', async () => {
+    const store = new DynamoCatalogBatches({ send: async () => ({ Item: { batch: batch(43) } }) }, 't');
+    expect((await store.get('L-0043'))?.batchId).toBe('L-0043');
+    expect(await store.get('43')).toBeUndefined();
+  });
+
   it('lê os lotes do mais novo, e as linhas até completar a página do filtro', async () => {
     const answers = [
       { Items: [{ batch: batch(43) }] },

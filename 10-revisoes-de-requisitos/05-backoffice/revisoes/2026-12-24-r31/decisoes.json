@@ -1,0 +1,35 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "05-backoffice",
+  "rodada": "2026-12-24-r31",
+  "gerado_em": "2026-12-24T12:06:36",
+  "exportado_em": "2026-12-24T12:12:55Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no cartão da r31, na thread \"Implementar o catálogo base no backoffice\", em 2026-12-24 12:12 UTC (\"Aprovar tudo\").",
+  "itens": {
+    "ART:dados-de-exemplo": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "edf16024bed7975d",
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos"
+    },
+    "TELA:backoffice/Catalogo": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d881a67d8084a30d",
+      "tipo": "TELA",
+      "id": "backoffice/Catalogo",
+      "titulo": "5. Catálogo base de alimentos"
+    },
+    "TELA:backoffice/Lotes": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "11d746c15108445d",
+      "tipo": "TELA",
+      "id": "backoffice/Lotes",
+      "titulo": "6. Lotes do catálogo base"
+    }
+  }
+}

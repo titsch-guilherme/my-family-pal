@@ -28,6 +28,13 @@ describe('DynamoCatalogBatchStore (RF-BKO-CATBASE-002, -003)', () => {
     expect(sent[1]?.TransactItems.map(({ Put }) => `${String(Put.Item.PK)} ${String(Put.Item.SK)}`)).toEqual(['CATALOG#batches BATCH#00000043', 'IDEMP#caio#k IDEMP']);
   });
 
+  it('só acha o lote pelo id inteiro', async () => {
+    const { client } = recording([{ Item: { batch } }, { Item: { batch } }]);
+    const store = new DynamoCatalogBatchStore(client, 't', () => NOW);
+    expect((await store.find('L-0043'))?.batchId).toBe('L-0043');
+    expect(await store.find('43')).toBeUndefined();
+  });
+
   it('só grava o estado seguinte de quem leu o último, com o evento na mesma transação', async () => {
     const { client, sent } = recording();
     const store = new DynamoCatalogBatchStore(client, 't', () => NOW);
