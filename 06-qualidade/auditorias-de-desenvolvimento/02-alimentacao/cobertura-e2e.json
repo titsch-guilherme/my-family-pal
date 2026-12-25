@@ -390,7 +390,7 @@
       "plataforma": "web",
       "situacao": "nao-coberto",
       "motivo": "tempo",
-      "detalhe": "Uma conta nova não tem semana passada com cardápio, e o app não deixa planejar no passado"
+      "nota": "Uma conta nova não tem semana passada com cardápio, e o app não deixa planejar no passado"
     },
     {
       "rf": "RF-ALI-CARDAPIO-008",
