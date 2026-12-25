@@ -1,7 +1,8 @@
 appId: ${APP_ID}
 name: "preencher as calorias rápidas"
 ---
-# Da folha Calorias rápidas aberta, com os campos vazios. No iPhone, Enter passa da descrição para as calorias. Com o
+# Da folha Calorias rápidas aberta, com os campos vazios. No iPhone, Enter passa da descrição para o campo
+# seguinte, que muda com a ordem da tela: por isso cada número é preenchido pelo nome do campo. Com o
 # teclado aberto, os últimos campos ficam atrás do botão Registrar: ele fecha entre um campo e outro.
 # env: DESCRICAO, KCAL e, com os macros, CARBOIDRATO, PROTEINA e GORDURA (os três juntos ou nenhum).
 - runFlow:
@@ -15,11 +16,16 @@ name: "preencher as calorias rápidas"
       platform: iOS
     commands:
       - waitForAnimationToEnd
-      - inputText: ${KCAL}
-- runFlow:
-    when:
-      platform: iOS
-    file: fechar-teclado-da-folha.yaml
+      - runFlow: fechar-teclado-da-folha.yaml
+      - scrollUntilVisible:
+          element: "Calorias, kcal"
+          direction: UP
+      - runFlow:
+          file: preencher-numero.yaml
+          env:
+            CAMPO: "Calorias, kcal"
+            VALOR: ${KCAL}
+            NOVO: "sim"
 - runFlow:
     when:
       platform: iOS

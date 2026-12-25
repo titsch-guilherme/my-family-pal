@@ -1860,10 +1860,12 @@
    ],
    "descricao": "Alimento em uso: o app recusa e lista as receitas que o usam",
    "plataformas": [
-    "web"
+    "web",
+    "and"
    ],
    "so_evidencia": [
-    "web"
+    "web",
+    "and"
    ],
    "web": {
     "rota": "foods/alimento-pao-de-queijo-da-vo",
@@ -1897,7 +1899,7 @@
      "large"
     ]
    },
-   "como_chegar": "Alimentos, estado `excluir` do protótipo, com um alimento que é ingrediente de uma receita: confirmar a exclusão. O protótipo não tem este estado: a captura é só evidência do cenário. Android e iPhone: falta o teste de captura (DIV-1656)."
+   "como_chegar": "Alimentos, estado `excluir` do protótipo, com um alimento que é ingrediente de uma receita: confirmar a exclusão. O protótipo não tem este estado: a captura é só evidência do cenário. iPhone: falta o teste de captura (DIV-1656)."
   },
   {
    "id": "cardapio-semana",
@@ -2614,10 +2616,12 @@
    ],
    "descricao": "Refeições de hoje com o cardápio em rascunho",
    "plataformas": [
-    "web"
+    "web",
+    "and"
    ],
    "so_evidencia": [
-    "web"
+    "web",
+    "and"
    ],
    "web": {
     "rota": "menu/today",
@@ -3040,7 +3044,8 @@
    ],
    "descricao": "Dia sem registros",
    "plataformas": [
-    "web"
+    "web",
+    "and"
    ],
    "web": {
     "rota": "diary?persona=dia-vazio",
@@ -4008,11 +4013,13 @@
    "descricao": "Soma diferente de 100%: o anel mostra 105%, a tela pede o ajuste e não salva",
    "plataformas": [
     "web",
-    "and"
+    "and",
+    "ios"
    ],
    "so_evidencia": [
     "web",
-    "and"
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "diary/targets/edit",

@@ -55,11 +55,13 @@ struct FoodsListView: View {
         case .failed: FoodsLoadError { Task { await model.retry() } }
         case .ready(let r):
             if s.emptyFamily {
-                MfpEmptyState(T.foodsEmptyFamilyTitle, message: T.foodsEmptyFamilyBody, glyph: FoodGlyph.leaf) {
-                    // Prototype Alimentos `vazioFamilia`: the barcode reader is the empty state's second action, not a chip.
+                // Prototype Alimentos `vazioFamilia`: the module's illustration (`--alimentacao`) and both actions as wide as
+                // the 320 pt column.
+                MfpEmptyState(T.foodsEmptyFamilyTitle, message: T.foodsEmptyFamilyBody, glyph: FoodGlyph.leaf, module: .alimentacao) {
+                    // The barcode reader is the empty state's second action, not a chip.
                     VStack(spacing: MfpSpace.s2) {
-                        if s.context.canEdit { MfpButton(T.foodsCreateFood, fullWidth: false, action: onCreate) }
-                        MfpButton(T.addFoodScanTitle, variant: .outline, fullWidth: false, action: onBarcode)
+                        if s.context.canEdit { MfpButton(T.foodsCreateFood, action: onCreate) }
+                        MfpButton(T.addFoodScanTitle, variant: .outline, action: onBarcode)
                     }
                 }
             } else if r.items.isEmpty {

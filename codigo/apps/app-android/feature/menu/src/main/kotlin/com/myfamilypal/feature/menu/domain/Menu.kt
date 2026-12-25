@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.menu.domain
 
+import com.myfamilypal.core.common.typedNumber
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -174,7 +175,7 @@ object MenuRules {
     const val SERVING_MAX = 3.0
 
     fun parseServing(text: String): Double? {
-        val n = text.trim().replace(',', '.').toDoubleOrNull() ?: return null
+        val n = typedNumber(text).toDoubleOrNull() ?: return null
         if (n < SERVING_MIN || n > SERVING_MAX || (n * 4).roundToInt() / 4.0 != n) return null
         return n
     }
@@ -184,8 +185,7 @@ object MenuRules {
     private val AMOUNT = Regex("""\d+([.,]\d*)?|[.,]\d+""")
 
     fun parseAmount(text: String): Double? {
-        val typed = text.trim().takeIf(AMOUNT::matches) ?: return null
-        val n = typed.replace(',', '.').toDouble()
+        val n = typedNumber(text).takeIf(AMOUNT::matches)?.toDouble() ?: return null
         return if (n <= AMOUNT_MAX) Math.round(n * 100) / 100.0 else null
     }
 

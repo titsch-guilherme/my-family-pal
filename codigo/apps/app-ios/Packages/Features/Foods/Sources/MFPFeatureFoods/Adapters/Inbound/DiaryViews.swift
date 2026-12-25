@@ -121,13 +121,12 @@ struct DiaryDayView: View {
     }
 
     private func itemSheet(_ day: DiaryModel.Day, _ entry: DiaryEntry) -> some View {
-        let who = DiaryFmt.who(day, entry)
         let firstMeta = DiaryFmt.entryMeta(entry).components(separatedBy: " · ").first ?? ""
         let title = [entry.name, firstMeta].filter { !$0.isEmpty }.joined(separator: " · ")
         return MfpContainedSheet(title, closeLabel: T.commonClose, onDismiss: { itemOpen = nil }) {
             VStack(spacing: MfpSpace.s2) {
-                TapRow(title: entry.kind == .quick || entry.sourceId == nil ? T.diaryEditEntry : T.diaryEditEntryHint,
-                       meta: T.diaryEntryLoggedBy(DiaryFmt.mealName(entry.meal), who, DiaryFmt.timeOf(entry.recordedAt))) {
+                // Who logged it and when shows on "Alterar registro" (prototype Diario `editar`), not on this row (`itemAcoes`).
+                TapRow(title: entry.kind == .quick || entry.sourceId == nil ? T.diaryEditEntry : T.diaryEditEntryHint) {
                     itemOpen = nil
                     guard model.canChange() else { return }
                     Task { await model.startEdit(entry) }
@@ -354,7 +353,7 @@ struct DaySummary: View {
         } else {
             MfpEnergySummary(label: T.diaryDaySummary, progress: 0, centerLabel: consumedLabel, centerValue: DiaryFmt.kcal(n.consumed),
                              centerUnit: day.date == day.today ? T.diaryKcalToday : "kcal", hint: T.diarySetTargetHint) {
-                MfpButton(T.diarySetTarget, variant: .secondary, size: .small, fullWidth: false, action: onTargets)
+                MfpButton(T.diarySetTarget, variant: .secondary, fullWidth: false, action: onTargets)
             }
         }
     }
@@ -457,7 +456,8 @@ struct EditEntryPage: View {
         let mealOptions = Meal.allCases.map { (id: $0.rawValue, name: DiaryFmt.mealName($0)) }
         FoodsPage(title: T.diaryEditEntry, large: true, onBack: close) {
             Panel {
-                VStack(alignment: .leading, spacing: MfpSpace.s2) {
+                // The prototype's `h2` and `.sx-note` keep 12 pt between them (`margin-block-end` of the heading).
+                VStack(alignment: .leading, spacing: MfpSpace.s3) {
                     PanelHeading(entry.name)
                     Note(T.diaryEntryLoggedBy(DiaryFmt.mealName(entry.meal), who, DiaryFmt.timeOf(entry.recordedAt)))
                 }
@@ -474,7 +474,7 @@ struct EditEntryPage: View {
                 PickerField(label: T.nutritionMeal, value: meal.rawValue, options: mealOptions, chevron: false) { picking = .meal }
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(alignment: .lastTextBaseline, spacing: 4) {
-                        Text(DiaryFmt.kcal(values.kcal)).font(MfpFont.sans(32, .largeTitle, .bold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                        Text(DiaryFmt.kcal(values.kcal)).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
                         Text("kcal").font(MfpFont.sans(15, .subheadline)).foregroundStyle(MfpColor.textSecondary)
                     }
                     Note([T.foodsCarbsShort(Fmt.grams(values.carbsG)), T.foodsProteinShort(Fmt.grams(values.proteinG)),

@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.foods.domain
 
+import com.myfamilypal.core.common.typedNumber
 import kotlin.math.floor
 import kotlin.math.roundToLong
 
@@ -144,7 +145,7 @@ object FoodRules {
 
     /** "4,2" and "4.2" are both 4.2; blank is null; anything else is NaN. */
     fun parseDecimal(text: String): Double? {
-        val t = text.trim().replace(',', '.')
+        val t = typedNumber(text)
         if (t.isEmpty()) return null
         return if (Regex("""^\d+(\.\d+)?$""").matches(t)) t.toDouble() else Double.NaN
     }
@@ -187,7 +188,8 @@ data class FoodForm(
     companion object {
         /** Form filled from a family food (edit, RF-ALI-ALIMENTO-006): per 100, or by its ingredients if it is a composite one. */
         fun from(food: FoodDetail): FoodForm {
-            fun text(n: Double) = (if (n == floor(n)) n.toLong().toString() else n.toString()).replace('.', ',')
+            // Two decimals, as the form is saved: three after the mark would be read back as thousands (DEC-2011).
+            fun text(n: Double) = FoodRules.round2(n).let { if (it == floor(it)) it.toLong().toString() else it.toString() }.replace('.', ',')
             return FoodForm(
                 name = food.name,
                 category = food.category.orEmpty(),

@@ -395,6 +395,9 @@ export function ExerciseCreatePage() {
   const [more, setMore] = useState(false);
   const [errors, setErrors] = useState<{ name?: boolean; log?: boolean }>({});
   const [confirm, setConfirm] = useState(false);
+  /** Waiting for the count to open the confirmation: how many of its reads had failed at the tap, or null. */
+  const [asked, setAsked] = useState<number | null>(null);
+  const snackbar = useSnackbar();
   const [loaded, setLoaded] = useState(false);
   const create = useCommand(uc.createExercise);
   const update = useCommand(uc.updateExercise);
@@ -410,6 +413,23 @@ export function ExerciseCreatePage() {
       setLog(logChoiceOf(base.data));
     }
   }, [base.data, loaded]);
+
+  // The confirmation waits for the count of workouts that use it: it must not say "em nenhum treino" from an old count.
+  // The tap is kept meanwhile, because the count is read again several times after a command (`settle`, DIV-2016).
+  // Without a count there is no confirmation: "em nenhum treino" would be a guess (DIV-2018).
+  const { isFetching: counting, isPaused: offline, isError: countFailed, errorUpdateCount: failures } = inUse;
+  useEffect(() => {
+    if (asked === null || counting) return;
+    // The new read, asked for at the tap, has not started yet.
+    if (countFailed && !offline && failures === asked) return;
+    setAsked(null);
+    if (countFailed || offline) snackbar({ text: t.common.loadError, tone: 'error' });
+    else setConfirm(true);
+  }, [asked, counting, offline, countFailed, failures, snackbar]);
+  const askDelete = () => {
+    setAsked(countFailed ? failures : -1);
+    if (countFailed) void inUse.refetch();
+  };
 
   if (!household.data || !member) return <LoadState of={[household]} />;
   const keep = memberParam(household.data, member);
@@ -511,8 +531,7 @@ export function ExerciseCreatePage() {
           {t.exercises.createHelp}
         </p>
         {editId ? (
-          // Waits for the count of workouts that use it: the confirmation must not say "em nenhum treino" from an old count.
-          <button type="button" className="mfp-button mfp-button--text tp-danger" disabled={inUse.isFetching} onClick={() => setConfirm(true)}>
+          <button type="button" className="mfp-button mfp-button--text tp-danger" aria-busy={asked !== null || undefined} onClick={askDelete}>
             <TrashIcon />
             {t.common.delete}
           </button>
