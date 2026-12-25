@@ -1356,6 +1356,9 @@
       ],
       "destinos": [
         "web:shell",
+        "android:foods",
+        "android:menu",
+        "android:recipes",
         "web:foods",
         "web:menu",
         "web:recipes",

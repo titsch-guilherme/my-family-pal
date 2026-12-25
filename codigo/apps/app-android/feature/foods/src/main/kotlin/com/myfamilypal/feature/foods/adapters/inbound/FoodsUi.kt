@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.background
@@ -45,8 +46,13 @@ import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
+import com.myfamilypal.core.designsystem.components.MfpFirstLoad
 import com.myfamilypal.core.designsystem.components.MfpPickerField
 import com.myfamilypal.core.designsystem.components.MfpSectionNav
+import com.myfamilypal.core.designsystem.components.MfpSkeleton
+import com.myfamilypal.core.designsystem.components.MfpSkeletonCard
+import com.myfamilypal.core.designsystem.components.MfpSkeletonDetail
+import com.myfamilypal.core.designsystem.components.MfpSkeletonShape
 import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
 import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import androidx.compose.material3.SnackbarResult
@@ -100,6 +106,9 @@ internal object FoodIcons {
 }
 
 internal const val FOODS_SPINNER_TAG = "foods-spinner"
+
+/** What a food screen draws while it loads for the first time: the shape of its own content. */
+internal enum class FoodsShape { List, Item, Day }
 
 /**
  * Frame of a food screen: fixed TopBar, scrollable body (16 dp margins on the phone, 24 dp from 600 dp) in a 720 dp
@@ -164,8 +173,29 @@ internal fun FoodsFrame(
     }
 }
 
+/**
+ * First load of a food screen: nothing for 300 ms, then the skeleton of its own content (RF-APP-DADOS-001 C02 to C04,
+ * RN-APP-DADOS-007). `List`: cards; `Item`: the nutrition panel and lines (a food, an entry, a meal); `Day`: the summary
+ * of the day and its four meals. [what] names it for screen readers.
+ */
 @Composable
-internal fun FoodsLoading() {
+internal fun FoodsLoading(shape: FoodsShape = FoodsShape.List, what: String = stringResource(R.string.foods_title)) {
+    val label = stringResource(R.string.shell_loading_module, what)
+    MfpFirstLoad(loading = true) {
+        when (shape) {
+            FoodsShape.List -> MfpSkeleton(label) { still -> repeat(5) { MfpSkeletonCard(still) } }
+            FoodsShape.Item -> MfpSkeletonDetail(label)
+            FoodsShape.Day -> MfpSkeleton(label) { still ->
+                MfpSkeletonShape(MfpSkeletonShape.Block, still, Modifier.height(180.dp))
+                repeat(4) { MfpSkeletonCard(still) }
+            }
+        }
+    }
+}
+
+/** An action in progress inside a screen that is already open (looking up a scanned code). */
+@Composable
+internal fun FoodsWorking() {
     Box(Modifier.fillMaxWidth().padding(vertical = 48.dp), contentAlignment = Alignment.Center) {
         val label = stringResource(R.string.common_loading)
         MfpSpinner(Modifier.size(32.dp).semantics { contentDescription = label }.testTag(FOODS_SPINNER_TAG))

@@ -166,6 +166,33 @@ fun MfpSkeletonList(label: String, modifier: Modifier = Modifier, rows: Int = 5,
     }
 }
 
+/** A card of the screen (a food, a recipe, a meal): its title and two lines, on the card's own surface. */
+@Composable
+fun MfpSkeletonCard(still: Boolean, modifier: Modifier = Modifier) {
+    MfpCard(modifier.fillMaxWidth()) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            MfpSkeletonShape(MfpSkeletonShape.Title, still)
+            MfpSkeletonShape(MfpSkeletonShape.Text, still)
+            MfpSkeletonShape(MfpSkeletonShape.TextSmall, still)
+        }
+    }
+}
+
+/** The detail of one item: the panel at the top (nutrition, summary), the title and its lines. */
+@Composable
+fun MfpSkeletonDetail(label: String, modifier: Modifier = Modifier, rows: Int = 4, still: Boolean = rememberReducedMotion()) {
+    MfpSkeleton(label, modifier, still) { motionless ->
+        MfpSkeletonShape(MfpSkeletonShape.Block, motionless, Modifier.height(180.dp))
+        MfpSkeletonShape(MfpSkeletonShape.Title, motionless)
+        repeat(rows) {
+            Column(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically)) {
+                MfpSkeletonShape(MfpSkeletonShape.Text, motionless)
+                MfpSkeletonShape(MfpSkeletonShape.TextSmall, motionless)
+            }
+        }
+    }
+}
+
 /** Nothing for the first 300 ms of a first load, then the skeleton until the data arrives (RN-APP-DADOS-007). */
 @Composable
 fun MfpFirstLoad(loading: Boolean, delayMs: Long = SKELETON_DELAY_MS, skeleton: @Composable () -> Unit) {
