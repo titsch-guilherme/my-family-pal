@@ -170,7 +170,7 @@ onFlowComplete:
 - assertVisible: ".*1 xícara.*"
 - tapOn: "Café com leite"
 - extendedWaitUntil:
-    visible: "Quanto\\?"
+    visible: "Quanto\\?(, .+)?"
     timeout: 15000
 - assertVisible: "Medida: 1 xícara.*|1 xícara.*"
 - runFlow:

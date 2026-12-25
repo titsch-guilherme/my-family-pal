@@ -22,7 +22,7 @@ name: "adicionar um ingrediente ao alimento composto"
     text: ${ALIMENTO}
     index: 1
 - extendedWaitUntil:
-    visible: "Quanto\\?"
+    visible: "Quanto\\?(, .+)?"
     timeout: 15000
 - runFlow:
     file: trocar-quantidade.yaml

@@ -75,7 +75,7 @@ onFlowComplete:
     direction: DOWN
 - tapOn: "Bananas, cruas"
 - extendedWaitUntil:
-    visible: "Quanto\\?"
+    visible: "Quanto\\?(, .+)?"
     timeout: 15000
 - runFlow:
     file: ../../subflows/trocar-quantidade.yaml
@@ -160,7 +160,7 @@ onFlowComplete:
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Pasta de amendoim, .*"
 - extendedWaitUntil:
-    visible: "Quanto\\?"
+    visible: "Quanto\\?(, .+)?"
     timeout: 15000
 - assertVisible: "Contém amendoim(, que está nas alergias de|: atenção à alergia a amendoim de) Lia"
 - takeScreenshot: ${PLAT}-e2e-02-14-aviso-da-alergia

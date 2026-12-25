@@ -151,7 +151,7 @@ onFlowComplete:
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Molho da casa"
 - extendedWaitUntil:
-    visible: "Quanto\\?"
+    visible: "Quanto\\?(, .+)?"
     timeout: 15000
 - tapOn: "Medida.*"
 - extendedWaitUntil:
@@ -222,7 +222,7 @@ onFlowComplete:
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Molho da casa"
 - extendedWaitUntil:
-    visible: "Quanto\\?"
+    visible: "Quanto\\?(, .+)?"
     timeout: 15000
 - tapOn: "Medida.*"
 - extendedWaitUntil:
@@ -376,7 +376,7 @@ onFlowComplete:
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Molho da casa"
 - extendedWaitUntil:
-    visible: "Quanto\\?"
+    visible: "Quanto\\?(, .+)?"
     timeout: 15000
 - tapOn: "Medida.*"
 - extendedWaitUntil:
@@ -663,7 +663,7 @@ onFlowComplete:
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Molho da casa"
 - extendedWaitUntil:
-    visible: "Quanto\\?"
+    visible: "Quanto\\?(, .+)?"
     timeout: 15000
 - tapOn: "Medida.*"
 - extendedWaitUntil:

@@ -315,7 +315,7 @@ onFlowComplete:
     direction: DOWN
 - tapOn: "Pão italiano"
 - extendedWaitUntil:
-    visible: "Quanto\\?"
+    visible: "Quanto\\?(, .+)?"
     timeout: 15000
 - runFlow:
     file: ../../subflows/trocar-quantidade.yaml
