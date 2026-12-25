@@ -61,15 +61,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Ver as receitas do app | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-receita-010.test.ts` | Local (Vitest) | E3 | passou |
 | C01 Ver as receitas do app | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-010.test.tsx` | Local (Vitest) | E3 | passou |
+| C01 Ver as receitas do app | ios | unidade | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliReceita010Tests.swift` | Local (macOS, Swift Testing) | E4 | passou |
 | C02 Ver uma receita do app | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-receita-010.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Ver uma receita do app | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-010.test.tsx` | Local (Vitest) | E3 | passou |
+| C02 Ver uma receita do app | ios | unidade | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliReceita010Tests.swift` | Local (macOS, Swift Testing) | E4 | passou |
 | C03 Adicionar à família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-010.test.ts` | Local (Vitest) | E3 | passou |
 | C03 Adicionar à família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-receita-010.test.ts` | Local (Vitest) | E3 | passou |
 | C03 Adicionar à família | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-010.test.tsx` | Local (Vitest) | E3 | passou |
+| C03 Adicionar à família | ios | unidade | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliReceita010Tests.swift` | Local (macOS, Swift Testing) | E4 | passou |
 | C04 A cópia é da família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-010.test.ts` | Local (Vitest) | E3 | passou |
 | C04 A cópia é da família | web | N/A | N/A — a cópia é do serviço; o web edita a receita da família como qualquer outra (RF-ALI-RECEITA-004) | — | — | — |
+| C04 A cópia é da família | ios | unidade | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliReceita010Tests.swift` | Local (macOS, Swift Testing) | E4 | passou |
 | C05 Receita do app fora do cardápio | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-010.test.ts` | Local (Vitest) | E3 | passou |
 | C05 Receita do app fora do cardápio | web | N/A | N/A — quem escolhe as receitas do cardápio é o gerador do serviço; o web só mostra o que ele devolve | — | — | — |
+| C05 Receita do app fora do cardápio | ios | N/A | N/A — quem escolhe as receitas do cardápio é o gerador do serviço; o iPhone só mostra o que ele devolve | — | — | — |
 
 ## 2. Execuções
 
