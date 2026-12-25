@@ -41,7 +41,6 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Entrar com o método de reserva e trocar a passkey |  |  |  |  |  |  |
-| C01 Entrar com o método de reserva e trocar a passkey | bko | — | N/A — o próprio operador troca a passkey no Cognito | — | — | — |
 | C02 Perdeu os dois métodos |  |  |  |  |  |  |
 | C03 Sem autoatendimento |  |  |  |  |  |  |
 | C03 Sem autoatendimento | bko | — | N/A — é a configuração do pool (`codigo/infra`, `backoffice-identity-stack`) | — | — | — |
@@ -53,6 +52,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Perdeu os dois métodos | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E4 | passou |
 | C02 Perdeu os dois métodos | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/05-perdeu-os-metodos.spec.mjs` | dev (Playwright) | E5 | passou |
 | C03 Sem autoatendimento | admin | mockado | `codigo/apps/web-admin-app/tests/operator-access.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 A última passkey não sai |  |  |  |  |  |  |
 
 ## 2. Execuções
 

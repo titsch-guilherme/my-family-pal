@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/backoffice/admin/queries/AdminListMyPasskeys.v1.json",
+  "title": "AdminListMyPasskeys",
+  "description": "As passkeys do próprio operador: o nome que o login dá a cada uma e quando foi cadastrada, da mais nova para a mais antiga.",
+  "x-contract": {
+    "id": "QRY-AdminListMyPasskeys",
+    "service": "backoffice",
+    "route": "GET /api/backoffice/v1/queries/AdminListMyPasskeys",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma, Suporte, Curador, Leitura",
+    "requirements": [
+      "RF-BKO-ACESSO-008"
+    ],
+    "status": "proposto"
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin",
+      "support",
+      "catalog-curator",
+      "read-only"
+    ],
+    "reason": "none",
+    "confirmation": "none",
+    "recentPasskey": false,
+    "sensitive": false,
+    "requiresActiveReveal": false,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": null,
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "passkeyId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "passkeyId",
+              "name",
+              "createdAt"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "items"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

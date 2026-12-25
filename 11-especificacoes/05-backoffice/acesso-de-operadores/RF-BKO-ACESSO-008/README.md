@@ -17,12 +17,12 @@ Requisito: [RF-BKO-ACESSO-008](../../../../01-requisitos-funcionais/05-backoffic
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-backoffice` | [servico-backoffice.md](servico-backoffice.md) | em implementação | pronta |
-| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | pronta |
+| `servico-backoffice` | [servico-backoffice.md](servico-backoffice.md) | a atualizar | bloqueada |
+| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a atualizar | bloqueada |
 
 ## Contratos (costura entre componentes)
 
-`CMD-AdminResetOperatorFactors` ([AdminResetOperatorFactors.v1.json](../../../../codigo/contratos/backoffice/admin/commands/AdminResetOperatorFactors.v1.json))
+`CMD-AdminResetOperatorFactors` ([AdminResetOperatorFactors.v1.json](../../../../codigo/contratos/backoffice/admin/commands/AdminResetOperatorFactors.v1.json)), `QRY-AdminListMyPasskeys` ([AdminListMyPasskeys.v1.json](../../../../codigo/contratos/backoffice/admin/queries/AdminListMyPasskeys.v1.json)), `CMD-AdminRemoveMyPasskey` ([AdminRemoveMyPasskey.v1.json](../../../../codigo/contratos/backoffice/admin/commands/AdminRemoveMyPasskey.v1.json))
 
 ## Ordem e paralelismo
 
@@ -32,4 +32,4 @@ Requisito: [RF-BKO-ACESSO-008](../../../../01-requisitos-funcionais/05-backoffic
 
 ## Design
 
-[Entrar](../../../../05-design/telas/3-aprovado/backoffice/Entrar/README.md), [Operadores](../../../../05-design/telas/3-aprovado/backoffice/Operadores/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Checkbox, DataTable, Field, NavigationRail, SegmentedControl, Sheet, Snackbar
+[Entrar](../../../../05-design/telas/3-aprovado/backoffice/Entrar/README.md), [MinhaConta](../../../../05-design/telas/3-aprovado/backoffice/MinhaConta/README.md), [Operadores](../../../../05-design/telas/3-aprovado/backoffice/Operadores/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Checkbox, DataTable, Field, NavigationRail, SegmentedControl, Sheet, Snackbar

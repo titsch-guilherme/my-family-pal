@@ -31786,6 +31786,27 @@
         "web:admin-audit"
       ]
     },
+    "opsAudit.opListMyPasskeys": {
+      "en-US": "Viewed their own passkeys",
+      "pt-BR": "Viu as próprias passkeys",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opAddMyPasskey": {
+      "en-US": "Registered a passkey",
+      "pt-BR": "Cadastrou uma passkey",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opRemoveMyPasskey": {
+      "en-US": "Removed a passkey",
+      "pt-BR": "Removeu uma passkey",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
     "opsTeam.overline": {
       "en-US": "Team with access to the backoffice",
       "pt-BR": "Equipe com acesso ao backoffice",
@@ -32328,6 +32349,89 @@
     "opsAccount.signOutConfirm": {
       "en-US": "Sign out of all",
       "pt-BR": "Sair de todos",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.passkeys": {
+      "en-US": "Passkeys",
+      "pt-BR": "Passkeys",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.passkeysCaption": {
+      "en-US": "The passkeys that open the back office with your sign-in.",
+      "pt-BR": "As passkeys que abrem o backoffice com o seu login.",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.passkeyName": {
+      "en-US": "Passkey",
+      "pt-BR": "Passkey",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.passkeyCreated": {
+      "en-US": "Registered on",
+      "pt-BR": "Cadastrada em",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.addPasskey": {
+      "en-US": "Register another passkey",
+      "pt-BR": "Cadastrar outra passkey",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.onlyPasskey": {
+      "en-US": "This is your only passkey. To replace it, register the new one first.",
+      "pt-BR": "Esta é a sua única passkey. Para trocar, cadastre a nova antes.",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.passkeyAdded": {
+      "en-US": "Passkey registered.",
+      "pt-BR": "Passkey cadastrada.",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.removePasskey": {
+      "en-US": "Remove",
+      "pt-BR": "Remover",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.removePasskeyTitle": {
+      "en-US": "Remove the passkey {name}?",
+      "pt-BR": "Remover a passkey {name}?",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.removePasskeyBody": {
+      "en-US": "Registered on {date}. It stops opening the back office now, and this cannot be undone. If you lost the device, also sign out of all devices and clients.",
+      "pt-BR": "Cadastrada em {date}. Ela deixa de abrir o backoffice agora, e não dá para desfazer. Se você perdeu o aparelho, saia também de todos os aparelhos e clientes.",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.passkeyRemoved": {
+      "en-US": "Passkey removed.",
+      "pt-BR": "Passkey removida.",
       "destinos": [
         "web:admin-shell"
       ]

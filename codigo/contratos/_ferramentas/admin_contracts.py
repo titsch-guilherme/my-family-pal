@@ -387,6 +387,12 @@ op(kind="Q", svc="backoffice", name="AdminListConnectedClients", desc="Conexões
    rfs=["RF-BKO-MCP-007"])
 op(kind="C", svc="backoffice", name="AdminRevokeConnectedClient", desc="Revoga uma conexão de cliente (os próprios; de qualquer operador, para o administrador da plataforma).", roles=R_ALL, reason=False, cls="no-undo", tool="revoke_connected_client",
    body=obj({"connectionId": ID}), events=[], rfs=["RF-BKO-MCP-007"])
+# Dashboard only: Cognito tells and deletes the passkeys only with the operator's own token of the web client.
+PASSKEY = obj({"passkeyId": s(1024), "name": s(120), "createdAt": DT})
+op(kind="Q", svc="backoffice", name="AdminListMyPasskeys", desc="As passkeys do próprio operador: o nome que o login dá a cada uma e quando foi cadastrada, da mais nova para a mais antiga.", roles=R_ALL, reason=False, cls="read", web_only=True,
+   params=obj({}), result=obj({"items": arr(PASSKEY, 20)}), rfs=["RF-BKO-ACESSO-008"])
+op(kind="C", svc="backoffice", name="AdminRemoveMyPasskey", desc="Remove uma passkey do próprio operador, que deixa de entrar na hora. A última não pode ser removida.", roles=R_ALL, reason=False, cls="irreversible", web_only=True,
+   body=obj({"passkeyId": s(1024)}), events=[], rfs=["RF-BKO-ACESSO-008", "RF-BKO-ACESSO-004"])
 AUDIT = obj({"auditId": ID, "at": DT, "operatorId": ID, "operatorName": s(120), "roles": role_list(), "channel": d("channel"), "client": s(80), "operation": s(80), "target": obj({"type": enum("user", "family", "member", "baseFood", "batch", "operator", "client", "setting", "audit", "none"), "id": nullable(ID), "label": nullable(s(120))}),
              "reason": nullable(d("reason")), "outcome": enum("done", "refused", "failed"), "errorCode": nullable(s(60)), "correlationId": s(80), "recentPasskey": BOOL, "changes": arr(d("fieldChange"), 50)},
             ["auditId", "at", "operatorId", "operatorName", "roles", "channel", "client", "operation", "target", "reason", "outcome", "errorCode", "correlationId"])

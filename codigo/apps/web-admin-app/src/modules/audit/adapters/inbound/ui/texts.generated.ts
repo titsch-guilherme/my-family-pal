@@ -153,6 +153,9 @@ export const PT_BR = {
     opResumeAssistant: 'Retomou o assistente',
     opSetToolConfirmationOverride: 'Exigiu confirmação numa ferramenta do assistente',
     opRemoveToolConfirmationOverride: 'Retirou a confirmação de uma ferramenta do assistente',
+    opListMyPasskeys: 'Viu as próprias passkeys',
+    opAddMyPasskey: 'Cadastrou uma passkey',
+    opRemoveMyPasskey: 'Removeu uma passkey',
   },
 };
 
@@ -310,5 +313,8 @@ export const EN_US: Texts = {
     opResumeAssistant: 'Resumed the assistant',
     opSetToolConfirmationOverride: 'Required confirmation for an assistant tool',
     opRemoveToolConfirmationOverride: 'Removed the confirmation from an assistant tool',
+    opListMyPasskeys: 'Viewed their own passkeys',
+    opAddMyPasskey: 'Registered a passkey',
+    opRemoveMyPasskey: 'Removed a passkey',
   },
 };
