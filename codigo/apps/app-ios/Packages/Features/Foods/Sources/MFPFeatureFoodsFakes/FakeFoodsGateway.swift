@@ -115,6 +115,11 @@ public actor FakeFoodsGateway: FoodsGateway {
 
     public func update(_ change: @Sendable (inout FakeFoodsState) -> Void) { change(&state) }
     public func fail(with error: FoodsError?) { failure = error }
+    /// The searches never answer, until the task that asked is cancelled.
+    private var searchHangs = false
+    public func setSearchHangs(_ value: Bool) { searchHangs = value; searchWaiting = false }
+    /// A search is waiting for the answer that does not come.
+    public private(set) var searchWaiting = false
 
     private func check() throws { if let failure { throw failure } }
     private func newId(_ prefix: String) -> String { defer { state.nextId += 1 }; return "fake-\(prefix)-\(state.nextId)" }
@@ -134,6 +139,7 @@ public actor FakeFoodsGateway: FoodsGateway {
     public func context() async throws -> FoodsContext? { try check(); return state.context }
 
     public func searchFoods(familyId: String, text: String?, category: String?, cursor: String?) async throws -> FoodPage {
+        if searchHangs { searchWaiting = true; try await Task.sleep(for: .seconds(3600)) }
         try check()
         let needle = text.map(normalize) ?? ""
         if let text, !text.isEmpty, needle.count < 2 { throw refused("search-too-short") }
@@ -325,6 +331,12 @@ public actor FakeFoodsGateway: FoodsGateway {
                          plannedMeals: planned)
     }
 
+    /// Favorites belong to the family (RN-ALI-DIARIO-009, DEC-1563); the data keeps who marked each one.
+    private func familyFavorites() -> [QuickItem] {
+        var seen = Set<String>()
+        return state.favorites.sorted { $0.key < $1.key }.flatMap(\.value).filter { seen.insert("\($0.itemKind.rawValue)#\($0.itemId)").inserted }
+    }
+
     public func recentAndFavorites(familyId: String, memberId: String) async throws -> RecentAndFavorites {
         try access(memberId)
         let since = state.today.adding(days: -31)
@@ -342,7 +354,7 @@ public actor FakeFoodsGateway: FoodsGateway {
                                     lastQuantity: e.quantity, lastMeasureId: e.measureId, measureName: e.measureName, baseAmount: e.baseAmount,
                                     liquid: e.liquid, nutrients: e.nutrients))
         }
-        return RecentAndFavorites(recent: recent, favorites: state.favorites[memberId] ?? [])
+        return RecentAndFavorites(recent: recent, favorites: familyFavorites())
     }
 
     public func logFood(familyId: String, memberId: String, date: DiaryDay, meal: Meal, items: [LogItem]) async throws -> LogResult {
@@ -422,10 +434,11 @@ public actor FakeFoodsGateway: FoodsGateway {
 
     public func setFavorite(familyId: String, memberId: String, itemKind: ItemKind, itemId: String, favorite: Bool) async throws {
         try access(memberId)
-        let list = state.favorites[memberId] ?? []
-        let without = list.filter { !($0.itemKind == itemKind && $0.itemId == itemId) }
-        if !favorite { state.favorites[memberId] = without; return }
-        guard without.count == list.count else { return }
+        if !favorite {
+            state.favorites = state.favorites.mapValues { items in items.filter { !($0.itemKind == itemKind && $0.itemId == itemId) } }
+            return
+        }
+        guard !familyFavorites().contains(where: { $0.itemKind == itemKind && $0.itemId == itemId }) else { return }
         let item: QuickItem
         if itemKind == .food {
             guard let f = foods.first(where: { $0.foodId == itemId }) else { throw refused("food-not-found") }
@@ -437,7 +450,7 @@ public actor FakeFoodsGateway: FoodsGateway {
             guard let r = state.recipes.first(where: { $0.recipeId == itemId }) else { throw refused("recipe-not-found") }
             item = QuickItem(itemKind: .recipe, itemId: itemId, name: r.name, values: r.perServing, lastQuantity: 1, measureName: "serving")
         }
-        state.favorites[memberId] = [item] + list
+        state.favorites[memberId] = [item] + (state.favorites[memberId] ?? [])
     }
 
     public func targets(familyId: String, memberId: String, includeHistory: Bool) async throws -> MemberTargets {

@@ -573,7 +573,7 @@ public struct TrainingView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.exercise.name(Fmt.language)).font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary)
                     .mfpLineHeight(1.3, size: 15)
-                Text(Fmt.target(item.sets)).font(MfpFont.sans(14, .subheadline)).monospacedDigit().foregroundStyle(MfpColor.textSecondary)
+                Text(Fmt.target(item.sets, stopwatch: item.exercise.usesStopwatch)).font(MfpFont.sans(14, .subheadline)).monospacedDigit().foregroundStyle(MfpColor.textSecondary)
                     .mfpLineHeight(1.35, size: 14)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -676,7 +676,7 @@ public struct TrainingView: View {
         return MfpContainedSheet(name, closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
             VStack(spacing: MfpSpace.s2) {
                 HealthActionRow(glyph: HealthGlyph.edit, title: T.workoutsActionEditSets,
-                           meta: T.healthJoinDot(Fmt.target(item.sets), Fmt.clock(item.restSeconds))) { model.sheet = .sets(itemId: item.id) }
+                           meta: T.healthJoinDot(Fmt.target(item.sets, stopwatch: item.exercise.usesStopwatch), Fmt.clock(item.restSeconds))) { model.sheet = .sets(itemId: item.id) }
                 HealthActionRow(glyph: HealthGlyph.swap, title: T.workoutsActionSwap, meta: T.workoutsActionSwapHelp) { Task { await model.openSwap(itemId: item.id) } }
                 HealthActionRow(glyph: HealthGlyph.link, title: T.workoutsActionSuperset, meta: T.workoutsActionSupersetHelp) { Task { await model.superset(itemId: item.id) } }
                 HealthActionRow(glyph: HealthGlyph.up, title: T.workoutsMoveUp) { Task { await model.move(itemId: item.id, by: -1) } }

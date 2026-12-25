@@ -1,5 +1,6 @@
 // CMD-AdminGenerateWeeklyMenu and -UpdateMenuMeal (RF-BKO-API-003): the family's menu commands, for the operators.
 
+import { sameValue } from '@mfp/admin-kit/core';
 import { DomainError, NotFoundError } from '@mfp/service-kit/errors';
 import { restrictionWarnings } from '../domain/diary.ts';
 import type { MemberRestrictions } from '../domain/member-data.ts';
@@ -28,7 +29,7 @@ const swapWarnings = ({ meal, recipe }: MenuMeal, readOf: ReadOf): string[] => {
   const chosen = readOf<Recipe>('recipe').find((r) => r.recipeId === recipe.recipeId);
   return [
     ...(chosen && !chosen.meals.includes(meal) ? [`A receita não é indicada para ${MEAL_NAMES[meal]}.`] : []),
-    ...(readOf<MemberRestrictions>('restrictions').some((r) => restrictionWarnings(recipe, r).length > 0) ? ['A receita não combina com a restrição alimentar de alguém da família.'] : []),
+    ...(readOf<MemberRestrictions>('restrictions').some((r) => restrictionWarnings(recipe, r).length > 0) ? [`${recipe.food ? 'O alimento' : 'A receita'} não combina com a restrição alimentar de alguém da família.`] : []),
   ];
 };
 
@@ -39,20 +40,30 @@ const describeMeal = ({ before, after }: Change<WeeklyMenu>, readOf: ReadOf, pla
   const old = before?.meals.find(inPlace);
   const current = after.meals.find(inPlace);
   const swapped = old?.recipe.recipeId !== current?.recipe.recipeId;
+  const recopied = !swapped && !sameValue(old?.recipe, current?.recipe);
+  const servingsOf = (m: MenuMeal | undefined) => m?.servings.map(({ memberId, servings, manual }) => ({ memberId, servings, manual }));
+  const amountsOf = (m: MenuMeal | undefined) => m?.servings.map(({ memberId, ingredientAmounts = {}, manualIngredients = [] }) => ({ memberId, ingredientAmounts, manualIngredients }));
+  const resized = !swapped && !sameValue(servingsOf(old), servingsOf(current));
+  const adjusted = !swapped && !sameValue(amountsOf(old), amountsOf(current));
   const where = `${MEAL_NAMES[place.meal]} de ${dayInWords(place.date)}`;
   const nameOf = (meal: MenuMeal | undefined) => (meal ? `"${meal.recipe.name}"` : 'nada');
+  const inWords = () => {
+    if (swapped) return `sai ${nameOf(old)} e entra ${nameOf(current)}`;
+    const parts = [...(recopied ? [`${nameOf(current)} passa para a versão atual da receita`] : []), ...(resized ? [`mudam as porções de ${nameOf(current)}`] : []), ...(adjusted ? [`mudam as quantidades dos ingredientes flexíveis de ${nameOf(current)}`] : [])];
+    return new Intl.ListFormat('pt-BR').format(parts) || `${nameOf(current)} fica como está`;
+  };
   return {
     effect: [
-      swapped ? `No ${where}, sai ${nameOf(old)} e entra ${nameOf(current)}.` : `No ${where}, mudam as porções de ${nameOf(current)}.`,
+      `No ${where}, ${inWords()}.`,
       ...(swapped && current ? swapWarnings(current, readOf) : []),
       after.status === 'approved' ? 'O cardápio continua aprovado, e a alteração fica registrada nele.' : 'O cardápio continua em rascunho.',
     ].join(' '),
     changes: [
       { field: 'meal', after: `${MEAL_NAMES[place.meal]} de ${place.date}` },
       // The servings follow the target of each member, so the trail only says that they changed.
-      swapped
-        ? { field: 'recipe', ...(old ? { before: old.recipe.name } : {}), ...(current ? { after: current.recipe.name } : {}) }
-        : { field: 'servings' },
+      ...(swapped || recopied ? [{ field: 'recipe', ...(old ? { before: old.recipe.name } : {}), ...(current ? { after: current.recipe.name } : {}) }] : []),
+      ...(resized ? [{ field: 'servings' }] : []),
+      ...(adjusted ? [{ field: 'ingredientAmounts' }] : []),
     ],
   };
 };

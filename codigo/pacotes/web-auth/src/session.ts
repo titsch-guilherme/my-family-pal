@@ -16,8 +16,11 @@ export interface Session {
   readonly user: SessionUser;
 }
 
-/** `unknown` until `initialize()` finishes (e.g. trying to restore the session). */
-export type SessionStatus = 'unknown' | 'anonymous' | 'authenticated';
+/**
+ * `unknown` until `initialize()` finishes (e.g. trying to restore the session). `blocked`: no session, because the
+ * account (or its family) is blocked (RF-IDF-AUTH-012); it lasts until `signOut()` or a new sign-in.
+ */
+export type SessionStatus = 'unknown' | 'anonymous' | 'authenticated' | 'blocked';
 
 export interface SessionSnapshot {
   readonly status: SessionStatus;
@@ -34,6 +37,8 @@ export interface SignInOptions {
   readonly reauthenticate?: boolean;
   /** Sign-in name typed before the redirect: the managed login opens with it filled in. */
   readonly loginHint?: string;
+  /** Registers a passkey in the managed login and comes back signed in, for who entered without one. */
+  readonly addPasskey?: boolean;
 }
 
 export interface SessionProvider {
@@ -50,6 +55,11 @@ export interface SessionProvider {
   handleRedirectCallback(url: string): Promise<{ readonly returnTo: string }>;
   signOut(): Promise<void>;
   /**
+   * A service refused the live session because the account is blocked (RN-IDF-AUTH-013): ends it on this device and
+   * leaves the status `blocked`. Does nothing without a session. A refused sign-in or refresh gets there by itself.
+   */
+  block(): void;
+  /**
    * E-mail and password sign-in of E2E test accounts (ADR-0066, RF-IDF-TESTE-002). Only some adapters have it, and
    * the server only accepts it where the environment allows (never in prod). Rejects with `AuthError`
    * `invalid-credentials` for any refusal, without saying which part was wrong.
@@ -58,4 +68,5 @@ export interface SessionProvider {
 }
 
 export const ANONYMOUS: SessionSnapshot = Object.freeze({ status: 'anonymous', session: null });
+export const BLOCKED: SessionSnapshot = Object.freeze({ status: 'blocked', session: null });
 export const UNKNOWN: SessionSnapshot = Object.freeze({ status: 'unknown', session: null });

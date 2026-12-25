@@ -4,6 +4,7 @@ import type { Caller } from './caller.ts';
 
 export interface MemberContext {
   readonly familyId: string;
+  readonly familyName: string;
   readonly memberId: string;
   readonly displayName: string;
   readonly role: ChatRole;

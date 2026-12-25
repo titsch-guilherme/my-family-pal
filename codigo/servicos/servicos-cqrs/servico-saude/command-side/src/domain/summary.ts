@@ -2,7 +2,7 @@
 // (RF-SAU-EXECUCAO-007) and the next workout of the plan (RN-SAU-EXECUCAO-008). Same rules as the query side's
 // GetWorkoutSessionSummary and GetWorkoutPlan, computed on the documents the command already holds.
 import { baseExercise, type Locale, type MuscleGroup } from './catalogs.ts';
-import { localDateOf, type LocalNow } from './local-date.ts';
+import { compareInstants, localDateOf, type LocalNow } from './local-date.ts';
 import { WEEKDAYS, type Plan, type Session, type SessionExercise, type SessionSet, type Weekday } from './model.ts';
 import { doneSets, volumeKg } from './sessions.ts';
 import type { Work } from './work.ts';
@@ -55,7 +55,7 @@ const recordsOf = (sessions: ReadonlyArray<Session>, sessionId: string): Array<O
   const records: Array<Omit<SessionRecord, 'exerciseName'>> = [];
   const ordered = sessions
     .filter((s) => s.status === 'completed')
-    .sort((a, b) => a.performedAt.localeCompare(b.performedAt) || a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
+    .sort((a, b) => compareInstants(a.performedAt, b.performedAt) || a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
   for (const session of ordered) {
     for (const e of session.exercises) {
       if (!e.sets.some(done)) continue;

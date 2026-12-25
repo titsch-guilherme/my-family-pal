@@ -5,10 +5,10 @@
   "itens": {
     "TELA:AvaliacaoCorporal": "4d0d00242650475b",
     "TELA:BibliotecaExercicios": "58de67c3d1be6f39",
-    "TELA:ExecucaoTreino": "a1e13e34431c4b73",
+    "TELA:ExecucaoTreino": "594fdb50193ddbe4",
     "TELA:Objetivos": "e4afdde17756968e",
     "TELA:Progresso": "35fa431d143251b0",
-    "TELA:ResumoTreino": "d601fcf1ad1d79ac",
+    "TELA:ResumoTreino": "d51c2d68b8474ca1",
     "TELA:TreinosPlano": "17e3ff6063a73260",
     "TEXTO:assessment.beforeCalc": "355ea6bb2368b418",
     "TEXTO:assessment.birthDate": "a7f195dd92244e1f",
@@ -61,7 +61,7 @@
     "TEXTO:assessment.viewMeasures": "6b97b078288b6cc5",
     "TEXTO:common.back": "9e6fd4d0027fdbd6",
     "TEXTO:common.cancel": "79493de11dd68b32",
-    "TEXTO:common.close": "8a9606ddd30d406b",
+    "TEXTO:common.close": "4351bdcbe2a974a9",
     "TEXTO:common.continue": "3e9859e4da7c21ba",
     "TEXTO:common.delete": "f242364e2c1098e8",
     "TEXTO:common.discard": "03ce8fe300767329",
@@ -73,7 +73,7 @@
     "TEXTO:common.loading": "87cdea50552fc986",
     "TEXTO:common.mainAction": "1a786801f1110792",
     "TEXTO:common.moreActions": "7a9cf56dc09b0eb4",
-    "TEXTO:common.name": "f8bf4d6fda52696c",
+    "TEXTO:common.name": "eb23c6b48867fa6a",
     "TEXTO:common.nameInvalid": "9b3b96825d457ab2",
     "TEXTO:common.notNow": "045759acae76469c",
     "TEXTO:common.optional": "5758c7f9889f0c1b",
@@ -134,8 +134,8 @@
     "TEXTO:exercises.logType": "3988b12252dcf438",
     "TEXTO:exercises.logTypeLabel": "692ee4cbc0bc2316",
     "TEXTO:exercises.logTypeRequired": "e834b800df2250e7",
-    "TEXTO:exercises.metric1rm": "3a3537bb40ea9541",
-    "TEXTO:exercises.metricHeaviest": "4aa5774d80b1f9d2",
+    "TEXTO:exercises.metric1rm": "289a0c26839c0828",
+    "TEXTO:exercises.metricHeaviest": "d9a1ddb8dc4df942",
     "TEXTO:exercises.metricVolume": "8fe15fb29450962c",
     "TEXTO:exercises.moreMuscles": "b5c57cf83b1b3eab",
     "TEXTO:exercises.muscles": "eef65b57aff1c383",
@@ -147,8 +147,8 @@
     "TEXTO:exercises.primaryMuscle": "ae0028ba7edca1bf",
     "TEXTO:exercises.recent": "35ab44c3564e8897",
     "TEXTO:exercises.recordInSession": "4519503eabbb1563",
-    "TEXTO:exercises.recordMostReps": "c58c7454858ced28",
-    "TEXTO:exercises.recordVolume": "673c6b37afeccac6",
+    "TEXTO:exercises.recordMostReps": "022240fc605675c7",
+    "TEXTO:exercises.recordVolume": "b096f0d39860f00d",
     "TEXTO:exercises.recordWithWeight": "7e9073c20385e96e",
     "TEXTO:exercises.records": "0061213be0b9df22",
     "TEXTO:exercises.sameMuscles": "eea3d3c4c6942dd5",
@@ -247,7 +247,7 @@
     "TEXTO:goals.typeMeasurementHelp": "40bd49a2ad676e11",
     "TEXTO:goals.typePerformance": "88c88c6337507619",
     "TEXTO:goals.typePerformanceHelp": "c0367a86bc963b77",
-    "TEXTO:goals.unit": "76f89c68d7ca8d5f",
+    "TEXTO:goals.unit": "90fbc7bb1fc7b40e",
     "TEXTO:goals.viewAllMeasures": "9421306cdf573dce",
     "TEXTO:health.addSet": "421d9b59ef2a21be",
     "TEXTO:health.colReps": "1c02de70018ff946",
@@ -260,7 +260,7 @@
     "TEXTO:health.countSetsOne": "337c7c10184d1680",
     "TEXTO:health.durationHours": "da32d96e77c4a077",
     "TEXTO:health.durationHoursMinutes": "d2309aea5e1b6043",
-    "TEXTO:health.durationMinutes": "a45acb0c25a2ec99",
+    "TEXTO:health.durationMinutes": "fd17085aa0ffcb1a",
     "TEXTO:health.joinAnd": "d1fb0f9b9d940c23",
     "TEXTO:health.joinDot": "04b81c6644a0b752",
     "TEXTO:health.mapBack": "109a0b383b665f4d",
@@ -292,7 +292,7 @@
     "TEXTO:nav.health": "4bf8073fd36df152",
     "TEXTO:nav.measurements": "b9f24a53515f3c94",
     "TEXTO:nav.workouts": "9872ffc9979cd87e",
-    "TEXTO:nav.workoutsSection": "dc5a73ddc86ea3e4",
+    "TEXTO:nav.workoutsSection": "7f2a62053a79a10c",
     "TEXTO:navigation.healthSections": "fde658e2fadaea90",
     "TEXTO:progress.assessmentBody": "46b5525de7555c15",
     "TEXTO:progress.assessmentBodyFirst": "8e1ea28148b9fa91",
@@ -418,7 +418,7 @@
     "TEXTO:session.restSoundOff": "dc77ce0eff217cf3",
     "TEXTO:session.restSoundOn": "6ce33690537c6c21",
     "TEXTO:session.restTimer": "08c73a5cd62299e6",
-    "TEXTO:session.resume": "9fe602b742ef6081",
+    "TEXTO:session.resume": "bd543ed12fae1333",
     "TEXTO:session.resumeBody": "148b30b394c1180c",
     "TEXTO:session.resumeTitle": "ce03a3a3d8aa9fa8",
     "TEXTO:session.resumeWorkout": "e0b68f5f9553392d",
@@ -454,7 +454,7 @@
     "TEXTO:session.useSuggestion": "b8470de7f2769194",
     "TEXTO:session.viewFullHistory": "1c7f112e14615b0e",
     "TEXTO:session.viewHistory": "b9e0a0a845439876",
-    "TEXTO:session.yesterdayAt": "8bde2d4ad52e1a4d",
+    "TEXTO:session.yesterdayAt": "27bdab9561ddc79e",
     "TEXTO:summary.backToWorkout": "089287950778c0d6",
     "TEXTO:summary.beforeSave": "fea2e7638ff6a8c0",
     "TEXTO:summary.col1rm": "c3c88b89ea4fa3e0",
@@ -526,8 +526,8 @@
     "TEXTO:workouts.copyRoleDependent": "98fadcd6bf6a9eb2",
     "TEXTO:workouts.copyTitle": "918f928271a37636",
     "TEXTO:workouts.copyTo": "57b9e06097576794",
-    "TEXTO:workouts.countExercises": "4bd276b9a886e239",
-    "TEXTO:workouts.countExercisesOne": "52a5b9fd6153c4c3",
+    "TEXTO:workouts.countExercises": "329ef4ccb79aa551",
+    "TEXTO:workouts.countExercisesOne": "3893c1aa21cb16e2",
     "TEXTO:workouts.countRests": "e2322d60d2962f2b",
     "TEXTO:workouts.countRestsOne": "e9047941892b5add",
     "TEXTO:workouts.countWorkouts": "4a96aee5c0497d1f",
@@ -554,7 +554,7 @@
     "TEXTO:workouts.emptyTitle": "19e558787bfade6b",
     "TEXTO:workouts.estimatedDuration": "608bbf9cc9c974a1",
     "TEXTO:workouts.exerciseActions": "c5666a93feec68c7",
-    "TEXTO:workouts.freeWorkout": "264f899ccedb5a56",
+    "TEXTO:workouts.freeWorkout": "64fd3443f77a5320",
     "TEXTO:workouts.guardianBanner": "ceb72fd35fb99e48",
     "TEXTO:workouts.lastDoneDaysAgo": "1a9ffea8701cec28",
     "TEXTO:workouts.lastDoneToday": "1b9a383874b74314",
@@ -566,7 +566,7 @@
     "TEXTO:workouts.newWorkout": "37b8e8d1af6cb392",
     "TEXTO:workouts.next": "d8d7ef6f32232653",
     "TEXTO:workouts.nextRef": "0ca968b1bb7565db",
-    "TEXTO:workouts.nextWorkout": "64188c25d7bb935a",
+    "TEXTO:workouts.nextWorkout": "25680a7f520001d9",
     "TEXTO:workouts.ongoingMeta": "28546c2c8f100c8d",
     "TEXTO:workouts.ongoingTitle": "384abd1405282b4e",
     "TEXTO:workouts.otherWorkouts": "417744fb92a9f713",
@@ -613,10 +613,10 @@
     "TEXTO:workouts.workoutName": "ae1685ae452b973d",
     "TEXTO:workouts.workoutsAndRests": "d2c34271dfaa4062",
     "DADOS": "21671eafd0ce329e",
-    "ROTEIRO": "9dd24cf950434eb7",
+    "ROTEIRO": "eb3a3c7718a2428b",
     "TEXTO:session.skipRestShort": "c0bb4174c3c72202",
     "TEXTO:session.suggestKeepNewLoadWhy": "0e46e9a0ad3c11ec",
-    "TEXTO:common.network": "05543d64392096a2",
+    "TEXTO:common.network": "7d5f79ebad596a25",
     "TEXTO:health.perSide": "d87c6b2f399f1aa5",
     "TEXTO:workouts.aboutDuration": "711527fbaf059f7a",
     "TEXTO:workouts.activePlanTitle": "f3cacb00f54031ee",
@@ -654,7 +654,7 @@
     "TEXTO:workouts.useThisPlan": "b31211e381d61575",
     "TEXTO:health.unitCm": "e10482d1e48fa973",
     "TEXTO:health.unitIn": "09abe2902a8c329c",
-    "TEXTO:health.unitLb": "1e0342ffd354f59b",
+    "TEXTO:health.unitLb": "917fb7fa80b16215",
     "TEXTO:workouts.continueWorkout": "d413f1607db56c4d",
     "TEXTO:workouts.logDone": "49f3a559b4331ed9",
     "TEXTO:workouts.logDoneAction": "6714b27e6635035f",
@@ -710,6 +710,21 @@
     "TEXTO:workouts.sessionBarPausedLabel": "a405211ea4157e07",
     "TEXTO:workouts.sessionBarRestSpoken": "f436c33e68a4267a",
     "TEXTO:workouts.placeRefused": "b5e27828969c7838",
+    "TEXTO:exercises.addVideo": "23f030193a87b4ee",
+    "TEXTO:exercises.changeVideo": "ccfaf220eaaeeeb5",
+    "TEXTO:exercises.familyVideo": "0904dfc6d92eaedb",
+    "TEXTO:exercises.removeVideo": "26db2ea8559fc9c3",
+    "TEXTO:exercises.videoAddedBy": "eb06171fcfcf6f3c",
+    "TEXTO:exercises.videoAddedOn": "c3dbbcc598f52107",
+    "TEXTO:exercises.videoFailed": "683fd2a22ba6902d",
+    "TEXTO:exercises.videoIntro": "c446b5176f3ec32f",
+    "TEXTO:exercises.videoLink": "07111c0d3ee1612b",
+    "TEXTO:exercises.videoLinkHelp": "ae47075b0c9d854a",
+    "TEXTO:exercises.videoLinkInvalid": "95b0585d7e4ee7fd",
+    "TEXTO:exercises.videoLinkPlaceholder": "8be838ce0be68081",
+    "TEXTO:exercises.videoOutside": "5f661189c2ba3bba",
+    "TEXTO:exercises.videoTitle": "31689d0f203e53d3",
+    "TEXTO:exercises.watchVideo": "623554a0dbbbc223",
     "TEXTO:summary.bringToWorkout": "1d2fa17fc6007e34",
     "TEXTO:summary.saveNewAction": "50141ee9c55a1bc7",
     "TEXTO:summary.updateAction": "45eaa98746b8f8e4",
@@ -2316,6 +2331,177 @@
       "para": "b5e27828969c7838"
     },
     {
+      "item": "TELA:ExecucaoTreino",
+      "classe": "decisao",
+      "ref": "DEC-1020",
+      "em": "2026-12-23T21:37:28",
+      "sha": "149da3e80",
+      "de": "1f3f9a955f99efe2",
+      "para": "92b6a50ed36a8d09"
+    },
+    {
+      "item": "TELA:ResumoTreino",
+      "classe": "decisao",
+      "ref": "DEC-1020",
+      "em": "2026-12-23T21:37:35",
+      "sha": "149da3e80",
+      "de": "5777270d5e74a682",
+      "para": "671a3264c88fb814"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-537",
+      "em": "2026-12-23T21:49:26",
+      "sha": "901711eaf",
+      "de": "c420dab0c2a9a072",
+      "para": "433de8fcedb0f5c0"
+    },
+    {
+      "item": "TEXTO:exercises.addVideo",
+      "classe": "mecanica",
+      "ref": "DIV-537",
+      "em": "2026-12-23T21:49:28",
+      "sha": "901711eaf",
+      "de": "",
+      "para": "23f030193a87b4ee"
+    },
+    {
+      "item": "TEXTO:exercises.changeVideo",
+      "classe": "mecanica",
+      "ref": "DIV-537",
+      "em": "2026-12-23T21:49:29",
+      "sha": "901711eaf",
+      "de": "",
+      "para": "ccfaf220eaaeeeb5"
+    },
+    {
+      "item": "TEXTO:exercises.familyVideo",
+      "classe": "mecanica",
+      "ref": "DIV-537",
+      "em": "2026-12-23T21:49:30",
+      "sha": "901711eaf",
+      "de": "",
+      "para": "0904dfc6d92eaedb"
+    },
+    {
+      "item": "TEXTO:exercises.removeVideo",
+      "classe": "mecanica",
+      "ref": "DIV-537",
+      "em": "2026-12-23T21:49:32",
+      "sha": "901711eaf",
+      "de": "",
+      "para": "26db2ea8559fc9c3"
+    },
+    {
+      "item": "TEXTO:exercises.videoAddedBy",
+      "classe": "mecanica",
+      "ref": "DIV-537",
+      "em": "2026-12-23T21:49:33",
+      "sha": "901711eaf",
+      "de": "",
+      "para": "eb06171fcfcf6f3c"
+    },
+    {
+      "item": "TEXTO:exercises.videoAddedOn",
+      "classe": "mecanica",
+      "ref": "DIV-537",
+      "em": "2026-12-23T21:49:34",
+      "sha": "901711eaf",
+      "de": "",
+      "para": "c3dbbcc598f52107"
+    },
+    {
+      "item": "TEXTO:exercises.videoFailed",
+      "classe": "mecanica",
+      "ref": "DIV-537",
+      "em": "2026-12-23T21:49:35",
+      "sha": "901711eaf",
+      "de": "",
+      "para": "683fd2a22ba6902d"
+    },
+    {
+      "item": "TEXTO:exercises.videoIntro",
+      "classe": "mecanica",
+      "ref": "DIV-537",
+      "em": "2026-12-23T21:49:37",
+      "sha": "901711eaf",
+      "de": "",
+      "para": "c446b5176f3ec32f"
+    },
+    {
+      "item": "TEXTO:exercises.videoLink",
+      "classe": "mecanica",
+      "ref": "DIV-537",
+      "em": "2026-12-23T21:49:38",
+      "sha": "901711eaf",
+      "de": "",
+      "para": "07111c0d3ee1612b"
+    },
+    {
+      "item": "TEXTO:exercises.videoLinkHelp",
+      "classe": "mecanica",
+      "ref": "DIV-537",
+      "em": "2026-12-23T21:49:39",
+      "sha": "901711eaf",
+      "de": "",
+      "para": "ae47075b0c9d854a"
+    },
+    {
+      "item": "TEXTO:exercises.videoLinkInvalid",
+      "classe": "mecanica",
+      "ref": "DIV-537",
+      "em": "2026-12-23T21:49:41",
+      "sha": "901711eaf",
+      "de": "",
+      "para": "95b0585d7e4ee7fd"
+    },
+    {
+      "item": "TEXTO:exercises.videoLinkPlaceholder",
+      "classe": "mecanica",
+      "ref": "DIV-537",
+      "em": "2026-12-23T21:49:42",
+      "sha": "901711eaf",
+      "de": "",
+      "para": "8be838ce0be68081"
+    },
+    {
+      "item": "TEXTO:exercises.videoOutside",
+      "classe": "mecanica",
+      "ref": "DIV-537",
+      "em": "2026-12-23T21:49:43",
+      "sha": "901711eaf",
+      "de": "",
+      "para": "5f661189c2ba3bba"
+    },
+    {
+      "item": "TEXTO:exercises.videoTitle",
+      "classe": "mecanica",
+      "ref": "DIV-537",
+      "em": "2026-12-23T21:49:44",
+      "sha": "901711eaf",
+      "de": "",
+      "para": "31689d0f203e53d3"
+    },
+    {
+      "item": "TEXTO:exercises.watchVideo",
+      "classe": "mecanica",
+      "ref": "DIV-537",
+      "em": "2026-12-23T21:49:46",
+      "sha": "901711eaf",
+      "de": "",
+      "para": "623554a0dbbbc223"
+    },
+    {
+      "item": "TEXTO:workouts.nextWorkout",
+      "classe": "decisao",
+      "ref": "DEC-1340",
+      "em": "2026-12-23T21:57:33",
+      "sha": "f8f3a4cbe",
+      "de": "64188c25d7bb935a",
+      "para": "25680a7f520001d9"
+    },
+    {
       "item": "TEXTO:common.back",
       "classe": "mecanica",
       "ref": "DIV-502",
@@ -3070,6 +3256,15 @@
       "sha": "fa13f232d",
       "de": "1363eafb1e47da8d",
       "para": "8fcd5b457ffe87cc"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T11:05:34",
+      "sha": "121f0c3e",
+      "de": "c420dab0c2a9a072",
+      "para": "a95403921c3f5b3e"
     },
     {
       "item": "TELA:BibliotecaExercicios",
@@ -3907,6 +4102,96 @@
       "sha": "a732dc5b2",
       "de": "",
       "para": "59f8b93ca48b0de0"
+    },
+    {
+      "item": "TEXTO:exercises.metric1rm",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:00:46",
+      "sha": "21a2ef60b",
+      "de": "3a3537bb40ea9541",
+      "para": "289a0c26839c0828"
+    },
+    {
+      "item": "TEXTO:exercises.metricHeaviest",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:00:49",
+      "sha": "21a2ef60b",
+      "de": "4aa5774d80b1f9d2",
+      "para": "d9a1ddb8dc4df942"
+    },
+    {
+      "item": "TEXTO:exercises.recordMostReps",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:00:51",
+      "sha": "21a2ef60b",
+      "de": "c58c7454858ced28",
+      "para": "022240fc605675c7"
+    },
+    {
+      "item": "TEXTO:exercises.recordVolume",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:00:54",
+      "sha": "21a2ef60b",
+      "de": "673c6b37afeccac6",
+      "para": "b096f0d39860f00d"
+    },
+    {
+      "item": "TEXTO:health.durationMinutes",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:00:56",
+      "sha": "21a2ef60b",
+      "de": "a45acb0c25a2ec99",
+      "para": "fd17085aa0ffcb1a"
+    },
+    {
+      "item": "TEXTO:health.unitLb",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:00:59",
+      "sha": "21a2ef60b",
+      "de": "1e0342ffd354f59b",
+      "para": "917fb7fa80b16215"
+    },
+    {
+      "item": "TEXTO:workouts.countExercises",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:01:02",
+      "sha": "21a2ef60b",
+      "de": "4bd276b9a886e239",
+      "para": "329ef4ccb79aa551"
+    },
+    {
+      "item": "TEXTO:workouts.countExercisesOne",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:01:05",
+      "sha": "21a2ef60b",
+      "de": "52a5b9fd6153c4c3",
+      "para": "3893c1aa21cb16e2"
+    },
+    {
+      "item": "TEXTO:workouts.freeWorkout",
+      "classe": "mecanica",
+      "ref": "DIV-1533",
+      "em": "2026-12-24T12:01:07",
+      "sha": "21a2ef60b",
+      "de": "264f899ccedb5a56",
+      "para": "64fd3443f77a5320"
+    },
+    {
+      "item": "TEXTO:common.network",
+      "classe": "mecanica",
+      "ref": "DIV-1583",
+      "em": "2026-12-24T13:15:09",
+      "sha": "dbccb5e13",
+      "de": "05543d64392096a2",
+      "para": "7d5f79ebad596a25"
     },
     {
       "item": "TEXTO:common.back",
@@ -5306,11 +5591,110 @@
     {
       "item": "ROTEIRO",
       "classe": "mecanica",
+      "ref": "DIV-537",
+      "em": "2026-12-24T16:36:59",
+      "sha": "82d3605a8",
+      "de": "433de8fcedb0f5c0",
+      "para": "42970bba1d37ab64"
+    },
+    {
+      "item": "TEXTO:common.name",
+      "classe": "mecanica",
+      "ref": "DIV-1249",
+      "em": "2026-12-24T17:51:43",
+      "sha": "226194108",
+      "de": "f8bf4d6fda52696c",
+      "para": "eb23c6b48867fa6a"
+    },
+    {
+      "item": "TEXTO:goals.unit",
+      "classe": "mecanica",
+      "ref": "DIV-1249",
+      "em": "2026-12-24T17:51:46",
+      "sha": "226194108",
+      "de": "76f89c68d7ca8d5f",
+      "para": "90fbc7bb1fc7b40e"
+    },
+    {
+      "item": "TEXTO:nav.workoutsSection",
+      "classe": "mecanica",
+      "ref": "DIV-1249",
+      "em": "2026-12-24T17:51:48",
+      "sha": "226194108",
+      "de": "dc5a73ddc86ea3e4",
+      "para": "7f2a62053a79a10c"
+    },
+    {
+      "item": "TEXTO:session.resume",
+      "classe": "mecanica",
+      "ref": "DIV-1249",
+      "em": "2026-12-24T17:51:50",
+      "sha": "226194108",
+      "de": "9fe602b742ef6081",
+      "para": "bd543ed12fae1333"
+    },
+    {
+      "item": "TEXTO:session.yesterdayAt",
+      "classe": "mecanica",
+      "ref": "DIV-1249",
+      "em": "2026-12-24T17:51:52",
+      "sha": "226194108",
+      "de": "8bde2d4ad52e1a4d",
+      "para": "27bdab9561ddc79e"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
       "ref": "DIV-1580",
       "em": "2026-12-24T18:43:05",
       "sha": "6e199591",
       "de": "792e6727b0fd34ce",
       "para": "9dd24cf950434eb7"
+    },
+    {
+      "item": "TELA:ExecucaoTreino",
+      "classe": "decisao",
+      "ref": "DEC-1020",
+      "em": "2026-12-24T19:57:02",
+      "sha": "d1324f1fb",
+      "de": "a1e13e34431c4b73",
+      "para": "594fdb50193ddbe4"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-537",
+      "em": "2026-12-24T20:37:41",
+      "sha": "06d79cb101",
+      "de": "9dd24cf950434eb7",
+      "para": "bca6c436f9d9cbfa"
+    },
+    {
+      "item": "TELA:ResumoTreino",
+      "classe": "decisao",
+      "ref": "DEC-1020",
+      "em": "2026-12-24T20:40:59",
+      "sha": "daaafe80b",
+      "de": "d601fcf1ad1d79ac",
+      "para": "d51c2d68b8474ca1"
+    },
+    {
+      "item": "TEXTO:common.close",
+      "classe": "mecanica",
+      "ref": "DIV-1550",
+      "em": "2026-12-24T22:04:56",
+      "sha": "838a519543",
+      "de": "8a9606ddd30d406b",
+      "para": "4351bdcbe2a974a9"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-1320",
+      "em": "2026-12-24T23:57:51",
+      "sha": "e78e94d5b",
+      "de": "bca6c436f9d9cbfa",
+      "para": "eb3a3c7718a2428b"
     }
   ]
 }

@@ -1,9 +1,11 @@
 import type { OperatorAccounts } from '@mfp/admin-kit';
-import { DEV_CLAIMS_HEADER, LOCAL_OPERATORS, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
+import { DEV_CLAIMS_HEADER, LOCAL_OPERATORS, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, MemoryConnectionStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { ulid } from '@mfp/service-kit';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import { expect } from 'vitest';
+import { MemoryBaseCatalog } from '../src/adapters/outbound/memory/memory-read-model.ts';
 import { buildAdminApp } from '../src/main/admin-app.ts';
+import { seedBaseFoods } from '../src/main/local.ts';
 import { FAMILY, NOW, makeHarness, queryUrl, testConfig } from './helpers.ts';
 
 export const REASON = { category: 'support', text: 'Caso 4821' };
@@ -26,7 +28,8 @@ export const makeAdminHarness = async () => {
   const app = buildAdminApp({
     config: testConfig,
     views: h.views,
-    admin: { claims: headerClaims, operators, channels: { [LOCAL_WEB_CLIENT]: 'web' }, confirmations: new MemoryConfirmationStore(), trail, clock: { now: () => new Date(NOW) }, ids: { next: () => ulid() } },
+    baseCatalog: new MemoryBaseCatalog(seedBaseFoods()),
+    admin: { claims: headerClaims, operators, channels: { [LOCAL_WEB_CLIENT]: 'web' }, calls: new MemoryCallCounter(), confirmations: new MemoryConfirmationStore(), connections: new MemoryConnectionStore(), trail, clock: { now: () => new Date(NOW) }, ids: { next: () => ulid() } },
   });
   const ask = async (contract: QueryContract, params: Record<string, string>, { as = 'leo', reason = REASON as object | null } = {}) => {
     const answer = await app.inject({

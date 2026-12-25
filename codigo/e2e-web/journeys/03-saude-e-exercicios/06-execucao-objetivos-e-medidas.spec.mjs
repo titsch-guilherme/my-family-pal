@@ -22,7 +22,7 @@ const goal = (page, name) => main(page).getByRole('link', { name });
 // (DEC-372): what a command changed is on screen within that window.
 const SETTLED = { timeout: 20_000 };
 
-test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXECUCAO-004][RF-SAU-EXECUCAO-005][RF-SAU-EXECUCAO-006][RF-SAU-EXECUCAO-007][RF-SAU-EXECUCAO-008][RF-SAU-EXECUCAO-009][RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-OBJETIVO-007][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-003][RF-SAU-PROGRESSO-004][RF-SAU-PROGRESSO-005][RF-SAU-PROGRESSO-006] 06 execução, objetivos e medidas', async ({ page, env, accounts }) => {
+test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXECUCAO-004][RF-SAU-EXECUCAO-005][RF-SAU-EXECUCAO-006][RF-SAU-EXECUCAO-007][RF-SAU-EXECUCAO-008][RF-SAU-EXECUCAO-009][RF-SAU-EXECUCAO-015][RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-OBJETIVO-007][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-003][RF-SAU-PROGRESSO-004][RF-SAU-PROGRESSO-005][RF-SAU-PROGRESSO-006] 06 execução, objetivos e medidas', async ({ page, env, accounts }) => {
   test.setTimeout(600_000);
   page.setDefaultTimeout(30_000);
   const admin = await accounts.create('Ana Teste');
@@ -159,6 +159,21 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     await expect(title(page, 'Remada curvada com barra')).toBeVisible();
     await expect(page.getByText('nota: pegada mais aberta')).toBeVisible();
     await expect(progress(page).nth(0)).toHaveText(/3 de 3/);
+    await expect(progress(page).nth(1)).toHaveText(/1 de 3/);
+  });
+
+  await test.step('o cartão "Continuar" fica nas telas principais com o treino e o exercício, e volta para a execução', async () => {
+    const card = page.getByRole('link', { name: /^Treino em andamento: Treino A, (1 minuto|\d+ minutos), exercício 2 de 2\. Continuar$/ });
+    await expect(card).toHaveCount(0);
+    await page.getByRole('link', { name: /^Sair da execução/ }).click();
+    for (const place of ['Alimentação', 'Família', 'Início']) {
+      await nav(page).getByRole('link', { name: place, exact: true }).click();
+      await expect(nav(page).getByRole('link', { name: place, exact: true })).toHaveAttribute('aria-current', 'page');
+      await expect(card).toBeVisible();
+      await expect(card).toContainText(/Treino A\s*\d+:\d{2} · Exercício 2 de 2/);
+    }
+    await card.click();
+    await expect(title(page, 'Remada curvada com barra')).toBeVisible();
     await expect(progress(page).nth(1)).toHaveText(/1 de 3/);
   });
 

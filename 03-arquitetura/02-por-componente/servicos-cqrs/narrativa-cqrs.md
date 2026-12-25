@@ -107,7 +107,7 @@ O envelope é um CloudEvent 1.0 com estes campos:
 | `id`, `time`, `specversion`, `datacontenttype` | padrão CloudEvents |
 | `source` | `mfp/servico-<nome>` |
 | `type` | `mfp.<slug>.<Evento>.v1`. É o mesmo valor do `detail-type`, usado pelas regras |
-| `subject`, `aggregateid`, `familyid` | de quem é a mudança. `familyid` vale `none` em evento de conta |
+| `subject`, `aggregateid`, `familyid` | de quem é a mudança. `familyid` vale `none` em evento de conta e do catálogo base |
 | `correlationid`, `traceparent` | ligam o evento à requisição original |
 | `causationid` | a `Idempotency-Key` do comando |
 | `actortype` | que tipo de ator agiu |
@@ -171,7 +171,7 @@ Código: [`projector.ts da identidade`](../../../codigo/servicos/servicos-cqrs/s
 **[25] Query → `-write`, só leitura.** Duas exceções:
 
 - **Saúde:** a sessão de treino em andamento, porque a pessoa registra séries e não pode ver dado atrasado.
-- **Alimentação:** o catálogo base de alimentos, que mora em `CATALOG#base` e é igual para todos. A busca usa um índice empacotado na Lambda, e os itens vêm por `BatchGet`, com cache de 5 minutos por instância.
+- **Alimentação:** o catálogo base de alimentos, que mora em `CATALOG#base` e é igual para todos. A busca usa um índice empacotado na Lambda, e os itens vêm por `BatchGet`, com cache de 5 minutos por instância. A correção feita no backoffice chega à busca em até um minuto: cada instância lê a lista `CATALOG#base-changes` e corrige o próprio índice (`DEC-1421`).
 
 **[26] Resposta, com espera da própria escrita** ([ADR-0078](../../../03-arquitetura/01-sistema/02-decisoes-adr/0078-ler-a-propria-escrita-pela-versao-do-agregado.md)). O cliente devolve a versão recebida no elo [9]:
 
@@ -200,7 +200,7 @@ Código: [`read-your-writes.ts`](../../../codigo/pacotes/web-networking/src/read
 | **[31]** | Alarmes → SNS → e-mail | Por conta: erro e throttle de Lambda e falha de regra. Da API: 5xx acima de 5% e p95 acima de 1 s. DLQ com mensagem, só em prod ([ADR-0073](../../../03-arquitetura/01-sistema/02-decisoes-adr/0073-alarmes-agregados-por-conta.md)) |
 | **[32]** | Regras agendadas → rotinas da identidade | Convites vencidos a cada 6 h; cadastros não confirmados e contas de teste (só dev) a cada dia |
 | **[33]** | SES → SNS → SQS → Notifications | E-mail devolvido ou reclamação apaga a inscrição da lista de espera e grava o evento no outbox |
-| **[34]** | Deploy → BaseCatalogLoad | Aplica o catálogo base depois que as funções sobem, quando o artefato muda ([ADR-0074](../../../03-arquitetura/01-sistema/02-decisoes-adr/0074-cargas-de-dados-como-artefato-aplicado-no-deploy.md)). Não vira evento |
+| **[34]** | Deploy → BaseCatalogLoad | Aplica o catálogo base depois que as funções sobem, quando o artefato muda ([ADR-0074](../../../03-arquitetura/01-sistema/02-decisoes-adr/0074-cargas-de-dados-como-artefato-aplicado-no-deploy.md)). Não vira evento. Onde o ambiente tem produtos de marca (`brandedFoods`, só `dev`), a BrandedCatalogLoad faz o mesmo a partir do bucket de cargas da `mfp-shared`, numa tabela à parte |
 
 ### Permissões por função
 

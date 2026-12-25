@@ -4,7 +4,7 @@
 // in as an argument.
 
 import { EXERCISE_CATALOG } from './exercises-catalog.generated.ts';
-import { estimatedOneRepMax, type DoneSet, type Equipment, type Exercise, type ExerciseHistoryItem, type ExerciseSummary, type LogType, type Muscle, type PersonalRecord, type RecordKind } from './workouts.ts';
+import { compareInstants, estimatedOneRepMax, type DoneSet, type Equipment, type Exercise, type ExerciseHistoryItem, type ExerciseSummary, type LogType, type Muscle, type PersonalRecord, type RecordKind, type TimerMode } from './workouts.ts';
 
 export type Locale = 'pt-BR' | 'en-US';
 export type LocalizedText = Readonly<Record<Locale, string>>;
@@ -61,6 +61,7 @@ export function catalogExercises(locale: Locale): Array<Exercise & { readonly sy
     secondaryMuscles: e.secondaryMuscles as Muscle[],
     equipment: e.equipment as Equipment,
     logType: e.logType as LogType,
+    ...(e.timerMode ? { timerMode: e.timerMode as TimerMode } : {}),
     steps: e.steps[locale],
     illustration: e.illustration,
     status: e.status === 'inactive' ? 'inactive' : 'active',
@@ -235,7 +236,7 @@ export function previousBest(history: ReadonlyArray<ExerciseHistoryItem>): Previ
  * second session of the exercise: with one session there is none.
  */
 export function personalRecords(exercise: ExerciseSummary, history: ReadonlyArray<ExerciseHistoryItem>): PersonalRecord[] {
-  const sessions = [...history].sort((a, b) => a.performedAt.localeCompare(b.performedAt));
+  const sessions = [...history].sort((a, b) => compareInstants(a.performedAt, b.performedAt));
   if (sessions.length < 2) return [];
   type Best = { value: number; item: ExerciseHistoryItem; detail: { loadKg?: number; reps?: number } };
   const best = new Map<RecordKind, Best>();
@@ -273,6 +274,6 @@ export function personalRecords(exercise: ExerciseSummary, history: ReadonlyArra
 
 /** The last session done up to now (a session dated later than the clock is not "your last time"). */
 export function lastSession(history: ReadonlyArray<ExerciseHistoryItem>, nowMs: number): ExerciseHistoryItem | null {
-  const past = history.filter((h) => Date.parse(h.performedAt) <= nowMs).sort((a, b) => b.performedAt.localeCompare(a.performedAt));
+  const past = history.filter((h) => Date.parse(h.performedAt) <= nowMs).sort((a, b) => compareInstants(b.performedAt, a.performedAt));
   return past[0] ?? null;
 }

@@ -67,7 +67,23 @@ data class FoodDetailDto(
     val createdAt: String? = null,
     /** Meals where the generated menu may use the food (RF-ALI-ALIMENTO-019), in the day's order. */
     val menuMeals: List<String> = emptyList(),
+    /** Only in a composite food (RF-ALI-ALIMENTO-018). */
+    val composition: CompositionDto? = null,
 )
+
+@Serializable
+data class CompositionIngredientDto(
+    val foodId: String,
+    val measureId: String,
+    val name: String,
+    val measureName: String,
+    val quantity: Double,
+    val values: MacrosDto,
+    val baseAmount: Double,
+    val baseUnit: String,
+)
+
+@Serializable data class CompositionDto(val servingName: String, val servingAmount: Double, val ingredients: List<CompositionIngredientDto> = emptyList())
 
 @Serializable data class FoodBasisDto(val kind: String, val servingAmount: Double? = null)
 
@@ -87,6 +103,30 @@ data class CreateFoodBody(
     val measures: List<NewMeasureDto>? = null,
     val allergens: List<String>? = null,
     val notForDiets: List<String>? = null,
+)
+
+@Serializable data class CompositeIngredientBody(val foodId: String, val measureId: String, val quantity: Double)
+
+@Serializable
+data class CreateCompositeFoodBody(
+    val familyId: String,
+    val name: String,
+    val servingName: String,
+    val ingredients: List<CompositeIngredientBody>,
+    val category: String? = null,
+    val menuMeals: List<String>? = null,
+    val locale: String? = null,
+)
+
+@Serializable
+data class UpdateCompositeFoodBody(
+    val familyId: String,
+    val foodId: String,
+    val name: String? = null,
+    val servingName: String? = null,
+    val ingredients: List<CompositeIngredientBody>? = null,
+    val category: String? = null,
+    val locale: String? = null,
 )
 
 @Serializable data class FoodIdResult(val foodId: String)
@@ -294,7 +334,7 @@ data class WeeklyMenuDto(
 
 @Serializable data class WeeklyMenuResponse(val menu: WeeklyMenuDto? = null)
 @Serializable data class GenerateMenuOptionsDto(val includeLateSnack: Boolean)
-@Serializable data class GenerateWeeklyMenuBody(val familyId: String, val weekStart: String, val replaceExisting: Boolean, val options: GenerateMenuOptionsDto)
+@Serializable data class GenerateWeeklyMenuBody(val familyId: String, val weekStart: String, val replaceExisting: Boolean, val options: GenerateMenuOptionsDto, val locale: String? = null)
 @Serializable data class GenerateWeeklyMenuResult(val menuId: String = "", val warnings: List<String> = emptyList())
 @Serializable data class MenuSlotDto(val date: String, val meal: String)
 @Serializable data class ServingChangeDto(val memberId: String, val servings: Double)
@@ -319,6 +359,8 @@ object NutritionContracts {
     val getFood = q("GetFood")
     val lookupFoodByBarcode = q("LookupFoodByBarcode")
     val createFood = c("CreateFood")
+    val createCompositeFood = c("CreateCompositeFood")
+    val updateCompositeFood = c("UpdateCompositeFood")
     val addFoodToFamilyCatalog = c("AddFoodToFamilyCatalog")
     val updateFood = c("UpdateFood")
     val deleteFood = c("DeleteFood")

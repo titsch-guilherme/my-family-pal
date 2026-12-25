@@ -3,7 +3,8 @@
   "plataformas": [
     "and",
     "ios",
-    "web"
+    "web",
+    "mcp-mem"
   ],
   "motivos": [
     "login-google",
@@ -699,6 +700,14 @@
     },
     {
       "rf": "RF-IDF-MEMBRO-005",
+      "cenario": "C01",
+      "titulo": "O que o dependente vê",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "05-dependente-com-conta"
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-005",
       "cenario": "C02",
       "titulo": "O que o dependente faz",
       "plataforma": "and",
@@ -714,6 +723,14 @@
       "situacao": "a-cobrir",
       "jornada": "03-convites-com-aceite-pelo-web",
       "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-005",
+      "cenario": "C02",
+      "titulo": "O que o dependente faz",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "05-dependente-com-conta"
     },
     {
       "rf": "RF-IDF-MEMBRO-005",
@@ -735,6 +752,14 @@
     },
     {
       "rf": "RF-IDF-MEMBRO-005",
+      "cenario": "C03",
+      "titulo": "Responsável e dependente alteram o mesmo dado",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "05-dependente-com-conta"
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-005",
       "cenario": "C04",
       "titulo": "Dependente não altera dados de outros membros",
       "plataforma": "and",
@@ -750,6 +775,14 @@
       "situacao": "a-cobrir",
       "jornada": "03-convites-com-aceite-pelo-web",
       "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-005",
+      "cenario": "C04",
+      "titulo": "Dependente não altera dados de outros membros",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "05-dependente-com-conta"
     },
     {
       "rf": "RF-IDF-MEMBRO-006",
@@ -2489,7 +2522,7 @@
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "04-sobre-o-app",
-      "nota": "O web-app de dev mostra o módulo de alimentação e esconde o do assistente: a jornada confere os grupos que existem, o de Alimentação incluído, e que o do assistente não aparece (C03)."
+      "nota": "O web-app de dev mostra todos os módulos, o do assistente incluído (DEC-1651): a jornada confere os cinco grupos."
     },
     {
       "rf": "RF-IDF-SOBRE-006",

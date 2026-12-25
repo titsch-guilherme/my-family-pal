@@ -5,6 +5,7 @@
 //
 // Covers (requirement · case), as the coverage matrix of the module records:
 //   RF-ALI-DIARIO-011 · C02 Adulto vê o diário de outro adulto; C03 Dependente com conta vê só o próprio; C04 Outro adulto da família
+//   RF-ALI-DIARIO-009 · C03 Favoritos são da família
 //   RF-ALI-MACRO-002  · C02 Outro adulto da família
 //   RF-ALI-RECEITA-003 · C06 Sem permissão
 import { expect, openSignIn, signInWithPassword, test, tick } from '../../support/journey.mjs';
@@ -52,7 +53,7 @@ const quickLunch = async (page, description, kcal) => {
 
 const lunchItem = (page, description, kcal) => meal(page, 'Almoço').getByRole('button', { name: new RegExp(`^${description}, .*${kcal} kcal$`) });
 
-test('[RF-ALI-DIARIO-011][RF-ALI-MACRO-002][RF-ALI-RECEITA-003] 10 outro adulto e dependente com conta', async ({ page, env, accounts, browser }) => {
+test('[RF-ALI-DIARIO-009][RF-ALI-DIARIO-011][RF-ALI-MACRO-002][RF-ALI-RECEITA-003] 10 outro adulto e dependente com conta', async ({ page, env, accounts, browser }) => {
   test.setTimeout(600_000);
   const admin = await accounts.create('Ana Teste');
   const adult = await accounts.create('Bruno Teste');
@@ -104,6 +105,41 @@ test('[RF-ALI-DIARIO-011][RF-ALI-MACRO-002][RF-ALI-RECEITA-003] 10 outro adulto 
     await openDiary(bruno);
     await whose(bruno, 'Ana').click();
     await expect(lunchItem(bruno, 'Suco que o Bruno anotou', 110)).toBeVisible(SETTLED);
+  });
+
+  await test.step('Ana marca a banana como favorita, e ela aparece nos Favoritos do Bruno (DIARIO-009 C03)', async () => {
+    await openDiary(page);
+    await meal(page, 'Café da manhã').getByRole('link', { name: 'Adicionar' }).click();
+    await page.getByRole('searchbox', { name: 'Buscar alimento ou receita' }).fill('banana');
+    await main(page).getByRole('button', { name: /^Bananas, cruas / }).first().click();
+    await page.getByLabel('Quanto?').fill('100');
+    await page.getByRole('combobox', { name: 'Medida' }).selectOption({ label: 'gramas' });
+    await page.getByRole('button', { name: 'Registrar' }).click();
+    await openDiary(page);
+    await meal(page, 'Café da manhã').getByRole('button', { name: 'Bananas, cruas, 100 g, 89 kcal' }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Marcar como favorito' }).click();
+    await bruno.reload(); // the web keeps a read for 30 s, and Bruno has opened this list before
+    await openDiary(bruno);
+    // In his own diary: in Ana's, her favorites would show even if they were hers alone.
+    await whose(bruno, 'Você').click();
+    await expect(whose(bruno, 'Você')).toBeChecked();
+    await meal(bruno, 'Café da manhã').getByRole('link', { name: 'Adicionar' }).click();
+    await bruno.getByRole('tab', { name: 'Favoritos' }).click();
+    await expect(main(bruno).getByRole('button', { name: /^Bananas, cruas / })).toBeVisible(SETTLED);
+  });
+
+  await test.step('Bruno tira a banana dos favoritos, e ela sai também dos Favoritos da Ana (DIARIO-009 C03)', async () => {
+    await main(bruno).getByRole('button', { name: /^Bananas, cruas / }).click();
+    await bruno.getByRole('button', { name: 'Tirar dos favoritos' }).click();
+    await expect(bruno.getByRole('button', { name: 'Marcar como favorito' })).toBeVisible(SETTLED);
+    await page.reload(); // the same 30 s of the web, now for Ana
+    await openDiary(page);
+    await meal(page, 'Café da manhã').getByRole('link', { name: 'Adicionar' }).click();
+    // Her Recentes come in the same read as the favorites: with the banana there, the Favoritos below are loaded.
+    await expect(main(page).getByRole('button', { name: /^Bananas, cruas / })).toBeVisible(SETTLED);
+    await page.getByRole('tab', { name: 'Favoritos' }).click();
+    await expect(page.getByRole('tab', { name: 'Favoritos' })).toHaveAttribute('aria-selected', 'true');
+    await expect(main(page).getByRole('button', { name: /^Bananas, cruas / })).toHaveCount(0);
   });
 
   await test.step('Bruno define a meta de proteína do Theo em 30 g, salva sem aprovação de ninguém (MACRO-002 C02)', async () => {

@@ -44,6 +44,40 @@ describe('ADR-0078 minVersion nas consultas de família', () => {
     expect(await h.read(PEOPLE.pedro, 'GetFamily', { familyId, minVersion: 1 })).toMatchObject({ familyId });
   });
 
+  it('[RF-IDF-CONVITE-010][RF-APP-DADOS-006] a new account whose acceptance is projected before the family: 409, never "no family"', async () => {
+    const h = await makeHarness();
+    await h.commands.register(PEOPLE.guilherme);
+    const { familyId } = await h.commands.ok<{ familyId: string }>(PEOPLE.guilherme, 'CreateFamily', { name: 'Casa Silva' });
+    const invite = await h.commands.ok<{ url: string }>(PEOPLE.guilherme, 'CreateInvite', { familyId, invitedName: 'Pedro' });
+    await h.sync();
+    // The account event is projected late: the projector re-reads the account, which has already joined the family.
+    const before = h.commands.repo.outbox.length;
+    await h.commands.send(PEOPLE.pedro, 'RegisterUserAccount', { termsVersion: TERMS });
+    const accountEvents = h.commands.repo.outbox.slice(before);
+    const accepted = await h.commands.send(PEOPLE.pedro, 'AcceptInvite', { inviteToken: h.commands.tokenOf(invite.url) });
+    const minVersion = versionOf(accepted.body.versions, PEOPLE.pedro.userId);
+    await h.sync(accountEvents);
+    expect((await h.views.getUser(PEOPLE.pedro.userId))?.version).toBe(minVersion);
+
+    const behind = await h.get(PEOPLE.pedro, 'GetMyContext', { minVersion });
+    expect(behind.status).toBe(409);
+    expect(behind.body.code).toBe('projection-behind');
+    await h.sync();
+    expect(await h.read(PEOPLE.pedro, 'GetMyContext', { minVersion })).toMatchObject({ family: { familyId } });
+  });
+
+  it('[RF-IDF-FAMILIA-001][RF-APP-DADOS-006] a new account whose family is not projected yet: 409, never "no family"', async () => {
+    const h = await makeHarness();
+    await h.commands.send(PEOPLE.guilherme, 'RegisterUserAccount', { termsVersion: TERMS });
+    const accountEvents = [...h.commands.repo.outbox];
+    const created = await h.commands.send(PEOPLE.guilherme, 'CreateFamily', { name: 'Casa Silva' });
+    const minVersion = versionOf(created.body.versions, PEOPLE.guilherme.userId);
+    await h.sync(accountEvents);
+    expect((await h.get(PEOPLE.guilherme, 'GetMyContext', { minVersion })).status).toBe(409);
+    await h.sync();
+    expect(await h.read(PEOPLE.guilherme, 'GetMyContext', { minVersion })).toMatchObject({ family: { name: 'Casa Silva' } });
+  });
+
   it('[RF-APP-DADOS-006] a rename: the old name is never answered for the new version', async () => {
     const h = await makeHarness();
     const { familyId, marinaId } = await h.commands.familyWithMembers();

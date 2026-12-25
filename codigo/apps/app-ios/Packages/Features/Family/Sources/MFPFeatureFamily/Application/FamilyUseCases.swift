@@ -9,6 +9,12 @@ public struct FamilyData: Equatable, Sendable, Codable {
     public let invites: [PendingInvite]
 }
 
+/// The family and who is looking, known before the members arrive.
+public struct FamilyOpening: Equatable, Sendable {
+    public let viewer: Viewer
+    public let family: FamilySummary
+}
+
 /// One intent per method; the name is validated before going to the service.
 public struct FamilyUseCases: Sendable {
     public let gateway: any FamilyGateway
@@ -21,14 +27,17 @@ public struct FamilyUseCases: Sendable {
 
     /// Context, family, members (you first) and, for admins, the pending invites.
     /// `nil` when the account exists and has no family; `notFound` error without an account.
-    public func loadFamily() async throws -> FamilyData? {
+    /// `opening` gets the family and who is looking as soon as they are known, while the members are still on the way.
+    public func loadFamily(opening: (@MainActor (FamilyOpening) -> Void)? = nil) async throws -> FamilyData? {
         guard let context = try await gateway.getMyContext() else { throw FamilyError(.notFound, "account-not-registered") }
         guard let viewer = FamilyRules.viewer(of: context) else { return nil }
         async let family = gateway.getFamily(viewer.familyId)
         async let members = gateway.listMembers(viewer.familyId)
-        let invites = viewer.isGuardian ? try await gateway.listPendingInvites(viewer.familyId) : []
-        return FamilyData(context: context, viewer: viewer, family: try await family,
-                          members: FamilyRules.ordered(try await members, viewer: viewer), invites: invites)
+        async let invites = viewer.isGuardian ? gateway.listPendingInvites(viewer.familyId) : []
+        let summary = try await family
+        await opening?(FamilyOpening(viewer: viewer, family: summary))
+        return FamilyData(context: context, viewer: viewer, family: summary,
+                          members: FamilyRules.ordered(try await members, viewer: viewer), invites: try await invites)
     }
 
     /// Invites that failed for the Família badge (RF-APP-NAV-006), read when the session starts so the badge shows
@@ -80,6 +89,11 @@ public struct FamilyUseCases: Sendable {
     /// RF-IDF-CONVITE-007
     public func revokeInvite(_ familyId: String, inviteId: String) async throws { try await gateway.revokeInvite(familyId, inviteId: inviteId) }
 
+    /// RF-IDF-CONVITE-009/-011: a token that cannot be of an invite is unavailable, without asking the service (it answers 400).
+    public func invitePreview(_ token: String) async throws -> InvitePreview {
+        FamilyRules.isInviteToken(token) ? try await gateway.getInvitePreview(token) : .unavailable
+    }
+
     /// RF-IDF-CONVITE-010 (and RF-IDF-AUTH-011: a new person accepts the terms first).
     public func acceptInvite(token: String, registerFirst: Bool = false) async throws {
         if registerFirst { try await gateway.registerUserAccount(termsVersion: currentTermsVersion) }
@@ -90,6 +104,15 @@ public struct FamilyUseCases: Sendable {
     /// adult without any family when the accept failed after the leave had deleted theirs.
     public func switchFamilyAndAccept(token: String) async throws {
         try await gateway.acceptInvite(token: token, leaveCurrentFamily: true)
+    }
+
+    /// RF-SAU-TREINO-019
+    public func trainingDefaults(_ familyId: String, memberId: String) async throws -> TrainingDefaults {
+        try await gateway.getTrainingDefaults(familyId, memberId: memberId)
+    }
+    /// RF-SAU-TREINO-019 C01/C05: the four values together.
+    public func setTrainingDefaults(_ familyId: String, memberId: String, _ defaults: TrainingDefaults) async throws {
+        try await gateway.setTrainingDefaults(familyId, memberId: memberId, defaults)
     }
 
     /// RF-IDF-AUTH-010 (pede login recente: `reauthentication-required`).

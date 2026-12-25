@@ -37,6 +37,59 @@ describe('RF-TAR-QUADRO-007 Editar uma tarefa', () => {
     expect(t.events('TaskUpdated').map((e) => e.data)).toEqual([{ seriesId: t.id, scope: 'this' }]);
   });
 
+  describe('an hour changed from this one on goes to the date the series starts', () => {
+    const SP = 'America/Sao_Paulo';
+    const zoned = { ...weekly('MO'), timeZone: SP };
+    const dated = async (t: T, date: string) => (await t.day(date)).of('guilherme').map((o) => [o.date, o.time, o.state]);
+
+    it('[RF-TAR-QUADRO-007] C02 an hour in a chore that is late: it is still late, and has the hour from then on', async () => {
+      const t = await trash();
+      const reply = await t.update('jessica', t.id, { time: '2026-12-21T22:00:00.000Z', recurrence: zoned }, { occurrenceKey: await keyOn(t, WED) });
+      expect(reply.status).toBe(200);
+      expect(await dated(t, WED)).toEqual([[MON, '2026-12-21T22:00:00Z', 'pending']]);
+      expect(await dated(t, '2026-12-28')).toEqual([['2026-12-28', '2026-12-28T22:00:00Z', 'todo']]);
+    });
+
+    it('[RF-TAR-QUADRO-007] C02 without the hour, what was late stays late', async () => {
+      const t = await trash({ time: '2026-12-14T22:00:00Z', recurrence: zoned });
+      expect((await t.update('jessica', t.id, { time: null, recurrence: weekly('MO') }, { occurrenceKey: await keyOn(t, WED) })).status).toBe(200);
+      expect(await dated(t, WED)).toEqual([[MON, null, 'pending']]);
+    });
+
+    it('[RF-TAR-QUADRO-007] C02 a late one that stops repeating is still late', async () => {
+      for (const [changes, time] of [[{}, '2026-12-21T22:00:00Z'], [{ time: '2026-12-21T11:00:00.000Z' }, '2026-12-21T11:00:00Z']] as const) {
+        const t = await trash({ time: '2026-12-14T22:00:00Z', recurrence: zoned });
+        expect((await t.update('jessica', t.id, { recurrence: null, ...changes }, { occurrenceKey: await keyOn(t, WED) })).status).toBe(200);
+        expect(await dated(t, WED)).toEqual([[MON, time, 'pending']]);
+      }
+    });
+
+    it('[RF-TAR-QUADRO-007] C02 other days and another hour in a chore that is late', async () => {
+      const t = await trash({ time: '2026-12-14T22:00:00Z', recurrence: zoned });
+      const reply = await t.update('jessica', t.id, { time: '2026-12-21T11:00:00.000Z', recurrence: { ...weekly('TH'), timeZone: SP } }, { occurrenceKey: await keyOn(t, WED) });
+      expect(reply.status).toBe(200);
+      expect(await dated(t, THU)).toEqual([[THU, '2026-12-24T11:00:00Z', 'todo']]);
+    });
+
+    it('[RF-TAR-QUADRO-007] C02 the hour of one that had been moved only that time', async () => {
+      const t = await trash({ time: '2026-12-14T22:00:00Z', recurrence: zoned });
+      const occurrenceKey = await keyOn(t, '2026-12-28');
+      await t.update('jessica', t.id, { date: '2026-12-29' }, { scope: 'this', occurrenceKey });
+      expect((await t.update('jessica', t.id, { time: '2026-12-29T11:00:00.000Z' }, { occurrenceKey })).status).toBe(200);
+      expect(await dated(t, '2026-12-29')).toEqual([['2026-12-29', '2026-12-29T11:00:00Z', 'todo']]);
+      expect(await dated(t, '2027-01-04')).toEqual([['2027-01-04', '2027-01-04T11:00:00Z', 'todo']]);
+    });
+
+    it('[RF-TAR-QUADRO-007] C02 the hour from a day that went by, sent on that day or on the first one that changes', async () => {
+      for (const sent of ['2026-12-14T11:00:00.000Z', '2026-12-21T11:00:00.000Z']) {
+        const t = await trash({ time: '2026-12-14T22:00:00Z', recurrence: zoned });
+        const reply = await t.update('jessica', t.id, { time: sent }, { occurrenceKey: `${t.id}~2026-12-14~guilherme` });
+        expect(reply.status).toBe(200);
+        expect(await dated(t, WED)).toEqual([[MON, '2026-12-21T11:00:00Z', 'pending']]);
+      }
+    });
+  });
+
   it('only this: stays inside its cycle, and leaves alone what is done or over', async () => {
     const t = await trash();
     const [pending, coming] = [await keyOn(t, WED), await keyOn(t, '2026-12-28')];
@@ -393,5 +446,70 @@ describe('RF-TAR-QUADRO-008 Excluir uma tarefa', () => {
     expect([await titles(t, WED, 'theo'), await titles(t, WED, 'maya')]).toEqual([[], ['Quarto: todo']]);
     await t.remove('guilherme', id, 'this', `${id}~${WED}~maya`);
     expect(JSON.stringify([...t.repo.docs.values()])).not.toContain('Quarto');
+  });
+});
+
+describe('what the review of PR 557 left for later', () => {
+  /** The trash of every Monday, cut on 28 December; the one of 21 December is still waiting. */
+  const cut = async (changes: object = { title: 'Lixo e vidro' }) => {
+    const t = await trash();
+    const { newSeriesId } = (await t.update('jessica', t.id, changes, { occurrenceKey: await keyOn(t, '2026-12-28') })).body.result;
+    return { t, pending: await keyOn(t, WED), next: `${newSeriesId}~${(changes as { date?: string }).date ?? '2026-12-28'}~guilherme` };
+  };
+
+  it('[RF-TAR-CHORE-003] after a cut, the next one waits for the one still open in the series before (RN-TAR-CHORE-010)', async () => {
+    const { t, pending, next } = await cut();
+    expect((await t.mark('guilherme', next)).status).toBe(422);
+    expect((await t.mark('guilherme', pending)).status).toBe(200);
+    expect((await t.mark('guilherme', next)).status).toBe(200);
+  });
+
+  it('[RF-TAR-CHORE-003] once the cycle before is over, it does not hold the next one', async () => {
+    const { t, next } = await cut({ date: '2027-01-04' });
+    expect((await t.mark('guilherme', next)).status).toBe(422);
+    t.goTo('2026-12-28');
+    expect((await t.mark('guilherme', next)).status).toBe(200);
+  });
+
+  it('[RF-TAR-CHORE-003] an occurrence that is gone holds nothing: deleted after the cut, alone or with its series', async () => {
+    for (const scope of ['this', 'all']) {
+      const { t, pending, next } = await cut();
+      expect((await t.mark('guilherme', next)).status).toBe(422);
+      expect((await t.remove('jessica', t.id, scope, scope === 'this' ? pending : undefined)).status).toBe(200);
+      expect((await t.day('2026-12-28')).of('guilherme')).toMatchObject([{ occurrenceKey: next, canChange: true }]);
+      expect((await t.mark('guilherme', next)).status).toBe(200);
+    }
+  });
+
+  it('[RF-TAR-CHORE-003] nor one that an earlier cut handed to a third series', async () => {
+    const { t, pending, next } = await cut();
+    const { newSeriesId } = (await t.update('jessica', t.id, { title: 'Papel' }, { occurrenceKey: pending })).body.result;
+    expect((await t.mark('guilherme', `${newSeriesId}~2026-12-21~guilherme`)).status).toBe(200);
+    expect((await t.mark('guilherme', next)).status).toBe(200);
+  });
+
+  it('[RF-TAR-CHORE-003] a turn of a rotation and an open chore wait too; someone new has nothing to wait for', async () => {
+    for (const assignment of [{ kind: 'rotation', memberIds: ['guilherme', 'jessica'] }, { kind: 'open' }]) {
+      const t = await setup();
+      const id = await t.chore('guilherme', { title: 'Lixo', date: MON, recurrence: weekly('MO'), assignment });
+      const key = (series: string, date: string, who: string) => `${series}~${date}~${assignment.kind === 'open' ? 'open' : who}`;
+      const { newSeriesId } = (await t.update('jessica', id, { title: 'Vidro' }, { occurrenceKey: key(id, '2026-12-28', 'jessica') })).body.result;
+      const next = key(newSeriesId as string, '2026-12-28', 'jessica');
+      expect((await t.mark('jessica', next)).status).toBe(422);
+      expect((await t.mark('jessica', key(id, MON, 'guilherme'))).status).toBe(200);
+      expect((await t.mark('jessica', next)).status).toBe(200);
+    }
+    const { t, next } = await cut({ assignment: members('jessica') });
+    expect((await t.mark('jessica', next.replace('guilherme', 'jessica'))).status).toBe(200);
+  });
+
+  it('[RF-TAR-QUADRO-007] a change for one member leaves one more active task: not over 500 (DEC-1256)', async () => {
+    const t = await setup();
+    const id = await t.routine('guilherme', { title: 'Louça', memberIds: ['guilherme', 'jessica'] });
+    const series = await t.repo.get(FAMILY, 'TASK', id);
+    for (let i = 1; i < 500; i += 1) t.repo.docs.set(`${FAMILY}|TASK|F${i}`, { ...series, id: `F${i}` } as never);
+    const occurrenceKey = `${id}~${THU}~guilherme~morning`;
+    expect(await t.update('guilherme', id, { title: 'Fio' }, { occurrenceKey, memberScope: 'one' })).toMatchObject({ status: 422, body: { code: 'too-many-tasks' } });
+    expect((await t.update('guilherme', id, { title: 'Fio' }, { occurrenceKey })).status).toBe(200);
   });
 });

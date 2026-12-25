@@ -34,6 +34,7 @@ export type ServiceFunctionFactory = (
   handler: string,
   environment: Record<string, string>,
   timeout?: number,
+  memorySize?: number,
 ) => lambda.Function;
 
 /**
@@ -42,7 +43,7 @@ export type ServiceFunctionFactory = (
  */
 export const serviceFunctions =
   (scope: Stack, prefix: string, config: EnvConfig, common: Record<string, string>): ServiceFunctionFactory =>
-  (name, code, handler, environment, timeout = 10) =>
+  (name, code, handler, environment, timeout = 10, memorySize = 512) =>
     new lambda.Function(scope, name, {
       functionName: `${prefix}-${name.toLowerCase()}`,
       runtime: lambda.Runtime.NODEJS_26_X,
@@ -50,7 +51,7 @@ export const serviceFunctions =
       tracing: lambda.Tracing.ACTIVE,
       code: lambda.Code.fromAsset(code),
       handler,
-      memorySize: 512,
+      memorySize,
       timeout: Duration.seconds(timeout),
       environment: { ...common, ...environment },
       logGroup: new logs.LogGroup(scope, `${name}Logs`, {
@@ -91,16 +92,16 @@ export const pseudonymSecretAccess = (scope: Stack, config: EnvConfig, key: kms.
   };
 };
 
-/** Projector queue with its DLQ (5 receives, 14 days) feeding the projector function with partial batch failures. */
-export const projectorQueue = (scope: Stack, prefix: string, projector: lambda.Function): { queue: sqs.Queue; dlq: sqs.Queue } => {
-  const dlq = new sqs.Queue(scope, 'ProjectorDlq', {
-    queueName: `${prefix}-projector-dlq`,
+/** Queue of a projector with its DLQ (5 receives, 14 days), feeding the function with partial batch failures. */
+export const projectorQueue = (scope: Stack, prefix: string, projector: lambda.Function, name: 'Projector' | 'Timeline' = 'Projector'): { queue: sqs.Queue; dlq: sqs.Queue } => {
+  const dlq = new sqs.Queue(scope, `${name}Dlq`, {
+    queueName: `${prefix}-${name.toLowerCase()}-dlq`,
     retentionPeriod: Duration.days(14),
     encryption: sqs.QueueEncryption.SQS_MANAGED,
     enforceSSL: true,
   });
-  const queue = new sqs.Queue(scope, 'ProjectorQueue', {
-    queueName: `${prefix}-projector`,
+  const queue = new sqs.Queue(scope, `${name}Queue`, {
+    queueName: `${prefix}-${name.toLowerCase()}`,
     visibilityTimeout: Duration.seconds(180),
     encryption: sqs.QueueEncryption.SQS_MANAGED,
     enforceSSL: true,
@@ -118,7 +119,7 @@ export const accountErasure = (
   scope: Stack,
   prefix: string,
   erasure: lambda.Function,
-  props: { bus: events.IEventBus; alarms: AlarmTarget; service: string },
+  props: { bus: events.IEventBus; alarms: AlarmTarget; service: string; /** Prefixes of other events the function also takes. */ alsoOf?: readonly string[] },
 ): void => {
   const dlq = new sqs.Queue(scope, 'AccountErasureDlq', {
     queueName: `${prefix}-account-erasure-dlq`,
@@ -137,7 +138,7 @@ export const accountErasure = (
   new events.Rule(scope, 'AccountDeleted', {
     ruleName: `${prefix}-account-erasure`,
     eventBus: props.bus,
-    eventPattern: { source: [eventSource(FAMILY_SERVICE)], detailType: [{ prefix: 'mfp.family.UserAccountDeleted.' }] as unknown as string[] },
+    eventPattern: { source: [eventSource(FAMILY_SERVICE)], detailType: ['mfp.family.UserAccountDeleted.', ...(props.alsoOf ?? [])].map((prefix) => ({ prefix })) as unknown as string[] },
     targets: [new targets.SqsQueue(queue)],
   });
   dlqAlarm(scope, props.alarms, 'AccountErasureDlqAlarm', dlq, `${props.service}-account-erasure`);
