@@ -176,7 +176,11 @@ public struct FoodForm: Equatable, Sendable {
 
     /// Form filled from a family food (edit, RF-ALI-ALIMENTO-006): always per 100.
     public static func from(_ food: FoodDetail) -> FoodForm {
-        func text(_ n: Double) -> String { (n == n.rounded(.down) ? String(Int(n)) : String(n)).replacingOccurrences(of: ".", with: ",") }
+        // Two decimals at most, as the form saves: three after a comma would be read as thousands in English (DEC-2011).
+        func text(_ value: Double) -> String {
+            let n = FoodRules.round2(value)
+            return (n == n.rounded(.down) ? String(Int(n)) : String(n)).replacingOccurrences(of: ".", with: ",")
+        }
         var f = FoodForm(name: food.name, barcode: food.barcode ?? "")
         f.category = food.category ?? ""
         f.liquid = food.liquid
