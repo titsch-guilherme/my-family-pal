@@ -330,20 +330,18 @@ onFlowComplete:
       CAMPO: "Descrição.*"
 - inputText: "Café na padaria"
 - runFlow: ../../subflows/fechar-teclado.yaml
-# No iPhone, Enter passa para as calorias com o teclado aberto, e a proteína fica atrás do botão Registrar: "Próximo",
-# em cima do teclado, leva até ela.
+# No iPhone, Enter passa para as calorias com o teclado aberto, e a proteína fica atrás do botão Registrar até ele fechar.
 - runFlow:
     when:
       platform: iOS
     commands:
-      - waitForAnimationToEnd
-      - repeat:
-          times: 2
-          commands:
-            - tapOn: "Próximo"
-            - waitForAnimationToEnd
-      - inputText: "8"
       - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+      - runFlow:
+          file: ../../subflows/preencher-numero.yaml
+          env:
+            CAMPO: "Proteína, g"
+            VALOR: "8"
+            NOVO: "sim"
 - runFlow:
     when:
       platform: Android
