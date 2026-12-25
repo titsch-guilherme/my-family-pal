@@ -8,15 +8,18 @@ import com.myfamilypal.feature.foods.application.FoodsUseCases
 import com.myfamilypal.feature.foods.domain.DiaryEntry
 import com.myfamilypal.feature.foods.domain.EntryKind
 import com.myfamilypal.feature.foods.domain.FoodDetail
+import com.myfamilypal.feature.foods.domain.FoodSummary
 import com.myfamilypal.feature.foods.domain.FoodDiary
 import com.myfamilypal.feature.foods.domain.FoodsContext
 import com.myfamilypal.feature.foods.domain.ItemKind
 import com.myfamilypal.feature.foods.domain.Meal
-import com.myfamilypal.feature.foods.domain.PlannedMeal
+import com.myfamilypal.feature.foods.domain.RecipeHit
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDate
 import java.time.LocalDateTime
 import javax.inject.Inject
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -157,19 +160,60 @@ class DiaryViewModel @Inject constructor(
         refresh(quiet = true)
     }
 
-    /** RF-ALI-DIARIO-006: "Comi o planejado" logs the menu's recipe with the member's portion; the Snackbar undoes it. */
-    fun atePlanned(plan: PlannedMeal) {
+    /**
+     * RF-ALI-DIARIO-006: "Registrar tudo" logs each checked item of the planned meal, as it was planned, with another
+     * quantity or swapped; the Snackbar undoes them all.
+     */
+    fun logPlanned(meal: Meal, records: List<PlannedRecord>, onDone: () -> Unit) {
         val day = current() ?: return
-        if (!canChange()) return
-        run({ diary.logPlanned(day.context, day.memberId, day.date, plan.meal) }) { result ->
+        if (records.isEmpty() || !canChange()) return
+        run({ logAll(day, meal, records) }) { ids ->
             changed()
-            val entryId = result.entryIds.firstOrNull()
-            emit(
-                FoodsEffect.Undoable(FoodsNotice.PlannedLogged(plan.meal, plan.recipeName, plan.portion, plan.serving)) {
-                    if (entryId != null) run({ diary.remove(day.context, entryId) }) { changed() }
-                },
-            )
+            onDone()
+            val only = records.singleOrNull()
+            val notice = if (only != null) FoodsNotice.PlannedLogged(meal, only.name, only.amount) else FoodsNotice.Logged(records.size, null, meal)
+            emit(FoodsEffect.Undoable(notice) { run({ removeAll(day, ids) }) { changed() } })
         }
+    }
+
+    private suspend fun logAll(day: Day, meal: Meal, records: List<PlannedRecord>): MfpResult<List<String>> {
+        val ids = mutableListOf<String>()
+        for (r in records) {
+            when (val done = diary.logPlanned(day.context, day.memberId, day.date, meal, r.servings, r.replacement)) {
+                is MfpResult.Failure -> return done
+                is MfpResult.Success -> ids += done.value.entryIds
+            }
+        }
+        return MfpResult.Success(ids)
+    }
+
+    /** What "Trocar" found: the family's recipes first, then the foods (RF-ALI-DIARIO-005). */
+    data class SwapResults(val recipes: List<RecipeHit> = emptyList(), val foods: List<FoodSummary> = emptyList())
+
+    private val _swapResults = MutableStateFlow(SwapResults())
+    val swapResults: StateFlow<SwapResults> = _swapResults.asStateFlow()
+    private var swapJob: Job? = null
+
+    fun searchSwap(text: String) {
+        val day = current() ?: return
+        swapJob?.cancel()
+        val needle = FoodsUseCases.searchText(text)
+        if (needle.isEmpty()) {
+            _swapResults.value = SwapResults()
+            return
+        }
+        swapJob = viewModelScope.launch {
+            delay(300)
+            val foods = useCases.search(day.context, text, null)
+            val recipes = diary.gateway.searchRecipes(day.context.familyId, needle)
+            _swapResults.value = SwapResults((recipes as? MfpResult.Success)?.value.orEmpty(), (foods as? MfpResult.Success)?.value?.items.orEmpty())
+        }
+    }
+
+    /** The food picked in "Trocar", with its measures. */
+    fun swapFood(foodId: String, onFood: (FoodDetail) -> Unit) {
+        val day = current() ?: return
+        run({ useCases.food(day.context, foodId) }) { onFood(it) }
     }
 
     /** RF-ALI-DIARIO-008 C03: removes the entry; "Desfazer" logs it again from its source. */

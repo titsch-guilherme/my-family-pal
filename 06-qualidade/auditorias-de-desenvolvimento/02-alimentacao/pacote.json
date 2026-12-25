@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "1f6483f6e29e58e5",
-    "ROTEIRO": "30e0a66ab42026ca",
+    "ROTEIRO": "08d2027915d5f8b3",
     "TEXTO:common.back": "9e6fd4d0027fdbd6",
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "4351bdcbe2a974a9",
@@ -561,14 +561,14 @@
     "TEXTO:menu.guide.stepSnack": "28eb06192c118848",
     "TEXTO:menu.guide.stepTargets": "f09a0a55d42cb0f7",
     "TEXTO:menu.guide.title": "aa025b75a7e4d6e2",
-    "TEXTO:diary.fromMenuItem": "8f0d461ce3a15998",
-    "TEXTO:diary.insteadOf": "708e0e94d2f77779",
-    "TEXTO:diary.logAll": "624c443e786a176c",
-    "TEXTO:diary.plannedSheetTitle": "8081b02a7dd6269e",
-    "TEXTO:diary.servingsInvalid": "b1bb03e2a5f42a5a",
-    "TEXTO:diary.swap": "0eb92c0b32033f86",
-    "TEXTO:diary.swapFor": "bf49f821d9cb474c",
-    "TEXTO:diary.swapSuggested": "29816bdb87595f2c",
+    "TEXTO:diary.fromMenuItem": "f99c0baa0047af37",
+    "TEXTO:diary.insteadOf": "47d9b702c40af007",
+    "TEXTO:diary.logAll": "2fe96fed445cba28",
+    "TEXTO:diary.plannedSheetTitle": "4848283dcbb5136f",
+    "TEXTO:diary.servingsInvalid": "54041c928ffb59aa",
+    "TEXTO:diary.swap": "72d8356b0e5090da",
+    "TEXTO:diary.swapFor": "64b32aab4b8cb608",
+    "TEXTO:diary.swapSuggested": "a01d04eccceef9c6",
     "TEXTO:nutrition.fluidOunces": "4d6b38c247514f1a",
     "TEXTO:nutrition.ounces": "b07b7cc94c77295e",
     "TEXTO:nutrition.unitFlOz": "ffb611b07769b894",
@@ -641,7 +641,11 @@
     "TEXTO:recipes.fromAppRecipeNote": "3351beb85aade351",
     "TEXTO:recipes.inFamily": "74fa9bedd1d10b17",
     "TEXTO:recipes.viewFromApp": "d4ba2d351efdc811",
-    "TEXTO:recipes.viewInFamily": "61a2c443e153003b"
+    "TEXTO:recipes.viewInFamily": "61a2c443e153003b",
+    "TEXTO:recipes.flexible": "bc6404e41b3a7e87",
+    "TEXTO:recipes.flexibleNote": "741a7065a8c8e222",
+    "TEXTO:recipes.flexibleQuantity": "d3cc9c78bc1c4cfe",
+    "TEXTO:recipes.flexibleQuantityHint": "3d5ea666552eea6c"
   },
   "mudancas": [
     {
@@ -6054,6 +6058,60 @@
       "para": "30e0a66ab42026ca"
     },
     {
+      "item": "TEXTO:recipes.flexible",
+      "classe": "mecanica",
+      "ref": "DIV-1701",
+      "em": "2026-12-25T03:52:33",
+      "sha": "c92897a44",
+      "de": "",
+      "para": "bc6404e41b3a7e87"
+    },
+    {
+      "item": "TEXTO:recipes.flexibleNote",
+      "classe": "mecanica",
+      "ref": "DIV-1701",
+      "em": "2026-12-25T03:52:34",
+      "sha": "c92897a44",
+      "de": "",
+      "para": "741a7065a8c8e222"
+    },
+    {
+      "item": "TEXTO:recipes.flexibleQuantity",
+      "classe": "mecanica",
+      "ref": "DIV-1701",
+      "em": "2026-12-25T03:52:36",
+      "sha": "c92897a44",
+      "de": "",
+      "para": "d3cc9c78bc1c4cfe"
+    },
+    {
+      "item": "TEXTO:recipes.flexibleQuantityHint",
+      "classe": "mecanica",
+      "ref": "DIV-1701",
+      "em": "2026-12-25T03:52:37",
+      "sha": "c92897a44",
+      "de": "",
+      "para": "3d5ea666552eea6c"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1701",
+      "em": "2026-12-25T03:52:39",
+      "sha": "c92897a44",
+      "de": "30e0a66ab42026ca",
+      "para": "b8a2e7b2a7d46352"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1702",
+      "em": "2026-12-25T04:00:55",
+      "sha": "4780ca7a7",
+      "de": "b8a2e7b2a7d46352",
+      "para": "08d2027915d5f8b3"
+    },
+    {
       "item": "TEXTO:addFood.overline",
       "classe": "mecanica",
       "ref": "DIV-1960",
@@ -6088,6 +6146,78 @@
       "sha": "c1c2e7fbf",
       "de": "0b5467239b385832",
       "para": "122fb603b99640af"
+    },
+    {
+      "item": "TEXTO:diary.insteadOf",
+      "classe": "mecanica",
+      "ref": "DIV-1960",
+      "em": "2026-12-25T05:23:26",
+      "sha": "748020f1c",
+      "de": "708e0e94d2f77779",
+      "para": "47d9b702c40af007"
+    },
+    {
+      "item": "TEXTO:diary.fromMenuItem",
+      "classe": "mecanica",
+      "ref": "DIV-1960",
+      "em": "2026-12-25T05:23:28",
+      "sha": "748020f1c",
+      "de": "8f0d461ce3a15998",
+      "para": "f99c0baa0047af37"
+    },
+    {
+      "item": "TEXTO:diary.plannedSheetTitle",
+      "classe": "mecanica",
+      "ref": "DIV-1960",
+      "em": "2026-12-25T05:23:30",
+      "sha": "748020f1c",
+      "de": "8081b02a7dd6269e",
+      "para": "4848283dcbb5136f"
+    },
+    {
+      "item": "TEXTO:diary.swap",
+      "classe": "mecanica",
+      "ref": "DIV-1960",
+      "em": "2026-12-25T05:23:31",
+      "sha": "748020f1c",
+      "de": "0eb92c0b32033f86",
+      "para": "72d8356b0e5090da"
+    },
+    {
+      "item": "TEXTO:diary.swapFor",
+      "classe": "mecanica",
+      "ref": "DIV-1960",
+      "em": "2026-12-25T05:23:33",
+      "sha": "748020f1c",
+      "de": "bf49f821d9cb474c",
+      "para": "64b32aab4b8cb608"
+    },
+    {
+      "item": "TEXTO:diary.swapSuggested",
+      "classe": "mecanica",
+      "ref": "DIV-1960",
+      "em": "2026-12-25T05:23:34",
+      "sha": "748020f1c",
+      "de": "29816bdb87595f2c",
+      "para": "a01d04eccceef9c6"
+    },
+    {
+      "item": "TEXTO:diary.servingsInvalid",
+      "classe": "mecanica",
+      "ref": "DIV-1960",
+      "em": "2026-12-25T05:23:36",
+      "sha": "748020f1c",
+      "de": "b1bb03e2a5f42a5a",
+      "para": "54041c928ffb59aa"
+    },
+    {
+      "item": "TEXTO:diary.logAll",
+      "classe": "mecanica",
+      "ref": "DIV-1960",
+      "em": "2026-12-25T05:23:37",
+      "sha": "748020f1c",
+      "de": "624c443e786a176c",
+      "para": "2fe96fed445cba28"
     }
   ]
 }

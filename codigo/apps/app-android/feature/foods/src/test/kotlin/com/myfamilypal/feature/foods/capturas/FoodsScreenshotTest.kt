@@ -38,7 +38,7 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
     fun captura() {
         val persona = when (v.caso.id) {
             "alimentos-vazio-familia" -> FakePersona.EmptyFamily
-            "alimentos-detalhe-dependente" -> FakePersona.Dependent
+            "alimentos-detalhe-dependente", "diario-lia-propria" -> FakePersona.Dependent
             else -> FakePersona.Adult
         }
         val s = FoodsScreens(compose, FoodsWorld(persona), Moldura.de(v))
@@ -94,6 +94,20 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             diario("RF-ALI-DIARIO-006", "diario-comi-planejado") {
                 diary()
                 click("Comi o planejado")
+                click("Registrar tudo")
+                top()
+            },
+            diario("RF-ALI-DIARIO-006", "diario-registrar-planejado") {
+                diary()
+                click("Comi o planejado")
+                top()
+            },
+            diario("RF-ALI-DIARIO-006", "diario-trocar-item") {
+                diary()
+                click("Comi o planejado")
+                tap("Trocar Omelete de legumes")
+                type("Buscar alimento ou receita", "arroz")
+                click("Arroz branco cozido")
                 top()
             },
             diario("RF-ALI-DIARIO-010", "diario-copiar-refeicao") {
@@ -118,6 +132,8 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             diario("RF-ALI-DIARIO-012", "diario-nutrientes", abas = false) { nutrients() },
             diario("RF-ALI-DIARIO-011", "diario-marina") { diary(member = "marina") },
             diario("RF-ALI-DIARIO-011", "diario-lia") { diary(member = "lia") },
+            // The dependent with an account of her own: no member chips (FakePersona.Dependent).
+            diario("RF-ALI-DIARIO-011", "diario-lia-propria") { diary() },
             diario("RF-ALI-DIARIO-001", "diario-mais-acoes") {
                 diary()
                 tap("Mais ações")
@@ -193,6 +209,12 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 click("Digitar o código")
                 type("Código de barras", "7891000100103")
             },
+            adicionar("RF-ALI-ALIMENTO-002", "adicionar-alimento-codigo-invalido") {
+                openReader(meal = "afternoon_snack")
+                click("Digitar o código")
+                type("Código de barras", "12345")
+                click("Buscar")
+            },
             adicionar("RF-ALI-ALIMENTO-008", "adicionar-alimento-nao-encontrado") {
                 openReader(meal = "breakfast")
                 world.reader.read(UNKNOWN_CODE)
@@ -266,6 +288,19 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 absent("Adicionar ao catálogo da família")
             },
             alimentos("RF-ALI-ALIMENTO-003", "alimentos-detalhe-familia") { detail(PAO_DE_QUEIJO) },
+            // The prototype's food without allergens: "Bolo de fubá da tia", registered by the user.
+            alimentos("RF-ALI-RESTRICAO-005", "alimentos-detalhe-sem-alergenos") {
+                form()
+                type("Nome", "Bolo de fubá da tia")
+                type("Calorias", "340")
+                type("Carboidrato", "52")
+                type("Proteína", "5")
+                type("Gordura", "12")
+                click("Salvar")
+                // The prototype opens it later, without "Alimento salvo.".
+                world.changes.take()
+                detail(world.state.family.first { it.name == "Bolo de fubá da tia" }.foodId)
+            },
             alimentos("RF-ALI-ALIMENTO-003", "alimentos-detalhe-dependente") { detail(PAO_DE_QUEIJO) },
             alimentos("RF-ALI-ALIMENTO-006", "alimentos-acoes") {
                 detail(PAO_DE_QUEIJO)
