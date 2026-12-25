@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-017-servico-alimentacao
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Claude (thread Coordenar o primeiro round de melhorias)
 rf: RF-ALI-ALIMENTO-017
@@ -106,3 +106,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-14 | status a fazer → em implementação | Claude (thread Coordenar o primeiro round de melhorias) |
 | 2026-12-25 | base alterada; status em implementação → a atualizar | RN `RN-ALI-ALIMENTO-019` (novo); RN `RN-ALI-ALIMENTO-022` (novo) |
 | 2026-12-25 | status a atualizar → em implementação |  |
+| 2026-12-25 | status em implementação → implementada |  |
