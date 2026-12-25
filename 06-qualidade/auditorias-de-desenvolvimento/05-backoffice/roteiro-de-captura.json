@@ -4246,7 +4246,7 @@
       ],
       "web": {
         "rota": "audit",
-        "fuso": "Asia/Dubai",
+        "fuso": "America/Sao_Paulo",
         "passos": [
           {
             "esperar": "Removeu membro"
@@ -4274,7 +4274,7 @@
       ],
       "web": {
         "rota": "audit",
-        "fuso": "Asia/Dubai",
+        "fuso": "America/Sao_Paulo",
         "passos": [
           {
             "esperar": "Removeu membro"
@@ -4314,7 +4314,7 @@
       ],
       "web": {
         "rota": "audit",
-        "fuso": "Asia/Dubai",
+        "fuso": "America/Sao_Paulo",
         "passos": [
           {
             "esperar": "Removeu membro"
@@ -4354,7 +4354,7 @@
       ],
       "web": {
         "rota": "",
-        "fuso": "Asia/Dubai",
+        "fuso": "America/Sao_Paulo",
         "passos": [
           {
             "sessao": {

@@ -54,6 +54,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Sem autoatendimento | admin | mockado | `codigo/apps/web-admin-app/tests/operator-access.test.tsx` | Local (Vitest) | E2 | passou |
 | C01 Entrar com o método de reserva e trocar a passkey | bko | mockado | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/passkeys.test.ts` | Local (Vitest) | E6 | passou |
 | C01 Entrar com o método de reserva e trocar a passkey | admin | mockado | `codigo/apps/web-admin-app/tests/account.test.tsx` | Local (Vitest) | E6 | passou |
+| C01 Entrar com o método de reserva e trocar a passkey | mcp | — | N/A — listar e remover passkeys só existem no painel (`RN-BKO-MCP-002`) | — | — | — |
+| C04 A última passkey não sai | mcp | — | N/A — listar e remover passkeys só existem no painel (`RN-BKO-MCP-002`) | — | — | — |
 | C04 A última passkey não sai | bko | mockado | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/passkeys.test.ts` | Local (Vitest) | E6 | passou |
 | C04 A última passkey não sai | admin | mockado | `codigo/apps/web-admin-app/tests/account.test.tsx` | Local (Vitest) | E6 | passou |
 
