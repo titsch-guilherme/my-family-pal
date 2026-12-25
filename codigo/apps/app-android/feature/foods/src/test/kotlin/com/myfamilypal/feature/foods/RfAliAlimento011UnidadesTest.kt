@@ -61,6 +61,39 @@ class RfAliAlimento011UnidadesTest : FoodsScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-ALIMENTO-011) C02 Unidade imperial - a preferência que chega com o Quanto aberto não troca a quantidade`() {
+        UnitsInUse.set(UnitChoice.International)
+        s.openReader()
+        s.world.reader.read(YOGURT_CODE)
+        s.idle()
+        assertEquals("100", s.valueOf("Quanto?"))
+        UnitsInUse.set(UnitChoice.Imperial)
+        s.idle()
+        assertEquals("3,5", s.valueOf("Quanto?"))
+        s.clickLast("Registrar")
+        s.clickLast("Registrar") // the intolerance is confirmed
+        assertEquals(100.0, s.logged().last().quantity)
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-011) C02 Unidade imperial - a preferência que chega com o registro aberto não troca a quantidade`() {
+        UnitsInUse.set(UnitChoice.International)
+        s.openReader()
+        s.world.reader.read(YOGURT_CODE)
+        s.idle()
+        s.clickLast("Registrar")
+        s.clickLast("Registrar") // the intolerance is confirmed
+        val id = s.logged().last().entryId
+        s.editEntry(id)
+        assertEquals("100", s.valueOf("Quantidade"))
+        UnitsInUse.set(UnitChoice.Imperial)
+        s.idle()
+        assertEquals("3,5", s.valueOf("Quantidade"))
+        s.click("Salvar")
+        assertEquals(100.0, s.logged().first { it.entryId == id }.quantity)
+    }
+
+    @Test
     fun `(RF-ALI-ALIMENTO-011) C02 Unidade imperial - a medida nova é digitada em oz e guardada em gramas`() {
         s.measures("alimento-granola-caseira")
         s.fill(compose, "Equivale a, oz", "1")
