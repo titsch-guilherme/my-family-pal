@@ -98,27 +98,6 @@
  "telas_por_plataforma": [],
  "adiamentos": [
   {
-   "rf": "RF-BKO-USOIA-005",
-   "telas": [
-    "FichaFamilia"
-   ],
-   "componentes": [
-    "web-admin-app"
-   ],
-   "casos": [
-    "C01"
-   ],
-   "verificacoes": [
-    "casos",
-    "criterios",
-    "visual",
-    "design"
-   ],
-   "decisao": "DEC-1441",
-   "gatilho": "cartão do assistente na ficha da família",
-   "motivo": "A ficha da família ainda não existe no painel."
-  },
-  {
    "rf": "RF-BKO-ACESSO-004",
    "componentes": [
     "web-admin-app"

@@ -261,7 +261,7 @@ export function PlanPage() {
       throw e;
     }
     snackbar({ text: t.workouts.removedFromPlan(workout.name) });
-    setParams(keep);
+    if (onScreen.current) setParams(keep);
   };
   // The guided session of this workout is open: it goes on from there, and there is no quick log (RF-SAU-TREINO-007 C06).
   const ongoingHere = !!session && !!workout && session.workoutId === workout.workoutId;
