@@ -17,7 +17,7 @@ Requisito: [RF-TAR-MODELO-001](../../../../01-requisitos-funcionais/08-tarefas-e
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-tarefas-e-calendario` | [servico-tarefas-e-calendario.md](servico-tarefas-e-calendario.md) | a fazer | pronta |
+| `servico-tarefas-e-calendario` | [servico-tarefas-e-calendario.md](servico-tarefas-e-calendario.md) | em implementação | pronta |
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
 | `web-app` | [web-app.md](web-app.md) | a fazer | pronta |

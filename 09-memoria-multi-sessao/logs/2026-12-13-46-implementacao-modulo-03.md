@@ -6,6 +6,7 @@ data: 2026-12-13
 executado_por: agente (Claude Code, Mac do responsável, worktree silly-hawking-c80b8d e worktrees por plataforma sau03-svc, sau03-web, sau03-and, sau03-ios)
 pedido: thread "Projeto para criar app de gestão familiar" ([prompt](../../98-prompt/2026-12-12-001-implementar-modulo-03.md))
 atualizado: 2026-12-13
+resumo: "Implementação do módulo 03 (saúde e exercícios) em servico-saude, web, Android e iOS; rodadas r09 a r12 aprovadas; gate de fechamento da auditoria de dev passou com 47/47 RFs; `DEC-067` (exceção de aderência de 6 capturas iOS e decisões de plataforma)"
 ---
 
 # Iteração 46 — Implementação do módulo 03 (saúde e exercícios)

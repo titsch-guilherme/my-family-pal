@@ -3,7 +3,7 @@ id: ARQ-OBS
 status: proposto
 deriva_de: [02-requisitos-nao-funcionais/01-sistema/observabilidade, 02-requisitos-nao-funcionais/01-sistema/custos, 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, api-agente, servicos-cqrs]
-atualizado: 2026-12-07
+atualizado: 2026-12-24
 ---
 
 # Observabilidade e feature toggles — critérios e escolha de ferramentas
@@ -36,7 +36,7 @@ Critérios eliminatórios: dados de saúde/pessoais nos logs sem controle de red
 
 ### 1.1 Cenário de referência para custo
 
-Baixo volume: ~1.000 usuários ativos/mês, ~300 mil requisições de API/mês, ~20 funções Lambda ativas (serviços CQRS + `api-agente`), ~3 GB de logs/mês, ~20 mil sessões web/mês, 2 ambientes (dev quase ocioso, prod). Valores abaixo são **ordens de grandeza** (preços de tabela consultados em 2026-12-07 em `us-east-1`, a região primária aprovada — PQ-067, [ADR-0002](../02-decisoes-adr/0002-regiao-aws-primaria.md)). Orçamento por conta: `dev` US$ 20/mês e `prod` US$ 50/mês (PQ-068); a seção 4.3 mostra como a observabilidade cabe nele.
+Baixo volume: ~1.000 usuários ativos/mês, ~300 mil requisições de API/mês, ~20 funções Lambda ativas (serviços CQRS + `api-agente`), ~3 GB de logs/mês, ~20 mil sessões web/mês, 2 ambientes (dev quase ocioso, prod). Valores abaixo são **ordens de grandeza** (preços de tabela consultados em 2026-12-07 em `us-east-1`, a região primária aprovada — PQ-067, [ADR-0002](../02-decisoes-adr/0002-regiao-aws-primaria.md)). Orçamento por conta: `dev` US$ 40/mês e `prod` US$ 50/mês (PQ-068); a seção 4.3 mostra como a observabilidade cabe nele.
 
 ## 2. Inventário de sinais por componente
 
@@ -56,7 +56,7 @@ Legenda: **L** = logs, **M** = métricas, **T** = traces, **E** = erros/crash, *
 | DynamoDB | M `ThrottledRequests`, `SystemErrors`, `UserErrors`, latência, consumo (on-demand), tamanho; PITR habilitado | `AWS/DynamoDB` |
 | Cognito | L eventos de autenticação (falhas de login, bloqueios) via CloudTrail e logs das Lambdas de trigger (pre-token generation); M falhas de trigger | Métricas nativas limitadas; CloudTrail (conta `mfp-security`); logs das Lambdas de trigger |
 | CloudFront (+ S3, WAF) | M requisições, taxa de 4xx/5xx, `OriginLatency` (métricas adicionais opcionais); L de acesso padrão no S3 de logs com retenção curta (opcional); WAF: contagem de bloqueios | `AWS/CloudFront` (us-east-1), `AWS/WAFV2`; CloudWatch Synthetics para `/`, `/app`, `/api/health`, `/agent/health` |
-| Custo | M orçamento por conta (`dev` US$ 20, `prod` US$ 50) e por tag de componente; custo LLM por família ativa (agregado) contra meta/teto | AWS Budgets + Cost Explorer + Cost Anomaly Detection + dashboard "Custos" ([`alertas-e-slos.md` §4](alertas-e-slos.md#4-dashboard-de-custos-proposta-pq-038)) |
+| Custo | M orçamento por conta (`dev` US$ 40, `prod` US$ 50) e por tag de componente; custo LLM por família ativa (agregado) contra meta/teto | AWS Budgets + Cost Explorer + Cost Anomaly Detection + dashboard "Custos" ([`alertas-e-slos.md` §4](alertas-e-slos.md#4-dashboard-de-custos-proposta-pq-038)) |
 
 ## 3. Matriz comparativa por categoria
 
@@ -140,7 +140,7 @@ Preços: tabela pública consultada em 2026-12-07 (fontes na seção 6); estimat
 |---|---|---|
 | Logging | **CloudWatch Logs** com JSON estruturado via **pino** (logger nativo do Fastify, com os campos obrigatórios; [ADR-0033](../02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md) — antes: Powertools Logger); retenção curta por log group (ver padrões) | Logs Insights suficiente; se exceder 50-100 GB/mês, reavaliar Infrequent Access/filtros |
 | Tracing | **Lambda Active Tracing + API Gateway tracing** (X-Ray como backend), instrumentação **OpenTelemetry** (ADOT layer) ou Powertools Tracer enquanto o suporte OTel nativo não amadurece; W3C `traceparent` como contrato entre componentes | Application Signals/Transaction Search quando SLOs automáticos forem necessários; Grafana Cloud/Honeycomb por OTLP se a depuração do agente exigir |
-| Métricas/alertas/dashboards | **CloudWatch** (Metrics nativas + EMF via Powertools Metrics, Alarms, Dashboards) + SNS + AWS Chatbot/e-mail; **AWS Budgets** (`dev` US$ 20, `prod` US$ 50), **Cost Explorer**, **Cost Anomaly Detection** e dashboard "Custos" | Managed Grafana só se > 5 pessoas precisarem de dashboards cruzando contas/fontes |
+| Métricas/alertas/dashboards | **CloudWatch** (Metrics nativas + EMF via Powertools Metrics, Alarms, Dashboards) + SNS + AWS Chatbot/e-mail; **AWS Budgets** (`dev` US$ 40, `prod` US$ 50), **Cost Explorer**, **Cost Anomaly Detection** e dashboard "Custos" | Managed Grafana só se > 5 pessoas precisarem de dashboards cruzando contas/fontes |
 | Disponibilidade sintética | **CloudWatch Synthetics** (poucos canaries, prod apenas, 5-15 min) | Aumentar cobertura por jornada crítica |
 | Frontend web (landing, web-app, admin) | **CloudWatch RUM** (técnico: Web Vitals, erros, correlação X-Ray) + **GA4** (produto/marketing/funil, só com consentimento) — decisão do responsável, papéis complementares | Sentry (plano gratuito/Team) se source maps/alertas forem insuficientes |
 | Mobile | **Firebase Crashlytics + Performance Monitoring** (+ **Analytics** sob consentimento) | Sentry só se faltar contexto de crash |

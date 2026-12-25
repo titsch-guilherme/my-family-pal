@@ -26,9 +26,7 @@ public struct HTTPHomeGateway: HomeGateway {
     }
 
     public func failedInvites(familyId: String) async throws -> [FailedInvite] {
-        let r: ListPendingInvitesResponse = try await client.send(.query(FamilyContracts.listPendingInvitesPath, queryItems: [
-            URLQueryItem(name: "familyId", value: familyId),
-        ]))
+        let r: ListPendingInvitesResponse = try await familyRead(familyId, FamilyContracts.listPendingInvitesPath, ["familyId": familyId])
         return r.items.filter { $0.state == "expired" }
             .map { FailedInvite(inviteId: $0.inviteId, invitedName: $0.invitedName, targetMemberId: $0.targetMemberId) }
     }
@@ -36,9 +34,9 @@ public struct HTTPHomeGateway: HomeGateway {
     public func members(familyId: String) async throws -> [PanelMember] {
         var members: [PanelMember] = [], next: String?
         repeat {
-            var items = [URLQueryItem(name: "familyId", value: familyId), URLQueryItem(name: "limit", value: "100")]
-            if let next { items.append(URLQueryItem(name: "nextToken", value: next)) }
-            let page: ListFamilyMembersResponse = try await client.send(.query(FamilyContracts.listFamilyMembersPath, queryItems: items))
+            var params = ["familyId": familyId, "limit": "100"]
+            if let next { params["nextToken"] = next }
+            let page: ListFamilyMembersResponse = try await familyRead(familyId, FamilyContracts.listFamilyMembersPath, params)
             members += page.items.compactMap { m in
                 guard let kind = MemberKind(rawValue: m.kind), let status = MemberStatus(rawValue: m.status) else { return nil }
                 return PanelMember(memberId: m.memberId, displayName: m.displayName, kind: kind, status: status)
@@ -46,6 +44,13 @@ public struct HTTPHomeGateway: HomeGateway {
             next = page.nextToken
         } while next != nil
         return members
+    }
+
+    /// A read of the family that waits for what this run wrote in it: whoever was just added in Família counts at once (ADR-0078).
+    private func familyRead<T: Decodable & Sendable>(_ familyId: String, _ path: String, _ params: [String: String]) async throws -> T {
+        try await client.written.read(familyId) { [client] minVersion in
+            try await client.send(.query(path, queryItems: params.withMinVersion(minVersion).sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
+        }
     }
 
     public func nutritionSummary(familyId: String, period: SummaryPeriod) async throws -> HomeNutritionSummary {

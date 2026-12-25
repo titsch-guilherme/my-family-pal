@@ -6,6 +6,7 @@ data: 2026-12-13
 executado_por: agente (Claude Code, Mac do responsável, worktree inspiring-elbakyan-97d731)
 pedido: thread "Projeto para criar app de gestão familiar" ([prompt](../../98-prompt/2026-12-13-005-traduzir-codigo-para-ingles.md))
 atualizado: 2026-12-13
+resumo: "Tradução do código para inglês, primeira leva (`RNF-MANUT-015`, achado 11 do code review): 466 arquivos de serviços, web, Android, iOS e Maestro; textos de interface, títulos de cenário e dados de exemplo ficam; 142 arquivos das branches ativas adiados para uma segunda leva"
 ---
 
 # Iteração 40 — Tradução do código para inglês (primeira leva)

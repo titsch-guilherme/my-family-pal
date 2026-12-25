@@ -1,7 +1,7 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "a80f0ede4",
-  "gerado_em": "2026-12-23T02:41:31",
+  "sha": "24377bfa",
+  "gerado_em": "2026-12-24T01:32:52",
   "tamanhos": [
     "compact",
     "medium",
@@ -46,7 +46,7 @@
     "Alimentos": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Alimentos/Alimentos.dc.html",
       "etapa": "3-aprovado",
-      "hash": "e036798145932847",
+      "hash": "cac2a6052f7035ce",
       "estados": [
         "lista",
         "vazioFamilia",
@@ -54,6 +54,7 @@
         "adicionado",
         "detalheFamilia",
         "detalheSemAlergenos",
+        "detalheDependente",
         "acoes",
         "criar",
         "criarErro",
@@ -64,7 +65,7 @@
         "refeicoes",
         "excluir"
       ],
-      "renderizacoes": 60,
+      "renderizacoes": 64,
       "achados": [],
       "aceitos": [],
       "textos_fora": [
@@ -83,7 +84,7 @@
     "Cardapio": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "etapa": "3-aprovado",
-      "hash": "8facc8686c78b1fd",
+      "hash": "98c94f9c2aca4eaf",
       "estados": [
         "semana",
         "semanaFlexivel",
@@ -109,7 +110,7 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 196,
+        "catalogo": 198,
         "dado": 2,
         "fora": 0
       },
@@ -149,6 +150,34 @@
       "textos": {
         "catalogo": 228,
         "dado": 14,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
+    "ListaDeCompras": {
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/ListaDeCompras/ListaDeCompras.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "b64404393f5430c0",
+      "estados": [
+        "lista",
+        "adicionar",
+        "editar",
+        "removido",
+        "comprados",
+        "limpo",
+        "arrastar",
+        "mover",
+        "vazia",
+        "carregando",
+        "semConexao"
+      ],
+      "renderizacoes": 44,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 50,
+        "dado": 7,
         "fora": 0
       },
       "bloqueios": 0
@@ -240,9 +269,9 @@
     }
   },
   "resumo": {
-    "telas": 7,
-    "estados": 100,
-    "renderizacoes": 400,
+    "telas": 8,
+    "estados": 112,
+    "renderizacoes": 448,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -253,8 +282,8 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 975,
-      "dado": 71,
+      "catalogo": 1027,
+      "dado": 78,
       "fora": 2
     }
   }

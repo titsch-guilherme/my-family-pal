@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6">
+
+    <issue
+        id="UnusedBoxWithConstraintsScope"
+        message="BoxWithConstraints scope is not used">
+        <location
+            file="src/main/kotlin/com/myfamilypal/core/designsystem/components/MfpDisplay.kt"
+            line="471"/>
+    </issue>
+
+    <issue
+        id="UnusedBoxWithConstraintsScope"
+        message="BoxWithConstraints scope is not used">
+        <location
+            file="src/main/kotlin/com/myfamilypal/core/designsystem/components/MfpDisplay.kt"
+            line="535"/>
+    </issue>
+
+</issues>

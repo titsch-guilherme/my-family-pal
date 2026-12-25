@@ -22,7 +22,7 @@ export interface Harness {
   readonly location: () => string;
 }
 
-export async function renderRecipes(path: string, options: { readonly persona?: FakePersona; readonly state?: FakeRecipesState; readonly gateway?: Partial<RecipesGateway> } = {}): Promise<Harness> {
+export async function renderRecipes(path: string, options: { readonly persona?: FakePersona; readonly state?: FakeRecipesState; readonly gateway?: Partial<RecipesGateway>; readonly routeState?: unknown } = {}): Promise<Harness> {
   sessionStorage.clear();
   const state = options.state ?? createFakeRecipesState(options.persona);
   const fake = { ...createFakeRecipesGateway(state), ...options.gateway } as RecipesGateway;
@@ -31,6 +31,7 @@ export async function renderRecipes(path: string, options: { readonly persona?: 
   const runtime = createWebRuntime(config, { app: 'web-app', origin: 'http://localhost', fetch: async () => Response.json({}) });
   runtime.queryClient.setDefaultOptions({ queries: { retry: false } });
   await runtime.session.initialize();
+  const { pathname, search } = new URL(path, 'http://localhost');
   let current = path;
   function Where() {
     const l = useLocation();
@@ -41,7 +42,7 @@ export async function renderRecipes(path: string, options: { readonly persona?: 
     <WebRuntimeProvider runtime={runtime}>
       <SnackbarProvider>
         <RecipesDependenciesProvider gateway={calls as unknown as RecipesGateway}>
-          <MemoryRouter initialEntries={[path]}>
+          <MemoryRouter initialEntries={[{ pathname, search, state: options.routeState }]}>
             <Where />
             <Routes>
               <Route path="/foods/*" element={<p>foods</p>} />

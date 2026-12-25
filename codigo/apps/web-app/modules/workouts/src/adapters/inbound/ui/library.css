@@ -110,6 +110,9 @@
 .bl-hero { display: grid; place-items: center; height: 180px; border-radius: var(--mfp-radius-xl); background: var(--mfp-module-saude-bg); color: var(--mfp-module-saude-fg); }
 .bl-hero svg { width: 96px; height: 96px; }
 .bl-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font: 400 15px/1.5 var(--mfp-font-sans); }
+.bl-video { display: flex; flex-direction: column; gap: 8px; }
+.bl-video__link { margin: 0; font: 400 13px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); overflow-wrap: anywhere; }
+.bl-video__row { display: flex; flex-wrap: wrap; gap: 8px; }
 .bl-facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; font: 400 14px/1.45 var(--mfp-font-sans); }
 .bl-facts dt { color: var(--mfp-text-secondary); }
 .bl-facts dd { margin: 0; }

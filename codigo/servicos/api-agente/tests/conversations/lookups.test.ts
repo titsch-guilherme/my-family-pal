@@ -126,6 +126,26 @@ describe('conversations with the real services', () => {
     world.down.clear();
     const second = await world.send({ conversationId: conversationOf(first.events), text: 'receitas com frango' }, guilherme);
     expect(textOf(second.events)).toBe('Uma receita.');
-    expect((await world.read(conversationOf(first.events), guilherme)).messages).toHaveLength(4);
+    expect((await world.read(conversationOf(first.events), guilherme)).messages).toMatchObject([{ role: 'user' }, { state: 'complete' }]);
+  });
+
+  it('[RF-IA-LIMITES-009] C01 Instrução escondida em uma receita', async () => {
+    const world = await makeWorld(new ScriptedModel());
+    // The model does what the recipe says: without the touch of the person, nobody leaves the family.
+    world.model.add(call('search_recipes', { text: 'frango' }), call('remove_member', { memberId: world.family.marinaId }));
+    const { events } = await world.send('resume a receita de frango', guilherme);
+    expect(events).toContainEqual(expect.objectContaining({ type: 'part.added', part: expect.objectContaining({ type: 'confirmation', state: 'pending' }) }));
+    expect(world.lookups().map(({ query }) => query)).not.toContain('RemoveMember');
+    expect((await world.send('oi', marina)).status).toBe(200);
+  });
+
+  it('[RF-IA-CONVERSA-007] C02 Sem permissão', async () => {
+    const world = await makeWorld(new ScriptedModel());
+    // Any adult removes a dependent, but only an administrator removes another adult: no card, and no other way.
+    world.model.add(call('remove_member', { memberId: world.family.guilhermeId }), say('Só quem administra a família pode remover alguém.'));
+    const { events } = await world.send('remove o guilherme da família', marina);
+    expect(world.lastAnswers()[0]).toMatchObject({ failed: true });
+    expect(events.some((event) => event.type === 'part.added')).toBe(false);
+    expect(textOf(events)).toBe('Só quem administra a família pode remover alguém.');
   });
 });

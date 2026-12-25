@@ -1,11 +1,14 @@
 import type { ToolContext } from '../../../ports/tools.ts';
 import { card, cardOfSomeone, type Args, type Card, type Describe } from './confirmation-card.ts';
 import { findDiaryEntry, findProgressEntry } from './entries.ts';
+import { pendingInvites } from './family.ts';
 import { deleteGoal, recordBodyAssessment } from './goals.ts';
 import { amountLabel, dateLabel, dayLabel, joined, mealLabel, measureLabel, numberLabel, type TextKey } from './labels.ts';
 import { approveWeeklyMenu, confirmDuplicateMeal, confirmDuplicateWeeklyMenu, confirmUpdateMenuMeal } from './menu.ts';
+import { confirmGenerateWeeklyMenu } from './menu-generation.ts';
 import { deleteMemberMacroTargets, setDietaryRestrictions } from './member-nutrition.ts';
-import { NOT_FOUND, findMember, invalid, isRefusal, targetOf, type Member, type Refusal } from './reads.ts';
+import { NOT_ALLOWED, NOT_FOUND, findMember, invalid, isRefusal, targetOf, type Member, type Refusal } from './reads.ts';
+import { clearCheckedShoppingItems, removeShoppingItem } from './shopping.ts';
 import { archiveWorkoutPlan, chooseWorkoutPlan, copyWorkout, deleteCustomExercise, deleteWorkoutPlan, removeWorkoutFromPlan } from './workouts.ts';
 
 /** A card about one member of the family, who has to be in it now. */
@@ -18,10 +21,11 @@ const memberCard = (build: (member: Member, args: Args, context: ToolContext) =>
 const about = ({ memberId, displayName }: Member) => ({ params: { name: displayName }, target: { memberId, displayName } });
 
 const cancelInvite = card(async (read, { inviteId }) => {
-  const { items } = await read<{ items: ReadonlyArray<{ inviteId: string; invitedName: string }> }>('family', 'ListPendingInvites');
-  const invite = items.find((each) => each.inviteId === inviteId);
+  const invite = (await pendingInvites(read)).find((each) => each.inviteId === inviteId);
   if (!invite) return NOT_FOUND;
   const name = invite.invitedName;
+  // Of a dependent, only the link goes away: the profile stays.
+  if (invite.type === 'link') return { title: 'dependent.cancelLinkTitle', params: { name }, details: [['who', name], ['effect', { text: 'dependent.cancelLinkBody' }]], note: name };
   return { title: 'assistant.confirm.title.cancelInvite', params: { name }, details: [['who', name], ['effect', { text: 'pending.cancelBody' }]] };
 });
 
@@ -37,6 +41,7 @@ const removeMember = memberCard((member, _args, context) => {
       irreversible: true,
     };
   }
+  if (context.member.role !== 'admin') return NOT_ALLOWED;
   return {
     ...about(member),
     title: 'assistant.confirm.title.removeMember',
@@ -80,7 +85,10 @@ const renameFamily = card(async (read, { name }) => {
 });
 
 /** Made right away when it is alone. In a list, the line says whose name changes. */
-const renameMember = memberCard((member, { displayName }) => {
+const renameMember = memberCard((member, { displayName }, context) => {
+  // The name of another adult is theirs, once they are in the family.
+  const isAllowed = member.kind === 'dependent' || member.memberId === context.member.memberId || (member.status === 'pending' && context.member.role === 'admin');
+  if (!isAllowed) return NOT_ALLOWED;
   const change = `${member.displayName} → ${String(displayName)}`;
   return { title: 'adult.editName', details: [['change', change]], note: change, target: { memberId: member.memberId, displayName: member.displayName } };
 });
@@ -118,7 +126,7 @@ const deleteProgressEntry = card(async (read, args, context) => {
   if (isRefusal(whose)) return whose;
   if (isRefusal(entry)) return entry;
   if (entry.isGoalInitial) return invalid('It is the starting value of a goal: it can be corrected, and only goes away with the goal.');
-  const { note, ...shown } = cardOfSomeone(whose, ['data', measureLabel(entry, locale)], ['effect', { text: 'progress.deleteBody', params: { value: amountLabel(entry.value, entry, locale) } }]);
+  const { note, ...shown } = cardOfSomeone(whose, ['data', measureLabel(entry, locale)], ['effect', { text: 'progress.deleteBody', params: { value: amountLabel(entry.value, entry, context) } }]);
   return { title: 'progress.deleteTitle', params: { date: dateLabel(entry.date, context) }, recorded: { params: { date: dayLabel(entry.date, context) } }, ...shown, note: joined(measureLabel(entry, locale), note) };
 });
 
@@ -140,6 +148,7 @@ export const CONFIRMATIONS: Readonly<Record<string, Describe>> = {
   ArchiveWorkoutPlan: archiveWorkoutPlan,
   ChangeMemberRole: changeRole,
   ChooseWorkoutPlan: chooseWorkoutPlan,
+  ClearCheckedShoppingItems: clearCheckedShoppingItems,
   ConvertDependentToAdult: convertToAdult,
   CopyWorkout: copyWorkout,
   DeleteCustomExercise: deleteCustomExercise,
@@ -153,9 +162,11 @@ export const CONFIRMATIONS: Readonly<Record<string, Describe>> = {
   DeleteWorkoutPlan: deleteWorkoutPlan,
   DuplicateMeal: confirmDuplicateMeal,
   DuplicateWeeklyMenu: confirmDuplicateWeeklyMenu,
+  GenerateWeeklyMenu: confirmGenerateWeeklyMenu,
   LeaveFamily: leaveFamily,
   RecordBodyAssessment: recordBodyAssessment,
   RemoveMember: removeMember,
+  RemoveShoppingItem: removeShoppingItem,
   RemoveWorkoutFromPlan: removeWorkoutFromPlan,
   RenameFamily: renameFamily,
   RevokeInvite: cancelInvite,

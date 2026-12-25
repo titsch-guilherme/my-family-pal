@@ -1,23 +1,12 @@
 // A change waiting for the person's touch: the only way an action of the assistant is confirmed (RF-IA-LIMITES-005).
 
 import { Badge, Button, ConfirmCard } from '@mfp/ui';
-import { useEffect, useState } from 'react';
 import type { ConfirmationPart, Decision } from '../../../domain/conversation.ts';
 import { cardText } from './labels.ts';
 import { t } from './texts.ts';
+import { useExpired } from './use-expired.ts';
 
 const CHANGE = 'assistant.confirm.label.change';
-
-/** Whether the time to confirm is over, turning by itself while the card is on the screen. */
-function useExpired(expiresAt: string | undefined): boolean {
-  const left = () => (expiresAt ? Date.parse(expiresAt) - Date.now() : 0);
-  const [expired, setExpired] = useState(() => left() <= 0);
-  useEffect(() => {
-    const timer = setTimeout(() => setExpired(true), Math.max(left(), 0));
-    return () => clearTimeout(timer);
-  }, [expiresAt]);
-  return expired;
-}
 
 export interface ConfirmationCardProps {
   readonly part: ConfirmationPart;

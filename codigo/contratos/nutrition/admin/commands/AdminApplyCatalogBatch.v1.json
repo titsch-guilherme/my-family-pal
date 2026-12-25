@@ -98,7 +98,8 @@
       "state": {
         "type": "string",
         "enum": [
-          "applying"
+          "applying",
+          "applied"
         ]
       }
     },

@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-17-r18",
+  "gerado_em": "2026-12-17T22:56:25",
+  "exportado_em": "2026-12-18T11:18:54Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat do projeto em 2026-12-18 11:18 UTC (\"R17 pode aprovar\", mensagem cmsg_01BhvHafZXCXoX3zaoHyXggyWcpZxc6fKLbkn8nZngEFq1).",
+  "itens": {
+    "CAP:catalogo-de-alimentos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d5e0ee97263b7a13",
+      "tipo": "CAP",
+      "id": "CAP-ALI-ALIMENTO",
+      "titulo": "catalogo-de-alimentos"
+    }
+  }
+}

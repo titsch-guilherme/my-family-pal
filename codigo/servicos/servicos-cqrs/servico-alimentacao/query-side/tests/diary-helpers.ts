@@ -58,4 +58,8 @@ export const seedRestrictions = (views: MemoryReadModel, memberId: string, restr
   put(views, 'restrictions', memberId, { familyId: FAMILY, memberId, diet, restrictions, excludedAllergens, changedBy: MEMBERS.guilherme, changedAt: '2026-12-07T10:00:00.000Z', version: 1 });
 
 export const seedFavorite = (views: MemoryReadModel, memberId: string, itemId: string, favorite = true, at = '2026-12-07T10:00:00.000Z') =>
+  put(views, 'favorite', `family#food#${itemId}`, { scope: 'family', memberId, itemKind: 'food', itemId, favorite, at });
+
+/** A favorite as each member had it before DEC-1563. */
+export const seedMemberFavorite = (views: MemoryReadModel, memberId: string, itemId: string, favorite = true, at = '2026-12-07T10:00:00.000Z') =>
   put(views, 'favorite', `${memberId}#food#${itemId}`, { memberId, itemKind: 'food', itemId, favorite, at });

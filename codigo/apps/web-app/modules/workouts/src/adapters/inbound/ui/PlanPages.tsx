@@ -17,7 +17,7 @@ import { useLibraryUseCases, useProtoState, useProtoTyped, useSessionUseCases } 
 import { cycleAfterLog, type QuickLog } from '../../../domain/quick-log.ts';
 import { blocksOf, cycleCount, editedMinutes, estimateMinutes, makeSuperset, moveCyclePosition, moveExercise, moveExerciseBeside, newWorkoutExercise, nextInWeek, removeExercise, supersetRestSeconds, swapExercise, undoSuperset, weekOf, WEEKDAYS, workoutInput, workoutMuscles } from '../../../domain/plan.ts';
 import { MAX_CYCLE_DAYS, firstPlan, placementOf, placementParam } from '../../../domain/new-workout.ts';
-import { doneExerciseCount, type ActiveSession } from '../../../domain/session.ts';
+import { doneExerciseCount, type SessionProgress } from '../../../domain/session.ts';
 import type { ExerciseSummary, Household, Member, Plan, PlanDay, Weekday, Workout, WorkoutExercise } from '../../../domain/workouts.ts';
 import { BodyMapIcon, ClockIcon, ExerciseArt, HandleIcon, LinkIcon, LoadState, MembersHeader, MoreIcon, PlanIcon, PlusIcon, SearchIcon, TrashIcon, EditIcon, CopyIcon, ArchiveIcon, DoneIcon, keys, memberParam, nameOf, toneOf, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
 import { clock, dot, duration, lastDone, list, target, weekdayName, workoutGroups } from './library-format.ts';
@@ -56,7 +56,7 @@ const PLACE_REFUSED: ReadonlySet<string> = new Set(['plan-placement-invalid', 'p
 const timeOf = (iso: string) => new Intl.DateTimeFormat(uiLocale(), { hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
 
 /** "Puxar 1 · 3 de 7 exercícios · começou às 7:42". */
-export const ongoingText = (s: ActiveSession): string => t.workouts.ongoingMeta(s.workoutName ?? t.workouts.freeWorkout, doneExerciseCount(s), s.exercises.length, timeOf(s.startedAt));
+export const ongoingText = (s: SessionProgress): string => t.workouts.ongoingMeta(s.workoutName ?? t.workouts.freeWorkout, doneExerciseCount(s), s.exercises.length, timeOf(s.startedAt));
 
 /** The most common rest of a workout ("descanso padrão 1:30"). */
 const usualRest = (w: Workout): number => {
@@ -116,7 +116,7 @@ export function PlanPage() {
   const memberId = member?.memberId ?? '';
   const overview = useQuery({ retry: retryLateMember, queryKey: keys.plan(memberId), queryFn: ({ signal }) => uc.planOverview(memberId, { signal }), enabled: !!member });
   const askSession = !proto || proto === 'emAndamento' || proto === 'sessaoAberta';
-  const ongoing = useQuery({ retry: retryLateMember, queryKey: keys.session(memberId), queryFn: ({ signal }) => sessions.getActiveSession(memberId, { signal }), enabled: !!member && askSession });
+  const ongoing = useQuery({ retry: retryLateMember, queryKey: keys.session(memberId), queryFn: ({ signal }) => sessions.getSessionProgress(memberId, { signal }), enabled: !!member && askSession });
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [draft, setDraft] = useState<{ readonly workoutId: string; readonly exercises: WorkoutExercise[]; readonly since: string } | null>(null);
   const [drag, setDrag] = useState<number | null>(null);

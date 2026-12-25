@@ -6,6 +6,7 @@ data: 2026-12-09
 executado_por: Claude (Opus 5.5)
 pedido: "Todos os items em revisão estão aprovados sem exceção" (rodada 2026-12-08-r02 do módulo 06-landing-page)
 atualizado: 2026-12-09
+resumo: "Aprovação da r02 da landing (105 itens; 42/42 RFs prontos) e normalização 3 do hash de revisão"
 ---
 
 # Iteração 19: rodada r02 da landing aprovada e registrada

@@ -3,7 +3,7 @@ id: ARQ-CONTEXTO
 status: proposto
 deriva_de: [AGENTS.md, 00-visao/proposta-de-valor, 01-requisitos-funcionais, 02-requisitos-nao-funcionais/01-sistema]
 afeta: [landing-page, web-app, web-admin-app, app-android, app-ios, api-agente, servicos-cqrs]
-atualizado: 2026-12-07
+atualizado: 2026-12-24
 ---
 
 # Contexto e visão geral (arquitetura macro)
@@ -202,7 +202,7 @@ flowchart TB
 | Apps mobile | Build de produção | Build variante `dev` apontando para `dev.` |
 | Região | `us-east-1` | `us-east-1` |
 | Acesso | Aberto | Só contas Google convidadas (allowlist no Cognito; WAF/allowlist de IP opcional) — PQ-073, ADR-0015 |
-| Orçamento (AWS Budgets) | US$ 50/mês | US$ 20/mês (PQ-068) |
+| Orçamento (AWS Budgets) | US$ 50/mês | US$ 40/mês (PQ-068) |
 | Local | — | Ambiente local completo para desenvolvimento transversal, sem depender de `dev` ([ADR-0035](../02-decisoes-adr/0035-ambiente-local-completo.md)) |
 
 Contas compartilhadas (`mfp-management`, `mfp-security`, `mfp-shared`), rede, região e como adicionar `test.`/`performance-test.` estão em [`03-arquitetura/01-sistema/07-infraestrutura`](../07-infraestrutura/README.md).

@@ -126,7 +126,7 @@ Erros RFC 9457 viram `HttpError` (`kind`, `status`, `problem`, `correlationId`).
 | `remoteEntry.js` e `mf-manifest.json` de cada remote | `/app/remotes/<id>/` | `no-cache` (nunca cache longo: apontam para os assets da versão atual) |
 | Assets de cada remote | `/app/remotes/<id>/assets/*.[contenthash].js` | `public, max-age=31536000, immutable` |
 
-- Cada remote é publicado de forma independente (job próprio dentro de `ci-web-app.yml`/`deploy-*.yml`, ver "CI e testes" na seção 10): build → upload de `assets/` → upload de `remoteEntry.js` e `mf-manifest.json` **por último** → invalidação só desses dois arquivos. Assets antigos ficam ≥ 24 h (abas abertas; `RNF-WEB-DISP-001`).
+- Cada remote é publicado de forma independente (nos `deploy-*.yml`, ver "CI e testes" na seção 10): build → upload de `assets/` → upload de `remoteEntry.js` e `mf-manifest.json` **por último** → invalidação só desses dois arquivos. Assets antigos ficam ≥ 24 h (abas abertas; `RNF-WEB-DISP-001`).
 - O shell tem o mesmo padrão (`index.html` por último). Mudar a URL de um remote é só editar o `config.json` (sem rebuild).
 - **SPA fallback** (CloudFront Function do `/app/*`): só reescreve para `/app/index.html` caminhos **sem extensão** e fora de `/app/remotes/`; `config.json`, manifests e assets inexistentes devem responder 404 (um manifest "200 com HTML" quebraria o shell).
 - Build único promovido entre ambientes (ADR-0004): o `publicPath` de produção é fixo (`/app/` e `/app/remotes/<id>/`), igual em dev e prod.
@@ -177,7 +177,7 @@ Convenção em [ADR-0036](../../01-sistema/02-decisoes-adr/0036-workflows-github
 
 | Item | Definição |
 |---|---|
-| Workflow | `.github/workflows/ci-web-app.yml`, filtro de caminho `codigo/apps/web-app/**` e `codigo/pacotes/web-*`/`ui`/`contratos` de que depende; jobs só do shell e dos remotes (`modules/<id>`) alterados; usa `_node.yml` |
+| Workflow | `.github/workflows/ci-web-app.yml`, filtro de caminho `codigo/apps/web-app/**` e `codigo/pacotes/web-*`/`ui`/`contratos` de que depende; um job só com o shell, todos os remotes (`modules/<id>`) e os pacotes web (`DEC-1691`); usa `_node.yml` |
 | Na CI | Tudo da tabela acima: `lint` (checagem de arquitetura R1–R7), `typecheck`, `test` (Vitest + jsdom) e `build` do shell e dos remotes; E2E headless quando existir |
 | Só local | Nada obrigatório; capturas de tela de mudança visual vão como evidência no PR |
 | Template de PR | `.github/PULL_REQUEST_TEMPLATE/web-app.md` (Definition of Done) |

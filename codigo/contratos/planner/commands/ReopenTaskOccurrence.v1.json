@@ -10,6 +10,7 @@
     "authorization": "adulto da família; dependent com conta (as próprias e as livres)",
     "events": [
       "EVT-TaskOccurrenceReopened",
+      "EVT-TaskOccurrenceClaimed",
       "EVT-StarsChanged",
       "EVT-ReminderScheduled"
     ],

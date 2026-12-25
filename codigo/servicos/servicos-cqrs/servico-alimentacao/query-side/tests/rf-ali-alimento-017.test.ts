@@ -77,6 +77,7 @@ describe('RF-ALI-ALIMENTO-017 Catálogo inicial: busca pelo índice da carga (AD
           asked.push(...keys.map((k) => k.SK));
           return { Responses: { [table]: keys.flatMap((k) => (store.has(k.SK) ? [store.get(k.SK)] : [])) } };
         }
+        if (cmd.constructor.name === 'QueryCommand') return { Items: [] }; // nothing changed by the backoffice
         const key = cmd.input.Key as { SK: string };
         return { Item: store.get(key.SK) };
       },

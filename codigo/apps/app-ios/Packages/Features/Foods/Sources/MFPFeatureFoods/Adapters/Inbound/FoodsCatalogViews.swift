@@ -121,7 +121,7 @@ struct FoodDetailView: View {
     var body: some View {
         let c = model.content
         FoodsPage(title: c?.food.name ?? T.foodsTitle, onBack: onBack,
-                  onMore: c.map { $0.family && $0.canEdit } == true ? { model.clearError(); model.sheet = true } : nil, snackbar: snackbar) {
+                  onMore: c?.offersMoreActions == true ? { model.clearError(); model.sheet = true } : nil, snackbar: snackbar) {
             switch model.state {
             case .loading: FoodsLoading()
             case .failed(let e):
@@ -130,7 +130,7 @@ struct FoodDetailView: View {
             case .ready(let c): detail(c)
             }
         } dock: {
-            if let c, !c.family, c.canEdit, !c.alreadyInFamily {
+            if let c, c.offersAddToFamily {
                 FoodsDock(title: T.foodsAddToFamily, busy: model.busy) { Task { if await model.addToFamily() { onBack() } } }
             }
         }

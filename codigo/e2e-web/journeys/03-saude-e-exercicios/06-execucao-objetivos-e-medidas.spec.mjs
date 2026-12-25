@@ -22,7 +22,7 @@ const goal = (page, name) => main(page).getByRole('link', { name });
 // (DEC-372): what a command changed is on screen within that window.
 const SETTLED = { timeout: 20_000 };
 
-test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXECUCAO-004][RF-SAU-EXECUCAO-005][RF-SAU-EXECUCAO-006][RF-SAU-EXECUCAO-007][RF-SAU-EXECUCAO-008][RF-SAU-EXECUCAO-009][RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-OBJETIVO-007][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-003][RF-SAU-PROGRESSO-004][RF-SAU-PROGRESSO-005][RF-SAU-PROGRESSO-006] 06 execução, objetivos e medidas', async ({ page, env, accounts }) => {
+test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXECUCAO-004][RF-SAU-EXECUCAO-005][RF-SAU-EXECUCAO-006][RF-SAU-EXECUCAO-007][RF-SAU-EXECUCAO-008][RF-SAU-EXECUCAO-009][RF-SAU-EXECUCAO-015][RF-SAU-OBJETIVO-001][RF-SAU-OBJETIVO-002][RF-SAU-OBJETIVO-003][RF-SAU-OBJETIVO-004][RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006][RF-SAU-OBJETIVO-007][RF-SAU-PROGRESSO-001][RF-SAU-PROGRESSO-002][RF-SAU-PROGRESSO-003][RF-SAU-PROGRESSO-004][RF-SAU-PROGRESSO-005][RF-SAU-PROGRESSO-006] 06 execução, objetivos e medidas', async ({ page, env, accounts }) => {
   test.setTimeout(600_000);
   page.setDefaultTimeout(30_000);
   const admin = await accounts.create('Ana Teste');
@@ -48,20 +48,21 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     await page.getByRole('button', { name: 'Adicionar à família' }).click();
     await expect(page).toHaveURL(/\/family\/members\//);
     await nav(page).getByRole('link', { name: 'Saúde', exact: true }).click();
-    await page.getByRole('link', { name: 'Novo treino' }).click();
+    await page.getByRole('button', { name: 'Novo treino' }).click();
+    await dialog(page).getByRole('button', { name: 'Escolher exercícios' }).click();
     await search(page).fill('supino reto');
-    await tick(page.getByRole('checkbox', { name: 'Escolher Supino reto com barra' }));
+    await tick(page.getByRole('checkbox', { name: 'Escolher Supino reto com barra', exact: true }));
     await search(page).fill('remada curvada');
-    await tick(page.getByRole('checkbox', { name: 'Escolher Remada curvada com barra' }));
+    await tick(page.getByRole('checkbox', { name: 'Escolher Remada curvada com barra', exact: true }));
     await page.getByRole('button', { name: /^Adicionar 2/ }).click();
     await expect(dayExercises(page)).toHaveCount(2);
     await page.getByRole('textbox', { name: 'Nome do treino' }).fill('Treino A');
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(workouts(page).filter({ hasText: 'Treino A' })).toBeVisible();
-    await page.getByRole('button', { name: 'Criar plano' }).click();
+    await page.getByRole('button', { name: 'Criar plano de treino' }).click();
     await dialog(page).getByRole('textbox', { name: 'Nome' }).fill('Plano de teste');
     await dialog(page).getByRole('button', { name: 'Salvar' }).click();
-    await expect(page.getByRole('region', { name: 'Plano ativo' }).getByText(/próximo: Dia 1, Treino A/)).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Plano de treino ativo' }).getByText(/próximo: Dia 1, Treino A/)).toBeVisible();
   });
 
   await test.step('iniciar o próximo dia do plano: primeiro exercício, séries com o alvo do treino e nenhuma feita', async () => {
@@ -161,6 +162,21 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     await expect(progress(page).nth(1)).toHaveText(/1 de 3/);
   });
 
+  await test.step('o cartão "Continuar" fica nas telas principais com o treino e o exercício, e volta para a execução', async () => {
+    const card = page.getByRole('link', { name: /^Treino em andamento: Treino A, (1 minuto|\d+ minutos), exercício 2 de 2\. Continuar$/ });
+    await expect(card).toHaveCount(0);
+    await page.getByRole('link', { name: /^Sair da execução/ }).click();
+    for (const place of ['Alimentação', 'Família', 'Início']) {
+      await nav(page).getByRole('link', { name: place, exact: true }).click();
+      await expect(nav(page).getByRole('link', { name: place, exact: true })).toHaveAttribute('aria-current', 'page');
+      await expect(card).toBeVisible();
+      await expect(card).toContainText(/Treino A\s*\d+:\d{2} · Exercício 2 de 2/);
+    }
+    await card.click();
+    await expect(title(page, 'Remada curvada com barra')).toBeVisible();
+    await expect(progress(page).nth(1)).toHaveText(/1 de 3/);
+  });
+
   await test.step('trocar só hoje, adicionar um exercício na hora e pular um exercício', async () => {
     await more(page).click();
     await dialog(page).getByRole('button', { name: /^Trocar só hoje/ }).click();
@@ -213,7 +229,7 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     await expect(page).toHaveURL(/\/workouts(\?|$)/);
     await expect(page.getByText(/^Treino salvo\. Próximo: /)).toBeVisible();
     await expect(page.getByText('Treino em andamento')).toHaveCount(0);
-    await expect(page.getByRole('list', { name: 'Dias do plano' }).getByRole('link', { name: /Treino A/ })).toContainText('2 exercícios');
+    await expect(page.getByRole('list', { name: 'Dias do plano de treino' }).getByRole('link', { name: /Treino A/ })).toContainText('2 exercícios');
     await expect(dayExercises(page).nth(1)).toContainText('Remada curvada com barra');
     // The loads of the session stay in the session.
     await expect(dayExercises(page).nth(0)).not.toContainText('65');

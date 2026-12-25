@@ -6,3 +6,8 @@ export interface SignInDirectory {
   /** Deletes the sign-in of this account (the `sub` of its tokens). `absent` when there is none left: idempotent. */
   deleteSignIn(userId: string): Promise<'deleted' | 'absent'>;
 }
+
+export interface SessionDirectory {
+  /** Revokes every refresh token of the account. An access token already issued lasts until it expires (1 hour). */
+  endSessions(userId: string): Promise<void>;
+}

@@ -118,7 +118,7 @@
               "name": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 120
+                "maxLength": 200
               },
               "brand": {
                 "oneOf": [
@@ -182,10 +182,6 @@
               "version": {
                 "type": "integer",
                 "minimum": 1
-              },
-              "usedByFamilies": {
-                "type": "integer",
-                "minimum": 0
               }
             },
             "required": [

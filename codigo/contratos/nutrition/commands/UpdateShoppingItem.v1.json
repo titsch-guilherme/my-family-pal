@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/UpdateShoppingItem.v1.json",
+  "title": "UpdateShoppingItem",
+  "description": "Edita o texto ou muda o lugar de um item a comprar. Um item do cardápio com o texto editado vira item escrito, e o alimento não volta nessa semana.",
+  "x-contract": {
+    "id": "CMD-UpdateShoppingItem",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/UpdateShoppingItem",
+    "authorization": "qualquer membro da família com conta, inclusive o dependente (RN-ALI-COMPRAS-013)",
+    "events": [
+      "EVT-ShoppingListUpdated"
+    ],
+    "requirements": [
+      "RF-ALI-COMPRAS-004",
+      "RF-ALI-COMPRAS-006"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "update_shopping_item",
+    "confirmation": "none",
+    "description": "Edita o texto ou muda o lugar de um item a comprar. Um item do cardápio com o texto editado vira item escrito, e o alimento não volta nessa semana."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "itemId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Item da lista (ULID)."
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "Texto novo, 1 a 120 caracteres, sem espaços nas pontas."
+    },
+    "beforeItemId": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Item da lista (ULID)."
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Item a comprar que passa a ficar logo depois deste; null leva para o fim. Sem o campo, o lugar não muda."
+    }
+  },
+  "required": [
+    "familyId",
+    "itemId"
+  ]
+}

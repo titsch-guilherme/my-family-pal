@@ -342,7 +342,7 @@ Cenário: Remover
 ```gherkin
 Cenário: Marcar favorito
   Quando "Marina" toca no coração no detalhe de "Iogurte natural integral"
-  Então o alimento entra nos favoritos dela
+  Então o alimento entra nos favoritos da família
   E aparece na aba "Favoritos" ao registrar
 
 Cenário: Recentes
@@ -350,9 +350,10 @@ Cenário: Recentes
   Quando abre "Adicionar" em qualquer refeição
   Então "Banana" aparece em "Recentes" com a última quantidade usada
 
-Cenário: Favoritos são de cada membro
+Cenário: Favoritos são da família
   Dado que "Marina" favoritou o iogurte
-  Então o iogurte não aparece nos favoritos de "Guilherme"
+  Então o iogurte aparece também nos favoritos de "Guilherme"
+  E quando "Guilherme" o tira dos favoritos, ele sai para os dois
 ```
 
 **Casos de teste**
@@ -361,7 +362,7 @@ Cenário: Favoritos são de cada membro
 |---|---|---|---|---|
 | C01 Marcar favorito | ali | — | and, ios, web | and, ios, web |
 | C02 Recentes | ali | — | and, ios, web | and, ios, web |
-| C03 Favoritos são de cada membro | — | — | and, ios, web | and, ios, web |
+| C03 Favoritos são da família | ali | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-DIARIO-010 — Copiar uma refeição de outro dia
 

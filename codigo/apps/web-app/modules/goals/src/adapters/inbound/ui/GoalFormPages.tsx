@@ -11,7 +11,7 @@ import { entryKey, goalFromCreation, parseDecimal, type GoalType, type NewGoal, 
 import { BODY_FAT, BODY_WEIGHT, CATALOG, activeMeasures, groupName, measureById, type MeasureDef } from '../../../domain/measures.ts';
 import { GoalsDateField, HealthHeader, HealthTopBar, LoadState, SearchIcon, memberQuery, overlineFor, useMemberParam } from './common.tsx';
 import { formatDate, formatNumber, formatValue, lowerFirst, measureName, measureSubject, shownSymbol, skinfoldTitle, toStored, useUnitsChoice } from './format.ts';
-import { goalReadBack, rememberCreatedGoal, useCommand, useGoal, useHistory, useHousehold } from './state.ts';
+import { goalReadBack, rememberCreatedGoal, useCommand, useGoal, useHistory, useHousehold, useUpdateGoal } from './state.ts';
 import { t } from './texts.ts';
 
 const STEP_OF: Record<string, number> = { criarTipo: 1, criarMedida: 2, criarValores: 3 };
@@ -252,7 +252,7 @@ export function GoalEditPage() {
   const goal = useGoal(goalId);
   const uc = useGoalsUseCases();
   const navigate = useNavigate();
-  const update = useCommand(uc.updateGoal);
+  const update = useUpdateGoal();
   const [edits, setEdits] = useState<{ target?: string; deadline?: string; title?: string }>({});
   const [tried, setTried] = useState(false);
   const hh: Household | undefined = household.data;

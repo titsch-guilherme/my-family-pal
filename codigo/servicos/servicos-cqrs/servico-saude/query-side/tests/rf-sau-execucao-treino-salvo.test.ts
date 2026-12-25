@@ -1,0 +1,93 @@
+// What the summary of a saved session can still take to the workout (RF-SAU-EXECUCAO-017, RN-SAU-EXECUCAO-018).
+import { describe, expect, it } from 'vitest';
+import type { Session, SessionExercise, Workout } from '../src/domain/model.ts';
+import type { WorkoutChanges } from '../src/domain/workout-changes.ts';
+import { PEOPLE, makeHarness, session, sessionExercise, sets, workout } from './helpers.ts';
+
+const WHEN = '2026-12-08T10:00:00.000Z';
+const LATER = '2026-12-08T11:00:00.000Z';
+const [PULLOVER, ROW, ONE_ARM, PULL_UP] = ['dumbbell-pullover', 'barbell-bent-over-row', 'one-arm-dumbbell-row', 'pull-up'] as const;
+const NOTHING: WorkoutChanges = { swaps: [], rests: [], supersets: [], other: false, loadsDiffer: false };
+
+const target = (loadKg: number) => [{ reps: 10, loadKg }, { reps: 10, loadKg }];
+const done = (loadKg: number) => sets(WHEN, [loadKg, 10], [loadKg, 10]);
+const PLANNED = [{ exerciseId: PULLOVER, sets: target(14) }, { exerciseId: ROW, sets: target(40) }];
+const SAME = [sessionExercise(PULLOVER, done(14)), sessionExercise(ROW, done(40))];
+
+const summaryOf = async (exercises: SessionExercise[], given: { workout?: Partial<Workout>; session?: Partial<Session> } = {}) => {
+  const h = await makeHarness();
+  await h.save(
+    workout('W1', 'guilherme', 'Puxar 1', PLANNED, given.workout ?? {}),
+    session('S1', 'guilherme', WHEN, exercises, { workoutId: 'W1', workoutName: 'Puxar 1', ...given.session }),
+  );
+  return h.ok<{ workoutChanges?: WorkoutChanges; canSaveAsWorkout?: boolean }>(PEOPLE.guilherme, 'GetWorkoutSessionSummary', { sessionId: 'S1' });
+};
+const changesOf = async (...args: Parameters<typeof summaryOf>) => (await summaryOf(...args)).workoutChanges;
+
+describe('RF-SAU-EXECUCAO-017 Atualizar o treino pelo resumo de um treino já salvo (leitura)', () => {
+  it('[RF-SAU-EXECUCAO-017] C02 Levar as mudanças para o treino: a troca, pela ordem', async () => {
+    const changes = await changesOf([SAME[0]!, sessionExercise(ONE_ARM, done(40))]);
+    expect(changes?.swaps).toHaveLength(1);
+    expect(changes?.swaps[0]?.from).toBe('Remada curvada com barra');
+    expect(changes).toMatchObject({ rests: [], supersets: [], other: false });
+  });
+
+  it('[RF-SAU-EXECUCAO-017] C02 Levar as mudanças para o treino: descanso e supersérie', async () => {
+    expect(await changesOf([{ ...SAME[0]!, restSeconds: 60 }, SAME[1]!])).toEqual({ ...NOTHING, rests: [{ exerciseName: 'Pullover com halter', restSeconds: 60 }] });
+    const grouped = SAME.map((e) => ({ ...e, supersetGroup: 1 }));
+    expect(await changesOf(grouped)).toEqual({ ...NOTHING, supersets: [['Pullover com halter', 'Remada curvada com barra']] });
+    // The superset undone today has no line of its own.
+    expect(await changesOf(SAME, { workout: { exercises: PLANNED.map((e) => ({ ...e, restSeconds: 90, supersetGroup: 2 })) } })).toEqual({ ...NOTHING, other: true });
+  });
+
+  it('[RF-SAU-EXECUCAO-017] C02 Levar as mudanças para o treino: acrescentar, retirar, mover e mudar as séries', async () => {
+    const other = { ...NOTHING, other: true };
+    expect(await changesOf([...SAME, sessionExercise(PULL_UP, sets(WHEN, [null, 8]))])).toEqual(other);
+    expect(await changesOf([SAME[0]!])).toEqual(other);
+    expect(await changesOf([SAME[1]!, SAME[0]!])).toEqual(other);
+    expect(await changesOf([SAME[0]!, { ...SAME[1]!, sets: done(40).slice(0, 1) }])).toEqual(other);
+  });
+
+  it('[RF-SAU-EXECUCAO-017] C03 Usar as cargas de hoje', async () => {
+    expect(await changesOf([sessionExercise(PULLOVER, done(16)), SAME[1]!])).toEqual({ ...NOTHING, loadsDiffer: true });
+  });
+
+  it('[RF-SAU-EXECUCAO-017] C05 Nada a levar', async () => {
+    const same = await summaryOf(SAME);
+    expect(same).not.toHaveProperty('workoutChanges');
+    expect(same).not.toHaveProperty('canSaveAsWorkout');
+    // Skipping is only for today, also when the exercise skipped was swapped or added today (DEC-566).
+    expect(await changesOf([SAME[0]!, { ...SAME[1]!, sets: [], skipped: true }])).toBeUndefined();
+    expect(await changesOf([SAME[0]!, { ...sessionExercise(ONE_ARM, []), skipped: true }])).toBeUndefined();
+    expect(await changesOf([...SAME, { ...sessionExercise(PULL_UP, []), skipped: true }])).toBeUndefined();
+  });
+
+  it('[RF-SAU-EXECUCAO-017] C02 Levar as mudanças para o treino: depois de atualizar, nada a oferecer', async () => {
+    // The projection has the session and not yet the workout.
+    expect(await changesOf([SAME[0]!, sessionExercise(ONE_ARM, done(20))], { session: { takenToWorkoutAt: LATER } })).toBeUndefined();
+  });
+
+  it('[RF-SAU-EXECUCAO-017] C06 O treino mudou depois', async () => {
+    const swapped = [SAME[0]!, sessionExercise(ONE_ARM, done(20))];
+    expect(await changesOf(swapped, { workout: { updatedAt: LATER } })).toBeUndefined();
+    expect(await changesOf(swapped, { session: { workoutId: 'W-GONE' } })).toBeUndefined();
+    // The same instants, with the end of the session said in another offset.
+    const edited = { updatedAt: '2026-12-08T10:15:00.000Z' };
+    expect(await changesOf(swapped, { workout: edited, session: { finishedAt: '2026-12-08T07:30:00.000-03:00' } })).toBeDefined();
+    expect(await changesOf(swapped, { workout: edited, session: { finishedAt: '2026-12-08T13:10:00.000+03:00' } })).toBeUndefined();
+  });
+
+  it('[RF-SAU-EXECUCAO-017] C07 Treino livre', async () => {
+    const free = { workoutId: null, workoutName: null };
+    expect(await summaryOf(SAME, { session: free })).toMatchObject({ canSaveAsWorkout: true });
+    expect(await summaryOf(SAME, { session: { ...free, savedAsWorkoutId: 'W2' } })).not.toHaveProperty('canSaveAsWorkout');
+    // Logged by hand, after the workout: it was never a free session to save.
+    expect(await summaryOf(SAME, { session: { ...free, mode: 'quick' } })).not.toHaveProperty('canSaveAsWorkout');
+  });
+
+  it('[RF-SAU-EXECUCAO-017] C08 Resumo de um dependente', async () => {
+    const h = await makeHarness();
+    await h.save(workout('W1', 'lia', 'Puxar 1', PLANNED), session('S1', 'lia', WHEN, [sessionExercise(PULLOVER, done(16)), SAME[1]!], { workoutId: 'W1' }));
+    expect(await h.ok(PEOPLE.guilherme, 'GetWorkoutSessionSummary', { sessionId: 'S1' })).toMatchObject({ memberId: 'lia', workoutChanges: { loadsDiffer: true } });
+  });
+});

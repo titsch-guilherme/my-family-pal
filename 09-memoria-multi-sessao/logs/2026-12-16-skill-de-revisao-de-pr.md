@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "Skill de revisão de PR (DEC-600)"
 ---
 # 2026-12-16: Skill de revisão de PR
 

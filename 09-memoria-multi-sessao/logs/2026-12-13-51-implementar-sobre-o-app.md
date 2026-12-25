@@ -6,6 +6,7 @@ data: 2026-12-13
 executado_por: Claude (thread "Implementar Sobre o app", branch claude/sobre-o-app)
 pedido: 98-prompt/2026-12-13-011-implementar-sobre-o-app.md
 atualizado: 2026-12-13
+resumo: "\"Sobre o app\" nos três apps"
 ---
 
 # Iteração 51 — "Sobre o app" nos três apps

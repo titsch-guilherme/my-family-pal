@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "Código do módulo 04: base do `api-agente`, início e histórico de conversas"
 ---
 # 2026-12-23: código do módulo 04 (assistente)
 

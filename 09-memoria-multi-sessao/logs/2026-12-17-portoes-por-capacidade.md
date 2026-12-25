@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "Portões por capacidade (ADR-0081)"
 ---
 # 2026-12-17: Portões por capacidade
 

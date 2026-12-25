@@ -48,6 +48,14 @@ describe('RF-IA-CONVERSA-005 Resultado da ação com cartão e atalho', () => {
     expect(read.messages[1].parts.at(-1)).toMatchObject({ undo: { state: 'done' } });
   });
 
+  it('asking again after an attempt that saved something is another request, and its card stays', async () => {
+    const chat = await setup(new ScriptedModel(weigh(71.4), { stop: 'invalid' }, say('Já estava registrado.')));
+    const first = await chat.send('pesei 71,4 hoje');
+    expect(first.events.at(-1)).toMatchObject({ type: 'message.failed' });
+    await chat.send({ conversationId: conversationOf(first.events), text: 'pesei 71,4 hoje' });
+    expect((await chat.read(conversationOf(first.events))).messages).toMatchObject([{ role: 'user' }, { state: 'failed', parts: [{ type: 'result_card' }, { type: 'notice' }] }, { role: 'user' }, { state: 'complete' }]);
+  });
+
   it.each([
     ['the person may not do it any more', denied, 'forbidden'],
     ['the service refuses', () => Response.json({ code: 'starting-value' }, { status: 409 }), 'undo-refused'],

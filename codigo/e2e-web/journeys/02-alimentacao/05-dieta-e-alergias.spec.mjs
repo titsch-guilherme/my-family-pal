@@ -85,13 +85,13 @@ test('[RF-ALI-RESTRICAO-001][RF-ALI-RESTRICAO-002][RF-ALI-RESTRICAO-005][RF-ALI-
 
   await test.step('o item do catálogo base com leite avisa da intolerância; a cópia da família leva os alérgenos (RESTRICAO-005 C01, RESTRICAO-006 C02)', async () => {
     await openFoods(page);
-    await page.getByRole('searchbox', { name: 'Buscar alimento' }).fill('yogurt');
+    await page.getByRole('searchbox', { name: 'Buscar alimento' }).fill('iogurte natural desnatado');
     await main(page).locator('a[href$="/foods/usda-2647437"]').click();
-    await expect(page.getByRole('heading', { level: 1, name: 'Yogurt, plain, nonfat' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Iogurte, natural, desnatado' })).toBeVisible();
     await expect(main(page)).toContainText(MILK_WARNING);
     await page.getByRole('button', { name: 'Adicionar ao catálogo da família' }).click();
     await expect(page.getByText('Da família (1)')).toBeVisible();
-    await main(page).getByRole('link', { name: /^Yogurt, plain, nonfat / }).first().click();
+    await main(page).getByRole('link', { name: /^Iogurte, natural, desnatado / }).first().click();
     await expect(main(page)).toContainText(`cadastrado por ${NAME}`);
     await expect(main(page)).toContainText('Contém leite');
     await expect(main(page)).toContainText(/Calorias\s*50 kcal/);
@@ -116,8 +116,8 @@ test('[RF-ALI-RESTRICAO-001][RF-ALI-RESTRICAO-002][RF-ALI-RESTRICAO-005][RF-ALI-
     await page.getByRole('checkbox', { name: 'Lanches' }).check();
     await page.getByLabel('Rende (porções)').fill('2');
     await page.getByRole('button', { name: 'Adicionar ingrediente' }).click();
-    await page.getByRole('searchbox', { name: 'Buscar alimento' }).fill('yogurt');
-    await page.getByRole('button', { name: /^Yogurt, plain, nonfat Da família/ }).first().click();
+    await page.getByRole('searchbox', { name: 'Buscar alimento' }).fill('iogurte natural desnatado');
+    await page.getByRole('button', { name: /^Iogurte, natural, desnatado Da família/ }).first().click();
     await page.getByLabel('Quanto?').fill('200');
     await page.getByRole('button', { name: 'Adicionar', exact: true }).click();
     await page.getByRole('button', { name: 'Salvar receita' }).click();
@@ -125,6 +125,6 @@ test('[RF-ALI-RESTRICAO-001][RF-ALI-RESTRICAO-002][RF-ALI-RESTRICAO-005][RF-ALI-
     await nav(page).getByRole('link', { name: 'Receitas' }).click();
     await main(page).getByRole('link', { name: /^Vitamina de iogurte / }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Vitamina de iogurte' })).toBeVisible();
-    await expect(main(page)).toContainText(`Contém leite (yogurt, plain, nonfat): atenção à intolerância à lactose de ${NAME}.`);
+    await expect(main(page)).toContainText(`Contém leite (iogurte, natural, desnatado): atenção à intolerância à lactose de ${NAME}.`);
   });
 });

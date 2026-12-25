@@ -6,6 +6,7 @@ data: 2026-12-08
 executado_por: Claude (Opus 5.5)
 pedido: 98-prompt/2026-12-08-007-revisao-final-identidade-e-familia.md
 atualizado: 2026-12-08
+resumo: "Revisão r01 do módulo 01 incorporada (\"Dependente\", ActionDock, quatro tamanhos de tela, telas Termos e Início do dependente, 42 schemas) e rodada final r02"
 ---
 
 # Iteração 14 — Revisão r01 do módulo 01 incorporada e rodada final r02

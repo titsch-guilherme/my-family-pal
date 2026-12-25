@@ -62,6 +62,8 @@ public protocol WorkoutsGateway: Sendable {
     @discardableResult func saveWorkout(_ w: Workout) async throws -> String
     func deleteWorkout(id: String) async throws
     func plan(memberId: String) async throws -> WorkoutPlan?
+    /// Os padrões de série do membro; quem não escolheu recebe os do app (RF-SAU-TREINO-019).
+    func trainingDefaults(memberId: String) async throws -> TrainingDefaults
     /// Devolve o id do plano que o serviço guardou (DEC-050).
     @discardableResult func savePlan(_ p: WorkoutPlan) async throws -> String
     @discardableResult func copyPlan(_ planId: String, to memberId: String) async throws -> WorkoutCopy

@@ -1,0 +1,51 @@
+{
+ "formato": "mfp-revisao/1",
+ "modulo": "03-saude-e-exercicios",
+ "rodada": "2026-12-24-r36",
+ "gerado_em": "2026-12-24T12:52:03",
+ "exportado_em": "2026-12-24T12:54:13Z",
+ "revisor": "Guilherme",
+ "comentario_geral": "Aprovado num cartão da thread \"Conduzir o treino pelo assistente\" em 2026-12-24 12:54 UTC (\"Aprovar os 5 itens\").",
+ "itens": {
+  "RF:RF-SAU-EXECUCAO-017": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "ba1389487a6ae662",
+   "tipo": "RF",
+   "id": "RF-SAU-EXECUCAO-017",
+   "titulo": "Atualizar o treino pelo resumo de um treino já salvo"
+  },
+  "CT:RF-SAU-EXECUCAO-017": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "626d18e261c2b05e",
+   "tipo": "CT",
+   "id": "RF-SAU-EXECUCAO-017 · casos de teste",
+   "titulo": "Atualizar o treino pelo resumo de um treino já salvo"
+  },
+  "CAP:execucao-de-treino": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "9c611eed607d019d",
+   "tipo": "CAP",
+   "id": "CAP-SAU-EXECUCAO",
+   "titulo": "execucao-de-treino"
+  },
+  "ART:catalogo-de-textos": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "607cb5f79b6a170b",
+   "tipo": "ART",
+   "id": "ART-TEXTOS",
+   "titulo": "Catálogo de textos dos apps"
+  },
+  "TELA:saude-e-exercicios/ResumoTreino": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "17ff394d07a8379a",
+   "tipo": "TELA",
+   "id": "saude-e-exercicios/ResumoTreino",
+   "titulo": "Resumo do treino concluído"
+  }
+ }
+}

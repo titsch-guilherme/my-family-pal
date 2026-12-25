@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[3]
 # Same patterns as .gitignore, as git pathspecs.
 INDEXES = [
     ":(glob)08-governanca/decisoes-vigentes.md",
+    ":(glob)09-memoria-multi-sessao/indice-de-logs.md",
     ":(glob)06-qualidade/validacoes/[0-9][0-9]-*/README.md",
     ":(glob)10-revisoes-de-requisitos/[0-9][0-9]-*/README.md",
     ":(glob)11-especificacoes/[0-9][0-9]-*/README.md",
@@ -28,6 +29,7 @@ INDEXES = [
 ]
 GENERATORS = [
     ["08-governanca/atas-e-decisoes/decisoes.py", "indice"],
+    ["07-devops/ci-cd/_ferramentas/indice_de_logs.py"],
     ["06-qualidade/validacoes/_ferramentas/validacao.py", "indice", "todos"],
     ["10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py", "indice", "todos"],
     ["11-especificacoes/_ferramentas/especificacao.py", "indices"],

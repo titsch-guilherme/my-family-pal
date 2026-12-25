@@ -143,6 +143,12 @@
       "confirmationId"
     ]
   },
+  "x-preview-counts": {
+    "toolCalls": "Pedidos dos últimos 7 dias que pararam em `toolCalls`; só quando esse limite muda (SIN-IA-14).",
+    "modelCalls": "Pedidos dos últimos 7 dias que pararam em `modelCalls`; só quando esse limite muda (SIN-IA-14).",
+    "durationSeconds": "Pedidos dos últimos 7 dias que pararam em `durationSeconds`; só quando esse limite muda (SIN-IA-14).",
+    "inputTokens": "Pedidos dos últimos 7 dias que pararam em `inputTokens`; só quando esse limite muda (SIN-IA-14)."
+  },
   "x-result": {
     "type": "object",
     "additionalProperties": false,

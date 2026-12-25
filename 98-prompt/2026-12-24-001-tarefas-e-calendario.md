@@ -29,3 +29,7 @@ assim que os PRs entrarem pode iniciar o desenvolvimento
 ## Prompt 7 (2026-12-24, sobre os textos em português e inglês)
 
 considere os textos pre-aprovados
+
+## Prompt 8 (2026-12-24, na conversa do projeto)
+
+Garanta que casa thread siga com outras atividades e não fique parado esperando

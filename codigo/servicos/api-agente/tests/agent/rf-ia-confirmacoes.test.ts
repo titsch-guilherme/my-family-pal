@@ -348,10 +348,10 @@ describe('RF-IA-LIMITES-011 Pedidos em lote', () => {
   });
 
   it('a new name in a list says whose name it is', async () => {
-    const rename = ['update_member_name', { memberId: 'marina', displayName: 'Nome novo' }] as const;
+    const rename = ['update_member_name', { memberId: 'lia', displayName: 'Nome novo' }] as const;
     const chat = await setup(new ScriptedModel({ calls: [...recipes(5).calls, rename] }));
     const card = cardOf((await chat.send('apaga as receitas e muda o nome')).events);
-    expect(card.details).toContainEqual({ labelKey: 'assistant.confirm.label.change', value: 'Editar nome: Marina → Nome novo' });
+    expect(card.details).toContainEqual({ labelKey: 'assistant.confirm.label.change', value: 'Editar nome: Lia → Nome novo' });
     expect(chat.commands()).toEqual([]);
   });
 

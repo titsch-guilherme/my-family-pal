@@ -1,4 +1,5 @@
 import MFPDesignSystem
+import MFPFeatureFamily
 import MFPNavigation
 import SwiftUI
 import Testing
@@ -195,7 +196,8 @@ import UIKit
     @Test("[RF-APP-NAV-007] nav-secoes-alimentacao")
     func navSecoesAlimentacao() async throws {
         let d = await app()
-        try await capture("nav-secoes-alimentacao") { RootView(dependencies: d, router: d.router) } after: { d.router.select(.nutrition) }
+        // Diário opens first (DEC-526); the prototype's state shows the Cardápio section.
+        try await capture("nav-secoes-alimentacao") { RootView(dependencies: d, router: d.router) } after: { d.router.go(to: .menu) }
     }
 
     @Test("[RF-APP-NAV-007] nav-secoes-gaveta")
@@ -221,13 +223,16 @@ import UIKit
     /// Without a connection, touching "Adicionar membro": the notice, and nothing kept to send later.
     @Test("[RF-APP-DADOS-004] C01 dados-acao-indisponivel")
     func dadosAcaoIndisponivel() async throws {
-        let online = await app()
-        try await capture("dados-acao-indisponivel") { RootView(dependencies: online, router: online.router) } after: { online.router.select(.family) }
-        let offline = await app(offline: true, keepCache: true)
-        try await capture("dados-acao-indisponivel") { RootView(dependencies: offline, router: offline.router) } after: {
-            offline.router.select(.family)
-        } press: { $0 == "Adicionar membro" }
-        #expect(offline.router.familyPath.isEmpty, "the form does not open")
+        // An app for each theme: the notice lives 4 s from the first touch, so in a shared app it was leaving in the second image.
+        for style in [UIUserInterfaceStyle.light, .dark] {
+            let online = await app()
+            try await capture("dados-acao-indisponivel", .compact, style, { RootView(dependencies: online, router: online.router) },
+                              after: { online.router.select(.family) }, press: nil)
+            let offline = await app(offline: true, keepCache: true)
+            try await capture("dados-acao-indisponivel", .compact, style, { RootView(dependencies: offline, router: offline.router) },
+                              after: { offline.router.select(.family) }, press: { $0 == "Adicionar membro" })
+            #expect(offline.router.familyPath.isEmpty, "the form does not open")
+        }
     }
 
     /// The opening screen before an account: no bar, rail or drawer (only on the web is it a received invite).
@@ -282,6 +287,21 @@ import UIKit
         try await capture("dados-sem-conexao") { RootView(dependencies: online, router: online.router) } after: { online.router.select(.family) }
         let offline = await app(offline: true, keepCache: true)
         try await capture("dados-sem-conexao") { RootView(dependencies: offline, router: offline.router) } after: { offline.router.select(.family) }
+    }
+
+    /// Back from "Adicionar membro", with Bia's invite ready: she is at the end of the list, and the notice confirms the
+    /// invite. The form is submitted through its own model, because the system's share sheet covers the window; one app for
+    /// each appearance, because the notice goes away by itself.
+    @Test("[RF-APP-DADOS-006] C02 dados-voltou-da-criacao")
+    func dadosVoltouDaCriacao() async throws {
+        for style in [UIUserInterfaceStyle.light, .dark] {
+            let d = await app()
+            let add = d.family.addModel()
+            add.name = "Bia"
+            guard case .shared? = await add.submit() else { Issue.record("expected the invite of Bia"); return }
+            try await capture("dados-voltou-da-criacao", .compact, style, { RootView(dependencies: d, router: d.router) },
+                              after: { d.router.select(.family) }, press: nil)
+        }
     }
 
     // MARK: Keyboard and sheets (RF-APP-TELA-001 and 002); the open sheet is in RecipesSnapshotTests, and

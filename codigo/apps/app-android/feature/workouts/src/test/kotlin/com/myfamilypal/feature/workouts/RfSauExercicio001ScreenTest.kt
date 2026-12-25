@@ -6,8 +6,11 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -76,6 +79,31 @@ class RfSauExercicio001ScreenTest {
         compose.waitForIdle()
     }
 
+    private fun described(label: String) = compose.onNodeWithContentDescription(label)
+
+    private fun undescribed(label: String) = assertTrue(compose.onAllNodesWithContentDescription(label).fetchSemanticsNodes().isEmpty())
+
+    private fun openFilters() {
+        compose.onNode(hasContentDescription("Filtros", substring = true) and hasClickAction() and !hasContentDescription("Tirar", substring = true)).performClick()
+        compose.waitForIdle()
+    }
+
+    /** "Ver N exercícios": the choices are already applied, it only closes the sheet. */
+    private fun closeFilters() = action(if (rows.size == 1) "Ver 1 exercício" else "Ver ${rows.size} exercícios")
+
+    /** A button of the foot of the sheet, which does not scroll. */
+    private fun action(text: String) {
+        compose.onNodeWithText(text, useUnmergedTree = true).performClick()
+        compose.waitForIdle()
+    }
+
+    /** The library opened by "Trocar" on the first back exercise of "Dia 2 · Puxar 1". */
+    private fun swap() {
+        val pull = HealthWorld().workout(FakeHealthStore.PULL1)
+        val row = pull.exercises.first { it.exerciseId == "barbell-bent-over-row" }
+        open(MfpRoute.ExerciseLibrary(mode = "swap", workoutId = FakeHealthStore.PULL1, workoutExerciseId = row.id, memberId = FakeHealthStore.GUILHERME))
+    }
+
     private fun tap(text: String) {
         compose.onNodeWithText(text, useUnmergedTree = true).performScrollTo().performClick()
         compose.waitForIdle()
@@ -123,14 +151,70 @@ class RfSauExercicio001ScreenTest {
     @Test
     fun `(RF-SAU-EXERCICIO-001) C02 Filtrar por grupo muscular e equipamento na tela`() {
         open()
+        openFilters()
         tap("Costas")
         tap("Halteres")
+        closeFilters()
         top("Pullover com halter")
         absent("Remada curvada com barra")
         assertTrue(rows.isNotEmpty() && rows.all { Muscles.BACK in it.primaryMuscles + it.secondaryMuscles && it.equipment in Equipment.DUMBBELLS })
-        // The active chip comes off with a second touch.
-        tap("Halteres")
+        // The active filter is a chip that takes it off.
+        described("Tirar o filtro Halteres").performClick()
+        compose.waitForIdle()
         assertTrue(rows.any { it.equipment !in Equipment.DUMBBELLS })
+    }
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-001) C07 Filtros recolhidos na tela`() {
+        open(MfpRoute.ExerciseLibrary(mode = "pick", workoutId = FakeHealthStore.LEGS1, memberId = FakeHealthStore.GUILHERME))
+        described("Filtros").assertIsDisplayed()
+        undescribed("Filtrar por grupo muscular")
+        undescribed("Filtros ativos")
+
+        openFilters()
+        described("Filtrar por grupo muscular").assertIsDisplayed()
+        described("Filtrar por equipamento").assertIsDisplayed()
+        tap("Costas")
+        tap("Halteres")
+        closeFilters()
+
+        // Folded again: only the chosen ones, each one a chip that takes it off.
+        undescribed("Filtrar por grupo muscular")
+        described("Filtros, 2 ativos").assertIsDisplayed()
+        described("Tirar o filtro Costas").performClick()
+        compose.waitForIdle()
+        described("Filtros, 1 ativo").assertIsDisplayed()
+        described("Tirar o filtro Halteres").performClick()
+        compose.waitForIdle()
+        undescribed("Filtros ativos")
+        described("Filtros").assertIsDisplayed()
+    }
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-001) C07 Limpar tira os filtros sem fechar a folha`() {
+        open()
+        openFilters()
+        tap("Costas")
+        tap("Halteres")
+        action("Limpar")
+        described("Filtrar por grupo muscular").assertIsDisplayed()
+        compose.onNodeWithText("Ver ${rows.size} exercícios", useUnmergedTree = true).assertIsDisplayed()
+        closeFilters()
+        undescribed("Filtros ativos")
+    }
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-001) C07 na troca o grupo do exercicio ja vem escolhido e pode ser tirado`() {
+        swap()
+        // A swap chooses among the exercises that exist: no shortcut to create one.
+        absent("Criar exercício da família")
+        val suggestions = rows.size
+        openFilters()
+        compose.onNodeWithText("Ver $suggestions exercícios", useUnmergedTree = true).assertIsDisplayed()
+        closeFilters()
+        described("Tirar o filtro Costas").performClick()
+        compose.waitForIdle()
+        undescribed("Filtros ativos")
     }
 
     @Test
@@ -152,6 +236,15 @@ class RfSauExercicio001ScreenTest {
         top("Nenhum exercício com esse nome")
         tap("Criar exercício da família")
         assertEquals(MfpRoute.ExerciseCreate(name = "Pular no trampolim"), navigated.single())
+    }
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-003) C04 Atalho na busca na tela`() {
+        open(MfpRoute.ExerciseLibrary(mode = "pick", workoutId = FakeHealthStore.LEGS1, memberId = FakeHealthStore.GUILHERME))
+        type("remada")
+        top("Não achou? Crie um exercício da família.")
+        tap("Criar exercício da família")
+        assertEquals(MfpRoute.ExerciseCreate(name = "remada", workoutId = FakeHealthStore.LEGS1), navigated.single())
     }
 
     @Test

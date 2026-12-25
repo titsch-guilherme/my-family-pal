@@ -1,5 +1,5 @@
 // Journey 01 — The family food catalog (module 02, nutrition). Black box against the real dev environment (ADR-0066):
-// an empty test account creates its family, searches the base catalog (USDA, in English), reads a verified item, adds
+// an empty test account creates its family, searches the base catalog (USDA, names in pt-BR), reads a verified item, adds
 // it to the family, registers its own foods (per 100 g, per label serving, a liquid), adds a measure, filters by
 // category and deletes a food. Nothing is mocked or intercepted.
 //
@@ -17,13 +17,13 @@
 //   RF-ALI-ALIMENTO-014 · C01 Distribuição no detalhe
 //   RF-ALI-ALIMENTO-015 · C01 Item curado do catálogo base; C02 Alimento da família
 //   RF-ALI-ALIMENTO-016 · C01 Valores por porção
-// The base catalog of dev is the USDA load, in English: the journey uses "Yogurt, plain, nonfat" where the scenarios
+// The base catalog of dev is the USDA load, named in the language of the app (DEC-346): the journey uses "Iogurte, natural, desnatado" where the scenarios
 // speak of "Iogurte natural integral". What the published app does not do as the scenario says stays out of this list
 // (the serving asked when adding from the base, the add action hidden once the food is in the family, the steps of the
 // registration, the serving name required, the refusal to delete a food in use; DIV-186 to DIV-191).
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 
-const BASE_ITEM = 'Yogurt, plain, nonfat';
+const BASE_ITEM = 'Iogurte, natural, desnatado';
 const search = (page) => page.getByRole('searchbox', { name: 'Buscar alimento' });
 const result = (page, name) => page.getByRole('main').getByRole('link', { name: new RegExp(`^${name.replace(/[(),.]/g, '\\$&')} `) });
 const nutrition = (page) => page.getByRole('region', { name: /^Informação nutricional/ });
@@ -75,14 +75,14 @@ test('[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALI
     await search(page).fill('y');
     await page.waitForTimeout(1500); // longer than the debounce: a search that ran would have replaced the empty state
     await expect(page.getByRole('heading', { name: 'A família ainda não cadastrou alimentos' })).toBeVisible();
-    await expect(page.getByRole('main').getByRole('link', { name: /Yogurt/ })).toHaveCount(0);
+    await expect(page.getByRole('main').getByRole('link', { name: /Iogurte/ })).toHaveCount(0);
     await search(page).fill('xyzw');
     await expect(page.getByRole('heading', { name: 'Nada encontrado para “xyzw”' })).toBeVisible();
     await expect(page.getByRole('main').getByRole('button', { name: 'Cadastrar alimento' })).toBeVisible();
   });
 
   await test.step('item verificado do catálogo base: selo na busca e no detalhe, valores por 100 g, distribuição e nada de edição (ALIMENTO-015 C01, ALIMENTO-003 C01, ALIMENTO-014 C01, ALIMENTO-013 C02, ALIMENTO-006 C02)', async () => {
-    await search(page).fill('yogurt');
+    await search(page).fill('iogurte natural desnatado');
     await expect(result(page, BASE_ITEM)).toContainText('Verificado');
     await result(page, BASE_ITEM).click();
     await expect(page.getByRole('heading', { level: 1, name: BASE_ITEM })).toBeVisible();
@@ -105,7 +105,7 @@ test('[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALI
     await expect(page.getByRole('status').filter({ hasText: `${BASE_ITEM} agora é da família.` })).toBeVisible();
     await expect(page.getByText('Da família (1)')).toBeVisible();
     await expect(result(page, BASE_ITEM).first()).toContainText('100 g · 50 kcal');
-    await search(page).fill('yogurt');
+    await search(page).fill('iogurte natural desnatado');
     await page.getByRole('main').locator('a[href$="/foods/usda-2647437"]').click();
     await expect(page.getByRole('heading', { level: 1, name: BASE_ITEM })).toBeVisible();
     // The base item still offers the action after the copy exists (DIV-187); pressing it again only says so.
@@ -144,8 +144,8 @@ test('[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-005][RF-ALI-ALI
     await expect(own).toContainText('100 g · 259 kcal');
     await expect(own).not.toContainText('Verificado');
     await expect(page.getByText('Da família (2)')).toBeVisible();
-    await search(page).fill('yogurt');
-    const links = page.getByRole('main').getByRole('link', { name: /^Yogurt/ });
+    await search(page).fill('iogurte natural desnatado');
+    const links = page.getByRole('main').getByRole('link', { name: /^Iogurte/ });
     await expect(links.first()).toHaveAttribute('href', /\/app\/foods\/(?!usda-)/);
     await expect(links.nth(1)).toHaveAttribute('href', /\/app\/foods\/usda-/);
   });

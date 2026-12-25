@@ -44,10 +44,10 @@ describe('regras de dependência (hexagonal)', () => {
     }
   });
 
-  it('só adapters/outbound/dynamodb importa o AWS SDK', () => {
+  it('só os adaptadores da AWS importam o AWS SDK', () => {
     for (const file of files(SRC)) {
       const usesSdk = imports(file).some((s) => s.includes('@aws-sdk/'));
-      expect(usesSdk, file).toBe(file.includes('adapters/outbound/dynamodb/'));
+      expect(usesSdk, file).toBe(/adapters\/outbound\/(dynamodb|s3)\//.test(file));
     }
   });
 });

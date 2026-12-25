@@ -2,7 +2,7 @@
 // (invalidates the module's cache now and once more shortly after, because the read side is eventually consistent).
 
 import { isHttpError } from '@mfp/web-networking';
-import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
+import { hashKey, keepPreviousData, type QueryKey, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useState } from 'react';
 import { useRecipesGateway } from '../../../di/recipes-dependencies.tsx';
 import type { Meal, RecipesContext } from '../../../domain/recipe.ts';
@@ -151,12 +151,15 @@ export function useRecipeAction() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | undefined>();
   const run = useCallback(
-    async <T>(action: () => Promise<T>): Promise<{ ok: true; value: T } | { ok: false }> => {
+    async <T>(action: () => Promise<T>, gone?: QueryKey): Promise<{ ok: true; value: T } | { ok: false }> => {
       setBusy(true);
       setError(undefined);
       try {
         const value = await action();
-        await client.invalidateQueries({ queryKey: recipesKeys.all });
+        // What was just deleted is only marked stale: read again with its version (ADR-0078), the service answers "not
+        // found", and the screen, still open, would show it or keep retrying before it leaves.
+        if (gone) await client.invalidateQueries({ queryKey: gone, exact: true, refetchType: 'none' });
+        await client.invalidateQueries({ queryKey: recipesKeys.all, ...(gone ? { predicate: (q) => hashKey(q.queryKey) !== hashKey(gone) } : {}) });
         setTimeout(() => void client.invalidateQueries({ queryKey: recipesKeys.all }), 1500);
         return { ok: true, value };
       } catch (e) {

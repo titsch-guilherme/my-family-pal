@@ -6,6 +6,7 @@ data: 2026-12-09
 executado_por: Claude (Opus 5.5)
 pedido: 98-prompt/2026-12-09-001-treinos-expandidos.md
 atualizado: 2026-12-09
+resumo: "Treinos expandidos (referência de funcionalidades: JEFIT): plano com dias, biblioteca de exercícios, execução guiada, resumo e recordes; 23 RFs e 4 telas em rascunho"
 ---
 
 # Iteração 22: requisitos e design expandidos da área de treinos

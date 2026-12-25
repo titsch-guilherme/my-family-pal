@@ -45,9 +45,12 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         }
     }
 
-    private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String]) async throws -> T {
+    /// A query of `aggregateId`, when it has one, waits for the version this run wrote of it (ADR-0078).
+    private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String], of aggregateId: String? = nil) async throws -> T {
         try await mapped {
-            try await client.send(.query(path, queryItems: params.sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
+            try await client.written.read(aggregateId) { [client] minVersion in
+                try await client.send(.query(path, queryItems: params.withMinVersion(minVersion).sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
+            }
         }
     }
 
@@ -113,7 +116,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         return Exercise(id: d.exerciseId, names: family ? .init(d.name) : (base?.names ?? .init(d.name)), synonyms: base?.synonyms ?? .init([]),
                         primary: d.primaryMuscles.compactMap(Self.muscle), secondary: d.secondaryMuscles?.compactMap(Self.muscle) ?? base?.secondary ?? [],
                         equipment: Self.equipment(d.equipment), logType: Self.logType(d.logType), origin: family ? .family : .base,
-                        steps: base?.steps ?? .init([]), curated: base?.curated)
+                        steps: base?.steps ?? .init([]), curated: base?.curated, stopwatch: base?.stopwatch)
     }
 
     static func body(_ items: [WorkoutItem]) -> [WorkoutExerciseInputDTO] {
@@ -143,7 +146,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         repeat {
             var params = ["familyId": v.familyId, "limit": "100"]
             if let next { params["nextToken"] = next }
-            let page: ListFamilyMembersResponse = try await query(FamilyContracts.listFamilyMembersPath, params)
+            let page: ListFamilyMembersResponse = try await query(FamilyContracts.listFamilyMembersPath, params, of: v.familyId)
             for m in page.items where m.status == "active" {
                 out.append(HealthMember(id: m.memberId, name: m.displayName, kind: m.kind == "dependent" ? .dependent : .adult,
                                         hasAccount: m.hasLinkedAccount ?? (m.kind != "dependent"),
@@ -295,6 +298,12 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     public func deleteWorkout(id: String) async throws {
         let fid = try await familyId()
         try await command(HealthWorkoutsContracts.deleteWorkoutPath, ["familyId": fid, "workoutId": id])
+    }
+
+    public func trainingDefaults(memberId: String) async throws -> TrainingDefaults {
+        let fid = try await familyId()
+        let d: TrainingDefaultsDTO = try await query(HealthWorkoutsContracts.getTrainingDefaultsPath, ["familyId": fid, "memberId": memberId])
+        return TrainingDefaults(sets: d.sets, reps: d.reps, durationSeconds: d.durationSeconds, restSeconds: d.restSeconds)
     }
 
     public func plan(memberId: String) async throws -> WorkoutPlan? {

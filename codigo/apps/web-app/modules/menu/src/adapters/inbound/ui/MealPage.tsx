@@ -48,7 +48,7 @@ export function MealPage() {
   if (context.isPending || (menu.isPending && !!context.data)) {
     return (
       <Screen centered gap={4} topBar={topBar}>
-        <Loading />
+        <Loading shape="meal" />
       </Screen>
     );
   }
@@ -249,7 +249,7 @@ function SwapSheet(props: { readonly open: boolean; readonly meal: Meal; readonl
   return (
     <Sheet open={props.open} title={t.menu.chooseRecipe} onClose={props.onClose} closeLabel={t.common.close}>
       <Field type="search" label={t.menu.searchRecipes} hideLabel placeholder={t.menu.searchRecipes} leading={<SearchIcon />} value={text} onChange={(e) => setText(e.target.value)} />
-      {props.loading ? <Loading /> : null}
+      {props.loading ? <Loading shape="list" what={t.nav.recipes} /> : null}
       <ul className="mfp-list">
         {items.map((r) => (
           <li key={r.recipeId}>

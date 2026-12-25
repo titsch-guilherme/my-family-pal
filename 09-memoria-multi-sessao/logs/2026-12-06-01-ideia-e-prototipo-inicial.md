@@ -6,6 +6,7 @@ data: 2026-12-06
 executado_por: responsável + Claude (claude.ai) — reconstruído do git em 2026-12-07
 pedido: 98-prompt/2026-12-07-001-initial-review.md (bloco <primeira_iteracao>)
 atualizado: 2026-12-07
+resumo: "Ideia do produto e protótipo inicial"
 ---
 
 # Iteração 01 — Ideia do produto e protótipo inicial

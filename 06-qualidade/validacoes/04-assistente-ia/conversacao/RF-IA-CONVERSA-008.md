@@ -57,7 +57,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Erro do serviço | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Erro do serviço | agente | mockado | `codigo/servicos/api-agente/tests/conversations/lookups.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Erro do serviço | and, ios |  |  |  |  |  |
-| C01 Erro do serviço | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/assistente-tela.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Erro do serviço | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/assistente-tela.test.tsx` | Local (Vitest) | E3 | passou |
 | C01 Erro do serviço | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C02 Pedido com várias ações e falha parcial | agente | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
 | C02 Pedido com várias ações e falha parcial | and, ios | — | N/A — observado em uso por telemetria (ADR-0053) | — | — | — |
@@ -74,6 +74,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-23 | `77b7a0dc` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#428; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E2 | 2026-12-24 | `88ec04b5` | Local Linux (nuvem): Vitest (web-app: assistant 65) e capturas no Chromium | passou | branch `claude/assistente-telas`; PR titsch-guilherme/my-family-pal#478; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E3 | 2026-12-24 | `72c1bdf62` | Local (Vitest: assistant do web-app 75) | passou | PR titsch-guilherme/my-family-pal#559; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

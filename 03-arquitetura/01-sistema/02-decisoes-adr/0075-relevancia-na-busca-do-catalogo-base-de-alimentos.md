@@ -3,7 +3,7 @@ id: ADR-0075
 status: aprovado
 deriva_de: [98-prompt/2026-12-15-001-melhorar-busca-de-alimentos.md, ADR-0074, ADR-0046, ADR-0005, 01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos (RF-ALI-ALIMENTO-001, RN-ALI-ALIMENTO-007, RF-ALI-ALIMENTO-017)]
 afeta: [servico-alimentacao (query-side), codigo/ferramentas-de-carga/alimentos, 01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos]
-atualizado: 2026-12-15
+atualizado: 2026-12-18
 aprovado_em: 2026-12-15   # responsável na thread "Melhorar a busca de alimentos" ("Vamos com a solução G + D", 02:05 UTC)
 ---
 
@@ -94,7 +94,7 @@ Os alimentos que a família mais lança aparecem primeiro; depois, popularidade 
 Escolha do responsável em 2026-12-15: **G + D**.
 
 1. **G, MiniSearch embarcado.** O índice MiniSearch substitui o SQLite/FTS5 no bundle de consulta do `servico-alimentacao`, gerado no build como hoje, com as regras de B (peso do nome-cabeça, palavra inteira antes de prefixo e de erro de digitação, plural, erro de digitação só em palavras com mais de 4 letras, `prepared-meals`, doces e snacks rebaixados). O contrato da API não muda: a resposta continua paginada, só muda a ordem e passa a tolerar erro de digitação.
-2. **D, nomes em pt-BR.** Cada item do catálogo base ganha o nome em pt-BR, gerado pelo gerador da carga e gravado no artefato (nova versão, ADR-0074). O índice procura nos nomes en-US e pt-BR, de modo que "ovo" ache "Egg" e "azeite" ache "Oil, olive", com o mesmo peso de nome-cabeça. A forma de gerar a tradução é decidida à parte (cartão na thread, 2026-12-15) e registrada aqui.
+2. **D, nomes em pt-BR.** Cada item do catálogo base ganha o nome em pt-BR, gerado pelo gerador da carga e gravado no artefato (nova versão, ADR-0074). O índice procura nos nomes en-US e pt-BR, de modo que "ovo" ache "Egg" e "azeite" ache "Oil, olive", com o mesmo peso de nome-cabeça. A forma de gerar a tradução é decidida à parte (cartão na thread, 2026-12-15) e registrada aqui: **tradução automática** (responsável, 2026-12-18, `DEC-346`), pelo mesmo caminho dos exercícios (PQ-355): Translation da Apple no aparelho (`exercicios/traduzir.swift`), cache determinístico em `codigo/ferramentas-de-carga/alimentos/traducoes.pt-BR.json`, item marcado `translation: machine` e revisão posterior por amostra. O nome é traduzido inteiro (as vírgulas do USDA dão contexto; traduzido por partes, "Beef, ground" virava "carne bovina, chão"). No artefato, o item ganha `names: {"pt-BR": …}`; `name` continua o do USDA (en-US). `SearchFoods` e `GetFood` aceitam `locale` (como `GetExercise`): em pt-BR a busca procura primeiro no nome traduzido, com o nome em inglês como sinônimo (peso 0,5), e responde com o nome traduzido; em en-US ou sem `locale`, como antes.
 3. **Papinhas, fast food e restaurante descem na lista, não somem** (proposta mantida; o responsável pode mudar).
 4. **C (lista curada) e F (uso da família) vão ao backlog** (`BL-ALI-BUSCA-01`, `BL-ALI-BUSCA-02`; o trabalho de G + D é o `BL-ALI-BUSCA-00`). Sem C, buscas como "rice" continuam com o item comum fora dos primeiros; reavaliar depois de D em uso.
 5. **A mesma pontuação vale para os alimentos da família** dentro do bloco deles (a família continua primeiro, `RN-ALI-ALIMENTO-007`).

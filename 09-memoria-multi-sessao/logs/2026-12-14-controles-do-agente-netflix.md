@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "Controles de plataforma do assistente (ADR-0072)"
 ---
 # 2026-12-14: Controles de plataforma do assistente (post da Netflix)
 

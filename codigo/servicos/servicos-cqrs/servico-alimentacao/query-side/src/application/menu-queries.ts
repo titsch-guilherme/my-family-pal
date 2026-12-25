@@ -96,6 +96,36 @@ export const guideRecipeCounts = (recipes: ReadonlyArray<RecipeRecord>) => {
 /** Monday of the week of a date (AAAA-MM-DD). */
 export const mondayOf = (date: string): string => addDays(date, -((new Date(`${date}T00:00:00.000Z`).getUTCDay() + 6) % 7));
 
+/** The menu a week query asks for; `undefined` when the week has none. */
+export const findMenu = async (views: ReadModel, q: Pick<WeeklyMenuQuery, 'familyId' | 'weekStart' | 'date'>): Promise<MenuRecord | undefined> => {
+  const day = q.weekStart ?? q.date;
+  if (!day || !isDate(day)) throw new DomainError('invalid-week', 'Inform the week (Monday) or a date.');
+  const weekStart = mondayOf(day);
+  if (q.weekStart && weekStart !== q.weekStart) throw new DomainError('invalid-week', 'The week starts on a Monday (AAAA-MM-DD).');
+  return views.getRecord<MenuRecord>(q.familyId, 'menu', weekStart);
+};
+
+/** The menu as the contract answers it; who asks decides which coverage and warnings are seen. */
+export const menuView = (menu: MenuRecord, { coverage, warnings }: Pick<MenuRecord, 'coverage' | 'warnings'>) => ({
+  menuId: menu.menuId,
+  weekStart: menu.weekStart,
+  status: menu.status,
+  includeLateSnack: menu.includeLateSnack,
+  approvedAt: menu.approvedAt,
+  meals: menu.meals.map((m) => ({
+    date: m.date,
+    meal: m.meal,
+    recipeId: m.recipe.recipeId,
+    recipeName: m.recipe.name,
+    ...dishKind(m.recipe),
+    servings: m.servings.map((s) => ({ memberId: s.memberId, servings: s.servings, manual: s.manual })),
+    leftoverOf: null,
+    perServing: { kcal: round1(m.recipe.perServing.kcal), proteinG: round1(m.recipe.perServing.proteinG), carbsG: round1(m.recipe.perServing.carbsG), fatG: round1(m.recipe.perServing.fatG) },
+  })),
+  coverage,
+  warnings,
+});
+
 export function createMenuQueries(views: ReadModel) {
   return {
     /** QRY-GetWeeklyMenu (RF-ALI-CARDAPIO-001, -003, -008, -011): by `weekStart`, or the week of `date`. */
@@ -103,36 +133,17 @@ export function createMenuQueries(views: ReadModel) {
       if (q.actor.type !== 'user' && q.actor.type !== 'assistant') throw new ForbiddenError('Only a family member can do this.', 'user-required');
       const stored = await views.getDirectory(q.familyId);
       const me = actingMember(stored?.directory, q.actor.userId);
-      const day = q.weekStart ?? q.date;
-      if (!day || !isDate(day)) throw new DomainError('invalid-week', 'Inform the week (Monday) or a date.');
-      const weekStart = mondayOf(day);
-      if (q.weekStart && weekStart !== q.weekStart) throw new DomainError('invalid-week', 'The week starts on a Monday (AAAA-MM-DD).');
-      const menu = await views.getRecord<MenuRecord>(q.familyId, 'menu', weekStart);
+      const menu = await findMenu(views, q);
       if (!menu) return { menu: null };
-      const dismissal = await views.getRecord<DismissedWarningsRecord>(q.familyId, 'menuwarnings', `${me.memberId}#${weekStart}`);
+      const dismissal = await views.getRecord<DismissedWarningsRecord>(q.familyId, 'menuwarnings', `${me.memberId}#${menu.weekStart}`);
       // Of another version of the menu, the dismissal no longer counts: the warnings that still apply are back (C06).
       const dismissed = dismissal?.menuId === menu.menuId && dismissal.menuVersion === menu.version ? dismissal.warnings : [];
       const seesAll = me.kind === 'adult';
       return {
-        menu: {
-          menuId: menu.menuId,
-          weekStart: menu.weekStart,
-          status: menu.status,
-          includeLateSnack: menu.includeLateSnack,
-          approvedAt: menu.approvedAt,
-          meals: menu.meals.map((m) => ({
-            date: m.date,
-            meal: m.meal,
-            recipeId: m.recipe.recipeId,
-            recipeName: m.recipe.name,
-            ...dishKind(m.recipe),
-            servings: m.servings.map((s) => ({ memberId: s.memberId, servings: s.servings, manual: s.manual })),
-            leftoverOf: null,
-            perServing: { kcal: round1(m.recipe.perServing.kcal), proteinG: round1(m.recipe.perServing.proteinG), carbsG: round1(m.recipe.perServing.carbsG), fatG: round1(m.recipe.perServing.fatG) },
-          })),
+        menu: menuView(menu, {
           coverage: menu.coverage.filter((c) => seesAll || c.memberId === me.memberId),
           warnings: menu.warnings.filter((w) => !dismissed.includes(w)).filter((w) => seesAll || !w.startsWith('coverage:') || w.startsWith(`coverage:${me.memberId}:`)),
-        },
+        }),
       };
     },
 

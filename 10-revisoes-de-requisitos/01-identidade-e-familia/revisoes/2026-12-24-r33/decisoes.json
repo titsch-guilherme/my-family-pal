@@ -1,0 +1,67 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-24-r33",
+  "gerado_em": "2026-12-24T16:38:30",
+  "exportado_em": "2026-12-24T17:20:16Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovação dada por escrito no chat do projeto em 2026-12-24 17:20 UTC (\"Pode seguir todas as decisões e recomendações\"), em resposta à lista que trazia a r33 e as recomendações das duas perguntas, sem exportação da página; arquivo montado pelo agente com os hashes da rodada. O ART-DADOS-EXEMPLO não é desta entrega e ficou sem decisão.",
+  "itens": {
+    "MOD:01-identidade-e-familia": {
+      "tipo": "MOD",
+      "id": "MOD-IDF",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1220bb929d697d19"
+    },
+    "CAP:autenticacao-google": {
+      "tipo": "CAP",
+      "id": "CAP-IDF-AUTH",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "51481e50791820ec"
+    },
+    "RF:RF-IDF-AUTH-012": {
+      "tipo": "RF",
+      "id": "RF-IDF-AUTH-012",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e6ec683beda0d0c0"
+    },
+    "CT:RF-IDF-AUTH-012": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-012 · casos de teste",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5e3ea6a5491b47fd"
+    },
+    "ART:catalogo-de-textos": {
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6ebc68050cb3f069"
+    },
+    "PQ:IDF-P-33": {
+      "tipo": "PQ",
+      "id": "IDF-P-33",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "127b21963ca136dc"
+    },
+    "PQ:IDF-P-34": {
+      "tipo": "PQ",
+      "id": "IDF-P-34",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bfc510bdef9c0ed1"
+    },
+    "TELA:identidade-e-familia/ContaBloqueada": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/ContaBloqueada",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2bb710531e59f58b"
+    }
+  }
+}

@@ -3,7 +3,7 @@
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { renderGoals } from './harness.tsx';
+import { openGoalCreatedJustNow, renderGoals } from './harness.tsx';
 import { click } from './steps.ts';
 
 afterEach(cleanup);
@@ -34,5 +34,14 @@ describe('RF-SAU-OBJETIVO-006 Excluir objetivo', () => {
     expect(remove.disabled).toBe(false);
     fireEvent.click(remove);
     await waitFor(() => expect(state.goals.some((g) => g.goalId === 'g-weight')).toBe(false));
+  });
+
+  it('[RF-SAU-OBJETIVO-006] C01 um objetivo excluído logo depois de criado não volta à lista', async () => {
+    await openGoalCreatedJustNow();
+    await click('Excluir');
+    const dialog = await screen.findByRole('dialog', { name: /Excluir “Correr 5 km”/ });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Excluir' }));
+    expect(await screen.findByText('Nenhum objetivo ainda', undefined, { timeout: 5000 })).toBeTruthy();
+    expect(screen.queryByRole('link', { name: /Correr 5 km/ })).toBeNull();
   });
 });

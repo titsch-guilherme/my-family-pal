@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "Rodada r11 do 07: o painel do Início pronto para o código (regras que faltavam, duas consultas propostas, textos, dados de exemplo e roteiro de captura)"
 ---
 # 2026-12-22: Rodada r11 do 07 (painel do Início pronto para o código)
 

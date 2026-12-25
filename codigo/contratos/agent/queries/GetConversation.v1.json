@@ -1119,7 +1119,7 @@
                             "weightKg": {
                               "type": "number",
                               "minimum": 0,
-                              "maximum": 1000
+                              "maximum": 999
                             },
                             "reps": {
                               "type": "integer",

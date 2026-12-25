@@ -8,7 +8,15 @@ const marina = PEOPLE.marina.userId;
 const lia = PEOPLE.lia.userId;
 
 describe('the tools of each role, with the real services', () => {
-  it('a dependent with an account gets only what the contracts open to them', async () => {
+  it('[RF-IA-FERRAMENTAS-004] C01 Membro não vê ferramentas de administrador', async () => {
+    const world = await makeWorld(new ScriptedModel(say('Oi, Marina!')));
+    await world.send('oi', marina);
+    const offered = world.model.requests.at(-1)?.tools.map(({ name }) => name) ?? [];
+    for (const name of ['create_invite', 'rename_family', 'promote_member_to_admin', 'revoke_admin_role']) expect(offered, name).not.toContain(name);
+    expect(offered).toEqual(expect.arrayContaining(['add_dependent_member', 'remove_member', 'cancel_invite']));
+  });
+
+  it('[RF-IA-FERRAMENTAS-004] C02 Dependente com conta', async () => {
     const world = await makeWorld(new ScriptedModel());
     world.model.add(say('Oi, Lia!'));
     await world.send('oi', lia);
@@ -18,7 +26,7 @@ describe('the tools of each role, with the real services', () => {
     expect(offered).not.toEqual(expect.arrayContaining(['rename_family']));
   });
 
-  it('whoever becomes an administrator gets theirs in the next request', async () => {
+  it('[RF-IA-FERRAMENTAS-004] C03 Mudança de papel durante a conversa', async () => {
     const world = await makeWorld(new ScriptedModel());
     const offered = () => world.model.requests.at(-1)?.tools.map(({ name }) => name);
     world.model.add(say('Oi, Marina!'));

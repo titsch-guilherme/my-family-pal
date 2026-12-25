@@ -7,8 +7,8 @@ rf: RF-SAU-EXECUCAO-002
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 8dd1ea8b82661962
-atualizado: 2026-12-17
+base: c5c395a83c2e604b
+atualizado: 2026-12-24
 ---
 
 # RF-SAU-EXECUCAO-002 · servico-saude — Registrar série
@@ -102,7 +102,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Valores sugeridos` | `2b687e52fc98e342` |
 | RN | `RN-SAU-EXECUCAO-003` | `364cfee62a382190` |
 | RN | `RN-SAU-EXECUCAO-004` | `b89abd24b3b96d2f` |
-| Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `5de7f3d79a1d6ead` |
+| Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `5af23863735792b7` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -120,3 +120,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-17 | base alterada; status implementada → a atualizar | Cenário `Carga com duas casas decimais` (novo); Cenário `Carga da série anterior` (novo); Cenário `Fechar o teclado com campo vazio` (novo); Cenário `Registrar ao fechar o teclado` (novo); RN `RN-SAU-EXECUCAO-003` (a882f569→364cfee6); RN `RN-SAU-EXECUCAO-004` (c6bb6827→b89abd24) |
 | 2026-12-17 | base alterada | Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` (f1697900→5de7f3d7) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` (5de7f3d7→5af23863) |

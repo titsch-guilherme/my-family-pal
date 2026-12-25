@@ -4,10 +4,23 @@
 // (RN-SAU-TREINO-016). Pure (R2).
 
 import type { WorkoutExerciseInput, WorkoutInput } from './library-gateway.ts';
-import { newSets, type TrainingDefaults } from './training-defaults.ts';
-import type { ExerciseSummary, LogType, Muscle, PlanDay, SetTarget, Weekday, Workout, WorkoutExercise } from './workouts.ts';
+import { APP_TRAINING_DEFAULTS, newSets, type TrainingDefaults } from './training-defaults.ts';
+import { timerModeOf, type ExerciseSummary, type LogType, type Muscle, type PlanDay, type SetTarget, type TimerMode, type Weekday, type Workout, type WorkoutExercise } from './workouts.ts';
 
+export const byDuration = (logType: LogType): boolean => logType === 'duration' || logType === 'distance_duration';
 export const MAX_REST_SECONDS = 600;
+
+type Timed = { readonly logType: LogType; readonly timerMode?: TimerMode };
+
+/**
+ * Sets of an exercise that takes the place of another: the targets stay when both are done the same way (by repetitions
+ * or by time); otherwise each set gets the app's own target, and a stopwatch goes down to its one set.
+ */
+export function setsInPlace(exercise: Timed, sets: ReadonlyArray<SetTarget>): ReadonlyArray<SetTarget> {
+  if (sets.every((s) => (byDuration(exercise.logType) ? s.durationSeconds : s.reps) !== undefined)) return sets;
+  const defaults = newSets(exercise, APP_TRAINING_DEFAULTS);
+  return timerModeOf(exercise) === 'stopwatch' ? defaults : sets.map(() => defaults[0]!);
+}
 
 /* ------------------------------------------------------------------------------------ set targets */
 
@@ -165,6 +178,7 @@ export function newWorkoutExercise(exercise: ExerciseSummary, defaults: Training
     exerciseId: exercise.exerciseId,
     exerciseName: exercise.name,
     logType: exercise.logType,
+    ...(exercise.timerMode ? { timerMode: exercise.timerMode } : {}),
     equipment: exercise.equipment,
     sets: newSets(exercise, defaults),
     restSeconds: defaults.restSeconds,
@@ -172,18 +186,20 @@ export function newWorkoutExercise(exercise: ExerciseSummary, defaults: Training
 }
 
 /**
- * Swap (RN-SAU-TREINO-014): the new exercise keeps the number of sets and the rep or duration targets; the target load
- * stays only when the equipment is the same.
+ * Swap (RN-SAU-TREINO-014): the new exercise keeps the number of sets and the rep or duration targets, when it is done
+ * the same way (`setsInPlace`); the target load stays only when the equipment is the same.
  */
 export function swapExercise(current: WorkoutExercise, replacement: ExerciseSummary): WorkoutExercise {
   const sameEquipment = current.equipment === replacement.equipment;
+  const { timerMode: _mode, ...kept } = current;
   return {
-    ...current,
+    ...kept,
     exerciseId: replacement.exerciseId,
     exerciseName: replacement.name,
     logType: replacement.logType,
+    ...(replacement.timerMode ? { timerMode: replacement.timerMode } : {}),
     equipment: replacement.equipment,
-    sets: current.sets.map((s) => (sameEquipment ? s : withLoad(s, undefined))),
+    sets: setsInPlace(replacement, current.sets).map((s) => (sameEquipment ? s : withLoad(s, undefined))),
   };
 }
 

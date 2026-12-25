@@ -147,9 +147,12 @@ public actor HTTPGoalsGateway: GoalsGateway {
         }
     }
 
-    private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String]) async throws -> T {
+    /// A query of `aggregateId`, when it has one, waits for the version this run wrote of it (ADR-0078).
+    private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String], of aggregateId: String? = nil) async throws -> T {
         try await mapped {
-            try await client.send(.query(path, queryItems: params.sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
+            try await client.written.read(aggregateId) { [client] minVersion in
+                try await client.send(.query(path, queryItems: params.withMinVersion(minVersion).sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
+            }
         }
     }
 
@@ -223,7 +226,7 @@ public actor HTTPGoalsGateway: GoalsGateway {
         repeat {
             var params = ["familyId": familyId, "limit": "100"]
             if let next { params["nextToken"] = next }
-            let page: ListFamilyMembersResponse = try await query(FamilyContracts.listFamilyMembersPath, params)
+            let page: ListFamilyMembersResponse = try await query(FamilyContracts.listFamilyMembersPath, params, of: familyId)
             items += page.items.filter { $0.status == "active" }.map {
                 HealthMember(memberId: $0.memberId, displayName: $0.displayName, kind: $0.kind == "adult" ? .adult : .dependent,
                              hasLinkedAccount: $0.hasLinkedAccount ?? false)

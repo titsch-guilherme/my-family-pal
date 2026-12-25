@@ -1,7 +1,7 @@
 // Suggestion to raise, keep or lower the load (RF-SAU-EXECUCAO-012, RN-SAU-EXECUCAO-015): a fixed calculation over the
 // member's last sessions of the exercise at the same load. It never changes the load by itself. Pure (R2).
 
-import type { Equipment, ExerciseHistoryItem } from './workouts.ts';
+import { compareInstants, type Equipment, type ExerciseHistoryItem } from './workouts.ts';
 
 export interface LoadSuggestion {
   readonly kind: 'raise' | 'keep' | 'lower';
@@ -48,7 +48,7 @@ function mainLoad(item: ExerciseHistoryItem): number | null {
 
 /** "Nota da última vez" (RN-SAU-EXECUCAO-009): the note of the last session of the exercise, and only of that one. */
 export function lastNoteOf(history: ReadonlyArray<ExerciseHistoryItem>): string | null {
-  const last = [...history].sort((a, b) => b.performedAt.localeCompare(a.performedAt))[0];
+  const last = [...history].sort((a, b) => compareInstants(b.performedAt, a.performedAt))[0];
   return last?.note?.trim() || null;
 }
 
@@ -57,7 +57,7 @@ export function lastNoteOf(history: ReadonlyArray<ExerciseHistoryItem>): string 
  * load in the last session. `unit`: the load unit of whoever uses the app, which sets the step (RN-SAU-EXECUCAO-016).
  */
 export function suggestLoad(history: ReadonlyArray<ExerciseHistoryItem>, targets: ReadonlyArray<number | undefined>, equipment: Equipment, unit: 'kg' | 'lb' = 'kg'): LoadSuggestion | null {
-  const sessions = [...history].filter((x) => x.sets.length > 0).sort((a, b) => b.performedAt.localeCompare(a.performedAt));
+  const sessions = [...history].filter((x) => x.sets.length > 0).sort((a, b) => compareInstants(b.performedAt, a.performedAt));
   const fallback = [...targets].reverse().find((r) => r !== undefined);
   if (sessions.length < SESSIONS_TO_RAISE || fallback === undefined) return null;
   const load = mainLoad(sessions[0]!);

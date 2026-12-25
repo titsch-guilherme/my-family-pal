@@ -6,8 +6,8 @@ import { mealNames, mealTimes, NEXT_WEEK, renderMenu, words } from './harness.ts
 describe('RF-ALI-CARDAPIO-001 Ver o cardápio da semana', () => {
   it('[RF-ALI-CARDAPIO-001] C01 Ver um dia: refeições do dia com receita, kcal por porção, porções de cada membro e o selo', async () => {
     await renderMenu('/menu');
-    expect(await screen.findByText('Esta semana')).toBeTruthy();
-    expect(screen.getByText('7 a 13 de dezembro · aprovado')).toBeTruthy();
+    expect(await screen.findByText('7 a 13 de dezembro · aprovado')).toBeTruthy();
+    expect(screen.getByText('Esta semana')).toBeTruthy();
     fireEvent.click(await screen.findByRole('radio', { name: 'Qua 9' }));
     await waitFor(() => expect(screen.getAllByText('Quarta, 9').length).toBeGreaterThan(0));
     expect(mealTimes()).toEqual(['Café da manhã', 'Almoço', 'Lanche da tarde', 'Jantar']);

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/SetShoppingItemsChecked.v1.json",
+  "title": "SetShoppingItemsChecked",
+  "description": "Marca como comprados, ou devolve à lista, um ou vários itens.",
+  "x-contract": {
+    "id": "CMD-SetShoppingItemsChecked",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/SetShoppingItemsChecked",
+    "authorization": "qualquer membro da família com conta, inclusive o dependente (RN-ALI-COMPRAS-013)",
+    "events": [
+      "EVT-ShoppingListUpdated"
+    ],
+    "requirements": [
+      "RF-ALI-COMPRAS-005"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "set_shopping_items_checked",
+    "confirmation": "none",
+    "description": "Marca como comprados, ou devolve à lista, um ou vários itens."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "itemIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Item da lista (ULID)."
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 100
+    },
+    "checked": {
+      "type": "boolean",
+      "description": "`true` marca como comprado; `false` devolve ao fim de \"a comprar\"."
+    }
+  },
+  "required": [
+    "familyId",
+    "itemIds",
+    "checked"
+  ]
+}

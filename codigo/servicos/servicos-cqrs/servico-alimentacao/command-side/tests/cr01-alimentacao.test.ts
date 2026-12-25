@@ -1,7 +1,8 @@
 // Fixes of the code review cr01 in the nutrition command side (DEC-338).
 import { describe, expect, it } from 'vitest';
 import type { Commit } from '../src/ports/write-store.ts';
-import { RECIPES_PER_TRANSACTION } from '../src/application/recipe-commands.ts';
+import { updateFamilyFood, type FamilyFood } from '../src/domain/food.ts';
+import { RECOMPUTED_PER_TRANSACTION } from '../src/application/made-with.ts';
 import { FAMILY, PEOPLE, makeHarness } from './helpers.ts';
 import { ARROZ, CEM_KCAL, recipeOf } from './recipe-helpers.ts';
 
@@ -39,7 +40,7 @@ describe('cr01 ALI-001: a food in many recipes', () => {
   it('editing a food used by more recipes than fit in one transaction recomputes them all, in commits within the limit', async () => {
     const h = await makeHarness();
     const { foodId, measureId } = await creme(h);
-    const total = RECIPES_PER_TRANSACTION + 15;
+    const total = RECOMPUTED_PER_TRANSACTION + 15;
     const ids: string[] = [];
     for (let i = 0; i < total; i += 1) ids.push((await h.ok<{ recipeId: string }>(PEOPLE.guilherme, 'CreateRecipe', recipeWith(foodId, i, measureId))).recipeId);
     const sizes = watchCommits(h);
@@ -84,6 +85,31 @@ describe('cr01 ALI-004: saving a food with no change', () => {
     expect(h.eventTypes()).toHaveLength(events);
     await h.ok(PEOPLE.guilherme, 'UpdateFood', { familyId: FAMILY, foodId, name: 'Arroz da casa' });
     expect(h.food(foodId)).toMatchObject({ verified: false, version: (before.version as number) + 1 });
+  });
+
+  it('[RF-ALI-ALIMENTO-015] C02 Alimento da família - salvar os mesmos valores mantém o selo, com as chaves guardadas em outra ordem', async () => {
+    const h = await makeHarness();
+    const { foodId } = await h.ok<{ foodId: string }>(PEOPLE.guilherme, 'AddFoodToFamilyCatalog', { familyId: FAMILY, baseFoodId: ARROZ });
+    const stored = h.food(foodId)! as unknown as FamilyFood;
+    const reversed = <T extends object>(o: T): T => Object.fromEntries(Object.entries(o).reverse()) as T;
+    // As DynamoDB may hand it back: the same values, the keys of each map in another order.
+    const read: FamilyFood = { ...stored, per100: reversed(stored.per100), measures: stored.measures.map(reversed) };
+    const same = { kcal: stored.per100.kcal, proteinG: stored.per100.proteinG, carbsG: stored.per100.carbsG, fatG: stored.per100.fatG };
+    expect(updateFamilyFood(read, { name: stored.name, values: same }, new Date('2026-12-24T12:00:00Z'), () => 'm-new')).toBe(read);
+    expect(updateFamilyFood(read, { values: { ...same, kcal: same.kcal + 1 } }, new Date('2026-12-24T12:00:00Z'), () => 'm-new')).toMatchObject({ verified: false });
+  });
+
+  it('[RF-ALI-ALIMENTO-015] C02 Alimento da família - salvar o formulário sem mudar nada mantém o selo de um item do base com duas casas decimais', async () => {
+    const h = await makeHarness();
+    const { foodId } = await h.ok<{ foodId: string }>(PEOPLE.guilherme, 'AddFoodToFamilyCatalog', { familyId: FAMILY, baseFoodId: ARROZ });
+    // "Garlic, raw" of the USDA load; the forms round each macro to one decimal before they send it.
+    const read = { ...h.food(foodId)!, per100: { kcal: 143, proteinG: 6.62, carbsG: 28.2, fatG: 0.38 } } as unknown as FamilyFood;
+    const sent = { kcal: 143, proteinG: 6.6, carbsG: 28.2, fatG: 0.4 };
+    expect(updateFamilyFood(read, { name: read.name, values: sent }, new Date('2026-12-24T12:00:00Z'), () => 'm-new')).toBe(read);
+    expect(updateFamilyFood(read, { values: { ...sent, fatG: 0.5 } }, new Date('2026-12-24T12:00:00Z'), () => 'm-new')).toMatchObject({
+      verified: false,
+      per100: { ...sent, fatG: 0.5 },
+    });
   });
 });
 

@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "Módulo 00, primeira rodada de feedbacks (r13 e r14)"
 ---
 # 2026-12-16: Módulo 00, feedbacks da primeira rodada
 

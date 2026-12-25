@@ -12,44 +12,47 @@ import {
   type DestinationId,
 } from '../src/index.ts';
 
+/** Where tasks (module 08) is not launched yet. */
+const FIVE = DEFAULT_ORDER.slice(0, 5);
+
 describe('RF-APP-NAV-001 destinations and default order', () => {
-  it('Home, Food, Health, Assistant and Family, in that order', () => {
-    expect(DEFAULT_ORDER).toEqual(['home', 'nutrition', 'health', 'assistant', 'family']);
+  it('Home, Food, Health, Assistant, Family and Tasks, in that order', () => {
+    expect(DEFAULT_ORDER).toEqual(['home', 'nutrition', 'health', 'assistant', 'family', 'tasks']);
   });
 
   it('a new module goes at the end and, in the bar, into "More"', () => {
-    const available = [...DEFAULT_ORDER, 'calendar'] as unknown as DestinationId[];
+    const available = [...FIVE, 'tasks'] as DestinationId[];
     const order = normalizeOrder(null, available);
-    expect(order.at(-1)).toBe('calendar');
+    expect(order.at(-1)).toBe('tasks');
     const { bar, more } = arrangeDestinations(order);
     expect(bar).toEqual(['home', 'nutrition', 'health', 'assistant']);
-    expect(more).toEqual(['family', 'calendar']);
+    expect(more).toEqual(['family', 'tasks']);
   });
 });
 
 describe('RF-APP-NAV-010 member order and "More"', () => {
   it('reordenar: Assistente em segundo', () => {
-    const order = placeDestination(DEFAULT_ORDER, 'assistant', 1);
+    const order = placeDestination(FIVE, 'assistant', 1);
     expect(order).toEqual(['home', 'assistant', 'nutrition', 'health', 'family']);
-    expect(isDefaultOrder(order)).toBe(false);
+    expect(isDefaultOrder(order, FIVE)).toBe(false);
   });
 
   it('Home stays fixed in the first position', () => {
-    expect(placeDestination(DEFAULT_ORDER, 'family', 0)[0]).toBe('home');
-    expect(moveDestination(DEFAULT_ORDER, 'nutrition', -1)).toEqual(DEFAULT_ORDER);
-    expect(moveDestination(DEFAULT_ORDER, 'home', 1)).toEqual(DEFAULT_ORDER);
-    expect(normalizeOrder(['family', 'home', 'health'])).toEqual(['home', 'family', 'health', 'nutrition', 'assistant']);
+    expect(placeDestination(FIVE, 'family', 0)[0]).toBe('home');
+    expect(moveDestination(FIVE, 'nutrition', -1)).toEqual(FIVE);
+    expect(moveDestination(FIVE, 'home', 1)).toEqual(FIVE);
+    expect(normalizeOrder(['family', 'home', 'health'], FIVE)).toEqual(['home', 'family', 'health', 'nutrition', 'assistant']);
   });
 
   it('a saved order with a destination that no longer exists or is repeated gets corrected', () => {
-    expect(normalizeOrder(['ghost', 'health', 'health'])).toEqual(['home', 'health', 'nutrition', 'assistant', 'family']);
+    expect(normalizeOrder(['ghost', 'health', 'health'], FIVE)).toEqual(['home', 'health', 'nutrition', 'assistant', 'family']);
   });
 
   it('cinco destinos ou menos: sem "Mais"; a gaveta lista todos', () => {
-    const { bar, more, drawer } = arrangeDestinations(DEFAULT_ORDER);
+    const { bar, more, drawer } = arrangeDestinations(FIVE);
     expect(bar).toHaveLength(5);
     expect(more).toEqual([]);
-    expect(drawer).toEqual(DEFAULT_ORDER);
+    expect(drawer).toEqual(FIVE);
   });
 
   it('seven destinations: four in the bar + "More"; the drawer shows all seven', () => {
@@ -67,7 +70,7 @@ describe('RF-APP-NAV-010 member order and "More"', () => {
 
 describe('RF-APP-NAV-007/-009 owning destination, sections and addresses', () => {
   it('each destination opens the route of the first section', () => {
-    const roots = DEFAULT_ORDER.map((id) => destinationOf(`/${id === 'nutrition' ? 'menu' : id === 'health' ? 'workouts' : id}`)?.root);
+    const roots = FIVE.map((id) => destinationOf(`/${id === 'nutrition' ? 'menu' : id === 'health' ? 'workouts' : id}`)?.root);
     expect(roots).toEqual(['/home', '/diary', '/workouts', '/assistant', '/family']);
   });
 

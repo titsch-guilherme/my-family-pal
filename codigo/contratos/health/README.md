@@ -14,7 +14,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-saude` (
 - **Queries** (`queries/<Nome>.v1.json`): `params` (query string) e `result` (corpo da resposta).
 - **Eventos** (`events/<Nome>.v1.json`): schema do campo `data` do envelope CloudEvents 1.0 (`type` = `mfp.health.<Nome>.v1`), sem valores de medidas, cargas nem notas.
 - **Transporte:** toda chamada a `/api/health` (commands e queries) leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho (ex.: `America/Sao_Paulo`). O serviço calcula nesse fuso o "hoje" (AAAA-MM-DD) das checagens de data futura, do registro inicial do objetivo e do prazo, o dia da semana e a hora local do `PlanDay.time` (próximo treino). Sem o cabeçalho, vale `America/Sao_Paulo`; fuso inválido responde 400 com `code` `invalid-time-zone` (DEC-120).
-- Validação: os 72 schemas compilam no Ajv 2020 (`ajv/dist/2020` + `ajv-formats`), o mesmo validador do `@mfp/service-kit`.
+- Validação: os 74 schemas compilam no Ajv 2020 (`ajv/dist/2020` + `ajv-formats`), o mesmo validador do `@mfp/service-kit`.
 
 | Contrato | O que faz | Ferramenta do assistente | Requisitos |
 |---|---|---|---|
@@ -48,13 +48,15 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-saude` (
 | [`EVT-WorkoutSessionUpdated`](events/WorkoutSessionUpdated.v1.json) | Sessão salva corrigida. | não exposto | RF-SAU-TREINO-007 |
 | [`EVT-WorkoutSessionDeleted`](events/WorkoutSessionDeleted.v1.json) | Sessão salva excluída. | não exposto | RF-SAU-TREINO-007 |
 | [`QRY-SearchExercises`](queries/SearchExercises.v1.json) | Busca na biblioteca (base e personalizados da família) por nome e sinônimos, com filtros. | search_exercises | RF-SAU-EXERCICIO-001, RF-SAU-TREINO-014 |
-| [`QRY-GetExercise`](queries/GetExercise.v1.json) | Exercício com músculos, equipamento, tipo de registro e passos. | get_exercise | RF-SAU-EXERCICIO-002 |
+| [`QRY-GetExercise`](queries/GetExercise.v1.json) | Exercício com músculos, equipamento, tipo de registro, passos e o vídeo da família. | get_exercise | RF-SAU-EXERCICIO-002, RF-SAU-EXERCICIO-007 |
 | [`CMD-CreateCustomExercise`](commands/CreateCustomExercise.v1.json) | Cria um exercício personalizado da família (inclusive "Duplicar como personalizado"). | create_custom_exercise | RF-SAU-EXERCICIO-003 |
 | [`CMD-UpdateCustomExercise`](commands/UpdateCustomExercise.v1.json) | Altera um exercício personalizado da família. | update_custom_exercise | RF-SAU-EXERCICIO-004 |
 | [`CMD-DeleteCustomExercise`](commands/DeleteCustomExercise.v1.json) | Exclui um exercício personalizado: sai dos treinos; sessões e recordes ficam com o nome da época. | delete_custom_exercise | RF-SAU-EXERCICIO-004 |
+| [`CMD-SetExerciseVideo`](commands/SetExerciseVideo.v1.json) | Guarda, troca ou tira o link do YouTube da família num exercício, da base ou da família. | set_exercise_video | RF-SAU-EXERCICIO-007 |
 | [`EVT-CustomExerciseCreated`](events/CustomExerciseCreated.v1.json) | Personalizado criado. | não exposto | RF-SAU-EXERCICIO-003 |
 | [`EVT-CustomExerciseUpdated`](events/CustomExerciseUpdated.v1.json) | Personalizado alterado. | não exposto | RF-SAU-EXERCICIO-004 |
 | [`EVT-CustomExerciseDeleted`](events/CustomExerciseDeleted.v1.json) | Personalizado excluído. | não exposto | RF-SAU-EXERCICIO-004 |
+| [`EVT-ExerciseVideoSet`](events/ExerciseVideoSet.v1.json) | Vídeo da família guardado, trocado ou tirado de um exercício; o link não vai no evento. | não exposto | RF-SAU-EXERCICIO-007 |
 | [`QRY-GetExerciseHistory`](queries/GetExerciseHistory.v1.json) | Sessões do exercício para o membro, com 1RM estimado e volume; inclui a nota da última vez. | get_exercise_history | RF-SAU-EXERCICIO-005, RF-SAU-EXECUCAO-009 |
 | [`QRY-ListPersonalRecords`](queries/ListPersonalRecords.v1.json) | Recordes pessoais do membro (por exercício ou todos; ou só os de uma sessão). | list_personal_records | RF-SAU-EXERCICIO-006, RF-SAU-EXECUCAO-007 |
 | [`CMD-StartWorkoutSession`](commands/StartWorkoutSession.v1.json) | Abre a sessão guiada do membro (do próximo dia do plano, de um treino ou livre), com a cópia do treino. | start_workout_session | RF-SAU-EXECUCAO-001, RF-SAU-EXECUCAO-010 |
@@ -62,6 +64,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-saude` (
 | [`CMD-LogWorkoutSet`](commands/LogWorkoutSet.v1.json) | Registra ou corrige uma série da sessão em andamento guardada no serviço. | log_workout_set | RF-SAU-EXECUCAO-002, RF-SAU-EXECUCAO-003 |
 | [`CMD-UpdateWorkoutSessionDraft`](commands/UpdateWorkoutSessionDraft.v1.json) | Substitui o rascunho da sessão em andamento (exercícios trocados, adicionados, pulados ou reordenados; séries; notas). Usado pelo web-app a cada mudança. | não exposto | RF-SAU-EXECUCAO-003, RF-SAU-EXECUCAO-005, RF-SAU-EXECUCAO-006, RF-SAU-EXECUCAO-009 |
 | [`CMD-FinishWorkoutSession`](commands/FinishWorkoutSession.v1.json) | Salva a sessão guiada (idempotente por sessão: retomada e envio sem rede não duplicam) e, se pedido, atualiza o treino ou cria um treino novo. | finish_workout_session | RF-SAU-EXECUCAO-006, RF-SAU-EXECUCAO-007, RF-SAU-EXECUCAO-008, RF-SAU-EXECUCAO-009, RF-SAU-EXECUCAO-010 |
+| [`CMD-UpdateWorkoutFromSession`](commands/UpdateWorkoutFromSession.v1.json) | Leva para o treino as mudanças de uma sessão já salva, ou cria um treino novo a partir de uma sessão livre. | não exposto | RF-SAU-EXECUCAO-017 |
 | [`CMD-DiscardWorkoutSession`](commands/DiscardWorkoutSession.v1.json) | Descarta a sessão em andamento (nada fica). | discard_workout_session | RF-SAU-EXECUCAO-008, RF-SAU-EXECUCAO-009 |
 | [`EVT-WorkoutSessionStarted`](events/WorkoutSessionStarted.v1.json) | Sessão guiada aberta no serviço. | não exposto | RF-SAU-EXECUCAO-001 |
 | [`EVT-WorkoutSessionDiscarded`](events/WorkoutSessionDiscarded.v1.json) | Sessão em andamento descartada. | não exposto | RF-SAU-EXECUCAO-008 |

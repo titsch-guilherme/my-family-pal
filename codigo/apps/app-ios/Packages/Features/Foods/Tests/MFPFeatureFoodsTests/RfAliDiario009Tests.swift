@@ -22,8 +22,9 @@ import Testing
         #expect("\(Fmt.num(q, 2)) \(DiaryFmt.measureLabel(banana.measureName, q))".hasPrefix("1 média"))
     }
 
-    @Test("[RF-ALI-DIARIO-009] C03 Favoritos são de cada membro") func rfAliDiario009C03() async throws {
+    @Test("[RF-ALI-DIARIO-009] C03 Favoritos são da família") func rfAliDiario009C03() async throws {
         let m = await FoodsWorld().add(member: "marina")
-        #expect(!m.current!.quick.favorites.contains { $0.name == "Pão italiano" })
+        // Guilherme marcou o pão italiano; ele aparece também no diário da Marina.
+        #expect(m.current!.quick.favorites.contains { $0.name == "Pão italiano" })
     }
 }

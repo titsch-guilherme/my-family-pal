@@ -1,0 +1,35 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "04-assistente-ia",
+  "rodada": "2026-12-24-r16",
+  "gerado_em": "2026-12-24T12:26:14",
+  "exportado_em": "2026-12-24T12:36:10Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado num cartão da thread \"Enviar foto e ditar ao assistente\" em 2026-12-24 12:36 UTC (\"Aprovar os 3 itens\"). O cartão chamava a rodada de r15, número que ficou com a do treino sem conexão; o conteúdo é o desta rodada.",
+  "itens": {
+    "RF:RF-IA-CONVERSA-015": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "00942e84109d05a6",
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-015",
+      "titulo": "Ditado por voz"
+    },
+    "ART:dados-de-exemplo": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4ba71dd833daec1e",
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos"
+    },
+    "TELA:assistente-ia/Assistente": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b50a2bbbc8e7cff8",
+      "tipo": "TELA",
+      "id": "assistente-ia/Assistente",
+      "titulo": "Assistente"
+    }
+  }
+}

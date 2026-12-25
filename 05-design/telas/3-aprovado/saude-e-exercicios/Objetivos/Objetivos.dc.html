@@ -178,15 +178,15 @@
         </sc-if>
 
       </main>
-      <sc-if value="{{dockLabel}}">
-        <div class="mfp-action-dock" role="group" aria-label="Ação principal"><div class="sx-dock"><a class="mfp-button mfp-button--primary mfp-button--lg" href="{{dockHref}}">{{dockLabel}}</a></div></div>
-      </sc-if>
       <sc-if value="{{hasSession}}">
         <a class="{{sessionClass}}" href="{{sessionHref}}" aria-label="{{sessionAria}}">
           <span class="mfp-session-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{sessionIcon}}"></path></svg></span>
           <span class="mfp-session-bar__text"><span class="mfp-session-bar__title">{{sessionTitle}}</span><span class="mfp-session-bar__meta"><span class="mfp-session-bar__time">{{sessionTime}}</span> · {{sessionMeta}}</span></span>
           <span class="mfp-button mfp-button--primary mfp-button--sm mfp-session-bar__action" aria-hidden="true">Continuar</span>
         </a>
+      </sc-if>
+      <sc-if value="{{dockLabel}}">
+        <div class="mfp-action-dock" role="group" aria-label="Ação principal"><div class="sx-dock"><a class="mfp-button mfp-button--primary mfp-button--lg" href="{{dockHref}}">{{dockLabel}}</a></div></div>
       </sc-if>
       <sc-if value="{{showTabs}}">
       <nav class="mfp-tab-bar" aria-label="Navegação principal">
@@ -373,6 +373,7 @@ class Component extends DCLogic {
       criarTipo: ['Continuar', self('criarMedida')], criarMedida: ['Continuar', self('criarValores')], criarValores: ['Criar objetivo', self('criado')],
       editar: ['Salvar', self('lista')], concluidos: ['Novo objetivo', self('criarTipo')], arquivados: ['Novo objetivo', self('criarTipo')],
       dependente: ['Novo objetivo para o Theo', self('avisoDependente')],
+      treinoEmAndamento: ['Novo objetivo', self('criarTipo')], treinoDescanso: ['Novo objetivo', self('criarTipo')], treinoPausado: ['Novo objetivo', self('criarTipo')], treinoDoTheo: ['Novo objetivo', self('criarTipo')],
       outroAdulto: ['Novo objetivo', self('criarTipo')], dependenteProprio: ['Novo objetivo', self('criarTipo')]
     };
     const d = docks[state] || ['', ''];

@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "Alarmes do CloudWatch agregados por conta (ADR-0073)"
 ---
 # 2026-12-14: Alarmes do CloudWatch agregados por conta
 

@@ -2,6 +2,12 @@
 
 export type MemberKind = 'adult' | 'dependent';
 
+/** Whether an operator blocked an account or a family (RN-BKO-ACAO-003), with a delivery guard of its own. */
+export interface AccessState {
+  readonly blocked: boolean;
+  readonly updatedAt: string;
+}
+
 export interface DirectoryMember {
   readonly memberId: string;
   readonly kind: MemberKind;
@@ -10,9 +16,12 @@ export interface DirectoryMember {
   readonly userId: string | null;
   readonly status: 'active' | 'removed';
   readonly updatedAt: string;
+  /** State of the linked account. */
+  readonly access?: AccessState | undefined;
 }
 
 export interface FamilyDirectory {
   readonly familyId: string;
   readonly members: ReadonlyArray<DirectoryMember>;
+  readonly access?: AccessState | undefined;
 }

@@ -4,7 +4,7 @@ import type { ModuleId } from './modules.ts';
 export type NavAccent = 'alimentacao' | 'saude' | 'assistente';
 
 /** Icons known to the shell (the shell draws; the module only picks the key). */
-export type NavIcon = 'home' | 'family' | 'food' | 'recipe' | 'menu' | 'workout' | 'goal' | 'assistant' | 'account' | 'more';
+export type NavIcon = 'home' | 'family' | 'food' | 'recipe' | 'menu' | 'workout' | 'goal' | 'assistant' | 'account' | 'tasks' | 'more';
 
 export interface NavItem {
   readonly id: string;

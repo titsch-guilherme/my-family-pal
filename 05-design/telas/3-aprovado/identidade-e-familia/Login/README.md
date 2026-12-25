@@ -15,7 +15,7 @@ Protótipo: [`Login.dc.html`](Login.dc.html) (abrir por um servidor local, ver [
 
 | | |
 |---|---|
-| Estados (`?state=`) | `primeiro` (→ Termos → Criar sua família), `comFamilia` (→ Início), `carregando`, `erro`, `sessao`, `bloqueada`, `devRestrito` (ambiente dev, conta não convidada) |
+| Estados (`?state=`) | `primeiro` (→ Termos → Criar sua família), `comFamilia` (→ Início), `carregando`, `erro`, `sessao`, `devRestrito` (ambiente dev, conta não convidada) |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): coluna única no celular; a partir do foldable, a arte da capa ocupa um painel ao lado (layout de entrada, `proto-entry`) |
 | Requisitos | RF-IDF-AUTH-002 a -007, -009 |
 | Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md) |

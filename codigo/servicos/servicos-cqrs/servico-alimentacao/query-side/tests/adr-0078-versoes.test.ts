@@ -132,6 +132,7 @@ describe('ADR-0078 minVersion e versions nas consultas da alimentação (DEC-900
       GetWeeklyMenu: { weekStart: WEEK },
       GetMenuSetupGuide: {},
       GetHomeNutritionSummary: { date: TODAY, from: TODAY },
+      GetShoppingList: {},
     };
     for (const [query, scope] of Object.entries(NUTRITION_READ_SCOPES)) {
       read.clear();

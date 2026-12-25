@@ -1,3 +1,7 @@
+---
+status: ativo
+resumo: "Módulo 02 por capacidade: Cardápio semanal (PR 135)"
+---
 # 2026-12-14 — Corrigir o módulo 02 por capacidade: Cardápio semanal
 
 - Prompt: [98-prompt/2026-12-14-003-corrigir-modulo-02-por-capacidade.md](../../98-prompt/2026-12-14-003-corrigir-modulo-02-por-capacidade.md).

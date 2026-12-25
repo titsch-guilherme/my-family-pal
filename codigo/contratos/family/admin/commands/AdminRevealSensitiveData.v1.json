@@ -24,7 +24,7 @@
       "support"
     ],
     "reason": "required",
-    "confirmation": "none",
+    "confirmation": "two-step",
     "recentPasskey": false,
     "sensitive": false,
     "requiresActiveReveal": false,
@@ -84,6 +84,16 @@
         "category",
         "text"
       ]
+    },
+    "dryRun": {
+      "type": "boolean",
+      "description": "true: não executa; devolve a prévia com `confirmationId` (RN-BKO-MCP-004)."
+    },
+    "confirmationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Id da prévia (uso único, 5 minutos, mesmo operador e mesmos parâmetros). Obrigatório para executar, em todos os canais (DEC-181)."
     }
   },
   "required": [
@@ -91,6 +101,28 @@
     "memberId",
     "reason"
   ],
+  "if": {
+    "properties": {
+      "dryRun": {
+        "const": true
+      }
+    },
+    "required": [
+      "dryRun"
+    ]
+  },
+  "then": {
+    "not": {
+      "required": [
+        "confirmationId"
+      ]
+    }
+  },
+  "else": {
+    "required": [
+      "confirmationId"
+    ]
+  },
   "x-result": {
     "type": "object",
     "additionalProperties": false,

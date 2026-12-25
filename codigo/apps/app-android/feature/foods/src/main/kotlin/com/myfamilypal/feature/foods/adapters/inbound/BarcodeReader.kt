@@ -74,6 +74,7 @@ object CameraXBarcodeReader : BarcodeReader {
         return CameraPermission(access) { launcher.launch(Manifest.permission.CAMERA) }
     }
 
+    @androidx.annotation.OptIn(androidx.camera.core.ExperimentalGetImage::class)
     @Composable
     override fun Viewfinder(torch: Boolean, onRead: (String, BarcodeFormat) -> Unit, onLowLight: (Boolean) -> Unit, modifier: Modifier) {
         val context = LocalContext.current

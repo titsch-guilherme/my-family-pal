@@ -16,6 +16,7 @@ import { idempotencyItem } from './dynamo-idempotency-store.ts';
 //   FAMILY#<familyId>     MEMBER#<memberId>    member (GSI1: USER#<userId> / FAMILY#<familyId>)
 //   FAMILY#<familyId>     INVITE#<inviteId>    invite (token only as hash)
 //   FAMILY#<familyId>     EVENT#<ulid>         outbox (TTL 90 days)
+//   FAMILY#<familyId>     REVEAL#<memberId>#<operatorId>  sensitive data open to an operator (TTL 30 min, dynamo-reveal-store.ts)
 //   USER#<userId>         META                 account (familyId/memberId: one family per account)
 //   USER#<userId>         EVENT#<ulid>         outbox of account events
 //   INVITETOKEN#<hash>    REF                  where the invite of a token lives (strongly consistent lookup)

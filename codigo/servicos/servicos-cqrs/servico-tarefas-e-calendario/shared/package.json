@@ -1,0 +1,27 @@
+{
+  "name": "@mfp/servico-tarefas-e-calendario-shared",
+  "version": "0.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "description": "Domínio comum aos dois lados do servico-tarefas-e-calendario: repetição, ocorrências, quadro e acesso (ADR-0086, ADR-0087).",
+  "exports": {
+    ".": "./src/index.ts",
+    "./dynamodb": "./src/dynamodb/index.ts",
+    "./memory": "./src/memory/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "3.1185.0",
+    "@aws-sdk/lib-dynamodb": "3.1185.0",
+    "@mfp/service-kit": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

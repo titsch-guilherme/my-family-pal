@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/backoffice/admin/commands/AdminApproveActionRequest.v1.json",
+  "title": "AdminApproveActionRequest",
+  "description": "Aprova com a passkey uma ação pedida por um cliente MCP. Vale só para aquele pedido, uma vez, até ele vencer; quem executa é o cliente, ao confirmar de novo.",
+  "x-contract": {
+    "id": "CMD-AdminApproveActionRequest",
+    "service": "backoffice",
+    "route": "POST /api/backoffice/v1/commands/AdminApproveActionRequest",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma, Suporte, Curador, Leitura",
+    "requirements": [
+      "RF-BKO-MCP-004",
+      "RF-BKO-ACESSO-004"
+    ],
+    "status": "proposto",
+    "events": []
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin",
+      "support",
+      "catalog-curator",
+      "read-only"
+    ],
+    "reason": "none",
+    "confirmation": "none",
+    "recentPasskey": true,
+    "sensitive": false,
+    "requiresActiveReveal": false,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": null,
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    }
+  },
+  "required": [
+    "requestId"
+  ],
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "client": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      },
+      "expiresAt": {
+        "type": "string",
+        "format": "date-time"
+      }
+    },
+    "required": [
+      "client",
+      "expiresAt"
+    ]
+  }
+}

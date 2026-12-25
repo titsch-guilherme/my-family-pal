@@ -1,0 +1,91 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-24-r25",
+  "gerado_em": "2026-12-24T21:02:14",
+  "exportado_em": "2026-12-24T21:04:46Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread \"Carregar produtos de marca do Open Food Facts\" em 2026-12-24 21:04 UTC, no cartão da rodada r25 (\"Aprovar tudo\": os 10 itens com as 4 sugestões, carga primeiro só em dev). Arquivo montado pela thread a partir dessa aprovação, com todos os itens para decidir da rodada.",
+  "itens": {
+    "MOD:02-alimentacao": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "858982b90e2a0d5c",
+      "tipo": "MOD",
+      "id": "MOD-ALI",
+      "titulo": "02-alimentacao"
+    },
+    "PQ:ALI-P-52": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4950e658db9d15df",
+      "tipo": "PQ",
+      "id": "ALI-P-52",
+      "titulo": "Os produtos de marca aparecem também na **busca por nome**, ou só pelo código de barras?"
+    },
+    "PQ:ALI-P-53": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1b5dd34cc3c61bcd",
+      "tipo": "PQ",
+      "id": "ALI-P-53",
+      "titulo": "O nome do produto de marca é **traduzido** para o português?"
+    },
+    "PQ:ALI-P-54": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "605157fc37b4bf23",
+      "tipo": "PQ",
+      "id": "ALI-P-54",
+      "titulo": "O **\"pode conter\"** do rótulo conta como alérgeno do produto?"
+    },
+    "PQ:ALI-P-55": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6d5462d097169eec",
+      "tipo": "PQ",
+      "id": "ALI-P-55",
+      "titulo": "Como **oferecer a cópia adaptada** dos dados, que a licença ODbL pede quando o app os usa em público?"
+    },
+    "RF:RF-ALI-ALIMENTO-020": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cede1e3a7e7c2a0f",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-020",
+      "titulo": "Usar um produto de marca do Open Food Facts"
+    },
+    "CAP:catalogo-de-alimentos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e035b96f06e5c2ff",
+      "tipo": "CAP",
+      "id": "CAP-ALI-ALIMENTO",
+      "titulo": "catalogo-de-alimentos"
+    },
+    "CT:RF-ALI-ALIMENTO-020": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1d2142532b837e44",
+      "tipo": "CT",
+      "id": "RF-ALI-ALIMENTO-020 · casos de teste",
+      "titulo": "Usar um produto de marca do Open Food Facts"
+    },
+    "TELA:alimentacao/AdicionarAlimento": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "abb8ffcd6f04b711",
+      "tipo": "TELA",
+      "id": "alimentacao/AdicionarAlimento",
+      "titulo": "Adicionar alimento"
+    },
+    "TELA:alimentacao/Alimentos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b02ff1dfa0b29eab",
+      "tipo": "TELA",
+      "id": "alimentacao/Alimentos",
+      "titulo": "Alimentos"
+    }
+  }
+}

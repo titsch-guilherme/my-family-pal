@@ -67,6 +67,14 @@
           "maxLength": 64,
           "description": "Alimento: id do catálogo base ou ULID de um alimento da família."
         },
+        "locale": {
+          "type": "string",
+          "enum": [
+            "pt-BR",
+            "en-US"
+          ],
+          "description": "Idioma do nome dos itens do catálogo base (ADR-0075, opção D): pt-BR traz o nome traduzido e, na busca, procura nele primeiro, com o nome em inglês como sinônimo; en-US ou ausente, o nome do USDA. Os alimentos da família têm um nome só."
+        },
         "minVersion": {
           "type": "integer",
           "minimum": 1,
@@ -373,6 +381,161 @@
           "minItems": 0,
           "maxItems": 5,
           "description": "Refeições em que o cardápio gerado pode usar o alimento, marcadas pela família (RF-ALI-ALIMENTO-019), na ordem do dia; vazia quando ele não é usado."
+        },
+        "composition": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Só no alimento composto (RF-ALI-ALIMENTO-018): a porção com nome e os ingredientes de que os valores vêm.",
+          "properties": {
+            "servingName": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40,
+              "description": "Nome da porção, que é a medida padrão do alimento."
+            },
+            "servingAmount": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "multipleOf": 0.01,
+              "description": "Soma dos ingredientes em g (mL contam como g)."
+            },
+            "ingredients": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "foodId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Alimento: id do catálogo base ou ULID de um alimento da família."
+                  },
+                  "measureId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Medida do alimento em que o ingrediente foi informado (id de uma medida do alimento ou universal, como `gram` ou `tablespoon`); o formulário de edição a mantém (DEC-103)."
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120,
+                    "pattern": "^\\S(.*\\S)?$",
+                    "description": "1 a 120 caracteres, sem espaços nas pontas."
+                  },
+                  "measureName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 60,
+                    "pattern": "^\\S(.*\\S)?$",
+                    "description": "1 a 60 caracteres, sem espaços nas pontas."
+                  },
+                  "quantity": {
+                    "type": "number",
+                    "maximum": 10000,
+                    "multipleOf": 0.01,
+                    "exclusiveMinimum": 0,
+                    "description": "Quantidade na medida escolhida (positiva, até duas casas)."
+                  },
+                  "values": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "kcal": {
+                        "type": "number",
+                        "maximum": 10000,
+                        "multipleOf": 0.1,
+                        "minimum": 0,
+                        "description": "Calorias (kcal)."
+                      },
+                      "proteinG": {
+                        "type": "number",
+                        "maximum": 1000,
+                        "multipleOf": 0.1,
+                        "minimum": 0,
+                        "description": "Gramas."
+                      },
+                      "carbsG": {
+                        "type": "number",
+                        "maximum": 1000,
+                        "multipleOf": 0.1,
+                        "minimum": 0,
+                        "description": "Gramas."
+                      },
+                      "fatG": {
+                        "type": "number",
+                        "maximum": 1000,
+                        "multipleOf": 0.1,
+                        "minimum": 0,
+                        "description": "Gramas."
+                      }
+                    },
+                    "required": [
+                      "kcal",
+                      "proteinG",
+                      "carbsG",
+                      "fatG"
+                    ],
+                    "description": "Calorias e macros."
+                  },
+                  "baseAmount": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 50000,
+                    "multipleOf": 0.01,
+                    "description": "Quantidade total em gramas (sólido) ou mililitros (líquido), para a linha \"2 fatias · 100 g\"."
+                  },
+                  "baseUnit": {
+                    "type": "string",
+                    "enum": [
+                      "g",
+                      "mL"
+                    ],
+                    "description": "Unidade de `baseAmount`."
+                  },
+                  "allergens": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 40,
+                      "description": "Alérgeno do ART-RESTRICOES."
+                    },
+                    "minItems": 0,
+                    "maxItems": 11,
+                    "description": "Alérgenos do alimento do ingrediente (catálogo de restrições)."
+                  }
+                },
+                "required": [
+                  "foodId",
+                  "name",
+                  "measureId",
+                  "measureName",
+                  "quantity",
+                  "baseAmount",
+                  "baseUnit",
+                  "values"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 60
+            },
+            "partialNutrients": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 20,
+              "description": "Nutrientes que algum ingrediente não informa: a soma é parcial."
+            }
+          },
+          "required": [
+            "servingName",
+            "servingAmount",
+            "ingredients",
+            "partialNutrients"
+          ]
         }
       },
       "required": [

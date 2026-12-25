@@ -6,6 +6,7 @@ data: 2026-12-13
 executado_por: agente (Claude Code, Mac do responsável, worktree loving-lehmann-4cb85e)
 pedido: thread "Planejar variantes mock, dev e prod dos apps" ([prompt](../../98-prompt/2026-12-13-002-variantes-mock-dev-prod-dos-apps.md))
 atualizado: 2026-12-13
+resumo: "Variantes `mock`/`dev`/`prod` nos apps nativos (ADR-0051 aprovado): plano e fase 1 nos dois apps. Simulados só em módulos `:fake` (Android) e produtos `*Fakes` (iOS), ligados só pela variante mock; dev com login real; falha fechada sem Cognito; dev e prod só com Início e Família; auditorias e Maestro na variante mock. Fase 2 (Treinos e Objetivos) depois do módulo 03"
 ---
 
 # Iteração 39 — Variantes mock, dev e prod nos apps nativos (plano e fase 1)

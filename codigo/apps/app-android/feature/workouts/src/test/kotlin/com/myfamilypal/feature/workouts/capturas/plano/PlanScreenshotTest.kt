@@ -233,6 +233,13 @@ class PlanScreenshotTest(private val v: PlanVariant) {
                 selectMuscle(MuscleChip.Back)
                 toggleEquipment(EquipmentChip.Dumbbells)
             }),
+            PlanCase(listOf("RF-SAU-EXERCICIO-001"), "biblioteca-exercicios-filtros", library(pickDay3) {
+                toggle("one-arm-dumbbell-row")
+                toggle(PULLOVER)
+                selectMuscle(MuscleChip.Back)
+                toggleEquipment(EquipmentChip.Dumbbells)
+                openFilters()
+            }, scenario = "C07 Filtros recolhidos"),
             PlanCase(listOf("RF-SAU-TREINO-014"), "biblioteca-exercicios-trocar", { w ->
                 library(MfpRoute.ExerciseLibrary(mode = "swap", workoutId = PULL1, workoutExerciseId = exerciseId(w, PULL1, "barbell-bent-over-row"), memberId = GUILHERME)) { toggle("seated-cable-row") }(w)
             }),

@@ -1,5 +1,5 @@
 // Empacotamento Lambda: um bundle ESM por função, Node 26, arm64 (ADR-0006/0033).
-// Uso: `pnpm build` -> dist/query-api/index.mjs e dist/projector/index.mjs. Zip e publicação ficam no IaC/CI.
+// Uso: `pnpm build` -> dist/{query-api,admin-query,projector,management}/index.mjs. Zip e publicação ficam no IaC/CI.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { build } from 'esbuild';
 import { buildIndex, readArtifact } from '../src/adapters/outbound/search/base-index.ts';
@@ -17,7 +17,10 @@ const banner = [
 
 const functions = {
   'query-api': 'src/main/lambda.ts',
+  'admin-query': 'src/main/admin-lambda.ts',
   projector: 'src/main/projector-lambda.ts',
+  // The operators' queries (ADR-0061).
+  management: 'src/main/management-lambda.ts',
 } as const;
 
 for (const [name, entry] of Object.entries(functions)) {
@@ -37,10 +40,9 @@ for (const [name, entry] of Object.entries(functions)) {
   }));
 }
 
-// The name index of the base food catalog goes next to the query API bundle (ADR-0074 item 5), built from the same
+// The name index of the base food catalog goes next to the bundles that search foods (ADR-0074 item 5), built from the same
 // load artifact the deploy applies to DynamoDB (MiniSearch, ADR-0075).
 const artifact = new URL('../../../../../ferramentas-de-carga/alimentos/artefato/alimentos-base.jsonl.gz', import.meta.url);
-const indexPath = `dist/query-api/${INDEX_FILE}`;
 const { json, count } = buildIndex(readArtifact(readFileSync(artifact)));
-writeFileSync(indexPath, json);
-console.log(`base catalog index: ${count} item(s) -> ${indexPath}`);
+for (const name of ['query-api', 'admin-query'] satisfies Array<keyof typeof functions>) writeFileSync(`dist/${name}/${INDEX_FILE}`, json);
+console.log(`base catalog index: ${count} item(s)`);

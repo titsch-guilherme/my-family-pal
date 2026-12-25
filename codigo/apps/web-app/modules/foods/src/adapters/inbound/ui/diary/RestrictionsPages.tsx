@@ -63,7 +63,7 @@ export function RestrictionsPage() {
   const firstOpening = useFirstOpening();
   const topBar = <FoodBar title={t.restrictions.title} back={`${routes.diary.root()}${params.query()}`} />;
   if (query.isError) return <Screen centered gap={4} topBar={topBar}><EmptyState role="alert" tone="danger" title={t.common.loadError} /></Screen>;
-  if (!query.data || !params.context) return <Screen centered gap={4} topBar={topBar}><Loading /></Screen>;
+  if (!query.data || !params.context) return <Screen centered gap={4} topBar={topBar}><Loading what={t.restrictions.title} /></Screen>;
   const r = query.data;
   const context = params.context;
   const members = context.members ?? [];
@@ -142,7 +142,7 @@ export function DietPage() {
   const { query, action, save } = useSave(viewLink);
   const [choice, setChoice] = useState<string | null | undefined>(undefined);
   const topBar = <FoodBar title={t.restrictions.diet} back={viewLink} />;
-  if (!query.data) return <Screen centered gap={4} topBar={topBar}>{query.isError ? <EmptyState role="alert" tone="danger" title={t.common.loadError} /> : <Loading />}</Screen>;
+  if (!query.data) return <Screen centered gap={4} topBar={topBar}>{query.isError ? <EmptyState role="alert" tone="danger" title={t.common.loadError} /> : <Loading what={t.restrictions.title} />}</Screen>;
   const current = query.data.diet;
   const value = choice === undefined ? current : choice;
   const options = [{ id: '', label: t.restrictions.noDiet, hint: undefined }, ...DIETS.map((d) => ({ id: d.id, label: dietName(d.id), hint: DIET_HINTS[d.id]?.() }))];
@@ -183,7 +183,7 @@ export function AllergiesPage() {
   const { query, action, save } = useSave(viewLink);
   const [picked, setPicked] = useState<readonly string[] | null>(null);
   const topBar = <FoodBar title={t.restrictions.allergiesAndIntolerances} back={viewLink} />;
-  if (!query.data) return <Screen centered gap={4} topBar={topBar}>{query.isError ? <EmptyState role="alert" tone="danger" title={t.common.loadError} /> : <Loading />}</Screen>;
+  if (!query.data) return <Screen centered gap={4} topBar={topBar}>{query.isError ? <EmptyState role="alert" tone="danger" title={t.common.loadError} /> : <Loading what={t.restrictions.title} />}</Screen>;
   const current = query.data.restrictions;
   const value = picked ?? current;
   const changed = value.length !== current.length || value.some((id) => !current.includes(id));

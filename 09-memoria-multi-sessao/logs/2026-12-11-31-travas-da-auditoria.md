@@ -6,6 +6,7 @@ data: 2026-12-11
 executado_por: agente (Claude Code)
 pedido: 98-prompt/2026-12-11-003-revisao-critica-ep-22.md
 atualizado: 2026-12-11
+resumo: "Revisão crítica do EP-22 e travas na auditoria: prova de origem das capturas web, cobertura por cenário e `gate --fechamento`, `pre-voo`, `ligar` e `specs`, telas por plataforma e adiamentos com `DEC`, decisões nas specs, aviso no início da sessão, regras 18 e 19 do `AGENTS.md` (BKL-018 a BKL-028, `DEC-021`)"
 ---
 
 # Iteração 31 — Revisão crítica do EP-22 e travas na auditoria de desenvolvimento

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/ClearCheckedShoppingItems.v1.json",
+  "title": "ClearCheckedShoppingItems",
+  "description": "Apaga todos os comprados da lista; o que já foi comprado para a semana não é pedido de novo.",
+  "x-contract": {
+    "id": "CMD-ClearCheckedShoppingItems",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/ClearCheckedShoppingItems",
+    "authorization": "qualquer membro da família com conta, inclusive o dependente (RN-ALI-COMPRAS-013)",
+    "events": [
+      "EVT-ShoppingListUpdated"
+    ],
+    "requirements": [
+      "RF-ALI-COMPRAS-007"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "clear_checked_shopping_items",
+    "confirmation": "simple",
+    "description": "Apaga todos os comprados da lista; o que já foi comprado para a semana não é pedido de novo."
+  },
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "itemIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Item da lista (ULID)."
+        },
+        "minItems": 0,
+        "maxItems": 1000,
+        "description": "Itens apagados, para \"Desfazer\" (CMD-RestoreShoppingItems)."
+      }
+    },
+    "required": [
+      "itemIds"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "familyId"
+  ]
+}

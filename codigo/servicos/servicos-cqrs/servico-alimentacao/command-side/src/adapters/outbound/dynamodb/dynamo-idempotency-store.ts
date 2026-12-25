@@ -10,6 +10,17 @@ export const idempotencyItem = (record: IdempotencyRecord) => ({
   ...record,
 });
 
+/** The record as part of a transaction, always its last item. */
+export const idempotencyPut = (TableName: string, record: IdempotencyRecord, now: Date) => ({
+  Put: {
+    TableName,
+    Item: idempotencyItem(record),
+    // An expired key may still be in the table (DynamoDB TTL deletes late): the read ignores it, so the write takes it over.
+    ConditionExpression: 'attribute_not_exists(PK) OR expiresAt <= :nowSeconds',
+    ExpressionAttributeValues: { ':nowSeconds': Math.floor(now.getTime() / 1000) },
+  },
+});
+
 /**
  * Store `transactional`: só LÊ. A gravação acontece dentro da transação do repositório
  * (estado + outbox + idempotência), então o kit nunca chama `save` (ver `IdempotencyStore`).

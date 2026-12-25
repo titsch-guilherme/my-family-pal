@@ -120,6 +120,14 @@
         "kind",
         "quantity"
       ]
+    },
+    "locale": {
+      "type": "string",
+      "enum": [
+        "pt-BR",
+        "en-US"
+      ],
+      "description": "Idioma do app que registra (DEC-347, ADR-0075 opção D): o registro de um item do catálogo base guarda o nome nesse idioma (pt-BR quando o item tem tradução; senão o nome do USDA). Ausente: o nome do USDA. Alimentos da família têm um nome só."
     }
   },
   "required": [

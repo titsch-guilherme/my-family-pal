@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "Plano da primeira rodada de feedbacks: 69 itens em threads por módulo (DEC-522 a DEC-528)"
 ---
 # 2026-12-16: Plano da primeira rodada de feedbacks
 

@@ -11,7 +11,7 @@
     "consumers": [
       "servico-alimentacao",
       "servico-saude",
-      "api-agente"
+      "servico-tarefas-e-calendario"
     ],
     "requirements": [
       "RF-BKO-ACAO-002"

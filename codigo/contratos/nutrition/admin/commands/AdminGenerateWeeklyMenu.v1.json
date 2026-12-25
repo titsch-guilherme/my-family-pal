@@ -206,6 +206,14 @@
       "required": [],
       "description": "Opções da geração: incluir o lanche da noite (RN-ALI-CARDAPIO-003) e os pedidos pontuais vindos do assistente (`constraints`, IA-P-15; antes no backlog como BL-ALI-CARDAPIO-01)."
     },
+    "locale": {
+      "type": "string",
+      "enum": [
+        "pt-BR",
+        "en-US"
+      ],
+      "description": "Idioma do app que gera (DEC-1565, ADR-0075 opção D): o alimento do catálogo base marcado para uma refeição entra no cardápio com o nome nesse idioma (pt-BR quando o item tem tradução; senão o nome do USDA). Ausente: o nome do USDA. Alimentos da família têm um nome só."
+    },
     "reason": {
       "type": "object",
       "additionalProperties": false,

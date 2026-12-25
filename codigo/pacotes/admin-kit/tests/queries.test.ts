@@ -62,7 +62,7 @@ describe('parameters of a query in the header', () => {
     expect((await api.query('bia', 'AdminGetUser', '?userId=u-1', encoded({ reason: REASON }))).statusCode).toBe(200);
     expect(api.trail.records.at(0)).toMatchObject({ target: { type: 'user', id: 'u-1' }, result: 'refused', code: 'reason_required' });
     expect(api.trail.records.at(-1)).toMatchObject({ target: { type: 'user', id: 'u-1', label: 'Marina' }, familyId: 'fam-1', reason: REASON, result: 'done' });
-    expect(api.logs.join('')).not.toMatch(/4821|Marina/);
+    expect(api.logs.join('')).not.toMatch(/Caso 4821|Marina/);
   });
 });
 

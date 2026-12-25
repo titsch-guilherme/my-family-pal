@@ -6,6 +6,7 @@ data: 2026-12-06
 executado_por: responsável + agente de IA — reconstruído do git em 2026-12-07
 pedido: 98-prompt/2026-12-07-001-initial-review.md (bloco <segunda_iteracao>)
 atualizado: 2026-12-07
+resumo: "Estrutura de pastas, AGENTS.md, visão inicial"
 ---
 
 # Iteração 02 — Estrutura de pastas, AGENTS.md e visão inicial

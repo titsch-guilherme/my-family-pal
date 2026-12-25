@@ -4,11 +4,11 @@
 import type { CommandOutput } from '@mfp/service-kit';
 import { NotFoundError } from '@mfp/service-kit/errors';
 import { event } from '../domain/events.ts';
-import type { BaseFood, FamilyFood } from '../domain/food.ts';
-import { newRecipe, recomputeWithFood, updateRecipe, usesFood, type IngredientFood, type IngredientInput, type Recipe, type RecipeChanges, type RecipeFields } from '../domain/recipe.ts';
-import { ConcurrentUpdateError, type BaseCatalog, type Put, type StoredRecord, type WriteStore } from '../ports/write-store.ts';
+import { nameIn, type BaseFood, type FamilyFood, type Locale } from '../domain/food.ts';
+import { newRecipe, updateRecipe, type IngredientFood, type IngredientInput, type Recipe, type RecipeChanges, type RecipeFields } from '../domain/recipe.ts';
+import type { BaseCatalog, Put, StoredRecord, WriteStore } from '../ports/write-store.ts';
 import type { DomainEvent } from '../domain/events.ts';
-import { adultMember, run, type CommandEnvelope, type FollowUpPlan, type RunDeps } from './run.ts';
+import { adultMember, run, type CommandEnvelope, type RunDeps } from './run.ts';
 
 export interface RecipeDeps extends RunDeps {
   readonly baseCatalog: BaseCatalog<BaseFood>;
@@ -16,11 +16,14 @@ export interface RecipeDeps extends RunDeps {
 
 export interface CreateRecipeBody extends RecipeFields {
   readonly familyId: string;
+  /** Language of the app (DEC-347): ingredients from the base catalog keep the name in it. */
+  readonly locale?: Locale;
 }
 
 export interface UpdateRecipeBody extends RecipeChanges {
   readonly familyId: string;
   readonly recipeId: string;
+  readonly locale?: Locale;
 }
 
 export interface RecipeRef {
@@ -37,7 +40,7 @@ export const recipeEvent = (type: 'RecipeCreated' | 'RecipeUpdated' | 'RecipeDel
   event(type, { eventId: input.eventId, kind: 'recipe', aggregateId: input.recipeId, familyId: input.familyId, now: input.now, data: { recipeId: input.recipeId } });
 
 /**
- * The family's recipe set (cr01 ALI-006, DEC-338): every create or edit of a recipe and every food deletion writes this
+ * The family's recipe set (cr01 ALI-006, DEC-338): every create or edit of a recipe or composite food and every food deletion writes this
  * guard with its version, so the two never commit on a stale read. Without it, a recipe created while its ingredient
  * was being deleted kept an ingredient that no longer exists.
  */
@@ -53,21 +56,37 @@ export const listRecipes = async (store: WriteStore, familyId: string): Promise<
 
 /**
  * Foods of the ingredients: the family's copy, else the base item. A base item deactivated later stays valid in the
- * recipes that already use it (RN-ALI-RECEITA-005); a new ingredient must be active.
+ * recipes that already use it (RN-ALI-RECEITA-005); a new ingredient must be active. A base item is named in `locale`
+ * (DEC-347); without one, an ingredient of `existing` (id to name) keeps the name it was recorded with. `known` are
+ * foods just changed, not stored yet.
  */
-const loadFoods = async (deps: RecipeDeps, familyId: string, inputs: ReadonlyArray<IngredientInput>, existing: ReadonlySet<string>) => {
+export const loadFoods = async (
+  deps: Pick<RecipeDeps, 'store' | 'baseCatalog'>,
+  familyId: string,
+  inputs: ReadonlyArray<Pick<IngredientInput, 'foodId'>>,
+  existing: ReadonlyMap<string, string>,
+  { locale, known }: { readonly locale?: Locale | undefined; readonly known?: ReadonlyMap<string, IngredientFood> } = {},
+) => {
   const foods = new Map<string, IngredientFood>();
   for (const { foodId } of inputs) {
+    const changed = known?.get(foodId);
+    if (changed) {
+      foods.set(foodId, changed);
+      continue;
+    }
     const family = await deps.store.get<FamilyFood>(familyId, 'food', foodId);
     if (family) {
       foods.set(foodId, family.data);
       continue;
     }
     const base = await deps.baseCatalog.get(foodId);
-    if (base && (base.active || existing.has(foodId))) foods.set(foodId, base);
+    if (base && (base.active || existing.has(foodId))) foods.set(foodId, { ...base, name: locale ? nameIn(base, locale) : (existing.get(foodId) ?? base.name) });
   }
   return foods;
 };
+
+/** Ingredients a recipe or composite food has, with the name each was recorded with. */
+export const namesOf = (ingredients: Recipe['ingredients']): ReadonlyMap<string, string> => new Map(ingredients.map((i) => [i.foodId, i.name]));
 
 const loadRecipe = async (deps: RecipeDeps, ref: RecipeRef): Promise<StoredRecord<Recipe>> => {
   const found = await deps.store.get<Recipe>(ref.familyId, 'recipe', ref.recipeId);
@@ -83,7 +102,7 @@ export function recipeCommands(deps: RecipeDeps) {
     createRecipe: (env: CommandEnvelope, body: CreateRecipeBody): Promise<CommandOutput> =>
       run(deps, env, async () => {
         const member = await adultMember(deps, env.actor, body.familyId);
-        const foods = await loadFoods(deps, body.familyId, body.ingredients, new Set());
+        const foods = await loadFoods(deps, body.familyId, body.ingredients, new Map(), { locale: body.locale });
         const recipe = newRecipe({ recipeId: nextId(), familyId: body.familyId, fields: body, foods, createdBy: member.memberId, now: now() });
         return {
           puts: [putRecipe(recipe, 0), await recipeSetGuard(deps.store, body.familyId)],
@@ -99,7 +118,7 @@ export function recipeCommands(deps: RecipeDeps) {
         await adultMember(deps, env.actor, body.familyId);
         const found = await loadRecipe(deps, body);
         const inputs = body.ingredients ?? found.data.ingredients;
-        const foods = await loadFoods(deps, body.familyId, inputs, new Set(found.data.ingredients.map((i) => i.foodId)));
+        const foods = await loadFoods(deps, body.familyId, inputs, namesOf(found.data.ingredients), { locale: body.locale });
         const recipe = updateRecipe(found.data, body, foods, now());
         return {
           puts: [putRecipe(recipe, found.version), await recipeSetGuard(deps.store, body.familyId)],
@@ -123,61 +142,3 @@ export function recipeCommands(deps: RecipeDeps) {
 }
 
 export type RecipeCommands = ReturnType<typeof recipeCommands>;
-
-/** Recipes recomputed in the food command's own transaction: 2 items each, within DynamoDB's 100 (DEC-338). */
-export const RECIPES_PER_TRANSACTION = 40;
-
-const recomputed = async (deps: RecipeDeps, food: FamilyFood, stored: StoredRecord<Recipe>): Promise<{ put: Put; event: DomainEvent }> => {
-  const others = await loadFoods(
-    deps,
-    food.familyId,
-    stored.data.ingredients.filter((i) => i.foodId !== food.foodId),
-    new Set(stored.data.ingredients.map((i) => i.foodId)),
-  );
-  const recipe = recomputeWithFood(stored.data, food, others, deps.clock.now());
-  return { put: putRecipe(recipe, stored.version), event: recipeEvent('RecipeUpdated', { eventId: deps.ids.next(), familyId: food.familyId, recipeId: recipe.recipeId, now: deps.clock.now() }) };
-};
-
-/**
- * RN-ALI-RECEITA-005: when a food of the family changes, the recipes that use it are recomputed. The first
- * `RECIPES_PER_TRANSACTION` go in the food command's own transaction; the rest, if any, in follow-up commits right
- * after it, each read fresh (cr01 ALI-001: a food in 49 or more recipes passed the 100 items of one transaction).
- */
-export async function recipesAfterFoodChange(
-  deps: RecipeDeps,
-  food: FamilyFood,
-): Promise<{ puts: Put[]; events: DomainEvent[]; followUp?: (commit: (plan: FollowUpPlan) => Promise<void>) => Promise<void> }> {
-  const using = (await listRecipes(deps.store, food.familyId)).filter((r) => usesFood(r.data, food.foodId));
-  const inline = await Promise.all(using.slice(0, RECIPES_PER_TRANSACTION).map((stored) => recomputed(deps, food, stored)));
-  const rest = using.slice(RECIPES_PER_TRANSACTION).map((r) => r.id);
-  return {
-    puts: inline.map((r) => r.put),
-    events: inline.map((r) => r.event),
-    ...(rest.length === 0 ? {} : { followUp: (commit) => recomputeLater(deps, food, rest, commit) }),
-  };
-}
-
-const FOLLOW_UP_ATTEMPTS = 3;
-
-async function recomputeLater(deps: RecipeDeps, food: FamilyFood, recipeIds: ReadonlyArray<string>, commit: (plan: FollowUpPlan) => Promise<void>) {
-  for (let i = 0; i < recipeIds.length; i += RECIPES_PER_TRANSACTION) {
-    const chunk = recipeIds.slice(i, i + RECIPES_PER_TRANSACTION);
-    for (let attempt = 1; ; attempt += 1) {
-      // Fresh state: a later change of the food recomputes everything again, and a deleted food has no recipes left.
-      const current = await deps.store.get<FamilyFood>(food.familyId, 'food', food.foodId);
-      if (!current) return;
-      const stored = (await Promise.all(chunk.map((id) => deps.store.get<Recipe>(food.familyId, 'recipe', id)))).filter(
-        (r): r is StoredRecord<Recipe> => r !== undefined && usesFood(r.data, food.foodId),
-      );
-      const parts = await Promise.all(stored.map((r) => recomputed(deps, current.data, r)));
-      try {
-        await commit({ puts: parts.map((p) => p.put), events: parts.map((p) => p.event) });
-        break;
-      } catch (error) {
-        // A recipe edited meanwhile was recomputed by that edit with the current food: nothing is lost by moving on.
-        if (!(error instanceof ConcurrentUpdateError)) throw error;
-        if (attempt >= FOLLOW_UP_ATTEMPTS) break;
-      }
-    }
-  }
-}

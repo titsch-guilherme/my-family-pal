@@ -46,12 +46,6 @@
               <div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Sua sessão terminou. Entre de novo.</p></div>
             </div>
           </sc-if>
-          <sc-if value="{{isBlocked}}">
-            <div class="mfp-banner mfp-banner--warning" role="alert">
-              <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
-              <div class="mfp-banner__content"><p class="mfp-banner__title">Conta bloqueada</p><p class="mfp-banner__body">Fale com o suporte do My Family Pal.</p></div>
-            </div>
-          </sc-if>
           <sc-if value="{{isDev}}">
             <div class="mfp-banner mfp-banner--warning" role="alert">
               <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
@@ -116,7 +110,6 @@ class Component extends DCLogic {
       ['carregando', 'Entrando (aguardando o Google)'],
       ['erro', 'Falha de login (rede ou provedor)'],
       ['sessao', 'Sessão terminou'],
-      ['bloqueada', 'Conta bloqueada pelo backoffice'],
       ['devRestrito', 'Ambiente dev · conta não convidada (RF-IDF-AUTH-009)']
     ];
     return {
@@ -125,11 +118,10 @@ class Component extends DCLogic {
       onState: (e) => this.setState({ state: e.target.value }),
       isError: state === 'erro',
       isSession: state === 'sessao',
-      isBlocked: state === 'bloqueada',
       isDev: state === 'devRestrito',
       isLoading: state === 'carregando',
       notLoading: state !== 'carregando',
-      tbc: ({ bloqueada: 'canal de suporte' })[state] || '',
+      tbc: '',
       googleHref: keep(state === 'comFamilia' || state === 'sessao' ? '../../../../_arquivo/0-prototipo-inicial/Main.dc.html' : '../Termos/Termos.dc.html?state=primeiroAcesso')
     };
   }

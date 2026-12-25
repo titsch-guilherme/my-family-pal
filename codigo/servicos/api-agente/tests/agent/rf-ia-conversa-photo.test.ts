@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MAX_PHOTO_BYTES } from '../../src/domain/photo.ts';
+import type { StreamEvent } from '../../src/domain/stream-event.ts';
 import type { PhotoStore } from '../../src/ports/photo-store.ts';
 import { conversationOf, makeChat, textOf } from '../chat.ts';
 import { contractErrors, streamErrors } from '../contract.ts';
@@ -37,6 +38,7 @@ const withPhotos = async (model = new ScriptedModel(), overrides: Parameters<typ
   const photos = new FakePhotos();
   return { photos, chat: await makeChat(model, { photos, ...overrides }) };
 };
+const partsOf = (events: readonly StreamEvent[]) => events.flatMap((event) => (event.type === 'part.added' ? [event.part] : []));
 const asDependent = { members: { read: () => Promise.resolve({ ...GUILHERME, role: 'dependent' as const }) } };
 
 describe('RF-IA-CONVERSA-014 Foto na conversa', () => {
@@ -71,10 +73,12 @@ describe('RF-IA-CONVERSA-014 Foto na conversa', () => {
   });
 
   it('[RF-IA-CONVERSA-014] C05 Foto de embalagem', async () => {
-    const { chat, photos } = await withPhotos(new ScriptedModel(call('search_foods', { text: 'aveia em flocos' }), say('Encontrei a aveia em flocos.')), {
+    const both = { calls: [['search_foods', { text: 'aveia em flocos' }], ['lookup_food_by_barcode', {}]] as const };
+    const { chat, photos } = await withPhotos(new ScriptedModel(both, say('Encontrei a aveia em flocos.')), {
       service: () => Response.json({ items: [{ foodId: 'food-1', name: 'Aveia em flocos' }] }),
     });
-    const { events } = await chat.send({ text: 'o que é isto?', attachmentId: photos.put('photo-1') });
+    const { events } = await chat.send({ text: 'o que é isto?', attachmentId: photos.put('photo-1') }, 'guilherme', { 'x-client-platform': 'android' });
+    expect(partsOf(events)).toEqual([{ type: 'device_action', action: 'open_barcode_scanner', labelKey: 'assistant.card.openScanner', state: 'available' }]);
     expect(chat.calls).toMatchObject([{ query: 'SearchFoods', params: { text: 'aveia em flocos' } }]);
     expect(textOf(events)).toBe('Encontrei a aveia em flocos.');
   });
@@ -155,5 +159,33 @@ describe('RF-IA-RECEITA-001 Criar uma receita a partir de foto ou de texto', () 
     }
     expect(await chat.list()).toEqual([]);
     expect(chat.model.requests).toEqual([]);
+  });
+});
+
+describe('RF-IA-RECEITA-001 Escolher a foto', () => {
+  const toolsOf = ({ model }: { readonly model: ScriptedModel }) => model.requests[0]?.tools.map(({ name }) => name);
+
+  it('answers with the button that opens the camera or the gallery', async () => {
+    const { chat } = await withPhotos(new ScriptedModel(call('pick_photo', {}), say('Escolha a foto da receita.')));
+    const { events } = await chat.send('quero criar uma receita por foto');
+    expect(events.flatMap(streamErrors)).toEqual([]);
+    const button = { type: 'device_action', action: 'pick_photo', labelKey: 'assistant.card.pickPhoto', state: 'available' };
+    expect(partsOf(events)).toEqual([button]);
+    const read = await chat.read(conversationOf(events));
+    expect(contractErrors('GetConversation', read)).toEqual([]);
+    expect(read.messages[1].parts.at(-1)).toEqual(button);
+    expect(chat.calls).toEqual([]);
+  });
+
+  it('is only for adults, and only where there are photos', async () => {
+    const adult = await withPhotos(new ScriptedModel(say('Oi.')));
+    await adult.chat.send('oi');
+    expect(toolsOf(adult.chat)).toContain('pick_photo');
+    const dependent = await withPhotos(new ScriptedModel(say('Oi.')), asDependent);
+    await dependent.chat.send('oi');
+    expect(toolsOf(dependent.chat)).not.toContain('pick_photo');
+    const without = await makeChat(new ScriptedModel(say('Oi.')));
+    await without.send('oi');
+    expect(toolsOf(without)).not.toContain('pick_photo');
   });
 });

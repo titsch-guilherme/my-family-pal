@@ -93,6 +93,20 @@ describe('RF-ALI-MACRO-002 Definir a meta de macros de um dependente', () => {
     expect(screen.getByRole('link', { name: 'Definir em gramas' })).toBeTruthy();
   });
 
+  it('quem é responsável vê quem alterou a meta do dependente e quando; a de outro adulto segue sem a linha (DIV-1340)', async () => {
+    const state = createFakeFoodsState();
+    const targets = state.diary.targets.guilherme!.targets!;
+    const history = [{ targets, changedBy: 'marina', changedAt: '2026-11-20T16:10:00-03:00' }];
+    state.diary.targets.lia = { targets, history };
+    state.diary.targets.marina = { targets, history };
+    await renderFoods('/diary/targets?member=lia', { state });
+    expect(await screen.findByText('Última alteração: 20 nov · Marina')).toBeTruthy();
+    cleanup();
+    await renderFoods('/diary/targets?member=marina', { state });
+    await screen.findByText('Meta diária');
+    expect(screen.queryByText(/^Última alteração/)).toBeNull();
+  });
+
   it('[RF-ALI-MACRO-002] C03 Dependente com conta vinculada', async () => {
     const h = await renderFoods('/diary/targets/edit', { persona: 'dependent' });
     await screen.findByRole('button', { name: 'Salvar' });

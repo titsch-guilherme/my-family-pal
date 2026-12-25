@@ -71,7 +71,7 @@ describe('arrangeNavItems', () => {
     }));
     const { primary, secondary } = arrangeNavItems(items);
     expect(primary).toHaveLength(5);
-    expect(primary[0]?.id).toBe('assistant');
-    expect(secondary).toHaveLength(4);
+    expect(primary[0]?.id).toBe(items.at(-1)?.id);
+    expect(secondary).toHaveLength(items.length - 5);
   });
 });

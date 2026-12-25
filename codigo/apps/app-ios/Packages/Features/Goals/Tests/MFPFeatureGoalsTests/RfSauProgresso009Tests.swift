@@ -12,6 +12,9 @@ private let waist = MeasureKey.catalog("circumference-waist")
 
 /// Each scenario runs with imperial units in its own task: the other suites, in parallel, keep the app's.
 @MainActor @Suite struct RfSauProgresso009Tests {
+    // The number format follows the texts of the app, which follow the language of the Mac.
+    init() { T.portuguese = true }
+
     @Test("[RF-SAU-PROGRESSO-009] C01 Objetivo de peso em libras") func goalInPounds() async throws {
         try await UnitsInUse.$override.withValue(.imperial) {
             #expect(GFmt.entry(82.4, .bodyWeight, "kg") == "181,7 lb")

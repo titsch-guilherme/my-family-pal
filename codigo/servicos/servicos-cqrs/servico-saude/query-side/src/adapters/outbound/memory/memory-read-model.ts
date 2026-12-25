@@ -1,4 +1,5 @@
 import { SESSION_HEADER, type AnyDoc, type DocKind, type DocMap, type FamilyDirectory, type SessionHeader } from '../../../domain/model.ts';
+import type { Reveal } from '../../../domain/reveal.ts';
 import { DirectoryConflictError, type DocProgress, type ReadModelRepository, type StoredDirectory, type WriteModelSource } from '../../../ports/read-model.ts';
 
 const key = (familyId: string, kind: DocKind, id: string) => `${familyId}|${kind}|${id}`;
@@ -60,6 +61,17 @@ export class MemoryReadModel implements ReadModelRepository {
   deleteDirectory(familyId: string): Promise<void> {
     this.directories.delete(familyId);
     return Promise.resolve();
+  }
+
+  readonly reveals = new Map<string, Reveal>();
+
+  async putReveal(reveal: Reveal) {
+    const k = `${reveal.familyId}|${reveal.memberId}|${reveal.operatorId}`;
+    if ((this.reveals.get(k)?.revealedUntil ?? '') < reveal.revealedUntil) this.reveals.set(k, reveal);
+  }
+
+  async getReveal(familyId: string, memberId: string, operatorId: string) {
+    return this.reveals.get(`${familyId}|${memberId}|${operatorId}`);
   }
 }
 

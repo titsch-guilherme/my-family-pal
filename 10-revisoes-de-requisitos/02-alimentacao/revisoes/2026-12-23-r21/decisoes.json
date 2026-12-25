@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-23-r21",
+  "gerado_em": "2026-12-23T13:23:51",
+  "exportado_em": "2026-12-24T11:51:22Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado em cartão na thread \"Colocar os nomes em português na main\" em 2026-12-24 11:51 UTC (\"Aprovar\"). Arquivo montado pela thread a partir dessa aprovação, com o único item para decidir da rodada.",
+  "itens": {
+    "CAP:catalogo-de-alimentos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7703d1e659d4c6e5",
+      "tipo": "CAP",
+      "id": "CAP-ALI-ALIMENTO",
+      "titulo": "catalogo-de-alimentos"
+    }
+  }
+}

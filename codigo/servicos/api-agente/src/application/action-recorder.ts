@@ -7,7 +7,7 @@ import type { ToolOutcome } from '../ports/tools.ts';
 
 export interface Actor {
   readonly caller: Pick<Caller, 'userId'>;
-  readonly member: MemberContext;
+  readonly member: Omit<MemberContext, 'familyName'>;
   readonly conversationId: string;
 }
 

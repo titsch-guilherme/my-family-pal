@@ -9,6 +9,8 @@ export interface Operation {
   readonly reasonRequired: (input: object) => boolean;
   readonly twoStep: boolean;
   readonly recentSignIn: boolean;
+  /** No client but the dashboard may call it: an AI client must not approve its own request (RN-BKO-MCP-002). */
+  readonly dashboardOnly: boolean;
   /** Schema of the body (commands) or of the query string (queries). */
   readonly input: JsonSchema;
   /** Schema of the parameters a query takes in a header, because the URL reaches the logs (DEC-437). */
@@ -28,6 +30,8 @@ export interface AdminContract {
   readonly oneOf?: ReadonlyArray<JsonSchema>;
   readonly 'x-contract'?: { readonly id: string; readonly headerParams?: { readonly params: ReadonlyArray<string> } };
   readonly 'x-admin': { readonly roles: ReadonlyArray<string>; readonly reason: string; readonly confirmation: string; readonly recentPasskey: boolean };
+  /** `tool: null`: an operation of the dashboard only. */
+  readonly 'x-mcp': { readonly tool: string | null };
 }
 
 interface ConditionalParams {
@@ -49,6 +53,7 @@ const policyOf = (contract: AdminContract): Omit<Operation, 'input'> => ({
   reasonRequired: reasonRule(contract),
   twoStep: contract['x-admin'].confirmation === 'two-step',
   recentSignIn: contract['x-admin'].recentPasskey,
+  dashboardOnly: contract['x-mcp'].tool === null,
 });
 
 /** Only the named properties. The missing reason has a code of its own (`reason_required`), so no schema requires it. */

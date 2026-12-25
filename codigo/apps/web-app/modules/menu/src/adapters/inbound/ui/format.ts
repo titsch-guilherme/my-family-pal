@@ -2,9 +2,10 @@
 // macro bar and the service's warning codes (DEC-104).
 
 import type { Macro } from '@mfp/ui';
-import { effectiveUnits, getMemberPreferences, shownFood, uiLocale } from '@mfp/web-navigation';
+import { effectiveUnits, fromSi, getMemberPreferences, shownFood, uiLocale } from '@mfp/web-navigation';
 import { addDays, daysBetween, parseWarning, type FoodServing, type Macros, type Meal, type MenuWarning, type Member } from '../../../domain/menu.ts';
 import { ALLERGENS, DIETS, MEASURE_KINDS, RESTRICTIONS, UNIVERSAL_MEASURES } from '../../../domain/reference-names.generated.ts';
+import type { ShoppingAmount } from '../../../domain/shopping.ts';
 import { t } from './texts.ts';
 
 const lang = () => uiLocale();
@@ -67,6 +68,35 @@ export function foodPortion({ quantity, measureName }: FoodServing): string {
   // A measure of the food has its own name; a kind or a universal one comes as an id, in the language of the app.
   const known = [...MEASURE_KINDS, ...UNIVERSAL_MEASURES].some((m) => m.id === measureName);
   return `${num(quantity)} ${known ? nameIn([...MEASURE_KINDS, ...UNIVERSAL_MEASURES], measureName).toLocaleLowerCase(lang()) : measureName}`;
+}
+
+/** Plural of a measure in the UI language ("grande" → "grandes", "porção" → "porções"); sizes and compound names stay as they are in en-US. */
+function plural(name: string): string {
+  if (name.includes(' ') || /s$/.test(name)) return name;
+  if (lang() === 'en-US') return /^(small|medium|large|custom)$/.test(name) ? name : `${name}s`;
+  if (/ão$/.test(name)) return name.replace(/ão$/, 'ões');
+  if (/[rz]$/.test(name)) return `${name}es`;
+  return /l$/.test(name) ? name.replace(/l$/, 'is') : `${name}s`;
+}
+
+/** Rounded up to a multiple of `step`; the noise of adding decimals does not count as more. */
+const upTo = (value: number, step: number) => Math.ceil(value / step - 1e-6) * step;
+
+/**
+ * An amount easy to buy, always rounded up (RN-ALI-COMPRAS-006): "2 grandes", "325 g", "1,4 kg", or "30,9 oz" in the
+ * units of the preferences.
+ */
+export function shoppingAmount({ value, unit, measure }: ShoppingAmount): string {
+  if (measure) {
+    const quantity = upTo(measure.quantity, 1);
+    const kind = MEASURE_KINDS.some((m) => m.id === measure.measureName);
+    const name = kind ? nameIn(MEASURE_KINDS, measure.measureName).toLocaleLowerCase(lang()) : measure.measureName;
+    return `${num(quantity)} ${quantity === 1 ? name : plural(name)}`;
+  }
+  const { food } = effectiveUnits(getMemberPreferences().preferences.units?.value ?? null, lang());
+  if (food === 'us') return `${num(upTo(fromSi(value, unit === 'mL' ? 'fl oz' : 'oz'), 0.1), 1)} ${unit === 'mL' ? t.nutrition.unitFlOz : t.nutrition.unitOz}`;
+  const rounded = upTo(value, 5);
+  return rounded < 1000 ? `${num(rounded)} ${unit}` : `${num(upTo(value / 1000, 0.01))} ${unit === 'mL' ? 'L' : 'kg'}`;
 }
 
 /** The bar of the meal card: share of the calories of protein, carbs and fat (as the prototype's aria-label). */

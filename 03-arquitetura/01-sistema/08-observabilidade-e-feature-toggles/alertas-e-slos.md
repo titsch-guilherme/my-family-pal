@@ -3,7 +3,7 @@ id: ARQ-OBS-ALERTAS
 status: aprovado
 deriva_de: [ARQ-OBS, 02-requisitos-nao-funcionais/01-sistema/observabilidade, 02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia, 02-requisitos-nao-funcionais/01-sistema/desempenho]
 afeta: [servicos-cqrs, api-agente, app-android, app-ios, web-app, web-admin-app, landing-page]
-atualizado: 2026-12-14
+atualizado: 2026-12-24
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
@@ -39,12 +39,13 @@ Com baixo volume, o orçamento de erro é estatisticamente instável: usar os SL
 | Crítico | Synthetics falhando | 2 execuções consecutivas falhas em landing, `/app`, `/api/health` ou `/agent/health` |
 | Crítico | DLQ com mensagens | `ApproximateNumberOfMessagesVisible` > 0 por 5 min em qualquer DLQ (um alarme por DLQ, só em `prod`; ADR-0073) |
 | Crítico | DynamoDB throttling / erros de sistema | Sem alarme próprio (ADR-0073): chega como erro de Lambda ou 5xx da API; dashboard "Mensageria e dados" |
-| Crítico | Orçamento | AWS Budgets por conta (`dev` US$ 20/mês, `prod` US$ 50/mês; RNF-CUSTOS-009): alerta em 50% (informativo), 80% (alto) e 100% (crítico) do real e 100% do previsto (RNF-CUSTOS-003); Cost Anomaly Detection (RNF-CUSTOS-004) |
+| Crítico | Orçamento | AWS Budgets por conta (`dev` US$ 40/mês, `prod` US$ 50/mês; RNF-CUSTOS-009): alerta em 50% (informativo), 80% (alto) e 100% (crítico) do real e 100% do previsto (RNF-CUSTOS-003); Cost Anomaly Detection (RNF-CUSTOS-004) |
 | Alto | Lambda erros | `Errors` > 0 em 5 min na conta em `prod`, > 2 em `dev` (métrica sem dimensão; ADR-0073); a função aparece no dashboard "Visão geral" |
 | Alto | Lambda throttles | `Throttles` > 0 por 5 min na conta (ADR-0073) |
 | Alto | Idade de mensagem SQS | Sem alarme próprio (ADR-0073): consumidor que falha ou é estrangulado aciona os alarmes de Lambda; dashboard "Mensageria e dados" |
 | Alto | EventBridge | `FailedInvocations` > 0 por 5 min na conta (ADR-0073) |
 | Alto | Assistente: falha de ferramenta | `ToolCall outcome=error` > 10% por 15 min |
+| Alto | Assistente: proposta salva pela metade | Log `proposal.not_undone` do `api-agente` > 0 em 5 min: um command da proposta falhou e o que já tinha sido salvo não pôde ser desfeito ([ADR-0054](../02-decisoes-adr/0054-propostas-do-assistente-com-salvamento-atomico.md) §5) |
 | Alto | Assistente: custo LLM | `LlmEstimatedCostUsd` diário > limite configurado; `FamiliesOverLlmCap` > 0 (famílias que atingiram o teto de US$ 3/mês, RNF-CUSTOS-006); `AWS/Bedrock` throttling |
 | Médio | Latência | p95 de queries > 1 s por 15 min; assistente primeiro token p95 > 6 s |
 | Médio | Cognito/Auth | Pico de falhas de login; falha de Lambda de trigger entra no alarme de erros de Lambda da conta (ADR-0073) |
@@ -72,7 +73,7 @@ O responsável pediu um dashboard para acompanhar custos, "na área de admin ou 
 
 | Peça | Onde | O que mostra |
 |---|---|---|
-| **AWS Budgets** | Criados na conta `mfp-management` (pagadora), um por conta | Real × orçamento (`dev` US$ 20, `prod` US$ 50) e previsão do mês; alertas da seção 2 |
+| **AWS Budgets** | Criados na conta `mfp-management` (pagadora), um por conta | Real × orçamento (`dev` US$ 40, `prod` US$ 50) e previsão do mês; alertas da seção 2 |
 | **Cost Explorer** + *cost allocation tags* `env` e `component` (RNF-CUSTOS-005) | `mfp-management`; acesso de leitura das contas membro ao próprio custo habilitado | Custo diário/mensal por conta, por serviço AWS e por componente; base para a camada 2 |
 | **Cost Anomaly Detection** | `mfp-management`, monitor por conta e por tag `component` | Picos (RNF-CUSTOS-004) |
 | **CloudWatch dashboard "Custos"** | `mfp-prod` (e widgets equivalentes no dashboard 1 de `dev`), região `us-east-1` | (a) `AWS/Billing` `EstimatedCharges` por serviço — métrica publicada só em `us-east-1` e na conta pagadora, lida por widget entre contas (CloudWatch cross-account); como a região primária é `us-east-1` ([ADR-0002](../02-decisoes-adr/0002-regiao-aws-primaria.md)), não há widget entre regiões; (b) custo do LLM do `api-agente` via EMF: `LlmTokens`, `LlmEstimatedCostUsd` por dia e acumulado no mês, **custo médio por família ativa** contra a meta (US$ 1) e o teto (US$ 3) de RNF-CUSTOS-006, `FamiliesOverLlmCap` e distribuição (p50/p95/máx.) do custo por família; (c) linhas de referência com o orçamento da conta |

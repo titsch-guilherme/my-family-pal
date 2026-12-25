@@ -6,6 +6,7 @@ data: 2026-12-08
 executado_por: Claude (Sonnet 5.5)
 pedido: "registrar as configurações dos CLIs gcloud, AWS e Firebase para o ambiente dev"; depois "my-family-pal para prod nos dois, criar my-family-pal-dev para dev"
 atualizado: 2026-12-08
+resumo: "Contas e projetos dos ambientes: conta AWS de `dev`, projetos Google/Firebase `my-family-pal` (prod) e `my-family-pal-dev` (dev), `.firebaserc`"
 ---
 
 # Iteração 16 — Contas e projetos dos ambientes (AWS, Google Cloud, Firebase)

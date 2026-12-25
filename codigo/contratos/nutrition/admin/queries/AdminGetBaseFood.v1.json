@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://my-family-pal.com/contracts/nutrition/admin/queries/AdminGetBaseFood.v1.json",
   "title": "AdminGetBaseFood",
-  "description": "Item do catálogo base com todos os campos e o histórico de versões (operador, canal, lote, campos antes e depois, motivo).",
+  "description": "Item do catálogo base com todos os campos e o histórico de versões (operador, canal, lote, campos antes e depois, motivo); a carga do repositório aparece com o canal `system`.",
   "x-contract": {
     "id": "QRY-AdminGetBaseFood",
     "service": "nutrition",
@@ -54,6 +54,12 @@
           "minLength": 1,
           "maxLength": 64,
           "description": "Identificador opaco (ULID)."
+        },
+        "cursor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "description": "Cursor opaco da próxima página."
         }
       },
       "required": [
@@ -105,9 +111,7 @@
             "name": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 80,
-              "pattern": "^\\S(.*\\S)?$",
-              "description": "1 a 80 caracteres, sem espaços nas pontas."
+              "maxLength": 200
             },
             "brand": {
               "type": "string",
@@ -239,13 +243,13 @@
                   "name": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 40,
+                    "maxLength": 60,
                     "pattern": "^\\S(.*\\S)?$",
-                    "description": "1 a 40 caracteres, sem espaços nas pontas."
+                    "description": "1 a 60 caracteres, sem espaços nas pontas."
                   },
                   "baseAmount": {
                     "type": "number",
-                    "maximum": 5000,
+                    "maximum": 10000,
                     "multipleOf": 0.01,
                     "exclusiveMinimum": 0,
                     "description": "Equivalência em g (sólido) ou mL (líquido)."
@@ -319,7 +323,8 @@
                 "enum": [
                   "web",
                   "api",
-                  "mcp"
+                  "mcp",
+                  "system"
                 ]
               },
               "batchId": {
@@ -382,7 +387,20 @@
             ]
           },
           "minItems": 0,
-          "maxItems": 200
+          "maxItems": 100
+        },
+        "nextCursor": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "description": "Cursor opaco da próxima página."
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [

@@ -2,6 +2,7 @@
 
 import type { FailedInvite } from './notices.ts';
 import type { WeekMenu } from './meals.ts';
+import type { OwnGoal, OwnPlan, OwnTargets } from './own-home.ts';
 import type { PanelMember } from './panel.ts';
 import type { HomeHealthSummary, HomeNutritionSummary } from './summaries.ts';
 
@@ -34,6 +35,12 @@ export interface HomeGateway {
   nutritionSummary(familyId: string, period: SummaryPeriod, call?: Call): Promise<HomeNutritionSummary>;
   /** QRY-GetHomeHealthSummary. */
   healthSummary(familyId: string, period: SummaryPeriod, call?: Call): Promise<HomeHealthSummary>;
+  /** QRY-GetMemberMacroTargets with the history, for the dependent's own Home (RF-IDF-MEMBRO-005). */
+  ownTargets(familyId: string, memberId: string, call?: Call): Promise<OwnTargets>;
+  /** QRY-ListGoals, the active ones. */
+  ownGoals(familyId: string, memberId: string, call?: Call): Promise<readonly OwnGoal[]>;
+  /** QRY-GetWorkoutPlan. */
+  ownPlan(familyId: string, memberId: string, call?: Call): Promise<OwnPlan>;
   /** Own conversations with the assistant (QRY-ListConversations); `undefined` while the service does not serve it (INI-P-10). */
   ownConversations(call?: Call): Promise<number | undefined>;
 }

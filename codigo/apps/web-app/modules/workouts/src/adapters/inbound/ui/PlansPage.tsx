@@ -3,15 +3,15 @@
 // member's free workouts, at /workouts/plans. Choosing opens the plan's sheet; the owner may delete a saved plan.
 
 import { Avatar, Dialog, Screen, Sheet, listItemClass, ListItemContent, ListItemIcon, useSnackbar } from '@mfp/ui';
-import { routes, uiLocale } from '@mfp/web-navigation';
+import { routes } from '@mfp/web-navigation';
 import { retryLateMember } from '@mfp/web-networking';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { useLibraryUseCases, useProtoState } from '../../../di/workouts-dependencies.tsx';
-import type { FreeWorkout, Household, Member, PlanSummary } from '../../../domain/workouts.ts';
+import { compareInstants, type FreeWorkout, type Household, type Member, type PlanSummary } from '../../../domain/workouts.ts';
 import { DumbbellIcon, LoadState, PlanIcon, keys, memberParam, nameOf, toneOf, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
-import { dot, duration, lastDone, weekdayName } from './library-format.ts';
+import { mediumDate, dot, duration, lastDone, weekdayName } from './library-format.ts';
 import { t } from './texts.ts';
 
 const ROOT = routes.workouts.root();
@@ -26,7 +26,6 @@ export function planSummaryText(p: PlanSummary): string {
 }
 
 /** "2 de nov." / "Nov 2". */
-const savedDate = (iso: string): string => new Intl.DateTimeFormat(uiLocale(), { day: 'numeric', month: 'short' }).format(new Date(iso));
 
 /** "8 exercícios · cerca de 1 h 05 · ontem". */
 export const freeWorkoutMeta = (w: FreeWorkout, today: string): string => dot(exercisesText(w.exerciseCount), t.workouts.aboutDuration(duration(w.estimatedMinutes)), lastDone(w.lastSessionAt, today) ?? t.workouts.notDoneYet);
@@ -121,7 +120,7 @@ export function PlansPage() {
                         <ListItemContent
                           leading={who ? <Avatar name={who.displayName} tone={toneOf(hh, who)} /> : undefined}
                           title={p.name}
-                          meta={dot(who ? nameOf(hh, who) : null, planSummaryText(p), t.workouts.savedOn(savedDate(p.updatedAt)))}
+                          meta={dot(who ? nameOf(hh, who) : null, planSummaryText(p), t.workouts.savedOn(mediumDate(p.updatedAt)))}
                         />
                       </button>
                     </li>
@@ -165,7 +164,7 @@ export function PlansPage() {
         {shown ? (
           <div className="tp-form">
             <p className="mfp-text-body-sm mfp-text-secondary" style={{ margin: 0 }}>
-              {dot(own ? t.health.memberYou : (owner(shown)?.displayName ?? null), planSummaryText(shown), t.workouts.savedOn(savedDate(shown.updatedAt)))}
+              {dot(own ? t.health.memberYou : (owner(shown)?.displayName ?? null), planSummaryText(shown), t.workouts.savedOn(mediumDate(shown.updatedAt)))}
             </p>
             <ol className="tp-plan-sheet__days">
               {shown.positions
@@ -238,7 +237,7 @@ export function PlansPage() {
 }
 
 /** The workouts done last come first; the ones never done after them, in their order. */
-const recentFirst = (a: FreeWorkout, b: FreeWorkout): number => (b.lastSessionAt ?? '').localeCompare(a.lastSessionAt ?? '');
+const recentFirst = (a: FreeWorkout, b: FreeWorkout): number => !a.lastSessionAt || !b.lastSessionAt ? Number(!!b.lastSessionAt) - Number(!!a.lastSessionAt) : compareInstants(b.lastSessionAt, a.lastSessionAt);
 
 /** Treinos livres: the member's workouts outside the active plan (RF-SAU-TREINO-017, -018). */
 export function FreeWorkouts(props: { readonly household: Household; readonly member: Member; readonly workouts: ReadonlyArray<FreeWorkout>; readonly today: string; readonly hint?: boolean; readonly children?: ReactNode }) {

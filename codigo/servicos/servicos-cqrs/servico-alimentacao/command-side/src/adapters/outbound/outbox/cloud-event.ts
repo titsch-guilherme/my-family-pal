@@ -1,5 +1,5 @@
 import type { CloudEvent } from '@mfp/contracts';
-import type { DomainEvent } from '../../../domain/events.ts';
+import { NO_FAMILY, type DomainEvent } from '../../../domain/events.ts';
 import type { EventMetadata } from '../../../ports/write-store.ts';
 import { SERVICE_NAME, SERVICE_SLUG } from '../../../service-info.ts';
 
@@ -27,7 +27,7 @@ export const toCloudEvent = (event: DomainEvent, meta: EventMetadata): CloudEven
   data: event.data,
 });
 
-/** Outbox item in the `-write` table: `PK=FAMILY#<familyId>`, `SK=EVENT#<ulid>`. */
+/** Outbox item in the `-write` table: `PK=FAMILY#<familyId>` (`CATALOG#events` for the base catalog), `SK=EVENT#<ulid>`. */
 export interface OutboxItem {
   readonly PK: string;
   readonly SK: string;
@@ -38,7 +38,7 @@ export interface OutboxItem {
 }
 
 export const toOutboxItem = (cloudEvent: CloudEvent, now: Date): OutboxItem => ({
-  PK: `FAMILY#${cloudEvent.familyid}`,
+  PK: cloudEvent.familyid === NO_FAMILY ? 'CATALOG#events' : `FAMILY#${cloudEvent.familyid}`,
   SK: `EVENT#${cloudEvent.id}`,
   entity: 'Event',
   detailType: cloudEvent.type,

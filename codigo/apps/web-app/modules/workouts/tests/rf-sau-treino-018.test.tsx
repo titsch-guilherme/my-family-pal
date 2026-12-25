@@ -90,4 +90,20 @@ describe('RF-SAU-TREINO-018', () => {
     const saved = within(await screen.findByRole('list', { name: 'Planos guardados da família' }));
     expect(saved.getByRole('button', { name: /^Corpo todo.*Theo/ })).toBeTruthy();
   });
+
+  it('[RF-SAU-TREINO-018] C01 Tela de planos de treino: os treinos livres feitos por último vêm primeiro, pelo instante', async () => {
+    // 22:00 in São Paulo is after 23:00 UTC of the same date.
+    const done = (workoutId: string, performedAt: string) => ({ sessionId: `s-${workoutId}`, memberId: GUILHERME, workoutId, workoutName: null, performedAt, planPosition: null, exercises: [] });
+    await renderWorkouts('/workouts/plans', {
+      variant: 'planos',
+      protoStates: false,
+      edit: (f) => {
+        f.state.library.plans = f.state.library.plans.map((p) => ({ ...p, active: false }));
+        f.state.library.sessions = [done('w-push-1', '2026-12-05T23:00:00Z'), done('w-legs-1', '2026-12-05T22:00:00-03:00')];
+      },
+    });
+    const rows = within(await screen.findByRole('list', { name: 'Treinos livres' })).getAllByRole('listitem').map((x) => x.textContent);
+    expect(rows[0]).toContain('Pernas 1');
+    expect(rows[1]).toContain('Empurrar 1');
+  });
 });

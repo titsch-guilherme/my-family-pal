@@ -6,6 +6,7 @@ data: 2026-12-07
 executado_por: responsável + agente de IA — reconstruído em 2026-12-07
 pedido: 98-prompt/2026-12-07-001-initial-review.md (bloco <terceira_iteracao>)
 atualizado: 2026-12-07
+resumo: "Protótipo de autenticação, convite e aceite"
 ---
 
 # Iteração 04 — Fluxo de autenticação, convite e aceite (protótipo 1)

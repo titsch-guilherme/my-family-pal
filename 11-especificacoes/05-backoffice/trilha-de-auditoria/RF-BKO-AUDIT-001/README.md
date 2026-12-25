@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-AUDIT-001
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/trilha-de-auditoria]
 afeta: [servico-identidade-familia, servico-alimentacao, servico-saude, web-admin-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-AUDIT-001 — Registrar leituras e ações de todos os canais

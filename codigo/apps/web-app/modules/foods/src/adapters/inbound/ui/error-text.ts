@@ -31,6 +31,14 @@ export function commandErrorText(code: string | undefined, details: readonly str
       return t.foods.errorBarcodeTaken;
     case 'food-in-recipe':
       return t.foods.errorInRecipes(joinNames(details.map((name) => `“${name}”`)));
+    case 'food-in-composite':
+      return t.foods.errorInComposites(joinNames(details.map((name) => `“${name}”`)));
+    case 'composite-cycle':
+      return t.foods.errorCompositeCycle;
+    case 'composite-food':
+      return t.foods.errorCompositeFood;
+    case 'serving-too-large':
+      return t.foods.errorServingTooLarge;
     case 'already-in-family':
       return t.foods.alreadyInFamily;
     default:

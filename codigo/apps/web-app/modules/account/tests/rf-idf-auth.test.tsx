@@ -115,6 +115,35 @@ describe('RF-IDF-AUTH-008 Sair da conta', () => {
     await waitFor(() => expect(session.getSnapshot().status).toBe('anonymous'));
   });
 
+  it('[RF-IDF-AUTH-008] C01 se a leitura da conta falha, o perfil avisa com "Tentar de novo" e volta quando a leitura volta', async () => {
+    let down = true;
+    await renderAccount('/account/profile', createFakeAccountState(), {
+      getMyContext: async () => {
+        if (down) throw new HttpError({ kind: 'http', status: 503, correlationId: 'test' });
+        return { userId: 'u-guilherme', displayName: 'Guilherme', family: null };
+      },
+    });
+    expect((await screen.findByRole('alert')).textContent).toContain('Não foi possível abrir sua conta');
+    // Nothing that depends on the account: neither the family line nor the deletion.
+    expect(screen.queryByText('nenhuma ainda')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Excluir conta' })).toBeNull();
+    down = false;
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }));
+    expect(await screen.findByText(/^Guilherme/)).toBeTruthy();
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Excluir conta' })).toBeTruthy();
+  });
+
+  it('[RF-IDF-AUTH-008] C01 sem ter lido a conta, dá para sair', async () => {
+    const { session } = await renderAccount('/account/profile', createFakeAccountState(), {
+      getMyContext: async () => Promise.reject(new HttpError({ kind: 'network', correlationId: 'test' })),
+    });
+    await screen.findByRole('alert');
+    fireEvent.click(screen.getByRole('button', { name: 'Sair da conta' }));
+    fireEvent.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Sair da conta' }));
+    await waitFor(() => expect(session.getSnapshot().status).toBe('anonymous'));
+  });
+
   it('[RF-IDF-AUTH-008] com família, o perfil é o do membro', async () => {
     await renderAccount('/account/profile', withFamily());
     expect(await where()).toBe('/family/members/m-1');

@@ -96,6 +96,7 @@ private fun DiaryDetail(title: String, memberId: String, date: String, viewModel
     LaunchedEffect(memberId, date) { viewModel.load(memberId, date) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
+    CollectEffects(viewModel.effects, snackbar)
     FoodsFrame(title = title, snackbar = snackbar) {
         when (val s = state) {
             Load.Loading -> FoodsLoading()
@@ -118,11 +119,11 @@ fun MealDetailRoute(memberId: String, date: String, meal: String, viewModel: Dia
         FoodsFrame(title = stringResource(R.string.nav_diary), snackbar = remember { SnackbarHostState() }) { FoodsLoadError(null) }
         return
     }
-    DiaryDetail(DiaryFormat.mealName(res, m), memberId, date, viewModel) { day, diary -> MealDetail(day, diary, m) }
+    DiaryDetail(DiaryFormat.mealName(res, m), memberId, date, viewModel) { day, diary -> MealDetail(day, diary, m, viewModel::canChange) }
 }
 
 @Composable
-private fun MealDetail(day: DiaryViewModel.Day, diary: FoodDiary, meal: Meal) {
+private fun MealDetail(day: DiaryViewModel.Day, diary: FoodDiary, meal: Meal, canChange: () -> Boolean) {
     val res = LocalContext.current.resources
     val navigator = LocalMfpNavigator.current
     val entries = diary.entries.filter { it.meal == meal }
@@ -179,7 +180,7 @@ private fun MealDetail(day: DiaryViewModel.Day, diary: FoodDiary, meal: Meal) {
     if (day.canLog) {
         MfpButton(
             stringResource(R.string.diary_add_to_meal),
-            { navigator.navigate(MfpRoute.DiaryAdd(day.memberId, day.date.toString(), meal.wire)) },
+            { if (canChange()) navigator.navigate(MfpRoute.DiaryAdd(day.memberId, day.date.toString(), meal.wire)) },
             Modifier.fillMaxWidth(),
             style = MfpButtonStyle.Outline,
         )

@@ -6,6 +6,7 @@ data: 2026-12-12
 executado_por: agente (Claude Code, Mac do responsável, worktree hopeful-turing-1d0ac4)
 pedido: thread "Projeto para criar app de gestão familiar" ([prompt](../../98-prompt/2026-12-12-001-alimentacao-lifesum.md))
 atualizado: 2026-12-12
+resumo: "Módulo 02 (alimentação) com base no Lifesum: 71 RFs, 5 artefatos, contratos `nutrition`, ADR-0046 a 0050, 7 componentes, 7 telas e 3 fluxos; rodadas r01 a r05, módulo aprovado em 2026-12-13 (71 RFs prontos)"
 ---
 
 # Iteração 34 — Módulo 02 (alimentação): requisitos, contratos, ADRs, design system e protótipos com base no Lifesum

@@ -6,6 +6,7 @@ data: 2026-12-07
 executado_por: responsável + Claude (claude.ai) — reconstruído do git em 2026-12-07
 pedido: (sem prompt registrado em 98-prompt)
 atualizado: 2026-12-07
+resumo: "Design system: paleta sálvia/rosé"
 ---
 
 # Iteração 03 — Design system: paleta sálvia/rosé e backup dos artefatos

@@ -3,7 +3,7 @@ id: RNF-MCPBKO
 status: proposto
 deriva_de: [02-requisitos-nao-funcionais/README, 02-requisitos-nao-funcionais/01-sistema/README, 01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp, ADR-0062]
 afeta: [mcp-backoffice]
-atualizado: 2026-12-13
+atualizado: 2026-12-24
 ---
 # mcp-backoffice
 
@@ -11,7 +11,7 @@ Servidor MCP do backoffice em `admin.my-family-pal.com/mcp` (`admin.dev.my-famil
 
 | ID | Requisito | Métrica | Meta (proposta) | Verificação | restringe | Status |
 |---|---|---|---|---|---|---|
-| RNF-MCPBKO-SEG-001 | Só tokens do pool do backoffice, emitidos para o servidor e para clientes cadastrados | Tokens indevidos aceitos | 0: recusa token do pool das famílias, de outro app client, sem o escopo `admin-api/mcp`, vencido ou com assinatura inválida; 401 com `resource_metadata` | Testes negativos de autorização na CI | RNF-SEG-015, RNF-ADMIN-SEG-005 | proposto |
+| RNF-MCPBKO-SEG-001 | Só tokens do pool do backoffice, emitidos para o servidor e para clientes cadastrados | Tokens indevidos aceitos | 0: recusa token do pool das famílias, de outro app client, sem o escopo `<endereço do MCP>/use` ou sem o servidor como destino (DEC-1463), vencido ou com assinatura inválida; 401 com `resource_metadata` | Testes negativos de autorização na CI | RNF-SEG-015, RNF-ADMIN-SEG-005 | proposto |
 | RNF-MCPBKO-SEG-002 | Nenhuma escrita sem a segunda etapa | Escritas sem confirmação | 0; id de confirmação de uso único, 5 min, preso a operador, operação e parâmetros; irreversíveis só com passkey de até 5 min | Testes de contrato de todas as ferramentas de escrita (gerados do catálogo) | RNF-AGENTE-SEG-* (mesmo princípio) | proposto |
 | RNF-MCPBKO-SEG-003 | Sem credencial própria para dados | Chamadas à API sem o token do operador | 0; o servidor não tem papel de IAM nem segredo com acesso a dados das famílias | Revisão do IaC e teste de que a API recebe o `sub` do operador | RNF-SEG-008 | proposto |
 | RNF-MCPBKO-SEG-004 | Conteúdo das famílias tratado como dado | Comportamento | Texto vindo dos dados volta como conteúdo estruturado; casos de injeção no conjunto de testes não disparam escrita | Conjunto de testes de injeção (sem modelo: verifica que nada é executado sem confirmação) | RNF-AGENTE-SEG-006 | proposto |

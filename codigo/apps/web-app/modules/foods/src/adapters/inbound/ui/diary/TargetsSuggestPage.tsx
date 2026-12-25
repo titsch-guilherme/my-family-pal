@@ -120,7 +120,7 @@ export function TargetsSuggestPage() {
     );
   }
   if (prefillQuery.isError) return <Screen centered gap={4} topBar={topBar}><EmptyState role="alert" tone="danger" title={t.common.loadError} /></Screen>;
-  if (!prefill || !context) return <Screen centered gap={4} topBar={topBar}><Loading /></Screen>;
+  if (!prefill || !context) return <Screen centered gap={4} topBar={topBar}><Loading what={t.targets.title} /></Screen>;
 
   const result = calc.data;
   const suggested = result?.problem ? undefined : result?.suggested;
@@ -276,7 +276,7 @@ export function TargetsSuggestPage() {
             </Button>
           </section>
         ) : calc.isFetching && !result ? (
-          <Loading />
+          <Loading what={t.targets.title} />
         ) : null}
       </div>
       {action.error ? <Banner tone="danger" role="alert">{commandErrorText(action.error)}</Banner> : null}

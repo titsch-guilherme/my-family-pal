@@ -1,6 +1,6 @@
 // The health part of the Home (RN-INI-PAINEL-005, -006, -008, -009): what the plan asked on each day and whether it was
 // done. Pure functions over the read model; every date is a local date of whoever is using the app.
-import { daysBetween, localDateOf, weekdayOf } from './local-date.ts';
+import { compareInstants, daysBetween, localDateOf, weekdayOf } from './local-date.ts';
 import type { Plan, PlanLog, PlanPeriod, SessionHeader } from './model.ts';
 import { WEEKDAYS } from './model.ts';
 import { nextInCycle } from './views.ts';
@@ -56,7 +56,7 @@ const inForce = (t: MemberTraining, date: string): PlanPeriod => {
 };
 
 const latest = (sessions: ReadonlyArray<SessionHeader>): SessionHeader | undefined =>
-  [...sessions].sort((a, b) => a.performedAt.localeCompare(b.performedAt) || a.createdAt.localeCompare(b.createdAt)).at(-1);
+  [...sessions].sort((a, b) => compareInstants(a.performedAt, b.performedAt) || a.createdAt.localeCompare(b.createdAt)).at(-1);
 
 /** The contract takes `performedAt` with any offset, so instants are compared, not their text. */
 const startedBy = (since: string | null, session: SessionHeader): boolean => since === null || Date.parse(since) <= Date.parse(session.performedAt);

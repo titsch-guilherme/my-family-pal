@@ -110,8 +110,15 @@
           "maxLength": 120
         },
         "createdAt": {
-          "type": "string",
-          "format": "date-time"
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "status": {
           "type": "string",
@@ -119,6 +126,10 @@
             "active",
             "blocked"
           ]
+        },
+        "hasActiveAdmin": {
+          "type": "boolean",
+          "description": "Falso quando nenhum administrador com conta ativa e não bloqueada pode cuidar da família (RF-BKO-VISAO-003 C03)."
         },
         "block": {
           "oneOf": [
@@ -197,6 +208,20 @@
                   "pending"
                 ]
               },
+              "accountStatus": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "active",
+                      "blocked"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "userId": {
                 "oneOf": [
                   {
@@ -251,6 +276,7 @@
               "kind",
               "role",
               "status",
+              "accountStatus",
               "userId",
               "guardians"
             ]
@@ -323,6 +349,7 @@
         "name",
         "createdAt",
         "status",
+        "hasActiveAdmin",
         "block",
         "members",
         "invites"

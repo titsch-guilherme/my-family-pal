@@ -1,6 +1,9 @@
 package com.myfamilypal.feature.family
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import com.myfamilypal.core.common.MfpResult
@@ -9,6 +12,7 @@ import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.family.adapters.inbound.AddMemberRoute
 import com.myfamilypal.feature.family.adapters.inbound.AddMemberViewModel
 import com.myfamilypal.feature.family.adapters.inbound.FamilyBaseViewModel
 import com.myfamilypal.feature.family.adapters.inbound.FamilyData
@@ -27,6 +31,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowLooper
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
@@ -143,5 +148,29 @@ class RfAppDados006Test {
         compose.waitForIdle()
         assertTrue(count("Bia") > 0, "Bia on the list")
         assertEquals(shownBefore, count("Marina"), "the others stay")
+    }
+
+    /** DIV-1183: the notice stayed on the form, without the name, and held the way back until it went away. */
+    @Test
+    fun `(RF-APP-DADOS-006) C02 A lista ja tinha itens - the invite notice shows on Familia, with the name, and the form closes at once`() {
+        val w = World()
+        val list = FamilyViewModel(w.useCases, w.data)
+        val add = AddMemberViewModel(w.useCases, testConfig)
+        var adding by mutableStateOf(true)
+        val leaves = object : MfpNavigator {
+            override fun navigate(route: MfpRoute) = Unit
+            override fun back() { adding = false }
+        }
+        compose.setContent {
+            CompositionLocalProvider(LocalMfpNavigator provides leaves) { MfpTheme { if (adding) AddMemberRoute(add) else FamilyRoute(list) } }
+        }
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+        compose.runOnUiThread { add.setName("Rafa"); add.submit() }
+        // Under a second: the notice itself stays for 4 s.
+        repeat(10) { compose.mainClock.advanceTimeBy(50); ShadowLooper.idleMainLooper() }
+        assertFalse(adding, "the form closed")
+        assertEquals(1, count("Convite pronto para Rafa."))
+        assertTrue(count("Marina") > 0, "over the list")
     }
 }

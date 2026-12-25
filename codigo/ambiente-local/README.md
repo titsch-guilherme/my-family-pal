@@ -93,13 +93,14 @@ pnpm local:up --profile hybrid-dev --api dev  # web-app local, login real e a AP
 | Borda local (como `my-family-pal.com`) | `http://localhost:4000/` (landing), `/app/` (web-app), `/api/...` (serviços), `/agent/...` (assistente) |
 | Backoffice (como `admin.my-family-pal.com`) | `http://admin.localhost:4000/` (se o navegador não resolver `*.localhost`, o gateway também atende em `http://localhost:4001/`) |
 | Emissor OIDC local (login) | `http://localhost:4010/mfp-local` (os apps chegam a ele pela borda: `/oauth2/authorize`, `/oauth2/token`, `/logout`, os mesmos caminhos do login gerenciado do Cognito) |
-| `web-app` shell / remotes (dev servers) | `3000` / `3101`–`3109` (`account` … `assistant`) |
+| `web-app` shell / remotes (dev servers) | `3000` / `3101`–`3111` (`account` … `tasks`) |
 | `web-admin-app` (Vite) | `3200` |
 | `landing-page` (Vite) | `3300` (porta fixa, `strictPort`) |
 | `api-agente` (contrato AgentCore) | `8080` (`GET /ping`, `POST /invocations`) |
 | `servico-identidade-familia` command / query | `4110` / `4111` |
 | `servico-alimentacao` command / query | `4120` / `4121` |
 | `servico-saude` command / query | `4130` / `4131` |
+| `servico-tarefas-e-calendario` command / query | `4140` / `4141` |
 | `_template-servico` command / query | `4190` / `4191` (o padrão do template, `3000`/`3001`, colide com o shell do `web-app`) |
 | DynamoDB Local | `8000` |
 | ElasticMQ (API SQS / interface) | `9324` / `9325` |

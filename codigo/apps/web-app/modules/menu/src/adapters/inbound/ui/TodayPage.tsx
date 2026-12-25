@@ -25,7 +25,7 @@ export function TodayPage() {
   if (context.isPending || thisWeek.isPending || nextWeek.isPending) {
     return (
       <Screen centered gap={4} topBar={topBar}>
-        <Loading />
+        <Loading shape="day" />
       </Screen>
     );
   }

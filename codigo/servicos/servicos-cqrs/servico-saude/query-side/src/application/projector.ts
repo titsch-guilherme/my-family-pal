@@ -1,5 +1,6 @@
 import type { CloudEvent } from '@mfp/contracts';
-import type { AnyDoc, DirectoryMember, DocKind, FamilyDirectory } from '../domain/model.ts';
+import type { AccessState, AnyDoc, DirectoryMember, DocKind, FamilyDirectory } from '../domain/model.ts';
+import { revealOf } from '../domain/reveal.ts';
 import { DirectoryConflictError, type ReadModelRepository, type WriteModelSource } from '../ports/read-model.ts';
 import { SERVICE_SLUG } from '../service-info.ts';
 
@@ -23,7 +24,9 @@ const touched = (name: string, data: Data): { refs: Ref[]; memberKinds: DocKind[
     case 'CustomExerciseUpdated':
       return { refs: ids('EXERCISE', str(data, 'exerciseId')), memberKinds: [] };
     case 'CustomExerciseDeleted':
-      return { refs: [...ids('EXERCISE', str(data, 'exerciseId')), ...strs(data, 'removedFromWorkoutIds').map((id) => ['WORKOUT', id] as Ref)], memberKinds: [] };
+      return { refs: [...ids('EXERCISE', str(data, 'exerciseId')), ...ids('VIDEO', str(data, 'exerciseId')), ...strs(data, 'removedFromWorkoutIds').map((id) => ['WORKOUT', id] as Ref)], memberKinds: [] };
+    case 'ExerciseVideoSet':
+      return { refs: ids('VIDEO', str(data, 'exerciseId')), memberKinds: [] };
     case 'WorkoutCreated':
     case 'WorkoutUpdated':
       return { refs: ids('WORKOUT', str(data, 'workoutId')), memberKinds: [] };
@@ -77,8 +80,21 @@ const clean = (doc: AnyDoc): AnyDoc => {
   return rest as unknown as AnyDoc;
 };
 
+const ACCESS_EVENTS: ReadonlySet<string> = new Set(['UserBlocked', 'UserUnblocked', 'FamilyBlocked', 'FamilyUnblocked']);
+
+/** Blocks and unblocks (RN-BKO-ACAO-003): the older of two events never wins over the newer, whatever else changed meanwhile. */
+const applyAccessEvent = (directory: FamilyDirectory, name: string, data: Data, at: string): FamilyDirectory | 'unchanged' => {
+  const access = { blocked: name === 'UserBlocked' || name === 'FamilyBlocked', updatedAt: at };
+  const isLate = (current: { readonly access?: AccessState | undefined }): boolean => (current.access?.updatedAt ?? '') > at;
+  if (name === 'FamilyBlocked' || name === 'FamilyUnblocked') return isLate(directory) ? 'unchanged' : { ...directory, access };
+  const member = directory.members.find((m) => m.memberId === str(data, 'memberId') && m.userId === str(data, 'userId'));
+  if (!member || isLate(member)) return 'unchanged';
+  return { ...directory, members: directory.members.map((m) => (m === member ? { ...m, access } : m)) };
+};
+
 /** Members of the family as this service needs them (RN-IDF-MEMBRO-012): kind, role, linked account and state. */
 const applyFamilyEvent = (directory: FamilyDirectory, name: string, data: Data, at: string): FamilyDirectory | 'unchanged' => {
+  if (ACCESS_EVENTS.has(name)) return applyAccessEvent(directory, name, data, at);
   const memberId = str(data, 'memberId');
   const current = memberId ? directory.members.find((m) => m.memberId === memberId) : undefined;
   if (current && current.updatedAt > at) return 'unchanged';
@@ -93,10 +109,13 @@ const applyFamilyEvent = (directory: FamilyDirectory, name: string, data: Data, 
       const role = str(data, 'role');
       return upsert({ kind, role: kind === 'dependent' ? null : role === 'admin' ? 'admin' : 'member', userId: str(data, 'userId') ?? null, status: 'active' });
     }
-    case 'AccountLinkedToMember':
-      return current ? upsert({ userId: str(data, 'userId') ?? null }) : 'unchanged';
+    case 'AccountLinkedToMember': {
+      const userId = str(data, 'userId') ?? null;
+      // Another account starts clean; the same one, delivered again, keeps the block that came after it.
+      return current ? upsert({ userId, ...(current.userId === userId ? {} : { access: undefined }) }) : 'unchanged';
+    }
     case 'AccountUnlinkedFromMember':
-      return current ? upsert({ userId: null }) : 'unchanged';
+      return current ? upsert({ userId: null, access: undefined }) : 'unchanged';
     case 'DependentConvertedToAdult':
       return current ? upsert({ kind: 'adult', role: 'member', userId: str(data, 'userId') ?? current.userId }) : 'unchanged';
     case 'MemberRoleChanged':
@@ -116,7 +135,8 @@ const MAX_ATTEMPTS = 3;
 /**
  * Idempotent projector. Health events: re-reads from the write model the documents the event touched and moves the
  * read model forward (a deleted document leaves a tombstone), so duplicates and out-of-order deliveries converge on
- * the current state. Identity events (`mfp.family.*`): keeps the family projection used to authorize.
+ * the current state. Identity events (`mfp.family.*`): keeps the family projection used to authorize
+ * and the reveals of the operators (RN-BKO-VISAO-005).
  */
 export const createProjector = (read: ReadModelRepository, source: WriteModelSource) => {
   const resync = async (familyId: string, kind: DocKind, id: string) => {
@@ -133,14 +153,21 @@ export const createProjector = (read: ReadModelRepository, source: WriteModelSou
 
   const projectFamily = async (event: CloudEvent): Promise<ProjectionOutcome> => {
     const name = nameOf(event.type);
-    const familyId = event.familyid;
+    const data = (event.data ?? {}) as Data;
+    if (name === 'SensitiveDataRevealed') {
+      const reveal = revealOf(event.familyid, data);
+      if (!reveal) return 'ignored';
+      await read.putReveal(reveal);
+      return 'applied';
+    }
+    // The events of an account belong to no family; the ones that matter here say which one it is in.
+    const familyId = str(data, 'familyId') ?? event.familyid;
     if (name === 'FamilyDeleted') {
       await read.deleteDirectory(familyId);
       return 'applied';
     }
     for (let attempt = 1; ; attempt += 1) {
       const stored = await read.getDirectory(familyId);
-      const data = (event.data ?? {}) as Data;
       const next = applyFamilyEvent(stored?.directory ?? { familyId, members: [] }, name, data, event.time ?? new Date(0).toISOString());
       if (next === 'unchanged') return 'ignored';
       try {

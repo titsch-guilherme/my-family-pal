@@ -5,7 +5,11 @@ import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.contracts.AggregateVersion
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.async
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.currentTime
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 
 /** ADR-0078 (DEC-900): reads of many documents carry the versions this run wrote of the kinds they read. */
@@ -53,5 +57,95 @@ class ReadYourWritesTest {
         assertEquals(50, taken.size)
         assertEquals(AggregateVersion("session/s-1", 2), taken.last())
         assertEquals("session/s-12", taken.first().aggregateId)
+    }
+
+    private fun ReadYourWrites.wrote(id: String, version: Int) = record(listOf(AggregateVersion(id, version)))
+
+    @Test
+    fun `(RNF-CQRS-CONS-001) ADR-0078 a command sent while the read waits - the next read asks for the newest version (DIV-552)`() = runTest {
+        val versions = ReadYourWrites()
+        versions.wrote("f-1", 1)
+        var projected = 0
+        val asked = mutableListOf<Int?>()
+        val answer = async {
+            versions.read("f-1") { minVersion ->
+                asked += minVersion
+                if (projected < (minVersion ?: 0)) behind else MfpResult.Success("v$projected")
+            }
+        }
+        advanceTimeBy(500)
+        // The rename lands between the two reads: the projection has the creation, not the rename.
+        versions.wrote("f-1", 2)
+        projected = 1
+        advanceTimeBy(1_000)
+        projected = 2
+        assertEquals(MfpResult.Success("v2"), answer.await())
+        assertEquals(listOf<Int?>(1, 2, 2), asked)
+        assertEquals(null, versions.minVersion("f-1"))
+    }
+
+    @Test
+    fun `(RNF-CQRS-CONS-001) ADR-0078 a command that lands while a read travels makes its answer old (DIV-552)`() = runTest {
+        for (first in listOf(1, null)) {
+            val versions = ReadYourWrites()
+            first?.let { versions.wrote("f-1", it) }
+            val asked = mutableListOf<Int?>()
+            val answer = versions.read("f-1") { minVersion ->
+                asked += minVersion
+                if (minVersion == 2) MfpResult.Success("new") else MfpResult.Success("old").also { versions.wrote("f-1", 2) }
+            }
+            assertEquals(MfpResult.Success("new"), answer)
+            assertEquals(listOf(first, 2), asked)
+            assertEquals(null, versions.minVersion("f-1"))
+        }
+    }
+
+    @Test
+    fun `(RNF-CQRS-CONS-001) ADR-0078 the answer is old too when another read already waited for the new version (DIV-552)`() = runTest {
+        val versions = ReadYourWrites()
+        versions.wrote("f-1", 1)
+        val answers = mutableListOf<CompletableDeferred<String>>()
+        suspend fun slow() = MfpResult.Success(CompletableDeferred<String>().also { answers += it }.await())
+        val one = async { versions.read("f-1") { slow() } }
+        val many = async { versions.readMany({ true }) { slow() } }
+        runCurrent()
+        versions.wrote("f-1", 2)
+        assertEquals(MfpResult.Success("members"), versions.read("f-1") { MfpResult.Success("members") })
+        assertEquals(null, versions.minVersion("f-1"))
+        answers.toList().forEach { it.complete("old") }
+        runCurrent()
+        assertEquals(4, answers.size)
+        answers.drop(2).forEach { it.complete("new") }
+        assertEquals(MfpResult.Success("new"), one.await())
+        assertEquals(MfpResult.Success("new"), many.await())
+    }
+
+    @Test
+    fun `(RNF-CQRS-CONS-001) ADR-0078 a write that lands while the list waits or travels is asked for too (DIV-552)`() = runTest {
+        val versions = ReadYourWrites()
+        versions.wrote("wo-1", 1)
+        val asked = mutableListOf<String>()
+        val answer = async {
+            versions.readMany({ true }) { pending ->
+                asked += ReadYourWrites.versionsParam(pending)
+                if (asked.size == 2) versions.wrote("wo-1", 3)
+                if (asked.size == 1) behind else MfpResult.Success(asked.size)
+            }
+        }
+        runCurrent()
+        versions.wrote("wo-2", 1)
+        assertEquals(MfpResult.Success(3), answer.await())
+        assertEquals(listOf("wo-1:1", "wo-1:1,wo-2:1", "wo-2:1,wo-1:3"), asked)
+        assertEquals(listOf(null, null), listOf(versions.minVersion("wo-1"), versions.minVersion("wo-2")))
+    }
+
+    @Test
+    fun `(RNF-CQRS-CONS-001) ADR-0078 another error is not waited on and keeps the version`() = runTest {
+        val versions = ReadYourWrites()
+        versions.wrote("f-1", 2)
+        val refused = MfpResult.Failure(MfpError.Forbidden("not-a-family-member"))
+        assertEquals(refused, versions.read<String>("f-1") { refused })
+        assertEquals(2, versions.minVersion("f-1"))
+        assertEquals(0L, currentTime)
     }
 }

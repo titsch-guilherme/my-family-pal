@@ -270,10 +270,10 @@ describe('areas by role', () => {
   };
 
   it('[RF-BKO-ACESSO-007] C01 Frontend esconde o que o papel não permite: the menu follows the matrix of the module', async () => {
-    expect(await menuOf(['platform-admin'])).toEqual(['Busca', 'Catálogo', 'Uso do assistente', 'Operadores']);
-    expect(await menuOf(['support'])).toEqual(['Busca', 'Catálogo', 'Uso do assistente']);
-    expect(await menuOf(['catalog-curator'])).toEqual(['Catálogo']);
-    expect(await menuOf(['catalog-curator', 'read-only'])).toEqual(['Busca', 'Catálogo', 'Uso do assistente']);
+    expect(await menuOf(['platform-admin'])).toEqual(['Busca', 'Catálogo', 'Uso do assistente', 'Trilha', 'Operadores']);
+    expect(await menuOf(['support'])).toEqual(['Busca', 'Catálogo', 'Uso do assistente', 'Trilha']);
+    expect(await menuOf(['catalog-curator'])).toEqual(['Catálogo', 'Trilha']);
+    expect(await menuOf(['catalog-curator', 'read-only'])).toEqual(['Busca', 'Catálogo', 'Uso do assistente', 'Trilha']);
   });
 
   it('[RF-BKO-ACESSO-007] C02 API recusa mesmo sem a tela: a role taken away meanwhile shows the refusal, and nothing changes', async () => {

@@ -105,6 +105,10 @@
             "multipleOf": 0.01,
             "exclusiveMinimum": 0,
             "description": "Quantidade na medida escolhida (positiva, até duas casas)."
+          },
+          "flexible": {
+            "type": "boolean",
+            "description": "O cardápio pode mudar a quantidade deste ingrediente para chegar à meta de cada membro (RN-ALI-RECEITA-014). Ausente: não. Só vale para alimento com calorias; nos outros é ignorado."
           }
         },
         "required": [
@@ -125,6 +129,14 @@
       "minimum": 1,
       "maximum": 600,
       "description": "Tempo de preparo em minutos (RN-ALI-RECEITA-002)."
+    },
+    "locale": {
+      "type": "string",
+      "enum": [
+        "pt-BR",
+        "en-US"
+      ],
+      "description": "Idioma do app (DEC-347, ADR-0075 opção D): ingredientes do catálogo base guardam o nome nesse idioma (pt-BR quando o item tem tradução; senão o nome do USDA). Ausente: o nome do USDA."
     },
     "reason": {
       "type": "object",

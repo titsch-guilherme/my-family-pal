@@ -8,21 +8,35 @@ on:
   pull_request:
   push:
     branches: [main]
+    # The list of the `Paths` step, which decides on pull requests: change both together.
+    paths:
+      - codigo/contratos/**
+      - codigo/package.json
+      - codigo/pnpm-workspace.yaml
+      - codigo/pnpm-lock.yaml
+      - codigo/tsconfig.base.json
+      - codigo/.nvmrc
+      # Read by the tests: the exercise catalog and the sample answers of the assistant.
+      - 01-requisitos-funcionais/_artefatos/catalogo-de-exercicios/catalogo-de-exercicios.json
+      - 01-requisitos-funcionais/_artefatos/dados-de-exemplo/04-assistente-ia.json
+      - .github/workflows/ci-contratos.yml
+      - .github/actions/node-setup/**
 
 permissions:
   contents: read
 
 concurrency:
+  # A pull request keeps only its latest run. On main one run goes on and one waits: a newer merge takes the place of the
+  # waiting one and holds its changes too. The one going on is not cancelled, or frequent merges would never let one end.
   group: ci-contratos-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  changes:
-    name: changes
+  # One job: a separate one to read the paths and another to report would each wait for a runner of their own (DEC-1691).
+  resultado:
+    name: resultado
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      contracts: ${{ steps.filter.outputs.contracts }}
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -34,37 +48,18 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" != "pull_request" ]; then echo "contracts=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           changed=$(git diff --name-only "$BASE" HEAD)
-          if echo "$changed" | grep -qE '^(codigo/contratos/|codigo/(package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml|tsconfig\.base\.json|\.nvmrc)$|\.github/workflows/ci-contratos\.yml$|\.github/actions/node-setup/)'; then
+          if echo "$changed" | grep -qE '^(codigo/contratos/|codigo/(package\.json|pnpm-workspace\.yaml|pnpm-lock\.yaml|tsconfig\.base\.json|\.nvmrc)$|01-requisitos-funcionais/_artefatos/(catalogo-de-exercicios/catalogo-de-exercicios|dados-de-exemplo/04-assistente-ia)\.json$|\.github/workflows/ci-contratos\.yml$|\.github/actions/node-setup/)'; then
             echo "contracts=true" >> "$GITHUB_OUTPUT"
           else
             echo "contracts=false" >> "$GITHUB_OUTPUT"
           fi
-
-  verify:
-    name: verify
-    needs: [changes]
-    if: needs.changes.outputs.contracts == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/node-setup
+        if: steps.filter.outputs.contracts == 'true'
       - name: Typecheck
+        if: ${{ !cancelled() && steps.filter.outputs.contracts == 'true' }}
         working-directory: codigo/contratos
         run: pnpm run typecheck
       - name: Schemas compile (Ajv 2020)
-        if: always()
+        if: ${{ !cancelled() && steps.filter.outputs.contracts == 'true' }}
         working-directory: codigo/contratos
         run: pnpm run test
-
-  resultado:
-    name: resultado
-    if: always()
-    needs: [changes, verify]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Report
-        run: |
-          echo "changes: ${{ needs.changes.result }}, verify: ${{ needs.verify.result }}"
-          test "${{ needs.changes.result }}" = "success"
-          case "${{ needs.verify.result }}" in success|skipped) ;; *) exit 1 ;; esac

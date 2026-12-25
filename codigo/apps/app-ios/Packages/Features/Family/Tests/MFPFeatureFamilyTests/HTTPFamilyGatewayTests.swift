@@ -1,5 +1,6 @@
 import Foundation
 import MFPNetworking
+import MFPTesting
 import Testing
 @testable import MFPFeatureFamily
 
@@ -133,12 +134,12 @@ import Testing
     }
 
     private func gateway(_ service: Service) -> HTTPFamilyGateway {
-        HTTPFamilyGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: service),
-                          wait: { duration in
-                              await service.wait(duration)
-                              // The projection reaches the version after the first wait.
-                              await service.project(7)
-                          })
+        HTTPFamilyGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: service,
+                                            written: ReadYourWrites(wait: { duration in
+                                                await service.wait(duration)
+                                                // The projection reaches the version after the first wait.
+                                                await service.project(7)
+                                            })))
     }
 
     @Test("[RNF-CQRS-CONS-001] ADR-0078: a família é lida com a versão que o renomear gravou, de novo depois de 1 s, e depois como antes")
@@ -157,8 +158,8 @@ import Testing
     @Test("[RNF-CQRS-CONS-001] ADR-0078: nunca prende a tela: depois de 1, 2, 4 e 8 s lê sem minVersion")
     func neverHoldsTheScreen() async throws {
         let service = Service(projected: 0)
-        let gateway = HTTPFamilyGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: service),
-                                        wait: { await service.wait($0) })
+        let gateway = HTTPFamilyGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: service,
+                                                          written: ReadYourWrites(wait: { await service.wait($0) })))
         try await gateway.renameFamily("f-1", name: "Casa Silva")
         #expect(try await gateway.getFamily("f-1").name == "Casa Silva")
         #expect(await service.minVersions == ["7", "7", "7", "7", "7", nil])
@@ -185,5 +186,38 @@ import Testing
         #expect(await gateway.versionedCommands() == 0)
         _ = try await gateway.getFamily("f-1")
         #expect(await service.minVersions == [nil])
+    }
+
+    /// The health service: keeps what was asked, and answers the command with the version it wrote.
+    private actor Health: HTTPTransport {
+        private(set) var requests: [URLRequest] = []
+        func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+            requests.append(request)
+            let body = request.url!.path.contains("/commands/")
+                ? #"{"commandId":"c-1","status":"completed","aggregateId":"m-1","versions":[{"aggregateId":"trainingdefaults/m-1","version":3}]}"#
+                : #"{"sets":4,"reps":10,"durationSeconds":45,"restSeconds":120,"updatedAt":"2026-12-24T12:00:00Z"}"#
+            return (Data(body.utf8), HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil,
+                                                    headerFields: ["Content-Type": "application/json"])!)
+        }
+    }
+
+    @Test("[RF-SAU-TREINO-019] C01 os quatro valores vão como o SetTrainingDefaults v1 pede, e a leitura seguinte espera por eles")
+    func trainingDefaults() async throws {
+        let health = Health()
+        let gateway = HTTPFamilyGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: health))
+        let mine = TrainingDefaults(sets: 4, reps: 10, durationSeconds: 45, restSeconds: 120)
+        try await gateway.setTrainingDefaults("f-1", memberId: "m-1", mine)
+        #expect(try await gateway.getTrainingDefaults("f-1", memberId: "m-1") == mine)
+        _ = try await gateway.getTrainingDefaults("f-1", memberId: "m-1")
+
+        let requests = await health.requests
+        #expect(requests.map { $0.url!.path } == ["/api/health/v1/commands/SetTrainingDefaults", "/api/health/v1/queries/GetTrainingDefaults",
+                                                  "/api/health/v1/queries/GetTrainingDefaults"])
+        let violations = ContractSchema.violations(of: try #require(requests[0].httpBody), against: try ContractSchema.load("health", "commands", "SetTrainingDefaults"))
+        #expect(violations.isEmpty, "\(violations)")
+        let reads = requests.dropFirst().map { r in
+            (URLComponents(url: r.url!, resolvingAgainstBaseURL: false)?.queryItems ?? []).map { "\($0.name)=\($0.value ?? "")" }
+        }
+        #expect(reads == [["familyId=f-1", "memberId=m-1", "versions=trainingdefaults/m-1:3"], ["familyId=f-1", "memberId=m-1"]])
     }
 }

@@ -6,6 +6,7 @@ data: 2026-12-13
 executado_por: agente (Claude Code, Mac do responsável, worktree wonderful-mccarthy-27d8f9)
 pedido: thread "Projeto para criar app de gestão familiar" ("vi que não há nada de design para o backofice")
 atualizado: 2026-12-13
+resumo: "Design do backoffice v1: componentes DataTable e InlineConfirm, 9 telas web (62 estados), 3 fluxos, coluna Tela do 05 na matriz, rodada r02 do 05 aprovada"
 ---
 
 # Iteração 49 — Design do backoffice v1

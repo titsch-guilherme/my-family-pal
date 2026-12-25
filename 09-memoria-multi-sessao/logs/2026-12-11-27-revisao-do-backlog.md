@@ -6,6 +6,7 @@ data: 2026-12-11
 executado_por: agente (Claude Code)
 pedido: 98-prompt/2026-12-11-001-revisao-do-backlog.md
 atualizado: 2026-12-11
+resumo: "Revisão do backlog"
 ---
 
 # Iteração 27 — Revisão do backlog

@@ -1,15 +1,18 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { retryRead } from '@mfp/web-networking';
+import { refreshMemberPreferences } from '@mfp/web-navigation';
 import { useEffect, useSyncExternalStore } from 'react';
 import { useAssistantDependencies } from '../../../di/assistant-dependencies.tsx';
 import type { Talk } from '../../../application/talk.ts';
 import { NotInFamilyError, type AssistantStart, type ConversationSummary } from '../../../domain/assistant-gateway.ts';
-import type { Conversation } from '../../../domain/conversation.ts';
+import { doneIn, type Conversation } from '../../../domain/conversation.ts';
 
 /** Time between readings while the service still has something to finish. */
 const READ_AGAIN_MS = 3_000;
 /** While a limit or a pause holds the field, how often to see whether it is over (RF-IA-CONVERSA-018). */
 const CHECK_AGAIN_MS = 60_000;
+/** The reads of the services follow a change a moment later (CQRS). */
+const CAUGHT_UP_MS = 3_000;
 
 export const isBlocked = (start: AssistantStart | undefined): boolean => start?.availability === 'paused' || start?.availability === 'limit_reached';
 
@@ -51,6 +54,25 @@ export function useDeleteConversations() {
       cache.setQueryData<readonly ConversationSummary[]>(CONVERSATIONS, (list = []) => (conversationId ? list.filter((item) => item.conversationId !== conversationId) : []));
     },
   });
+}
+
+/**
+ * What the assistant did reaches the other screens: they read again when opened, and the language and the units, which are
+ * of the whole app, right away and once more when the reads have caught up.
+ */
+export function useEffectsOf(conversation: Conversation): void {
+  const cache = useQueryClient();
+  const done = doneIn(conversation);
+  useEffect(() => {
+    if (!done) return;
+    const refresh = () => {
+      void cache.invalidateQueries({ predicate: ({ queryKey }) => queryKey[0] !== 'assistant' });
+      void refreshMemberPreferences().catch(() => undefined);
+    };
+    refresh();
+    // Goes on when the person leaves the screen: it is about the others.
+    setTimeout(refresh, CAUGHT_UP_MS);
+  }, [done, cache]);
 }
 
 /** The conversation on the screen. After a cut or a stop, it is read again from the service as soon as there is a connection. */

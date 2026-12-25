@@ -15,6 +15,8 @@ export interface FetchHttpClientOptions {
   readonly defaultHeaders?: Readonly<Record<string, string>>;
   /** Called on 401 responses (e.g. the session expired and the app must ask for login). */
   readonly onUnauthorized?: () => void;
+  /** Called when a service refuses the request because the account is blocked (RF-IDF-AUTH-012). */
+  readonly onAccountBlocked?: () => void;
 }
 
 const JSON_TYPES = ['application/json', 'application/problem+json'];
@@ -62,7 +64,9 @@ export function createFetchHttpClient(options: FetchHttpClientOptions): Streamin
       const problem = isProblemDetails(payload)
         ? payload
         : { type: 'about:blank', title: response.statusText || 'HTTP error', status: response.status };
-      throw new HttpError({ kind: 'http', status: response.status, problem, correlationId });
+      const error = new HttpError({ kind: 'http', status: response.status, problem, correlationId });
+      if (error.isAccountBlocked) options.onAccountBlocked?.();
+      throw error;
     }
     return { response, correlationId };
   }

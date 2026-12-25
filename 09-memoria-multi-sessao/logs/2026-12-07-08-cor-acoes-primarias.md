@@ -6,6 +6,7 @@ data: 2026-12-07
 executado_por: agente (Claude Opus 5.5)
 pedido: 98-prompt/2026-12-07-004-cor-acoes-primarias.md
 atualizado: 2026-12-07
+resumo: "Cor das ações primárias: de rosé para abeto"
 ---
 
 # Iteração 08 — Cor das ações primárias: de rosé para abeto

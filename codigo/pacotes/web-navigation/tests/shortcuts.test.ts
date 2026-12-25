@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { DESTINATIONS, resolveShortcuts, shortcutOptions, toggleShortcut, type Destination } from '../src/index.ts';
+import { DESTINATIONS, resolveShortcuts, shortcutOptions, toggleShortcut } from '../src/index.ts';
 
-const calendar = { id: 'calendar', icon: 'home', mounts: ['calendar'], sections: [], root: '/calendar' } as unknown as Destination;
-const sixDestinations = [...DESTINATIONS, calendar];
+/** Where tasks (module 08) is not launched yet, and with it in "More". */
+const FIVE = DESTINATIONS.slice(0, 5);
+const SIX = DESTINATIONS;
 
 describe('RF-INI-ATALHO-002 escolher os atalhos', () => {
   it('[RF-INI-ATALHO-002] C01 Escolher atalhos: seções de cada destino e destinos sem seção, sem o Início', () => {
-    expect(shortcutOptions(DESTINATIONS).map((o) => o.id)).toEqual([
+    expect(shortcutOptions(FIVE).map((o) => o.id)).toEqual([
       'nutrition/diary',
       'nutrition/menu',
       'nutrition/recipes',
@@ -29,23 +30,23 @@ describe('RF-INI-ATALHO-002 escolher os atalhos', () => {
 
 describe('RF-INI-ATALHO-001 e -003 atalhos do Início', () => {
   it('[RF-INI-ATALHO-001] C02 Atalho para uma seção abre a rota da seção, na ordem escolhida', () => {
-    const shown = resolveShortcuts(['health/measurements', 'nutrition/recipes'], DESTINATIONS);
+    const shown = resolveShortcuts(['health/measurements', 'nutrition/recipes'], FIVE);
     expect(shown.map((s) => [s.id, s.to])).toEqual([
-      ['health/measurements', DESTINATIONS[2]!.sections[2]!.to],
-      ['nutrition/recipes', DESTINATIONS[1]!.sections[2]!.to],
+      ['health/measurements', FIVE[2]!.sections[2]!.to],
+      ['nutrition/recipes', FIVE[1]!.sections[2]!.to],
     ]);
   });
 
   it('[RF-INI-ATALHO-001] C03 Sem atalhos: lista vazia escolhida não mostra nada; destino que sumiu sai sem aviso', () => {
-    expect(resolveShortcuts([], sixDestinations)).toEqual([]);
-    expect(resolveShortcuts(['calendar', 'assistant'], DESTINATIONS).map((s) => s.id)).toEqual(['assistant']);
+    expect(resolveShortcuts([], SIX)).toEqual([]);
+    expect(resolveShortcuts(['tasks', 'assistant'], FIVE).map((s) => s.id)).toEqual(['assistant']);
   });
 
   it('[RF-INI-ATALHO-003] C01 Destinos em "Mais" viram atalhos', () => {
-    expect(resolveShortcuts(null, sixDestinations).map((s) => s.id)).toEqual(['family', 'calendar']);
+    expect(resolveShortcuts(null, SIX).map((s) => s.id)).toEqual(['family', 'tasks']);
   });
 
   it('[RF-INI-ATALHO-003] C02 Cinco destinos ou menos: sem atalho padrão', () => {
-    expect(resolveShortcuts(null, DESTINATIONS)).toEqual([]);
+    expect(resolveShortcuts(null, FIVE)).toEqual([]);
   });
 });

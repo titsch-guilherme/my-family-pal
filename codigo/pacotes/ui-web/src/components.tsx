@@ -136,9 +136,11 @@ export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLDivElement>, 't
   readonly illustration?: ReactNode;
   readonly tone?: EmptyStateTone;
   readonly actions?: ReactNode;
+  /** Title level: `h1` when the empty state is the whole screen. Default `h2`. */
+  readonly titleAs?: 'h1' | 'h2';
 }
 
-export function EmptyState({ title, body, illustration, tone, actions, className, ...rest }: EmptyStateProps) {
+export function EmptyState({ title, body, illustration, tone, actions, titleAs: Heading = 'h2', className, children, ...rest }: EmptyStateProps) {
   return (
     <div className={cx('mfp-empty-state', className)} {...rest}>
       {illustration ? (
@@ -146,8 +148,9 @@ export function EmptyState({ title, body, illustration, tone, actions, className
           {illustration}
         </div>
       ) : null}
-      <h2 className="mfp-empty-state__title">{title}</h2>
+      <Heading className="mfp-empty-state__title">{title}</Heading>
       {body ? <p className="mfp-empty-state__body">{body}</p> : null}
+      {children}
       {actions ? <div className="mfp-empty-state__actions">{actions}</div> : null}
     </div>
   );

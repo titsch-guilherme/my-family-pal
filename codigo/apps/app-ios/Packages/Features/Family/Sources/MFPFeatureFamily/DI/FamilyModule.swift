@@ -58,7 +58,8 @@ public final class FamilyModule {
         return model
     }
     func memberModel(_ id: String) -> MemberModel { MemberModel(memberId: id, useCases: useCases, flash: flash, session: session, env: data) }
-    func addModel() -> AddMemberModel { AddMemberModel(useCases: useCases, flash: flash) }
+    /// Public for the captures of the app frame, which add a member without the system's share sheet over the window.
+    public func addModel() -> AddMemberModel { AddMemberModel(useCases: useCases, flash: flash) }
     func preferencesModel() -> PreferencesModel { PreferencesModel(useCases: useCases, env: data) }
     func aboutModel() -> AboutModel {
         AboutModel(useCases: useCases, flash: flash, env: data, licenses: licenses, appVersion: appVersion, environment: environment)

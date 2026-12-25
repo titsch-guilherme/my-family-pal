@@ -18,7 +18,13 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
             compileOptions.sourceCompatibility = JavaVersion.VERSION_17
             compileOptions.targetCompatibility = JavaVersion.VERSION_17
             testOptions.unitTests.isReturnDefaultValues = true
+            // Known errors of the module, if any; a new one fails the build (ci-app-android). The tests stay out: Compose
+            // rules such as ViewModelConstructorInComposable do not fit them.
+            lint.ignoreTestSources = true
+            file("lint-baseline.xml").takeIf { it.exists() }?.let { lint.baseline = it }
         }
+
+        declareRepositoryTestInputs()
 
         dependencies {
             add("implementation", libs.lib("kotlinx-coroutines-core"))

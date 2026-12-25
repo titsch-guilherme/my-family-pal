@@ -5,6 +5,7 @@ import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.family.domain.CURRENT_TERMS_VERSION
 import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.family.domain.FamilyRules
+import com.myfamilypal.feature.family.domain.InvitePreview
 import com.myfamilypal.feature.family.domain.MemberRole
 
 /** One use case per intent; names are normalized and validated before going to the service. */
@@ -51,6 +52,10 @@ class FamilyUseCases(val gateway: FamilyGateway) {
 
     /** RF-IDF-CONVITE-007 */
     suspend fun revokeInvite(familyId: String, inviteId: String) = gateway.revokeInvite(familyId, inviteId)
+
+    /** RF-IDF-CONVITE-009/-011: a token that cannot be of an invite is unavailable, without asking the service (it answers 400). */
+    suspend fun invitePreview(token: String): MfpResult<InvitePreview> =
+        if (FamilyRules.isInviteToken(token)) gateway.getInvitePreview(token) else MfpResult.Success(InvitePreview.Unavailable)
 
     /** RF-IDF-CONVITE-010/-014; whoever has no account yet accepts the terms shown on the screen (RF-IDF-AUTH-011). */
     suspend fun acceptInvite(token: String, registerFirst: Boolean = false): MfpResult<Unit> {

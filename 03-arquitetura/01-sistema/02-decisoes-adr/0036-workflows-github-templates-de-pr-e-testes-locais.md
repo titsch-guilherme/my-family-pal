@@ -3,7 +3,7 @@ id: ADR-0036
 status: proposto
 deriva_de: [08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md (ressalva dos itens 06 e 09; M-2, M-3, M-4, M-6), ADR-0009, ADR-0030, ADR-0031, ADR-0032, ADR-0033, ADR-0034, ADR-0035, 02-requisitos-nao-funcionais/01-sistema/manutenibilidade, 02-requisitos-nao-funcionais/01-sistema/compatibilidade]
 afeta: [.github, codigo, landing-page, web-app, web-admin-app, app-android, app-ios, api-agente, servicos-cqrs, codigo/infra, codigo/contratos, 06-qualidade, 07-devops/ci-cd]
-atualizado: 2026-12-07
+atualizado: 2026-12-24
 ---
 
 # ADR-0036 — Estrutura de `.github/workflows`, templates de PR como Definition of Done e testes de dispositivo locais com evidência no PR
@@ -59,6 +59,8 @@ Nesta iteração só existem os templates de PR e o `workflows/README.md`; **nen
 | Relatórios | Relatórios de teste, cobertura e diff vão como artefato do run (retenção curta) e resumo no `GITHUB_STEP_SUMMARY` |
 
 ### 3. Workflows de CI (gatilho: `pull_request` para `main` e `push` em `main`)
+
+Exceção (`DEC-1650`): as suítes que o `deploy-dev.yml` chama não têm gatilho de `push`; na `main`, rodam só dentro dele.
 
 | Workflow | Caminhos (`changes`) | Jobs | O que roda |
 |---|---|---|---|

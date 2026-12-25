@@ -90,6 +90,49 @@ class MergeTest(unittest.TestCase):
         self.assertEqual(json.loads((self.root / SHOTS).read_text())["capturas"][0]["sha"], "3")
         self.assertIn(SHOTS, self.git("diff", "--name-only", "--diff-filter=U").stdout)
 
+    # ---- more than one common base
+
+    def criss_cross(self, start, one, two, branch, main):
+        """`branch` and `main` each merge the same two commits on their own, and only then change."""
+        self.commit(start)
+        for name, files in (("one", one), ("two", two)):
+            self.git("checkout", "-q", "-b", name, "main")
+            self.commit(files)
+        for name, first, second, files in (("branch", "one", "two", branch), ("last", "two", "one", main)):
+            self.git("checkout", "-q", "-b", name, first)
+            self.git("merge", "-q", "--no-commit", second, ok=False)
+            self.commit(files[0])
+            self.commit(files[1])
+        self.git("checkout", "-q", "branch")
+        self.assertEqual(len(self.git("merge-base", "--all", "branch", "last").stdout.split()), 2)
+        self.assertNotEqual(self.git("merge", "--no-edit", "last", ok=False).returncode, 0)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            left = rg.resolve(self.root)
+        return left, out.getvalue()
+
+    def test_two_common_bases_whose_text_merge_has_markers(self):
+        a, b, c, d, e = ({"arquivo": x, "sha": "1"} for x in "abcde")
+        both = {SHOTS: shots([a, b, c])}
+        left, _ = self.criss_cross(
+            {SHOTS: shots([a])}, {SHOTS: shots([a, b])}, {SHOTS: shots([a, c])},
+            (both, {SHOTS: shots([a, b, c, d])}), (both, {SHOTS: shots([{**a, "sha": "2"}, b, e])}))
+        self.assertIn("<<<<<<<", self.git("show", f"{self.tree_of_the_bases()}:{SHOTS}").stdout)
+        self.assertEqual(left, [])
+        got = {x["arquivo"]: x["sha"] for x in json.loads((self.root / SHOTS).read_text())["capturas"]}
+        self.assertEqual(got, {"a": "2", "b": "1", "d": "1", "e": "1"})     # c left in main, and stays out
+
+    def tree_of_the_bases(self):
+        return self.git("merge-tree", "--write-tree", "--no-messages", "one", "two", ok=False).stdout.splitlines()[0]
+
+    def test_two_common_bases_that_disagree_are_disputed(self):
+        def sha(x):
+            return {SHOTS: shots([{"arquivo": "a", "sha": x}])}
+        left, out = self.criss_cross(sha("0"), sha("1"), sha("2"), (sha("2"), {"x": "1"}), (sha("1"), {"y": "1"}))
+        self.assertEqual(left, [SHOTS])                     # each side chose one of them: neither is the old value
+        self.assertIn("DISPUTED", out)
+        self.assertEqual(json.loads((self.root / SHOTS).read_text())["capturas"][0]["sha"], "1")
+
     def test_matrix_loses_the_column_and_keeps_the_branch_row(self):
         old = "| RF-X-A-001 | Um \\| dois | web | C | R | A | T |"
         new = "| RF-X-A-002 | Novo | web | C | R | A | T |"
@@ -143,6 +186,16 @@ class MergeTest(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(rg.resolve(self.root), [])
         self.assertEqual(self.files()["DEC-902"], chosen)
+
+    def test_two_common_bases_do_not_bring_back_an_archived_record(self):
+        a, b, c, d = (self.dec(n, t) for n, t in ((901, "A"), (902, "B"), (903, "C"), (904, "D")))
+        both = {self.DEC.master: self.old(a, b, c)}
+        archived = {**self.new(a, c), f"{self.DEC.folder}/DEC-904.md": None}
+        left, _ = self.criss_cross(
+            {self.DEC.master: self.old(a)}, {self.DEC.master: self.old(a, b)}, {self.DEC.master: self.old(a, c)},
+            (both, {self.DEC.master: self.old(a, b, c, d)}), ({**both, f"{self.DEC.folder}/DEC-904.md": "x"}, archived))
+        self.assertEqual(left, [])
+        self.assertEqual(sorted(self.files()), ["DEC-901", "DEC-903", "DEC-904"])     # main archived DEC-902
 
     def test_mechanical_corrections_of_the_branch_become_a_file(self):
         folder = "10-revisoes-de-requisitos/02-x/correcoes-mecanicas"

@@ -30,7 +30,7 @@ aprovado_em: 2026-12-24
    │     ▼                                                                                           ▼
    │  [Início] ◀─────────────────────────────────────────────────────────────────────────────────────┘
    │
-   ├─ fechou no meio da primeira vez ──▶ [`continuar`] abre no primeiro módulo que faltou
+   ├─ fechou no meio da primeira vez ──▶ [`continuar`] abre no primeiro módulo que faltou, com "Novo", e termina em "Entendi"
    │
    └─ atualizou o app
          ├─ um módulo mudou ──▶ [`novidade`] "Entendi" ──▶ [Início]

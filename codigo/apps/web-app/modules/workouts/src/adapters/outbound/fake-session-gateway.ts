@@ -9,7 +9,8 @@ import { rankSwaps } from '@mfp/contracts/health/exercise-swap.ts';
 import type { Call } from '../../domain/household-gateway.ts';
 import { catalogExercises, sharedPrimaryMuscles } from '../../domain/exercises.ts';
 import type { LibraryGateway } from '../../domain/library-gateway.ts';
-import type { ActiveSession, FinishOptions, FinishResult, SessionExercise, SessionSet } from '../../domain/session.ts';
+import { sessionChanges, summarize, type ActiveSession, type FinishOptions, type FinishResult, type SavedSession, type SessionExercise, type SessionSet, type WorkoutTake } from '../../domain/session.ts';
+import type { SetTimerState } from '../../domain/session-timer.ts';
 import type { ExerciseChoice, SessionGateway } from '../../domain/session-gateway.ts';
 import { estimatedOneRepMax, type ExerciseHistoryItem, type Workout } from '../../domain/workouts.ts';
 import { GUILHERME, NOW, THEO } from './fake-household.ts';
@@ -25,6 +26,7 @@ const meta = (exerciseId: string, extra: Partial<Meta> = {}): Meta => {
     exerciseId,
     exerciseName: e.name,
     logType: e.logType,
+    ...(e.timerMode ? { timerMode: e.timerMode } : {}),
     equipment: e.equipment,
     primaryMuscles: e.primaryMuscles,
     secondaryMuscles: e.secondaryMuscles,
@@ -50,6 +52,8 @@ export const EXERCISES: Readonly<Record<string, Meta>> = {
   'push-up': meta('push-up'),
   'goblet-squat': meta('goblet-squat'),
   plank: meta('plank'),
+  running: meta('running'),
+  'side-bridge': meta('side-bridge'),
   'incline-dumbbell-press': meta('incline-dumbbell-press', { best: { loadKg: 22, oneRmKg: 30, reps: 12 } }),
   'cable-crossover': meta('cable-crossover', { best: { loadKg: 17.5, oneRmKg: 24, reps: 15 } }),
   'dumbbell-shrug': meta('dumbbell-shrug'),
@@ -121,7 +125,57 @@ const WORKOUTS: Readonly<Record<string, { readonly memberId: string; readonly na
       ex('plank', 60, rep(3, { durationSeconds: 30 })),
     ],
   },
+  'w-cardio-core': {
+    memberId: GUILHERME,
+    name: 'Cardio e core',
+    planDay: null,
+    exercises: () => [
+      ex('running', 60, [{ durationSeconds: 1200 }]),
+      ex('plank', 60, rep(3, { durationSeconds: 30 })),
+      ex('side-bridge', 60, rep(2, { durationSeconds: 30 })),
+    ],
+  },
 };
+
+/** States of ExecucaoTreino with a set done by time (RF-SAU-EXECUCAO-016): the exercise on screen and its clock. */
+const TIMED: Readonly<Record<string, { readonly current: number; readonly elapsed: number; readonly timer?: Partial<SetTimerState> & { readonly runningFor: number } }>> = {
+  contagem: { current: 1, elapsed: 32 * 60 + 14 },
+  contagemPreparo: { current: 1, elapsed: 32 * 60 + 14, timer: { phase: 'prepare', runningFor: 1 } },
+  contagemCorrendo: { current: 1, elapsed: 32 * 60 + 14, timer: { runningFor: 12 } },
+  contagemPausada: { current: 1, elapsed: 32 * 60 + 14, timer: { runningFor: 12, paused: { elapsedMs: 12_000, by: 'set' } } },
+  contagemFim: { current: 1, elapsed: 32 * 60 + 14 },
+  contagemLado: { current: 2, elapsed: 32 * 60 + 14, timer: { phase: 'switch', perSide: true, firstSide: 30, runningFor: 1 } },
+  cronometro: { current: 0, elapsed: 8 },
+  cronometroCorrendo: { current: 0, elapsed: 12 * 60 + 54, timer: { runningFor: 12 * 60 + 46 } },
+  cronometroAlvo: { current: 0, elapsed: 23 * 60 + 49, timer: { runningFor: 23 * 60 + 41 } },
+};
+
+/** "Cardio e core" as those states show it: the exercises before the one on screen are done. */
+function timedInProgress(variant: string): ActiveSession {
+  const { current, elapsed, timer } = TIMED[variant]!;
+  const list = WORKOUTS['w-cardio-core']!.exercises().map((e, i) => (i < current ? { ...e, sets: e.sets.map((s) => done(s, 5)) } : e));
+  if (variant === 'contagemFim') list[1] = { ...list[1]!, sets: list[1]!.sets.map((s, i) => (i === 0 ? done(s, 0) : s)) };
+  const { runningFor = 0, ...clock } = timer ?? {};
+  return {
+    sessionId: `s-${variant}`,
+    memberId: GUILHERME,
+    workoutId: 'w-cardio-core',
+    workoutName: 'Cardio e core',
+    startedAt: at(NOW - elapsed * 1000),
+    lastActivityAt: at(NOW),
+    exercises: list,
+    recordedBy: GUILHERME,
+    stale: false,
+    revision: 4,
+    current,
+    rest: variant === 'contagemFim' ? { endsAt: NOW + 58_000, totalSeconds: 60, exercise: 1 } : null,
+    timer: timer
+      ? { exercise: current, set: 0, mode: current === 0 ? 'stopwatch' : 'countdown', targetSeconds: list[current]!.sets[0]!.durationSeconds!, phase: 'run', startedAt: NOW - runningFor * 1000, ...clock }
+      : null,
+    pausedSeconds: 0,
+    pausedAt: null,
+  };
+}
 
 const SUMMARY_STATES = ['resumo', 'porFazer', 'corrigir', 'incompleto', 'descartar', 'salvo', 'semRede', 'semRecorde'];
 /** Rest of the states that show one, after the first set of "Pullover com halter". */
@@ -218,6 +272,22 @@ function theoInProgress(): ActiveSession {
   };
 }
 
+/** States of the main screens with a workout in progress (Objetivos, RF-SAU-EXECUCAO-015). */
+export const SESSION_BAR_STATES: ReadonlyArray<string> = ['treinoEmAndamento', 'treinoDescanso', 'treinoPausado', 'treinoDoTheo'];
+
+/** "Puxar 1 · 12:04 · Exercício 3 de 7", resting for 45 s more or paused; or Theo's, 8:30 in, at the second exercise. */
+function onSessionBar(variant: string): ActiveSession {
+  const ago = (min: number, s: number) => at(NOW - (min * 60 + s) * 1000);
+  if (variant === 'treinoDoTheo') return { ...theoInProgress(), startedAt: ago(8, 30), current: 1 };
+  return {
+    ...pullInProgress(variant),
+    startedAt: ago(12, 4),
+    current: 2,
+    rest: variant === 'treinoDescanso' ? { endsAt: NOW + 45_000, totalSeconds: 60, exercise: 2 } : null,
+    pausedAt: variant === 'treinoPausado' ? at(NOW) : null,
+  };
+}
+
 const pending = (e: SessionExercise): SessionExercise => ({ ...e, sets: e.sets.map(({ completedAt: _c, ...v }) => v) });
 
 /**
@@ -281,6 +351,24 @@ export function freeToSummarize(): ActiveSession {
   };
 }
 
+/** The saved workouts of ResumoTreino `jaSalvo*`, as the assistant opens them (RF-SAU-EXECUCAO-017). */
+export function savedSession(variant: string): SavedSession {
+  const free = variant === 'jaSalvoLivre';
+  const session = free ? freeToSummarize() : pullToSummarize(variant);
+  // Already taken: the workout has today's exercise, so it is no longer a swap.
+  const taken = variant === 'jaSalvoAtualizado';
+  const exercises = taken ? session.exercises.map(({ swappedFrom: _s, ...e }) => e) : session.exercises;
+  return {
+    sessionId: `s-${variant}`,
+    memberId: session.memberId,
+    workoutName: session.workoutName,
+    performedAt: at(NOW),
+    summary: summarize({ ...session, exercises }, NOW),
+    changes: free || taken ? null : { ...sessionChanges(session), loadsDiffer: true },
+    canSaveAsWorkout: free,
+  };
+}
+
 /** The empty free workout ExecucaoTreino `livre` starts with. */
 const freeEmpty = (): ActiveSession => ({
   sessionId: 's-livre',
@@ -311,7 +399,11 @@ function seed(variant: string | null, summary: boolean): Map<string, ActiveSessi
   if (!variant) return map;
   if (variant === 'livre') map.set(GUILHERME, summary ? freeToSummarize() : freeEmpty());
   else if (SUMMARY_STATES.includes(variant)) map.set(GUILHERME, pullToSummarize(variant));
-  else if (variant === 'dependente') map.set(THEO, theoInProgress());
+  else if (variant in TIMED) map.set(GUILHERME, timedInProgress(variant));
+  else if (SESSION_BAR_STATES.includes(variant)) {
+    const s = onSessionBar(variant);
+    map.set(s.memberId, s);
+  } else if (variant === 'dependente') map.set(THEO, theoInProgress());
   else if (!['segundoPlano', 'naoIniciado'].includes(variant)) map.set(GUILHERME, pullInProgress(variant));
   return map;
 }
@@ -333,6 +425,11 @@ export interface FakeSessionState {
   drafts: ActiveSession[];
   finished: Array<{ readonly session: ActiveSession; readonly options: FinishOptions }>;
   discarded: string[];
+  /** Saved sessions by id, and what was taken from each to its workout. */
+  saved: Map<string, SavedSession>;
+  taken: Array<{ readonly sessionId: string; readonly take: WorkoutTake }>;
+  /** Sessions whose workout changed after them: taking them is refused. */
+  changedLater: Set<string>;
   /** Sessions of an exercise, newest first, when a scenario needs its own (RF-SAU-EXECUCAO-012). */
   history: Map<string, ReadonlyArray<ExerciseHistoryItem>>;
   /** No network: finishing keeps the session on the device as "Não sincronizada". */
@@ -350,9 +447,21 @@ export const sessionsAt = (loadKg: number, ...sessions: ReadonlyArray<ReadonlyAr
     volumeKg: reps.reduce((n, r) => n + r * loadKg * 2, 0),
   }));
 
+/** One session of an exercise done by time, with the seconds of each set. */
+function timesAt(...seconds: ReadonlyArray<number>): ReadonlyArray<ExerciseHistoryItem> {
+  return [{ sessionId: 'h-0', performedAt: at(NOW - 6 * 24 * 60 * MIN), workoutName: 'Cardio e core', sets: seconds.map((durationSeconds, setIndex) => ({ setIndex, durationSeconds })), estimatedOneRepMaxKg: null, volumeKg: 0 }];
+}
+
 /** Note left on the pullover in the last session ("Nota da última vez"); the state sugestaoCarga has none. */
 const PULLOVER_NOTE = 'banco no furo 3; segurar 1 s embaixo.';
 const noted = ([last, ...older]: ReadonlyArray<ExerciseHistoryItem>): ReadonlyArray<ExerciseHistoryItem> => [{ ...last!, note: PULLOVER_NOTE }, ...older];
+
+/** "última vez: 21:10", "30 s" and "25 s" of the timed states. */
+const TIMED_HISTORY: ReadonlyArray<[string, ReadonlyArray<ExerciseHistoryItem>]> = [
+  ['running', timesAt(1270)],
+  ['plank', timesAt(30, 30, 25)],
+  ['side-bridge', timesAt(25, 20)],
+];
 
 /** `summary`: seed for ResumoTreino (by default, when the page is the summary). */
 export const createFakeSessionState = (variant: string | null = null, summary = onSummaryPage()): FakeSessionState => ({
@@ -362,7 +471,10 @@ export const createFakeSessionState = (variant: string | null = null, summary = 
   drafts: [],
   finished: [],
   discarded: [],
-  history: new Map(variant && variant !== 'historico' ? [['dumbbell-pullover', variant === 'primeiraVez' ? [] : variant === 'sugestaoCarga' ? sessionsAt(14, [12, 12, 12], [12, 12, 12], [13, 12, 12]) : noted(sessionsAt(14, [12, 12, 12, 10], [12, 12, 12]))]] : []),
+  saved: new Map(variant?.startsWith('jaSalvo') ? [[`s-${variant}`, savedSession(variant)]] : []),
+  taken: [],
+  changedLater: new Set(),
+  history: new Map(variant && variant in TIMED ? TIMED_HISTORY : variant && variant !== 'historico' ? [['dumbbell-pullover', variant === 'primeiraVez' ? [] : variant === 'sugestaoCarga' ? sessionsAt(14, [12, 12, 12], [12, 12, 12], [13, 12, 12]) : noted(sessionsAt(14, [12, 12, 12, 10], [12, 12, 12]))]] : []),
   offline: variant === 'semRede',
 });
 
@@ -376,7 +488,7 @@ async function fromLibrary(library: LibraryGateway, workoutId: string): Promise<
       name: w.name,
       memberId: w.memberId,
       exercises: w.exercises.map((e) => ({
-        ...(EXERCISES[e.exerciseId] ?? { exerciseId: e.exerciseId, exerciseName: e.exerciseName, logType: e.logType, equipment: e.equipment, primaryMuscles: [], secondaryMuscles: [] }),
+        ...(EXERCISES[e.exerciseId] ?? { exerciseId: e.exerciseId, exerciseName: e.exerciseName, logType: e.logType, ...(e.timerMode ? { timerMode: e.timerMode } : {}), equipment: e.equipment, primaryMuscles: [], secondaryMuscles: [] }),
         exerciseName: e.exerciseName,
         sets: e.sets.map((s) => ({ ...s })),
         restSeconds: e.restSeconds,
@@ -418,6 +530,9 @@ export function createFakeSessionGateway(state: FakeSessionState, library: Libra
       await sleep(latencyMs);
       return state.sessions.get(memberId) ?? null;
     },
+    getSessionProgress(memberId, call) {
+      return this.getActiveSession(memberId, call);
+    },
     async previewSession(memberId, workoutId) {
       await sleep(latencyMs);
       return copyOf(memberId, workoutId, `preview-${workoutId}`, 0);
@@ -440,6 +555,10 @@ export function createFakeSessionGateway(state: FakeSessionState, library: Libra
       if (find(session.sessionId)) state.sessions.set(session.memberId, saved);
       state.drafts.push(saved);
       return saved;
+    },
+    async keepOnDevice(session) {
+      if (find(session.sessionId)) state.sessions.set(session.memberId, session);
+      return session;
     },
     async finishSession(session, options): Promise<FinishResult> {
       await sleep(latencyMs);
@@ -464,6 +583,25 @@ export function createFakeSessionGateway(state: FakeSessionState, library: Libra
       await sleep(latencyMs);
       state.discarded.push(session.sessionId);
       state.sessions.delete(session.memberId);
+    },
+    async getSavedSession(sessionId) {
+      await sleep(latencyMs);
+      const saved = state.saved.get(sessionId);
+      if (!saved) throw Object.assign(new Error('session-not-found'), { status: 404 });
+      return saved;
+    },
+    async takeToWorkout(sessionId, take) {
+      await sleep(latencyMs);
+      if (state.changedLater.has(sessionId)) return 'changed';
+      state.taken.push({ sessionId, take });
+      const saved = state.saved.get(sessionId)!;
+      if (take.saveAsNewWorkoutName)
+        await library.createWorkout(saved.memberId, {
+          name: take.saveAsNewWorkoutName,
+          exercises: saved.summary.exercises.map((e) => ({ exerciseId: e.exerciseId, sets: e.sets.map(({ completedAt: _c, ...v }) => v), restSeconds: e.restSeconds })),
+        });
+      state.saved.set(sessionId, { ...saved, changes: null, canSaveAsWorkout: false });
+      return 'updated';
     },
     async exerciseHistory(_memberId, exerciseId, _call?: Call): Promise<ReadonlyArray<ExerciseHistoryItem>> {
       await sleep(latencyMs);

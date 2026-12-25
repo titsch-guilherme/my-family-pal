@@ -1,0 +1,35 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "09-onboarding",
+  "rodada": "2026-12-24-r02",
+  "gerado_em": "2026-12-24T13:24:05",
+  "exportado_em": "2026-12-24T13:36:08Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovação dos três itens da rodada pelo responsável, com a opção \"Aprovar a r02\" no cartão de decisão da thread do onboarding, 2026-12-24 13:36 UTC. Arquivo montado pela thread a partir de itens.json, não exportado da página.",
+  "itens": {
+    "CAP:registro-no-aparelho": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "df02ceb798323904",
+      "tipo": "CAP",
+      "id": "CAP-ONB-REGISTRO",
+      "titulo": "registro-no-aparelho"
+    },
+    "TELA:onboarding/ApresentacaoModulos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cdb5e776290c6575",
+      "tipo": "TELA",
+      "id": "onboarding/ApresentacaoModulos",
+      "titulo": "Apresentação dos módulos"
+    },
+    "FLUXO:onboarding/01-apresentacao-e-novidades": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "258492ade2634be8",
+      "tipo": "FLUXO",
+      "id": "onboarding/01-apresentacao-e-novidades",
+      "titulo": "Fluxo 01. Apresentação e novidades"
+    }
+  }
+}

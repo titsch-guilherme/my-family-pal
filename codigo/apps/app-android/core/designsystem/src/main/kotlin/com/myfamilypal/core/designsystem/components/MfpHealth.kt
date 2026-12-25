@@ -155,6 +155,33 @@ fun MfpChip(
     }
 }
 
+/**
+ * Chip, removable variant (mfp-chip--removable): a filter already chosen, shown outside the filters panel. The whole chip
+ * is one button that takes the filter off, read as [removeLabel] ("Tirar o filtro Costas"); the × is decorative.
+ */
+@Composable
+fun MfpRemovableChip(text: String, removeLabel: String, onRemove: () -> Unit, modifier: Modifier = Modifier) {
+    val c = MfpTheme.colors
+    Row(
+        modifier
+            .heightIn(min = 40.dp)
+            .clip(CircleShape)
+            .background(c.actionSecondaryBg, CircleShape)
+            .border(1.5.dp, c.actionPrimaryBg, CircleShape)
+            .clickable(role = Role.Button, onClick = onRemove)
+            .semantics { contentDescription = removeLabel }
+            // 16 before the label and 8 after the ×, inside the 1.5 border.
+            .padding(start = 17.5.dp, end = 9.5.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(text, color = c.actionSecondaryFg, maxLines = 1, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 16.8.sp, fontWeight = FontWeight.Bold))
+        Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) {
+            Icon(MfpHealthGlyphs.ChipRemove, contentDescription = null, tint = c.actionSecondaryFg, modifier = Modifier.size(16.dp))
+        }
+    }
+}
+
 // ---------------------------------------------------------------------------------------------- SegmentedControl
 
 /**
@@ -804,6 +831,7 @@ private fun StatBox(s: MfpStat, modifier: Modifier) {
 object MfpHealthGlyphs {
     /** Check of the selected Chip (2.5 stroke). */
     val ChipCheck: ImageVector by lazy { mfpStrokeIcon("ChipCheck", "M5 12.5l4.5 4.5L19 7", 2.5f) }
+    val ChipRemove: ImageVector by lazy { mfpStrokeIcon("ChipRemove", "M7 7l10 10M17 7 7 17", 2.5f) }
     val Trophy: ImageVector by lazy { mfpStrokeIcon("Trophy", "M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3") }
     val Search: ImageVector by lazy { mfpStrokeIcon("Search", "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M21 21l-4.3-4.3") }
     val Dumbbell: ImageVector by lazy { mfpStrokeIcon("Dumbbell", "M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11") }

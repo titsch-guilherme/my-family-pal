@@ -121,6 +121,9 @@ export class IdentityStack extends Stack {
       }),
     );
     const preToken = triggerFunction('PreToken', 'index.preTokenGeneration');
+    // Keeps the last use of each app for the backoffice (RF-BKO-VISAO-002): only puts items.
+    props.readTable.grant(preToken, 'dynamodb:PutItem');
+    props.key.grantEncrypt(preToken);
     // Password sign-in and code e-mails follow the flag even when Cognito is called directly (ADR-0071).
     const preAuthentication = triggerFunction('PreAuth', 'index.preAuthentication');
     const customMessage = triggerFunction('CustomMessage', 'index.customMessage');

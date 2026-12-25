@@ -14,6 +14,8 @@ export function destinationLabel(id: DestinationId): string {
       return t.nav.assistant;
     case 'family':
       return t.nav.family;
+    case 'tasks':
+      return t.tasks.title;
   }
 }
 

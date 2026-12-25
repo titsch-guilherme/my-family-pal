@@ -4,7 +4,7 @@
 // navegacao-principal): destinos na ordem do membro com "Mais", destino atual, selo, onde a navegação aparece,
 // último lugar de cada destino e tocar no destino atual.
 
-import { BrandLogo, ListItem, ListItemContent, ListItemIcon, listItemClass, NavigationRail, Sheet, TabBar, useKeyboardOpen, useWindowSizeClass, type NavDestination, type NavSection } from '@mfp/ui';
+import { AboveNavigationProvider, BrandLogo, ListItem, ListItemContent, ListItemIcon, listItemClass, NavigationRail, Sheet, TabBar, useKeyboardOpen, useWindowSizeClass, type NavDestination, type NavSection } from '@mfp/ui';
 import { arrangeDestinations, destinationOf, isCurrentInMore, isDestinationRoot, routes, sectionOf, type Destination, type DestinationId } from '@mfp/web-navigation';
 import { DestinationSectionsProvider, MainNavigationProvider, type DestinationSectionsValue, type MainNavigationValue } from '@mfp/web-navigation/react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
@@ -12,7 +12,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { destinationLabel, sectionLabel, sectionsLabel } from '../navigation/labels.ts';
 import { useDestinationBadges, useNavigationOrder } from '../navigation/navigation-context.tsx';
 import { NavGlyph } from './NavGlyph.tsx';
-import { ModuleSessionEffects } from '../remotes/ModuleSessionEffects.tsx';
+import { ModulesAboveNavigation, ModuleSessionEffects } from '../remotes/ModuleSessionEffects.tsx';
 import { t } from '../texts.ts';
 
 /**
@@ -238,7 +238,8 @@ export function AppLayout() {
 
   // RN-APP-NAV-006: a barra só nas telas raiz (telas internas ocupam a altura toda e mostram "Voltar") e some com
   // o teclado aberto; o rail e a gaveta ficam em todas as telas do app.
-  const showTabBar = sizeClass === 'compact' && isDestinationRoot(pathname, destinations) && !keyboardOpen;
+  const mainScreen = isDestinationRoot(pathname, destinations) && !keyboardOpen;
+  const showTabBar = sizeClass === 'compact' && mainScreen;
 
   return (
     <div className="mfp-app mfp-shell">
@@ -258,7 +259,10 @@ export function AppLayout() {
       <main className="mfp-screen" id="conteudo">
         <DestinationSectionsProvider value={sectionsValue}>
           <MainNavigationProvider value={mainNavigation}>
-            <Outlet />
+            {/* The workout in progress stays in sight on the main screens only (RF-SAU-EXECUCAO-015 C02). */}
+            <AboveNavigationProvider content={mainScreen ? <ModulesAboveNavigation /> : null}>
+              <Outlet />
+            </AboveNavigationProvider>
           </MainNavigationProvider>
         </DestinationSectionsProvider>
       </main>

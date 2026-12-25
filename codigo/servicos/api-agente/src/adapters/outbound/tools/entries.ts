@@ -56,12 +56,12 @@ export const measureNameOf = async (read: Read, { sourceId }: Pick<DiaryEntry, '
 };
 
 /** How much of it there will be, with what changes; nothing for quick calories. */
-export const portionAfter = async (read: Read, entry: DiaryEntry, { quantity, measureId }: Args, { locale }: ToolContext): Promise<{ readonly portion?: string } | Refusal> => {
+export const portionAfter = async (read: Read, entry: DiaryEntry, { quantity, measureId }: Args, context: ToolContext): Promise<{ readonly portion?: string } | Refusal> => {
   const amount = (quantity as number | undefined) ?? entry.quantity;
   // The measure it already has needs no lookup: of a recipe there is no food, and the food may be gone.
   const measure = measureId && measureId !== entry.measureId ? await measureNameOf(read, entry, String(measureId)) : { name: entry.measureName };
   if (isRefusal(measure)) return measure;
-  return amount === undefined || !measure.name ? {} : { portion: portionLabel(amount, measure.name, locale) };
+  return amount === undefined || !measure.name ? {} : { portion: portionLabel(amount, measure.name, context) };
 };
 
 /** The record of actions says which measure, never its value (RN-IA-LIMITES-015). */

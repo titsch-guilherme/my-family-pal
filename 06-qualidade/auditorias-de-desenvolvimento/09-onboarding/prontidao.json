@@ -1,7 +1,7 @@
 {
   "modulo": "09-onboarding",
-  "sha": "f7c891ce3",
-  "data": "2026-12-24T04:20:42",
+  "sha": "e4ab5b39d",
+  "data": "2026-12-24T13:37:13",
   "pronto": true,
   "bloqueios": 0,
   "secoes": [
@@ -17,14 +17,16 @@
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "52 renderizações em 1 telas"
+      "resumo": "56 renderizações em 1 telas"
     },
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
       "bloqueios": [],
-      "avisos": [],
-      "resumo": "52 células em 1 telas"
+      "avisos": [
+        "ApresentacaoModulos [tamanho] mudou só em compact (12 estado(s): boasVindas, familia, alimentacao, saude, tarefas, assistente…); medium, expanded, large iguais à base"
+      ],
+      "resumo": "56 células em 1 telas"
     },
     {
       "chave": "textos",

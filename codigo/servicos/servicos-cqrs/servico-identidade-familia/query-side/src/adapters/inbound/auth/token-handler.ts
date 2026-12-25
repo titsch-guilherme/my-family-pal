@@ -88,6 +88,10 @@ export function readCookie(event: HttpEvent): string | null {
   return null;
 }
 
+/** The token trigger refused a blocked account (RN-BKO-ACAO-003); Cognito wraps the trigger's message in its own error. */
+const isBlocked = (failure: unknown): boolean => failure instanceof Error && /account is blocked/i.test(failure.message);
+const blocked = () => error(403, 'account-blocked', [clearCookie()]);
+
 /**
  * RN-IDF-SENHA-008: a wrong password and an unknown e-mail answer the same. A correct password of an account still
  * waiting for its code says so (the screen offers the code, RF-IDF-SENHA-002). The pre authentication trigger refuses
@@ -152,7 +156,8 @@ export function createTokenHandler(options: TokenHandlerOptions) {
         let tokens: TokenSet;
         try {
           tokens = await options.cognito.exchangeCode({ code, codeVerifier, redirectUri });
-        } catch {
+        } catch (failure) {
+          if (isBlocked(failure)) return blocked();
           return error(400, 'token-exchange-failed');
         }
         return json(200, publicTokens(tokens), tokens.refreshToken ? [setCookie(tokens.refreshToken)] : undefined);
@@ -164,7 +169,8 @@ export function createTokenHandler(options: TokenHandlerOptions) {
           const tokens = await options.cognito.refresh(refreshToken);
           // Rotation (when enabled in the pool) returns a new refresh token: the cookie follows it.
           return json(200, publicTokens(tokens), tokens.refreshToken ? [setCookie(tokens.refreshToken)] : undefined);
-        } catch {
+        } catch (failure) {
+          if (isBlocked(failure)) return blocked();
           return error(401, 'no-session', [clearCookie()]);
         }
       }
@@ -186,7 +192,7 @@ export function createTokenHandler(options: TokenHandlerOptions) {
           const tokens = await options.cognito.signInWithPassword(email.trim().toLowerCase(), password);
           return json(200, publicTokens(tokens), tokens.refreshToken ? [setCookie(tokens.refreshToken)] : undefined);
         } catch (failure) {
-          return passwordError(failure);
+          return isBlocked(failure) ? blocked() : passwordError(failure);
         }
       }
       case 'session': {
@@ -198,7 +204,8 @@ export function createTokenHandler(options: TokenHandlerOptions) {
           // Proves the token is valid for this client before keeping it.
           const tokens = await options.cognito.refresh(refreshToken);
           return json(200, publicTokens(tokens), [setCookie(tokens.refreshToken ?? refreshToken)]);
-        } catch {
+        } catch (failure) {
+          if (isBlocked(failure)) return blocked();
           return error(401, 'no-session');
         }
       }

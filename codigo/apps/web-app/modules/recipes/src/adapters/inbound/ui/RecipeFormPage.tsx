@@ -56,7 +56,7 @@ export function RecipeFormPage() {
   if (context.isPending || (recipeId && recipe.isPending)) {
     return (
       <Screen centered gap={5} topBar={<RecipeBar title={title} back={back} />}>
-        <Loading />
+        <Loading shape="item" />
       </Screen>
     );
   }
@@ -262,7 +262,7 @@ function IngredientSearch(props: { readonly onBack: () => void; readonly onChoos
     <Screen centered gap={4} topBar={<RecipeBar title={t.recipes.chooseIngredient} onBack={props.onBack} />}>
       <Field type="search" label={t.foods.searchPlaceholder} hideLabel autoFocus placeholder={t.foods.searchPlaceholder} leading={<SearchIcon />} value={text} onChange={(e) => setText(e.target.value)} />
       {!searching ? null : search.isPending ? (
-        <Loading />
+        <Loading shape="list" what={t.recipes.ingredients} />
       ) : items.length === 0 ? (
         <EmptyState tone="alimentacao" illustration={<SearchIcon />} title={t.addFood.nothingFound(text.trim())} body={t.addFood.nothingFoundBody} actions={<Button onClick={props.onCreateFood}>{t.foods.createFood}</Button>} />
       ) : (
@@ -303,7 +303,7 @@ function IngredientQuantity(props: {
   if (!food.data) {
     return (
       <Screen centered gap={4} topBar={topBar}>
-        {food.isError ? <EmptyState role="alert" tone="danger" title={t.common.loadError} /> : <Loading />}
+        {food.isError ? <EmptyState role="alert" tone="danger" title={t.common.loadError} /> : <Loading shape="item" what={t.recipes.ingredient} />}
       </Screen>
     );
   }

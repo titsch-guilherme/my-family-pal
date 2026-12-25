@@ -22,8 +22,8 @@ import {
   type RecipeSnapshot,
 } from '../domain/diary.ts';
 import { event, type DomainEvent } from '../domain/events.ts';
-import type { BaseFood, FamilyFood, Macros } from '../domain/food.ts';
-import { favoriteKey, type MemberRestrictions } from '../domain/member-data.ts';
+import { named, type BaseFood, type FamilyFood, type Locale, type Macros } from '../domain/food.ts';
+import { favoriteKey, isMemberFavoriteOf, type MemberRestrictions } from '../domain/member-data.ts';
 import { memberServing, mondayOf, type WeeklyMenu } from '../domain/menu.ts';
 import type { BaseCatalog, Delete, Put, StoredRecord } from '../ports/write-store.ts';
 import { memberAccess, run, type CommandEnvelope, type RunDeps } from './run.ts';
@@ -48,6 +48,8 @@ export interface LogFoodBody {
   readonly date: string;
   readonly meal: string;
   readonly items: ReadonlyArray<LogItem>;
+  /** Language of the app (DEC-347): entries of base items keep the name in it. */
+  readonly locale?: Locale;
 }
 
 export interface UpdateDiaryEntryBody {
@@ -72,6 +74,8 @@ export interface LogPlannedMealBody {
     readonly measureId?: string;
     readonly quantity: number;
   };
+  /** Language of the app (DEC-347): a food in place of the planned one keeps its name in it. */
+  readonly locale?: Locale;
 }
 
 export interface EntryRef {
@@ -154,7 +158,7 @@ export function diaryCommands(deps: DiaryDeps) {
           if (item.kind === 'food') {
             const food = item.foodId ? await loadFood(body.familyId, item.foodId) : undefined;
             if (!food) throw new NotFoundError('Food not found in the catalog.', 'food-not-found');
-            entries.push(foodEntry(ctx, food, item));
+            entries.push(foodEntry(ctx, named(food, body.locale), item));
           } else if (item.kind === 'recipe') {
             if (!item.recipeId) throw new NotFoundError('Recipe not found in the family.', 'recipe-not-found');
             entries.push(recipeEntry(ctx, await loadRecipe(body.familyId, item.recipeId), item.quantity));
@@ -249,7 +253,7 @@ export function diaryCommands(deps: DiaryDeps) {
         if (swap?.kind === 'food') {
           const food = swap.foodId ? await loadFood(body.familyId, swap.foodId) : undefined;
           if (!food) throw new NotFoundError('Food not found in the catalog.', 'food-not-found');
-          entry = { ...foodEntry(ctx, food, swap), menuRef };
+          entry = { ...foodEntry(ctx, named(food, body.locale), swap), menuRef };
         } else if (swap?.kind === 'recipe') {
           if (!swap.recipeId) throw new NotFoundError('Recipe not found in the family.', 'recipe-not-found');
           entry = recipeEntry(ctx, await loadRecipe(body.familyId, swap.recipeId), swap.quantity, menuRef);
@@ -264,14 +268,17 @@ export function diaryCommands(deps: DiaryDeps) {
         };
       }),
 
-    /** CMD-SetFavoriteItem (RF-ALI-DIARIO-009): favorites belong to each member and take foods and recipes. */
+    /** CMD-SetFavoriteItem (RF-ALI-DIARIO-009): favorites belong to the family (DEC-1563) and take foods and recipes. */
     setFavoriteItem: (env: CommandEnvelope, body: SetFavoriteItemBody): Promise<CommandOutput> =>
       run(deps, env, async () => {
         const { target } = await memberAccess(deps, env.actor, body.familyId, body.memberId);
         if (body.itemKind === 'food' && !(await loadFood(body.familyId, body.itemId))) throw new NotFoundError('Food not found in the catalog.', 'food-not-found');
         if (body.itemKind === 'recipe') await loadRecipe(body.familyId, body.itemId);
-        const id = favoriteKey(target.memberId, body.itemKind, body.itemId);
+        const id = favoriteKey(body.itemKind, body.itemId);
         const current = await deps.store.get<{ favorite: boolean }>(body.familyId, 'favorite', id);
+        const marked = current
+          ? current.data.favorite
+          : (await deps.store.list<{ favorite: boolean }>(body.familyId, 'favorite')).some((r) => r.data.favorite && isMemberFavoriteOf(r.id, body.itemKind, body.itemId));
         const ev = event('FavoriteItemSet', {
           eventId: nextId(),
           kind: 'favorite',
@@ -280,10 +287,10 @@ export function diaryCommands(deps: DiaryDeps) {
           now: now(),
           data: { memberId: target.memberId, itemKind: body.itemKind, itemId: body.itemId, favorite: body.favorite },
         });
-        if (body.favorite === (current?.data.favorite ?? false)) return { events: [], aggregateId: target.memberId };
+        if (body.favorite === marked) return { events: [], aggregateId: target.memberId };
         // Unmarking keeps the record with `favorite: false` and a new version (versions only grow, see MemberTargets).
         const version = (current?.version ?? 0) + 1;
-        const data = { memberId: target.memberId, itemKind: body.itemKind, itemId: body.itemId, favorite: body.favorite, at: now().toISOString() };
+        const data = { scope: 'family', memberId: target.memberId, itemKind: body.itemKind, itemId: body.itemId, favorite: body.favorite, at: now().toISOString() };
         return {
           puts: [{ record: { familyId: body.familyId, kind: 'favorite', id, version, data }, expectedVersion: current?.version ?? 0 }],
           events: [ev],

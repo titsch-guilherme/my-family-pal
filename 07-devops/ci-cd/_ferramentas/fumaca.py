@@ -13,7 +13,7 @@ Checks, each retried a few times (a CDN or Amplify may take a moment to serve th
 - `/app/config.json` answers 200, is JSON and names the expected environment;
 - the API answers on the public path: an unauthenticated query of the identity service is refused with 401 (the route
   and its authorizer exist). The service `GET /health` is not public yet (PQ-142).
-With `--site backoffice` it checks the dashboard of the operators and its management API in the same way.
+With `--site backoffice` it checks the dashboard of the operators with its management API and its MCP server, in the same way.
 
 Exit code 1 when a check fails.
 """
@@ -65,11 +65,25 @@ def unauthorized(status: int, _content_type: str, _body: bytes, _env: str) -> st
     return None if status == 401 else f'status {status}, expected 401 (route and authorizer)'
 
 
+def mcp_metadata(status: int, _content_type: str, body: bytes, _env: str) -> str | None:
+    if status != 200:
+        return f'status {status}, expected 200'
+    try:
+        data = json.loads(body)
+    except ValueError:
+        return 'not JSON'
+    if not str(data.get('resource', '')).endswith('/mcp') or not data.get('authorization_servers'):
+        return 'no resource or authorization server'
+    return None
+
+
 BACKOFFICE_CHECKS = (
     ('backoffice', '/', html),
     ('backoffice deep link', '/auth/sign-in', html),
     ('backoffice config', '/config.json', config),
     ('management API (no token)', '/api/backoffice/v1/queries/AdminGetMyOperator', unauthorized),
+    ('MCP server (no token)', '/mcp', unauthorized),
+    ('MCP server sign-in document', '/.well-known/oauth-protected-resource/mcp', mcp_metadata),
 )
 CHECKS = (
     ('landing', '/', html),

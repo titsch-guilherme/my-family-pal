@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 // Mocked cases of the Home panel and of the guide per module (07-inicio, painel-da-familia and primeiros-passos): the
 // screen over the states of the approved prototype.
-import { DESTINATIONS, getMemberPreferences, resolveShortcuts, updateMemberPreferences } from '@mfp/web-navigation';
+import { DESTINATIONS, getMemberPreferences, resolveShortcuts, routes, updateMemberPreferences } from '@mfp/web-navigation';
+import { HttpError } from '@mfp/web-networking';
 import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createFakeHomeGateway } from '../src/adapters/outbound/fake-home-gateway.ts';
@@ -273,16 +274,9 @@ describe('RF-INI-PAINEL-010 Quem aparece', () => {
 
 describe('RF-INI-PAINEL-010 A dependent with an account', () => {
   it('[RF-INI-PAINEL-010] the panel is for adults: a dependent sees no widget of the summaries, no error, and they are not asked', async () => {
-    const adult = createFakeHomeGateway(0);
     const refused = vi.fn(async () => Promise.reject(new Error('403 adult-required')));
-    await renderHome({
-      gateway: {
-        myContext: async () => ({ userId: 'U-LIA', displayName: 'Guilherme', family: { ...(await adult.myContext()).family!, kind: 'dependent' as const, role: null } }),
-        nutritionSummary: refused,
-        healthSummary: refused,
-      },
-    });
-    expect(await screen.findByRole('link', { name: /^Cardápio de hoje/ })).toBeTruthy();
+    await renderHome({ state: 'dependente', title: /^Início$/, gateway: { nutritionSummary: refused, healthSummary: refused } });
+    expect(await screen.findByRole('region', { name: 'Cardápio de hoje' })).toBeTruthy();
     expect(screen.queryByRole('alert')).toBeNull();
     expect(screen.queryByText('Diário da família')).toBeNull();
     expect(screen.queryByText('Treino de hoje')).toBeNull();
@@ -392,4 +386,60 @@ describe('RF-INI-PASSOS-004 Guia por módulo', () => {
     expect(getMemberPreferences().preferences.firstStepsDismissed?.value).toBe(true);
     await act(async () => {});
   });
+});
+
+describe('The Home while the context has no family (DIV-377)', () => {
+  const real = createFakeHomeGateway(0);
+  const without = async () => ({ ...(await real.myContext()), family: null });
+  const skeleton = () => screen.queryByLabelText('Carregando o Início');
+
+  it('[RF-INI-RESUMO-007] C05 família recém-criada que o serviço ainda não mostra: o espaço dos widgets fica na tela até a leitura trazer a família', async () => {
+    const reads = vi.fn(async () => (reads.mock.calls.length < 2 ? without() : real.myContext()));
+    await renderHome({ gateway: { myContext: reads }, settled: false });
+    await waitFor(() => expect(reads).toHaveBeenCalledTimes(1));
+    await act(async () => {});
+    expect(skeleton()).not.toBeNull();
+    expect(await screen.findByRole('region', { name: 'Diário da família' }, { timeout: 4_000 })).toBeTruthy();
+    expect(skeleton()).toBeNull();
+    expect(reads).toHaveBeenCalledTimes(2);
+  });
+
+  it('Saúde que ainda não conhece o membro (403 not-a-family-member) é lida de novo, sem mostrar erro; outra recusa mostra o erro na hora', async () => {
+    const refused = (code: string) => new HttpError({ kind: 'http', status: 403, correlationId: 'test', problem: { type: 'about:blank', title: code, status: 403, code } as never });
+    const late = vi.fn(async (...args: Parameters<typeof real.healthSummary>) => {
+      if (late.mock.calls.length < 2) throw refused('not-a-family-member');
+      return real.healthSummary(...args);
+    });
+    await renderHome({ gateway: { healthSummary: late } });
+    await screen.findByRole('region', { name: 'Diário da família' });
+    expect(screen.queryByText('Não foi possível carregar os treinos')).toBeNull();
+    expect(await screen.findByText('1 de 2 feitos', {}, { timeout: 4_000 })).toBeTruthy();
+    expect(late).toHaveBeenCalledTimes(2);
+    cleanup();
+
+    const denied = vi.fn(async () => { throw refused('adult-required'); });
+    await renderHome({ gateway: { healthSummary: denied } });
+    expect(await screen.findByText('Não foi possível carregar os treinos')).toBeTruthy();
+    expect(denied).toHaveBeenCalledTimes(1);
+  });
+
+  it('leitura recusada por excesso de pedidos (429) é repetida, sem mostrar erro (DIV-1182)', async () => {
+    const throttled = vi.fn(async (...args: Parameters<typeof real.healthSummary>) => {
+      if (throttled.mock.calls.length < 2) throw new HttpError({ kind: 'http', status: 429, correlationId: 'test' });
+      return real.healthSummary(...args);
+    });
+    await renderHome({ gateway: { healthSummary: throttled } });
+    await screen.findByRole('region', { name: 'Diário da família' });
+    expect(screen.queryByText('Não foi possível carregar os treinos')).toBeNull();
+    expect(await screen.findByText('1 de 2 feitos', {}, { timeout: 4_000 })).toBeTruthy();
+    expect(throttled).toHaveBeenCalledTimes(2);
+  });
+
+  it('quem não tem família vai para "Criar sua família", como na tela Família, em vez de ficar com o Início em branco', async () => {
+    const reads = vi.fn(without);
+    await renderHome({ gateway: { myContext: reads }, settled: false });
+    await waitFor(() => expect(where()).toBe(routes.family.create()), { timeout: 9_000 });
+    // The first read and one after each wait (400, 800, 1,600 and 3,200 ms).
+    expect(reads).toHaveBeenCalledTimes(5);
+  }, 12_000);
 });

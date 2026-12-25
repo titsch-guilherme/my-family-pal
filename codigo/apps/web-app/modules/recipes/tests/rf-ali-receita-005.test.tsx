@@ -19,6 +19,18 @@ describe('RF-ALI-RECEITA-005 Excluir receita', () => {
     expect(await button('Adicionar')).toBeTruthy();
   });
 
+  it('[RF-ALI-RECEITA-005] C01 receita recém-salva: excluir volta logo à lista, sem ler de novo a receita excluída', async () => {
+    const h = await renderRecipes(`/recipes/${CURRY}`, { routeState: { fresh: true } });
+    await screen.findByText('620');
+    await click('Mais ações');
+    await click('Excluir');
+    const dialog = await screen.findByRole('alertdialog');
+    const reads = h.calls.getRecipe.mock.calls.length;
+    (dialog.querySelector('.mfp-button--danger') as HTMLButtonElement).click();
+    await waitFor(() => expect(h.location()).toBe('/recipes'));
+    expect(h.calls.getRecipe.mock.calls.length).toBe(reads);
+  });
+
   it('[RF-ALI-RECEITA-005] C02 Receita em cardápio vigente: o aviso de confirmação cita as semanas em que ela aparece', async () => {
     await renderRecipes(`/recipes/${CURRY}`);
     await screen.findByText('620');

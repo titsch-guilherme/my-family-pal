@@ -19,6 +19,13 @@ name: aceitar o convite pelo web-app no Safari
 - extendedWaitUntil:
     notVisible: ${BOTAO}
     timeout: 30000
+# A apresentação do app aparece na primeira visita e cobre a navegação (vista em dev em 2026-12-24): pula.
+- extendedWaitUntil:
+    visible: "Família|Pular"
+    timeout: 30000
+- tapOn:
+    text: "Pular"
+    optional: true
 - extendedWaitUntil:
     visible: "Família"
     timeout: 30000

@@ -2,6 +2,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
+  AboveNavigationProvider,
   ActionDock,
   Avatar,
   Badge,
@@ -229,5 +230,31 @@ describe('Snackbar', () => {
     fireEvent.click(screen.getByRole('button', { name: 'go' }));
     expect(screen.getByRole('button', { name: 'Close' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Fechar' })).toBeNull();
+  });
+});
+
+describe('AboveNavigationProvider', () => {
+  const bar = <a href="#s">Treino</a>;
+  const order = () => [...document.querySelectorAll('[data-at], a')].map((e) => e.getAttribute('data-at') ?? 'bar');
+
+  it('[RF-SAU-EXECUCAO-015] C01 o cartão fecha a área de conteúdo quando a tela não tem ActionDock', () => {
+    render(<AboveNavigationProvider content={bar}><p data-at="tela" /></AboveNavigationProvider>);
+    expect(order()).toEqual(['tela', 'bar']);
+  });
+
+  it('[RF-SAU-EXECUCAO-015] C01 com ActionDock o cartão fica acima dela, uma vez só, e volta ao rodapé quando ela sai', () => {
+    const screenWith = (docks: number) => (
+      <AboveNavigationProvider content={bar}>
+        <p data-at="tela" />
+        <div role="dialog">
+          <ActionDock data-at="folha" />
+        </div>
+        {Array.from({ length: docks }, (_, i) => <ActionDock key={i} data-at={`dock${i}`} />)}
+      </AboveNavigationProvider>
+    );
+    const { rerender } = render(screenWith(2));
+    expect(order()).toEqual(['tela', 'folha', 'bar', 'dock0', 'dock1']);
+    rerender(screenWith(0));
+    expect(order()).toEqual(['tela', 'folha', 'bar']);
   });
 });

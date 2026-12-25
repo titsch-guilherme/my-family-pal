@@ -1,0 +1,45 @@
+// localStorage of this browser. Without it (blocked, private window) the choices last until the page is loaded again.
+import type { DayPart } from '../../domain/board.ts';
+import { FILTER_KINDS, NO_FILTER, type BoardFilter } from '../../domain/filter.ts';
+import type { DeviceStore } from '../../domain/device-store.ts';
+
+const PARTS: ReadonlyArray<string> = ['morning', 'afternoon', 'evening'] satisfies DayPart[];
+const memory = new Map<string, string>();
+
+const read = (key: string): string | null => {
+  try {
+    return localStorage.getItem(key) ?? memory.get(key) ?? null;
+  } catch {
+    return memory.get(key) ?? null;
+  }
+};
+const write = (key: string, value: string) => {
+  memory.set(key, value);
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Kept in memory for this page.
+  }
+};
+
+const readFilter = (): BoardFilter => {
+  try {
+    const { kinds, memberIds } = JSON.parse(read('mfp.tasks.filter') ?? '{}') as { kinds?: unknown; memberIds?: unknown };
+    return {
+      kinds: Array.isArray(kinds) ? FILTER_KINDS.filter((k) => kinds.includes(k)) : [],
+      memberIds: Array.isArray(memberIds) ? memberIds.filter((id): id is string => typeof id === 'string') : [],
+    };
+  } catch {
+    // Not what this version writes: everything shows.
+    return NO_FILTER;
+  }
+};
+
+export const browserDeviceStore: DeviceStore = {
+  hiddenParts: (memberId) => (read(`mfp.tasks.hidden.${memberId}`) ?? '').split(',').filter((p): p is DayPart => PARTS.includes(p)),
+  hideParts: (memberId, parts) => write(`mfp.tasks.hidden.${memberId}`, parts.join(',')),
+  filter: readFilter,
+  setFilter: (filter) => write('mfp.tasks.filter', JSON.stringify(filter)),
+  celebrated: (memberId) => read(`mfp.tasks.celebrated.${memberId}`),
+  celebrate: (memberId, date) => write(`mfp.tasks.celebrated.${memberId}`, date),
+};

@@ -6,6 +6,7 @@ data: 2026-12-13
 executado_por: agente (Claude Code, Mac do responsável, worktree zealous-moser-eb0004, branch claude/project-thread-1nzppi sobre a do PR 65)
 pedido: thread "Distribuição de dev e preparo de prod dos apps" ([prompt](../../98-prompt/2026-12-13-007-distribuicao-firebase-e-assinatura.md))
 atualizado: 2026-12-13
+resumo: "Firebase App Distribution para a variante dev, Firebase SDK (Crashlytics) em dev e prod nos dois apps, chaves de upload por ambiente nos GitHub Environments e `android-release.yml` (ADR-0057, DEC-080); Cognito de prod ligado nos apps; iOS sem conta Apple no backlog EP-27"
 ---
 
 # Iteração 42 — Firebase App Distribution, SDK do Firebase e assinatura de release

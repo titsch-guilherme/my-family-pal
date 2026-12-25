@@ -21,6 +21,7 @@ import LogWorkoutSession from '@mfp/contracts/health/commands/LogWorkoutSession.
 import LogWorkoutSet from '@mfp/contracts/health/commands/LogWorkoutSet.v1.json' with { type: 'json' };
 import RecordBodyAssessment from '@mfp/contracts/health/commands/RecordBodyAssessment.v1.json' with { type: 'json' };
 import RecordProgress from '@mfp/contracts/health/commands/RecordProgress.v1.json' with { type: 'json' };
+import SetExerciseVideo from '@mfp/contracts/health/commands/SetExerciseVideo.v1.json' with { type: 'json' };
 import SetWorkoutPlan from '@mfp/contracts/health/commands/SetWorkoutPlan.v1.json' with { type: 'json' };
 import StartWorkoutSession from '@mfp/contracts/health/commands/StartWorkoutSession.v1.json' with { type: 'json' };
 import UpdateCustomExercise from '@mfp/contracts/health/commands/UpdateCustomExercise.v1.json' with { type: 'json' };
@@ -28,10 +29,11 @@ import UpdateGoal from '@mfp/contracts/health/commands/UpdateGoal.v1.json' with 
 import UpdateHealthProfile from '@mfp/contracts/health/commands/UpdateHealthProfile.v1.json' with { type: 'json' };
 import UpdateProgressEntry from '@mfp/contracts/health/commands/UpdateProgressEntry.v1.json' with { type: 'json' };
 import UpdateWorkout from '@mfp/contracts/health/commands/UpdateWorkout.v1.json' with { type: 'json' };
+import UpdateWorkoutFromSession from '@mfp/contracts/health/commands/UpdateWorkoutFromSession.v1.json' with { type: 'json' };
 import UpdateWorkoutSession from '@mfp/contracts/health/commands/UpdateWorkoutSession.v1.json' with { type: 'json' };
 import UpdateWorkoutSessionDraft from '@mfp/contracts/health/commands/UpdateWorkoutSessionDraft.v1.json' with { type: 'json' };
 
-const CONTRACTS: Readonly<Record<string, object>> = { CopyWorkout, CreateCustomExercise, CreateGoal, CreateWorkout, DeleteBodyAssessment, DeleteCustomExercise, DeleteGoal, DeleteProgressEntry, DeleteWorkout, DeleteWorkoutSession, DiscardWorkoutSession, FinishWorkoutSession, LogWorkoutSession, LogWorkoutSet, RecordBodyAssessment, RecordProgress, SetWorkoutPlan, StartWorkoutSession, UpdateCustomExercise, UpdateGoal, UpdateHealthProfile, UpdateProgressEntry, UpdateWorkout, UpdateWorkoutSession, UpdateWorkoutSessionDraft };
+const CONTRACTS: Readonly<Record<string, object>> = { CopyWorkout, CreateCustomExercise, CreateGoal, CreateWorkout, DeleteBodyAssessment, DeleteCustomExercise, DeleteGoal, DeleteProgressEntry, DeleteWorkout, DeleteWorkoutSession, DiscardWorkoutSession, FinishWorkoutSession, LogWorkoutSession, LogWorkoutSet, RecordBodyAssessment, RecordProgress, SetExerciseVideo, SetWorkoutPlan, StartWorkoutSession, UpdateCustomExercise, UpdateGoal, UpdateHealthProfile, UpdateProgressEntry, UpdateWorkout, UpdateWorkoutFromSession, UpdateWorkoutSession, UpdateWorkoutSessionDraft };
 
 // `multipleOfPrecision`: 22.5 is a multiple of 0.01 even though 22.5 / 0.01 is not exact in floating point.
 const ajv = new Ajv2020({ strict: false, allErrors: true, multipleOfPrecision: 6 });
@@ -47,7 +49,7 @@ export function contractErrors(name: string, body: unknown): string | null {
   return validate(body) ? null : `${name}: ${JSON.stringify(validate.errors)} in ${JSON.stringify(body)}`;
 }
 
-/** Answers each request by the last path segment (query or command name) and records it. */
+/** Answers each request by the last path segment (query or command name) and records it; a function runs, so it can throw. */
 export function recordingHttp(answers: Record<string, unknown>) {
   const calls: HttpRequest[] = [];
   const http: HttpClient = {
@@ -55,7 +57,8 @@ export function recordingHttp(answers: Record<string, unknown>) {
       calls.push(request);
       const name = request.path.split('/').pop()!;
       if (!(name in answers)) throw new Error(`unexpected ${request.path}`);
-      return { status: 200, headers: new Headers(), data: answers[name] as T, correlationId: 'c' };
+      const answer = answers[name];
+      return { status: 200, headers: new Headers(), data: (typeof answer === 'function' ? answer() : answer) as T, correlationId: 'c' };
     },
   };
   return { http, calls };

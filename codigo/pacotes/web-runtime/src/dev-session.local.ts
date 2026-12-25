@@ -4,4 +4,16 @@
 import type { SessionProvider } from '@mfp/web-auth';
 import { createDevSessionProvider } from '@mfp/web-auth/local';
 
-export const localDevSession: (() => SessionProvider) | undefined = () => createDevSessionProvider({ persistSignOut: true });
+/** `?session=blocked` on any page: the account is blocked from the first screen (RF-IDF-AUTH-012), to look at it. */
+const askedBlocked = () => new URLSearchParams(globalThis.location?.search ?? '').get('session') === 'blocked';
+
+export const localDevSession: (() => SessionProvider) | undefined = () => {
+  const session = createDevSessionProvider({ persistSignOut: true });
+  return {
+    ...session,
+    async initialize() {
+      await session.initialize();
+      if (askedBlocked()) session.block();
+    },
+  };
+};

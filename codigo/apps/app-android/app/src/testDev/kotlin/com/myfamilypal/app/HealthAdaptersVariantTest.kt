@@ -41,7 +41,7 @@ class HealthAdaptersVariantTest {
     @Test
     fun `B1 the live wiring resolves no Fake health class`() {
         val ports = listOf(
-            LiveModule.provideHealthGateway(HttpHealthGateway(api)),
+            LiveModule.provideHealthGateway(HttpHealthGateway(api, com.myfamilypal.core.networking.ReadYourWrites())),
             LiveModule.provideExerciseRepository(store),
             LiveModule.provideWorkoutRepository(store),
             LiveModule.provideHealthMembers(store),

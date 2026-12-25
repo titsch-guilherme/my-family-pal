@@ -59,7 +59,7 @@ describe('dependency rules (hexagonal, RNF-AGENTE-MANUT-001)', () => {
   it('declares and imports no CQRS service (invariant 4)', () => {
     const manifest = JSON.parse(readFileSync(join(SRC, '../package.json'), 'utf8')) as { dependencies: Record<string, string> };
     const own = Object.keys(manifest.dependencies).filter((name) => name.startsWith('@mfp/'));
-    expect(own.toSorted()).toEqual(['@mfp/contracts', '@mfp/service-kit']);
+    expect(own.toSorted()).toEqual(['@mfp/admin-kit', '@mfp/contracts', '@mfp/service-kit']);
     for (const file of files(SRC)) expect(imports(file).some((s) => s.includes('servicos-cqrs')), file).toBe(false);
   });
 });

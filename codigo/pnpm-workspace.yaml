@@ -9,8 +9,11 @@ packages:
   - apps/web-admin-app
   - apps/landing-page
   - servicos/api-agente
+  - servicos/mcp-backoffice
   - servicos/servicos-cqrs/*/command-side
   - servicos/servicos-cqrs/*/query-side
+  # Domain shared by both sides of a service (ADR-0086).
+  - servicos/servicos-cqrs/*/shared
   # Black-box E2E of the web-app against dev (ADR-0066). Maestro (e2e-mobile) has no Node package.
   - e2e-web
 

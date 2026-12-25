@@ -16,7 +16,7 @@ export interface RecipesGateway {
   /** QRY-SearchFoods, for the ingredients. */
   searchFoods(familyId: string, text: string, call?: Call): Promise<{ readonly items: readonly FoodSummary[] }>;
   getFood(familyId: string, foodId: string, call?: Call): Promise<FoodDetail>;
-  /** The member's favorite recipes (QRY-ListRecentAndFavoriteItems, items of kind recipe). */
+  /** The family's favorite recipes (QRY-ListRecentAndFavoriteItems, items of kind recipe). */
   listFavoriteRecipes(familyId: string, memberId: string, call?: Call): Promise<readonly string[]>;
   setFavoriteRecipe(familyId: string, memberId: string, recipeId: string, favorite: boolean): Promise<void>;
   getDietaryRestrictions(familyId: string, memberId: string, call?: Call): Promise<MemberRestrictions>;

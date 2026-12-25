@@ -7,10 +7,13 @@ import com.myfamilypal.core.common.RandomUuidGenerator
 import com.myfamilypal.core.common.map
 import com.myfamilypal.core.contracts.ApiPaths
 import com.myfamilypal.core.contracts.FamilyContracts
+import com.myfamilypal.core.contracts.FamilyMemberDto
 import com.myfamilypal.core.contracts.ListFamilyMembersResponse
 import com.myfamilypal.core.contracts.MyContextDto
 import com.myfamilypal.core.contracts.ServiceSlug
 import com.myfamilypal.core.networking.ApiClient
+import com.myfamilypal.core.networking.ReadYourWrites
+import com.myfamilypal.core.networking.ReadYourWrites.Companion.withMinVersion
 import com.myfamilypal.feature.goals.domain.BodyAssessment
 import com.myfamilypal.feature.goals.domain.CatalogMetric
 import com.myfamilypal.feature.goals.domain.CreateGoalCommand
@@ -64,8 +67,9 @@ class HttpHealthGateway(
     private val api: ApiClient,
     private val clock: Clock,
     private val ids: IdGenerator = RandomUuidGenerator,
+    private val versions: ReadYourWrites = ReadYourWrites(),
 ) : HealthGateway {
-    @Inject constructor(api: ApiClient) : this(api, Clock.systemDefaultZone())
+    @Inject constructor(api: ApiClient, versions: ReadYourWrites) : this(api, Clock.systemDefaultZone(), versions = versions)
 
     private var family: FamilyContext? = null
 
@@ -76,24 +80,17 @@ class HttpHealthGateway(
     // ------------------------------------------------------------------------------------------- family
 
     private suspend fun context(refresh: Boolean = false): MfpResult<FamilyContext> {
+        // Without `refresh` only the ids are used, and they do not change; the members are read on every snapshot.
         if (!refresh) family?.let { return MfpResult.Success(it) }
         val me = when (val r = api.query<MyContextDto>(FamilyContracts.getMyContextPath)) {
             is MfpResult.Failure -> return r
             is MfpResult.Success -> r.value.family ?: return MfpResult.Failure(MfpError.NotFound("no-family"))
         }
-        val raw = mutableListOf<Triple<String, String, MemberKind>>()
-        var next: String? = null
-        do {
-            val params = buildMap { put("familyId", me.familyId); put("limit", "100"); next?.let { put("nextToken", it) } }
-            when (val page = api.query<ListFamilyMembersResponse>(FamilyContracts.listFamilyMembersPath, params)) {
-                is MfpResult.Failure -> return page
-                is MfpResult.Success -> {
-                    page.value.items.filter { it.status == "active" }
-                        .forEach { raw += Triple(it.memberId, it.displayName, if (it.kind == "dependent") MemberKind.Dependent else MemberKind.Adult) }
-                    next = page.value.nextToken
-                }
-            }
-        } while (next != null)
+        val raw = when (val r = versions.read(me.familyId) { minVersion -> familyMembers(me.familyId, minVersion) }) {
+            is MfpResult.Failure -> return r
+            is MfpResult.Success -> r.value.filter { it.status == "active" }
+                .map { Triple(it.memberId, it.displayName, if (it.kind == "dependent") MemberKind.Dependent else MemberKind.Adult) }
+        }
         // DIV-015: every active adult is a guardian of every dependent.
         val adults = raw.filter { it.third == MemberKind.Adult }.map { it.first }.toSet()
         val members = raw.mapIndexed { i, (id, name, kind) ->
@@ -108,6 +105,22 @@ class HttpHealthGateway(
             )
         }.sortedBy { if (it.id == me.memberId) 0 else 1 }
         return MfpResult.Success(FamilyContext(me.familyId, me.memberId, members).also { family = it })
+    }
+
+    private suspend fun familyMembers(familyId: String, minVersion: Int?): MfpResult<List<FamilyMemberDto>> {
+        val members = mutableListOf<FamilyMemberDto>()
+        var next: String? = null
+        do {
+            val params = buildMap { put("familyId", familyId); put("limit", "100"); next?.let { put("nextToken", it) } }.withMinVersion(minVersion)
+            when (val page = api.query<ListFamilyMembersResponse>(FamilyContracts.listFamilyMembersPath, params)) {
+                is MfpResult.Failure -> return page
+                is MfpResult.Success -> {
+                    members += page.value.items
+                    next = page.value.nextToken
+                }
+            }
+        } while (next != null)
+        return MfpResult.Success(members)
     }
 
     private suspend inline fun <T> withFamily(block: (FamilyContext) -> MfpResult<T>): MfpResult<T> = when (val c = context()) {

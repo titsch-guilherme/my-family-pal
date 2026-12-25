@@ -118,4 +118,9 @@ export function checkRestrictions(diet: string | null | undefined, restrictions:
   return { diet: diet ?? null, restrictions: unique, excludedAllergens };
 }
 
-export const favoriteKey = (memberId: string, itemKind: 'food' | 'recipe', itemId: string) => `${memberId}#${itemKind}#${itemId}`;
+/** Favorites belong to the family (RN-ALI-DIARIO-009, DEC-1563): one record per item, whoever marked it. */
+export const favoriteKey = (itemKind: 'food' | 'recipe', itemId: string) => `family#${itemKind}#${itemId}`;
+
+/** Until DEC-1563 each member had their own, `<memberId>#<itemKind>#<itemId>`: they count until someone changes the item. */
+export const isMemberFavoriteOf = (recordId: string, itemKind: 'food' | 'recipe', itemId: string) =>
+  recordId !== favoriteKey(itemKind, itemId) && recordId.endsWith(`#${itemKind}#${itemId}`);

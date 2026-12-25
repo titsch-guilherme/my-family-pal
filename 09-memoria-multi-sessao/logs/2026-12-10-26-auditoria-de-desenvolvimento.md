@@ -6,6 +6,7 @@ data: 2026-12-10
 executado_por: agente (Claude Opus 5.5)
 pedido: 98-prompt/2026-12-10-003-auditoria-de-desenvolvimento.md
 atualizado: 2026-12-10
+resumo: "Auditoria de desenvolvimento por RF"
 ---
 
 # Iteração 26 — Auditoria de desenvolvimento por RF

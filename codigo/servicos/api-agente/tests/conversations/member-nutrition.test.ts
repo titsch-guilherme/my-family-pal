@@ -102,6 +102,10 @@ describe('favorites and copies, with the real services', () => {
     const { world, foodId } = await setup();
     expect(await ask(world, 'set_favorite_item', { itemKind: 'food', itemId: foodId, favorite: true })).toMatchObject({ title: 'Pão', meta: 'Favorito', link: { destination: 'nutrition.food', entityId: foodId } });
     expect(await ask(world, 'set_favorite_item', { itemKind: 'food', itemId: foodId, favorite: false })).toMatchObject({ title: 'Pão', meta: 'Tirar dos favoritos' });
+    // DEC-1563: the favorites are the family's, so marking one in someone else's diary does not name that person.
+    const forMarina = await ask(world, 'set_favorite_item', { memberId: world.family.marinaId, itemKind: 'food', itemId: foodId, favorite: true });
+    expect(forMarina).toMatchObject({ title: 'Pão', meta: 'Favorito' });
+    expect(forMarina).not.toHaveProperty('target');
     expect(await refused(world, 'set_favorite_item', { itemKind: 'recipe', itemId: 'unknown', favorite: true })).toContain('not_found');
   });
 

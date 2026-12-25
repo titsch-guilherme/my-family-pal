@@ -85,7 +85,8 @@ export function diaryRings(members: readonly PanelMember[], nutrition: HomeNutri
     const targetKcal = mine?.today.targetKcal ?? null;
     const loggedMeals = day?.loggedMeals.length ?? 0;
     const mealsOfDay = day?.plannedMeals.length || RING_MEALS_WITHOUT_MENU;
-    const share = targetKcal ? consumedKcal / targetKcal : loggedMeals / mealsOfDay;
+    // From the whole numbers the screen shows: "1.800 de 1.800" is the target reached, not 99.9% of it (DIV-378).
+    const share = targetKcal ? Math.round(consumedKcal) / Math.round(targetKcal) : loggedMeals / mealsOfDay;
     return {
       member,
       consumedKcal,

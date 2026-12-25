@@ -36,7 +36,8 @@
       "cenario": "C01",
       "titulo": "Atalho abre o destino",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-atalhos-do-inicio"
     },
     {
       "rf": "RF-INI-ATALHO-001",
@@ -57,7 +58,8 @@
       "cenario": "C02",
       "titulo": "Atalho para uma seção",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-atalhos-do-inicio"
     },
     {
       "rf": "RF-INI-ATALHO-001",
@@ -100,7 +102,8 @@
       "cenario": "C01",
       "titulo": "Escolher atalhos",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-atalhos-do-inicio"
     },
     {
       "rf": "RF-INI-ATALHO-002",
@@ -121,7 +124,8 @@
       "cenario": "C02",
       "titulo": "Limite de atalhos (decidido em 2026-12-10, INI-P-09)",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-atalhos-do-inicio"
     },
     {
       "rf": "RF-INI-ATALHO-002",
@@ -142,7 +146,8 @@
       "cenario": "C03",
       "titulo": "Atalhos valem em todos os aparelhos do membro",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-atalhos-do-inicio"
     },
     {
       "rf": "RF-INI-ATALHO-003",
@@ -185,7 +190,8 @@
       "cenario": "C03",
       "titulo": "Restaurar padrão",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-atalhos-do-inicio"
     },
     {
       "rf": "RF-INI-PAINEL-001",
@@ -206,7 +212,8 @@
       "cenario": "C04",
       "titulo": "Widget leva ao módulo dono",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PAINEL-002",
@@ -227,7 +234,8 @@
       "cenario": "C01",
       "titulo": "Um anel por membro",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PAINEL-002",
@@ -248,7 +256,8 @@
       "cenario": "C03",
       "titulo": "Tocar no membro abre o diário dele",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PAINEL-003",
@@ -269,7 +278,8 @@
       "cenario": "C01",
       "titulo": "Próxima refeição em destaque",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PAINEL-003",
@@ -290,7 +300,8 @@
       "cenario": "C03",
       "titulo": "Semana sem cardápio",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-PAINEL-004",
@@ -311,7 +322,8 @@
       "cenario": "C01",
       "titulo": "Treino do dia por membro",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PAINEL-004",
@@ -332,7 +344,8 @@
       "cenario": "C03",
       "titulo": "Ninguém tem plano",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-PAINEL-005",
@@ -353,7 +366,8 @@
       "cenario": "C01",
       "titulo": "Pontos da semana",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PAINEL-005",
@@ -374,7 +388,8 @@
       "cenario": "C02",
       "titulo": "Tocar abre os treinos",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PAINEL-006",
@@ -395,7 +410,8 @@
       "cenario": "C01",
       "titulo": "Andamento do objetivo em anel",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PAINEL-007",
@@ -416,7 +432,8 @@
       "cenario": "C01",
       "titulo": "Dia completo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PAINEL-008",
@@ -437,7 +454,8 @@
       "cenario": "C02",
       "titulo": "Sequência cresce no dia feito",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PAINEL-009",
@@ -458,7 +476,8 @@
       "cenario": "C01",
       "titulo": "Tudo vazio na família nova",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-PAINEL-010",
@@ -479,7 +498,8 @@
       "cenario": "C01",
       "titulo": "Adultos e dependentes",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PAINEL-011",
@@ -500,7 +520,8 @@
       "cenario": "C01",
       "titulo": "Resumo do dia no topo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PAINEL-011",
@@ -521,7 +542,8 @@
       "cenario": "C05",
       "titulo": "Tocar abre o diário",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PAINEL-012",
@@ -542,7 +564,8 @@
       "cenario": "C01",
       "titulo": "Semana do cardápio",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PAINEL-012",
@@ -563,7 +586,8 @@
       "cenario": "C05",
       "titulo": "Tocar abre o cardápio da semana",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-PASSOS-001",
@@ -584,7 +608,9 @@
       "cenario": "C01",
       "titulo": "Família recém-criada",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No web o painel de widgets substitui este requisito (INI-P-25, DEC-319)."
     },
     {
       "rf": "RF-INI-PASSOS-001",
@@ -605,8 +631,9 @@
       "cenario": "C02",
       "titulo": "Cada passo leva à tela certa",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "01-inicio-do-adulto"
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No web o painel de widgets substitui este requisito (INI-P-25, DEC-319)."
     },
     {
       "rf": "RF-INI-PASSOS-001",
@@ -627,7 +654,9 @@
       "cenario": "C03",
       "titulo": "Membro que entra numa família já organizada",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No web o painel de widgets substitui este requisito (INI-P-25, DEC-319)."
     },
     {
       "rf": "RF-INI-PASSOS-002",
@@ -648,8 +677,9 @@
       "cenario": "C01",
       "titulo": "Passo concluído",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "01-inicio-do-adulto"
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No web o painel de widgets substitui este requisito (INI-P-25, DEC-319)."
     },
     {
       "rf": "RF-INI-PASSOS-002",
@@ -670,8 +700,9 @@
       "cenario": "C02",
       "titulo": "Treino cadastrado",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "01-inicio-do-adulto"
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No web o painel de widgets substitui este requisito (INI-P-25, DEC-319)."
     },
     {
       "rf": "RF-INI-PASSOS-002",
@@ -692,7 +723,9 @@
       "cenario": "C03",
       "titulo": "Todos os passos concluídos",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No web o painel de widgets substitui este requisito (INI-P-25, DEC-319)."
     },
     {
       "rf": "RF-INI-PASSOS-003",
@@ -714,51 +747,53 @@
       "titulo": "Dispensar",
       "plataforma": "web",
       "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
+    },
+    {
+      "rf": "RF-INI-PASSOS-003",
+      "cenario": "C02",
+      "titulo": "Dispensar vale só para quem dispensou",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-003",
+      "cenario": "C02",
+      "titulo": "Dispensar vale só para quem dispensou",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-003",
+      "cenario": "C02",
+      "titulo": "Dispensar vale só para quem dispensou",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
+    },
+    {
+      "rf": "RF-INI-PASSOS-004",
+      "cenario": "C01",
+      "titulo": "Um guia por módulo na família nova",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-004",
+      "cenario": "C01",
+      "titulo": "Um guia por módulo na família nova",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-PASSOS-004",
+      "cenario": "C01",
+      "titulo": "Um guia por módulo na família nova",
+      "plataforma": "web",
+      "situacao": "coberto",
       "jornada": "01-inicio-do-adulto"
     },
     {
-      "rf": "RF-INI-PASSOS-003",
-      "cenario": "C02",
-      "titulo": "Dispensar vale só para quem dispensou",
-      "plataforma": "and",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-INI-PASSOS-003",
-      "cenario": "C02",
-      "titulo": "Dispensar vale só para quem dispensou",
-      "plataforma": "ios",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-INI-PASSOS-003",
-      "cenario": "C02",
-      "titulo": "Dispensar vale só para quem dispensou",
-      "plataforma": "web",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-INI-PASSOS-004",
-      "cenario": "C01",
-      "titulo": "Um guia por módulo na família nova",
-      "plataforma": "and",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-INI-PASSOS-004",
-      "cenario": "C01",
-      "titulo": "Um guia por módulo na família nova",
-      "plataforma": "ios",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-INI-PASSOS-004",
-      "cenario": "C01",
-      "titulo": "Um guia por módulo na família nova",
-      "plataforma": "web",
-      "situacao": "a-cobrir"
-    },
-    {
       "rf": "RF-INI-PASSOS-004",
       "cenario": "C04",
       "titulo": "Cada passo leva à tela certa",
@@ -777,7 +812,8 @@
       "cenario": "C04",
       "titulo": "Cada passo leva à tela certa",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-inicio-do-adulto"
     },
     {
       "rf": "RF-INI-RESUMO-001",
@@ -843,7 +879,7 @@
       "titulo": "Cardápio da semana em rascunho",
       "plataforma": "web",
       "situacao": "coberto",
-      "jornada": "01-inicio-do-adulto"
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-RESUMO-002",
@@ -927,7 +963,8 @@
       "cenario": "C06",
       "titulo": "Nada pendente",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-painel-da-familia"
     },
     {
       "rf": "RF-INI-RESUMO-003",
@@ -948,8 +985,9 @@
       "cenario": "C07",
       "titulo": "Cardápio ainda em rascunho",
       "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "01-inicio-do-adulto"
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No web o painel de widgets substitui este requisito (INI-P-25, DEC-319)."
     },
     {
       "rf": "RF-INI-RESUMO-003",
@@ -970,93 +1008,100 @@
       "cenario": "C08",
       "titulo": "Semana sem cardápio",
       "plataforma": "web",
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No web o painel de widgets substitui este requisito (INI-P-25, DEC-319)."
+    },
+    {
+      "rf": "RF-INI-RESUMO-004",
+      "cenario": "C01",
+      "titulo": "Próximo treino",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-004",
+      "cenario": "C01",
+      "titulo": "Próximo treino",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-004",
+      "cenario": "C01",
+      "titulo": "Próximo treino",
+      "plataforma": "web",
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No web o painel de widgets substitui este requisito (INI-P-25, DEC-319)."
+    },
+    {
+      "rf": "RF-INI-RESUMO-004",
+      "cenario": "C02",
+      "titulo": "Sem plano de treino",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-004",
+      "cenario": "C02",
+      "titulo": "Sem plano de treino",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-004",
+      "cenario": "C02",
+      "titulo": "Sem plano de treino",
+      "plataforma": "web",
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No web o painel de widgets substitui este requisito (INI-P-25, DEC-319)."
+    },
+    {
+      "rf": "RF-INI-RESUMO-004",
+      "cenario": "C03",
+      "titulo": "Só o próprio treino",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-004",
+      "cenario": "C03",
+      "titulo": "Só o próprio treino",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-004",
+      "cenario": "C03",
+      "titulo": "Só o próprio treino",
+      "plataforma": "web",
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No web o painel de widgets substitui este requisito (INI-P-25, DEC-319)."
+    },
+    {
+      "rf": "RF-INI-RESUMO-005",
+      "cenario": "C01",
+      "titulo": "Abrir o assistente pelo Início",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-005",
+      "cenario": "C01",
+      "titulo": "Abrir o assistente pelo Início",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-INI-RESUMO-005",
+      "cenario": "C01",
+      "titulo": "Abrir o assistente pelo Início",
+      "plataforma": "web",
       "situacao": "coberto",
       "jornada": "01-inicio-do-adulto"
-    },
-    {
-      "rf": "RF-INI-RESUMO-004",
-      "cenario": "C01",
-      "titulo": "Próximo treino",
-      "plataforma": "and",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-INI-RESUMO-004",
-      "cenario": "C01",
-      "titulo": "Próximo treino",
-      "plataforma": "ios",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-INI-RESUMO-004",
-      "cenario": "C01",
-      "titulo": "Próximo treino",
-      "plataforma": "web",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-INI-RESUMO-004",
-      "cenario": "C02",
-      "titulo": "Sem plano de treino",
-      "plataforma": "and",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-INI-RESUMO-004",
-      "cenario": "C02",
-      "titulo": "Sem plano de treino",
-      "plataforma": "ios",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-INI-RESUMO-004",
-      "cenario": "C02",
-      "titulo": "Sem plano de treino",
-      "plataforma": "web",
-      "situacao": "coberto",
-      "jornada": "01-inicio-do-adulto"
-    },
-    {
-      "rf": "RF-INI-RESUMO-004",
-      "cenario": "C03",
-      "titulo": "Só o próprio treino",
-      "plataforma": "and",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-INI-RESUMO-004",
-      "cenario": "C03",
-      "titulo": "Só o próprio treino",
-      "plataforma": "ios",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-INI-RESUMO-004",
-      "cenario": "C03",
-      "titulo": "Só o próprio treino",
-      "plataforma": "web",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-INI-RESUMO-005",
-      "cenario": "C01",
-      "titulo": "Abrir o assistente pelo Início",
-      "plataforma": "and",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-INI-RESUMO-005",
-      "cenario": "C01",
-      "titulo": "Abrir o assistente pelo Início",
-      "plataforma": "ios",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-INI-RESUMO-005",
-      "cenario": "C01",
-      "titulo": "Abrir o assistente pelo Início",
-      "plataforma": "web",
-      "situacao": "a-cobrir"
     },
     {
       "rf": "RF-INI-RESUMO-006",

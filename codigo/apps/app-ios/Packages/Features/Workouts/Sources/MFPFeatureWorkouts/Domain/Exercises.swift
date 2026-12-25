@@ -98,18 +98,23 @@ public struct Exercise: Sendable, Equatable, Identifiable, Hashable, Codable {
     /// Um dos exercícios curados do catálogo (sem `source` em ART-EXERCICIOS): acima dos importados na busca (ADR-0076).
     /// Opcional porque as sessões guardadas no aparelho antes deste campo não o têm.
     public var curated: Bool?
+    /// Counts up with a stopwatch instead of a countdown (`timerMode` of the catalog); nil: the type of record says it.
+    /// Optional because the sessions kept on the device before this field do not have it.
+    public var stopwatch: Bool?
 
     public init(id: String, names: Localized<String>, synonyms: Localized<[String]> = .init([]), primary: [MuscleGroup],
                 secondary: [MuscleGroup] = [], equipment: Equipment, logType: LogType, origin: ExerciseOrigin, active: Bool = true,
-                steps: Localized<[String]> = .init([]), createdBy: String? = nil, curated: Bool? = nil) {
+                steps: Localized<[String]> = .init([]), createdBy: String? = nil, curated: Bool? = nil, stopwatch: Bool? = nil) {
         self.id = id; self.names = names; self.synonyms = synonyms; self.primary = primary; self.secondary = secondary
         self.equipment = equipment; self.logType = logType; self.origin = origin; self.active = active; self.steps = steps
-        self.createdBy = createdBy; self.curated = curated
+        self.createdBy = createdBy; self.curated = curated; self.stopwatch = stopwatch
     }
 
     public func hash(into h: inout Hasher) { h.combine(id) }
     public func name(_ language: AppLanguage) -> String { names(language) }
     public var isFamily: Bool { origin == .family }
+    /// Distance and duration always; by duration, when the catalog says so (RN-SAU-TREINO-019).
+    public var usesStopwatch: Bool { stopwatch ?? (logType == .distanceDuration) }
     /// Sem grupo muscular: o exercício não aparece no mapa (RF-SAU-EXERCICIO-003 C03).
     public var hasMuscles: Bool { !primary.isEmpty || !secondary.isEmpty }
 }

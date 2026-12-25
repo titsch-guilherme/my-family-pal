@@ -22,6 +22,8 @@ class JvmLibraryConventionPlugin : Plugin<Project> {
             compilerOptions.jvmTarget.set(JvmTarget.JVM_17)
         }
 
+        declareRepositoryTestInputs()
+
         dependencies {
             add("implementation", libs.lib("kotlinx-coroutines-core"))
             add("testImplementation", libs.lib("junit"))

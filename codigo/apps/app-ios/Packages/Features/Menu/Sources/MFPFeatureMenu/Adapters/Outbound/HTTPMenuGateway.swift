@@ -35,9 +35,12 @@ public actor HTTPMenuGateway: MenuGateway {
         }
     }
 
-    private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String]) async throws -> T {
+    /// A query of `aggregateId`, when it has one, waits for the version this run wrote of it (ADR-0078).
+    private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String], of aggregateId: String? = nil) async throws -> T {
         try await mapped {
-            try await client.send(.query(path, queryItems: params.sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
+            try await client.written.read(aggregateId) { [client] minVersion in
+                try await client.send(.query(path, queryItems: params.withMinVersion(minVersion).sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
+            }
         }
     }
 
@@ -54,7 +57,8 @@ public actor HTTPMenuGateway: MenuGateway {
         do { me = try await query(FamilyContracts.getMyContextPath, [:]) } catch let e as MenuError where e.kind == .notFound { return nil }
         guard let family = me.family else { return nil }
         // Names decorate the servings and the coverage; the menu works without them.
-        let members = ((try? await query(FamilyContracts.listFamilyMembersPath, ["familyId": family.familyId, "limit": "100"]) as ListFamilyMembersResponse)?.items) ?? []
+        let members = ((try? await query(FamilyContracts.listFamilyMembersPath, ["familyId": family.familyId, "limit": "100"],
+                                          of: family.familyId) as ListFamilyMembersResponse)?.items) ?? []
         return MenuContext(familyId: family.familyId, memberId: family.memberId, canEdit: family.kind != "dependent" && family.role != nil,
                            members: members.filter { $0.status == "active" }.map { Member($0.memberId, $0.displayName, dependent: $0.kind == "dependent") })
     }

@@ -7,6 +7,9 @@ import SwiftUI
 /// The confirmations of the member screen that can be opened from outside (`MemberView.opening`).
 enum MemberDialog { case signOut, deleteAccount, promote, remove, cancelInvite }
 
+/// Two sliders ("Padrões de treino", prototype Dependente).
+private let trainingGlyph = "M4 7h10M18 7h2M4 17h2M10 17h10M18 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM10 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"
+
 struct MemberView: View {
     @State var model: MemberModel
     let navigator: any Navigator
@@ -21,6 +24,8 @@ struct MemberView: View {
     @State private var confirm: Confirm?
     @State private var openingClosed = false
     @State var renaming = false
+    /// "Padrões de treino" of the dependent, open (the capture tests can start with it).
+    @State var training: TrainingDefaultsModel?
     #if DEBUG
     let inspection = ViewInspection<Self>()
     #endif
@@ -59,6 +64,7 @@ struct MemberView: View {
             await model.rename($0)
         }
         .sheet(item: $model.share) { ShareInviteSheet(request: $0) }
+        .mfpSheet(item: training) { TrainingDefaultsSheet(model: $0, onClose: { training = nil }) }
         .mfpDialog(isPresented: $model.needsReauth) {
             MfpDialog(T.adultReauthTitle, actions: [
                 MfpDialogAction(T.commonCancel) { model.needsReauth = false },
@@ -223,6 +229,15 @@ struct MemberView: View {
                             ForEach(Array(controls.enumerated()), id: \.offset) { index, item in
                                 if index > 0 { MfpListDivider() }
                                 manage(item.0, item.1, item.2) { navigator.go(to: item.3) }
+                            }
+                            // With or without a linked account: who changes them is the guardian (C05, DEC-1151).
+                            if navigator.allows(.workouts) {
+                                MfpListDivider()
+                                manage(T.preferencesTraining, trainingGlyph, .saude) {
+                                    let defaults = model.trainingDefaults()
+                                    training = defaults
+                                    Task { await defaults?.load() }
+                                }
                             }
                         }
                         .mfpDividedList()

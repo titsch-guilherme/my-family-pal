@@ -1,11 +1,13 @@
 // Exposed as `./Module` (Module Federation). Contract: FeatureModule from @mfp/web-navigation/react.
-// The family's weekly menu (02-alimentacao/cardapio-semanal): week, adjust a meal and today's meals.
+// The family's weekly menu (02-alimentacao/cardapio-semanal): week, adjust a meal, today's meals and the
+// shopping list (02-alimentacao/lista-de-compras).
 
 import { SnackbarProvider } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import type { FeatureModule } from '@mfp/web-navigation/react';
 import { Outlet } from 'react-router';
 import { MealPage } from './adapters/inbound/ui/MealPage.tsx';
+import { ShoppingPage } from './adapters/inbound/ui/ShoppingPage.tsx';
 import { TodayPage } from './adapters/inbound/ui/TodayPage.tsx';
 import { WeekPage } from './adapters/inbound/ui/WeekPage.tsx';
 import { t } from './adapters/inbound/ui/texts.ts';
@@ -30,6 +32,7 @@ const menuModule: FeatureModule<'menu'> = {
         { index: true, element: <WeekPage /> },
         { path: 'meal', element: <MealPage /> },
         { path: 'today', element: <TodayPage /> },
+        { path: 'shopping', element: <ShoppingPage /> },
       ],
     },
   ],

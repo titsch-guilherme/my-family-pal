@@ -69,7 +69,8 @@ final class AppDependencies {
                      health: router.available.contains(.health))
     }
     @ObservationIgnored private let preferencesBackend: any PreferencesBackend
-    @ObservationIgnored private let connectivity: any ConnectivityMonitor
+    /// The connection, for the screens that go read only offline (Home, Família, Diário).
+    @ObservationIgnored private(set) var connectivity: any ConnectivityMonitor
     @ObservationIgnored private let reconnect: ReconnectRegistration
     /// Link aberto ao iniciar (só a variante Mock, nos testes E2E): no simulador o link universal de convite abre no
     /// Safari, porque o domínio do ambiente não é verificado (ADR-0044).

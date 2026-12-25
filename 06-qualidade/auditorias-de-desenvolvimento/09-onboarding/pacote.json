@@ -3,7 +3,7 @@
   "carimbado_em": "2026-12-24T04:20:42",
   "sha": "f7c891ce3",
   "itens": {
-    "TELA:ApresentacaoModulos": "d5f32b9660a9c1fd",
+    "TELA:ApresentacaoModulos": "e1625a24d64931ca",
     "TEXTO:onboarding.assistant.body": "4a711733d81d0cd8",
     "TEXTO:onboarding.assistant.name": "deecec60de572b3c",
     "TEXTO:onboarding.assistant.title": "99701d5d99b33a1f",
@@ -37,5 +37,15 @@
     "DADOS": "d282513eeeffe5aa",
     "ROTEIRO": "e155316e121e53ec"
   },
-  "mudancas": []
+  "mudancas": [
+    {
+      "item": "TELA:ApresentacaoModulos",
+      "classe": "decisao",
+      "ref": "DEC-1376",
+      "em": "2026-12-24T13:37:22",
+      "sha": "e4ab5b39d",
+      "de": "d5f32b9660a9c1fd",
+      "para": "e1625a24d64931ca"
+    }
+  ]
 }

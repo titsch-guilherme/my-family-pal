@@ -1,0 +1,67 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-23-r31",
+  "gerado_em": "2026-12-23T21:43:13",
+  "exportado_em": "2026-12-24T02:45:35Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread do projeto em 2026-12-24 02:45 UTC (\"aprovado\"), resposta à mensagem que pedia a aprovação da r31 inteira, com as perguntas IDF-P-33 a IDF-P-36 pelas sugestões, e a reaprovação da capacidade Resumo do dia do módulo 07.",
+  "itens": {
+    "PQ:IDF-P-33": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5181310fe56e4ff3",
+      "tipo": "PQ",
+      "id": "IDF-P-33",
+      "titulo": "O Início do dependente com conta vinculada existe também no web? O requisito previa só Android e iPhone, e o protótipo aprovado já cita o web (PQ-1340)"
+    },
+    "PQ:IDF-P-34": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a7d5484fae7631f2",
+      "tipo": "PQ",
+      "id": "IDF-P-34",
+      "titulo": "\"Ajustar metas\" abre um formulário próprio, com três campos, ou a tela Meta nutricional do módulo 02, que é posterior ao protótipo e já serve ao próprio dependente? (PQ-1341)"
+    },
+    "PQ:IDF-P-35": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6878455d5535cde0",
+      "tipo": "PQ",
+      "id": "IDF-P-35",
+      "titulo": "O Início do dependente mostra o próximo treino, como a tela antiga do web mostrava? (PQ-1342)"
+    },
+    "PQ:IDF-P-36": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8040e456043c0654",
+      "tipo": "PQ",
+      "id": "IDF-P-36",
+      "titulo": "O que cada cartão mostra sem dados, carregando ou com erro? O protótipo não desenhava esses estados (PQ-1343)"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "08233890a751c2a7",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "CT:RF-IDF-MEMBRO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "524cba22dac7032f",
+      "tipo": "CT",
+      "id": "RF-IDF-MEMBRO-005 · casos de teste",
+      "titulo": "Uso do app pelo dependente com conta vinculada"
+    },
+    "TELA:identidade-e-familia/InicioDependente": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fcd3d32468175919",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/InicioDependente",
+      "titulo": "13. Início do dependente com conta vinculada"
+    }
+  }
+}

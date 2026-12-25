@@ -1,0 +1,211 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-24-r22",
+  "gerado_em": "2026-12-24T01:04:14",
+  "exportado_em": "2026-12-24T01:19:31Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread \"Escrever requisitos da lista de compras automática\" em 2026-12-24 01:19 UTC (\"aprovado, gere um audit dos requisitos e se passar pode implementar\"), em resposta à mensagem com a rodada e as seis perguntas com sugestão. Arquivo montado pela thread a partir dessa aprovação, com todos os itens para decidir da rodada.",
+  "itens": {
+    "MOD:02-alimentacao": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "db2138e81c2ca375",
+      "tipo": "MOD",
+      "id": "MOD-ALI",
+      "titulo": "02-alimentacao"
+    },
+    "PQ:ALI-P-42": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "57a3863e38dee3e0",
+      "tipo": "PQ",
+      "id": "ALI-P-42",
+      "titulo": "Os ingredientes entram na lista **sozinhos ao aprovar** o cardápio, ou só quando alguém toca em \"Adicionar à lista\"?"
+    },
+    "PQ:ALI-P-43": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d98045a2e0a8e235",
+      "tipo": "PQ",
+      "id": "ALI-P-43",
+      "titulo": "O **dependente com conta** pode mexer na lista (adicionar, marcar, remover, limpar)?"
+    },
+    "PQ:ALI-P-44": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2c904fc0ea6569e3",
+      "tipo": "PQ",
+      "id": "ALI-P-44",
+      "titulo": "Na primeira versão, dá para **marcar itens sem conexão**?"
+    },
+    "PQ:ALI-P-45": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7b356b8ee2d8f21c",
+      "tipo": "PQ",
+      "id": "ALI-P-45",
+      "titulo": "Os **alimentos do dia a dia** de cada membro (`RN-ALI-MACRO-017`) também entram na lista?"
+    },
+    "PQ:ALI-P-46": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5b93856bc96796ee",
+      "tipo": "PQ",
+      "id": "ALI-P-46",
+      "titulo": "Os **comprados** somem sozinhos depois de um tempo?"
+    },
+    "PQ:ALI-P-47": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b02dcce51ca3556e",
+      "tipo": "PQ",
+      "id": "ALI-P-47",
+      "titulo": "Por onde se **abre** a lista?"
+    },
+    "RF:RF-ALI-COMPRAS-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b989e230e891c1dc",
+      "tipo": "RF",
+      "id": "RF-ALI-COMPRAS-001",
+      "titulo": "Ver a lista de compras da família"
+    },
+    "RF:RF-ALI-COMPRAS-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "67694065cea14b78",
+      "tipo": "RF",
+      "id": "RF-ALI-COMPRAS-002",
+      "titulo": "Receber na lista os ingredientes do cardápio aprovado"
+    },
+    "RF:RF-ALI-COMPRAS-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5bb8be3af7abf5da",
+      "tipo": "RF",
+      "id": "RF-ALI-COMPRAS-003",
+      "titulo": "Manter a lista em dia quando o cardápio muda"
+    },
+    "RF:RF-ALI-COMPRAS-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9f940b7b197b9569",
+      "tipo": "RF",
+      "id": "RF-ALI-COMPRAS-004",
+      "titulo": "Adicionar, editar e remover um item"
+    },
+    "RF:RF-ALI-COMPRAS-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "270e2d35ff3b6b1a",
+      "tipo": "RF",
+      "id": "RF-ALI-COMPRAS-005",
+      "titulo": "Marcar como comprado e desmarcar"
+    },
+    "RF:RF-ALI-COMPRAS-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f2bf63e3cb50b20d",
+      "tipo": "RF",
+      "id": "RF-ALI-COMPRAS-006",
+      "titulo": "Mudar a ordem dos itens"
+    },
+    "RF:RF-ALI-COMPRAS-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "19f9ee159a823227",
+      "tipo": "RF",
+      "id": "RF-ALI-COMPRAS-007",
+      "titulo": "Limpar os comprados"
+    },
+    "CAP:lista-de-compras": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "339a8f982a077945",
+      "tipo": "CAP",
+      "id": "CAP-ALI-COMPRAS",
+      "titulo": "lista-de-compras"
+    },
+    "CT:RF-ALI-COMPRAS-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e1980110d46a48a9",
+      "tipo": "CT",
+      "id": "RF-ALI-COMPRAS-001 · casos de teste",
+      "titulo": "Ver a lista de compras da família"
+    },
+    "CT:RF-ALI-COMPRAS-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7138beaa977f8112",
+      "tipo": "CT",
+      "id": "RF-ALI-COMPRAS-002 · casos de teste",
+      "titulo": "Receber na lista os ingredientes do cardápio aprovado"
+    },
+    "CT:RF-ALI-COMPRAS-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b795179ab73963d3",
+      "tipo": "CT",
+      "id": "RF-ALI-COMPRAS-003 · casos de teste",
+      "titulo": "Manter a lista em dia quando o cardápio muda"
+    },
+    "CT:RF-ALI-COMPRAS-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6c54e72ab9b51336",
+      "tipo": "CT",
+      "id": "RF-ALI-COMPRAS-004 · casos de teste",
+      "titulo": "Adicionar, editar e remover um item"
+    },
+    "CT:RF-ALI-COMPRAS-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "99c7510f13843d4a",
+      "tipo": "CT",
+      "id": "RF-ALI-COMPRAS-005 · casos de teste",
+      "titulo": "Marcar como comprado e desmarcar"
+    },
+    "CT:RF-ALI-COMPRAS-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2ab5c6c5c13fbcba",
+      "tipo": "CT",
+      "id": "RF-ALI-COMPRAS-006 · casos de teste",
+      "titulo": "Mudar a ordem dos itens"
+    },
+    "CT:RF-ALI-COMPRAS-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "62d0e970a2ceab9d",
+      "tipo": "CT",
+      "id": "RF-ALI-COMPRAS-007 · casos de teste",
+      "titulo": "Limpar os comprados"
+    },
+    "TELA:alimentacao/ListaDeCompras": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ec37d1c91ba81ff5",
+      "tipo": "TELA",
+      "id": "alimentacao/ListaDeCompras",
+      "titulo": "Lista de compras"
+    },
+    "TELA:alimentacao/Cardapio": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0b7b890f0188861a",
+      "tipo": "TELA",
+      "id": "alimentacao/Cardapio",
+      "titulo": "Cardápio"
+    },
+    "ADR:ADR-0078": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "425306e903d3efee",
+      "tipo": "ADR",
+      "id": "ADR-0078",
+      "titulo": "Ler a própria escrita pela versão do agregado, começando pela família"
+    }
+  }
+}

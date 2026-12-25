@@ -9,6 +9,7 @@ const LABELS: Readonly<Record<ModuleId, () => string>> = {
   foods: () => t.nav.foods,
   recipes: () => t.nav.recipes,
   menu: () => t.nav.menu,
+  tasks: () => t.tasks.title,
   workouts: () => t.nav.workouts,
   goals: () => t.nav.goals,
   assistant: () => t.nav.assistant,

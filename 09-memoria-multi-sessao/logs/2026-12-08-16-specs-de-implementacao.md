@@ -6,6 +6,7 @@ data: 2026-12-08
 executado_por: Claude (Opus 5.5)
 pedido: 98-prompt/2026-12-08-008-specs-de-implementacao.md
 atualizado: 2026-12-08
+resumo: "Specs de implementação por RF e componente (`11-especificacoes`): 145 specs do módulo 01, filas por componente e design system por plataforma, script `especificacao.py`"
 ---
 
 # Iteração 16 — Specs de implementação por RF e componente (`11-especificacoes`)

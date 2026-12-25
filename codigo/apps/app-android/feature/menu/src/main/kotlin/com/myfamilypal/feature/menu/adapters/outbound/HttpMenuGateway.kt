@@ -27,6 +27,8 @@ import com.myfamilypal.core.contracts.UpdateMenuMealBody
 import com.myfamilypal.core.contracts.WeeklyMenuDto
 import com.myfamilypal.core.contracts.WeeklyMenuResponse
 import com.myfamilypal.core.networking.ApiClient
+import com.myfamilypal.core.networking.ReadYourWrites
+import com.myfamilypal.core.networking.ReadYourWrites.Companion.withMinVersion
 import com.myfamilypal.feature.menu.domain.Coverage
 import com.myfamilypal.feature.menu.domain.FoodServing
 import com.myfamilypal.feature.menu.domain.Macros
@@ -46,6 +48,7 @@ import com.myfamilypal.feature.menu.domain.ServingChange
 import com.myfamilypal.feature.menu.domain.Slot
 import com.myfamilypal.feature.menu.domain.WeeklyMenu
 import java.time.LocalDate
+import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -55,7 +58,7 @@ import javax.inject.Singleton
  * `http-menu-gateway.ts`.
  */
 @Singleton
-class HttpMenuGateway @Inject constructor(private val api: ApiClient) : MenuGateway {
+class HttpMenuGateway @Inject constructor(private val api: ApiClient, private val versions: ReadYourWrites) : MenuGateway {
 
     override suspend fun getContext(): MfpResult<MenuContext?> {
         val me = when (val r = api.query<MyContextDto>(FamilyContracts.getMyContextPath)) {
@@ -64,7 +67,10 @@ class HttpMenuGateway @Inject constructor(private val api: ApiClient) : MenuGate
         }
         val family = me.family ?: return MfpResult.Success(null)
         // Names decorate the servings and the coverage; the menu works without them.
-        val members = (api.query<ListFamilyMembersResponse>(FamilyContracts.listFamilyMembersPath, mapOf("familyId" to family.familyId, "limit" to "100")) as? MfpResult.Success)
+        val page = versions.read(family.familyId) { minVersion ->
+            api.query<ListFamilyMembersResponse>(FamilyContracts.listFamilyMembersPath, mapOf("familyId" to family.familyId, "limit" to "100").withMinVersion(minVersion))
+        }
+        val members = (page as? MfpResult.Success)
             ?.value?.items.orEmpty()
             .filter { it.status == "active" }
             .map { Member(it.memberId, it.displayName, it.kind == "dependent") }
@@ -77,7 +83,7 @@ class HttpMenuGateway @Inject constructor(private val api: ApiClient) : MenuGate
     override suspend fun generateMenu(familyId: String, weekStart: LocalDate, replaceExisting: Boolean, includeLateSnack: Boolean) =
         api.command<GenerateWeeklyMenuBody, CommandResult<GenerateWeeklyMenuResult>>(
             N.generateWeeklyMenu,
-            GenerateWeeklyMenuBody(familyId, weekStart.toString(), replaceExisting, GenerateMenuOptionsDto(includeLateSnack)),
+            GenerateWeeklyMenuBody(familyId, weekStart.toString(), replaceExisting, GenerateMenuOptionsDto(includeLateSnack), appLocale()),
         ).map { it.result.warnings }
 
     override suspend fun updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String?, servings: List<ServingChange>): MfpResult<Unit> {
@@ -153,3 +159,6 @@ private fun WeeklyMenuDto.toDomain() = WeeklyMenu(
     coverage = coverage.map { Coverage(it.memberId, LocalDate.parse(it.date), it.percent.kcal, it.percent.protein, it.percent.carbs, it.percent.fat) },
     warnings = warnings.orEmpty(),
 )
+
+/** Language of the base items' names in the menu (DEC-1565): pt-BR unless the app runs in English, as the foods. */
+internal fun appLocale(locale: Locale = Locale.getDefault()): String = if (locale.language == "en") "en-US" else "pt-BR"

@@ -54,6 +54,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Responsável define a meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-002.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Responsável define a meta | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro002Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Responsável define a meta | and | unidade (corpo do SetMemberMacroTargets contra o schema do contrato) | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/HttpFoodsGatewayTargetsTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C01 Responsável define a meta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro002Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C01 Responsável define a meta | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Outro adulto da família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-002.test.ts` | Local (Vitest) | E1 | passou |
@@ -62,6 +63,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Outro adulto da família | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Dependente com conta vinculada | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-002.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Dependente com conta vinculada | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro002DependentTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C03 Dependente com conta vinculada | and | screenshot (Roborazzi, captura `meta-nutricional-dependente` do roteiro) | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/capturas/FoodsScreenshotTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C03 Dependente com conta vinculada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro002Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C03 Dependente com conta vinculada | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro.test.tsx` | Local (Vitest) | E2 | passou |
 
@@ -73,6 +75,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2026-12-24 | `afed4fe8` | Local (JVM, Gradle) | passou | branch `claude/meta-em-gramas-android-u09xzi` (meta em gramas com `mode`, achado 5 da revisão do PR 467); suíte `app-android/unit-jvm` e capturas da meta |
 
 ## 3. RNF verificados junto
 

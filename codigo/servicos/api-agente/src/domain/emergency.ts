@@ -1,4 +1,5 @@
 import type { NoticePart } from './notices.ts';
+import { plain } from './plain-text.ts';
 
 export const EMERGENCY_NOTICE = { type: 'notice', kind: 'safety', messageKey: 'assistant.safety.emergency' } as const satisfies NoticePart;
 
@@ -21,13 +22,6 @@ const SIGNS = [
   /\b(severe|bad|serious) allerg\w+|\ballergic reaction\b|\banaphyla\w+/,
   /\b(throat|tongue|face|lips)( is| are)? (swelling|closing|swollen)\b/,
 ];
-
-const plain = (text: string): string =>
-  text
-    .normalize('NFD')
-    .replace(/[\p{M}'’]/gu, '')
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, ' ');
 
 /** By words, and never by the model: a notice too many costs nothing, and one missing does. */
 export const citesEmergency = (text: string): boolean => {

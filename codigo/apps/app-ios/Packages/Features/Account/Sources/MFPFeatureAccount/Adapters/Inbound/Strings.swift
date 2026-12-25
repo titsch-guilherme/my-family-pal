@@ -26,6 +26,14 @@ enum A {
     static var introTestOnly: String { pick("Só para contas de teste neste ambiente.", "Test accounts only in this environment.") }
     static var startLoading: String { pick("Abrindo sua conta", "Opening your account") }
     static var startError: String { pick("Não foi possível abrir sua conta", "Couldn't open your account") }
+    static var blockedTitle: String { pick("Sua conta está bloqueada", "Your account is blocked") }
+    static var blockedBody: String { pick("Você não pode usar o My Family Pal com esta conta agora. Seus dados continuam guardados.", "You can't use My Family Pal with this account right now. Your data is still saved.") }
+    static var blockedHelp: String { pick("Para saber o motivo ou pedir o desbloqueio, escreva para o suporte. Você também pode pedir uma cópia dos seus dados ou a exclusão da conta.", "To find out why or ask us to unblock it, write to support. You can also ask for a copy of your data or to delete your account.") }
+    static var blockedEmail: String { pick("support@my-family-pal.com", "support@my-family-pal.com") }
+    static var blockedWrite: String { pick("Escrever para o suporte", "Write to support") }
+    static var blockedCopy: String { pick("Copiar endereço de e-mail", "Copy e-mail address") }
+    static var blockedCopied: String { pick("Endereço copiado", "Address copied") }
+    static var blockedBack: String { pick("Voltar para o login", "Back to sign in") }
     static func termsHello(_ name: String) -> String { pick("Olá, \(name)", "Hi, \(name)") }
     static var termsTitle: String { pick("Antes de começar", "Before you start") }
     static var termsLead: String { pick("Para criar sua conta, leia e aceite os Termos de Uso e a Política de Privacidade.", "To create your account, read and accept the Terms of Use and the Privacy Policy.") }

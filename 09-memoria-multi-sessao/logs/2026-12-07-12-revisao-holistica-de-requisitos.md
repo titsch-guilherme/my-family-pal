@@ -6,6 +6,7 @@ data: 2026-12-07
 executado_por: Claude (Opus 5.5)
 pedido: 98-prompt/2026-12-08-005-revisao-estruturada-requisitos.md
 atualizado: 2026-12-07
+resumo: "Skills de auditoria e revisão holística de requisitos (`10-revisoes-de-requisitos`)"
 ---
 
 # Iteração 12 — Auditoria e revisão holística de requisitos

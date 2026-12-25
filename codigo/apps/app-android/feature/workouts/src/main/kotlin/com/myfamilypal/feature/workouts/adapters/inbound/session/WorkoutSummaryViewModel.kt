@@ -103,7 +103,7 @@ class WorkoutSummaryViewModel @Inject constructor(private val sessions: SessionU
         val ctx = (sessions.context(s) as? MfpResult.Success)?.value ?: run { _state.value = SummaryLoad.Missing; return }
         val summary = SessionRules.summary(s, sessions.clock.instant())
         _state.value = SummaryLoad.Ready(
-            SummaryUi(ctx, summary, LocalDate.ofInstant(s.startedAt, sessions.clock.zone), PlanPosition(null, null), catalog = null, note = s.note.orEmpty(), dialog = dialog),
+            SummaryUi(ctx, summary, s.startedAt.atZone(sessions.clock.zone).toLocalDate(), PlanPosition(null, null), catalog = null, note = s.note.orEmpty(), dialog = dialog),
         )
         viewModelScope.launch { readLoads() }
         // The day of the plan and the catalog arrive with the summary already on screen (RN-APP-DADOS-007).

@@ -1,10 +1,13 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 import { createToolCatalog } from '../src/adapters/outbound/tools/contract-tools.ts';
+import { HttpMemberContextReader } from '../src/adapters/outbound/tools/http-member-context-reader.ts';
 import { ServiceClient } from '../src/adapters/outbound/tools/service-client.ts';
+import { MemoryActionLog } from '../src/adapters/outbound/memory/memory-action-log.ts';
+import { listMyActionsHandler } from '../src/application/list-my-actions.ts';
 import type { MessagePart } from '../src/domain/conversation.ts';
 import type { StreamEvent } from '../src/domain/stream-event.ts';
 import type { Overrides } from '../src/main/container.ts';
-import { KEY, as, makeApp } from './helpers.ts';
+import { GUILHERME, KEY, NOW, as, makeApp } from './helpers.ts';
 import type { ScriptedModel } from './scripted-model.ts';
 
 export const PRICES = { input: 1, output: 5, cacheRead: 0.1, cacheWrite: 1.25 };
@@ -27,13 +30,18 @@ export const textOf = (events: readonly StreamEvent[]): string => events.map((ev
 /** The agent as published, with a scripted model and the answers of the services written in the test. */
 export const makeChat = async (model: ScriptedModel, { service = () => Response.json({}), ...overrides }: Overrides & { readonly service?: Service } = {}, logStream?: { write(line: string): void }) => {
   const calls: ServiceCall[] = [];
-  const services = new ServiceClient('https://api.example.com', async (href, init) => {
+  const services = overrides.services ?? new ServiceClient('https://api.example.com', async (href, init) => {
     const url = new URL(href);
     const made = { query: url.pathname.split('/').at(-1) ?? '', params: Object.fromEntries(url.searchParams), headers: init.headers as Record<string, string>, ...(init.body ? { body: JSON.parse(String(init.body)) as unknown } : {}) };
     calls.push(made);
     return await service(made);
   });
-  const made = await makeApp({ assistant: { model, prices: PRICES, tools: createToolCatalog(services) }, services, stopPollMs: 5, ...overrides }, logStream);
+  const memory = new MemoryActionLog();
+  const actions = overrides.actions ?? memory;
+  const members = overrides.members ?? { read: () => Promise.resolve(GUILHERME) };
+  const clock = overrides.clock ?? { now: () => NOW };
+  const listMyActions = listMyActionsHandler({ members, dependents: overrides.dependents ?? new HttpMemberContextReader(services), actions, clock });
+  const made = await makeApp({ assistant: { model, prices: PRICES, tools: createToolCatalog(services, listMyActions) }, services, actions, stopPollMs: 5, ...overrides }, logStream);
   let sent = 0;
 
   const post = (name: string, payload: object, user: string, headers: Record<string, string> = {}) =>
@@ -80,7 +88,7 @@ export const makeChat = async (model: ScriptedModel, { service = () => Response.
     }
   };
 
-  return { ...made, model, calls, post, send, touch, undo, read, list, actionsOf, beingAnswered };
+  return { ...made, actions: memory, model, calls, post, send, touch, undo, read, list, actionsOf, beingAnswered };
 };
 
 export const cardOf = (events: readonly StreamEvent[]): MessagePart & { readonly pendingActionId: string } => {

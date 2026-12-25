@@ -8,6 +8,7 @@ import { nutritionReadScope } from '@mfp/contracts/nutrition/read-scopes.ts';
 import { query, readYourWritesOf, versionsParam, type HttpClient, type QueryParams } from '@mfp/web-networking';
 import type { Call, HomeGateway, MyContext } from '../../domain/home-gateway.ts';
 import type { WeekMenu } from '../../domain/meals.ts';
+import type { OwnGoal, OwnPlan, OwnTargets } from '../../domain/own-home.ts';
 import type { PanelMember } from '../../domain/panel.ts';
 import type { HomeHealthSummary, HomeNutritionSummary } from '../../domain/summaries.ts';
 
@@ -63,6 +64,9 @@ export function createHttpHomeGateway(http: HttpClient): HomeGateway {
     },
     nutritionSummary: (familyId, { date, from }, call) => getCaughtUp<HomeNutritionSummary>('nutrition', 'GetHomeNutritionSummary', { familyId, date, from }, call),
     healthSummary: (familyId, { date, from }, call) => getCaughtUp<HomeHealthSummary>('health', 'GetHomeHealthSummary', { familyId, date, from }, call),
+    ownTargets: (familyId, memberId, call) => getCaughtUp<OwnTargets>('nutrition', 'GetMemberMacroTargets', { familyId, memberId, includeHistory: true }, call),
+    ownGoals: async (familyId, memberId, call) => (await getCaughtUp<Page<OwnGoal>>('health', 'ListGoals', { familyId, memberId, status: 'active' }, call)).items,
+    ownPlan: (familyId, memberId, call) => getCaughtUp<OwnPlan>('health', 'GetWorkoutPlan', { familyId, memberId }, call),
     // INI-P-10: api-agente does not serve QRY-ListConversations yet (it has no route in the web API); the step stays not done.
     ownConversations: async () => undefined,
   };

@@ -11,7 +11,7 @@ import type { EnvConfig } from '../envs/_schema.ts';
 import { api5xxAlarm, apiLatencyAlarm, type AlarmTarget } from './observability/alarms.ts';
 
 /** Services whose EMF metrics the dashboards show (namespace `MyFamilyPal/<service>`). */
-const SERVICES = ['servico-identidade-familia', 'servico-saude', 'servico-alimentacao', 'servico-lista-de-espera'] as const;
+const SERVICES = ['servico-identidade-familia', 'servico-saude', 'servico-alimentacao', 'servico-tarefas-e-calendario', 'servico-lista-de-espera'] as const;
 
 export interface MonitoringStackProps extends StackProps {
   readonly alarms: AlarmTarget;
@@ -61,7 +61,7 @@ export class MonitoringStack extends Stack {
             new cloudwatch.GraphWidget({
               title: `${service}: commands`,
               left: [emf(service, 'CommandAccepted'), emf(service, 'CommandRejected', 'service,env,operation,reason'), emf(service, 'CommandFailed')],
-              width: 24 / SERVICES.length,
+              width: Math.floor(24 / SERVICES.length), // CloudWatch refuses a fractional width.
             }),
         ),
       ],

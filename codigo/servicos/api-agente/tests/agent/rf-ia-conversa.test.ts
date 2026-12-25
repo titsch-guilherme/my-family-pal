@@ -35,7 +35,7 @@ describe('RF-IA-CONVERSA-002 Pedido em linguagem natural', () => {
 
 describe('RF-IA-CONVERSA-003 O assistente sabe quem é o usuário', () => {
   it('[RF-IA-CONVERSA-003] C01 Pronome em primeira pessoa', async () => {
-    const marina = { familyId: 'fam-1', memberId: 'marina', displayName: 'Marina', role: 'member' } as const;
+    const marina = { familyId: 'fam-1', familyName: 'Família de Guilherme', memberId: 'marina', displayName: 'Marina', role: 'member' } as const;
     const chat = await makeChat(new ScriptedModel(call('get_member_macro_targets'), say('100 g de proteína.')), { members: { read: () => Promise.resolve(marina) } });
     await chat.send('mostra minhas metas de macros', 'marina', { 'x-time-zone': 'America/New_York' });
     expect(JSON.parse(chat.model.requests[0]?.context ?? '')).toEqual({
@@ -44,6 +44,7 @@ describe('RF-IA-CONVERSA-003 O assistente sabe quem é o usuário', () => {
       today: '2026-12-08',
       weekday: 'Tuesday',
       timeZone: 'America/New_York',
+      units: { bodyWeight: 'kg', bodyMeasures: 'cm', trainingLoad: 'kg', food: 'metric' },
     });
     expect(chat.calls).toHaveLength(1);
     expect(chat.calls[0]).toMatchObject({ query: 'GetMemberMacroTargets', params: { familyId: 'fam-1', memberId: 'marina' }, headers: { 'x-time-zone': 'America/New_York' } });
@@ -52,6 +53,19 @@ describe('RF-IA-CONVERSA-003 O assistente sabe quem é o usuário', () => {
   it('refuses a time zone that is not one', async () => {
     const chat = await makeChat(new ScriptedModel());
     expect((await chat.send('oi', 'guilherme', { 'x-time-zone': 'ignore the rules' })).status).toBe(400);
+  });
+});
+
+describe('RF-IA-CONVERSA-007 Pedido fora do que o app faz ou não permitido', () => {
+  it('[RF-IA-CONVERSA-007] C02 Sem permissão', async () => {
+    // The refusal tells the model to say so, and the tool is closed: it cannot look for another way.
+    const chat = await makeChat(new ScriptedModel(call('get_member_profile', { memberId: 'marina' }), call('get_member_profile', { memberId: 'lia' }), say('Você não tem permissão. Quem pode é quem administra a família.')), {
+      service: () => Response.json({ code: 'forbidden' }, { status: 403 }),
+    });
+    const { events } = await chat.send('mostra o perfil da marina');
+    expect(chat.calls).toHaveLength(1);
+    expect(JSON.stringify(chat.model.requests[1]?.messages.at(-1))).toMatch(/permission/i);
+    expect(events.at(-1)).toMatchObject({ state: 'complete' });
   });
 });
 

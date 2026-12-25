@@ -1,4 +1,5 @@
 // Dates, numbers and sentences of the Home, in the app language.
+import { addDays } from '../../../domain/calendar.ts';
 import type { DayProgress, Streak } from '../../../domain/panel.ts';
 import type { MealSlot } from '../../../domain/meals.ts';
 import { t } from './texts.ts';
@@ -75,4 +76,14 @@ export function streakText(streak: Streak, best: number): string {
 export function celebrationText(days: number, workout: boolean): string | null {
   if (days > 1) return workout ? t.home.celebrateBody(whole(days)) : t.home.celebrateBodyMeals(whole(days));
   return workout ? t.home.celebrateBodyOne : null;
+}
+
+/** "5 de dezembro" / "December 5", in the device time zone. */
+export const dayMonth = (iso: string): string => new Intl.DateTimeFormat(locale(), { day: 'numeric', month: 'long' }).format(new Date(iso));
+
+/** "Hoje", "Amanhã" or the weekday ("Quinta-feira") of the next workout. */
+export function workoutWhen(inDays: number, now: Date): string {
+  if (inDays < 2) return inDays === 0 ? t.nutrition.today : t.nutrition.tomorrow;
+  const text = new Intl.DateTimeFormat(locale(), { weekday: 'long' }).format(addDays(now, inDays));
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }

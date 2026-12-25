@@ -22,7 +22,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RF | `RF-ALI-DIARIO-009` | `a6fc06c5510a81ee` | — |
 | Cenário | `Marcar favorito` | `7a590d35e0428146` | — |
 | Cenário | `Recentes` | `d9117f7737976bd5` | — |
-| Cenário | `Favoritos são de cada membro` | `de9b5c9829672129` | — |
+| Cenário | `Favoritos são da família` | `de9b5c9829672129` | — |
 | RN | `RN-ALI-DIARIO-009` | `6d6432ca2b473800` | — |
 | Contrato | `codigo/contratos/nutrition/events/FavoriteItemSet.v1.json` | `28cb4bc81ca75576` | — |
 | Contrato | `codigo/contratos/nutrition/queries/ListRecentAndFavoriteItems.v1.json` | `d3b8888e6294401e` | — |
@@ -61,10 +61,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Recentes | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario009Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C02 Recentes | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario009Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Recentes | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-009.test.tsx` | Local (Vitest) | E2 | passou |
-| C03 Favoritos são de cada membro | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-009.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Favoritos são de cada membro | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario009Test.kt` | Local (JVM, Gradle) | E2 | passou |
-| C03 Favoritos são de cada membro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario009Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C03 Favoritos são de cada membro | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-009.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Favoritos são da família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-009.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Favoritos são da família | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario009Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C03 Favoritos são da família | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario009Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C03 Favoritos são da família | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-009.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 

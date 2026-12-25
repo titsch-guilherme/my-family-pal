@@ -67,7 +67,8 @@
     "GetWorkoutSessionSummary": {
       "kinds": [
         "session",
-        "exercise"
+        "exercise",
+        "workout"
       ],
       "item": {
         "kind": "session",

@@ -33,9 +33,9 @@ Convenções (envelope, versionamento, idempotência): [`README.md`](README.md).
 | `CMD-UpdateTask` | adulto da família | `seriesId`, `occurrenceKey?`, `scope` (`this`, `thisAndFollowing`), `memberScope?`, `changes`, `today`, `expectedVersion` | `EVT-TaskUpdated`, `EVT-ReminderScheduled`, `EVT-ReminderCancelled` | `update_task` | condicional | RF-TAR-QUADRO-007, RF-TAR-ESTRELA-001, RF-TAR-HABITO-003, RF-TAR-LEMBRETE-002 |
 | `CMD-DeleteTask` | adulto da família | `seriesId`, `occurrenceKey?`, `scope` (`this`, `thisAndFollowing`, `all`), `today` | `EVT-TaskDeleted`, `EVT-ReminderCancelled` | `delete_task` | condicional | RF-TAR-QUADRO-008 |
 | `CMD-CompleteTaskOccurrence` | adulto; dependente com conta (as próprias e as livres) | `occurrenceKey`, `completedBy?`, `date`, `today` (até 7 dias atrás) | `EVT-TaskOccurrenceCompleted`, `EVT-TaskDayCompleted`, `EVT-StarsChanged`, `EVT-ReminderCancelled` | `complete_task` | nenhuma | RF-TAR-QUADRO-005, RF-TAR-QUADRO-009, RF-TAR-QUADRO-010, RF-TAR-ROTINA-003, RF-TAR-CHORE-002, RF-TAR-CHORE-004, RF-TAR-CHORE-005, RF-TAR-CHORE-006, RF-TAR-ESTRELA-002, RF-TAR-HABITO-004 |
-| `CMD-ReopenTaskOccurrence` | adulto; dependente com conta (as próprias e as livres) | `occurrenceKey`, `today` | `EVT-TaskOccurrenceReopened`, `EVT-StarsChanged`, `EVT-ReminderScheduled` | `complete_task` | nenhuma | RF-TAR-QUADRO-005, RF-TAR-ESTRELA-002 |
+| `CMD-ReopenTaskOccurrence` | adulto; dependente com conta (as próprias e as livres) | `occurrenceKey`, `today` | `EVT-TaskOccurrenceReopened`, `EVT-TaskOccurrenceClaimed`, `EVT-StarsChanged`, `EVT-ReminderScheduled` | `complete_task` | nenhuma | RF-TAR-QUADRO-005, RF-TAR-ESTRELA-002 |
 | `CMD-SkipTaskOccurrence` | adulto da família | `occurrenceKey`, `today` | `EVT-TaskOccurrenceSkipped`, `EVT-ReminderCancelled` | `skip_task` | nenhuma | RF-TAR-QUADRO-006 |
-| `CMD-UnskipTaskOccurrence` | adulto da família | `occurrenceKey`, `today` | `EVT-TaskOccurrenceUnskipped`, `EVT-ReminderScheduled` | `skip_task` | nenhuma | RF-TAR-QUADRO-006 |
+| `CMD-UnskipTaskOccurrence` | adulto da família | `occurrenceKey`, `today` | `EVT-TaskOccurrenceUnskipped`, `EVT-TaskOccurrenceClaimed`, `EVT-ReminderScheduled` | `skip_task` | nenhuma | RF-TAR-QUADRO-006 |
 | `CMD-ClaimTaskOccurrence` | adulto; dependente com conta | `occurrenceKey`, `release?`, `today` | `EVT-TaskOccurrenceClaimed`, `EVT-ReminderScheduled`, `EVT-ReminderCancelled` | `claim_task` | nenhuma | RF-TAR-CHORE-005 |
 | `CMD-SaveTaskTemplate` | adulto da família | `seriesId` ou `template`, `replaceTemplateId?`, `allowDuplicate?` | `EVT-TaskTemplateSaved` | `save_task_template` | nenhuma | RF-TAR-MODELO-001 |
 | `CMD-UpdateTaskTemplate` | adulto da família | `templateId`, `changes`, `expectedVersion` | `EVT-TaskTemplateSaved` | não exposto | nenhuma | RF-TAR-MODELO-003 |
@@ -85,7 +85,7 @@ O calendário também usa, direto no app, `QRY-GetWeeklyMenu` (alimentação) e 
 | `EVT-TaskOccurrenceReopened` | `occurrenceKey` | RF-TAR-QUADRO-005 |
 | `EVT-TaskOccurrenceSkipped` | `occurrenceKey` | RF-TAR-QUADRO-006 |
 | `EVT-TaskOccurrenceUnskipped` | `occurrenceKey` | RF-TAR-QUADRO-006 |
-| `EVT-TaskOccurrenceClaimed` | `occurrenceKey`, `memberId` ou vazio na devolução | RF-TAR-CHORE-005 |
+| `EVT-TaskOccurrenceClaimed` | `occurrenceKey`, `memberId` ou vazio na devolução, também quando desfazer a vez anterior devolve a que alguém tinha pegado | RF-TAR-CHORE-005 |
 | `EVT-TaskDayCompleted` | `memberId`, `date`; uma vez por membro e data | RF-TAR-QUADRO-010 |
 | `EVT-TaskTemplateSaved` | `templateId` | RF-TAR-MODELO-001 |
 | `EVT-TaskTemplateDeleted` | `templateId` | RF-TAR-MODELO-003 |

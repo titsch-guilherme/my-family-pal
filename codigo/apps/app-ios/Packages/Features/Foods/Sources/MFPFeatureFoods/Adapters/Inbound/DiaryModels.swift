@@ -1,5 +1,6 @@
 import Foundation
 import MFPCommon
+import MFPNetworking
 import Observation
 
 // Screen state of the diary (prototype Diario): one member and one day, the item actions and copying a meal, as the
@@ -44,6 +45,18 @@ public final class DiaryModel: FoodsCommandModel {
     public var onNotice: (FoodsNotice, (() -> Void)?) -> Void = { _, _ in }
     private var seenVersion: Int
     private var asked: (String?, DiaryDay?)?
+
+    /// The connection (ADR-0042): offline the diary is read only (RN-ALI-DIARIO-019). Without one, always online.
+    @ObservationIgnored public var connectivity: (any ConnectivityMonitor)?
+    public var isOnline: Bool { connectivity?.isOnline ?? true }
+
+    /// RN-ALI-DIARIO-019: logging, changing, removing, "Comi o planejado" and copying need the connection; offline they
+    /// say so and nothing is queued. True when the change may go on.
+    @discardableResult public func canChange() -> Bool {
+        if isOnline { return true }
+        onNotice(.offline, nil)
+        return false
+    }
 
     public static let lookbackDays = 7
     public static let maxSources = 3
@@ -118,7 +131,7 @@ public final class DiaryModel: FoodsCommandModel {
 
     /// RF-ALI-DIARIO-006: "Comi o planejado" logs the menu's recipe with the member's portion; the Snackbar undoes it.
     public func atePlanned(_ plan: PlannedMeal) async {
-        guard let d = day else { return }
+        guard let d = day, canChange() else { return }
         var result: LogResult?
         guard await run({ result = try await useCases.logPlanned(d.context, member: d.memberId, date: d.date, meal: plan.meal) }) else { return }
         await changed()
@@ -133,7 +146,7 @@ public final class DiaryModel: FoodsCommandModel {
 
     /// RF-ALI-DIARIO-008 C03: removes the entry; "Desfazer" logs it again from its source.
     public func remove(_ entry: DiaryEntry) async {
-        guard let d = day else { return }
+        guard let d = day, canChange() else { return }
         guard await run({ try await useCases.remove(d.context, entryId: entry.entryId) }) else { return }
         await changed()
         let again = FoodsUseCases.relogItem(entry)
@@ -150,7 +163,7 @@ public final class DiaryModel: FoodsCommandModel {
 
     /// RF-ALI-DIARIO-009 C01 from an entry of the day.
     public func setFavorite(_ entry: DiaryEntry, _ favorite: Bool) async {
-        guard let d = day, entry.sourceId != nil else { return }
+        guard let d = day, entry.sourceId != nil, canChange() else { return }
         if await run({ try await useCases.setFavorite(d.context, member: d.memberId, entry: entry, favorite: favorite) }) { await changed() }
     }
 
@@ -164,7 +177,7 @@ public final class DiaryModel: FoodsCommandModel {
 
     /// RF-ALI-DIARIO-008 C01, C02: quantity, measure and meal; nothing changed closes without a command. Returns true to close.
     public func saveEdit(_ entry: DiaryEntry, meal: Meal, measureId: String?, quantity: Double?) async -> Bool {
-        guard let d = day else { return false }
+        guard let d = day, canChange() else { return false }
         let newMeal = meal != entry.meal ? meal : nil
         let newQuantity = entry.kind != .quick && quantity != entry.quantity ? quantity : nil
         let newMeasure = measureId.flatMap { $0.isEmpty || $0 == entry.measureId ? nil : $0 }
@@ -193,7 +206,7 @@ public final class DiaryModel: FoodsCommandModel {
 
     /// CMD-CopyDiaryMeal: the copied items add to the ones already there. Returns true to close.
     public func copy(from: DiaryDay, fromMeal: Meal, toMeal: Meal) async -> Bool {
-        guard let d = day else { return false }
+        guard let d = day, canChange() else { return false }
         var result: LogResult?
         guard await run({ result = try await useCases.copy(d.context, member: d.memberId, from: from, fromMeal: fromMeal, to: d.date, toMeal: toMeal) }) else { return false }
         await changed()

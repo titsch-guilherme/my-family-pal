@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { useActivityLog } from '../modules/operator-access/index.ts';
 import { AccessScreen } from './AccessScreen.tsx';
+import { PasskeyIcon } from './PasskeyIcon.tsx';
 import { sessionNotice } from './session-notice.ts';
 import { t } from './texts.ts';
 
@@ -33,13 +34,6 @@ export function RequireSession(props: { readonly children?: ReactNode }) {
   if (status === 'anonymous') return <Navigate to={signInPath(`${location.pathname}${location.search}`)} replace />;
   return props.children;
 }
-
-const PasskeyIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-    <circle cx="8" cy="15" r="4" />
-    <path d="M10.8 12.2 20 3M17 6l3 3" />
-  </svg>
-);
 
 /**
  * The methods themselves (passkey, authenticator code) and their errors live in the managed login of the operators'

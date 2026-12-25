@@ -17,7 +17,7 @@ interface RecipesGateway {
     suspend fun searchFoods(familyId: String, text: String): MfpResult<List<FoodSummary>>
     suspend fun getFood(familyId: String, foodId: String): MfpResult<FoodDetail>
 
-    /** The member's favorite recipes (QRY-ListRecentAndFavoriteItems, items of kind recipe). */
+    /** The family's favorite recipes (QRY-ListRecentAndFavoriteItems, items of kind recipe). */
     suspend fun listFavoriteRecipes(familyId: String, memberId: String): MfpResult<List<String>>
     suspend fun setFavoriteRecipe(familyId: String, memberId: String, recipeId: String, favorite: Boolean): MfpResult<Unit>
     suspend fun getDietaryRestrictions(familyId: String, memberId: String): MfpResult<MemberRestrictions>

@@ -364,7 +364,8 @@ def ajuste(rotulo: str, valor: str, unidade: str) -> str:
             f'<button class="mfp-workout-coach__step" type="button" aria-label="{t("assistant.workout.increase", field=rotulo.lower())}">{svg(I["plus"])}</button></div>')
 
 
-def painel(ses: dict) -> str:
+def painel(ses: dict, sem_conexao: bool = False) -> str:
+    """`sem_conexao`: painel do web-app, cuja sessão vive no serviço e por isso não registra sem internet (RN-IA-TREINO-014)."""
     modo = ses["mode"]
     total = len(ses["exercises"])
     pos = t("assistant.workout.exerciseOf", n=ses["exerciseIndex"] + 1, total=total)
@@ -399,11 +400,13 @@ def painel(ses: dict) -> str:
             carga = f'<p class="mfp-workout-coach__bodyweight">{t("assistant.workout.bodyweight")}</p>'
         else:
             carga = ajuste(t("assistant.workout.weight"), str(ses["suggestedWeightKg"]).replace(".", ","), t("assistant.workout.kg"))
+        parado = " disabled" if sem_conexao else ""
+        fim = (f'<p class="mfp-workout-coach__workout mfp-workout-coach__warning" role="status">{t("assistant.workout.webOffline")}</p>' if sem_conexao else
+               f'<div class="mfp-workout-coach__more"><button class="mfp-chip" type="button">{svg(I["book"], "mfp-chip__icon")}{t("assistant.workout.howTo")}</button>'
+               f'<button class="mfp-chip" type="button">{t("assistant.workout.skip")}</button></div>')
         corpo = (f'<div class="mfp-workout-coach__now">{nome}<p class="mfp-workout-coach__set">{serie}</p></div>'
                  f'<div class="mfp-workout-coach__values">{carga}{ajuste(t("assistant.workout.reps"), str(ses["suggestedReps"]), t("assistant.workout.repsUnit"))}</div>'
-                 f'<button class="mfp-button mfp-button--primary mfp-workout-coach__primary" type="button">{svg(I["check"], "mfp-button__icon")}{t("assistant.workout.logSet")}</button>'
-                 f'<div class="mfp-workout-coach__more"><button class="mfp-chip" type="button">{svg(I["book"], "mfp-chip__icon")}{t("assistant.workout.howTo")}</button>'
-                 f'<button class="mfp-chip" type="button">{t("assistant.workout.skip")}</button></div>')
+                 f'<button class="mfp-button mfp-button--primary mfp-workout-coach__primary" type="button"{parado}>{svg(I["check"], "mfp-button__icon")}{t("assistant.workout.logSet")}</button>{fim}')
     return f'<section class="mfp-workout-coach mfp-workout-coach--{modo} proto-center" aria-label="{t("assistant.workout.panel")}">{alvo}{topo}{corpo}</section>'
 
 
@@ -491,14 +494,14 @@ def boas_vindas() -> str:
             f'<h2 class="mfp-empty-state__title" id="ola">{t("assistant.greeting")}</h2></section>')
 
 
-def compositor(inicio: dict, modo: str = "livre", sugestoes: bool = False, dica: str = "", rascunho: str = "", anexo: bool = False, treino: bool = False) -> str:
+def compositor(inicio: dict, modo: str = "livre", sugestoes: bool = False, dica: str = "", rascunho: str = "", anexo: bool = False, treino: bool = False, so_texto: bool = False) -> str:
     nome = inicio["actingAs"]["displayName"]
     sug = ""
     if sugestoes and inicio["suggestions"]:
         sug = ('<div class="mfp-composer__suggestions">' + "".join(
             f'<button class="mfp-chip mfp-chip--suggestion" type="button">{t("assistant.suggestion." + s)}</button>' for s in inicio["suggestions"]) + "</div>")
     # Foto e ditado saem do campo na opção "Só texto" do protótipo: é a tela da plataforma que ainda não os tem.
-    opcional = not anexo and modo != "ditando" and not treino
+    opcional = not anexo and modo != "ditando" and (not treino or so_texto)
     so_se = (lambda html: f'<sc-if value="{{{{comAnexos}}}}">{html}</sc-if>' if html else "") if opcional else (lambda html: html)
     curta = "{{dicaDoCampo}}" if opcional else t("assistant.inputShort")
     rot = t(dica) if dica else (curta if inicio.get("photoInput") else t("assistant.inputLabel"))
@@ -558,7 +561,8 @@ ESTILO_AVISO = """.proto-snackbar { bottom: var(--mfp-space-6); }
 """
 
 # Só a tela Assistente: anexo, ditado e rodapé com o painel do treino (as outras duas telas não mudam).
-ESTILO_ASSISTENTE = """.sx-thumb--sm { width: 56px; height: 44px; margin: 0; background: var(--mfp-bg-subtle); color: var(--mfp-text-secondary); }
+ESTILO_ASSISTENTE = """.mfp-workout-coach__warning { flex: none; display: grid; place-items: center; min-height: 44px; text-align: center; }
+.sx-thumb--sm { width: 56px; height: 44px; margin: 0; background: var(--mfp-bg-subtle); color: var(--mfp-text-secondary); }
 .sx-attach { display: flex; align-items: center; gap: var(--mfp-space-2); padding-inline: var(--mfp-space-2); }
 .sx-attach .sx-note { flex: 1; }
 .sx-mic { width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; }
@@ -711,11 +715,18 @@ class Component extends DCLogic {
 """
 
 
-# Só a tela Assistente: a plataforma que ainda não tem foto e ditado mostra o campo sem os dois botões (?campo=texto).
+# Só a tela Assistente: a plataforma que ainda não tem foto e ditado mostra o campo sem os dois botões (?campo=texto), e a que
+# guarda a sessão do treino no serviço mostra o painel que espera a internet (?sessao=servico, RN-IA-TREINO-014).
 OPCAO_CAMPO = """    <div class="proto-dock__row">
       <span class="proto-dock__label">Campo</span>
       <div class="mfp-segmented" role="group" aria-label="Campo de mensagem">
         <sc-for list="{{campos}}" as="c"><button type="button" class="mfp-segmented__item" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
+      </div>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Sessão do treino</span>
+      <div class="mfp-segmented" role="group" aria-label="Onde vive a sessão do treino">
+        <sc-for list="{{sessoes}}" as="c"><button type="button" class="mfp-segmented__item" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
       </div>
     </div>
 """
@@ -728,6 +739,12 @@ def logica_do_campo() -> str:
     }}));
     const comAnexos = campo !== 'texto';
     const dicaDoCampo = comAnexos ? '{t("assistant.inputShort")}' : '{t("assistant.inputLabel")}';
+    const sessao = st.sessao || q.get('sessao') || 'aparelho';
+    const sessoes = [['aparelho', 'Apps'], ['servico', 'Web']].map(([id, label]) => ({{
+      id, label, pressed: String(id === sessao), pick: () => this.setState({{ sessao: id }})
+    }}));
+    const sessaoNoServico = sessao === 'servico';
+    const sessaoNoAparelho = !sessaoNoServico;
 """
 
 
@@ -755,7 +772,7 @@ def montar(nome: str, titulo: str, estados: list[dict], blocos: dict[str, str], 
     return liga(CABECA.replace("@@TITULO@@", e(titulo)).replace("@@ESTILO@@", ESTILO + estilo).replace("@@ACOES@@", acoes).replace("@@BLOCOS@@", b)
             .replace("@@RODAPE@@", r).replace("@@SOBREPOSTOS@@", sobrepostos)
             .replace("@@OPCOES@@", OPCAO_CAMPO if campo else "").replace("@@CAMPO@@", logica_do_campo() if campo else "")
-            .replace("@@VALORES_CAMPO@@", " campos, comAnexos, dicaDoCampo," if campo else "").replace("@@CFG@@", json.dumps(cfg, ensure_ascii=False)))
+            .replace("@@VALORES_CAMPO@@", " campos, comAnexos, dicaDoCampo, sessoes, sessaoNoAparelho, sessaoNoServico," if campo else "").replace("@@CFG@@", json.dumps(cfg, ensure_ascii=False)))
 
 
 def botao_icone(rotulo: str, icone: str, href: str) -> str:
@@ -830,10 +847,12 @@ ASSISTENTE = [
     ("foto-anexada", "Foto anexada, antes de enviar (RF-IA-CONVERSA-014)", None, "admin", {"anexo": True, "rascunho": "foto"}),
     ("foto-prato", "Foto do prato vira proposta de registro (RF-IA-CONVERSA-014)", "foto-prato", "admin", {}),
     ("foto-embalagem", "Foto de embalagem (RF-IA-CONVERSA-014)", "foto-embalagem", "admin", {}),
+    ("foto-embalagem-web", "Foto de embalagem no web, sem o leitor (RF-IA-CONVERSA-014, -010)", "foto-embalagem-web", "admin", {}),
     ("foto-equipamento", "Foto de um aparelho da academia (RF-IA-CONVERSA-014)", "foto-equipamento", "admin", {}),
     ("foto-saude", "Foto de saúde: sem avaliação (RF-IA-CONVERSA-014, RF-IA-LIMITES-014)", "foto-saude", "admin", {}),
     ("ditando", "Ditado por voz: ouvindo (RF-IA-CONVERSA-015)", None, "admin", {"modo": "ditando", "rascunho": "ditado"}),
-    ("microfone-negado", "Microfone sem permissão (RF-IA-CONVERSA-015)", None, "admin", {"faixa": "microfone"}),
+    ("microfone-negado", "Microfone sem permissão (RF-IA-CONVERSA-015)", None, "admin", {"faixa": "microfone", "sugestoes": True}),
+    ("microfone-negado-web", "Microfone sem permissão no web, sem o botão (RF-IA-CONVERSA-015)", None, "admin", {"faixa": "microfone-web", "sugestoes": True}),
     ("avaliada", "Resposta avaliada: ajudou (RF-IA-CONVERSA-017)", "avaliada", "admin", {}),
     ("nao-ajudou", "Não ajudou: motivo e envio da conversa (RF-IA-CONVERSA-017)", "nao-ajudou", "admin", {}),
     ("limite-tentativas", "Limite de tentativas atingido (RF-IA-LIMITES-015)", "limite-tentativas", "admin", {}),
@@ -857,7 +876,8 @@ ASSISTENTE = [
     ("treino-descartar", "Modo treino: descartar o treino (RF-IA-TREINO-007)", "treino-descartar", "admin", {"painel": "serie"}),
     ("treino-concluido", "Treino concluído: cartão de resumo (RF-IA-TREINO-007)", "treino-concluido", "admin", {}),
     ("treino-nao-sincronizado", "Treino concluído sem conexão (RF-IA-TREINO-007, -008)", "treino-nao-sincronizado", "admin", {"faixa": "offline", "modo": "bloqueado"}),
-    ("treino-sem-conexao", "Modo treino sem conexão: o painel continua (RF-IA-TREINO-008)", None, "admin", {"painel": "serie", "faixa": "offline", "modo": "bloqueado"}),
+    ("treino-sem-conexao", "Modo treino sem conexão: o painel continua nos apps e espera a internet no web-app (RF-IA-TREINO-008)", None, "admin",
+     {"painel": "serie", "faixa": "offline", "modo": "bloqueado", "sessao_por_plataforma": True}),
     ("treino-parado", "Treino parado há mais de 6 horas (RF-IA-TREINO-008)", None, "admin", {"painel": "parado"}),
     ("treino-recolhido-saida", "Saiu do modo treino: voltar ao treino (RF-IA-TREINO-001)", "treino-quanto-falta", "admin", {"faixa_treino": "assistant.workout.backToWorkout"}),
     ("treino-dependente", "Modo treino: treino da Lia (RF-IA-TREINO-002)", "treino-dependente", "admin", {"painel": "dependente"}),
@@ -881,11 +901,15 @@ def tela_assistente() -> str:
         if x.get("faixa") == "microfone":
             partes.append(faixa("warning", "mic", "", t("assistant.voice.denied"))
                           + f'<div class="sx-card-actions"><button class="mfp-button mfp-button--outline mfp-button--sm" type="button">{t("assistant.voice.openSettings")}</button></div>')
+        if x.get("faixa") == "microfone-web":      # uma página não abre as configurações do navegador (RF-IA-CONVERSA-015, C06)
+            partes.append(faixa("warning", "mic", "", t("assistant.voice.denied")))
         ses = SESSOES.get(x.get("painel", ""))
         partes.append(conversa(conv, seq) if conv else (boas_vindas() if not ses else ""))
         blocos[sid] = "".join(partes)
-        comp = compositor(inicio, x.get("modo", "livre"), x.get("sugestoes", False), x.get("dica", ""), RASCUNHOS.get(x.get("rascunho", ""), ""), x.get("anexo", False), bool(ses))
+        comp = compositor(inicio, x.get("modo", "livre"), x.get("sugestoes", False), x.get("dica", ""), RASCUNHOS.get(x.get("rascunho", ""), ""), x.get("anexo", False), bool(ses), x.get("sessao_por_plataforma", False))
         topo = painel(ses) if ses else (faixa_treino("Puxar 1", x["faixa_treino"]) if x.get("faixa_treino") else "")
+        if x.get("sessao_por_plataforma"):
+            topo = f'<sc-if value="{{{{sessaoNoAparelho}}}}">{topo}</sc-if><sc-if value="{{{{sessaoNoServico}}}}">{painel(ses, sem_conexao=True)}</sc-if>'
         rodapes[sid] = f'<div class="sx-foot">{topo}{comp}</div>' if topo else comp
         s = {"id": sid, "label": rotulo}
         if ses:

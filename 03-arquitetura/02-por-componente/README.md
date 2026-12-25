@@ -35,7 +35,7 @@ Cada componente tem uma seção "CI e testes" no seu README. Convenção comum (
 | `app-android` | `ci-app-android.yml` (lint + testes JVM + build, runner Linux, sem emulador) | `.github/PULL_REQUEST_TEMPLATE/app-android.md` |
 | `app-ios` | `ci-app-ios.yml` (só o que roda sem Mac) | `.github/PULL_REQUEST_TEMPLATE/app-ios.md` |
 | `api-agente` | `ci-api-agente.yml` | `.github/PULL_REQUEST_TEMPLATE/api-agente.md` |
-| `servicos-cqrs` | `ci-servicos.yml` (matriz por serviço) + `ci-contratos.yml` | `.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md` |
+| `servicos-cqrs` | `ci-servicos.yml` (todos os serviços num job só, `DEC-1691`) + `ci-contratos.yml` | `.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md` |
 
 - Workflows em `.github/workflows/`, com filtro de caminho em `codigo/...`; deploy por `deploy-dev.yml` (após merge, só o que mudou) e `deploy-prod.yml` (aprovação manual no environment `prod`); reutilizáveis `_node.yml`, `_cdk-deploy.yml`, `_frontend-deploy.yml`. Infra (`ci-infra.yml`) e docs (`ci-docs.yml`) não são componentes desta pasta.
 - Testes com emulador/simulador e builds de loja dos apps mobile **rodam só localmente** (Mac do desenvolvedor, no caso do iOS); as evidências (logs, screenshots, vídeos/relatórios) são anexadas ao PR.

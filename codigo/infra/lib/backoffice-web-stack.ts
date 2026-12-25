@@ -34,9 +34,10 @@ export class BackofficeWebStack extends Stack {
       description: `My Family Pal ${config.name}: stopgap origin of the backoffice until CloudFront is available`,
       platform: 'WEB',
       customHeaders: amplifyCustomHeaders(config, { cognitoPrefix: backoffice.cognitoPrefix, noIndex: true }),
-      // First match wins: the API, then the routes of the app. A missing file (with an extension) stays a 404.
+      // First match wins: the API, the MCP server with the document that says where to sign in, then the routes of the app. A missing file (with an extension) stays a 404.
       customRules: [
         { source: '/api/<*>', target: `https://${apiDomain}/api/<*>`, status: '200' },
+        ...['/mcp', '/.well-known/oauth-protected-resource/mcp'].map((path) => ({ source: path, target: `https://${apiDomain}${path}`, status: '200' })),
         { source: '</^\\/[^.]*$/>', target: '/index.html', status: '200' },
       ],
     });

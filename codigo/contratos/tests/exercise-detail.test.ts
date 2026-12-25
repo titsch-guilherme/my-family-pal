@@ -2,6 +2,7 @@
 // artifact, so every exercise has to fit the limits of the contract, in both languages.
 import { readFileSync } from 'node:fs';
 import { Ajv2020 } from 'ajv/dist/2020.js';
+import addFormats from 'ajv-formats';
 import { describe, expect, it } from 'vitest';
 
 const read = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
@@ -20,7 +21,9 @@ interface CatalogExercise {
 
 const { exercises } = read('../../../01-requisitos-funcionais/_artefatos/catalogo-de-exercicios/catalogo-de-exercicios.json') as { exercises: CatalogExercise[] };
 const schema = read('../health/queries/GetExercise.v1.json') as { properties: { result: object } };
-const validate = new Ajv2020({ allErrors: true, allowUnionTypes: true }).compile(schema.properties.result);
+const ajv = new Ajv2020({ allErrors: true, allowUnionTypes: true });
+(addFormats as unknown as (a: Ajv2020) => void)(ajv);
+const validate = ajv.compile(schema.properties.result);
 
 describe('[RF-SAU-EXERCICIO-002] QRY-GetExercise', () => {
   it.each(['pt-BR', 'en-US'])('every exercise of the base catalog fits the contract in %s', (locale) => {

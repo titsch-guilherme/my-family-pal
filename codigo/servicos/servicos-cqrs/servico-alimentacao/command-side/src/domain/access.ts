@@ -12,8 +12,14 @@ const active = (member: DirectoryMember | undefined): member is DirectoryMember 
 export const actingMember = (directory: FamilyDirectory | undefined, userId: string): DirectoryMember => {
   const member = directory?.members.find((m) => m.userId === userId && active(m));
   if (!member) throw new ForbiddenError('The user does not belong to this family.', 'not-a-family-member');
+  if (member.access?.blocked || directory?.access?.blocked) throw new ForbiddenError('The account is blocked.', 'account-blocked');
   return member;
 };
+
+/** For an operator, who belongs to no family: only that there is one. */
+export function assertFamilyExists(directory: FamilyDirectory | undefined): asserts directory {
+  if (!directory) throw new NotFoundError('Family not found.', 'family-not-found');
+}
 
 /** An active member of the family; 404 for an unknown or removed member. */
 export const familyMember = (directory: FamilyDirectory, memberId: string): DirectoryMember => {

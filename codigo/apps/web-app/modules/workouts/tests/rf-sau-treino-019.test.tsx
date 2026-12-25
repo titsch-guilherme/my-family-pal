@@ -56,7 +56,11 @@ describe('RF-SAU-TREINO-019 unitário', () => {
       expect(e.restSeconds).toBe(120);
       expect(target(e)).toBe('1 × 20:00');
     }
-    expect(newWorkoutExercise({ ...base('running'), exerciseId: 'x-1', origin: 'family', logType: 'duration' }, MINE).sets).toHaveLength(4);
+    // A family exercise by duration follows the mode the family chose; without one, it is a countdown.
+    const { timerMode: _mode, ...plain } = base('plank');
+    const family = { ...plain, exerciseId: 'x-1', origin: 'family' as const };
+    expect(newWorkoutExercise({ ...family, timerMode: 'stopwatch' }, MINE).sets).toEqual([{ durationSeconds: 1200 }]);
+    expect(newWorkoutExercise(family, MINE).sets).toHaveLength(4);
   });
 });
 

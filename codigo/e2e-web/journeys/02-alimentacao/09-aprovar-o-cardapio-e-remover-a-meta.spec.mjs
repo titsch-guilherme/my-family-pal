@@ -74,9 +74,9 @@ test('[RF-ALI-CARDAPIO-005][RF-ALI-MACRO-005] 09 aprovar o cardápio e remover a
     // Without a reload the nutrition screens ask with an empty family (DIV-186); no case counted here is that scenario.
     await page.reload();
     await nav(page).getByRole('link', { name: 'Alimentação' }).click();
-    await newRecipe(page, { name: 'Banana amassada', category: 'Café da manhã', query: 'banana', food: 'Bananas, raw', grams: 240 });
-    await newRecipe(page, { name: 'Frango grelhado', category: 'Almoço e jantar', query: 'chicken breast', food: 'Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled', grams: 300 });
-    await newRecipe(page, { name: 'Iogurte com aveia', category: 'Lanches', query: 'yogurt', food: 'Yogurt, plain, nonfat', grams: 300 });
+    await newRecipe(page, { name: 'Banana amassada', category: 'Café da manhã', query: 'banana', food: 'Bananas, cruas', grams: 240 });
+    await newRecipe(page, { name: 'Frango grelhado', category: 'Almoço e jantar', query: 'peito de frango grelhado', food: 'Frango, peito, sem pele, sem osso, só a carne, grelhado', grams: 300 });
+    await newRecipe(page, { name: 'Iogurte com aveia', category: 'Lanches', query: 'iogurte natural desnatado', food: 'Iogurte, natural, desnatado', grams: 300 });
     await nav(page).getByRole('link', { name: 'Diário' }).click();
     await page.getByRole('region', { name: 'Resumo do dia' }).getByRole('link', { name: 'Definir meta' }).click();
     await main(page).getByRole('link', { name: 'Definir em gramas' }).click();

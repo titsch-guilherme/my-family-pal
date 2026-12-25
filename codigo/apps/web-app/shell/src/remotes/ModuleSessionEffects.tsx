@@ -27,6 +27,26 @@ export function ModuleSessionEffects() {
   );
 }
 
+/** What the loaded modules keep above the main navigation (`aboveNavigation`), guarded like the effects. */
+export function ModulesAboveNavigation() {
+  const { status } = useOptionalSession();
+  const states = useRemoteStates();
+  if (status !== 'authenticated') return null;
+  return (
+    <>
+      {MODULE_IDS.map((id) => {
+        const state = states[id];
+        const content = state.status === 'ready' ? state.module.aboveNavigation : undefined;
+        return content ? (
+          <SilentBoundary key={id} moduleId={id} reason="above-navigation">
+            {content}
+          </SilentBoundary>
+        ) : null;
+      })}
+    </>
+  );
+}
+
 /** Drops what throws and reports it, without touching the screen. */
 export function SilentBoundary(props: { readonly moduleId: ModuleId; readonly reason?: string; readonly children: ReactNode }) {
   const telemetry = useTelemetry();

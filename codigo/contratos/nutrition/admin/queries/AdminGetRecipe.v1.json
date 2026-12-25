@@ -257,6 +257,10 @@
                 "minItems": 0,
                 "maxItems": 11,
                 "description": "Alérgenos do alimento do ingrediente (catálogo de restrições), para o aviso que cita o ingrediente (RF-ALI-RESTRICAO-005 C02; DEC-103)."
+              },
+              "flexible": {
+                "type": "boolean",
+                "description": "Quantidade flexível: o cardápio pode mudar a quantidade deste ingrediente para cada membro (RN-ALI-RECEITA-014)."
               }
             },
             "required": [

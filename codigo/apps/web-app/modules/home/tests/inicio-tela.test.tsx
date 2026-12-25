@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // Mocked cases of module 07 (07-inicio) in the web-app: the Home screen with a fake gateway (no network).
 import { parseRuntimeConfig } from '@mfp/web-config';
-import { DESTINATIONS, getMemberPreferences, resolveShortcuts } from '@mfp/web-navigation';
+import { DESTINATIONS, getMemberPreferences, resolveShortcuts, TO_ASSISTANT_FIELD } from '@mfp/web-navigation';
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
@@ -123,6 +123,8 @@ describe('RF-INI-RESUMO-005 e -006 Assistente', () => {
     await renderHome();
     fireEvent.click(screen.getByText('Peça algo ao assistente…'));
     expect(where()).toBe('/assistant');
+    // What the assistant's screen reads to put the focus on the field.
+    expect(screen.getByTestId('where').dataset['state']).toBe(TO_ASSISTANT_FIELD);
   });
   it('[RF-INI-RESUMO-006] C01 Módulos futuros não aparecem: sem Assistente, sem atalho nem passo', async () => {
     await renderHome({ navigation: { launched: ['home', 'nutrition', 'health', 'family'] } });
@@ -222,6 +224,11 @@ describe('RF-INI-ATALHO-001 Atalhos no Início', () => {
     expect(within(area).getAllByRole('link').map((a) => a.textContent)).toEqual(['Receitas', 'Medidas', 'Assistente']);
     fireEvent.click(within(area).getByRole('link', { name: 'Medidas' }));
     expect(where()).toBe('/measurements');
+  });
+  it('[RF-INI-ATALHO-001] C01 o destino de tarefas tem o nome dele', async () => {
+    await renderHome({ navigation: { shortcuts: resolveShortcuts(['tasks'], DESTINATIONS) } });
+    const area = screen.getByRole('region', { name: 'Atalhos' });
+    expect(within(area).getAllByRole('link').map((a) => a.textContent)).toEqual(['Tarefas']);
   });
   it('[RF-INI-ATALHO-001] C03 Sem atalhos: a área não aparece', async () => {
     await renderHome();

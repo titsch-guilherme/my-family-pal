@@ -174,7 +174,7 @@
         "suggestedWeightKg": {
           "type": "number",
           "minimum": 0,
-          "maximum": 1000
+          "maximum": 999
         },
         "suggestedReps": {
           "type": "integer",

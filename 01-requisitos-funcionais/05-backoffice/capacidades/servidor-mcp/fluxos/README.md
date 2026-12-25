@@ -3,7 +3,7 @@ id: FL-BKO-MCP
 status: rascunho
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp]
 afeta: [mcp-backoffice]
-atualizado: 2026-12-13
+atualizado: 2026-12-24
 ---
 
 # fluxos — servidor-mcp
@@ -22,6 +22,6 @@ atualizado: 2026-12-13
 6. O resultado volta ao cliente; a trilha registra o canal `mcp`.
 
 **Alternativos**
-- A1 — Ação irreversível: no passo 5 o servidor devolve o link; o operador usa a passkey no navegador e o cliente confirma de novo.
+- A1 — Ação irreversível: no passo 5 o servidor devolve o link; o operador confere a ação na página, aprova com a passkey e o cliente confirma de novo. A aprovação vale só para essa ação.
 - A2 — Confirmação vencida (5 min): volta ao passo 2.
 - A3 — Papel não permite: a ferramenta nem aparece; se chamada, `role_not_allowed`.

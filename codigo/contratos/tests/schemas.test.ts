@@ -13,7 +13,7 @@ import { describe, expect, it } from 'vitest';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SKIP = new Set(['node_modules', 'tests', 'src', '_ferramentas']);
-const EXTENSIONS = ['x-contract', 'x-assistant', 'x-admin', 'x-mcp', 'x-result'];
+const EXTENSIONS = ['x-contract', 'x-assistant', 'x-admin', 'x-mcp', 'x-result', 'x-preview-counts'];
 
 const schemaFiles = (dir: string): string[] =>
   readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {

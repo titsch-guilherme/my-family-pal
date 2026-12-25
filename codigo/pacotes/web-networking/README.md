@@ -18,7 +18,7 @@ Cliente HTTP dos frontends web. Porta `HttpClient` + adaptador `fetch` que injet
 | `HttpRequest` | `{ method, path, query?, body?, headers?, idempotencyKey?, signal?, authenticated? = true }` |
 | `HttpResponse<T>` | `{ status, headers, data: T, correlationId }` |
 | `AccessTokenSource` (porta de sessão) | `{ getAccessToken(): Promise<string \| null> }` — `SessionProvider` de `@mfp/web-auth` satisfaz |
-| `createFetchHttpClient(opts)` | `opts: { baseUrl, session?, fetch?, ids?, timeoutMs? = 15000, defaultHeaders?, onUnauthorized? }` |
+| `createFetchHttpClient(opts)` | `opts: { baseUrl, session?, fetch?, ids?, timeoutMs? = 15000, defaultHeaders?, onUnauthorized?, onAccountBlocked? }` |
 | `command<TResult, TBody>(client, { service, major? = 1, name, body, idempotencyKey?, signal? })` | `POST /api/<service>/v<major>/commands/<name>` → `CommandAccepted<TResult>` |
 | `query<TResult>(client, { service, major? = 1, name, params?, signal? })` | `GET /api/<service>/v<major>/queries/<name>?<params>` → `TResult` |
 | `HttpError` | `kind: 'http' \| 'network' \| 'timeout' \| 'aborted' \| 'invalid-response'`, `status?`, `problem?: ProblemDetails`, `correlationId`, `isClientError`, `isUnauthorized` |

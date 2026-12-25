@@ -112,6 +112,12 @@
       "confirmationId"
     ]
   },
+  "x-preview-counts": {
+    "familiesLosing": "Famílias que ficam sem o assistente agora.",
+    "familiesReturning": "Famílias que voltam a ter o assistente agora.",
+    "estimatedCostBeforeUsd": "Estimativa do custo do mês com o teto de hoje, em dólares inteiros.",
+    "estimatedCostAfterUsd": "A mesma estimativa com o teto novo."
+  },
   "x-result": {
     "type": "object",
     "additionalProperties": false,

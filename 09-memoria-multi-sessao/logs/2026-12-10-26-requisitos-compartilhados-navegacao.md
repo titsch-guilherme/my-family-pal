@@ -6,6 +6,7 @@ data: 2026-12-10
 executado_por: Claude (Opus 5.5)
 pedido: "98-prompt/2026-12-10-001-requisitos-compartilhados.md"
 atualizado: 2026-12-10
+resumo: "Área `00-compartilhado` (sigla `APP`) para requisitos genéricos a todos os módulos: `navegacao-principal` (`RF-APP-NAV-001` a `-009`, PQ-251 a PQ-256); módulo `07-inicio` (sigla `INI`, `RF-INI-*`, PQ-257 a PQ-262); rodadas r01"
 ---
 
 # Iteração 26: área de requisitos genéricos do app (navegação principal) e módulo Início

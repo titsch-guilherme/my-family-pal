@@ -1,8 +1,10 @@
 import { EmptyState, SheetTextsProvider, SnackbarProvider, ThemeProvider } from '@mfp/ui';
 import { MODULE_IDS, MODULE_MOUNTS, PUBLIC_MOUNTS, routes, toRouteTemplate } from '@mfp/web-navigation';
+import { useSession } from '@mfp/web-auth/react';
 import { useTelemetry } from '@mfp/web-telemetry/react';
 import { useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router';
+import { BlockedAccountPage } from '../auth/BlockedAccountPage.tsx';
 import { AuthCallbackPage, RequireSession, SignInPage } from '../auth/auth-pages.tsx';
 import { AppLayout } from '../layout/AppLayout.tsx';
 import { RemoteRegistryProvider } from '../remotes/remote-context.tsx';
@@ -72,6 +74,7 @@ export function App(props: {
 }) {
   // The account's language (RF-IDF-MEMBRO-011): a change renders the routes again, so every text follows it at once.
   const language = useAccountLanguage(props.locale);
+  const blocked = useSession().status === 'blocked';
   const [consentDecided, setConsentDecided] = useState(() => props.consentStore.read() !== null);
   return (
     <ThemeProvider>
@@ -80,7 +83,8 @@ export function App(props: {
           <BrowserRouter basename={props.basePath.replace(/\/$/, '')}>
             <PageViewTracker />
             <MemberPreferencesSync />
-            <AppRoutes key={language} />
+            {/* RF-IDF-AUTH-012: a blocked account takes the place of the whole app, whatever the address. */}
+            {blocked ? <BlockedAccountPage key={language} /> : <AppRoutes key={language} />}
             <OnboardingHost canOpen={consentDecided} />
             <ConsentNotice store={props.consentStore} locale={language} onDecided={() => setConsentDecided(true)} />
           </BrowserRouter>

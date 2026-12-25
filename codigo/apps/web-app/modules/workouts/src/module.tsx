@@ -10,6 +10,7 @@ import { ExerciseCreatePage, ExerciseDetailPage, ExerciseHistoryPage, LibraryPag
 import { PlanPage, WorkoutEditPage } from './adapters/inbound/ui/PlanPages.tsx';
 import { PlansPage } from './adapters/inbound/ui/PlansPage.tsx';
 import { SessionPage, SummaryPage } from './adapters/inbound/ui/SessionPages.tsx';
+import { WorkoutInProgressBar } from './adapters/inbound/ui/WorkoutInProgressBar.tsx';
 import { t } from './adapters/inbound/ui/texts.ts';
 import { WorkoutsDependenciesProvider } from './di/workouts-dependencies.tsx';
 
@@ -44,6 +45,12 @@ const workoutsModule: FeatureModule<'workouts'> = {
       ],
     },
   ],
+  // The workout in progress in sight on the main screens (RF-SAU-EXECUCAO-015).
+  aboveNavigation: (
+    <WorkoutsDependenciesProvider>
+      <WorkoutInProgressBar />
+    </WorkoutsDependenciesProvider>
+  ),
   navItems: [{ id: 'workouts', moduleId: 'workouts', get label() { return t.nav.workouts; }, to: routes.workouts.root(), icon: 'workout', order: 30, placement: 'primary', accent: 'saude' }],
 };
 

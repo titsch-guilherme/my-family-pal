@@ -3,7 +3,7 @@ id: UA-IDF-AUTH
 status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google, 01-requisitos-funcionais/04-assistente-ia]
 afeta: [api-agente]
-atualizado: 2026-12-07
+atualizado: 2026-12-24
 ---
 
 # uso-via-assistente — autenticacao-google
@@ -19,6 +19,7 @@ Nenhuma. A autenticação é **pré-condição** do assistente, não uma ação 
 | Entrar com Google | Exige interação do usuário com a tela do Google; o assistente não recebe nem manipula credenciais. |
 | Sair da conta | Ação de dispositivo e de segurança. O assistente pode orientar onde fica a opção ("Perfil → Sair da conta"), mas não a executa. |
 | Excluir a conta | Ação irreversível sobre dados pessoais: só pela interface, com reautenticação e confirmação reforçada (`RN-IDF-AUTH-010`). O assistente explica onde fica ("Perfil → Excluir conta"), mas não executa (PQ-030, PQ-041). |
+| Conversar com a conta bloqueada | O assistente recusa a mensagem como os outros serviços, e o app mostra a tela "Sua conta está bloqueada" (`RF-IDF-AUTH-012`). O assistente não informa o motivo nem desbloqueia. |
 | Trocar de conta ou agir como outro usuário | Proibido: o assistente nunca assume outra identidade (`RF-IA-LIMITES-001`). |
 
 ## Critérios de aceite

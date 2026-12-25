@@ -166,7 +166,7 @@
             ]
           },
           "minItems": 0,
-          "maxItems": 1000
+          "maxItems": 100
         },
         "alerts": {
           "type": "array",
@@ -259,7 +259,7 @@
             ]
           },
           "minItems": 0,
-          "maxItems": 200
+          "maxItems": 100
         },
         "confirmationOverrides": {
           "type": "array",
@@ -336,7 +336,7 @@
             ]
           },
           "minItems": 0,
-          "maxItems": 200
+          "maxItems": 100
         },
         "tools": {
           "type": "array",
@@ -387,7 +387,7 @@
             ]
           },
           "minItems": 0,
-          "maxItems": 200
+          "maxItems": 100
         },
         "nextCursor": {
           "oneOf": [

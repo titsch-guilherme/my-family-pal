@@ -3,7 +3,7 @@
 import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { renderGoals } from './harness.tsx';
+import { openGoalCreatedJustNow, renderGoals } from './harness.tsx';
 import { click } from './steps.ts';
 
 afterEach(cleanup);
@@ -29,6 +29,15 @@ describe('RF-SAU-OBJETIVO-005 Concluir e arquivar objetivo', () => {
     expect(await screen.findByRole('radio', { name: 'Arquivados', checked: true }).catch(() => screen.findByRole('tab', { name: 'Arquivados', selected: true }))).toBeTruthy();
     expect(await screen.findByText('Chegar a 78 kg')).toBeTruthy();
     expect(state.entries.length).toBe(entries);
+  });
+
+  it('[RF-SAU-OBJETIVO-005] C02 Arquivar: um objetivo criado há pouco vai para os arquivados', async () => {
+    await openGoalCreatedJustNow();
+    await click(/^Arquivar/);
+    expect(await screen.findByRole('tab', { name: 'Arquivados', selected: true }, { timeout: 3500 })).toBeTruthy();
+    expect(await screen.findByRole('link', { name: /Correr 5 km/ })).toBeTruthy();
+    fireEvent.click(screen.getByRole('tab', { name: 'Ativos' }));
+    await waitFor(() => expect(screen.queryByRole('link', { name: /Correr 5 km/ })).toBeNull());
   });
 
   it('[RF-SAU-OBJETIVO-005] C03 Reativar', async () => {

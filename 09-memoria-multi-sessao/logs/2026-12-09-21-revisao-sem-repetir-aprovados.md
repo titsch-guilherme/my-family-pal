@@ -6,6 +6,7 @@ data: 2026-12-09
 executado_por: Claude (Opus 5.5)
 pedido: "98-prompt/2026-12-09-003-revisao-sem-repetir-aprovados-e-artefatos.md (feedback de ADR-0015 e SAU-P-17 na r01 do módulo 03)"
 atualizado: 2026-12-09
+resumo: "Revisão de requisitos não repete itens já aprovados ou decididos (inclusive em outro módulo) e audita artefatos anexos (`_artefatos/`)"
 ---
 
 # Iteração 21: revisão sem repetir o que já foi aprovado, e artefatos anexos

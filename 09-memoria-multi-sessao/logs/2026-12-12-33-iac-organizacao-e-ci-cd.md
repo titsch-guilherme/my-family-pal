@@ -6,6 +6,7 @@ data: 2026-12-12
 executado_por: agente (Claude Code, no Mac do responsável)
 pedido: 98-prompt/2026-12-12-001-iac-organizacao-e-ci-cd.md
 atualizado: 2026-12-12
+resumo: "IaC da organização (apps `org` e `platform` de `codigo/infra`, com `cdk import` do que foi criado à mão, SCP/RCP em estágio `detached`, baseline OIDC por StackSet, trilha, GuardDuty, Access Analyzer, zona apex) e esteira de infraestrutura (`ci-infra`, `deploy-dev`, `deploy-prod`, `deploy-platform`); nada aplicado na AWS ainda"
 ---
 
 # Iteração 33 — IaC da organização e esteira de CI/CD

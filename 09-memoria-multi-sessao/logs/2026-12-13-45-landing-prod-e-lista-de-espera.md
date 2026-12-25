@@ -6,6 +6,7 @@ data: 2026-12-13
 executado_por: agente (Claude Code, Mac do responsável, worktree unruffled-volhard-1404d8, branch claude/project-thread-3rjyyk)
 pedido: thread "Landing em prod e serviço da lista de espera" ([prompt](../../98-prompt/2026-12-13-008-landing-prod-e-lista-de-espera.md))
 atualizado: 2026-12-13
+resumo: "Landing em prod pelo Amplify (só a landing, no apex, pelo pipeline, registros na zona da `mfp-shared` pela `mfp-dns-prod-writer`; DEC-160) e `servico-lista-de-espera` (ADR-0037: commands públicos, e-mail de confirmação pelo SES com DKIM, bounces; DEC-161, PQ-340); SES ainda no sandbox; web-app em prod no mesmo deploy (DEC-166), sem os módulos sem serviço (DEC-167)"
 ---
 
 # Iteração 45 — Landing em prod pelo Amplify e `servico-lista-de-espera`

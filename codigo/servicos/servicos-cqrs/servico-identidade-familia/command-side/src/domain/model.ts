@@ -46,6 +46,14 @@ export interface Invite {
   readonly replacesInviteId?: string | undefined;
 }
 
+/** Set while an operator keeps the account or the family without access (RN-BKO-ACAO-003). */
+export interface Block {
+  readonly since: string;
+  /** Name of the operator. */
+  readonly by: string;
+  readonly reasonCategory: string;
+}
+
 export interface Family {
   readonly familyId: string;
   readonly name: string;
@@ -55,6 +63,7 @@ export interface Family {
   readonly version: number;
   readonly members: ReadonlyArray<Member>;
   readonly invites: ReadonlyArray<Invite>;
+  readonly block?: Block | undefined;
 }
 
 export interface UserAccount {
@@ -75,6 +84,9 @@ export interface UserAccount {
   readonly removedFromFamilyName?: string | undefined;
   /** The account owner's own preferences (ADR-0070); absent until the first change. */
   readonly preferences?: MemberPreferences | undefined;
+  readonly block?: Block | undefined;
+  /** An operator ended every session open until then (RF-BKO-ACAO-003). */
+  readonly sessionsEndedAt?: string | undefined;
   readonly version: number;
 }
 

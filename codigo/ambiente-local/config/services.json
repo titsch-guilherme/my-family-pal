@@ -28,6 +28,16 @@
         { "eventTypePrefix": "mfp.health.", "consumer": "servico-saude" },
         { "eventTypePrefix": "mfp.family.", "consumer": "servico-saude" }
       ]
+    },
+    {
+      "name": "servico-tarefas-e-calendario",
+      "slug": "planner",
+      "commandPort": 4140,
+      "queryPort": 4141,
+      "subscriptions": [
+        { "eventTypePrefix": "mfp.planner.", "consumer": "servico-tarefas-e-calendario" },
+        { "eventTypePrefix": "mfp.family.", "consumer": "servico-tarefas-e-calendario" }
+      ]
     }
   ]
 }

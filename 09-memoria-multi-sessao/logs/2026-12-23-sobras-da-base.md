@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "Sobras da base: logotipo de quatro blocos no 06 (r05) e ordem da navegação pelo assistente no 00 (r18), aprovadas em 2026-12-23; carga em prod registrada; E2E do ADR-0078 da família no web passou contra dev e achou a DIV-551 (PR 449)"
 ---
 # 2026-12-23: Sobras da base e do design system (módulos 00, 01, 02 e 06)
 

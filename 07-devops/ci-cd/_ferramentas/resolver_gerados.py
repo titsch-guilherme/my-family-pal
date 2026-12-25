@@ -13,7 +13,9 @@
   per record. An id that the base already uses with another text stays as CONFLICT: take another number.
 
 A branch from before DEC-1360 also loses here the date at the top of the JSON and the "Teste" column. What is listed with
-CONFLICT stays unmerged, for /merge-seguro. Files that did not conflict get the same cleanup, because a clean merge
+CONFLICT stays unmerged, for /merge-seguro. When the two sides have more than one common base (a branch that brought
+another one, which later entered main), git's own base is a text merge and may hold conflict markers: here the bases are
+merged record by record too. Files that did not conflict get the same cleanup, because a clean merge
 may bring the column back in a new row. Only the standard library.
 """
 from __future__ import annotations
@@ -80,17 +82,68 @@ def names(root: Path, *args: str) -> list[str]:
     return sorted({f for f in git(root, *args).split("\0") if f})
 
 
-def merge_json(root: Path, path: str, captures: dict[str, dict[str, str]]) -> bool:
+def common_bases(root: Path, *commits: str) -> list[str]:
+    """Every best common base of the first commit and the others, sorted so that two runs give the same answer."""
+    return sorted(git(root, "merge-base", "--all", *commits, check=False).split())
+
+
+def joined_base(root: Path, bases: list[str], read, join):
+    """One base out of several: read(commit) is what a commit has and join(base, a, b) merges two of them.
+    None where there is no common base."""
+    if not bases:
+        return None
+    doc = read(bases[0])
+    for n, commit in enumerate(bases[1:], 1):
+        doc = join(joined_base(root, common_bases(root, commit, *bases[:n]), read, join), doc, read(commit))
+    return doc
+
+
+def json_base(root: Path, path: str, bases: list[str]):
+    """The common base of a JSON. What the bases themselves disagree about is left out, so the merge treats it as changed on
+    both sides instead of taking one of them for the old value."""
+    def read(commit: str):
+        return load(git(root, "show", f"{commit}:{path}", check=False))
+
+    def join(base, a, b):
+        if a is None or b is None:
+            return b if a is None else a
+        base = base if base is not None else type(b)()
+        return agreed("", *(juntar_json.merge(path, base, x, y, {})[0] for x, y in ((a, b), (b, a))))
+
+    return joined_base(root, bases, read, join)
+
+
+def agreed(name: str, a, b):
+    """What two documents have in common, record by record."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        both = {k: agreed(k, a[k], b[k]) for k in a if k in b}
+        return {k: v for k, v in both.items() if v is not juntar_json.MISSING}
+    if isinstance(a, list) and isinstance(b, list):
+        key = juntar_json.KEYS.get(name)
+        if not key or not all(isinstance(r, dict) for r in a + b):
+            return [x for x in a if x in b]
+        other = {tuple(r.get(f) for f in key): r for r in b}
+        pairs = ((r, other.get(tuple(r.get(f) for f in key))) for r in a)
+        return [agreed(name, r, o) for r, o in pairs if o is not None]
+    return a if a == b else juntar_json.MISSING
+
+
+def load(text: str):
+    """The JSON without the old date at the top, or None when the file does not exist."""
+    doc = json.loads(text) if text else None
+    if isinstance(doc, dict):
+        doc.pop("atualizado", None)
+    return doc
+
+
+def merge_json(root: Path, path: str, captures: dict[str, dict[str, str]], bases: list[str]) -> bool:
     """Merges the three sides record by record. `captures` remembers, by folder, the side of each capture."""
     def side(stage: int):
-        text = git(root, "show", f":{stage}:{path}", check=False)
-        return json.loads(text) if text else {}
+        return load(git(root, "show", f":{stage}:{path}", check=False))
 
-    docs = [side(stage) for stage in (1, 2, 3)]
-    for d in docs:
-        if isinstance(d, dict):
-            d.pop("atualizado", None)
-    merged, disputed = juntar_json.merge(path, *docs, captures.setdefault(path.rsplit("/", 1)[0], {}))
+    base = json_base(root, path, bases) if len(bases) > 1 else side(1)
+    merged, disputed = juntar_json.merge(path, base if base is not None else {}, side(2), side(3),
+                                         captures.setdefault(path.rsplit("/", 1)[0], {}))
     (root / path).write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for d in disputed:
         print(f"DISPUTED    {path}: {d}")
@@ -119,8 +172,8 @@ def merge_texts(root: Path, path: str, ours: str, base: str, theirs: str) -> boo
     return r.returncode == 0
 
 
-def sides(root: Path) -> tuple[str, str, str] | None:
-    """(ours, base, theirs) of the merge in progress, or of the one that HEAD just committed."""
+def sides(root: Path) -> tuple[str, list[str], str] | None:
+    """(ours, bases, theirs) of the merge in progress, or of the one that HEAD just committed."""
     theirs = git(root, "rev-parse", "-q", "--verify", "MERGE_HEAD", check=False).strip()
     ours = "HEAD"
     if not theirs:
@@ -128,10 +181,10 @@ def sides(root: Path) -> tuple[str, str, str] | None:
         ours = "HEAD^1"
     if not theirs:
         return None
-    return ours, git(root, "merge-base", ours, theirs).split()[0], theirs
+    return ours, common_bases(root, ours, theirs), theirs
 
 
-def merge_records(root: Path, ours: str, base: str, theirs: str) -> list[str]:
+def merge_records(root: Path, ours: str, bases: list[str], theirs: str) -> list[str]:
     """Moves what the branch wrote in the old tables to the files of the records. Returns the conflicts."""
     left = []
 
@@ -145,16 +198,23 @@ def merge_records(root: Path, ours: str, base: str, theirs: str) -> list[str]:
         else:
             left.append(path)
 
+    def join_rows(base: dict | None, a: dict, b: dict) -> dict:
+        """Path -> record of two bases. None when they disagree: neither side has the old value."""
+        old = base or {}
+        return {p: b.get(p) if a.get(p) in (old.get(p), b.get(p)) else a.get(p) if b.get(p) == old.get(p) else None
+                for p in a.keys() | b.keys()}
+
     for kind, reg in registros.REGISTERS.items():
         text, mine = registros.split(kind, show(ours, reg.master))
         now = (root / reg.master).read_text(encoding="utf-8") if (root / reg.master).exists() else ""
         pending = names(root, "diff", "--name-only", "--diff-filter=U", "-z", "--", reg.master)
         if not mine or not (pending or registros.split(kind, now)[1]):   # nothing to move, or moved in an earlier run
             continue
-        before_text, before = registros.split(kind, show(base, reg.master))
+        before_text = registros.split(kind, show(bases[0], reg.master))[0] if bases else ""
+        before = joined_base(root, bases, lambda c: registros.split(kind, show(c, reg.master))[1], join_rows) or {}
         settle(reg.master, merge_texts(root, reg.master, text, before_text, show(theirs, reg.master)))
         for path in sorted(p for p in mine.keys() | before.keys() if mine.get(p) != before.get(p)):
-            new, old, other = mine.get(path, ""), before.get(path, ""), show(theirs, path)
+            new, old, other = mine.get(path, ""), before.get(path) or "", show(theirs, path)
             if new:
                 clean = not other or new == other
                 if clean:
@@ -171,7 +231,7 @@ def merge_records(root: Path, ours: str, base: str, theirs: str) -> list[str]:
         if not re.fullmatch(r"10-revisoes-de-requisitos/[^/]+/correcoes-mecanicas\.md", path):
             continue
         folder = path[:-3]
-        known = set(show(base, path).splitlines())
+        known = {line for base in bases for line in show(base, path).splitlines()}
         rows = [r for r in show(ours, path).splitlines() if re.match(r"\| \d{4}-", r) and r not in known]
         history = show(theirs, f"{folder}/README.md")
         if not history and not show(theirs, registros.REGISTERS["DEC"].folder):
@@ -193,6 +253,7 @@ def resolve(root: Path) -> list[str]:
     """Returns the files that still need a person."""
     commits = sides(root)
     left = merge_records(root, *commits) if commits else []
+    bases = commits[1] if commits else []
     for f in gerar_indices.tracked(root):
         git(root, "rm", "-q", "--cached", "--force", "--", f)
         (root / f).unlink(missing_ok=True)
@@ -210,7 +271,7 @@ def resolve(root: Path) -> list[str]:
     for f in sorted(listed, key=lambda f: (not f.endswith("/capturas.json"), f)):   # the comparisons follow the captures
         stages = {line.split()[2] for line in git(root, "ls-files", "-u", "--", f).splitlines()}
         if f in unmerged and stages >= {"2", "3"} and (f in generated or "1" in stages):
-            if merge_json(root, f, captures) if f in generated else merge_again(root, f):
+            if merge_json(root, f, captures, bases) if f in generated else merge_again(root, f):
                 git(root, "add", "--", f)
                 print(f"resolved    {f}")
             else:

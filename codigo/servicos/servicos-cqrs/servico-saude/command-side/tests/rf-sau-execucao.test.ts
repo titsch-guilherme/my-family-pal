@@ -135,6 +135,16 @@ describe('RF-SAU-EXECUCAO-002 Registrar séries', () => {
     expect(session.exercises[1]?.sets[0]).toEqual({ setIndex: 0, reps: 10, loadKg: 40 });
   });
 
+  it('[RF-SAU-EXECUCAO-002] C01 Valores sugeridos: a última sessão é a última no tempo, mesmo com outro fuso', async () => {
+    const h = await makeHarness();
+    const workoutId = await pull1(h);
+    // 22:00 in Sao Paulo is 01:00 of the next day in UTC: after the one of 23:00Z.
+    for (const [sessionId, performedAt, loadKg] of [['S-LAST', '2026-12-04T22:00:00-03:00', 16], ['S-FIRST', '2026-12-04T23:00:00Z', 14]] as const) {
+      await h.ok(PEOPLE.guilherme, 'LogWorkoutSession', { memberId: 'guilherme', sessionId, workoutId, performedAt, exercises: [{ exerciseId: EX.pullover, sets: [{ setIndex: 0, reps: 12, loadKg }] }] });
+    }
+    expect((await start(h, workoutId)).exercises[0]?.sets[0]).toMatchObject({ loadKg: 16 });
+  });
+
   it('[RF-SAU-EXECUCAO-002] C02 Registrar com um toque', async () => {
     const h = await makeHarness();
     await withHistory(h);
@@ -376,6 +386,17 @@ describe('RF-SAU-EXECUCAO-007 Resumo da sessão', () => {
     );
     expect(h.repo.outbox.filter((e) => e.type === 'mfp.health.WorkoutSessionCompleted.v1')).toHaveLength(2);
     expect(h.doc<Session>('SESSION', 'S-1')?.exercises[1]?.sets[0]).toMatchObject({ loadKg: 45, reps: 10 });
+  });
+
+  it('[RF-SAU-EXECUCAO-007] C02 Recordes em destaque: a sessão anterior veio com outro fuso', async () => {
+    const h = await makeHarness();
+    const workoutId = await pull1(h);
+    // Text order would put this one after the session of today (10:00Z): 11:30 at +03:00 is 08:30Z.
+    const performedAt = new Date(h.clock.current.getTime() - minutes(90) + minutes(180)).toISOString().replace('Z', '+03:00');
+    await h.ok(PEOPLE.guilherme, 'LogWorkoutSession', { memberId: 'guilherme', sessionId: 'S-PREV', workoutId, performedAt, exercises: [{ exerciseId: EX.row, sets: [{ setIndex: 0, reps: 10, loadKg: 40 }] }] });
+    await start(h, workoutId);
+    await logSet(h, { exerciseIndex: 1, setIndex: 0, reps: 10, loadKg: 45 });
+    expect((await finishStored(h)).records).toEqual(expect.arrayContaining([expect.objectContaining({ kind: 'max_load', value: 45, sessionId: 'S-1' })]));
   });
 
   it('[RF-SAU-EXECUCAO-007] C03 Séries não feitas', async () => {

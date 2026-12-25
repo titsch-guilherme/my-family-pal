@@ -1,7 +1,7 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "0690696fc",
-  "data": "2026-12-24T11:36:46",
+  "sha": "40ead5d1",
+  "data": "2026-12-24T13:33:54",
   "pronto": true,
   "bloqueios": 0,
   "secoes": [
@@ -17,17 +17,14 @@
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "468 renderizações em 4 telas"
+      "resumo": "476 renderizações em 4 telas"
     },
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
       "bloqueios": [],
-      "avisos": [
-        "HistoricoConversas [parcial] `mfp-tab-bar` \"Navegação principal\": saiu em HistoricoConversas: apagada@compact, apagar-tudo@compact, apagar@compact, comMcp@compact, lista@compact, vazia@compact (+1); continua como era em Assistente: acoes-do-dia@compact, ajustar@compact, avaliada@compact, cancelada@compact, cardapio-avisos@compact, cardapio-recusado@compact (+72)",
-        "HistoricoConversas [tamanho] mudou só em compact (7 estado(s): lista, apagar, apagada, apagar-tudo, vazia, comMcp…); medium, expanded, large iguais à base"
-      ],
-      "resumo": "468 células em 4 telas"
+      "avisos": [],
+      "resumo": "476 células em 4 telas"
     },
     {
       "chave": "textos",

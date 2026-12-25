@@ -144,6 +144,34 @@
               "type": "integer",
               "minimum": 0
             },
+            "usageBands": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "upTo50": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "from50To80": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "from80To100": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "atCap": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "upTo50",
+                "from50To80",
+                "from80To100",
+                "atCap"
+              ]
+            },
             "limitedRequests": {
               "type": "object",
               "additionalProperties": false,
@@ -177,6 +205,7 @@
             "averagePerActiveFamilyUsd",
             "targetPerFamilyUsd",
             "familiesAtCap",
+            "usageBands",
             "limitedRequests"
           ]
         },

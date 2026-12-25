@@ -14,6 +14,7 @@ const PLUS = 'M12 5v14M5 12h14';
 const MINUS = 'M5 12h14';
 const PAUSE = 'M9 5v14M15 5v14';
 const PLAY = 'M8 5l11 7-11 7z';
+const CANCEL = 'M6 6l12 12M18 6 6 18';
 
 function Glyph({ d, className, width = 2 }: { readonly d: string; readonly className?: string; readonly width?: number }) {
   return (
@@ -446,6 +447,64 @@ export function useCountdown(endsAt: number | null, now: () => number = Date.now
   return value;
 }
 
+/* ------------------------------------------------------------------------------------------------ SetTimer */
+
+export interface SetTimerProps {
+  /** "Série 1 de 3", "Prepare-se", "Troque de lado", "Série em pausa". */
+  readonly label: string;
+  /** The digits as they are read: "0:18", "12:46", or only the seconds while taking position. */
+  readonly time: string;
+  /** "Alvo: 30 s", "Alvo de 20:00 alcançado". */
+  readonly meta?: ReactNode;
+  /** What is left of a countdown or what is done of a stopwatch's target (0 to 1). */
+  readonly fraction: number;
+  readonly ariaLabel: string;
+  /** Taking position or changing sides: the digits are dimmed. */
+  readonly prepare?: boolean;
+  readonly paused?: boolean;
+  readonly targetReached?: boolean;
+  /** "Pausar" or "Retomar"; no action without it. */
+  readonly pauseText?: string | undefined;
+  readonly onTogglePause?: () => void;
+  readonly cancelText: string;
+  readonly onCancel: () => void;
+}
+
+/**
+ * Clock of a set done by time, in the place of the RestTimer. It does not announce each second: what a screen reader
+ * hears goes in a region of the screen.
+ */
+export function SetTimer({ label, time, meta, fraction, ariaLabel, prepare, paused, targetReached, pauseText, onTogglePause, cancelText, onCancel }: SetTimerProps) {
+  return (
+    <section
+      className={cx('mfp-set-timer', prepare && 'mfp-set-timer--prep', paused && 'mfp-set-timer--paused', targetReached && 'mfp-set-timer--target')}
+      role="timer"
+      aria-live="off"
+      aria-label={ariaLabel}
+      style={{ ['--mfp-set-timer-value' as string]: Math.max(0, Math.min(1, fraction)).toFixed(3) }}
+    >
+      <p className="mfp-set-timer__label">{label}</p>
+      <p className="mfp-set-timer__time">{time}</p>
+      {meta ? <p className="mfp-set-timer__meta">{meta}</p> : null}
+      <div className="mfp-set-timer__track" aria-hidden="true">
+        <div className="mfp-set-timer__fill" />
+      </div>
+      <div className="mfp-set-timer__actions">
+        {pauseText ? (
+          <button type="button" className="mfp-set-timer__action" onClick={onTogglePause}>
+            <Glyph d={paused ? PLAY : PAUSE} />
+            {pauseText}
+          </button>
+        ) : null}
+        <button type="button" className="mfp-set-timer__action mfp-set-timer__action--quiet" onClick={onCancel}>
+          <Glyph d={CANCEL} />
+          {cancelText}
+        </button>
+      </div>
+    </section>
+  );
+}
+
 /* ------------------------------------------------------------------------------------- SetTable, SetRow */
 
 export interface SetTableProps {
@@ -501,7 +560,8 @@ export interface SetCell {
   readonly value: string;
   /** Editable on the current row: accessible name of the input. */
   readonly inputLabel?: string;
-  readonly inputMode?: 'decimal' | 'numeric';
+  /** `text` for a time ("1:30"): the numeric keyboards have no colon. */
+  readonly inputMode?: 'decimal' | 'numeric' | 'text';
   readonly onChange?: (value: string) => void;
   readonly hint?: ReactNode;
   /** "Recorde" mark next to the value. */

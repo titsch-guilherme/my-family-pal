@@ -6,6 +6,7 @@ data: 2026-12-10
 executado_por: Claude (Opus 5.5)
 pedido: 98-prompt/2026-12-10-002-contratos-e-telas-de-objetivos-e-progresso.md
 atualizado: 2026-12-10
+resumo: "Contratos do `servico-saude` (catálogo e 57 JSON Schemas) e telas Objetivos, Progresso e AvaliacaoCorporal com o componente ProgressChart; auditoria 32/47 e rodada r05 do módulo 03 (aprovada); TreinosPlano com o seletor de seção e componente DatePicker; r06 aprovada, módulo 03 com 47/47 RFs prontos"
 ---
 
 # Iteração 25: contratos do servico-saude e telas de objetivos e progresso

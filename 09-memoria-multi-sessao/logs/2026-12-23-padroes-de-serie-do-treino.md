@@ -1,5 +1,6 @@
 ---
 status: ativo
+resumo: "Padrões de série do membro (TRE-13): rodadas r34 do 03 e r32 do 01 aprovadas, código do serviço e do web feito; faltam Android, iOS e a jornada E2E"
 ---
 # 2026-12-23: Padrões de série do treino (módulo 03, telas do 01)
 

@@ -95,6 +95,14 @@
         "baseAmount"
       ],
       "description": "Medida própria do alimento (RN-ALI-ALIMENTO-013)."
+    },
+    "locale": {
+      "type": "string",
+      "enum": [
+        "pt-BR",
+        "en-US"
+      ],
+      "description": "Idioma do app (DEC-347, ADR-0075 opção D): a cópia da família recebe o nome do item nesse idioma (pt-BR quando há tradução; senão o nome do USDA). Ausente: o nome do USDA."
     }
   },
   "required": [

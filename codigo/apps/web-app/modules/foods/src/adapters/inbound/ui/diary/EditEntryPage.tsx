@@ -2,7 +2,7 @@
 // recomputed while typing. A food entry lists the food's measures; other entries scale their frozen values. A page of
 // its own, as in the prototype Diario `editar`.
 
-import { ActionDock, Banner, Button, EmptyState, Field, Screen, SelectField } from '@mfp/ui';
+import { ActionDock, Banner, Button, EmptyState, Field, Screen, SelectField, useOnlineStatus, useSnackbar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { uiLocale } from '@mfp/web-navigation';
 import { useState } from 'react';
@@ -60,7 +60,7 @@ export function EditEntryPage() {
   if (!context || !entry) {
     return (
       <Screen centered gap={4} topBar={topBar}>
-        <Loading />
+        <Loading shape="item" what={t.nav.diary} />
       </Screen>
     );
   }
@@ -72,6 +72,8 @@ function EditEntryForm({ entry, familyId, topBar, meta, back }: { readonly entry
   const gateway = useFoodsGateway();
   const navigate = useNavigate();
   const context = useFoodsContext();
+  const snackbar = useSnackbar();
+  const online = useOnlineStatus();
   const isFood = entry.kind === 'food' && !!entry.sourceId;
   const food = useFood(isFood ? context.data : null, entry.sourceId ?? '');
   const action = useFoodAction();
@@ -96,6 +98,8 @@ function EditEntryForm({ entry, familyId, topBar, meta, back }: { readonly entry
   }
 
   const save = async () => {
+    // RN-ALI-DIARIO-019: without connection the entry stays as it is.
+    if (!online) return snackbar({ text: t.data.offlineAction });
     const changes = {
       ...(meal !== entry.meal ? { meal } : {}),
       ...(hasQuantity && q !== null && q !== entry.quantity ? { quantity: q } : {}),

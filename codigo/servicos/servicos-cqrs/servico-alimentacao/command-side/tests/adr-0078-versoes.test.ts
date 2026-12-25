@@ -60,7 +60,7 @@ describe('ADR-0078 versions nos commands da alimentação (DEC-900)', () => {
     expect(versionsOf(await send('SetMemberMacroTargets', { memberId: MEMBERS.guilherme, targets }))).toEqual([{ aggregateId: `targets/${MEMBERS.guilherme}`, version: 1 }]);
     expect(versionsOf(await send('DeleteMemberMacroTargets', { memberId: MEMBERS.guilherme }))).toEqual([{ aggregateId: `targets/${MEMBERS.guilherme}`, version: 2 }]);
     expect(versionsOf(await send('SetDietaryRestrictions', { memberId: MEMBERS.guilherme, diet: 'vegetarian', restrictions: [] }))).toEqual([{ aggregateId: `restrictions/${MEMBERS.guilherme}`, version: 1 }]);
-    expect(versionsOf(await send('SetFavoriteItem', { memberId: MEMBERS.guilherme, itemKind: 'food', itemId: foodId, favorite: true }))).toEqual([{ aggregateId: `favorite/${MEMBERS.guilherme}#food#${foodId}`, version: 1 }]);
+    expect(versionsOf(await send('SetFavoriteItem', { memberId: MEMBERS.guilherme, itemKind: 'food', itemId: foodId, favorite: true }))).toEqual([{ aggregateId: `favorite/family#food#${foodId}`, version: 1 }]);
     await send('CreateRecipe', recipeOf('Torrada'));
     expect(versionsOf(await send('GenerateWeeklyMenu', { weekStart: WEEK }))).toEqual([{ aggregateId: `menu/${WEEK}`, version: 1 }]);
     expect(versionsOf(await send('DismissMenuSetupGuide', {}))).toEqual([{ aggregateId: `guide/${MEMBERS.guilherme}#menu`, version: 1 }]);

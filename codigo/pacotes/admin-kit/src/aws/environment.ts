@@ -1,7 +1,8 @@
-import type { Channel, ConfirmationStore, OperatorAccounts, AuditWriter } from '../ports.ts';
+import type { CallCounter, Channel, ConfirmationStore, OperatorAccounts, AuditWriter } from '../ports.ts';
 import { createCognitoClient, createDocumentClient } from './clients.ts';
 import { CognitoOperatorAccounts } from './cognito-operator-accounts.ts';
 import { DynamoAuditWriter } from './dynamo-audit-writer.ts';
+import { DynamoCallCounter } from './dynamo-call-counter.ts';
 import { DynamoConfirmationStore } from './dynamo-confirmation-store.ts';
 
 type Variables = Readonly<Record<string, string | undefined>>;
@@ -35,10 +36,11 @@ export const awsAdminOptions = ({
   controlTable,
   auditTable,
   channels,
-}: OperatorEnvironment): { readonly operators: OperatorAccounts; readonly confirmations: ConfirmationStore; readonly trail: AuditWriter; readonly channels: OperatorEnvironment['channels'] } => {
+}: OperatorEnvironment): { readonly operators: OperatorAccounts; readonly calls: CallCounter; readonly confirmations: ConfirmationStore; readonly trail: AuditWriter; readonly channels: OperatorEnvironment['channels'] } => {
   const documents = createDocumentClient();
   return {
     operators: new CognitoOperatorAccounts(createCognitoClient(), userPoolId),
+    calls: new DynamoCallCounter(documents, controlTable),
     confirmations: new DynamoConfirmationStore(documents, controlTable),
     trail: new DynamoAuditWriter(documents, auditTable),
     channels,
