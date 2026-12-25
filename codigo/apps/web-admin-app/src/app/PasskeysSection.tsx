@@ -1,7 +1,7 @@
 import { Button, EmptyState, useSnackbar } from '@mfp/ui';
 import { useEffect, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router';
-import { ConfirmDialog, momentText, useAddPasskey, usePasskeys, useRemovePasskey, type Passkey } from '../modules/operator-access/index.ts';
+import { ConfirmDialog, dateTimeText, momentText, useAddPasskey, usePasskeys, useRemovePasskey, type Passkey } from '../modules/operator-access/index.ts';
 import { t } from './texts.ts';
 
 /** Query parameter that brings back, from the page that registers a passkey, how many there were. */
@@ -101,7 +101,7 @@ export function PasskeysSection() {
       {asked ? (
         <ConfirmDialog
           title={t.opsAccount.removePasskeyTitle(asked.name)}
-          body={t.opsAccount.removePasskeyBody(momentText(asked.createdAt, now))}
+          body={t.opsAccount.removePasskeyBody(dateTimeText(asked.createdAt))}
           confirm={t.opsAccount.removePasskey}
           passkey
           busy={remove.isPending || remove.data === false}

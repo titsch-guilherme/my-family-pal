@@ -312,6 +312,7 @@
     <string name="recipes_lunch_and_dinner">Almoço e jantar</string>
     <string name="recipes_snacks">Lanches</string>
     <string name="recipes_ingredients">Ingredientes</string>
+    <string name="recipes_yield_field">Rende (porções)</string>
     <string name="recipes_add_ingredient">Adicionar ingrediente</string>
     <string name="recipes_ingredient">Ingrediente</string>
 
@@ -343,6 +344,7 @@
     <string name="foods_menu_meals_saved">Refeições do cardápio salvas.</string>
     <string name="foods_by_ingredients">Pelos ingredientes</string>
     <string name="foods_composite_serving_help">A porção é a soma dos ingredientes: %1$s.</string>
+    <string name="foods_composite_servings_help">Cada porção é a soma dos ingredientes (%1$s) dividida por %2$s: %3$s.</string>
     <string name="foods_composite_serving">%1$s (%2$s)</string>
     <string name="foods_macros_line">Carboidrato %1$s g · Proteína %2$s g · Gordura %3$s g</string>
     <string name="foods_remove_ingredient">Tirar %1$s</string>
@@ -411,6 +413,7 @@
 
     <string name="restrictions_health_notice">Os avisos dependem dos dados informados em cada alimento e não substituem orientação médica.</string>
 
+    <string name="recipes_servings_invalid">Informe de 1 a 50 porções.</string>
     <string name="recipes_ingredient_values">%1$s = %2$s kcal · C %3$s g · P %4$s g · G %5$s g</string>
     <string name="recipes_food_line">%1$s · %2$s · %3$s kcal</string>
     <string name="recipes_family_catalog">Da família</string>

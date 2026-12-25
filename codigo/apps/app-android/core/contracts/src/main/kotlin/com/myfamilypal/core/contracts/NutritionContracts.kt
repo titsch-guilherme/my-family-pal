@@ -86,7 +86,7 @@ data class CompositionIngredientDto(
     val baseUnit: String,
 )
 
-@Serializable data class CompositionDto(val servingName: String, val servingAmount: Double, val ingredients: List<CompositionIngredientDto> = emptyList())
+@Serializable data class CompositionDto(val servingName: String, val servingAmount: Double, val ingredients: List<CompositionIngredientDto> = emptyList(), val servings: Int = 1)
 
 @Serializable data class FoodBasisDto(val kind: String, val servingAmount: Double? = null)
 
@@ -119,6 +119,7 @@ data class CreateCompositeFoodBody(
     val category: String? = null,
     val menuMeals: List<String>? = null,
     val locale: String? = null,
+    val servings: Int? = null,
 )
 
 @Serializable
@@ -130,6 +131,7 @@ data class UpdateCompositeFoodBody(
     val ingredients: List<CompositeIngredientBody>? = null,
     val category: String? = null,
     val locale: String? = null,
+    val servings: Int? = null,
 )
 
 @Serializable data class FoodIdResult(val foodId: String)
