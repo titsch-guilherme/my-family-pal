@@ -47,6 +47,8 @@ const everyAnswer = {
   CreateCustomExercise: accepted('x-1'),
   UpdateCustomExercise: accepted('x-1'),
   DeleteCustomExercise: accepted('x-1'),
+  SetExerciseVideo: accepted('x-1'),
+  GetTrainingDefaults: { sets: 3, reps: 12, durationSeconds: 60, restSeconds: 90 },
   CreateWorkout: accepted('w-9'),
   UpdateWorkout: accepted('w-9'),
   DeleteWorkout: accepted('w-9'),
@@ -64,6 +66,8 @@ describe('HTTP library gateway follows the health contract', () => {
     await gateway.createCustomExercise({ ...exercise, duplicatedFrom: 'dumbbell-row' });
     await gateway.updateCustomExercise('x-1', { ...exercise, duplicatedFrom: 'dumbbell-row' });
     await gateway.deleteCustomExercise('x-1');
+    await gateway.setExerciseVideo('x-1', 'https://youtu.be/abc123XYZ_0');
+    await gateway.setExerciseVideo('x-1', null);
     const workout = {
       name: 'Puxar 1',
       exercises: [
@@ -80,7 +84,7 @@ describe('HTTP library gateway follows the health contract', () => {
     await gateway.setWorkoutPlan('m-1', { planId: 'p-1', createdBy: 'm-1', name: 'Plano A', model: 'cycle', cycle: [{ workoutId: 'w-9' }, { workoutId: null }] } as never, 'p-1');
     await gateway.setWorkoutPlan('m-1', { name: 'Semana', model: 'weekly', days: (['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const).map((weekday) => (weekday === 'mon' ? { weekday, workoutId: 'w-9', time: '18:00' } : { weekday, workoutId: null })) }, 'p-1');
     const checked = expectCommandsFollowContract(calls);
-    expect(new Set(checked)).toEqual(new Set(['CreateCustomExercise', 'UpdateCustomExercise', 'DeleteCustomExercise', 'CreateWorkout', 'UpdateWorkout', 'DeleteWorkout', 'CopyWorkout', 'SetWorkoutPlan']));
+    expect(new Set(checked)).toEqual(new Set(['CreateCustomExercise', 'UpdateCustomExercise', 'DeleteCustomExercise', 'SetExerciseVideo', 'CreateWorkout', 'UpdateWorkout', 'DeleteWorkout', 'CopyWorkout', 'SetWorkoutPlan']));
   });
 
   it('every health call carries X-Time-Zone with the device time zone, and family calls do not (DEC-120, B4)', async () => {
@@ -88,6 +92,7 @@ describe('HTTP library gateway follows the health contract', () => {
     const gateway = createHttpLibraryGateway(http, createHttpHousehold(http));
     await gateway.getWorkoutPlan('m-1');
     await gateway.listWorkouts('m-1');
+    await gateway.getTrainingDefaults('m-1');
     await gateway.deleteWorkout('w-9');
     expectTimeZoneOnHealthCalls(calls, deviceTimeZone());
   });

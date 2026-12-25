@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-BKO-API-009-servico-saude
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Implementar a API de gestão por módulo no backoffice
 rf: RF-BKO-API-009
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/api-de-gestao/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-saude]
 base: 1cf7eb61f7dd33f6
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-API-009 · servico-saude — Gerir treinos e objetivos de um membro pela API
@@ -84,7 +84,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade (domínio e handlers) e integração (Fastify `inject`, adaptadores) em `tests/` de cada lado; contrato (payload validado pelo JSON Schema). Onde roda: CI ci-servicos-cqrs ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm typecheck && pnpm test && pnpm build` em `command-side` e `query-side` ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/05-backoffice/api-de-gestao/RF-BKO-API-009.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-API-009 --componentes id-fam,ali,sau,admin`. Cada componente preenche as próprias linhas (`Componente` = `sau`), acrescenta a execução e, no fim, `revalidar` e `indice 05-backoffice --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-BKO-API-009.md](../../../../06-qualidade/validacoes/05-backoffice/api-de-gestao/RF-BKO-API-009.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-API-009 --componentes id-fam,ali,sau,admin`. Cada componente preenche as próprias linhas (`Componente` = `sau`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 7. Base desta spec
@@ -119,7 +119,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+- Mesmo desenho do serviço de alimentação: `admin-mirror.ts` roda o caso de uso do app como a equipe, `whileRevealed` guarda os commands e `revealed` as consultas. Valores de saúde fora da prévia e da trilha (DEC-1505). Sessões só para leitura.
 <!-- manual:fim -->
 
 ## Histórico
@@ -128,3 +128,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-23 | base alterada | Contrato `codigo/contratos/health/admin/commands/AdminCreateWorkout.v1.json` (b8f3cfd2→7bc8d92b) |
+| 2026-12-24 | status a fazer → implementada | Implementar a API de gestão por módulo no backoffice |

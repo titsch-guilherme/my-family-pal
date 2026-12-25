@@ -1,17 +1,23 @@
 // HTTP adapter of FamilyGateway: servico-identidade-familia over @mfp/web-networking (contracts in
 // codigo/contratos/family). "Compartilhar de novo" asks the service for the same link (QRY-GetInviteShareLink,
 // RF-IDF-CONVITE-006, ADR-0041). Reads after a command wait for the version it wrote (ADR-0078): the family's in the
-// family queries, the account's in GetMyContext.
+// family queries, the account's in GetMyContext. The training defaults of a member (RF-SAU-TREINO-019) are of servico-saude
+// (codigo/contratos/health), with the device's time zone as every call to it (DEC-120).
 
-import { command, query, readUntilProjected, readYourWritesOf, type AggregateVersion, type HttpClient } from '@mfp/web-networking';
+import { healthReadScope } from '@mfp/contracts/health/read-scopes.ts';
+import { command, query, readUntilProjected, readYourWritesOf, versionsParam, type AggregateVersion, type HttpClient } from '@mfp/web-networking';
 import type { Call, FamilyGateway } from '../../domain/family-gateway.ts';
 import type { FamilySummary, InviteLink, InvitePreview, InviteShareLink, MemberItem, MemberProfile, MyContext, PendingInvite } from '../../domain/family.ts';
+import type { TrainingDefaults } from '../../domain/training-defaults.ts';
+
+const timeZone = () => ({ 'X-Time-Zone': Intl.DateTimeFormat().resolvedOptions().timeZone });
 
 export function createHttpFamilyGateway(http: HttpClient): FamilyGateway {
   const versions = readYourWritesOf(http);
   /** The signed-in account (its aggregate id): from the context and from the registration. */
   let me: string | undefined;
   let versioned = 0;
+  const zoned: HttpClient = { request: (request) => http.request({ ...request, headers: { ...request.headers, ...timeZone() } }) };
   const get = <T>(name: string, params: Record<string, string> = {}, call?: Call, aggregateId?: string) =>
     versions.read(
       aggregateId,
@@ -24,8 +30,8 @@ export function createHttpFamilyGateway(http: HttpClient): FamilyGateway {
         }),
       call?.signal,
     );
-  const accept = async <T>(name: string, body: object) => {
-    const accepted = await command<T>(http, { service: 'family', name, body });
+  const accept = async <T>(name: string, body: object, service: 'family' | 'health' = 'family') => {
+    const accepted = await command<T>(service === 'health' ? zoned : http, { service, name, body });
     if (versions.record((accepted as { readonly versions?: ReadonlyArray<AggregateVersion> }).versions)) versioned += 1;
     return accepted;
   };
@@ -61,6 +67,21 @@ export function createHttpFamilyGateway(http: HttpClient): FamilyGateway {
     getInvitePreview: (inviteToken, call) =>
       readUntilProjected(() => get<InvitePreview>('GetInvitePreview', { inviteToken }, call), (preview) => preview.state === 'valid', call?.signal),
     getInviteShareLink: (familyId, inviteId, call) => get<InviteShareLink>('GetInviteShareLink', { familyId, inviteId }, call, familyId),
+    getTrainingDefaults: (familyId, memberId, call) => {
+      const { kinds } = healthReadScope('GetTrainingDefaults');
+      return versions.readMany(
+        (aggregateId) => kinds.some((kind) => aggregateId.startsWith(`${kind}/`)),
+        (pending) =>
+          query<TrainingDefaults>(zoned, {
+            service: 'health',
+            name: 'GetTrainingDefaults',
+            params: { familyId, memberId, ...(pending.length > 0 ? { versions: versionsParam(pending) } : {}) },
+            ...(call?.signal ? { signal: call.signal } : {}),
+          }),
+        call?.signal,
+      );
+    },
+    setTrainingDefaults: async (familyId, memberId, defaults) => void (await accept('SetTrainingDefaults', { familyId, memberId, ...defaults }, 'health')),
 
     createFamily: (name) => send<{ familyId: string; memberId: string }>('CreateFamily', { name }),
     renameFamily: async (familyId, name) => void (await send('RenameFamily', { familyId, name })),

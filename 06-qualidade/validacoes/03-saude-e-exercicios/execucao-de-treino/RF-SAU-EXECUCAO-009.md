@@ -17,41 +17,42 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-SAU-EXECUCAO-009` | `c6660d760f6fb5c2` | E2 | — |
-| Cenário | `App fechado` | `fba0e7818bebb815` | E2 | — |
-| Cenário | `Sem rede` | `288c3a3422316df4` | E2 | — |
-| Cenário | `Sessão esquecida` | `b234b8c5984ec928` | E2 | — |
-| RN | `RN-SAU-EXECUCAO-010` | `e8a78aa0d13523b6` | E2 | — |
-| RN | `RN-SAU-EXECUCAO-014` | `85164c36ce624b8d` | E19 | ios |
-| Contrato | `codigo/contratos/health/commands/DiscardWorkoutSession.v1.json` | `89f247d70bff0eef` | E2 | — |
-| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `66b64dc0544dc057` | E19 | ios |
-| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `6f96ab9e4556e274` | E19 | and, ios |
-| Contrato | `codigo/contratos/health/queries/GetExerciseHistory.v1.json` | `adb9ccccee6e38f6` | E19 | and, ios |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `fb45a0891d6180ac` | E19 | ios |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `287139c174acd9d6` | E18 | and, ios |
-| Tela | `saude-e-exercicios/ResumoTreino` | `caf2074fbc05d718` | E18 | and, ios |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E15 | ios |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
-| Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Card` | `45548f5420e11dbb` | E18 | and, ios |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 | — |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E18 | and, ios |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
-| Componente | `MuscleMap` | `e811b723aa42df93` | E2 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E15 | ios |
-| Componente | `RestTimer` | `863e1849bde4e57a` | E15 | ios |
-| Componente | `SetRow` | `7ca14cadeb36cf5c` | E15 | ios |
-| Componente | `Sheet` | `3bc0c698c67722db` | E15 | ios |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E18 | and, ios |
-| Componente | `StatGroup` | `cc5cce7564c42049` | E2 | — |
-| Componente | `StepProgress` | `31f512198ce7e7a4` | E15 | ios |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
-| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` | E15 | ios |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-SAU-EXECUCAO-009` | `c6660d760f6fb5c2` | E2 |
+| Cenário | `App fechado` | `fba0e7818bebb815` | E2 |
+| Cenário | `Sem rede` | `288c3a3422316df4` | E2 |
+| Cenário | `Sessão esquecida` | `b234b8c5984ec928` | E2 |
+| RN | `RN-SAU-EXECUCAO-010` | `e8a78aa0d13523b6` | E2 |
+| RN | `RN-SAU-EXECUCAO-014` | `85164c36ce624b8d` | E21 |
+| Contrato | `codigo/contratos/health/commands/DiscardWorkoutSession.v1.json` | `89f247d70bff0eef` | E2 |
+| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `66b64dc0544dc057` | E21 |
+| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `6f96ab9e4556e274` | E21 |
+| Contrato | `codigo/contratos/health/queries/GetExerciseHistory.v1.json` | `adb9ccccee6e38f6` | E21 |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `fb45a0891d6180ac` | E21 |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `ba7ab227d7143ba1` | E21 |
+| Tela | `saude-e-exercicios/ResumoTreino` | `3cdc9d509be9fcc2` | E21 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E21 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Card` | `45548f5420e11dbb` | E21 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E21 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
+| Componente | `MuscleMap` | `e811b723aa42df93` | E2 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E21 |
+| Componente | `RestTimer` | `863e1849bde4e57a` | E21 |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` | E21 |
+| Componente | `SetTimer` | `d827be00628b4d1f` | E22 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E21 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E21 |
+| Componente | `StatGroup` | `cc5cce7564c42049` | E2 |
+| Componente | `StepProgress` | `31f512198ce7e7a4` | E21 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
+| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `7c5fc2e98682dd63` | E21 |
 
 ## 1. Critérios de aceite → testes
 
@@ -60,29 +61,29 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 App fechado | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E19 | passou |
-| C01 App fechado | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao009Test.kt` | Local (JVM, Gradle) | E16 | passou |
-| C01 App fechado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-009.test.tsx` | Local (Vitest) | E18 | passou |
+| C01 App fechado | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao009Test.kt` | Local (JVM, Gradle) | E20 | passou |
+| C01 App fechado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-009.test.tsx` | Local (Vitest) | E23 | passou |
 | C02 Sem rede | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E19 | passou |
-| C02 Sem rede | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao009Test.kt` | Local (JVM, Gradle) | E16 | passou |
-| C02 Sem rede | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-009.test.tsx` | Local (Vitest) | E18 | passou |
+| C02 Sem rede | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao009Test.kt` | Local (JVM, Gradle) | E20 | passou |
+| C02 Sem rede | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-009.test.tsx` | Local (Vitest) | E23 | passou |
 | C03 Sessão esquecida | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E19 | passou |
-| C03 Sessão esquecida | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao009Test.kt` | Local (JVM, Gradle) | E16 | passou |
-| C03 Sessão esquecida | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-009.test.tsx` | Local (Vitest) | E18 | passou |
-| C01 App fechado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao009Tests.swift` | Local (swift test, macOS) | E8 | passou |
-| C02 Sem rede | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao009Tests.swift` | Local (swift test, macOS) | E8 | passou |
-| C03 Sessão esquecida | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao009Tests.swift` | Local (swift test, macOS) | E8 | passou |
+| C03 Sessão esquecida | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao009Test.kt` | Local (JVM, Gradle) | E20 | passou |
+| C03 Sessão esquecida | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-009.test.tsx` | Local (Vitest) | E23 | passou |
+| C01 App fechado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao009Tests.swift` | Local (swift test, macOS) | E21 | passou |
+| C02 Sem rede | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao009Tests.swift` | Local (swift test, macOS) | E21 | passou |
+| C03 Sessão esquecida | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao009Tests.swift` | Local (swift test, macOS) | E21 | passou |
 | C02 Sem rede | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E19 | passou |
-| C02 Sem rede | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/HttpHealthStoreTest.kt` | Local (JVM, Gradle) | E16 | passou |
-| C02 Sem rede | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/FinishBodyContractTests.swift` | Local (swift test, macOS) | E8 | passou |
-| C01 App fechado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/http-session-gateway-sau.test.ts` | Local (Vitest) | E18 | passou |
-| C02 Sem rede | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/http-session-gateway-sau.test.ts` | Local (Vitest) | E18 | passou |
+| C02 Sem rede | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/HttpHealthStoreTest.kt` | Local (JVM, Gradle) | E20 | passou |
+| C02 Sem rede | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/FinishBodyContractTests.swift` | Local (swift test, macOS) | E21 | passou |
+| C01 App fechado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/http-session-gateway-sau.test.ts` | Local (Vitest) | E23 | passou |
+| C02 Sem rede | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/http-session-gateway-sau.test.ts` | Local (Vitest) | E23 | passou |
 | C01 App fechado | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-treinos-execucao.test.ts` | Local (Vitest) | E19 | passou |
-| C01 App fechado | and | unitário (view model + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionWithoutNetworkTest.kt` | Local (JVM, Gradle) | E16 | passou |
-| C01 App fechado | ios | unitário (modelo + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS) | E8 | passou |
-| C02 Sem rede | ios | unitário (modelo + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS) | E8 | passou |
-| C01 App fechado | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E16 | passou |
-| C02 Sem rede | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SummaryScreenTest.kt` | Local (JVM, Gradle) | E16 | passou |
-| C03 Sessão esquecida | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E16 | passou |
+| C01 App fechado | and | unitário (view model + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionWithoutNetworkTest.kt` | Local (JVM, Gradle) | E20 | passou |
+| C01 App fechado | ios | unitário (modelo + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS) | E21 | passou |
+| C02 Sem rede | ios | unitário (modelo + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/SessionWithoutNetworkTests.swift` | Local (swift test, macOS) | E21 | passou |
+| C01 App fechado | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E20 | passou |
+| C02 Sem rede | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SummaryScreenTest.kt` | Local (JVM, Gradle) | E20 | passou |
+| C03 Sessão esquecida | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E20 | passou |
 
 ## 2. Execuções
 
@@ -109,6 +110,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E17 | 2026-12-18 | `cab09b068` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#296 |
 | E18 | 2026-12-24 | `34cc4efac` | Local (Vitest) | passou | [PR 488](https://github.com/titsch-guilherme/my-family-pal/pull/488) (quem sai da execução logo depois de começar não é trazido de volta). Suítes: web-app módulo workouts 306, goals 116, ui-web 114; todas passaram |
 | E19 | 2026-12-24 | `b43eae8a9` | Local (Vitest) | passou | [PR 488](https://github.com/titsch-guilherme/my-family-pal/pull/488). Suítes: servico-saude command-side 251 e query-side 118; todas passaram |
+| E20 | 2026-12-24 | `dccfbd3a4` | Local (JVM, Gradle) | passou | [PR 561](https://github.com/titsch-guilherme/my-family-pal/pull/561), com a mesma execução de treino desta branch; unit-jvm do 03 com 798 testes |
+| E21 | 2026-12-24 | `dbccb5e13` | Local (swift test, macOS) | passou | [PR 598](https://github.com/titsch-guilherme/my-family-pal/pull/598); Workouts 262; validação nativa que a DEC-1153 deixou devida |
+| E22 | 2026-12-24 | `a9e18c865` | Local (Vitest) | passou | [PR 598](https://github.com/titsch-guilherme/my-family-pal/pull/598); workouts 327 |
+| E23 | 2026-12-24 | `0f3b39e8f` | Local (Vitest) | passou | [PR 598](https://github.com/titsch-guilherme/my-family-pal/pull/598), na junção com a `main` feita pela revisão; workouts 340 |
 
 ## 3. RNF verificados junto
 
@@ -130,6 +135,15 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V7 | 2026-12-17 | só and: RN `RN-SAU-EXECUCAO-014` falta em and, ios, sau; Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em and, ios, sau; Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` falta em and, ios, sau; Contrato `codigo/contratos/health/queries/GetExerciseHistory.v1.json` falta em and, ios, sau; Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` falta em and, ios, sau; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Tela `saude-e-exercicios/ResumoTreino` falta em and, ios; Componente `ActionDock` falta em and, ios; Componente `NavigationRail` falta em and, ios; Componente `RestTimer` falta em and, ios; Componente `SetRow` falta em and, ios; Componente `Sheet` falta em and, ios; Componente `StepProgress` falta em and, ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em and, ios | C01, C02, C03 | — | E15 |
 | V8 | 2026-12-24 | só web: RN `RN-SAU-EXECUCAO-014` falta em ios, sau; Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em ios, sau; Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` e189f1fb→6f96ab9e; Contrato `codigo/contratos/health/queries/GetExerciseHistory.v1.json` d3b3e902→adb9cccc; Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` falta em ios, sau; Tela `saude-e-exercicios/ExecucaoTreino` 312d0c84→287139c1; Tela `saude-e-exercicios/ResumoTreino` 2da0fd57→caf2074f; Componente `ActionDock` falta em ios; Componente `Card` b0220584→45548f54; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em ios; Componente `RestTimer` falta em ios; Componente `SetRow` falta em ios; Componente `Sheet` falta em ios; Componente `Snackbar` 40edabe7→4043294f; Componente `StepProgress` falta em ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em ios | C01, C02, C03 | — | E18 |
 | V9 | 2026-12-24 | só sau: RN `RN-SAU-EXECUCAO-014` falta em ios, sau; Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em ios, sau; Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` falta em and, ios, sau; Contrato `codigo/contratos/health/queries/GetExerciseHistory.v1.json` falta em and, ios, sau; Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` falta em ios, sau; Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Tela `saude-e-exercicios/ResumoTreino` falta em and, ios; Componente `ActionDock` falta em ios; Componente `Card` falta em and, ios; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em ios; Componente `RestTimer` falta em ios; Componente `SetRow` falta em ios; Componente `Sheet` falta em ios; Componente `Snackbar` falta em and, ios; Componente `StepProgress` falta em ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em ios | C01, C02, C03 | — | E19 |
+| V10 | 2026-12-24 | só and: RN `RN-SAU-EXECUCAO-014` falta em ios; Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em ios; Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` falta em and, ios; Contrato `codigo/contratos/health/queries/GetExerciseHistory.v1.json` falta em and, ios; Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` falta em ios; Tela `saude-e-exercicios/ExecucaoTreino` 287139c1→ab4aadcd; Tela `saude-e-exercicios/ResumoTreino` falta em and, ios; Componente `ActionDock` falta em ios; Componente `Card` falta em and, ios; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em ios; Componente `RestTimer` falta em ios; Componente `SetRow` falta em ios; Componente `SetTimer` novo; Componente `Sheet` falta em ios; Componente `Snackbar` falta em and, ios; Componente `StepProgress` falta em ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em ios | C01, C02, C03 | — | E20 |
+| V11 | 2026-12-24 | só ios: RN `RN-SAU-EXECUCAO-014` falta em ios; Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` falta em ios; Contrato `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` falta em ios; Contrato `codigo/contratos/health/queries/GetExerciseHistory.v1.json` falta em ios; Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` falta em ios; Tela `saude-e-exercicios/ExecucaoTreino` falta em ios, web; Tela `saude-e-exercicios/ResumoTreino` falta em ios; Componente `ActionDock` falta em ios; Componente `Card` falta em ios; Componente `Chip` falta em ios; Componente `NavigationRail` falta em ios; Componente `RestTimer` falta em ios; Componente `SetRow` falta em ios; Componente `SetTimer` falta em ios, web; Componente `Sheet` falta em ios; Componente `Snackbar` falta em ios; Componente `StepProgress` falta em ios; Fluxo `saude-e-exercicios/02-fazer-treino-guiado` falta em ios | C01, C02, C03 | — | E21 |
+| V12 | 2026-12-24 | só web: Tela `saude-e-exercicios/ExecucaoTreino` falta em web; Componente `SetTimer` falta em web | C01, C02, C03 | — | E22 |
+| V13 | 2026-12-24 | só web: Tela `saude-e-exercicios/ResumoTreino` caf2074f→17ff394d | C01, C02, C03 | — | E23 |
+| V14 | 2026-12-24 | só ios: Tela `saude-e-exercicios/ResumoTreino` falta em and, ios | — | C01: a tela só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017), e os que este cenário usa não mudaram; C02: a tela só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017), e os que este cenário usa não mudaram; C03: a tela só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017), e os que este cenário usa não mudaram | E21 |
+| V15 | 2026-12-24 | só and: Tela `saude-e-exercicios/ResumoTreino` falta em and | — | C01: a tela só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017), e os que este cenário usa não mudaram; C02: a tela só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017), e os que este cenário usa não mudaram; C03: a tela só ganhou os estados do treino já salvo (RF-SAU-EXECUCAO-017), e os que este cenário usa não mudaram | E20 |
+| V16 | 2026-12-24 | só web: Tela `saude-e-exercicios/ExecucaoTreino` ab4aadcd→ba7ab227; Tela `saude-e-exercicios/ResumoTreino` 17ff394d→3cdc9d50 | — | C01: a tela só mudou em estados corrigidos para o que os apps já fazem (DEC-1020), sem mudança de código; C02: a tela só mudou em estados corrigidos para o que os apps já fazem (DEC-1020), sem mudança de código; C03: a tela só mudou em estados corrigidos para o que os apps já fazem (DEC-1020), sem mudança de código | E23 |
+| V17 | 2026-12-24 | só and: Tela `saude-e-exercicios/ExecucaoTreino` falta em and, ios; Tela `saude-e-exercicios/ResumoTreino` falta em and, ios | — | C01: a tela só mudou em estados corrigidos para o que os apps já fazem (DEC-1020), sem mudança de código; C02: a tela só mudou em estados corrigidos para o que os apps já fazem (DEC-1020), sem mudança de código; C03: a tela só mudou em estados corrigidos para o que os apps já fazem (DEC-1020), sem mudança de código | E20 |
+| V18 | 2026-12-24 | só ios: Tela `saude-e-exercicios/ExecucaoTreino` falta em ios; Tela `saude-e-exercicios/ResumoTreino` falta em ios | — | C01: a tela só mudou em estados corrigidos para o que os apps já fazem (DEC-1020), sem mudança de código; C02: a tela só mudou em estados corrigidos para o que os apps já fazem (DEC-1020), sem mudança de código; C03: a tela só mudou em estados corrigidos para o que os apps já fazem (DEC-1020), sem mudança de código | E21 |
 
 ## 5. Critérios retirados
 

@@ -218,13 +218,14 @@ internal fun noticeText(context: android.content.Context, notice: FoodsNotice): 
     FoodsNotice.Deleted -> context.getString(R.string.foods_deleted)
     FoodsNotice.MeasureAdded -> context.getString(R.string.foods_measure_added)
     FoodsNotice.AllergensSaved -> context.getString(R.string.foods_allergens_saved)
+    FoodsNotice.MenuMealsSaved -> context.getString(R.string.foods_menu_meals_saved)
     FoodsNotice.ItemRemoved -> context.getString(R.string.diary_item_removed)
     FoodsNotice.EntryRestored -> context.getString(R.string.diary_entry_restored)
     is FoodsNotice.PlannedLogged -> context.getString(
         R.string.diary_planned_logged,
         DiaryFormat.mealName(context.resources, notice.meal),
         notice.recipeName,
-        DiaryFormat.plannedPortion(context.resources, notice.portion),
+        DiaryFormat.plannedPortion(context.resources, notice.portion, notice.serving),
     )
     FoodsNotice.TargetsSaved -> context.getString(R.string.targets_saved)
     FoodsNotice.TargetsRemoved -> context.getString(R.string.targets_removed)
@@ -233,6 +234,7 @@ internal fun noticeText(context: android.content.Context, notice: FoodsNotice): 
         if (notice.name != null) context.getString(R.string.add_food_logged_one, notice.name, meal) else context.getString(R.string.add_food_logged_count, notice.count.toString(), meal)
     }
     is FoodsNotice.Copied -> context.getString(R.string.diary_copied_count, notice.count.toString(), FoodsFormat.lower(DiaryFormat.mealName(context.resources, notice.meal)))
+    FoodsNotice.Offline -> context.getString(R.string.data_offline_action)
 }
 
 /** Text of a refused command (problem+json `code`); anything unknown is a generic failure, as the web's `error-text.ts`. */

@@ -74,11 +74,12 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 | RF-IDF-AUTH-004 | Criação da conta no primeiro acesso | id-fam | CMD-RegisterUserAccount, EVT-UserAccountRegistered | RNF-PRIV-004, RNF-CQRS-DISP-001 | ADR-0015, ADR-0019 | 1 → 2 (nenhum formulário de cadastro) |
 | RF-IDF-AUTH-005 | Destino após o login | and, ios, web, id-fam | QRY-GetMyContext | RNF-DESEMP-001 | ADR-0015 | 1 `primeiro` → 2; `comFamilia` → Início; 11 `valido` → Início |
 | RF-IDF-AUTH-006 | Sessão mantida entre aberturas | and, ios, web, id-fam | — (refresh do Cognito; web: token handler `/api/auth/v1/*`, DEC-300) | RNF-SEG-009, RNF-WEB-SEG-001 | ADR-0015 | 1 `sessao` |
-| RF-IDF-AUTH-007 | Login cancelado ou com falha | and, ios | — | RNF-USAB-011 | ADR-0015 | 1 `carregando`, `erro`; FL-IDF-AUTH-01 E3 em 1 `bloqueada` |
+| RF-IDF-AUTH-007 | Login cancelado ou com falha | and, ios | — | RNF-USAB-011 | ADR-0015 | 1 `carregando`, `erro`; FL-IDF-AUTH-01 E3 em 21 |
 | RF-IDF-AUTH-008 | Sair da conta | and, ios, web | — | RNF-SEG-009 | ADR-0015 | 7 `confirmarSairConta`; 2 `sairConta` |
 | RF-IDF-AUTH-009 | Login no web-app | web | QRY-GetMyContext | RNF-SEG-009, RNF-WEB-SEG-001 | ADR-0015, ADR-0032 | Mesma tela 1, sem splash |
 | RF-IDF-AUTH-010 | Excluir conta | and, ios, web, id-fam | CMD-DeleteUserAccount, EVT-MemberLeft, EVT-FamilyDeleted, EVT-UserAccountDeleted | RNF-PRIV-006, RNF-SEG-009 | ADR-0015 | 7 `confirmarExcluirConta`, `confirmarExcluirContaUnico` |
 | RF-IDF-AUTH-011 | Aceitar Termos de Uso e Política de Privacidade no primeiro acesso | and, ios, web, id-fam | CMD-RegisterUserAccount, QRY-GetMyContext | RNF-PRIV-011, RNF-PRIV-002 | ADR-0015 | 12 Termos `primeiroAcesso`, `novaVersao`, `recusou` |
+| RF-IDF-AUTH-012 | Conta bloqueada | and, ios, web | — (recusa `403 account-blocked` de qualquer contrato; recusa do Cognito no login) | RNF-SEG-009, RNF-USAB-011 | ADR-0015 | 21 ContaBloqueada `padrao`, `copiado` |
 
 #### Gestão de família (`gestao-de-familia`)
 
@@ -125,7 +126,7 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 | RF-IDF-MEMBRO-002 | Perfil do dependente | and, ios, web, id-fam | QRY-GetMemberProfile | RNF-PRIV-003 | ADR-0020 | 8 |
 | RF-IDF-MEMBRO-003 | Autonomia total do responsável sobre os dados do dependente | id-fam, agente | CMD-UpdateMemberProfile (autorização `guardian`) | RNF-CQRS-SEG-001, RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | 8 (atalhos para as telas do protótipo 0) |
 | RF-IDF-MEMBRO-004 | Conta Google opcional do dependente | and, ios, id-fam | CMD-CreateAccountLinkInvite, EVT-AccountLinkedToMember | RNF-PRIV-003 | ADR-0015, ADR-0023 | 8 `semConta`, `vinculoPendente`, `vinculada` |
-| RF-IDF-MEMBRO-005 | Uso do app pelo dependente com conta vinculada | and, ios, id-fam, agente | autorização `dependent` em todos os contratos | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | 13 InicioDependente `inicio`, `familia`, `editarMeta`, `semPermissao` |
+| RF-IDF-MEMBRO-005 | Uso do app pelo dependente com conta vinculada | and, ios, web, id-fam, agente | autorização `dependent` em todos os contratos | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | 13 InicioDependente `inicio`, `vazio`, `carregando`, `erro`, `familia`, `semPermissao` |
 | RF-IDF-MEMBRO-006 | Desvincular conta Google do dependente | and, ios, web, id-fam | CMD-UnlinkAccountFromMember, EVT-AccountUnlinkedFromMember | RNF-PRIV-003 | ADR-0015 | 8 `confirmarDesvincular` |
 | RF-IDF-MEMBRO-007 | Converter perfil de dependente em adulto | and, ios, web, id-fam | CMD-ConvertDependentToAdult, EVT-DependentConvertedToAdult | RNF-PRIV-003 | ADR-0018, ADR-0015 | 8 `vinculada`, `confirmarConverter`; aviso em `semConta` |
 | RF-IDF-MEMBRO-008 | Perfil de membro adulto | and, ios, web, id-fam | QRY-GetMemberProfile | RNF-PRIV-004 | ADR-0020 | 7 |
@@ -290,7 +291,9 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-ALIMENTO-015 | Selo de alimento verificado | and, ios, web, ali | QRY-GetFood, QRY-SearchFoods | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos, R1 AdicionarAlimento |
 | RF-ALI-ALIMENTO-016 | Cadastrar alimento com os valores de uma porção do rótulo | and, ios, web, ali | CMD-CreateFood | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos |
 | RF-ALI-ALIMENTO-017 | Gerar o catálogo inicial de alimentos (carga única) | ali | — | RNF-CQRS-DESEMP-001 | ADR-0046, ADR-0047 | — |
+| RF-ALI-ALIMENTO-018 | Cadastrar alimento composto | and, ios, web, ali | CMD-CreateCompositeFood, CMD-UpdateCompositeFood, QRY-GetFood | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos |
 | RF-ALI-ALIMENTO-019 | Refeições em que o alimento entra no cardápio | and, ios, web, ali | CMD-SetFoodMenuMeals, QRY-GetFood, CMD-GenerateWeeklyMenu, QRY-GetWeeklyMenu, QRY-GetFoodDiary, EVT-FoodMenuMealsSet | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047, ADR-0078 | R1 Alimentos |
+| RF-ALI-ALIMENTO-020 | Usar um produto de marca do Open Food Facts | and, ios, web, ali | QRY-LookupFoodByBarcode, QRY-GetFood, QRY-SearchFoods, CMD-AddFoodToFamilyCatalog | RNF-CQRS-DESEMP-001, RNF-DESEMP-009 | ADR-0046, ADR-0047, ADR-0074, ADR-0075 | R1 Alimentos |
 
 #### Catálogo de receitas (`catalogo-de-receitas`)
 
@@ -304,6 +307,8 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-RECEITA-006 | Macros calculados da receita | ali | QRY-GetRecipe | RNF-CQRS-CONS-001 | ADR-0020, ADR-0047 | — |
 | RF-ALI-RECEITA-008 | Ingrediente numa medida do alimento | and, ios, web, ali | CMD-CreateRecipe, CMD-UpdateRecipe | RNF-CQRS-CONS-001 | ADR-0018, ADR-0047 | R1 Receitas |
 | RF-ALI-RECEITA-009 | Valores por ingrediente e nutrientes por porção | and, ios, web, ali | QRY-GetRecipe | RNF-CQRS-CONS-001 | ADR-0018, ADR-0047 | R1 Receitas |
+| RF-ALI-RECEITA-010 | Ver as receitas do app e adicionar à família | and, ios, web, ali | pendente (cat. ali) | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0047 | R1 Receitas |
+| RF-ALI-RECEITA-011 | Gerar o catálogo base de receitas e aplicá-lo no deploy | ali | — | RNF-CQRS-DESEMP-001 | ADR-0047, ADR-0074 | — |
 | RF-ALI-RECEITA-012 | Marcar um ingrediente como flexível | and, ios, web, ali | CMD-CreateRecipe, CMD-UpdateRecipe, QRY-GetRecipe | RNF-CQRS-CONS-001 | ADR-0018, ADR-0047 | R1 Receitas |
 
 #### Macros por membro (`macros-por-membro`)
@@ -322,6 +327,7 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-MACRO-010 | Calcular uma meta sugerida a partir do objetivo de peso | and, ios, web, ali | QRY-CalculateSuggestedMacroTargets | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional |
 | RF-ALI-MACRO-011 | Restaurar a distribuição padrão | and, ios, web, ali | CMD-SetMemberMacroTargets | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional |
 | RF-ALI-MACRO-012 | Avisar quando a meta sugerida ficou antiga | and, ios, web, ali | QRY-CalculateSuggestedMacroTargets, QRY-GetMemberMacroTargets | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional |
+| RF-ALI-MACRO-013 | Alimentos do dia a dia, descontados da meta no cardápio | and, ios, web, ali | pendente (cat. ali) | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0047 | R1 MetaNutricional |
 
 #### Cardápio semanal (`cardapio-semanal`)
 
@@ -337,8 +343,21 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-CARDAPIO-009 | Avisos quando não é possível atender as metas | and, ios, web, ali | CMD-GenerateWeeklyMenu | RNF-USAB-011 | ADR-0017, ADR-0018, ADR-0050 | R1 Cardapio |
 | RF-ALI-CARDAPIO-010 | Replicar (duplicar) uma refeição | and, ios, web, ali | CMD-DuplicateMeal, CMD-UpdateMenuMeal, EVT-WeeklyMenuUpdated | RNF-CQRS-SEG-001 | ADR-0018, ADR-0050 | R1 Cardapio |
 | RF-ALI-CARDAPIO-012 | Replicar (duplicar) um cardápio semanal anterior | and, ios, web, ali | CMD-DuplicateWeeklyMenu, EVT-WeeklyMenuGenerated | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0050 | R1 Cardapio |
+| RF-ALI-CARDAPIO-013 | Guia de primeiro uso do cardápio | and, ios, web, ali | CMD-DismissMenuSetupGuide, QRY-GetMenuSetupGuide, EVT-MenuSetupGuideDismissed | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0050 | R1 Cardapio |
 | RF-ALI-CARDAPIO-011 | Consultar o cardápio de hoje | and, ios, web, ali | QRY-GetWeeklyMenu | RNF-CQRS-DESEMP-001, RNF-DISP-007 | ADR-0020, ADR-0050 | R1 Cardapio |
 | RF-ALI-CARDAPIO-014 | Ajustar os ingredientes flexíveis à meta de cada membro | and, ios, web, ali | CMD-GenerateWeeklyMenu, CMD-UpdateMenuMeal, QRY-GetWeeklyMenu, CMD-LogPlannedMeal | RNF-DESEMP-008, RNF-CQRS-CONS-002 | ADR-0018, ADR-0050 | R1 Cardapio |
+
+#### Lista de compras (`lista-de-compras`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela |
+|---|---|---|---|---|---|---|
+| RF-ALI-COMPRAS-001 | Ver a lista de compras da família | and, ios, web, ali | QRY-GetShoppingList, CMD-PrepareShoppingList | RNF-CQRS-DESEMP-001, RNF-DISP-007 | ADR-0020, ADR-0042 | R1 ListaDeCompras, Cardapio |
+| RF-ALI-COMPRAS-002 | Receber na lista os ingredientes do cardápio aprovado | and, ios, web, ali | CMD-ApproveWeeklyMenu, CMD-PrepareShoppingList, QRY-GetShoppingList, EVT-WeeklyMenuApproved | RNF-CQRS-CONS-002 | ADR-0018, ADR-0050 | R1 ListaDeCompras, Cardapio |
+| RF-ALI-COMPRAS-003 | Manter a lista em dia quando o cardápio muda | and, ios, web, ali | CMD-UpdateMenuMeal, CMD-DuplicateMeal, CMD-ApproveWeeklyMenu, QRY-GetShoppingList, EVT-WeeklyMenuUpdated | RNF-CQRS-CONS-002 | ADR-0018, ADR-0050 | R1 ListaDeCompras |
+| RF-ALI-COMPRAS-004 | Adicionar, editar e remover um item | and, ios, web, ali | CMD-AddShoppingItems, CMD-UpdateShoppingItem, CMD-RemoveShoppingItem, CMD-RestoreShoppingItems, EVT-ShoppingListUpdated | RNF-CQRS-DESEMP-002, RNF-PRIV-002 | ADR-0018 | R1 ListaDeCompras |
+| RF-ALI-COMPRAS-005 | Marcar como comprado e desmarcar | and, ios, web, ali | CMD-SetShoppingItemsChecked, EVT-ShoppingListUpdated | RNF-CQRS-DESEMP-002 | ADR-0018 | R1 ListaDeCompras |
+| RF-ALI-COMPRAS-006 | Mudar a ordem dos itens | and, ios, web, ali | CMD-UpdateShoppingItem, EVT-ShoppingListUpdated | RNF-CQRS-DESEMP-002, RNF-USAB-011 | ADR-0018 | R1 ListaDeCompras |
+| RF-ALI-COMPRAS-007 | Limpar os comprados | and, ios, web, ali | CMD-ClearCheckedShoppingItems, CMD-RestoreShoppingItems, EVT-ShoppingListUpdated | RNF-CQRS-DESEMP-002 | ADR-0018 | R1 ListaDeCompras |
 
 #### Diário alimentar (`diario-alimentar`)
 
@@ -423,6 +442,7 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-EXERCICIO-004 | Editar e excluir exercício personalizado | and, ios, web, sau, agente | CMD-DeleteCustomExercise, CMD-UpdateCustomExercise, EVT-CustomExerciseDeleted, EVT-CustomExerciseUpdated | RNF-AGENTE-SEG-007 | ADR-0017 | R1 BibliotecaExercicios |
 | RF-SAU-EXERCICIO-005 | Ver o histórico do exercício de um membro | and, ios, web, sau, agente | QRY-GetExerciseHistory | RNF-CQRS-DESEMP-001, RNF-USAB-008 | ADR-0020 | R1 BibliotecaExercicios |
 | RF-SAU-EXERCICIO-006 | Recordes pessoais por exercício | and, ios, web, sau, agente | CMD-DeleteWorkoutSession, CMD-UpdateWorkoutSession, QRY-ListPersonalRecords | RNF-CQRS-CONS-001 | ADR-0020 | R1 ResumoTreino |
+| RF-SAU-EXERCICIO-007 | Vídeo de execução do exercício | and, ios, web, sau, agente | CMD-SetExerciseVideo, EVT-ExerciseVideoSet, QRY-GetExercise | RNF-CQRS-SEG-001, RNF-PRIV-004 | ADR-0018 | R1 BibliotecaExercicios `detalhe`, `detalheVideo`, `adicionarVideo`, `videoInvalido` |
 
 #### Execução de treino (`execucao-de-treino`)
 
@@ -440,7 +460,9 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | and, ios, web, sau, agente | CMD-FinishWorkoutSession, CMD-StartWorkoutSession | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | R1 ExecucaoTreino |
 | RF-SAU-EXECUCAO-011 | Pausar e retomar o treino | and, ios, web, sau | CMD-FinishWorkoutSession, CMD-UpdateWorkoutSessionDraft, QRY-GetActiveWorkoutSession | RNF-DISP-007 | ADR-0018, ADR-0038 | R1 ExecucaoTreino |
 | RF-SAU-EXECUCAO-012 | Indicação de aumentar, manter ou diminuir a carga | and, ios, web | QRY-GetExerciseHistory | RNF-CQRS-DESEMP-001 | ADR-0018 | R1 ExecucaoTreino |
+| RF-SAU-EXECUCAO-015 | Treino em andamento à vista nas telas principais | and, ios, web | QRY-GetActiveWorkoutSession | RNF-USAB-001 | ADR-0028 | R1 Objetivos `treinoEmAndamento`, `treinoDescanso`, `treinoPausado`, `treinoDoTheo` |
 | RF-SAU-EXECUCAO-016 | Marcar a série por tempo com cronômetro ou contagem regressiva | and, ios, web, sau, agente | CMD-LogWorkoutSet, CMD-UpdateWorkoutSessionDraft, QRY-GetExercise | RNF-USAB-010, RNF-DISP-007 | ADR-0038, ADR-0039 | R1 ExecucaoTreino |
+| RF-SAU-EXECUCAO-017 | Atualizar o treino pelo resumo de um treino já salvo | and, ios, web, sau | CMD-UpdateWorkoutFromSession, QRY-GetWorkoutSessionSummary, EVT-WorkoutUpdated, EVT-WorkoutCreated | RNF-CQRS-CONS-001 | ADR-0038, ADR-0065 | R1 ResumoTreino |
 
 #### Progresso (`progresso`)
 
@@ -466,11 +488,12 @@ Módulo [`05-backoffice`](../../01-requisitos-funcionais/05-backoffice/README.md
 | RF-BKO-ACESSO-001 | Entrar com passkey | admin, mcp | `QRY-AdminGetMyOperator` (login no pool do backoffice) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar |
 | RF-BKO-ACESSO-002 | Primeiro acesso: cadastrar passkey e método de reserva | admin, mcp, bko | `CMD-AdminInviteOperator`, `QRY-AdminGetMyOperator` (cadastro dos métodos no pool do backoffice) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar |
 | RF-BKO-ACESSO-003 | Um login para o frontend, a API e o MCP | admin, mcp, bko | `QRY-AdminGetMyOperator` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar |
-| RF-BKO-ACESSO-004 | Reautenticar antes de ação irreversível | admin, mcp, bko | `CMD-AdminRemoveMember`, `CMD-AdminDeleteUserAccount`, `CMD-AdminDeactivateOperator`, `CMD-AdminResetOperatorFactors`, `CMD-AdminGrantMemberMcpAccess`, `CMD-AdminSetAssistantMonthlyCap`, `CMD-AdminSetFamilyAssistantCapException`, `CMD-AdminSetAssistantRequestLimits`, `CMD-AdminSuspendAssistant`, `CMD-AdminResumeAssistant`, `CMD-AdminSetToolConfirmationOverride`, `CMD-AdminRemoveToolConfirmationOverride` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar, 3 FichaUsuario |
+| RF-BKO-ACESSO-004 | Reautenticar antes de ação irreversível | admin, mcp, bko | `CMD-AdminRemoveMember`, `CMD-AdminDeleteUserAccount`, `CMD-AdminDeactivateOperator`, `CMD-AdminResetOperatorFactors`, `QRY-AdminGetActionRequest`, `CMD-AdminApproveActionRequest`, `CMD-AdminGrantMemberMcpAccess`, `CMD-AdminSetAssistantMonthlyCap`, `CMD-AdminSetFamilyAssistantCapException`, `CMD-AdminSetAssistantRequestLimits`, `CMD-AdminSuspendAssistant`, `CMD-AdminResumeAssistant`, `CMD-AdminSetToolConfirmationOverride`, `CMD-AdminRemoveToolConfirmationOverride` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar, 3 FichaUsuario |
 | RF-BKO-ACESSO-005 | Sessão com prazo e saída | admin, mcp, bko | `CMD-AdminSignOutEverywhere` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar |
 | RF-BKO-ACESSO-006 | Gerir operadores | admin, mcp, bko | `QRY-AdminListOperators`, `CMD-AdminInviteOperator`, `CMD-AdminChangeOperatorRoles`, `CMD-AdminDeactivateOperator` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 9 Operadores |
 | RF-BKO-ACESSO-007 | Papel limita o que aparece e o que executa | admin, mcp, bko | `QRY-AdminGetMyOperator`, `CMD-AdminChangeOperatorRoles` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 2 Busca, 9 Operadores |
 | RF-BKO-ACESSO-008 | Recuperar o acesso quando perde a passkey | admin, mcp, bko | `CMD-AdminResetOperatorFactors` | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar |
+| RF-BKO-ACESSO-009 | Operador de teste, só em dev | admin, bko, infra | `CMD-CreateTestOperator`, `CMD-DeleteTestOperator` | RNF-SEG-019, RNF-MANUT-016 | ADR-0060, ADR-0066 | — (sem tela) |
 
 #### Visão do usuário e da família (`visao-do-usuario-e-da-familia`)
 
@@ -515,7 +538,7 @@ Módulo [`05-backoffice`](../../01-requisitos-funcionais/05-backoffice/README.md
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela |
 |---|---|---|---|---|---|---|
-| RF-BKO-CATBASE-001 | Consultar o catálogo base | admin, mcp, ali | `QRY-AdminSearchBaseFoods`, `QRY-AdminGetBaseFood` | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | 5 Catalogo |
+| RF-BKO-CATBASE-001 | Consultar o catálogo base | admin, mcp, ali | `QRY-AdminSearchBaseFoods`, `CMD-AdminExportBaseFoods`, `QRY-AdminGetBaseFood` | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | 5 Catalogo |
 | RF-BKO-CATBASE-002 | Enviar um lote e ver a prévia | admin, mcp, ali | `CMD-AdminCreateCatalogBatchUpload`, `CMD-AdminSubmitCatalogBatch`, `QRY-AdminGetCatalogBatch` | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | 6 Lotes |
 | RF-BKO-CATBASE-003 | Aplicar o lote e acompanhar o processamento | admin, mcp, ali | `QRY-AdminListCatalogBatches`, `QRY-AdminGetCatalogBatch`, `CMD-AdminApplyCatalogBatch` | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | 6 Lotes |
 | RF-BKO-CATBASE-004 | Desativar, reativar e verificar itens em lote | admin, mcp, ali | `CMD-AdminUpdateBaseFood`, `CMD-AdminSubmitCatalogBatch`, `CMD-AdminApplyCatalogBatch` | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | 6 Lotes |
@@ -529,13 +552,13 @@ Módulo [`05-backoffice`](../../01-requisitos-funcionais/05-backoffice/README.md
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela |
 |---|---|---|---|---|---|---|
 | RF-BKO-MCP-001 | Conectar um cliente MCP com o login do operador | mcp, admin | `QRY-AdminGetMyOperator`, `QRY-AdminListConnectedClients` | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | 1 Entrar |
-| RF-BKO-MCP-002 | Toda operação do backoffice é uma ferramenta | mcp, admin | todas as operações do catálogo administrativo (ex.: `QRY-AdminGetFamily`, `CMD-AdminBlockUser`) | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | sem tela (API e MCP) |
-| RF-BKO-MCP-003 | Ferramentas conforme o papel | mcp, admin | `QRY-AdminGetMyOperator` | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | sem tela (API e MCP) |
+| RF-BKO-MCP-002 | Toda operação do backoffice é uma ferramenta | mcp | todas as operações do catálogo administrativo (ex.: `QRY-AdminGetFamily`, `CMD-AdminBlockUser`) | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | sem tela (API e MCP) |
+| RF-BKO-MCP-003 | Ferramentas conforme o papel | mcp | `QRY-AdminGetMyOperator` | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | sem tela (API e MCP) |
 | RF-BKO-MCP-004 | Confirmação em duas etapas para o que muda dados | mcp, admin | todos os commands com confirmação em duas etapas (ex.: `CMD-AdminBlockUser`, `CMD-AdminRemoveMember`) | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | sem tela (API e MCP) |
-| RF-BKO-MCP-005 | Motivo e dado sensível pelo MCP | mcp, admin | `CMD-AdminRevealSensitiveData` | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | sem tela (API e MCP) |
-| RF-BKO-MCP-006 | Lotes e resultados longos pelo MCP | mcp, admin | `QRY-AdminGetUserDataExport`, `CMD-AdminSubmitCatalogBatch`, `QRY-AdminGetCatalogBatch`, `CMD-AdminExportAuditLog` | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | sem tela (API e MCP) |
+| RF-BKO-MCP-005 | Motivo e dado sensível pelo MCP | mcp | `CMD-AdminRevealSensitiveData` | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | sem tela (API e MCP) |
+| RF-BKO-MCP-006 | Lotes e resultados longos pelo MCP | mcp | `QRY-AdminGetUserDataExport`, `CMD-AdminSubmitCatalogBatch`, `QRY-AdminGetCatalogBatch`, `CMD-AdminExportAuditLog` | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | sem tela (API e MCP) |
 | RF-BKO-MCP-007 | Ver e desconectar clientes MCP | mcp, admin | `CMD-AdminDeactivateOperator`, `QRY-AdminListConnectedClients`, `CMD-AdminRevokeConnectedClient` | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | 9 Operadores |
-| RF-BKO-MCP-008 | Erros e limites claros para o cliente | mcp, admin | todas as operações do catálogo administrativo (ex.: `QRY-AdminGetFamily`, `CMD-AdminBlockUser`) | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | sem tela (API e MCP) |
+| RF-BKO-MCP-008 | Erros e limites claros para o cliente | mcp | todas as operações do catálogo administrativo (ex.: `QRY-AdminGetFamily`, `CMD-AdminBlockUser`) | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | sem tela (API e MCP) |
 
 #### Trilha de auditoria (`trilha-de-auditoria`)
 
@@ -550,7 +573,7 @@ Módulo [`05-backoffice`](../../01-requisitos-funcionais/05-backoffice/README.md
 | RF-BKO-USOIA-007 | Pausar e retomar o assistente de uma pessoa ou de uma família | admin, mcp, agente | `QRY-AdminListAssistantControls`, `CMD-AdminSuspendAssistant`, `CMD-AdminResumeAssistant` | RNF-AGENTE-SEG-017, RNF-AGENTE-SEG-018, RNF-ADMIN-SEG-005 | ADR-0072, ADR-0061 | 4 FichaFamilia, 7 UsoDoAssistente |
 | RF-BKO-USOIA-008 | Exigir confirmação a mais numa ferramenta do assistente | admin, mcp, agente | `QRY-AdminListAssistantControls`, `CMD-AdminSetToolConfirmationOverride`, `CMD-AdminRemoveToolConfirmationOverride` | RNF-AGENTE-SEG-019, RNF-AGENTE-QUAL-005, RNF-ADMIN-SEG-005 | ADR-0072, ADR-0061 | 7 UsoDoAssistente |
 | RF-BKO-AUDIT-001 | Registrar leituras e ações de todos os canais | admin, mcp, id-fam, ali, sau | todas as operações do catálogo administrativo (ex.: `QRY-AdminGetFamily`, `CMD-AdminBlockUser`); `QRY-AdminSearchAuditLog` | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | 8 Trilha |
-| RF-BKO-AUDIT-002 | Consultar a trilha | admin, mcp, id-fam, ali, sau | `QRY-AdminSearchAuditLog`, `CMD-AdminExportAuditLog` | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | 8 Trilha |
+| RF-BKO-AUDIT-002 | Consultar a trilha | admin, bko | `QRY-AdminSearchAuditLog`, `CMD-AdminExportAuditLog` | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | 8 Trilha |
 | RF-BKO-AUDIT-003 | Trilha imutável e com retenção definida | admin, mcp, id-fam, ali, sau | `QRY-AdminSearchAuditLog`, `CMD-AdminExportAuditLog` | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | 8 Trilha |
 
 #### Acesso ao MCP de membros (`acesso-mcp-de-membros`)
@@ -697,103 +720,103 @@ Proposta da rodada r09 do 07 (INI-01 e INI-02). O painel lê duas consultas agre
 
 ### 1.8 Tarefas e calendário (`RF-TAR-*`)
 
-Requisitos aprovados em 2026-12-24; telas em revisão ([índice](../../05-design/telas/tarefas-e-calendario.md)). Contratos em [`catalogo-tarefas-e-calendario.md`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-tarefas-e-calendario.md) (proposto, sem schemas).
+Requisitos aprovados em 2026-12-24 e telas aprovadas na r04 e na r05 ([índice](../../05-design/telas/tarefas-e-calendario.md)). Contratos em [`catalogo-tarefas-e-calendario.md`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-tarefas-e-calendario.md), com schemas em `codigo/contratos/planner` e `codigo/contratos/notifications` (proposto).
 
 #### Quadro de tarefas (`quadro-de-tarefas`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela |
 |---|---|---|---|---|---|---|
-| RF-TAR-QUADRO-001 | Ver o dia de cada membro | apps, tar | QRY-GetTaskBoard | RNF-DESEMP-010, RNF-USAB-008 | ADR-0086, ADR-0087, ADR-0042 | QuadroTarefas `hoje`, `membro`, `parteEscondida`, `vazio` (em revisão) |
-| RF-TAR-QUADRO-002 | Navegar entre dias e ver a semana | apps, tar | QRY-GetTaskBoard | RNF-DESEMP-010, RNF-I18N-003 | ADR-0087, ADR-0042 | QuadroTarefas `amanha`, `ontem`, `semana` (em revisão) |
-| RF-TAR-QUADRO-003 | Filtrar o quadro | apps | QRY-GetTaskBoard | RNF-USAB-011 | ADR-0042 | QuadroTarefas `filtro`, `filtrado` (em revisão) |
-| RF-TAR-QUADRO-004 | Buscar uma tarefa | apps, tar | QRY-SearchTasks | RNF-DESEMP-001 | ADR-0087 | QuadroTarefas `busca`, `buscaVazia` (em revisão) |
-| RF-TAR-QUADRO-005 | Marcar e desmarcar como feita | apps, tar | CMD-CompleteTaskOccurrence, CMD-ReopenTaskOccurrence, EVT-TaskOccurrenceCompleted, EVT-TaskOccurrenceReopened | RNF-USAB-014, RNF-CQRS-CONS-002, RNF-CQRS-DISP-001 | ADR-0087, ADR-0078, ADR-0042 | QuadroTarefas `marcada`, `acoesDia`, `marcarSemConexao` (em revisão) |
-| RF-TAR-QUADRO-006 | Pular uma vez | apps, tar | CMD-SkipTaskOccurrence, CMD-UnskipTaskOccurrence, EVT-TaskOccurrenceSkipped, EVT-TaskOccurrenceUnskipped | RNF-USAB-011 | ADR-0087 | QuadroTarefas `acoes`, `acoesUnica`, `pulada` (em revisão) |
-| RF-TAR-QUADRO-007 | Editar uma tarefa | apps, tar | CMD-UpdateTask, QRY-GetTask, EVT-TaskUpdated | RNF-CQRS-DISP-001 | ADR-0087 | QuadroTarefas `acoes`; FormularioTarefa `editar`, `alcance`, `alcanceMembros`, `excluidaPorOutro` (em revisão) |
-| RF-TAR-QUADRO-008 | Excluir uma tarefa | apps, tar | CMD-DeleteTask, EVT-TaskDeleted | RNF-USAB-011 | ADR-0087 | QuadroTarefas `acoes`, `excluir`, `excluirTudo`, `excluida` (em revisão) |
-| RF-TAR-QUADRO-009 | O quadro do dependente com conta | apps, tar | QRY-GetTaskBoard, CMD-CompleteTaskOccurrence | RNF-PRIV-003, RNF-CQRS-SEG-001 | ADR-0015, ADR-0086 | QuadroTarefas `dependente`, `dependenteAcoes` (em revisão) |
-| RF-TAR-QUADRO-010 | Comemorar ao concluir todas as tarefas | apps, tar | CMD-CompleteTaskOccurrence, EVT-TaskDayCompleted | RNF-USAB-014 | ADR-0086, ADR-0087 | QuadroTarefas `comemoracao`, `semMovimento` (em revisão) |
+| RF-TAR-QUADRO-001 | Ver o dia de cada membro | apps, tar | QRY-GetTaskBoard | RNF-DESEMP-010, RNF-USAB-008 | ADR-0086, ADR-0087, ADR-0042 | QuadroTarefas `hoje`, `membro`, `parteEscondida`, `vazio` |
+| RF-TAR-QUADRO-002 | Navegar entre dias e ver a semana | apps, tar | QRY-GetTaskBoard | RNF-DESEMP-010, RNF-I18N-003 | ADR-0087, ADR-0042 | QuadroTarefas `amanha`, `ontem`, `semana` |
+| RF-TAR-QUADRO-003 | Filtrar o quadro | apps | QRY-GetTaskBoard | RNF-USAB-011 | ADR-0042 | QuadroTarefas `filtro`, `filtrado` |
+| RF-TAR-QUADRO-004 | Buscar uma tarefa | apps, tar | QRY-SearchTasks | RNF-DESEMP-001 | ADR-0087 | QuadroTarefas `busca`, `buscaVazia` |
+| RF-TAR-QUADRO-005 | Marcar e desmarcar como feita | apps, tar | CMD-CompleteTaskOccurrence, CMD-ReopenTaskOccurrence, EVT-TaskOccurrenceCompleted, EVT-TaskOccurrenceReopened | RNF-USAB-014, RNF-CQRS-CONS-002, RNF-CQRS-DISP-001 | ADR-0087, ADR-0078, ADR-0042 | QuadroTarefas `marcada`, `acoesDia`, `marcarSemConexao` |
+| RF-TAR-QUADRO-006 | Pular uma vez | apps, tar | CMD-SkipTaskOccurrence, CMD-UnskipTaskOccurrence, EVT-TaskOccurrenceSkipped, EVT-TaskOccurrenceUnskipped | RNF-USAB-011 | ADR-0087 | QuadroTarefas `acoes`, `acoesUnica`, `pulada`, `acoesPulada` |
+| RF-TAR-QUADRO-007 | Editar uma tarefa | apps, tar | CMD-UpdateTask, QRY-GetTask, EVT-TaskUpdated | RNF-CQRS-DISP-001 | ADR-0087 | QuadroTarefas `acoes`; FormularioTarefa `editar`, `alcance`, `alcanceMembros`, `excluidaPorOutro` |
+| RF-TAR-QUADRO-008 | Excluir uma tarefa | apps, tar | CMD-DeleteTask, EVT-TaskDeleted | RNF-USAB-011 | ADR-0087 | QuadroTarefas `acoes`, `excluir`, `excluirTudo`, `excluida` |
+| RF-TAR-QUADRO-009 | O quadro do dependente com conta | apps, tar | QRY-GetTaskBoard, CMD-CompleteTaskOccurrence | RNF-PRIV-003, RNF-CQRS-SEG-001 | ADR-0015, ADR-0086 | QuadroTarefas `dependente`, `dependenteAcoes` |
+| RF-TAR-QUADRO-010 | Comemorar ao concluir todas as tarefas | apps, tar | CMD-CompleteTaskOccurrence, EVT-TaskDayCompleted | RNF-USAB-014 | ADR-0086, ADR-0087 | QuadroTarefas `comemoracao`, `semMovimento` |
 
 #### Rotinas (`rotinas`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela |
 |---|---|---|---|---|---|---|
-| RF-TAR-ROTINA-001 | Criar uma rotina | apps, tar | CMD-CreateRoutine, EVT-TaskCreated | RNF-USAB-013, RNF-CQRS-DISP-001 | ADR-0086, ADR-0087 | FormularioTarefa `rotina`, `rotinaPreenchida`, `rotinaErros` (em revisão) |
-| RF-TAR-ROTINA-002 | Rotina não feita passa em branco | apps, tar | QRY-GetTaskBoard | RNF-I18N-011 | ADR-0087 | QuadroTarefas `ontem` (em revisão) |
-| RF-TAR-ROTINA-003 | A mesma rotina para vários membros | apps, tar | CMD-CreateRoutine, CMD-CompleteTaskOccurrence | RNF-USAB-010 | ADR-0087 | FormularioTarefa `rotinaPreenchida` (em revisão) |
+| RF-TAR-ROTINA-001 | Criar uma rotina | apps, tar | CMD-CreateRoutine, EVT-TaskCreated | RNF-USAB-013, RNF-CQRS-DISP-001 | ADR-0086, ADR-0087 | FormularioTarefa `rotina`, `rotinaPreenchida`, `rotinaErros` |
+| RF-TAR-ROTINA-002 | Rotina não feita passa em branco | apps, tar | QRY-GetTaskBoard | RNF-I18N-011 | ADR-0087 | QuadroTarefas `ontem` |
+| RF-TAR-ROTINA-003 | A mesma rotina para vários membros | apps, tar | CMD-CreateRoutine, CMD-CompleteTaskOccurrence | RNF-USAB-010 | ADR-0087 | FormularioTarefa `rotinaPreenchida` |
 
 #### Tarefas domesticas (`tarefas-domesticas`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela |
 |---|---|---|---|---|---|---|
-| RF-TAR-CHORE-001 | Criar uma tarefa doméstica | apps, tar | CMD-CreateChore, EVT-TaskCreated | RNF-USAB-013, RNF-CQRS-DISP-001 | ADR-0086, ADR-0087 | FormularioTarefa `domestica`, `semData`, `repetirData`, `domesticaErros` (em revisão) |
-| RF-TAR-CHORE-002 | Tarefa doméstica fica pendente até ser feita | apps, tar | QRY-GetTaskBoard, CMD-CompleteTaskOccurrence | RNF-I18N-011, RNF-USAB-008 | ADR-0087 | QuadroTarefas `hoje` (em revisão) |
-| RF-TAR-CHORE-003 | O novo ciclo encerra a pendência anterior | apps, tar | QRY-GetTaskBoard | RNF-I18N-011 | ADR-0087 | QuadroTarefas `novoCiclo` (em revisão) |
-| RF-TAR-CHORE-004 | Repetir a partir da conclusão | apps, tar | CMD-CreateChore, CMD-CompleteTaskOccurrence | RNF-I18N-011 | ADR-0087 | FormularioTarefa `repetirConclusao` (em revisão) |
-| RF-TAR-CHORE-005 | Deixar livre para quem puder fazer | apps, tar | CMD-CreateChore, CMD-CompleteTaskOccurrence, CMD-ClaimTaskOccurrence, EVT-TaskOccurrenceClaimed | RNF-CQRS-CONS-002 | ADR-0087 | QuadroTarefas `livreFeita`, `quemFez`, `pega`, `jaPega`, `acoesLivre`; FormularioTarefa `livre` (em revisão) |
-| RF-TAR-CHORE-006 | Dar a tarefa a mais de um membro | apps, tar | CMD-CreateChore, CMD-CompleteTaskOccurrence | RNF-USAB-010 | ADR-0087 | FormularioTarefa `cadaUm` (em revisão) |
-| RF-TAR-CHORE-007 | Revezar entre membros | apps, tar | CMD-CreateChore, QRY-GetTaskBoard | RNF-USAB-010 | ADR-0087 | FormularioTarefa `revezar` (em revisão) |
+| RF-TAR-CHORE-001 | Criar uma tarefa doméstica | apps, tar | CMD-CreateChore, EVT-TaskCreated | RNF-USAB-013, RNF-CQRS-DISP-001 | ADR-0086, ADR-0087 | FormularioTarefa `domestica`, `semData`, `repetirData`, `domesticaErros` |
+| RF-TAR-CHORE-002 | Tarefa doméstica fica pendente até ser feita | apps, tar | QRY-GetTaskBoard, CMD-CompleteTaskOccurrence | RNF-I18N-011, RNF-USAB-008 | ADR-0087 | QuadroTarefas `hoje` |
+| RF-TAR-CHORE-003 | O novo ciclo encerra a pendência anterior | apps, tar | QRY-GetTaskBoard | RNF-I18N-011 | ADR-0087 | QuadroTarefas `novoCiclo` |
+| RF-TAR-CHORE-004 | Repetir a partir da conclusão | apps, tar | CMD-CreateChore, CMD-CompleteTaskOccurrence | RNF-I18N-011 | ADR-0087 | FormularioTarefa `repetirConclusao` |
+| RF-TAR-CHORE-005 | Deixar livre para quem puder fazer | apps, tar | CMD-CreateChore, CMD-CompleteTaskOccurrence, CMD-ClaimTaskOccurrence, EVT-TaskOccurrenceClaimed | RNF-CQRS-CONS-002 | ADR-0087 | QuadroTarefas `livreFeita`, `quemFez`, `pega`, `jaPega`, `acoesLivre`, `acoesPega`; FormularioTarefa `livre` |
+| RF-TAR-CHORE-006 | Dar a tarefa a mais de um membro | apps, tar | CMD-CreateChore, CMD-CompleteTaskOccurrence | RNF-USAB-010 | ADR-0087 | FormularioTarefa `cadaUm` |
+| RF-TAR-CHORE-007 | Revezar entre membros | apps, tar | CMD-CreateChore, QRY-GetTaskBoard | RNF-USAB-010 | ADR-0087 | FormularioTarefa `revezar` |
 
 #### Caixa de tarefas (`caixa-de-tarefas`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela |
 |---|---|---|---|---|---|---|
-| RF-TAR-MODELO-001 | Guardar uma tarefa na caixa de tarefas | apps, tar | CMD-SaveTaskTemplate, EVT-TaskTemplateSaved | RNF-CQRS-DISP-001 | ADR-0086 | FormularioTarefa `modeloRepetido`; CaixaTarefas `guardada` (em revisão) |
-| RF-TAR-MODELO-002 | Criar uma tarefa a partir da caixa | apps, tar | QRY-ListTaskTemplates, CMD-CreateRoutine, CMD-CreateChore | RNF-USAB-010 | ADR-0086 | FormularioTarefa `doModelo`; CaixaTarefas `lista`, `vazia` (em revisão) |
-| RF-TAR-MODELO-003 | Mudar e excluir modelos | apps, tar | CMD-UpdateTaskTemplate, CMD-DeleteTaskTemplate, EVT-TaskTemplateDeleted | RNF-USAB-011 | ADR-0086 | CaixaTarefas `acoes`, `editar`, `excluir` (em revisão) |
+| RF-TAR-MODELO-001 | Guardar uma tarefa na caixa de tarefas | apps, tar | CMD-SaveTaskTemplate, EVT-TaskTemplateSaved | RNF-CQRS-DISP-001 | ADR-0086 | FormularioTarefa `modeloRepetido`; CaixaTarefas `guardada` |
+| RF-TAR-MODELO-002 | Criar uma tarefa a partir da caixa | apps, tar | QRY-ListTaskTemplates, CMD-CreateRoutine, CMD-CreateChore | RNF-USAB-010 | ADR-0086 | FormularioTarefa `doModelo`; CaixaTarefas `lista`, `vazia` |
+| RF-TAR-MODELO-003 | Mudar e excluir modelos | apps, tar | CMD-UpdateTaskTemplate, CMD-DeleteTaskTemplate, EVT-TaskTemplateDeleted | RNF-USAB-011 | ADR-0086 | CaixaTarefas `acoes`, `editar`, `excluir` |
 
 #### Estrelas e recompensas (`estrelas-e-recompensas`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela |
 |---|---|---|---|---|---|---|
-| RF-TAR-ESTRELA-001 | Dar estrelas a uma tarefa | apps, tar | CMD-CreateRoutine, CMD-CreateChore, CMD-UpdateTask | RNF-USAB-013 | ADR-0086, ADR-0090 | FormularioTarefa `mais` (em revisão) |
-| RF-TAR-ESTRELA-002 | Ganhar estrelas ao concluir | apps, tar | CMD-CompleteTaskOccurrence, CMD-ReopenTaskOccurrence, EVT-StarsChanged | RNF-USAB-014 | ADR-0090 | Estrelas `negativo` (em revisão) |
-| RF-TAR-ESTRELA-003 | Ver as estrelas de um membro | apps, tar | QRY-GetStars | RNF-PRIV-003, RNF-CQRS-SEG-001 | ADR-0090 | Estrelas `saldo`, `dependente` (em revisão) |
-| RF-TAR-ESTRELA-004 | Cadastrar recompensas | apps, tar | CMD-SaveReward, CMD-DeleteReward, QRY-ListRewards, EVT-RewardSaved, EVT-RewardDeleted | RNF-USAB-013, RNF-USAB-011 | ADR-0090 | Recompensas `lista`, `nova`, `novaErros`, `excluir` (em revisão) |
-| RF-TAR-ESTRELA-005 | Resgatar uma recompensa | apps, tar | CMD-RedeemReward, CMD-DecideRewardRequest, EVT-RewardRequested, EVT-RewardRedeemed, EVT-RewardRequestDeclined, EVT-StarsChanged | RNF-CQRS-DISP-001, RNF-CQRS-SEG-001 | ADR-0090 | Recompensas `lista`, `resgatar`, `saldoMudou`, `pedidos`, `dependente` (em revisão) |
-| RF-TAR-ESTRELA-006 | Ajustar estrelas à mão | apps, tar | CMD-AdjustStars, EVT-StarsChanged | RNF-PRIV-017 | ADR-0090 | Estrelas `ajustar`, `ajustado` (em revisão) |
+| RF-TAR-ESTRELA-001 | Dar estrelas a uma tarefa | apps, tar | CMD-CreateRoutine, CMD-CreateChore, CMD-UpdateTask | RNF-USAB-013 | ADR-0086, ADR-0090 | FormularioTarefa `mais` |
+| RF-TAR-ESTRELA-002 | Ganhar estrelas ao concluir | apps, tar | CMD-CompleteTaskOccurrence, CMD-ReopenTaskOccurrence, EVT-StarsChanged | RNF-USAB-014 | ADR-0090 | Estrelas `negativo` |
+| RF-TAR-ESTRELA-003 | Ver as estrelas de um membro | apps, tar | QRY-GetStars | RNF-PRIV-003, RNF-CQRS-SEG-001 | ADR-0090 | Estrelas `saldo`, `dependente` |
+| RF-TAR-ESTRELA-004 | Cadastrar recompensas | apps, tar | CMD-SaveReward, CMD-DeleteReward, QRY-ListRewards, EVT-RewardSaved, EVT-RewardDeleted | RNF-USAB-013, RNF-USAB-011 | ADR-0090 | Recompensas `lista`, `nova`, `novaErros`, `excluir` |
+| RF-TAR-ESTRELA-005 | Resgatar uma recompensa | apps, tar | CMD-RedeemReward, CMD-DecideRewardRequest, EVT-RewardRequested, EVT-RewardRedeemed, EVT-RewardRequestDeclined, EVT-StarsChanged, QRY-ListRewards | RNF-CQRS-DISP-001, RNF-CQRS-SEG-001 | ADR-0090 | Recompensas `lista`, `resgatar`, `saldoMudou`, `pedidos`, `dependente` |
+| RF-TAR-ESTRELA-006 | Ajustar estrelas à mão | apps, tar | CMD-AdjustStars, EVT-StarsChanged | RNF-PRIV-017 | ADR-0090 | Estrelas `ajustar`, `ajustado` |
 
 #### Habitos e cronometro (`habitos-e-cronometro`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela |
 |---|---|---|---|---|---|---|
-| RF-TAR-HABITO-001 | Ver o histórico de um hábito | apps, tar | QRY-GetHabitProgress | RNF-DESEMP-010, RNF-USAB-008 | ADR-0087, ADR-0090 | QuadroTarefas `acoesRotina`; Habito `mes`, `naoPrevistos` (em revisão) |
-| RF-TAR-HABITO-002 | Sequência e recorde | apps, tar | QRY-GetHabitProgress | RNF-I18N-011 | ADR-0087, ADR-0090 | Habito `mes`, `hojePorFazer`, `recomeco` (em revisão) |
-| RF-TAR-HABITO-003 | Dar uma duração à tarefa | apps, tar | CMD-CreateRoutine, CMD-CreateChore, CMD-UpdateTask | RNF-USAB-013 | ADR-0086 | FormularioTarefa `mais`; Cronometro `semDuracao` (em revisão) |
-| RF-TAR-HABITO-004 | Usar o cronômetro | apps | CMD-CompleteTaskOccurrence | RNF-USAB-008, RNF-USAB-014 | ADR-0090 | Cronometro `pronto`, `contando`, `pausado`, `fim`, `semMovimento` (em revisão) |
+| RF-TAR-HABITO-001 | Ver o histórico de um hábito | apps, tar | QRY-GetHabitProgress | RNF-DESEMP-010, RNF-USAB-008 | ADR-0087, ADR-0090 | QuadroTarefas `acoesRotina`; Habito `mes`, `naoPrevistos` |
+| RF-TAR-HABITO-002 | Sequência e recorde | apps, tar | QRY-GetHabitProgress | RNF-I18N-011 | ADR-0087, ADR-0090 | Habito `mes`, `hojePorFazer`, `recomeco` |
+| RF-TAR-HABITO-003 | Dar uma duração à tarefa | apps, tar | CMD-CreateRoutine, CMD-CreateChore, CMD-UpdateTask | RNF-USAB-013 | ADR-0086 | FormularioTarefa `mais`; Cronometro `semDuracao` |
+| RF-TAR-HABITO-004 | Usar o cronômetro | apps | CMD-CompleteTaskOccurrence | RNF-USAB-008, RNF-USAB-014 | ADR-0090 | Cronometro `pronto`, `contando`, `pausado`, `fim`, `semMovimento` |
 
 #### Calendario da familia (`calendario-da-familia`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela |
 |---|---|---|---|---|---|---|
-| RF-TAR-CALENDARIO-001 | Ver o calendário da família | apps, tar | QRY-ListCalendarEntries, QRY-GetEvent | RNF-DESEMP-011, RNF-I18N-003, RNF-USAB-008 | ADR-0086, ADR-0087, ADR-0042 | Calendario `mes`, `mesDia`, `semana`, `agenda` (em revisão) |
-| RF-TAR-CALENDARIO-002 | Criar um evento | apps, tar | CMD-CreateEvent, EVT-CalendarEventCreated | RNF-CQRS-DISP-001, RNF-USAB-013 | ADR-0086, ADR-0087 | FormularioEvento `novo`, `preenchido`, `diaInteiro`, `repetir`, `fimAntes`, `conflito` (em revisão) |
-| RF-TAR-CALENDARIO-003 | Editar e excluir um evento | apps, tar | CMD-UpdateEvent, CMD-DeleteEvent, EVT-CalendarEventUpdated, EVT-CalendarEventDeleted | RNF-USAB-011 | ADR-0087 | Calendario `detalheConectada`, `excluir`; FormularioEvento `editar`, `alcance` (em revisão) |
-| RF-TAR-CALENDARIO-004 | Filtrar o calendário | apps | QRY-ListCalendarEntries | RNF-USAB-011 | ADR-0042 | Calendario `filtro`, `filtrado` (em revisão) |
-| RF-TAR-CALENDARIO-005 | Buscar no calendário | apps, tar | QRY-SearchCalendar | RNF-DESEMP-001 | ADR-0086 | Calendario `busca`, `buscaVazia` (em revisão) |
-| RF-TAR-CALENDARIO-006 | Ver no calendário o que vem de outros módulos | apps, tar | QRY-ListCalendarEntries, QRY-GetWeeklyMenu, QRY-GetWorkoutPlan | RNF-PRIV-017, RNF-DESEMP-011 | ADR-0086, ADR-0042 | Calendario `filtro`, `camadas`, `camadaFalhou` (em revisão) |
-| RF-TAR-CALENDARIO-007 | O calendário do dependente com conta | apps, tar | QRY-ListCalendarEntries | RNF-PRIV-003, RNF-CQRS-SEG-001 | ADR-0015, ADR-0086 | Calendario `dependente`, `dependenteEvento` (em revisão) |
+| RF-TAR-CALENDARIO-001 | Ver o calendário da família | apps, tar | QRY-ListCalendarEntries, QRY-GetEvent | RNF-DESEMP-011, RNF-I18N-003, RNF-USAB-008 | ADR-0086, ADR-0087, ADR-0042 | Calendario `mes`, `mesDia`, `semana`, `agenda` |
+| RF-TAR-CALENDARIO-002 | Criar um evento | apps, tar | CMD-CreateEvent, EVT-CalendarEventCreated | RNF-CQRS-DISP-001, RNF-USAB-013 | ADR-0086, ADR-0087 | FormularioEvento `novo`, `preenchido`, `diaInteiro`, `repetir`, `fimAntes`, `conflito` |
+| RF-TAR-CALENDARIO-003 | Editar e excluir um evento | apps, tar | CMD-UpdateEvent, CMD-DeleteEvent, EVT-CalendarEventUpdated, EVT-CalendarEventDeleted | RNF-USAB-011 | ADR-0087 | Calendario `detalheConectada`, `excluir`; FormularioEvento `editar`, `alcance` |
+| RF-TAR-CALENDARIO-004 | Filtrar o calendário | apps | QRY-ListCalendarEntries | RNF-USAB-011 | ADR-0042 | Calendario `filtro`, `filtrado` |
+| RF-TAR-CALENDARIO-005 | Buscar no calendário | apps, tar | QRY-SearchCalendar | RNF-DESEMP-001 | ADR-0086 | Calendario `busca`, `buscaVazia` |
+| RF-TAR-CALENDARIO-006 | Ver no calendário o que vem de outros módulos | apps, tar | QRY-ListCalendarEntries, QRY-GetWeeklyMenu, QRY-GetWorkoutPlan | RNF-PRIV-017, RNF-DESEMP-011 | ADR-0086, ADR-0042 | Calendario `filtro`, `camadas`, `camadaFalhou` |
+| RF-TAR-CALENDARIO-007 | O calendário do dependente com conta | apps, tar | QRY-ListCalendarEntries | RNF-PRIV-003, RNF-CQRS-SEG-001 | ADR-0015, ADR-0086 | Calendario `dependente`, `dependenteEvento` |
 
 #### Agendas externas (`agendas-externas`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela |
 |---|---|---|---|---|---|---|
-| RF-TAR-AGENDA-001 | Conectar uma conta do Google | apps, tar | CMD-StartCalendarConnection, CMD-FinishCalendarConnection, EVT-CalendarAccountConnected | RNF-SEG-016, RNF-PRIV-018 | ADR-0088 | AgendasConectadas `google`, `googleCancelado`, `escolher` (em revisão) |
-| RF-TAR-AGENDA-002 | Assinar uma agenda por link | apps, tar | CMD-SubscribeCalendarLink, EVT-ExternalCalendarAdded | RNF-SEG-017, RNF-PRIV-018 | ADR-0088, ADR-0071 | AgendasConectadas `link`, `linkIcloud`, `linkOutlook`, `linkInvalido`, `linkRecusado` (em revisão) |
-| RF-TAR-AGENDA-003 | Escolher agendas, donos e o que mostrar | apps, tar | CMD-UpdateExternalCalendar, QRY-ListCalendarConnections, EVT-ExternalCalendarUpdated | RNF-PRIV-018 | ADR-0088 | Calendario `ocupado`; AgendasConectadas `lista`, `agenda`, `outroAdulto` (em revisão) |
-| RF-TAR-AGENDA-004 | Manter as agendas atualizadas | apps, tar | CMD-RefreshExternalCalendar, QRY-ListCalendarConnections, EVT-ExternalCalendarSynced | RNF-DISP-011, RNF-DISP-005 | ADR-0088 | Calendario `atualizado`; AgendasConectadas `lista` (em revisão) |
-| RF-TAR-AGENDA-005 | Avisar e reconectar quando a conexão cai | apps, tar | QRY-ListCalendarConnections, CMD-StartCalendarConnection, CMD-FinishCalendarConnection, EVT-CalendarConnectionBroken | RNF-DISP-011 | ADR-0088 | Calendario `conexaoComProblema`; AgendasConectadas `problema`, `linkParado` (em revisão) |
-| RF-TAR-AGENDA-006 | Desconectar uma agenda ou conta | apps, tar | CMD-DisconnectCalendarAccount, CMD-RemoveExternalCalendar, EVT-CalendarAccountDisconnected, EVT-ExternalCalendarRemoved | RNF-PRIV-018, RNF-PRIV-006 | ADR-0088 | AgendasConectadas `desconectar`, `tirarLink` (em revisão) |
+| RF-TAR-AGENDA-001 | Conectar uma conta do Google | apps, tar | CMD-StartCalendarConnection, CMD-FinishCalendarConnection, EVT-CalendarAccountConnected | RNF-SEG-021, RNF-PRIV-018 | ADR-0088 | AgendasConectadas `google`, `googleCancelado`, `escolher` |
+| RF-TAR-AGENDA-002 | Assinar uma agenda por link | apps, tar | CMD-SubscribeCalendarLink, EVT-ExternalCalendarAdded | RNF-SEG-022, RNF-PRIV-018 | ADR-0088, ADR-0071 | AgendasConectadas `link`, `linkIcloud`, `linkOutlook`, `linkInvalido`, `linkRecusado` |
+| RF-TAR-AGENDA-003 | Escolher agendas, donos e o que mostrar | apps, tar | CMD-UpdateExternalCalendar, QRY-ListCalendarConnections, EVT-ExternalCalendarUpdated | RNF-PRIV-018 | ADR-0088 | Calendario `ocupado`; AgendasConectadas `lista`, `agenda`, `agendaLink`, `outroAdulto` |
+| RF-TAR-AGENDA-004 | Manter as agendas atualizadas | apps, tar | CMD-RefreshExternalCalendar, QRY-ListCalendarConnections, EVT-ExternalCalendarSynced | RNF-DISP-011, RNF-DISP-005 | ADR-0088 | Calendario `atualizado`; AgendasConectadas `lista` |
+| RF-TAR-AGENDA-005 | Avisar e reconectar quando a conexão cai | apps, tar | QRY-ListCalendarConnections, CMD-StartCalendarConnection, CMD-FinishCalendarConnection, EVT-CalendarConnectionBroken, CMD-SubscribeCalendarLink | RNF-DISP-011 | ADR-0088 | Calendario `conexaoComProblema`; AgendasConectadas `problema`, `linkParado` |
+| RF-TAR-AGENDA-006 | Desconectar uma agenda ou conta | apps, tar | CMD-DisconnectCalendarAccount, CMD-RemoveExternalCalendar, EVT-CalendarAccountDisconnected, EVT-ExternalCalendarRemoved | RNF-PRIV-018, RNF-PRIV-006 | ADR-0088 | AgendasConectadas `desconectar`, `agendaLink`, `tirarLink` |
 
 #### Lembretes (`lembretes`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela |
 |---|---|---|---|---|---|---|
-| RF-TAR-LEMBRETE-001 | Ligar os lembretes no aparelho | and, ios, notif | CMD-RegisterDevice, CMD-UnregisterDevice, EVT-DeviceRegistered | RNF-PRIV-019, RNF-ANDROID-COMPAT-001 | ADR-0089 | Lembretes `oferta`, `negado` (em revisão) |
-| RF-TAR-LEMBRETE-002 | Lembrar de uma tarefa doméstica com hora | apps, tar, notif | CMD-CreateChore, CMD-UpdateTask, EVT-ReminderScheduled, EVT-ReminderCancelled | RNF-DISP-010, RNF-I18N-011 | ADR-0089, ADR-0087 | Lembretes `notificacaoTarefa` (em revisão) |
-| RF-TAR-LEMBRETE-003 | Lembrar de um evento | apps, tar, notif | CMD-CreateEvent, CMD-UpdateEvent, EVT-ReminderScheduled, EVT-ReminderCancelled | RNF-DISP-010, RNF-I18N-011 | ADR-0089, ADR-0088 | FormularioEvento `lembretes`; Lembretes `notificacaoEvento` (em revisão) |
-| RF-TAR-LEMBRETE-004 | Abrir o item pelo lembrete | and, ios, notif | QRY-GetTask, QRY-GetEvent | RNF-PRIV-019 | ADR-0089, ADR-0040 | QuadroTarefas `naoExiste`; Calendario `naoExiste`; Lembretes `esconder`, `notificacaoEscondida` (em revisão) |
-| RF-TAR-LEMBRETE-005 | Escolher quais lembretes receber | apps, notif | QRY-GetReminderPreferences, CMD-UpdateReminderPreferences | RNF-USAB-011 | ADR-0089, ADR-0070 | Lembretes `preferencias`, `semTarefas` (em revisão) |
+| RF-TAR-LEMBRETE-001 | Ligar os lembretes no aparelho | and, ios, notif | CMD-RegisterDevice, CMD-UnregisterDevice, EVT-DeviceRegistered | RNF-PRIV-019, RNF-ANDROID-COMPAT-001 | ADR-0089 | Lembretes `oferta`, `negado` |
+| RF-TAR-LEMBRETE-002 | Lembrar de uma tarefa doméstica com hora | apps, tar, notif | CMD-CreateChore, CMD-UpdateTask, EVT-ReminderScheduled, EVT-ReminderCancelled | RNF-DISP-010, RNF-I18N-011 | ADR-0089, ADR-0087 | Lembretes `notificacaoTarefa` |
+| RF-TAR-LEMBRETE-003 | Lembrar de um evento | apps, tar, notif | CMD-CreateEvent, CMD-UpdateEvent, EVT-ReminderScheduled, EVT-ReminderCancelled | RNF-DISP-010, RNF-I18N-011 | ADR-0089, ADR-0088 | FormularioEvento `lembretes`; Lembretes `notificacaoEvento` |
+| RF-TAR-LEMBRETE-004 | Abrir o item pelo lembrete | and, ios, notif | QRY-GetTask, QRY-GetEvent | RNF-PRIV-019 | ADR-0089, ADR-0040 | QuadroTarefas `naoExiste`; Calendario `naoExiste`; Lembretes `esconder`, `notificacaoEscondida` |
+| RF-TAR-LEMBRETE-005 | Escolher quais lembretes receber | apps, notif | QRY-GetReminderPreferences, CMD-UpdateReminderPreferences | RNF-USAB-011 | ADR-0089, ADR-0070 | Lembretes `preferencias`, `semTarefas` |
 
 ### 1.9 Onboarding (`RF-ONB-*`)
 
@@ -905,14 +928,14 @@ Fonte das metas: [`02-requisitos-nao-funcionais/01-sistema`](../../02-requisitos
 | RNF-MANUT-014 | Verificação mobile local com evidência no PR; CI sem Mac nem emulador | Seção "Evidências" do template da aplicação | Revisão do PR (portão G1L); estrutura de `.github/workflows` (ADR-0036) |
 | RNF-MANUT-015 | (HARD) Código em inglês: identificadores, arquivos, rotas, logs, comentários e commits | Revisão de PR (checklist do template); testes de rotas por app | PR |
 | RNF-I18N-010 | (HARD) URLs, slugs e âncoras em inglês; en-US sem prefixo, pt-BR sob `/pt-br/` com os mesmos slugs | Teste de rotas do app (ex.: `codigo/apps/landing-page/tests/prerender.test.tsx`); auditoria de requisitos | PR (Vitest do app) |
-| RNF-CUSTOS-009/010 | Orçamento `dev` US$ 20 e `prod` US$ 50; custos fixos aceitos listados | Budgets e lista de fixos em IaC | `cdk synth`/`cdk-nag` em PR; revisão mensal |
+| RNF-CUSTOS-009/010 | Orçamento `dev` US$ 40 e `prod` US$ 50; custos fixos aceitos listados | Budgets e lista de fixos em IaC | `cdk synth`/`cdk-nag` em PR; revisão mensal |
 | RNF-CUSTOS-011 | Dashboard de custos | Painel versionado em IaC (camada 1) e visão do backoffice (camada 2) | Snapshot de IaC em PR; revisão mensal ([`07-devops/operacao`](../../07-devops/operacao/README.md)) |
 | RNF-DESEMP-010/011 | Quadro e calendário <= 400 ms p95; marcação em <= 60 s nos outros aparelhos | Teste de carga e com dois clientes | k6 e teste de integração em dev |
 | RNF-DISP-010 | Lembrete em até 60 s, sem repetir | Métrica própria e lembrete sintético | Alarme em IaC; sintético em dev |
 | RNF-DISP-011 | Agendas de fora atualizadas e isoladas | Agenda de prova e provedor fora do ar | Integração em dev; Vitest no PR |
 | RNF-I18N-011 | Dia certo em qualquer fuso | Testes por exemplos e propriedades | Vitest no PR |
 | RNF-PRIV-018/019 | Conteúdo mínimo de agendas de fora e de notificações | Teste do que é gravado, apagado e enviado | Vitest no PR; inspeção em aparelho antes da loja |
-| RNF-SEG-016/017 | Credenciais cifradas; busca de link sem alcançar a rede interna | Teste de contrato, varredura de log, endereços proibidos | Vitest no PR; varredura agendada |
+| RNF-SEG-021/022 | Credenciais cifradas; busca de link sem alcançar a rede interna | Teste de contrato, varredura de log, endereços proibidos | Vitest no PR; varredura agendada |
 | RNF-CUSTOS-012 | Custo por família dentro da estimativa | Medição por tag com carga simulada | Revisão mensal |
 | RNF-USAB-014 | Marcar em um toque, acessível | Teste de interface e de acessibilidade | Testes de componente; auditoria manual |
 | RNF-USAB-015 | Apresentação que se pula em um toque e não se repete | Teste de interface; conferência dos textos | Testes de componente; schema do artefato |

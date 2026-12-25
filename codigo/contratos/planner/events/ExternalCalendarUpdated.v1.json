@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/planner/events/ExternalCalendarUpdated.v1.json",
+  "title": "ExternalCalendarUpdated",
+  "description": "Escolhas de uma agenda conectada mudaram. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-ExternalCalendarUpdated",
+    "service": "planner",
+    "type": "mfp.planner.ExternalCalendarUpdated.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções"
+    ],
+    "requirements": [
+      "RF-TAR-AGENDA-003"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "calendarId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "detail": {
+      "type": "string",
+      "enum": [
+        "full",
+        "busyOnly"
+      ],
+      "description": "Tudo ou só ocupado (RN-TAR-AGENDA-006)."
+    }
+  },
+  "required": [
+    "calendarId",
+    "enabled",
+    "detail"
+  ]
+}

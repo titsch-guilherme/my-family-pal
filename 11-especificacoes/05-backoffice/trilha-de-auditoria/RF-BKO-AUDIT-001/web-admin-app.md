@@ -7,8 +7,8 @@ rf: RF-BKO-AUDIT-001
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/trilha-de-auditoria/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: 4a8324183321750e
-atualizado: 2026-12-23
+base: 23f522102a6ce915
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-AUDIT-001 · web-admin-app — Registrar leituras e ações de todos os canais
@@ -54,7 +54,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [Trilha](../../../../05-design/telas/3-aprovado/backoffice/Trilha/README.md) | `lista`, `filtrada`, `exportar` | compact, medium, expanded, large | [Trilha.dc.html](../../../../05-design/telas/3-aprovado/backoffice/Trilha/Trilha.dc.html) | 3-aprovado |
+| [Trilha](../../../../05-design/telas/3-aprovado/backoffice/Trilha/README.md) | `lista`, `filtrada`, `exportar`, `proprias` | compact, medium, expanded, large | [Trilha.dc.html](../../../../05-design/telas/3-aprovado/backoffice/Trilha/Trilha.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -111,6 +111,17 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1013** (2026-12-23): **As funções próprias do backoffice ficam no `servico-backoffice`, um pacote com duas Lambdas.** Uma atende os commands e pode mudar o pool; a outra atende as queries e só lê. Não há projeção nem outbox: o dado é o próprio pool do Cognito, lido em toda chamada, para o papel novo e a desativação valerem na hora. A ta…
 - **DEC-1014** (2026-12-23): **A trilha do backoffice começa numa tabela da conta do ambiente** (`mfp-<env>-backoffice-audit`), em que as funções só podem acrescentar registros, com 2 anos de retenção. Quem administra a conta ainda consegue apagá-la, então ela não cumpre a imutabilidade do `RN-BKO-AUDIT-004`. O backoffice não vai a prod antes d…
 - **DEC-1018** (2026-12-24): **Convidar de novo o e-mail de um operador desativado o reativa.** A tabela de estados aprovada prevê a volta por "novo convite", e não havia operação para isso. O `AdminInviteOperator` serve aos dois casos, sem contrato novo: a conta volta com o mesmo `operatorId` e histórico, com o nome e o papel do convite, e cad…
+- **DEC-1200** (2026-12-24): (Faixa DEC-1200 a DEC-1219 da implementação do backoffice.) **O painel do backoffice em dev fica em `admin.dev.my-family-pal.com`, num app próprio do Amplify Hosting, até o CloudFront ser liberado.** É a mesma ponte da landing e do `web-app`, com a API de gestão na mesma origem (`/api`), CSP que só fala com o pool d…
+- **DEC-1204** (2026-12-24): **A aderência da tela Operadores é medida sem as partes do protótipo que ainda não foram construídas.** Lotes, Trilha e a aba "Clientes MCP e API" ficam em `prototipo_ocultar` no roteiro de captura do módulo 05. Sem isso, 6 das 20 capturas ficam entre 94,3% e 94,7%, sem divergência localizada. Cada seletor sai quand…
+- **DEC-1206** (2026-12-24): **A trilha mostra o que o contrato devolve, em linguagem simples.** Cada operação tem um texto no catálogo (`opsAudit.op…`); sem texto, aparece o nome dela. O pedido e o desfecho de um comando contam como um evento, e um pedido sem desfecho aparece como "não concluída". O alvo se escolhe entre os que já apareceram o…
+- **DEC-1410** (2026-12-24): **Cada módulo decide sozinho se o dado sensível está revelado.** Alimentação e saúde guardam uma cópia da revelação, por membro e operador, que expira junto com os 30 minutos; sem ela, a consulta nem lê o dado. A tela só consulta a saúde depois da revelação e tenta de novo por até 15 segundos enquanto a cópia chega.… _(vigente, a revisar pelo responsável)_
+- **DEC-1442** (2026-12-24): **A aderência da tela Uso do assistente é medida sem as partes do protótipo que ainda não foram construídas.** Lotes, Trilha e as abas "Acesso ao MCP", "Pausas e alertas" e "Confirmações" ficam em `prototipo_ocultar` no roteiro de captura do módulo 05. Sem isso, 11 das 18 capturas ficam entre 89,4% e 94,8%. Cada sel…
+- **DEC-1461** (2026-12-24): **O `mcp-backoffice` não guarda estado: a prévia e a confirmação são as da API de gestão.** A API já cria, guarda e gasta o `confirmationId` em todos os canais (DEC-181), então a tabela `mcp-confirmations` do ADR-0062 §1 não é criada. O servidor decide só a etapa: sem `confirmationId`, a chamada vai sempre como prév…
+- **DEC-1463** (2026-12-24): **O escopo do token do MCP do backoffice é `<endereço do MCP>/use`, e não `admin-api/mcp`.** Precisa os itens 2 e 3 do ADR-0062 (a API de gestão passa a aceitar esse mesmo token), pelo mesmo motivo da DEC-947: os clientes do Claude mandam o endereço do MCP como destino, e o Cognito só grava o destino no token quando…
+- **DEC-1464** (2026-12-24): **A aprovação de uma ação do MCP fica na própria confirmação da API de gestão, e exige passkey usada depois do pedido.** A prévia de uma ação que pede passkey guarda, por 5 minutos, o cliente, o alvo, o efeito e o motivo; `AdminApproveActionRequest` marca essa confirmação, e só ela, como aprovada. Um login anterior…
+- **DEC-1467** (2026-12-24): **O PR da página de aprovação entra com três casos do `RF-BKO-ACESSO-004` adiados, só no painel.** A página entrega o C04 (pelo MCP), e por isso o portão cobra o RF inteiro. C01 (excluir conta pede a passkey), C02 (passkey recente não pede de novo) e C03 (bloquear um usuário não pede), com as capturas `bko-entrar-re…
+- **DEC-1469** (2026-12-24): **A lista de ferramentas do MCP do backoffice usa os papéis que a API de gestão devolve em `AdminGetMyOperator`, e não os do token.** Em `dev`, o primeiro cliente real conectou e recebeu zero ferramentas: a lista era filtrada pelo `cognito:groups` do token, que não trouxe nenhum papel. A API já lê os papéis do pool…
+- **DEC-1489** (2026-12-24): **A medida da DEC-1204 vale também para as fichas do usuário e da família.** No roteiro de captura do módulo 05, `prototipo_ocultar` esconde das telas `FichaUsuario` e `FichaFamilia` só as partes do protótipo que nenhum PR entregou ainda: Lotes e Trilha no menu; os botões das ações no cabeçalho e nos membros, até o…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -119,7 +130,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 | Regra | Texto |
 |---|---|
 | `RN-BKO-AUDIT-001` | **O que é registrado:** login e gestão de operadores (`RN-BKO-ACESSO-009`), busca, abertura de ficha, leitura de dados de membro, revelação de dado sensível, toda ação e todo comando de alteração, envio, aplicação e desfazer de lote, exportação de dados e consulta à própria trilha. Inclusive as tentativas recusadas. |
-| `RN-BKO-AUDIT-002` | **Campos:** operador, papel, canal (`web`, `api`, `mcp`), cliente (frontend, script, cliente MCP), operação, alvo (usuário, família, membro, item, lote), motivo, resultado (feito, recusado e o código), data e hora, id de correlação. **Nunca** os valores de dados de saúde ou de dependentes nem o termo de busca completo fora da trilha. |
+| `RN-BKO-AUDIT-002` | **Campos:** operador, papel, canal (`web`, `api`, `mcp`), cliente (frontend, script, cliente MCP), operação, alvo (usuário, família, membro, item, lote), motivo, resultado (feito, recusado ou não concluído, com o código), data e hora, id de correlação. **Nunca** os valores de dados de saúde ou de dependentes nem o termo de busca completo fora da trilha. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/05-backoffice/capacidades/trilha-de-auditoria/regras-de-negocio/README.md).
 
@@ -142,7 +153,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-admin-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm --filter @mfp/web-admin-app run "/^(typecheck|test|lint|build)$/"` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/05-backoffice/trilha-de-auditoria/RF-BKO-AUDIT-001.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-AUDIT-001 --componentes id-fam,ali,sau,admin`. Cada componente preenche as próprias linhas (`Componente` = `admin`), acrescenta a execução e, no fim, `revalidar` e `indice 05-backoffice --matriz` (`/validar-requisito`).
+- **Registro de validação:** `06-qualidade/validacoes/05-backoffice/trilha-de-auditoria/RF-BKO-AUDIT-001.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-AUDIT-001 --componentes id-fam,ali,sau,admin`. Cada componente preenche as próprias linhas (`Componente` = `admin`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-admin-app.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -157,11 +168,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Leitura pelo MCP` | `d80b0e76e57c161c` |
 | Cenário | `Revelação` | `5cbaa50f87dedebf` |
 | RN | `RN-BKO-AUDIT-001` | `b0d42645eef87fa0` |
-| RN | `RN-BKO-AUDIT-002` | `e7cc9364a024117e` |
-| Contrato | `codigo/contratos/backoffice/admin/queries/AdminSearchAuditLog.v1.json` | `40ec360770ef958c` |
+| RN | `RN-BKO-AUDIT-002` | `84207ca86d10c70f` |
+| Contrato | `codigo/contratos/backoffice/admin/queries/AdminSearchAuditLog.v1.json` | `70962c862bb78e81` |
 | Contrato | `codigo/contratos/family/admin/commands/AdminBlockUser.v1.json` | `38f7f1ff500aaa9f` |
-| Contrato | `codigo/contratos/family/admin/queries/AdminGetFamily.v1.json` | `57b3849641f9b124` |
-| Tela | `backoffice/Trilha` | `2627b8d9ac1f6748` |
+| Contrato | `codigo/contratos/family/admin/queries/AdminGetFamily.v1.json` | `ff9af9b99ce8adbe` |
+| Tela | `backoffice/Trilha` | `126142d777f65deb` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -185,3 +196,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/family/admin/queries/AdminGetFamily.v1.json` (57b38496→ff9af9b9) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/backoffice/admin/queries/AdminSearchAuditLog.v1.json` (40ec3607→70962c86); RN `RN-BKO-AUDIT-002` (e7cc9364→84207ca8); Tela `backoffice/Trilha` (2627b8d9→126142d7) |

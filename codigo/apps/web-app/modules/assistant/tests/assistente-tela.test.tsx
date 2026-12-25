@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 // Mocked cases of the Assistente screen (04-assistente-ia, conversacao) in the web-app.
+import { TO_ASSISTANT_FIELD } from '@mfp/web-navigation';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { NotInFamilyError } from '../src/domain/assistant-gateway.ts';
@@ -18,6 +19,18 @@ describe('RF-IA-CONVERSA-001 Acesso ao assistente', () => {
     await open(new ScriptedGateway(new NotInFamilyError()));
     await act(() => vi.advanceTimersByTimeAsync(8_000));
     expect(screen.getByText('Entrada do app')).toBeTruthy();
+  });
+});
+
+describe('RF-INI-RESUMO-005 Atalho para o assistente', () => {
+  it('[RF-INI-RESUMO-005] C01 Abrir o assistente pelo Início: com o foco no campo, sem enviar nada', async () => {
+    const gateway = await open(undefined, undefined, undefined, undefined, undefined, undefined, TO_ASSISTANT_FIELD);
+    expect(document.activeElement).toBe(field());
+    expect(gateway.requests).toEqual([]);
+  });
+  it('[RF-INI-RESUMO-005] pela navegação, o foco não vai para o campo', async () => {
+    await open();
+    expect(document.activeElement).not.toBe(field());
   });
 });
 
@@ -42,7 +55,7 @@ describe('RF-IA-CONVERSA-006 Sugestões iniciais conforme permissões', () => {
 });
 
 describe('RF-IA-CONVERSA-008 Falha ao executar', () => {
-  it('[RF-IA-CONVERSA-008] C01 Erro do serviço: a mensagem do catálogo e "Tentar de novo", que pede outra vez', async () => {
+  it('[RF-IA-CONVERSA-008] C01 Erro do serviço: a mensagem do catálogo e "Tentar de novo", que pede outra vez no lugar da que falhou', async () => {
     const gateway = await open();
     await send('registra meu peso');
     await gateway.say(STARTED, { type: 'message.failed', messageId: 'a1', notice: { type: 'notice', kind: 'error', messageKey: 'assistant.error.failed', retry: true } }, 'end');
@@ -51,6 +64,12 @@ describe('RF-IA-CONVERSA-008 Falha ao executar', () => {
     expect(gateway.requests.map((request) => request.text)).toEqual(['registra meu peso', 'registra meu peso']);
     // The failed answer already exists on the service: the same id would only repeat it.
     expect(gateway.requests[1]?.clientMessageId).not.toBe(gateway.requests[0]?.clientMessageId);
+    expect(screen.getAllByText('registra meu peso')).toHaveLength(1);
+    expect(screen.queryByRole('alert')).toBeNull();
+    // The service answers in the place of the attempt that failed.
+    await gateway.say(STARTED, { type: 'text.delta', messageId: 'a1', partIndex: 0, delta: 'Registrado.' }, DONE, 'end');
+    expect(screen.getByText('Registrado.')).toBeTruthy();
+    expect(screen.getAllByText('registra meu peso')).toHaveLength(1);
   });
 });
 
@@ -272,6 +291,23 @@ describe('RF-IA-LIMITES-010 Permissões atuais a cada pedido', () => {
     });
     // "Você não faz mais parte da família…" is shown by the entry of the app (module 01).
     expect(screen.getByText('Entrada do app')).toBeTruthy();
+  });
+});
+
+describe('RF-IA-LIMITES-014 Limites em temas de saúde', () => {
+  it('[RF-IA-LIMITES-014] C02 Aviso de emergência: antes da resposta, e também quando o pedido é recusado', async () => {
+    const emergency = { type: 'part.added', messageId: 'a1', partIndex: 0, part: { type: 'notice', kind: 'safety', messageKey: 'assistant.safety.emergency' } } as const;
+    const text = 'Se for uma emergência, procure atendimento médico agora.';
+    const gateway = await open();
+    await send('estou com dor no peito quando corro, o que eu faço?');
+    await gateway.say(STARTED, emergency, { type: 'text.delta', messageId: 'a1', partIndex: 1, delta: 'Não posso avaliar sintomas.' }, DONE, 'end');
+    const notice = screen.getByText(text);
+    expect(notice.compareDocumentPosition(screen.getByText('Não posso avaliar sintomas.')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    await send('e a dor voltou agora');
+    await gateway.say({ ...emergency, messageId: 'a2' }, { type: 'message.failed', messageId: 'a2', notice: { type: 'notice', kind: 'limit', messageKey: 'assistant.error.rate' } }, 'end');
+    expect(screen.getAllByText(text)).toHaveLength(2);
+    expect(screen.getByText('Muitos pedidos em pouco tempo. Tente de novo em instantes.')).toBeTruthy();
   });
 });
 

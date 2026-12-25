@@ -3,7 +3,8 @@ import type { OperatorDirectory } from '../../domain/operator-directory.ts';
 
 const EIGHT_HOURS_MS = 8 * 60 * 60_000;
 
-/** Set to `inactive` in the tab to see the refusal of an account without access (audit captures). */
+/** In the tab, for the audit captures: `inactive` is an account without access; `support`, an operator without the area Operadores;
+ * `read-only`, one who only reads. */
 const ACCESS_KEY = 'mfp.fake.operator-access';
 
 /** Persona of the approved prototypes: synthetic data. */
@@ -11,7 +12,10 @@ export function createFakeOperatorDirectory(operator: Partial<Operator> = {}): O
   const sessionExpiresAt = new Date(Date.now() + EIGHT_HOURS_MS);
   return {
     async current() {
-      if (sessionStorage.getItem(ACCESS_KEY) === 'inactive') return { status: 'inactive' };
+      const access = sessionStorage.getItem(ACCESS_KEY);
+      if (access === 'inactive') return { status: 'inactive' };
+      if (access === 'support') return { status: 'active', operator: { name: 'Bia', roles: ['support'], sessionExpiresAt } };
+      if (access === 'read-only') return { status: 'active', operator: { name: 'Dani', roles: ['read-only'], sessionExpiresAt } };
       return { status: 'active', operator: { name: 'Rafa', roles: ['platform-admin'], sessionExpiresAt, ...operator } };
     },
   };

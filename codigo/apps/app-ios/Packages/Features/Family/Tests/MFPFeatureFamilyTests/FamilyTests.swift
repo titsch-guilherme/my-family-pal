@@ -934,4 +934,6 @@ private struct LaggingRenameGateway: FamilyGateway {
     func acceptInvite(token: String, leaveCurrentFamily: Bool) async throws { try await base.acceptInvite(token: token, leaveCurrentFamily: leaveCurrentFamily) }
     func registerUserAccount(termsVersion: String) async throws { try await base.registerUserAccount(termsVersion: termsVersion) }
     func deleteUserAccount() async throws { try await base.deleteUserAccount() }
+    func getTrainingDefaults(_ familyId: String, memberId: String) async throws -> TrainingDefaults { try await base.getTrainingDefaults(familyId, memberId: memberId) }
+    func setTrainingDefaults(_ familyId: String, memberId: String, _ defaults: TrainingDefaults) async throws { try await base.setTrainingDefaults(familyId, memberId: memberId, defaults) }
 }

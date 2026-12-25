@@ -9,9 +9,12 @@ const LABELS: Readonly<Record<ModuleId, () => string>> = {
   foods: () => t.nav.foods,
   recipes: () => t.nav.recipes,
   menu: () => t.nav.menu,
+  tasks: () => t.tasks.title,
   workouts: () => t.nav.workouts,
   goals: () => t.nav.goals,
   assistant: () => t.nav.assistant,
+  // Never named on screen: the tour that does not load simply does not open.
+  onboarding: () => t.nav.home,
 };
 
 export const moduleLabel = (id: ModuleId): string => LABELS[id]();

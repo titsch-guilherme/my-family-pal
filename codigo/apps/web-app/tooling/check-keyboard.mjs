@@ -27,6 +27,11 @@ const check = (name, ok, detail) => {
 const open = async (route, { width = 390, height = 844, scale = 1 } = {}) => {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale, locale: 'pt-BR', hasTouch: true, isMobile: true });
   const page = await context.newPage();
+  // The module tour (09-onboarding) would open over the Home of a clean browser.
+  await page.addInitScript(() => {
+    const seen = Object.fromEntries(['family', 'nutrition', 'health', 'tasks-calendar', 'assistant'].map((id) => [id, 9999]));
+    localStorage.setItem('mfp.onboarding.seen', JSON.stringify({ version: 1, seen }));
+  });
   await page.addInitScript(() => {
     let keyboard = 0;
     const viewport = Object.assign(new EventTarget(), { offsetTop: 0, scale: 1 });
@@ -152,8 +157,9 @@ for (const [width, height, keyboard] of [[360, 640, 300], [320, 568, 260], [375,
 }
 {
   // On the web the larger font is the browser's zoom (RNF-USAB-005): 200% on a 640 px window leaves 320 px for the page.
+  // With more than five destinations, "Mais" (a button) is the fifth item of the bar.
   const page = await open('family', { width: 640 / 2, height: 1136 / 2, scale: 2 });
-  const labels = await page.locator('.mfp-tab-bar a').evaluateAll((links) =>
+  const labels = await page.locator('.mfp-tab-bar a, .mfp-tab-bar button').evaluateAll((links) =>
     links.map((a) => {
       const walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT);
       let node = walker.nextNode();

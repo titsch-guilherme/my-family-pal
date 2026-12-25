@@ -1,0 +1,109 @@
+// Local composition of the management operations (ADR-0067): only `server.ts`, `main/local.ts` and the tests of a service may
+// import it. The build of the services fails if it reaches a Lambda bundle.
+import type { ClaimsSource } from '../http/session-hook.ts';
+import type { Operator } from '../operator.ts';
+import type { AuditRecord, AuditWriter, CallCounter, Confirmation, ConfirmationStore, OperatorAccounts } from '../ports.ts';
+import type { Reveals } from '../reveal.ts';
+
+/** Header (JSON) with the claims of the access token in local runs and tests. */
+export const DEV_CLAIMS_HEADER = 'x-dev-operator-claims';
+export const LOCAL_WEB_CLIENT = 'local-web-admin-app';
+/** Client of the local `mcp-backoffice`. */
+export const LOCAL_MCP_CLIENT = 'local-mcp';
+
+export const headerClaims: ClaimsSource = (request) => {
+  const raw = request.headers[DEV_CLAIMS_HEADER];
+  if (typeof raw !== 'string') return undefined;
+  try {
+    return JSON.parse(raw) as Record<string, unknown>;
+  } catch {
+    return undefined;
+  }
+};
+
+/** Value of the header for an operator who signed in at `signedInAt`. */
+export const devClaims = (operatorId: string, signedInAt: Date, clientId = LOCAL_WEB_CLIENT): string =>
+  JSON.stringify({ sub: operatorId, client_id: clientId, token_use: 'access', auth_time: String(Math.floor(signedInAt.getTime() / 1000)) });
+
+const operator = (operatorId: string, name: string, roles: Operator['roles']): Operator => ({
+  operatorId,
+  name,
+  email: `${operatorId}@my-family-pal.com`,
+  roles,
+  status: 'active',
+  totp: true,
+  invitedAt: undefined,
+});
+
+/** The people of the approved prototypes of the backoffice. */
+export const LOCAL_OPERATORS: ReadonlyArray<Operator> = [
+  operator('rafa', 'Rafa', ['platform-admin']),
+  operator('bia', 'Bia', ['support']),
+  operator('caio', 'Caio', ['catalog-curator']),
+];
+
+export const localOperatorAccounts: OperatorAccounts = {
+  ofAccount: (subject) => Promise.resolve(LOCAL_OPERATORS.find((o) => o.operatorId === subject)),
+};
+
+export class MemoryAuditWriter implements AuditWriter {
+  readonly records: AuditRecord[] = [];
+
+  append(record: AuditRecord): Promise<void> {
+    this.records.push(record);
+    return Promise.resolve();
+  }
+}
+
+export class MemoryCallCounter implements CallCounter {
+  readonly #counts = new Map<string, number>();
+
+  add(subject: string, now: Date): Promise<{ readonly inSecond: number; readonly inDay: number }> {
+    const instant = now.toISOString();
+    return Promise.resolve({ inSecond: this.#count(`${subject}#${instant.slice(0, 19)}`), inDay: this.#count(`${subject}#${instant.slice(0, 10)}`) });
+  }
+
+  #count(key: string): number {
+    const count = (this.#counts.get(key) ?? 0) + 1;
+    this.#counts.set(key, count);
+    return count;
+  }
+}
+
+export class MemoryConfirmationStore implements ConfirmationStore {
+  readonly #confirmations = new Map<string, Confirmation>();
+
+  async save(confirmation: Confirmation): Promise<void> {
+    this.#confirmations.set(confirmation.id, confirmation);
+  }
+
+  async find(id: string, operatorId: string, now: Date): Promise<Confirmation | undefined> {
+    const saved = this.#confirmations.get(id);
+    return saved?.operatorId === operatorId && saved.expiresAt > now ? saved : undefined;
+  }
+
+  async approve(id: string, operatorId: string, now: Date): Promise<boolean> {
+    const saved = await this.find(id, operatorId, now);
+    if (!saved?.approval) return false;
+    await this.save({ ...saved, approval: { ...saved.approval, approved: true } });
+    return true;
+  }
+
+  async consume(id: string, operatorId: string, fingerprint: string, now: Date, { approved = false } = {}): Promise<boolean> {
+    const saved = await this.find(id, operatorId, now);
+    const valid = saved?.fingerprint === fingerprint && (!approved || saved.approval?.approved === true);
+    return valid && this.#confirmations.delete(id);
+  }
+}
+
+export class MemoryReveals implements Reveals {
+  readonly #open = new Map<string, Date>();
+
+  open(familyId: string, memberId: string, operatorId: string, until: Date): void {
+    this.#open.set(`${familyId}|${memberId}|${operatorId}`, until);
+  }
+
+  until(familyId: string, memberId: string, operatorId: string): Promise<Date | undefined> {
+    return Promise.resolve(this.#open.get(`${familyId}|${memberId}|${operatorId}`));
+  }
+}

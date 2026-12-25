@@ -7,7 +7,7 @@ import type { ToolOutcome } from '../ports/tools.ts';
 
 export interface Actor {
   readonly caller: Pick<Caller, 'userId'>;
-  readonly member: MemberContext;
+  readonly member: Omit<MemberContext, 'familyName'>;
   readonly conversationId: string;
 }
 
@@ -16,6 +16,7 @@ export type WriteAction = (actionId: string, entry: ActionEntry) => Promise<void
 
 export interface ActionRecorder {
   readonly newId: () => string;
+  readonly now: () => Date;
   readonly write: WriteAction;
 }
 

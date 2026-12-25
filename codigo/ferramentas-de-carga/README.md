@@ -6,6 +6,7 @@ Geradores dos artefatos de carga dos catálogos base (ADR-0074). Cada pasta é u
 |---|---|---|---|
 | Exercícios (ART-EXERCICIOS) | [`exercicios/`](exercicios/) | `servico-saude` e os três apps | Arquivo no git, embutido nos apps e lido pelo serviço (`DEC-550`) |
 | Alimentos (`CATALOG#base`) | [`alimentos/`](alimentos/) | `servico-alimentacao` | Lambda `base-catalog-load`, chamada por um CDK Trigger no deploy (`DEC-540`) |
+| Receitas (`CATALOG#recipes-base`) | [`receitas/`](receitas/) | `servico-alimentacao` | A mesma Lambda `base-catalog-load`, depois dos alimentos (`DEC-1672`) |
 
 ## Alimentos
 
@@ -16,7 +17,32 @@ Geradores dos artefatos de carga dos catálogos base (ADR-0074). Cada pasta é u
 node codigo/ferramentas-de-carga/alimentos/gerar.ts --fontes <pasta dos zips> --versao 2026-12-14.1
 ```
 
-3. Confira o `relatorio.md` e rode os testes do `servico-alimentacao` (`rf-ali-alimento-017`). O mesmo artefato vai para `dev` no merge e para `prod` no deploy aprovado.
+3. Confira o `relatorio.md` e rode os testes do `servico-alimentacao` (`rf-ali-alimento-017`, `busca-relevancia`). O mesmo artefato vai para `dev` no merge e para `prod` no deploy aprovado.
+
+O nome em pt-BR de cada item vem de tradução automática do nome inteiro (ADR-0075, `DEC-346`, `DEC-1561`): o gerador usa o mesmo `exercicios/traduzir.swift` dos exercícios (Translation da Apple, no aparelho; macOS 26 ou mais novo com o pacote pt-BR), traduz só o que ainda não está em `alimentos/traducoes.pt-BR.json` e marca o item `translation: machine` até a revisão por amostra. A tradução automática trocava centenas de alimentos (vitela virava vinho); em 2026-12-24 o cache inteiro foi refeito por um glossário revisto termo a termo, separado pelas vírgulas do nome, com concordância de gênero e número, e as marcas ficaram em inglês. Os testes `busca-relevancia` guardam as buscas de referência. Um item novo ainda passa pela tradução automática: confira o nome antes de publicar. Para corrigir uma tradução, mude o cache e refaça o artefato sem baixar o USDA de novo:
+
+```bash
+node codigo/ferramentas-de-carga/alimentos/gerar.ts --do-artefato --versao AAAA-MM-DD.N
+```
+
+`--do-artefato` lê os itens do `artefato/alimentos-base.jsonl.gz` atual e os descartes do `relatorio.md` anterior.
+
+## Receitas
+
+A planilha do responsável fica fora do repositório (`DEC-521`): só o nome genérico do prato, o rendimento e os ingredientes com quantidade entram no artefato.
+
+```bash
+node codigo/ferramentas-de-carga/receitas/gerar.ts --planilha <arquivo .xlsx> --versao AAAA-MM-DD.N
+```
+
+O gerador liga cada ingrediente a um alimento do artefato de alimentos que está no repositório. O que não casa vai para a lista para revisão do `artefato/relatorio.md`, e a receita não entra. Para corrigir, mude um destes arquivos e gere uma versão nova; o artefato não se edita à mão:
+
+| Arquivo em `receitas/` | O que diz |
+|---|---|
+| `pareamentos.json` | Que alimento é cada ingrediente e quanto pesa uma medida (dente, maço, unidade) que o USDA não tem |
+| `pratos.json` | O nome genérico de cada prato em pt-BR e en-US, os nomes que ele tem na planilha e o rendimento, quando a planilha não o dá em porções |
+
+Confira o relatório e rode os testes `rf-ali-receita-011` do `servico-alimentacao`.
 
 ## Exercícios
 

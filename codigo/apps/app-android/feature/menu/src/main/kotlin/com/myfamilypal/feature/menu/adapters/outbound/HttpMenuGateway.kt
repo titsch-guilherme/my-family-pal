@@ -19,6 +19,7 @@ import com.myfamilypal.core.contracts.ListFamilyMembersResponse
 import com.myfamilypal.core.contracts.MenuSlotDto
 import com.myfamilypal.core.contracts.MyContextDto
 import com.myfamilypal.core.contracts.NutritionContracts as N
+import com.myfamilypal.core.contracts.FoodDetailDto
 import com.myfamilypal.core.contracts.RecipeDetailDto
 import com.myfamilypal.core.contracts.RecipePageDto
 import com.myfamilypal.core.contracts.ServingChangeDto
@@ -29,6 +30,7 @@ import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.networking.ReadYourWrites.Companion.withMinVersion
 import com.myfamilypal.feature.menu.domain.Coverage
+import com.myfamilypal.feature.menu.domain.FoodServing
 import com.myfamilypal.feature.menu.domain.Macros
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.Member
@@ -46,6 +48,7 @@ import com.myfamilypal.feature.menu.domain.ServingChange
 import com.myfamilypal.feature.menu.domain.Slot
 import com.myfamilypal.feature.menu.domain.WeeklyMenu
 import java.time.LocalDate
+import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -80,7 +83,7 @@ class HttpMenuGateway @Inject constructor(private val api: ApiClient, private va
     override suspend fun generateMenu(familyId: String, weekStart: LocalDate, replaceExisting: Boolean, includeLateSnack: Boolean) =
         api.command<GenerateWeeklyMenuBody, CommandResult<GenerateWeeklyMenuResult>>(
             N.generateWeeklyMenu,
-            GenerateWeeklyMenuBody(familyId, weekStart.toString(), replaceExisting, GenerateMenuOptionsDto(includeLateSnack)),
+            GenerateWeeklyMenuBody(familyId, weekStart.toString(), replaceExisting, GenerateMenuOptionsDto(includeLateSnack), appLocale()),
         ).map { it.result.warnings }
 
     override suspend fun updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String?, servings: List<ServingChange>): MfpResult<Unit> {
@@ -122,6 +125,11 @@ class HttpMenuGateway @Inject constructor(private val api: ApiClient, private va
             RecipeInfo(r.recipeId, r.name, meals(r.meals), r.allergens.orEmpty(), r.notForDiets.orEmpty(), sources)
         }
 
+    override suspend fun getFood(familyId: String, foodId: String) =
+        api.query<FoodDetailDto>(N.getFood, mapOf("familyId" to familyId, "foodId" to foodId)).map { f ->
+            RecipeInfo(f.foodId, f.name, meals(f.menuMeals), f.allergens.orEmpty(), f.notForDiets.orEmpty())
+        }
+
     override suspend fun getRestrictions(familyId: String, memberId: String) =
         api.query<DietaryRestrictionsDto>(N.getDietaryRestrictions, mapOf("familyId" to familyId, "memberId" to memberId)).map<DietaryRestrictionsDto, MemberRestrictions?> {
             MemberRestrictions(memberId, it.diet, it.restrictions, it.excludedAllergens)
@@ -146,8 +154,11 @@ private fun WeeklyMenuDto.toDomain() = WeeklyMenu(
     includeLateSnack = includeLateSnack == true,
     meals = meals.mapNotNull { m ->
         val meal = Meal.of(m.meal) ?: return@mapNotNull null
-        MenuMeal(LocalDate.parse(m.date), meal, m.recipeId, m.recipeName, m.servings.map { MenuServing(it.memberId, it.servings, it.manual == true) }, m.perServing.let { Macros(it.kcal, it.proteinG, it.carbsG, it.fatG) })
+        MenuMeal(LocalDate.parse(m.date), meal, m.recipeId, m.recipeName, m.servings.map { MenuServing(it.memberId, it.servings, it.manual == true) }, m.perServing.let { Macros(it.kcal, it.proteinG, it.carbsG, it.fatG) }, m.serving?.takeIf { m.itemKind == "food" }?.let { s -> FoodServing(s.quantity, s.measureId, s.measureName, s.baseAmount, s.baseUnit == "mL") })
     },
     coverage = coverage.map { Coverage(it.memberId, LocalDate.parse(it.date), it.percent.kcal, it.percent.protein, it.percent.carbs, it.percent.fat) },
     warnings = warnings.orEmpty(),
 )
+
+/** Language of the base items' names in the menu (DEC-1565): pt-BR unless the app runs in English, as the foods. */
+internal fun appLocale(locale: Locale = Locale.getDefault()): String = if (locale.language == "en") "en-US" else "pt-BR"

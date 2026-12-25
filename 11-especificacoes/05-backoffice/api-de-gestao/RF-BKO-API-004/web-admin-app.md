@@ -7,8 +7,8 @@ rf: RF-BKO-API-004
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/api-de-gestao/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: 55bd682ffafa6d7d
-atualizado: 2026-12-23
+base: 292797e2e67e753d
+atualizado: 2026-12-24
 ---
 
 # RF-BKO-API-004 · web-admin-app — Gerir as receitas de uma família pela API
@@ -85,7 +85,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-admin-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm --filter @mfp/web-admin-app run "/^(typecheck|test|lint|build)$/"` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/05-backoffice/api-de-gestao/RF-BKO-API-004.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-API-004 --componentes id-fam,ali,sau,admin`. Cada componente preenche as próprias linhas (`Componente` = `admin`), acrescenta a execução e, no fim, `revalidar` e `indice 05-backoffice --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-BKO-API-004.md](../../../../06-qualidade/validacoes/05-backoffice/api-de-gestao/RF-BKO-API-004.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-API-004 --componentes id-fam,ali,sau,admin`. Cada componente preenche as próprias linhas (`Componente` = `admin`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-admin-app.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -101,10 +101,10 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-BKO-API-002` | `933161c47de7b3c4` |
 | RN | `RN-BKO-API-003` | `190af76fb9438660` |
 | RN | `RN-BKO-API-004` | `5ac71c2723639dca` |
-| Contrato | `codigo/contratos/nutrition/admin/commands/AdminCreateRecipe.v1.json` | `6295844eab09c7c7` |
+| Contrato | `codigo/contratos/nutrition/admin/commands/AdminCreateRecipe.v1.json` | `7c2ed6f0ccc13d8e` |
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminDeleteRecipe.v1.json` | `4c261bf1ba785438` |
-| Contrato | `codigo/contratos/nutrition/admin/commands/AdminUpdateRecipe.v1.json` | `accc12c06305e47b` |
-| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetRecipe.v1.json` | `0f10a52f7eeefd7b` |
+| Contrato | `codigo/contratos/nutrition/admin/commands/AdminUpdateRecipe.v1.json` | `7ae7c4c6c38a69af` |
+| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetRecipe.v1.json` | `11da8e300c33c822` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminSearchRecipes.v1.json` | `183cb8e9f3285797` |
 <!-- gerado:fim -->
 
@@ -119,3 +119,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/commands/AdminCreateRecipe.v1.json` (6295844e→eb4c5210); Contrato `codigo/contratos/nutrition/admin/commands/AdminUpdateRecipe.v1.json` (accc12c0→7c60c88b) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/commands/AdminCreateRecipe.v1.json` (eb4c5210→7c2ed6f0); Contrato `codigo/contratos/nutrition/admin/commands/AdminUpdateRecipe.v1.json` (7c60c88b→7ae7c4c6); Contrato `codigo/contratos/nutrition/admin/queries/AdminGetRecipe.v1.json` (0f10a52f→11da8e30) |

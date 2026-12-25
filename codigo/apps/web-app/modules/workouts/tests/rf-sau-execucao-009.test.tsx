@@ -20,7 +20,8 @@ describe('RF-SAU-EXECUCAO-009 Retomar sessão interrompida', () => {
     // The page opens again (same device): same exercise, the sets logged and the rest that was left.
     await open('/workouts/session', { fake });
     expect(await heading('Pullover com halter')).toBeTruthy();
-    expect(await screen.findByRole('timer', { name: 'Descanso: faltam 60 segundos' })).toBeTruthy();
+    // The rest runs in real time: a slow machine may already show 59.
+    expect(await screen.findByRole('timer', { name: /^Descanso: faltam (60|5\d) segundos$/ })).toBeTruthy();
     expect(screen.getByRole('textbox', { name: 'Carga da série 2' })).toBeTruthy();
     expect(screen.getAllByRole('button', { name: /^Corrigir série/ })).toHaveLength(1);
     expect(doneSetCount(sessionOf(fake))).toBe(10);

@@ -31,16 +31,16 @@ async function renderApp(path: string, options: { anonymous?: boolean } = {}) {
 }
 
 describe('app composition', () => {
-  it('registers the three modules with a sorted menu', () => {
-    expect(ADMIN_MODULES.map((m) => m.module.id)).toEqual(['users-families', 'catalog', 'assistant-monitoring']);
-    expect(adminNavEntries().map((e) => e.to)).toEqual(['/families', '/catalog', '/assistant-monitoring']);
+  it('registers the modules with a sorted menu', () => {
+    expect(ADMIN_MODULES.map((m) => m.module.id)).toEqual(['users-families', 'catalog', 'assistant-monitoring', 'audit', 'operator-access']);
+    expect(adminNavEntries(ADMIN_MODULES, { roles: ['platform-admin'] }).map((e) => e.to)).toEqual(['/families', '/catalog', '/assistant-monitoring', '/audit', '/operators']);
   });
 
   it('root redirects to users and families, with side navigation', async () => {
     await renderApp('/');
-    expect(await screen.findByRole('heading', { name: 'Usuários e famílias' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Busca' })).toBeTruthy();
     const nav = screen.getByRole('navigation', { name: 'Navegação do backoffice' });
-    expect(nav.textContent).toContain('Catálogo base');
+    expect(nav.textContent).toBe('My Family PalBackoffice · localBuscaCatálogoUso do assistenteTrilhaOperadoresRRafaAdministrador da plataformaSair');
   });
 
   it('mounts the placeholder modules', async () => {
@@ -48,7 +48,7 @@ describe('app composition', () => {
     expect(await screen.findByText(/1200 alimentos/)).toBeTruthy();
     cleanup();
     await renderApp('/assistant-monitoring');
-    expect(await screen.findByText(/320 ações/)).toBeTruthy();
+    expect(await screen.findByText('USD 412,80')).toBeTruthy();
   });
 
   it('an anonymous visitor goes to login', async () => {

@@ -29,7 +29,7 @@ const setup = (pageSize?: number) => {
     ],
     pageSize,
   );
-  return { table, repository: new DynamoConversationRepository(table, 'agente') };
+  return { table, repository: new DynamoConversationRepository(table, 'agente', 'agente-shared') };
 };
 const updatedAfter = '2026-09-09T00:00:00.000Z';
 
@@ -119,6 +119,19 @@ describe('one request of a conversation', () => {
     expect(await repository.startTurn('g', turn('new', 2, 1))).toEqual({ state: 'started' });
   });
 
+  it('a new attempt takes the place of the failed one, and never of an answer that came', async () => {
+    const { repository } = setup();
+    await repository.startTurn('g', turn('new', 1, 0, 'oi'));
+    await repository.finishTurn('g', 'new', answer('m1-2', 'failed'), { updatedAt: at(1) });
+    const again = (n: number, minute: number): NewTurn => ({ ...turn('new', 1, minute), clientMessageId: `client-${n}` });
+    expect(await repository.startTurn('g', again(2, 2))).toEqual({ state: 'started' });
+    await repository.finishTurn('g', 'new', answer('m1-2', 'complete'), { updatedAt: at(3) });
+    expect(await repository.startTurn('g', again(3, 4))).toEqual({ state: 'busy' });
+    expect((await repository.find('g', 'new'))?.messages).toMatchObject([{ messageId: 'm1-1' }, { messageId: 'm1-2', state: 'complete' }]);
+    // The first one sent again finds the answer there is.
+    expect(await repository.findSent('g', 'client-1')).toEqual({ conversationId: 'new', messageId: 'm1-2' });
+  });
+
   it('a request that never finished holds the conversation only until its deadline', async () => {
     const { repository } = setup();
     await repository.startTurn('g', turn('b', 1, 0));
@@ -197,6 +210,36 @@ describe('one request of a conversation', () => {
     expect(await repository.findAction('g', 'p2')).toBeUndefined();
   });
 
+  it('waits again for a proposal that was not saved, unless the conversation went on', async () => {
+    const { repository } = setup();
+    const action = { pendingActionId: 'p1', conversationId: 'b', messageId: 'm1-2', familyId: 'f', actor: { memberId: 'guilherme', displayName: 'Guilherme', role: 'admin' }, steps: [], expiresAt: at(5), state: 'pending' } as const;
+    await repository.startTurn('g', turn('b', 1, 0));
+    await repository.finishTurn('g', 'b', answer('m1-2', 'complete'), { updatedAt: at(1), pendingAction: action });
+    const confirmed = { ...action, state: 'confirmed' } as const;
+    expect(await repository.decideAction('g', confirmed, answer('m1-2', 'complete'))).toBe(true);
+    await repository.finishAction('g', action, answer('m1-2', 'complete'), at(1));
+    expect((await repository.find('g', 'b'))?.pendingActionId).toBe('p1');
+
+    expect(await repository.decideAction('g', confirmed, answer('m1-2', 'complete'))).toBe(true);
+    await repository.startTurn('g', turn('b', 2, 2));
+    await repository.finishAction('g', action, answer('m1-2', 'complete'), at(1));
+    expect((await repository.find('g', 'b'))?.pendingActionId).toBeUndefined();
+    expect(await repository.findAction('g', 'p1')).toMatchObject({ state: 'pending' });
+  });
+
+  it('marks as undone only the card of that action', async () => {
+    const { table, repository } = setup();
+    const card = (actionId: string) => ({ type: 'result_card', domain: 'health', title: actionId, actionId, undo: { state: 'available' } }) as const;
+    await repository.startTurn('g', turn('b', 1, 0));
+    await repository.finishTurn('g', 'b', { ...answer('m1-2', 'complete'), parts: [{ type: 'text', text: 'Pronto.' }, card('a1'), card('a2')] }, { updatedAt: at(1) });
+    await repository.markUndone('g', 'b', 'a2');
+    expect((await repository.find('g', 'b'))?.messages.at(-1)?.parts).toEqual([{ type: 'text', text: 'Pronto.' }, card('a1'), { ...card('a2'), undo: { state: 'done' } }]);
+    const before = structuredClone(table.items);
+    await repository.markUndone('g', 'b', 'unknown');
+    await repository.markUndone('m', 'b', 'a1');
+    expect(table.items).toEqual(before);
+  });
+
   it('deletes the actions of the conversation and keeps those of the others', async () => {
     const { table, repository } = setup();
     const stored = (id: string, conversationId: string, PK = 'USER#g') => ({ PK, SK: `ACTION#${id}`, pendingActionId: id, conversationId });
@@ -215,9 +258,55 @@ describe('one request of a conversation', () => {
     expect([await usage.takeRequest('g', nextMinute, quota), await usage.takeRequest('g', nextMinute, quota)]).toEqual([true, false]);
 
     expect(await usage.familyCost('f', '2026-12')).toBe(0);
-    await usage.addFamilyCost('f', '2026-12', 100);
-    await usage.addFamilyCost('f', '2026-12', 50);
+    const family = { familyId: 'f', familyName: 'F' };
+    await usage.addFamilyUse(family, now, { microUsd: 100 });
+    await usage.addFamilyUse(family, now, { microUsd: 50 });
     expect(await usage.familyCost('f', '2026-12')).toBe(150);
     expect(await usage.familyCost('f', '2027-01')).toBe(0);
+  });
+
+  it('keeps the rating in the message, and the conversation sent to the team only while it is wanted', async () => {
+    const { table, repository } = setup();
+    const at = { conversationId: 'b', messageId: '059' };
+    const shared = { ...at, messages: [], expiresAt: '2027-01-07T00:00:00.000Z' };
+    const copies = () => table.items.filter(({ SK }) => SK.startsWith('SHARED#'));
+    await repository.rate('g', { ...at, rating: 'not_helped', shared });
+    expect((await repository.find('g', 'b', 1))?.messages[0]?.rating).toBe('not_helped');
+    expect(copies()).toMatchObject([{ PK: 'USER#g', SK: 'SHARED#059', conversationId: 'b', ttl: 1_799_280_000 }]);
+    await repository.rate('g', at);
+    expect((await repository.find('g', 'b', 1))?.messages[0]).not.toHaveProperty('rating');
+    expect(copies()).toEqual([]);
+
+    // Not in the conversation of someone else, and gone with the conversation.
+    await repository.rate('m', { ...at, rating: 'helped', shared });
+    expect(copies()).toEqual([]);
+    await repository.rate('g', { ...at, rating: 'not_helped', shared });
+    await repository.delete('g', 'b');
+    expect(copies()).toEqual([]);
+  });
+
+  it('keeps the rating given while an action is being made', async () => {
+    const { repository } = setup();
+    const at = '2026-12-08T13:00:00.000Z';
+    const action = { pendingActionId: 'p', conversationId: 'b', messageId: '101', familyId: 'f', actor: { memberId: 'x', displayName: 'X', role: 'admin' as const }, steps: [], expiresAt: at, state: 'pending' as const };
+    const answer: Message = { messageId: '101', role: 'assistant', createdAt: at, state: 'streaming', parts: [] };
+    await repository.startTurn('g', { conversationId: 'b', clientMessageId: 'x', messages: [{ ...answer, messageId: '100', role: 'user', state: 'complete' }, answer], now: at, retainedAfter: updatedAfter, busyUntil: '2026-12-08T13:01:00.000Z' });
+    const shown: Message = { ...answer, state: 'complete' };
+    await repository.finishTurn('g', 'b', shown, { preview: '', updatedAt: at, pendingAction: action } as never);
+    const last = async () => (await repository.find('g', 'b', 1))?.messages[0];
+    expect(await repository.decideAction('g', { ...action, state: 'confirmed' }, { ...shown, executingUntil: at })).toBe(true);
+    expect(await last()).toMatchObject({ executingUntil: at });
+    await repository.rate('g', { conversationId: 'b', messageId: '101', rating: 'helped' });
+    await repository.finishAction('g', { ...action, state: 'done' }, { ...shown, parts: [{ type: 'text', text: 'feito' }] });
+    expect(await last()).toEqual({ ...shown, rating: 'helped', parts: [{ type: 'text', text: 'feito' }] });
+  });
+
+  it('keeps which button was touched', async () => {
+    const { repository } = setup();
+    const choice = { choiceId: 'c1', optionId: 'food-1' };
+    const at = '2026-12-08T13:00:00.000Z';
+    const sent = (messageId: string, role: Message['role']): Message => ({ messageId, role, createdAt: at, state: 'complete', parts: [], ...(role === 'user' ? { choice } : {}) });
+    await repository.startTurn('g', { conversationId: 'b', clientMessageId: 'x', messages: [sent('100', 'user'), sent('101', 'assistant')], now: at, retainedAfter: updatedAfter, busyUntil: at });
+    expect((await repository.find('g', 'b', 2))?.messages.map((each) => each.choice)).toEqual([choice, undefined]);
   });
 });

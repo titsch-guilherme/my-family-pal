@@ -69,6 +69,13 @@ describe('[RF-INI-PAINEL-004] treino de hoje', () => {
     expect((await me(h, '2026-12-12', '2026-12-12')).today).toMatchObject({ state: 'scheduled', workoutId: 'WB' });
   });
 
+  it('[RF-INI-PAINEL-004] plan by structure: the last session is the last in time, also when it came with another offset', async () => {
+    const h = await makeHarness();
+    // B at 11:30Z, said in Sao Paulo time, after the A of 10:00Z: the workout of the day is B.
+    await h.save(structured(), WA, WB, inCycle('S-B', '2026-12-08', 'WB', 3, { performedAt: '2026-12-08T08:30:00-03:00' }), inCycle('S-A', '2026-12-08', 'WA', 0, { performedAt: '2026-12-08T10:00:00Z' }));
+    expect((await me(h)).today).toMatchObject({ state: 'done', workoutId: 'WB', sessionId: 'S-B' });
+  });
+
   it('[RF-INI-PAINEL-004] an open session of the workout of the plan is in progress; one of another workout is not (INI-P-22)', async () => {
     const h = await makeHarness();
     const open = { status: 'in_progress' as const, finishedAt: null };

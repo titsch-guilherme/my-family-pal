@@ -1,7 +1,7 @@
 {
   "modulo": "05-backoffice",
-  "sha": "d18e648b7",
-  "gerado_em": "2026-12-23T19:17:34",
+  "sha": "efd9ba479",
+  "gerado_em": "2026-12-25T00:20:41",
   "tamanhos": [
     "compact",
     "medium",
@@ -33,21 +33,23 @@
     "Catalogo": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/Catalogo/Catalogo.dc.html",
       "etapa": "3-aprovado",
-      "hash": "c155eff5900eaf29",
+      "hash": "af71bcc9588d1375",
       "estados": [
         "lista",
         "editar",
         "salvo",
+        "desativar",
         "sugestoes",
+        "recusar",
         "leitura"
       ],
-      "renderizacoes": 20,
+      "renderizacoes": 28,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 87,
-        "dado": 7,
+        "catalogo": 103,
+        "dado": 5,
         "fora": 0
       },
       "bloqueios": 0
@@ -55,24 +57,28 @@
     "Entrar": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/Entrar/Entrar.dc.html",
       "etapa": "3-aprovado",
-      "hash": "51e61a8e578f94c6",
+      "hash": "ff5fc097ed875b9f",
       "estados": [
         "entrar",
         "primeiroAcesso",
         "codigoReserva",
         "recuperar",
         "autorizarCliente",
+        "aprovarAcao",
+        "acaoAprovada",
+        "acaoRecusada",
+        "pedidoInvalido",
         "reautenticar",
         "sessaoExpirada",
         "semAcesso"
       ],
-      "renderizacoes": 32,
+      "renderizacoes": 48,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 47,
-        "dado": 0,
+        "catalogo": 62,
+        "dado": 1,
         "fora": 0
       },
       "bloqueios": 0
@@ -80,9 +86,11 @@
     "FichaFamilia": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/FichaFamilia/FichaFamilia.dc.html",
       "etapa": "3-aprovado",
-      "hash": "844ffc4df0d57d5f",
+      "hash": "221e9bcaa51beee1",
       "estados": [
         "ficha",
+        "motivo",
+        "semAdministrador",
         "membro",
         "revelar",
         "revelado",
@@ -102,12 +110,12 @@
         "retomarAssistente",
         "pausaSuporte"
       ],
-      "renderizacoes": 76,
+      "renderizacoes": 84,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 153,
+        "catalogo": 154,
         "dado": 10,
         "fora": 0
       },
@@ -116,9 +124,10 @@
     "FichaUsuario": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/FichaUsuario/FichaUsuario.dc.html",
       "etapa": "3-aprovado",
-      "hash": "84bc558a04100204",
+      "hash": "fd40ed3c977efed5",
       "estados": [
         "ficha",
+        "motivo",
         "confirmarBloqueio",
         "bloqueado",
         "confirmarDesbloqueio",
@@ -135,13 +144,13 @@
         "mcpDependente",
         "mcpSuporte"
       ],
-      "renderizacoes": 64,
+      "renderizacoes": 68,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 118,
-        "dado": 13,
+        "catalogo": 122,
+        "dado": 12,
         "fora": 0
       },
       "bloqueios": 0
@@ -149,24 +158,25 @@
     "Lotes": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/Lotes/Lotes.dc.html",
       "etapa": "3-aprovado",
-      "hash": "e4fb2642f5c04c0f",
+      "hash": "c1ad74388587549b",
       "estados": [
         "lista",
         "enviar",
         "validando",
+        "recusado",
         "previa",
         "vencida",
         "aplicando",
         "aplicado",
         "desfazer"
       ],
-      "renderizacoes": 32,
+      "renderizacoes": 36,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 78,
-        "dado": 4,
+        "catalogo": 99,
+        "dado": 5,
         "fora": 0
       },
       "bloqueios": 0
@@ -174,22 +184,26 @@
     "Operadores": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
       "etapa": "3-aprovado",
-      "hash": "0ea98ccaf1460b4c",
+      "hash": "0fde62b8e6c4bebc",
       "estados": [
         "lista",
         "convidar",
+        "convidado",
         "mudarPapel",
         "papelMudado",
         "desativar",
         "desativado",
-        "clientes"
+        "redefinir",
+        "redefinido",
+        "clientes",
+        "semPermissao"
       ],
-      "renderizacoes": 28,
+      "renderizacoes": 44,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 70,
+        "catalogo": 81,
         "dado": 8,
         "fora": 0
       },
@@ -198,13 +212,14 @@
     "Trilha": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/Trilha/Trilha.dc.html",
       "etapa": "3-aprovado",
-      "hash": "0e004162b2b8a7f1",
+      "hash": "8b066feaa9960b2b",
       "estados": [
         "lista",
         "filtrada",
-        "exportar"
+        "exportar",
+        "proprias"
       ],
-      "renderizacoes": 12,
+      "renderizacoes": 16,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
@@ -218,11 +233,16 @@
     "UsoDoAssistente": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/UsoDoAssistente/UsoDoAssistente.dc.html",
       "etapa": "3-aprovado",
-      "hash": "6cc450ff4631238c",
+      "hash": "4892b37f44466918",
       "estados": [
         "painel",
         "config",
         "impacto",
+        "impactoSobe",
+        "impactoLimite",
+        "foraDaFaixa",
+        "salvo",
+        "configLeitura",
         "familias",
         "mcp",
         "mcpHistorico",
@@ -234,13 +254,13 @@
         "confirmacaoExigida",
         "retirarExigencia"
       ],
-      "renderizacoes": 52,
+      "renderizacoes": 72,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 166,
-        "dado": 9,
+        "catalogo": 193,
+        "dado": 10,
         "fora": 0
       },
       "bloqueios": 0
@@ -248,8 +268,8 @@
   },
   "resumo": {
     "telas": 9,
-    "estados": 83,
-    "renderizacoes": 332,
+    "estados": 103,
+    "renderizacoes": 412,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -260,7 +280,7 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 830,
+      "catalogo": 925,
       "dado": 62,
       "fora": 0
     }

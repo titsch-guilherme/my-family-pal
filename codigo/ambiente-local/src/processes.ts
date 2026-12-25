@@ -31,7 +31,7 @@ export interface ProcessSpec {
   readonly health: string | undefined;
 }
 
-const WEB_APP_REMOTES = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant'];
+const WEB_APP_REMOTES = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant', 'onboarding', 'tasks'];
 
 const node = (file: string) => ({ command: process.execPath, args: [path.join(LOCAL_ROOT, 'src', file)] });
 
@@ -110,7 +110,7 @@ export const processesFor = (
     env: {},
     health,
   });
-  // The web-app ports are fixed in its webpack tooling (shell 3000, remotes 3101-3109): no offset.
+  // The web-app ports are fixed in its webpack tooling (shell 3000, remotes 3101-3111): no offset.
   specs.push(webpack('shell', 'web-app-shell', 'http://127.0.0.1:3000/app/'));
   WEB_APP_REMOTES.forEach((id, index) => {
     specs.push(webpack(`modules/${id}`, `web-app-${id}`, `http://127.0.0.1:${3101 + index}/app/remotes/${id}/mf-manifest.json`));
