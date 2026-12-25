@@ -171,7 +171,8 @@
       "cenario": "C02",
       "titulo": "Valores da meta não aparecem",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "15-cobertura-da-meta-de-outro-adulto"
     },
     {
       "rf": "RF-ALI-CARDAPIO-003",
@@ -650,7 +651,8 @@
       "cenario": "C01",
       "titulo": "Hoje",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-cardapio-meta-e-diario-do-dia"
     },
     {
       "rf": "RF-ALI-CARDAPIO-011",
@@ -672,7 +674,8 @@
       "cenario": "C02",
       "titulo": "Cardápio em rascunho",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-cardapio-meta-e-diario-do-dia"
     },
     {
       "rf": "RF-ALI-CARDAPIO-011",
@@ -2863,7 +2866,8 @@
       "cenario": "C03",
       "titulo": "Dia futuro mostra o planejado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-cardapio-meta-e-diario-do-dia"
     },
     {
       "rf": "RF-ALI-DIARIO-002",
@@ -2885,7 +2889,8 @@
       "cenario": "C04",
       "titulo": "Planejado não conta como consumido",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-cardapio-meta-e-diario-do-dia"
     },
     {
       "rf": "RF-ALI-DIARIO-002",
@@ -2945,7 +2950,8 @@
       "cenario": "C01",
       "titulo": "Registro com a medida do alimento",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-medida-do-alimento-e-alergia-do-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-003",
@@ -3062,7 +3068,8 @@
       "cenario": "C06",
       "titulo": "Alimento com restrição do membro",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-medida-do-alimento-e-alergia-do-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-003",
@@ -3765,7 +3772,8 @@
       "cenario": "C02",
       "titulo": "Lanche da noite desligado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-cardapio-meta-e-diario-do-dia"
     },
     {
       "rf": "RF-ALI-DIARIO-013",
@@ -3859,7 +3867,8 @@
       "cenario": "C03",
       "titulo": "Acima da meta",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-cardapio-meta-e-diario-do-dia"
     },
     {
       "rf": "RF-ALI-DIARIO-014",
@@ -3905,7 +3914,8 @@
       "cenario": "C05",
       "titulo": "Resumo compacto ao adicionar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-cardapio-meta-e-diario-do-dia"
     },
     {
       "rf": "RF-ALI-DIARIO-014",
@@ -3951,7 +3961,8 @@
       "cenario": "C02",
       "titulo": "Lanche da noite desligado",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-cardapio-meta-e-diario-do-dia"
     },
     {
       "rf": "RF-ALI-DIARIO-015",
