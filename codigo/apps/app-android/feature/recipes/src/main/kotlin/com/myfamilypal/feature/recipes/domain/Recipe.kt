@@ -51,6 +51,8 @@ data class RecipeIngredient(
     val baseAmount: Double? = null,
     val liquid: Boolean = false,
     val allergens: List<String> = emptyList(),
+    /** The menu may change its amount to reach each member's target (RN-ALI-RECEITA-014). */
+    val flexible: Boolean = false,
 )
 
 data class RecipeDetail(
@@ -71,7 +73,7 @@ data class RecipeDetail(
     val menuWeeks: List<String> = emptyList(),
 )
 
-data class IngredientInput(val foodId: String, val measureId: String, val quantity: Double)
+data class IngredientInput(val foodId: String, val measureId: String, val quantity: Double, val flexible: Boolean = false)
 
 data class RecipeInput(
     val name: String,
@@ -184,7 +186,7 @@ object RecipeRules {
         name = form.name.trim(),
         servings = integer(form.servings) ?: 0,
         meals = mealsOfGroups(form.groups),
-        ingredients = form.ingredients.map { IngredientInput(it.foodId, it.measureId ?: if (it.liquid) "milliliter" else "gram", it.quantity) },
+        ingredients = form.ingredients.map { IngredientInput(it.foodId, it.measureId ?: if (it.liquid) "milliliter" else "gram", it.quantity, it.flexible) },
         instructions = form.instructions.trim().ifEmpty { null },
         prepMinutes = integer(form.prepMinutes),
     )

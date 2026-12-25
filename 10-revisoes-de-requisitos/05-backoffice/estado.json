@@ -7145,6 +7145,48 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: destino novo não muda o texto aprovado",
+          "divergencias": [
+            "DIV-1944"
+          ],
+          "hash": "a8afdd987da28a11",
+          "hash_anterior": "5c664a41ce4e24e8",
+          "feedback": "correção mecânica (DEC-054: destino novo não muda o texto aprovado); DIV-1944"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destino novo não muda o texto aprovado",
+          "divergencias": [
+            "DIV-1944"
+          ],
+          "hash": "751b14f36487bebb",
+          "hash_anterior": "a8afdd987da28a11",
+          "feedback": "correção mecânica (DEC-054: destino novo não muda o texto aprovado); DIV-1944"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destino novo não muda o texto aprovado",
+          "divergencias": [
+            "DIV-1944"
+          ],
+          "hash": "3ff4d422020fd527",
+          "hash_anterior": "8c7cc5a1bf82adff",
+          "feedback": "correção mecânica (DEC-054: destino novo não muda o texto aprovado); DIV-1944"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: vale o RF aprovado",
           "divergencias": [
             "DIV-1990"
@@ -7173,7 +7215,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "09d33b903d900605"
+      "hash": "3ff4d422020fd527"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
