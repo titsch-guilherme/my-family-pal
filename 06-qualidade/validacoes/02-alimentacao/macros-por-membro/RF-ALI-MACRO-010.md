@@ -59,32 +59,42 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Perder peso | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E3 | passou |
-| C01 Perder peso | and, ios |  |  |  |  |  |
 | C01 Perder peso | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Perder peso | web | componente | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010-unidades.test.tsx` | Local (Vitest) | E8 | passou |
 | C02 Usar a sugestão | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E3 | passou |
-| C02 Usar a sugestão | and, ios |  |  |  |  |  |
 | C02 Usar a sugestão | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Objetivo de peso já existe | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E3 | passou |
-| C03 Objetivo de peso já existe | and, ios |  |  |  |  |  |
 | C03 Objetivo de peso já existe | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 Gasto em repouso informado (decidido em 2026-12-12, revisão r01 do 02, ALI-P-15) | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E3 | passou |
-| C04 Gasto em repouso informado (decidido em 2026-12-12, revisão r01 do 02, ALI-P-15) | and, ios |  |  |  |  |  |
 | C04 Gasto em repouso informado (decidido em 2026-12-12, revisão r01 do 02, ALI-P-15) | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Ritmos aceitos | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010-conta.test.ts` | Local (Vitest) | E3 | passou |
-| C05 Ritmos aceitos | and, ios |  |  |  |  |  |
 | C05 Ritmos aceitos | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010.test.tsx` | Local (Vitest) | E2 | passou |
 | C06 Manter o peso | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E3 | passou |
-| C06 Manter o peso | and, ios |  |  |  |  |  |
 | C06 Manter o peso | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010.test.tsx` | Local (Vitest) | E2 | passou |
 | C07 Piso de segurança | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E3 | passou |
-| C07 Piso de segurança | and, ios |  |  |  |  |  |
 | C07 Piso de segurança | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010.test.tsx` | Local (Vitest) | E2 | passou |
 | C08 Falta altura, sexo ou idade | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E3 | passou |
-| C08 Falta altura, sexo ou idade | and, ios |  |  |  |  |  |
 | C08 Falta altura, sexo ou idade | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010.test.tsx` | Local (Vitest) | E2 | passou |
 | C09 Dependente | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E3 | passou |
-| C09 Dependente | and, ios |  |  |  |  |  |
-| C09 Dependente | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010.test.tsx` | Local (Vitest) | E2 | passou |
+| C09 Dependente | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010.test.tsx` | Local (Vitest) | E5 | passou |
+| C01 Perder peso | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro010Test.kt` | Local (JVM, Gradle) | E9 | passou |
+| C02 Usar a sugestão | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro010Test.kt` | Local (JVM, Gradle) | E9 | passou |
+| C03 Objetivo de peso já existe | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro010Test.kt` | Local (JVM, Gradle) | E9 | passou |
+| C04 Gasto em repouso informado (decidido em 2026-12-12, revisão r01 do 02, ALI-P-15) | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro010Test.kt` | Local (JVM, Gradle) | E9 | passou |
+| C05 Ritmos aceitos | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro010Test.kt` | Local (JVM, Gradle) | E9 | passou |
+| C06 Manter o peso | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro010Test.kt` | Local (JVM, Gradle) | E9 | passou |
+| C07 Piso de segurança | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro010Test.kt` | Local (JVM, Gradle) | E9 | passou |
+| C08 Falta altura, sexo ou idade | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro010Test.kt` | Local (JVM, Gradle) | E9 | passou |
+| C09 Dependente | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro010Test.kt` | Local (JVM, Gradle) | E9 | passou |
+| C01 Perder peso | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C02 Usar a sugestão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C03 Objetivo de peso já existe | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C04 Gasto em repouso informado (decidido em 2026-12-12, revisão r01 do 02, ALI-P-15) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C05 Ritmos aceitos | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C06 Manter o peso | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C07 Piso de segurança | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C08 Falta altura, sexo ou idade | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E6 | passou |
+| C09 Dependente | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E6 | passou |
 
 ## 2. Execuções
 
@@ -95,6 +105,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-18 | `548e1ccf7` | Local (Vitest, Mac) | passou | PR titsch-guilherme/my-family-pal#343 |
 | E2 | 2026-12-18 | `45f721c0` | Local (Vitest e capturas do web) | passou | PR titsch-guilherme/my-family-pal#345; capturas `meta-nutricional-*` do roteiro do 02 de 95,7% a 99,9% de aderência; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-25 | `bf91b68ca` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#707; faixa do gasto em repouso igual à do perfil de saúde (DEC-1951): command-side 414, query-side 340, api-agente 659 e contratos; nenhuma falha |
+| E4 | 2026-12-25 | `99bd39875` | Local (JVM, Gradle) | passou | branch `claude/project-thread-qha5fg` (PR da meta sugerida e do dia a dia no Android); suíte `app-android/unit-jvm` do 02 e capturas do roteiro; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E5 | 2026-12-25 | `e7796bd406` | Local (Vitest e capturas do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#733; a meta do próprio dependente não oferece a sugestão (DIV-1955): foods 229, menu 112, recipes 64, shell 156; telas `meta-nutricional-*` do web de 95,7% a 100% de aderência |
+| E6 | 2026-12-23 | `f66b9ae04` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#402; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E7 | 2026-12-25 | `cf77dff3` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#747; peso digitado antes de a unidade chegar (DIV-1958): foods 237, teclado 16 |
+| E8 | 2026-12-25 | `719c798e` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#747, correção da revisão: o peso é limpo só quando a unidade do peso muda; foods 239, recipes 65, menu 112, teclado 16 |
+| E9 | 2026-12-25 | `ac00bd08` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#755; no Android, o peso digitado é limpo quando a unidade do peso muda (DIV-1958); suíte do Android com 2.852 testes |
 
 ## 3. RNF verificados junto
 

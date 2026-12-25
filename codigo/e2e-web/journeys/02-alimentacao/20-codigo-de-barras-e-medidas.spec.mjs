@@ -11,10 +11,10 @@
 //   RF-ALI-ALIMENTO-011  · C02 Unidade imperial
 //   RF-ALI-ALIMENTO-013  · C01 Detalhe com nutrientes
 //   RF-ALI-ALIMENTO-014  · C02 Alimento sem calorias de macros
-//   RF-ALI-DIARIO-003    · C01 Registro com a medida do alimento
+//   RF-ALI-DIARIO-003    · C01 Registro com a medida do alimento; C04 Cadastrar a partir da busca
 //   RF-ALI-DIARIO-004    · C03 Digitar o código; C04 Produto não encontrado
 //   RF-ALI-DIARIO-012    · C02 Nutriente com dado parcial
-//   RF-ALI-DIARIO-015    · C02 Lanche da noite desligado
+//   RF-ALI-DIARIO-015    · C02 Lanche da noite desligado; C03 Exercício
 //   RF-ALI-DIARIO-017    · C01 Juntar e registrar; C02 Desistir
 import { expect, test, tick, watchCommands } from '../../support/journey.mjs';
 import { escape, fillFood, main, nav, newFood, notice, openSection, startFamily } from '../../support/nutrition.mjs';
@@ -22,6 +22,7 @@ import { escape, fillFood, main, nav, newFood, notice, openSection, startFamily 
 const BREAD = 'Pão italiano da casa';
 const BUTTER = 'Manteiga da casa';
 const SAUCE = 'Molho de tomate da casa';
+const SOUP = 'Sopa de legumes do jantar';
 const WATER = 'Água com gás';
 const YOGURT = 'Granola da casa';
 // Codes only this family knows; the family's own foods come before any catalog.
@@ -165,6 +166,19 @@ test('[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-002][RF-ALI-ALIMENTO-008][RF-ALI-ALI
     await expect(page.getByRole('region', { name: 'Resumo do dia' })).toContainText(/424/);
   });
 
+  await test.step('"Cadastrar" na busca do diário: o alimento salvo volta à busca, na mesma refeição (DIARIO-003 C04)', async () => {
+    await openAdd(page, 'Jantar');
+    await search(page).fill(SOUP);
+    await main(page).getByRole('button', { name: 'Cadastrar', exact: true }).first().click();
+    await page.getByRole('dialog', { name: 'Cadastrar o quê?' }).getByRole('button', { name: /^Novo alimento/ }).click();
+    await fillFood(page, { name: SOUP, values: { Carboidrato: 6, Proteína: 3, Gordura: 1 } });
+    await expect(page.getByRole('heading', { level: 1, name: 'Adicionar alimento' })).toBeVisible();
+    await expect(search(page)).toHaveValue(SOUP);
+    await expect(page.getByRole('combobox', { name: 'Refeição' }).locator('option:checked')).toHaveText('Jantar');
+    await howMuch(page, SOUP);
+    await page.getByRole('button', { name: 'Voltar' }).click();
+  });
+
   await test.step('líquido em colher de sopa: 2 colheres de 15 mL são 30 mL (ALIMENTO-010 C02)', async () => {
     await openAdd(page, 'Almoço');
     await howMuch(page, SAUCE);
@@ -229,8 +243,7 @@ test('[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-002][RF-ALI-ALIMENTO-008][RF-ALI-ALI
     await expect.poll(async () => (await names())[0]).toBe(`Escolher ${BREAD}`);
   });
 
-  // DIARIO-015 C03 asks for the quick log on the date of the diary, which the app does not open yet (DIV-1953).
-  await test.step('exercício no botão Adicionar abre os treinos dela', async () => {
+  await test.step('exercício no botão Adicionar abre os treinos dela (DIARIO-015 C03)', async () => {
     await openSection(page, 'Diário');
     await main(page).getByRole('button', { name: 'Adicionar', exact: true }).click();
     await page.getByRole('dialog', { name: 'Adicionar em' }).getByRole('button', { name: /^Exercício/ }).click();

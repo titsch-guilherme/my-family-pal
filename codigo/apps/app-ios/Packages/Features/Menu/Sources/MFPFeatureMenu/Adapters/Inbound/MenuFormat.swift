@@ -14,7 +14,8 @@ enum MFmt {
 
     /// Up to `digits` decimals, no trailing zeros ("1,75", "2").
     static func num(_ value: Double, _ digits: Int = 2) -> String {
-        value.formatted(.number.precision(.fractionLength(0...digits)).locale(locale))
+        // Half goes up, as the web-app and the service; the default goes to the even neighbor (DIV-1166).
+        value.formatted(.number.precision(.fractionLength(0...digits)).rounded(rule: .toNearestOrAwayFromZero).locale(locale))
     }
 
     static func kcal(_ value: Double) -> String { num(value.rounded(), 0) }
@@ -83,7 +84,8 @@ enum MFmt {
     }
 
     static func servingText(_ servings: Double) -> String { num(servings) }
-    static func servingUnit(_ servings: Double) -> String { servings == 1 ? T.nutritionServing : T.nutritionServings }
+    /// Portuguese takes the plural from 2 on ("1,5 porção"); English, for anything but 1 (DIV-215, as the web-app).
+    static func servingUnit(_ servings: Double) -> String { (pt ? servings < 2 : servings == 1) ? T.nutritionServing : T.nutritionServings }
 
     /// Share of the calories of protein, carbs and fat (the meal card's bar).
     struct Shares: Equatable { let protein: Int, carbs: Int, fat: Int }
@@ -149,21 +151,39 @@ enum MFmt {
 }
 
 /// One banner per kind of warning, the coverage ones grouped by member and macro (prototype Cardapio, `avisos`).
+/// `codes` are the service's codes the banner stands for, closed together (RN-ALI-CARDAPIO-015).
 struct WarningView: Equatable, Identifiable {
     let id: String, title: String, body: String
     var targetOf: String? = nil
     var recipes = false
     var setTargets = false
+    var codes: [String] = []
 }
 
+/// The banners in the order of RN-ALI-CARDAPIO-015: nobody has a target, empty meal, target not met (by day and member),
+/// few recipes for the restrictions, few recipes to vary. Codes the app does not know are left out.
 func warningViews(_ codes: [String], context: MenuContext) -> [WarningView] {
-    let warnings = codes.compactMap(MenuRules.parseWarning)
+    let warnings = codes.compactMap { code in MenuRules.parseWarning(code).map { (code: code, warning: $0) } }
     var out: [WarningView] = []
-    var lows: [(key: String, items: [(memberId: String, date: MenuDay, macro: String, percent: Double)])] = []
-    for case let .low(memberId, date, macro, percent) in warnings {
-        let key = "\(memberId):\(macro)"
-        if let i = lows.firstIndex(where: { $0.key == key }) { lows[i].items.append((memberId, date, macro, percent)) }
-        else { lows.append((key, [(memberId, date, macro, percent)])) }
+    let noTargets = warnings.filter { $0.warning == .noTargets }
+    if !noTargets.isEmpty {
+        out.append(WarningView(id: "no-targets", title: T.menuNoTargetsTitle, body: T.menuNoTargetsBody, setTargets: true, codes: noTargets.map(\.code)))
+    }
+    for w in warnings {
+        if case .noRecipes(let meal) = w.warning {
+            out.append(WarningView(id: "no-recipes:\(meal.rawValue)", title: T.menuFewCompatibleRecipes, body: T.menuNoRecipesForMeal(MFmt.mealInText(meal)),
+                                   recipes: true, codes: [w.code]))
+        }
+    }
+    typealias Low = (code: String, memberId: String, date: MenuDay, macro: String, percent: Double)
+    let position = { (id: String) in context.members.firstIndex { $0.memberId == id } ?? Int.max }
+    let all: [Low] = warnings.compactMap { w in
+        if case let .low(memberId, date, macro, percent) = w.warning { (w.code, memberId, date, macro, percent) } else { nil }
+    }.sorted { $0.date != $1.date ? $0.date < $1.date : position($0.memberId) < position($1.memberId) }
+    var lows: [(key: String, items: [Low])] = []
+    for l in all {
+        let key = "\(l.memberId):\(l.macro)"
+        if let i = lows.firstIndex(where: { $0.key == key }) { lows[i].items.append(l) } else { lows.append((key, [l])) }
     }
     for (key, list) in lows {
         let first = list[0]
@@ -173,21 +193,18 @@ func warningViews(_ codes: [String], context: MenuContext) -> [WarningView] {
                     list.count > 1 ? T.menuMoreDaysNotMet(String(list.count - 1)) : nil,
                     T.menuTargetNotMetHint].compactMap { $0 }.joined(separator: " ")
         out.append(WarningView(id: "coverage:\(key)", title: T.menuTargetNotMetTitle(macro, name), body: body,
-                               targetOf: first.memberId != context.memberId ? first.memberId : nil, recipes: true))
+                               targetOf: first.memberId != context.memberId ? first.memberId : nil, recipes: true, codes: list.map(\.code)))
     }
-    let limiting = warnings.compactMap { w -> [String]? in if case .restrictions(let c) = w { c } else { nil } }
-    if let codes = limiting.first {
-        out.append(WarningView(id: "restrictions", title: T.menuFewCompatibleRecipes,
-                               body: T.menuRestrictionsLimited(codes.map(MFmt.restrictionCodeName).joined(separator: ", ")), recipes: true))
+    for w in warnings {
+        if case .restrictions(let c) = w.warning {
+            out.append(WarningView(id: "restrictions", title: T.menuFewCompatibleRecipes,
+                                   body: T.menuRestrictionsLimited(c.map(MFmt.restrictionCodeName).joined(separator: ", ")), recipes: true, codes: [w.code]))
+            break
+        }
     }
-    for case let .noRecipes(meal) in warnings {
-        out.append(WarningView(id: "no-recipes:\(meal.rawValue)", title: T.menuFewCompatibleRecipes, body: T.menuNoRecipesForMeal(MFmt.mealInText(meal)), recipes: true))
-    }
-    if warnings.contains(.repeatedRecipes) {
-        out.append(WarningView(id: "repeated", title: T.menuFewCompatibleRecipes, body: T.menuRepeatedRecipes, recipes: true))
-    }
-    if warnings.contains(.noTargets) {
-        out.append(WarningView(id: "no-targets", title: T.menuNoTargetsTitle, body: T.menuNoTargetsBody, setTargets: true))
+    let repeated = warnings.filter { $0.warning == .repeatedRecipes }
+    if !repeated.isEmpty {
+        out.append(WarningView(id: "repeated", title: T.menuFewCompatibleRecipes, body: T.menuRepeatedRecipes, recipes: true, codes: repeated.map(\.code)))
     }
     return out
 }

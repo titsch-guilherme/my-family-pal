@@ -56,8 +56,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Meta por calorias | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro009Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C01 Meta por calorias | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Soma diferente de 100% | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-009.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Soma diferente de 100% | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro009Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Soma diferente de 100% | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro009Test.kt` | Local (JVM, Gradle) | E5 | passou |
 | C02 Soma diferente de 100% | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro009Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Soma diferente de 100% | ios | screenshot (iOS) | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/FoodsSnapshotTests.swift` | Local (simulador iOS) | E6 | passou |
 | C02 Soma diferente de 100% | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Mudar só as calorias | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-009.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Mudar só as calorias | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro009Test.kt` | Local (JVM, Gradle) | E2 | passou |
@@ -77,6 +78,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-25 | `c70bf1226` | Local (Vitest) | passou | PR do web e do assistente (branch `claude/project-thread-wd46ha`): o anel mostra a soma enquanto não dá 100% (`DIV-200`); módulo `foods` (224) e capturas `meta-nutricional-soma` e `meta-nutricional-percentual` |
+| E4 | 2026-12-25 | `beb2e362b` | dev (Playwright, web-app publicado) | passou | Jornada web `04-meta-nutricional`, contra o web e o serviço de dev: o anel com 105% e o Salvar desativado (C02), C03 e C04 |
+| E5 | 2026-12-25 | `99bd39875` | Local (JVM, Gradle) | passou | branch `claude/project-thread-qha5fg` (PR da meta sugerida e do dia a dia no Android): o anel mostra a soma enquanto não dá 100% (`DIV-200`), captura `meta-nutricional-soma`; suíte `app-android/unit-jvm` do 02 e capturas do roteiro; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E6 | 2026-12-25 | `241e7523f` | Local (simulador iOS) | passou | PR por tela do iPhone depois do PR titsch-guilherme/my-family-pal#402: o anel mostra a soma enquanto não dá 100% (`DIV-200`), captura `meta-nutricional-soma`; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

@@ -4,7 +4,7 @@
 // target (RF-ALI-MACRO-010) has its own page (TargetsSuggestPage); a stale one is flagged here (RF-ALI-MACRO-012).
 
 import { ActionDock, Banner, Button, Dialog, EmptyState, Field, ListItem, ListItemContent, MacroSplit, Screen, SegmentedControl, listItemClass, useSnackbar } from '@mfp/ui';
-import { routes } from '@mfp/web-navigation';
+import { routes, withoutThousands } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
@@ -230,11 +230,14 @@ export function TargetsPage() {
                   <ListItemContent title={t.targets.change} />
                 </Link>
               </li>
-              <li>
-                <Link to={suggestLink} className={listItemClass()}>
-                  <ListItemContent title={t.targets.calculateSuggested} />
-                </Link>
-              </li>
+              {/* RN-ALI-MACRO-004: no suggestion for a dependent, not even on their own target. */}
+              {params.member?.kind === 'dependent' ? null : (
+                <li>
+                  <Link to={suggestLink} className={listItemClass()}>
+                    <ListItemContent title={t.targets.calculateSuggested} />
+                  </Link>
+                </li>
+              )}
               {dailyRow}
               <li>
                 <Link to={`${routes.diary.targets()}/history${q}`} className={listItemClass()}>
@@ -267,7 +270,7 @@ export function TargetsPage() {
 const toText = (v: number | null | undefined) => (v === null || v === undefined ? '' : String(v));
 const parseInt0 = (s: string): number | null | typeof Number.NaN => {
   if (s.trim() === '') return null;
-  const n = Number(s.replace(',', '.'));
+  const n = Number(withoutThousands(s).replace(',', '.'));
   return Number.isInteger(n) && n >= 0 ? n : Number.NaN;
 };
 

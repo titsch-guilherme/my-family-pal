@@ -519,10 +519,14 @@
    ],
    "descricao": "Alimento líquido em fl oz, com o app em inglês sem escolha de unidades (sistema dos EUA, RN-IDF-MEMBRO-018)",
    "plataformas": [
-    "web"
+    "web",
+    "and",
+    "ios"
    ],
    "so_evidencia": [
-    "web"
+    "web",
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "diary/add?meal=afternoon_snack",
@@ -941,10 +945,12 @@
    ],
    "descricao": "Alimento com 0 g nos três macros: o detalhe não mostra a distribuição das calorias",
    "plataformas": [
-    "web"
+    "web",
+    "and"
    ],
    "so_evidencia": [
-    "web"
+    "web",
+    "and"
    ],
    "web": {
     "rota": "foods/new",
@@ -1854,10 +1860,12 @@
    ],
    "descricao": "Alimento em uso: o app recusa e lista as receitas que o usam",
    "plataformas": [
-    "web"
+    "web",
+    "and"
    ],
    "so_evidencia": [
-    "web"
+    "web",
+    "and"
    ],
    "web": {
     "rota": "foods/alimento-pao-de-queijo-da-vo",
@@ -1891,7 +1899,7 @@
      "large"
     ]
    },
-   "como_chegar": "Alimentos, estado `excluir` do protótipo, com um alimento que é ingrediente de uma receita: confirmar a exclusão. O protótipo não tem este estado: a captura é só evidência do cenário. Android e iPhone: falta o teste de captura (DIV-1656)."
+   "como_chegar": "Alimentos, estado `excluir` do protótipo, com um alimento que é ingrediente de uma receita: confirmar a exclusão. O protótipo não tem este estado: a captura é só evidência do cenário. iPhone: falta o teste de captura (DIV-1656)."
   },
   {
    "id": "cardapio-semana",
@@ -1955,6 +1963,33 @@
     ]
    },
    "como_chegar": "Cardapio, estado `semanaFlexivel` do protótipo: Semana com ingredientes ajustados à meta de quem vê"
+  },
+  {
+   "id": "cardapio-semana-atendida",
+   "tela": "Cardapio",
+   "estado": "semanaAtendida",
+   "rfs": [
+    "RF-ALI-CARDAPIO-003"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Semana com a meta do dia atendida: selo e todos os macros com ✓",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu?persona=atendida",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `semanaAtendida` do protótipo: Semana com a meta do dia atendida: selo e todos os macros com ✓"
   },
   {
    "id": "cardapio-vazio",
@@ -2581,10 +2616,12 @@
    ],
    "descricao": "Refeições de hoje com o cardápio em rascunho",
    "plataformas": [
-    "web"
+    "web",
+    "and"
    ],
    "so_evidencia": [
-    "web"
+    "web",
+    "and"
    ],
    "web": {
     "rota": "menu/today",
@@ -3007,7 +3044,8 @@
    ],
    "descricao": "Dia sem registros",
    "plataformas": [
-    "web"
+    "web",
+    "and"
    ],
    "web": {
     "rota": "diary?persona=dia-vazio",
@@ -3478,6 +3516,25 @@
    "como_chegar": "Diario, estado `ontem` do protótipo: Outro dia: ontem"
   },
   {
+   "id": "diario-calendario",
+   "tela": "Diario",
+   "estado": "ontem",
+   "rfs": [
+    "RF-ALI-DIARIO-002"
+   ],
+   "criterios": [
+    "RF-ALI-DIARIO-002:C02"
+   ],
+   "descricao": "Escolher a data no calendário",
+   "plataformas": [
+    "ios"
+   ],
+   "so_evidencia": [
+    "ios"
+   ],
+   "como_chegar": "Diário, toque no título do dia: o calendário. O protótipo não desenha este estado (cenarios_sem_estado), então a captura é evidência, sem nota de aderência"
+  },
+  {
    "id": "diario-outra-data",
    "tela": "Diario",
    "estado": "ontem",
@@ -3489,10 +3546,12 @@
    ],
    "descricao": "Outra data escolhida no calendário: quinta-feira, 10 de dezembro",
    "plataformas": [
-    "web"
+    "web",
+    "and"
    ],
    "so_evidencia": [
-    "web"
+    "web",
+    "and"
    ],
    "web": {
     "rota": "diary",
@@ -3567,10 +3626,14 @@
    ],
    "descricao": "Dia da semana que vem, sem cardápio: o aviso com o atalho",
    "plataformas": [
-    "web"
+    "web",
+    "and",
+    "ios"
    ],
    "so_evidencia": [
-    "web"
+    "web",
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "diary?date=2026-12-14&member=marina",
@@ -3949,10 +4012,14 @@
    ],
    "descricao": "Soma diferente de 100%: o anel mostra 105%, a tela pede o ajuste e não salva",
    "plataformas": [
-    "web"
+    "web",
+    "and",
+    "ios"
    ],
    "so_evidencia": [
-    "web"
+    "web",
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "diary/targets/edit",
@@ -4106,7 +4173,8 @@
    ],
    "descricao": "Dependente com conta vinculada altera a própria meta",
    "plataformas": [
-    "web"
+    "web",
+    "ios"
    ],
    "web": {
     "rota": "diary/targets/edit?persona=dependente",
@@ -4143,7 +4211,10 @@
      "large"
     ]
    },
-   "como_chegar": "MetaNutricional, estado `gramas` do protótipo: a dependente com conta vinculada vê o mesmo formulário da própria meta (persona `dependente` no web local)"
+   "como_chegar": "MetaNutricional, estado `gramas` do protótipo: a dependente com conta vinculada vê o mesmo formulário da própria meta (persona `dependente` no web local)",
+   "so_evidencia": [
+    "ios"
+   ]
   },
   {
    "id": "meta-nutricional-outro-adulto",
@@ -4492,9 +4563,10 @@
     ]
    },
    "so_evidencia": [
-    "web"
+    "web",
+    "and"
    ],
-   "como_chegar": "Receitas, estado `acoes` do protótipo: Lia entra com a própria conta; a folha não tem \"Editar\" nem \"Excluir\". O protótipo só desenha as ações do adulto: no web a captura é só evidência do cenário"
+   "como_chegar": "Receitas, estado `acoes` do protótipo: Lia entra com a própria conta; a folha não tem \"Editar\" nem \"Excluir\". O protótipo só desenha as ações do adulto: no web e no Android a captura é só evidência do cenário"
   },
   {
    "id": "receitas-criar",
@@ -4660,9 +4732,10 @@
     "web",
     "and"
    ],
-   "como_chegar": "Receitas, estado `ingrediente` do protótipo: escolher \"Aveia em flocos\" e tocar em \"Medida\". No web, a lista de medidas é do navegador e o roteiro a abre na página para a foto: a captura é só evidência do cenário",
+   "como_chegar": "Receitas, estado `ingrediente` do protótipo: escolher \"Aveia em flocos\" e tocar em \"Medida\". No web, a lista de medidas é do navegador e o roteiro a abre na página para a foto: a captura é só evidência do cenário. No Android a foto é da folha de medidas aberta, que o protótipo não desenha: também é só evidência; a tela sem a folha é comparada em `receitas-ingrediente`",
    "so_evidencia": [
-    "web"
+    "web",
+    "and"
    ],
    "web": {
     "rota": "recipes/new",

@@ -13,6 +13,8 @@
     <string name="nav_menu">Alimentação</string>
     <string name="nav_nutrition">Alimentação</string>
 
+    <string name="shell_loading_module">Carregando %1$s…</string>
+
     <string name="menu_title">Cardápio da semana</string>
     <string name="menu_empty">Cardápio da semana vazio</string>
 
@@ -63,6 +65,8 @@
     <string name="menu_status_draft">Rascunho</string>
     <string name="menu_coverage_today">Cobertura das metas hoje</string>
     <string name="menu_coverage_percent">%1$s%% da meta</string>
+    <string name="menu_target_met">Meta atendida</string>
+    <string name="menu_macro_met">Atendido</string>
     <string name="menu_member_coverage">%1$s: %2$s%% da meta</string>
     <string name="menu_no_target">sem meta</string>
     <string name="menu_no_target_note">%1$s: sem meta, sem cobertura. Cada adulto vê a cobertura de todos os membros.</string>
@@ -109,6 +113,8 @@
 
     <string name="nutrition_unit_oz">oz</string>
     <string name="nutrition_unit_fl_oz">fl oz</string>
+    <string name="nutrition_ounces">onças</string>
+    <string name="nutrition_fluid_ounces">onças fluidas</string>
     <string name="nutrition_serving">porção</string>
     <string name="nutrition_servings">porções</string>
 
@@ -129,6 +135,8 @@
     <string name="menu_no_menu_today">Ainda não há cardápio para hoje.</string>
     <string name="menu_open_week">Ver a semana</string>
     <string name="menu_today_menu">Cardápio de hoje</string>
+    <string name="menu_target_changed_title">A meta de %1$s mudou</string>
+    <string name="menu_target_changed_body">As porções deste rascunho usam a meta anterior. Gere o cardápio de novo para usar a nova.</string>
     <string name="menu_target_not_met_title">Meta de %1$s de %2$s não atendida</string>
     <string name="menu_target_not_met_body">A meta de %1$s de %2$s ficou em %3$s%% em %4$s.</string>
     <string name="menu_target_not_met_hint">Cadastre mais receitas ou ajuste a meta.</string>
@@ -191,8 +199,20 @@
     <string name="menu_day_is_today">%1$s · hoje</string>
     <string name="menu_week_line">%1$s · %2$s</string>
     <string name="menu_food_per_serving">%1$s por porção · %2$s kcal</string>
+    <string name="menu_close_warning">Fechar aviso</string>
+    <string name="menu_more_warnings">Mais %1$s avisos</string>
+    <string name="menu_one_more_warning">Mais 1 aviso</string>
+    <string name="menu_fewer_warnings">Mostrar menos</string>
     <string name="menu_serving_chip">%1$s, %2$s %3$s</string>
     <string name="menu_week_of">Semana de %1$s</string>
+    <string name="menu_flexible_ingredients">Ingredientes flexíveis</string>
+    <string name="menu_flexible_hint">Em %1$s, ajustados à meta de cada um. Mudar aqui recalcula a cobertura do dia.</string>
+    <string name="menu_flexible_in_recipe">Na receita: %1$s por porção</string>
+    <string name="menu_flexible_total">Preparar %1$s no total</string>
+    <string name="menu_flexible_for">%1$s para %2$s, em %3$s</string>
+    <string name="menu_flexible_invalid">Informe uma quantidade, como 60.</string>
+    <string name="menu_own_amounts">Para você: %1$s</string>
+    <string name="menu_amount_of_food">%1$s de %2$s</string>
 
     <string name="shopping_title">Lista de compras</string>
     <string name="shopping_view_list">Ver lista</string>

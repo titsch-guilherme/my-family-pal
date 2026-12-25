@@ -1356,6 +1356,9 @@
       ],
       "destinos": [
         "web:shell",
+        "android:foods",
+        "android:menu",
+        "android:recipes",
         "web:foods",
         "web:menu",
         "web:recipes",
@@ -6251,6 +6254,8 @@
         "meal"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -7227,17 +7232,21 @@
         "meal"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ],
-      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
     },
     "diary.logAll": {
       "en-US": "Log all",
       "pt-BR": "Registrar tudo",
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ],
-      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
     },
     "diary.fromMenuItem": {
       "en-US": "From the menu · {kcal} kcal",
@@ -7246,9 +7255,11 @@
         "kcal"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ],
-      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
     },
     "diary.insteadOf": {
       "en-US": "Instead of {name} · {kcal} kcal",
@@ -7258,25 +7269,31 @@
         "kcal"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ],
-      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
     },
     "diary.servingsInvalid": {
       "en-US": "Enter 0.25 to 3 servings, in steps of 0.25.",
       "pt-BR": "Informe de 0,25 a 3 porções, de 0,25 em 0,25.",
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ],
-      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
     },
     "diary.swap": {
       "en-US": "Swap",
       "pt-BR": "Trocar",
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ],
-      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
     },
     "diary.swapFor": {
       "en-US": "Swap {name}",
@@ -7285,17 +7302,21 @@
         "name"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ],
-      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
     },
     "diary.swapSuggested": {
       "en-US": "Suggested quantity to keep the calories. You can change it.",
       "pt-BR": "Quantidade sugerida para manter as calorias. Você pode mudar.",
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ],
-      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
     },
     "diary.atePlanned": {
       "en-US": "I ate what was planned",
@@ -7407,6 +7428,8 @@
         "count"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -7417,6 +7440,8 @@
         "nutrients"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -7428,6 +7453,8 @@
         "nutrients"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -7801,6 +7828,8 @@
         "goal"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Calcular meta com o objetivo de peso ativo (RF-ALI-MACRO-010 C03, DIV-232): mostra o alvo que veio da saúde; goal como em goals.defaultNameReach."
@@ -7858,6 +7887,7 @@
       "en-US": "Daily foods",
       "pt-BR": "Alimentos do dia a dia",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
@@ -7869,6 +7899,7 @@
         "kcal"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
@@ -7881,6 +7912,7 @@
         "kcal"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
@@ -7889,6 +7921,7 @@
       "en-US": "What you eat every day outside the menu's meals. The menu takes these calories off your target.",
       "pt-BR": "O que você come todo dia fora das refeições do cardápio. O cardápio desconta essas calorias da sua meta.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
@@ -7900,6 +7933,7 @@
         "name"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
@@ -7908,6 +7942,7 @@
       "en-US": "composite food",
       "pt-BR": "alimento composto",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
@@ -7916,6 +7951,7 @@
       "en-US": "The list takes up to 20 foods.",
       "pt-BR": "A lista aceita até 20 alimentos.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
@@ -7924,6 +7960,7 @@
       "en-US": "Set the target before adding daily foods.",
       "pt-BR": "Defina a meta antes de adicionar alimentos do dia a dia.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
@@ -8806,6 +8843,24 @@
         "web:menu"
       ]
     },
+    "menu.targetMet": {
+      "en-US": "Target met",
+      "pt-BR": "Meta atendida",
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ],
+      "nota": "RN-ALI-CARDAPIO-005 (rodada r28 do módulo 02, DEC-1954)."
+    },
+    "menu.macroMet": {
+      "en-US": "Met",
+      "pt-BR": "Atendido",
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ],
+      "nota": "RN-ALI-CARDAPIO-005 (rodada r28 do módulo 02, DEC-1954)."
+    },
     "menu.memberCoverage": {
       "en-US": "{name}: {percent}% of target",
       "pt-BR": "{name}: {percent}% da meta",
@@ -9255,10 +9310,13 @@
       "en-US": "oz",
       "pt-BR": "oz",
       "destinos": [
+        "android:foods",
         "android:menu",
+        "android:recipes",
         "web:foods",
         "web:recipes",
-        "web:menu"
+        "web:menu",
+        "ios:foods"
       ],
       "nota": "Onças: quantidade de alimento sólido no sistema dos EUA (RN-ALI-ALIMENTO-011, RN-IDF-MEMBRO-019)."
     },
@@ -9266,10 +9324,13 @@
       "en-US": "fl oz",
       "pt-BR": "fl oz",
       "destinos": [
+        "android:foods",
         "android:menu",
+        "android:recipes",
         "web:foods",
         "web:recipes",
-        "web:menu"
+        "web:menu",
+        "ios:foods"
       ],
       "nota": "Onças fluidas: quantidade de líquido no sistema dos EUA (RN-ALI-ALIMENTO-011, RN-IDF-MEMBRO-019)."
     },
@@ -9277,9 +9338,13 @@
       "en-US": "ounces",
       "pt-BR": "onças",
       "destinos": [
+        "android:foods",
+        "android:menu",
+        "android:recipes",
         "web:foods",
         "web:recipes",
-        "web:menu"
+        "web:menu",
+        "ios:foods"
       ],
       "nota": "Nome da medida universal de massa no sistema dos EUA, na lista de medidas (no métrico, gramas)."
     },
@@ -9287,9 +9352,13 @@
       "en-US": "fluid ounces",
       "pt-BR": "onças fluidas",
       "destinos": [
+        "android:foods",
+        "android:menu",
+        "android:recipes",
         "web:foods",
         "web:recipes",
-        "web:menu"
+        "web:menu",
+        "ios:foods"
       ],
       "nota": "Nome da medida universal de volume no sistema dos EUA, na lista de medidas (no métrico, mililitros)."
     },
@@ -14605,6 +14674,27 @@
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
+    "menu.targetChangedTitle": {
+      "en-US": "{name}'s target changed",
+      "pt-BR": "A meta de {name} mudou",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ],
+      "nota": "RF-ALI-MACRO-004 C02 (rodada r27 do módulo 02)."
+    },
+    "menu.targetChangedBody": {
+      "en-US": "The servings in this draft use the previous target. Generate the menu again to use the new one.",
+      "pt-BR": "As porções deste rascunho usam a meta anterior. Gere o cardápio de novo para usar a nova.",
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ],
+      "nota": "RF-ALI-MACRO-004 C02 (rodada r27 do módulo 02)."
+    },
     "menu.targetNotMetTitle": {
       "en-US": "{name}'s {macro} target not met",
       "pt-BR": "Meta de {macro} de {name} não atendida",
@@ -15312,9 +15402,11 @@
       "en-US": "Close warning",
       "pt-BR": "Fechar aviso",
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). O iPhone entra no PR dele."
     },
     "menu.moreWarnings": {
       "en-US": "{count} more warnings",
@@ -15323,25 +15415,31 @@
         "count"
       ],
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). O iPhone entra no PR dele."
     },
     "menu.oneMoreWarning": {
       "en-US": "1 more warning",
       "pt-BR": "Mais 1 aviso",
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). O iPhone entra no PR dele."
     },
     "menu.fewerWarnings": {
       "en-US": "Show less",
       "pt-BR": "Mostrar menos",
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). O iPhone entra no PR dele."
     },
     "menu.servingChip": {
       "en-US": "{name}, {count} {unit}",
@@ -15375,6 +15473,7 @@
       "en-US": "Flexible ingredients",
       "pt-BR": "Ingredientes flexíveis",
       "destinos": [
+        "android:menu",
         "web:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
@@ -15386,6 +15485,7 @@
         "unit"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
@@ -15397,6 +15497,7 @@
         "amount"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
@@ -15408,6 +15509,7 @@
         "amount"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
@@ -15421,6 +15523,7 @@
         "unit"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
@@ -15429,6 +15532,7 @@
       "en-US": "Enter an amount, such as 60.",
       "pt-BR": "Informe uma quantidade, como 60.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
@@ -15440,6 +15544,7 @@
         "amounts"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
@@ -15452,6 +15557,7 @@
         "food"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
@@ -15689,7 +15795,9 @@
       "pt-BR": "Do app",
       "en-US": "From the app",
       "destinos": [
-        "web:recipes"
+        "android:recipes",
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: filtro das receitas do app."
     },
@@ -15697,7 +15805,9 @@
       "pt-BR": "Receitas prontas do app. Adicione à família para usar no cardápio e editar.",
       "en-US": "Ready-made recipes from the app. Add them to the family to use them in the menu and edit them.",
       "destinos": [
-        "web:recipes"
+        "android:recipes",
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: estado catalogoBase."
     },
@@ -15705,7 +15815,9 @@
       "pt-BR": "Receita do app. Adicione à família para usar no cardápio e mudar os ingredientes.",
       "en-US": "A recipe from the app. Add it to the family to use it in the menu and change the ingredients.",
       "destinos": [
-        "web:recipes"
+        "android:recipes",
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: estado detalheBase."
     },
@@ -15713,7 +15825,9 @@
       "pt-BR": "Na família",
       "en-US": "In the family",
       "destinos": [
-        "web:recipes"
+        "android:recipes",
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: selo da receita do app que a família já adicionou."
     },
@@ -15721,7 +15835,9 @@
       "pt-BR": "Adicionar à família",
       "en-US": "Add to family",
       "destinos": [
-        "web:recipes"
+        "android:recipes",
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: botão do estado detalheBase."
     },
@@ -15729,7 +15845,9 @@
       "pt-BR": "Ver na família",
       "en-US": "View in family",
       "destinos": [
-        "web:recipes"
+        "android:recipes",
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: botão da receita do app que a família já adicionou (RN-ALI-RECEITA-012)."
     },
@@ -15737,7 +15855,9 @@
       "pt-BR": "Adicionada à família",
       "en-US": "Added to the family",
       "destinos": [
-        "web:recipes"
+        "android:recipes",
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: aviso depois de adicionar."
     },
@@ -15745,7 +15865,9 @@
       "pt-BR": "Ver receitas do app",
       "en-US": "See recipes from the app",
       "destinos": [
-        "web:recipes"
+        "android:recipes",
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: botão do estado vazio."
     },
@@ -15753,7 +15875,9 @@
       "en-US": "Flexible amount",
       "pt-BR": "Quantidade flexível",
       "destinos": [
-        "web:recipes"
+        "android:recipes",
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "Ingrediente flexível (RF-ALI-RECEITA-012, RN-ALI-RECEITA-014; protótipo Receitas, estados ingrediente, ingredienteFlexivel e detalheFlexivel). Android e iPhone entram no PR de cada plataforma."
     },
@@ -15761,7 +15885,9 @@
       "en-US": "The menu can increase or decrease this ingredient to reach each person's target. The others stay as in the recipe.",
       "pt-BR": "O cardápio pode aumentar ou diminuir este ingrediente para chegar à meta de cada pessoa. Os outros ficam como na receita.",
       "destinos": [
-        "web:recipes"
+        "android:recipes",
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "Ingrediente flexível (RF-ALI-RECEITA-012, RN-ALI-RECEITA-014; protótipo Receitas, estados ingrediente, ingredienteFlexivel e detalheFlexivel). Android e iPhone entram no PR de cada plataforma."
     },
@@ -15769,7 +15895,9 @@
       "en-US": "Flexible",
       "pt-BR": "Flexível",
       "destinos": [
-        "web:recipes"
+        "android:recipes",
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "Ingrediente flexível (RF-ALI-RECEITA-012, RN-ALI-RECEITA-014; protótipo Receitas, estados ingrediente, ingredienteFlexivel e detalheFlexivel). Android e iPhone entram no PR de cada plataforma."
     },
@@ -15777,7 +15905,9 @@
       "en-US": "The menu adjusts the flexible ones to each person's target. These are the recipe's amounts.",
       "pt-BR": "O cardápio ajusta os flexíveis à meta de cada pessoa. Aqui estão as quantidades da receita.",
       "destinos": [
-        "web:recipes"
+        "android:recipes",
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "Ingrediente flexível (RF-ALI-RECEITA-012, RN-ALI-RECEITA-014; protótipo Receitas, estados ingrediente, ingredienteFlexivel e detalheFlexivel). Android e iPhone entram no PR de cada plataforma."
     },
@@ -16201,20 +16331,7 @@
       "en-US": "kg",
       "pt-BR": "kg",
       "destinos": [
-        "android:workouts",
-        "ios:workouts",
-        "web:workouts",
-        "android:goals",
-        "ios:goals",
-        "web:goals",
-        "web:foods"
-      ],
-      "nota": "Unidade de massa no sistema métrico (ART-MEDIDAS)."
-    },
-    "health.unitLb": {
-      "en-US": "lb",
-      "pt-BR": "lb",
-      "destinos": [
+        "android:foods",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -16222,6 +16339,23 @@
         "ios:goals",
         "web:goals",
         "web:foods",
+        "ios:foods"
+      ],
+      "nota": "Unidade de massa no sistema métrico (ART-MEDIDAS)."
+    },
+    "health.unitLb": {
+      "en-US": "lb",
+      "pt-BR": "lb",
+      "destinos": [
+        "android:foods",
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals",
+        "web:foods",
+        "ios:foods",
         "web:assistant"
       ],
       "nota": "Libras: carga e peso corporal em lb (RN-SAU-EXECUCAO-016, RN-SAU-PROGRESSO-012)."
@@ -20975,10 +21109,12 @@
         "value"
       ],
       "destinos": [
+        "android:foods",
         "android:goals",
         "ios:goals",
         "web:foods",
-        "web:goals"
+        "web:goals",
+        "ios:foods"
       ],
       "nota": "Nome sugerido para objetivo de peso. Valor já formatado com a unidade de exibição (kg ou lb; cm ou in), a partir do valor em SI (ART-MEDIDAS, PQ-147)."
     },
@@ -22227,40 +22363,48 @@
       "en-US": "Sex for the formula",
       "pt-BR": "Sexo para a equação",
       "destinos": [
+        "android:foods",
         "android:goals",
         "ios:goals",
         "web:foods",
-        "web:goals"
+        "web:goals",
+        "ios:foods"
       ]
     },
     "assessment.male": {
       "en-US": "Male",
       "pt-BR": "Masculino",
       "destinos": [
+        "android:foods",
         "android:goals",
         "ios:goals",
         "web:foods",
-        "web:goals"
+        "web:goals",
+        "ios:foods"
       ]
     },
     "assessment.female": {
       "en-US": "Female",
       "pt-BR": "Feminino",
       "destinos": [
+        "android:foods",
         "android:goals",
         "ios:goals",
         "web:foods",
-        "web:goals"
+        "web:goals",
+        "ios:foods"
       ]
     },
     "assessment.birthDate": {
       "en-US": "Date of birth",
       "pt-BR": "Data de nascimento",
       "destinos": [
+        "android:foods",
         "android:goals",
         "ios:goals",
         "web:foods",
-        "web:goals"
+        "web:goals",
+        "ios:foods"
       ]
     },
     "assessment.errorUnder18": {
@@ -24475,6 +24619,8 @@
         "unit"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24482,6 +24628,8 @@
       "en-US": "Becomes a weight record in the health area.",
       "pt-BR": "Vira um registro de peso na área de saúde.",
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24492,6 +24640,8 @@
         "unit"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24499,6 +24649,8 @@
       "en-US": "Creates the weight goal in the health area.",
       "pt-BR": "Cria o objetivo de peso na área de saúde.",
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24511,6 +24663,8 @@
         "unit"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24518,6 +24672,8 @@
       "en-US": "Resting energy (kcal a day)",
       "pt-BR": "Gasto em repouso (kcal por dia)",
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24525,6 +24681,8 @@
       "en-US": "To calculate from the profile, the app needs height, sex and date of birth. What you enter here is kept in your health profile.",
       "pt-BR": "Para a conta pelo perfil, o app precisa de altura, sexo e data de nascimento. O que você informar aqui fica no seu perfil de saúde.",
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24532,6 +24690,8 @@
       "en-US": "Height (cm)",
       "pt-BR": "Altura (cm)",
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24539,6 +24699,8 @@
       "en-US": "Without this information, the calculation isn't done. You can still set the target by hand.",
       "pt-BR": "Sem esses dados, o cálculo não é feito. A meta manual continua disponível.",
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24552,6 +24714,8 @@
         "level"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24570,6 +24734,8 @@
         "unit"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24580,6 +24746,8 @@
         "floor"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24591,6 +24759,8 @@
         "unit"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24602,6 +24772,8 @@
         "unit"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },

@@ -1,15 +1,21 @@
 package com.myfamilypal.feature.foods.capturas
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import com.myfamilypal.core.navigation.UnitChoice
+import com.myfamilypal.core.navigation.UnitsInUse
+import com.myfamilypal.feature.foods.domain.Macros
 import com.myfamilypal.feature.foods.FoodsScreens
 import com.myfamilypal.feature.foods.FoodsWorld
 import com.myfamilypal.feature.foods.latte
 import com.myfamilypal.feature.foods.UNKNOWN_CODE
 import com.myfamilypal.feature.foods.YOGURT_CODE
+import com.myfamilypal.feature.foods.fake.DIARY_TODAY
 import com.myfamilypal.feature.foods.fake.FakePersona
 import com.myfamilypal.feature.foods.noTarget
+import com.myfamilypal.feature.foods.staleTarget
 import com.myfamilypal.feature.foods.openFood
 import com.myfamilypal.feature.foods.openReader
+import org.junit.After
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
@@ -34,11 +40,14 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
     @get:Rule
     val regras: RuleChain = RuleChain.outerRule(QualifiersRule(v)).around(compose)
 
+    @After
+    fun unidades() = UnitsInUse.set(UnitChoice.International)
+
     @Test
     fun captura() {
         val persona = when (v.caso.id) {
             "alimentos-vazio-familia" -> FakePersona.EmptyFamily
-            "alimentos-detalhe-dependente" -> FakePersona.Dependent
+            "alimentos-detalhe-dependente", "diario-lia-propria" -> FakePersona.Dependent
             else -> FakePersona.Adult
         }
         val s = FoodsScreens(compose, FoodsWorld(persona), Moldura.de(v))
@@ -48,6 +57,7 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
 
     companion object {
         private const val ARROZ = "alimento-arroz-branco-cozido"
+        private const val BARRA = "off-00078000000017"
         private const val PAO_DE_QUEIJO = "alimento-pao-de-queijo-da-vo"
         private const val CURRY = "receita-frango-ao-curry-com-arroz"
 
@@ -56,7 +66,7 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
         private fun alimentos(rf: String, id: String, abas: Boolean = false, roteiro: FoodsScreens.() -> Unit) = Caso(listOf(rf), id, 3, abas, roteiro)
 
         private fun FoodsScreens.escolherDois() {
-            add(meal = "breakfast")
+            add(meal = "afternoon_snack")
             tap("Escolher Iogurte natural integral")
             tap("Escolher Granola")
         }
@@ -77,11 +87,14 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             diario("RF-ALI-DIARIO-008", "diario-item-acoes") {
                 diary()
                 click("Requeijão")
+                top()
             },
-            diario("RF-ALI-DIARIO-008", "diario-editar") {
+            diario("RF-ALI-DIARIO-008", "diario-editar", abas = false) {
                 diary()
                 click("Requeijão")
                 click("Alterar quantidade, medida ou refeição")
+                edit()
+                type("Quantidade", "2")
             },
             diario("RF-ALI-DIARIO-008", "diario-removido") {
                 diary()
@@ -91,18 +104,43 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             diario("RF-ALI-DIARIO-006", "diario-comi-planejado") {
                 diary()
                 click("Comi o planejado")
+                click("Registrar tudo")
+                top()
+            },
+            diario("RF-ALI-DIARIO-006", "diario-registrar-planejado") {
+                diary()
+                click("Comi o planejado")
+                top()
+            },
+            diario("RF-ALI-DIARIO-006", "diario-trocar-item") {
+                diary()
+                click("Comi o planejado")
+                tap("Trocar Omelete de legumes")
+                type("Buscar alimento ou receita", "arroz")
+                click("Arroz branco cozido")
+                top()
             },
             diario("RF-ALI-DIARIO-010", "diario-copiar-refeicao") {
                 diary()
                 clickAt("Copiar de outro dia", 2)
+                // The prototype draws the sheet over the top of the day.
+                top()
             },
             diario("RF-ALI-DIARIO-010", "diario-copiado") {
                 diary()
-                clickAt("Copiar de outro dia", 0)
-                click("Ontem · Café da manhã", substring = true)
+                // The prototype copies yesterday's afternoon snack: two items, 1.481 kcal in the day.
+                clickAt("Copiar de outro dia", 2)
+                click("Ontem · Lanche da tarde", substring = true)
+                top()
             },
             diario("RF-ALI-DIARIO-002", "diario-ontem") { diary(date = "2026-12-11") },
             diario("RF-ALI-DIARIO-002", "diario-futuro") { diary(date = "2026-12-13") },
+            diario("RF-ALI-DIARIO-002", "diario-futuro-sem-cardapio") { diary(member = "marina", date = "2026-12-14") },
+            diario("RF-ALI-DIARIO-002", "diario-outra-data") { diary(date = "2026-12-10") },
+            diario("RF-ALI-DIARIO-001", "diario-vazio") {
+                world.state.diary.entries = world.state.diary.entries.filterNot { it.memberId == "guilherme" && it.date == DIARY_TODAY }
+                diary()
+            },
             diario("RF-ALI-DIARIO-014", "diario-acima") {
                 world.state.diary.aboveTarget()
                 diary(member = "marina")
@@ -110,18 +148,22 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             diario("RF-ALI-DIARIO-012", "diario-nutrientes", abas = false) { nutrients() },
             diario("RF-ALI-DIARIO-011", "diario-marina") { diary(member = "marina") },
             diario("RF-ALI-DIARIO-011", "diario-lia") { diary(member = "lia") },
+            // The dependent with an account of her own: no member chips (FakePersona.Dependent).
+            diario("RF-ALI-DIARIO-011", "diario-lia-propria") { diary() },
             diario("RF-ALI-DIARIO-001", "diario-mais-acoes") {
                 diary()
                 tap("Mais ações")
             },
             // ------------------------------------------------------------------ Adicionar alimento
-            adicionar("RF-ALI-DIARIO-003", "adicionar-alimento-busca") { add(meal = "breakfast") },
+            adicionar("RF-ALI-DIARIO-003", "adicionar-alimento-busca") { add(meal = "afternoon_snack") },
             adicionar("RF-ALI-ALIMENTO-001", "adicionar-alimento-resultados") {
-                add(meal = "breakfast")
+                add(meal = "afternoon_snack")
                 type("Buscar alimento ou receita", "iogurte")
             },
             adicionar("RF-ALI-DIARIO-009", "adicionar-alimento-favoritos") {
-                add(meal = "breakfast")
+                // The prototype's tab has three favorites; the family's own granola is one only in the Alimentos prototype.
+                world.state.diary.favorites = world.state.diary.favorites.mapValues { (_, v) -> v.filterNot { it.itemId == "alimento-granola-caseira" } }.toMutableMap()
+                add(meal = "afternoon_snack")
                 click("Favoritos")
             },
             adicionar("RF-ALI-DIARIO-009", "adicionar-alimento-favoritos-familia") {
@@ -131,44 +173,75 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             adicionar("RF-ALI-DIARIO-017", "adicionar-alimento-escolhidos") {
                 escolherDois()
                 click("Escolhidos (2)")
+                top()
             },
             adicionar("RF-ALI-DIARIO-017", "adicionar-alimento-descartar") {
+                // The prototype leaves from the Escolhidos tab, the two chosen items behind the dialog.
                 escolherDois()
+                click("Escolhidos (2)")
+                top()
                 tap("Voltar")
             },
-            diario("RF-ALI-DIARIO-017", "adicionar-alimento-registrado") {
-                add(meal = "breakfast")
-                click("Maçã")
-                clickLast("Registrar")
-                diary()
+            adicionar("RF-ALI-DIARIO-017", "adicionar-alimento-registrado") {
+                escolherDois()
+                clickLast("Registrar 2 itens")
             },
             adicionar("RF-ALI-DIARIO-003", "adicionar-alimento-cadastrar") {
-                add(meal = "breakfast")
+                add(meal = "afternoon_snack")
                 click("Cadastrar")
             },
             adicionar("RF-ALI-ALIMENTO-001", "adicionar-alimento-sem-resultado") {
-                add(meal = "breakfast")
-                type("Buscar alimento ou receita", "xyzw")
+                add(meal = "afternoon_snack")
+                type("Buscar alimento ou receita", "bolo de fubá da tia")
             },
             adicionar("RF-ALI-DIARIO-003", "adicionar-alimento-detalhe") {
                 add(meal = "afternoon_snack")
                 openFood("iogurte", "Iogurte natural integral")
             },
+            adicionar("RF-ALI-ALIMENTO-020", "adicionar-alimento-detalhe-marca") {
+                add(meal = "afternoon_snack")
+                openFood("granola", "Honey oat granola bar")
+            },
             adicionar("RF-ALI-ALIMENTO-011", "adicionar-alimento-liquido") {
                 add(meal = "afternoon_snack")
                 openFood("suco", "Suco de laranja")
+                // The prototype measures it in millilitres: 250 mL, not "1 copo".
+                pick("Medida: copo (250 mL)", "mililitros")
+                type("Quanto?", "250")
+            },
+            // Evidence of the units of the account (RN-ALI-ALIMENTO-011): the prototype draws only g and mL.
+            adicionar("RF-ALI-ALIMENTO-011", "adicionar-alimento-liquido-imperial") {
+                UnitsInUse.set(UnitChoice.Imperial)
+                add(meal = "afternoon_snack")
+                openFood("suco", "Suco de laranja")
+                pick("Medida: copo (8,5 fl oz)", "onças fluidas")
+                type("Quanto?", "6,8")
             },
             adicionar("RF-ALI-DIARIO-005", "adicionar-alimento-receita") { add(meal = "afternoon_snack", recipe = CURRY) },
             adicionar("RF-ALI-RESTRICAO-005", "adicionar-alimento-aviso") {
-                add(meal = "breakfast")
+                add(meal = "afternoon_snack")
                 openFood("iogurte", "Iogurte natural integral")
                 clickLast("Registrar")
             },
-            adicionar("RF-ALI-DIARIO-004", "adicionar-alimento-leitor") { openReader(meal = "breakfast") },
+            adicionar("RF-ALI-DIARIO-004", "adicionar-alimento-leitor") {
+                // The prototype draws the flashlight, which is offered in low light (ADR-0048 item 5).
+                openReader(meal = "afternoon_snack")
+                world.reader.lowLight(true)
+                idle()
+                world.reader.lowLight(false)
+                idle()
+            },
             adicionar("RF-ALI-DIARIO-004", "adicionar-alimento-digitar-codigo") {
-                openReader(meal = "breakfast")
+                // The prototype types the biscuit's code into the afternoon snack.
+                openReader(meal = "afternoon_snack")
                 click("Digitar o código")
-                type("Código de barras", YOGURT_CODE)
+                type("Código de barras", "7891000100103")
+            },
+            adicionar("RF-ALI-ALIMENTO-002", "adicionar-alimento-codigo-invalido") {
+                openReader(meal = "afternoon_snack")
+                click("Digitar o código")
+                type("Código de barras", "12345")
+                click("Buscar")
             },
             adicionar("RF-ALI-ALIMENTO-008", "adicionar-alimento-nao-encontrado") {
                 openReader(meal = "breakfast")
@@ -176,34 +249,58 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 idle()
             },
             adicionar("RF-ALI-DIARIO-007", "adicionar-alimento-calorias-rapidas") {
-                add(meal = "breakfast")
+                add(meal = "afternoon_snack")
                 click("Calorias rápidas")
+                type("Calorias", "300")
+                type("Descrição", "Festa na escola")
             },
             // ------------------------------------------------------------------ Meta nutricional
             adicionar("RF-ALI-MACRO-003", "meta-nutricional-ver") { targets() },
             adicionar("RF-ALI-MACRO-001", "meta-nutricional-sem") { noTarget().targets() },
-            adicionar("RF-ALI-MACRO-004", "meta-nutricional-gramas") { targetsEdit() },
+            adicionar("RF-ALI-MACRO-004", "meta-nutricional-gramas") {
+                // The prototype writes round grams: 250, 140 and 70.
+                targetsEdit()
+                click("Gramas")
+                type("Carboidrato", "250")
+                type("Proteína", "140")
+                type("Gordura", "70")
+            },
             adicionar("RF-ALI-MACRO-009", "meta-nutricional-percentual") {
                 targetsEdit()
                 click("Calorias e %")
             },
-            // RF-ALI-MACRO-010 and -012 adjourned (DEC-070): the target screen, as on the web and iOS.
-            adicionar("RF-ALI-MACRO-003", "meta-nutricional-sugerida") { targets() },
-            adicionar("RF-ALI-MACRO-003", "meta-nutricional-antiga") { targets() },
+            // C02: the prototype does not draw it, so the capture is only evidence (105%, as on the web).
+            adicionar("RF-ALI-MACRO-009", "meta-nutricional-soma") {
+                targetsEdit()
+                click("Calorias e %")
+                type("Carboidrato", "50")
+                type("Proteína", "25")
+                type("Gordura", "30")
+                exists("Ajuste para somar 100%")
+                top()
+            },
+            adicionar("RF-ALI-MACRO-010", "meta-nutricional-sugerida") { targetsSuggest() },
+            adicionar("RF-ALI-MACRO-012", "meta-nutricional-antiga") { staleTarget().targets() },
             // The dependent's target in grams, as the prototype draws it (MetaNutricional `dependente`): 30 g of protein.
             adicionar("RF-ALI-MACRO-002", "meta-nutricional-dependente") {
                 targetsEdit(member = "lia")
                 type("Proteína", "30")
             },
             adicionar("RF-ALI-MACRO-003", "meta-nutricional-outro-adulto") { targets(member = "marina") },
+            adicionar("RF-ALI-MACRO-013", "meta-nutricional-dia-a-dia") { dailyFoods() },
             adicionar("RF-ALI-MACRO-008", "meta-nutricional-historico") { targetsHistory() },
             adicionar("RF-ALI-MACRO-005", "meta-nutricional-remover") {
                 targets()
                 click("Remover a meta")
+                // The prototype draws the dialog over the top of the target.
+                top()
             },
             // ------------------------------------------------------------------ Restrições
             adicionar("RF-ALI-RESTRICAO-001", "restricoes-ver") { restrictions() },
-            adicionar("RF-ALI-RESTRICAO-001", "restricoes-dieta") { diet() },
+            adicionar("RF-ALI-RESTRICAO-001", "restricoes-dieta") {
+                diet()
+                click("Vegetariana")
+            },
             adicionar("RF-ALI-RESTRICAO-002", "restricoes-alergias") { allergies() },
             adicionar("RF-ALI-RESTRICAO-002", "restricoes-salvo") {
                 val r = world.state.diary.restrictions.getValue("guilherme")
@@ -216,10 +313,17 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             alimentos("RF-ALI-ALIMENTO-001", "alimentos-lista", abas = true) { list() },
             alimentos("RF-ALI-ALIMENTO-001", "alimentos-vazio-familia", abas = true) { list() },
             alimentos("RF-ALI-ALIMENTO-003", "alimentos-detalhe-base") { detail(ARROZ) },
-            alimentos("RF-ALI-ALIMENTO-004", "alimentos-adicionado") {
+            alimentos("RF-ALI-ALIMENTO-020", "alimentos-detalhe-marca") { detail(BARRA) },
+            alimentos("RF-ALI-ALIMENTO-020", "alimentos-detalhe-marca-familia") {
+                detail(BARRA)
+                click("Adicionar ao catálogo da família")
+                detail(world.state.family.last().foodId)
+            },
+            // Added, the app goes back to the list with the snackbar (prototype Alimentos `adicionado`).
+            alimentos("RF-ALI-ALIMENTO-004", "alimentos-adicionado", abas = true) {
                 detail(ARROZ)
                 click("Adicionar ao catálogo da família")
-                detail(ARROZ)
+                list()
             },
             // RF-ALI-ALIMENTO-004 C02: the family already copied the item; the add is refused, the action goes away.
             alimentos("RF-ALI-ALIMENTO-004", "alimentos-ja-na-familia") {
@@ -230,6 +334,26 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 absent("Adicionar ao catálogo da família")
             },
             alimentos("RF-ALI-ALIMENTO-003", "alimentos-detalhe-familia") { detail(PAO_DE_QUEIJO) },
+            // The prototype's food without allergens: "Bolo de fubá da tia", registered by the user.
+            alimentos("RF-ALI-RESTRICAO-005", "alimentos-detalhe-sem-alergenos") {
+                form()
+                type("Nome", "Bolo de fubá da tia")
+                type("Calorias", "340")
+                type("Carboidrato", "52")
+                type("Proteína", "5")
+                type("Gordura", "12")
+                click("Salvar")
+                // The prototype opens it later, without "Alimento salvo.".
+                world.changes.take()
+                detail(world.state.family.first { it.name == "Bolo de fubá da tia" }.foodId)
+            },
+            // C02: the prototype does not draw it, so the capture is only evidence: no split of the calories.
+            alimentos("RF-ALI-ALIMENTO-014", "alimentos-detalhe-sem-macros") {
+                val water = world.state.family.first().copy(foodId = "agua-com-gas", name = "Água com gás", liquid = true, per100 = Macros.Zero, allergens = emptyList(), notForDiets = emptyList())
+                world.state.family = world.state.family + water
+                detail(water.foodId)
+                absent("Origem das calorias")
+            },
             alimentos("RF-ALI-ALIMENTO-003", "alimentos-detalhe-dependente") { detail(PAO_DE_QUEIJO) },
             alimentos("RF-ALI-ALIMENTO-006", "alimentos-acoes") {
                 detail(PAO_DE_QUEIJO)
@@ -286,6 +410,13 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             alimentos("RF-ALI-ALIMENTO-007", "alimentos-excluir") {
                 detail(PAO_DE_QUEIJO)
                 tap("Mais ações")
+                click("Excluir")
+            },
+            // A food in use: the refusal names the recipes that have it.
+            alimentos("RF-ALI-ALIMENTO-007", "alimentos-excluir-em-uso") {
+                detail(PAO_DE_QUEIJO)
+                tap("Mais ações")
+                click("Excluir")
                 click("Excluir")
             },
         )

@@ -5,7 +5,7 @@
 // `suggested`. Never offered for a dependent (RN-ALI-MACRO-004).
 
 import { ActionDock, Banner, Button, Checkbox, EmptyState, Field, MacroSplit, Screen, SelectField, useSnackbar } from '@mfp/ui';
-import { routes, uiLocale } from '@mfp/web-navigation';
+import { routes, uiLocale, withoutThousands } from '@mfp/web-navigation';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
@@ -17,7 +17,7 @@ import { FoodBar, Loading } from '../FoodBar.tsx';
 import { lower, num, percent } from '../format.ts';
 import { t } from '../texts.ts';
 import { useFoodAction } from '../use-foods.ts';
-import { shownWeight, storedWeight, useFoodUnits, weightUnitLabel } from '../food-units.ts';
+import { shownWeight, storedWeight, useUnitsChange, weightUnit, weightUnitLabel } from '../food-units.ts';
 import { kcal } from './diary-format.ts';
 import { goalOf, useDiaryParams, useRememberSavedTargets, useSuggestionPrefill } from './use-diary.ts';
 
@@ -28,7 +28,7 @@ const levelName = (level: ActivityLevel) => ACTIVITY_LEVELS.find((a) => levelOf(
 
 /** A number typed in a field, or undefined when empty or out of `[min, max]` (the contract's limits). */
 const typed = (text: string, min: number, max: number, integer = false, toStored: (n: number) => number = (n) => n): number | undefined => {
-  const n = toStored(Number(text.replace(',', '.')));
+  const n = toStored(Number(withoutThousands(text).replace(',', '.')));
   return text.trim() !== '' && Number.isFinite(n) && n >= min && n <= max && (!integer || Number.isInteger(n)) ? n : undefined;
 };
 
@@ -47,7 +47,6 @@ function SuggestionSplit({ targets }: { readonly targets: Targets }) {
 }
 
 export function TargetsSuggestPage() {
-  useFoodUnits();
   const params = useDiaryParams();
   const { context, memberId } = params;
   const gateway = useFoodsGateway();
@@ -64,6 +63,10 @@ export function TargetsSuggestPage() {
   const [restingText, setRestingText] = useState('');
   const [weightText, setWeightText] = useState('');
   const [targetText, setTargetText] = useState('');
+  useUnitsChange(() => {
+    setWeightText('');
+    setTargetText('');
+  }, weightUnit);
   const [heightText, setHeightText] = useState('');
   const [sex, setSex] = useState<'male' | 'female' | ''>('');
   const [birthDate, setBirthDate] = useState('');

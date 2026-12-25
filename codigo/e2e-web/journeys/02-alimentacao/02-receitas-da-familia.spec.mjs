@@ -10,10 +10,9 @@
 //   RF-ALI-RECEITA-004 · C01 Alterar ingrediente
 //   RF-ALI-RECEITA-005 · C01 Exclusão confirmada
 //   RF-ALI-RECEITA-008 · C02 Medida que o alimento não tem
-//   RF-ALI-RECEITA-009 · C02 Nutrientes por porção
-// What the published app does not do as the scenario says stays out of this list (the empty catalog button, the
-// messages when saving without ingredients or meals, the tablespoon in mL, the fibers per ingredient; DIV-193 to
-// DIV-196 and DIV-198).
+//   RF-ALI-RECEITA-009 · C01 Conteúdo por porção; C02 Nutrientes por porção
+// What the published app does not do as the scenario says stays out of this list (the
+// messages when saving without ingredients or meals, the tablespoon in mL; DIV-194 to DIV-196).
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
@@ -83,7 +82,7 @@ test('[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEIT
     await savedDetail(page, 'Panqueca de banana e aveia');
   });
 
-  await test.step('detalhe: refeições, tempo, porções, ingredientes, preparo e nutrientes por porção, parciais marcados (RECEITA-002 C01, RECEITA-009 C02)', async () => {
+  await test.step('detalhe: refeições, tempo, porções, ingredientes, preparo e nutrientes por porção, parciais marcados; cada ingrediente com a sua parte (RECEITA-002 C01, RECEITA-009 C01 e C02)', async () => {
     await expect(page.getByText('4 porções · 20 min · Para Café da manhã e Lanches')).toBeVisible();
     await expect(page.getByRole('img', { name: 'Carboidrato 82%, proteína 9%, gordura 9% das calorias' })).toBeVisible();
     await expect(list(page).getByRole('button', { name: 'Bananas, cruas 240 g 214 kcal' })).toBeVisible();
@@ -99,6 +98,9 @@ test('[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEIT
     await expect(page.getByText('* Parcial: algum ingrediente não informa este dado.')).toBeVisible();
     await list(page).getByRole('button', { name: 'Bananas, cruas 240 g 214 kcal' }).click();
     await expect(page.getByRole('dialog', { name: 'Bananas, cruas' })).toContainText('Por porção: 60 g · 53 kcal · C 13,7 g · P 0,7 g · G 0,2 g');
+    await page.getByRole('dialog').getByRole('button', { name: 'Fechar' }).click();
+    await list(page).getByRole('button', { name: /^Aveia, grão integral/ }).click();
+    await expect(page.getByRole('dialog', { name: /^Aveia, grão integral/ })).toContainText(/Por porção: 20 g · 76 kcal · C [\d,]+ g · P [\d,]+ g · G [\d,]+ g/);
     await page.getByRole('dialog').getByRole('button', { name: 'Fechar' }).click();
   });
 
@@ -158,6 +160,13 @@ test('[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEIT
   });
 
   await test.step('alterar a quantidade de um ingrediente recalcula a porção (RECEITA-004 C01)', async () => {
+    // The point before three digits is a thousand: 1.500 g, not 1,5 g (DEC-2011).
+    await page.getByLabel('Quanto?').fill('1.500');
+    await expect(page.getByText('1.500 g = 1.335 kcal')).toBeVisible();
+    await page.getByRole('button', { name: 'Salvar', exact: true }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Editar receita' })).toBeVisible();
+    await list(page).getByRole('button', { name: /^Bananas, cruas/ }).click();
+    await expect(page.getByLabel('Quanto?')).toHaveValue('1500');
     await page.getByLabel('Quanto?').fill('120');
     await expect(page.getByText('120 g = 107 kcal')).toBeVisible();
     await page.getByRole('button', { name: 'Salvar', exact: true }).click();

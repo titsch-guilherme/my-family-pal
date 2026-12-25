@@ -20,20 +20,20 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
 | RF | `RF-ALI-ALIMENTO-020` | `ec4c882b4c26ee21` | E1 |
-| Cenário | `Fonte do produto no detalhe` | `f3ec0f08e496e48a` | E1 |
+| Cenário | `Fonte do produto no detalhe` | `52a334718cc87cd2` | E8 |
 | Cenário | `A cópia da família mantém a fonte` | `25b81b1e17946595` | E1 |
 | Cenário | `Alérgenos que a fonte não informa` | `159dc5ec05c78470` | E1 |
 | Cenário | `Alimento genérico antes do produto de marca` | `2c0c4ba5d71e3fc1` | E1 |
 | Cenário | `Mesmo código nas duas fontes` | `c21a826d415e156f` | E1 |
 | Cenário | `Nome do produto em português` | `9ba1418ccc23d37f` | E1 |
 | Cenário | `Produto com dados ruins fica fora` | `6881726b4a30b351` | E1 |
-| RN | `RN-ALI-ALIMENTO-022` | `9a1fa3c24c4ededb` | E1 |
+| RN | `RN-ALI-ALIMENTO-022` | `5995b58bb4b777bd` | E8 |
 | Contrato | `codigo/contratos/nutrition/commands/AddFoodToFamilyCatalog.v1.json` | `c0a34c6246897d96` | E1 |
-| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `486cb941530372d7` | E1 |
+| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `c549be9b9a2e823b` | E7 |
 | Contrato | `codigo/contratos/nutrition/queries/LookupFoodByBarcode.v1.json` | `986eab8274f2b607` | E1 |
 | Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `a656e74fefed95c9` | E1 |
 | Tela | `alimentacao/AdicionarAlimento` | `abb8ffcd6f04b711` | E1 |
-| Tela | `alimentacao/Alimentos` | `93d74113a7a1614b` | E3 |
+| Tela | `alimentacao/Alimentos` | `fa94ae5e082c454e` | E8 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E1 |
@@ -63,38 +63,41 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Fonte do produto no detalhe | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E5 | passou |
-| C01 Fonte do produto no detalhe | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E5 | passou |
-| C01 Fonte do produto no detalhe | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E5 | passou |
-| C01 Fonte do produto no detalhe | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E6 | passou |
-| C01 Fonte do produto no detalhe | and, ios | — | N/A — a tela vem nos PRs do Android e do iPhone; o serviço entra primeiro (DEC-1711) | — | — | pendente |
-| C02 A cópia da família mantém a fonte | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E5 | passou |
-| C02 A cópia da família mantém a fonte | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E5 | passou |
-| C02 A cópia da família mantém a fonte | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E5 | passou |
-| C02 A cópia da família mantém a fonte | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E6 | passou |
-| C02 A cópia da família mantém a fonte | and, ios | — | N/A — a tela vem nos PRs do Android e do iPhone; o serviço entra primeiro (DEC-1711) | — | — | pendente |
-| C03 Alérgenos que a fonte não informa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E5 | passou |
-| C03 Alérgenos que a fonte não informa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E5 | passou |
-| C03 Alérgenos que a fonte não informa | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E5 | passou |
-| C03 Alérgenos que a fonte não informa | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E6 | passou |
-| C03 Alérgenos que a fonte não informa | and, ios | — | N/A — a tela vem nos PRs do Android e do iPhone; o serviço entra primeiro (DEC-1711) | — | — | pendente |
-| C04 Alimento genérico antes do produto de marca | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E5 | passou |
-| C04 Alimento genérico antes do produto de marca | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E6 | passou |
+| C01 Fonte do produto no detalhe | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E7 | passou |
+| C01 Fonte do produto no detalhe | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E7 | passou |
+| C01 Fonte do produto no detalhe | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E7 | passou |
+| C01 Fonte do produto no detalhe | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E7 | passou |
+| C01 Fonte do produto no detalhe | ios |  |  |  |  | pendente |
+| C02 A cópia da família mantém a fonte | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E7 | passou |
+| C02 A cópia da família mantém a fonte | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E7 | passou |
+| C02 A cópia da família mantém a fonte | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E7 | passou |
+| C02 A cópia da família mantém a fonte | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E7 | passou |
+| C02 A cópia da família mantém a fonte | ios |  |  |  |  | pendente |
+| C03 Alérgenos que a fonte não informa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E7 | passou |
+| C03 Alérgenos que a fonte não informa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E7 | passou |
+| C03 Alérgenos que a fonte não informa | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E7 | passou |
+| C03 Alérgenos que a fonte não informa | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E7 | passou |
+| C03 Alérgenos que a fonte não informa | ios |  |  |  |  | pendente |
+| C04 Alimento genérico antes do produto de marca | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E7 | passou |
+| C04 Alimento genérico antes do produto de marca | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E7 | passou |
 | C04 Alimento genérico antes do produto de marca | and | N/A | N/A — a ordem da busca é do serviço; a tela mostra a ordem que recebe | — | — | — |
 | C04 Alimento genérico antes do produto de marca | ios | N/A | N/A — a ordem da busca é do serviço; a tela mostra a ordem que recebe | — | — | — |
-| C05 Mesmo código nas duas fontes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E5 | passou |
+| C05 Mesmo código nas duas fontes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E7 | passou |
 | C05 Mesmo código nas duas fontes | web | N/A | N/A — quem escolhe o item do código é o serviço | — | — | — |
 | C05 Mesmo código nas duas fontes | and | N/A | N/A — quem escolhe o item do código é o serviço | — | — | — |
 | C05 Mesmo código nas duas fontes | ios | N/A | N/A — quem escolhe o item do código é o serviço | — | — | — |
-| C06 Nome do produto em português | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E5 | passou |
-| C06 Nome do produto em português | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E5 | passou |
+| C06 Nome do produto em português | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E7 | passou |
+| C06 Nome do produto em português | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E7 | passou |
 | C06 Nome do produto em português | web | N/A | N/A — o nome no idioma do app vem pronto do serviço | — | — | — |
 | C06 Nome do produto em português | and | N/A | N/A — o nome no idioma do app vem pronto do serviço | — | — | — |
 | C06 Nome do produto em português | ios | N/A | N/A — o nome no idioma do app vem pronto do serviço | — | — | — |
-| C07 Produto com dados ruins fica fora | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E5 | passou |
+| C07 Produto com dados ruins fica fora | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E7 | passou |
 | C07 Produto com dados ruins fica fora | web | N/A | N/A — a geração da carga não passa pela tela | — | — | — |
 | C07 Produto com dados ruins fica fora | and | N/A | N/A — a geração da carga não passa pela tela | — | — | — |
 | C07 Produto com dados ruins fica fora | ios | N/A | N/A — a geração da carga não passa pela tela | — | — | — |
+| C01 Fonte do produto no detalhe | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento020Test.kt` | Local (JVM, Gradle) | E9 | passou |
+| C02 A cópia da família mantém a fonte | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento020Test.kt` | Local (JVM, Gradle) | E9 | passou |
+| C03 Alérgenos que a fonte não informa | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento020Test.kt` | Local (JVM, Gradle) | E9 | passou |
 
 ## 2. Execuções
 
@@ -108,6 +111,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-25 | `15ca50700` | Local (Vitest) | passou | PR do web; módulo `foods` do web-app: 216 testes; capturas de `Alimentos` e `AdicionarAlimento` refeitas, com `detalheMarca` entre 96,5% e 99,0% de aderência |
 | E5 | 2026-12-25 | `7a6e50e56` | Local (Vitest) | passou | PR que liga a carga em `dev`: `foods` com 223 testes, sem a linha de selos vazia; suítes inteiras do `servico-alimentacao` com o manifesto da carga `2026-12-25.1` (408 testes no command-side e 333 no query-side) |
 | E6 | 2026-12-25 | `d1b04a9f9` | dev | passou | jornada 19 contra o site de dev, com a carga `2026-12-25.1` publicada pelo deploy-dev 51727025454 (`02a542544`). Carga conferida pela API: 60 de 60 códigos sorteados, com o primeiro e o último do arquivo, abrem o produto certo. Busca medida da nuvem, 36 chamadas: metade em até 74 ms e 95% em até 301 ms (antes da carga, 69 e 104 ms) |
+| E7 | 2026-12-25 | `f19c411cf` | Local (Vitest) e dev | passou | PR das jornadas 01, 04, 20 e 22 (branch `claude/jornadas-dos-alimentos-02`): o `QRY-GetFood` ganhou o campo opcional `inFamily` (PR titsch-guilherme/my-family-pal#720); command-side (417) e query-side (344) do `servico-alimentacao`, `foods` (228) e `menu` (112) do web-app; suíte E2E web do 02 contra dev, 25 de 25, com a jornada 19, sobre o deploy-dev 51746306669 (`beb2e362b`) |
+| E8 | 2026-12-25 | `6c9cb8670` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#744, rodada r27 (DEC-1953): testes deste RF no `servico-alimentacao` (13 no command-side e 14 no query-side) e no módulo `foods` do web-app (7). O código não mudou: o dígito verificador e a falta do selo de dieta já eram assim |
+| E9 | 2026-12-25 | `4471873b2` | Local (JVM, Gradle) | passou | branch `claude/project-thread-qha5fg` (PR dos produtos de marca no Android); suíte `app-android/unit-jvm` do 02 e capturas do roteiro; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -122,6 +128,10 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 |---|---|---|---|---|---|
 | V1 | 2026-12-24 | validação inicial | C01, C02, C03, C04, C05, C06, C07 | — | E1 |
 | V2 | 2026-12-25 | Tela `alimentacao/Alimentos` b02ff1df→93d74113 | — | C01: o protótipo só mudou o formulário do alimento composto (DEC-1675), sem mudar os estados deste RF; C02: o protótipo só mudou o formulário do alimento composto (DEC-1675), sem mudar os estados deste RF; C03: o protótipo só mudou o formulário do alimento composto (DEC-1675), sem mudar os estados deste RF | E3 |
+| V3 | 2026-12-25 | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` 486cb941→c549be9b | C01, C02, C03, C04, C05, C06, C07 | — | E7 |
+| V4 | 2026-12-25 | Cenário `Fonte do produto no detalhe` f3ec0f08→52a33471; RN `RN-ALI-ALIMENTO-022` 9a1fa3c2→b37368e6 | C01, C02, C03, C04, C05, C06, C07 | — | E8 |
+| V5 | 2026-12-25 | RN `RN-ALI-ALIMENTO-022` b37368e6→5995b58b | — | C01: a regra só troca a marca "sugestão" da ALI-P-56 por "decidido em 2026-12-25" (rodada r29); C02: a regra só troca a marca "sugestão" da ALI-P-56 por "decidido em 2026-12-25" (rodada r29); C03: a regra só troca a marca "sugestão" da ALI-P-56 por "decidido em 2026-12-25" (rodada r29); C04: a regra só troca a marca "sugestão" da ALI-P-56 por "decidido em 2026-12-25" (rodada r29); C05: a regra só troca a marca "sugestão" da ALI-P-56 por "decidido em 2026-12-25" (rodada r29); C06: a regra só troca a marca "sugestão" da ALI-P-56 por "decidido em 2026-12-25" (rodada r29); C07: a regra só troca a marca "sugestão" da ALI-P-56 por "decidido em 2026-12-25" (rodada r29) | E8 |
+| V6 | 2026-12-25 | Tela `alimentacao/Alimentos` 93d74113→fa94ae5e | — | C01: o protótipo só mudou o formulário do alimento composto (rodada r30, RF-ALI-ALIMENTO-021), sem mudar os estados deste RF; C02: o protótipo só mudou o formulário do alimento composto (rodada r30, RF-ALI-ALIMENTO-021), sem mudar os estados deste RF; C03: o protótipo só mudou o formulário do alimento composto (rodada r30, RF-ALI-ALIMENTO-021), sem mudar os estados deste RF; C04: o protótipo só mudou o formulário do alimento composto (rodada r30, RF-ALI-ALIMENTO-021), sem mudar os estados deste RF; C05: o protótipo só mudou o formulário do alimento composto (rodada r30, RF-ALI-ALIMENTO-021), sem mudar os estados deste RF; C06: o protótipo só mudou o formulário do alimento composto (rodada r30, RF-ALI-ALIMENTO-021), sem mudar os estados deste RF; C07: o protótipo só mudou o formulário do alimento composto (rodada r30, RF-ALI-ALIMENTO-021), sem mudar os estados deste RF | E8 |
 
 ## 5. Critérios retirados
 
@@ -132,4 +142,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-- **Dieta marcada pela família num produto de marca** (dúvida da revisão do PR 665): na cópia da família, marcar "Vegano" em Alérgenos não faz o selo aparecer, porque o contrato não separa o que a família marcou do que o Open Food Facts não disse. Fica assim por ser o lado seguro; nenhum critério cobre o caso. Entra na próxima rodada do módulo 02.
+- **Dieta marcada pela família num produto de marca** (dúvida da revisão do PR 665): na cópia da família, marcar "Vegano" em Alérgenos não faz o selo aparecer, porque o contrato não separa o que a família marcou do que o Open Food Facts não disse. Fica assim por ser o lado seguro; nenhum critério cobre o caso. Confirmado na rodada r27 (ALI-P-56).

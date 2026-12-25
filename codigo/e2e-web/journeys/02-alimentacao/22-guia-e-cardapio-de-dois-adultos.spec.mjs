@@ -128,6 +128,19 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-005][RF-ALI-CAR
     // The weekday of the browser: the machine that runs the journey may already be on the next day.
     await days(page).nth(await page.evaluate(() => (new Date().getDay() + 6) % 7)).click();
     await expect(coverage(page)).toContainText(/Marina\s*\d+% da meta/);
+    // The seal goes with the calories and every macro between 90% and 110% (DEC-1954). The screen rounds and the seal does not, so 90 and 110 prove nothing.
+    for (const row of await coverage(page).locator('[data-met]').all()) {
+      const percents = [...(await row.innerText()).matchAll(/(\d+)%/g)].map((m) => Number(m[1]));
+      const out = percents.some((p) => p < 90 || p > 110);
+      if (out || !percents.some((p) => p === 90 || p === 110)) await expect(row.getByText('Meta atendida')).toHaveCount(out ? 0 : 1);
+    }
+    const eaten = [];
+    for (const meal of ['Café da manhã', 'Almoço', 'Lanche da tarde', 'Jantar']) {
+      const card = mealNamed(page, meal);
+      const label = await card.getByLabel(/^Marina, /).getAttribute('aria-label');
+      eaten.push({ recipe: await card.getByRole('heading', { level: 3 }).innerText(), portions: Number(label.match(/([\d,]+) porç/)[1].replace(',', '.')) });
+    }
+    const shown = Number((await coverage(page).locator('[data-met]').filter({ hasText: 'Marina' }).innerText()).match(/Prot\. (\d+)%/)[1]);
     // Her screen still holds the week without a menu, read less than 30 s ago.
     await marina.reload();
     await expect(coverage(marina)).toContainText(/Prot\. \d+%.*Prot\. \d+%/s, SETTLED);
@@ -139,6 +152,17 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-005][RF-ALI-CAR
     await main(page).getByRole('radiogroup', { name: 'De quem são os dados' }).getByRole('radio', { name: 'Marina' }).click();
     await page.getByRole('region', { name: 'Resumo do dia' }).getByRole('link', { name: 'Ajustar meta' }).click();
     await expect(page.getByRole('region', { name: 'Meta diária' })).toContainText('120 g');
+    // The protein of each recipe comes from its own page, one decimal per portion.
+    const perPortion = {};
+    for (const recipe of new Set(eaten.map((m) => m.recipe))) {
+      await openSection(page, 'Receitas');
+      await main(page).getByRole('link', { name: new RegExp(`^${recipe}`) }).first().click();
+      await expect(page.getByRole('heading', { level: 1, name: recipe })).toBeVisible();
+      const protein = main(page).getByRole('term').filter({ hasText: /^Proteína$/ }).locator('xpath=following-sibling::*[1]').last();
+      perPortion[recipe] = Number((await protein.innerText()).match(/[\d,]+/)[0].replace(',', '.'));
+    }
+    const grams = eaten.reduce((sum, m) => sum + m.portions * perPortion[m.recipe], 0);
+    expect(Math.abs(shown - (grams / 120) * 100)).toBeLessThanOrEqual(1);
   });
 
   await test.step('aprovado, hoje mostra o jantar e as porções sem o selo; trocar uma refeição mantém o cardápio aprovado (CARDAPIO-011 C01, CARDAPIO-005 C02)', async () => {

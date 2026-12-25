@@ -208,7 +208,7 @@ Cenário: Deslizar para mudar a semana (decidido em 2026-12-16, DEC-526)
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
 | C01 Navegação | — | — | and, ios, web | and, ios, web |
-| C02 Semana passada | ali | — | and, ios, web | and, ios, web |
+| C02 Semana passada | ali | — | and, ios, web | — |
 | C03 Deslizar para mudar a semana (decidido em 2026-12-16, DEC-526) | — | — | — | and, ios |
 
 ### RF-ALI-CARDAPIO-009 — Avisos quando não é possível atender as metas
