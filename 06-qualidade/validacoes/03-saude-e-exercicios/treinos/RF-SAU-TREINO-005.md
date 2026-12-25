@@ -52,7 +52,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Exclusão | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E3 | passou |
 | C01 Exclusão | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino005Test.kt` | Local (JVM, Gradle) | E9 | passou |
-| C01 Exclusão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-005.test.tsx` | Local (Vitest) | E7 | passou |
+| E10 | 2026-12-25 | `dd9e379d85` | Local (Vitest) | passou | branch `claude/treino-repetido-ao-salvar`, na nuvem: web-app `workouts` 392/392, com quem sai da tela (da lista ou do editor) antes de a exclusão responder ficando onde está; 47 capturas do web com 97,8% ou mais |
+| C01 Exclusão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-005.test.tsx` | Local (Vitest) | E10 | passou |
 | C01 Exclusão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino005Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C01 Exclusão | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreinoPlanStatesTest.kt` | Local (JVM, Gradle) | E9 | passou |
 | C01 Exclusão | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt` | Local (JVM, Gradle) | E9 | passou |
