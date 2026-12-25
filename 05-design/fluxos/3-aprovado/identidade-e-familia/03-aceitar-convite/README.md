@@ -5,7 +5,7 @@ modulo: identidade-e-familia
 telas: [identidade-e-familia/ConviteWeb, identidade-e-familia/AceitarConvite]
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app, landing-page]
-atualizado: 2026-12-08
+atualizado: 2026-12-25
 aprovado_em: 2026-12-08
 ---
 
@@ -34,7 +34,7 @@ Convidado toca em https://my-family-pal.com/invite/{token}
 | # | Estado | O que mostra | Componentes | Requisito |
 |---|---|---|---|---|
 | 3.1 | **Válido** | Marca; avatar de quem convidou + avatar "?" (placeholder) do convidado; overline "Convite de Guilherme"; título "Entre na família de Guilherme"; texto "Você aparecerá como **Pedro**…"; botão **"Entrar com Google e aceitar"**; texto legal. | Avatar (`--xl`, `--placeholder`), Button `--google --lg --block` | `RF-IDF-CONVITE-009`, `010` |
-| 3.2 | **Indisponível** | [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md) em tela cheia com ícone de alerta em `danger`: "Este convite não está mais disponível — Ele expirou ou já foi usado. Peça a quem enviou o link para compartilhar um novo convite." Sem nome de pessoa ou família, igual em todos os casos (`RN-IDF-CONVITE-015`). Ação: "Ir para o início do app" (Button `--outline`). | EmptyState, Button | `RF-IDF-CONVITE-011` |
+| 3.2 | **Indisponível** | [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md) em tela cheia com ícone de alerta em `danger`: "Este convite não está mais disponível — Ele expirou ou já foi usado. Peça a quem enviou o link para compartilhar um novo convite." Sem nome de pessoa ou família, igual em todos os casos (`RN-IDF-CONVITE-015`). Ação: "Ir para o início do app" (Button `--outline`) quando o link abre no app, ou "Conhecer o My Family Pal" na página web do convite. | EmptyState, Button | `RF-IDF-CONVITE-011` |
 | 3.3 | **Já é membro desta família** | EmptyState com ícone de sucesso: "Você já faz parte desta família"; ação "Ir para o início". O convite não é consumido. | EmptyState | `RF-IDF-CONVITE-012` |
 | 3.4 | **Membro de outra família** | Banner `--warning` explicando a regra de uma família por conta; ação secundária "Sair da família atual e aceitar" que abre Dialog de confirmação (ação destrutiva). | Banner, Button `--danger`, Sheet/Dialog | `RF-IDF-CONVITE-013` |
 | 3.5 | **Carregando** | Enquanto valida o token: ProgressBar indeterminada no topo; nada de conteúdo falso. | ProgressBar `--indeterminate` | `RF-IDF-CONVITE-004` |
