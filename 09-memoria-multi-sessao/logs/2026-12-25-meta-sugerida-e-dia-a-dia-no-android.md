@@ -8,6 +8,7 @@ Segundo PR da frente 4 (`98-prompt/2026-12-25-003-fechar-a-alimentacao.md`). Lev
 
 - **RF-ALI-MACRO-010 e -012:** a tela "Calcular uma meta sugerida" e o aviso de que o peso mudou desde a sugestão. Peso e alvo aparecem na unidade do membro. Dependente não recebe sugestão (RN-ALI-MACRO-004). A DEC-748 deixa de valer para o Android e continua para o iPhone.
 - **RF-ALI-MACRO-013:** "Alimentos do dia a dia", com o limite de 20 e os alimentos excluídos fora da conta, como no serviço. Quem vê e muda a meta vê e muda a lista (RN-ALI-MACRO-017). O alimento composto também entra (RF-ALI-ALIMENTO-018 C04).
+- **RN-ALI-MACRO-012 (DIV-1952):** "Restaurar a distribuição do objetivo" usava sempre 50/20/30. Agora usa a do objetivo de peso do membro (45/25/30 para perder peso); sem objetivo, ou para dependente, vale a de manter o peso.
 - **DIV-1722:** a meta de outro adulto não mostra mais a "Última alteração".
 - `BigCalories` (número e unidade) e o modo estreito do `MfpMacroSplit` são do design system: abaixo de 290 dp, os nomes dos macros cabem inteiros.
 

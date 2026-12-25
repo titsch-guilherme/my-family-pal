@@ -258,22 +258,25 @@ fun TargetsEditRoute(memberId: String, suggested: SuggestedTarget? = null, viewM
     CollectEffects(viewModel.effects, snackbar)
     val ready = (state as? Load.Ready)?.value
     val title = if (ready == null || ready.self) stringResource(R.string.targets_edit_title) else stringResource(R.string.targets_change_of, ready.memberName)
-    if (ready == null) {
-        MemberFrame(title, state, snackbar, viewModel::retry) {}
+    val goalSplit by viewModel.goalSplit.collectAsStateWithLifecycle()
+    LaunchedEffect(ready?.memberId) { ready?.let(viewModel::loadGoalSplit) }
+    // Without a target the form starts on the goal's split, so it waits for it; with one, only "Restaurar" does.
+    if (ready == null || (goalSplit == null && ready.data.targets == null && suggested == null)) {
+        MemberFrame(title, if (ready == null) state else Load.Loading, snackbar, viewModel::retry) {}
         return
     }
-    TargetsForm(title, ready, suggested, busy, error, snackbar, viewModel::save)
+    TargetsForm(title, ready, suggested, goalSplit, busy, error, snackbar, viewModel::save)
 }
 
 @Composable
-private fun TargetsForm(title: String, s: MemberData<MemberTargets>, suggested: SuggestedTarget?, busy: Boolean, error: ActionError?, snackbar: SnackbarHostState, onSave: (TargetsInput) -> Unit) {
+private fun TargetsForm(title: String, s: MemberData<MemberTargets>, suggested: SuggestedTarget?, goalSplit: PercentSplit?, busy: Boolean, error: ActionError?, snackbar: SnackbarHostState, onSave: (TargetsInput) -> Unit) {
     // "Ajustar" on the suggestion opens the form with it, in calories and % (RF-ALI-MACRO-010 C01).
     val current = suggested?.let {
         val split = PercentSplit(it.carbs, it.protein, it.fat)
         val (carbs, protein, fat) = DiaryRules.gramsFromPercent(it.kcal.toDouble(), split)
         Targets(it.kcal.toDouble(), protein.toDouble(), carbs.toDouble(), fat.toDouble(), percentMode = true, percent = split)
     } ?: s.data.targets
-    val startSplit = current?.let(::splitOf) ?: DiaryRules.DEFAULT_SPLIT
+    val startSplit = current?.let(::splitOf) ?: goalSplit ?: DiaryRules.DEFAULT_SPLIT
     var percentMode by rememberSaveable { mutableStateOf(current?.percentMode == true) }
     var gc by rememberSaveable { mutableStateOf(text(current?.carbsG)) }
     var gp by rememberSaveable { mutableStateOf(text(current?.proteinG)) }
@@ -318,7 +321,7 @@ private fun TargetsForm(title: String, s: MemberData<MemberTargets>, suggested: 
             TargetsInput(false, null, p, c, f, origin = TargetsOrigin.Manual)
         } else {
             if (!kcalOk || sum != 100 || fromPct == null) return
-            val origin = if (split == DiaryRules.DEFAULT_SPLIT) TargetsOrigin.DefaultSplit else TargetsOrigin.Manual
+            val origin = if (split == goalSplit) TargetsOrigin.DefaultSplit else TargetsOrigin.Manual
             TargetsInput(true, k, fromPct.second.toDouble(), fromPct.first.toDouble(), fromPct.third.toDouble(), split, origin)
         }
         onSave(input)
@@ -363,10 +366,10 @@ private fun TargetsForm(title: String, s: MemberData<MemberTargets>, suggested: 
                 } else {
                     Text(stringResource(R.string.targets_sum_not100), Modifier.fillMaxWidth(), color = MfpTheme.colors.dangerFg, fontSize = 13.sp, lineHeight = 18.sp)
                 }
-                if (split != DiaryRules.DEFAULT_SPLIT) {
-                    val d = DiaryRules.DEFAULT_SPLIT
-                    MfpButton(stringResource(R.string.targets_restore_split, splitText(d)), {
-                        pc = d.carbs.toString(); pp = d.protein.toString(); pf = d.fat.toString()
+                // Always there, as the prototype `percentual` draws it with the fields already on the goal's split.
+                if (goalSplit != null) {
+                    MfpButton(stringResource(R.string.targets_restore_split, splitText(goalSplit)), {
+                        pc = goalSplit.carbs.toString(); pp = goalSplit.protein.toString(); pf = goalSplit.fat.toString()
                     }, Modifier.fillMaxWidth(), style = MfpButtonStyle.Text, icon = FoodIcons.Restore)
                 }
             }

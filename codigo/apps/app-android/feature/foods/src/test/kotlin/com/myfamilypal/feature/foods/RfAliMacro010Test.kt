@@ -63,7 +63,8 @@ class RfAliMacro010Test : FoodsScreenTest() {
         assertEquals("45", s.valueOf("Carboidrato"))
         s.click("Salvar")
         assertEquals(1800.0, s.storedTargets()?.kcal)
-        assertEquals(TargetsOrigin.Manual, s.storedTargets()?.origin)
+        // The suggestion keeps the split of the goal of losing weight (RN-ALI-MACRO-012).
+        assertEquals(TargetsOrigin.DefaultSplit, s.storedTargets()?.origin)
     }
 
     @Test
