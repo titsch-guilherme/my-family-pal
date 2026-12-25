@@ -15,6 +15,7 @@ import com.myfamilypal.feature.foods.domain.Targets
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.OffsetDateTime
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Locale
@@ -66,8 +67,9 @@ internal object DiaryFormat {
     /** "7:42" in pt-BR, "7:42 AM" in en-US. */
     fun clock(time: LocalTime): String = DateTimeFormatter.ofPattern(if (pt()) "H:mm" else "h:mm a", locale()).format(time)
 
-    /** Hour of a record at its own offset ("7:42"). */
-    fun timeOf(iso: String): String = runCatching { clock(OffsetDateTime.parse(iso).toLocalTime()) }.getOrDefault(iso)
+    /** Hour of a record on the clock of who reads it ("7:42"): the service writes it in UTC (DIV-1177, as the web-app). */
+    fun timeOf(iso: String, zone: ZoneId = ZoneId.systemDefault()): String =
+        runCatching { clock(OffsetDateTime.parse(iso).atZoneSameInstant(zone).toLocalTime()) }.getOrDefault(iso)
 
     /** Plural of a measure name in pt-BR or en-US ("fatia" → "fatias", "porção" → "porções"); compound names stay. */
     private fun plural(name: String): String = when {

@@ -14,12 +14,12 @@ import Testing
         var notices: [String] = []
         m.onNotice = { n, _ in notices.append(noticeText(n)) }
         let plan = try #require(m.d.plannedMeals.first { $0.meal == .dinner })
-        #expect(DiaryFmt.plannedPortion(plan.portion) == "1,25 porções")
+        #expect(DiaryFmt.plannedPortion(plan.portion) == "1,25 porção")
         await m.atePlanned(plan)
-        #expect(notices == ["Jantar registrado: Omelete de legumes, 1,25 porções."])
+        #expect(notices == ["Jantar registrado: Omelete de legumes, 1,25 porção."])
         #expect(await planned(w, "guilherme").count == 1)
         let entry = try #require(m.d.entries.first { $0.kind == .planned && $0.meal == .dinner })
-        #expect(DiaryFmt.entryMeta(entry) == "1,25 porções · do cardápio")
+        #expect(DiaryFmt.entryMeta(entry) == "1,25 porção · do cardápio")
     }
 
     @Test("[RF-ALI-DIARIO-006] C02 Comi diferente") func rfAliDiario006C02() async throws {
@@ -50,5 +50,16 @@ import Testing
         await m.atePlanned(try #require(m.d.plannedMeals.first { $0.meal == .dinner }))
         #expect(notices == ["Jantar registrado: Omelete de legumes, 1 porção."])
         #expect(await planned(w, "lia").first?.entry.quantity == 1)
+    }
+
+    @Test("[RF-ALI-DIARIO-006] C01 Comi o planejado: voltar ao diário mostra o cardápio aprovado depois da primeira leitura (DIV-1179)")
+    func rfAliDiario006C01MenuApprovedLater() async throws {
+        let w = FoodsWorld()
+        await w.gateway.update { $0.planned = [:] }
+        let m = await w.diary()
+        #expect(m.d.plannedMeals.isEmpty)
+        await w.gateway.update { $0.planned = ["guilherme": [FakeFoodsData.today: FakeFoodsData.plannedToday]] }
+        await m.load()
+        #expect(m.d.plannedMeals.contains { $0.meal == .dinner })
     }
 }

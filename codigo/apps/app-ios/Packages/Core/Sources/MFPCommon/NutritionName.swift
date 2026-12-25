@@ -3,8 +3,11 @@ import Foundation
 // Names of the nutrition reference catalogs (01-requisitos-funcionais/_artefatos), in pt-BR and en-US. The lists are
 // generated in NutritionNames.swift; these types pick the name in the language of the device (RNF-I18N-001).
 
-/// Whether the app speaks Portuguese (the device language), as the text catalog does.
-public func nutritionPortuguese(_ locale: Locale = .current) -> Bool { locale.language.languageCode?.identifier != "en" }
+/// Whether the app speaks Portuguese (the device language), by the same rule as the text catalog. `Locale.current` does
+/// not serve: the app has no `.lproj`, so its language is always the development region, `en`.
+public func nutritionPortuguese(_ preferredLanguages: [String] = Locale.preferredLanguages) -> Bool {
+    preferredLanguages.first?.hasPrefix("pt") ?? false
+}
 
 public struct NutritionName: Sendable, Equatable {
     public let id: String, ptBR: String, enUS: String
