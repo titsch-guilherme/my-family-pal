@@ -4500,9 +4500,10 @@
     ]
    },
    "so_evidencia": [
-    "web"
+    "web",
+    "and"
    ],
-   "como_chegar": "Receitas, estado `acoes` do protótipo: Lia entra com a própria conta; a folha não tem \"Editar\" nem \"Excluir\". O protótipo só desenha as ações do adulto: no web a captura é só evidência do cenário"
+   "como_chegar": "Receitas, estado `acoes` do protótipo: Lia entra com a própria conta; a folha não tem \"Editar\" nem \"Excluir\". O protótipo só desenha as ações do adulto: no web e no Android a captura é só evidência do cenário"
   },
   {
    "id": "receitas-criar",
