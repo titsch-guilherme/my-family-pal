@@ -163,6 +163,23 @@ describe('RF-TAR-ESTRELA-004 Criar e editar recompensas', () => {
     expect((await t.redeem('theo', film, 'theo')).body).toMatchObject({ status: 404, code: 'reward-not-found' });
   });
 
+  it('[RF-TAR-ESTRELA-004] C04 a request made at the same moment is cancelled too, whichever comes first', async () => {
+    const t = await withStars();
+    await t.give('theo', 25);
+    const first = await t.reward();
+    // The request is stored after the deletion has read what waits.
+    t.repo.beforeNextCommit = () => t.redeem('theo', first, 'theo');
+    expect((await t.send('jessica', 'DeleteReward', { rewardId: first })).status).toBe(200);
+    expect(await t.repo.requests(FAMILY, WED)).toEqual([]);
+    expect(await t.stars('theo')).toEqual({ total: 25, reserved: 0 });
+
+    const second = await t.reward();
+    // The reward is deleted after the request has read it.
+    t.repo.beforeNextCommit = () => t.send('jessica', 'DeleteReward', { rewardId: second });
+    expect((await t.redeem('theo', second, 'theo')).body).toMatchObject({ status: 404, code: 'reward-not-found' });
+    expect(await t.stars('theo')).toEqual({ total: 25, reserved: 0 });
+  });
+
   it('only adults create, change and delete', async () => {
     const t = await withStars();
     const rewardId = await t.reward();

@@ -77,6 +77,8 @@ export const deleteReward = (work: Work, waiting: ReadonlyArray<RewardRequest>, 
   assertAdult(work.actor);
   const reward = find(work, rewardId);
   const own = waiting.filter((request) => request.rewardId === rewardId);
+  // A request made meanwhile would be left behind. Every request changes the balance of who asks, always a dependent.
+  for (const { memberId, kind } of work.directory.members) if (kind === 'dependent') work.relyOn('BALANCE', memberId);
   for (const request of own) answerRequest(work, request, 'cancelled');
   // The event has only the id of the reward: the projector learns here which requests and balances changed with it.
   const cancelled = own.map(({ id, memberId }) => ({ requestId: id, memberId }));
@@ -94,6 +96,8 @@ export const redeem = (work: Work, waiting: ReadonlyArray<RewardRequest>, { rewa
   if (asks && memberId !== actor.memberId) throw new ForbiddenError('O dependente só pede recompensas para si.', 'dependent-own-stars-only');
   activeMember(work.directory, memberId);
   const { cost, title, memberIds } = find(work, rewardId);
+  // Deleted or changed meanwhile: the command runs again on what it is now.
+  work.relyOn('REWARD', rewardId);
   if (memberIds && !memberIds.includes(memberId)) throw new DomainError('reward-not-for-member', 'Esta recompensa não vale para este membro.', 422, [{ pointer: '/memberId', detail: 'not in the reward' }]);
   if (cost !== expectedCost) throw new ConflictError('O custo desta recompensa mudou. Veja o novo custo antes de continuar.', 'reward-changed');
   // Two equal requests would hold the stars twice for one wish.
