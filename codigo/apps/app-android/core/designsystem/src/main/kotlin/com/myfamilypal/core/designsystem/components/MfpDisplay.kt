@@ -246,10 +246,13 @@ fun MfpIconButton(
             onCheckedChange = { if (!busy) onClick() },
             modifier = m,
             enabled = enabled,
+            // A toggle keeps its style's look when off (tonal: the secondary fill, as the prototype's "+" on a food row).
             colors = IconButtonDefaults.iconToggleButtonColors(
-                contentColor = c.textPrimary,
-                checkedContainerColor = c.actionSecondaryBg,
-                checkedContentColor = c.actionSecondaryFg,
+                containerColor = if (style == MfpIconButtonStyle.Tonal) c.actionSecondaryBg else androidx.compose.ui.graphics.Color.Transparent,
+                contentColor = if (style == MfpIconButtonStyle.Tonal) c.actionSecondaryFg else c.textPrimary,
+                // Filled when on: the primary pair (the "chosen" check of a food row in the prototype).
+                checkedContainerColor = if (style == MfpIconButtonStyle.Filled) c.actionPrimaryBg else c.actionSecondaryBg,
+                checkedContentColor = if (style == MfpIconButtonStyle.Filled) c.actionPrimaryFg else c.actionSecondaryFg,
                 disabledContainerColor = c.bgSubtle,
                 disabledContentColor = c.textDisabled,
             ),
@@ -279,6 +282,12 @@ fun MfpIconButton(
 
 // ---------------------------------------------------------------------------------------------- ListItem
 
+/** `mfp-list`: list items one under the other, 8 dp apart (`--mfp-space-2`), as the sheets of the prototypes draw them. */
+@Composable
+fun MfpList(modifier: Modifier = Modifier, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
+}
+
 /**
  * Uma linha de lista: um único alvo clicável (ações secundárias ficam no detalhe). Em cartão (padrão) cada linha é um
  * cartão `bg-surface` com borda; `divided = true` é a linha dentro de um [MfpDividedList]. `compact` reduz a 48 dp e
@@ -297,6 +306,8 @@ fun MfpListItem(
     overline: String? = null,
     compact: Boolean = false,
     divided: Boolean = false,
+    /** Title color; the danger action of a sheet ("Excluir") uses `danger-fg`, as the prototype. */
+    titleColor: Color = Color.Unspecified,
     /** `false` dims the item and its [onClick] does nothing (mfp-list-item:disabled). */
     enabled: Boolean = true,
 ) {
@@ -306,7 +317,7 @@ fun MfpListItem(
         divided -> Modifier.background(if (selected) c.stateHover else Color.Transparent)
         else -> Modifier
             .background(c.bgSurface, shape)
-            .border(1.dp, if (selected) c.borderFocus else c.borderDefault, shape)
+            .border(if (selected) 2.dp else 1.dp, if (selected) c.borderFocus else c.borderDefault, shape)
             .clip(shape)
     }
     Row(
@@ -324,7 +335,7 @@ fun MfpListItem(
         leading?.invoke()
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             if (overline != null) Text(overline, style = MaterialTheme.typography.labelSmall, color = c.textSecondary)
-            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp), color = if (enabled) Color.Unspecified else c.textDisabled, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp), color = if (enabled) titleColor else c.textDisabled, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (meta != null) Text(meta, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
         }
         if (trailing != null || chevron) {
@@ -523,7 +534,14 @@ fun mfpCompactWindow(): Boolean = LocalConfiguration.current.screenWidthDp < 600
  * `withTabBar = true` quando a TabBar logo abaixo já trata a área segura.
  */
 @Composable
-fun MfpActionDock(modifier: Modifier = Modifier, withTabBar: Boolean = false, content: @Composable () -> Unit) {
+fun MfpActionDock(
+    modifier: Modifier = Modifier,
+    withTabBar: Boolean = false,
+    // Alimentação (prototypes' `sx-dock`, web `mfp-nutri-action-dock`): from 600 dp the main button, the last one,
+    // is at least 280 dp and the others take their own width.
+    nutri: Boolean = false,
+    content: @Composable () -> Unit,
+) {
     val bg = MfpTheme.colors.bgApp
     val docks = LocalMfpDocks.current
     val self = remember { Any() }
@@ -544,7 +562,7 @@ fun MfpActionDock(modifier: Modifier = Modifier, withTabBar: Boolean = false, co
             horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (compact) Box(Modifier.weight(1f)) { DockFill { content() } } else DockButtons(content)
+            if (compact) Box(Modifier.weight(1f)) { DockFill { content() } } else DockButtons(content, nutri)
         }
     }
 }
@@ -560,11 +578,16 @@ val LocalMfpDocks = compositionLocalOf<MfpDocks?> { null }
 
 /** From 600 dp each dock button hugs its label with `min-width: 220px` (mfp-action-dock > .mfp-button), 12 apart. */
 @Composable
-private fun DockButtons(content: @Composable () -> Unit) {
+private fun DockButtons(content: @Composable () -> Unit, nutri: Boolean = false) {
     Layout(content) { measurables, constraints ->
         val gap = 12.dp.roundToPx()
-        val min = 220.dp.roundToPx().coerceAtMost(constraints.maxWidth)
-        val placeables = measurables.map { it.measure(constraints.copy(minWidth = min, minHeight = 0)) }
+        val min = (if (nutri) 280.dp else 220.dp).roundToPx().coerceAtMost(constraints.maxWidth)
+        val placeables = measurables.mapIndexed { i, m ->
+            val own = if (nutri && i < measurables.lastIndex) 0 else min
+            // A button that asks for the whole width (fillMaxWidth, for the compact dock) still hugs its label here.
+            val hug = maxOf(own, m.maxIntrinsicWidth(constraints.maxHeight)).coerceAtMost(constraints.maxWidth)
+            m.measure(constraints.copy(minWidth = own, maxWidth = hug, minHeight = 0))
+        }
         val width = placeables.sumOf { it.width } + gap * (placeables.size - 1).coerceAtLeast(0)
         val height = placeables.maxOfOrNull { it.height } ?: 0
         layout(width, height) {
