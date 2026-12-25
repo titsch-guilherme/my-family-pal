@@ -343,6 +343,8 @@ class FoodDetailViewModel @Inject constructor(private val diary: DiaryUseCases, 
         val c = content() ?: return
         run({ useCases.delete(c.context, c.food.foodId) }) {
             onDone()
+            // Read again, the service answers "not found" (ADR-0078) while this screen is still leaving.
+            foodId = null
             changes.changed(FoodsNotice.Deleted)
             emit(FoodsEffect.Back)
         }

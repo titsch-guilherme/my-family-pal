@@ -1,0 +1,64 @@
+{
+  "catalogo": "alimentos-de-marca",
+  "servico": "servico-alimentacao",
+  "particao": "open-food-facts",
+  "versao": "2026-12-25.1",
+  "fontes": [
+    {
+      "id": "open-food-facts",
+      "arquivo": "openfoodfacts-products.jsonl.gz",
+      "sha256": "408d8ced9503ba87e86d811da2af3d08cf0a33c76b0c04bae72995632787a67f",
+      "licenca": "ODbL 1.0 (Open Food Facts), conteúdo sob a DbCL 1.0",
+      "url": "https://static.openfoodfacts.org/data/openfoodfacts-products.jsonl.gz"
+    }
+  ],
+  "extrato": {
+    "nome": "produtos-eua.jsonl.gz",
+    "sha256": "cf14f6f00665d7de8be20d09cca567eaa9d1db507363b186dd9ac97b7ab06cc0",
+    "produtos": 1017687,
+    "ilegiveis": 0
+  },
+  "arquivos": [
+    {
+      "nome": "produtos-de-marca.jsonl.gz",
+      "chave": "alimentos-de-marca/2026-12-25.1/produtos-de-marca.jsonl.gz",
+      "sha256": "5e2872e02ba99de4de722b9b2c7b642c2d821c4937a28ec6c7bf1a4d6ecd03cf",
+      "bytes": 46321656,
+      "itens": 721930
+    },
+    {
+      "nome": "produtos-de-marca.index.bin.gz",
+      "chave": "alimentos-de-marca/2026-12-25.1/produtos-de-marca.index.bin.gz",
+      "sha256": "fbd2a6ca5e199e6b56800c75e4e1bfb383598955e01ebe1a7b2fb6958cd15fbb",
+      "bytes": 10540103,
+      "itens": 721930
+    }
+  ],
+  "contagem": {
+    "itens": 721930,
+    "descartados": 295757,
+    "porCategoria": {
+      "beef": 516,
+      "beverages": 39115,
+      "bread-and-bakery": 10305,
+      "dairy": 21896,
+      "eggs": 2167,
+      "fats-and-oils": 6826,
+      "fish-and-seafood": 6870,
+      "fruits": 5773,
+      "grains-and-cereals": 11555,
+      "legumes": 2057,
+      "nuts-and-seeds": 6139,
+      "other": 381788,
+      "pasta": 6912,
+      "plant-protein": 1962,
+      "pork": 9363,
+      "poultry": 2335,
+      "prepared-meals": 22039,
+      "sauces-and-condiments": 39594,
+      "snacks": 46857,
+      "sweets-and-desserts": 86467,
+      "vegetables": 11394
+    }
+  }
+}
