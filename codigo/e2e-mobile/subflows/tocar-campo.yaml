@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: "tocar num campo de texto"
+---
+# No Android o rótulo e o campo são dois elementos com o mesmo texto, e o campo é o segundo; no iPhone é um só.
+# env: CAMPO (em regex).
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn:
+          text: ${CAMPO}
+          index: 1
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: ${CAMPO}

@@ -199,7 +199,12 @@ struct RootView: View {
                     default:
                         dependencies.foods.makeRootView(sectionNav: AnyView(nutritionSections),
                                                         initial: router.nutritionEntry == .foodCreate ? [.create(barcode: nil)] : [],
-                                                        onDepthChange: { router.foodsDeep = $0 })
+                                                        onDepthChange: { router.foodsDeep = $0 },
+                                                        onCreateDone: router.nutritionEntry == .foodCreate ? { foodId in
+                                                            // Back to the recipe being written, with the food registered (RF-ALI-RECEITA-003 C05).
+                                                            if let foodId { dependencies.recipes.useCreatedFood(foodId) }
+                                                            router.go(to: .recipes)
+                                                        } : nil)
                     }
                 }
                 // Recriada ao trocar de seção ou num pedido novo de outra seção, não ao trocar de destino (RN-APP-NAV-004).

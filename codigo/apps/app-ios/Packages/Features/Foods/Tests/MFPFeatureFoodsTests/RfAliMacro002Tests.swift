@@ -32,4 +32,9 @@ import Testing
         #expect(T.targetsLastChange(Fmt.shortDate(last.changedAt), s.who(last.changedBy, you: T.diaryYouLower)).hasPrefix("Última alteração:"))
         #expect(s.who(last.changedBy, you: T.diaryYouLower) == "você")
     }
+
+    @Test("[RF-ALI-MACRO-003] C01 Ver a meta: a última alteração sai no dia de quem lê, não em UTC (DIV-1172)") func rfAliMacro003C01LocalDay() {
+        T.portuguese = true
+        #expect(Fmt.shortDate("2026-12-24T00:55:00.000Z", timeZone: TimeZone(identifier: "America/Sao_Paulo")!) == "23 de dez")
+    }
 }

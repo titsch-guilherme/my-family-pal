@@ -1,0 +1,7 @@
+appId: ${APP_ID}
+name: "tocar no botão flutuante Adicionar do diário"
+---
+# Cada refeição também tem um Adicionar, sempre à esquerda de "Copiar de outro dia"; o flutuante fica à direita.
+- tapOn:
+    text: "Adicionar"
+    rightOf: "Copiar de outro dia"

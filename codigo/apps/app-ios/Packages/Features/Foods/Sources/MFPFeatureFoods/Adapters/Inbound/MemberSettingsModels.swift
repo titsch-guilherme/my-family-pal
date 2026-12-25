@@ -40,8 +40,10 @@ public class MemberDataModel<Value: Equatable & Sendable>: FoodsCommandModel {
     /// Loads the diary's member (or the user); a later call only reloads after a change.
     public func load() async {
         if state.value != nil, changes.version == seenVersion { return }
+        let changed = changes.version != seenVersion
         seenVersion = changes.version
         await refresh()
+        if changed { rereadSoon() }
     }
 
     public func retry() async {
@@ -49,13 +51,19 @@ public class MemberDataModel<Value: Equatable & Sendable>: FoodsCommandModel {
         await refresh()
     }
 
-    private func refresh() async {
+    private func rereadSoon() {
+        rereadTask?.cancel()
+        rereadTask = rereadLater(after: rereadDelay) { [weak self] in await self?.refresh(quiet: true) }
+    }
+
+    /// `quiet`: a failure keeps what is on screen.
+    private func refresh(quiet: Bool = false) async {
         do {
             let context = try await useCases.context()
             let member = useCases.member(context, asked: changes.memberId)
             state = .ready(MemberData(context: context, memberId: member, data: try await fetch(useCases, context, member)))
         } catch {
-            state = .failed(asFoodsError(error))
+            if !quiet || state.value == nil { state = .failed(asFoodsError(error)) }
         }
     }
 
@@ -69,6 +77,7 @@ public class MemberDataModel<Value: Equatable & Sendable>: FoodsCommandModel {
         changes.changed()
         seenVersion = changes.version
         await refresh()
+        rereadSoon()
     }
 }
 

@@ -1150,9 +1150,6 @@
     "rota": "foods/alimento-arroz-branco-cozido?persona=ja-na-familia",
     "passos": [
      {
-      "clicar": "Adicionar ao catálogo da família"
-     },
-     {
       "esperar": "Já está no catálogo da família"
      },
      {
@@ -1166,7 +1163,7 @@
      "large"
     ]
    },
-   "como_chegar": "Alimentos, detalhe de um item do catálogo base que a família já copiou (persona `ja-na-familia`); tocar em \"Adicionar ao catálogo da família\". O protótipo não tem este estado: a captura é só evidência do cenário."
+   "como_chegar": "Alimentos, detalhe de um item do catálogo base que a família já copiou (persona `ja-na-familia`); no Android e no iPhone, tocar em \"Adicionar ao catálogo da família\"; no web o aviso já está na abertura. O protótipo não tem este estado: a captura é só evidência do cenário."
   },
   {
    "id": "alimentos-detalhe-familia",
@@ -3917,6 +3914,20 @@
    ],
    "web": {
     "rota": "diary/targets/edit",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Carboidrato",
+       "valor": "50"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Proteína",
+       "valor": "20"
+      }
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -3925,6 +3936,60 @@
     ]
    },
    "como_chegar": "MetaNutricional, estado `percentual` do protótipo: Calorias e % com restaurar padrão"
+  },
+  {
+   "id": "meta-nutricional-soma",
+   "tela": "MetaNutricional",
+   "estado": "percentual",
+   "rfs": [
+    "RF-ALI-MACRO-009"
+   ],
+   "criterios": [
+    "RF-ALI-MACRO-009:C02"
+   ],
+   "descricao": "Soma diferente de 100%: o anel mostra 105%, a tela pede o ajuste e não salva",
+   "plataformas": [
+    "web"
+   ],
+   "so_evidencia": [
+    "web"
+   ],
+   "web": {
+    "rota": "diary/targets/edit",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Carboidrato",
+       "valor": "50"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Proteína",
+       "valor": "25"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Gordura",
+       "valor": "30"
+      }
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "MetaNutricional, estado `percentual`, com 50%, 25% e 30%. O protótipo não desenha este estado: a captura é só evidência do cenário."
   },
   {
    "id": "meta-nutricional-sugerida",
@@ -4153,6 +4218,7 @@
    ],
    "web": {
     "rota": "diary/targets/history",
+    "fuso": "America/Sao_Paulo",
     "tamanhos": [
      "compact",
      "medium",

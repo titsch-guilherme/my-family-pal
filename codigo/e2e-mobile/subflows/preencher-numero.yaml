@@ -1,0 +1,69 @@
+appId: ${APP_ID}
+name: "preencher um campo com unidade"
+---
+# O campo com unidade é achado pela descrição ("Proteína, g"), com o número alinhado à direita, antes da unidade.
+# No Android o toque é depois do número, para o cursor ficar no fim e o valor antigo sair inteiro. No iPhone o toque
+# duplo em cima do número o seleciona, e apagar tira a seleção; no espaço vazio à esquerda dele, o cursor iria para o
+# começo e nada sairia. Com o Mac carregado o toque duplo pode só pôr o cursor no número: por isso há um segundo toque,
+# mais um apagar e, se o valor não ficou certo, outra tentativa.
+# Num campo que ainda está vazio não há o que selecionar, e os toques duplos podem passar o foco para o campo seguinte:
+# com NOVO, o iPhone só toca e digita.
+# env: CAMPO (em regex), VALOR (vazio só apaga) e NOVO ("sim" quando o campo está vazio).
+- scrollUntilVisible:
+    element: ${CAMPO}
+    direction: DOWN
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn:
+          text: ${CAMPO}
+          point: "87%,50%"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: ${CAMPO}
+      - waitForAnimationToEnd
+- runFlow:
+    when:
+      platform: iOS
+      true: ${typeof NOVO === 'undefined'}
+    commands:
+      - doubleTapOn:
+          text: ${CAMPO}
+          point: "97%,50%"
+      - eraseText: 10
+      - tapOn:
+          text: ${CAMPO}
+          point: "97%,50%"
+- runFlow:
+    when:
+      true: ${typeof NOVO === 'undefined'}
+    commands:
+      - eraseText: 10
+- runFlow:
+    when:
+      true: ${VALOR != ""}
+    commands:
+      - inputText: ${VALOR}
+- runFlow:
+    when:
+      platform: iOS
+      true: ${VALOR != ""}
+    commands:
+      - repeat:
+          times: 2
+          while:
+            notVisible: ${VALOR}
+          commands:
+            - doubleTapOn:
+                text: ${CAMPO}
+                point: "97%,50%"
+            - eraseText: 10
+            - tapOn:
+                text: ${CAMPO}
+                point: "97%,50%"
+            - eraseText: 10
+            - inputText: ${VALOR}
+- runFlow: fechar-teclado-da-folha.yaml

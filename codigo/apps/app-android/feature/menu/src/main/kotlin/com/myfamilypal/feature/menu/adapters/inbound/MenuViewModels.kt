@@ -20,6 +20,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.channels.Channel
@@ -27,6 +28,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
@@ -108,10 +110,13 @@ abstract class MenuBaseViewModel(protected val useCases: MenuUseCases, protected
 
     protected fun reloadOnChanges(reload: () -> Unit) {
         viewModelScope.launch {
-            changes.version.drop(1).collect {
+            // The view lags behind the command, now and then by more than a second (DIV-1310).
+            changes.version.drop(1).collectLatest {
                 reload()
-                delay(1_000)
-                reload()
+                REREAD_DELAYS_MS.forEach {
+                    delay(it)
+                    reload()
+                }
             }
         }
     }
@@ -119,6 +124,9 @@ abstract class MenuBaseViewModel(protected val useCases: MenuUseCases, protected
 
 /** The 4 weeks before the one on screen that "Repetir uma semana" offers (RF-ALI-CARDAPIO-012). */
 private const val PAST_WEEKS = 4L
+
+/** Waits before each new read of the week after a command: 1.5 s and 4 s after it, as the web-app. */
+private val REREAD_DELAYS_MS = listOf(1_500L, 2_500L)
 
 /**
  * The family's weekly menu (prototype Cardapio): week navigation, day chips, coverage, meals, generate, approve and
@@ -155,6 +163,7 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
 
     /** The source week waiting for "Substituir?" after `menu-exists` (DEC-104 item 1). */
     private val _replace = MutableStateFlow<LocalDate?>(null)
+    private var rereadJob: Job? = null
     val replace: StateFlow<LocalDate?> = _replace.asStateFlow()
 
     init {
@@ -186,22 +195,34 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
      */
     fun shown() {
         val s = current()?.takeIf { it.menu is Load.Ready } ?: return
-        viewModelScope.launch { fetch(s.weekStart, keep = true) }
+        viewModelScope.launch { fetch(s.weekStart) }
     }
 
-    private suspend fun fetch(weekStart: LocalDate, keep: Boolean = false) {
+    private suspend fun fetch(weekStart: LocalDate) {
         val s = current() ?: return
         val r = useCases.week(s.context, weekStart)
         // The guide only shows in place of the empty week; a guide that fails to load leaves the empty state.
         val guide = if (r is MfpResult.Success && r.value == null && s.context.canEdit) (useCases.guide(s.context) as? MfpResult.Success)?.value else null
         val now = current() ?: return
-        if (now.weekStart != weekStart || (keep && r is MfpResult.Failure)) return
+        if (now.weekStart != weekStart) return
+        if (r is MfpResult.Failure && now.menu is Load.Ready) return // a failed second read keeps the week on screen
         _state.value = Load.Ready(now.copy(menu = when (r) { is MfpResult.Success -> Load.Ready(r.value); is MfpResult.Failure -> Load.Failed(r.error) }, guide = guide))
     }
 
     private fun reloadWeek() {
         val s = current() ?: return
         viewModelScope.launch { fetch(s.weekStart) }
+    }
+
+    /** The week is read from a view that lags a moment behind the command: read again after it, as the web-app (DIV-1176). */
+    private fun rereadSoon() {
+        rereadJob?.cancel()
+        rereadJob = viewModelScope.launch {
+            REREAD_DELAYS_MS.forEach {
+                delay(it)
+                current()?.let { s -> fetch(s.weekStart) }
+            }
+        }
     }
 
     fun retryWeek() {
@@ -255,6 +276,7 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
                 fetch(s.weekStart)
                 current()?.let { _state.value = Load.Ready(it.copy(generating = false)) }
                 emit(MenuEffect.Snackbar(MenuNotice.Generated(s.weekStart)))
+                rereadSoon()
             }
         }
     }
@@ -273,6 +295,7 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         run({ useCases.approve(s.context, menu.menuId) }, onError = { onDone() }) {
             onDone()
             reloadWeek()
+            rereadSoon()
             emit(MenuEffect.Snackbar(MenuNotice.Approved(s.weekStart)))
         }
     }
@@ -287,6 +310,7 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
             _replace.value = null
             goWeek(target)
             reloadWeek()
+            rereadSoon()
             emit(MenuEffect.Snackbar(MenuNotice.WeekRepeated(target)))
         }
     }
