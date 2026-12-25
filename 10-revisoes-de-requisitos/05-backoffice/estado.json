@@ -5643,6 +5643,20 @@
           "hash": "1f1d41cd52fe3395",
           "hash_anterior": "ed55aaa25b244c8f",
           "feedback": "correção mecânica (DEC-054: textos do esqueleto no iPhone, com os destinos que os três apps já usam); DIV-1602"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: um texto já aprovado ganhou destinos do iPhone, como pede a RN-APP-DADOS-007; nenhum texto mudou",
+          "divergencias": [
+            "DIV-1602"
+          ],
+          "hash": "7298e5b6af597fec",
+          "hash_anterior": "f2644a5d6b7d966b",
+          "feedback": "correção mecânica (DEC-054: um texto já aprovado ganhou destinos do iPhone, como pede a RN-APP-DADOS-007; nenhum texto mudou); DIV-1602"
         }
       ],
       "decisao": "aprovado",
@@ -5650,7 +5664,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f2644a5d6b7d966b"
+      "hash": "7298e5b6af597fec"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
