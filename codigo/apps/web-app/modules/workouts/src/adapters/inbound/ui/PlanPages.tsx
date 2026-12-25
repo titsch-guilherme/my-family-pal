@@ -1125,10 +1125,10 @@ function CreatePlanDialog(props: { readonly open: boolean; readonly onClose: () 
   );
 }
 
-/** Members whose plan can be copied: the others the viewer sees, not a plan the viewer built himself (RF-SAU-TREINO-016). */
+/** Members whose plan can be copied: the other adults of the family, the viewer among them for a dependent (RF-SAU-TREINO-016). */
 function copySources(household: Household, member: Member): Member[] {
   if (household.viewerKind === 'dependent') return [];
-  return household.members.filter((m) => m.memberId !== member.memberId);
+  return household.members.filter((m) => m.memberId !== member.memberId && m.kind === 'adult');
 }
 
 /** "Copiar de alguém da família": the plan of another visible member becomes this member's. */
@@ -1138,7 +1138,7 @@ function CopyFromFamilySheet(props: { readonly open: boolean; readonly household
   const snackbar = useSnackbar();
   const sources = copySources(props.household, props.member);
   const plans = useQuery({ queryKey: keys.plan(`from-${props.member.memberId}`), queryFn: async ({ signal }) => Promise.all(sources.map(async (m) => ({ member: m, view: await uc.planOverview(m.memberId, { signal }) }))), enabled: props.open });
-  const shown = (plans.data ?? []).filter((p) => p.view.view.active && p.view.view.active.createdBy !== props.household.viewerMemberId);
+  const shown = (plans.data ?? []).filter((p) => p.view.view.active);
   return (
     <Sheet open={props.open} title={t.workouts.copyFromFamily} onClose={props.onClose} closeLabel={t.common.close}>
       <ul className="mfp-list tp-sheet-list">
@@ -1281,7 +1281,9 @@ export function WorkoutEditPage() {
       await save.mutateAsync([{ ...editing.data, name: name.trim() }, list_]);
       if (onScreen.current) navigate(withParams(ROOT, { ...keep, workout: editing.data.workoutId }));
     } else {
-      const draft: NewWorkoutDraft = newWorkoutDraft?.memberId === member.memberId ? newWorkoutDraft : { memberId: member.memberId, exercises: list_ };
+      // Kept also when the save comes before the effect that starts the draft: the next save must find what this one created.
+      if (newWorkoutDraft?.memberId !== member.memberId) newWorkoutDraft = { memberId: member.memberId, exercises: list_ };
+      const draft = newWorkoutDraft as NewWorkoutDraft;
       const before = draft.saving;
       const now = (async () => {
         // Its own editor showed the failure, if it was still there; this save tries again what is missing.
