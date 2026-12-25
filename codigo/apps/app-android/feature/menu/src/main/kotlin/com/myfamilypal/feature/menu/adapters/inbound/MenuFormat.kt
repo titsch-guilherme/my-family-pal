@@ -5,6 +5,7 @@ import com.myfamilypal.core.common.nutrition.NutritionNames
 import com.myfamilypal.core.common.nutrition.nameOf
 import com.myfamilypal.core.navigation.UnitConversion
 import com.myfamilypal.feature.menu.R
+import com.myfamilypal.feature.menu.domain.FlexibleIngredient
 import com.myfamilypal.feature.menu.domain.FoodServing
 import com.myfamilypal.feature.menu.domain.Macros
 import com.myfamilypal.feature.menu.domain.Meal
@@ -140,6 +141,46 @@ internal object MenuFormat {
         }
         val rounded = upTo(amount.value, 5.0)
         return if (rounded < 1000) "${num(rounded)} ${if (amount.liquid) "mL" else "g"}" else "${num(upTo(amount.value / 1000, 0.01))} ${if (amount.liquid) "L" else "kg"}"
+    }
+
+    /** The unit a flexible ingredient is shown and typed in: g or mL, or oz and fl oz in the [us] units of the preferences. */
+    fun ingredientUnit(liquid: Boolean, us: Boolean): UnitConversion.Shown = when {
+        us -> if (liquid) UnitConversion.Shown.FlOz else UnitConversion.Shown.Oz
+        else -> if (liquid) UnitConversion.Shown.Ml else UnitConversion.Shown.G
+    }
+
+    /**
+     * Amount of a flexible ingredient without its unit, as its field shows it: "46", or "1,6" in oz. Without the thousands
+     * separator, which the field would read back as a decimal ("1.250" as 1,25).
+     */
+    fun ingredientQuantity(value: Double, liquid: Boolean, us: Boolean): String = NumberFormat.getNumberInstance(locale()).apply {
+        maximumFractionDigits = if (us) 1 else 0
+        roundingMode = RoundingMode.HALF_UP
+        isGroupingUsed = false
+    }.format(UnitConversion.shown(value, ingredientUnit(liquid, us)))
+
+    /** "46 g", "1,6 oz". */
+    fun ingredientAmount(res: Resources, value: Double, liquid: Boolean, us: Boolean): String {
+        val unit = if (us) res.getString(if (liquid) R.string.nutrition_unit_fl_oz else R.string.nutrition_unit_oz) else if (liquid) "mL" else "g"
+        return "${ingredientQuantity(value, liquid, us)} $unit"
+    }
+
+    /** "gramas", "mililitros", "onças". */
+    fun ingredientUnitName(res: Resources, liquid: Boolean, us: Boolean): String =
+        if (us) {
+            res.getString(if (liquid) R.string.nutrition_fluid_ounces else R.string.nutrition_ounces)
+        } else {
+            lower(NutritionNames.universalMeasures.first { it.id == if (liquid) "milliliter" else "gram" }.name(locale()))
+        }
+
+    /** RN-ALI-CARDAPIO-018: "Para você: 60 g de arroz branco cru", only what differs from the recipe; `null` without any. */
+    fun ownAmounts(res: Resources, ingredients: List<FlexibleIngredient>, memberId: String, us: Boolean): String? {
+        val own = ingredients.mapNotNull { i ->
+            i.members.firstOrNull { it.memberId == memberId && it.adjusted }?.let {
+                res.getString(R.string.menu_amount_of_food, ingredientAmount(res, it.amount, i.liquid, us), i.name.replaceFirstChar { c -> c.lowercase(locale()) })
+            }
+        }
+        return if (own.isEmpty()) null else res.getString(R.string.menu_own_amounts, listText(own))
     }
 
     /** Share of the calories of protein, carbs and fat (the meal card's bar). */

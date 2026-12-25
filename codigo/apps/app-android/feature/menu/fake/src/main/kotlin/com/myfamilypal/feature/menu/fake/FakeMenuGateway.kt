@@ -2,7 +2,10 @@ package com.myfamilypal.feature.menu.fake
 
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.feature.menu.domain.AmountChange
 import com.myfamilypal.feature.menu.domain.Coverage
+import com.myfamilypal.feature.menu.domain.FlexibleAmount
+import com.myfamilypal.feature.menu.domain.FlexibleIngredient
 import com.myfamilypal.feature.menu.domain.Macros
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.Member
@@ -145,6 +148,34 @@ private fun planWeek(recipes: List<FakeMenuRecipe>, days: List<LocalDate>, lateS
     return meals to warnings.toList()
 }
 
+/** Flexible ingredients of [FakeMenuState.withFlexible], by recipe: id, name and grams per serving. */
+private val FLEXIBLE = mapOf(
+    "receita-pao-com-ovos-mexidos" to listOf(Triple("alimento-pao-frances", "Pão francês", 60.0)),
+    "receita-frango-ao-curry-com-arroz" to listOf(Triple("alimento-arroz-branco-cru", "Arroz branco cru", 46.25), Triple("alimento-peito-de-frango", "Peito de frango", 125.0)),
+)
+
+/** What the menu of Saturday changed to reach the targets (prototype Cardapio, `semanaFlexivel`). */
+private val ADJUSTED = listOf(
+    AmountChange("guilherme", "alimento-pao-frances", 150.0),
+    AmountChange("marina", "alimento-pao-frances", 75.0),
+    AmountChange("guilherme", "alimento-arroz-branco-cru", 60.0),
+    AmountChange("marina", "alimento-arroz-branco-cru", 60.0),
+)
+
+/** The meal with its flexible ingredients: [adjusted] by the menu and [byHand] by an adult, else the recipe's amount. */
+private fun flexible(meal: MenuMeal, adjusted: List<AmountChange>, byHand: List<AmountChange> = emptyList()): MenuMeal {
+    fun List<AmountChange>.of(foodId: String, memberId: String) = firstOrNull { it.foodId == foodId && it.memberId == memberId }?.amount
+    val ingredients = FLEXIBLE[meal.recipeId].orEmpty().map { (foodId, name, perServing) ->
+        val members = meal.servings.map { s ->
+            val manual = byHand.of(foodId, s.memberId)
+            val amount = manual ?: adjusted.of(foodId, s.memberId) ?: (perServing * s.servings)
+            FlexibleAmount(s.memberId, amount, adjusted = amount != perServing * s.servings, manual = manual != null)
+        }
+        FlexibleIngredient(foodId, name, liquid = false, perServing, members, members.sumOf { it.amount })
+    }
+    return meal.copy(flexibleIngredients = ingredients)
+}
+
 // The guide's example (prototype Cardapio, `guia`): Guilherme has a target and Marina not; 1 breakfast recipe, 3 for
 // lunch and dinner and none for a snack.
 val FAKE_FIRST_MENU_RECIPES = setOf("receita-pao-com-ovos-mexidos", "receita-frango-ao-curry-com-arroz", "receita-arroz-com-frango-grelhado", "receita-salada-de-grao-de-bico")
@@ -208,6 +239,23 @@ class FakeMenuState(val persona: FakeMenuPersona = FakeMenuPersona.Adult) {
     /** The list before the last removal or clearing, which "Desfazer" brings back. */
     var shoppingBefore: ShoppingList? = null
     var seq = 0
+
+    /** The bread, the rice and the chicken are flexible, as in the prototype's `semanaFlexivel` (RF-ALI-CARDAPIO-014). */
+    var flexible = false
+        private set
+
+    fun withFlexible() = apply {
+        flexible = true
+        val weekStart = MenuRules.mondayOf(FAKE_MENU_TODAY)
+        val menu = menus.getValue(weekStart)
+        val covered = mapOf("guilherme" to Coverage("guilherme", FAKE_MENU_TODAY, 104.0, 91.0, 90.0, 128.0), "marina" to Coverage("marina", FAKE_MENU_TODAY, 106.0, 97.0, 92.0, 128.0))
+        menus = menus + (
+            weekStart to menu.copy(
+                meals = menu.meals.map { flexible(it, if (it.date == FAKE_MENU_TODAY) ADJUSTED else emptyList()) },
+                coverage = menu.coverage.map { c -> covered[c.memberId].takeIf { c.date == FAKE_MENU_TODAY } ?: c },
+            )
+        )
+    }
 
     /** When set, every call fails with it (load error states). */
     var failWith: MfpError? = null
@@ -279,12 +327,12 @@ class FakeMenuGateway(val state: FakeMenuState = FakeMenuState()) : MenuGateway 
         menu.warnings
     }
 
-    override suspend fun updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String?, servings: List<ServingChange>) = call {
+    override suspend fun updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String?, servings: List<ServingChange>, amounts: List<AmountChange>) = call {
         adult()
         val menu = find(menuId)
         val current = menu.meals.firstOrNull { same(it, slot) }
         var meals = menu.meals.filter { it !== current }
-        if (recipeId != null || servings.isNotEmpty()) {
+        if (recipeId != null || servings.isNotEmpty() || amounts.isNotEmpty()) {
             if (recipeId != null && FAKE_MENU_RECIPES.none { it.recipeId == recipeId }) refuse("recipe-not-found")
             val base = if (recipeId != null) fakeMeal(slot.date, slot.meal, recipeId, listOf(1.0, 1.0, 1.0)) else current ?: refuse("recipe-required")
             val next = FAKE_MENU_MEMBERS.map { m ->
@@ -293,7 +341,10 @@ class FakeMenuGateway(val state: FakeMenuState = FakeMenuState()) : MenuGateway 
                 val auto = if (recipeId != null) base.servings.first { it.memberId == m.memberId } else current?.servings?.firstOrNull { it.memberId == m.memberId } ?: MenuServing(m.memberId, 1.0)
                 if (manual != null) MenuServing(m.memberId, manual.servings, manual = true) else kept ?: auto
             }
-            meals = meals + base.copy(servings = next)
+            fun kept(manual: Boolean) = (if (recipeId != null) emptyList() else current?.flexibleIngredients.orEmpty())
+                .flatMap { i -> i.members.filter { it.adjusted && it.manual == manual }.map { AmountChange(it.memberId, i.foodId, it.amount) } }
+            val saved = base.copy(servings = next)
+            meals = meals + if (state.flexible) flexible(saved, kept(manual = false), amounts + kept(manual = true)) else saved
         } else if (current == null) {
             refuse("meal-not-found")
         }

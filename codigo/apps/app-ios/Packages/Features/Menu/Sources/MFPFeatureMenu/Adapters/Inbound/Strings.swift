@@ -187,6 +187,10 @@ enum T {
     static func menuMacroBarLabel(_ protein: String, _ carbs: String, _ fat: String) -> String { pick("Proteína \(protein)%, carboidrato \(carbs)%, gordura \(fat)%", "Protein \(protein)%, carbs \(carbs)%, fat \(fat)%") }
     static func menuDayIsToday(_ day: String) -> String { pick("\(day) · hoje", "\(day) · today") }
     static func menuWeekLine(_ range: String, _ status: String) -> String { pick("\(range) · \(status)", "\(range) · \(status)") }
+    static var menuCloseWarning: String { pick("Fechar aviso", "Close warning") }
+    static func menuMoreWarnings(_ count: String) -> String { pick("Mais \(count) avisos", "\(count) more warnings") }
+    static var menuOneMoreWarning: String { pick("Mais 1 aviso", "1 more warning") }
+    static var menuFewerWarnings: String { pick("Mostrar menos", "Show less") }
     static func menuServingChip(_ name: String, _ count: String, _ unit: String) -> String { pick("\(name), \(count) \(unit)", "\(name), \(count) \(unit)") }
     static func menuWeekOf(_ range: String) -> String { pick("Semana de \(range)", "Week of \(range)") }
 }
