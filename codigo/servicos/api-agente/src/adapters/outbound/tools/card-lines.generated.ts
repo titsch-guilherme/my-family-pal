@@ -1160,6 +1160,14 @@ export const TEXTS = {
       "Editar receita"
     ]
   },
+  "recipes.flexible": {
+    "en-US": [
+      "Flexible"
+    ],
+    "pt-BR": [
+      "Flexível"
+    ]
+  },
   "recipes.instructions": {
     "en-US": [
       "Instructions"

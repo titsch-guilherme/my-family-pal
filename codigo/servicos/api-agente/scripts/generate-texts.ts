@@ -157,6 +157,7 @@ const KEYS = [
   'recipes.perServingUnit',
   'recipes.deleteBodyPlain',
   'recipes.editTitle',
+  'recipes.flexible',
   'recipes.instructions',
   'progress.today',
   'recipes.logToDiary',

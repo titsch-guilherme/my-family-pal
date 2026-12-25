@@ -6241,6 +6241,104 @@
         },
         {
           "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de textos já aprovados dos dois lados (os do dia a dia, na r23 do 02, e os da main)",
+          "divergencias": [
+            "DIV-1672"
+          ],
+          "hash": "d5c85b8443c1955c",
+          "hash_anterior": "52069a17ec1c0eb8",
+          "feedback": "correção mecânica (DEC-054: soma de textos já aprovados dos dois lados (os do dia a dia, na r23 do 02, e os da main)); DIV-1672"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: textos do esqueleto no iPhone, com os destinos que os três apps já usam",
+          "divergencias": [
+            "DIV-1602"
+          ],
+          "hash": "1f1d41cd52fe3395",
+          "hash_anterior": "ed55aaa25b244c8f",
+          "feedback": "correção mecânica (DEC-054: textos do esqueleto no iPhone, com os destinos que os três apps já usam); DIV-1602"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: um texto já aprovado ganhou destinos do iPhone, como pede a RN-APP-DADOS-007; nenhum texto mudou",
+          "divergencias": [
+            "DIV-1602"
+          ],
+          "hash": "7298e5b6af597fec",
+          "hash_anterior": "f2644a5d6b7d966b",
+          "feedback": "correção mecânica (DEC-054: um texto já aprovado ganhou destinos do iPhone, como pede a RN-APP-DADOS-007; nenhum texto mudou); DIV-1602"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: um texto já aprovado ganhou destinos do iPhone, como pede a RN-APP-DADOS-007; nenhum texto mudou",
+          "divergencias": [
+            "DIV-1602"
+          ],
+          "hash": "f6a46cff4ec897f1",
+          "hash_anterior": "d5c85b8443c1955c",
+          "feedback": "correção mecânica (DEC-054: um texto já aprovado ganhou destinos do iPhone, como pede a RN-APP-DADOS-007; nenhum texto mudou); DIV-1602"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica, sem decisão nova; os textos vêm da DEC-1210 e da main",
+          "divergencias": [
+            "DIV-1210"
+          ],
+          "hash": "e0f8e163bcb032fc",
+          "hash_anterior": "f2644a5d6b7d966b",
+          "feedback": "correção mecânica (DEC-054: correção mecânica, sem decisão nova; os textos vêm da DEC-1210 e da main); DIV-1210"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica, sem decisão nova; os textos vêm da DEC-1210 e da main",
+          "divergencias": [
+            "DIV-1210"
+          ],
+          "hash": "ceeed405bd016f68",
+          "hash_anterior": "52069a17ec1c0eb8",
+          "feedback": "correção mecânica (DEC-054: correção mecânica, sem decisão nova; os textos vêm da DEC-1210 e da main); DIV-1210"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: junção com a main, cada texto mudou de um lado só",
+          "divergencias": [
+            "DIV-1210"
+          ],
+          "hash": "854aba11246f945c",
+          "hash_anterior": "f6a46cff4ec897f1",
+          "feedback": "correção mecânica (DEC-054: junção com a main, cada texto mudou de um lado só); DIV-1210"
+        },
+        {
+          "rodada": "2026-12-24-r50",
           "data": "2026-12-24",
           "revisor": "Guilherme",
           "decisao": "aprovado",
@@ -6366,104 +6464,6 @@
           "hash": "5efffc34798fb957",
           "hash_anterior": "6b99e03519d9e30b",
           "feedback": "correção mecânica (DEC-1676: textos das receitas do app, aprovados na r24 do 02 pelo Guilherme em 2026-12-24); DIV-1674"
-        },
-        {
-          "rodada": "2026-12-24-r50",
-          "data": "2026-12-25",
-          "revisor": "Guilherme",
-          "decisao": "aprovado",
-          "classe": "mecanica",
-          "regra": "DEC-054: soma de textos já aprovados dos dois lados (os do dia a dia, na r23 do 02, e os da main)",
-          "divergencias": [
-            "DIV-1672"
-          ],
-          "hash": "d5c85b8443c1955c",
-          "hash_anterior": "52069a17ec1c0eb8",
-          "feedback": "correção mecânica (DEC-054: soma de textos já aprovados dos dois lados (os do dia a dia, na r23 do 02, e os da main)); DIV-1672"
-        },
-        {
-          "rodada": "2026-12-24-r50",
-          "data": "2026-12-25",
-          "revisor": "Guilherme",
-          "decisao": "aprovado",
-          "classe": "mecanica",
-          "regra": "DEC-054: textos do esqueleto no iPhone, com os destinos que os três apps já usam",
-          "divergencias": [
-            "DIV-1602"
-          ],
-          "hash": "1f1d41cd52fe3395",
-          "hash_anterior": "ed55aaa25b244c8f",
-          "feedback": "correção mecânica (DEC-054: textos do esqueleto no iPhone, com os destinos que os três apps já usam); DIV-1602"
-        },
-        {
-          "rodada": "2026-12-24-r50",
-          "data": "2026-12-25",
-          "revisor": "Guilherme",
-          "decisao": "aprovado",
-          "classe": "mecanica",
-          "regra": "DEC-054: um texto já aprovado ganhou destinos do iPhone, como pede a RN-APP-DADOS-007; nenhum texto mudou",
-          "divergencias": [
-            "DIV-1602"
-          ],
-          "hash": "7298e5b6af597fec",
-          "hash_anterior": "f2644a5d6b7d966b",
-          "feedback": "correção mecânica (DEC-054: um texto já aprovado ganhou destinos do iPhone, como pede a RN-APP-DADOS-007; nenhum texto mudou); DIV-1602"
-        },
-        {
-          "rodada": "2026-12-24-r50",
-          "data": "2026-12-25",
-          "revisor": "Guilherme",
-          "decisao": "aprovado",
-          "classe": "mecanica",
-          "regra": "DEC-054: um texto já aprovado ganhou destinos do iPhone, como pede a RN-APP-DADOS-007; nenhum texto mudou",
-          "divergencias": [
-            "DIV-1602"
-          ],
-          "hash": "f6a46cff4ec897f1",
-          "hash_anterior": "d5c85b8443c1955c",
-          "feedback": "correção mecânica (DEC-054: um texto já aprovado ganhou destinos do iPhone, como pede a RN-APP-DADOS-007; nenhum texto mudou); DIV-1602"
-        },
-        {
-          "rodada": "2026-12-24-r50",
-          "data": "2026-12-25",
-          "revisor": "Guilherme",
-          "decisao": "aprovado",
-          "classe": "mecanica",
-          "regra": "DEC-054: correção mecânica, sem decisão nova; os textos vêm da DEC-1210 e da main",
-          "divergencias": [
-            "DIV-1210"
-          ],
-          "hash": "e0f8e163bcb032fc",
-          "hash_anterior": "f2644a5d6b7d966b",
-          "feedback": "correção mecânica (DEC-054: correção mecânica, sem decisão nova; os textos vêm da DEC-1210 e da main); DIV-1210"
-        },
-        {
-          "rodada": "2026-12-24-r50",
-          "data": "2026-12-25",
-          "revisor": "Guilherme",
-          "decisao": "aprovado",
-          "classe": "mecanica",
-          "regra": "DEC-054: correção mecânica, sem decisão nova; os textos vêm da DEC-1210 e da main",
-          "divergencias": [
-            "DIV-1210"
-          ],
-          "hash": "ceeed405bd016f68",
-          "hash_anterior": "52069a17ec1c0eb8",
-          "feedback": "correção mecânica (DEC-054: correção mecânica, sem decisão nova; os textos vêm da DEC-1210 e da main); DIV-1210"
-        },
-        {
-          "rodada": "2026-12-24-r50",
-          "data": "2026-12-25",
-          "revisor": "Guilherme",
-          "decisao": "aprovado",
-          "classe": "mecanica",
-          "regra": "DEC-054: junção com a main, cada texto mudou de um lado só",
-          "divergencias": [
-            "DIV-1210"
-          ],
-          "hash": "854aba11246f945c",
-          "hash_anterior": "f6a46cff4ec897f1",
-          "feedback": "correção mecânica (DEC-054: junção com a main, cada texto mudou de um lado só); DIV-1210"
         },
         {
           "rodada": "2026-12-24-r50",
@@ -6810,6 +6810,34 @@
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1457"
         },
         {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o protótipo Receitas aprovado na r20 já traz os textos",
+          "divergencias": [
+            "DIV-1701"
+          ],
+          "hash": "f5ab5e34dc163e27",
+          "hash_anterior": "9c7b2ae0bc340603",
+          "feedback": "correção mecânica (DEC-054: o protótipo Receitas aprovado na r20 já traz os textos); DIV-1701"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o protótipo Receitas aprovado na r20 já traz os textos",
+          "divergencias": [
+            "DIV-1701"
+          ],
+          "hash": "5ddd36203b88f755",
+          "hash_anterior": "e5185fca3d3afccf",
+          "feedback": "correção mecânica (DEC-054: o protótipo Receitas aprovado na r20 já traz os textos); DIV-1701"
+        },
+        {
           "rodada": "2026-12-24-r32",
           "data": "2026-12-25",
           "revisor": "Guilherme",
@@ -6886,6 +6914,20 @@
           "hash": "34a424ed230f2297",
           "hash_anterior": "e5185fca3d3afccf",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados, cada texto e cada exemplo mudou de um lado só); DIV-1423"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados, cada texto mudou de um lado só",
+          "divergencias": [
+            "DIV-1423"
+          ],
+          "hash": "b252305a4f8d1cc6",
+          "hash_anterior": "5ddd36203b88f755",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados, cada texto mudou de um lado só); DIV-1423"
         }
       ],
       "decisao": "aprovado",
@@ -6893,7 +6935,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "34a424ed230f2297"
+      "hash": "b252305a4f8d1cc6"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",

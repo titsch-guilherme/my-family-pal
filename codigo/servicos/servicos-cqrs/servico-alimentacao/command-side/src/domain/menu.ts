@@ -239,6 +239,8 @@ export function withOpenComposites(dish: Dish, foods: ReadonlyMap<string, Family
 
 const flexibleIngredients = (r: Dish): FlexibleIngredient[] => {
   const share = (n: number) => n / r.servings;
+  // Every meal of the week keeps them, and the menu is one DynamoDB item of at most 400 KB: no long fractions.
+  const nutrientShare = (n: number) => Number(share(n).toPrecision(4));
   const inServing = new Map(ingredientsPerServing(r).map((i) => [i.foodId, i]));
   return r.ingredients.flatMap((i) => {
     if (!('baseAmount' in i) || !i.flexible) return [];
@@ -246,7 +248,7 @@ const flexibleIngredients = (r: Dish): FlexibleIngredient[] => {
     return [{
       ...inServing.get(i.foodId)!,
       values: { kcal: share(kcal), proteinG: share(proteinG), carbsG: share(carbsG), fatG: share(fatG) },
-      nutrients: Object.fromEntries(Object.entries(i.nutrients).map(([id, n]) => [id, share(n)])),
+      nutrients: Object.fromEntries(Object.entries(i.nutrients).map(([id, n]) => [id, nutrientShare(n)])),
     }];
   });
 };
