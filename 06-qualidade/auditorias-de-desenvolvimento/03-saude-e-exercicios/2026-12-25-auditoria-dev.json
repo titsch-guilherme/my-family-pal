@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
   "titulo": "03-saude-e-exercicios",
-  "gerado_em": "2026-12-25T03:32:17",
-  "sha": "b421260e53",
+  "gerado_em": "2026-12-25T03:42:58",
+  "sha": "bba72bb55a",
   "rfs": [
     {
       "id": "RF-SAU-EXERCICIO-001",
@@ -20696,16 +20696,12 @@
           "evidencia": "[PR 690](https://github.com/titsch-guilherme/my-family-pal/pull/690); web-app: workouts 403, goals 119, ui-web 135, 47 capturas"
         }
       ],
-      "a_revalidar": [
-        "web-app"
-      ],
+      "a_revalidar": null,
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
       "erros_registro": [],
-      "avisos_registro": [
-        "a revalidar: Tela `saude-e-exercicios/TreinosPlano` b08667f0→ae9fbef8; Componente `Snackbar` 40edabe7→4043294f → critérios C01, C02, C03, C04"
-      ],
+      "avisos_registro": [],
       "testes": {
         "web-app": [
           {
@@ -20818,7 +20814,7 @@
               "nivel": "mockado (Testing Library + jsdom, serviço em memória)",
               "teste": "`codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-017.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E2",
+              "execucao": "E3",
               "resultado": "passou"
             },
             {
@@ -20827,7 +20823,7 @@
               "nivel": "screenshot (Chromium)",
               "teste": "`06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json`",
               "onde": "Local (Chromium)",
-              "execucao": "E2",
+              "execucao": "E3",
               "resultado": "passou"
             }
           ],
@@ -20859,7 +20855,7 @@
               "nivel": "mockado (Testing Library + jsdom, serviço em memória)",
               "teste": "`codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-017.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E2",
+              "execucao": "E3",
               "resultado": "passou"
             }
           ],
@@ -20889,7 +20885,7 @@
               "nivel": "mockado (Testing Library + jsdom, serviço em memória)",
               "teste": "`codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-017.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E2",
+              "execucao": "E3",
               "resultado": "passou"
             }
           ],
@@ -20919,7 +20915,7 @@
               "nivel": "mockado (Testing Library + jsdom, serviço em memória)",
               "teste": "`codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-017.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E2",
+              "execucao": "E3",
               "resultado": "passou"
             }
           ],
@@ -20947,8 +20943,8 @@
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "aviso",
-          "detalhe": "a revalidar: Tela `saude-e-exercicios/TreinosPlano` b08667f0→ae9fbef8; Componente `Snackbar` 40edabe7→4043294f → critérios C01, C02, C03, C04"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
@@ -20965,8 +20961,8 @@
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "falha",
-          "detalhe": "a revalidar: Tela `saude-e-exercicios/TreinosPlano` b08667f0→ae9fbef8; Componente `Snackbar` 40edabe7→4043294f"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
@@ -58584,8 +58580,8 @@
       },
       "registro": {
         "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-        "ok": 18,
-        "aviso": 40,
+        "ok": 19,
+        "aviso": 39,
         "falha": 0,
         "na": 0,
         "adiado": 0
@@ -58608,9 +58604,9 @@
       },
       "base": {
         "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-        "ok": 14,
+        "ok": 15,
         "aviso": 4,
-        "falha": 40,
+        "falha": 39,
         "na": 0,
         "adiado": 0
       },
@@ -115002,7 +114998,7 @@
       "id": "03/treinos",
       "completos": 0,
       "total": 19,
-      "faltam": 632
+      "faltam": 629
     },
     {
       "id": "03/execucao-de-treino",
