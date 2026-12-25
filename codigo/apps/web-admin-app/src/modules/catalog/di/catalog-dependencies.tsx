@@ -1,29 +1,35 @@
+// Module composition: the management API, or the local fakes with `dev.fakeAdapters`.
+import { useHttpClient } from '@mfp/web-networking/react';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
-import { createGetCatalogOverview, type GetCatalogOverview } from '../application/get-catalog-overview.ts';
-import type { CatalogGateway } from '../domain/catalog-overview.ts';
-import { localGateway } from './local-adapters.local.ts';
+import { createHttpBaseCatalog, createHttpSuggestionQueue } from '../adapters/outbound/http-base-catalog.ts';
+import { createReviseCatalog, type ReviseCatalog } from '../application/revise-catalog.ts';
+import type { BaseCatalog } from '../domain/base-catalog.ts';
+import type { SuggestionQueue } from '../domain/food-suggestions.ts';
+import { useLocalAdapters } from './local-adapters.local.ts';
 
-/** No HTTP adapter yet: outside the local build the page shows its error state, never fictitious numbers (ADR-0067). */
-const UNAVAILABLE: CatalogGateway = { getOverview: () => Promise.reject(new Error('not available yet')) };
-
-export interface CatalogUseCases {
-  readonly getCatalogOverview: GetCatalogOverview;
+export interface CatalogDependencies extends ReviseCatalog {
+  readonly catalog: BaseCatalog;
+  readonly suggestions: SuggestionQueue;
+  /** RN-BKO-CATBASE-001: the other operators only consult. */
+  readonly canChange: boolean;
 }
 
-const Context = createContext<CatalogUseCases | null>(null);
+const Context = createContext<CatalogDependencies | null>(null);
 
-/** No HTTP adapter yet: the fake in the local build, unavailable in dev and prod. `gateway` allows injecting another one in tests. */
-export function CatalogDependenciesProvider(props: { readonly gateway?: CatalogGateway; readonly children?: ReactNode }) {
-  const { gateway } = props;
-  const useCases = useMemo<CatalogUseCases>(
-    () => ({ getCatalogOverview: createGetCatalogOverview({ gateway: gateway ?? localGateway?.() ?? UNAVAILABLE }) }),
-    [gateway],
-  );
-  return <Context.Provider value={useCases}>{props.children}</Context.Provider>;
+export function CatalogDependenciesProvider({ canChange, children }: { readonly canChange: boolean; readonly children?: ReactNode }) {
+  const http = useHttpClient('api');
+  const local = useLocalAdapters();
+  const ports = useMemo(() => {
+    const catalog = local ? local.catalog() : createHttpBaseCatalog(http);
+    const suggestions = local ? local.suggestions() : createHttpSuggestionQueue(http);
+    return { catalog, suggestions, ...createReviseCatalog({ catalog, suggestions }) };
+  }, [local, http]);
+  const value = useMemo(() => ({ ...ports, canChange }), [ports, canChange]);
+  return <Context.Provider value={value}>{children}</Context.Provider>;
 }
 
-export function useCatalogUseCases(): CatalogUseCases {
+export function useCatalogDependencies(): CatalogDependencies {
   const value = useContext(Context);
-  if (!value) throw new Error('CatalogDependenciesProvider ausente');
+  if (!value) throw new Error('CatalogDependenciesProvider missing');
   return value;
 }

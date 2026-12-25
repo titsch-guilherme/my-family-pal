@@ -3,7 +3,7 @@ status: ativo
 atualizado: 2026-12-25
 ---
 
-# Identidade, base, Início, tarefas, onboarding e CI: estado em 2026-12-25, 04:15 UTC
+# Identidade, base, Início, tarefas, onboarding e CI: estado em 2026-12-25, 05:00 UTC
 
 Nenhum PR aberto nestas frentes.
 
@@ -35,7 +35,7 @@ Nenhum PR aberto nestas frentes.
 
 | Item | Situação | Próximo passo |
 |---|---|---|
-| Deploy em dev | Parou desde o PR 652; o PR 687 corrige e está na `main` | Às 04:15 UTC, a execução 51719006657 (com os PRs 686 e 687) ainda estava em andamento: conferir se terminou bem. Várias provas dependem dela |
+| Deploy em dev | Voltou a funcionar com o PR 687 | As execuções 51719006657 e 51723825418 passaram, então dev já tem tudo até o PR 683. A 51727025454, com os PRs 648, 693, 672, 698 e 701, estava em andamento às 05:00 UTC |
 | Aviso de cookies cobre "Família" no web | Achado do PR 634 | Sem dono |
 | `titleSmall` não existe no tema do Android | Dois títulos com a fonte errada | PR próprio |
 | Treinos e objetivos do iPhone não guardam a versão gravada | Resumo de saúde do Início | Sem dono; partir de `claude/project-thread-iudonp` |
