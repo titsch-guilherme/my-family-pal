@@ -4,11 +4,11 @@
   "sha": "f850a03ad",
   "itens": {
     "TELA:Busca": "9b8e191e457bf4fb",
-    "TELA:Catalogo": "19c81e12b20c6902",
+    "TELA:Catalogo": "af71bcc9588d1375",
     "TELA:Entrar": "ff5fc097ed875b9f",
     "TELA:FichaFamilia": "221e9bcaa51beee1",
     "TELA:FichaUsuario": "fd40ed3c977efed5",
-    "TELA:Lotes": "491098cdc60ae14e",
+    "TELA:Lotes": "c1ad74388587549b",
     "TELA:Operadores": "0fde62b8e6c4bebc",
     "TELA:Trilha": "8b066feaa9960b2b",
     "TELA:UsoDoAssistente": "4892b37f44466918",
@@ -578,7 +578,7 @@
     "TEXTO:opsUser.unblockTitle": "760758938ee7cb4f",
     "TEXTO:opsUser.unblockedDone": "95da7d5ccab76ecd",
     "TEXTO:opsUser.who": "f4db6382af0e9d10",
-    "DADOS": "7b92b6389d9aab71",
+    "DADOS": "7a35c6b9c88310ad",
     "ROTEIRO": "ce9923f84021c1ee",
     "TEXTO:ops.checkingSession": "d9724679517030de",
     "TEXTO:ops.finishingSignIn": "23201bdc45c4b663",
@@ -3597,6 +3597,33 @@
       "sha": "c953d9521a",
       "de": "c2f12e5dbd56cd20",
       "para": "a44ab59ac19f39fa"
+    },
+    {
+      "item": "DADOS",
+      "classe": "decisao",
+      "ref": "DEC-1425",
+      "em": "2026-12-25T00:20:34",
+      "sha": "efd9ba479",
+      "de": "7b92b6389d9aab71",
+      "para": "7a35c6b9c88310ad"
+    },
+    {
+      "item": "TELA:Catalogo",
+      "classe": "decisao",
+      "ref": "DEC-1425",
+      "em": "2026-12-25T00:20:35",
+      "sha": "efd9ba479",
+      "de": "19c81e12b20c6902",
+      "para": "af71bcc9588d1375"
+    },
+    {
+      "item": "TELA:Lotes",
+      "classe": "decisao",
+      "ref": "DEC-1425",
+      "em": "2026-12-25T00:20:36",
+      "sha": "efd9ba479",
+      "de": "491098cdc60ae14e",
+      "para": "c1ad74388587549b"
     }
   ]
 }

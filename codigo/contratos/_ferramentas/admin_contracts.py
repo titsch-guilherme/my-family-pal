@@ -72,6 +72,12 @@ DEFS["baseFood"]["properties"]["origin"] = DEFS["baseOrigin"]
 DEFS["baseFoodChanges"]["minProperties"] = 1
 # Names of the loaded sources go past the 80 characters of a family food; an operator's correction keeps the 80.
 DEFS["baseFood"]["properties"]["name"] = {"type": "string", "minLength": 1, "maxLength": 200}
+# Measures of the loaded sources: names up to 60 characters and a whole turkey of 5.7 kg. A family's own measure keeps 40 and 5,000.
+_BASE_MEASURES = json.loads(json.dumps(_FOOD_FIELDS["measures"]))
+_BASE_MEASURES["items"]["properties"]["name"].update(maxLength=60, description="1 a 60 caracteres, sem espaços nas pontas.")
+_BASE_MEASURES["items"]["properties"]["baseAmount"].update(maximum=10000)
+for _def in ("baseFood", "baseFoodChanges"):
+    DEFS[_def]["properties"]["measures"] = _BASE_MEASURES
 # `null` takes the brand or the barcode off the item.
 for _field in ("brand", "barcode"):
     DEFS["baseFoodChanges"]["properties"][_field] = {"oneOf": [_FOOD_FIELDS[_field], {"type": "null"}]}
@@ -202,18 +208,20 @@ op(kind="C", svc="family", name="AdminGrantMemberMcpAccess", desc="Libera o MCP 
    body=obj(dict(MEMBER_TARGET)), result=obj({"grantedAt": DT}), events=["EVT-MemberMcpAccessGranted"], rfs=["RF-BKO-MCPMEM-001", "RF-BKO-MCPMEM-002"])
 op(kind="C", svc="family", name="AdminRevokeMemberMcpAccess", desc="Retira o MCP de um membro e desconecta todos os clientes dele; vale na chamada seguinte. Liberar de novo exige conectar outra vez.", roles=R_A, reason=True, cls="no-undo", tool="revoke_member_mcp_access",
    body=obj(dict(MEMBER_TARGET)), result=obj({"disconnectedClients": INT0}), events=["EVT-MemberMcpAccessRevoked"], rfs=["RF-BKO-MCPMEM-002"])
+# The services authorize by family: with the member they refuse a blocked account without knowing the accounts.
+ACCOUNT_IN_FAMILY = obj({"userId": ID, "familyId": ID, "memberId": ID}, ["userId"])
 for n, dsc, data, rfs in [
     ("MemberMcpAccessGranted", "MCP liberado para um membro.", dict(MEMBER_TARGET, userId=ID), ["RF-BKO-MCPMEM-001"]),
     ("MemberMcpAccessRevoked", "MCP retirado de um membro, por um operador ou pelo sistema (saída, remoção, exclusão ou bloqueio da conta; nesse caso `actor.type = system`).", dict(MEMBER_TARGET, userId=ID, cause=enum("operator", "member-left", "member-removed", "account-deleted", "user-blocked")), ["RF-BKO-MCPMEM-002"]),
-    ("UserBlocked", "Usuário bloqueado por um operador: os serviços recusam o token dele e o app mostra a conta bloqueada.", {"userId": ID}, ["RF-BKO-ACAO-001"]),
-    ("UserUnblocked", "Usuário desbloqueado.", {"userId": ID}, ["RF-BKO-ACAO-001"]),
+    ("UserBlocked", "Usuário bloqueado por um operador: os serviços recusam o token dele e o app mostra a conta bloqueada. Com `familyId` e `memberId` quando ele está numa família.", ACCOUNT_IN_FAMILY, ["RF-BKO-ACAO-001"]),
+    ("UserUnblocked", "Usuário desbloqueado. Com `familyId` e `memberId` quando ele está numa família.", ACCOUNT_IN_FAMILY, ["RF-BKO-ACAO-001"]),
     ("UserSessionsEnded", "Um operador encerrou as sessões do usuário: a ficha deixa de mostrar as que estavam abertas.", {"userId": ID}, ["RF-BKO-ACAO-003"]),
     ("FamilyBlocked", "Família bloqueada por um operador.", {"familyId": ID}, ["RF-BKO-ACAO-002"]),
     ("FamilyUnblocked", "Família desbloqueada.", {"familyId": ID}, ["RF-BKO-ACAO-002"]),
     ("SensitiveDataRevealed", "Revelação de dados sensíveis de um membro para um operador, com a validade; os outros serviços guardam a cópia até vencer (ADR-0061 item 4).", {"familyId": ID, "memberId": ID, "operatorId": ID, "revealedUntil": DT}, ["RF-BKO-VISAO-005"]),
     ("UserDataExportRequested", "Exportação de dados pedida: cada serviço grava a sua parte no local da exportação.", {"exportId": ID, "userId": ID}, ["RF-BKO-ACAO-007"]),
 ]:
-    op(kind="E", svc="family", name=n, desc=dsc, data=obj(data), rfs=rfs)
+    op(kind="E", svc="family", name=n, desc=dsc, data=data if data is ACCOUNT_IN_FAMILY else obj(data), rfs=rfs)
 
 # ------------------------------------------------------------- nutrition and health: member data summary
 def member_data(svc, items, rfs):
@@ -249,8 +257,8 @@ op(kind="C", svc="nutrition", name="AdminExportBaseFoods", desc="Exporta o resul
    body=obj({"term": s(120, 2), "status": enum("active", "inactive", "any"), "verified": BOOL, "origin": d("baseOrigin"), "category": s(40)}, []),
    result=obj({"items": INT0, "download": d("download")}), events=[], rfs=["RF-BKO-CATBASE-001"])
 op(kind="Q", svc="nutrition", name="AdminGetBaseFood", desc="Item do catálogo base com todos os campos e o histórico de versões (operador, canal, lote, campos antes e depois, motivo); a carga do repositório aparece com o canal `system`.", roles=R_ALL, reason=False, cls="read", tool="get_base_food",
-   params=obj({"baseFoodId": ID}),
-   result=obj({"item": d("baseFood"), "history": arr(obj({"version": {"type": "integer", "minimum": 1}, "at": DT, "by": s(120), "channel": enum("web", "api", "mcp", "system"), "batchId": nullable(ID), "reason": nullable(s(200)), "changes": arr(d("fieldChange"), 50)}, ["version", "at", "by", "channel", "batchId", "changes"]), 200)}),
+   params=obj({"baseFoodId": ID, "cursor": d("cursor")}, ["baseFoodId"]),
+   result=obj({"item": d("baseFood"), "history": arr(obj({"version": {"type": "integer", "minimum": 1}, "at": DT, "by": s(120), "channel": enum("web", "api", "mcp", "system"), "batchId": nullable(ID), "reason": nullable(s(200)), "changes": arr(d("fieldChange"), 50)}, ["version", "at", "by", "channel", "batchId", "changes"]), 100), "nextCursor": nullable(d("cursor"))}, ["item", "history"]),
    rfs=["RF-BKO-CATBASE-001", "RF-BKO-CATBASE-008"])
 op(kind="C", svc="nutrition", name="AdminUpdateBaseFood", desc="Corrige um item do catálogo base, ou o desativa e reativa; gera nova versão. Mudar valor nutricional tira o selo, salvo `labelChecked`.", roles=R_CA, reason=True, cls="reversible", tool="update_base_food",
    body=obj({"baseFoodId": ID, "expectedVersion": {"type": "integer", "minimum": 1}, "changes": d("baseFoodChanges"), "labelChecked": BOOL}, ["baseFoodId", "expectedVersion", "changes"]),
@@ -403,10 +411,10 @@ CONFIRM_OVERRIDE = {
     "AdminApplyCatalogBatch": "batch-preview",
 }
 EVENT_CONSUMERS = {
-    "UserBlocked": ["servico-alimentacao", "servico-saude", "api-agente"],
-    "UserUnblocked": ["servico-alimentacao", "servico-saude", "api-agente"],
-    "FamilyBlocked": ["servico-alimentacao", "servico-saude", "api-agente"],
-    "FamilyUnblocked": ["servico-alimentacao", "servico-saude", "api-agente"],
+    "UserBlocked": ["servico-alimentacao", "servico-saude", "servico-tarefas-e-calendario"],
+    "UserUnblocked": ["servico-alimentacao", "servico-saude", "servico-tarefas-e-calendario"],
+    "FamilyBlocked": ["servico-alimentacao", "servico-saude", "servico-tarefas-e-calendario"],
+    "FamilyUnblocked": ["servico-alimentacao", "servico-saude", "servico-tarefas-e-calendario"],
     "UserSessionsEnded": ["projeções"],
     "SensitiveDataRevealed": ["servico-alimentacao", "servico-saude"],
     "MemberMcpAccessGranted": ["projeções"],
