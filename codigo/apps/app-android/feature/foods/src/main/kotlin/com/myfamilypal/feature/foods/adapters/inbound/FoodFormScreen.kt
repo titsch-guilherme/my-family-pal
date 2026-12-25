@@ -1,11 +1,11 @@
 package com.myfamilypal.feature.foods.adapters.inbound
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -27,8 +27,8 @@ import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpFieldKind
 import com.myfamilypal.core.designsystem.components.MfpSegmentedControl
-import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
+import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.FieldError
 import com.myfamilypal.feature.foods.domain.FoodForm
@@ -56,7 +56,7 @@ fun FoodFormRoute(foodId: String?, viewModel: FoodFormViewModel = hiltViewModel(
     CollectEffects(viewModel.effects, snackbar)
     step?.let { s ->
         val chosen = (state as? Load.Ready)?.value?.form?.ingredients.orEmpty().map { it.foodId }.toSet()
-        FoodPickerScreens(s, viewModel.picker, stringResource(R.string.recipes_ingredient), chosen, snackbar, viewModel::ingredientChosen)
+        FoodPickerScreens(s, viewModel.picker, stringResource(R.string.recipes_ingredient), chosen, snackbar, onDone = viewModel::ingredientChosen)
         return
     }
     FoodFormScreen(foodId != null, state, busy, error, snackbar, viewModel::edit, viewModel::addIngredient, viewModel::save)
@@ -80,10 +80,9 @@ internal fun FoodFormScreen(
         title = stringResource(if (editing) R.string.foods_edit_food else R.string.foods_create_food),
         snackbar = snackbar,
         gap = 12.dp,
-        nutritionBar = true,
         dock = if (state is Load.Ready) ({
-            MfpActionDock(Modifier.semantics { contentDescription = mainLabel }) {
-                MfpButton(stringResource(R.string.common_save), { save() }, Modifier.widthIn(min = 280.dp), large = true, enabled = state.value.canSave, busy = busy)
+            MfpActionDock(nutri = true, modifier = Modifier.semantics { contentDescription = mainLabel }) {
+                MfpButton(stringResource(R.string.common_save), { save() }, large = true, enabled = state.value.canSave, busy = busy)
             }
         }) else null,
     ) {
@@ -152,7 +151,6 @@ private fun FormBody(c: FoodFormViewModel.Content, error: ActionError?, focus: M
             value = form.category,
             options = listOf("" to "") + NutritionNames.categories.map { it.id to FoodsFormat.categoryName(it.id) },
             onPick = { v -> onEdit { it.copy(category = v) } },
-            select = true,
         )
     }
     val macros = @Composable {
@@ -198,7 +196,7 @@ private fun FormBody(c: FoodFormViewModel.Content, error: ActionError?, focus: M
             )
         }
         macros()
-        FormGroup(stringResource(R.string.foods_other_nutrients_optional))
+        NutriGroup(stringResource(R.string.foods_other_nutrients_optional))
         val extra = (FORM_NUTRIENTS + c.initial.nutrients.keys).distinct()
         FieldGrid(*extra.map { id -> @Composable { NutrientField(id, form, optional, onEdit) } }.toTypedArray())
         barcode()
@@ -224,7 +222,7 @@ private fun MacroField(label: String, unit: String, value: String, error: FieldE
 
 /** Fields of the form (sx-fields): stacked on the phone, two columns from 600 dp, 16 dp apart. */
 @Composable
-private fun FieldGrid(vararg fields: @Composable () -> Unit) {
+internal fun FieldGrid(vararg fields: @Composable () -> Unit) {
     val columns = if (mfpCompactWindow()) 1 else 2
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         fields.toList().chunked(columns).forEach { row ->

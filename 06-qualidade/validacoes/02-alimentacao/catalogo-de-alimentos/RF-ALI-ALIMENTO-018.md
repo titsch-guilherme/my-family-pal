@@ -29,7 +29,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-ALI-ALIMENTO-020` | `258b354a9c023fad` | E8 |
 | RN | `RN-ALI-ALIMENTO-021` | `150df074b350ce06` | E8 |
 | Contrato | `codigo/contratos/nutrition/commands/CreateCompositeFood.v1.json` | `cd133b7c911542c1` | E3 |
-| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `486cb941530372d7` | E4 |
+| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `c549be9b9a2e823b` | E9 |
 | Contrato | `codigo/contratos/nutrition/commands/UpdateCompositeFood.v1.json` | `28d1b8e2909c87c3` | E3 |
 | Tela | `alimentacao/Alimentos` | `93d74113a7a1614b` | E8 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E2 |
@@ -59,23 +59,24 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Valores pelos ingredientes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E6 | passou |
-| C01 Valores pelos ingredientes | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx` | Local (Vitest) | E6 | passou |
-| C02 Aparece na busca do diário | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E6 | passou |
-| C03 Entra no cardápio no café da manhã e nos lanches | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E6 | passou |
-| C03 Entra no cardápio no café da manhã e nos lanches | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx` | Local (Vitest) | E6 | passou |
-| C04 Entra no cardápio como alimento do dia a dia | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E8 | passou |
-| C04 Entra no cardápio como alimento do dia a dia | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx` | Local (Vitest) | E8 | passou |
-| C05 Ingrediente editado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E6 | passou |
-| C06 Sem ingredientes | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx` | Local (Vitest) | E6 | passou |
-| C02 Aparece na busca do diário | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx` | Local (Vitest) | E6 | passou |
-| C06 Sem ingredientes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E6 | passou |
+| C01 Valores pelos ingredientes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E9 | passou |
+| C01 Valores pelos ingredientes | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx` | Local (Vitest) | E9 | passou |
+| C02 Aparece na busca do diário | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E9 | passou |
+| C03 Entra no cardápio no café da manhã e nos lanches | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E9 | passou |
+| C03 Entra no cardápio no café da manhã e nos lanches | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx` | Local (Vitest) | E9 | passou |
+| C04 Entra no cardápio como alimento do dia a dia | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E9 | passou |
+| C04 Entra no cardápio como alimento do dia a dia | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx` | Local (Vitest) | E9 | passou |
+| C05 Ingrediente editado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E9 | passou |
+| C06 Sem ingredientes | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx` | Local (Vitest) | E9 | passou |
+| C02 Aparece na busca do diário | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-018.test.tsx` | Local (Vitest) | E9 | passou |
+| C06 Sem ingredientes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E9 | passou |
 | C05 Ingrediente editado | web | N/A | N/A — quem recalcula o composto é o serviço; o web só mostra os valores que ele devolve | — | — | — |
 | C05 Ingrediente editado | and | N/A | N/A — quem recalcula o composto é o serviço; o app só mostra os valores que ele devolve | — | — | — |
-| C01 Valores pelos ingredientes | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento018Test.kt` | Local (JVM, Gradle) | E6 | passou |
-| C02 Aparece na busca do diário | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento018Test.kt` | Local (JVM, Gradle) | E6 | passou |
-| C03 Entra no cardápio no café da manhã e nos lanches | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento018Test.kt` | Local (JVM, Gradle) | E6 | passou |
-| C06 Sem ingredientes | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento018Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C01 Valores pelos ingredientes | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento018Test.kt` | Local (JVM, Gradle) | E10 | passou |
+| C02 Aparece na busca do diário | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento018Test.kt` | Local (JVM, Gradle) | E10 | passou |
+| C03 Entra no cardápio no café da manhã e nos lanches | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento018Test.kt` | Local (JVM, Gradle) | E10 | passou |
+| C06 Sem ingredientes | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento018Test.kt` | Local (JVM, Gradle) | E10 | passou |
+| C04 Entra no cardápio como alimento do dia a dia | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento018Test.kt` | Local (JVM, Gradle) | E10 | passou |
 
 ## 2. Execuções
 
@@ -91,6 +92,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E6 | 2026-12-25 | `755ee54c5` | Local (Vitest e JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#620, junção com a `main` do PR 636: casos do RF no command-side e no query-side do `servico-alimentacao`, no módulo `foods` do web-app e no app Android; jornadas Maestro 01 e 02 do módulo passaram no app de `3e5aff0ca` |
 | E7 | 2026-12-24 | `9ef9f25c7` | Local (Vitest) | passou | PR dos alimentos do dia a dia (branch `claude/project-thread-2eoqjc`), com a main dos PRs 315 e 580: protótipo da r23 e nomes no idioma do app (DEC-347); command-side e query-side do `servico-alimentacao`, módulos `foods` e `menu` do web-app, capturas do web refeitas |
 | E8 | 2026-12-25 | `759a824f2` | Local (Vitest) | passou | PR dos alimentos do dia a dia (branch `claude/project-thread-2eoqjc`), com a main dos PRs 595, 610, 612 e 613; command-side e query-side do `servico-alimentacao`, módulos `foods` e `menu` do web-app, capturas do web refeitas; jornada E2E web 02/15 contra dev (C01, C02, C03, C05 e C06) |
+| E9 | 2026-12-25 | `f19c411cf` | Local (Vitest) e dev | passou | PR das jornadas 01, 04, 20 e 22 (branch `claude/jornadas-dos-alimentos-02`): o `QRY-GetFood` ganhou o campo opcional `inFamily` (PR titsch-guilherme/my-family-pal#720); command-side (417) e query-side (344) do `servico-alimentacao`, `foods` (228) e `menu` (112) do web-app; suíte E2E web do 02 contra dev, 25 de 25, com a jornada 15, sobre o deploy-dev 51746306669 (`beb2e362b`) |
+| E10 | 2026-12-25 | `99bd39875` | Local (JVM, Gradle) | passou | branch `claude/project-thread-qha5fg` (PR da meta sugerida e do dia a dia no Android); suíte `app-android/unit-jvm` do 02 e capturas do roteiro; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -108,6 +111,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V3 | 2026-12-24 | RN `RN-ALI-ALIMENTO-020` novo; RN `RN-ALI-ALIMENTO-021` novo; Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` 73d0541b→486cb941; Tela `alimentacao/Alimentos` 91b890bb→b02ff1df | C01, C02, C03, C05, C06 | C04: adiado até o PR dos alimentos do dia a dia (DEC-1671) | E4 |
 | V4 | 2026-12-24 | Tela `alimentacao/Alimentos` 91b890bb→cab9c0f0 | C01, C02, C03, C04, C05, C06 | — | E7 |
 | V5 | 2026-12-25 | RN `RN-ALI-ALIMENTO-020` novo; RN `RN-ALI-ALIMENTO-021` novo; Tela `alimentacao/Alimentos` cab9c0f0→93d74113 | C01, C02, C03, C04, C05, C06 | — | E8 |
+| V6 | 2026-12-25 | só and: Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` 486cb941→c549be9b | — | C01: o QRY-GetFood ganhou só o campo opcional inFamily, que o Android ainda não lê (o leitor ignora campos desconhecidos); C02: o QRY-GetFood ganhou só o campo opcional inFamily, que o Android ainda não lê (o leitor ignora campos desconhecidos); C03: o QRY-GetFood ganhou só o campo opcional inFamily, que o Android ainda não lê (o leitor ignora campos desconhecidos); C04: o QRY-GetFood ganhou só o campo opcional inFamily, que o Android ainda não lê (o leitor ignora campos desconhecidos); C05: o QRY-GetFood ganhou só o campo opcional inFamily, que o Android ainda não lê (o leitor ignora campos desconhecidos); C06: o QRY-GetFood ganhou só o campo opcional inFamily, que o Android ainda não lê (o leitor ignora campos desconhecidos) | E9 |
+| V7 | 2026-12-25 | só ali, web: Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` falta em ali, web | C01, C02, C03, C04, C05, C06 | — | E9 |
 
 ## 5. Critérios retirados
 

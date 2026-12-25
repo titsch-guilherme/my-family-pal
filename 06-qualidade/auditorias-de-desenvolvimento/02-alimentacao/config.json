@@ -3100,10 +3100,9 @@
         "criterios"
       ],
       "decisao": "DEC-748",
-      "gatilho": "meta sugerida no Android e no iPhone",
-      "motivo": "O web já tem a meta sugerida (DEC-743); no Android e no iPhone ela vem num PR próprio.",
+      "gatilho": "meta sugerida no iPhone",
+      "motivo": "O web (DEC-743) e o Android já têm a meta sugerida; no iPhone ela vem num PR próprio.",
       "componentes": [
-        "app-android",
         "app-ios"
       ]
     },
@@ -3116,8 +3115,8 @@
         "execucao"
       ],
       "decisao": "DEC-748",
-      "gatilho": "meta sugerida no Android e no iPhone",
-      "motivo": "A execução é verificada por RF, sem limite por componente: no Android e no iPhone ainda não há teste da meta sugerida (DEC-743). Os testes do web que citam o RF continuam rodando nas suítes do 02."
+      "gatilho": "meta sugerida no iPhone",
+      "motivo": "A execução é verificada por RF, sem limite por componente: no iPhone ainda não há teste da meta sugerida (DEC-743). Os testes do web e do Android que citam o RF continuam rodando nas suítes do 02."
     },
     {
       "rf": "RF-ALI-MACRO-012",
@@ -3130,10 +3129,9 @@
         "criterios"
       ],
       "decisao": "DEC-748",
-      "gatilho": "meta sugerida no Android e no iPhone",
-      "motivo": "O aviso de meta sugerida antiga só existe com a meta sugerida, que no Android e no iPhone vem num PR próprio (DEC-743).",
+      "gatilho": "meta sugerida no iPhone",
+      "motivo": "O aviso de meta sugerida antiga só existe com a meta sugerida, que no iPhone vem num PR próprio (DEC-743).",
       "componentes": [
-        "app-android",
         "app-ios"
       ]
     },
@@ -3146,8 +3144,8 @@
         "execucao"
       ],
       "decisao": "DEC-748",
-      "gatilho": "meta sugerida no Android e no iPhone",
-      "motivo": "A execução é verificada por RF, sem limite por componente: no Android e no iPhone ainda não há teste da meta sugerida (DEC-743). Os testes do web que citam o RF continuam rodando nas suítes do 02."
+      "gatilho": "meta sugerida no iPhone",
+      "motivo": "A execução é verificada por RF, sem limite por componente: no iPhone ainda não há teste da meta sugerida (DEC-743). Os testes do web e do Android que citam o RF continuam rodando nas suítes do 02."
     },
     {
       "rf": "RF-ALI-ALIMENTO-020",

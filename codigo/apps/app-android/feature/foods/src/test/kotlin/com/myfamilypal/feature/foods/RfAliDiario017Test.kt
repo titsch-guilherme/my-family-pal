@@ -3,6 +3,7 @@ package com.myfamilypal.feature.foods
 import com.myfamilypal.feature.foods.domain.EntryKind
 import com.myfamilypal.feature.foods.domain.Meal
 import java.time.LocalDateTime
+import com.myfamilypal.core.navigation.MfpRoute
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -21,10 +22,13 @@ class RfAliDiario017Test : FoodsScreenTest() {
         assertEquals(count + 2, s.before)
         assertEquals(listOf("Pão italiano", "Banana"), added.map { it.name })
         assertTrue(added.all { it.meal == Meal.Breakfast })
-        assertEquals(1, s.world.navigator.backs)
-        // Back in the diary, the snackbar says what was logged.
-        s.diary()
+        // The person stays in "Adicionar alimento" (prototype `registrado`); "Ver diário" opens the day's diary.
+        assertEquals(0, s.world.navigator.backs)
         s.exists("2 itens registrados no café da manhã.")
+        s.absent("Escolhidos (2)")
+        s.click("Ver diário")
+        assertEquals(1, s.world.navigator.backs)
+        assertEquals(MfpRoute.Diary(), s.world.navigator.routes.last())
     }
 
     @Test
@@ -38,5 +42,24 @@ class RfAliDiario017Test : FoodsScreenTest() {
         s.click("Descartar")
         assertEquals(1, s.world.navigator.backs)
         assertEquals(count, s.before)
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-003) Ver diário abre o diário do dia também para quem veio da receita`() {
+        s.add(recipe = "receita-omelete-de-legumes")
+        s.click("Registrar", substring = true)
+        s.click("Ver diário")
+        assertEquals(MfpRoute.Diary(), s.world.navigator.routes.last())
+    }
+
+    @Test
+    fun `(RF-ALI-DIARIO-011) Ver diário abre o diário do membro e do dia em que se registrou`() {
+        s.add(member = "marina", date = "2026-12-11", meal = "breakfast")
+        s.click("Favoritos")
+        s.tap("Escolher Pão italiano")
+        s.click("Escolhidos (1)")
+        s.click("Registrar 1 ite", substring = true)
+        s.click("Ver diário")
+        assertEquals(MfpRoute.Diary("marina", "2026-12-11"), s.world.navigator.routes.last())
     }
 }

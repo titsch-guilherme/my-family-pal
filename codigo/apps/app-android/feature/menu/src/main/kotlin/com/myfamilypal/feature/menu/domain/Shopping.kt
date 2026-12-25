@@ -88,4 +88,5 @@ data class ShoppingSnapshot(val familyId: String, val list: ShoppingList, /** Ep
 interface ShoppingSnapshots {
     suspend fun read(): ShoppingSnapshot?
     suspend fun write(snapshot: ShoppingSnapshot)
+    suspend fun clear()
 }

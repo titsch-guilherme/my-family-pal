@@ -22,11 +22,14 @@ import kotlinx.serialization.json.Json
  */
 class ShoppingSnapshotStore @Inject constructor(private val cache: LocalCache) : ShoppingSnapshots {
     override suspend fun read(): ShoppingSnapshot? = runCatching {
-        cache.get(KEY)?.let { json.decodeFromString(Stored.serializer(), it) }?.let { ShoppingSnapshot(it.familyId, it.list.toDomain(), it.savedAt) }
+        cache.get(KEY)?.ifEmpty { null }?.let { json.decodeFromString(Stored.serializer(), it) }?.let { ShoppingSnapshot(it.familyId, it.list.toDomain(), it.savedAt) }
     }.getOrNull()
 
     override suspend fun write(snapshot: ShoppingSnapshot) =
         cache.put(KEY, json.encodeToString(Stored.serializer(), Stored(snapshot.familyId, snapshot.list.toDto(), snapshot.savedAt)))
+
+    /** The cache deletes everything or nothing, so the copy is emptied. */
+    override suspend fun clear() = cache.put(KEY, "")
 
     @Serializable
     private data class Stored(val familyId: String, val list: ShoppingListDto, val savedAt: Long)

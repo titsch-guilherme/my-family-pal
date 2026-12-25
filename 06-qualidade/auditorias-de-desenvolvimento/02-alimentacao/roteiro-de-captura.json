@@ -943,10 +943,12 @@
    ],
    "descricao": "Alimento com 0 g nos três macros: o detalhe não mostra a distribuição das calorias",
    "plataformas": [
-    "web"
+    "web",
+    "and"
    ],
    "so_evidencia": [
-    "web"
+    "web",
+    "and"
    ],
    "web": {
     "rota": "foods/new",
@@ -3973,10 +3975,12 @@
    "descricao": "Soma diferente de 100%: o anel mostra 105%, a tela pede o ajuste e não salva",
    "plataformas": [
     "web",
+    "and",
     "ios"
    ],
    "so_evidencia": [
     "web",
+    "and",
     "ios"
    ],
    "web": {
@@ -4689,9 +4693,10 @@
     "web",
     "and"
    ],
-   "como_chegar": "Receitas, estado `ingrediente` do protótipo: escolher \"Aveia em flocos\" e tocar em \"Medida\". No web, a lista de medidas é do navegador e o roteiro a abre na página para a foto: a captura é só evidência do cenário",
+   "como_chegar": "Receitas, estado `ingrediente` do protótipo: escolher \"Aveia em flocos\" e tocar em \"Medida\". No web, a lista de medidas é do navegador e o roteiro a abre na página para a foto: a captura é só evidência do cenário. No Android a foto é da folha de medidas aberta, que o protótipo não desenha: também é só evidência; a tela sem a folha é comparada em `receitas-ingrediente`",
    "so_evidencia": [
-    "web"
+    "web",
+    "and"
    ],
    "web": {
     "rota": "recipes/new",

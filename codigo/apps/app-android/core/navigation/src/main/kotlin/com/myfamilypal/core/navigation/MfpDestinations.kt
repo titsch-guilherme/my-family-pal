@@ -46,9 +46,9 @@ enum class MfpDestination {
         /** Destino dono de uma rota; `null` nos fluxos de entrada e no convite. Perfil, conta e preferências ficam em Família (APP-P-06). */
         fun of(route: NavKey?): MfpDestination? = when (route) {
             MfpRoute.Home -> Home
-            MfpRoute.Menu, is MfpRoute.MenuMeal, MfpRoute.MenuToday, MfpRoute.ShoppingList, is MfpRoute.Recipes, is MfpRoute.RecipeDetail, MfpRoute.RecipeCreate, is MfpRoute.RecipeEdit, MfpRoute.Foods, MfpRoute.FoodCreate, MfpRoute.FoodCreateForRecipe, is MfpRoute.FoodCreateWithCode, is MfpRoute.FoodDetail, is MfpRoute.FoodEdit, is MfpRoute.FoodMeasures, is MfpRoute.FoodAllergens, is MfpRoute.FoodMenuMeals,
-            is MfpRoute.Diary, is MfpRoute.DiaryAdd, is MfpRoute.DiaryMeal, is MfpRoute.DiaryNutrients, is MfpRoute.MacroTargets, is MfpRoute.MacroTargetsEdit,
-            is MfpRoute.MacroTargetsHistory, is MfpRoute.Restrictions, is MfpRoute.RestrictionsDiet, is MfpRoute.RestrictionsAllergies -> Nutrition
+            MfpRoute.Menu, is MfpRoute.MenuMeal, MfpRoute.MenuToday, MfpRoute.ShoppingList, is MfpRoute.Recipes, is MfpRoute.RecipeDetail, MfpRoute.RecipeCreate, is MfpRoute.RecipeEdit, MfpRoute.Foods, MfpRoute.FoodCreate, MfpRoute.FoodCreateForRecipe, is MfpRoute.FoodCreateWithCode, MfpRoute.FoodBarcode, is MfpRoute.FoodDetail, is MfpRoute.FoodEdit, is MfpRoute.FoodMeasures, is MfpRoute.FoodAllergens, is MfpRoute.FoodMenuMeals,
+            is MfpRoute.Diary, is MfpRoute.DiaryAdd, is MfpRoute.DiaryMeal, is MfpRoute.DiaryNutrients, is MfpRoute.DiaryEntryEdit, is MfpRoute.MacroTargets, is MfpRoute.MacroTargetsEdit,
+            is MfpRoute.MacroTargetsSuggest, is MfpRoute.MacroTargetsHistory, is MfpRoute.MacroTargetsDaily, is MfpRoute.Restrictions, is MfpRoute.RestrictionsDiet, is MfpRoute.RestrictionsAllergies -> Nutrition
             MfpRoute.Workouts, MfpRoute.Goals, MfpRoute.Measurements, is MfpRoute.ExerciseLibrary, is MfpRoute.ExerciseDetail,
             is MfpRoute.ExerciseHistory, is MfpRoute.ExerciseCreate, is MfpRoute.WorkoutEdit, is MfpRoute.WorkoutSession, is MfpRoute.WorkoutSummary,
             is MfpRoute.MemberGoals, is MfpRoute.GoalDetail, is MfpRoute.MeasureDetail, is MfpRoute.BodyAssessment -> Health

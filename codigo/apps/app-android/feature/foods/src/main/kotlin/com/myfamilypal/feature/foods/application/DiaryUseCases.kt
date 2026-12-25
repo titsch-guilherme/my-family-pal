@@ -31,7 +31,8 @@ class DiaryUseCases(val gateway: FoodsGateway, private val clock: FoodsClock) {
     suspend fun day(context: FoodsContext, memberId: String, date: LocalDate): MfpResult<FoodDiary> = gateway.getFoodDiary(context.familyId, memberId, date)
     suspend fun favorites(context: FoodsContext, memberId: String) = gateway.listRecentAndFavoriteItems(context.familyId, memberId)
     suspend fun log(context: FoodsContext, memberId: String, date: LocalDate, meal: Meal, items: List<LogItem>) = gateway.logFood(context.familyId, memberId, date, meal, items)
-    suspend fun logPlanned(context: FoodsContext, memberId: String, date: LocalDate, meal: Meal) = gateway.logPlannedMeal(context.familyId, memberId, date, meal)
+    suspend fun logPlanned(context: FoodsContext, memberId: String, date: LocalDate, meal: Meal, servings: Double?, replacement: LogItem?) =
+        gateway.logPlannedMeal(context.familyId, memberId, date, meal, servings, replacement)
     suspend fun update(context: FoodsContext, entryId: String, meal: Meal?, measureId: String?, quantity: Double?) = gateway.updateDiaryEntry(context.familyId, entryId, meal, measureId, quantity)
     suspend fun remove(context: FoodsContext, entryId: String) = gateway.deleteDiaryEntry(context.familyId, entryId)
     suspend fun copy(context: FoodsContext, memberId: String, fromDate: LocalDate, fromMeal: Meal, toDate: LocalDate, toMeal: Meal): MfpResult<LogResult> =
