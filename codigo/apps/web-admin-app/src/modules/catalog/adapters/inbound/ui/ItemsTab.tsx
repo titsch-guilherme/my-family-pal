@@ -133,7 +133,7 @@ export function ItemsTab({ filter, onFilter }: { readonly filter: CatalogFilter;
       {data && data.items.length > 0 ? (
         <div className="admin-catalog__grid" aria-busy={found.isPlaceholderData}>
           <div className="admin-catalog__column">
-            <ItemTable caption={filter.term ? t.opsCatalog.found(total, filter.term) : t.opsCatalog.overline(total)} items={data.items} selected={selected} onSelect={setPicked} />
+            <ItemTable caption={data.term ? t.opsCatalog.found(total, data.term) : t.opsCatalog.overline(total)} items={data.items} selected={selected} onSelect={setPicked} />
             <Pager pages={pages} next={data.nextCursor} loading={found.isPlaceholderData}>
               <span>
                 {t.ops.page(numberText(pages.number), numberText(Math.max(1, Math.ceil(data.total / PAGE_SIZE))))} · {t.ops.perPage(numberText(PAGE_SIZE))}

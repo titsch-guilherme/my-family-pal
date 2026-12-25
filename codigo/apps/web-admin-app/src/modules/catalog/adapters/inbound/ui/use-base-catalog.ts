@@ -7,11 +7,12 @@ const SUGGESTIONS_KEY = 'food-suggestions';
 // Each read is an event of the audit trail: only the operator starts one.
 export const ON_DEMAND = { refetchOnWindowFocus: false, refetchOnReconnect: false } as const;
 
+/** Each page says the term it answers: the last one stays on the screen while the next loads. */
 export function useCatalogSearch(filter: CatalogFilter, cursor: string | undefined) {
   const { catalog } = useCatalogDependencies();
   return useQuery({
     queryKey: [CATALOG_KEY, 'search', filter, cursor],
-    queryFn: ({ signal }) => catalog.search(filter, { cursor, signal }),
+    queryFn: async ({ signal }) => ({ ...(await catalog.search(filter, { cursor, signal })), term: filter.term }),
     placeholderData: keepPreviousData,
     ...ON_DEMAND,
   });
