@@ -27904,8 +27904,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "463103d43",
-      "comparado_em": "2026-12-23T20:24:28"
+      "sha": "610cd16ab6",
+      "comparado_em": "2026-12-24T23:20:44"
     },
     {
       "arquivo": "web-treinos-plano-acoes-treino-compact-escuro.png",
@@ -27973,8 +27973,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "463103d43",
-      "comparado_em": "2026-12-23T20:24:31"
+      "sha": "610cd16ab6",
+      "comparado_em": "2026-12-24T23:20:45"
     },
     {
       "arquivo": "web-treinos-plano-arrastar-compact-escuro.png",
@@ -28456,8 +28456,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "463103d43",
-      "comparado_em": "2026-12-23T20:24:46"
+      "sha": "610cd16ab6",
+      "comparado_em": "2026-12-24T23:20:47"
     },
     {
       "arquivo": "web-treinos-plano-escolher-plano-outro-compact.png",
@@ -28479,8 +28479,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "463103d43",
-      "comparado_em": "2026-12-23T20:24:47"
+      "sha": "610cd16ab6",
+      "comparado_em": "2026-12-24T23:20:48"
     },
     {
       "arquivo": "web-treinos-plano-excluir-plano-compact.png",
@@ -28502,8 +28502,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "463103d43",
-      "comparado_em": "2026-12-23T20:24:48"
+      "sha": "610cd16ab6",
+      "comparado_em": "2026-12-24T23:20:49"
     },
     {
       "arquivo": "web-treinos-plano-excluir-treino-compact-escuro.png",
@@ -28686,8 +28686,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "463103d43",
-      "comparado_em": "2026-12-23T20:24:56"
+      "sha": "610cd16ab6",
+      "comparado_em": "2026-12-24T23:20:50"
     },
     {
       "arquivo": "web-treinos-plano-planos-expanded.png",
@@ -28709,8 +28709,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "463103d43",
-      "comparado_em": "2026-12-23T20:24:58"
+      "sha": "610cd16ab6",
+      "comparado_em": "2026-12-24T23:20:52"
     },
     {
       "arquivo": "web-treinos-plano-registrado-compact.png",
@@ -28824,8 +28824,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7abbae2e4",
-      "comparado_em": "2026-12-23T23:17:32"
+      "sha": "610cd16ab6",
+      "comparado_em": "2026-12-24T23:20:53"
     },
     {
       "arquivo": "web-treinos-plano-series-compact-escuro.png",

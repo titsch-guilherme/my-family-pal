@@ -4,6 +4,12 @@ import type { Equipment, LogType, MuscleGroup, TimerMode } from './catalogs.ts';
 // (optimistic `version`); a command commits all the documents it changed, the outbox and the idempotency record in
 // one transaction. Values are stored in SI (kg, cm, mm, %, m, s; PQ-147). Health data: never in events or logs.
 
+/** Whether an operator blocked an account or a family (RN-BKO-ACAO-003), with a delivery guard of its own. */
+export interface AccessState {
+  readonly blocked: boolean;
+  readonly updatedAt: string;
+}
+
 /** Member of the family as this service knows it: projection of the identity events (servico-identidade-familia). */
 export interface DirectoryMember {
   readonly memberId: string;
@@ -15,11 +21,14 @@ export interface DirectoryMember {
   readonly status: 'active' | 'pending' | 'removed';
   /** Time of the last identity event applied to this member (out of order delivery guard). */
   readonly updatedAt: string;
+  /** State of the linked account. */
+  readonly access?: AccessState | undefined;
 }
 
 export interface FamilyDirectory {
   readonly familyId: string;
   readonly members: ReadonlyArray<DirectoryMember>;
+  readonly access?: AccessState | undefined;
 }
 
 export type DocKind = 'EXERCISE' | 'WORKOUT' | 'PLAN' | 'SESSION' | 'GOAL' | 'ENTRY' | 'ASSESSMENT' | 'PROFILE' | 'TRAININGDEFAULTS' | 'PLANLOG' | 'VIDEO';
