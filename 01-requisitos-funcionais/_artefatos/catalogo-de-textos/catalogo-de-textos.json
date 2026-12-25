@@ -15381,6 +15381,91 @@
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
+    "menu.flexibleIngredients": {
+      "en-US": "Flexible ingredients",
+      "pt-BR": "Ingredientes flexíveis",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.flexibleHint": {
+      "en-US": "In {unit}, adjusted to each person's target. Changing them here recalculates the day's coverage.",
+      "pt-BR": "Em {unit}, ajustados à meta de cada um. Mudar aqui recalcula a cobertura do dia.",
+      "parametros": [
+        "unit"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.flexibleInRecipe": {
+      "en-US": "In the recipe: {amount} per serving",
+      "pt-BR": "Na receita: {amount} por porção",
+      "parametros": [
+        "amount"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.flexibleTotal": {
+      "en-US": "Prepare {amount} in total",
+      "pt-BR": "Preparar {amount} no total",
+      "parametros": [
+        "amount"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.flexibleFor": {
+      "en-US": "{food} for {member}, in {unit}",
+      "pt-BR": "{food} para {member}, em {unit}",
+      "parametros": [
+        "food",
+        "member",
+        "unit"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.flexibleInvalid": {
+      "en-US": "Enter an amount, such as 60.",
+      "pt-BR": "Informe uma quantidade, como 60.",
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.ownAmounts": {
+      "en-US": "For you: {amounts}",
+      "pt-BR": "Para você: {amounts}",
+      "parametros": [
+        "amounts"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.amountOfFood": {
+      "en-US": "{amount} of {food}",
+      "pt-BR": "{amount} de {food}",
+      "parametros": [
+        "amount",
+        "food"
+      ],
+      "destinos": [
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
     "shopping.title": {
       "en-US": "Shopping list",
       "pt-BR": "Lista de compras",
