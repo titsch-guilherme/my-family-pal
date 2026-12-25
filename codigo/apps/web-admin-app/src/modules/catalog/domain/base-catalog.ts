@@ -112,7 +112,7 @@ export interface ExportedFile {
 }
 
 /** `outcome-unknown`: the API may have made the change, but its answer never came. */
-export type CatalogRefusalReason = 'version-conflict' | 'invalid-values' | 'duplicate-barcode' | 'role-not-allowed' | 'not-done' | 'outcome-unknown';
+export type CatalogRefusalReason = 'version-conflict' | 'invalid-values' | 'role-not-allowed' | 'not-done' | 'outcome-unknown';
 
 export class CatalogRefusal extends Error {
   readonly reason: CatalogRefusalReason;

@@ -361,13 +361,6 @@ describe('suggestions of the families', () => {
     expect(calls[1]!.body).toMatchObject({ decisions: [{ suggestionId: 's2', decision: 'duplicate', duplicateOf: 'ali_9' }] });
   });
 
-  it('says that the barcode is already in the catalog, and keeps the suggestion', async () => {
-    await queue({ refuse: () => problem(409, 'duplicate_barcode') });
-    await userEvent.click(button('Aprovar no catálogo: Granola'));
-    expect(await text('Já existe um item com este código de barras. Nada mudou.')).toBeTruthy();
-    expect(screen.getByText('Granola')).toBeTruthy();
-  });
-
   it('[RF-BKO-CATBASE-006] C03 Sem identificação: says how many families sent it, never which', async () => {
     await queue();
     expect(screen.getByRole('row', { name: /Granola/ }).textContent).toContain('007800000001711/12/20263');

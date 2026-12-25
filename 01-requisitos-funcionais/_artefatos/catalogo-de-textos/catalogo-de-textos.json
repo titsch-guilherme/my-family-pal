@@ -28831,13 +28831,6 @@
         "web:admin-catalog"
       ]
     },
-    "opsCatalog.duplicateBarcode": {
-      "en-US": "There is already an item with this barcode. Nothing changed.",
-      "pt-BR": "Já existe um item com este código de barras. Nada mudou.",
-      "destinos": [
-        "web:admin-catalog"
-      ]
-    },
     "opsCatalog.versionConflict": {
       "en-US": "Someone else changed this item. Check the current version and correct it again.",
       "pt-BR": "Outra pessoa mudou este item. Confira a versão atual e corrija de novo.",
