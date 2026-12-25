@@ -28,7 +28,7 @@ Fazer as leituras de alimentação do iPhone mandarem as versões gravadas (DIV-
 ## Provas
 
 - Os testes novos citam `RNF-CQRS-CONS-001`. Os quatro das telas falham quando os gateways voltam ao código anterior.
-- Suítes do iPhone em `32d824e79`: 00, 01, 02 e 07, com unidade e telas, sem falha. Nenhuma captura mudou de aprovada para reprovada, nem o contrário.
+- Suítes do iPhone em `32d824e79`: 00, 01, 02 e 07, com unidade e telas, sem falha. Uma captura do 00 caiu, sem relação com a mudança: `ios-nav-mais-personalizar`, de 96% para 88% no claro e de 97% para 88% no escuro, porque Preferências ganhou "Padrões de treino" (PR 598) e o protótipo `NavegacaoPrincipal` não tem essa linha. As outras não mudaram de situação. A primeira versão deste log dizia que nenhuma tinha mudado: a comparação lia um campo que não existe.
 - Portão com `--rfs RF-APP-DADOS-006`: passou, sem bloqueio.
 
 ## Decisões
