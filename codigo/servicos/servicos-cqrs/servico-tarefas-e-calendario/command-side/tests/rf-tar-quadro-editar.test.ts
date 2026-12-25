@@ -37,6 +37,51 @@ describe('RF-TAR-QUADRO-007 Editar uma tarefa', () => {
     expect(t.events('TaskUpdated').map((e) => e.data)).toEqual([{ seriesId: t.id, scope: 'this' }]);
   });
 
+  describe('an hour changed from this one on goes to the date the series starts', () => {
+    const SP = 'America/Sao_Paulo';
+    const zoned = { ...weekly('MO'), timeZone: SP };
+    const dated = async (t: T, date: string) => (await t.day(date)).of('guilherme').map((o) => [o.date, o.time, o.state]);
+
+    it('[RF-TAR-QUADRO-007] C02 an hour in a chore that is late: it is still late, and has the hour from then on', async () => {
+      const t = await trash();
+      const reply = await t.update('jessica', t.id, { time: '2026-12-21T22:00:00.000Z', recurrence: zoned }, { occurrenceKey: await keyOn(t, WED) });
+      expect(reply.status).toBe(200);
+      expect(await dated(t, WED)).toEqual([[MON, '2026-12-21T22:00:00Z', 'pending']]);
+      expect(await dated(t, '2026-12-28')).toEqual([['2026-12-28', '2026-12-28T22:00:00Z', 'todo']]);
+    });
+
+    it('[RF-TAR-QUADRO-007] C02 without the hour, what was late stays late', async () => {
+      const t = await trash({ time: '2026-12-14T22:00:00Z', recurrence: zoned });
+      expect((await t.update('jessica', t.id, { time: null, recurrence: weekly('MO') }, { occurrenceKey: await keyOn(t, WED) })).status).toBe(200);
+      expect(await dated(t, WED)).toEqual([[MON, null, 'pending']]);
+    });
+
+    it('[RF-TAR-QUADRO-007] C02 other days and another hour in a chore that is late', async () => {
+      const t = await trash({ time: '2026-12-14T22:00:00Z', recurrence: zoned });
+      const reply = await t.update('jessica', t.id, { time: '2026-12-21T11:00:00.000Z', recurrence: { ...weekly('TH'), timeZone: SP } }, { occurrenceKey: await keyOn(t, WED) });
+      expect(reply.status).toBe(200);
+      expect(await dated(t, THU)).toEqual([[THU, '2026-12-24T11:00:00Z', 'todo']]);
+    });
+
+    it('[RF-TAR-QUADRO-007] C02 the hour of one that had been moved only that time', async () => {
+      const t = await trash({ time: '2026-12-14T22:00:00Z', recurrence: zoned });
+      const occurrenceKey = await keyOn(t, '2026-12-28');
+      await t.update('jessica', t.id, { date: '2026-12-29' }, { scope: 'this', occurrenceKey });
+      expect((await t.update('jessica', t.id, { time: '2026-12-29T11:00:00.000Z' }, { occurrenceKey })).status).toBe(200);
+      expect(await dated(t, '2026-12-29')).toEqual([['2026-12-29', '2026-12-29T11:00:00Z', 'todo']]);
+      expect(await dated(t, '2027-01-04')).toEqual([['2027-01-04', '2027-01-04T11:00:00Z', 'todo']]);
+    });
+
+    it('[RF-TAR-QUADRO-007] C02 the hour from a day that went by, sent on that day or on the first one that changes', async () => {
+      for (const sent of ['2026-12-14T11:00:00.000Z', '2026-12-21T11:00:00.000Z']) {
+        const t = await trash({ time: '2026-12-14T22:00:00Z', recurrence: zoned });
+        const reply = await t.update('jessica', t.id, { time: sent }, { occurrenceKey: `${t.id}~2026-12-14~guilherme` });
+        expect(reply.status).toBe(200);
+        expect(await dated(t, WED)).toEqual([[MON, '2026-12-21T11:00:00Z', 'pending']]);
+      }
+    });
+  });
+
   it('only this: stays inside its cycle, and leaves alone what is done or over', async () => {
     const t = await trash();
     const [pending, coming] = [await keyOn(t, WED), await keyOn(t, '2026-12-28')];

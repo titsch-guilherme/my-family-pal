@@ -9,6 +9,8 @@ import {
   DAY_PARTS,
   daysBetween,
   firstLinks,
+  isTimeZone,
+  localDateOf,
   occurrenceKey,
   occurrenceOf,
   occurrencesOf,
@@ -324,15 +326,30 @@ const splitOf = (series: TaskSeries, window: Window, target: Occurrence | undefi
   return series.recurrence.mode === 'scheduled' ? splitDates(series, window, target as Occurrence, only) : splitChain(series, window, only);
 };
 
-/** The fields of the series from the cut on. */
-const next = (series: TaskSeries, split: Split, changes: TaskChanges, today: string): Partial<TaskSeries> => {
+/** Whether the task repeats on other dates. The zone comes and goes with the hour, and changes no date. */
+const repeatsAnew = (series: TaskSeries, { recurrence }: TaskChanges): boolean => {
+  const datesOnly = (rule: Recurrence | null) =>
+    JSON.stringify(rule && Object.entries(rule).filter(([field]) => field !== 'timeZone').map(([field, value]) => [field, Array.isArray(value) ? [...value].sort() : value]).sort());
+  return recurrence !== undefined && datesOnly(recurrence) !== datesOnly(series.recurrence);
+};
+
+/** The hour that was sent, on the date the series starts: it comes on the day the person sees, which is another one if
+ * the task is late, was moved only that time or was opened on a day that went by. */
+const startTime = (time: string, seen: string | null, date: string | null, recurrence: Recurrence | null): string => {
+  const zone = recurrence?.mode === 'scheduled' ? recurrence.timeZone : undefined;
+  if (seen === null || date === null || (zone && isTimeZone(zone) && localDateOf(time, zone) === date)) return new Date(time).toISOString();
+  return shiftTime(time, daysBetween(seen, date), zone && isTimeZone(zone) ? zone : undefined);
+};
+
+/** The fields of the series from the cut on. @param seen date of the occurrence the person opened. */
+const next = (series: TaskSeries, split: Split, changes: TaskChanges, today: string, seen: string | null): Partial<TaskSeries> => {
   const recurrence = changes.recurrence === undefined ? series.recurrence : changes.recurrence;
   const { from } = split;
   // A new repetition does not bring back days that already went by.
-  const date = changes.date !== undefined ? changes.date : changes.recurrence && series.recurrence && from !== null && from < today ? today : from;
+  const date = changes.date !== undefined ? changes.date : repeatsAnew(series, changes) && series.recurrence && from !== null && from < today ? today : from;
   const zone = series.recurrence?.mode === 'scheduled' ? series.recurrence.timeZone : undefined;
   const shifted = series.time && series.date && date ? shiftTime(series.time, daysBetween(series.date, date), zone) : null;
-  const time = changes.time === undefined ? shifted : changes.time && new Date(changes.time).toISOString();
+  const time = changes.time ? startTime(changes.time, changes.date ?? seen, date, recurrence) : changes.time === null ? null : shifted;
   const assignment = changes.assignment ?? split.assignment;
   // The zone of the device only exists next to an hour (TAR-P-19).
   const rule = recurrence?.mode === 'scheduled' && !time && changes.recurrence === undefined ? withoutZone(recurrence) : recurrence;
@@ -372,8 +389,8 @@ const withoutZone = (rule: Extract<Recurrence, { mode: 'scheduled' }>): Recurren
 };
 
 /** Changes to one occurrence only, after a change to all: the fields that were just changed follow the series again. */
-const carried = (exceptions: Exceptions, changes: TaskChanges): Exceptions => {
-  if (changes.date !== undefined || changes.recurrence !== undefined || changes.assignment !== undefined || changes.dayParts !== undefined) {
+const carried = (series: TaskSeries, exceptions: Exceptions, changes: TaskChanges): Exceptions => {
+  if (changes.date !== undefined || repeatsAnew(series, changes) || changes.assignment !== undefined || changes.dayParts !== undefined) {
     // On other dates only the ones already done matter, so that nobody is asked twice.
     return Object.fromEntries(Object.entries(exceptions).filter(([, change]) => change.deleted));
   }
@@ -396,7 +413,7 @@ const changeFollowing = (work: Work, window: Window, series: TaskSeries, target:
   const only = input.memberScope === 'one' && series.assignment.kind === 'members' && !(active.length === 1 && active[0] === owner) ? owner : null;
   const split = splitOf(series, window, target, only);
   if (split.cut && changes.date && target && !target.chain) checkStart(series, split.from as string, changes.date, window.today);
-  const fields = { ...next(series, split, changes, window.today), exceptions: carried(split.exceptions, changes) };
+  const fields = { ...next(series, split, changes, window.today, target?.date ?? series.date), exceptions: carried(series, split.exceptions, changes) };
   if (!split.cut) {
     settle(work, window, store(work, window, series, fields));
     return null;
