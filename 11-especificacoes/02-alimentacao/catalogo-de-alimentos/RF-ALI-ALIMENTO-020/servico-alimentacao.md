@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-020-servico-alimentacao
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: thread "Carregar produtos de marca do Open Food Facts"
 rf: RF-ALI-ALIMENTO-020

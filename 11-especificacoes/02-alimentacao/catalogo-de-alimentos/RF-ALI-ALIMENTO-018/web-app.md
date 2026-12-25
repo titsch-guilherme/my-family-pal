@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-018-web-app
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Fazer os itens da alimentação da lista
 rf: RF-ALI-ALIMENTO-018

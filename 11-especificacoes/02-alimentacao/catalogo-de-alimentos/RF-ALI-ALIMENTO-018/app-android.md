@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-018-app-android
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: thread Levar os itens da alimentação ao Android
 rf: RF-ALI-ALIMENTO-018
