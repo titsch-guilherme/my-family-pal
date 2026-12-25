@@ -37036,8 +37036,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ad262d1744",
-      "comparado_em": "2026-12-25T10:18:54"
+      "sha": "006ed6894f",
+      "comparado_em": "2026-12-25T13:08:29"
     },
     {
       "arquivo": "web-alimentos-alergenos-expanded.png",
@@ -37059,8 +37059,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ad262d1744",
-      "comparado_em": "2026-12-25T10:18:55"
+      "sha": "006ed6894f",
+      "comparado_em": "2026-12-25T13:08:30"
     },
     {
       "arquivo": "web-alimentos-alergenos-large.png",
@@ -37082,8 +37082,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ad262d1744",
-      "comparado_em": "2026-12-25T10:18:57"
+      "sha": "006ed6894f",
+      "comparado_em": "2026-12-25T13:08:32"
     },
     {
       "arquivo": "web-alimentos-alergenos-medium.png",
@@ -37105,8 +37105,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ad262d1744",
-      "comparado_em": "2026-12-25T10:18:58"
+      "sha": "006ed6894f",
+      "comparado_em": "2026-12-25T13:08:33"
     },
     {
       "arquivo": "web-alimentos-criar-compact.png",
@@ -37404,8 +37404,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ad262d1744",
-      "comparado_em": "2026-12-25T10:19:17"
+      "sha": "006ed6894f",
+      "comparado_em": "2026-12-25T13:08:35"
     },
     {
       "arquivo": "web-alimentos-criar-porcao-expanded.png",
@@ -37427,8 +37427,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ad262d1744",
-      "comparado_em": "2026-12-25T10:19:18"
+      "sha": "006ed6894f",
+      "comparado_em": "2026-12-25T13:08:36"
     },
     {
       "arquivo": "web-alimentos-criar-porcao-large.png",
@@ -37450,8 +37450,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ad262d1744",
-      "comparado_em": "2026-12-25T10:19:20"
+      "sha": "006ed6894f",
+      "comparado_em": "2026-12-25T13:08:37"
     },
     {
       "arquivo": "web-alimentos-criar-porcao-medium.png",
@@ -37473,8 +37473,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ad262d1744",
-      "comparado_em": "2026-12-25T10:19:21"
+      "sha": "006ed6894f",
+      "comparado_em": "2026-12-25T13:08:39"
     },
     {
       "arquivo": "web-alimentos-detalhe-base-compact.png",
@@ -37496,8 +37496,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ad262d1744",
-      "comparado_em": "2026-12-25T10:19:22"
+      "sha": "006ed6894f",
+      "comparado_em": "2026-12-25T13:08:40"
     },
     {
       "arquivo": "web-alimentos-detalhe-base-expanded.png",
@@ -37519,8 +37519,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ad262d1744",
-      "comparado_em": "2026-12-25T10:19:24"
+      "sha": "006ed6894f",
+      "comparado_em": "2026-12-25T13:08:42"
     },
     {
       "arquivo": "web-alimentos-detalhe-base-large.png",
@@ -37542,8 +37542,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ad262d1744",
-      "comparado_em": "2026-12-25T10:19:25"
+      "sha": "006ed6894f",
+      "comparado_em": "2026-12-25T13:08:43"
     },
     {
       "arquivo": "web-alimentos-detalhe-base-medium.png",
@@ -37565,8 +37565,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ad262d1744",
-      "comparado_em": "2026-12-25T10:19:27"
+      "sha": "006ed6894f",
+      "comparado_em": "2026-12-25T13:08:45"
     },
     {
       "arquivo": "web-alimentos-detalhe-dependente-compact.png",
@@ -37680,8 +37680,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ad262d1744",
-      "comparado_em": "2026-12-25T10:19:34"
+      "sha": "006ed6894f",
+      "comparado_em": "2026-12-25T13:08:46"
     },
     {
       "arquivo": "web-alimentos-detalhe-familia-expanded.png",
@@ -37703,8 +37703,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ad262d1744",
-      "comparado_em": "2026-12-25T10:19:35"
+      "sha": "006ed6894f",
+      "comparado_em": "2026-12-25T13:08:48"
     },
     {
       "arquivo": "web-alimentos-detalhe-familia-large.png",
@@ -37726,8 +37726,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ad262d1744",
-      "comparado_em": "2026-12-25T10:19:37"
+      "sha": "006ed6894f",
+      "comparado_em": "2026-12-25T13:08:49"
     },
     {
       "arquivo": "web-alimentos-detalhe-familia-medium.png",
@@ -37749,8 +37749,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "ad262d1744",
-      "comparado_em": "2026-12-25T10:19:38"
+      "sha": "006ed6894f",
+      "comparado_em": "2026-12-25T13:08:50"
     },
     {
       "arquivo": "web-alimentos-detalhe-marca-compact-escuro.png",
