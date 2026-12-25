@@ -72,8 +72,10 @@ export function foodPortion({ quantity, measureName }: FoodServing): string {
 
 const foodSystem = () => effectiveUnits(getMemberPreferences().preferences.units?.value ?? null, lang()).food;
 
-/** Amount of a flexible ingredient without its unit, as its field shows it: "46", or "1,6" in oz. */
-export const ingredientQuantity = (value: number, unit: 'g' | 'mL'): string => num(shownFood(value, foodSystem(), unit), foodSystem() === 'us' ? 1 : 0);
+/** Amount of a flexible ingredient without its unit, as its field shows it: "46", or "1,6" in oz. Without the thousands
+ * separator, which the field would read back as a decimal ("1.250" as 1,25). */
+export const ingredientQuantity = (value: number, unit: 'g' | 'mL'): string =>
+  new Intl.NumberFormat(lang(), { maximumFractionDigits: foodSystem() === 'us' ? 1 : 0, useGrouping: false }).format(shownFood(value, foodSystem(), unit));
 /** What was typed in the field, kept in g or mL. */
 export const storedIngredient = (typed: number, unit: 'g' | 'mL'): number => storedFood(typed, foodSystem(), unit);
 /** "46 g", "1,6 oz". */

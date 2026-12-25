@@ -11,13 +11,15 @@ import { t } from './texts.ts';
 
 /** The units chosen by whoever uses the app: a food in grams shows in ounces in US (RN-ALI-ALIMENTO-011). */
 export const unitsChoice = () => getMemberPreferences().preferences.units?.value ?? null;
+/** Renders again when the units change: another tab, or the preferences read after the page opened. */
+export const useMemberUnits = () => useSyncExternalStore(subscribeMemberPreferences, unitsChoice, unitsChoice);
 
 /** Avatar tones in the family's order, as the prototype (G tone 1, M tone 2, L tone 4). */
 const TONES: readonly AvatarTone[] = [1, 2, 4, 3];
 export const toneOf = (context: MenuContext, memberId: string): AvatarTone => TONES[Math.max(0, context.members.findIndex((m) => m.memberId === memberId)) % TONES.length]!;
 
 export function FamilyMealCard({ meal, context, adjustTo }: { readonly meal: MenuMeal; readonly context: MenuContext; readonly adjustTo?: string | undefined }) {
-  useSyncExternalStore(subscribeMemberPreferences, unitsChoice, unitsChoice);
+  useMemberUnits();
   const bar = macroShares(meal.perServing);
   return (
     <MealCard
