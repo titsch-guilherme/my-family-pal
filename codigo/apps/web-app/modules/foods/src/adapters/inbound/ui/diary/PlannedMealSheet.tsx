@@ -13,7 +13,7 @@ import { commandErrorText } from '../error-text.ts';
 import { foodMeta } from '../FoodsListPage.tsx';
 import { SearchIcon } from '../icons.tsx';
 import { amount, lower, num } from '../format.ts';
-import { plainMeasureBase, storedQuantity, typedQuantity, useFoodUnits } from '../food-units.ts';
+import { plainMeasureBase, storedQuantity, typedQuantity, useUnitsChange } from '../food-units.ts';
 import { t } from '../texts.ts';
 import { useFoodAction, useFoodSearch, useRecipeSearch } from '../use-foods.ts';
 import { kcal, mealName, measureLabel, plannedPortion, plannedUnit, servingsText } from './diary-format.ts';
@@ -38,18 +38,20 @@ interface Line {
   readonly plan: PlannedMeal;
   readonly checked: boolean;
   readonly quantity: string;
+  /** The quantity as kept: a food in grams or millilitres is typed in oz or fl oz in US (RN-ALI-ALIMENTO-011). */
+  readonly kept: number | null;
   readonly measureId: string;
   readonly swap: Swap | null;
 }
 
 const kcalPerUnit = (line: Line) => (line.swap ? (line.swap.kcalPer[line.measureId] ?? 0) : line.plan.portion > 0 ? line.plan.kcal / line.plan.portion : 0);
-/** The quantity of a line as kept: a food in grams or millilitres is typed in oz or fl oz in US (RN-ALI-ALIMENTO-011). */
-const storedOf = (line: Line): number | null => {
-  const typed = parseQuantity(line.quantity);
-  return typed !== null && line.swap ? storedQuantity(typed, line.measureId) : typed;
+const lineKcal = (line: Line) => kcalPerUnit(line) * (line.kept ?? 0);
+/** What the field shows for a kept quantity, and what is kept for what was typed in it. */
+const shownIn = (kept: number, measureId: string) => ({ quantity: num(typedQuantity(kept, measureId), 2), kept });
+const typedIn = (quantity: string, measureId: string) => {
+  const typed = parseQuantity(quantity);
+  return { quantity, kept: typed === null ? null : storedQuantity(typed, measureId) };
 };
-const lineKcal = (line: Line) => kcalPerUnit(line) * (storedOf(line) ?? 0);
-const fromInput = (n: number, measureId?: string) => num(typedQuantity(n, measureId), 2);
 
 /** RN-ALI-DIARIO-020: a quantity of the planned recipe or food is 0.25 to 3 servings, in steps of 0.25 (CMD-LogPlannedMeal). */
 const validServings = (q: number | null) => q !== null && q >= 0.25 && q <= 3 && Number.isInteger(q * 4);
@@ -64,19 +66,18 @@ export function PlannedMealSheet(props: {
 }) {
   const { context, memberId, date, meal, onClose } = props;
   const gateway = useFoodsGateway();
-  useFoodUnits();
   const snackbar = useSnackbar();
   const action = useFoodAction();
   const [lines, setLines] = useState<readonly Line[]>(() =>
-    props.planned.map((plan) => ({ plan, checked: true, quantity: fromInput(plan.portion), measureId: SERVING, swap: null })),
+    props.planned.map((plan) => ({ plan, checked: true, ...shownIn(plan.portion, SERVING), measureId: SERVING, swap: null })),
   );
+  useUnitsChange(() => setLines((all) => all.map((l) => (l.kept !== null && plainMeasureBase(l.measureId) ? { ...l, ...shownIn(l.kept, l.measureId) } : l))));
   const [swapping, setSwapping] = useState<number | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const change = (i: number, next: Partial<Line>) => setLines((all) => all.map((l, k) => (k === i ? { ...l, ...next } : l)));
 
   const invalid = (line: Line) => {
-    const q = storedOf(line);
-    return line.swap ? q === null : !validServings(q);
+    return line.swap ? line.kept === null : !validServings(line.kept);
   };
   const chosen = lines.filter((l) => l.checked);
 
@@ -85,7 +86,7 @@ export function PlannedMealSheet(props: {
     const previous = lineKcal(lines[i]!);
     const fallback = measureId === 'gram' || measureId === 'milliliter' ? 100 : 1;
     const quantity = swapQuantity(previous, swap.kcalPer[measureId] ?? 0, quantityStep(measureId), fallback);
-    change(i, { swap, measureId, quantity: fromInput(quantity, measureId), checked: true });
+    change(i, { swap, measureId, ...shownIn(quantity, measureId), checked: true });
     setSwapping(null);
   };
   const pickFood = async (i: number, hit: FoodSummary) => {
@@ -104,7 +105,7 @@ export function PlannedMealSheet(props: {
     const ids = await action.run(async () => {
       const out: string[] = [];
       for (const line of chosen) {
-        const q = storedOf(line)!;
+        const q = line.kept!;
         const replacement: PlannedReplacement | undefined = line.swap
           ? line.swap.kind === 'food'
             ? { kind: 'food', foodId: line.swap.id, measureId: line.measureId, quantity: q }
@@ -171,7 +172,7 @@ export function PlannedMealSheet(props: {
               {line.checked ? (
                 <>
                   <div className="mfp-nutri-qty">
-                    <Field label={t.diary.quantity} inputMode="decimal" value={line.quantity} error={error} onChange={(e) => change(i, { quantity: e.target.value })} />
+                    <Field label={t.diary.quantity} inputMode="decimal" value={line.quantity} error={error} onChange={(e) => change(i, typedIn(e.target.value, line.measureId))} />
                     <SelectField
                       label={t.nutrition.measure}
                       value={line.measureId}
@@ -201,7 +202,7 @@ export function PlannedMealSheet(props: {
 }
 
 function amountOf(line: Line): string {
-  const q = storedOf(line) ?? 0;
+  const q = line.kept ?? 0;
   if (!line.swap) return plannedPortion(line.plan, q);
   if (line.swap.kind === 'recipe') return servingsText(q);
   const plain = plainMeasureBase(line.measureId);
