@@ -59,18 +59,22 @@ public struct APIClient: Sendable {
     private let transport: any HTTPTransport
     private let middlewares: [any RequestMiddleware]
     private let decoder: JSONDecoder
+    /// What the commands sent through this client wrote (ADR-0078). It belongs to the client, so every module the app
+    /// builds with it waits for what the person wrote in another one (DIV-373).
+    public let written: ReadYourWrites
 
     public init(baseURL: URL, transport: any HTTPTransport = URLSession.shared,
-                middlewares: [any RequestMiddleware] = []) {
+                middlewares: [any RequestMiddleware] = [], written: ReadYourWrites = ReadYourWrites()) {
         self.baseURL = baseURL
         self.transport = transport
         self.middlewares = middlewares
         self.decoder = JSONDecoder()
+        self.written = written
     }
 
     /// The same client with `extra` middlewares run after the current ones (a gateway that needs a header of its own).
     public func adding(_ extra: [any RequestMiddleware]) -> APIClient {
-        APIClient(baseURL: baseURL, transport: transport, middlewares: middlewares + extra)
+        APIClient(baseURL: baseURL, transport: transport, middlewares: middlewares + extra, written: written)
     }
 
     public func send<Response: Decodable & Sendable>(_ request: APIRequest, as type: Response.Type = Response.self) async throws -> Response {
