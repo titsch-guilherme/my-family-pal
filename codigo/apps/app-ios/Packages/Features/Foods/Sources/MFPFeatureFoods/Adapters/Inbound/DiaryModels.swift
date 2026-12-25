@@ -70,10 +70,14 @@ public final class DiaryModel: FoodsCommandModel {
     /// The family or its day is being read, with nothing of it on screen yet.
     var loadingDay: Bool { if let day { day.diary == .loading } else { state == .loading } }
 
-    /// Opens the diary of `memberId` (or the user) on `date` (or today); a later call only reloads after a change.
+    /// Opens the diary of `memberId` (or the user) on `date` (or today). A later call, back on the diary, rereads the day: the menu
+    /// or another member may have changed it meanwhile (as the web); after a change made here it rereads twice.
     public func load(memberId: String? = nil, date: DiaryDay? = nil) async {
         if let day {
-            if changes.version != seenVersion { seenVersion = changes.version; await fetch(day) }
+            let changed = changes.version != seenVersion
+            seenVersion = changes.version
+            await fetch(day)
+            if changed { rereadSoon() }
             return
         }
         asked = (memberId, date)
@@ -112,6 +116,11 @@ public final class DiaryModel: FoodsCommandModel {
 
     func refresh() async { if let d = day { await fetch(d) } }
 
+    private func rereadSoon() {
+        rereadTask?.cancel()
+        rereadTask = rereadLater(after: rereadDelay) { [weak self] in await self?.refresh() }
+    }
+
     private func fetch(_ d: Day) async {
         let result: Result<FoodDiary, Error>
         do { result = .success(try await useCases.day(d.context, member: d.memberId, date: d.date)) } catch { result = .failure(error) }
@@ -129,6 +138,7 @@ public final class DiaryModel: FoodsCommandModel {
         changes.changed()
         seenVersion = changes.version
         await refresh()
+        rereadSoon()
     }
 
     /// One checked line of "Registrar <refeição>": `servings` of the planned recipe or the `replacement` eaten in its place.

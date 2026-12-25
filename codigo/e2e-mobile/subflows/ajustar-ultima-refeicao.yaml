@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+name: "abrir o ajuste da última refeição do dia no cardápio"
+---
+# A última refeição do dia é o jantar, porque o cardápio da jornada não inclui o lanche da noite.
+- scrollUntilVisible:
+    element: "Jantar"
+    direction: DOWN
+- swipe:
+    direction: UP
+- tapOn:
+    text: "Ajustar .*"
+    index: -1
+- extendedWaitUntil:
+    visible: "Ajustar refeição"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: ".* · Jantar"
+    timeout: 15000

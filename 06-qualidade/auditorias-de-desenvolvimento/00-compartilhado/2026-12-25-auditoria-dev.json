@@ -1,8 +1,8 @@
 {
   "modulo": "00-compartilhado",
   "titulo": "00-compartilhado",
-  "gerado_em": "2026-12-25T01:34:00",
-  "sha": "c4668f21f",
+  "gerado_em": "2026-12-25T03:11:09",
+  "sha": "d4a0246bf",
   "rfs": [
     {
       "id": "RF-APP-DADOS-001",
@@ -169,189 +169,189 @@
             "nome": "[RF-APP-DADOS-001] C03 Primeira vez com movimento reduzido: the shapes stand still, without the shine (reducedMotionIsStill)",
             "classe": "MFPDesignSystemTests.SkeletonTests",
             "status": "passou",
-            "tempo": "0.000953042",
+            "tempo": "0.000627833",
             "criterios": [
               "C03"
             ],
             "suite": "core",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-DADOS-001] C02 Primeira vez no aparelho: a load longer than 300 ms shows the skeleton (slowLoadShows)",
-            "classe": "MFPDesignSystemTests.SkeletonTests",
-            "status": "passou",
-            "tempo": "0.031284917",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-DADOS-001] C02 the shapes have the sizes of mfp-components.css (shapeSizes)",
             "classe": "MFPDesignSystemTests.SkeletonTests",
             "status": "passou",
-            "tempo": "0.000842833",
+            "tempo": "0.00046325",
             "criterios": [
               "C02"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-DADOS-001] C02 Primeira vez no aparelho: a load longer than 300 ms shows the skeleton (slowLoadShows)",
+            "classe": "MFPDesignSystemTests.SkeletonTests",
+            "status": "passou",
+            "tempo": "0.02746825",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "core",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-DADOS-001] C04 Carga rápida não pisca: a load that ends within 300 ms never shows the skeleton (fastLoadNeverShows)",
             "classe": "MFPDesignSystemTests.SkeletonTests",
             "status": "passou",
-            "tempo": "0.031402334",
+            "tempo": "0.032437875",
             "criterios": [
               "C04"
             ],
             "suite": "core",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-DADOS-001] C03 the refresh replaces the content without going through loading (refreshKeepsContent)",
-            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
-            "status": "passou",
-            "tempo": "1.146116208",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "family",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-DADOS-001] C02 first time with nothing stored and no network shows the error, not an empty list (firstTimeOffline)",
-            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
-            "status": "passou",
-            "tempo": "0.581736208",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "family",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-DADOS-001] o cache SwiftData guarda e apaga no logout (swiftDataCache)",
-            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
-            "status": "passou",
-            "tempo": "0.834447291",
-            "criterios": [],
-            "suite": "family",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-DADOS-001] C01 opens with what is stored on the device, even without network (opensWithSaved)",
-            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
-            "status": "passou",
-            "tempo": "1.215793875",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "family",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-DADOS-001] C02 Primeira vez no aparelho: the family can be renamed while its members load (renameWithSkeleton)",
             "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
             "status": "passou",
-            "tempo": "0.489204584",
+            "tempo": "0.406476875",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-DADOS-001] C03 Primeira vez com movimento reduzido: the skeleton stands still (reducedMotionStill)",
-            "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
-            "status": "passou",
-            "tempo": "0.338306667",
-            "criterios": [
-              "C03"
-            ],
-            "suite": "family",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-DADOS-001] C02 Primeira vez no aparelho: the name of the family and \\\"Adicionar membro\\\" stay with the skeleton (headerWithSkeleton)",
-            "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
-            "status": "passou",
-            "tempo": "0.594248917",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "family",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-DADOS-001] C01 Abrir com o que está guardado: without network the screen opens with the stored list, no skeleton (opensStoredWithoutSkeleton)",
             "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
             "status": "passou",
-            "tempo": "0.65584175",
+            "tempo": "0.568154875",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-DADOS-001] C03 Primeira vez com movimento reduzido: the skeleton stands still (reducedMotionStill)",
+            "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
+            "status": "passou",
+            "tempo": "0.249701208",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "family",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-DADOS-001] C02 Primeira vez no aparelho: the name of the family and \\\"Adicionar membro\\\" stay with the skeleton (headerWithSkeleton)",
+            "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
+            "status": "passou",
+            "tempo": "0.65955",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "family",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-DADOS-001] C02 Primeira vez no aparelho: the list loading for the first time draws the skeleton of the members (firstTimeSkeleton)",
             "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
             "status": "passou",
-            "tempo": "0.581894458",
+            "tempo": "0.468026084",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-DADOS-001] C02 Primeira vez no aparelho: one VoiceOver label for the skeleton, the shapes hidden (skeletonAccessibility)",
             "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
             "status": "passou",
-            "tempo": "0.370669083",
+            "tempo": "0.362964791",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-DADOS-001] C03 the refresh replaces the content without going through loading (refreshKeepsContent)",
+            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
+            "status": "passou",
+            "tempo": "1.100383375",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "family",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-DADOS-001] C02 first time with nothing stored and no network shows the error, not an empty list (firstTimeOffline)",
+            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
+            "status": "passou",
+            "tempo": "0.467809542",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "family",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-DADOS-001] o cache SwiftData guarda e apaga no logout (swiftDataCache)",
+            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
+            "status": "passou",
+            "tempo": "0.846965",
+            "criterios": [],
+            "suite": "family",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-DADOS-001] C01 opens with what is stored on the device, even without network (opensWithSaved)",
+            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
+            "status": "passou",
+            "tempo": "1.127423917",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "family",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-DADOS-001] C02 C03 dados-primeira-vez",
             "classe": "FamilySnapshotTests",
             "status": "passou",
-            "tempo": "0.303",
+            "tempo": "0.340",
             "criterios": [
               "C02",
               "C03"
             ],
             "suite": "snapshots-family",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-DADOS-001] dados-guardado",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "8.699",
+            "tempo": "8.639",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           }
         ]
@@ -1186,51 +1186,51 @@
       "testes": {
         "app-ios": [
           {
-            "nome": "[RF-APP-DADOS-002] C05 pulling offline warns with the data time and does not fetch (pullOffline)",
-            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
-            "status": "passou",
-            "tempo": "1.146057458",
-            "criterios": [
-              "C05"
-            ],
-            "suite": "family",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
             "nome": "[RF-APP-DADOS-002] C04 a refresh that fails keeps the list, shows the notice and is not announced as done (failedRefresh)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "1.665519125",
+            "tempo": "1.507799708",
             "criterios": [
               "C04"
             ],
             "suite": "family",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-DADOS-002] C05 pulling offline warns with the data time and does not fetch (pullOffline)",
+            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
+            "status": "passou",
+            "tempo": "1.100371416",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "family",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-DADOS-002] C01 and C04 pulling fetches again; C03 the VoiceOver Atualizar action uses the same path and reports the end for the \\\"Atualizado\\\" announcement (pullRefreshes)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "1.64710325",
+            "tempo": "1.507826416",
             "criterios": [
               "C01",
               "C04",
               "C03"
             ],
             "suite": "family",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-DADOS-002] dados-atualizado",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.345",
+            "tempo": "4.342",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           }
         ]
@@ -1921,60 +1921,60 @@
       "testes": {
         "app-ios": [
           {
-            "nome": "[RF-APP-DADOS-003] C02 a screen that closed stops refreshing on reconnect (reconnectReleased)",
-            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
-            "status": "passou",
-            "tempo": "0.005713292",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "family",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
             "nome": "[RF-APP-DADOS-003] C02 the connection comes back: refreshes on its own and the notice goes away (reconnectRefreshes)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "4.318311166",
+            "tempo": "3.837623625",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-DADOS-003] the stored profile stays readable offline (profileOffline)",
-            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
-            "status": "passou",
-            "tempo": "1.216502583",
-            "criterios": [],
-            "suite": "family",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-DADOS-003] C01 offline shows the notice with the time; C03 online, no notice (offlineBanner)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.917962292",
+            "tempo": "0.850717292",
             "criterios": [
               "C01",
               "C03"
             ],
             "suite": "family",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-DADOS-003] the stored profile stays readable offline (profileOffline)",
+            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
+            "status": "passou",
+            "tempo": "1.127516833",
+            "criterios": [],
+            "suite": "family",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-DADOS-003] C02 a screen that closed stops refreshing on reconnect (reconnectReleased)",
+            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
+            "status": "passou",
+            "tempo": "0.013938708",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "family",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-DADOS-003][RF-APP-DADOS-004] dados-sem-conexao",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "8.686",
+            "tempo": "8.711",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           }
         ]
@@ -1992,8 +1992,8 @@
       ],
       "design": [
         "and-dados-sem-conexao-compact-nativo.png",
-        "ios-dados-sem-conexao-compact-escuro-nativo.png",
         "ios-dados-sem-conexao-compact-nativo.png",
+        "ios-dados-sem-conexao-compact-escuro-nativo.png",
         "web-dados-sem-conexao-compact.png",
         "web-dados-sem-conexao-compact-escuro.png",
         "web-dados-atualizando-compact.png",
@@ -2483,47 +2483,47 @@
             "nome": "[RF-APP-DADOS-004] C01 and C02 a family action offline warns and is neither sent nor queued (actionOffline)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.952244416",
+            "tempo": "1.032059958",
             "criterios": [
               "C01",
               "C02"
             ],
             "suite": "family",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-DADOS-004] C03 the action comes back with the connection (actionBack)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.952256334",
+            "tempo": "0.886175625",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-DADOS-004] C01 dados-acao-indisponivel",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "12.940",
+            "tempo": "12.834",
             "criterios": [
               "C01"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-DADOS-003][RF-APP-DADOS-004] dados-sem-conexao",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "8.686",
+            "tempo": "8.711",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           }
         ]
@@ -2546,8 +2546,8 @@
         "and-dados-acao-indisponivel-compact-nativo.png",
         "and-dados-sem-conexao-compact-nativo.png",
         "ios-dados-acao-indisponivel-compact-nativo.png",
-        "ios-dados-sem-conexao-compact-escuro-nativo.png",
         "ios-dados-sem-conexao-compact-nativo.png",
+        "ios-dados-sem-conexao-compact-escuro-nativo.png",
         "ios-dados-acao-indisponivel-compact-escuro-nativo.png",
         "web-dados-sem-conexao-compact.png",
         "web-dados-acao-indisponivel-compact.png",
@@ -3017,63 +3017,63 @@
       "testes": {
         "app-ios": [
           {
+            "nome": "[RF-APP-DADOS-005] C01 Preferência sem conexão: a ordem e o aviso dispensado valem na hora e vão ao serviço quando a conexão volta (offlineChangeAppliesAndGoesLater)",
+            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
+            "status": "passou",
+            "tempo": "0.003403208",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "core",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
             "nome": "[RF-APP-DADOS-005] C02 Conflito de preferência entre aparelhos: vale a mudança mais recente, não a que chegou por último (latestChangeWins)",
             "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
             "status": "passou",
-            "tempo": "0.003525208",
+            "tempo": "0.003163208",
             "criterios": [
               "C02"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-DADOS-005] C02 Conflito de preferência entre aparelhos: a mudança feita sem conexão vale quando é a mais recente (offlineChangeWinsWhenLatest)",
             "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
             "status": "passou",
-            "tempo": "0.003496667",
+            "tempo": "0.003215791",
             "criterios": [
               "C02"
             ],
             "suite": "core",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-DADOS-005] C01 Preferência sem conexão: a ordem e o aviso dispensado valem na hora e vão ao serviço quando a conexão volta (offlineChangeAppliesAndGoesLater)",
-            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
-            "status": "passou",
-            "tempo": "0.003520625",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-010][RF-APP-DADOS-005] C01 nav-ordem-salva",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.357",
+            "tempo": "4.380",
             "criterios": [
               "C01"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-DADOS-005] C01 orderWithoutConnection",
             "classe": "NavigationUITests",
             "status": "passou",
-            "tempo": "53.611",
+            "tempo": "55.193",
             "criterios": [
               "C01"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           }
         ]
@@ -3519,180 +3519,180 @@
             "nome": "[RF-APP-DADOS-006] C02 A lista já tinha itens: Bia joins the list after the others while the read is behind (addedShowsAfterOthers)",
             "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
             "status": "passou",
-            "tempo": "0.773078375",
+            "tempo": "0.618587875",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-DADOS-006] C02 A lista já tinha itens: the rows of the Família screen show Bia on the way back, and her row opens her profile (screenShowsBia)",
-            "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
-            "status": "passou",
-            "tempo": "0.124415375",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "family",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: another account on the device never sees it (otherAccountNeverSees)",
             "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
             "status": "passou",
-            "tempo": "0.000306833",
+            "tempo": "0.000262084",
             "criterios": [
               "C04"
             ],
             "suite": "family",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-DADOS-006] C02 A lista já tinha itens: the saved member goes after the others, once, and only for who added it (flashAddsAfterOthers)",
-            "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
-            "status": "passou",
-            "tempo": "0.000249",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "family",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: a goal the read never lists leaves after 60 s (leavesAfterWindow)",
-            "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
-            "status": "passou",
-            "tempo": "0.000124041",
-            "criterios": [
-              "C04"
-            ],
-            "suite": "family",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-DADOS-006] C02 A lista já tinha itens: an invited adult shows as pending, with the invite (invitedShowsPending)",
             "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
             "status": "passou",
-            "tempo": "0.452891125",
+            "tempo": "0.385251542",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-DADOS-006] C02 A lista já tinha itens: the rows of the Família screen show Bia on the way back, and her row opens her profile (screenShowsBia)",
+            "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
+            "status": "passou",
+            "tempo": "0.224880917",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "family",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-DADOS-006] C02 A lista já tinha itens: the saved member goes after the others, once, and only for who added it (flashAddsAfterOthers)",
+            "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
+            "status": "passou",
+            "tempo": "0.000150417",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "family",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: a goal the read never lists leaves after 60 s (leavesAfterWindow)",
+            "classe": "MFPFeatureFamilyTests.RfAppDadosSkeletonAnd006Tests",
+            "status": "passou",
+            "tempo": "0.000681375",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "family",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-DADOS-006] C01 Criar e voltar: back on the list the goal shows without pulling to refresh, no empty state (listShowsCreated)",
             "classe": "MFPFeatureGoalsTests.RfAppDados006Tests",
             "status": "passou",
-            "tempo": "0.029057417",
+            "tempo": "0.023590375",
             "criterios": [
               "C01"
             ],
             "suite": "goals",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: a goal the read never lists leaves after 60 s (leavesAfterWindow)",
-            "classe": "MFPFeatureGoalsTests.RfAppDados006Tests",
-            "status": "passou",
-            "tempo": "0.029123666",
-            "criterios": [
-              "C04"
-            ],
-            "suite": "goals",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: another account on the device never sees it (otherAccountNeverSees)",
-            "classe": "MFPFeatureGoalsTests.RfAppDados006Tests",
-            "status": "passou",
-            "tempo": "0.029126875",
-            "criterios": [
-              "C04"
-            ],
-            "suite": "goals",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: saved until the read lists it, then once (savedUntilRead)",
-            "classe": "MFPFeatureGoalsTests.RfAppDados006Tests",
-            "status": "passou",
-            "tempo": "0.029204875",
-            "criterios": [
-              "C04"
-            ],
-            "suite": "goals",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-DADOS-006] C03 Voltar sem criar: cancelling saves nothing and the list stays as it was (cancelKeepsList)",
             "classe": "MFPFeatureGoalsTests.RfAppDados006Tests",
             "status": "passou",
-            "tempo": "0.027643084",
+            "tempo": "0.022293417",
             "criterios": [
               "C03"
             ],
             "suite": "goals",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-DADOS-006] C01 Criar e voltar: the read of the list brings the goal just created (readBringsCreated)",
             "classe": "MFPFeatureGoalsTests.RfAppDados006Tests",
             "status": "passou",
-            "tempo": "0.028851042",
+            "tempo": "0.023264125",
             "criterios": [
               "C01"
             ],
             "suite": "goals",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
-            "nome": "[RF-APP-DADOS-006] C03 Voltar sem criar: with nothing saved the read passes through unchanged (nothingSavedPassesThrough)",
+            "nome": "[RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: a goal the read never lists leaves after 60 s (leavesAfterWindow)",
             "classe": "MFPFeatureGoalsTests.RfAppDados006Tests",
             "status": "passou",
-            "tempo": "0.026391209",
+            "tempo": "0.023343291",
             "criterios": [
-              "C03"
+              "C04"
             ],
             "suite": "goals",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: saved until the read lists it, then once (savedUntilRead)",
+            "classe": "MFPFeatureGoalsTests.RfAppDados006Tests",
+            "status": "passou",
+            "tempo": "0.023635084",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "goals",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-DADOS-006] C04 the list model shows the saved goal and settles when the read catches up (listSettles)",
             "classe": "MFPFeatureGoalsTests.RfAppDados006Tests",
             "status": "passou",
-            "tempo": "0.0291705",
+            "tempo": "0.023759833",
             "criterios": [
               "C04"
             ],
             "suite": "goals",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-DADOS-006] C03 Voltar sem criar: with nothing saved the read passes through unchanged (nothingSavedPassesThrough)",
+            "classe": "MFPFeatureGoalsTests.RfAppDados006Tests",
+            "status": "passou",
+            "tempo": "0.020550291",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "goals",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-DADOS-006] C04 O serviço ainda não mostra o item novo: another account on the device never sees it (otherAccountNeverSees)",
+            "classe": "MFPFeatureGoalsTests.RfAppDados006Tests",
+            "status": "passou",
+            "tempo": "0.02336025",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "goals",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-DADOS-006] C02 dados-voltou-da-criacao",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.368",
+            "tempo": "4.378",
             "criterios": [
               "C02"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           }
         ]
@@ -4422,81 +4422,81 @@
       "testes": {
         "app-ios": [
           {
-            "nome": "[RF-APP-NAV-001] C02 mesma ordem em todas as formas: barra, rail e gaveta usam a mesma lista (sameOrderEveryForm)",
-            "classe": "MFPNavigationTests.AppRouterTests",
-            "status": "passou",
-            "tempo": "0.002242625",
-            "criterios": [
-              "C02"
-            ],
-            "suite": "core",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
             "nome": "[RF-APP-NAV-001] C03 a module that does not exist yet does not show, not even disabled (unreleasedModuleHidden)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.002297333",
+            "tempo": "0.002558292",
             "criterios": [
               "C03"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-NAV-001] C02 mesma ordem em todas as formas: barra, rail e gaveta usam a mesma lista (sameOrderEveryForm)",
+            "classe": "MFPNavigationTests.AppRouterTests",
+            "status": "passou",
+            "tempo": "0.002493667",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "core",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-001] C04 a new destination goes at the end of the order saved by the member (newModuleAtTheEnd)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.002267958",
+            "tempo": "0.002673834",
             "criterios": [
               "C04"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-001] C01 the five destinations in the default order (defaultOrder)",
             "classe": "MFPNavigationTests.DestinationsTests",
             "status": "passou",
-            "tempo": "0.00066625",
+            "tempo": "0.000451208",
             "criterios": [
               "C01"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-barra",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.399",
+            "tempo": "4.437",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-rail",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.516",
+            "tempo": "4.464",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-gaveta",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "8.969",
+            "tempo": "9.177",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           }
         ]
@@ -5098,80 +5098,80 @@
             "nome": "[RF-APP-NAV-002] C05 changing the width does not lose the place: the stack and the destination do not depend on the form (widthChangeKeepsPlace)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.002187292",
+            "tempo": "0.0024605",
             "criterios": [
               "C05"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-002] C01 phone in portrait: bar; C02 foldable, tablet or phone in landscape: rail; C03 wide screen: drawer (formByWidth)",
             "classe": "MFPNavigationTests.DestinationsTests",
             "status": "passou",
-            "tempo": "0.000601667",
+            "tempo": "0.000525167",
             "criterios": [
               "C01",
               "C02",
               "C03"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-002] C04 the width decides: tablet in split screen with compact width uses the bar (splitViewUsesBar)",
             "classe": "MFPNavigationTests.DestinationsTests",
             "status": "passou",
-            "tempo": "0.000624083",
+            "tempo": "0.000449625",
             "criterios": [
               "C04"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-barra",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.399",
+            "tempo": "4.437",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-rail",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.516",
+            "tempo": "4.464",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-gaveta",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "8.969",
+            "tempo": "9.177",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-002] C05 turningKeepsThePlace",
             "classe": "NavigationUITests",
             "status": "passou",
-            "tempo": "15.962",
+            "tempo": "16.492",
             "criterios": [
               "C05"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           }
         ]
@@ -5805,63 +5805,63 @@
       "testes": {
         "app-ios": [
           {
-            "nome": "[RF-APP-NAV-003] C03 tapping Saúde on an inner Treinos screen asks the section to go back to its root (reselectInnerHealthScreen)",
+            "nome": "[RF-APP-NAV-003] C02 switching destinations keeps the Alimentação screen opened by another section (switchingKeepsNutritionEntry)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.002155917",
+            "tempo": "0.002535375",
             "criterios": [
-              "C03"
+              "C02"
             ],
             "suite": "core",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-NAV-003] C01 coming back to a destination resumes where it was left (returnKeepsPlace)",
-            "classe": "MFPNavigationTests.AppRouterTests",
-            "status": "passou",
-            "tempo": "0.002222042",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-003] C04 tapping the current destination already at the root scrolls to the top (reselectAtRootScrolls)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.002245708",
+            "tempo": "0.0025225",
             "criterios": [
               "C04"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-003] C03 tapping the current destination on an inner screen goes back to the root (reselectGoesToRoot)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.002334958",
+            "tempo": "0.002574791",
             "criterios": [
               "C03"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
-            "nome": "[RF-APP-NAV-003] C02 switching destinations keeps the Alimentação screen opened by another section (switchingKeepsNutritionEntry)",
+            "nome": "[RF-APP-NAV-003] C01 coming back to a destination resumes where it was left (returnKeepsPlace)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.002217167",
+            "tempo": "0.002530083",
             "criterios": [
-              "C02"
+              "C01"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-NAV-003] C03 tapping Saúde on an inner Treinos screen asks the section to go back to its root (reselectInnerHealthScreen)",
+            "classe": "MFPNavigationTests.AppRouterTests",
+            "status": "passou",
+            "tempo": "0.002481042",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "core",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           }
         ]
@@ -6375,90 +6375,90 @@
             "nome": "[RF-APP-NAV-004] C02 screen reader: the current destination is announced as selected (announcedSelected)",
             "classe": "MFPDesignSystemTests.TabBarLookTests",
             "status": "passou",
-            "tempo": "0.000558958",
+            "tempo": "0.000541291",
             "criterios": [
               "C02"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-004] C01 current destination highlighted with the module color and the label in bold (currentHighlighted)",
             "classe": "MFPDesignSystemTests.TabBarLookTests",
             "status": "passou",
-            "tempo": "0.000484583",
+            "tempo": "0.000586875",
             "criterios": [
               "C01"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-004] C04 large font: 12 pt label on one line, without shrinking, and enlarged on long press (largeFont)",
             "classe": "MFPDesignSystemTests.TabBarLookTests",
             "status": "passou",
-            "tempo": "0.000144167",
+            "tempo": "0.000574125",
             "criterios": [
               "C04"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-barra",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.399",
+            "tempo": "4.437",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-rail",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.516",
+            "tempo": "4.464",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-001][RF-APP-NAV-002][RF-APP-NAV-004] nav-gaveta",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "8.969",
+            "tempo": "9.177",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-004] C02 screenReader",
             "classe": "NavigationUITests",
             "status": "passou",
-            "tempo": "8.324",
+            "tempo": "8.941",
             "criterios": [
               "C02"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-004] C04 largestText",
             "classe": "NavigationUITests",
             "status": "passou",
-            "tempo": "11.606",
+            "tempo": "11.319",
             "criterios": [
               "C04"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           }
         ],
@@ -7075,96 +7075,96 @@
       "testes": {
         "app-ios": [
           {
-            "nome": "[RF-APP-NAV-005] C01 entry screens without navigation (entryHidesNavigation)",
-            "classe": "MFPNavigationTests.AppRouterTests",
-            "status": "passou",
-            "tempo": "0.002300292",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "core",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
             "nome": "[RF-APP-NAV-005] C02 root screens with navigation; C03 inner screen on the phone without the bar (rootShowsBarInnerHides)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.002237917",
+            "tempo": "0.002614042",
             "criterios": [
               "C02",
               "C03"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-NAV-005] C01 entry screens without navigation (entryHidesNavigation)",
+            "classe": "MFPNavigationTests.AppRouterTests",
+            "status": "passou",
+            "tempo": "0.002450791",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "core",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-005] C05 teclado aberto esconde a barra (keyboardHidesBar)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.002174291",
+            "tempo": "0.002570959",
             "criterios": [
               "C05"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-005] C04 inner screen on a wide screen: rail and drawer stay visible (wideKeepsRail)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.0021515",
+            "tempo": "0.002527417",
             "criterios": [
               "C04"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-005] nav-tela-interna",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.403",
+            "tempo": "4.360",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-005] C01 nav-entrada",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.310",
+            "tempo": "4.318",
             "criterios": [
               "C01"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-005] nav-tela-interna-larga",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.387",
+            "tempo": "4.386",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-005] C05 keyboardHidesTheBar",
             "classe": "NavigationUITests",
             "status": "passou",
-            "tempo": "15.167",
+            "tempo": "15.289",
             "criterios": [
               "C05"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           }
         ]
@@ -7854,96 +7854,96 @@
             "nome": "[RF-APP-NAV-006] C01 a failure that needs action publishes the badge; C02 zero count gets no badge; C03 goes away when resolved (badges)",
             "classe": "MFPNavigationTests.DestinationsTests",
             "status": "passou",
-            "tempo": "0.001329375",
+            "tempo": "0.000567834",
             "criterios": [
               "C01",
               "C02",
               "C03"
             ],
             "suite": "core",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-NAV-006] C01 the badge shows when the session starts, before the person opens Família (cr01 CMP-007) (badgeAtSessionStart)",
-            "classe": "MFPFeatureFamilyTests.DestinationBadgeTests",
-            "status": "passou",
-            "tempo": "0.023534834",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "family",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-006] C02 a non-admin gets no badge at session start (noBadgeAtSessionStartForNonAdmin)",
             "classe": "MFPFeatureFamilyTests.DestinationBadgeTests",
             "status": "passou",
-            "tempo": "0.023553916",
+            "tempo": "0.014715916",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-NAV-006] C01 an expired invite lights up the Family badge with the number and the screen reader text (expiredInviteLightsBadge)",
-            "classe": "MFPFeatureFamilyTests.DestinationBadgeTests",
-            "status": "passou",
-            "tempo": "0.165128708",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "family",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-006] C02 an open invite and a non-admin get no badge (noBadgeForOpenOrNonAdmin)",
             "classe": "MFPFeatureFamilyTests.DestinationBadgeTests",
             "status": "passou",
-            "tempo": "0.391889292",
+            "tempo": "0.173136667",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
-            "nome": "[RF-APP-NAV-006] C03 the badge goes away when the invite is resolved (badgeClearsWhenResolved)",
+            "nome": "[RF-APP-NAV-006] C01 an expired invite lights up the Family badge with the number and the screen reader text (expiredInviteLightsBadge)",
             "classe": "MFPFeatureFamilyTests.DestinationBadgeTests",
             "status": "passou",
-            "tempo": "0.918096125",
+            "tempo": "0.173162917",
             "criterios": [
-              "C03"
+              "C01"
             ],
             "suite": "family",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-006] C03 the Família list keeps the badge of the session start up to date (listUpdatesSessionBadge)",
             "classe": "MFPFeatureFamilyTests.DestinationBadgeTests",
             "status": "passou",
-            "tempo": "1.664955875",
+            "tempo": "1.479665291",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-NAV-006] C03 the badge goes away when the invite is resolved (badgeClearsWhenResolved)",
+            "classe": "MFPFeatureFamilyTests.DestinationBadgeTests",
+            "status": "passou",
+            "tempo": "0.849062083",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "family",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-NAV-006] C01 the badge shows when the session starts, before the person opens Família (cr01 CMP-007) (badgeAtSessionStart)",
+            "classe": "MFPFeatureFamilyTests.DestinationBadgeTests",
+            "status": "passou",
+            "tempo": "0.014613708",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "family",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-006] nav-selo",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.330",
+            "tempo": "4.292",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           }
         ]
@@ -8479,104 +8479,104 @@
             "nome": "[RF-APP-NAV-007] C03 section remembered when coming back to the destination; C04 tapping a section in the drawer opens the destination on it (sectionRemembered)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.002268375",
+            "tempo": "0.002533584",
             "criterios": [
               "C03",
               "C04"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-007] C01 Health sections; C05 Food sections (sectionsAndOwners)",
             "classe": "MFPNavigationTests.DestinationsTests",
             "status": "passou",
-            "tempo": "0.000679125",
+            "tempo": "0.000502292",
             "criterios": [
               "C01",
               "C05"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-007] C02 O membro escolhido acompanha a troca de seção (chosenMemberFollowsTheSection)",
             "classe": "MFPFeatureGoalsTests.GoalsModelsTests",
             "status": "passou",
-            "tempo": "0.028802542",
+            "tempo": "0.022547",
             "criterios": [
               "C02"
             ],
             "suite": "goals",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-007] nav-secoes",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.371",
+            "tempo": "4.348",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-007] nav-secoes-alimentacao",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.372",
+            "tempo": "4.329",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-007] nav-secoes-gaveta",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "9.268",
+            "tempo": "9.240",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-007] C04 Seções na gaveta",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.354",
+            "tempo": "4.410",
             "criterios": [
               "C04"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-007] C02 memberFollowsTheSection",
             "classe": "NavigationUITests",
             "status": "passou",
-            "tempo": "19.215",
+            "tempo": "19.292",
             "criterios": [
               "C02"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-007] C03 sectionRememberedWhenComingBack",
             "classe": "NavigationUITests",
             "status": "passou",
-            "tempo": "17.476",
+            "tempo": "17.326",
             "criterios": [
               "C03"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           }
         ]
@@ -9575,34 +9575,34 @@
             "nome": "[RF-APP-NAV-008] C01 dependente vê os mesmos destinos, na mesma ordem (dependentSameDestinations)",
             "classe": "MFPNavigationTests.DestinationsTests",
             "status": "passou",
-            "tempo": "0.000577708",
+            "tempo": "0.00058275",
             "criterios": [
               "C01"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "(RF-APP-NAV-008) C02 a Lia, com a conta vinculada, vê em Família só os nomes (dependentSeesNamesOnly)",
             "classe": "MFPFeatureFamilyTests.MemberScenarioTests",
             "status": "passou",
-            "tempo": "0.000157459",
+            "tempo": "0.0001555",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-008] nav-dependente",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.288",
+            "tempo": "4.345",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           }
         ]
@@ -10548,207 +10548,207 @@
             "nome": "[RF-APP-NAV-010] C04 Preferências opens over the own profile, and from elsewhere as the Family root's next screen (preferencesRoute)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.002438334",
+            "tempo": "0.002491542",
             "criterios": [
               "C04"
             ],
             "suite": "core",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-NAV-010] C07 restore the default order (restoreDefault)",
-            "classe": "MFPNavigationTests.AppRouterTests",
-            "status": "passou",
-            "tempo": "0.0021905",
-            "criterios": [
-              "C07"
-            ],
-            "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-010] C05 current destination inside More: More shows as current (currentInsideMore)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.002208334",
+            "tempo": "0.002538625",
             "criterios": [
               "C05"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-010] C08 the order belongs to each member: one's does not change another's (orderPerMember)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.002228375",
+            "tempo": "0.002604292",
             "criterios": [
               "C08"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
-            "nome": "[RF-APP-NAV-010] C03 more than five destinations go to More; C04 five or fewer without More; C06 drawer shows all (barWithMoreAboveFive)",
-            "classe": "MFPNavigationTests.DestinationsTests",
+            "nome": "[RF-APP-NAV-010] C07 restore the default order (restoreDefault)",
+            "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.00071225",
+            "tempo": "0.002584209",
             "criterios": [
-              "C03",
-              "C04",
-              "C06"
+              "C07"
             ],
             "suite": "core",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-NAV-010] C01 reorder: Assistant second; C02 Home fixed in the first position (reorderKeepsHomeFirst)",
-            "classe": "MFPNavigationTests.DestinationsTests",
-            "status": "passou",
-            "tempo": "0.000581959",
-            "criterios": [
-              "C01",
-              "C02"
-            ],
-            "suite": "core",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-NAV-010] C01 a ordem salva vale na hora e é enviada ao serviço (savedAndSent)",
-            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
-            "status": "passou",
-            "tempo": "0.003252208",
-            "criterios": [
-              "C01"
-            ],
-            "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-010] C01 a ordem aceita guardada no aparelho perde para uma mudança mais nova de outro aparelho (acceptedLosesToANewerRead)",
             "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
             "status": "passou",
-            "tempo": "0.003356167",
+            "tempo": "0.003270125",
             "criterios": [
               "C01"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-010] C01 a ordem de outro aparelho vem do serviço (readsTheService)",
             "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
             "status": "passou",
-            "tempo": "0.002813583",
+            "tempo": "0.002739875",
             "criterios": [
               "C01"
             ],
             "suite": "core",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-NAV-010] C07 restaurar o padrão vai ao serviço como null (restoreDefaultIsNull)",
-            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
-            "status": "passou",
-            "tempo": "0.003193375",
-            "criterios": [
-              "C07"
-            ],
-            "suite": "core",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-NAV-010] C08 outro membro não herda, e sair da conta apaga o que não foi enviado (perMember)",
-            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
-            "status": "passou",
-            "tempo": "0.003378917",
-            "criterios": [
-              "C08"
-            ],
-            "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-010] C01 fechar o app antes do serviço responder mantém a nova ordem e a reenvia (survivesClosing)",
             "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
             "status": "passou",
-            "tempo": "0.003509417",
+            "tempo": "0.003363167",
             "criterios": [
               "C01"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-NAV-010] C08 outro membro não herda, e sair da conta apaga o que não foi enviado (perMember)",
+            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
+            "status": "passou",
+            "tempo": "0.00319225",
+            "criterios": [
+              "C08"
+            ],
+            "suite": "core",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-010] C01 abrir o app logo depois de o serviço aceitar mantém a nova ordem até a leitura do serviço mostrá-la (acceptedSurvivesALaggingRead)",
             "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
             "status": "passou",
-            "tempo": "0.003478583",
+            "tempo": "0.003355333",
             "criterios": [
               "C01"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-NAV-010] C07 restaurar o padrão vai ao serviço como null (restoreDefaultIsNull)",
+            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
+            "status": "passou",
+            "tempo": "0.003060666",
+            "criterios": [
+              "C07"
+            ],
+            "suite": "core",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-010] C01 falha do serviço é reenviada sozinha, esperando mais a cada vez (retriesWithBackoff)",
             "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
             "status": "passou",
-            "tempo": "0.078930334",
+            "tempo": "0.082403",
             "criterios": [
               "C01"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-NAV-010] C01 a ordem salva vale na hora e é enviada ao serviço (savedAndSent)",
+            "classe": "MFPNavigationTests.MemberPreferencesStoreTests",
+            "status": "passou",
+            "tempo": "0.002985459",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "core",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-NAV-010] C01 reorder: Assistant second; C02 Home fixed in the first position (reorderKeepsHomeFirst)",
+            "classe": "MFPNavigationTests.DestinationsTests",
+            "status": "passou",
+            "tempo": "0.00042",
+            "criterios": [
+              "C01",
+              "C02"
+            ],
+            "suite": "core",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-NAV-010] C03 more than five destinations go to More; C04 five or fewer without More; C06 drawer shows all (barWithMoreAboveFive)",
+            "classe": "MFPNavigationTests.DestinationsTests",
+            "status": "passou",
+            "tempo": "0.000508167",
+            "criterios": [
+              "C03",
+              "C04",
+              "C06"
+            ],
+            "suite": "core",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-010] C04 Preferências: Idioma, Unidades and Personalizar navegação, in this order (adultRows)",
             "classe": "MFPFeatureFamilyTests.RfIdfMembro011Tests",
             "status": "passou",
-            "tempo": "0.564436583",
+            "tempo": "0.632539",
             "criterios": [
               "C04"
             ],
             "suite": "family",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-010] C04 the own profile opens Preferências, after the account actions (profileEntry)",
             "classe": "MFPFeatureFamilyTests.RfIdfMembro011Tests",
             "status": "passou",
-            "tempo": "0.329519625",
+            "tempo": "0.226635792",
             "criterios": [
               "C04"
             ],
             "suite": "family",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-010] C03 Mais de cinco destinos na barra",
             "classe": "MoreDestinationsScreenTests",
             "status": "passou",
-            "tempo": "0.313",
+            "tempo": "0.273",
             "criterios": [
               "C03"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
@@ -10760,51 +10760,51 @@
               "C05"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-010] C06 Gaveta mostra todos",
             "classe": "MoreDestinationsScreenTests",
             "status": "passou",
-            "tempo": "0.117",
+            "tempo": "0.097",
             "criterios": [
               "C06"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-010] nav-mais-personalizar",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.319",
+            "tempo": "4.264",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-010] nav-personalizar",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.313",
+            "tempo": "4.317",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-010][RF-APP-DADOS-005] C01 nav-ordem-salva",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.357",
+            "tempo": "4.380",
             "criterios": [
               "C01"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
@@ -10816,19 +10816,19 @@
               "C05"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-NAV-010] C01 reorderAndSave",
             "classe": "NavigationUITests",
             "status": "passou",
-            "tempo": "44.301",
+            "tempo": "44.150",
             "criterios": [
               "C01"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           }
         ]
@@ -11878,117 +11878,117 @@
       "testes": {
         "app-ios": [
           {
-            "nome": "[RF-APP-TELA-001] C06 Avançar no teclado numérico do iPhone (goesFromFieldToField)",
-            "classe": "MFPDesignSystemTests.SheetAndKeyboardTests",
-            "status": "passou",
-            "tempo": "0.0017335",
-            "criterios": [
-              "C06"
-            ],
-            "suite": "core",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
             "nome": "[RF-APP-TELA-001] Série do treino durante o descanso (restPanelShrinksWithTheKeyboard)",
             "classe": "MFPDesignSystemTests.SheetAndKeyboardTests",
             "status": "passou",
-            "tempo": "0.001933833",
+            "tempo": "0.001064792",
             "criterios": [],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-TELA-001] Fonte grande e tela baixa (restPanelLeavesBeforeTheFieldAndTheAction)",
             "classe": "MFPDesignSystemTests.SheetAndKeyboardTests",
             "status": "passou",
-            "tempo": "0.001855417",
+            "tempo": "0.001118667",
             "criterios": [],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-TELA-001] C06 Avançar no teclado numérico do iPhone (goesFromFieldToField)",
+            "classe": "MFPDesignSystemTests.SheetAndKeyboardTests",
+            "status": "passou",
+            "tempo": "0.001188083",
+            "criterios": [
+              "C06"
+            ],
+            "suite": "core",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-TELA-001] C06 Avançar no teclado numérico do iPhone: o campo que saiu da tela não recebe o foco (skipsARemovedField)",
             "classe": "MFPDesignSystemTests.SheetAndKeyboardTests",
             "status": "passou",
-            "tempo": "0.001818",
+            "tempo": "0.001120084",
             "criterios": [
               "C06"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-TELA-001] tela-formulario",
             "classe": "NavigationSnapshotTests",
             "status": "passou",
-            "tempo": "4.442",
+            "tempo": "4.461",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-TELA-001] C01 lastFieldOfALongForm",
             "classe": "KeyboardAndSheetUITests",
             "status": "passou",
-            "tempo": "33.053",
+            "tempo": "33.603",
             "criterios": [
               "C01"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-TELA-001] C02 mainActionOnTheFirstTouch",
             "classe": "KeyboardAndSheetUITests",
             "status": "passou",
-            "tempo": "16.376",
+            "tempo": "16.081",
             "criterios": [
               "C02"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-TELA-001] C04 nextFieldBehindTheKeyboard",
             "classe": "KeyboardAndSheetUITests",
             "status": "passou",
-            "tempo": "30.160",
+            "tempo": "29.958",
             "criterios": [
               "C04"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-TELA-001] C05 largeTextOnALowScreen",
             "classe": "KeyboardAndSheetUITests",
             "status": "passou",
-            "tempo": "41.242",
+            "tempo": "41.166",
             "criterios": [
               "C05"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-TELA-001] C06 nextOverTheNumberPad",
             "classe": "KeyboardAndSheetUITests",
             "status": "passou",
-            "tempo": "19.043",
+            "tempo": "18.960",
             "criterios": [
               "C06"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           }
         ],
@@ -12741,180 +12741,180 @@
             "nome": "[RF-APP-TELA-002] Alteração não salva (asksBeforeDiscarding)",
             "classe": "MFPDesignSystemTests.SheetAndKeyboardTests",
             "status": "passou",
-            "tempo": "0.001921",
+            "tempo": "0.001175292",
             "criterios": [],
             "suite": "core",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-TELA-002] Enviando (staysOpenWhileSending)",
-            "classe": "MFPDesignSystemTests.SheetAndKeyboardTests",
-            "status": "passou",
-            "tempo": "0.001807166",
-            "criterios": [],
-            "suite": "core",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-TELA-002] Alteração não salva: a lista de opções dentro da folha volta para ela (nestedStepGoesBack)",
-            "classe": "MFPDesignSystemTests.SheetAndKeyboardTests",
-            "status": "passou",
-            "tempo": "0.001833625",
-            "criterios": [],
-            "suite": "core",
-            "sha": "84f99b281",
-            "sha_publicado": ""
-          },
-          {
-            "nome": "[RF-APP-TELA-002] Alteração não salva: o campo que voltou ao valor inicial não conta (goingBackIsNotAChange)",
-            "classe": "MFPDesignSystemTests.SheetAndKeyboardTests",
-            "status": "passou",
-            "tempo": "0.0018355",
-            "criterios": [],
-            "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-TELA-002] C08 Só uma escolha mudou (asksAboutAChoice)",
             "classe": "MFPDesignSystemTests.SheetAndKeyboardTests",
             "status": "passou",
-            "tempo": "0.002135458",
+            "tempo": "0.001055833",
             "criterios": [
               "C08"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-TELA-002] Alteração não salva: o campo que voltou ao valor inicial não conta (goingBackIsNotAChange)",
+            "classe": "MFPDesignSystemTests.SheetAndKeyboardTests",
+            "status": "passou",
+            "tempo": "0.001172125",
+            "criterios": [],
+            "suite": "core",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-TELA-002] Enviando (staysOpenWhileSending)",
+            "classe": "MFPDesignSystemTests.SheetAndKeyboardTests",
+            "status": "passou",
+            "tempo": "0.001123708",
+            "criterios": [],
+            "suite": "core",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-TELA-002] C08 Só uma escolha mudou: um campo e uma escolha com o mesmo nome não se misturam (aFieldAndAChoiceAreApart)",
             "classe": "MFPDesignSystemTests.SheetAndKeyboardTests",
             "status": "passou",
-            "tempo": "0.001880542",
+            "tempo": "0.001193334",
             "criterios": [
               "C08"
             ],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "[RF-APP-TELA-002] Alteração não salva: a lista de opções dentro da folha volta para ela (nestedStepGoesBack)",
+            "classe": "MFPDesignSystemTests.SheetAndKeyboardTests",
+            "status": "passou",
+            "tempo": "0.001181917",
+            "criterios": [],
+            "suite": "core",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-TELA-002] Fechar sem arrastar (closesWithNothingTyped)",
             "classe": "MFPDesignSystemTests.SheetAndKeyboardTests",
             "status": "passou",
-            "tempo": "0.001866708",
+            "tempo": "0.001117375",
             "criterios": [],
             "suite": "core",
-            "sha": "84f99b281",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-TELA-002] C01 dragToClose",
             "classe": "KeyboardAndSheetUITests",
             "status": "passou",
-            "tempo": "16.699",
+            "tempo": "16.662",
             "criterios": [
               "C01"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-TELA-002] C02 giveUpTheDrag",
             "classe": "KeyboardAndSheetUITests",
             "status": "passou",
-            "tempo": "18.120",
+            "tempo": "18.306",
             "criterios": [
               "C02"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-TELA-002] C03 scrolledList",
             "classe": "KeyboardAndSheetUITests",
             "status": "passou",
-            "tempo": "23.232",
+            "tempo": "23.782",
             "criterios": [
               "C03"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-TELA-002] C04 fieldInsideTheSheet",
             "classe": "KeyboardAndSheetUITests",
             "status": "passou",
-            "tempo": "19.549",
+            "tempo": "19.620",
             "criterios": [
               "C04"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-TELA-002] C05 sending",
             "classe": "KeyboardAndSheetUITests",
             "status": "passou",
-            "tempo": "39.304",
+            "tempo": "40.081",
             "criterios": [
               "C05"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-TELA-002] C06 unsavedChange",
             "classe": "KeyboardAndSheetUITests",
             "status": "passou",
-            "tempo": "37.179",
+            "tempo": "38.685",
             "criterios": [
               "C06"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-TELA-002] C07 closeWithoutDragging",
             "classe": "KeyboardAndSheetUITests",
             "status": "passou",
-            "tempo": "17.083",
+            "tempo": "17.007",
             "criterios": [
               "C07"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-TELA-002] C08 onlyAChoiceChanged",
             "classe": "KeyboardAndSheetUITests",
             "status": "passou",
-            "tempo": "24.593",
+            "tempo": "24.561",
             "criterios": [
               "C08"
             ],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-APP-TELA-002] tela-folha",
             "classe": "RecipesSnapshotTests",
             "status": "passou",
-            "tempo": "0.983",
+            "tempo": "1.523",
             "criterios": [],
             "suite": "snapshots",
-            "sha": "d89631da6",
+            "sha": "d4a0246bf",
             "sha_publicado": ""
           }
         ],
@@ -13797,12 +13797,12 @@
       "componente": "app-ios",
       "nome": "core",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/app-ios__core.xml",
-      "passou": 130,
+      "passou": 131,
       "falhou": 0,
       "pulou": 0,
-      "total": 130,
-      "sha": "84f99b281",
-      "data": "2026-12-24T23:32:27",
+      "total": 131,
+      "sha": "d4a0246bf",
+      "data": "2026-12-25T02:40:54",
       "comando": "swift test --xunit-output .build/xunit.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -13815,8 +13815,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 246,
-      "sha": "84f99b281",
-      "data": "2026-12-24T23:33:09",
+      "sha": "d4a0246bf",
+      "data": "2026-12-25T02:41:20",
       "comando": "swift test --xunit-output .build/xunit.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -13829,8 +13829,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 105,
-      "sha": "84f99b281",
-      "data": "2026-12-24T23:33:22",
+      "sha": "d4a0246bf",
+      "data": "2026-12-25T02:41:31",
       "comando": "swift test --xunit-output .build/xunit.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -13843,8 +13843,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 1,
-      "sha": "d89631da6",
-      "data": "2026-12-25T01:02:19",
+      "sha": "d4a0246bf",
+      "data": "2026-12-25T02:55:11",
       "comando": "MFP_SNAPSHOT_PACKAGES=Family MFP_SNAPSHOT_ONLY='FamilySnapshotTests/primeiraVez()' scripts/snapshots.sh /Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/mystifying-ritchie-a473d7/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/app-ios__snapshots-family /Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/mystifying-ritchie-a473d7/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/app-ios__snapshots-family.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -13857,8 +13857,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 48,
-      "sha": "d89631da6",
-      "data": "2026-12-25T01:01:50",
+      "sha": "d4a0246bf",
+      "data": "2026-12-25T02:54:45",
       "comando": "MFP_SNAPSHOT_PACKAGES='App Recipes' MFP_SNAPSHOT_ONLY='RecipesSnapshotTests/telaFolha()' scripts/snapshots.sh /Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/mystifying-ritchie-a473d7/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/app-ios__snapshots /Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/mystifying-ritchie-a473d7/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/app-ios__snapshots.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -14833,8 +14833,8 @@
       "descricao": "Sem conexão, tocar em \"Adicionar membro\": Snackbar e nada enfileirado",
       "roteiro": "dados-acao-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:50",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -14854,8 +14854,8 @@
       "descricao": "Sem conexão, tocar em \"Adicionar membro\": Snackbar e nada enfileirado",
       "roteiro": "dados-acao-indisponivel",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:50",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -14875,8 +14875,8 @@
       "descricao": "Fim de puxar para atualizar: a lista fica no mesmo lugar",
       "roteiro": "dados-atualizado",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:50",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -14896,8 +14896,8 @@
       "descricao": "Fim de puxar para atualizar: a lista fica no mesmo lugar",
       "roteiro": "dados-atualizado",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:50",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -14936,8 +14936,8 @@
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:50",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -14957,8 +14957,8 @@
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:50",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -14998,8 +14998,8 @@
       "descricao": "Primeira vez no aparelho: o esqueleto da lista de membros; a captura sai com \"reduzir movimento\" ligado, para o brilho não mudar a imagem",
       "roteiro": "dados-primeira-vez",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:02:19",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:55:11",
       "origem": "xctest-render"
     },
     {
@@ -15020,8 +15020,8 @@
       "descricao": "Primeira vez no aparelho: o esqueleto da lista de membros; a captura sai com \"reduzir movimento\" ligado, para o brilho não mudar a imagem",
       "roteiro": "dados-primeira-vez",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:02:19",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:55:11",
       "origem": "xctest-render"
     },
     {
@@ -15043,8 +15043,8 @@
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:50",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15066,8 +15066,8 @@
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:50",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15107,8 +15107,8 @@
       "descricao": "De volta de \"Adicionar membro\": a Bia já está na lista, no lugar dela",
       "roteiro": "dados-voltou-da-criacao",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15128,8 +15128,8 @@
       "descricao": "De volta de \"Adicionar membro\": a Bia já está na lista, no lugar dela",
       "roteiro": "dados-voltou-da-criacao",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15159,8 +15159,8 @@
       "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
       "roteiro": "nav-barra",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15190,8 +15190,8 @@
       "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
       "roteiro": "nav-barra",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15233,8 +15233,8 @@
       "descricao": "A Lia, com a conta vinculada de dependente: os mesmos cinco destinos e Família sem ações",
       "roteiro": "nav-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15255,8 +15255,8 @@
       "descricao": "A Lia, com a conta vinculada de dependente: os mesmos cinco destinos e Família sem ações",
       "roteiro": "nav-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15298,8 +15298,8 @@
       "descricao": "Tela de entrada (convite recebido) sem barra, rail nem gaveta",
       "roteiro": "nav-entrada",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15319,8 +15319,8 @@
       "descricao": "Tela de entrada (convite recebido) sem barra, rail nem gaveta",
       "roteiro": "nav-entrada",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15344,8 +15344,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15369,8 +15369,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15415,8 +15415,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15440,8 +15440,8 @@
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15482,8 +15482,8 @@
       "descricao": "Saúde aberta a partir de \"Mais\": \"Mais\" fica ativo na barra (teste com sete destinos; o app tem cinco)",
       "roteiro": "nav-mais-atual",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15503,8 +15503,8 @@
       "descricao": "Saúde aberta a partir de \"Mais\": \"Mais\" fica ativo na barra (teste com sete destinos; o app tem cinco)",
       "roteiro": "nav-mais-atual",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15524,8 +15524,8 @@
       "descricao": "Entrada \"Personalizar navegação\" nas Preferências do próprio perfil (r27 do 01, IDF-P-25)",
       "roteiro": "nav-mais-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15545,8 +15545,8 @@
       "descricao": "Entrada \"Personalizar navegação\" nas Preferências do próprio perfil (r27 do 01, IDF-P-25)",
       "roteiro": "nav-mais-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15587,8 +15587,8 @@
       "descricao": "Ordem salva: a confirmação é a mesma com e sem conexão",
       "roteiro": "nav-ordem-salva",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15610,8 +15610,8 @@
       "descricao": "Ordem salva: a confirmação é a mesma com e sem conexão",
       "roteiro": "nav-ordem-salva",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15632,8 +15632,8 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15654,8 +15654,8 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15699,8 +15699,8 @@
       "descricao": "Rail na largura média (foldable, tablet em retrato)",
       "roteiro": "nav-rail",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15725,8 +15725,8 @@
       "descricao": "Rail na largura média (foldable, tablet em retrato)",
       "roteiro": "nav-rail",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15767,8 +15767,8 @@
       "descricao": "Alimentação com as seções Cardápio, Diário, Receitas e Alimentos",
       "roteiro": "nav-secoes-alimentacao",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15788,8 +15788,8 @@
       "descricao": "Alimentação com as seções Cardápio, Diário, Receitas e Alimentos",
       "roteiro": "nav-secoes-alimentacao",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15809,8 +15809,8 @@
       "descricao": "Saúde com as seções Treinos, Objetivos e Medidas no topo",
       "roteiro": "nav-secoes",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15830,8 +15830,8 @@
       "descricao": "Saúde com as seções Treinos, Objetivos e Medidas no topo",
       "roteiro": "nav-secoes",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15870,8 +15870,8 @@
       "descricao": "Seções de Saúde listadas na gaveta",
       "roteiro": "nav-secoes-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15891,8 +15891,8 @@
       "descricao": "Seções de Saúde listadas na gaveta",
       "roteiro": "nav-secoes-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15912,8 +15912,8 @@
       "descricao": "Selo \"1\" em Família pelo convite expirado da Ana, anunciado como \"Família, 1 convite falhou\"",
       "roteiro": "nav-selo",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15933,8 +15933,8 @@
       "descricao": "Selo \"1\" em Família pelo convite expirado da Ana, anunciado como \"Família, 1 convite falhou\"",
       "roteiro": "nav-selo",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15975,8 +15975,8 @@
       "descricao": "Tela interna no celular: sem a barra de navegação",
       "roteiro": "nav-tela-interna",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -15996,8 +15996,8 @@
       "descricao": "Tela interna no celular: sem a barra de navegação",
       "roteiro": "nav-tela-interna",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -16036,8 +16036,8 @@
       "descricao": "Tela interna em janela larga: o rail ou a gaveta continuam",
       "roteiro": "nav-tela-interna-larga",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -16057,8 +16057,8 @@
       "descricao": "Tela interna em janela larga: o rail ou a gaveta continuam",
       "roteiro": "nav-tela-interna-larga",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -16078,8 +16078,8 @@
       "descricao": "Folha acompanhando o dedo",
       "roteiro": "tela-folha-arrastando",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -16097,8 +16097,8 @@
       "descricao": "Folha de ações da receita aberta",
       "roteiro": "tela-folha",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:45",
       "origem": "xctest-render"
     },
     {
@@ -16116,8 +16116,8 @@
       "descricao": "Folha de ações da receita aberta",
       "roteiro": "tela-folha",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:46",
       "origem": "xctest-render"
     },
     {
@@ -16135,8 +16135,8 @@
       "descricao": "Folha de ações da receita aberta",
       "roteiro": "tela-folha",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:46",
       "origem": "xctest-render"
     },
     {
@@ -16154,8 +16154,8 @@
       "descricao": "Folha de ações da receita aberta",
       "roteiro": "tela-folha",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:46",
       "origem": "xctest-render"
     },
     {
@@ -16175,8 +16175,8 @@
       "descricao": "Folha com campo acima do teclado",
       "roteiro": "tela-folha-teclado",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:46",
       "origem": "xctest-render"
     },
     {
@@ -16194,8 +16194,8 @@
       "descricao": "Formulário sem teclado: ação principal no rodapé",
       "roteiro": "tela-formulario",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:46",
       "origem": "xctest-render"
     },
     {
@@ -16213,8 +16213,8 @@
       "descricao": "Formulário sem teclado: ação principal no rodapé",
       "roteiro": "tela-formulario",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:46",
       "origem": "xctest-render"
     },
     {
@@ -16234,8 +16234,8 @@
       "descricao": "Teclado aberto: ação encostada nele e campo inteiro",
       "roteiro": "tela-formulario-teclado",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:46",
       "origem": "xctest-render"
     },
     {
@@ -16255,8 +16255,8 @@
       "descricao": "Barra com \"Próximo\" sobre o teclado numérico do iPhone (DEC-632)",
       "roteiro": "tela-treino-teclado-iphone",
       "dados": "app com adaptadores simulados",
-      "sha": "d89631da6",
-      "capturado_em": "2026-12-25T01:01:51",
+      "sha": "d4a0246bf",
+      "capturado_em": "2026-12-25T02:54:46",
       "origem": "xctest-render"
     },
     {
@@ -18141,17 +18141,17 @@
         "prototipo": "05-design/telas/3-aprovado/compartilhado/DadosEConexao/DadosEConexao.dc.html",
         "prototipo_img": "proto-DadosEConexao-acaoIndisponivel-compact-dark-ios.png",
         "diff_img": "diff-ios-dados-acao-indisponivel-compact-escuro-nativo.png",
-        "ssim": 0.9395,
+        "ssim": 0.9394,
         "layout": 1,
-        "cor": 0.9847,
-        "conteudo": 0.7852,
-        "aderencia": 0.9667,
+        "cor": 0.9854,
+        "conteudo": 0.785,
+        "aderencia": 0.9668,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:20"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:03"
       },
       {
         "arquivo": "ios-dados-acao-indisponivel-compact-nativo.png",
@@ -18164,17 +18164,17 @@
         "prototipo": "05-design/telas/3-aprovado/compartilhado/DadosEConexao/DadosEConexao.dc.html",
         "prototipo_img": "proto-DadosEConexao-acaoIndisponivel-compact-light-ios.png",
         "diff_img": "diff-ios-dados-acao-indisponivel-compact-nativo.png",
-        "ssim": 0.9198,
+        "ssim": 0.9196,
         "layout": 0.9997,
         "cor": 0.996,
-        "conteudo": 0.7911,
-        "aderencia": 0.959,
+        "conteudo": 0.7909,
+        "aderencia": 0.9589,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:22"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:05"
       },
       {
         "arquivo": "ios-dados-atualizado-compact-escuro-nativo.png",
@@ -18196,8 +18196,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:23"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:06"
       },
       {
         "arquivo": "ios-dados-atualizado-compact-nativo.png",
@@ -18219,8 +18219,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:24"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:07"
       },
       {
         "arquivo": "ios-dados-guardado-compact-escuro-nativo.png",
@@ -18242,8 +18242,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:25"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:08"
       },
       {
         "arquivo": "ios-dados-guardado-compact-nativo.png",
@@ -18265,8 +18265,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:26"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:09"
       },
       {
         "arquivo": "ios-dados-primeira-vez-compact-escuro-nativo.png",
@@ -18279,17 +18279,17 @@
         "prototipo": "05-design/telas/3-aprovado/compartilhado/DadosEConexao/DadosEConexao.dc.html",
         "prototipo_img": "proto-DadosEConexao-primeiraVez-compact-dark-ios.png",
         "diff_img": "diff-ios-dados-primeira-vez-compact-escuro-nativo.png",
-        "ssim": 0.9822,
+        "ssim": 0.9812,
         "layout": 1,
-        "cor": 0.9895,
-        "conteudo": 0.5567,
-        "aderencia": 0.989,
+        "cor": 0.986,
+        "conteudo": 0.5559,
+        "aderencia": 0.9878,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0767f5887",
-        "comparado_em": "2026-12-25T02:11:27"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:10"
       },
       {
         "arquivo": "ios-dados-primeira-vez-compact-nativo.png",
@@ -18302,17 +18302,17 @@
         "prototipo": "05-design/telas/3-aprovado/compartilhado/DadosEConexao/DadosEConexao.dc.html",
         "prototipo_img": "proto-DadosEConexao-primeiraVez-compact-light-ios.png",
         "diff_img": "diff-ios-dados-primeira-vez-compact-nativo.png",
-        "ssim": 0.9612,
-        "layout": 0.9648,
-        "cor": 0.9901,
+        "ssim": 0.9601,
+        "layout": 0.9626,
+        "cor": 0.99,
         "conteudo": 0.4413,
-        "aderencia": 0.968,
+        "aderencia": 0.9668,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "0767f5887",
-        "comparado_em": "2026-12-25T02:11:29"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:12"
       },
       {
         "arquivo": "ios-dados-sem-conexao-compact-escuro-nativo.png",
@@ -18327,15 +18327,15 @@
         "diff_img": "diff-ios-dados-sem-conexao-compact-escuro-nativo.png",
         "ssim": 0.9355,
         "layout": 1,
-        "cor": 0.9899,
-        "conteudo": 0.7649,
-        "aderencia": 0.9657,
+        "cor": 0.991,
+        "conteudo": 0.7641,
+        "aderencia": 0.966,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:27"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:13"
       },
       {
         "arquivo": "ios-dados-sem-conexao-compact-nativo.png",
@@ -18348,17 +18348,17 @@
         "prototipo": "05-design/telas/3-aprovado/compartilhado/DadosEConexao/DadosEConexao.dc.html",
         "prototipo_img": "proto-DadosEConexao-semConexao-compact-light-ios.png",
         "diff_img": "diff-ios-dados-sem-conexao-compact-nativo.png",
-        "ssim": 0.9338,
+        "ssim": 0.9335,
         "layout": 0.9974,
         "cor": 0.9987,
-        "conteudo": 0.7402,
-        "aderencia": 0.9659,
+        "conteudo": 0.7396,
+        "aderencia": 0.9657,
         "deslocamento": -4,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:29"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:14"
       },
       {
         "arquivo": "ios-dados-voltou-da-criacao-compact-escuro-nativo.png",
@@ -18380,8 +18380,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:30"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:15"
       },
       {
         "arquivo": "ios-dados-voltou-da-criacao-compact-nativo.png",
@@ -18403,8 +18403,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:31"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:17"
       },
       {
         "arquivo": "ios-nav-barra-compact-escuro-nativo.png",
@@ -18426,8 +18426,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:32"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:18"
       },
       {
         "arquivo": "ios-nav-barra-compact-nativo.png",
@@ -18449,8 +18449,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:33"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:19"
       },
       {
         "arquivo": "ios-nav-dependente-compact-escuro-nativo.png",
@@ -18472,8 +18472,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:35"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:20"
       },
       {
         "arquivo": "ios-nav-dependente-compact-nativo.png",
@@ -18495,8 +18495,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:36"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:21"
       },
       {
         "arquivo": "ios-nav-gaveta-expanded-escuro-nativo.png",
@@ -18518,8 +18518,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:37"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:23"
       },
       {
         "arquivo": "ios-nav-gaveta-expanded-nativo.png",
@@ -18541,8 +18541,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:38"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:24"
       },
       {
         "arquivo": "ios-nav-gaveta-large-escuro-nativo.png",
@@ -18564,8 +18564,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:40"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:25"
       },
       {
         "arquivo": "ios-nav-gaveta-large-nativo.png",
@@ -18587,8 +18587,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:41"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:27"
       },
       {
         "arquivo": "ios-nav-mais-personalizar-compact-escuro-nativo.png",
@@ -18619,8 +18619,8 @@
         ],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:42"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:28"
       },
       {
         "arquivo": "ios-nav-mais-personalizar-compact-nativo.png",
@@ -18651,8 +18651,8 @@
         ],
         "limiar": 0.95,
         "status": "abaixo",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:44"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:29"
       },
       {
         "arquivo": "ios-nav-ordem-salva-compact-escuro-nativo.png",
@@ -18674,8 +18674,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:45"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:30"
       },
       {
         "arquivo": "ios-nav-ordem-salva-compact-nativo.png",
@@ -18697,8 +18697,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:46"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:31"
       },
       {
         "arquivo": "ios-nav-personalizar-compact-escuro-nativo.png",
@@ -18720,8 +18720,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:47"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:33"
       },
       {
         "arquivo": "ios-nav-personalizar-compact-nativo.png",
@@ -18743,8 +18743,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:49"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:34"
       },
       {
         "arquivo": "ios-nav-rail-medium-escuro-nativo.png",
@@ -18766,8 +18766,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:50"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:35"
       },
       {
         "arquivo": "ios-nav-rail-medium-nativo.png",
@@ -18789,8 +18789,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:51"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:36"
       },
       {
         "arquivo": "ios-nav-secoes-alimentacao-compact-escuro-nativo.png",
@@ -18812,8 +18812,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:52"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:38"
       },
       {
         "arquivo": "ios-nav-secoes-alimentacao-compact-nativo.png",
@@ -18835,8 +18835,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:53"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:39"
       },
       {
         "arquivo": "ios-nav-secoes-compact-escuro-nativo.png",
@@ -18858,8 +18858,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:55"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:40"
       },
       {
         "arquivo": "ios-nav-secoes-compact-nativo.png",
@@ -18881,8 +18881,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:56"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:41"
       },
       {
         "arquivo": "ios-nav-secoes-gaveta-large-escuro-nativo.png",
@@ -18904,8 +18904,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:57"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:43"
       },
       {
         "arquivo": "ios-nav-secoes-gaveta-large-nativo.png",
@@ -18927,8 +18927,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:33:59"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:44"
       },
       {
         "arquivo": "ios-nav-selo-compact-escuro-nativo.png",
@@ -18950,8 +18950,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:34:00"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:45"
       },
       {
         "arquivo": "ios-nav-selo-compact-nativo.png",
@@ -18973,8 +18973,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:34:01"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:46"
       },
       {
         "arquivo": "ios-nav-tela-interna-compact-escuro-nativo.png",
@@ -18996,8 +18996,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:34:02"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:47"
       },
       {
         "arquivo": "ios-nav-tela-interna-compact-nativo.png",
@@ -19019,8 +19019,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:34:04"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:49"
       },
       {
         "arquivo": "ios-nav-tela-interna-larga-medium-escuro-nativo.png",
@@ -19042,8 +19042,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:34:05"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:50"
       },
       {
         "arquivo": "ios-nav-tela-interna-larga-medium-nativo.png",
@@ -19065,8 +19065,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:34:06"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:51"
       },
       {
         "arquivo": "ios-tela-folha-compact-escuro-nativo.png",
@@ -19088,8 +19088,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:34:07"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:52"
       },
       {
         "arquivo": "ios-tela-folha-compact-nativo.png",
@@ -19111,8 +19111,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:34:08"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:53"
       },
       {
         "arquivo": "ios-tela-folha-medium-escuro-nativo.png",
@@ -19134,8 +19134,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:34:10"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:55"
       },
       {
         "arquivo": "ios-tela-folha-medium-nativo.png",
@@ -19157,8 +19157,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:34:11"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:56"
       },
       {
         "arquivo": "ios-tela-formulario-compact-escuro-nativo.png",
@@ -19180,8 +19180,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:34:12"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:57"
       },
       {
         "arquivo": "ios-tela-formulario-compact-nativo.png",
@@ -19203,8 +19203,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "f3ff38f04",
-        "comparado_em": "2026-12-25T03:34:13"
+        "sha": "d4a0246bf",
+        "comparado_em": "2026-12-25T08:10:58"
       },
       {
         "arquivo": "web-dados-acao-indisponivel-compact-escuro.png",
@@ -20502,19 +20502,19 @@
       "id": "00/dados-e-conexao",
       "completos": 0,
       "total": 6,
-      "faltam": 100
+      "faltam": 90
     },
     {
       "id": "00/navegacao-principal",
       "completos": 0,
       "total": 10,
-      "faltam": 180
+      "faltam": 159
     },
     {
       "id": "00/teclado-e-folhas",
       "completos": 0,
       "total": 2,
-      "faltam": 40
+      "faltam": 35
     }
   ]
 }

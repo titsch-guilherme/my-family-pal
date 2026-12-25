@@ -51,6 +51,28 @@ describe('RF-ALI-DIARIO-003 Registrar um alimento numa refeição', () => {
     expect(within(sheet).getByRole('button', { name: /^Nova receita/ })).toBeTruthy();
   });
 
+  it('[RF-ALI-DIARIO-003] C04 Cadastrar a partir da busca: the saved food is on the list of the search', async () => {
+    await renderFoods('/diary/add?meal=lunch');
+    await click('Cadastrar');
+    fireEvent.click(within(await screen.findByRole('dialog', { name: 'Cadastrar o quê?' })).getByRole('button', { name: /^Novo alimento/ }));
+    await screen.findByRole('heading', { name: 'Cadastrar alimento' });
+    type(/^Nome/, 'Granola da vó');
+    for (const [label, value] of [['Calorias', '400'], ['Carboidrato', '60'], ['Proteína', '10'], ['Gordura', '12']] as const) type(new RegExp(`^${label}`), value);
+    await click('Salvar');
+    await screen.findByRole('heading', { name: 'Adicionar alimento' });
+    expect(screen.getByText(/almoço/i, { selector: '.mfp-top-bar__overline' })).toBeTruthy();
+    expect(((await screen.findByRole('searchbox')) as HTMLInputElement).value).toBe('Granola da vó');
+    expect(await screen.findByRole('button', { name: /^Granola da vó / })).toBeTruthy();
+  });
+
+  it('[RF-ALI-DIARIO-003] C04 Cadastrar a partir da busca: a recipe saved for the diary is on the list too', async () => {
+    const h = await renderFoods('/diary/add');
+    const recipe = (await h.gateway.searchRecipes('familia-guilherme', 'frango')).items[0]!;
+    cleanup();
+    await renderFoods(`/diary/add?createdRecipe=${recipe.recipeId}`);
+    await waitFor(() => expect((screen.getByRole('searchbox') as HTMLInputElement).value).toBe(recipe.name));
+  });
+
   it('[RF-ALI-DIARIO-003] C05 Quantidade inválida', async () => {
     await renderFoods('/diary/add');
     const sheet = await openFood('banana', 'Banana');

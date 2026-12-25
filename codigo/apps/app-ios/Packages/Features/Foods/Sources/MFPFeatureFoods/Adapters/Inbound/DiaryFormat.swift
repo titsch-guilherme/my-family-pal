@@ -61,12 +61,12 @@ enum DiaryFmt {
         return String(format: "%d:%02d %@", hour % 12 == 0 ? 12 : hour % 12, minute, hour < 12 ? "AM" : "PM")
     }
 
-    /// Hour of a record at its own offset ("7:42").
-    static func timeOf(_ iso: String) -> String {
-        // "2026-12-12T07:42:00-03:00": the hour as written, at the record's own offset.
-        guard let t = iso.split(separator: "T").dropFirst().first, t.count >= 5,
-              let h = Int(t.prefix(2)), let m = Int(t.dropFirst(3).prefix(2)) else { return iso }
-        return clock(hour: h, minute: m)
+    /// Hour of a record on the clock of who reads it ("7:42"): the service writes it in UTC (DIV-1177, as the web-app).
+    static func timeOf(_ iso: String, timeZone: TimeZone = .current) -> String {
+        guard let date = try? Date(iso, strategy: Date.ISO8601FormatStyle(includingFractionalSeconds: iso.contains("."))) else { return iso }
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = timeZone
+        return clock(hour: cal.component(.hour, from: date), minute: cal.component(.minute, from: date))
     }
 
     /// Plural of a measure name in pt-BR or en-US ("fatia" → "fatias", "porção" → "porções"); compound names stay.
@@ -161,6 +161,10 @@ enum DiaryFmt {
     }
 
     /// One line per macro the target defines (RN-ALI-MACRO-002: a partial target shows only its macros).
+    static func hasTarget(_ targets: Targets?) -> Bool {
+        targets.map { $0.effectiveKcal != nil || $0.carbsG != nil || $0.proteinG != nil || $0.fatG != nil } ?? false
+    }
+
     static func macroLines(_ targets: Targets?, _ totals: Macros) -> [MacroLine] {
         guard let t = targets else { return [] }
         return [

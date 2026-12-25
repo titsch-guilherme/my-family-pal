@@ -9,7 +9,7 @@ export interface TimelineDto {
     readonly event: string;
     readonly actor: { readonly type: 'user' | 'operator' | 'system' | 'agent'; readonly name?: string | null };
     readonly channel?: EventChannel | null;
-    readonly subjectMemberId?: string | null;
+    readonly subjectName?: string | null;
     readonly reason?: { readonly text: string } | null;
   }[];
   readonly nextCursor?: string | null;
@@ -23,7 +23,7 @@ export const timelineOf = (dto: TimelineDto): TimelinePage => ({
     name: item.event,
     who: { kind: KIND[item.actor.type], name: item.actor.name ?? null },
     channel: item.channel ?? null,
-    memberId: item.subjectMemberId ?? null,
+    memberName: item.subjectName ?? null,
     reason: item.reason?.text ?? null,
   })),
   nextCursor: dto.nextCursor ?? null,

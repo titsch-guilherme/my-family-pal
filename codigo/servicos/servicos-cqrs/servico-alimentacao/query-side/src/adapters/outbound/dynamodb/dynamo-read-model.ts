@@ -1,6 +1,7 @@
 import { DeleteCommand, GetCommand, PutCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
 import type { BaseRecipeView } from '../../../domain/base-recipe-view.ts';
-import { BRANDED_PREFIX, type BaseFoodView, type FamilyFoodView } from '../../../domain/food-view.ts';
+import { BRANDED_PREFIX, brandedIdOf, type BaseFoodView, type FamilyFoodView } from '../../../domain/food-view.ts';
+import type { BrandedProducts } from '../../../ports/branded-products.ts';
 import type { FamilyDirectory } from '../../../domain/members.ts';
 import {
   DirectoryConflictError,
@@ -283,6 +284,21 @@ const FOLLOW_EVERY_MS = 60_000;
 /** The branded products of Open Food Facts live in a table of their own, spread by the last two digits of the id. */
 const brandedKey = (foodId: string) => ({ PK: `CATALOG#open-food-facts#${foodId.slice(-2)}`, SK: `FOOD#${foodId}` });
 
+export class DynamoBrandedProducts implements BrandedProducts {
+  readonly #client: DocumentClientLike;
+  readonly #table: string;
+
+  constructor(client: DocumentClientLike, brandedTable: string) {
+    this.#client = client;
+    this.#table = brandedTable;
+  }
+
+  async existing(foodIds: ReadonlyArray<string>): Promise<ReadonlySet<string>> {
+    const products = await readBaseItems(this.#client, this.#table, foodIds, false, brandedKey);
+    return new Set([...products.values()].flatMap(({ data: { foodId, active } }) => (active === false ? [] : [foodId])));
+  }
+}
+
 /**
  * Base catalog of the write table (`CATALOG#base`, ADR-0046 and ADR-0074) and, where the environment has it, of the
  * branded table: the search pages through the name indexes and reads only the page from DynamoDB (BatchGet); a barcode is
@@ -324,7 +340,7 @@ export class DynamoBaseCatalog implements BaseCatalogSource {
   async byBarcode(barcode: string) {
     const out = (await this.#client.send(new GetCommand({ TableName: this.#table, Key: { PK: BASE_PK, SK: `GTIN#${barcode}` } }))) as { Item?: { foodId: string } } | undefined;
     // The USDA item first when both sources have the code (RN-ALI-ALIMENTO-022 b).
-    for (const id of [out?.Item?.foodId, ...(this.#brandedTable ? [`${BRANDED_PREFIX}${barcode.padStart(14, '0')}`] : [])]) {
+    for (const id of [out?.Item?.foodId, ...(this.#brandedTable ? [brandedIdOf(barcode)] : [])]) {
       const item = id === undefined ? undefined : await this.get(id);
       if (item?.active) return item;
     }
