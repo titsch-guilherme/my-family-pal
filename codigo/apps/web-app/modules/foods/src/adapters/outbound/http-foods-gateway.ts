@@ -1,6 +1,7 @@
 // HTTP adapter of FoodsGateway: servico-alimentacao (slug nutrition) over @mfp/web-networking; the user's family and
 // role come from the identity service (QRY-GetMyContext), as the account module reads them.
 
+import { nutritionReadScope } from '@mfp/contracts/nutrition/read-scopes.ts';
 import { uiLocale } from '@mfp/web-navigation';
 import { command, isHttpError, query, readYourWritesOf, versionsParam, type HttpClient } from '@mfp/web-networking';
 import { withTimeZone } from './nutrition-http-client.ts';
@@ -25,8 +26,17 @@ export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
   /** What this session wrote, shared with every module of the same API client: the Home waits for it (ADR-0078, DEC-900). */
   const versions = readYourWritesOf(client);
   const signal = (call?: Call) => (call?.signal ? { signal: call.signal } : {});
-  const get = <T>(service: 'nutrition' | 'family' | 'health', name: string, params: Record<string, string>, call?: Call) =>
-    query<T>(http, { service, name, params, ...signal(call) });
+  const plain = <T>(service: 'nutrition' | 'family' | 'health', name: string, params: Record<string, string>, call?: Call) => query<T>(http, { service, name, params, ...signal(call) });
+  /** A read of nutrition waits for the documents of the kinds it reads that this session wrote (ADR-0078, DEC-900). */
+  const get = <T>(service: 'nutrition' | 'family' | 'health', name: string, params: Record<string, string>, call?: Call): Promise<T> => {
+    if (service !== 'nutrition') return plain<T>(service, name, params, call);
+    const kinds: ReadonlyArray<string> = nutritionReadScope(name).kinds;
+    return versions.readMany(
+      (aggregateId) => kinds.some((kind) => aggregateId.startsWith(`${kind}/`)),
+      (pending) => plain<T>(service, name, pending.length > 0 ? { ...params, versions: versionsParam(pending) } : params, call),
+      call?.signal,
+    );
+  };
   const send = async <T = Record<string, unknown>>(name: string, body: object, service: 'nutrition' | 'health' = 'nutrition'): Promise<T> => {
     try {
       const accepted = await command<T>(http, { service, name, body });

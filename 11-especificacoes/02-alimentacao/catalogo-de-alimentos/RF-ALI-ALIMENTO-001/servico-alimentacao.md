@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-001-servico-alimentacao
 status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+prontidao: bloqueada   # gerado
 responsavel: thread Implementar módulo de alimentação
 rf: RF-ALI-ALIMENTO-001
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 930b640f4497f976
+base: dfb9664b88d7f942
 atualizado: 2026-12-24
 ---
 
@@ -24,13 +24,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r18 (2026-12-19) |
-| Auditoria de prontidão do RF | ✅ | sem falhas |
+| RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-19-r18 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`).; Telas aprovadas: Alimentos (alterada depois da aprovação) |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-alimentacao nutrition` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: ALI-P-12 |
 
-**Pronta**, depois de tratar os avisos ⚠️ acima.
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 
@@ -87,7 +87,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Busca curta demais` | `651d5ab7c64f10f7` |
 | Cenário | `Busca encontra itens do catálogo base e da família` | `e5df137646406fdc` |
 | Cenário | `Busca sem resultado` | `60afebe51f0e1275` |
-| Cenário | `Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742)` | `b903ba2a7ec2a1f2` |
+| Cenário | `Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742)` | `086954eadce66116` |
 | RN | `RN-ALI-ALIMENTO-001` | `7eb8e5bff4fed9cd` |
 | RN | `RN-ALI-ALIMENTO-007` | `c708f7431c9453f6` |
 | RN | `RN-ALI-ALIMENTO-012` | `e28eee5fdee080a2` |
@@ -113,3 +113,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | base alterada | Contrato `codigo/contratos/nutrition/queries/SearchFoods.v1.json` (4e589120→a656e74f); RN `RN-ALI-ALIMENTO-007` (98c21af4→c708f743) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/SearchFoods.v1.json` (4e589120→7c04ec88) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/SearchFoods.v1.json` (7c04ec88→a656e74f) |
+| 2026-12-24 | base alterada | Cenário `Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742)` (b903ba2a→086954ea) |

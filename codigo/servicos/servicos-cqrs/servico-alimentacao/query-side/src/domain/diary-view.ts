@@ -82,6 +82,23 @@ export interface FavoriteRecord {
   /** false after unmarking (the record stays, with a new version). */
   readonly favorite: boolean;
   readonly at: string;
+  /** `family` since DEC-1563; absent in the records each member had before it. */
+  readonly scope?: 'family';
+}
+
+/**
+ * The favorites of the family, last marked first (RN-ALI-DIARIO-009, DEC-1563). The family's record of an item decides;
+ * while there is none, the item is a favorite if any member had marked it before favorites became the family's.
+ */
+export function familyFavorites(records: ReadonlyArray<FavoriteRecord>): FavoriteRecord[] {
+  const byItem = new Map<string, FavoriteRecord>();
+  for (const r of records) {
+    const key = `${r.itemKind}#${r.itemId}`;
+    const kept = byItem.get(key);
+    if (r.scope !== 'family' && (kept?.scope === 'family' || !r.favorite)) continue;
+    if (r.scope === 'family' || !kept || r.at > kept.at) byItem.set(key, r);
+  }
+  return [...byItem.values()].filter((r) => r.favorite).sort((a, b) => b.at.localeCompare(a.at));
 }
 
 /**

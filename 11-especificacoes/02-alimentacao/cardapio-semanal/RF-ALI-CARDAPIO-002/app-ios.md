@@ -7,8 +7,8 @@ rf: RF-ALI-CARDAPIO-002
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 74e1254b6c2aac36
-atualizado: 2026-12-24
+base: 4d59f91167994dde
+atualizado: 2026-12-25
 ---
 
 # RF-ALI-CARDAPIO-002 · app-ios — Gerar o cardápio da semana
@@ -227,7 +227,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-CARDAPIO-002` | `03d18dc88488356a` |
 | RN | `RN-ALI-CARDAPIO-003` | `5c931e970310a599` |
 | RN | `RN-ALI-CARDAPIO-006` | `fc5c4e68ab7c5f37` |
-| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `ef9f23e8cffd8809` |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `3a8813e230071cd8` |
 | Contrato | `codigo/contratos/nutrition/events/WeeklyMenuGenerated.v1.json` | `069109e50815d003` |
 | Tela | `alimentacao/Cardapio` | `c3860d37b297df52` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -278,3 +278,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | base alterada | Componente `BannerStack` (novo); Componente `Chip` (e8dd6477→7b4bc821); Componente `SetupGuide` (novo); RN `RN-ALI-CARDAPIO-006` (d6389a60→fc5c4e68); Tela `alimentacao/Cardapio` (4754c5a3→0fe378b8) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (3b1200bd→ef9f23e8); Tela `alimentacao/Cardapio` (0fe378b8→0b7b890f) |
 | 2026-12-24 | base alterada | Tela `alimentacao/Cardapio` (0b7b890f→c3860d37) |
+| 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (ef9f23e8→3a8813e2) |

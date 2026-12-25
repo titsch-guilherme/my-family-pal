@@ -1,5 +1,5 @@
 // The base catalog partitions of the write table as the load sees them (ADR-0074 items 3, 4 and 8):
-//   CATALOG#base  FOOD#<foodId>   { entity: this.#partition.entity, data: <item>, origin, itemHash, loadVersion }
+//   CATALOG#base  FOOD#<foodId>   { entity: 'BaseFood', data: <item>, origin, itemHash, loadVersion, loadedAt }
 //   CATALOG#base  GTIN#<code>     { entity: 'BaseBarcode', foodId }      direct barcode read (ADR-0074 item 5)
 //   CATALOG#base  META#load       { version, report, appliedAt }        the version applied last
 //   CATALOG#recipes-base  RECIPE#<recipeId>  { entity: 'BaseRecipe', ... } and its own META#load
@@ -69,7 +69,7 @@ export class DynamoBaseCatalogLoadStore implements BaseCatalogLoadStore {
       await this.#client.send(
         new PutCommand({
           TableName: this.#table,
-          Item: { PK: this.#partition.pk, SK: `${this.#partition.prefix}${itemId}`, entity: this.#partition.entity, data: item, origin: 'carga', itemHash, loadVersion: version },
+          Item: { PK: this.#partition.pk, SK: `${this.#partition.prefix}${itemId}`, entity: this.#partition.entity, data: item, origin: 'carga', itemHash, loadVersion: version, loadedAt: new Date().toISOString() },
           ConditionExpression: 'attribute_not_exists(PK) OR attribute_not_exists(origin) OR origin <> :bo',
           ExpressionAttributeValues: { ':bo': 'backoffice' },
         }),

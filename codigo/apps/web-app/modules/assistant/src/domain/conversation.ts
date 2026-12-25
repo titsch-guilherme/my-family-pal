@@ -1,6 +1,8 @@
 // The conversation as the person sees it: messages in typed parts (ADR-0056), and what each event of an answer changes in it.
 // Pure rules; no React, HTTP or browser (R2).
 
+import type { WorkoutSummary } from './workout.ts';
+
 export interface TextPart {
   readonly type: 'text';
   readonly text: string;
@@ -23,8 +25,8 @@ export interface ResultCardPart {
   /** Whose data it is, when not the person's. */
   readonly target?: { readonly memberId: string; readonly displayName: string };
   readonly link?: CardLink;
-  /** Only a simple record has it, and for a while (RN-IA-CONVERSA-006). */
-  readonly undo?: { readonly state: 'available' | 'done' | 'expired' };
+  /** Only a simple record has it, and only until `until` (RN-IA-CONVERSA-006). */
+  readonly undo?: { readonly state: 'available' | 'done' | 'expired'; readonly until?: string };
 }
 export interface NoticePart {
   readonly type: 'notice';
@@ -128,11 +130,24 @@ export interface OpenScreenPart {
   readonly labelKey: string;
   readonly link?: CardLink;
 }
+/** What the assistant asked a phone to do with the workout kept there. Here it is only told, never applied (ADR-0065). */
+export interface SessionActionPart {
+  readonly type: 'session_action';
+  readonly titleKey: string;
+  readonly titleParams?: Readonly<Record<string, string>>;
+  readonly meta?: string;
+  readonly state: 'proposed' | 'applied' | 'stale' | 'undone';
+}
+/** The workout saved on the panel: this screen says so, and the service keeps no message of it. */
+export interface WorkoutDonePart {
+  readonly type: 'workout_done';
+  readonly summary: WorkoutSummary;
+}
 /** A part this version of the app does not draw yet: kept in its place, never shown. */
 export interface UnknownPart {
   readonly type: 'unknown';
 }
-export type MessagePart = TextPart | ToolStatusPart | ResultCardPart | NoticePart | ConfirmationPart | ProposalPart | ChoicePart | AttachmentPart | PickPhotoPart | OpenScreenPart | ViewCardPart | UnknownPart;
+export type MessagePart = TextPart | ToolStatusPart | ResultCardPart | NoticePart | ConfirmationPart | ProposalPart | ChoicePart | AttachmentPart | PickPhotoPart | OpenScreenPart | ViewCardPart | SessionActionPart | WorkoutDonePart | UnknownPart;
 
 export type Rating = 'helped' | 'not_helped';
 export type RatingReason = 'not_understood' | 'wrong_information' | 'unrequested_action' | 'other';
@@ -158,6 +173,10 @@ export interface Message {
   readonly choice?: Choice;
   /** The request this notice refused. The service keeps neither of them, so sending again replaces both. */
   readonly refuses?: string;
+  /** The request was dictated on the phone. */
+  readonly dictated?: boolean;
+  /** Only on this screen: the service has no such message. */
+  readonly local?: boolean;
 }
 
 export type AnswerEvent =
@@ -256,6 +275,12 @@ export function undone({ undoing: actionId, ...conversation }: Conversation, res
   return { ...conversation, messages };
 }
 
+/** The workout was saved on the panel (RF-IA-TREINO-007). */
+export const workoutDone = (conversation: Conversation, summary: WorkoutSummary): Conversation => ({
+  ...conversation,
+  messages: [...conversation.messages, { messageId: `workout:${summary.sessionId}`, role: 'assistant', state: 'complete', parts: [{ type: 'workout_done', summary }], local: true }],
+});
+
 const chosen = (conversation: Conversation, { choiceId, optionId }: Choice): Conversation => ({
   ...conversation,
   messages: conversation.messages.map((message) => ({ ...message, parts: message.parts.map((part) => (part.type === 'choice' && part.choiceId === choiceId ? { ...part, selectedOptionId: optionId } : part)) })),
@@ -266,19 +291,22 @@ export function rated({ notRated: _, ...conversation }: Conversation, messageId:
 }
 
 /** A finished answer that leaves nothing for the person to decide and gives no bad news (RN-IA-CONVERSA-022). */
-export const canBeRated = ({ role, state, parts }: Message): boolean =>
-  role === 'assistant' && state === 'complete' && parts.length > 0 && !parts.some((part) => part.type === 'notice' || part.type === 'choice' || isPending(part));
+export const canBeRated = ({ role, state, parts, local }: Message): boolean =>
+  !local && role === 'assistant' && state === 'complete' && parts.length > 0 && !parts.some((part) => part.type === 'notice' || part.type === 'choice' || isPending(part));
 
 const PHOTO: AttachmentPart = { type: 'attachment', kind: 'image', state: 'sent' };
 export const hasPhoto = (message: Message): boolean => message.parts.some((part) => part.type === 'attachment');
 
+/** Failures after which something may have been done with no card, such as a workout that started. */
+const MAY_HAVE_CHANGED: ReadonlySet<string> = new Set(['attempts', 'unavailable']);
+
 /**
  * The same asked again after an attempt that did nothing: the service puts the new one in its place, and so does the screen.
- * After some attempts something may have been done with no card: then the service says so, with the id of its answer.
+ * When something may have been done, the service says whether it takes the place, with the id of its answer.
  */
 const withoutFailedAttempt = (messages: readonly Message[], text: string): readonly Message[] => {
   const [request, answer] = messages.slice(-2);
-  const failed = request?.role === 'user' && answer?.state === 'failed' && !answer.refuses && answer.parts.every((part) => part.type === 'text' || (part.type === 'notice' && part.kind !== 'attempts'));
+  const failed = request?.role === 'user' && answer?.state === 'failed' && !answer.refuses && answer.parts.every((part) => part.type === 'text' || (part.type === 'notice' && !MAY_HAVE_CHANGED.has(part.kind)));
   return failed && request.parts.every((part) => part.type === 'text') && textOf(request) === text ? messages.slice(0, -2) : messages;
 };
 
@@ -337,7 +365,7 @@ function withPhotos(stored: readonly Message[], shown: readonly Message[]): read
 export function readAgain(conversation: Conversation, stored: Conversation): Conversation {
   if (stored.messages.some((message) => message.state === 'streaming')) return conversation;
   const refused = new Set(conversation.messages.map((message) => message.refuses));
-  const onlyHere = conversation.messages.filter((message) => message.state === 'not_sent' || message.refuses !== undefined || refused.has(message.messageId));
+  const onlyHere = conversation.messages.filter((message) => message.state === 'not_sent' || message.local === true || message.refuses !== undefined || refused.has(message.messageId));
   return { ...stored, messages: [...withPhotos(stored.messages, conversation.messages.filter((message) => !onlyHere.includes(message))), ...onlyHere] };
 }
 
@@ -348,6 +376,22 @@ function put(parts: readonly MessagePart[], index: number, part: MessagePart): M
   next[index] = part;
   return next;
 }
+
+/**
+ * Once the request is answered, a proposal it replaced without an adjustment has expired instead (RN-IA-PLANOS-006): the
+ * service says the same when it is read again.
+ */
+const withoutAdjustment = (conversation: Conversation): Conversation => ({
+  ...conversation,
+  messages: conversation.messages.map((message, index) => ({
+    ...message,
+    parts: message.parts.map((part) => {
+      if (part.type !== 'proposal' || part.state !== 'superseded') return part;
+      const isAdjusted = conversation.messages.slice(index + 1).some(({ parts }) => parts.some((later) => later.type === 'proposal' && later.kind === part.kind));
+      return isAdjusted ? part : { ...part, state: 'expired' as const };
+    }),
+  })),
+});
 
 /** What a refusal answers: the last request. */
 const refusing = ({ messages }: Conversation): Pick<Message, 'refuses'> => {
@@ -387,11 +431,11 @@ export function received(conversation: Conversation, event: AnswerEvent): Conver
       return { ...conversation, messages: [...conversation.messages, { messageId, role: 'assistant', state: 'streaming', parts: put([], partIndex, part), ...refusing(conversation) }] };
     }
     case 'message.completed':
-      return withoutActivity(change(conversation, event.messageId, (message) => ({ ...message, state: event.state })));
+      return withoutAdjustment(withoutActivity(change(conversation, event.messageId, (message) => ({ ...message, state: event.state }))));
     case 'message.failed': {
       const { messageId, notice } = event;
       if (conversation.messages.some((message) => message.messageId === messageId)) {
-        return withoutActivity(change(conversation, messageId, (message) => ({ ...message, state: 'failed', parts: [...message.parts, notice] })));
+        return withoutAdjustment(withoutActivity(change(conversation, messageId, (message) => ({ ...message, state: 'failed', parts: [...message.parts, notice] }))));
       }
       // Refused before it began (limit, pause, too many requests): the notice is the whole answer.
       const refusal: Message = { messageId, role: 'assistant', state: 'failed', parts: [notice], ...refusing(conversation) };

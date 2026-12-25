@@ -38,11 +38,16 @@ export interface BlockView {
   readonly reasonCategory: string;
 }
 
+/** How an account gets in: with Google, with e-mail and password, or with both once they are linked (ADR-0071). */
+export type LoginProvider = 'google' | 'password';
+
 /** Last time an app client of the user pool got a token for the account (at least once an hour while in use). */
 export interface AccessView {
   readonly userId: string;
   readonly clientId: string;
   readonly lastUsedAt: string;
+  /** Missing in what was kept before the record of a user needed it. */
+  readonly loginProviders?: ReadonlyArray<LoginProvider> | undefined;
 }
 
 export interface FamilyView {
@@ -74,6 +79,8 @@ export interface UserView {
   readonly removedFromFamilyName?: string | undefined;
   /** The account owner's preferences (ADR-0070), as the command side stores them; only `GetMyPreferences` reads them. */
   readonly preferences?: PreferencesView | undefined;
+  /** An operator ended every session open until then (RF-BKO-ACAO-003). */
+  readonly sessionsEndedAt?: string | undefined;
   readonly version: number;
 }
 

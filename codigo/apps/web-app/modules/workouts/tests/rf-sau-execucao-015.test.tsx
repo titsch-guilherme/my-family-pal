@@ -25,7 +25,7 @@ async function renderBar(variant: string | null, path = '/home', edit?: (fake: F
   forgetEndedSessions();
   const fake = createFakeWorkouts(variant);
   edit?.(fake);
-  const reads = vi.spyOn(fake.session, 'getActiveSession');
+  const reads = vi.spyOn(fake.session, 'getSessionProgress');
   const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} });
   const runtime = createWebRuntime(config, { app: 'web-app', origin: 'http://localhost', fetch: async () => Response.json({}) });
   runtime.queryClient.setDefaultOptions({ queries: { retry: false } });

@@ -38,9 +38,11 @@ describe('conversation', () => {
     expect(ids(asked(partly, { clientMessageId: 'q2', text: 'oi' }))).toEqual(['q1', 'a1', 'q2']);
   });
 
-  it('after some attempts, waits for the service to say whether the new one takes the place', () => {
-    const attempts: NoticePart = { type: 'notice', kind: 'attempts', messageKey: 'assistant.attempts.title', retry: true };
-    const again = asked(apply(question, STARTED, { type: 'message.failed', messageId: 'a1', notice: attempts }), { clientMessageId: 'q2', text: 'oi' });
+  it.each<NoticePart>([
+    { type: 'notice', kind: 'attempts', messageKey: 'assistant.attempts.title', retry: true },
+    { type: 'notice', kind: 'unavailable', messageKey: 'assistant.unavailable.title', retry: true },
+  ])('after a failure that may have changed something ($kind), waits for the service to say whether the new one takes the place', (notice) => {
+    const again = asked(apply(question, STARTED, { type: 'message.failed', messageId: 'a1', notice }), { clientMessageId: 'q2', text: 'oi' });
     const ids = (conversation: Conversation) => conversation.messages.map((message) => message.messageId);
     expect(ids(apply(again, STARTED))).toEqual(['q2', 'a1']);
     expect(ids(apply(again, { ...STARTED, messageId: 'a2' }))).toEqual(['q1', 'a1', 'q2', 'a2']);

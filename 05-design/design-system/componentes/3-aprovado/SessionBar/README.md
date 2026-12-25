@@ -1,6 +1,6 @@
 ---
 id: DS-COMP-SESSIONBAR
-status: em-revisao
+status: aprovado
 deriva_de: [05-design/design-system/README, 01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-19
