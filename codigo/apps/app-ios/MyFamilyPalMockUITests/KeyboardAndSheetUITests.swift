@@ -71,15 +71,17 @@ import XCTest
         scroll(to: app.buttons["Adicionar membro"].firstMatch)
         tap("Adicionar membro")
         XCUIDevice.shared.orientation = .landscapeLeft
+        settle()  // the rotation and the new layout, in a full run the simulator is slower
         let name = field("Nome")
         scroll(to: name)
         name.tap()
         name.typeText("Bento")
-        XCTAssertTrue(name.isHittable)
+        settle()  // the keyboard's own animation
+        XCTAssertTrue(hittable(name))
         XCTAssertLessThanOrEqual(name.frame.maxY, keyboardTop() + 1)
         let action = app.buttons["Compartilhar convite"].firstMatch
         scroll(to: action)
-        XCTAssertTrue(action.isHittable)
+        XCTAssertTrue(hittable(action))
         XCTAssertLessThanOrEqual(action.frame.maxY, keyboardTop() + 1)
     }
 
@@ -347,6 +349,12 @@ import XCTest
         let from = element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
         from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: distance)),
                    withVelocity: slowly ? 100 : .fast, thenHoldForDuration: slowly ? 0.4 : 0)
+    }
+
+    /// Hittable within a few seconds: a scroll or a rotation may still be settling.
+    private func hittable(_ e: XCUIElement) -> Bool {
+        let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == true"), object: e)
+        return XCTWaiter().wait(for: [expectation], timeout: 5) == .completed
     }
 
     private func settle() { RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.7)) }
