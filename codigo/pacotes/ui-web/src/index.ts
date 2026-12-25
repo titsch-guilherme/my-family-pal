@@ -260,4 +260,5 @@ export {
   type WidgetLook,
   type WidgetMemberRingProps,
 } from './widget.tsx';
+export { TaskItem, type TaskItemProps, type TaskItemState } from './planner.tsx';
 export { WorkoutCoach, WorkoutCoachCollapsed, WorkoutCoachStrip, type CoachValue, type WorkoutCoachProps } from './workout-coach.tsx';

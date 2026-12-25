@@ -102,6 +102,11 @@ export const routes = {
     /** What the assistant did on behalf of the person (RF-IA-LIMITES-013). */
     actions: () => '/assistant/actions',
   },
+  /** The family's task board (module 08): `?date=` picks the day, `?member=` whose group shows on the phone. */
+  tasks: {
+    root: () => '/tasks',
+    day: (date: string) => `/tasks?date=${seg(date)}`,
+  },
 } as const;
 
 /**

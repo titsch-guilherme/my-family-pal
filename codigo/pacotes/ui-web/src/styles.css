@@ -337,3 +337,5 @@ button.mfp-shopping__text:disabled { cursor: not-allowed; }
 /* "Ordem da navegação salva" keeps the height of NavegacaoPrincipal (`nav-snack`) on whatever screen the person goes back to, so it wins over the screen's own height. */
 .mfp-snackbar-host[data-message='navigation-order'] { bottom: 156px !important; }
 @media (min-width: 600px) { .mfp-snackbar-host[data-message='navigation-order'] { bottom: 92px !important; } }
+/* TaskItem: the text opens the options, so it is a button here (the prototype uses a link). */
+button.mfp-task-item__text { padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }

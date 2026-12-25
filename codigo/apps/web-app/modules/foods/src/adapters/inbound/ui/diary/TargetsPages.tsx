@@ -190,7 +190,7 @@ export function TargetsPage() {
           <TargetsSplit targets={targets} />
           {targets.origin === 'suggested' && last && query.data.weightGoalTargetKg != null ? (
             <p className="mfp-nutri-note">{t.targets.definedByPercentSuggested(shortDate(last.changedAt), t.goals.defaultNameReach(`${num(shownWeight(query.data.weightGoalTargetKg), 1)} ${weightUnitLabel()}`))}</p>
-          ) : params.self && last ? <p className="mfp-nutri-note">{t.targets.lastChange(shortDate(last.changedAt), last.changedBy === params.context.memberId ? t.diary.youLower : (params.context.memberNames[last.changedBy] ?? last.changedBy))}</p> : null}
+          ) : (params.self || params.member?.kind === 'dependent') && last ? <p className="mfp-nutri-note">{t.targets.lastChange(shortDate(last.changedAt), last.changedBy === params.context.memberId ? t.diary.youLower : (params.context.memberNames[last.changedBy] ?? last.changedBy))}</p> : null}
         </section>
         {params.self ? (
           <div className="mfp-nutri-stack">

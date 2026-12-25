@@ -64,6 +64,7 @@ export const setDietaryRestrictions = card(async (read, args, context) => {
   return { title: 'restrictions.title', ...shown, note: joined(who, ...changes), recorded: { note: who } };
 });
 
+/** The favorites are the family's (DEC-1563): the card does not name the member, whose id only says who may mark. */
 export const setFavoriteItem: DescribeDirect = async (args, context, read) => {
   const { locale } = context;
   const id = String(args.itemId);
@@ -71,7 +72,7 @@ export const setFavoriteItem: DescribeDirect = async (args, context, read) => {
   const [whose, { name }] = await Promise.all([targetOf(read, context, String(args.memberId)), read<{ name: string }>('nutrition', food ? 'GetFood' : 'GetRecipe', food ? { foodId: id } : { recipeId: id })]);
   if (isRefusal(whose)) return whose;
   const title = args.favorite ? 'nutrition.markFavorite' : 'nutrition.unmarkFavorite';
-  return { title, value: name, ...whose, result: { title: name, meta: textOf(args.favorite ? 'nutrition.favorite' : title, locale), link: { destination: food ? 'nutrition.food' : 'nutrition.recipe', entityId: id } } };
+  return { title, value: name, result: { title: name, meta: textOf(args.favorite ? 'nutrition.favorite' : title, locale), link: { destination: food ? 'nutrition.food' : 'nutrition.recipe', entityId: id } } };
 };
 
 export const copyDiaryMeal: DescribeDirect = async (args, context, read) => {
