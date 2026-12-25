@@ -12,7 +12,7 @@ object NutritionReadScopes {
         "LookupFoodByBarcode" to listOf("food"),
         "GetFoodDiary" to listOf("entry", "targets", "restrictions", "menu"),
         "ListRecentAndFavoriteItems" to listOf("entry", "favorite", "food", "recipe"),
-        "GetMemberMacroTargets" to listOf("targets"),
+        "GetMemberMacroTargets" to listOf("targets", "dailyfoods", "food"),
         "CalculateSuggestedMacroTargets" to emptyList(),
         "GetDietaryRestrictions" to listOf("restrictions"),
         "SearchRecipes" to listOf("recipe"),
