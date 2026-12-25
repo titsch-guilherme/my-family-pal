@@ -73,6 +73,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Lista no limite | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-004.test.ts` | Local (Vitest) | E1 | passou |
 | C06 Lista no limite | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C06 Lista no limite | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-004.test.tsx` | Local (Vitest) | E4 | passou |
+| C01 Adicionar vários itens seguidos | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras004Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C02 Texto vazio | and | mockado | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras004Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C03 Editar um item escrito | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras004Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C04 Editar um item do cardápio | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras004Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C05 Remover e desfazer | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras004Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C06 Lista no limite | and | mockado | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras004Test.kt` | Local (JVM, Gradle) | E6 | passou |
 
 ## 2. Execuções
 
@@ -85,6 +91,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-24 | `40ab6e4d` | dev | passou | PR titsch-guilherme/my-family-pal#634; site e API de dev (entrega `a7b552f0`): jornada web `14-lista-de-compras` passou inteira, com os casos E2E deste RF no web |
 | E4 | 2026-12-24 | `40ab6e4d` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#634; módulo `menu` do web-app 97 de 97 |
 | E5 | 2026-12-25 | `b6611159` | dev | passou | PR titsch-guilherme/my-family-pal#634; suíte web do 02 no site de dev (entrega `d619c775`), 15 de 15, com a jornada `14-lista-de-compras` |
+| E6 | 2026-12-25 | `2ca8c40b6` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#702; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
