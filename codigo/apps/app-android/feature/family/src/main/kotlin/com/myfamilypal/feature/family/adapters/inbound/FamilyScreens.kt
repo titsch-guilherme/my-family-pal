@@ -218,11 +218,13 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
             Box(Modifier.padding(top = 12.dp)) { AboutEntry() }
         }
     }
-    if (renaming && header != null) {
+    // The dialog opens before the members arrive, so it does not leave, with what was typed, when their read fails.
+    val named = header ?: opening
+    if (renaming && named != null) {
         val renameHelp = stringResource(R.string.family_rename_help)
         NameDialog(
             title = stringResource(R.string.family_rename_title),
-            initial = header.family.name,
+            initial = named.family.name,
             help = { renameHelp },
             busy = busy,
             error = actionError,

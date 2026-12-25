@@ -19,7 +19,7 @@ import UIKit
         try await Captura.gravar(id, moldura: .destino, secao: 2) {
             let _ = { if let notice { snackbar.show(MfpSnackbarMessage(noticeText(notice))) } }()
             // Each render shows the notice again: without the Snackbar's slide, so the capture never takes it halfway.
-            RecipesListView(model: m, sectionNav: Captura.abas(2), snackbar: snackbar, onOpen: { _ in }, onCreate: {})
+            RecipesListView(model: m, sectionNav: Captura.abas(2), snackbar: snackbar, onOpen: { _ in }, onOpenApp: { _ in }, onCreate: {})
                 .transaction { $0.disablesAnimations = true }
         }
     }
@@ -37,6 +37,20 @@ import UIKit
 
     @Test("[RF-ALI-RECEITA-001] receitas-vazio")
     func receitasVazio() async throws { try await lista("receitas-vazio", await RecipesWorld(.emptyFamily).list()) }
+
+    @Test("[RF-ALI-RECEITA-010] receitas-do-app")
+    func receitasDoApp() async throws {
+        let m = await RecipesWorld().list()
+        m.toggleApp()
+        await m.searchTask?.value
+        try await lista("receitas-do-app", m)
+    }
+
+    @Test("[RF-ALI-RECEITA-010] receitas-do-app-detalhe")
+    func receitasDoAppDetalhe() async throws {
+        let m = await RecipesWorld().app(RecipesWorld.beans)
+        try await Captura.gravar("receitas-do-app-detalhe", secao: 2) { AppRecipeView(model: m, snackbar: snackbar, onBack: {}, onOpenFamily: { _ in }) }
+    }
 
     @Test("[RF-ALI-RECEITA-002] receitas-detalhe")
     func receitasDetalhe() async throws { try await detalhe("receitas-detalhe", await RecipesWorld().detail()) }
@@ -71,6 +85,20 @@ import UIKit
         m.quantity?.text = "200"
         try await formulario("receitas-ingrediente", m)
     }
+
+    @Test("[RF-ALI-RECEITA-012] receitas-ingrediente-flexivel")
+    func receitasIngredienteFlexivel() async throws {
+        let m = await RecipesWorld().form()
+        m.openSearch()
+        await m.search("arroz")
+        if let f = m.foods?.value?.first(where: { $0.name == "Arroz branco cru" }) { await m.chooseFood(f.foodId) }
+        m.quantity?.text = "1"
+        m.quantity?.flexible = true
+        try await formulario("receitas-ingrediente-flexivel", m)
+    }
+
+    @Test("[RF-ALI-RECEITA-012] receitas-detalhe-flexivel")
+    func receitasDetalheFlexivel() async throws { try await detalhe("receitas-detalhe-flexivel", await RecipesWorld(.flexible).detail()) }
 
     @Test("[RF-ALI-RECEITA-004] receitas-editar")
     func receitasEditar() async throws { try await formulario("receitas-editar", await RecipesWorld().form(RecipesWorld.curry)) }

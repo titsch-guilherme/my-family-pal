@@ -60,6 +60,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Perder peso | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E3 | passou |
 | C01 Perder peso | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Perder peso | web | componente | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010-unidades.test.tsx` | Local (Vitest) | E8 | passou |
 | C02 Usar a sugestão | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Usar a sugestão | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Objetivo de peso já existe | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E3 | passou |
@@ -107,6 +108,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-25 | `99bd39875` | Local (JVM, Gradle) | passou | branch `claude/project-thread-qha5fg` (PR da meta sugerida e do dia a dia no Android); suíte `app-android/unit-jvm` do 02 e capturas do roteiro; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E5 | 2026-12-25 | `e7796bd406` | Local (Vitest e capturas do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#733; a meta do próprio dependente não oferece a sugestão (DIV-1955): foods 229, menu 112, recipes 64, shell 156; telas `meta-nutricional-*` do web de 95,7% a 100% de aderência |
 | E6 | 2026-12-23 | `f66b9ae04` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#402; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E7 | 2026-12-25 | `cf77dff3` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#747; peso digitado antes de a unidade chegar (DIV-1958): foods 237, teclado 16 |
+| E8 | 2026-12-25 | `719c798e` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#747, correção da revisão: o peso é limpo só quando a unidade do peso muda; foods 239, recipes 65, menu 112, teclado 16 |
 
 ## 3. RNF verificados junto
 

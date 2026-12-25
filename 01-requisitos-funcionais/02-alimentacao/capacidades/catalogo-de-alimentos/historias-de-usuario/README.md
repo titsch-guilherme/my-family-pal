@@ -45,7 +45,7 @@ Cenário: Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-
 | C01 Busca encontra itens do catálogo base e da família | ali | — | and, ios, web | and, ios, web |
 | C02 Busca sem resultado | — | — | and, ios, web | and, ios, web |
 | C03 Busca curta demais | ali | — | — | and, ios, web |
-| C04 Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742) | ali | — | and, ios, web | and, ios, web |
+| C04 Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742) | and, ios, web | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-ALIMENTO-002 — Buscar alimento por código de barras
 
@@ -111,15 +111,15 @@ Cenário: Dependente com conta vinculada
 
 ### RF-ALI-ALIMENTO-004 — Adicionar alimento do catálogo base ao catálogo da família
 
-**Como** membro adulto, **quero** adicionar um alimento do catálogo base ao catálogo da família, ajustando a porção padrão, **para** tê-lo à mão nas receitas.
+**Como** membro adulto, **quero** adicionar um alimento do catálogo base ao catálogo da família, **para** tê-lo à mão nas receitas.
 
 - Origem: protótipo `Alimento.dc.html` (botão "Adicionar ao catálogo da família", campo "Porção padrão (g)"); (decidido em 2026-12-12, ALI-P-13). Regras: `RN-ALI-ALIMENTO-003`. Fluxo: `FL-ALI-ALIMENTO-01`.
 
 ```gherkin
 Cenário: Adicionar
   Dado que o usuário vê "Iogurte natural integral" do catálogo base
-  Quando altera a porção padrão para 170 g e toca em "Adicionar ao catálogo da família"
-  Então existe um alimento da família com os valores copiados do base e porção padrão 170 g
+  Quando toca em "Adicionar ao catálogo da família"
+  Então existe um alimento da família com os valores e a porção padrão copiados do base
   E o item passa a aparecer como "Da família" nas buscas
 
 Cenário: Já adicionado
@@ -127,7 +127,8 @@ Cenário: Já adicionado
   Então a ação não é oferecida e o app mostra "Já está no catálogo da família"
 
 Cenário: Porção inválida
-  Quando a porção padrão é zero ou negativa
+  Dado que o alimento já é da família
+  Quando edita a porção padrão para zero ou um valor negativo
   Então o app recusa e indica o valor mínimo
 ```
 
@@ -434,24 +435,23 @@ Cenário: Valores por porção
   Então o app guarda os valores por 100 g (450 kcal, proteína 10 g, carboidrato 66,7 g, gordura 16,7 g)
   E "3 biscoitos (30 g)" vira a medida padrão do alimento
 
-Cenário: Etapas
+Cenário: Cadastro numa página
   Quando "Marina" toca em "Cadastrar alimento"
-  Então o app pede primeiro nome, marca, categoria e código de barras
-  E depois a porção (padrão de 100 g ou personalizada, com nome e quantidade em g ou mL)
-  E por fim os valores da porção
+  Então uma página só pede o nome, a forma de informar os valores (por 100 g, por porção do rótulo ou pelos ingredientes) e os valores
+  E salva tudo de uma vez
 
-Cenário: Nome da porção obrigatório na porção personalizada
+Cenário: Porção personalizada sem nome
   Dado que "Marina" escolheu porção personalizada
-  Quando deixa o nome da porção em branco
-  Então "Próximo" fica desativado
+  Quando informa a quantidade e deixa o nome da porção em branco
+  Então o alimento é salvo com a quantidade informada
 
 **Casos de teste**
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
 | C01 Valores por porção | ali | — | and, ios, web | and, ios, web |
-| C02 Etapas | — | — | — | and, ios, web |
-| C03 Nome da porção obrigatório na porção personalizada | ali | — | — | and, ios, web |
+| C02 Cadastro numa página | — | — | — | and, ios, web |
+| C03 Porção personalizada sem nome | ali | — | — | and, ios, web |
 
 ### RF-ALI-ALIMENTO-017 — Gerar o catálogo inicial de alimentos e aplicá-lo no deploy
 
@@ -612,7 +612,7 @@ Cenário: Alimento com restrição de um membro
 
 ```gherkin
 Cenário: Fonte do produto no detalhe
-  Dado o produto "Honey oat granola bar", da marca "Green Field", carregado do Open Food Facts com o código 0078000000017
+  Dado o produto "Honey oat granola bar", da marca "Green Field", carregado do Open Food Facts com o código 0078000000016
   Quando o usuário lê ou digita esse código
   Então vê o nome, a marca, o código, a porção do rótulo e os valores por 100 g
   E vê "Fonte: Open Food Facts (ODbL)." no lugar da fonte do USDA

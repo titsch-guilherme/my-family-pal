@@ -63,6 +63,7 @@ import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.FoodDetail
 import com.myfamilypal.feature.foods.domain.FoodRules
+import com.myfamilypal.feature.foods.domain.FoodSource
 import com.myfamilypal.feature.foods.domain.Measure
 
 /**
@@ -189,12 +190,12 @@ private fun ColumnScope.DetailBody(c: FoodDetailViewModel.Content, error: Action
     if (c.family) {
         val createdBy = f.createdBy?.let { stringResource(R.string.foods_created_by, c.context.memberNames[it] ?: it, FoodsFormat.shortDate(f.createdAt.orEmpty())) }
         val barcode = f.barcode?.let { stringResource(R.string.foods_barcode_line, it) }
-        Note(listOfNotNull(f.category?.let { FoodsFormat.categoryName(it) }, createdBy, barcode).joinToString(" · "))
+        Note(listOfNotNull(f.category?.let { FoodsFormat.categoryName(it) }, f.brand.takeIf { f.branded }, createdBy, barcode).joinToString(" · "))
         RestrictionBadges(f)
         RestrictionNotes(c)
     } else {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            val note = stringResource(R.string.foods_detail_note_base, FoodsFormat.categoryName(f.category)) + (f.barcode?.let { " · " + stringResource(R.string.foods_barcode_line, it) } ?: "")
+            val note = stringResource(R.string.foods_detail_note_base, FoodsFormat.categoryName(f.category)) + (f.brand?.let { " · $it" } ?: "") + (f.barcode?.let { " · " + stringResource(R.string.foods_barcode_line, it) } ?: "")
             Text(note + if (f.verified) " ·" else "", color = MfpTheme.colors.textSecondary, fontSize = 13.sp, lineHeight = 18.2.sp)
             if (f.verified) MfpFoodBadge(MfpFoodBadgeKind.Verified, stringResource(R.string.foods_verified))
         }
@@ -231,15 +232,23 @@ private fun ColumnScope.DetailBody(c: FoodDetailViewModel.Content, error: Action
     }
     // A base item the family already copied is changed in the family's copy (409 already-in-family).
     MenuMealsPanel(f, onOpen = if (c.canEdit && !c.alreadyInFamily) onMenuMeals else null)
-    val note = when {
-        c.family -> if (f.nutrientsPer100.isEmpty()) stringResource(R.string.foods_other_nutrients_missing) else null
-        f.verified -> stringResource(R.string.foods_source_base_verified)
-        else -> stringResource(R.string.foods_source_base)
-    }
+    val note = sourceLine(f) ?: if (f.nutrientsPer100.isEmpty()) stringResource(R.string.foods_other_nutrients_missing) else null
     Panel {
         PanelHeading(stringResource(R.string.nutrition_facts_per, FoodsFormat.basis(f.liquid)))
         MfpNutritionFacts(factsRows(f), note = note)
     }
+}
+
+/**
+ * The source line of the facts; null for what the family wrote. The license of Open Food Facts asks for it, on the
+ * family's copy too (RF-ALI-ALIMENTO-020 C01 and C02).
+ */
+@Composable
+internal fun sourceLine(food: FoodDetail): String? = when {
+    food.branded -> stringResource(if (food.verified) R.string.foods_source_off_verified else R.string.foods_source_off)
+    food.source == FoodSource.Family -> null
+    food.verified -> stringResource(R.string.foods_source_base_verified)
+    else -> stringResource(R.string.foods_source_base)
 }
 
 /** "No cardápio" (RF-ALI-ALIMENTO-019): the meals the generated menu can use the food in; a dependent only reads them. */
@@ -334,7 +343,6 @@ internal fun factsRows(food: FoodDetail): List<MfpNutritionRow> {
     return rows
 }
 
-/** "Contém leite", "Contém ovo" and the most permissive diet the food serves ("Vegano", else "Vegetariano"). */
 /**
  * The warnings of the user's own restrictions (RF-ALI-RESTRICAO-005 C01): "Contém leite: atenção à intolerância à lactose
  * de Guilherme". A family food with nothing marked says "Alérgenos não informados" and warns nothing (C03, DEC-115).
@@ -342,7 +350,8 @@ internal fun factsRows(food: FoodDetail): List<MfpNutritionRow> {
 @Composable
 private fun RestrictionNotes(c: FoodDetailViewModel.Content) {
     val f = c.food
-    if (c.family && f.allergens.isEmpty() && f.notForDiets.isEmpty()) {
+    // The source of a branded product may know the diet and say nothing of the allergens (RF-ALI-ALIMENTO-020 C03).
+    if (f.allergens.isEmpty() && (f.branded || (c.family && f.notForDiets.isEmpty()))) {
         Note(stringResource(R.string.nutrition_allergens_missing))
         return
     }
@@ -356,15 +365,18 @@ private fun RestrictionNotes(c: FoodDetailViewModel.Content) {
     }
 }
 
+/** "Contém leite", "Contém ovo" and the most permissive diet the food serves ("Vegano", else "Vegetariano"). */
 @Composable
 internal fun RestrictionBadges(food: FoodDetail) {
     if (food.allergens.isEmpty() && food.notForDiets.isEmpty()) return
-    val fits = FamilyFoodViewModel.fitsDiets(food)
+    // A diet that nothing excludes is not one the package confirms: Open Food Facts often does not say.
+    val fits = if (food.branded) emptySet() else FamilyFoodViewModel.fitsDiets(food)
     val diet = when {
         "vegan" in fits -> stringResource(R.string.foods_diet_badge_vegan)
         "vegetarian" in fits -> stringResource(R.string.foods_diet_badge_vegetarian)
         else -> null
     }
+    if (food.allergens.isEmpty() && diet == null) return
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         food.allergens.forEach { MfpBadge(stringResource(R.string.nutrition_contains, FoodsFormat.lower(FoodsFormat.allergenName(it))), tone = MfpTone.Warning) }
         if (diet != null) MfpBadge(diet, tone = MfpTone.Success)

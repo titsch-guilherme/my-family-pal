@@ -2421,6 +2421,105 @@
       "regioes": [],
       "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)",
       "prototipo_hash": "1ec1fd1f9300bb04"
+    },
+    {
+      "arquivo": "ios-meta-nutricional-antiga-compact-nativo.png",
+      "decisao": "DEC-1985",
+      "tela": "MetaNutricional",
+      "estado": "antiga",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo_hash": "1ec1fd1f9300bb04",
+      "aderencia": 0.9449,
+      "regioes": [],
+      "dono": "thread \"Levar os RFs novos da alimentação ao iPhone\" (linha Alimentos do dia a dia, RF-ALI-MACRO-013); legenda do MfpMacroSplit no PR de Core do iPhone"
+    },
+    {
+      "arquivo": "ios-meta-nutricional-antiga-expanded-escuro-nativo.png",
+      "decisao": "DEC-1985",
+      "tela": "MetaNutricional",
+      "estado": "antiga",
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "prototipo_hash": "1ec1fd1f9300bb04",
+      "aderencia": 0.9141,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0385,
+          "x": 0.477,
+          "y": 0.833,
+          "w": 0.43,
+          "h": 0.125
+        }
+      ],
+      "dono": "thread \"Levar os RFs novos da alimentação ao iPhone\" (linha Alimentos do dia a dia, RF-ALI-MACRO-013); legenda do MfpMacroSplit no PR de Core do iPhone"
+    },
+    {
+      "arquivo": "ios-meta-nutricional-antiga-expanded-nativo.png",
+      "decisao": "DEC-1985",
+      "tela": "MetaNutricional",
+      "estado": "antiga",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "prototipo_hash": "1ec1fd1f9300bb04",
+      "aderencia": 0.8916,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0297,
+          "x": 0.484,
+          "y": 0.875,
+          "w": 0.414,
+          "h": 0.083
+        }
+      ],
+      "dono": "thread \"Levar os RFs novos da alimentação ao iPhone\" (linha Alimentos do dia a dia, RF-ALI-MACRO-013); legenda do MfpMacroSplit no PR de Core do iPhone"
+    },
+    {
+      "arquivo": "ios-meta-nutricional-antiga-large-escuro-nativo.png",
+      "decisao": "DEC-1985",
+      "tela": "MetaNutricional",
+      "estado": "antiga",
+      "tamanho": "large",
+      "tema": "escuro",
+      "prototipo_hash": "1ec1fd1f9300bb04",
+      "aderencia": 0.9168,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0259,
+          "x": 0.567,
+          "y": 0.711,
+          "w": 0.306,
+          "h": 0.116
+        }
+      ],
+      "dono": "thread \"Levar os RFs novos da alimentação ao iPhone\" (linha Alimentos do dia a dia, RF-ALI-MACRO-013); legenda do MfpMacroSplit no PR de Core do iPhone"
+    },
+    {
+      "arquivo": "ios-meta-nutricional-antiga-large-nativo.png",
+      "decisao": "DEC-1985",
+      "tela": "MetaNutricional",
+      "estado": "antiga",
+      "tamanho": "large",
+      "tema": "claro",
+      "prototipo_hash": "1ec1fd1f9300bb04",
+      "aderencia": 0.8936,
+      "regioes": [],
+      "dono": "thread \"Levar os RFs novos da alimentação ao iPhone\" (linha Alimentos do dia a dia, RF-ALI-MACRO-013); legenda do MfpMacroSplit no PR de Core do iPhone"
+    },
+    {
+      "arquivo": "ios-meta-nutricional-antiga-medium-nativo.png",
+      "decisao": "DEC-1985",
+      "tela": "MetaNutricional",
+      "estado": "antiga",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo_hash": "1ec1fd1f9300bb04",
+      "aderencia": 0.9471,
+      "regioes": [],
+      "dono": "thread \"Levar os RFs novos da alimentação ao iPhone\" (linha Alimentos do dia a dia, RF-ALI-MACRO-013); legenda do MfpMacroSplit no PR de Core do iPhone"
     }
   ],
   "telas_por_plataforma": [],
@@ -2438,10 +2537,9 @@
         "criterios"
       ],
       "decisao": "DEC-1712",
-      "gatilho": "RF-ALI-ALIMENTO-020 no Android e no iPhone",
-      "motivo": "O produto de marca entra primeiro no serviço e no web; no Android e no iPhone vem em PR próprio, feito no Mac.",
+      "gatilho": "RF-ALI-ALIMENTO-020 no iPhone",
+      "motivo": "O produto de marca já está no serviço, no web e no Android; no iPhone vem em PR próprio, feito no Mac.",
       "componentes": [
-        "app-android",
         "app-ios"
       ]
     },
@@ -2455,8 +2553,26 @@
         "execucao"
       ],
       "decisao": "DEC-1712",
-      "gatilho": "RF-ALI-ALIMENTO-020 no Android e no iPhone",
-      "motivo": "A execução é verificada por RF, sem limite por componente: no Android e no iPhone ainda não há teste do produto de marca. Os testes do serviço e do web que citam o RF continuam rodando."
+      "gatilho": "RF-ALI-ALIMENTO-020 no iPhone",
+      "motivo": "A execução é verificada por RF, sem limite por componente: no iPhone ainda não há teste do produto de marca. Os testes do serviço, do web e do Android que citam o RF continuam rodando."
+    },
+    {
+      "rf": "RF-ALI-MACRO-009",
+      "telas": [
+        "MetaNutricional"
+      ],
+      "verificacoes": [
+        "casos"
+      ],
+      "casos": [
+        "C02"
+      ],
+      "componentes": [
+        "app-ios"
+      ],
+      "decisao": "DEC-1982",
+      "gatilho": "protótipo da MetaNutricional com o estado da soma diferente de 100% (sincronizar-prototipo)",
+      "motivo": "A tabela de casos pede captura do C02 (soma diferente de 100%), mas o protótipo aprovado não tem esse estado, então não há captura do roteiro que o cite em nenhuma plataforma. No iPhone o caso é provado por teste de unidade."
     }
   ]
 }

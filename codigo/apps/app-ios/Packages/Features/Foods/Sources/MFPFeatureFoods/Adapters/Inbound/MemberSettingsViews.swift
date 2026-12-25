@@ -217,6 +217,8 @@ struct TargetsEditView: View {
     let model: TargetsModel
     let onBack: () -> Void
     @State private var form: TargetsForm?
+    /// The form came from the suggestion's "Ajustar": its split stays (review of PR 752).
+    @State private var fromDraft = false
     @Environment(\.horizontalSizeClass) private var sizeClass
     private let percentFirst: Bool
 
@@ -251,7 +253,9 @@ struct TargetsEditView: View {
         // Watches the load, not the target: a member without one has nil before and after it (DIV-1303).
         .onChange(of: model.current != nil, initial: true) {
             if form == nil, let s = model.current {
-                var f = TargetsForm(model.takeDraft() ?? s.data.targets)
+                let draft = model.takeDraft()
+                fromDraft = draft != nil
+                var f = TargetsForm(draft ?? s.data.targets)
                 if percentFirst { f.switchMode(toPercent: true) }
                 form = f
             }
@@ -261,8 +265,13 @@ struct TargetsEditView: View {
         .task(id: model.current?.memberId) {
             guard let s = model.current else { return }
             await model.loadGoalSplit()
-            if s.data.targets == nil, form?.split == DiaryRules.defaultSplit { form?.restoreSplit(model.goalSplit) }
+            if Self.startsFromGoal(targets: s.data.targets, fromDraft: fromDraft, form: form) { form?.restoreSplit(model.goalSplit) }
         }
+    }
+
+    /// A member without a target starts from the goal's split, unless the form came from "Ajustar" or was already changed.
+    static func startsFromGoal(targets: Targets?, fromDraft: Bool, form: TargetsForm?) -> Bool {
+        targets == nil && !fromDraft && form?.split == DiaryRules.defaultSplit
     }
 
     private func bind(_ key: WritableKeyPath<TargetsForm, String>) -> Binding<String> {
