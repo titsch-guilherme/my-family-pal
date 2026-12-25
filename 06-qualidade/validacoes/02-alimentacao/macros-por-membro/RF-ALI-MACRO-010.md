@@ -84,7 +84,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C08 Falta altura, sexo ou idade | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010.test.tsx` | Local (Vitest) | E2 | passou |
 | C09 Dependente | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-010.test.ts` | Local (Vitest) | E3 | passou |
 | C09 Dependente | and, ios |  |  |  |  |  |
-| C09 Dependente | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010.test.tsx` | Local (Vitest) | E2 | passou |
+| C09 Dependente | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010.test.tsx` | Local (Vitest) | E4 | passou |
 
 ## 2. Execuções
 
@@ -95,6 +95,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-18 | `548e1ccf7` | Local (Vitest, Mac) | passou | PR titsch-guilherme/my-family-pal#343 |
 | E2 | 2026-12-18 | `45f721c0` | Local (Vitest e capturas do web) | passou | PR titsch-guilherme/my-family-pal#345; capturas `meta-nutricional-*` do roteiro do 02 de 95,7% a 99,9% de aderência; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-25 | `bf91b68ca` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#707; faixa do gasto em repouso igual à do perfil de saúde (DEC-1951): command-side 414, query-side 340, api-agente 659 e contratos; nenhuma falha |
+| E4 | 2026-12-25 | `e7796bd406` | Local (Vitest e capturas do web, nuvem) | passou | A meta do próprio dependente não oferece a sugestão (DIV-1955): foods 229, menu 112, recipes 64, shell 156; telas `meta-nutricional-*` do web de 95,7% a 100% de aderência |
 
 ## 3. RNF verificados junto
 
