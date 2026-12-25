@@ -61,7 +61,7 @@ Códigos de erro (`code` do problem+json): `account-not-registered`, `already-in
 - `block { since, by, reasonCategory }` fica na conta ou na família. `sessionsEndedAt` diz até quando as sessões abertas foram encerradas; a ficha não mostra as anteriores.
 - As sessões são encerradas no user pool (`AdminUserGlobalSignOut`) **antes** da gravação: se o Cognito falhar, nada muda. O token de acesso já emitido vale até vencer (1 hora), e por isso cada serviço também confere o bloqueio.
 - Convite, papel e remoção usam as mesmas regras dos commands das famílias (`setRole`, `takeOut` e `cancelInvite`, em `domain/rules.ts`) e emitem os mesmos eventos, com `actortype: admin`. O operador ainda não deixa a família sem um administrador que possa entrar: administrador bloqueado não conta (`last-admin`). Remover e excluir conta pedem passkey recente (`401 reauth_required`).
-- `AdminDeleteUserAccount` (só o Administrador da plataforma) tem os efeitos de `DeleteUserAccount`, com uma diferença: se a família tem outros adultos, o único administrador só sai depois que outro for promovido (`last-admin`). O número, a data e o prazo do pedido do titular ficam só na trilha.
+- `AdminDeleteUserAccount` (só o Administrador da plataforma) tem os efeitos de `DeleteUserAccount`, com uma diferença: se a família tem outros adultos, o único administrador só sai depois que outro for promovido (`last-admin`). O número, a data e o prazo do pedido do titular ficam só na trilha, que também diz quando a família foi junto.
 - Variáveis próprias: `READ_TABLE_NAME` (só para contar as sessões encerradas), `USER_POOL_ID` e `APP_CLIENTS`. Ambiente sem backoffice não tem a função.
 
 ## Validação de entrada: JSON Schema + Ajv nativo do Fastify

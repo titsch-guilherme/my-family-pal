@@ -102,15 +102,15 @@ describe('management API of the backoffice', () => {
 
   it('RF-BKO-MCP-004 C03 lets only the commands approve an action, and tells the operator which client asked', () => {
     expect(tableActions('Command', 'ControlTable')).toContain('dynamodb:UpdateItem');
-    expect(tableActions('Query', 'ControlTable')).toEqual(['dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:UpdateItem']);
-    // The update of the queries reaches only the counters of the calls and the open sessions, never an action waiting for approval.
+    expect(tableActions('Query', 'ControlTable')).toEqual(['dynamodb:GetItem', 'dynamodb:UpdateItem', 'dynamodb:UpdateItem']);
+    // The update of the queries reaches only the counters of the calls, the open sessions and the last access of each operator, never an action waiting for approval.
     const updateConditions = (side: string) =>
       Object.entries(api.findResources('AWS::IAM::Policy'))
         .filter(([id]) => id.startsWith(side))
         .flatMap(([, policy]) => policy['Properties'].PolicyDocument.Statement as { Action: string | string[]; Condition?: unknown }[])
         .filter(({ Action }) => [Action].flat().includes('dynamodb:UpdateItem'))
         .map(({ Condition }) => Condition);
-    expect(updateConditions('Query')).toEqual([{ 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['CALLS#*', 'CONNECTIONS#*'] } }]);
+    expect(updateConditions('Query')).toEqual([['CALLS#*', 'CONNECTIONS#*'], ['ACTIVITY#*']].map((keys) => ({ 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': keys } })));
     expect(updateConditions('Command')).toContain(undefined);
     const [fn] = Object.values(api.findResources('AWS::Lambda::Function'));
     const names = JSON.stringify(fn!['Properties'].Environment.Variables.MCP_CLIENTS);

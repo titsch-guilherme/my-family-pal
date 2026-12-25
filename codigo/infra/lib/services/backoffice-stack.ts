@@ -110,12 +110,13 @@ export class BackofficeStack extends Stack {
     grantManagement(query, 'query', this.management);
     onPool(command, ['cognito-idp:ListUsers', ...CHANGE_POOL]);
     onPool(query, ['cognito-idp:ListUsers']);
-    // The approval of one action of an MCP client (DEC-1460).
+    // The approval of one action of an MCP client (DEC-1460), and the last access of each operator.
     controlTable.grant(command, 'dynamodb:UpdateItem');
-    // Last access of each operator, noted by a query, and the idempotency of the commands.
+    // The queries only note the last access: they never approve an action.
+    query.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:UpdateItem'], resources: [controlTable.tableArn], conditions: { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['ACTIVITY#*'] } } }));
     for (const target of [command, query]) {
       pseudonym.grantRead(target);
-      controlTable.grant(target, 'dynamodb:GetItem', 'dynamodb:PutItem');
+      controlTable.grant(target, 'dynamodb:GetItem');
       // Only here is the trail read; nobody may change or delete a record.
       // The days of the trail, not its index: the timelines read that one.
       target.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:Query'], resources: [auditTable.tableArn] }));

@@ -5,7 +5,7 @@ modulo: identidade-e-familia
 telas: [identidade-e-familia/Familia, identidade-e-familia/Convite, identidade-e-familia/Compartilhar, identidade-e-familia/MembroPendente, identidade-e-familia/Dependente, identidade-e-familia/FamiliaAdaptativa]
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app, landing-page]
-atualizado: 2026-12-08
+atualizado: 2026-12-25
 aprovado_em: 2026-12-08
 ---
 
@@ -41,7 +41,7 @@ aprovado_em: 2026-12-08
 | 2.2b | — dependente (☑) | Banner: "Perfil gerenciado por você — Não precisa de conta Google nem de convite…". Botão: **"Adicionar à família"**; link de texto "Já tem conta Google? Vincular depois". | | `RF-IDF-MEMBRO-001`, `004` |
 | 2.3 | **Folha nativa** | Android Sharesheet / `ShareLink` (iOS) / Web Share ou "Copiar link" (web). Conteúdo: texto curto + link `https://{domínio do ambiente}/invite/{token}`. **Não é desenhada pelo app**; no iPad abre como *popover* ancorado no botão. No web sem compartilhamento: "Copiar link" com feedback ("✓ Link copiado" por 2 s, Snackbar "Link copiado. Cole na conversa com {nome}.", anúncio para leitores de tela; falha seleciona o link e pede para copiar manualmente). | Dialog, Field, Button, Snackbar | `RF-IDF-CONVITE-002`, `015` |
 | 2.4 | **Volta à Família** | Membro aparece como **Pendente**; [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md) confirma. Tocar no pendente abre ações: compartilhar de novo, cancelar convite; expirado mostra "Gerar novo convite". | ListItem, Badge `--warning`, Snackbar, Sheet | `RF-IDF-CONVITE-003`, `006`, `007`, `008` |
-| 2.5 | **Perfil do dependente** (todo adulto ativo é responsável, PQ-025 revista em 2026-12-13, DIV-015) | Cabeçalho com Avatar, nome, "Menor de idade · gerenciado por você" (texto descritivo; para dependentes com conta, só "Menor de idade"; `RN-IDF-MEMBRO-002`), selo "Dependente"; cartão "Você controla tudo" com atalhos (metas, objetivos, treinos); cartão "Conta Google (opcional)" com **"Compartilhar convite de vínculo"**. | TopBar, Card, ListItem (navegação), Badge `--info`, Button `--primary` | `RF-IDF-MEMBRO-002` a `004`, `RF-IDF-CONVITE-014` |
+| 2.5 | **Perfil do dependente** (todo adulto ativo é responsável e muda os dados do dependente sem pedir aprovação; outro dependente não vê a ação; PQ-025 revista em 2026-12-13, DIV-015) | Cabeçalho com Avatar, nome, "Menor de idade · gerenciado por você" (texto descritivo; para dependentes com conta, só "Menor de idade"; `RN-IDF-MEMBRO-002`), selo "Dependente"; cartão "Você controla tudo" com atalhos (metas, objetivos, treinos); cartão "Conta Google (opcional)" com **"Compartilhar convite de vínculo"**. | TopBar, Card, ListItem (navegação), Badge `--info`, Button `--primary` | `RF-IDF-MEMBRO-002` a `004`, `RF-IDF-CONVITE-014` |
 
 Validação do nome (Field): obrigatório. Conforme `RF-IDF-CONVITE-001`, o botão principal fica **desabilitado** enquanto o nome está vazio ou só tem espaços; a ajuda do campo ("Como a família vai ver") explica o que falta e, se o nome passar do limite, o erro aparece em linha abaixo do campo, nunca só como borda vermelha.
 
