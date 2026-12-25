@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar
 afeta: []
 rf: RF-ALI-DIARIO-002
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-13
+atualizado: 2026-12-25
 ---
 
 # Validação — RF-ALI-DIARIO-002 Navegar entre dias (passado e planejado no futuro)
@@ -63,6 +63,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Dia anterior pelas setas | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-002.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Escolher a data no calendário | ali | — | N/A — cenário de tela, sem command nem consulta própria no serviço (DEC-117) | — | — | — |
 | C02 Escolher a data no calendário | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario002Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Escolher a data no calendário | and | screenshot (Roborazzi) | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/capturas/FoodsScreenshotTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C02 Escolher a data no calendário | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario002Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Escolher a data no calendário | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-002.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Dia futuro mostra o planejado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-002.test.ts` | Local (Vitest) | E1 | passou |
@@ -75,10 +76,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Planejado não conta como consumido | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-002.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Dia futuro sem cardápio | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-002.test.ts` | Local (Vitest) | E1 | passou |
 | C05 Dia futuro sem cardápio | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario002Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C05 Dia futuro sem cardápio | and | screenshot (Roborazzi) | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/capturas/FoodsScreenshotTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C05 Dia futuro sem cardápio | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario002Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C05 Dia futuro sem cardápio | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-002.test.tsx` | Local (Vitest) | E2 | passou |
 | C06 Deslizar para mudar o dia (decidido em 2026-12-16, DEC-526) | ali | — | N/A — cenário de tela, sem command nem consulta própria no serviço (DEC-117) | — | — | — |
-| C06 Deslizar para mudar o dia (decidido em 2026-12-16, DEC-526) | and, ios |  |  |  |  |  |
+| C06 Deslizar para mudar o dia (decidido em 2026-12-16, DEC-526) | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario002Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C06 Deslizar para mudar o dia (decidido em 2026-12-16, DEC-526) | ios |  |  |  |  |  |
 | C06 Deslizar para mudar o dia (decidido em 2026-12-16, DEC-526) | web | N/A | N/A — o gesto é só dos apps (tabela de casos de teste); no web, as setas e a data mudam o dia | — | — | — |
 
 ## 2. Execuções
@@ -89,6 +92,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2026-12-25 | `296cd4ea` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#739; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

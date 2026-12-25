@@ -58,6 +58,7 @@ import com.myfamilypal.core.designsystem.components.MfpMealLogItem
 import com.myfamilypal.core.designsystem.components.MfpMealStatus
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.mfpSwipePeriod
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
@@ -150,6 +151,7 @@ internal fun DiaryScreen(
     FoodsFrame(
         title = stringResource(R.string.nav_diary),
         snackbar = snackbar,
+        modifier = if (day == null) Modifier else Modifier.mfpSwipePeriod({ actions.go(day.date.minusDays(1), null) }, { actions.go(day.date.plusDays(1), null) }),
         // As the web and the prototype Diário `marina` and `lia`: another member's diary names them in the overline.
         overline = stringResource(R.string.nav_nutrition) + (day?.takeIf { !it.self && it.memberName.isNotEmpty() }?.let { " · ${it.memberName}" } ?: ""),
         back = false,
