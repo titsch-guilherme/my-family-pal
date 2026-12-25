@@ -10,6 +10,7 @@ import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -281,12 +282,15 @@ fun AboutLicensesRoute(vm: AboutViewModel = hiltViewModel()) {
                     MfpCard(Modifier.fillMaxWidth()) {
                         Text(stringResource(name), style = MaterialTheme.typography.titleMedium)
                         Text(stringResource(body), Modifier.padding(top = 2.dp), style = MaterialTheme.typography.bodyMedium, color = MfpTheme.colors.textSecondary)
+                        if (source.openCopy != null) {
+                            Text(stringResource(R.string.about_off_open_copy_body), Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodyMedium, color = MfpTheme.colors.textSecondary)
+                        }
                         // The Small button already keeps a 48 dp touch target around its 40 dp pill; without this the
                         // Material minimum adds another 8 dp and the card grows past the prototype's (.sobre-links).
                         CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
                             // The 4 dp of touch area under the pill overlaps the card padding, as the ::before of
                             // mfp-button--sm does: the card ends 16 dp under the pill.
-                            Row(
+                            FlowRow(
                                 Modifier.layout { m, c ->
                                     val p = m.measure(c)
                                     layout(p.width, p.height - 4.dp.roundToPx()) { p.place(0, 0) }
@@ -295,6 +299,9 @@ fun AboutLicensesRoute(vm: AboutViewModel = hiltViewModel()) {
                             ) {
                                 MfpButton(stringResource(R.string.about_source_link), onClick = { open(source.source) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
                                 MfpButton(stringResource(R.string.about_license_link), onClick = { open(source.license) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
+                                source.openCopy?.let { copy ->
+                                    MfpButton(stringResource(R.string.about_open_data_link), onClick = { open(copy) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
+                                }
                             }
                         }
                     }

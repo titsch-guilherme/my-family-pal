@@ -1,8 +1,8 @@
 ---
 id: ESP-RF-IDF-SOBRE-005-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
-responsavel: 
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: Thread "Levar os produtos de marca a prod"
 rf: RF-IDF-SOBRE-005
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
@@ -24,13 +24,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-13-r13 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`).; Sem sugestão a confirmar: IDF-P-39; Casos de teste com camada: aprovado em 2026-12-13-r19 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (Unitário 2, Mockado 2, Screenshot 5, E2E 4); Telas aprovadas: SobreApp (alterada depois da aprovação) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-25-r35 (2026-12-25) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | SobreApp |
 | Componentes do design system em `3-aprovado` | ✅ | 8 componentes |
-| Perguntas em aberto ligadas ao RF | ⛔ | abertas: IDF-P-39 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IDF-P-39 |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -162,7 +162,9 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1565** (2026-12-24): **O alimento do catálogo base que o gerador põe no cardápio entra com o nome no idioma do app.** Estende a DEC-347 ao `CMD-GenerateWeeklyMenu`, que passa a receber `locale` (opcional): sem ele, fica o nome do USDA. A lista de compras copia o nome do cardápio, então segue junto; trocar ou duplicar uma refeição mantém… _(vigente; a revisar pelo Guilherme)_
 - **DEC-1676** (2026-12-24): **Escolhas de desenho das receitas do app, no serviço e no web.** (a) "Do app" é um filtro que liga e desliga ao lado das refeições: as refeições filtram as receitas do app; "Todas" e "Favoritas" voltam às da família. (b) Depois de "Adicionar à família", a pessoa continua na receita do app, e o botão vira "Ver na fa…
 - **DEC-1691** (2026-12-24): **`ci-web-app` e `ci-servicos` rodam num job só cada**, no lugar de um job por pacote mais `changes`, `matrix complete` e `resultado`. Rodam os mesmos pacotes e as mesmas checagens, e o job se chama `resultado`. O motivo é a fila do GitHub: 522 jobs à espera em 2026-12-24, 207 deles do `ci-web-app`. A revisar pelo r…
+- **DEC-1940** (2026-12-25): **O aviso "A meta de … mudou" (`RF-ALI-MACRO-004` C02) fica logo depois de "Ninguém da família tem meta" e antes de refeição vazia na pilha de avisos do cardápio.** Gerar o cardápio de novo com a meta nova pode resolver os avisos que vêm depois. A rodada r27 aprovou o aviso e não disse a posição. O texto da `RN-ALI-…
 - **DEC-1951** (2026-12-25): **A meta sugerida aceita o gasto em repouso na mesma faixa do perfil de saúde: 500 a 10.000 kcal por dia.** O contrato `CalculateSuggestedMacroTargets.v1` aceitava 800 a 4.000, sem regra que pedisse isso, e a tela aceita e traz preenchido qualquer valor do perfil. Quem tinha 600 ou 5.000 kcal recebia erro com um val…
+- **DEC-2011** (2026-12-25): **Nos campos de número da alimentação, o separador de milhar do idioma do app, seguido de exatamente três algarismos, é lido como milhar:** em português o ponto ("1.500" é 1500, "1.500,5" é 1500,5) e em inglês a vírgula ("1,500" é 1500). Antes "1.500" era lido como 1,5, sem aviso. Os outros pontos e vírgulas continu…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -172,7 +174,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 |---|---|
 | `RN-IDF-SOBRE-006` | A seção "Dados e conteúdo" lista **cada fonte externa** que tem itens no catálogo base de prod (hoje Open Food Facts, sob ODbL e Database Contents License, e USDA FoodData Central, CC0 1.0), com o texto de atribuição, o link da fonte e o link da licença. Fonte nova ganha atribuição antes de os itens chegarem a prod. A atribuição no detalhe do alimento continua no módulo 02 (ADR-0046). Os textos de atribuição ficam no catálogo de textos; os nomes das fontes não se traduzem. |
 | `RN-IDF-SOBRE-008` | Perguntas frequentes e licenças funcionam sem conexão (conteúdo empacotado). Só os links externos (termos, política, fonte e licença de dados, e-mail de suporte) dependem de conexão; sem ela, seguem `RF-APP-DADOS-004`. |
-| `RN-IDF-SOBRE-009` | **Cópia aberta do Open Food Facts:** (a) o cartão da fonte tem o link "Baixar os dados", que baixa um arquivo público com os produtos do Open Food Facts como estão no nosso catálogo, inclusive as correções da equipe. (b) O arquivo é um só, com endereço fixo e igual em todos os ambientes, sem conta, cadastro nem custo, e traz dentro o nome da fonte, a licença (ODbL) e o link dela. (c) Ele nunca leva dado de família: nem as cópias que as famílias editaram, nem o que elas registraram. (d) É refeito a cada versão nova da carga, antes de ela chegar a prod, e uma vez por mês quando a equipe corrigiu algum produto [sugestão IDF-P-39]. (e) O link só entra numa versão do app publicada em prod com o arquivo já no ar. O USDA FoodData Central é de domínio público e não pede cópia aberta. |
+| `RN-IDF-SOBRE-009` | **Cópia aberta do Open Food Facts:** (a) o cartão da fonte tem o link "Baixar os dados", que baixa um arquivo público com os produtos do Open Food Facts como estão no nosso catálogo, inclusive as correções da equipe. (b) O arquivo é um só, com endereço fixo e igual em todos os ambientes, sem conta, cadastro nem custo, e traz dentro o nome da fonte, a licença (ODbL) e o link dela. (c) Ele nunca leva dado de família: nem as cópias que as famílias editaram, nem o que elas registraram. (d) É refeito a cada versão nova da carga, antes de ela chegar a prod, e uma vez por mês quando a equipe corrigiu algum produto (decidido em 2026-12-25, IDF-P-39). (e) O link só entra numa versão do app publicada em prod com o arquivo já no ar. O USDA FoodData Central é de domínio público e não pede cópia aberta. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app/regras-de-negocio/README.md).
 
@@ -245,3 +247,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Componente `Card` (b0220584→45548f54) |
 | 2026-12-25 | base alterada | Cenário `A cópia aberta acompanha o catálogo` (novo); Cenário `Baixar a cópia aberta` (novo); Componente `Snackbar` (40edabe7→4043294f); RF `RF-IDF-SOBRE-005` (e3d2c688→b26ed0e6); RN `RN-IDF-SOBRE-008` (6b026870→8b87cd02); RN `RN-IDF-SOBRE-009` (novo); Tela `identidade-e-familia/SobreApp` (65fa328c→1c9df14f) |
 | 2026-12-25 | base alterada | RN `RN-IDF-SOBRE-008` (8b87cd02→6b026870) |
+| 2026-12-25 | status a fazer → em implementação | Thread "Levar os produtos de marca a prod" |

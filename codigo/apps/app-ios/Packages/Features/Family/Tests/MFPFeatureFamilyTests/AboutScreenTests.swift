@@ -182,6 +182,20 @@ private struct NoNavigation: Navigator {
         #expect(a.w.flash.toast == T.aboutOffline)
     }
 
+    @Test("[RF-IDF-SOBRE-005] C06 Baixar a cópia aberta: the button opens the browser; offline, the notice and nothing opens")
+    func openCopy() async throws {
+        let a = AboutWorld()
+        let screen = AboutLicensesView(model: a.model())
+        let links = try screen.inspect().findAll(ViewType.Button.self).filter { (try? $0.labelView().find(text: T.aboutOpenDataLink)) != nil }
+        #expect(links.count == 1)
+        try links[0].tap()
+        #expect(a.opened.map(\.absoluteString) == ["https://my-family-pal.com/api/nutrition/v1/open-data/open-food-facts"])
+        a.connectivity.set(false)
+        try links[0].tap()
+        #expect(a.opened.count == 1)
+        #expect(a.w.flash.toast == T.aboutOffline)
+    }
+
     // MARK: RF-IDF-SOBRE-006 Perguntas frequentes
 
     @Test("[RF-IDF-SOBRE-006] C02 Abrir uma resposta: the question is a disclosure that opens its answer below it, several stay open")

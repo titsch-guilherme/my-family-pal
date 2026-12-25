@@ -195,7 +195,7 @@ Cenário: Sem conexão
 
 **Como** usuário, **quero** saber de onde vêm os dados nutricionais do catálogo, **para** confiar na informação; **como** equipe do produto, **quero** cumprir as atribuições exigidas pelas fontes.
 
-- Origem: pedido do responsável (2026-12-13, "eg open food database"); `BL-IDF-LIC-01`; ADR-0046 (atribuição "Fonte: Open Food Facts (ODbL)" no detalhe do alimento e na área de licenças); `RN-ALI-ALIMENTO-012`, `RN-ALI-ALIMENTO-019`; cópia aberta dos dados (decidido em 2026-12-24, ALI-P-55; `RN-ALI-ALIMENTO-022` g) e a frequência dela [sugestão IDF-P-39]. Regras: `RN-IDF-SOBRE-006`, `RN-IDF-SOBRE-009`. Fluxo: `FL-IDF-SOBRE-03`.
+- Origem: pedido do responsável (2026-12-13, "eg open food database"); `BL-IDF-LIC-01`; ADR-0046 (atribuição "Fonte: Open Food Facts (ODbL)" no detalhe do alimento e na área de licenças); `RN-ALI-ALIMENTO-012`, `RN-ALI-ALIMENTO-019`; cópia aberta dos dados (decidido em 2026-12-24, ALI-P-55; `RN-ALI-ALIMENTO-022` g) e a frequência dela (decidido em 2026-12-25, IDF-P-39). Regras: `RN-IDF-SOBRE-006`, `RN-IDF-SOBRE-009`. Fluxo: `FL-IDF-SOBRE-03`.
 - Tela: `SobreApp`, estado `licencas`.
 - Componentes: app-android, app-ios, web-app; servico-alimentacao (o arquivo da cópia aberta).
 

@@ -286,9 +286,16 @@ struct AboutLicensesView: View {
                             Text(source.name).font(MfpFont.title)
                             Text(source.body)
                                 .font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
-                            HStack(spacing: MfpSpace.s2) {
+                            if source.openCopy != nil {
+                                Text(T.aboutOffOpenCopyBody)
+                                    .font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
+                            }
+                            MfpCluster {
                                 MfpButton(T.aboutSourceLink, variant: .text, size: .small, fullWidth: false) { model.open(source.source) }
                                 MfpButton(T.aboutLicenseLink, variant: .text, size: .small, fullWidth: false) { model.open(source.license) }
+                                if let copy = source.openCopy {
+                                    MfpButton(T.aboutOpenDataLink, variant: .text, size: .small, fullWidth: false) { model.open(copy) }
+                                }
                             }
                         }
                     }
