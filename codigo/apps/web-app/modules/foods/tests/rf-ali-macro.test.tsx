@@ -191,6 +191,8 @@ describe('RF-ALI-MACRO-009 Definir a meta por calorias e distribuição em %', (
     set(/^Proteína/, '25');
     set(/^Gordura/, '30');
     expect(screen.getByText('Ajuste para somar 100%')).toBeTruthy();
+    expect(screen.getByRole('img', { name: /^105%\. Carboidrato 50%/ })).toBeTruthy();
+    expect(screen.getByText('105%')).toBeTruthy();
     expect(saveButton().disabled).toBe(true);
   });
 
