@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
   "titulo": "05-backoffice",
-  "gerado_em": "2026-12-25T06:11:02",
-  "sha": "b38960ca77",
+  "gerado_em": "2026-12-25T06:08:04",
+  "sha": "5092e48886",
   "rfs": [
     {
       "id": "RF-BKO-ACESSO-001",
@@ -304,7 +304,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Entrar com passkey",
-          "motivo": "jornada `02-confirmar-com-a-passkey` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C02",
@@ -320,7 +320,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Passkey sem verificação do usuário",
-          "motivo": "jornada `03-sem-a-passkey` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C03",
@@ -328,7 +328,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Sem passkey no aparelho",
-          "motivo": "jornada `03-sem-a-passkey` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         }
       ],
       "casos_tabela": [
@@ -746,7 +746,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Configuração obrigatória",
-          "motivo": "jornada `03-sem-a-passkey` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C02",
@@ -754,7 +754,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Desistir no meio",
-          "motivo": "jornada `03-sem-a-passkey` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C03",
@@ -762,7 +762,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Convite vencido",
-          "motivo": "a jornada não alcança (`tempo`): mude a camada na tabela ou adie, com o responsável"
+          "motivo": "sem jornada"
         }
       ],
       "casos_tabela": [
@@ -1207,7 +1207,7 @@
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "adiado",
-          "detalhe": "média 98% em 4 comparação(ões); adiado (DEC-1468, retoma em: jornada E2E do login pelos clientes contra dev (frente Implementar o servidor MCP do backoffice)): web-bko-entrar-sessao-expirada-expanded.png, web-bko-entrar-sessao-expirada-large.png"
+          "detalhe": "média 97% em 4 comparação(ões); adiado (DEC-1468, retoma em: jornada E2E do login pelos clientes contra dev (frente Implementar o servidor MCP do backoffice)): web-bko-entrar-sessao-expirada-expanded.png, web-bko-entrar-sessao-expirada-large.png"
         },
         {
           "chave": "casos",
@@ -2271,7 +2271,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Ociosidade",
-          "motivo": "a jornada não alcança (`tempo`): mude a camada na tabela ou adie, com o responsável"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C02",
@@ -2287,7 +2287,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Prazo máximo",
-          "motivo": "a jornada não alcança (`tempo`): mude a camada na tabela ou adie, com o responsável"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C03",
@@ -2295,7 +2295,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Sair",
-          "motivo": "jornada `01-equipe-com-acesso` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         }
       ],
       "casos_tabela": [
@@ -2941,7 +2941,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Mudar papel",
-          "motivo": "jornada `01-equipe-com-acesso` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C03",
@@ -2949,7 +2949,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Desativar operador",
-          "motivo": "jornada `01-equipe-com-acesso` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C04",
@@ -2957,7 +2957,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Último administrador",
-          "motivo": "jornada `01-equipe-com-acesso` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C05",
@@ -2965,7 +2965,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Sem permissão",
-          "motivo": "jornada `01-equipe-com-acesso` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         }
       ],
       "casos_tabela": [
@@ -3366,7 +3366,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Frontend esconde o que o papel não permite",
-          "motivo": "jornada `01-equipe-com-acesso` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C02",
@@ -3524,6 +3524,14 @@
           "onde": "Local (Vitest e Chromium)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#502; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
+        },
+        {
+          "id": "E3",
+          "data": "2026-12-25",
+          "sha": "56629f0dc",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR das correções das fichas e da perda de acesso no painel; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
         }
       ],
       "a_revalidar": null,
@@ -3701,7 +3709,16 @@
               "nivel": "mockado",
               "teste": "`codigo/apps/web-admin-app/tests/operators.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E2",
+              "execucao": "E3",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Perdeu os dois métodos",
+              "componente": "admin",
+              "nivel": "mockado",
+              "teste": "`codigo/apps/web-admin-app/tests/account.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E3",
               "resultado": "passou"
             }
           ],
@@ -3777,7 +3794,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "aviso",
-          "detalhe": "6/9 linhas critério × componente"
+          "detalhe": "7/10 linhas critério × componente"
         },
         {
           "chave": "status_teste",
@@ -3849,7 +3866,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Sem autoatendimento",
-          "motivo": "jornada `03-sem-a-passkey` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         }
       ],
       "casos_tabela": [
@@ -4415,7 +4432,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Criado pelo pré-voo",
-          "motivo": "jornada `01-equipe-com-acesso` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C03",
@@ -4423,7 +4440,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Grupos separados",
-          "motivo": "jornada `01-equipe-com-acesso` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C04",
@@ -21786,7 +21803,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Filtros",
-          "motivo": "jornada `01-equipe-com-acesso` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C02",
@@ -21794,7 +21811,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Próprias ações",
-          "motivo": "jornada `01-equipe-com-acesso` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C03",
@@ -21802,7 +21819,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Exportar para o titular",
-          "motivo": "jornada `01-equipe-com-acesso` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         }
       ],
       "casos_tabela": [
@@ -26802,7 +26819,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Busca por e-mail",
-          "motivo": "jornada `06-atender-uma-familia` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C02",
@@ -26810,7 +26827,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Busca por nome",
-          "motivo": "jornada `06-atender-uma-familia` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C03",
@@ -26818,7 +26835,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Busca por identificador",
-          "motivo": "jornada `06-atender-uma-familia` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C04",
@@ -26826,7 +26843,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Nada encontrado",
-          "motivo": "jornada `06-atender-uma-familia` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C05",
@@ -26858,7 +26875,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Busca registrada sem o termo na telemetria",
-          "motivo": "jornada `06-atender-uma-familia` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         }
       ],
       "casos_tabela": [
@@ -27515,7 +27532,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Ficha",
-          "motivo": "jornada `06-atender-uma-familia` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C02",
@@ -27523,7 +27540,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Motivo pedido uma vez por atendimento",
-          "motivo": "jornada `06-atender-uma-familia` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C03",
@@ -27531,7 +27548,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Papel sem acesso",
-          "motivo": "jornada `06-atender-uma-familia` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         }
       ],
       "casos_tabela": [
@@ -28082,7 +28099,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Ficha",
-          "motivo": "jornada `06-atender-uma-familia` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C02",
@@ -28090,7 +28107,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Dependente sem dado sensível à vista",
-          "motivo": "jornada `06-atender-uma-familia` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C03",
@@ -28882,7 +28899,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Alimentação da família",
-          "motivo": "jornada `06-atender-uma-familia` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C02",
@@ -28898,7 +28915,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Dados de saúde escondidos",
-          "motivo": "jornada `06-atender-uma-familia` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C03",
@@ -28906,7 +28923,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Saúde e exercícios",
-          "motivo": "jornada `06-atender-uma-familia` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C04",
@@ -28914,7 +28931,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Só leitura",
-          "motivo": "jornada `06-atender-uma-familia` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C05",
@@ -28922,7 +28939,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Conteúdo de conversa nunca aparece",
-          "motivo": "jornada `06-atender-uma-familia` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         }
       ],
       "casos_tabela": [
@@ -29129,6 +29146,14 @@
           "onde": "Local (Vitest)",
           "resultado": "passou",
           "evidencia": "PR do prazo do dado revelado; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
+        },
+        {
+          "id": "E4",
+          "data": "2026-12-25",
+          "sha": "56629f0dc",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR das correções das fichas e da perda de acesso no painel; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
         }
       ],
       "a_revalidar": null,
@@ -29531,7 +29556,7 @@
               "nivel": "mockado",
               "teste": "`codigo/apps/web-admin-app/tests/users-families.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E3",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -29606,7 +29631,7 @@
               "nivel": "mockado",
               "teste": "`codigo/apps/web-admin-app/tests/users-families.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E3",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -29663,7 +29688,7 @@
               "nivel": "mockado",
               "teste": "`codigo/apps/web-admin-app/tests/users-families.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E3",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -29720,7 +29745,7 @@
               "nivel": "mockado",
               "teste": "`codigo/apps/web-admin-app/tests/users-families.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E3",
+              "execucao": "E4",
               "resultado": "passou"
             }
           ],
@@ -29808,7 +29833,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Revelar",
-          "motivo": "jornada `06-atender-uma-familia` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C02",
@@ -29824,7 +29849,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Dependente",
-          "motivo": "jornada `06-atender-uma-familia` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C03",
@@ -29832,7 +29857,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Papel Leitura",
-          "motivo": "jornada `06-atender-uma-familia` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C04",
@@ -29840,7 +29865,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Prazo vencido",
-          "motivo": "a jornada não alcança (`tempo`): mude a camada na tabela ou adie, com o responsável"
+          "motivo": "sem jornada"
         }
       ],
       "casos_tabela": [
@@ -30038,6 +30063,14 @@
           "onde": "Local (Vitest)",
           "resultado": "passou",
           "evidencia": "PR do login na linha do tempo de conta excluída; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
+        },
+        {
+          "id": "E5",
+          "data": "2026-12-25",
+          "sha": "56629f0dc",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR das correções das fichas e da perda de acesso no painel; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
         }
       ],
       "a_revalidar": null,
@@ -30424,7 +30457,7 @@
               "nivel": "mockado",
               "teste": "`codigo/apps/web-admin-app/tests/users-families.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E2",
+              "execucao": "E5",
               "resultado": "passou"
             }
           ],
@@ -30490,7 +30523,7 @@
               "nivel": "mockado",
               "teste": "`codigo/apps/web-admin-app/tests/users-families.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E2",
+              "execucao": "E5",
               "resultado": "passou"
             }
           ],
@@ -30547,7 +30580,7 @@
               "nivel": "mockado",
               "teste": "`codigo/apps/web-admin-app/tests/users-families.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E2",
+              "execucao": "E5",
               "resultado": "passou"
             }
           ],
@@ -30604,7 +30637,7 @@
               "nivel": "mockado",
               "teste": "`codigo/apps/web-admin-app/tests/users-families.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E2",
+              "execucao": "E5",
               "resultado": "passou"
             }
           ],
@@ -30695,7 +30728,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Eventos da família",
-          "motivo": "jornada `06-atender-uma-familia` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C02",
@@ -30703,7 +30736,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Ações da equipe",
-          "motivo": "jornada `06-atender-uma-familia` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C03",
@@ -30719,7 +30752,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Filtro",
-          "motivo": "jornada `06-atender-uma-familia` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         },
         {
           "caso": "C04",
@@ -30735,7 +30768,7 @@
           "abrev": "admin",
           "componente": "web-admin-app",
           "titulo": "Sem conteúdo sensível",
-          "motivo": "jornada `06-atender-uma-familia` rodou contra uma versão da tela anterior à atual (publique em dev e rode de novo)"
+          "motivo": "sem jornada"
         }
       ],
       "casos_tabela": [
@@ -31165,8 +31198,8 @@
       "descricao": "Papel Leitura",
       "roteiro": "bko-busca-leitura",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:34:36",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:01:08",
       "origem": "playwright"
     },
     {
@@ -31187,8 +31220,8 @@
       "descricao": "Papel Leitura",
       "roteiro": "bko-busca-leitura",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:34:41",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:01:13",
       "origem": "playwright"
     },
     {
@@ -31210,8 +31243,8 @@
       "descricao": "Resultados (guilherme)",
       "roteiro": "bko-busca-resultados",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:34:21",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:00:48",
       "origem": "playwright"
     },
     {
@@ -31233,8 +31266,8 @@
       "descricao": "Resultados (guilherme)",
       "roteiro": "bko-busca-resultados",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:34:25",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:00:51",
       "origem": "playwright"
     },
     {
@@ -31254,8 +31287,8 @@
       "descricao": "Sem resultados",
       "roteiro": "bko-busca-sem-resultados",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:34:28",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:01:00",
       "origem": "playwright"
     },
     {
@@ -31275,8 +31308,8 @@
       "descricao": "Sem resultados",
       "roteiro": "bko-busca-sem-resultados",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:34:32",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:01:03",
       "origem": "playwright"
     },
     {
@@ -31294,8 +31327,8 @@
       "descricao": "Antes de buscar",
       "roteiro": "bko-busca-vazio",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:35:27",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:00:54",
       "origem": "playwright"
     },
     {
@@ -31313,8 +31346,8 @@
       "descricao": "Antes de buscar",
       "roteiro": "bko-busca-vazio",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:35:30",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:00:56",
       "origem": "playwright"
     },
     {
@@ -31754,9 +31787,9 @@
       "tema": "claro",
       "descricao": "Entrar com passkey",
       "roteiro": "bko-entrar-entrar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:10:36",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:01:17",
       "origem": "playwright"
     },
     {
@@ -31776,9 +31809,9 @@
       "tema": "claro",
       "descricao": "Entrar com passkey",
       "roteiro": "bko-entrar-entrar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:10:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:01:21",
       "origem": "playwright"
     },
     {
@@ -31839,9 +31872,9 @@
       "tema": "claro",
       "descricao": "Primeiro acesso: criar passkey",
       "roteiro": "bko-entrar-primeiro-acesso",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:10:44",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:01:55",
       "origem": "playwright"
     },
     {
@@ -31860,9 +31893,9 @@
       "tema": "claro",
       "descricao": "Primeiro acesso: criar passkey",
       "roteiro": "bko-entrar-primeiro-acesso",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:10:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:01:59",
       "origem": "playwright"
     },
     {
@@ -31884,9 +31917,9 @@
       "tema": "claro",
       "descricao": "Perdi minha passkey",
       "roteiro": "bko-entrar-recuperar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:10:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:02:03",
       "origem": "playwright"
     },
     {
@@ -31908,9 +31941,9 @@
       "tema": "claro",
       "descricao": "Perdi minha passkey",
       "roteiro": "bko-entrar-recuperar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:10:54",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:02:07",
       "origem": "playwright"
     },
     {
@@ -31927,9 +31960,9 @@
       "tema": "claro",
       "descricao": "Conta sem acesso",
       "roteiro": "bko-entrar-sem-acesso",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:11:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:02:17",
       "origem": "playwright"
     },
     {
@@ -31946,9 +31979,9 @@
       "tema": "claro",
       "descricao": "Conta sem acesso",
       "roteiro": "bko-entrar-sem-acesso",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:11:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:02:20",
       "origem": "playwright"
     },
     {
@@ -31970,9 +32003,9 @@
       "tema": "claro",
       "descricao": "Sessão terminou",
       "roteiro": "bko-entrar-sessao-expirada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:11:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:02:10",
       "origem": "playwright"
     },
     {
@@ -31994,9 +32027,9 @@
       "tema": "claro",
       "descricao": "Sessão terminou",
       "roteiro": "bko-entrar-sessao-expirada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:11:19",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:02:14",
       "origem": "playwright"
     },
     {
@@ -32098,8 +32131,8 @@
       "descricao": "Lia (dependente)",
       "roteiro": "bko-ficha-familia-dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:33:35",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:02:35",
       "origem": "playwright"
     },
     {
@@ -32121,8 +32154,8 @@
       "descricao": "Lia (dependente)",
       "roteiro": "bko-ficha-familia-dependente",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:33:40",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:02:40",
       "origem": "playwright"
     },
     {
@@ -32309,8 +32342,8 @@
       "descricao": "Ficha (Marina selecionada), aberta pela ficha dela",
       "roteiro": "bko-ficha-familia-ficha",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:32:59",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:02:25",
       "origem": "playwright"
     },
     {
@@ -32333,8 +32366,8 @@
       "descricao": "Ficha (Marina selecionada), aberta pela ficha dela",
       "roteiro": "bko-ficha-familia-ficha",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:33:03",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:02:29",
       "origem": "playwright"
     },
     {
@@ -32354,8 +32387,8 @@
       "descricao": "Papel Leitura",
       "roteiro": "bko-ficha-familia-leitura",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:33:46",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:03:59",
       "origem": "playwright"
     },
     {
@@ -32375,8 +32408,8 @@
       "descricao": "Papel Leitura",
       "roteiro": "bko-ficha-familia-leitura",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:33:52",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:04:05",
       "origem": "playwright"
     },
     {
@@ -32400,8 +32433,8 @@
       "descricao": "Perfil de Marina com dados ocultos",
       "roteiro": "bko-ficha-familia-membro",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:33:14",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:03:26",
       "origem": "playwright"
     },
     {
@@ -32425,8 +32458,8 @@
       "descricao": "Perfil de Marina com dados ocultos",
       "roteiro": "bko-ficha-familia-membro",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:33:18",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:03:31",
       "origem": "playwright"
     },
     {
@@ -32444,8 +32477,8 @@
       "descricao": "Abrir a ficha da família: motivo",
       "roteiro": "bko-ficha-familia-motivo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:33:06",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:03:08",
       "origem": "playwright"
     },
     {
@@ -32463,8 +32496,8 @@
       "descricao": "Abrir a ficha da família: motivo",
       "roteiro": "bko-ficha-familia-motivo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:33:09",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:03:10",
       "origem": "playwright"
     },
     {
@@ -32738,8 +32771,8 @@
       "descricao": "Dados revelados por 30 min",
       "roteiro": "bko-ficha-familia-revelado",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:33:24",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:03:47",
       "origem": "playwright"
     },
     {
@@ -32757,8 +32790,8 @@
       "descricao": "Dados revelados por 30 min",
       "roteiro": "bko-ficha-familia-revelado",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:33:29",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:03:52",
       "origem": "playwright"
     },
     {
@@ -32778,8 +32811,8 @@
       "descricao": "Revelar dados: motivo",
       "roteiro": "bko-ficha-familia-revelar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:34:58",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:03:36",
       "origem": "playwright"
     },
     {
@@ -32799,8 +32832,8 @@
       "descricao": "Revelar dados: motivo",
       "roteiro": "bko-ficha-familia-revelar",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:35:03",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:03:41",
       "origem": "playwright"
     },
     {
@@ -32820,8 +32853,8 @@
       "descricao": "Família sem administrador ativo",
       "roteiro": "bko-ficha-familia-sem-administrador",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:34:47",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:03:16",
       "origem": "playwright"
     },
     {
@@ -32841,8 +32874,8 @@
       "descricao": "Família sem administrador ativo",
       "roteiro": "bko-ficha-familia-sem-administrador",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:34:53",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:03:22",
       "origem": "playwright"
     },
     {
@@ -32863,8 +32896,8 @@
       "descricao": "Ficha",
       "roteiro": "bko-ficha-usuario-ficha",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:35:33",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:04:33",
       "origem": "playwright"
     },
     {
@@ -32885,8 +32918,8 @@
       "descricao": "Ficha",
       "roteiro": "bko-ficha-usuario-ficha",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:35:36",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:04:37",
       "origem": "playwright"
     },
     {
@@ -32908,8 +32941,8 @@
       "descricao": "Linha do tempo",
       "roteiro": "bko-ficha-usuario-linha-do-tempo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:35:46",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:04:47",
       "origem": "playwright"
     },
     {
@@ -32929,8 +32962,8 @@
       "descricao": "Linha do tempo só com conta e acesso",
       "roteiro": "bko-ficha-usuario-linha-do-tempo-filtrada",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:35:56",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:04:56",
       "origem": "playwright"
     },
     {
@@ -32950,8 +32983,8 @@
       "descricao": "Linha do tempo só com conta e acesso",
       "roteiro": "bko-ficha-usuario-linha-do-tempo-filtrada",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:36:01",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:05:01",
       "origem": "playwright"
     },
     {
@@ -32973,8 +33006,8 @@
       "descricao": "Linha do tempo",
       "roteiro": "bko-ficha-usuario-linha-do-tempo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:35:51",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:04:51",
       "origem": "playwright"
     },
     {
@@ -32992,8 +33025,8 @@
       "descricao": "Abrir a ficha: motivo",
       "roteiro": "bko-ficha-usuario-motivo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:35:39",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:04:40",
       "origem": "playwright"
     },
     {
@@ -33011,8 +33044,8 @@
       "descricao": "Abrir a ficha: motivo",
       "roteiro": "bko-ficha-usuario-motivo",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "bb4aea2be8",
-      "capturado_em": "2026-12-25T05:35:42",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:04:42",
       "origem": "playwright"
     },
     {
@@ -33627,9 +33660,9 @@
       "tema": "claro",
       "descricao": "Sair de todos: confirmação",
       "roteiro": "bko-conta-sair-de-todos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:13:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:01:24",
       "origem": "playwright"
     },
     {
@@ -33648,9 +33681,9 @@
       "tema": "claro",
       "descricao": "Sair de todos: confirmação",
       "roteiro": "bko-conta-sair-de-todos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:13:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:01:27",
       "origem": "playwright"
     },
     {
@@ -33755,9 +33788,9 @@
       "tema": "claro",
       "descricao": "Convite enviado",
       "roteiro": "bko-operadores-convidado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:11:42",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:05:12",
       "origem": "playwright"
     },
     {
@@ -33776,9 +33809,9 @@
       "tema": "claro",
       "descricao": "Convite enviado",
       "roteiro": "bko-operadores-convidado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:11:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:05:16",
       "origem": "playwright"
     },
     {
@@ -33795,9 +33828,9 @@
       "tema": "claro",
       "descricao": "Convidar operador",
       "roteiro": "bko-operadores-convidar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:11:34",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:05:04",
       "origem": "playwright"
     },
     {
@@ -33814,9 +33847,9 @@
       "tema": "claro",
       "descricao": "Convidar operador",
       "roteiro": "bko-operadores-convidar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:11:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:05:08",
       "origem": "playwright"
     },
     {
@@ -33833,9 +33866,9 @@
       "tema": "claro",
       "descricao": "Operador desativado",
       "roteiro": "bko-operadores-desativado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:12:10",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:06:11",
       "origem": "playwright"
     },
     {
@@ -33852,9 +33885,9 @@
       "tema": "claro",
       "descricao": "Operador desativado",
       "roteiro": "bko-operadores-desativado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:12:14",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:06:15",
       "origem": "playwright"
     },
     {
@@ -33873,9 +33906,9 @@
       "tema": "claro",
       "descricao": "Desativar: confirmação",
       "roteiro": "bko-operadores-desativar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:12:03",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:06:04",
       "origem": "playwright"
     },
     {
@@ -33894,9 +33927,9 @@
       "tema": "claro",
       "descricao": "Desativar: confirmação",
       "roteiro": "bko-operadores-desativar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:12:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:06:07",
       "origem": "playwright"
     },
     {
@@ -33913,9 +33946,9 @@
       "tema": "claro",
       "descricao": "Operadores",
       "roteiro": "bko-operadores-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:11:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:05:44",
       "origem": "playwright"
     },
     {
@@ -33932,9 +33965,9 @@
       "tema": "claro",
       "descricao": "Operadores",
       "roteiro": "bko-operadores-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:11:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:05:46",
       "origem": "playwright"
     },
     {
@@ -33953,9 +33986,9 @@
       "tema": "claro",
       "descricao": "Mudar papel: confirmação",
       "roteiro": "bko-operadores-mudar-papel",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:11:49",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:05:50",
       "origem": "playwright"
     },
     {
@@ -33974,9 +34007,9 @@
       "tema": "claro",
       "descricao": "Mudar papel: confirmação",
       "roteiro": "bko-operadores-mudar-papel",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:11:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:05:53",
       "origem": "playwright"
     },
     {
@@ -33993,9 +34026,9 @@
       "tema": "claro",
       "descricao": "Papel mudado",
       "roteiro": "bko-operadores-papel-mudado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:11:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:05:57",
       "origem": "playwright"
     },
     {
@@ -34012,9 +34045,9 @@
       "tema": "claro",
       "descricao": "Papel mudado",
       "roteiro": "bko-operadores-papel-mudado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:12:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:06:01",
       "origem": "playwright"
     },
     {
@@ -34031,9 +34064,9 @@
       "tema": "claro",
       "descricao": "Métodos redefinidos",
       "roteiro": "bko-operadores-redefinido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:12:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:06:18",
       "origem": "playwright"
     },
     {
@@ -34050,9 +34083,9 @@
       "tema": "claro",
       "descricao": "Métodos redefinidos",
       "roteiro": "bko-operadores-redefinido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:12:26",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:06:22",
       "origem": "playwright"
     },
     {
@@ -34071,9 +34104,9 @@
       "tema": "claro",
       "descricao": "Redefinir métodos: confirmação",
       "roteiro": "bko-operadores-redefinir",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:12:17",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:06:50",
       "origem": "playwright"
     },
     {
@@ -34092,9 +34125,9 @@
       "tema": "claro",
       "descricao": "Redefinir métodos: confirmação",
       "roteiro": "bko-operadores-redefinir",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:12:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:06:53",
       "origem": "playwright"
     },
     {
@@ -34116,9 +34149,9 @@
       "tema": "claro",
       "descricao": "Suporte abre o endereço de Operadores",
       "roteiro": "bko-operadores-sem-permissao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:12:29",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:06:57",
       "origem": "playwright"
     },
     {
@@ -34140,9 +34173,9 @@
       "tema": "claro",
       "descricao": "Suporte abre o endereço de Operadores",
       "roteiro": "bko-operadores-sem-permissao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6036)",
-      "sha": "b6be2b451",
-      "capturado_em": "2026-12-25T02:12:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
+      "sha": "56629f0dc5",
+      "capturado_em": "2026-12-25T06:07:00",
       "origem": "playwright"
     },
     {
@@ -34807,19 +34840,19 @@
         "tamanho": "expanded",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Busca/Busca.dc.html",
-        "prototipo_img": "proto-Busca-leitura-expanded-light-web-bko-busca-leitura.png",
+        "prototipo_img": "proto-Busca-leitura-expanded-light-web.png",
         "diff_img": "diff-web-bko-busca-leitura-expanded.png",
         "ssim": 0.9294,
         "layout": 0.998,
         "cor": 0.9998,
         "conteudo": 0.4284,
-        "aderencia": 0.964,
+        "aderencia": 0.9641,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:35:06"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:01:30"
       },
       {
         "arquivo": "web-bko-busca-leitura-large.png",
@@ -34830,7 +34863,7 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Busca/Busca.dc.html",
-        "prototipo_img": "proto-Busca-leitura-large-light-web-bko-busca-leitura.png",
+        "prototipo_img": "proto-Busca-leitura-large-light-web.png",
         "diff_img": "diff-web-bko-busca-leitura-large.png",
         "ssim": 0.9416,
         "layout": 0.9969,
@@ -34841,8 +34874,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:35:08"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:01:32"
       },
       {
         "arquivo": "web-bko-busca-resultados-expanded.png",
@@ -34853,19 +34886,19 @@
         "tamanho": "expanded",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Busca/Busca.dc.html",
-        "prototipo_img": "proto-Busca-resultados-expanded-light-web-bko-busca-resultados.png",
+        "prototipo_img": "proto-Busca-resultados-expanded-light-web.png",
         "diff_img": "diff-web-bko-busca-resultados-expanded.png",
-        "ssim": 0.9607,
-        "layout": 0.9975,
+        "ssim": 0.9611,
+        "layout": 0.9976,
         "cor": 0.9998,
-        "conteudo": 0.3739,
-        "aderencia": 0.9796,
+        "conteudo": 0.3779,
+        "aderencia": 0.9798,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:35:10"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:01:34"
       },
       {
         "arquivo": "web-bko-busca-resultados-large.png",
@@ -34876,19 +34909,19 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Busca/Busca.dc.html",
-        "prototipo_img": "proto-Busca-resultados-large-light-web-bko-busca-resultados.png",
+        "prototipo_img": "proto-Busca-resultados-large-light-web.png",
         "diff_img": "diff-web-bko-busca-resultados-large.png",
-        "ssim": 0.9497,
-        "layout": 0.996,
+        "ssim": 0.9505,
+        "layout": 0.9961,
         "cor": 0.9998,
-        "conteudo": 0.2643,
-        "aderencia": 0.9736,
+        "conteudo": 0.2686,
+        "aderencia": 0.974,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:35:12"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:01:36"
       },
       {
         "arquivo": "web-bko-busca-sem-resultados-expanded.png",
@@ -34899,19 +34932,19 @@
         "tamanho": "expanded",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Busca/Busca.dc.html",
-        "prototipo_img": "proto-Busca-semResultados-expanded-light-web-bko-busca-sem-resultados.png",
+        "prototipo_img": "proto-Busca-semResultados-expanded-light-web.png",
         "diff_img": "diff-web-bko-busca-sem-resultados-expanded.png",
-        "ssim": 0.9277,
-        "layout": 0.9954,
+        "ssim": 0.9291,
+        "layout": 0.9955,
         "cor": 0.9996,
-        "conteudo": 0.2016,
-        "aderencia": 0.9624,
+        "conteudo": 0.2056,
+        "aderencia": 0.9631,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:35:14"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:01:37"
       },
       {
         "arquivo": "web-bko-busca-sem-resultados-large.png",
@@ -34922,19 +34955,19 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Busca/Busca.dc.html",
-        "prototipo_img": "proto-Busca-semResultados-large-light-web-bko-busca-sem-resultados.png",
+        "prototipo_img": "proto-Busca-semResultados-large-light-web.png",
         "diff_img": "diff-web-bko-busca-sem-resultados-large.png",
-        "ssim": 0.9128,
-        "layout": 0.9929,
+        "ssim": 0.9152,
+        "layout": 0.9931,
         "cor": 0.9996,
-        "conteudo": 0.1517,
-        "aderencia": 0.9542,
+        "conteudo": 0.1559,
+        "aderencia": 0.9555,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:35:16"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:01:39"
       },
       {
         "arquivo": "web-bko-busca-vazio-expanded.png",
@@ -34945,19 +34978,19 @@
         "tamanho": "expanded",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Busca/Busca.dc.html",
-        "prototipo_img": "proto-Busca-vazio-expanded-light-web-bko-busca-vazio.png",
+        "prototipo_img": "proto-Busca-vazio-expanded-light-web.png",
         "diff_img": "diff-web-bko-busca-vazio-expanded.png",
-        "ssim": 0.929,
-        "layout": 0.9955,
+        "ssim": 0.9303,
+        "layout": 0.9956,
         "cor": 0.9995,
-        "conteudo": 0.2054,
-        "aderencia": 0.963,
+        "conteudo": 0.2094,
+        "aderencia": 0.9637,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:36:04"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:01:41"
       },
       {
         "arquivo": "web-bko-busca-vazio-large.png",
@@ -34968,19 +35001,19 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Busca/Busca.dc.html",
-        "prototipo_img": "proto-Busca-vazio-large-light-web-bko-busca-vazio.png",
+        "prototipo_img": "proto-Busca-vazio-large-light-web.png",
         "diff_img": "diff-web-bko-busca-vazio-large.png",
-        "ssim": 0.9141,
-        "layout": 0.9931,
+        "ssim": 0.9164,
+        "layout": 0.9932,
         "cor": 0.9995,
-        "conteudo": 0.154,
-        "aderencia": 0.9549,
+        "conteudo": 0.1582,
+        "aderencia": 0.9561,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:36:06"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:01:43"
       },
       {
         "arquivo": "web-bko-catalogo-desativar-expanded.png",
@@ -35453,17 +35486,17 @@
         "prototipo": "05-design/telas/3-aprovado/backoffice/MinhaConta/MinhaConta.dc.html",
         "prototipo_img": "proto-MinhaConta-sairDeTodos-expanded-light-web.png",
         "diff_img": "diff-web-bko-conta-sair-de-todos-expanded.png",
-        "ssim": 0.9847,
-        "layout": 0.9958,
-        "cor": 0.9949,
-        "conteudo": 0.3799,
-        "aderencia": 0.9901,
+        "ssim": 0.9702,
+        "layout": 0.9928,
+        "cor": 0.9933,
+        "conteudo": 0.3843,
+        "aderencia": 0.9816,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:13:52"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:01:49"
       },
       {
         "arquivo": "web-bko-conta-sair-de-todos-large.png",
@@ -35476,17 +35509,17 @@
         "prototipo": "05-design/telas/3-aprovado/backoffice/MinhaConta/MinhaConta.dc.html",
         "prototipo_img": "proto-MinhaConta-sairDeTodos-large-light-web.png",
         "diff_img": "diff-web-bko-conta-sair-de-todos-large.png",
-        "ssim": 0.9755,
-        "layout": 0.9898,
-        "cor": 0.9912,
-        "conteudo": 0.2662,
-        "aderencia": 0.9829,
+        "ssim": 0.9549,
+        "layout": 0.9793,
+        "cor": 0.9898,
+        "conteudo": 0.2712,
+        "aderencia": 0.9692,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:13:54"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:01:51"
       },
       {
         "arquivo": "web-bko-conta-so-este-expanded.png",
@@ -35692,8 +35725,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:13:18"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:01:45"
       },
       {
         "arquivo": "web-bko-entrar-entrar-large.png",
@@ -35715,8 +35748,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:13:20"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:01:47"
       },
       {
         "arquivo": "web-bko-entrar-pedido-invalido-expanded.png",
@@ -35784,8 +35817,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:13:26"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:02:43"
       },
       {
         "arquivo": "web-bko-entrar-primeiro-acesso-large.png",
@@ -35807,8 +35840,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:13:28"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:02:45"
       },
       {
         "arquivo": "web-bko-entrar-recuperar-expanded.png",
@@ -35830,8 +35863,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:13:29"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:02:47"
       },
       {
         "arquivo": "web-bko-entrar-recuperar-large.png",
@@ -35853,8 +35886,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:13:31"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:02:49"
       },
       {
         "arquivo": "web-bko-entrar-sem-acesso-expanded.png",
@@ -35876,8 +35909,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:13:33"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:02:51"
       },
       {
         "arquivo": "web-bko-entrar-sem-acesso-large.png",
@@ -35899,8 +35932,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:13:35"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:02:53"
       },
       {
         "arquivo": "web-bko-entrar-sessao-expirada-expanded.png",
@@ -35922,8 +35955,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:13:37"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:02:54"
       },
       {
         "arquivo": "web-bko-entrar-sessao-expirada-large.png",
@@ -35945,8 +35978,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:13:39"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:02:56"
       },
       {
         "arquivo": "web-bko-ficha-familia-assistente-pausado-expanded.png",
@@ -36051,17 +36084,17 @@
         "prototipo": "05-design/telas/3-aprovado/backoffice/FichaFamilia/FichaFamilia.dc.html",
         "prototipo_img": "proto-FichaFamilia-dependente-expanded-light-web-bko-ficha-familia-dependente.png",
         "diff_img": "diff-web-bko-ficha-familia-dependente-expanded.png",
-        "ssim": 0.9866,
+        "ssim": 0.9867,
         "layout": 0.9983,
-        "cor": 0.9996,
-        "conteudo": 0.4574,
-        "aderencia": 0.9927,
+        "cor": 0.9997,
+        "conteudo": 0.4613,
+        "aderencia": 0.9928,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:33:55"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:02:58"
       },
       {
         "arquivo": "web-bko-ficha-familia-dependente-large.png",
@@ -36074,17 +36107,17 @@
         "prototipo": "05-design/telas/3-aprovado/backoffice/FichaFamilia/FichaFamilia.dc.html",
         "prototipo_img": "proto-FichaFamilia-dependente-large-light-web-bko-ficha-familia-dependente.png",
         "diff_img": "diff-web-bko-ficha-familia-dependente-large.png",
-        "ssim": 0.9831,
+        "ssim": 0.9832,
         "layout": 0.998,
         "cor": 0.9998,
-        "conteudo": 0.482,
-        "aderencia": 0.9909,
+        "conteudo": 0.4862,
+        "aderencia": 0.991,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:33:57"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:03:00"
       },
       {
         "arquivo": "web-bko-ficha-familia-duas-pausas-expanded.png",
@@ -36281,17 +36314,17 @@
         "prototipo": "05-design/telas/3-aprovado/backoffice/FichaFamilia/FichaFamilia.dc.html",
         "prototipo_img": "proto-FichaFamilia-ficha-expanded-light-web-bko-ficha-familia-ficha.png",
         "diff_img": "diff-web-bko-ficha-familia-ficha-expanded.png",
-        "ssim": 0.9884,
+        "ssim": 0.9885,
         "layout": 0.9984,
-        "cor": 0.9996,
-        "conteudo": 0.4837,
-        "aderencia": 0.9936,
+        "cor": 0.9997,
+        "conteudo": 0.4877,
+        "aderencia": 0.9937,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:33:59"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:03:02"
       },
       {
         "arquivo": "web-bko-ficha-familia-ficha-large.png",
@@ -36304,17 +36337,17 @@
         "prototipo": "05-design/telas/3-aprovado/backoffice/FichaFamilia/FichaFamilia.dc.html",
         "prototipo_img": "proto-FichaFamilia-ficha-large-light-web-bko-ficha-familia-ficha.png",
         "diff_img": "diff-web-bko-ficha-familia-ficha-large.png",
-        "ssim": 0.9841,
-        "layout": 0.998,
+        "ssim": 0.9843,
+        "layout": 0.9981,
         "cor": 0.9998,
-        "conteudo": 0.4933,
-        "aderencia": 0.9914,
+        "conteudo": 0.4975,
+        "aderencia": 0.9915,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:34:01"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:03:04"
       },
       {
         "arquivo": "web-bko-ficha-familia-leitura-expanded.png",
@@ -36329,15 +36362,15 @@
         "diff_img": "diff-web-bko-ficha-familia-leitura-expanded.png",
         "ssim": 0.9514,
         "layout": 0.9984,
-        "cor": 0.9994,
+        "cor": 0.9995,
         "conteudo": 0.4678,
         "aderencia": 0.9751,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:34:03"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:04:08"
       },
       {
         "arquivo": "web-bko-ficha-familia-leitura-large.png",
@@ -36359,8 +36392,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:34:05"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:04:10"
       },
       {
         "arquivo": "web-bko-ficha-familia-membro-expanded.png",
@@ -36373,17 +36406,17 @@
         "prototipo": "05-design/telas/3-aprovado/backoffice/FichaFamilia/FichaFamilia.dc.html",
         "prototipo_img": "proto-FichaFamilia-membro-expanded-light-web-bko-ficha-familia-membro.png",
         "diff_img": "diff-web-bko-ficha-familia-membro-expanded.png",
-        "ssim": 0.9834,
+        "ssim": 0.9836,
         "layout": 0.9979,
-        "cor": 0.9996,
-        "conteudo": 0.4869,
-        "aderencia": 0.991,
+        "cor": 0.9997,
+        "conteudo": 0.4908,
+        "aderencia": 0.9911,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:34:07"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:04:12"
       },
       {
         "arquivo": "web-bko-ficha-familia-membro-large.png",
@@ -36396,17 +36429,17 @@
         "prototipo": "05-design/telas/3-aprovado/backoffice/FichaFamilia/FichaFamilia.dc.html",
         "prototipo_img": "proto-FichaFamilia-membro-large-light-web-bko-ficha-familia-membro.png",
         "diff_img": "diff-web-bko-ficha-familia-membro-large.png",
-        "ssim": 0.9812,
-        "layout": 0.9977,
+        "ssim": 0.9813,
+        "layout": 0.9978,
         "cor": 0.9998,
-        "conteudo": 0.4952,
-        "aderencia": 0.9899,
+        "conteudo": 0.4994,
+        "aderencia": 0.99,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:34:09"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:04:14"
       },
       {
         "arquivo": "web-bko-ficha-familia-motivo-expanded.png",
@@ -36417,19 +36450,19 @@
         "tamanho": "expanded",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/FichaFamilia/FichaFamilia.dc.html",
-        "prototipo_img": "proto-FichaFamilia-motivo-expanded-light-web-bko-ficha-familia-motivo.png",
+        "prototipo_img": "proto-FichaFamilia-motivo-expanded-light-web.png",
         "diff_img": "diff-web-bko-ficha-familia-motivo-expanded.png",
-        "ssim": 0.9909,
+        "ssim": 0.991,
         "layout": 0.9981,
-        "cor": 0.9976,
-        "conteudo": 0.3298,
-        "aderencia": 0.9944,
+        "cor": 0.9975,
+        "conteudo": 0.3332,
+        "aderencia": 0.9945,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:34:11"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:04:16"
       },
       {
         "arquivo": "web-bko-ficha-familia-motivo-large.png",
@@ -36440,19 +36473,19 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/FichaFamilia/FichaFamilia.dc.html",
-        "prototipo_img": "proto-FichaFamilia-motivo-large-light-web-bko-ficha-familia-motivo.png",
+        "prototipo_img": "proto-FichaFamilia-motivo-large-light-web.png",
         "diff_img": "diff-web-bko-ficha-familia-motivo-large.png",
-        "ssim": 0.9787,
+        "ssim": 0.9789,
         "layout": 0.9981,
-        "cor": 0.9971,
-        "conteudo": 0.2315,
-        "aderencia": 0.9882,
+        "cor": 0.9972,
+        "conteudo": 0.2335,
+        "aderencia": 0.9883,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:34:13"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:04:18"
       },
       {
         "arquivo": "web-bko-ficha-familia-pausa-pessoa-expanded.png",
@@ -36741,17 +36774,17 @@
         "prototipo": "05-design/telas/3-aprovado/backoffice/FichaFamilia/FichaFamilia.dc.html",
         "prototipo_img": "proto-FichaFamilia-revelado-expanded-light-web-bko-ficha-familia-revelado.png",
         "diff_img": "diff-web-bko-ficha-familia-revelado-expanded.png",
-        "ssim": 0.9834,
+        "ssim": 0.9836,
         "layout": 0.9979,
-        "cor": 0.9996,
-        "conteudo": 0.4869,
-        "aderencia": 0.991,
+        "cor": 0.9997,
+        "conteudo": 0.4908,
+        "aderencia": 0.9911,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:34:15"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:04:19"
       },
       {
         "arquivo": "web-bko-ficha-familia-revelado-large.png",
@@ -36764,17 +36797,17 @@
         "prototipo": "05-design/telas/3-aprovado/backoffice/FichaFamilia/FichaFamilia.dc.html",
         "prototipo_img": "proto-FichaFamilia-revelado-large-light-web-bko-ficha-familia-revelado.png",
         "diff_img": "diff-web-bko-ficha-familia-revelado-large.png",
-        "ssim": 0.981,
+        "ssim": 0.9812,
         "layout": 0.9977,
         "cor": 0.9998,
-        "conteudo": 0.4913,
-        "aderencia": 0.9898,
+        "conteudo": 0.4955,
+        "aderencia": 0.9899,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:34:17"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:04:22"
       },
       {
         "arquivo": "web-bko-ficha-familia-revelar-expanded.png",
@@ -36790,14 +36823,14 @@
         "ssim": 0.9908,
         "layout": 0.9989,
         "cor": 0.9984,
-        "conteudo": 0.5478,
-        "aderencia": 0.9947,
+        "conteudo": 0.5512,
+        "aderencia": 0.9948,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:35:18"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:04:24"
       },
       {
         "arquivo": "web-bko-ficha-familia-revelar-large.png",
@@ -36812,15 +36845,15 @@
         "diff_img": "diff-web-bko-ficha-familia-revelar-large.png",
         "ssim": 0.9869,
         "layout": 0.9991,
-        "cor": 0.9994,
-        "conteudo": 0.4769,
+        "cor": 0.9993,
+        "conteudo": 0.4789,
         "aderencia": 0.9931,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:35:20"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:04:26"
       },
       {
         "arquivo": "web-bko-ficha-familia-sem-administrador-expanded.png",
@@ -36833,17 +36866,17 @@
         "prototipo": "05-design/telas/3-aprovado/backoffice/FichaFamilia/FichaFamilia.dc.html",
         "prototipo_img": "proto-FichaFamilia-semAdministrador-expanded-light-web-bko-ficha-familia-sem-administrador.png",
         "diff_img": "diff-web-bko-ficha-familia-sem-administrador-expanded.png",
-        "ssim": 0.9871,
+        "ssim": 0.9872,
         "layout": 0.9982,
         "cor": 0.9995,
-        "conteudo": 0.4414,
-        "aderencia": 0.9929,
+        "conteudo": 0.4454,
+        "aderencia": 0.993,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:35:22"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:04:28"
       },
       {
         "arquivo": "web-bko-ficha-familia-sem-administrador-large.png",
@@ -36856,17 +36889,17 @@
         "prototipo": "05-design/telas/3-aprovado/backoffice/FichaFamilia/FichaFamilia.dc.html",
         "prototipo_img": "proto-FichaFamilia-semAdministrador-large-light-web-bko-ficha-familia-sem-administrador.png",
         "diff_img": "diff-web-bko-ficha-familia-sem-administrador-large.png",
-        "ssim": 0.983,
+        "ssim": 0.9832,
         "layout": 0.9979,
         "cor": 0.9997,
-        "conteudo": 0.4647,
-        "aderencia": 0.9908,
+        "conteudo": 0.469,
+        "aderencia": 0.9909,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:35:24"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:04:30"
       },
       {
         "arquivo": "web-bko-ficha-usuario-ficha-expanded.png",
@@ -36879,17 +36912,17 @@
         "prototipo": "05-design/telas/3-aprovado/backoffice/FichaUsuario/FichaUsuario.dc.html",
         "prototipo_img": "proto-FichaUsuario-ficha-expanded-light-web-bko-ficha-usuario-ficha.png",
         "diff_img": "diff-web-bko-ficha-usuario-ficha-expanded.png",
-        "ssim": 0.9837,
+        "ssim": 0.9839,
         "layout": 0.9975,
         "cor": 0.9998,
-        "conteudo": 0.3121,
-        "aderencia": 0.991,
+        "conteudo": 0.316,
+        "aderencia": 0.9911,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:36:08"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:05:19"
       },
       {
         "arquivo": "web-bko-ficha-usuario-ficha-large.png",
@@ -36902,17 +36935,17 @@
         "prototipo": "05-design/telas/3-aprovado/backoffice/FichaUsuario/FichaUsuario.dc.html",
         "prototipo_img": "proto-FichaUsuario-ficha-large-light-web-bko-ficha-usuario-ficha.png",
         "diff_img": "diff-web-bko-ficha-usuario-ficha-large.png",
-        "ssim": 0.9643,
+        "ssim": 0.965,
         "layout": 0.9954,
         "cor": 0.9997,
-        "conteudo": 0.209,
-        "aderencia": 0.9807,
+        "conteudo": 0.2132,
+        "aderencia": 0.9811,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:36:10"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:05:21"
       },
       {
         "arquivo": "web-bko-ficha-usuario-linha-do-tempo-expanded.png",
@@ -36925,17 +36958,17 @@
         "prototipo": "05-design/telas/3-aprovado/backoffice/FichaUsuario/FichaUsuario.dc.html",
         "prototipo_img": "proto-FichaUsuario-linhaDoTempo-expanded-light-web-bko-ficha-usuario-linha-do-tempo.png",
         "diff_img": "diff-web-bko-ficha-usuario-linha-do-tempo-expanded.png",
-        "ssim": 0.9484,
+        "ssim": 0.9489,
         "layout": 0.9974,
         "cor": 0.9998,
-        "conteudo": 0.3717,
-        "aderencia": 0.9734,
+        "conteudo": 0.3756,
+        "aderencia": 0.9737,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:36:12"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:05:23"
       },
       {
         "arquivo": "web-bko-ficha-usuario-linha-do-tempo-filtrada-expanded.png",
@@ -36948,17 +36981,17 @@
         "prototipo": "05-design/telas/3-aprovado/backoffice/FichaUsuario/FichaUsuario.dc.html",
         "prototipo_img": "proto-FichaUsuario-linhaDoTempoFiltrada-expanded-light-web-bko-ficha-usuario-linha-do-tempo-filtrada.png",
         "diff_img": "diff-web-bko-ficha-usuario-linha-do-tempo-filtrada-expanded.png",
-        "ssim": 0.9472,
-        "layout": 0.9969,
+        "ssim": 0.9478,
+        "layout": 0.997,
         "cor": 0.9997,
-        "conteudo": 0.3165,
-        "aderencia": 0.9726,
+        "conteudo": 0.3205,
+        "aderencia": 0.9729,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:36:14"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:05:25"
       },
       {
         "arquivo": "web-bko-ficha-usuario-linha-do-tempo-filtrada-large.png",
@@ -36971,17 +37004,17 @@
         "prototipo": "05-design/telas/3-aprovado/backoffice/FichaUsuario/FichaUsuario.dc.html",
         "prototipo_img": "proto-FichaUsuario-linhaDoTempoFiltrada-large-light-web-bko-ficha-usuario-linha-do-tempo-filtrada.png",
         "diff_img": "diff-web-bko-ficha-usuario-linha-do-tempo-filtrada-large.png",
-        "ssim": 0.9365,
-        "layout": 0.9953,
+        "ssim": 0.9377,
+        "layout": 0.9954,
         "cor": 0.9997,
-        "conteudo": 0.2289,
-        "aderencia": 0.9668,
+        "conteudo": 0.2332,
+        "aderencia": 0.9674,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:36:16"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:05:27"
       },
       {
         "arquivo": "web-bko-ficha-usuario-linha-do-tempo-large.png",
@@ -36994,17 +37027,17 @@
         "prototipo": "05-design/telas/3-aprovado/backoffice/FichaUsuario/FichaUsuario.dc.html",
         "prototipo_img": "proto-FichaUsuario-linhaDoTempo-large-light-web-bko-ficha-usuario-linha-do-tempo.png",
         "diff_img": "diff-web-bko-ficha-usuario-linha-do-tempo-large.png",
-        "ssim": 0.939,
-        "layout": 0.9959,
+        "ssim": 0.94,
+        "layout": 0.996,
         "cor": 0.9998,
-        "conteudo": 0.2627,
-        "aderencia": 0.9682,
+        "conteudo": 0.2669,
+        "aderencia": 0.9687,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:36:18"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:05:29"
       },
       {
         "arquivo": "web-bko-ficha-usuario-motivo-expanded.png",
@@ -37015,19 +37048,19 @@
         "tamanho": "expanded",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/FichaUsuario/FichaUsuario.dc.html",
-        "prototipo_img": "proto-FichaUsuario-motivo-expanded-light-web-bko-ficha-usuario-motivo.png",
+        "prototipo_img": "proto-FichaUsuario-motivo-expanded-light-web.png",
         "diff_img": "diff-web-bko-ficha-usuario-motivo-expanded.png",
-        "ssim": 0.9909,
+        "ssim": 0.991,
         "layout": 0.9981,
-        "cor": 0.9976,
-        "conteudo": 0.3298,
-        "aderencia": 0.9944,
+        "cor": 0.9975,
+        "conteudo": 0.3332,
+        "aderencia": 0.9945,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:36:20"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:05:31"
       },
       {
         "arquivo": "web-bko-ficha-usuario-motivo-large.png",
@@ -37038,19 +37071,19 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/FichaUsuario/FichaUsuario.dc.html",
-        "prototipo_img": "proto-FichaUsuario-motivo-large-light-web-bko-ficha-usuario-motivo.png",
+        "prototipo_img": "proto-FichaUsuario-motivo-large-light-web.png",
         "diff_img": "diff-web-bko-ficha-usuario-motivo-large.png",
-        "ssim": 0.9787,
+        "ssim": 0.9789,
         "layout": 0.9981,
         "cor": 0.9972,
-        "conteudo": 0.2315,
-        "aderencia": 0.9882,
+        "conteudo": 0.2335,
+        "aderencia": 0.9883,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "bb4aea2be8",
-        "comparado_em": "2026-12-25T05:36:22"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:05:33"
       },
       {
         "arquivo": "web-bko-lotes-aplicado-expanded.png",
@@ -37567,19 +37600,19 @@
         "tamanho": "expanded",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
-        "prototipo_img": "proto-Operadores-convidado-expanded-light-web-bko-operadores-convidado.png",
+        "prototipo_img": "proto-Operadores-convidado-expanded-light-web.png",
         "diff_img": "diff-web-bko-operadores-convidado-expanded.png",
-        "ssim": 0.9605,
+        "ssim": 0.9608,
         "layout": 0.9985,
         "cor": 0.9957,
-        "conteudo": 0.5142,
-        "aderencia": 0.9789,
+        "conteudo": 0.5186,
+        "aderencia": 0.9791,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:14:04"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:05:35"
       },
       {
         "arquivo": "web-bko-operadores-convidado-large.png",
@@ -37590,19 +37623,19 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
-        "prototipo_img": "proto-Operadores-convidado-large-light-web-bko-operadores-convidado.png",
+        "prototipo_img": "proto-Operadores-convidado-large-light-web.png",
         "diff_img": "diff-web-bko-operadores-convidado-large.png",
-        "ssim": 0.9575,
+        "ssim": 0.9579,
         "layout": 0.9976,
-        "cor": 0.9968,
-        "conteudo": 0.4236,
-        "aderencia": 0.9774,
+        "cor": 0.9969,
+        "conteudo": 0.4278,
+        "aderencia": 0.9776,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:14:06"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:05:37"
       },
       {
         "arquivo": "web-bko-operadores-convidar-expanded.png",
@@ -37613,19 +37646,19 @@
         "tamanho": "expanded",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
-        "prototipo_img": "proto-Operadores-convidar-expanded-light-web-bko-operadores-convidar.png",
+        "prototipo_img": "proto-Operadores-convidar-expanded-light-web.png",
         "diff_img": "diff-web-bko-operadores-convidar-expanded.png",
         "ssim": 0.9945,
         "layout": 0.999,
         "cor": 0.9986,
-        "conteudo": 0.5943,
+        "conteudo": 0.5969,
         "aderencia": 0.9967,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:14:08"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:05:39"
       },
       {
         "arquivo": "web-bko-operadores-convidar-large.png",
@@ -37636,19 +37669,19 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
-        "prototipo_img": "proto-Operadores-convidar-large-light-web-bko-operadores-convidar.png",
+        "prototipo_img": "proto-Operadores-convidar-large-light-web.png",
         "diff_img": "diff-web-bko-operadores-convidar-large.png",
         "ssim": 0.9888,
-        "layout": 0.999,
+        "layout": 0.9991,
         "cor": 0.9983,
-        "conteudo": 0.4518,
-        "aderencia": 0.9937,
+        "conteudo": 0.4541,
+        "aderencia": 0.9938,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:14:09"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:05:41"
       },
       {
         "arquivo": "web-bko-operadores-desativado-expanded.png",
@@ -37659,19 +37692,19 @@
         "tamanho": "expanded",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
-        "prototipo_img": "proto-Operadores-desativado-expanded-light-web-bko-operadores-desativado.png",
+        "prototipo_img": "proto-Operadores-desativado-expanded-light-web.png",
         "diff_img": "diff-web-bko-operadores-desativado-expanded.png",
-        "ssim": 0.9626,
-        "layout": 0.9985,
-        "cor": 0.996,
-        "conteudo": 0.5444,
-        "aderencia": 0.9801,
+        "ssim": 0.9629,
+        "layout": 0.9986,
+        "cor": 0.9961,
+        "conteudo": 0.5488,
+        "aderencia": 0.9802,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:14:11"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:06:25"
       },
       {
         "arquivo": "web-bko-operadores-desativado-large.png",
@@ -37682,19 +37715,19 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
-        "prototipo_img": "proto-Operadores-desativado-large-light-web-bko-operadores-desativado.png",
+        "prototipo_img": "proto-Operadores-desativado-large-light-web.png",
         "diff_img": "diff-web-bko-operadores-desativado-large.png",
-        "ssim": 0.9595,
-        "layout": 0.9976,
-        "cor": 0.9971,
-        "conteudo": 0.4447,
-        "aderencia": 0.9785,
+        "ssim": 0.9599,
+        "layout": 0.9977,
+        "cor": 0.9972,
+        "conteudo": 0.4488,
+        "aderencia": 0.9787,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:14:13"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:06:27"
       },
       {
         "arquivo": "web-bko-operadores-desativar-expanded.png",
@@ -37705,19 +37738,19 @@
         "tamanho": "expanded",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
-        "prototipo_img": "proto-Operadores-desativar-expanded-light-web-bko-operadores-desativar.png",
+        "prototipo_img": "proto-Operadores-desativar-expanded-light-web.png",
         "diff_img": "diff-web-bko-operadores-desativar-expanded.png",
         "ssim": 0.9941,
         "layout": 0.9989,
-        "cor": 0.9984,
-        "conteudo": 0.5419,
+        "cor": 0.9983,
+        "conteudo": 0.5446,
         "aderencia": 0.9964,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:14:15"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:06:29"
       },
       {
         "arquivo": "web-bko-operadores-desativar-large.png",
@@ -37728,19 +37761,19 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
-        "prototipo_img": "proto-Operadores-desativar-large-light-web-bko-operadores-desativar.png",
+        "prototipo_img": "proto-Operadores-desativar-large-light-web.png",
         "diff_img": "diff-web-bko-operadores-desativar-large.png",
-        "ssim": 0.9877,
+        "ssim": 0.9878,
         "layout": 0.999,
         "cor": 0.9983,
-        "conteudo": 0.426,
-        "aderencia": 0.9932,
+        "conteudo": 0.4283,
+        "aderencia": 0.9933,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:14:17"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:06:31"
       },
       {
         "arquivo": "web-bko-operadores-lista-expanded.png",
@@ -37751,19 +37784,19 @@
         "tamanho": "expanded",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
-        "prototipo_img": "proto-Operadores-lista-expanded-light-web-bko-operadores-lista.png",
+        "prototipo_img": "proto-Operadores-lista-expanded-light-web.png",
         "diff_img": "diff-web-bko-operadores-lista-expanded.png",
-        "ssim": 0.972,
+        "ssim": 0.9722,
         "layout": 0.9984,
         "cor": 0.9997,
-        "conteudo": 0.5058,
-        "aderencia": 0.9855,
+        "conteudo": 0.5102,
+        "aderencia": 0.9856,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:14:19"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:06:32"
       },
       {
         "arquivo": "web-bko-operadores-lista-large.png",
@@ -37774,19 +37807,19 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
-        "prototipo_img": "proto-Operadores-lista-large-light-web-bko-operadores-lista.png",
+        "prototipo_img": "proto-Operadores-lista-large-light-web.png",
         "diff_img": "diff-web-bko-operadores-lista-large.png",
-        "ssim": 0.9643,
+        "ssim": 0.9646,
         "layout": 0.9976,
         "cor": 0.9998,
-        "conteudo": 0.4064,
-        "aderencia": 0.9814,
+        "conteudo": 0.4105,
+        "aderencia": 0.9816,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:14:21"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:06:34"
       },
       {
         "arquivo": "web-bko-operadores-mudar-papel-expanded.png",
@@ -37797,19 +37830,19 @@
         "tamanho": "expanded",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
-        "prototipo_img": "proto-Operadores-mudarPapel-expanded-light-web-bko-operadores-mudar-papel.png",
+        "prototipo_img": "proto-Operadores-mudarPapel-expanded-light-web.png",
         "diff_img": "diff-web-bko-operadores-mudar-papel-expanded.png",
         "ssim": 0.9944,
         "layout": 0.9989,
-        "cor": 0.9986,
-        "conteudo": 0.5902,
+        "cor": 0.9985,
+        "conteudo": 0.5929,
         "aderencia": 0.9966,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:14:23"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:06:36"
       },
       {
         "arquivo": "web-bko-operadores-mudar-papel-large.png",
@@ -37820,19 +37853,19 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
-        "prototipo_img": "proto-Operadores-mudarPapel-large-light-web-bko-operadores-mudar-papel.png",
+        "prototipo_img": "proto-Operadores-mudarPapel-large-light-web.png",
         "diff_img": "diff-web-bko-operadores-mudar-papel-large.png",
-        "ssim": 0.9882,
+        "ssim": 0.9883,
         "layout": 0.999,
         "cor": 0.9982,
-        "conteudo": 0.432,
-        "aderencia": 0.9934,
+        "conteudo": 0.4343,
+        "aderencia": 0.9935,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:14:25"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:06:39"
       },
       {
         "arquivo": "web-bko-operadores-papel-mudado-expanded.png",
@@ -37843,19 +37876,19 @@
         "tamanho": "expanded",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
-        "prototipo_img": "proto-Operadores-papelMudado-expanded-light-web-bko-operadores-papel-mudado.png",
+        "prototipo_img": "proto-Operadores-papelMudado-expanded-light-web.png",
         "diff_img": "diff-web-bko-operadores-papel-mudado-expanded.png",
-        "ssim": 0.9631,
+        "ssim": 0.9634,
         "layout": 0.9986,
         "cor": 0.9962,
-        "conteudo": 0.5609,
-        "aderencia": 0.9804,
+        "conteudo": 0.5653,
+        "aderencia": 0.9805,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:14:27"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:06:40"
       },
       {
         "arquivo": "web-bko-operadores-papel-mudado-large.png",
@@ -37866,19 +37899,19 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
-        "prototipo_img": "proto-Operadores-papelMudado-large-light-web-bko-operadores-papel-mudado.png",
+        "prototipo_img": "proto-Operadores-papelMudado-large-light-web.png",
         "diff_img": "diff-web-bko-operadores-papel-mudado-large.png",
-        "ssim": 0.9601,
+        "ssim": 0.9604,
         "layout": 0.9977,
-        "cor": 0.9972,
-        "conteudo": 0.456,
-        "aderencia": 0.9788,
+        "cor": 0.9973,
+        "conteudo": 0.4601,
+        "aderencia": 0.979,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:14:29"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:06:42"
       },
       {
         "arquivo": "web-bko-operadores-redefinido-expanded.png",
@@ -37889,19 +37922,19 @@
         "tamanho": "expanded",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
-        "prototipo_img": "proto-Operadores-redefinido-expanded-light-web-bko-operadores-redefinido.png",
+        "prototipo_img": "proto-Operadores-redefinido-expanded-light-web.png",
         "diff_img": "diff-web-bko-operadores-redefinido-expanded.png",
-        "ssim": 0.9629,
+        "ssim": 0.9632,
         "layout": 0.9986,
-        "cor": 0.996,
-        "conteudo": 0.557,
-        "aderencia": 0.9803,
+        "cor": 0.9961,
+        "conteudo": 0.5614,
+        "aderencia": 0.9804,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:14:31"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:06:44"
       },
       {
         "arquivo": "web-bko-operadores-redefinido-large.png",
@@ -37912,19 +37945,19 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
-        "prototipo_img": "proto-Operadores-redefinido-large-light-web-bko-operadores-redefinido.png",
+        "prototipo_img": "proto-Operadores-redefinido-large-light-web.png",
         "diff_img": "diff-web-bko-operadores-redefinido-large.png",
-        "ssim": 0.9606,
+        "ssim": 0.961,
         "layout": 0.9977,
         "cor": 0.9971,
-        "conteudo": 0.4569,
-        "aderencia": 0.979,
+        "conteudo": 0.4611,
+        "aderencia": 0.9792,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:14:33"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:06:46"
       },
       {
         "arquivo": "web-bko-operadores-redefinir-expanded.png",
@@ -37935,19 +37968,19 @@
         "tamanho": "expanded",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
-        "prototipo_img": "proto-Operadores-redefinir-expanded-light-web-bko-operadores-redefinir.png",
+        "prototipo_img": "proto-Operadores-redefinir-expanded-light-web.png",
         "diff_img": "diff-web-bko-operadores-redefinir-expanded.png",
         "ssim": 0.9942,
         "layout": 0.9989,
-        "cor": 0.9984,
-        "conteudo": 0.5626,
+        "cor": 0.9983,
+        "conteudo": 0.5653,
         "aderencia": 0.9964,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:14:35"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:07:03"
       },
       {
         "arquivo": "web-bko-operadores-redefinir-large.png",
@@ -37958,19 +37991,19 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
-        "prototipo_img": "proto-Operadores-redefinir-large-light-web-bko-operadores-redefinir.png",
+        "prototipo_img": "proto-Operadores-redefinir-large-light-web.png",
         "diff_img": "diff-web-bko-operadores-redefinir-large.png",
         "ssim": 0.988,
         "layout": 0.999,
         "cor": 0.9983,
-        "conteudo": 0.4382,
-        "aderencia": 0.9933,
+        "conteudo": 0.4405,
+        "aderencia": 0.9934,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:14:37"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:07:05"
       },
       {
         "arquivo": "web-bko-operadores-sem-permissao-expanded.png",
@@ -37981,7 +38014,7 @@
         "tamanho": "expanded",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
-        "prototipo_img": "proto-Operadores-semPermissao-expanded-light-web-bko-operadores-sem-permissao.png",
+        "prototipo_img": "proto-Operadores-semPermissao-expanded-light-web.png",
         "diff_img": "diff-web-bko-operadores-sem-permissao-expanded.png",
         "ssim": 0.9414,
         "layout": 0.9908,
@@ -37992,8 +38025,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:14:38"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:07:07"
       },
       {
         "arquivo": "web-bko-operadores-sem-permissao-large.png",
@@ -38004,7 +38037,7 @@
         "tamanho": "large",
         "tema": "claro",
         "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
-        "prototipo_img": "proto-Operadores-semPermissao-large-light-web-bko-operadores-sem-permissao.png",
+        "prototipo_img": "proto-Operadores-semPermissao-large-light-web.png",
         "diff_img": "diff-web-bko-operadores-sem-permissao-large.png",
         "ssim": 0.9753,
         "layout": 0.9878,
@@ -38015,8 +38048,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "b6be2b451",
-        "comparado_em": "2026-12-25T02:14:40"
+        "sha": "56629f0dc5",
+        "comparado_em": "2026-12-25T06:07:09"
       },
       {
         "arquivo": "web-bko-trilha-exportar-expanded.png",
@@ -38716,7 +38749,7 @@
       "id": "05/acesso-de-operadores",
       "completos": 0,
       "total": 9,
-      "faltam": 84
+      "faltam": 83
     },
     {
       "id": "05/acesso-mcp-de-membros",
@@ -38728,43 +38761,43 @@
       "id": "05/acoes-de-familia",
       "completos": 0,
       "total": 9,
-      "faltam": 190
+      "faltam": 189
     },
     {
       "id": "05/api-de-gestao",
       "completos": 0,
       "total": 9,
-      "faltam": 111
+      "faltam": 110
     },
     {
       "id": "05/gestao-de-catalogo-base",
       "completos": 0,
       "total": 8,
-      "faltam": 62
+      "faltam": 82
     },
     {
       "id": "05/servidor-mcp",
       "completos": 0,
       "total": 8,
-      "faltam": 43
+      "faltam": 51
     },
     {
       "id": "05/trilha-de-auditoria",
       "completos": 0,
       "total": 3,
-      "faltam": 43
+      "faltam": 50
     },
     {
       "id": "05/uso-do-assistente",
       "completos": 0,
       "total": 8,
-      "faltam": 72
+      "faltam": 101
     },
     {
       "id": "05/visao-do-usuario-e-da-familia",
       "completos": 0,
       "total": 6,
-      "faltam": 86
+      "faltam": 85
     }
   ]
 }
