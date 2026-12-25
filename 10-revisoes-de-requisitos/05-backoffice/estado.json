@@ -6177,6 +6177,76 @@
           "hash": "854aba11246f945c",
           "hash_anterior": "f6a46cff4ec897f1",
           "feedback": "correção mecânica (DEC-054: junção com a main, cada texto mudou de um lado só); DIV-1210"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado na r25 (DEC-1710)",
+          "divergencias": [
+            "DIV-1711"
+          ],
+          "hash": "1b57f16c89c956e7",
+          "hash_anterior": "f2644a5d6b7d966b",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado na r25 (DEC-1710)); DIV-1711"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os do RF-ALI-ALIMENTO-020 (DEC-1710) e os da main",
+          "divergencias": [
+            "DIV-1711"
+          ],
+          "hash": "b8cbe74f95893f5b",
+          "hash_anterior": "c77f178724b5cbae",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os do RF-ALI-ALIMENTO-020 (DEC-1710) e os da main); DIV-1711"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os do RF-ALI-ALIMENTO-020 (DEC-1710) e os da main",
+          "divergencias": [
+            "DIV-1711"
+          ],
+          "hash": "e2b9f0c0668e7c3b",
+          "hash_anterior": "d5c85b8443c1955c",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os do RF-ALI-ALIMENTO-020 (DEC-1710) e os da main); DIV-1711"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os do RF-ALI-ALIMENTO-020 (DEC-1710) e os da main",
+          "divergencias": [
+            "DIV-1711"
+          ],
+          "hash": "ca6a05bb70456955",
+          "hash_anterior": "f6a46cff4ec897f1",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os do RF-ALI-ALIMENTO-020 (DEC-1710) e os da main); DIV-1711"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o merge junta textos já aprovados, os do RF-ALI-ALIMENTO-020 (DEC-1710) e os da main",
+          "divergencias": [
+            "DIV-1711"
+          ],
+          "hash": "32f53d55535bbc38",
+          "hash_anterior": "854aba11246f945c",
+          "feedback": "correção mecânica (DEC-054: o merge junta textos já aprovados, os do RF-ALI-ALIMENTO-020 (DEC-1710) e os da main); DIV-1711"
         }
       ],
       "decisao": "aprovado",
@@ -6184,7 +6254,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "854aba11246f945c"
+      "hash": "32f53d55535bbc38"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",

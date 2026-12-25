@@ -104,6 +104,8 @@ export interface FoodDetail {
   readonly notForDiets?: readonly string[];
   readonly verified: boolean;
   readonly barcode?: string | null;
+  /** Where the data came from; a family copy keeps it, and a food the family registered has none (RN-ALI-ALIMENTO-022 f). */
+  readonly dataSource?: 'usda' | 'open-food-facts';
   /** Meals the family marked for the generated menu, on a base item too; none is "Não usado" (RN-ALI-ALIMENTO-021). */
   readonly menuMeals?: readonly MenuMealId[];
   readonly createdBy?: string;
