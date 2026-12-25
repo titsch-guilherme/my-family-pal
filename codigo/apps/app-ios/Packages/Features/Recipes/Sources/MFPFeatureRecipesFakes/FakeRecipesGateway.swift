@@ -2,8 +2,9 @@ import Foundation
 import MFPCommon
 import MFPFeatureRecipes
 
-/// Who uses the fake: the adult Guilherme, the dependent Lia, or an adult whose family has no recipes yet.
-public enum FakeRecipesPersona: Sendable { case adult, dependent, emptyFamily }
+/// Who uses the fake: the adult Guilherme, the dependent Lia, an adult whose family has no recipes yet, or the family whose
+/// curry has flexible chicken and rice (prototype `detalheFlexivel`, RF-ALI-RECEITA-012).
+public enum FakeRecipesPersona: Sendable { case adult, dependent, emptyFamily, flexible }
 
 /// State of the fake (the same example family as the web-app fake). Tests read and change it.
 public struct FakeRecipesState: Sendable {
@@ -30,6 +31,11 @@ public struct FakeRecipesState: Sendable {
             ? RecipesContext(familyId: Self.family, memberId: "lia", displayName: "Lia", canEdit: false)
             : RecipesContext(familyId: Self.family, memberId: "guilherme", displayName: "Guilherme", canEdit: true)
         recipes = persona == .emptyFamily ? [] : FakeRecipesData.recipes
+        if persona == .flexible, let curry = recipes.firstIndex(where: { $0.recipeId == Self.menuRecipe }) {
+            for i in recipes[curry].ingredients.indices where ["alimento-peito-de-frango", "alimento-arroz-branco-cru"].contains(recipes[curry].ingredients[i].foodId) {
+                recipes[curry].ingredients[i].flexible = true
+            }
+        }
         // The family of the prototype already has the rice (badge "Na família"), though its list does not show it: here the
         // button opens one of the four recipes of the list, as in the web-app's fake.
         if persona != .emptyFamily, let rice = appRecipes.firstIndex(where: { $0.recipe.recipeId == "receita-arroz-branco-soltinho" }) {
@@ -110,7 +116,8 @@ public actor FakeRecipesGateway: RecipesGateway {
         guard let m = fakeMeasures(f).first(where: { $0.measureId == i.measureId }) else { throw fail("invalid-measure") }
         let (base, values) = RecipeRules.ingredientValues(f, m, quantity: i.quantity)
         return RecipeIngredient(foodId: f.foodId, name: f.name, quantity: i.quantity, values: values, measureId: m.measureId,
-                                measureName: m.name ?? m.kind, baseAmount: base, liquid: f.liquid, allergens: f.allergens)
+                                measureName: m.name ?? m.kind, baseAmount: base, liquid: f.liquid, allergens: f.allergens,
+                                flexible: i.flexible && f.per100.kcal > 0)
     }
 
     private func derive(_ r: RecipeDetail) -> RecipeDetail {

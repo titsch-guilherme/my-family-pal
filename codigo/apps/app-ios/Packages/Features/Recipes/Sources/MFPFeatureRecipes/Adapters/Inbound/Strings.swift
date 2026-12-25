@@ -145,4 +145,8 @@ enum T {
     static var recipesViewInFamily: String { pick("Ver na família", "View in family") }
     static var recipesAddedToFamily: String { pick("Adicionada à família", "Added to the family") }
     static var recipesViewFromApp: String { pick("Ver receitas do app", "See recipes from the app") }
+    static var recipesFlexibleQuantity: String { pick("Quantidade flexível", "Flexible amount") }
+    static var recipesFlexibleQuantityHint: String { pick("O cardápio pode aumentar ou diminuir este ingrediente para chegar à meta de cada pessoa. Os outros ficam como na receita.", "The menu can increase or decrease this ingredient to reach each person's target. The others stay as in the recipe.") }
+    static var recipesFlexible: String { pick("Flexível", "Flexible") }
+    static var recipesFlexibleNote: String { pick("O cardápio ajusta os flexíveis à meta de cada pessoa. Aqui estão as quantidades da receita.", "The menu adjusts the flexible ones to each person's target. These are the recipe's amounts.") }
 }

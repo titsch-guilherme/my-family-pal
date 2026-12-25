@@ -273,6 +273,8 @@ public struct RecipePageDTO: Codable, Equatable, Sendable { public let items: [R
 public struct RecipeIngredientDTO: Codable, Equatable, Sendable {
     public let foodId: String, measureId: String?, name: String, measureName: String?, quantity: Double, values: MacrosDTO
     public let baseAmount: Double?, baseUnit: String?, allergens: [String]?
+    /// The menu may change its quantity to reach each member's target (RN-ALI-RECEITA-014).
+    public let flexible: Bool?
 }
 
 public struct RecipeDetailDTO: Codable, Equatable, Sendable {
@@ -298,8 +300,10 @@ public struct AddRecipeToFamilyBody: Codable, Equatable, Sendable {
 }
 
 public struct IngredientInputDTO: Codable, Equatable, Sendable {
-    public let foodId: String, measureId: String, quantity: Double
-    public init(foodId: String, measureId: String, quantity: Double) { self.foodId = foodId; self.measureId = measureId; self.quantity = quantity }
+    public let foodId: String, measureId: String, quantity: Double, flexible: Bool
+    public init(foodId: String, measureId: String, quantity: Double, flexible: Bool = false) {
+        self.foodId = foodId; self.measureId = measureId; self.quantity = quantity; self.flexible = flexible
+    }
 }
 
 public struct CreateRecipeBody: Codable, Equatable, Sendable {

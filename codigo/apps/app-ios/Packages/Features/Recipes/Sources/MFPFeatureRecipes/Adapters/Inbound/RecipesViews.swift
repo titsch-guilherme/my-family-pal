@@ -308,8 +308,9 @@ struct RecipeDetailView: View {
         let r = c.recipe
         Panel {
             PanelHeading(T.recipesIngredients)
+            if r.ingredients.contains(where: \.flexible) { Note(T.recipesFlexibleNote) }
             VStack(spacing: MfpSpace.s2) {
-                ForEach(r.ingredients) { i in IngredientRow(ingredient: i) { model.ingredient = i } }
+                ForEach(r.ingredients) { i in IngredientRow(ingredient: i, badge: true) { model.ingredient = i } }
             }
         }
         if let instructions = r.instructions, !instructions.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {

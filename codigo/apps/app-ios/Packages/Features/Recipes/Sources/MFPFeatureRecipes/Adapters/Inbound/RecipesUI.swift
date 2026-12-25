@@ -203,6 +203,8 @@ struct PanelHeading: View {
 /// A tappable row: the design system ListItem with the kcal on the right.
 struct IngredientRow: View {
     let ingredient: RecipeIngredient
+    /// "Flexível", on the family's recipe (RF-ALI-RECEITA-012).
+    var badge = false
     /// nil: only read (a recipe of the app).
     var action: (() -> Void)?
     var body: some View {
@@ -213,6 +215,7 @@ struct IngredientRow: View {
         MfpListItem(ingredient.name, meta: RFmt.ingredientMeta(ingredient)) {
             EmptyView()
         } trailing: {
+            if ingredient.flexible, badge { MfpBadge(T.recipesFlexible, tone: .info) }
             Text("\(RFmt.kcal(ingredient.values.kcal)) kcal").font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
         }
     }

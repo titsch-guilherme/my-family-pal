@@ -86,6 +86,20 @@ import UIKit
         try await formulario("receitas-ingrediente", m)
     }
 
+    @Test("[RF-ALI-RECEITA-012] receitas-ingrediente-flexivel")
+    func receitasIngredienteFlexivel() async throws {
+        let m = await RecipesWorld().form()
+        m.openSearch()
+        await m.search("arroz")
+        if let f = m.foods?.value?.first(where: { $0.name == "Arroz branco cru" }) { await m.chooseFood(f.foodId) }
+        m.quantity?.text = "1"
+        m.quantity?.flexible = true
+        try await formulario("receitas-ingrediente-flexivel", m)
+    }
+
+    @Test("[RF-ALI-RECEITA-012] receitas-detalhe-flexivel")
+    func receitasDetalheFlexivel() async throws { try await detalhe("receitas-detalhe-flexivel", await RecipesWorld(.flexible).detail()) }
+
     @Test("[RF-ALI-RECEITA-004] receitas-editar")
     func receitasEditar() async throws { try await formulario("receitas-editar", await RecipesWorld().form(RecipesWorld.curry)) }
 

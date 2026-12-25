@@ -200,8 +200,11 @@ public actor HTTPRecipesGateway: RecipesGateway {
     static func ingredients(_ list: [RecipeIngredientDTO]?) -> [RecipeIngredient] {
         (list ?? []).map {
             RecipeIngredient(foodId: $0.foodId, name: $0.name, quantity: $0.quantity, values: macros($0.values), measureId: $0.measureId,
-                             measureName: $0.measureName, baseAmount: $0.baseAmount, liquid: $0.baseUnit == "mL", allergens: $0.allergens ?? [])
+                             measureName: $0.measureName, baseAmount: $0.baseAmount, liquid: $0.baseUnit == "mL", allergens: $0.allergens ?? [],
+                             flexible: $0.flexible == true)
         }
     }
-    static func ingredient(_ i: IngredientInput) -> IngredientInputDTO { IngredientInputDTO(foodId: i.foodId, measureId: i.measureId, quantity: i.quantity) }
+    static func ingredient(_ i: IngredientInput) -> IngredientInputDTO {
+        IngredientInputDTO(foodId: i.foodId, measureId: i.measureId, quantity: i.quantity, flexible: i.flexible)
+    }
 }

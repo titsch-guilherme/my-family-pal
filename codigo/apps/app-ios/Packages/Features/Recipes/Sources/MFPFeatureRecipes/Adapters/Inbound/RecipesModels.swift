@@ -621,6 +621,8 @@ public struct IngredientQuantity: Equatable, Sendable {
     public let measures: [Measure]
     public var measureId: String
     public var text: String
+    /// "Quantidade flexível" (RF-ALI-RECEITA-012): a new ingredient comes fixed.
+    public var flexible: Bool
     public var tried = false
 
     public init(food: FoodDetail, editing: RecipeIngredient?, duplicate: Bool = false) {
@@ -630,6 +632,7 @@ public struct IngredientQuantity: Equatable, Sendable {
         let preferred = editing?.measureId ?? food.defaultMeasureId ?? (food.liquid ? "milliliter" : "gram")
         measureId = measures.contains { $0.measureId == preferred } ? preferred : measures[0].measureId
         text = editing.map { RFmt.num($0.quantity, 2) } ?? ""
+        flexible = editing?.flexible ?? false
     }
 
     public var measure: Measure { measures.first { $0.measureId == measureId } ?? measures[0] }
@@ -637,11 +640,14 @@ public struct IngredientQuantity: Equatable, Sendable {
     /// Grams (or mL) and values of the typed quantity.
     public var computed: (base: Double, values: Macros)? { quantity.map { RecipeRules.ingredientValues(food, measure, quantity: $0) } }
     public var invalid: Bool { tried && quantity == nil }
+    /// An ingredient without calories does not help with any target (RN-ALI-RECEITA-014).
+    public var canFlex: Bool { food.per100.kcal > 0 }
 
     public var ingredient: RecipeIngredient? {
         guard let q = quantity, let c = computed, !duplicate else { return nil }
         return RecipeIngredient(foodId: food.foodId, name: food.name, quantity: q, values: c.values, measureId: measureId,
-                                measureName: measure.name ?? measure.kind, baseAmount: c.base, liquid: food.liquid, allergens: food.allergens)
+                                measureName: measure.name ?? measure.kind, baseAmount: c.base, liquid: food.liquid, allergens: food.allergens,
+                                flexible: canFlex && flexible)
     }
 
     public static func == (a: Self, b: Self) -> Bool {
