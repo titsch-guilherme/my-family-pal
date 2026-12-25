@@ -525,18 +525,19 @@ fun MfpMealLog(
                 drawLine(c.borderStrong, Offset(0f, 0f), Offset(size.width, 0f), strokeWidth = size.height, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4f, 3f)))
             }
             Row(
-                Modifier.fillMaxWidth().background(c.bgSubtle).padding(horizontal = 16.dp, vertical = 10.dp),
+                // The small button draws 8 dp of touch target above and below the prototype's 40 px, inside its 10 px here; the text keeps the 10 px.
+                Modifier.fillMaxWidth().background(c.bgSubtle).padding(horizontal = 16.dp, vertical = if (plannedAction != null) 2.dp else 10.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(planned, style = sans(13f, 1.35f), color = c.textSecondary, modifier = Modifier.weight(1f))
+                Text(planned, style = sans(13f, 1.35f), color = c.textSecondary, modifier = Modifier.weight(1f).padding(vertical = if (plannedAction != null) 8.dp else 0.dp))
                 plannedAction?.invoke()
             }
         }
         if (actions != null) {
             Rule(c.borderDefault)
-            // The prototype's 8 px around 40 px buttons: the small buttons keep a 48 dp touch target and draw taller than the 40 px, so 1 dp here.
-            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 1.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { actions() }
+            // The prototype's 8 px around 40 px buttons: the small buttons keep a 48 dp touch target and draw taller than the 40 px, so none here.
+            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { actions() }
         }
     }
 }
