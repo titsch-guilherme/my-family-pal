@@ -29,8 +29,10 @@ import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpFieldKind
+import com.myfamilypal.core.designsystem.components.MfpList
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpModule
+import com.myfamilypal.core.designsystem.components.MfpPickerField
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
@@ -81,7 +83,7 @@ private fun MealEditor(s: MenuMealViewModel.State, vm: MenuMealViewModel, snackb
         snackbar,
         gap = 12.dp,
         dock = {
-            MfpActionDock {
+            MfpActionDock(nutri = true) {
                 // mfp-nutri-dock: the button fills the width on the phone; from 600 dp the dock puts it right, at least 280 wide.
                 MfpButton(
                     stringResource(R.string.menu_save),
@@ -126,7 +128,7 @@ private fun MealEditor(s: MenuMealViewModel.State, vm: MenuMealViewModel, snackb
             }
             Note(stringResource(R.string.menu_servings_hint))
         }
-        Column(Modifier.fillMaxWidth()) {
+        MfpList {
             SheetAction(null, stringResource(R.string.menu_swap_recipe)) { vm.loadRecipes(); sheet = MealSheet.Swap }
             SheetAction(null, stringResource(R.string.menu_repeat_other_days)) { sheet = MealSheet.Repeat }
             SheetAction(null, stringResource(R.string.menu_leave_empty), onClick = vm::clear)
@@ -138,7 +140,7 @@ private fun MealEditor(s: MenuMealViewModel.State, vm: MenuMealViewModel, snackb
             sheet = null
             vm.pick(r)
         }
-        MealSheet.Repeat -> RepeatMealSheet(s, busy, onClose = { sheet = null }) { dates -> vm.repeat(dates) { sheet = null } }
+        MealSheet.Repeat -> RepeatMealSheet(s, busy, onClose = { sheet = null }) { dates, meal -> vm.repeat(dates, meal) { sheet = null } }
         null -> Unit
     }
     confirm?.let { c ->
@@ -210,12 +212,14 @@ private fun SwapSheet(meal: Meal, vm: MenuMealViewModel, onClose: () -> Unit, on
     }
 }
 
-/** "Repetir o almoço de terça em": the other days of the week (RF-ALI-CARDAPIO-010), as the web. */
+/** "Repetir o almoço de terça em": the meal it goes to, its own at first, and the other days of the week
+ * (RF-ALI-CARDAPIO-010; prototype Cardapio, `duplicarRefeicao`). */
 @Composable
-private fun RepeatMealSheet(s: MenuMealViewModel.State, busy: Boolean, onClose: () -> Unit, onRepeat: (List<LocalDate>) -> Unit) {
+private fun RepeatMealSheet(s: MenuMealViewModel.State, busy: Boolean, onClose: () -> Unit, onRepeat: (List<LocalDate>, Meal) -> Unit) {
     val res = LocalContext.current.resources
     val days = MenuRules.weekDays(MenuRules.mondayOf(s.meal.date)).filter { it != s.meal.date }
     var picked by remember { mutableStateOf(listOf<LocalDate>()) }
+    var target by remember { mutableStateOf(s.meal.meal) }
     MfpSheet(
         onDismiss = onClose,
         title = stringResource(R.string.menu_repeat_meal_in, MenuFormat.mealInText(res, s.meal.meal), MenuFormat.weekdayInText(s.meal.date)),
@@ -223,13 +227,20 @@ private fun RepeatMealSheet(s: MenuMealViewModel.State, busy: Boolean, onClose: 
         busy = busy,
     ) {
         Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            MfpPickerField(
+                label = stringResource(R.string.nutrition_meal),
+                value = target.wire,
+                options = Meal.entries.map { it.wire to MenuFormat.mealName(res, it) },
+                onPick = { Meal.of(it)?.let { m -> target = m } },
+                closeLabel = stringResource(R.string.common_close),
+            )
             days.forEach { d ->
                 MfpCheckbox(MenuFormat.dayLong(res, d), d in picked, { on -> picked = if (on) (picked + d).sorted() else picked - d })
             }
             val n = maxOf(1, picked.size)
             MfpButton(
                 stringResource(if (picked.size <= 1) R.string.menu_repeat_in_days else R.string.menu_repeat_in_days_plural, n.toString()),
-                { onRepeat(picked) },
+                { onRepeat(picked, target) },
                 Modifier.fillMaxWidth(),
                 enabled = picked.isNotEmpty(),
                 busy = busy,

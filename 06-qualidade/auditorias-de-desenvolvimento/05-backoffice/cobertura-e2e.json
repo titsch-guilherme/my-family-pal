@@ -492,175 +492,200 @@
       "cenario": "C01",
       "titulo": "Busca por código de barras",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-cuidar-do-catalogo-base"
     },
     {
       "rf": "RF-BKO-CATBASE-001",
       "cenario": "C02",
       "titulo": "Filtros",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-cuidar-do-catalogo-base"
     },
     {
       "rf": "RF-BKO-CATBASE-001",
       "cenario": "C03",
       "titulo": "Exportar o resultado",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-cuidar-do-catalogo-base"
     },
     {
       "rf": "RF-BKO-CATBASE-002",
       "cenario": "C01",
       "titulo": "Prévia",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-cuidar-do-catalogo-base"
     },
     {
       "rf": "RF-BKO-CATBASE-002",
       "cenario": "C02",
       "titulo": "Antes e depois",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-cuidar-do-catalogo-base"
     },
     {
       "rf": "RF-BKO-CATBASE-002",
       "cenario": "C03",
       "titulo": "Nada muda na prévia",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-cuidar-do-catalogo-base"
     },
     {
       "rf": "RF-BKO-CATBASE-002",
       "cenario": "C04",
       "titulo": "Arquivo grande demais",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-cuidar-do-catalogo-base"
     },
     {
       "rf": "RF-BKO-CATBASE-002",
       "cenario": "C05",
       "titulo": "Fora do modelo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-cuidar-do-catalogo-base"
     },
     {
       "rf": "RF-BKO-CATBASE-003",
       "cenario": "C01",
       "titulo": "Aplicar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-cuidar-do-catalogo-base"
     },
     {
       "rf": "RF-BKO-CATBASE-003",
       "cenario": "C02",
       "titulo": "Relatório",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-cuidar-do-catalogo-base"
     },
     {
       "rf": "RF-BKO-CATBASE-003",
       "cenario": "C04",
       "titulo": "Catálogo mudou desde a prévia",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-cuidar-do-catalogo-base"
     },
     {
       "rf": "RF-BKO-CATBASE-003",
       "cenario": "C05",
       "titulo": "Aplicar de novo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-cuidar-do-catalogo-base"
     },
     {
       "rf": "RF-BKO-CATBASE-004",
       "cenario": "C01",
       "titulo": "Desativar em lote",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-cuidar-do-catalogo-base"
     },
     {
       "rf": "RF-BKO-CATBASE-004",
       "cenario": "C02",
       "titulo": "Verificar em lote",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-cuidar-do-catalogo-base"
     },
     {
       "rf": "RF-BKO-CATBASE-004",
       "cenario": "C03",
       "titulo": "Sem exclusão",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-cuidar-do-catalogo-base"
     },
     {
       "rf": "RF-BKO-CATBASE-005",
       "cenario": "C01",
       "titulo": "Corrigir",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-cuidar-do-catalogo-base"
     },
     {
       "rf": "RF-BKO-CATBASE-005",
       "cenario": "C02",
       "titulo": "Alimento já copiado pela família",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-cuidar-do-catalogo-base"
     },
     {
       "rf": "RF-BKO-CATBASE-005",
       "cenario": "C03",
       "titulo": "Selo cai ao editar valores",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-cuidar-do-catalogo-base"
     },
     {
       "rf": "RF-BKO-CATBASE-006",
       "cenario": "C01",
       "titulo": "Aprovar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-cuidar-do-catalogo-base"
     },
     {
       "rf": "RF-BKO-CATBASE-006",
       "cenario": "C02",
       "titulo": "Duplicata",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-cuidar-do-catalogo-base"
     },
     {
       "rf": "RF-BKO-CATBASE-006",
       "cenario": "C03",
       "titulo": "Sem identificação",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-cuidar-do-catalogo-base"
     },
     {
       "rf": "RF-BKO-CATBASE-007",
       "cenario": "C01",
       "titulo": "Desfazer",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-cuidar-do-catalogo-base"
     },
     {
       "rf": "RF-BKO-CATBASE-007",
       "cenario": "C02",
       "titulo": "Item mudou depois do lote",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-cuidar-do-catalogo-base"
     },
     {
       "rf": "RF-BKO-CATBASE-008",
       "cenario": "C01",
       "titulo": "Histórico do item",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-cuidar-do-catalogo-base"
     },
     {
       "rf": "RF-BKO-CATBASE-008",
       "cenario": "C02",
       "titulo": "Lista de lotes",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-cuidar-do-catalogo-base"
     },
     {
       "rf": "RF-BKO-MCP-007",
