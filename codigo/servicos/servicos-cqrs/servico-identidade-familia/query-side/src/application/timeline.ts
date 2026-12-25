@@ -24,6 +24,9 @@ export const createTimelineProjector = (timeline: TimelineStore) => async (event
   const owner = family ?? account;
   if (!entry || !owner) return 'ignored';
   await timeline.put(owner, entry);
+  // The queue does not keep the order: this event may come after the deletion. The mark is written before the entries are
+  // read to be deleted, and looked for after the entry is written, so one of the two always removes it.
+  if (await timeline.wasDeleted(owner)) await timeline.delete(owner);
   return 'applied';
 };
 
@@ -122,7 +125,9 @@ export const createTimelineQuery = ({ directory, timeline, trail, clock, devices
   const doneByTheTeam = async function* (about: string): AsyncGenerator<Item> {
     for await (const record of trail.about(about, before)) {
       // Real operators do not see what the test ones did (RN-BKO-ACESSO-011).
-      if (record.result === 'done' && !isConsultation(record.operation) && (record.test ?? false) === test) yield ofRecord(record);
+      const shown = record.result === 'done' && !isConsultation(record.operation) && (record.test ?? false) === test;
+      // What is not shown still comes out, found by no filter: it counts as read, and ends the page at 12 months.
+      yield shown ? ofRecord(record) : { ...ofRecord(record), types: [] };
     }
   };
   const owners: TimelineOwner[] = [...(family ? [{ familyId: family.familyId }] : []), ...accounts.map((id) => ({ userId: id }))];
