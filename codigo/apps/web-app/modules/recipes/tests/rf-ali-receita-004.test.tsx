@@ -33,4 +33,16 @@ describe('RF-ALI-RECEITA-004 Editar receita', () => {
     fireEvent.click(await screen.findByRole('button', { name: /Peito de frango.*1\.500 g/ }));
     expect(((await screen.findByLabelText('Quanto?')) as HTMLInputElement).value).toBe('1500');
   });
+
+  it('[RF-ALI-RECEITA-004] C01 Alterar ingrediente: "1.500" digitado em português é 1500 (DEC-2011)', async () => {
+    const h = await renderRecipes(`/recipes/${CURRY}/edit`);
+    fireEvent.click(await screen.findByRole('button', { name: /Peito de frango/ }));
+    fireEvent.change(await screen.findByLabelText('Quanto?'), { target: { value: '1.500' } });
+    await click('Salvar');
+    await screen.findByRole('button', { name: /Peito de frango.*1\.500 g/ });
+    await click('Salvar');
+    await waitFor(() => expect(h.calls.updateRecipe).toHaveBeenCalled());
+    const sent = h.calls.updateRecipe.mock.calls[0]![2] as { ingredients: Array<{ quantity: number }> };
+    expect(sent.ingredients.map((i) => i.quantity)).toContain(1500);
+  });
 });

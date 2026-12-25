@@ -3,7 +3,7 @@
 // their RFs).
 import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { extraFood, renderFoods } from './harness.tsx';
+import { click, extraFood, family, formReady, renderFoods, type as fill } from './harness.tsx';
 import { createFakeFoodsState } from '../src/adapters/outbound/fake-foods-gateway.ts';
 
 afterEach(() => {
@@ -21,6 +21,43 @@ describe('DEC-2011 separador de milhar digitado', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Registrar' }));
     await waitFor(() => expect(h.calls.logFood).toHaveBeenCalled());
     expect(h.calls.logFood.mock.calls[0]![1].items[0]).toMatchObject({ quick: { kcal: 1200 } });
+  });
+
+  it('[DEC-2011] cadastro pela porção do rótulo: "1.000" g é 1000 g', async () => {
+    const h = await renderFoods('/foods/new');
+    await formReady();
+    fill('Nome', 'Caldo da vó');
+    fireEvent.click(screen.getByRole('radio', { name: 'Por porção do rótulo' }));
+    fill('Porção do rótulo', '1.000');
+    fill('Calorias', '1.350');
+    fill('Proteína', '30');
+    fill('Carboidrato', '200');
+    fill('Gordura', '50');
+    await click('Salvar');
+    await waitFor(() => expect(family(h.state, 'Caldo da vó')).toBeTruthy());
+    expect(family(h.state, 'Caldo da vó')!.per100).toEqual({ kcal: 135, proteinG: 3, carbsG: 20, fatG: 5 });
+  });
+
+  it('[DEC-2011] medida do alimento: "1.200" g é 1200 g', async () => {
+    const h = await renderFoods('/foods/alimento-pao-de-queijo-da-vo/measures');
+    await formReady();
+    fireEvent.change(screen.getByLabelText('Medida'), { target: { value: 'slice' } });
+    fill('Equivale a', '1.200');
+    await click('Adicionar medida');
+    await waitFor(() => expect(family(h.state, 'Pão de queijo da vó')!.measures.some((m) => m.baseAmount === 1200)).toBe(true));
+  });
+
+  it('[DEC-2011] meta por calorias: "2.000" são 2000 kcal', async () => {
+    const h = await renderFoods('/diary/targets/edit?member=marina');
+    await screen.findByRole('button', { name: 'Salvar' });
+    fireEvent.click(screen.getByRole('radio', { name: 'Calorias e %' }));
+    await type(/^Calorias por dia/, '2.000');
+    await type(/^Carboidrato/, '50');
+    await type(/^Proteína/, '20');
+    await type(/^Gordura/, '30');
+    await click('Salvar');
+    await waitFor(() => expect(h.calls.setMemberMacroTargets).toHaveBeenCalled());
+    expect(h.calls.setMemberMacroTargets.mock.calls[0]![2]).toMatchObject({ mode: 'percent', kcal: 2000 });
   });
 
   it.each([
