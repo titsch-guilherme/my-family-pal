@@ -388,10 +388,11 @@ onFlowComplete:
       REFEICAO: "Almoço"
 - tapOn: "Buscar alimento ou receita"
 - inputText: "qwxz"
+# O teclado cobre o aviso.
+- runFlow: ../../subflows/fechar-teclado.yaml
 - extendedWaitUntil:
     visible: "Nada encontrado para “qwxz”"
     timeout: 20000
-- runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Cadastrar"
 - extendedWaitUntil:
     visible: "Cadastrar o quê\\?"
