@@ -23,8 +23,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:01:30"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:09:38"
     },
     {
       "arquivo": "web-bko-busca-leitura-large.png",
@@ -46,8 +46,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:01:32"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:09:40"
     },
     {
       "arquivo": "web-bko-busca-resultados-expanded.png",
@@ -667,8 +667,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:01:49"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:10:01"
     },
     {
       "arquivo": "web-bko-conta-sair-de-todos-large.png",
@@ -690,8 +690,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:01:51"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:10:03"
     },
     {
       "arquivo": "web-bko-conta-so-este-expanded.png",
@@ -897,8 +897,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:01:45"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:09:42"
     },
     {
       "arquivo": "web-bko-entrar-entrar-large.png",
@@ -920,8 +920,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:01:47"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:09:44"
     },
     {
       "arquivo": "web-bko-entrar-pedido-invalido-expanded.png",
@@ -989,8 +989,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:02:43"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:09:46"
     },
     {
       "arquivo": "web-bko-entrar-primeiro-acesso-large.png",
@@ -1012,8 +1012,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:02:45"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:09:48"
     },
     {
       "arquivo": "web-bko-entrar-recuperar-expanded.png",
@@ -1081,8 +1081,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:02:51"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:09:50"
     },
     {
       "arquivo": "web-bko-entrar-sem-acesso-large.png",
@@ -1104,8 +1104,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:02:53"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:09:51"
     },
     {
       "arquivo": "web-bko-entrar-sessao-expirada-expanded.png",
@@ -1127,8 +1127,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:02:54"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:09:53"
     },
     {
       "arquivo": "web-bko-entrar-sessao-expirada-large.png",
@@ -1150,8 +1150,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:02:56"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:09:55"
     },
     {
       "arquivo": "web-bko-ficha-familia-assistente-pausado-expanded.png",
@@ -2093,8 +2093,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:05:19"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:09:57"
     },
     {
       "arquivo": "web-bko-ficha-usuario-ficha-large.png",
@@ -2116,8 +2116,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "56629f0dc5",
-      "comparado_em": "2026-12-25T06:05:21"
+      "sha": "dadcace31",
+      "comparado_em": "2026-12-25T07:09:59"
     },
     {
       "arquivo": "web-bko-ficha-usuario-linha-do-tempo-expanded.png",
