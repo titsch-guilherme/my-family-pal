@@ -7434,6 +7434,20 @@
           "hash": "8fb6ca0df6edcb1e",
           "hash_anterior": "93dd3e7312ec2f27",
           "feedback": "correção mecânica (DEC-054: destino novo não muda o texto aprovado); DIV-1945"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destino novo não muda o texto aprovado",
+          "divergencias": [
+            "DIV-1945"
+          ],
+          "hash": "fdcee5fee4425d57",
+          "hash_anterior": "1ab5c8f1b6bca4cc",
+          "feedback": "correção mecânica (DEC-054: destino novo não muda o texto aprovado); DIV-1945"
         }
       ],
       "decisao": "aprovado",
@@ -7441,7 +7455,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1ab5c8f1b6bca4cc"
+      "hash": "fdcee5fee4425d57"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
