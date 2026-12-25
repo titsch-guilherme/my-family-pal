@@ -940,7 +940,8 @@
     "TEXTO:opsTimeline.typeNutrition": "80a76cef40724f27",
     "TEXTO:opsTimeline.typeTeam": "846f1d181cf64757",
     "TEXTO:opsTimeline.unknown": "63784a45c721829c",
-    "TEXTO:opsFamily.guardiansLine": "5228f2b40f32c1d1"
+    "TEXTO:opsFamily.guardiansLine": "5228f2b40f32c1d1",
+    "TEXTO:opsCatalog.duplicateBarcode": "9a39d63051342ae2"
   },
   "mudancas": [
     {
@@ -5739,6 +5740,15 @@
       "sha": "3c38c9ecb",
       "de": "232d2d485a9ad324",
       "para": "fb22f430ea5f5c25"
+    },
+    {
+      "item": "TEXTO:opsCatalog.duplicateBarcode",
+      "classe": "decisao",
+      "ref": "DEC-1434",
+      "em": "2026-12-25T20:42:48",
+      "sha": "02e08d8b3f",
+      "de": "",
+      "para": "9a39d63051342ae2"
     }
   ]
 }
