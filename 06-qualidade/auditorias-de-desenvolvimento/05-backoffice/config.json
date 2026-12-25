@@ -151,6 +151,27 @@
    "decisao": "DEC-1467",
    "gatilho": "botões de excluir e bloquear na ficha do usuário (frente Implementar as ações de família no backoffice)",
    "motivo": "É a captura `bko-entrar-reautenticar`, que abre pela confirmação de uma ação irreversível."
+  },
+  {
+   "rf": "RF-BKO-CATBASE-008",
+   "telas": [
+    "Lotes"
+   ],
+   "componentes": [
+    "web-admin-app"
+   ],
+   "casos": [
+    "C02"
+   ],
+   "verificacoes": [
+    "casos",
+    "criterios",
+    "visual",
+    "design"
+   ],
+   "decisao": "DEC-1432",
+   "gatilho": "tela Lotes do backoffice (PR seguinte da mesma frente)",
+   "motivo": "A lista de lotes no painel entra com a tela Lotes."
   }
  ],
  "nativos": [
