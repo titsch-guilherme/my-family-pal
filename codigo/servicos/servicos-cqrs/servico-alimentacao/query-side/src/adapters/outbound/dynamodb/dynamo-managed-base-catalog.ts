@@ -1,6 +1,6 @@
 import { GetCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
 import { originOf, type HistoryEntry, type ListedBaseFood, type ManagedBaseFood } from '../../../domain/base-catalog.ts';
-import type { ManagedBaseCatalog } from '../../../ports/base-catalog-management.ts';
+import type { HistoryPage, ManagedBaseCatalog } from '../../../ports/base-catalog-management.ts';
 import type { DocumentClientLike } from './document-client.ts';
 import { BaseChangeFeed, readBaseItems, type BaseFoodRow } from './dynamo-base-items.ts';
 import { BASE_PK } from './dynamo-read-model.ts';
@@ -8,6 +8,9 @@ import { BASE_PK } from './dynamo-read-model.ts';
 /** Fields of `ListedBaseFood` in `data`: less than half of an item. */
 const LISTED = ['foodId', 'name', 'names', 'brand', 'barcode', 'state', 'category', 'per100', 'verified', 'active', 'source'];
 const HISTORY_PK = 'CATALOG#base-history';
+/** As the command side writes the key: the versions sort as text. */
+const historyKey = (foodId: string, version: number): string => `${foodId}#${String(version).padStart(8, '0')}`;
+const LAST_VERSION = 99_999_999;
 
 interface LoadMark {
   readonly version: string;
@@ -48,12 +51,12 @@ export class DynamoManagedBaseCatalog implements ManagedBaseCatalog {
     return row && managed(row, load);
   }
 
-  async history(foodId: string, limit: number): Promise<ReadonlyArray<HistoryEntry>> {
+  async history(foodId: string, { limit, before }: HistoryPage): Promise<ReadonlyArray<HistoryEntry>> {
     const page = (await this.#client.send(
       new QueryCommand({
         TableName: this.#table,
-        KeyConditionExpression: 'PK = :pk AND begins_with(SK, :food)',
-        ExpressionAttributeValues: { ':pk': HISTORY_PK, ':food': `${foodId}#` },
+        KeyConditionExpression: 'PK = :pk AND SK BETWEEN :oldest AND :newest',
+        ExpressionAttributeValues: { ':pk': HISTORY_PK, ':oldest': historyKey(foodId, 0), ':newest': historyKey(foodId, before === undefined ? LAST_VERSION : before - 1) },
         // `previous` is what an undo goes back to, and the biggest part of the entry.
         ProjectionExpression: '#version, #at, operatorName, #channel, batchId, #reason, #changes',
         ExpressionAttributeNames: { '#version': 'version', '#at': 'at', '#channel': 'channel', '#reason': 'reason', '#changes': 'changes' },
