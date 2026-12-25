@@ -3,10 +3,11 @@ import { searchExercises } from '@mfp/contracts/health/exercise-search.ts';
 import { rankSwaps } from '@mfp/contracts/health/exercise-swap.ts';
 import { HEALTH_READ_SCOPES, type HealthDocKind, type HealthQueryName, type HealthReadScope } from '@mfp/contracts/health/read-scopes.ts';
 import { DomainError, ForbiddenError, NotFoundError, ValidationError } from '@mfp/service-kit/errors';
-import { actingMember, assertAccess } from '../domain/access.ts';
+import { actingMember, assertAccess, assertFamilyExists } from '../domain/access.ts';
+import { TEAM, authorOf } from '../domain/team.ts';
 import type { Equipment, Locale, MuscleGroup } from '../domain/catalogs.ts';
 import { datesOf, sessionsOn, todayWorkout, trainingDay, type MemberTraining } from '../domain/home.ts';
-import { addDays, daysBetween, localNow } from '../domain/local-date.ts';
+import { addDays, compareInstants, daysBetween, localNow } from '../domain/local-date.ts';
 import { APP_TRAINING_DEFAULTS, statusChangedAtOf, type CustomExercise, type DocKind, type DirectoryMember, type FamilyDirectory, type ProgressEntry, type Session, type SessionExercise, type Workout } from '../domain/model.ts';
 import {
   assessmentSummary,
@@ -40,6 +41,8 @@ export interface QueryDeps {
   /** Consistent reads of the write model, only for the session in progress (resume after closing the app). */
   readonly source: WriteModelSource;
   readonly clock: Clock;
+  /** Set only by the operators' mirrors (`admin-queries.ts`): the management API already let the operator in (ADR-0061 item 2). */
+  readonly actsAs?: 'team';
 }
 
 export interface Caller {
@@ -56,6 +59,11 @@ const MAX_HOME_DAYS = 92;
 
 /** The acting member on the service's own family projection (never the token claims alone). */
 const membership = async (deps: QueryDeps, actor: Actor, familyId: string): Promise<{ directory: FamilyDirectory; me: DirectoryMember }> => {
+  if (deps.actsAs === 'team') {
+    const directory = (await deps.read.getDirectory(familyId))?.directory;
+    assertFamilyExists(directory);
+    return { directory, me: TEAM };
+  }
   if (actor.type !== 'user' && actor.type !== 'assistant') throw new ForbiddenError('Consulta permitida só a membros da família.', 'user-required');
   const stored = await deps.read.getDirectory(familyId);
   const me = actingMember(stored?.directory, actor.userId);
@@ -85,7 +93,10 @@ const lastUsedBy = (sessions: ReadonlyArray<Session>): Map<string, string> => {
   const map = new Map<string, string>();
   for (const s of sessions) {
     if (s.status !== 'completed') continue;
-    for (const e of s.exercises) if ((map.get(e.exerciseId) ?? '') < s.performedAt) map.set(e.exerciseId, s.performedAt);
+    for (const e of s.exercises) {
+      const last = map.get(e.exerciseId);
+      if (last === undefined || compareInstants(last, s.performedAt) < 0) map.set(e.exerciseId, s.performedAt);
+    }
   }
   return map;
 };
@@ -197,7 +208,7 @@ const handlersOf = (deps: QueryDeps) => {
     getExercise: async ({ actor, locale }: Caller, q: { familyId: string; exerciseId: string; locale?: Locale }) => {
       await membership(deps, actor, q.familyId);
       const lang = q.locale ?? locale;
-      const custom = await read.get(q.familyId, 'EXERCISE', q.exerciseId);
+      const [custom, saved] = await Promise.all([read.get(q.familyId, 'EXERCISE', q.exerciseId), read.get(q.familyId, 'VIDEO', q.exerciseId)]);
       const e = fromBase(q.exerciseId, lang) ?? (custom ? fromCustom(custom) : undefined);
       if (!e) throw new NotFoundError('Exercício não encontrado.', 'exercise-not-found');
       return {
@@ -212,6 +223,7 @@ const handlersOf = (deps: QueryDeps) => {
         illustration: e.illustration,
         status: e.status,
         createdBy: e.createdBy,
+        video: saved?.video ?? null,
       };
     },
 
@@ -223,7 +235,7 @@ const handlersOf = (deps: QueryDeps) => {
           const e = s.exercises.find((x) => x.exerciseId === q.exerciseId && x.sets.some((set) => set.completedAt !== undefined));
           return e ? [{ s, e }] : [];
         })
-        .sort((a, b) => b.s.performedAt.localeCompare(a.s.performedAt))
+        .sort((a, b) => compareInstants(b.s.performedAt, a.s.performedAt))
         .map(({ s, e }) => ({
           sessionId: s.id,
           performedAt: s.performedAt,
@@ -262,7 +274,7 @@ const handlersOf = (deps: QueryDeps) => {
           name: w.name,
           exerciseCount: w.exercises.length,
           estimatedMinutes: w.estimatedMinutes ?? estimatedMinutes(w),
-          lastSessionAt: sessions.filter((s) => s.workoutId === w.id).map((s) => s.performedAt).sort().at(-1) ?? null,
+          lastSessionAt: sessions.filter((s) => s.workoutId === w.id).map((s) => s.performedAt).sort(compareInstants).at(-1) ?? null,
           inActivePlan: inPlan.has(w.id),
         }));
       return page(items, q.familyId, q.limit, q.nextToken);
@@ -361,7 +373,7 @@ const handlersOf = (deps: QueryDeps) => {
             name: w.name,
             exerciseCount: w.exercises.length,
             estimatedMinutes: w.estimatedMinutes ?? estimatedMinutes(w),
-            lastSessionAt: sessions.filter((x) => x.workoutId === w.id).map((x) => x.performedAt).sort().at(-1) ?? null,
+            lastSessionAt: sessions.filter((x) => x.workoutId === w.id).map((x) => x.performedAt).sort(compareInstants).at(-1) ?? null,
           })),
       };
     },
@@ -598,9 +610,9 @@ const handlersOf = (deps: QueryDeps) => {
             source: e.source === 'goal_initial' ? ('manual' as const) : e.source,
             assessmentId: e.assessmentId,
             isGoalInitial: e.source === 'goal_initial',
-            createdBy: e.createdBy,
+            createdBy: authorOf(e.createdBy),
             createdAt: e.createdAt,
-            editedBy: e.editedBy,
+            editedBy: e.editedBy && authorOf(e.editedBy),
             editedAt: e.editedAt,
           })),
         targetValue,

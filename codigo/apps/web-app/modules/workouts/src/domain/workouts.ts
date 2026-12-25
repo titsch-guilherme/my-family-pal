@@ -60,6 +60,16 @@ export interface Exercise extends ExerciseSummary {
   readonly illustration?: string | null;
   readonly status: 'active' | 'inactive';
   readonly createdBy?: string | null;
+  /** The family's video of the exercise; null or absent without one (RF-SAU-EXERCICIO-007). */
+  readonly video?: ExerciseVideo | null;
+}
+
+/** A YouTube link the family keeps in an exercise, the library's or its own (RN-SAU-EXERCICIO-009). */
+export interface ExerciseVideo {
+  readonly url: string;
+  /** Member who added or changed it. */
+  readonly addedBy: string;
+  readonly addedAt: string;
 }
 
 export interface ExerciseSearch {
@@ -102,6 +112,9 @@ export interface DoneSet {
 
 /** Epley estimate of the one-repetition maximum, shown always as "estimated" (RN-SAU-EXERCICIO-005). */
 export const estimatedOneRepMax = (loadKg: number, reps: number): number => (reps <= 1 ? loadKg : Math.round(loadKg * (1 + reps / 30) * 10) / 10);
+
+/** Orders two ISO instants. They may come with different offsets, so their text does not tell which one is first. */
+export const compareInstants = (a: string, b: string): number => Date.parse(a) - Date.parse(b);
 
 /* ------------------------------------------------------------------------------------------ workouts */
 

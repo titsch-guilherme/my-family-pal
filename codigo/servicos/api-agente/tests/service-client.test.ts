@@ -24,7 +24,7 @@ const family = { familyId: 'fam-1', name: 'F', memberId: 'lia', kind: 'adult', r
 describe('calls to the services (ADR-0017)', () => {
   it("go to the published contract with the user's own token, and never follow a redirect", async () => {
     const { calls, members } = services([200, context(family)]);
-    expect(await members.read(caller)).toEqual({ familyId: 'fam-1', memberId: 'lia', displayName: 'Lia', role: 'member' });
+    expect(await members.read(caller)).toEqual({ familyId: 'fam-1', familyName: 'F', memberId: 'lia', displayName: 'Lia', role: 'member' });
     expect(calls).toHaveLength(1);
     expect(calls[0]?.url).toBe('https://api.example.com/api/family/v1/queries/GetMyContext');
     expect(calls[0]?.init).toMatchObject({

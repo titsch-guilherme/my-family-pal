@@ -22,7 +22,7 @@ export type RecordKind =
   | 'targetsversion'
   /** Diet and allergies of a member, id `<memberId>`. */
   | 'restrictions'
-  /** Favorite of a member, id `<memberId>#<itemKind>#<itemId>`. */
+  /** Favorite of the family, id `family#<itemKind>#<itemId>` (before DEC-1563, `<memberId>#<itemKind>#<itemId>`). */
   | 'favorite'
   | 'recipe'
   | 'menu'
@@ -41,8 +41,8 @@ export interface DomainEvent {
   readonly type: string;
   readonly major: 1;
   readonly eventId: string;
-  /** `basefood`: an item of the base catalog, which is not a family's record. */
-  readonly kind: RecordKind | 'basefood';
+  /** `basefood` and `catalogbatch`: an item and a batch of the base catalog, which are not a family's records. */
+  readonly kind: RecordKind | 'basefood' | 'catalogbatch';
   readonly aggregateId: string;
   /** `NO_FAMILY` for the base catalog. */
   readonly familyId: string;

@@ -1194,7 +1194,8 @@
       "cenario": "C01",
       "titulo": "Cartão Continuar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-execucao-objetivos-e-medidas"
     },
     {
       "rf": "RF-SAU-EXECUCAO-016",
@@ -1382,6 +1383,90 @@
       "rf": "RF-SAU-EXECUCAO-016",
       "cenario": "C12",
       "titulo": "App fechado durante a contagem",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C01",
+      "titulo": "Abrir o resumo do treino salvo",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C01",
+      "titulo": "Abrir o resumo do treino salvo",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C01",
+      "titulo": "Abrir o resumo do treino salvo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C02",
+      "titulo": "Levar as mudanças para o treino",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C02",
+      "titulo": "Levar as mudanças para o treino",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C02",
+      "titulo": "Levar as mudanças para o treino",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C03",
+      "titulo": "Usar as cargas de hoje",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C03",
+      "titulo": "Usar as cargas de hoje",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C03",
+      "titulo": "Usar as cargas de hoje",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C08",
+      "titulo": "Resumo de um dependente",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C08",
+      "titulo": "Resumo de um dependente",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-017",
+      "cenario": "C08",
+      "titulo": "Resumo de um dependente",
       "plataforma": "web",
       "situacao": "a-cobrir"
     },
@@ -3556,7 +3641,8 @@
       "cenario": "C03",
       "titulo": "Dependente com conta vinculada",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-TREINO-007",
@@ -4305,7 +4391,8 @@
       "cenario": "C04",
       "titulo": "Escolher o plano guardado de outra pessoa",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "12-outro-adulto-e-dependente-com-conta"
     },
     {
       "rf": "RF-SAU-TREINO-019",
