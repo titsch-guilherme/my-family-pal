@@ -40,9 +40,14 @@ name: "cadastrar um alimento da família"
           centerElement: true
       - waitForAnimationToEnd
       - tapOn: "Líquido \\(mL\\)"
-      - assertVisible:
-          text: "Líquido \\(mL\\)"
-          selected: true
+      # No Android a marca de selecionado fica em outro elemento.
+      - runFlow:
+          when:
+            platform: iOS
+          commands:
+            - assertVisible:
+                text: "Líquido \\(mL\\)"
+                selected: true
 - runFlow:
     file: preencher-numero.yaml
     env:
