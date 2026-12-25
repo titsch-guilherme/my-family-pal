@@ -5493,6 +5493,20 @@
           "hash": "058a6e756f0b604f",
           "hash_anterior": "ed55aaa25b244c8f",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados); DIV-1404"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1673: textos dos alimentos do dia a dia, aprovados na r23 do 02 pelo Guilherme em 2026-12-24",
+          "divergencias": [
+            "DIV-1670"
+          ],
+          "hash": "27e611922ec0da18",
+          "hash_anterior": "058a6e756f0b604f",
+          "feedback": "correção mecânica (DEC-1673: textos dos alimentos do dia a dia, aprovados na r23 do 02 pelo Guilherme em 2026-12-24); DIV-1670"
         }
       ],
       "decisao": "aprovado",
@@ -5500,7 +5514,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "058a6e756f0b604f"
+      "hash": "27e611922ec0da18"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",

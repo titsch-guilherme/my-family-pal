@@ -3905,6 +3905,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "cab9c0f0cf3031b3"
+        },
+        {
+          "rodada": "2026-12-24-r25",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados (detalheMarca da r25 e o formulário do composto em duas linhas, DEC-1675)",
+          "divergencias": [
+            "DIV-1671"
+          ],
+          "hash": "93d74113a7a1614b",
+          "hash_anterior": "b02ff1dfa0b29eab",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (detalheMarca da r25 e o formulário do composto em duas linhas, DEC-1675)); DIV-1671"
         }
       ],
       "decisao": "aprovado",
@@ -3912,9 +3926,9 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b02ff1dfa0b29eab",
+      "hash": "93d74113a7a1614b",
       "rfs_hash": {
-        "RF-ALI-ALIMENTO-001": "be8fcdba8fcaab2c",
+        "RF-ALI-ALIMENTO-001": "14372c4ae43ee195",
         "RF-ALI-ALIMENTO-003": "aa2bf3132d41fe94",
         "RF-ALI-ALIMENTO-004": "5e338b93bcc44064",
         "RF-ALI-ALIMENTO-005": "2c008965bd2c6d32",

@@ -107,15 +107,8 @@ export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
       return { entryIds: result.entryIds ?? [] };
     },
     setFavoriteItem: async (familyId, memberId, itemKind, itemId, favorite) => void (await send('SetFavoriteItem', { familyId, memberId, itemKind, itemId, favorite })),
-    // A daily food just set or taken off shows on the next read (ADR-0078); a target just saved has its own wait on the
-    // screen, which does not hold it (DIV-214).
     getMemberMacroTargets: (familyId, memberId, includeHistory, call) =>
-      versions.readMany(
-        (aggregateId) => aggregateId === `dailyfoods/${memberId}`,
-        (pending) =>
-          get<MemberTargets>('nutrition', 'GetMemberMacroTargets', { familyId, memberId, locale: uiLocale(), ...(includeHistory ? { includeHistory: 'true' } : {}), ...(pending.length > 0 ? { versions: versionsParam(pending) } : {}) }, call),
-        call?.signal,
-      ),
+      get<MemberTargets>('nutrition', 'GetMemberMacroTargets', { familyId, memberId, locale: uiLocale(), ...(includeHistory ? { includeHistory: 'true' } : {}) }, call),
     setDailyFood: async (familyId, memberId, foodId, amount) => void (await send('SetDailyFood', { familyId, memberId, foodId, amount })),
     setMemberMacroTargets: async (familyId, memberId, targets) => void (await send('SetMemberMacroTargets', { familyId, memberId, targets })),
     deleteMemberMacroTargets: async (familyId, memberId) => void (await send('DeleteMemberMacroTargets', { familyId, memberId })),
