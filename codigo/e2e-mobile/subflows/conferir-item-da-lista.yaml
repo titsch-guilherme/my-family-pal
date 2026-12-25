@@ -1,0 +1,26 @@
+appId: ${APP_ID}
+name: "conferir a quantidade de um item da lista de compras"
+---
+# A quantidade é a que está na linha do item, à direita da alça "Mover". Abre a lista de novo enquanto ela ainda mostra o
+# valor de antes. env: ITEM e QUANTIDADE (como aparece, ex. "1,4 kg").
+- evalScript: ${output.quantidade = ''}
+- repeat:
+    times: 6
+    while:
+      true: ${output.quantidade != QUANTIDADE}
+    commands:
+      - runFlow: voltar.yaml
+      - waitForAnimationToEnd
+      - extendedWaitUntil:
+          visible: "Lista de compras"
+          timeout: 15000
+      - tapOn: "Lista de compras"
+      - extendedWaitUntil:
+          visible: "Mover ${ITEM}"
+          timeout: 20000
+      - waitForAnimationToEnd
+      - copyTextFrom:
+          text: "[\\d.,]+ (k?g|oz)"
+          rightOf: "Mover ${ITEM}"
+      - evalScript: ${output.quantidade = maestro.copiedText.replace(/\s/g, ' ')}
+- assertTrue: ${output.quantidade == QUANTIDADE}

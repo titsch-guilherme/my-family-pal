@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: "aprovar o cardápio da semana na tela"
+---
+# Termina com o aviso "Cardápio de ... aprovado." na tela; quem chama segue por ele ou pela semana.
+- scrollUntilVisible:
+    element: "Aprovar"
+    direction: DOWN
+- tapOn: "Aprovar"
+- extendedWaitUntil:
+    visible: "Aprovar o cardápio de .*\\?"
+    timeout: 15000
+- tapOn:
+    text: "Aprovar"
+    index: -1
+- extendedWaitUntil:
+    visible: "Cardápio de .* aprovado\\."
+    timeout: 20000
