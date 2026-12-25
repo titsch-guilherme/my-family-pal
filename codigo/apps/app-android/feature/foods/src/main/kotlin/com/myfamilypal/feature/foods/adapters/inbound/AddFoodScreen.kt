@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -75,6 +76,7 @@ import com.myfamilypal.feature.foods.R
 import com.myfamilypal.core.common.nutrition.NutritionNames
 import com.myfamilypal.feature.foods.domain.FoodDetail
 import com.myfamilypal.feature.foods.domain.FoodRules
+import com.myfamilypal.feature.foods.domain.FoodSource
 import com.myfamilypal.feature.foods.domain.ItemKind
 import com.myfamilypal.feature.foods.domain.LogItem
 import com.myfamilypal.feature.foods.domain.Macros
