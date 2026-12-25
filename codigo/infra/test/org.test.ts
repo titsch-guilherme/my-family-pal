@@ -226,6 +226,10 @@ describe('platform', () => {
     t.hasResourceProperties('AWS::S3::Bucket', { MetricsConfigurations: [{ Id: 'EntireBucket' }] });
     t.hasResourceProperties('AWS::CloudWatch::Alarm', { MetricName: 'BytesDownloaded', Statistic: 'Sum', Period: 86400, Threshold: 100e9, AlarmActions: [Match.anyValue()] });
     t.hasResourceProperties('AWS::SNS::Subscription', { Protocol: 'email', Endpoint: config.billing.alertEmail });
+    // The policy of `enforceSSL` replaces the default one, so the alarm needs a statement of its own to publish.
+    t.hasResourceProperties('AWS::SNS::TopicPolicy', {
+      PolicyDocument: { Statement: Match.arrayWith([Match.objectLike({ Effect: 'Allow', Action: 'sns:Publish', Principal: { Service: 'cloudwatch.amazonaws.com' } })]) },
+    });
   });
   it('delegates dev from the apex zone', () => {
     const t = template((app) => new SharedDnsStack(app, 'd', config, { env: { account: config.accounts.shared, region: 'us-east-1' } }));

@@ -42,6 +42,16 @@ export class SharedLoadStack extends Stack {
     // Anyone may download the open copy (RN-IDF-SOBRE-009), and the limit of its route does not count bytes: an e-mail
     // says when much more than usual left the bucket. It does not stop the downloads.
     const alarms = new sns.Topic(this, 'Alarms', { topicName: 'mfp-shared-alarms', displayName: 'My Family Pal shared alarms', enforceSSL: true });
+    // `enforceSSL` writes a topic policy, which replaces the default one: without this, CloudWatch cannot publish.
+    alarms.addToResourcePolicy(
+      new iam.PolicyStatement({
+        sid: 'AlarmsPublish',
+        principals: [new iam.ServicePrincipal('cloudwatch.amazonaws.com')],
+        actions: ['sns:Publish'],
+        resources: [alarms.topicArn],
+        conditions: { StringEquals: { 'aws:SourceAccount': this.account } },
+      }),
+    );
     // Not `EmailSubscription`: it puts the address in the logical id, which the diff comment of the pull request shows.
     new sns.Subscription(this, 'AlarmsEmail', { topic: alarms, protocol: sns.SubscriptionProtocol.EMAIL, endpoint: config.billing.alertEmail });
     new cloudwatch.Alarm(this, 'DownloadVolume', {
