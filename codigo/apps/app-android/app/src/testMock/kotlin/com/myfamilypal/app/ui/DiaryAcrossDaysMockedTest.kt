@@ -31,7 +31,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowNetworkCapabilities
 
-private typealias SectionsApp = AndroidComposeTestRule<ActivityScenarioRule<MainActivity>, MainActivity>
+private typealias DiaryApp = AndroidComposeTestRule<ActivityScenarioRule<MainActivity>, MainActivity>
 
 /**
  * The diary kept under "Adicionar alimento" in the whole app of the mock variant: another day, back to today and two logs
@@ -42,7 +42,7 @@ private typealias SectionsApp = AndroidComposeTestRule<ActivityScenarioRule<Main
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [36], qualifiers = "pt-rBR-w390dp-h844dp-port-notnight-xhdpi")
 class DiaryAcrossDaysMockedTest {
-    private val app: SectionsApp = createAndroidComposeRule<MainActivity>()
+    private val app: DiaryApp = createAndroidComposeRule<MainActivity>()
 
     /** Persona and a validated network, before the Compose rule opens the Activity: the app starts online. */
     private val launch = object : ExternalResource() {
