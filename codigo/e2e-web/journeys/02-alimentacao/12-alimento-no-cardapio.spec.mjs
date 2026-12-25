@@ -119,6 +119,8 @@ test('[RF-ALI-ALIMENTO-019][RF-ALI-ALIMENTO-003] 12 alimento no cardápio', asyn
   });
 
   await test.step('Theo, dependente com conta, vê os detalhes do café e as refeições marcadas, sem nenhuma ação de cadastro, edição ou exclusão (ALIMENTO-003 C02)', async () => {
+    // With the open food section and the assistant in the navigation, the cookie banner covers "Família": Marina answers it first.
+    await page.getByRole('region', { name: 'Consentimento de cookies' }).getByRole('button', { name: 'Recusar' }).click();
     await nav(page).getByRole('link', { name: 'Família', exact: true }).click();
     await page.getByRole('link', { name: 'Adicionar membro' }).click();
     await page.getByLabel('Nome', { exact: true }).fill('Theo');
