@@ -111,6 +111,12 @@ class FoodsChanges @Inject constructor() {
         if (notice != null) _notice.value = notice
     }
 
+    private val _keptStale = MutableStateFlow(emptySet<String>())
+    /** Stale-suggestion notices the person kept, per member and weight ("Manter"): until the app closes, saved nowhere (RN-ALI-MACRO-016). */
+    val keptStale: StateFlow<Set<String>> = _keptStale.asStateFlow()
+
+    fun keepStale(key: String) = _keptStale.update { it + key }
+
     fun take(): FoodsNotice? = _notice.value.also { _notice.value = null }
 }
 

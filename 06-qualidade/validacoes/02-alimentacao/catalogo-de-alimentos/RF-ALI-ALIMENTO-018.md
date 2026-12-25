@@ -72,10 +72,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C06 Sem ingredientes | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-018.test.ts` | Local (Vitest) | E9 | passou |
 | C05 Ingrediente editado | web | N/A | N/A — quem recalcula o composto é o serviço; o web só mostra os valores que ele devolve | — | — | — |
 | C05 Ingrediente editado | and | N/A | N/A — quem recalcula o composto é o serviço; o app só mostra os valores que ele devolve | — | — | — |
-| C01 Valores pelos ingredientes | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento018Test.kt` | Local (JVM, Gradle) | E6 | passou |
-| C02 Aparece na busca do diário | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento018Test.kt` | Local (JVM, Gradle) | E6 | passou |
-| C03 Entra no cardápio no café da manhã e nos lanches | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento018Test.kt` | Local (JVM, Gradle) | E6 | passou |
-| C06 Sem ingredientes | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento018Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C01 Valores pelos ingredientes | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento018Test.kt` | Local (JVM, Gradle) | E10 | passou |
+| C02 Aparece na busca do diário | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento018Test.kt` | Local (JVM, Gradle) | E10 | passou |
+| C03 Entra no cardápio no café da manhã e nos lanches | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento018Test.kt` | Local (JVM, Gradle) | E10 | passou |
+| C06 Sem ingredientes | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento018Test.kt` | Local (JVM, Gradle) | E10 | passou |
+| C04 Entra no cardápio como alimento do dia a dia | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento018Test.kt` | Local (JVM, Gradle) | E10 | passou |
 
 ## 2. Execuções
 
@@ -92,6 +93,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-24 | `9ef9f25c7` | Local (Vitest) | passou | PR dos alimentos do dia a dia (branch `claude/project-thread-2eoqjc`), com a main dos PRs 315 e 580: protótipo da r23 e nomes no idioma do app (DEC-347); command-side e query-side do `servico-alimentacao`, módulos `foods` e `menu` do web-app, capturas do web refeitas |
 | E8 | 2026-12-25 | `759a824f2` | Local (Vitest) | passou | PR dos alimentos do dia a dia (branch `claude/project-thread-2eoqjc`), com a main dos PRs 595, 610, 612 e 613; command-side e query-side do `servico-alimentacao`, módulos `foods` e `menu` do web-app, capturas do web refeitas; jornada E2E web 02/15 contra dev (C01, C02, C03, C05 e C06) |
 | E9 | 2026-12-25 | `f19c411cf` | Local (Vitest) e dev | passou | PR das jornadas 01, 04, 20 e 22 (branch `claude/jornadas-dos-alimentos-02`): o `QRY-GetFood` ganhou o campo opcional `inFamily` (PR titsch-guilherme/my-family-pal#720); command-side (417) e query-side (344) do `servico-alimentacao`, `foods` (228) e `menu` (112) do web-app; suíte E2E web do 02 contra dev, 25 de 25, com a jornada 15, sobre o deploy-dev 51746306669 (`beb2e362b`) |
+| E10 | 2026-12-25 | `99bd39875` | Local (JVM, Gradle) | passou | branch `claude/project-thread-qha5fg` (PR da meta sugerida e do dia a dia no Android); suíte `app-android/unit-jvm` do 02 e capturas do roteiro; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
