@@ -91,9 +91,9 @@ export class BackofficeStack extends Stack {
       STORE: 'dynamodb',
       NODE_OPTIONS: '--enable-source-maps',
       ...managementVariables(this, this.management),
+      // What the operator reads about each client (RF-BKO-MCP-004 and RF-BKO-MCP-007).
+      MCP_CLIENTS: this.toJsonString(Object.fromEntries(Object.entries(backoffice.mcpClients).map(([id, { name, callbacks }]) => [mcpClients[id]?.userPoolClientId, { name, redirect: callbacks.join(', ') }]))),
       EXPORT_BUCKET: props.exportBucket.bucketName,
-      // What the operator reads in the page that approves an action of an MCP client (RF-BKO-MCP-004).
-      MCP_CLIENT_NAMES: this.toJsonString(Object.fromEntries(Object.entries(mcpClients).map(([id, client]) => [client.userPoolClientId, backoffice.mcpClients[id]?.name]))),
       ...pseudonym.variables,
     });
     // E2E test operators (DEC-1205): never in prod (`validate` refuses the configuration; this is the second lock). Same
