@@ -2,7 +2,7 @@
 id: AUD-DEV-00-compartilhado
 status: gerado
 deriva_de: [06-qualidade/auditorias-de-desenvolvimento/README.md, 06-qualidade/validacoes/00-compartilhado, 11-especificacoes/00-compartilhado]
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # Auditoria de desenvolvimento — 00-compartilhado
@@ -11,6 +11,7 @@ Gerado por `auditoria_dev.py auditar 00-compartilhado` (não edite à mão). Pro
 
 | Data | Commit | RFs completos | Cenários ok | Capturas | Relatório |
 |---|---|---|---|---|---|
+| 2026-12-25 | `e4d89b0344` | 0/18 | 86/88 | 173 | [2026-12-25-auditoria-dev.html](2026-12-25-auditoria-dev.html) |
 | 2026-12-24 | `f3ff38f04` | 0/18 | 86/88 | 171 | [2026-12-24-auditoria-dev.html](2026-12-24-auditoria-dev.html) |
 | 2026-12-23 | `111c9d673` | 0/18 | 86/88 | 167 | [2026-12-23-auditoria-dev.html](2026-12-23-auditoria-dev.html) |
 | 2026-12-22 | `3ddd80ce2` | 0/18 | 86/88 | 167 | [2026-12-22-auditoria-dev.html](2026-12-22-auditoria-dev.html) |

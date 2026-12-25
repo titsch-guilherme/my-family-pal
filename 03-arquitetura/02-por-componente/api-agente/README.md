@@ -136,15 +136,20 @@ Sem cache de dados de domínio (sempre consulta os serviços). Estado: históric
 | Uso por pessoa | `PK=USER#<userId>`, `SK=USAGE#<minuto ou dia em UTC>` | `ttl` de 2 dias. Contador de pedidos |
 | Uso por família | `PK=FAMILY#<familyId>`, `SK=USAGE#<AAAA-MM>` | `ttl` de 400 dias. Custo em milionésimos de dólar, no mês em UTC, pedidos cortados por limite e nome da família. Índice `byMonth` (`usageMonth` + `PK`), que só tem estes itens |
 | Cortes por dia | `PK=USAGE#CUTS`, `SK=<AAAA-MM-DD>` | `ttl` de 40 dias. Pedidos cortados por limite, de todas as famílias |
+| Sinais de alerta | `PK=USAGE#SIGNALS`, `SK=<hora>#<userId>` | `ttl` de 30 dias. Um item por pedido com recusa de serviço, bloqueio do executor, corte ou teto estourado: só contagens, nomes e ids. Saem com a conta |
 | Teto e limites em vigor | `PK=SETTINGS`, `SK=USAGE` | Lido a cada pedido. `version` impede que uma mudança apague outra |
-| Histórico de teto e limites | `PK=SETTINGS#CHANGES`, `SK=<changeId>#<campo>` | Sem `ttl` |
+| Exceção de teto | `PK=SETTINGS#EXCEPTIONS`, `SK=FAMILY#<familyId>` | Uma por família, lida a cada pedido. Vale até o fim da data final, em UTC |
+| Pausa | `PK=SETTINGS#PAUSES`, `SK=FAMILY#<familyId>` ou `USER#<userId>` | Uma por família ou pessoa, lida a cada pedido (DEC-1444, no lugar do AppConfig do ADR-0072 §2). O assistente volta no começo da data final, em UTC, que é o dia mostrado no app (`RF-IA-CONVERSA-018`) |
+| Histórico de teto, limites e exceções | `PK=SETTINGS#CHANGES`, `SK=<changeId>#<campo>` | Sem `ttl` |
 | Resposta de um command de gestão | `PK=IDEMPOTENCY#<operatorId>`, `SK=<chave>` | Com `ttl`; gravada na transação da mudança |
 
 A conversa que a pessoa envia à equipe ao avaliar fica em outra tabela, `mfp-<env>-agente-shared` (`PK=USER#<userId>`, `SK=SHARED#<messageId>`, `ttl` de 30 dias), para que quem a leia não alcance as outras conversas (ADR-0053, item 5). Ela também sai com a conversa e com a conta. Nenhuma função lê o conteúdo: a permissão delas só busca as chaves e o `conversationId`, para achar o que apagar, e não deixa a gravação nem a exclusão devolverem o item.
 
-Quando a conta é excluída (`EVT-UserAccountDeleted`), a reação `account-erasure` (fila com DLQ e Lambda própria) apaga tudo o que está em `USER#<userId>` e as mensagens das conversas (`RN-IDF-AUTH-010`, `RN-IA-CONVERSA-010`). O registro de ações é auditoria: fica até o `ttl` dele (`RN-IA-LIMITES-010`). O uso por família fica. Quando a família é excluída (`EVT-FamilyDeleted`), a mesma reação apaga o nome dela dos itens de uso, e o painel mostra o id (`DEC-1443`).
+Quando a conta é excluída (`EVT-UserAccountDeleted`), a reação `account-erasure` (fila com DLQ e Lambda própria) apaga tudo o que está em `USER#<userId>` e as mensagens das conversas (`RN-IDF-AUTH-010`, `RN-IA-CONVERSA-010`). O registro de ações é auditoria: fica até o `ttl` dele (`RN-IA-LIMITES-010`). O uso por família fica. Quando a família é excluída (`EVT-FamilyDeleted`), a mesma reação apaga a exceção e a pausa dela e o nome dela dos itens de uso, e o painel mostra o id (`DEC-1443`).
 
-**Gestão pelo backoffice:** duas Lambdas próprias, ligadas à API de gestão (ADR-0061). Leem o índice `byMonth`, os cortes e os ajustes, e só a de commands grava, nos ajustes. Não alcançam conversas nem o registro de ações. A função do chat tem uma negação explícita de escrita nos ajustes, para que nada do que o modelo peça os mude.
+**Gestão pelo backoffice:** duas Lambdas próprias, ligadas à API de gestão (ADR-0061). Leem o índice `byMonth`, os cortes, os sinais e os ajustes, e só a de commands grava, nos ajustes. Não alcançam conversas nem o registro de ações. A função do chat tem uma negação explícita de escrita nos ajustes, para que nada do que o modelo peça os mude.
+
+Quando o titular pede uma cópia dos dados (`EVT-UserDataExportRequested`, `RF-BKO-ACAO-007`), a reação `data-export` grava no bucket das exportações as conversas e o registro de ações da pessoa.
 
 Retenção de 90 dias: a leitura já esconde o que venceu; o TTL apaga depois.
 

@@ -26,7 +26,7 @@ Node 26.14.0, TypeScript 7.0.2 e **Fastify 5.12.8**, arquitetura hexagonal ([ADR
 | `CMD-ResolvePendingAction` | Pronto para confirmações, de uma ação ou de uma lista, e para as propostas de refeição, plano de treino e receita |
 | `CMD-UndoAssistantAction` | Pronto para o registro de progresso, o "comi o planejado" e a série registrada, por 10 minutos. O que desfaz fica no registro da ação, com só o id do que foi criado, e o serviço dono decide com a permissão do momento |
 | `QRY-ListConversations`, `QRY-GetConversation`, `CMD-DeleteConversation`, `CMD-DeleteAllConversations` | Prontos |
-| `admin/*`: `AdminGetAssistantUsage`, `AdminGetAssistantUsageSettings`, `AdminListAssistantSettingChanges`, `AdminSetAssistantMonthlyCap`, `AdminSetAssistantRequestLimits` | Prontos, na API de gestão do backoffice. Exceções por família, pausas, alertas e confirmações entram com os RFs deles |
+| `admin/*`: `AdminGetAssistantUsage`, `AdminGetAssistantUsageSettings`, `AdminListAssistantSettingChanges`, `AdminSetAssistantMonthlyCap`, `AdminSetAssistantRequestLimits`, `AdminSetFamilyAssistantCapException`, `AdminRemoveFamilyAssistantCapException`, `AdminSuspendAssistant`, `AdminResumeAssistant`, `AdminListAssistantControls` (pausas e alertas) | Prontos, na API de gestão do backoffice. O registro na trilha do fim por data, o alerta de conteúdo de terceiros (`SIN-IA-04`) e as confirmações ainda não |
 | Demais contratos de `codigo/contratos/agent` | A fazer |
 
 Ações: `COMMANDS`, em `scripts/generate-tools.ts`, diz quais commands o assistente usa. Cada um tem o seu cartão em `adapters/outbound/tools`: `confirmations.ts` (o que muda, antes do toque) ou `results.ts` (o que mudou, quando o contrato não pede confirmação). Um command sem cartão impede o serviço de subir. Hoje há:
@@ -73,7 +73,7 @@ pnpm --filter @mfp/api-agente generate:texts       # depois de mudar no catálog
 pnpm --filter @mfp/api-agente dev                 # http://localhost:4000/agent/v1/..., noutro (a borda já aponta para a 8080)
 ```
 
-`main/lambda.ts` é a entrada da Lambda (`dist/lambda`), a que está na AWS, e `main/runtime.ts` a do container do AgentCore (`dist/container`). `main/account-erasure-lambda.ts` (`dist/account-erasure`) apaga o histórico de quem excluiu a conta. `main/admin-commands-lambda.ts` e `main/admin-queries-lambda.ts` (`dist/admin-commands`, `dist/admin-queries`) atendem os operadores do backoffice, com o login deles e o `@mfp/admin-kit`; não têm acesso às conversas. `main/server.ts` e `main/local.ts` são só da máquina local: o `build` falha se algo deles chegar ao pacote (ADR-0067).
+`main/lambda.ts` é a entrada da Lambda (`dist/lambda`), a que está na AWS, e `main/runtime.ts` a do container do AgentCore (`dist/container`). `main/account-erasure-lambda.ts` (`dist/account-erasure`) apaga o histórico de quem excluiu a conta, e `main/data-export-lambda.ts` (`dist/data-export`) grava a parte do assistente na exportação pedida pelo titular (RF-BKO-ACAO-007). `main/admin-commands-lambda.ts` e `main/admin-queries-lambda.ts` (`dist/admin-commands`, `dist/admin-queries`) atendem os operadores do backoffice, com o login deles e o `@mfp/admin-kit`; não têm acesso às conversas. `main/server.ts` e `main/local.ts` são só da máquina local: o `build` falha se algo deles chegar ao pacote (ADR-0067).
 
 ## Configuração
 

@@ -98,27 +98,6 @@
  "telas_por_plataforma": [],
  "adiamentos": [
   {
-   "rf": "RF-BKO-USOIA-005",
-   "telas": [
-    "FichaFamilia"
-   ],
-   "componentes": [
-    "web-admin-app"
-   ],
-   "casos": [
-    "C01"
-   ],
-   "verificacoes": [
-    "casos",
-    "criterios",
-    "visual",
-    "design"
-   ],
-   "decisao": "DEC-1441",
-   "gatilho": "cartão do assistente na ficha da família",
-   "motivo": "A ficha da família ainda não existe no painel."
-  },
-  {
    "rf": "RF-BKO-ACESSO-004",
    "componentes": [
     "web-admin-app"
@@ -200,6 +179,27 @@
    "decisao": "DEC-1468",
    "gatilho": "jornada E2E do login pelos clientes contra dev (frente Implementar o servidor MCP do backoffice)",
    "motivo": "É a captura `bko-entrar-autorizar-cliente`, da página de login do Cognito. A outra captura da tela, `bko-entrar-sessao-expirada`, existe e continua sendo refeita."
+  },
+  {
+   "rf": "RF-BKO-CATBASE-008",
+   "telas": [
+    "Lotes"
+   ],
+   "componentes": [
+    "web-admin-app"
+   ],
+   "casos": [
+    "C02"
+   ],
+   "verificacoes": [
+    "casos",
+    "criterios",
+    "visual",
+    "design"
+   ],
+   "decisao": "DEC-1432",
+   "gatilho": "tela Lotes do backoffice (PR seguinte da mesma frente)",
+   "motivo": "A lista de lotes no painel entra com a tela Lotes."
   }
  ],
  "nativos": [

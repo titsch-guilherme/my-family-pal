@@ -18,8 +18,9 @@ export function AssistantUsagePage() {
     { path: base, label: t.opsUsage.tabMonth },
     { path: `${base}/limits`, label: t.opsUsage.tabCaps },
     { path: `${base}/exceptions`, label: t.opsUsage.tabFamilies },
+    { path: `${base}/pauses`, label: t.opsUsage.tabPauses },
   ];
-  const current = Math.max(0, tabs.findIndex(({ path }) => path === pathname.replace(/\/$/, '')));
+  const current = Math.max(0, tabs.findLastIndex(({ path }) => `${pathname}/`.startsWith(`${path}/`)));
 
   const onKeyDown = (event: KeyboardEvent) => {
     const to = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: tabs.length - 1 }[event.key];

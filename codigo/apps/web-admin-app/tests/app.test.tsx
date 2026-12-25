@@ -45,7 +45,7 @@ describe('app composition', () => {
 
   it('mounts the placeholder modules', async () => {
     await renderApp('/catalog');
-    expect(await screen.findByText(/1200 alimentos/)).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Arroz branco cozido' })).toBeTruthy();
     cleanup();
     await renderApp('/assistant-monitoring');
     expect(await screen.findByText('USD 412,80')).toBeTruthy();
