@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { seedBaseFoods } from '../src/main/local.ts';
 import { FAMILY, PEOPLE, makeHarness } from './helpers.ts';
 import { exampleTargets, generate, menuOf } from './menu-helpers.ts';
-import { recipeOf } from './recipe-helpers.ts';
+import { FEIJAO, recipeOf } from './recipe-helpers.ts';
 
 type Harness = Awaited<ReturnType<typeof makeHarness>>;
 type Line = { foodId: string; measureId: string; quantity: number; flexible?: boolean };
@@ -68,6 +69,16 @@ describe('RF-ALI-RECEITA-012 Marcar um ingrediente como flexível', () => {
     const before = structuredClone(menuOf(c.h));
     await c.edit({ ingredients: [grams(c.chicken, 500), grams(c.rice, 185, { flexible: true })] });
     expect(menuOf(c.h)).toEqual(before);
+  });
+
+  it('[RF-ALI-RECEITA-012] C06 Receita trazida do app', async () => {
+    const h = await makeHarness(seedBaseFoods());
+    const { recipeId } = await h.ok<{ recipeId: string }>(PEOPLE.guilherme, 'AddRecipeToFamily', { familyId: FAMILY, baseRecipeId: 'receita-feijao-caseiro', locale: 'pt-BR' });
+    const flexible = () => (recipeOf(h, recipeId)!.ingredients as Array<{ flexible?: boolean }>).map((i) => i.flexible ?? false);
+    expect(flexible()).toEqual([false]);
+    // The copy is the family's, which marks what it wants.
+    await h.ok(PEOPLE.marina, 'UpdateRecipe', { familyId: FAMILY, recipeId, ingredients: [grams(FEIJAO, 1400, { flexible: true })] });
+    expect(flexible()).toEqual([true]);
   });
 
   it('[RN-ALI-RECEITA-014] a marca fica quando a edição não fala dela e quando o alimento muda', async () => {

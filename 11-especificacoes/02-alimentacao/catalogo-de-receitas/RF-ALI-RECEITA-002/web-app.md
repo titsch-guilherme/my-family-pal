@@ -153,6 +153,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
 | `receitas-detalhe` | Receitas `detalhe` | compact, medium, expanded, large | — |
+| `receitas-detalhe-dependente` | Receitas `acoes` | compact, medium, expanded, large | só evidência, sem nota |
 
 **Fluxos:** [02-planejar-a-semana](../../../../05-design/fluxos/3-aprovado/alimentacao/02-planejar-a-semana/README.md).
 
