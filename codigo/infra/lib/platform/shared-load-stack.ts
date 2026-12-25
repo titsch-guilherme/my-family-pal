@@ -7,7 +7,6 @@ import { SnsAction } from 'aws-cdk-lib/aws-cloudwatch-actions';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import * as s3 from 'aws-cdk-lib/aws-s3';
 import * as sns from 'aws-cdk-lib/aws-sns';
-import * as subscriptions from 'aws-cdk-lib/aws-sns-subscriptions';
 import type { Construct } from 'constructs';
 import type { OrgConfig } from '../../envs/_org-schema.ts';
 import { GITHUB_OIDC_HOST } from '../baseline/ci-access.ts';
@@ -43,7 +42,8 @@ export class SharedLoadStack extends Stack {
     // Anyone may download the open copy (RN-IDF-SOBRE-009), and the limit of its route does not count bytes: an e-mail
     // says when much more than usual left the bucket. It does not stop the downloads.
     const alarms = new sns.Topic(this, 'Alarms', { topicName: 'mfp-shared-alarms', displayName: 'My Family Pal shared alarms', enforceSSL: true });
-    alarms.addSubscription(new subscriptions.EmailSubscription(config.billing.alertEmail));
+    // Not `EmailSubscription`: it puts the address in the logical id, which the diff comment of the pull request shows.
+    new sns.Subscription(this, 'AlarmsEmail', { topic: alarms, protocol: sns.SubscriptionProtocol.EMAIL, endpoint: config.billing.alertEmail });
     new cloudwatch.Alarm(this, 'DownloadVolume', {
       alarmName: 'mfp-shared-load-download-volume',
       alarmDescription: 'More than 100 GB of the load bucket downloaded in a day: check who is downloading the open copy (DEC-1715).',
