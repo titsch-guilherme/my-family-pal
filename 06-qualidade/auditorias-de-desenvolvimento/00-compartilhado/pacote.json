@@ -8,7 +8,7 @@
     "TELA:TecladoEFolhas": "5d77bc65d6cc0df2",
     "TEXTO:common.back": "9e6fd4d0027fdbd6",
     "TEXTO:common.cancel": "79493de11dd68b32",
-    "TEXTO:common.close": "8a9606ddd30d406b",
+    "TEXTO:common.close": "4351bdcbe2a974a9",
     "TEXTO:common.retry": "d025101e9a5c78a6",
     "TEXTO:common.save": "36f35733c7be3fb9",
     "TEXTO:intro.continue": "78305fe020893059",
@@ -546,6 +546,15 @@
       "sha": "3724bf180",
       "de": "",
       "para": "f42911ad87fc5f05"
+    },
+    {
+      "item": "TEXTO:common.close",
+      "classe": "mecanica",
+      "ref": "DIV-1550",
+      "em": "2026-12-24T22:04:53",
+      "sha": "838a519543",
+      "de": "8a9606ddd30d406b",
+      "para": "4351bdcbe2a974a9"
     }
   ]
 }

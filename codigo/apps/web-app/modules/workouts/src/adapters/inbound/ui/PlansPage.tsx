@@ -9,7 +9,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { useLibraryUseCases, useProtoState } from '../../../di/workouts-dependencies.tsx';
-import type { FreeWorkout, Household, Member, PlanSummary } from '../../../domain/workouts.ts';
+import { compareInstants, type FreeWorkout, type Household, type Member, type PlanSummary } from '../../../domain/workouts.ts';
 import { DumbbellIcon, LoadState, PlanIcon, keys, memberParam, nameOf, toneOf, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
 import { mediumDate, dot, duration, lastDone, weekdayName } from './library-format.ts';
 import { t } from './texts.ts';
@@ -237,7 +237,7 @@ export function PlansPage() {
 }
 
 /** The workouts done last come first; the ones never done after them, in their order. */
-const recentFirst = (a: FreeWorkout, b: FreeWorkout): number => (b.lastSessionAt ?? '').localeCompare(a.lastSessionAt ?? '');
+const recentFirst = (a: FreeWorkout, b: FreeWorkout): number => !a.lastSessionAt || !b.lastSessionAt ? Number(!!b.lastSessionAt) - Number(!!a.lastSessionAt) : compareInstants(b.lastSessionAt, a.lastSessionAt);
 
 /** Treinos livres: the member's workouts outside the active plan (RF-SAU-TREINO-017, -018). */
 export function FreeWorkouts(props: { readonly household: Household; readonly member: Member; readonly workouts: ReadonlyArray<FreeWorkout>; readonly today: string; readonly hint?: boolean; readonly children?: ReactNode }) {
