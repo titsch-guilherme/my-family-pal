@@ -112,6 +112,8 @@ enum T {
     static var menuRepeatThisWeek: String { pick("Repetir esta semana", "Repeat this week") }
     static var nutritionUnitOz: String { pick("oz", "oz") }
     static var nutritionUnitFlOz: String { pick("fl oz", "fl oz") }
+    static var nutritionOunces: String { pick("onças", "ounces") }
+    static var nutritionFluidOunces: String { pick("onças fluidas", "fluid ounces") }
     static var nutritionServing: String { pick("porção", "serving") }
     static var nutritionServings: String { pick("porções", "servings") }
     static func menuProteinCoverage(_ percent: String) -> String { pick("Prot. \(percent)%", "Prot. \(percent)%") }
@@ -197,6 +199,14 @@ enum T {
     static var menuFewerWarnings: String { pick("Mostrar menos", "Show less") }
     static func menuServingChip(_ name: String, _ count: String, _ unit: String) -> String { pick("\(name), \(count) \(unit)", "\(name), \(count) \(unit)") }
     static func menuWeekOf(_ range: String) -> String { pick("Semana de \(range)", "Week of \(range)") }
+    static var menuFlexibleIngredients: String { pick("Ingredientes flexíveis", "Flexible ingredients") }
+    static func menuFlexibleHint(_ unit: String) -> String { pick("Em \(unit), ajustados à meta de cada um. Mudar aqui recalcula a cobertura do dia.", "In \(unit), adjusted to each person's target. Changing them here recalculates the day's coverage.") }
+    static func menuFlexibleInRecipe(_ amount: String) -> String { pick("Na receita: \(amount) por porção", "In the recipe: \(amount) per serving") }
+    static func menuFlexibleTotal(_ amount: String) -> String { pick("Preparar \(amount) no total", "Prepare \(amount) in total") }
+    static func menuFlexibleFor(_ food: String, _ member: String, _ unit: String) -> String { pick("\(food) para \(member), em \(unit)", "\(food) for \(member), in \(unit)") }
+    static var menuFlexibleInvalid: String { pick("Informe uma quantidade, como 60.", "Enter an amount, such as 60.") }
+    static func menuOwnAmounts(_ amounts: String) -> String { pick("Para você: \(amounts)", "For you: \(amounts)") }
+    static func menuAmountOfFood(_ amount: String, _ food: String) -> String { pick("\(amount) de \(food)", "\(amount) of \(food)") }
     static var shoppingTitle: String { pick("Lista de compras", "Shopping list") }
     static var shoppingViewList: String { pick("Ver lista", "View list") }
     static var shoppingViewMenu: String { pick("Ver cardápio", "View menu") }

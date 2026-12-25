@@ -612,11 +612,14 @@ public struct MfpMealCard<Trailing: View>: View {
     let macros: [MfpMacroBar.Macro]
     let macrosLabel: String?
     let servings: [MfpMealServing]
+    /// Line under the servings, e.g. what the reader eats differently from the recipe ("Para você: 60 g de arroz").
+    let note: String?
     let action: (() -> Void)?
     let trailing: Trailing
 
     public init(time: String, name: String, kcal: String, macros: [MfpMacroBar.Macro] = [], macrosLabel: String? = nil, servings: [MfpMealServing] = [],
-                action: (() -> Void)? = nil, @ViewBuilder trailing: () -> Trailing) {
+                note: String? = nil, action: (() -> Void)? = nil, @ViewBuilder trailing: () -> Trailing) {
+        self.note = note
         self.time = time; self.name = name; self.kcal = kcal; self.macros = macros; self.macrosLabel = macrosLabel; self.servings = servings
         self.action = action; self.trailing = trailing()
     }
@@ -663,6 +666,11 @@ public struct MfpMealCard<Trailing: View>: View {
                 }
                 .padding(.top, MfpSpace.s3)
             }
+            if let note {
+                Text(note).font(sans(13, .regular)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
+                    .frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, MfpSpace.s2)
+            }
         }
         .mfpCard(.outlined)
     }
@@ -679,8 +687,9 @@ public struct MfpMealCard<Trailing: View>: View {
 }
 
 public extension MfpMealCard where Trailing == EmptyView {
-    init(time: String, name: String, kcal: String, macros: [MfpMacroBar.Macro] = [], macrosLabel: String? = nil, servings: [MfpMealServing] = [], action: (() -> Void)? = nil) {
-        self.init(time: time, name: name, kcal: kcal, macros: macros, macrosLabel: macrosLabel, servings: servings, action: action) { EmptyView() }
+    init(time: String, name: String, kcal: String, macros: [MfpMacroBar.Macro] = [], macrosLabel: String? = nil, servings: [MfpMealServing] = [],
+         note: String? = nil, action: (() -> Void)? = nil) {
+        self.init(time: time, name: name, kcal: kcal, macros: macros, macrosLabel: macrosLabel, servings: servings, note: note, action: action) { EmptyView() }
     }
 }
 

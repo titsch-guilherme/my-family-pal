@@ -82,11 +82,44 @@ struct MenuMealView: View {
             }
             Note(T.menuServingsHint)
         }
+        if !s.shown.flexible.isEmpty { flexiblePanel(s) }
         VStack(spacing: 0) {
             SheetAction(glyph: MenuGlyph.swap, title: T.menuSwapRecipe) { Task { await model.openSwap() } }
-            SheetAction(glyph: MenuGlyph.copy, title: T.menuRepeatOtherDays) { model.repeatDays = []; model.sheet = .repeatMeal }
+            SheetAction(glyph: MenuGlyph.copy, title: T.menuRepeatOtherDays) { model.openRepeat() }
             SheetAction(glyph: MenuGlyph.clear, title: T.menuLeaveEmpty) { Task { if await model.clear() { onBack() } } }
         }
+    }
+
+    /// "Ingredientes flexíveis": the recipe's amount, each member's and how much to prepare (RN-ALI-CARDAPIO-018).
+    private func flexiblePanel(_ s: MenuMealModel.State) -> some View {
+        let names = s.shown.flexible.map { MFmt.ingredientUnitName(liquid: $0.liquid) }
+        let units = names.enumerated().filter { names.firstIndex(of: $0.element) == $0.offset }.map(\.element)
+        return Panel(label: T.menuFlexibleIngredients) {
+            PanelHeading(T.menuFlexibleIngredients)
+            Note(T.menuFlexibleHint(listText(units)))
+            ForEach(s.shown.flexible, id: \.foodId) { i in
+                VStack(alignment: .leading, spacing: MfpSpace.s3) {
+                    VStack(alignment: .leading, spacing: 0) {
+                        PanelHeading(i.name)
+                        Note(T.menuFlexibleInRecipe(MFmt.ingredientAmount(i.amountPerServing, liquid: i.liquid)))
+                    }
+                    // One short field per member, three in a row (prototype Cardapio, `refeicaoFlexivel`).
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(minimum: 0), spacing: MfpSpace.s3, alignment: .top), count: 3),
+                              alignment: .leading, spacing: MfpSpace.s3) {
+                        ForEach(i.members, id: \.memberId) { m in amountField(s, i, m) }
+                    }
+                    Note(T.menuFlexibleTotal(MFmt.ingredientAmount(i.members.reduce(0) { $0 + (s.amount(i, $1) ?? 0) }, liquid: i.liquid)))
+                }
+            }
+        }
+    }
+
+    private func amountField(_ s: MenuMealModel.State, _ i: FlexibleIngredient, _ m: FlexibleIngredient.Share) -> some View {
+        let name = MFmt.memberName(s.context, m.memberId, me: s.context.memberId)
+        return MfpField(name, text: Binding(get: { s.amountText(i, m) }, set: { model.setAmount(i, m.memberId, $0) }),
+                        help: m.manual ? T.menuManualServing : nil,
+                        error: s.amount(i, m) == nil ? T.menuFlexibleInvalid : nil,
+                        kind: .decimal, spokenLabel: T.menuFlexibleFor(i.name, name, MFmt.ingredientUnitName(liquid: i.liquid)))
     }
 
     private func servingField(_ s: MenuMealModel.State, _ m: Member) -> some View {
@@ -122,15 +155,17 @@ struct MenuMealView: View {
         case .repeatMeal:
             MfpContainedSheet(repeatMealTitle(s.meal), closeLabel: T.commonClose, busy: model.busy, onDismiss: { model.sheet = nil }) {
                 VStack(alignment: .leading, spacing: MfpSpace.s2) {
+                    MealSelect(meal: $model.repeatInto)
                     ForEach(model.repeatOptions, id: \.self) { d in
                         MfpCheckbox(MFmt.dayLong(d), isOn: Binding(get: { model.repeatDays.contains(d) }, set: { _ in model.toggleRepeatDay(d) }))
                     }
-                    MfpButton(repeatButtonText(model.repeatDays.count), busy: model.busy) {
+                    MfpButton(repeatButtonText(model.pickedDays.count), busy: model.busy) {
                         Task { if let n = await model.repeatMeal() { snackbar.show(MfpSnackbarMessage(noticeText(n))) } }
                     }
-                    .disabled(model.repeatDays.isEmpty)
+                    .disabled(model.pickedDays.isEmpty)
                 }
                 .mfpSheetChoice("days", model.repeatDays)
+                .mfpSheetChoice("meal", model.repeatInto)
                 .padding(.horizontal, MfpSpace.s5 + MfpSpace.s4)  // sheet 20 + the block's 16 (prototype Cardapio, `duplicarRefeicao`)
                 .padding(.top, MfpSpace.s2)  // 16 under the header, which keeps 8
                 .padding(.bottom, MfpSpace.s4)
@@ -146,5 +181,30 @@ struct MenuMealView: View {
         ], onDismiss: { model.cancelPick() }) {
             MfpDialogBody(texts?.body ?? "")
         }
+    }
+}
+
+/// "Refeição": the meal that receives the copy, drawn as the prototype's select (no chevron) with the system menu.
+private struct MealSelect: View {
+    @Binding var meal: Meal
+    var body: some View {
+        Menu {
+            Picker(T.nutritionMeal, selection: $meal) {
+                ForEach(Meal.allCases, id: \.self) { Text(MFmt.mealName($0)).tag($0) }
+            }
+        } label: {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(T.nutritionMeal).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
+                Text(MFmt.mealName(meal)).font(MfpFont.body).foregroundStyle(MfpColor.textPrimary).lineLimit(1)
+                    .padding(.horizontal, 14)
+                    .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                    .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
+                    .overlay { RoundedRectangle(cornerRadius: MfpRadius.md).strokeBorder(MfpColor.borderControl) }
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(T.nutritionMeal)
+        .accessibilityValue(MFmt.mealName(meal))
     }
 }

@@ -312,7 +312,8 @@ public final class MenuWeekModel: MenuCommandModel {
 // MARK: - Meal
 
 /// Adjust a meal of the menu (prototype Cardapio, states refeicao and duplicarRefeicao): swap the recipe, change each
-/// member's serving, repeat it on other days or leave it empty. RF-ALI-CARDAPIO-004, -005 C02, -010, RF-ALI-RESTRICAO-004 C04.
+/// member's serving and flexible ingredients, repeat it on other days or leave it empty. RF-ALI-CARDAPIO-004, -005 C02, -010, -014,
+/// RF-ALI-RESTRICAO-004 C04.
 @Observable @MainActor
 public final class MenuMealModel: MenuCommandModel {
     public enum Sheet: Hashable, Sendable { case swap, repeatMeal }
@@ -327,10 +328,36 @@ public final class MenuMealModel: MenuCommandModel {
         public var texts: [String: String]
         public var info: RecipeInfo?
         public var restrictions: [MemberRestrictions] = []
+        /// What was typed for the flexible ingredients, by `amountKey`; the others show what the menu has.
+        public var amountTexts: [String: String] = [:]
         public var parsed: [String: Double?] { texts.mapValues(MenuRules.parseServing) }
-        public var invalid: Bool { parsed.values.contains { $0 == nil } }
+
+        /// With the unit, so what was typed in grams is never read as ounces when the units change.
+        static func amountKey(_ i: FlexibleIngredient, _ memberId: String) -> String { "\(i.foodId):\(memberId):\(MFmt.ingredientUnitName(liquid: i.liquid))" }
+
+        func amountText(_ i: FlexibleIngredient, _ share: FlexibleIngredient.Share) -> String {
+            amountTexts[Self.amountKey(i, share.memberId)] ?? MFmt.ingredientQuantity(share.amount, liquid: i.liquid)
+        }
+
+        /// In g or mL; nil when what was typed is not an amount. What was not changed keeps its exact value: 46.25 g shows
+        /// as 46 and still adds up as 46.25.
+        func amount(_ i: FlexibleIngredient, _ share: FlexibleIngredient.Share) -> Double? {
+            let text = amountText(i, share)
+            if text == MFmt.ingredientQuantity(share.amount, liquid: i.liquid) { return share.amount }
+            return MenuRules.parseAmount(text).map { MFmt.storedIngredient($0, liquid: i.liquid) }
+        }
+
+        private var amounts: [(share: FlexibleIngredient.Share, foodId: String, typed: Double?)] {
+            shown.flexible.flatMap { i in i.members.map { (share: $0, foodId: i.foodId, typed: amount(i, $0)) } }
+        }
+
+        public var changedAmounts: [IngredientAmount] {
+            amounts.compactMap { a in a.typed.flatMap { $0 == a.share.amount ? nil : IngredientAmount(a.share.memberId, a.foodId, $0) } }
+        }
+
+        public var invalid: Bool { parsed.values.contains { $0 == nil } || amounts.contains { $0.typed == nil } }
         public var changed: Bool {
-            recipeId != meal.recipeId
+            recipeId != meal.recipeId || !changedAmounts.isEmpty
                 || context.members.contains { m in (parsed[m.memberId] ?? nil).map { $0 != MenuRules.servingOf(meal, m.memberId) } == true }
         }
     }
@@ -350,11 +377,12 @@ public final class MenuMealModel: MenuCommandModel {
     public var confirm: Confirm?
     public var sheet: Sheet?
     public var searchText = ""
-    /// Days ticked in "Repetir em outros dias".
+    /// The meal that receives the copy and the days ticked in "Repetir em outros dias".
+    public var repeatInto: Meal
     public var repeatDays: [MenuDay] = []
 
     public init(date: MenuDay, meal: Meal, useCases: MenuUseCases, changes: MenuChanges) {
-        self.date = date; mealSlot = meal
+        self.date = date; mealSlot = meal; repeatInto = meal
         super.init(useCases: useCases, changes: changes)
     }
 
@@ -397,6 +425,10 @@ public final class MenuMealModel: MenuCommandModel {
     }
 
     public func setServing(_ memberId: String, _ text: String) { update { $0.texts[memberId] = text } }
+
+    public func setAmount(_ ingredient: FlexibleIngredient, _ memberId: String, _ text: String) {
+        update { $0.amountTexts[State.amountKey(ingredient, memberId)] = text }
+    }
 
     public func openSwap() async {
         sheet = .swap
@@ -450,6 +482,7 @@ public final class MenuMealModel: MenuCommandModel {
                 shown.recipeId = recipe.recipeId
                 shown.recipeName = recipe.name
                 shown.perServing.kcal = recipe.kcal
+                shown.flexible = []
                 s.shown = shown
             }
             s.recipeId = recipe.recipeId
@@ -462,7 +495,8 @@ public final class MenuMealModel: MenuCommandModel {
         guard let s = current, !s.invalid else { return false }
         guard s.changed else { return true }
         let servings = s.parsed.compactMapValues { $0 }
-        let ok = await run { try await useCases.saveMeal(s.context, menuId: s.menuId, meal: s.meal, recipeId: s.recipeId, servings: servings) }
+        let amounts = s.changedAmounts
+        let ok = await run { try await useCases.saveMeal(s.context, menuId: s.menuId, meal: s.meal, recipeId: s.recipeId, servings: servings, amounts: amounts) }
         if ok { changes.changed(.mealSaved) }
         return ok
     }
@@ -474,21 +508,31 @@ public final class MenuMealModel: MenuCommandModel {
         return ok
     }
 
-    /// The other days of the week (RF-ALI-CARDAPIO-010; prototype Cardapio, `duplicarRefeicao`, as the web and Android).
+    public func openRepeat() {
+        repeatInto = mealSlot
+        repeatDays = []
+        sheet = .repeatMeal
+    }
+
+    /// The days of the week that can receive the copy (RF-ALI-CARDAPIO-010; prototype Cardapio, `duplicarRefeicao`, as the
+    /// web): into another meal, the same day also counts.
     public var repeatOptions: [MenuDay] {
         guard let s = current else { return [] }
-        return MenuRules.weekDays(MenuRules.mondayOf(s.meal.date)).filter { $0 != s.meal.date }
+        return MenuRules.weekDays(MenuRules.mondayOf(s.meal.date)).filter { $0 != s.meal.date || repeatInto != s.meal.meal }
     }
 
     public func toggleRepeatDay(_ day: MenuDay) {
         if repeatDays.contains(day) { repeatDays.removeAll { $0 == day } } else { repeatDays = (repeatDays + [day]).sorted() }
     }
 
+    /// The ticked days that the chosen meal still allows.
+    public var pickedDays: [MenuDay] { repeatDays.filter(repeatOptions.contains) }
+
     @discardableResult
     public func repeatMeal() async -> MenuNotice? {
-        guard let s = current, !repeatDays.isEmpty else { return nil }
-        let dates = repeatDays
-        let ok = await run { try await useCases.repeatMeal(s.context, menuId: s.menuId, meal: s.meal, dates: dates) }
+        guard let s = current, !pickedDays.isEmpty else { return nil }
+        let dates = pickedDays, into = repeatInto
+        let ok = await run { try await useCases.repeatMeal(s.context, menuId: s.menuId, meal: s.meal, into: into, dates: dates) }
         guard ok else { return nil }
         sheet = nil
         repeatDays = []

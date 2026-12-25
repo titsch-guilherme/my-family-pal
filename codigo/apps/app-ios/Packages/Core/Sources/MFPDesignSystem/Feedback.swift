@@ -220,6 +220,8 @@ public struct MfpField: View {
     let systemImage: String?
     let maxLength: Int?
     let readOnly: Bool
+    /// What VoiceOver says instead of the label, when the short one depends on what is around it ("Marina").
+    let spokenLabel: String?
     let onSubmit: (() -> Void)?
     @FocusState private var focused: Bool
     @Environment(\.isEnabled) private var enabled
@@ -227,7 +229,8 @@ public struct MfpField: View {
 
     public init(_ label: String, text: Binding<String>, help: String? = nil, error: String? = nil, placeholder: String? = nil,
                 optionalLabel: String? = nil, kind: MfpFieldKind = .text, unit: String? = nil, systemImage: String? = nil,
-                maxLength: Int? = nil, readOnly: Bool = false, onSubmit: (() -> Void)? = nil) {
+                maxLength: Int? = nil, readOnly: Bool = false, spokenLabel: String? = nil, onSubmit: (() -> Void)? = nil) {
+        self.spokenLabel = spokenLabel
         self.label = label; self._text = text; self.help = help; self.error = error; self.placeholder = placeholder
         self.optionalLabel = optionalLabel; self.kind = kind; self.unit = unit; self.systemImage = systemImage
         self.maxLength = maxLength; self.readOnly = readOnly; self.onSubmit = onSubmit
@@ -278,7 +281,7 @@ public struct MfpField: View {
                     }
                     // Envio pelo teclado: the return key runs the screen's main action, or goes to the next field (`mfpAdvances`).
                     .onSubmit { onSubmit?() }
-                    .accessibilityLabel(unit.map { "\(label), \($0)" } ?? label)
+                    .accessibilityLabel(spokenLabel ?? unit.map { "\(label), \($0)" } ?? label)
                     .accessibilityHint(error ?? help ?? "")
                     // mfp-field--unit: o número termina 56 pt dentro da borda de 1 (padding-right: 56).
                     .padding(.trailing, unit == nil ? 0 : 43)

@@ -8,7 +8,8 @@ import MFPFeatureMenu
 // service's rules (DEC-104).
 
 /// `firstMenu`: the family that never planned a menu, with the guide's example (prototype Cardapio, `guia`).
-public enum FakeMenuPersona: Sendable { case adult, dependent, emptyFamily, firstMenu }
+/// `flexible`: the bread, the rice and the chicken are flexible, as in the prototype's `semanaFlexivel` (RF-ALI-CARDAPIO-014).
+public enum FakeMenuPersona: Sendable { case adult, dependent, emptyFamily, firstMenu, flexible }
 
 // The guide's example (prototype Cardapio, `guia`): Guilherme has a target and Marina not; 1 breakfast recipe, 3 for
 // lunch and dinner and none for a snack.
@@ -82,6 +83,42 @@ private func week(_ weekStart: MenuDay, _ menuId: String, mealCount: Int = 28) -
         ? days.prefix(6).flatMap(usualDay) + [fakeMeal(days[6], .lunch, "receita-arroz-com-frango-grelhado", [1.5, 1, 1])]
         : days.flatMap(usualDay)
     return WeeklyMenu(menuId: menuId, weekStart: weekStart, status: .approved, meals: Array(meals.prefix(mealCount)), coverage: coverageOf(weekStart))
+}
+
+/// Flexible ingredients of the `flexible` persona, by recipe: grams per serving.
+private let flexibleOf: [String: [(foodId: String, name: String, perServing: Double)]] = [
+    "receita-pao-com-ovos-mexidos": [("alimento-pao-frances", "Pão francês", 60)],
+    "receita-frango-ao-curry-com-arroz": [("alimento-arroz-branco-cru", "Arroz branco cru", 46.25), ("alimento-peito-de-frango", "Peito de frango", 125)],
+]
+/// What the menu of Saturday changed to reach the targets (prototype Cardapio, `semanaFlexivel`).
+private let saturdayAmounts = [
+    IngredientAmount("guilherme", "alimento-pao-frances", 150), IngredientAmount("marina", "alimento-pao-frances", 75),
+    IngredientAmount("guilherme", "alimento-arroz-branco-cru", 60), IngredientAmount("marina", "alimento-arroz-branco-cru", 60),
+]
+
+/// The meal with its flexible ingredients: `adjusted` by the menu and `byHand` by an adult, else the recipe's amount.
+private func withFlexible(_ meal: MenuMeal, adjusted: [IngredientAmount], byHand: [IngredientAmount] = []) -> MenuMeal {
+    var next = meal
+    next.flexible = (flexibleOf[meal.recipeId] ?? []).map { f in
+        FlexibleIngredient(foodId: f.foodId, name: f.name, amountPerServing: f.perServing, members: meal.servings.map { s in
+            func of(_ list: [IngredientAmount]) -> Double? { list.first { $0.foodId == f.foodId && $0.memberId == s.memberId }?.amount }
+            let recipe = f.perServing * s.servings
+            let amount = of(byHand) ?? of(adjusted) ?? recipe
+            return .init(s.memberId, amount, adjusted: amount != recipe, manual: of(byHand) != nil)
+        })
+    }
+    return next
+}
+
+private func flexibleWeek(_ menu: WeeklyMenu) -> WeeklyMenu {
+    var next = menu
+    next.meals = menu.meals.map { withFlexible($0, adjusted: $0.date == fakeMenuToday ? saturdayAmounts : []) }
+    next.coverage = menu.coverage.map { c in
+        guard c.date == fakeMenuToday else { return c }
+        return c.memberId == "guilherme" ? Coverage(c.memberId, c.date, kcal: 104, protein: 91, carbs: 90, fat: 128)
+            : Coverage(c.memberId, c.date, kcal: 106, protein: 97, carbs: 92, fat: 128)
+    }
+    return next
 }
 
 /// The service's rule in small (DEC-104 items 2 and 5): per day and meal, the least used recipe compatible with every
@@ -160,7 +197,7 @@ public struct FakeMenuState: Sendable {
             week(MenuDay(2026, 11, 16), "cardapio-2026-11-16", mealCount: 26),
             week(MenuDay(2026, 11, 23), "cardapio-2026-11-23"),
             week(MenuDay(2026, 11, 30), "cardapio-2026-11-30"),
-            week(MenuDay(2026, 12, 7), "cardapio-2026-12-07"),
+            persona == .flexible ? flexibleWeek(week(MenuDay(2026, 12, 7), "cardapio-2026-12-07")) : week(MenuDay(2026, 12, 7), "cardapio-2026-12-07"),
         ].map { ($0.weekStart, $0) })
     }
 }
@@ -238,13 +275,13 @@ public actor FakeMenuGateway: MenuGateway {
         return menu.warnings
     }
 
-    public func updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String?, servings: [ServingChange]) async throws {
+    public func updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String?, servings: [ServingChange], amounts: [IngredientAmount]) async throws {
         try check()
         try adult()
         let menu = try find(menuId)
         let current = menu.meals.first { same($0, slot) }
         var meals = menu.meals.filter { !same($0, slot) }
-        if recipeId != nil || !servings.isEmpty {
+        if recipeId != nil || !servings.isEmpty || !amounts.isEmpty {
             if let recipeId, !fakeMenuRecipes.contains(where: { $0.recipeId == recipeId }) { throw refuse("recipe-not-found") }
             let base: MenuMeal
             if let recipeId { base = fakeMeal(slot.date, slot.meal, recipeId, [1, 1, 1]) } else if let current { base = current } else { throw refuse("recipe-required") }
@@ -254,6 +291,14 @@ public actor FakeMenuGateway: MenuGateway {
                 if let kept = current?.servings.first(where: { $0.memberId == m.memberId && $0.manual }) { return kept }
                 if recipeId != nil { return base.servings.first { $0.memberId == m.memberId }! }
                 return current?.servings.first { $0.memberId == m.memberId } ?? MenuServing(m.memberId, 1)
+            }
+            if state.persona == .flexible {
+                func kept(manual: Bool) -> [IngredientAmount] {
+                    (recipeId == nil ? current?.flexible ?? [] : []).flatMap { i in
+                        i.members.filter { $0.adjusted && $0.manual == manual }.map { IngredientAmount($0.memberId, i.foodId, $0.amount) }
+                    }
+                }
+                next = withFlexible(next, adjusted: kept(manual: false), byHand: amounts + kept(manual: true))
             }
             meals.append(next)
         } else if current == nil {

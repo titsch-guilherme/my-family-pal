@@ -21,8 +21,8 @@ public protocol MenuGateway: Sendable {
     func weeklyMenu(familyId: String, weekStart: MenuDay) async throws -> WeeklyMenu?
     /// Returns the warnings of the new menu.
     func generateMenu(familyId: String, weekStart: MenuDay, replaceExisting: Bool, includeLateSnack: Bool) async throws -> [String]
-    /// No `recipeId` and no `servings` leaves the meal empty.
-    func updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String?, servings: [ServingChange]) async throws
+    /// No `recipeId`, `servings` nor `amounts` leaves the meal empty.
+    func updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String?, servings: [ServingChange], amounts: [IngredientAmount]) async throws
     func approveMenu(familyId: String, menuId: String) async throws
     func duplicateMeal(familyId: String, menuId: String, from: Slot, to: [Slot]) async throws
     func duplicateWeek(familyId: String, sourceWeekStart: MenuDay, targetWeekStart: MenuDay, replaceExisting: Bool) async throws

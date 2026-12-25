@@ -89,10 +89,11 @@ public actor HTTPMenuGateway: MenuGateway {
     /// Envelope of a command reply: the service answers `{ commandId, status, aggregateId, result }`.
     struct CommandReply<T: Decodable>: Decodable { let result: T }
 
-    public func updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String?, servings: [ServingChange]) async throws {
+    public func updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String?, servings: [ServingChange], amounts: [IngredientAmount]) async throws {
         try await command(NutritionContracts.updateMenuMeal, UpdateMenuMealBody(
             familyId: familyId, menuId: menuId, date: slot.date.iso, meal: slot.meal.rawValue, recipeId: recipeId,
-            servings: servings.isEmpty ? nil : servings.map { ServingChangeDTO(memberId: $0.memberId, servings: $0.servings) }))
+            servings: servings.isEmpty ? nil : servings.map { ServingChangeDTO(memberId: $0.memberId, servings: $0.servings) },
+            ingredientAmounts: amounts.isEmpty ? nil : amounts.map { IngredientAmountDTO(memberId: $0.memberId, foodId: $0.foodId, amount: $0.amount) }))
     }
 
     public func approveMenu(familyId: String, menuId: String) async throws {
@@ -164,7 +165,11 @@ public actor HTTPMenuGateway: MenuGateway {
                 guard let date = MenuDay(iso: x.date), let meal = Meal(rawValue: x.meal) else { return nil }
                 return MenuMeal(date: date, meal: meal, recipeId: x.recipeId, recipeName: x.recipeName,
                                 servings: (x.servings ?? []).map { MenuServing($0.memberId, $0.servings, manual: $0.manual == true) },
-                                perServing: Macros(x.perServing.kcal, x.perServing.proteinG, x.perServing.carbsG, x.perServing.fatG))
+                                perServing: Macros(x.perServing.kcal, x.perServing.proteinG, x.perServing.carbsG, x.perServing.fatG),
+                                flexible: (x.flexibleIngredients ?? []).map { i in
+                                    FlexibleIngredient(foodId: i.foodId, name: i.name, liquid: i.unit == "mL", amountPerServing: i.amountPerServing,
+                                                       members: i.members.map { .init($0.memberId, $0.amount, adjusted: $0.adjusted, manual: $0.manual) })
+                                })
             },
             coverage: (m.coverage ?? []).compactMap { c in
                 MenuDay(iso: c.date).map { Coverage(c.memberId, $0, kcal: c.percent.kcal ?? 0, protein: c.percent.protein, carbs: c.percent.carbs, fat: c.percent.fat) }

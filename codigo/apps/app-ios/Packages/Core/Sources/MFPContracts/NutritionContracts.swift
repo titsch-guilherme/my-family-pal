@@ -497,8 +497,15 @@ public struct RecipeIdResult: Codable, Equatable, Sendable { public let recipeId
 // MARK: - Menu
 
 public struct MenuServingDTO: Codable, Equatable, Sendable { public let memberId: String; public let servings: Double; public let manual: Bool? }
+/// What each member eats of a flexible ingredient of the meal (RN-ALI-CARDAPIO-017, -018); `unit` is `g` | `mL`.
+public struct FlexibleMemberDTO: Codable, Equatable, Sendable { public let memberId: String, amount: Double, adjusted: Bool, manual: Bool }
+public struct FlexibleIngredientDTO: Codable, Equatable, Sendable {
+    public let foodId: String, name: String, unit: String, amountPerServing: Double, members: [FlexibleMemberDTO], totalAmount: Double
+}
 public struct MenuMealDTO: Codable, Equatable, Sendable {
     public let date: String, meal: String, recipeId: String, recipeName: String, servings: [MenuServingDTO]?, perServing: MacrosDTO
+    /// Absent when the recipe has none.
+    public let flexibleIngredients: [FlexibleIngredientDTO]?
 }
 public struct CoveragePercentDTO: Codable, Equatable, Sendable { public let kcal: Double?; public let protein: Double?; public let carbs: Double?; public let fat: Double? }
 public struct CoverageDTO: Codable, Equatable, Sendable { public let memberId: String; public let date: String; public let percent: CoveragePercentDTO }
@@ -533,9 +540,17 @@ public struct ServingChangeDTO: Codable, Equatable, Sendable {
     public let memberId: String, servings: Double
     public init(memberId: String, servings: Double) { self.memberId = memberId; self.servings = servings }
 }
+/// In g or mL (RN-ALI-CARDAPIO-018).
+public struct IngredientAmountDTO: Codable, Equatable, Sendable {
+    public let memberId: String, foodId: String, amount: Double
+    public init(memberId: String, foodId: String, amount: Double) { self.memberId = memberId; self.foodId = foodId; self.amount = amount }
+}
 public struct UpdateMenuMealBody: Codable, Equatable, Sendable {
     public let familyId: String, menuId: String, date: String, meal: String, recipeId: String?, servings: [ServingChangeDTO]?
-    public init(familyId: String, menuId: String, date: String, meal: String, recipeId: String?, servings: [ServingChangeDTO]?) {
+    public let ingredientAmounts: [IngredientAmountDTO]?
+    public init(familyId: String, menuId: String, date: String, meal: String, recipeId: String?, servings: [ServingChangeDTO]?,
+                ingredientAmounts: [IngredientAmountDTO]? = nil) {
+        self.ingredientAmounts = ingredientAmounts
         self.familyId = familyId; self.menuId = menuId; self.date = date; self.meal = meal; self.recipeId = recipeId; self.servings = servings
     }
 }

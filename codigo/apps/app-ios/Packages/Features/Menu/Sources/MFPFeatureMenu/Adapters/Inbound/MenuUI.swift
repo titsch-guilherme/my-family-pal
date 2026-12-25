@@ -281,7 +281,8 @@ struct FamilyMealCard: View {
                      MfpMacroBar.Macro(.carbs, label: "\(T.nutritionCarbs) \(s.carbs)%", grams: Double(s.carbs)),
                      MfpMacroBar.Macro(.fat, label: "\(T.nutritionFat) \(s.fat)%", grams: Double(s.fat))],
             macrosLabel: T.menuMacroBarLabel(String(s.protein), String(s.carbs), String(s.fat)),
-            servings: servingChips(meal, context)
+            servings: servingChips(meal, context),
+            note: MFmt.ownAmounts(meal.flexible, context.memberId)
         ) {
             if let onAdjust {
                 Button(action: onAdjust) { MfpStrokeIcon(MenuGlyph.more, size: 24, lineWidth: 2.5) }
@@ -357,7 +358,7 @@ struct SheetAction: View {
 }
 
 /// "a, b e c" in the language of the device.
-func listText(_ items: [String]) -> String { ListFormatter.localizedString(byJoining: items) }
+func listText(_ items: [String]) -> String { items.formatted(.list(type: .and).locale(MFmt.locale)) }
 
 /// What the generator respects, per member (prototype Cardapio, `gerando`): "sem leite para Guilherme, dieta vegetariana
 /// para Marina e sem amendoim para Lia", as the web's `tableRestrictionsText`.

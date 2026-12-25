@@ -79,11 +79,23 @@ import UIKit
     @Test("[RF-ALI-CARDAPIO-004] cardapio-refeicao")
     func cardapioRefeicao() async throws { try await refeicao("cardapio-refeicao", await MenuWorld().adjust(MenuDay(2026, 12, 8), .lunch)) }
 
+    @Test("[RF-ALI-CARDAPIO-014] C01 C07 cardapio-semana-flexivel")
+    func cardapioSemanaFlexivel() async throws { try await semana("cardapio-semana-flexivel", await MenuWorld(.flexible).week()) }
+
+    @Test("[RF-ALI-CARDAPIO-014] C08 cardapio-refeicao-flexivel")
+    func cardapioRefeicaoFlexivel() async throws { try await refeicao("cardapio-refeicao-flexivel", await MenuWorld(.flexible).adjust(fakeMenuToday, .lunch)) }
+
+    @Test("[RF-ALI-CARDAPIO-014] C07 cardapio-hoje-flexivel")
+    func cardapioHojeFlexivel() async throws {
+        let m = await MenuWorld(.flexible).today()
+        try await Captura.gravar("cardapio-hoje-flexivel") { MenuTodayView(model: m, onBack: {}, onOpenWeek: {}) }
+    }
+
     @Test("[RF-ALI-CARDAPIO-010] cardapio-duplicar-refeicao")
     func cardapioDuplicarRefeicao() async throws {
         let m = await MenuWorld().adjust(MenuDay(2026, 12, 8), .lunch)
         m.sheet = .repeatMeal
-        m.toggleRepeatDay(MenuDay(2026, 12, 9))
+        m.toggleRepeatDay(MenuDay(2026, 12, 10))
         try await refeicao("cardapio-duplicar-refeicao", m)
     }
 
