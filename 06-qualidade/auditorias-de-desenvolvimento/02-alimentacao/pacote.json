@@ -612,7 +612,7 @@
     "TEXTO:shopping.toBuy": "ae3592296ae187eb",
     "TEXTO:shopping.viewList": "351e5118cf28de1e",
     "TEXTO:shopping.viewMenu": "3bf7858019d82f0c",
-    "TEXTO:shell.loadingModule": "4e91a129f666f92c",
+    "TEXTO:shell.loadingModule": "071e0c60b326f382",
     "TEXTO:foods.byIngredients": "f0d8f6ea9012ac9f",
     "TEXTO:foods.compositeServingHelp": "6e11c875d5a68628",
     "TEXTO:foods.compositeServing": "050467c2759d18e0",
@@ -4885,6 +4885,15 @@
       "para": "7eb9aeed450fae73"
     },
     {
+      "item": "TEXTO:shell.loadingModule",
+      "classe": "mecanica",
+      "ref": "DIV-1602",
+      "em": "2026-12-24T13:02:22",
+      "sha": "82f77d2ea",
+      "de": "",
+      "para": "594410d15a44acd5"
+    },
+    {
       "item": "TEXTO:common.network",
       "classe": "mecanica",
       "ref": "DIV-1583",
@@ -5207,6 +5216,15 @@
       "sha": "a0346cd1",
       "de": "6537c1edfa3c5b51",
       "para": "0c420f723447f6b9"
+    },
+    {
+      "item": "TEXTO:shell.loadingModule",
+      "classe": "mecanica",
+      "ref": "DIV-1602",
+      "em": "2026-12-24T17:25:07",
+      "sha": "0f3b93cab",
+      "de": "594410d15a44acd5",
+      "para": "071e0c60b326f382"
     },
     {
       "item": "ROTEIRO",
