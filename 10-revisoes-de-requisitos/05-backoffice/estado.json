@@ -6348,6 +6348,20 @@
           "feedback": "correção mecânica (DEC-054: vale o RF-BKO-VISAO-003 aprovado); DIV-1406"
         },
         {
+          "rodada": "2026-12-24-r40",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1676: textos das receitas do app, aprovados na r24 do 02 pelo Guilherme em 2026-12-24",
+          "divergencias": [
+            "DIV-1674"
+          ],
+          "hash": "5efffc34798fb957",
+          "hash_anterior": "6b99e03519d9e30b",
+          "feedback": "correção mecânica (DEC-1676: textos das receitas do app, aprovados na r24 do 02 pelo Guilherme em 2026-12-24); DIV-1674"
+        },
+        {
           "rodada": "2026-12-24-r50",
           "data": "2026-12-25",
           "revisor": "Guilherme",
@@ -6556,6 +6570,90 @@
           "hash": "233dd1de275aa2bb",
           "hash_anterior": "77fe29ee0bfe52a7",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (r21 e r22 com a main)); DIV-1402"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1676: textos das receitas do app, aprovados na r24 do 02 pelo Guilherme em 2026-12-24",
+          "divergencias": [
+            "DIV-1674"
+          ],
+          "hash": "7dbfea351d0fcd40",
+          "hash_anterior": "27e611922ec0da18",
+          "feedback": "correção mecânica (DEC-1676: textos das receitas do app, aprovados na r24 do 02 pelo Guilherme em 2026-12-24); DIV-1674"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1676: textos das receitas do app, aprovados na r24 do 02 pelo Guilherme em 2026-12-24",
+          "divergencias": [
+            "DIV-1674"
+          ],
+          "hash": "57785fb9c912e000",
+          "hash_anterior": "603ff2d51cc3cd05",
+          "feedback": "correção mecânica (DEC-1676: textos das receitas do app, aprovados na r24 do 02 pelo Guilherme em 2026-12-24); DIV-1674"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1676: textos das receitas do app, aprovados na r24 do 02 pelo Guilherme em 2026-12-24",
+          "divergencias": [
+            "DIV-1674"
+          ],
+          "hash": "456783e351f0c254",
+          "hash_anterior": "d5c85b8443c1955c",
+          "feedback": "correção mecânica (DEC-1676: textos das receitas do app, aprovados na r24 do 02 pelo Guilherme em 2026-12-24); DIV-1674"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1676: textos das receitas do app, aprovados na r24 do 02 pelo Guilherme em 2026-12-24",
+          "divergencias": [
+            "DIV-1674"
+          ],
+          "hash": "3250574055b26061",
+          "hash_anterior": "854aba11246f945c",
+          "feedback": "correção mecânica (DEC-1676: textos das receitas do app, aprovados na r24 do 02 pelo Guilherme em 2026-12-24); DIV-1674"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1676: textos das receitas do app, aprovados na r24 do 02 pelo Guilherme em 2026-12-24",
+          "divergencias": [
+            "DIV-1674"
+          ],
+          "hash": "0d42cb95d2f96071",
+          "hash_anterior": "32f53d55535bbc38",
+          "feedback": "correção mecânica (DEC-1676: textos das receitas do app, aprovados na r24 do 02 pelo Guilherme em 2026-12-24); DIV-1674"
+        },
+        {
+          "rodada": "2026-12-24-r50",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1676: textos das receitas do app, aprovados na r24 do 02 pelo Guilherme em 2026-12-24",
+          "divergencias": [
+            "DIV-1674"
+          ],
+          "hash": "9c7b2ae0bc340603",
+          "hash_anterior": "233dd1de275aa2bb",
+          "feedback": "correção mecânica (DEC-1676: textos das receitas do app, aprovados na r24 do 02 pelo Guilherme em 2026-12-24); DIV-1674"
         }
       ],
       "decisao": "aprovado",
@@ -6563,7 +6661,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "233dd1de275aa2bb"
+      "hash": "9c7b2ae0bc340603"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",

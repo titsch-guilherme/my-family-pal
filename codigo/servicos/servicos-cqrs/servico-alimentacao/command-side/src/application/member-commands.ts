@@ -3,7 +3,7 @@
 
 import type { CommandOutput } from '@mfp/service-kit';
 import { DomainError, NotFoundError } from '@mfp/service-kit/errors';
-import { dailyFoodOf, withDailyFood, type MemberDailyFoods } from '../domain/daily-foods.ts';
+import { DAILY_FOODS_MAX, dailyFoodOf, withDailyFood, type MemberDailyFoods } from '../domain/daily-foods.ts';
 import { event } from '../domain/events.ts';
 import { checkRestrictions, checkTargets, type MemberRestrictions, type MemberTargets, type TargetsInput, type TargetsVersion } from '../domain/member-data.ts';
 import type { RecipeDeps } from './recipe-commands.ts';
@@ -36,6 +36,12 @@ export function memberCommands(deps: RecipeDeps) {
   const now = () => deps.clock.now();
   const nextId = () => deps.ids.next();
   const loadFood = foodLoader(deps);
+
+  /** The items whose food still exists: the member no longer sees the others, so they do not count against the limit. */
+  const withFood = async (familyId: string, items: MemberDailyFoods['items']): Promise<MemberDailyFoods['items']> => {
+    const foods = await Promise.all(items.map((i) => loadFood(familyId, i.foodId)));
+    return items.filter((_, i) => foods[i]);
+  };
 
   /** A version of the history (RN-ALI-MACRO-010), written in the same transaction as the change. */
   const version = (data: TargetsVersion, eventId: string) => ({
@@ -95,7 +101,8 @@ export function memberCommands(deps: RecipeDeps) {
         if (!body.amount && !before.some((i) => i.foodId === body.foodId)) return { events: [], aggregateId: target.memberId };
         if (body.amount && !targets?.data.targets) throw new DomainError('targets-required', 'Daily foods need a target.');
         if (body.amount && !food) throw new NotFoundError('Food not found.', 'food-not-found');
-        const items = withDailyFood(before, body.foodId, body.amount && dailyFoodOf(body.foodId, food!, body.amount));
+        const kept = body.amount && before.length >= DAILY_FOODS_MAX ? await withFood(body.familyId, before) : before;
+        const items = withDailyFood(kept, body.foodId, body.amount && dailyFoodOf(body.foodId, food!, body.amount));
         const version = (current?.version ?? 0) + 1;
         const data: MemberDailyFoods = { familyId: body.familyId, memberId: target.memberId, items, changedBy: actor.memberId, changedAt: now().toISOString(), version };
         return {
