@@ -37,6 +37,9 @@ public enum NutritionContracts {
     public static let createRecipe = c("CreateRecipe")
     public static let updateRecipe = c("UpdateRecipe")
     public static let deleteRecipe = c("DeleteRecipe")
+    public static let searchBaseRecipes = q("SearchBaseRecipes")
+    public static let getBaseRecipe = q("GetBaseRecipe")
+    public static let addRecipeToFamily = c("AddRecipeToFamily")
 
     public static let getWeeklyMenu = q("GetWeeklyMenu")
     public static let generateWeeklyMenu = c("GenerateWeeklyMenu")
@@ -276,6 +279,22 @@ public struct RecipeDetailDTO: Codable, Equatable, Sendable {
     public let recipeId: String, name: String, servings: Int, meals: [String]?, ingredients: [RecipeIngredientDTO]?, perServing: MacrosDTO
     public let nutrientsPerServing: [String: Double]?, partialNutrients: [String]?, instructions: String?, prepMinutes: Int?
     public let allergens: [String]?, notForDiets: [String]?, createdBy: String?, menuWeeks: [String]?
+}
+
+/// QRY-SearchBaseRecipes and QRY-GetBaseRecipe (RF-ALI-RECEITA-010): the recipes of the app and the family's copy, if any.
+public struct BaseRecipeItemDTO: Codable, Equatable, Sendable {
+    public let baseRecipeId: String, name: String, perServing: MacrosDTO, servings: Int, meals: [String]?, allergens: [String]?, familyRecipeId: String?
+}
+public struct BaseRecipePageDTO: Codable, Equatable, Sendable { public let items: [BaseRecipeItemDTO]; public let nextCursor: String? }
+
+public struct BaseRecipeDetailDTO: Codable, Equatable, Sendable {
+    public let baseRecipeId: String, name: String, servings: Int, meals: [String]?, ingredients: [RecipeIngredientDTO]?, perServing: MacrosDTO
+    public let allergens: [String]?, notForDiets: [String]?, familyRecipeId: String?
+}
+
+public struct AddRecipeToFamilyBody: Codable, Equatable, Sendable {
+    public let familyId: String, baseRecipeId: String, locale: String?
+    public init(familyId: String, baseRecipeId: String, locale: String?) { self.familyId = familyId; self.baseRecipeId = baseRecipeId; self.locale = locale }
 }
 
 public struct IngredientInputDTO: Codable, Equatable, Sendable {

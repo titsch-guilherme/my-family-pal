@@ -137,4 +137,12 @@ enum T {
     static func menuRangeShortSameMonth(_ start: String, _ end: String, _ month: String) -> String { pick("\(start) a \(end) \(month)", "\(month) \(start) to \(end)") }
     static func menuRangeShortTwoMonths(_ start: String, _ startMonth: String, _ end: String, _ endMonth: String) -> String { pick("\(start) \(startMonth) a \(end) \(endMonth)", "\(startMonth) \(start) to \(endMonth) \(end)") }
     static func recipesInMenuEditNote(_ range: String) -> String { pick("Esta receita está no cardápio de \(range). Esse cardápio mantém os valores de quando ela entrou; gere de novo para usar a versão nova.", "This recipe is on the menu for \(range). That menu keeps the values from when it was added; generate it again to use the new version.") }
+    static var recipesFromApp: String { pick("Do app", "From the app") }
+    static var recipesFromAppNote: String { pick("Receitas prontas do app. Adicione à família para usar no cardápio e editar.", "Ready-made recipes from the app. Add them to the family to use them in the menu and edit them.") }
+    static var recipesFromAppRecipeNote: String { pick("Receita do app. Adicione à família para usar no cardápio e mudar os ingredientes.", "A recipe from the app. Add it to the family to use it in the menu and change the ingredients.") }
+    static var recipesInFamily: String { pick("Na família", "In the family") }
+    static var recipesAddToFamily: String { pick("Adicionar à família", "Add to family") }
+    static var recipesViewInFamily: String { pick("Ver na família", "View in family") }
+    static var recipesAddedToFamily: String { pick("Adicionada à família", "Added to the family") }
+    static var recipesViewFromApp: String { pick("Ver receitas do app", "See recipes from the app") }
 }

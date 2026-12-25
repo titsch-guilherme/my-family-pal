@@ -73,6 +73,21 @@ public struct RecipeDetail: Equatable, Sendable {
     }
 }
 
+/// A recipe of the app in the list, and the family's copy of it, if there is one (RN-ALI-RECEITA-012). Its `recipeId` is
+/// the one of the app's catalog.
+public struct AppRecipeSummary: Equatable, Sendable, Identifiable {
+    public let recipe: RecipeSummary, familyRecipeId: String?
+    public var id: String { recipe.recipeId }
+    public init(recipe: RecipeSummary, familyRecipeId: String?) { self.recipe = recipe; self.familyRecipeId = familyRecipeId }
+}
+
+/// A recipe of the app, read only: no preparation and no address of another site (DEC-521).
+public struct AppRecipe: Equatable, Sendable {
+    public let recipe: RecipeDetail
+    public var familyRecipeId: String?
+    public init(recipe: RecipeDetail, familyRecipeId: String?) { self.recipe = recipe; self.familyRecipeId = familyRecipeId }
+}
+
 public struct IngredientInput: Equatable, Sendable {
     public let foodId: String, measureId: String, quantity: Double
     public init(foodId: String, measureId: String, quantity: Double) { self.foodId = foodId; self.measureId = measureId; self.quantity = quantity }

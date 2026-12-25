@@ -14,6 +14,7 @@ public struct FakeRecipesState: Sendable {
     public var context: RecipesContext?
     public var recipes: [RecipeDetail]
     public var foods: [FoodDetail] = FakeRecipesData.foods
+    public var appRecipes: [AppRecipe] = FakeRecipesData.appRecipes
     public var favorites: [String: [String]] = [:]
     public var restrictions: [String: MemberRestrictions] = [
         "guilherme": Self.restrictionsOf(nil, ["lactose-intolerance"]),
@@ -29,6 +30,11 @@ public struct FakeRecipesState: Sendable {
             ? RecipesContext(familyId: Self.family, memberId: "lia", displayName: "Lia", canEdit: false)
             : RecipesContext(familyId: Self.family, memberId: "guilherme", displayName: "Guilherme", canEdit: true)
         recipes = persona == .emptyFamily ? [] : FakeRecipesData.recipes
+        // The family of the prototype already has the rice (badge "Na família"), though its list does not show it: here the
+        // button opens one of the four recipes of the list, as in the web-app's fake.
+        if persona != .emptyFamily, let rice = appRecipes.firstIndex(where: { $0.recipe.recipeId == "receita-arroz-branco-soltinho" }) {
+            appRecipes[rice].familyRecipeId = "receita-feijoada"
+        }
     }
 
     public static func restrictionsOf(_ diet: String?, _ ids: [String]) -> MemberRestrictions {
@@ -66,7 +72,8 @@ public actor FakeRecipesGateway: RecipesGateway {
 
     private func fail(_ code: String) -> RecipesError {
         switch code {
-        case "food-not-found", "recipe-not-found": RecipesError(.notFound, code)
+        case "food-not-found", "recipe-not-found", "base-recipe-not-found": RecipesError(.notFound, code)
+        case "already-in-family": RecipesError(.conflict, code)
         case "adult-required": RecipesError(.forbidden, code)
         default: RecipesError(.validation, code)
         }
@@ -167,6 +174,45 @@ public actor FakeRecipesGateway: RecipesGateway {
         try adult()
         _ = try find(recipeId)
         state.recipes.removeAll { $0.recipeId == recipeId }
+        for i in state.appRecipes.indices where state.appRecipes[i].familyRecipeId == recipeId { state.appRecipes[i].familyRecipeId = nil }
+    }
+
+    // MARK: Recipes of the app
+
+    private func findApp(_ id: String) throws -> Int {
+        guard let i = state.appRecipes.firstIndex(where: { $0.recipe.recipeId == id }) else { throw fail("base-recipe-not-found") }
+        return i
+    }
+
+    public func searchAppRecipes(familyId: String, text: String?) async throws -> [AppRecipeSummary] {
+        try check()
+        let needle = normalize(text ?? "")
+        return state.appRecipes.filter { needle.isEmpty || normalize($0.recipe.name).contains(needle) }
+            .sorted { normalize($0.recipe.name) < normalize($1.recipe.name) }
+            .map { a in
+                let r = a.recipe
+                return AppRecipeSummary(recipe: RecipeSummary(recipeId: r.recipeId, name: r.name, perServing: r.perServing, servings: r.servings,
+                                                              meals: r.meals, allergens: r.allergens), familyRecipeId: a.familyRecipeId)
+            }
+    }
+
+    public func appRecipe(familyId: String, baseRecipeId: String) async throws -> AppRecipe {
+        try check()
+        return state.appRecipes[try findApp(baseRecipeId)]
+    }
+
+    public func addAppRecipeToFamily(familyId: String, baseRecipeId: String) async throws -> String {
+        try check()
+        try adult()
+        let i = try findApp(baseRecipeId)
+        if state.appRecipes[i].familyRecipeId != nil { throw fail("already-in-family") }
+        state.seq += 1
+        var copy = state.appRecipes[i].recipe
+        copy.recipeId = "receita-nova-\(state.seq)"
+        copy.createdBy = state.context?.memberId
+        state.recipes.append(copy)
+        state.appRecipes[i].familyRecipeId = copy.recipeId
+        return copy.recipeId
     }
 
     public func searchFoods(familyId: String, text: String) async throws -> [FoodSummary] {

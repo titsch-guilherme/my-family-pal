@@ -15577,7 +15577,8 @@
       "pt-BR": "Do app",
       "en-US": "From the app",
       "destinos": [
-        "web:recipes"
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: filtro das receitas do app."
     },
@@ -15585,7 +15586,8 @@
       "pt-BR": "Receitas prontas do app. Adicione à família para usar no cardápio e editar.",
       "en-US": "Ready-made recipes from the app. Add them to the family to use them in the menu and edit them.",
       "destinos": [
-        "web:recipes"
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: estado catalogoBase."
     },
@@ -15593,7 +15595,8 @@
       "pt-BR": "Receita do app. Adicione à família para usar no cardápio e mudar os ingredientes.",
       "en-US": "A recipe from the app. Add it to the family to use it in the menu and change the ingredients.",
       "destinos": [
-        "web:recipes"
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: estado detalheBase."
     },
@@ -15601,7 +15604,8 @@
       "pt-BR": "Na família",
       "en-US": "In the family",
       "destinos": [
-        "web:recipes"
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: selo da receita do app que a família já adicionou."
     },
@@ -15609,7 +15613,8 @@
       "pt-BR": "Adicionar à família",
       "en-US": "Add to family",
       "destinos": [
-        "web:recipes"
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: botão do estado detalheBase."
     },
@@ -15617,7 +15622,8 @@
       "pt-BR": "Ver na família",
       "en-US": "View in family",
       "destinos": [
-        "web:recipes"
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: botão da receita do app que a família já adicionou (RN-ALI-RECEITA-012)."
     },
@@ -15625,7 +15631,8 @@
       "pt-BR": "Adicionada à família",
       "en-US": "Added to the family",
       "destinos": [
-        "web:recipes"
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: aviso depois de adicionar."
     },
@@ -15633,7 +15640,8 @@
       "pt-BR": "Ver receitas do app",
       "en-US": "See recipes from the app",
       "destinos": [
-        "web:recipes"
+        "web:recipes",
+        "ios:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: botão do estado vazio."
     },
