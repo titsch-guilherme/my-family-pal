@@ -27,7 +27,7 @@ const setRow = (page, exercise, n) => page.getByRole('table', { name: `Séries d
 /** The clock of the set: its name says the exercise, the moment and the time. The rest is a timer too. */
 const clock = (page, name) => page.getByRole('timer', { name });
 const rest = (page) => page.getByRole('timer', { name: /^Descanso/ });
-const OWN = 'Cadeirinha na parede';
+const OWN = 'Agachamento parado da Ana';
 const SETTLED = { timeout: 20_000 };
 
 /** Seconds on the clock of the set on screen ("Prancha, Série 1 de 4, 0:12"). */
@@ -185,7 +185,7 @@ test('[RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-TREINO-019][RF-SAU-EXE
     await expect(clock(page, 'Prancha, Série 2 de 4, 0:14')).toBeVisible();
     await button(page, 'Parar e registrar').click();
     await expect(rest(page)).toBeVisible();
-    await expect(setRow(page, 'Prancha', 2)).toContainText(/\b[67] s/);
+    await expect(setRow(page, 'Prancha', 2)).toContainText(/^2\s*[67] s/);
     await skipRest(page);
   });
 
@@ -244,6 +244,8 @@ test('[RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-TREINO-019][RF-SAU-EXE
     const before = await secondsOn(running, 'Corrida');
     await button(running, 'Concluir série').click();
     await expect(clock(running, /^Corrida, /)).toHaveCount(0);
+    // Its last set was the last to do there: the workout went on to the next exercise with something to do.
+    await running.getByRole('button', { name: 'Exercício 4 de 4: Corrida (feito)' }).click();
     const logged = await setRow(running, 'Corrida', 1).textContent();
     const [, minutes, seconds] = /(?:(\d+):)?(\d{2})(?: s)?/.exec(logged.replace(/^\s*1/, ''));
     expect(Number(minutes ?? 0) * 60 + Number(seconds)).toBeGreaterThanOrEqual(before);
