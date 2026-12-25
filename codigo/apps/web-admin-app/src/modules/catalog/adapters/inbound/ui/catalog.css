@@ -18,3 +18,14 @@
 @media (max-width: 1199px) {
   .admin-catalog__grid { grid-template-columns: minmax(0, 1fr); }
 }
+/* Lotes (prototype backoffice/Lotes). */
+.admin-batch__narrow { max-width: 760px; }
+.admin-batch__drop { display: grid; place-items: center; gap: 8px; padding: 32px; border: 2px dashed var(--mfp-border-control); text-align: center; cursor: pointer; overflow-wrap: anywhere; }
+.admin-batch__drop--over { border-color: var(--mfp-action-primary-bg); }
+.admin-batch__drop:has(:focus-visible) { outline: 2px solid var(--mfp-border-focus); outline-offset: 2px; }
+.admin-batch__link { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.admin-batch__progress { margin-top: var(--mfp-space-4); }
+.admin-batch__notice .mfp-banner__content { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--mfp-space-4); align-items: center; }
+.admin-batch__notice .mfp-banner__actions { grid-area: 1 / 2 / span 2; margin: 0; }
+.admin-batch__stalled { margin-top: var(--mfp-space-4); }
+.admin-batch__stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
