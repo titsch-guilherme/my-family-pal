@@ -182,9 +182,7 @@ internal fun EditEntryScreen(
                 onPick = { Meal.of(it)?.let { m -> meal = m } },
             )
             Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    BigCalories(values.kcal)
-                }
+                BigCalories(values.kcal)
                 Note(
                     listOf(
                         res.getString(R.string.foods_carbs_short, FoodsFormat.grams(values.carbsG)),
