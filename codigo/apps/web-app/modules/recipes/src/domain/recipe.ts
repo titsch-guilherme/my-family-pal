@@ -35,11 +35,6 @@ export interface RecipeSummary {
   readonly allergens?: readonly string[];
 }
 
-export interface RecipePage {
-  readonly items: readonly RecipeSummary[];
-  readonly nextCursor: string | null;
-}
-
 /** A recipe of the app (base recipe catalog, RN-ALI-RECEITA-011), as QRY-SearchBaseRecipes lists it. */
 export interface AppRecipeSummary {
   readonly baseRecipeId: string;

@@ -5,7 +5,7 @@ import { nutritionReadScope } from '@mfp/contracts/nutrition/read-scopes.ts';
 import { uiLocale } from '@mfp/web-navigation';
 import { command, isHttpError, query, readYourWritesOf, versionsParam, type HttpClient } from '@mfp/web-networking';
 import { withTimeZone } from './nutrition-http-client.ts';
-import type { AppRecipeDetail, AppRecipeSummary, FoodDetail, MemberRestrictions, RecipeDetail, RecipePage, RecipesContext } from '../../domain/recipe.ts';
+import type { AppRecipeDetail, AppRecipeSummary, FoodDetail, MemberRestrictions, RecipeDetail, RecipesContext, RecipeSummary } from '../../domain/recipe.ts';
 import { RecipesError, type Call, type RecipesGateway } from '../../domain/recipes-gateway.ts';
 
 interface MyContext {
@@ -39,6 +39,17 @@ export function createHttpRecipesGateway(client: HttpClient): RecipesGateway {
     }
   };
   const defined = (params: Record<string, string | undefined>) => Object.fromEntries(Object.entries(params).filter((e): e is [string, string] => !!e[1]));
+  /** The list shows every recipe, and the service answers 50 at a time. */
+  const everyPage = async <T>(name: string, params: Record<string, string | undefined>, call?: Call): Promise<T[]> => {
+    const items: T[] = [];
+    let cursor: string | undefined;
+    do {
+      const page = await get<{ items: T[]; nextCursor: string | null }>('nutrition', name, defined({ ...params, cursor }), call);
+      items.push(...page.items);
+      cursor = page.nextCursor ?? undefined;
+    } while (cursor);
+    return items;
+  };
 
   return {
     async getContext(call) {
@@ -59,9 +70,9 @@ export function createHttpRecipesGateway(client: HttpClient): RecipesGateway {
       const context: RecipesContext = { familyId, memberId, displayName, canEdit: kind !== 'dependent' && role !== null };
       return context;
     },
-    searchRecipes: (familyId, params, call) => get<RecipePage>('nutrition', 'SearchRecipes', defined({ familyId, text: params.text, meal: params.meal, cursor: params.cursor }), call),
+    searchRecipes: async (familyId, params, call) => ({ items: await everyPage<RecipeSummary>('SearchRecipes', { familyId, text: params.text, meal: params.meal }, call) }),
     getRecipe: (familyId, recipeId, call) => get<RecipeDetail>('nutrition', 'GetRecipe', { familyId, recipeId }, call),
-    searchAppRecipes: (familyId, params, call) => get<{ items: AppRecipeSummary[] }>('nutrition', 'SearchBaseRecipes', defined({ familyId, text: params.text, locale: uiLocale() }), call),
+    searchAppRecipes: async (familyId, params, call) => ({ items: await everyPage<AppRecipeSummary>('SearchBaseRecipes', { familyId, text: params.text, locale: uiLocale() }, call) }),
     getAppRecipe: (familyId, baseRecipeId, call) => get<AppRecipeDetail>('nutrition', 'GetBaseRecipe', { familyId, baseRecipeId, locale: uiLocale() }, call),
     addAppRecipeToFamily: (familyId, baseRecipeId) => send<{ recipeId: string }>('AddRecipeToFamily', { familyId, baseRecipeId, locale: uiLocale() }),
     createRecipe: (familyId, input) => send<{ recipeId: string }>('CreateRecipe', { familyId, ...input, locale: uiLocale() }),

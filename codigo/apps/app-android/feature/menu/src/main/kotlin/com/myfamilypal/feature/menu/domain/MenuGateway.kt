@@ -29,6 +29,24 @@ interface MenuGateway {
     /** The menu's first-use guide (QRY-GetMenuSetupGuide) and its dismissal by the member (CMD-DismissMenuSetupGuide). */
     suspend fun getSetupGuide(familyId: String): MfpResult<MenuGuide>
     suspend fun dismissSetupGuide(familyId: String): MfpResult<Unit>
+
+    /** QRY-GetShoppingList (RF-ALI-COMPRAS-001). */
+    suspend fun getShoppingList(familyId: String): MfpResult<ShoppingList>
+
+    /** CMD-PrepareShoppingList: the first list, with what is missing of the menus already approved. */
+    suspend fun prepareShoppingList(familyId: String): MfpResult<Unit>
+
+    /** CMD-AddShoppingItems: the ids of the new items, in the order of [texts]. */
+    suspend fun addShoppingItems(familyId: String, texts: List<String>): MfpResult<List<String>>
+    suspend fun updateShoppingItem(familyId: String, itemId: String, change: ShoppingChange): MfpResult<Unit>
+    suspend fun setShoppingItemsChecked(familyId: String, itemIds: List<String>, checked: Boolean): MfpResult<Unit>
+    suspend fun removeShoppingItem(familyId: String, itemId: String): MfpResult<Unit>
+
+    /** CMD-ClearCheckedShoppingItems: the ids of the cleared items, to undo it. */
+    suspend fun clearCheckedShoppingItems(familyId: String): MfpResult<List<String>>
+
+    /** CMD-RestoreShoppingItems: undoes a removal or a clearing, each item back in its place. */
+    suspend fun restoreShoppingItems(familyId: String, itemIds: List<String>): MfpResult<Unit>
 }
 
 /** "Today" of the menu screens: fixed on 12/12/2026 in the mock variant (the web's `FAKE_TODAY`), the device's date otherwise. */
