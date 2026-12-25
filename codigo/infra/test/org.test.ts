@@ -16,6 +16,7 @@ import { guardrailPolicies } from '../lib/org/policies.ts';
 import { OrgStructureStack } from '../lib/org/structure-stack.ts';
 import { SecurityAuditStack } from '../lib/platform/security-audit-stack.ts';
 import { SharedDnsStack } from '../lib/platform/shared-dns-stack.ts';
+import { SharedLoadStack } from '../lib/platform/shared-load-stack.ts';
 
 const config = validateOrg(org);
 const env = { account: config.accounts.management, region: 'us-east-1' };
@@ -64,9 +65,9 @@ describe('mfp-org-identity and mfp-org-billing', () => {
     t.hasResourceProperties('AWS::SSO::PermissionSet', { Name: 'BreakGlass', SessionDuration: 'PT1H' });
     t.resourceCountIs('AWS::SSO::Assignment', config.identityCenter.assignments.length);
   });
-  it('keeps the budgets of dev (US$ 20) and prod (US$ 50) with the four alerts', () => {
+  it('keeps the budgets of dev (US$ 40) and prod (US$ 50) with the four alerts', () => {
     const t = template((app) => new BillingStack(app, 'b', config, { env }));
-    for (const [name, amount] of [['mfp-dev-mensal', 20], ['mfp-prod-mensal', 50]] as const) {
+    for (const [name, amount] of [['mfp-dev-mensal', 40], ['mfp-prod-mensal', 50]] as const) {
       t.hasResourceProperties('AWS::Budgets::Budget', {
         Budget: Match.objectLike({ BudgetName: name, BudgetLimit: { Amount: amount, Unit: 'USD' } }),
         NotificationsWithSubscribers: Match.arrayWith([Match.objectLike({ Notification: Match.objectLike({ NotificationType: 'FORECASTED', Threshold: 100 }) })]),
@@ -178,6 +179,47 @@ describe('platform', () => {
       BucketEncryption: Match.objectLike({ ServerSideEncryptionConfiguration: [Match.objectLike({ ServerSideEncryptionByDefault: Match.objectLike({ SSEAlgorithm: 'aws:kms' }) })] }),
     });
     t.hasResourceProperties('AWS::AccessAnalyzer::Analyzer', { Type: 'ORGANIZATION' });
+  });
+  it('lets EventBridge use the audit key only for the alert topic, and publish to it', () => {
+    const t = template((app) => new SecurityAuditStack(app, 'a', config, { env: { account: config.accounts.security, region: 'us-east-1' } }));
+    type Statement = { Principal: { Service?: string }; Action: unknown; Condition?: { StringEquals?: Record<string, unknown> } };
+    const fromEventBridge = (statements: Statement[]) => statements.filter((s) => s.Principal.Service === 'events.amazonaws.com');
+    const [key] = Object.values(t.findResources('AWS::KMS::Key'));
+    const keyStatements = fromEventBridge(key!.Properties.KeyPolicy.Statement);
+    expect(keyStatements).toHaveLength(1);
+    expect(keyStatements[0]!.Condition?.StringEquals).toHaveProperty(['kms:EncryptionContext:aws:sns:topicArn']);
+    const [policy] = Object.values(t.findResources('AWS::SNS::TopicPolicy'));
+    expect(fromEventBridge(policy!.Properties.PolicyDocument.Statement)).toMatchObject([{ Effect: 'Allow', Action: 'sns:Publish' }]);
+  });
+  it('[RF-BKO-AUDIT-003] C01/C02 keeps the operators\' trail for 2 years, written once by the archiver of the environment', () => {
+    const t = template((app) => new SecurityAuditStack(app, 'a', config, { env: { account: config.accounts.security, region: 'us-east-1' } }));
+    const locked = (Mode: string, Days: number) => ({ ObjectLockEnabled: true, ObjectLockConfiguration: { ObjectLockEnabled: 'Enabled', Rule: { DefaultRetention: { Mode, Days } } } });
+    t.hasResourceProperties('AWS::S3::Bucket', { BucketName: `mfp-security-backoffice-audit-prod-${config.accounts.security}`, ...locked('COMPLIANCE', 731) });
+    t.hasResourceProperties('AWS::S3::Bucket', { BucketName: `mfp-security-backoffice-audit-dev-${config.accounts.security}`, ...locked('GOVERNANCE', 30) });
+    const writers = Object.values(t.findResources('AWS::S3::BucketPolicy'))
+      .flatMap(({ Properties }) => Properties.PolicyDocument.Statement)
+      .filter(({ Sid }) => Sid === 'ArchiverWrites');
+    expect(writers).toHaveLength(2);
+    for (const { Action, Condition } of writers) expect({ Action, Condition }).toMatchObject({ Action: 's3:PutObject', Condition: { Null: { 's3:if-none-match': 'false' } } });
+    const short = { ...config, security: { ...config.security, backofficeAudit: { ...config.security.backofficeAudit, prod: { mode: 'GOVERNANCE', retentionDays: 731 } } } } as OrgConfig;
+    expect(() => validateOrg(short)).toThrow(/RN-BKO-AUDIT-004/);
+  });
+  it('keeps the load artifacts private, read by the environments and written only by the approved workflow', () => {
+    const t = template((app) => new SharedLoadStack(app, 'l', config, { env: { account: config.accounts.shared, region: 'us-east-1' } }));
+    t.hasResourceProperties('AWS::S3::Bucket', {
+      VersioningConfiguration: { Status: 'Enabled' },
+      PublicAccessBlockConfiguration: { BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true },
+    });
+    const statements = Object.values<any>(t.findResources('AWS::S3::BucketPolicy')).flatMap((p) => p.Properties.PolicyDocument.Statement);
+    expect(statements.filter((s) => s.Effect === 'Allow').map((s) => [s.Sid, s.Action])).toEqual([['EnvironmentsRead', 's3:GetObject']]);
+    const roles = Object.values<any>(t.findResources('AWS::IAM::Role'));
+    expect(roles).toHaveLength(1);
+    const subjects = roles[0].Properties.AssumeRolePolicyDocument.Statement[0].Condition.StringEquals['token.actions.githubusercontent.com:sub'];
+    expect(subjects.length).toBeGreaterThan(0);
+    for (const subject of subjects) expect(subject).toMatch(/:environment:platform$/);
+    t.hasResourceProperties('AWS::IAM::Policy', {
+      PolicyDocument: Match.objectLike({ Statement: [Match.objectLike({ Action: ['s3:PutObject', 's3:AbortMultipartUpload'] })] }),
+    });
   });
   it('delegates dev from the apex zone', () => {
     const t = template((app) => new SharedDnsStack(app, 'd', config, { env: { account: config.accounts.shared, region: 'us-east-1' } }));

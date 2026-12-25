@@ -10,7 +10,7 @@ import android.content.res.Resources
 import java.math.RoundingMode
 import java.text.NumberFormat
 import java.time.Instant
-import java.time.ZoneOffset
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlin.math.abs
@@ -35,6 +35,17 @@ internal object FoodsFormat {
         maximumFractionDigits = digits
         minimumFractionDigits = 0
         roundingMode = RoundingMode.HALF_UP // as the web-app and the service; Java's default goes to the even neighbor
+    }.format(value)
+
+    /**
+     * A quantity inside its field: as [num], without the thousands separator, which `DiaryFormat.parseQuantity` would read
+     * back as a decimal ("1.250" as 1,25).
+     */
+    fun fieldQuantity(value: Double): String = NumberFormat.getNumberInstance(locale()).apply {
+        maximumFractionDigits = 2
+        minimumFractionDigits = 0
+        isGroupingUsed = false
+        roundingMode = RoundingMode.HALF_UP
     }.format(value)
 
     /** Grams on a list or legend: whole grams from 1 g, one decimal below ("25 g", "0,3 g"). */
@@ -64,10 +75,11 @@ internal object FoodsFormat {
 
     fun defaultMeasureName(value: String) = if (value in KINDS) lower(measureKindName(value)) else value
 
-    /** "12 de nov." style short date of `createdAt`. */
-    fun shortDate(iso: String): String = runCatching {
-        val pattern = if (locale().language == "pt") "d 'de' MMM" else "MMM d"
-        DateTimeFormatter.ofPattern(pattern, locale()).format(Instant.parse(iso).atZone(ZoneOffset.UTC)).replace(".", "")
+    /** "12 nov" style short date of an instant (`createdAt`, `changedAt`), on the user's calendar (DIV-1172). */
+    fun shortDate(iso: String, zone: ZoneId = ZoneId.systemDefault()): String = runCatching {
+        // Day and month only, as the web's Intl parts ("3 nov"; prototype Alimentos `detalheFamilia`).
+        val pattern = if (locale().language == "pt") "d MMM" else "MMM d"
+        DateTimeFormatter.ofPattern(pattern, locale()).format(Instant.parse(iso).atZone(zone)).replace(".", "")
     }.getOrDefault(iso)
 
     /** Names joined as a sentence ("leite e ovo"; "milk and egg"). */

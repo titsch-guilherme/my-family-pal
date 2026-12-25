@@ -9,13 +9,13 @@ import { useNavigate, useParams } from 'react-router';
 import { defaultMeasureOf, markedGroups, type FoodDetail, type Measure } from '../../../domain/food.ts';
 import { useFoodsGateway } from '../../../di/foods-dependencies.tsx';
 import { FoodBar, Loading } from './FoodBar.tsx';
-import { CaloriePanel, FactsPanel, RestrictionBadges, RestrictionNotes } from './food-view.tsx';
+import { CaloriePanel, FactsPanel, RestrictionBadges, RestrictionNotes, isBranded, sourceLine } from './food-view.tsx';
 import { useRestrictions } from './diary/use-diary.ts';
 import { amount, categoryName, measureName, menuGroupName, num, scaleKcal, shortDate, unitOf } from './format.ts';
 import { EditIcon, LeafIcon, MeasureIcon, MoreIcon, TrashIcon } from './icons.tsx';
 import { t } from './texts.ts';
 import { commandErrorText } from './error-text.ts';
-import { errorCode, useFood, useFoodAction, useFoodsContext } from './use-foods.ts';
+import { errorCode, foodsKeys, useFood, useFoodAction, useFoodsContext } from './use-foods.ts';
 import { useFoodUnits } from './food-units.ts';
 
 export const foodPaths = {
@@ -43,7 +43,7 @@ export function FoodDetailPage() {
   const [chosen, setChosen] = useState<string | undefined>();
   const canEdit = context.data?.canEdit ?? false;
 
-  if (context.isPending || food.isPending) return <Screen centered topBar={<FoodBar title={t.nav.foods} back={routes.foods.root()} />}><Loading /></Screen>;
+  if (context.isPending || food.isPending) return <Screen centered topBar={<FoodBar title={t.nav.foods} back={routes.foods.root()} />}><Loading shape="item" /></Screen>;
   if (food.isError || !food.data || !context.data) {
     const gone = errorCode(food.error) === 'food-not-found';
     return (
@@ -71,7 +71,8 @@ export function FoodDetailPage() {
   );
   const measures = f.measures;
   const defaultMeasure = defaultMeasureOf(f);
-  const already = action.error === 'already-in-family';
+  // RF-ALI-ALIMENTO-004 C02: known from the read; the refusal covers a copy made by someone else meanwhile.
+  const already = f.inFamily === true || action.error === 'already-in-family';
 
   const addToFamily = async () => {
     const choice = chosen && chosen !== defaultMeasure?.measureId ? choiceMeasure(f, chosen) : undefined;
@@ -86,7 +87,7 @@ export function FoodDetailPage() {
     const done = await action.run(async () => {
       await gateway.deleteFood(familyId, f.foodId);
       return true;
-    });
+    }, foodsKeys.food(familyId, foodId));
     if (done) {
       setConfirmDelete(false);
       snackbar({ text: t.foods.deleted });
@@ -121,9 +122,12 @@ export function FoodDetailPage() {
           <li>
             <ListItem as="button" leading={<MeasureIcon />} title={t.foods.measures} onClick={() => void navigate(foodPaths.measures(f.foodId))} />
           </li>
-          <li>
-            <ListItem as="button" leading={<LeafIcon />} title={t.foods.allergensAndDiets} onClick={() => void navigate(foodPaths.allergens(f.foodId))} />
-          </li>
+          {/* The allergens and diets of a composite food come from its ingredients (RN-ALI-ALIMENTO-020). */}
+          {f.composition ? null : (
+            <li>
+              <ListItem as="button" leading={<LeafIcon />} title={t.foods.allergensAndDiets} onClick={() => void navigate(foodPaths.allergens(f.foodId))} />
+            </li>
+          )}
           <li>
             <ListItem
               as="button"
@@ -156,7 +160,7 @@ export function FoodDetailPage() {
           </>
         }
       >
-        {action.error && confirmDelete ? <p className="mfp-field__error" role="alert">{commandErrorText(action.error, action.details)}</p> : null}
+        {action.error && confirmDelete ? <p className="mfp-field__error" role="alert" style={{ display: 'flex' }}>{commandErrorText(action.error, action.details)}</p> : null}
       </Dialog>
     </>
   );
@@ -166,14 +170,14 @@ export function FoodDetailPage() {
       <div className="mfp-nutri-stack">
         {family ? (
           <>
-            <p className="mfp-nutri-note">{[f.category ? categoryName(f.category) : null, createdBy, f.barcode ? t.foods.barcodeLine(f.barcode) : null].filter(Boolean).join(' · ')}</p>
+            <p className="mfp-nutri-note">{[f.category ? categoryName(f.category) : null, isBranded(f) ? f.brand : null, createdBy, f.barcode ? t.foods.barcodeLine(f.barcode) : null].filter(Boolean).join(' · ')}</p>
             <RestrictionBadges food={f} />
             {notes}
           </>
         ) : (
           <>
             <p className="mfp-nutri-note mfp-nutri-note--inline">
-              {t.foods.detailNoteBase(categoryName(f.category))}
+              {[t.foods.detailNoteBase(categoryName(f.category)), f.brand].filter(Boolean).join(' · ')}
               {f.barcode ? ` · ${t.foods.barcodeLine(f.barcode)}` : null}
               {f.verified ? (
                 <>
@@ -209,7 +213,7 @@ export function FoodDetailPage() {
           </section>
         )}
         <MenuMealsPanel food={f} onOpen={canEdit && !already ? () => void navigate(foodPaths.menuMeals(f.foodId)) : undefined} />
-        <FactsPanel food={f} note={family ? (Object.keys(f.nutrientsPer100 ?? {}).length ? undefined : t.foods.otherNutrientsMissing) : f.verified ? t.foods.sourceBaseVerified : t.foods.sourceBase} />
+        <FactsPanel food={f} note={sourceLine(f) ?? (Object.keys(f.nutrientsPer100 ?? {}).length ? undefined : t.foods.otherNutrientsMissing)} />
       </div>
     </Screen>
   );

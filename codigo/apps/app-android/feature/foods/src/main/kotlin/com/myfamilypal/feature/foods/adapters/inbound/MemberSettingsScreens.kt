@@ -97,14 +97,14 @@ private fun TargetsBanner(s: MemberData<*>) {
 private fun TargetsSplit(t: Targets) {
     val s = splitOf(t)
     fun g(v: Double?) = if (v == null) "—" else "${DiaryFormat.kcal(v)} g"
-    MfpMacroSplit(
-        label = stringResource(R.string.nutrition_split_label, s.carbs.toString(), s.protein.toString(), s.fat.toString()),
-        rows = listOf(
-            MfpMacroSplitRow(MfpMacro.Kind.Carboidrato, stringResource(R.string.nutrition_carbs), s.carbs, FoodsFormat.percent(s.carbs), g(t.carbsG)),
-            MfpMacroSplitRow(MfpMacro.Kind.Proteina, stringResource(R.string.nutrition_protein), s.protein, FoodsFormat.percent(s.protein), g(t.proteinG)),
-            MfpMacroSplitRow(MfpMacro.Kind.Gordura, stringResource(R.string.nutrition_fat), s.fat, FoodsFormat.percent(s.fat), g(t.fatG)),
-        ),
+    val rows = listOf(
+        MfpMacroSplitRow(MfpMacro.Kind.Carboidrato, stringResource(R.string.nutrition_carbs), s.carbs, FoodsFormat.percent(s.carbs), g(t.carbsG)),
+        MfpMacroSplitRow(MfpMacro.Kind.Proteina, stringResource(R.string.nutrition_protein), s.protein, FoodsFormat.percent(s.protein), g(t.proteinG)),
+        MfpMacroSplitRow(MfpMacro.Kind.Gordura, stringResource(R.string.nutrition_fat), s.fat, FoodsFormat.percent(s.fat), g(t.fatG)),
     )
+    // The legend is drawn only: the screen reader gets the grams of the target from the chart's label (DIV-1173).
+    val split = stringResource(R.string.nutrition_split_label, s.carbs.toString(), s.protein.toString(), s.fat.toString())
+    MfpMacroSplit(rows, label = "$split. ${rows.joinToString { "${it.label} ${it.amount}" }}")
 }
 
 @Composable

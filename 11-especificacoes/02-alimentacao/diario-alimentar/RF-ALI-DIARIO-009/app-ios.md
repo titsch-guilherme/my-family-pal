@@ -7,8 +7,8 @@ rf: RF-ALI-DIARIO-009
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: accbab961b5c5538
-atualizado: 2026-12-22
+base: 7f83f0eb46b3379b
+atualizado: 2026-12-25
 ---
 
 # RF-ALI-DIARIO-009 · app-ios — Favoritos e recentes
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-25-r26 (2026-12-25) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | AdicionarAlimento |
 | Componentes do design system em `3-aprovado` | ✅ | 17 componentes |
@@ -53,7 +53,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [AdicionarAlimento](../../../../05-design/telas/3-aprovado/alimentacao/AdicionarAlimento/README.md) | `busca`, `resultados`, `favoritos`, `escolhidos`, `descartar`, `registrado`, `cadastrar`, `semResultado`, `detalhe`, `liquido`, `receita`, `aviso`, `leitor`, `digitarCodigo`, `codigoInvalido`, `naoEncontrado`, `caloriasRapidas` | compact, medium, expanded, large | [AdicionarAlimento.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/AdicionarAlimento/AdicionarAlimento.dc.html) | 3-aprovado |
+| [AdicionarAlimento](../../../../05-design/telas/3-aprovado/alimentacao/AdicionarAlimento/README.md) | `busca`, `resultados`, `favoritos`, `escolhidos`, `descartar`, `registrado`, `cadastrar`, `semResultado`, `detalhe`, `detalheMarca`, `liquido`, `receita`, `aviso`, `leitor`, `digitarCodigo`, `codigoInvalido`, `naoEncontrado`, `caloriasRapidas` | compact, medium, expanded, large | [AdicionarAlimento.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/AdicionarAlimento/AdicionarAlimento.dc.html) | 3-aprovado |
 
 **Estrutura por tamanho** (medida no protótipo aprovado, no estado mais comum de cada tamanho; "Protótipo que vale" vem do `design_por_tamanho` do roteiro de captura. Abra o protótipo com `?size=` para ver o desenho):
 
@@ -63,6 +63,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | AdicionarAlimento | medium | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | AdicionarAlimento | expanded | NavigationRail | 1 | 2 colunas | botão alinhado ao fim | o próprio |
 | AdicionarAlimento | large | rail expandido (gaveta) | 1 | 2 colunas | botão alinhado ao fim | o próprio |
+
+- AdicionarAlimento: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -150,6 +152,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 |---|---|---|---|
 | `adicionar-alimento-busca` | AdicionarAlimento `busca` | compact | — |
 | `adicionar-alimento-favoritos` | AdicionarAlimento `favoritos` | compact | — |
+| `adicionar-alimento-favoritos-familia` | AdicionarAlimento `favoritos` | compact | só evidência, sem nota |
 
 **Fluxos:** [01-registrar-no-diario](../../../../05-design/fluxos/3-aprovado/alimentacao/01-registrar-no-diario/README.md).
 
@@ -164,6 +167,9 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - **DEC-415** (2026-12-14): **Texto do aviso quando a atualização falha com dados na tela.** O APP-P-10 decidiu que o aviso aparece quando "a última atualização falhou ou está sem conexão", sem texto para a falha. Com conexão, uma atualização que falha (servidor fora, 5xx, rede sem internet) mantém os dados e mostra "Não foi possível atualizar…
 - **DEC-471** (2026-12-14): **iOS: família recém-criada que a leitura ainda não tem não devolve a "Criar sua família"; e a marca da conta nova é da sessão que aceitou os termos.** (1) Jornada 01 no iOS contra dev: `CreateFamily` aceito às 18:24:04,383 UTC e projetado às 18:24:05,58 a 05,61 (1,25 s); a aba Família, aberta nesse intervalo, leu o…
 - **DEC-569** (2026-12-17): **Três respostas do responsável sobre testes e divergências da execução de treino.** (1) Três casos deixam de pedir captura e seguem com o teste mockado, porque não têm desenho próprio: registrar pela tecla de envio (RF-SAU-EXECUCAO-002 C04), fim do descanso em segundo plano (RF-SAU-EXECUCAO-004 C03) e movimento red…
+- **DEC-1520** (2026-12-24): **Foto HEIC é convertida para JPEG no aparelho.** O modelo no Bedrock lê JPEG e PNG, e não HEIC (pergunta em aberto do ADR-0055). O app já redesenha toda foto para reduzi-la a 2.048 px e tirar os metadados, e grava o resultado em JPEG. O contrato continua listando `image/heic`, mas o serviço recusa o pedido de envio…
+- **DEC-1550** (2026-12-24): **O app diz de que plataforma é o pedido ao assistente, num cabeçalho.** `X-Client-Platform` com `web`, `android` ou `ios`, no mesmo formato do `X-Time-Zone` (DEC-120); sem ele vale `web`, e outro valor é 400. O serviço usa para duas regras já aprovadas: o botão "Abrir leitor" só sai no Android e no iOS, porque o we…
+- **DEC-1710** (2026-12-24): (Faixa DEC-1710 a DEC-1719 dos produtos de marca.) **Produtos de marca do Open Food Facts, com a fonte à mostra.** Entram só os vendidos nos EUA com nome, código válido, calorias e macros. Aparecem na busca depois dos alimentos genéricos, e a marca escrita na busca traz os produtos dela primeiro. O nome fica como na…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -171,7 +177,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 | Regra | Texto |
 |---|---|
-| `RN-ALI-DIARIO-009` | **Favoritos** são de cada membro e aceitam alimentos e receitas. **Recentes** = até 20 itens distintos registrados pelo membro nos últimos 30 dias, do mais recente ao mais antigo, com a última quantidade e medida usadas. |
+| `RN-ALI-DIARIO-009` | **Favoritos** são da família (DEC-1563) e aceitam alimentos e receitas: o que um membro marca ou desmarca vale para todos. **Recentes** = até 20 itens distintos registrados pelo membro nos últimos 30 dias, do mais recente ao mais antigo, com a última quantidade e medida usadas. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/regras-de-negocio/README.md).
 
@@ -186,14 +192,14 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 |---|---|---|---|
 | C01 Marcar favorito | cobre | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario009Tests.swift` |
 | C02 Recentes | cobre | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario009Tests.swift` |
-| C03 Favoritos são de cada membro | provável N/A | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario009Tests.swift` |
+| C03 Favoritos são da família | provável N/A | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario009Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-DIARIO-009] <título do cenário>`, para `grep -r RF-ALI-DIARIO-009 codigo/` achar todos.
 
 - **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** [RF-ALI-DIARIO-009.md](../../../../06-qualidade/validacoes/02-alimentacao/diario-alimentar/RF-ALI-DIARIO-009.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ALI-DIARIO-009 --componentes ali,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 02-alimentacao --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-ALI-DIARIO-009.md](../../../../06-qualidade/validacoes/02-alimentacao/diario-alimentar/RF-ALI-DIARIO-009.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ALI-DIARIO-009 --componentes ali,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -203,14 +209,14 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-ALI-DIARIO-009` | `a6fc06c5510a81ee` |
-| Cenário | `Favoritos são de cada membro` | `de9b5c9829672129` |
-| Cenário | `Marcar favorito` | `7a590d35e0428146` |
+| Cenário | `Favoritos são da família` | `6164cf7be18bf4d8` |
+| Cenário | `Marcar favorito` | `b34bf6c17ff5d7c0` |
 | Cenário | `Recentes` | `d9117f7737976bd5` |
-| RN | `RN-ALI-DIARIO-009` | `6d6432ca2b473800` |
-| Contrato | `codigo/contratos/nutrition/commands/SetFavoriteItem.v1.json` | `cc22a05affe52693` |
+| RN | `RN-ALI-DIARIO-009` | `e284faa2a46c5cea` |
+| Contrato | `codigo/contratos/nutrition/commands/SetFavoriteItem.v1.json` | `ea204b412c52f3d7` |
 | Contrato | `codigo/contratos/nutrition/events/FavoriteItemSet.v1.json` | `28cb4bc81ca75576` |
-| Contrato | `codigo/contratos/nutrition/queries/ListRecentAndFavoriteItems.v1.json` | `d3b8888e6294401e` |
-| Tela | `alimentacao/AdicionarAlimento` | `e9bbd91c51d50c47` |
+| Contrato | `codigo/contratos/nutrition/queries/ListRecentAndFavoriteItems.v1.json` | `67923cf2cc7550eb` |
+| Tela | `alimentacao/AdicionarAlimento` | `abb8ffcd6f04b711` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -226,7 +232,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `NutritionFacts` | `6f65d6a0fe9b0872` |
 | Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` |
 | Componente | `Sheet` | `3bc0c698c67722db` |
-| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `Snackbar` | `4043294fb5739ed8` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 | Fluxo | `alimentacao/01-registrar-no-diario` | `c4a3e8c30653c7fc` |
 <!-- gerado:fim -->
@@ -250,3 +256,8 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-18 | base alterada | Tela `alimentacao/AdicionarAlimento` (b75fabfb→20a8dae2) |
 | 2026-12-22 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Fluxo `alimentacao/01-registrar-no-diario` (13ded205→c4a3e8c3); Tela `alimentacao/AdicionarAlimento` (20a8dae2→e9bbd91c) |
+| 2026-12-23 | base alterada | Contrato `codigo/contratos/nutrition/queries/ListRecentAndFavoriteItems.v1.json` (d3b8888e→57197c76) |
+| 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Contrato `codigo/contratos/nutrition/queries/ListRecentAndFavoriteItems.v1.json` (d3b8888e→57197c76) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/ListRecentAndFavoriteItems.v1.json` (57197c76→db2bf271) |
+| 2026-12-24 | base alterada | Cenário `Favoritos são da família` (novo); Cenário `Favoritos são de cada membro` (removido); Cenário `Marcar favorito` (7a590d35→b34bf6c1); Contrato `codigo/contratos/nutrition/commands/SetFavoriteItem.v1.json` (cc22a05a→ea204b41); Contrato `codigo/contratos/nutrition/queries/ListRecentAndFavoriteItems.v1.json` (db2bf271→67923cf2); RN `RN-ALI-DIARIO-009` (6d6432ca→e284faa2) |
+| 2026-12-25 | base alterada | Tela `alimentacao/AdicionarAlimento` (e9bbd91c→abb8ffcd) |

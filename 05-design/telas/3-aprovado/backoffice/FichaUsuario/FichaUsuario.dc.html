@@ -34,6 +34,7 @@
     </nav>
     <main class="bko-main">
       <sc-if value="{{narrow}}"><div class="mfp-banner mfp-banner--warning bko-narrow"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v4M12 17h.01"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">Tela estreita</p><p class="mfp-banner__body">O backoffice foi feito para telas a partir de 1024 px. Abaixo disso as tabelas rolam na horizontal.</p></div></div></sc-if>
+      <sc-if value="{{aberta}}">
       <nav class="bko-row mfp-text-body-sm mfp-text-secondary" aria-label="Caminho"><a href="../Busca/Busca.dc.html">Busca</a><span aria-hidden="true">/</span><a href="../FichaFamilia/FichaFamilia.dc.html">Família de Guilherme</a><span aria-hidden="true">/</span><span>{{p.nome}}</span></nav>
       <header class="bko-head">
         <div class="bko-row" style="gap:16px"><span class="{{p.avatar}}" aria-hidden="true">{{p.ini}}</span><div><p class="mfp-top-bar__overline">Usuário</p><h1 class="mfp-text-h1">{{p.nome}}</h1><p class="mfp-text-body-sm mfp-text-secondary">{{p.email}} · {{p.id}} · conta Google</p></div><span class="{{badge}}">{{sit}}</span></div>
@@ -104,7 +105,7 @@
       <div class="bko-grid">
         <div class="bko-col">
           <section class="mfp-card"><h2 class="mfp-card__title">Conta</h2>
-            <dl class="bko-facts"><dt>Nome</dt><dd>{{p.nome}}</dd><dt>E-mail</dt><dd style="overflow-wrap:anywhere">{{p.email}}</dd><dt>Login</dt><dd>Google</dd><dt>Idioma</dt><dd>Português (Brasil)</dd><dt>Criada em</dt><dd>{{p.criada}}</dd><dt>Último acesso</dt><dd>hoje, 09:58 · Android</dd><dt>Sessões ativas</dt><dd>{{sessoes}}</dd></dl>
+            <dl class="bko-facts"><dt>Nome</dt><dd>{{p.nome}}</dd><dt>E-mail</dt><dd style="overflow-wrap:anywhere">{{p.email}}</dd><dt>Login</dt><dd>Google</dd><dt>Idioma</dt><dd>Português (Brasil)</dd><dt>Unidades</dt><dd>métricas</dd><dt>Criada em</dt><dd>{{p.criada}}</dd><dt>Último acesso</dt><dd>hoje, 09:58 · Android</dd><dt>Sessões ativas</dt><dd>{{sessoes}}</dd></dl>
           </section>
           <section class="mfp-card"><h2 class="mfp-card__title">Família</h2>
             <dl class="bko-facts"><dt>Família</dt><dd><a href="../FichaFamilia/FichaFamilia.dc.html">Família de Guilherme</a></dd><dt>Papel</dt><dd>{{p.papel}}</dd><dt>Entrou em</dt><dd>{{p.entrou}}</dd></dl>
@@ -146,20 +147,28 @@
         </div>
       </div>
       </sc-if>
-      <sc-if value="{{s.linhaDoTempo}}">
+      <sc-if value="{{tempo}}">
+        <div class="bko-row" role="group" aria-label="Filtros"><sc-for list="{{tipos}}" as="o"><button type="button" class="mfp-chip" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div>
         <div class="mfp-data-table__wrap"><table class="mfp-data-table mfp-data-table--compact"><caption>Eventos da conta, do mais recente</caption>
           <thead><tr><th scope="col">Quando</th><th scope="col">Evento</th><th scope="col">Quem</th><th scope="col">Canal</th></tr></thead>
           <tbody>
-            <tr><td>hoje, 09:58</td><td>Entrou no app</td><td>Marina</td><td>Android</td></tr>
-            <tr><td>hoje, 09:40</td><td>Ficha aberta (motivo: caso 4821)</td><td>Bia (Suporte)</td><td>web</td></tr>
-            <tr><td>12/12, 21:05</td><td>Alterou a meta de proteína</td><td>Marina</td><td>app</td></tr>
-            <tr><td>05/12, 19:30</td><td>Pediu ao assistente o cardápio da semana</td><td>Marina</td><td>assistente</td></tr>
-            <tr><td>03/12, 18:02</td><td>Aceitou o convite e entrou na Família de Guilherme</td><td>Marina</td><td>app</td></tr>
+            <sc-for list="{{eventos}}" as="e"><tr><td>{{e.quando}}</td><td>{{e.fato}}<sc-if value="{{e.motivo}}"><div class="mfp-data-table__muted">Motivo: {{e.motivo}}</div></sc-if></td><td><sc-if value="{{e.equipe}}"><span class="mfp-badge mfp-badge--info">Equipe My Family Pal</span></sc-if><sc-if value="{{e.pessoa}}">{{e.quem}}</sc-if></td><td>{{e.canal}}</td></tr></sc-for>
           </tbody></table></div>
-        <p class="mfp-text-caption mfp-text-secondary">Sem conteúdo de conversas nem valores de saúde: só o que aconteceu, quando e por qual canal.</p>
+        <p class="mfp-text-caption mfp-text-secondary" style="margin:0">Sem conteúdo de conversas nem valores de saúde: só o que aconteceu, quando e por qual canal.</p>
+      </sc-if>
       </sc-if>
     </main>
   </div>
+  <sc-if value="{{s.motivo}}">
+    <div class="bko-overlay"><div class="mfp-scrim"></div>
+      <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="mo-t">
+        <h2 class="mfp-dialog__title" id="mo-t">Por que abrir esta ficha?</h2>
+        <p class="mfp-dialog__body">O motivo vale para esta família por 30 minutos e entra na trilha de auditoria.</p>
+        <div class="mfp-field"><label class="mfp-field__label" for="mo-k">Tipo de motivo</label><select class="mfp-field__input" id="mo-k"><option>Atendimento</option><option>Privacidade</option><option>Abuso</option><option>Correção de dados</option><option>Outro</option></select></div>
+        <div class="mfp-field"><label class="mfp-field__label" for="mo-m">Motivo</label><input class="mfp-field__input" id="mo-m" maxlength="200" value="Caso 4821"></div>
+        <div class="mfp-dialog__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{cancel}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{cancel}}">Abrir ficha</button></div>
+      </section></div>
+  </sc-if>
   <sc-if value="{{snack}}"><div class="bko-snack"><div class="mfp-snackbar" role="status"><svg class="mfp-snackbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span class="mfp-snackbar__text">{{snack}}</span><sc-if value="{{undo}}"><button type="button" class="mfp-snackbar__action" onClick="{{unblock}}">Desfazer</button></sc-if></div></div></sc-if>
   <sc-if value="{{dockOpen}}">
   <div class="proto-dock proto-dock--floating" aria-label="Controles do protótipo (não fazem parte da tela)">
@@ -194,7 +203,7 @@ class Component extends DCLogic {
     const st = this.state || {};
     const B = window.mfpBko;
     const theme = st.theme || q.get('theme') || 'system';
-    const STATES = [["ficha", "Ficha"], ["confirmarBloqueio", "Bloquear: confirmação com motivo"], ["bloqueado", "Bloqueado (Desfazer por 10 s)"], ["confirmarDesbloqueio", "Desbloquear: confirmação com motivo"], ["encerrarSessoes", "Encerrar sessões: confirmação"], ["sessoesEncerradas", "Sessões encerradas"], ["exportar", "Exportar dados: confirmação"], ["excluir", "Excluir conta: confirmação com passkey"], ["linhaDoTempo", "Linha do tempo"], ["mcpNaoLiberado", "Guilherme: MCP não liberado"], ["liberarMcp", "Liberar MCP: confirmação com passkey"], ["mcpLiberado", "MCP liberado"], ["retirarMcp", "Retirar MCP: confirmação com motivo"], ["mcpRetirado", "MCP retirado"], ["mcpDependente", "Lia (dependente com conta vinculada): só adultos"], ["mcpSuporte", "Suporte: vê o acesso, sem botões"]];
+    const STATES = [["ficha", "Ficha"], ["motivo", "Abrir a ficha: motivo"], ["confirmarBloqueio", "Bloquear: confirmação com motivo"], ["bloqueado", "Bloqueado (Desfazer por 10 s)"], ["confirmarDesbloqueio", "Desbloquear: confirmação com motivo"], ["encerrarSessoes", "Encerrar sessões: confirmação"], ["sessoesEncerradas", "Sessões encerradas"], ["exportar", "Exportar dados: confirmação"], ["excluir", "Excluir conta: confirmação com passkey"], ["linhaDoTempo", "Linha do tempo"], ["linhaDoTempoFiltrada", "Linha do tempo só com conta e acesso"], ["mcpNaoLiberado", "Guilherme: MCP não liberado"], ["liberarMcp", "Liberar MCP: confirmação com passkey"], ["mcpLiberado", "MCP liberado"], ["retirarMcp", "Retirar MCP: confirmação com motivo"], ["mcpRetirado", "MCP retirado"], ["mcpDependente", "Lia (dependente com conta vinculada): só adultos"], ["mcpSuporte", "Suporte: vê o acesso, sem botões"]];
     const state = st.state || q.get('state') || STATES[0][0];
     const s = {}; STATES.forEach(([id]) => { s[id] = id === state; });
     const papel = state === 'mcpSuporte' ? 'suporte' : (st.papel || q.get('papel') || 'admin');
@@ -206,9 +215,9 @@ class Component extends DCLogic {
     done.confirmarBloqueio = go('bloqueado'); done.confirmarDesbloqueio = go('ficha'); done.encerrarSessoes = go('sessoesEncerradas'); done.exportar = go('ficha'); done.excluir = () => {}; done.liberarMcp = go('mcpLiberado'); done.retirarMcp = go('mcpRetirado');
     const bloqueadoAny = s.bloqueado || s.confirmarDesbloqueio;
     const PESSOAS = {
-      marina: { nome: 'Marina', ini: 'M', tone: 2, email: 'marina@exemplo.com', id: 'usr_M4R1', criada: '03/12/2026', papel: 'Membro', entrou: '03/12/2026, por convite de Guilherme', ativa: 'Ativo', bloq: 'Bloqueado' },
-      guilherme: { nome: 'Guilherme', ini: 'G', tone: 1, email: 'guilherme@exemplo.com', id: 'usr_GU1L', criada: '02/12/2026', papel: 'Administrador', entrou: '02/12/2026, criou a família', ativa: 'Ativo', bloq: 'Bloqueado' },
-      lia: { nome: 'Lia', ini: 'L', tone: 3, email: 'lia@exemplo.com', id: 'usr_L1A0', criada: '04/12/2026', papel: 'Dependente', entrou: '02/12/2026, cadastro feito por Guilherme', ativa: 'Ativo', bloq: 'Bloqueado' }
+      marina: { nome: 'Marina', ini: 'M', tone: 2, email: 'marina@exemplo.com', id: 'usr_M4R1', criada: '03/12/2026', papel: 'Membro', entrou: '03/12/2026', ativa: 'Ativo', bloq: 'Bloqueado' },
+      guilherme: { nome: 'Guilherme', ini: 'G', tone: 1, email: 'guilherme@exemplo.com', id: 'usr_GU1L', criada: '02/12/2026', papel: 'Administrador', entrou: '02/12/2026', ativa: 'Ativo', bloq: 'Bloqueado' },
+      lia: { nome: 'Lia', ini: 'L', tone: 3, email: 'lia@exemplo.com', id: 'usr_L1A0', criada: '04/12/2026', papel: 'Dependente', entrou: '02/12/2026', ativa: 'Ativo', bloq: 'Bloqueado' }
     };
     const quem = s.mcpDependente ? 'lia' : (/mcp/i.test(state) ? 'guilherme' : 'marina');
     const p = Object.assign({}, PESSOAS[quem], { avatar: 'mfp-avatar mfp-avatar--lg mfp-avatar--tone-' + PESSOAS[quem].tone });
@@ -218,11 +227,19 @@ class Component extends DCLogic {
       uso: s.mcpLiberado ? 'ainda não usou' : 'hoje, 12:40', clientes: s.mcpLiberado ? 'nenhum' : 'Claude', dependente: dep && admin,
       podeLiberar: !mcpOn && admin && !dep && !bloqueadoAny, podeRetirar: mcpOn && admin,
       historico: '../UsoDoAssistente/UsoDoAssistente.dc.html?state=mcpHistorico' + (admin ? '' : '&papel=' + papel) };
-    const v = { p, mcp, cancelMcp: go(s.retirarMcp ? 'mcpLiberado' : 'mcpNaoLiberado'), open, ask, done, cancel: go('ficha'), bloqueadoAny, ativo: !bloqueadoAny,
+    const tempo = !!(s.linhaDoTempo || s.linhaDoTempoFiltrada);
+    const tipo = st.tipo || (s.linhaDoTempoFiltrada ? 'conta' : 'tudo');
+    const tipos = [['tudo', 'Tudo'], ['conta', 'Conta e acesso'], ['familia', 'Família'], ['alimentacao', 'Alimentação'], ['saude', 'Saúde'], ['equipe', 'Equipe']].map(([id, label]) => ({ label, on: String(id === tipo), pick: () => set({ tipo: id }) }));
+    const eventos = [
+      ['conta', 'Entrou na conta', 'hoje, 09:58', 'Marina', 'app'], ['equipe conta', 'Sessões encerradas', 'hoje, 09:40', '', 'web', 'Caso 4821'],
+      ['alimentacao', 'Meta de macros alterada', '12/12/2026, 21:05', 'Marina', '—'], ['saude', 'Treino criado', '05/12/2026, 19:30', 'Marina, pelo assistente', 'assistente'],
+      ['familia', 'Membro entrou', '03/12/2026, 18:02', 'Marina', '—']
+    ].filter(([t]) => tipo === 'tudo' || t.split(' ').includes(tipo)).map(([, fato, quando, quem, canal, motivo]) => ({ fato, quando, quem, canal, motivo: motivo || '', equipe: !quem, pessoa: !!quem }));
+    const v = { p, mcp, aberta: !s.motivo, cancelMcp: go(s.retirarMcp ? 'mcpLiberado' : 'mcpNaoLiberado'), open, ask, done, cancel: go('ficha'), bloqueadoAny, ativo: !bloqueadoAny,
       badge: bloqueadoAny ? 'mfp-badge mfp-badge--danger' : 'mfp-badge mfp-badge--success', sit: bloqueadoAny ? p.bloq : p.ativa,
       sessoes: s.sessoesEncerradas || bloqueadoAny ? '0' : '2 (Android, web)',
       snack: s.bloqueado ? 'A conta de Marina foi bloqueada.' : (s.sessoesEncerradas ? 'As sessões de Marina foram encerradas.' : (s.mcpLiberado ? 'MCP liberado para Guilherme.' : (s.mcpRetirado ? 'MCP retirado de Guilherme.' : ''))), undo: s.bloqueado,
-      unblock: go('ficha'), showFicha: !s.linhaDoTempo, tabFicha: String(!s.linhaDoTempo), tabTempo: String(!!s.linhaDoTempo), toFicha: go('ficha'), toTempo: go('linhaDoTempo') };
+      unblock: go('ficha'), tempo, tipos, eventos, showFicha: !tempo, tabFicha: String(!tempo), tabTempo: String(tempo), toFicha: go('ficha'), toTempo: go('linhaDoTempo') };
     return Object.assign({
       theme, themes: B.themes(this, theme), sizes: B.sizes(), nav: B.nav('busca', papel), op: B.op(papel),
       state, s, states: STATES.map(([id, label]) => ({ id, label })), onState: (e) => this.setState({ state: e.target.value }),

@@ -1,0 +1,34 @@
+appId: ${APP_ID}
+name: "registrar um alimento no diário"
+---
+# De Adicionar alimento: busca, abre o alimento, informa a quantidade em gramas, registra; o app volta ao Diário com o aviso.
+# env: BUSCA (o texto digitado), ALIMENTO (o nome na lista, em regex) e GRAMAS.
+- extendedWaitUntil:
+    visible: "Buscar alimento ou receita"
+    timeout: 15000
+- tapOn: "Buscar alimento ou receita"
+- inputText: ${BUSCA}
+- extendedWaitUntil:
+    visible: ${ALIMENTO}
+    timeout: 20000
+- runFlow: fechar-teclado.yaml
+- scrollUntilVisible:
+    element: ${ALIMENTO}
+    direction: DOWN
+- tapOn: ${ALIMENTO}
+- extendedWaitUntil:
+    visible: "Quanto\\?"
+    timeout: 15000
+- runFlow: escolher-gramas.yaml
+- runFlow:
+    file: trocar-quantidade.yaml
+    env:
+      CAMPO: "Quanto\\?"
+      VALOR: ${GRAMAS}
+- tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: ".* registrado n[oa] .*"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000

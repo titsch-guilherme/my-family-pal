@@ -1,16 +1,17 @@
 // Cadastrar / editar alimento (RF-ALI-ALIMENTO-005, -006, -011, -012, -013 C03, -016; RF-ALI-RESTRICAO-006 C01 via the
 // allergens screen afterwards). One form, as the approved prototype draws it (DEC-071): values per 100 g / 100 mL or
 // per label serving, solid or liquid; blank calories are computed from the macros (4/4/9).
-// Prototype Alimentos, states `criar` and `criarPorcao`.
+// Prototype Alimentos, states `criar` and `criarPorcao`; "Pelos ingredientes" is the composite food (CompositeFoodForm.tsx).
 
 import { ActionDock, Banner, Button, EmptyState, Field, Screen, SegmentedControl, SelectField, useSnackbar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { useEffect, useId, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
-import { emptyForm, formFromFood, isBarcode, kcalFromMacros, parseDecimal, servingToPer100, validateFoodForm, type FieldError, type FoodForm } from '../../../domain/food.ts';
+import { emptyForm, formFromFood, isBarcode, kcalFromMacros, parseDecimal, servingToPer100, validateFoodForm, type FieldError, type FoodForm, type FoodsContext } from '../../../domain/food.ts';
 import { useFoodsGateway } from '../../../di/foods-dependencies.tsx';
 import { foodPaths } from './FoodDetailPage.tsx';
 import { diaryAddFrom } from './BarcodePage.tsx';
+import { BasisControl, CompositeFoodForm } from './CompositeFoodForm.tsx';
 import { FoodBar, Loading } from './FoodBar.tsx';
 import { amount, categoryOptions, nutrientName, nutrientUnit, num } from './format.ts';
 import { foodUnitLabel, storedAmount, useFoodUnits } from './food-units.ts';
@@ -55,10 +56,13 @@ export function FoodFormPage() {
   const context = useFoodsContext();
   const food = useFood(context.data, foodId ?? '');
   const returnTo = editing ? null : recipeReturn(searchParams.get('returnTo'));
+  // What is typed so far, kept when the way to give the values changes between typing them and the ingredients.
+  const [typed, setTyped] = useState<FoodForm>(() => emptyForm(codeParam));
+  const [byIngredients, setByIngredients] = useState(false);
   const fromDiary = editing ? null : diaryAddFrom(searchParams);
   const back = editing ? routes.foods.food(foodId!) : (returnTo ?? fromDiary ?? routes.foods.root());
   const title = editing ? t.foods.editFood : t.foods.createFood;
-  if (context.isPending || (editing && food.isPending)) return <Screen centered topBar={<FoodBar title={title} back={back} />}><Loading /></Screen>;
+  if (context.isPending || (editing && food.isPending)) return <Screen centered topBar={<FoodBar title={title} back={back} />}><Loading shape="item" /></Screen>;
   if (!context.data || (editing && (!food.data || food.data.source !== 'family')) || !context.data.canEdit) {
     return (
       <Screen centered topBar={<FoodBar title={title} back={back} />}>
@@ -66,10 +70,50 @@ export function FoodFormPage() {
       </Screen>
     );
   }
-  return <FoodFormView key={foodId ?? 'new'} familyId={context.data.familyId} initial={editing ? formFromFood(food.data!) : emptyForm(codeParam)} foodId={foodId} title={title} back={back} returnTo={returnTo} done={fromDiary ? (id) => diaryAddFrom(searchParams, { food: id })! : undefined} />;
+  const done = (id: string) =>
+    editing ? routes.foods.food(id) : returnTo ? `${returnTo}?food=${encodeURIComponent(id)}` : fromDiary ? diaryAddFrom(searchParams, codeParam ? { food: id } : { createdFood: id })! : routes.foods.root();
+  const common = { context: context.data, title, back, done, replace: !!returnTo };
+  if (byIngredients || food.data?.composition) {
+    return (
+      <CompositeFoodForm
+        key={foodId ?? 'new'}
+        {...common}
+        name={typed.name}
+        category={typed.category}
+        editing={food.data}
+        onBasis={(basis, { name, category }) => {
+          setTyped((f) => ({ ...f, basis, name, category }));
+          setByIngredients(false);
+        }}
+      />
+    );
+  }
+  return (
+    <FoodFormView
+      key={foodId ?? 'new'}
+      {...common}
+      initial={editing ? formFromFood(food.data!) : typed}
+      foodId={foodId}
+      onIngredients={(form) => {
+        setTyped(form);
+        setByIngredients(true);
+      }}
+    />
+  );
 }
 
-function FoodFormView(props: { readonly familyId: string; readonly initial: FoodForm; readonly foodId: string | undefined; readonly title: string; readonly back: string; readonly returnTo: string | null; readonly done?: ((foodId: string) => string) | undefined }) {
+function FoodFormView(props: {
+  readonly context: FoodsContext;
+  readonly initial: FoodForm;
+  readonly foodId: string | undefined;
+  readonly title: string;
+  readonly back: string;
+  /** Where to go with the saved food, over this screen when `replace`. */
+  readonly done: (foodId: string) => string;
+  readonly replace: boolean;
+  readonly onIngredients: (form: FoodForm) => void;
+}) {
+  const { familyId } = props.context;
   const navigate = useNavigate();
   const snackbar = useSnackbar();
   const gateway = useFoodsGateway();
@@ -102,7 +146,7 @@ function FoodFormView(props: { readonly familyId: string; readonly initial: Food
     }
     const done = await action.run(async () => {
       if (props.foodId) {
-        await gateway.updateFood(props.familyId, props.foodId, {
+        await gateway.updateFood(familyId, props.foodId, {
           name: input.name,
           ...(input.category ? { category: input.category } : {}),
           values: input.values,
@@ -110,12 +154,11 @@ function FoodFormView(props: { readonly familyId: string; readonly initial: Food
         });
         return props.foodId;
       }
-      return (await gateway.createFood(props.familyId, input)).foodId;
+      return (await gateway.createFood(familyId, input)).foodId;
     });
     if (!done) return;
     snackbar({ text: t.foods.saved });
-    if (!editing && props.returnTo) void navigate(`${props.returnTo}?food=${encodeURIComponent(done)}`, { replace: true });
-    else void navigate(editing ? routes.foods.food(done) : (props.done?.(done) ?? routes.foods.root()));
+    void navigate(props.done(done), { replace: props.replace });
   };
 
   const macroField = (key: 'kcal' | 'carbsG' | 'proteinG' | 'fatG', label: string, fieldUnit: string) => (
@@ -154,18 +197,7 @@ function FoodFormView(props: { readonly familyId: string; readonly initial: Food
       }}
     />
   );
-  const basis = editing ? null : (
-    <SegmentedControl
-      mode="radio"
-      label={t.foods.howToEnter}
-      value={form.basis}
-      onChange={set('basis')}
-      items={[
-        { id: 'per100', label: t.foods.per100g },
-        { id: 'perServing', label: t.foods.perLabelServing },
-      ]}
-    />
-  );
+  const basis = editing ? null : <BasisControl value={form.basis} onChange={(value) => (value === 'ingredients' ? props.onIngredients(form) : set('basis')(value))} />;
   const extraNutrients = [...new Set([...FORM_NUTRIENTS, ...Object.keys(props.initial.nutrients)])];
 
   let body;

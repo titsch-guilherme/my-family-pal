@@ -15,6 +15,7 @@ import com.myfamilypal.feature.foods.domain.Targets
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.OffsetDateTime
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Locale
@@ -66,11 +67,14 @@ internal object DiaryFormat {
     /** "7:42" in pt-BR, "7:42 AM" in en-US. */
     fun clock(time: LocalTime): String = DateTimeFormatter.ofPattern(if (pt()) "H:mm" else "h:mm a", locale()).format(time)
 
-    /** Hour of a record at its own offset ("7:42"). */
-    fun timeOf(iso: String): String = runCatching { clock(OffsetDateTime.parse(iso).toLocalTime()) }.getOrDefault(iso)
+    /** Hour of a record on the clock of who reads it ("7:42"): the service writes it in UTC (DIV-1177, as the web-app). */
+    fun timeOf(iso: String, zone: ZoneId = ZoneId.systemDefault()): String =
+        runCatching { clock(OffsetDateTime.parse(iso).atZoneSameInstant(zone).toLocalTime()) }.getOrDefault(iso)
 
     /** Plural of a measure name in pt-BR or en-US ("fatia" → "fatias", "porção" → "porções"); compound names stay. */
     private fun plural(name: String): String = when {
+        // "colher de sopa" → "colheres de sopa" (prototype AdicionarAlimento: "3 colheres de sopa · 30 g").
+        name.contains(" de ") && pt() -> plural(name.substringBefore(' ')) + " " + name.substringAfter(' ')
         name.contains(' ') -> name
         !pt() -> if (name.endsWith("s")) name else "${name}s"
         name.endsWith("ão") -> name.removeSuffix("ão") + "ões"
@@ -83,7 +87,9 @@ internal object DiaryFormat {
     /** Name of the measure of an entry: the custom name, a kind ("fatia") or a universal one ("g", "xícara"). */
     fun measureLabel(res: Resources, measureName: String?, quantity: Double?): String {
         if (measureName.isNullOrEmpty()) return ""
-        val many = quantity != null && quantity != 1.0
+        // The language decides where the plural starts: 2 in pt-BR ("1,25 porção", RF-ALI-DIARIO-006 C01; DIV-215),
+        // anything but 1 in en-US ("1.5 servings"), as the web's Intl.PluralRules.
+        val many = quantity != null && android.icu.text.PluralRules.forLocale(locale()).select(quantity) != "one"
         if (measureName == "serving") return if (many) FoodsFormat.lower(res.getString(R.string.nutrition_servings)) else res.getString(R.string.nutrition_serving)
         NutritionNames.measureKinds.firstOrNull { it.id == measureName }?.let { kind ->
             val name = FoodsFormat.lower(kind.name(locale()))
@@ -93,7 +99,8 @@ internal object DiaryFormat {
             return when (u.id) {
                 "gram" -> "g"
                 "milliliter" -> "mL"
-                else -> FoodsFormat.lower(u.name(locale()))
+                // "3 colheres de sopa", "2 xícaras": the universal measures take the plural too (DIV-215).
+                else -> FoodsFormat.lower(u.name(locale())).let { if (many) plural(it) else it }
             }
         }
         return measureName
@@ -105,7 +112,7 @@ internal object DiaryFormat {
         val q = e.quantity ?: 1.0
         val unit = measureLabel(res, e.measureName, q)
         val parts = mutableListOf("${FoodsFormat.num(q, 2)} $unit".trim())
-        if (e.kind == EntryKind.Planned) {
+        if (e.fromMenu) {
             parts += res.getString(R.string.diary_from_menu)
         } else if (e.baseAmount != null && unit != "g" && unit != "mL") {
             parts += "${FoodsFormat.num(e.baseAmount, 0)} ${FoodsFormat.unit(e.liquid)}"
@@ -138,6 +145,12 @@ internal object DiaryFormat {
         // A food of the menu: its servings in its default measure, "2 xícaras" or "150 g" (RF-ALI-ALIMENTO-019).
         val q = Math.round(portion * serving.quantity * 100) / 100.0
         return "${FoodsFormat.num(q, 2)} ${measureLabel(res, serving.measureName, q)}"
+    }
+
+    /** The measure of a planned item: "porção", "xícara" or "porção (150 g)". */
+    fun plannedUnit(res: Resources, serving: FoodServing?): String {
+        val one = res.getString(R.string.nutrition_serving)
+        return if (serving == null) one else if (serving.quantity == 1.0) measureLabel(res, serving.measureName, 1.0) else "$one (${plannedPortion(res, 1.0, serving)})"
     }
 
     /** "1,5 porções · Planejado" (or "2 xícaras · Planejado") of a planned meal on a future day. */

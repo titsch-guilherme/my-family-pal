@@ -40,19 +40,21 @@ struct DiaryDayView: View {
     var body: some View {
         let day = model.day
         FoodsPage(title: T.navDiary, large: true, onMore: day == nil ? nil : { moreOpen = true }, sectionNav: sectionNav,
-                  fab: day?.canLog == true && day?.diary.value != nil ? (T.nutritionAdd, { addOpen = true }) : nil, snackbar: snackbar) {
-            switch model.state {
-            case .loading: FoodsLoading()
-            case .failed: FoodsLoadError { Task { await model.retry() } }
-            case .ready(let d): DiaryDayContent(model: model, day: d, navigator: navigator, onNavigate: onNavigate,
-                                                onOpen: { itemOpen = $0 }, onCopy: { copy($0) }, onPickDate: { pickDate = true })
+                  fab: day?.canLog == true && day?.diary.value != nil && model.isOnline ? (T.nutritionAdd, { addOpen = true }) : nil, snackbar: snackbar) {
+            if let day {
+                DiaryDayContent(model: model, day: day, navigator: navigator, onNavigate: onNavigate,
+                                onOpen: { itemOpen = $0 }, onCopy: { copy($0) }, onPickDate: { pickDate = true })
             }
+            if case .failed = model.state { FoodsLoadError { Task { await model.retry() } } }
+            // One loading for the family and the day, so the skeleton neither restarts nor is announced twice.
+            if model.loadingDay { FoodsLoading(shape: .day, what: T.navDiary) }
         }
         .mfpSheet(item: openSheet) { kind in if let day { sheet(kind, day) } }
         .task { await model.load() }
     }
 
     private func copy(_ meal: Meal) {
+        guard model.canChange() else { return }
         copyTo = meal
         Task { await model.loadCopySources(meal) }
     }
@@ -118,6 +120,7 @@ struct DiaryDayView: View {
                 TapRow(title: entry.kind == .quick || entry.sourceId == nil ? T.diaryEditEntry : T.diaryEditEntryHint,
                        meta: T.diaryEntryLoggedBy(DiaryFmt.mealName(entry.meal), who, DiaryFmt.timeOf(entry.recordedAt))) {
                     itemOpen = nil
+                    guard model.canChange() else { return }
                     editing = entry
                     Task { await model.startEdit(entry) }
                 }
@@ -169,14 +172,15 @@ private struct DiaryDayContent: View {
         if !day.isSelf, let member = day.member {
             MfpBanner(member.dependent ? T.diaryDependentBanner(member.displayName) : T.diaryOtherAdultBanner(member.displayName))
         }
+        if !model.isOnline { MfpBanner(T.diaryOfflineBanner, tone: .warning) }
         DayNavigation(day: day, onPickDate: onPickDate) { d in Task { await model.go(date: d) } }
         switch day.diary {
-        case .loading: FoodsLoading()
+        case .loading: EmptyView()
         case .failed: FoodsLoadError { Task { await model.retry() } }
         case .ready(let d):
             if day.future && !d.plannedMeals.isEmpty { MfpBanner(T.diaryPlannedBanner) }
             if day.future && d.plannedMeals.isEmpty {
-                MfpBanner(T.diaryNoMenuForDay) {
+                MfpBanner(T.diaryNoMenuForDay, onDismiss: nil) {
                     if navigator?.allows(.menu) != false {
                         MfpButton(T.diaryViewMenu, variant: .text, size: .small, fullWidth: false) { navigator?.go(to: .menu) }
                     }
@@ -235,6 +239,10 @@ struct DaySummary: View {
     var body: some View {
         let n = DiaryFmt.summaryNumbers(diary.targets, diary.totals)
         let consumedLabel = diary.estimated ? T.diaryEstimated : T.diaryConsumed
+        let macros = DiaryFmt.macroLines(diary.targets, diary.totals).map { m in
+            MfpEnergyMacro(m.kind, label: m.label, text: "\(DiaryFmt.kcal(m.consumed)) / \(DiaryFmt.kcal(m.target)) g", percent: m.percent,
+                           description: T.diaryMacroOf(m.label, DiaryFmt.kcal(m.consumed), DiaryFmt.kcal(m.target)), short: String(m.label.prefix(1)))
+        }
         if let target = n.target {
             let remaining = n.remaining ?? 0
             MfpEnergySummary(
@@ -247,11 +255,14 @@ struct DaySummary: View {
                     : T.diaryConsumedOf(DiaryFmt.kcal(n.consumed), DiaryFmt.kcal(target)),
                 sides: (left: (consumedLabel, DiaryFmt.kcal(n.consumed)), right: (T.diaryTarget, DiaryFmt.kcal(target))),
                 over: n.over,
-                macros: DiaryFmt.macroLines(diary.targets, diary.totals).map { m in
-                    MfpEnergyMacro(m.kind, label: m.label, text: "\(DiaryFmt.kcal(m.consumed)) / \(DiaryFmt.kcal(m.target)) g", percent: m.percent,
-                                   description: T.diaryMacroOf(m.label, DiaryFmt.kcal(m.consumed), DiaryFmt.kcal(m.target)), short: String(m.label.prefix(1)))
-                }
+                macros: macros
             ) {
+                MfpButton(T.diaryAdjustTarget, variant: .text, size: .small, fullWidth: false, action: onTargets)
+            }
+        } else if DiaryFmt.hasTarget(diary.targets) {
+            // A target with some macros and no calories: what is left per macro, no calorie ring (RN-ALI-DIARIO-003, DIV-1307).
+            MfpEnergySummary(label: T.diaryDaySummary, progress: 0, centerLabel: consumedLabel, centerValue: DiaryFmt.kcal(n.consumed),
+                             centerUnit: day.date == day.today ? T.diaryKcalToday : "kcal", macros: macros) {
                 MfpButton(T.diaryAdjustTarget, variant: .text, size: .small, fullWidth: false, action: onTargets)
             }
         } else {
@@ -303,7 +314,7 @@ private struct MealBlock: View {
             }
         } actions: {
             HStack(spacing: 4) {
-                MfpButton(T.nutritionAdd, variant: .text, size: .small, fullWidth: false) { onNavigate(.add(meal: meal)) }
+                MfpButton(T.nutritionAdd, variant: .text, size: .small, fullWidth: false) { if model.canChange() { onNavigate(.add(meal: meal)) } }
                 MfpButton(T.diaryCopyFromOtherDay, variant: .text, size: .small, fullWidth: false) { onCopy(meal) }
             }
         }
@@ -442,7 +453,7 @@ struct CopyMealSheet: View {
                         MfpButton(T.diaryCopyTo, busy: model.busy) { copy(otherDate, otherMeal) }
                     } else {
                         switch model.copySources {
-                        case .loading: FoodsLoading()
+                        case .loading: FoodsLoading(what: T.navDiary)
                         case .failed: EmptyView()
                         case .ready(let sources):
                             VStack(spacing: 4) {
@@ -529,9 +540,20 @@ private func nutrientRows(_ sums: [NutrientSum], _ totals: Macros) -> [MfpNutrit
     return rows
 }
 
+/// The notes under the starred values: how many items lack the data, per nutrient (RN-ALI-DIARIO-013, DIV-199, DIV-1302).
+/// One note when all starred nutrients lack it in the same number of items; otherwise one per count, with its nutrients.
+func partialNotes(_ sums: [NutrientSum]) -> [String] {
+    let counts = Set(sums.map(\.missing).filter { $0 > 0 }).sorted()
+    if counts.count == 1 { return [counts[0] == 1 ? T.diaryPartialItems("1") : T.diaryPartialItemsMany(String(counts[0]))] }
+    return counts.map { n in
+        let names = Fmt.joinNames(sums.filter { $0.missing == n }.map { Fmt.lower(Fmt.nutrientName($0.id)) })
+        return n == 1 ? T.diaryPartialItemOf(names) : T.diaryPartialItemsOf(String(n), names)
+    }
+}
+
 private func partialNote(_ sums: [NutrientSum]) -> String? {
-    let missing = sums.map(\.missing).max() ?? 0
-    return missing > 0 ? T.diaryPartialItems(String(missing)) : nil
+    let notes = partialNotes(sums)
+    return notes.isEmpty ? nil : notes.joined(separator: "\n")
 }
 
 /// A detail page over the day of the diary: shows `content` once the day is there.
@@ -543,15 +565,12 @@ private struct DiaryDetailPage<Content: View>: View {
 
     var body: some View {
         FoodsPage(title: title, onBack: onBack) {
-            switch model.state {
-            case .loading: FoodsLoading()
-            case .failed: FoodsLoadError { Task { await model.retry() } }
-            case .ready(let day):
-                switch day.diary {
-                case .loading: FoodsLoading()
-                case .failed: FoodsLoadError { Task { await model.retry() } }
-                case .ready(let d): content(day, d)
-                }
+            if model.loadingDay {
+                FoodsLoading(shape: .item, what: title)
+            } else if let day = model.day, let diary = day.diary.value {
+                content(day, diary)
+            } else {
+                FoodsLoadError { Task { await model.retry() } }
             }
         }
     }
@@ -603,7 +622,7 @@ struct MealDetailView: View {
                 }
             }
             if day.canLog {
-                MfpButton(T.diaryAddToMeal, variant: .outline) { onNavigate(.add(meal: meal)) }
+                MfpButton(T.diaryAddToMeal, variant: .outline) { if model.canChange() { onNavigate(.add(meal: meal)) } }
             }
             Panel {
                 PanelHeading(T.diaryMealNutrients)

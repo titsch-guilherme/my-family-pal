@@ -1,0 +1,43 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "05-backoffice",
+  "rodada": "2026-12-24-r16",
+  "gerado_em": "2026-12-24T11:35:23",
+  "exportado_em": "2026-12-24T11:36:42Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no cartão da r16, na thread \"Implementar o módulo do backoffice\", em 2026-12-24 11:36 UTC (\"Aprovar a r16\").",
+  "itens": {
+    "CAP:trilha-de-auditoria": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "722b7c1eb4c53434",
+      "tipo": "CAP",
+      "id": "CAP-BKO-AUDIT",
+      "titulo": "trilha-de-auditoria"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0a5eb25e04a20236",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "CT:RF-BKO-AUDIT-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2d3143a7d8678b86",
+      "tipo": "CT",
+      "id": "RF-BKO-AUDIT-002 · casos de teste",
+      "titulo": "Consultar a trilha"
+    },
+    "TELA:backoffice/Trilha": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "126142d777f65deb",
+      "tipo": "TELA",
+      "id": "backoffice/Trilha",
+      "titulo": "8. Trilha de auditoria"
+    }
+  }
+}

@@ -8,6 +8,7 @@ import type { HttpClient } from '@mfp/web-networking';
 import type { Call } from '../../domain/household-gateway.ts';
 import type { LibraryGateway } from '../../domain/library-gateway.ts';
 import type { Exercise, ExerciseHistoryItem, ExerciseSummary, PersonalRecord, PlanView, PlansView, Workout, WorkoutSummary } from '../../domain/workouts.ts';
+import type { TrainingDefaults } from '../../domain/training-defaults.ts';
 import { createHealthCalls } from './health-calls.ts';
 import type { HttpHousehold } from './http-household.ts';
 
@@ -83,6 +84,10 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
       await send('DeleteCustomExercise', { exerciseId });
       libraryChanged();
     },
+    // The list has no video, so the downloaded library stays.
+    setExerciseVideo: async (exerciseId, url) => {
+      await send('SetExerciseVideo', { exerciseId, url });
+    },
     // The delete dialog counts the family's workouts that use the exercise (no query of its own in v1).
     countWorkoutsUsing: async (exerciseId, call) => {
       const hh = await household.getHousehold(call);
@@ -101,6 +106,7 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
 
     listWorkouts: (memberId, call) => pages<WorkoutSummary>('ListWorkouts', { memberId }, call),
     getWorkout: (workoutId, call) => get<Workout>('GetWorkout', { workoutId }, call),
+    getTrainingDefaults: (memberId, call) => get<TrainingDefaults>('GetTrainingDefaults', { memberId }, call),
     createWorkout: async (memberId, workout, placement) => ({ workoutId: (await send('CreateWorkout', { memberId, ...workout, ...(placement ? { placement } : {}) })).aggregateId ?? '' }),
     updateWorkout: async (workoutId, workout) => {
       await send('UpdateWorkout', { workoutId, ...workout });

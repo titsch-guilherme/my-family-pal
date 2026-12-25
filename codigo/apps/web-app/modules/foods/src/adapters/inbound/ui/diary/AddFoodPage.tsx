@@ -31,7 +31,7 @@ import { useNavigate, useSearchParams } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
 import { MEALS, type LogItem, type Meal, type QuickItem, type RecipeHit } from '../../../../domain/diary.ts';
 import { calorieSplit, hasSplit, type FoodDetail, type FoodSummary, type Macros } from '../../../../domain/food.ts';
-import { FactsPanel, restrictionOf } from '../food-view.tsx';
+import { FactsPanel, isBranded, restrictionOf, sourceLine } from '../food-view.tsx';
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
 import { foodMacros, foodMeta } from '../FoodsListPage.tsx';
@@ -186,6 +186,8 @@ export function AddFoodPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const fromRecipe = useRecipeHit(context, searchParams.get('recipe') ?? '');
   const fromCode = useFood(context, searchParams.get('food') ?? '');
+  const createdFood = useFood(context, searchParams.get('createdFood') ?? '');
+  const createdRecipe = useRecipeHit(context, searchParams.get('createdRecipe') ?? '');
   const [tab, setTab] = useState<Tab>('recent');
   const tabsRef = useRef<HTMLDivElement>(null);
   const [chosen, setChosen] = useState<readonly Chosen[]>([]);
@@ -193,6 +195,7 @@ export function AddFoodPage() {
   const [createOpen, setCreateOpen] = useState(false);
   const [discardOpen, setDiscardOpen] = useState(false);
   const diaryLink = `${routes.diary.root()}${params.query()}`;
+  const createLink = (root: string) => `${root}/new${params.query({ from: 'diary', meal })}`;
   // Opened from a recipe ("Registrar no diário"): its "Quanto?" opens with 1 serving.
   useEffect(() => {
     if (!fromRecipe.data) return;
@@ -211,6 +214,18 @@ export function AddFoodPage() {
       return p;
     }, { replace: true });
   }, [fromCode.data, setSearchParams]);
+
+  // Back from "Cadastrar": the search shows the new item (RF-ALI-DIARIO-003 C04).
+  const createdName = createdFood.data?.name ?? createdRecipe.data?.name;
+  useEffect(() => {
+    if (!createdName) return;
+    setText(createdName);
+    setSearchParams((p) => {
+      p.delete('createdFood');
+      p.delete('createdRecipe');
+      return p;
+    }, { replace: true });
+  }, [createdName, setSearchParams]);
 
   const back = () => (chosen.length > 0 ? setDiscardOpen(true) : void navigate(diaryLink));
   const topBar = (
@@ -362,7 +377,7 @@ export function AddFoodPage() {
   const searching = searchText(text) !== '';
   let list;
   if (searching) {
-    // DEC-742: in each group, the member's favorites come first, then the order of the search (by name).
+    // DEC-742: in each group, the family's favorites come first, then the order of the search (by name).
     const favFirst = <T,>(list: readonly T[], key: (x: T) => string) => [...list.filter((x) => favorites.has(key(x))), ...list.filter((x) => !favorites.has(key(x)))];
     const items = favFirst(search.data?.items ?? [], (i) => chosenFromSearch(i).key);
     const recipeItems = favFirst(recipes.data?.items ?? [], (r) => chosenFromRecipe(r).key);
@@ -378,8 +393,8 @@ export function AddFoodPage() {
           actions={
             context.canEdit ? (
               <>
-                <Button onClick={() => void navigate(`${routes.foods.root()}/new`)}>{t.foods.createFood}</Button>
-                <Button variant="outline" onClick={() => void navigate(`${routes.recipes.root()}/new`)}>{t.addFood.createRecipe}</Button>
+                <Button onClick={() => void navigate(createLink(routes.foods.root()))}>{t.foods.createFood}</Button>
+                <Button variant="outline" onClick={() => void navigate(createLink(routes.recipes.root()))}>{t.addFood.createRecipe}</Button>
               </>
             ) : undefined
           }
@@ -509,10 +524,10 @@ export function AddFoodPage() {
           <Sheet open={createOpen} title={t.addFood.createWhat} onClose={() => setCreateOpen(false)} closeLabel={t.common.close}>
             <ul className="mfp-list">
               <li>
-                <ListItem as="button" leading={<ChipPlusIcon />} title={t.addFood.newFood} meta={t.addFood.newFoodHint} onClick={() => void navigate(`${routes.foods.root()}/new`)} />
+                <ListItem as="button" leading={<ChipPlusIcon />} title={t.addFood.newFood} meta={t.addFood.newFoodHint} onClick={() => void navigate(createLink(routes.foods.root()))} />
               </li>
               <li>
-                <ListItem as="button" leading={<ChipPlusIcon />} title={t.addFood.newRecipe} meta={t.addFood.newRecipeHint} onClick={() => void navigate(`${routes.recipes.root()}/new`)} />
+                <ListItem as="button" leading={<ChipPlusIcon />} title={t.addFood.newRecipe} meta={t.addFood.newRecipeHint} onClick={() => void navigate(createLink(routes.recipes.root()))} />
               </li>
             </ul>
           </Sheet>
@@ -622,7 +637,7 @@ function HowMuchScreen(props: {
         ? t.addFood.recipeSubtitle(String(item.servings), lower(allergenName(recipeConflict)), recipeRestriction ? lower(restrictionName(recipeRestriction)) : lower(allergenName(recipeConflict)), memberName)
         : null
       : food.data
-        ? [food.data.category ? categoryName(food.data.category) : null, food.data.state === 'liquid' ? t.foods.liquidHint : null].filter(Boolean).join(' · ')
+        ? [food.data.category ? categoryName(food.data.category) : null, ...(isBranded(food.data) ? [food.data.brand, food.data.barcode ? t.foods.barcodeLine(food.data.barcode) : null] : []), food.data.state === 'liquid' ? t.foods.liquidHint : null].filter(Boolean).join(' · ')
         : null;
 
   // "Quanto?" of one item is a screen of its own, as the prototype AdicionarAlimento (detalhe, liquido, receita):
@@ -687,15 +702,18 @@ function HowMuchScreen(props: {
     >
       <div className="mfp-nutri-stack">
         <div className="mfp-nutri-row">
-          <p className="mfp-nutri-note mfp-nutri-note--inline">
-            {note}
-            {food.data?.verified ? (
-              <>
-                {note ? ' · ' : null}
-                <FoodBadge kind="verified">{t.foods.verified}</FoodBadge>
-              </>
-            ) : null}
-          </p>
+          <div>
+            <p className="mfp-nutri-note mfp-nutri-note--inline">
+              {note}
+              {food.data?.verified ? (
+                <>
+                  {note ? ' · ' : null}
+                  <FoodBadge kind="verified">{t.foods.verified}</FoodBadge>
+                </>
+              ) : null}
+            </p>
+            {food.data && isBranded(food.data) && !food.data.allergens?.length ? <p className="mfp-nutri-note">{t.nutrition.allergensMissing}</p> : null}
+          </div>
           <IconButton label={props.favorite ? t.nutrition.unmarkFavorite : t.nutrition.markFavorite} aria-pressed={props.favorite} onClick={() => props.onFavorite(!props.favorite)}>
             <HeartIcon filled={props.favorite} />
           </IconButton>
@@ -734,7 +752,7 @@ function HowMuchScreen(props: {
             />
           ) : null}
         </section>
-        {food.data ? <FactsPanel food={food.data} note={food.data.source === 'base' ? (food.data.verified ? t.foods.sourceBaseVerified : t.foods.sourceBase) : undefined} /> : null}
+        {food.data ? <FactsPanel food={food.data} note={sourceLine(food.data)} /> : null}
         {props.error ? (
           <Banner tone="danger" role="alert">
             {commandErrorText(props.error)}

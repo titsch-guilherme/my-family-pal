@@ -17,6 +17,10 @@ interface FoodsGateway {
     suspend fun lookupFoodByBarcode(familyId: String, barcode: String): MfpResult<BarcodeLookup>
     suspend fun createFood(familyId: String, input: FoodInput): MfpResult<String>
 
+    /** CMD-CreateCompositeFood, CMD-UpdateCompositeFood: a food made of others (RF-ALI-ALIMENTO-018). */
+    suspend fun createCompositeFood(familyId: String, input: CompositeFoodInput): MfpResult<String>
+    suspend fun updateCompositeFood(familyId: String, foodId: String, input: CompositeFoodInput): MfpResult<Unit>
+
     /** `defaultMeasure`: the portion picked on the detail (RF-ALI-ALIMENTO-004 C01); null keeps the base item's. */
     suspend fun addFoodToFamilyCatalog(familyId: String, baseFoodId: String, defaultMeasure: NewMeasure? = null): MfpResult<String>
     suspend fun updateFood(familyId: String, foodId: String, changes: FoodChanges): MfpResult<Unit>
@@ -34,7 +38,8 @@ interface FoodsGateway {
     suspend fun deleteDiaryEntry(familyId: String, entryId: String): MfpResult<Unit>
 
     /** "Comi o planejado": the meal of the approved menu with the member's serving (RF-ALI-DIARIO-006, DEC-104 item 11). */
-    suspend fun logPlannedMeal(familyId: String, memberId: String, date: LocalDate, meal: Meal): MfpResult<LogResult>
+    /** [servings] null keeps the planned portion; [replacement] logs that food or recipe instead (RN-ALI-DIARIO-020). */
+    suspend fun logPlannedMeal(familyId: String, memberId: String, date: LocalDate, meal: Meal, servings: Double? = null, replacement: LogItem? = null): MfpResult<LogResult>
     suspend fun copyDiaryMeal(familyId: String, memberId: String, fromDate: LocalDate, fromMeal: Meal, toDate: LocalDate, toMeal: Meal): MfpResult<LogResult>
 
     /** Family recipes in the search of "Adicionar alimento" (RF-ALI-DIARIO-005 C02). */

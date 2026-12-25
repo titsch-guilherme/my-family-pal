@@ -9,10 +9,12 @@ import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.common.nutrition.NutritionNames
 import com.myfamilypal.feature.foods.application.DiaryUseCases
+import com.myfamilypal.feature.foods.domain.ItemKind
 import com.myfamilypal.feature.foods.application.FoodsUseCases
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
 import com.myfamilypal.feature.foods.domain.FoodDetail
 import com.myfamilypal.feature.foods.domain.FoodForm
+import com.myfamilypal.feature.foods.domain.FoodIngredient
 import com.myfamilypal.feature.foods.domain.FoodSource
 import com.myfamilypal.feature.foods.domain.FoodSummary
 import com.myfamilypal.feature.foods.domain.FoodsContext
@@ -20,6 +22,7 @@ import com.myfamilypal.feature.foods.domain.FormField
 import com.myfamilypal.feature.foods.domain.Measure
 import com.myfamilypal.feature.foods.domain.MenuMealGroup
 import com.myfamilypal.feature.foods.domain.NewMeasure
+import com.myfamilypal.feature.foods.domain.compositeErrors
 import com.myfamilypal.feature.foods.domain.validate
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -54,7 +57,7 @@ sealed interface FoodsNotice {
     data object MenuMealsSaved : FoodsNotice
     data object ItemRemoved : FoodsNotice
     data object EntryRestored : FoodsNotice
-    data class PlannedLogged(val meal: com.myfamilypal.feature.foods.domain.Meal, val recipeName: String, val portion: Double, val serving: com.myfamilypal.feature.foods.domain.FoodServing? = null) : FoodsNotice
+    data class PlannedLogged(val meal: com.myfamilypal.feature.foods.domain.Meal, val name: String, val amount: String) : FoodsNotice
     data class Copied(val count: Int, val meal: com.myfamilypal.feature.foods.domain.Meal) : FoodsNotice
 
     /** A food registered from "Cadastrar com este código" (RF-ALI-ALIMENTO-008); "Adicionar alimento" takes it. */
@@ -65,6 +68,9 @@ sealed interface FoodsNotice {
     data object TargetsRemoved : FoodsNotice
     data object RestrictionsSaved : FoodsNotice
     data class Logged(val count: Int, val name: String?, val meal: com.myfamilypal.feature.foods.domain.Meal) : FoodsNotice
+
+    /** A change tapped offline (RN-ALI-DIARIO-019): "Sem conexão. Tente quando estiver online"; nothing is queued. */
+    data object Offline : FoodsNotice
 }
 
 sealed interface FoodsEffect {
@@ -74,6 +80,9 @@ sealed interface FoodsEffect {
 
     /** A Snackbar with "Desfazer" (RF-ALI-DIARIO-006, -008). */
     data class Undoable(val notice: FoodsNotice, val undo: () -> Unit) : FoodsEffect
+
+    /** What was logged, with "Ver diário", which goes back to the diary (prototype AdicionarAlimento `registrado`). */
+    data class Logged(val notice: FoodsNotice, val diary: MfpRoute.Diary) : FoodsEffect
 }
 
 /** A refused command: the problem+json `code` (or `network`) and what the refusal names. */
@@ -154,13 +163,14 @@ abstract class FoodsBaseViewModel(protected val useCases: FoodsUseCases, protect
 
 /** RF-ALI-ALIMENTO-001, -012, -015: the family's foods, then the base, with search and category chips. */
 @HiltViewModel
-class FoodsListViewModel @Inject constructor(useCases: FoodsUseCases, changes: FoodsChanges) : FoodsBaseViewModel(useCases, changes) {
+class FoodsListViewModel @Inject constructor(private val diary: DiaryUseCases, useCases: FoodsUseCases, changes: FoodsChanges) : FoodsBaseViewModel(useCases, changes) {
     data class Results(val items: List<FoodSummary>, val nextCursor: String?, val loadingMore: Boolean = false) {
         val family get() = items.filter { it.source == FoodSource.Family }
         val base get() = items.filter { it.source == FoodSource.Base }
     }
 
-    data class State(val context: FoodsContext, val text: String, val category: String, val results: Load<Results>) {
+    /** `favorites`: ids of the foods the user marked, with the badge on the list too (DEC-740, DIV-304). */
+    data class State(val context: FoodsContext, val text: String, val category: String, val results: Load<Results>, val favorites: Set<String> = emptySet()) {
         val searching get() = FoodsUseCases.searchText(text).isNotEmpty()
 
         /** "A família ainda não cadastrou alimentos": no search, no category and no family food (RF-ALI-ALIMENTO-015). */
@@ -182,7 +192,12 @@ class FoodsListViewModel @Inject constructor(useCases: FoodsUseCases, changes: F
 
     init {
         loadContext()
-        reloadOnChanges { (state.value as? Load.Ready)?.value?.let { search(it, debounce = false) } }
+        reloadOnChanges {
+            current()?.let {
+                search(it, debounce = false)
+                loadFavorites(it.context)
+            }
+        }
     }
 
     fun retry() = (state.value as? Load.Ready)?.value?.let { search(it, debounce = false) } ?: loadContext()
@@ -192,9 +207,18 @@ class FoodsListViewModel @Inject constructor(useCases: FoodsUseCases, changes: F
         viewModelScope.launch {
             when (val r = useCases.context()) {
                 is MfpResult.Failure -> _state.value = Load.Failed(r.error)
-                is MfpResult.Success -> search(State(r.value, _opening.value.text, _opening.value.category, Load.Loading), debounce = false)
+                is MfpResult.Success -> {
+                    search(State(r.value, _opening.value.text, _opening.value.category, Load.Loading), debounce = false)
+                    loadFavorites(r.value)
+                }
             }
         }
+    }
+
+    private fun loadFavorites(context: FoodsContext) = viewModelScope.launch {
+        val quick = (diary.favorites(context, context.memberId) as? MfpResult.Success)?.value ?: return@launch
+        val ids = quick.favorites.filter { it.itemKind == ItemKind.Food }.map { it.itemId }.toSet()
+        current()?.let { _state.value = Load.Ready(it.copy(favorites = ids)) }
     }
 
     fun setText(text: String) {
@@ -241,7 +265,9 @@ class FoodsListViewModel @Inject constructor(useCases: FoodsUseCases, changes: F
         // search is read again, even if that read fails; a new category shows the skeleton.
         val asked = FoodsUseCases.searchText(next.text) to next.category
         val reload = !debounce && next.results is Load.Ready && answered == asked
-        _state.value = Load.Ready(if (debounce || reload) next else next.copy(results = Load.Loading))
+        val shown = if (debounce || reload) next else next.copy(results = Load.Loading)
+        // The favorites arrive on their own: a reload that started from an older state must not drop them.
+        _state.value = Load.Ready(shown.copy(favorites = current()?.favorites?.takeIf { it.isNotEmpty() } ?: next.favorites))
         searchJob = viewModelScope.launch {
             if (debounce) delay(SEARCH_DEBOUNCE_MS)
             val r = useCases.search(next.context, next.text, next.category.ifEmpty { null })
@@ -342,6 +368,8 @@ class FoodDetailViewModel @Inject constructor(private val diary: DiaryUseCases, 
         val c = content() ?: return
         run({ useCases.delete(c.context, c.food.foodId) }) {
             onDone()
+            // Read again, the service answers "not found" (ADR-0078) while this screen is still leaving.
+            foodId = null
             changes.changed(FoodsNotice.Deleted)
             emit(FoodsEffect.Back)
         }
@@ -355,17 +383,21 @@ class FoodDetailViewModel @Inject constructor(private val diary: DiaryUseCases, 
 
 // ----------------------------------------------------------------------------------------------- form
 
-/** RF-ALI-ALIMENTO-005, -006, -011, -016: one form for create (per 100 or per label serving) and edit (per 100). */
+/** RF-ALI-ALIMENTO-005, -006, -011, -016, -018: one form for create (per 100, per label serving or by ingredients) and edit. */
 @HiltViewModel
 class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: FoodsChanges, private val createdFood: CreatedFood) : FoodsBaseViewModel(useCases, changes) {
     data class Content(val context: FoodsContext, val foodId: String?, val initial: FoodForm, val form: FoodForm, val submitted: Boolean = false) {
         val editing get() = foodId != null
-        val validation get() = form.validate()
-        val shownErrors get() = if (submitted) validation.errors else emptyMap()
+        val errors get() = if (form.composite) form.compositeErrors() else form.validate().errors
+        val shownErrors get() = if (submitted) errors else emptyMap()
+
+        /** A composite food needs an ingredient (RF-ALI-ALIMENTO-018 C06). */
+        val canSave get() = !form.composite || form.ingredients.isNotEmpty()
     }
 
     private val _state = MutableStateFlow<Load<Content>>(Load.Loading)
     val state: StateFlow<Load<Content>> = _state.asStateFlow()
+    val picker = FoodPicker(useCases, viewModelScope)
     private var loaded = false
     private var barcode: String? = null
     private var forRecipe = false
@@ -404,16 +436,26 @@ class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: Fo
         _state.value = Load.Ready(c.copy(form = change(c.form)))
     }
 
+    /** "Adicionar ingrediente" (RF-ALI-ALIMENTO-018): opens the picker without the food being edited. */
+    fun addIngredient() {
+        val c = (state.value as? Load.Ready)?.value ?: return
+        picker.open(c.context, exclude = c.foodId)
+    }
+
+    fun ingredientChosen(ingredient: FoodIngredient) {
+        edit { it.copy(ingredients = it.ingredients + ingredient) }
+        picker.close()
+    }
+
     /** Validates; returns the first field with an error, for the screen to focus, or saves. */
     fun save(): FormField? {
         val c = (state.value as? Load.Ready)?.value ?: return null
         _state.value = Load.Ready(c.copy(submitted = true))
-        val validation = c.form.validate()
-        if (validation.input == null) return validation.errors.keys.firstOrNull()
+        if (!c.canSave || c.errors.isNotEmpty()) return c.errors.keys.firstOrNull()
         run({ useCases.save(c.context, c.form, c.foodId) }) { id ->
             val code = barcode
             if (forRecipe) createdFood.give(id)
-            changes.changed(if (code != null && c.foodId == null && c.form.barcode.trim() == code) FoodsNotice.CreatedWithCode(code) else FoodsNotice.Saved)
+            changes.changed(if (code != null && c.foodId == null && !c.form.composite && c.form.barcode.trim() == code) FoodsNotice.CreatedWithCode(code) else FoodsNotice.Saved)
             emit(FoodsEffect.Back)
         }
         return null

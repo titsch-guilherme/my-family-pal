@@ -3,6 +3,7 @@ package com.myfamilypal.feature.foods.fake
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.nutrition.NutritionNames
+import com.myfamilypal.feature.foods.domain.CompositeFoodInput
 import com.myfamilypal.feature.foods.domain.DiaryEntry
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
 import com.myfamilypal.feature.foods.domain.EntryKind
@@ -57,6 +58,7 @@ class FakeDiaryState {
     /** Approved menu per member and date (future days show it as planned). */
     var planned: MutableMap<String, Map<LocalDate, List<PlannedMeal>>> = mutableMapOf(
         "guilherme" to mapOf(DIARY_TODAY to PLANNED_TODAY, DIARY_TODAY.plusDays(1) to PLANNED_TOMORROW),
+        "marina" to mapOf(DIARY_TODAY to PLANNED_TODAY_MARINA),
         "lia" to mapOf(DIARY_TODAY to PLANNED_TODAY_LIA),
     )
     var recipes: List<FakeRecipe> = FAKE_DIARY_RECIPES
@@ -203,7 +205,12 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
             FoodDiary(
                 date = date,
                 entries = emptyList(),
-                totals = Macros.Zero.copy(kcal = kcal),
+                totals = Macros.Zero.copy(
+                    kcal = kcal,
+                    proteinG = plan.sumOf { (PLANNED_RECIPE_MACROS[it.recipeId]?.proteinG ?: 0.0) * it.portion },
+                    carbsG = plan.sumOf { (PLANNED_RECIPE_MACROS[it.recipeId]?.carbsG ?: 0.0) * it.portion },
+                    fatG = plan.sumOf { (PLANNED_RECIPE_MACROS[it.recipeId]?.fatG ?: 0.0) * it.portion },
+                ),
                 targets = targets,
                 remainingKcal = target?.let { (it - kcal).roundToLong().toDouble() },
                 meals = mealSummaries(Meal.entries.associateWith { m -> plan.filter { it.meal == m }.sumOf { it.kcal } }, target, estimated = true),
@@ -229,6 +236,9 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
         }
     }
 
+    /** Favorites belong to the family (RN-ALI-DIARIO-009, DEC-1563); the data keeps who marked each one. */
+    private fun familyFavorites(): List<QuickItem> = d.favorites.values.flatten().distinctBy { it.itemKind to it.itemId }
+
     override suspend fun listRecentAndFavoriteItems(familyId: String, memberId: String): MfpResult<RecentAndFavorites> = guard {
         access(memberId)
         val since = d.today.minusDays(31)
@@ -245,7 +255,7 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
                 val food = if (kind == ItemKind.Food) foods().firstOrNull { it.foodId == e.sourceId } else null
                 recent += QuickItem(kind, e.sourceId!!, e.name, e.values, food?.verified == true, e.quantity, e.measureId, e.measureName, e.baseAmount, e.liquid, e.nutrients)
             }
-        RecentAndFavorites(recent, d.favorites[memberId].orEmpty())
+        RecentAndFavorites(recent, familyFavorites())
     }
 
     override suspend fun logFood(familyId: String, memberId: String, date: LocalDate, meal: Meal, items: List<LogItem>): MfpResult<LogResult> = guard {
@@ -258,12 +268,19 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
         LogResult(created.map { it.entry.entryId }, created.flatMap { warningsOf(it.entry, memberId) }.distinct())
     }
 
-    override suspend fun logPlannedMeal(familyId: String, memberId: String, date: LocalDate, meal: Meal): MfpResult<LogResult> = guard {
+    override suspend fun logPlannedMeal(familyId: String, memberId: String, date: LocalDate, meal: Meal, servings: Double?, replacement: LogItem?): MfpResult<LogResult> = guard {
         val me = access(memberId)
         assertNotFuture(date)
         val plan = d.planned[memberId]?.get(date)?.firstOrNull { it.meal == meal } ?: throw Refused("planned-meal-not-found")
+        if (replacement != null) {
+            // Eaten in place of the planned item: the entry keeps the link with the menu's meal (RN-ALI-DIARIO-020).
+            val swapped = foodEntry(replacement, memberId, date, meal, me.memberId).let { it.copy(entry = it.entry.copy(kind = if (replacement is LogItem.Recipe) EntryKind.Planned else it.entry.kind, fromMenu = true)) }
+            d.entries = d.entries + swapped
+            return@guard LogResult(listOf(swapped.entry.entryId))
+        }
+        val portion = servings ?: plan.portion
         val per = d.recipes.firstOrNull { it.recipeId == plan.recipeId }?.perServing ?: Macros(plan.kcal / plan.portion, 0.0, 0.0, 0.0)
-        val entry = DiaryEntry(id(), meal, EntryKind.Planned, plan.recipeName, scale(per, plan.portion), me.memberId, recordedAt(), plan.recipeId, plan.portion, "serving")
+        val entry = DiaryEntry(id(), meal, EntryKind.Planned, plan.recipeName, scale(per, portion), me.memberId, recordedAt(), plan.recipeId, portion, "serving")
         d.entries = d.entries + FakeEntry(memberId, date, entry)
         LogResult(listOf(entry.entryId))
     }
@@ -307,11 +324,10 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
 
     override suspend fun setFavoriteItem(familyId: String, memberId: String, itemKind: ItemKind, itemId: String, favorite: Boolean): MfpResult<Unit> = guard {
         access(memberId)
-        val list = d.favorites[memberId].orEmpty()
-        val without = list.filterNot { it.itemKind == itemKind && it.itemId == itemId }
+        val same = { item: QuickItem -> item.itemKind == itemKind && item.itemId == itemId }
         if (!favorite) {
-            d.favorites[memberId] = without
-        } else if (without.size == list.size) {
+            d.favorites.keys.toList().forEach { who -> d.favorites[who] = d.favorites.getValue(who).filterNot(same) }
+        } else if (familyFavorites().none(same)) {
             val food = if (itemKind == ItemKind.Food) foods().firstOrNull { it.foodId == itemId } else null
             val recipe = if (itemKind == ItemKind.Recipe) d.recipes.firstOrNull { it.recipeId == itemId } else null
             if (food == null && recipe == null) throw Refused(if (itemKind == ItemKind.Food) "food-not-found" else "recipe-not-found")
@@ -322,7 +338,7 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
             } else {
                 QuickItem(itemKind, itemId, recipe!!.name, recipe.perServing, measureName = "serving", lastQuantity = 1.0)
             }
-            d.favorites[memberId] = listOf(item) + list
+            d.favorites[memberId] = listOf(item) + d.favorites[memberId].orEmpty()
         }
     }
 
@@ -376,6 +392,8 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
     override suspend fun getFood(familyId: String, foodId: String): MfpResult<FoodDetail> = catalog
     override suspend fun lookupFoodByBarcode(familyId: String, barcode: String): MfpResult<com.myfamilypal.feature.foods.domain.BarcodeLookup> = catalog
     override suspend fun createFood(familyId: String, input: FoodInput): MfpResult<String> = catalog
+    override suspend fun createCompositeFood(familyId: String, input: CompositeFoodInput): MfpResult<String> = catalog
+    override suspend fun updateCompositeFood(familyId: String, foodId: String, input: CompositeFoodInput): MfpResult<Unit> = catalog
     override suspend fun addFoodToFamilyCatalog(familyId: String, baseFoodId: String, defaultMeasure: NewMeasure?): MfpResult<String> = catalog
     override suspend fun updateFood(familyId: String, foodId: String, changes: FoodChanges): MfpResult<Unit> = catalog
     override suspend fun deleteFood(familyId: String, foodId: String): MfpResult<Unit> = catalog

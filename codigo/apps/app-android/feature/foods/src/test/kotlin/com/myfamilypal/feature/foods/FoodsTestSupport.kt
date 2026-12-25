@@ -21,9 +21,12 @@ import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.networking.FixedConnectivity
 import com.myfamilypal.feature.foods.adapters.inbound.FamilyFoodViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.FoodAllergensRoute
 import com.myfamilypal.feature.foods.adapters.inbound.FoodMenuMealsRoute
+import com.myfamilypal.feature.foods.adapters.inbound.FoodBarcodeRoute
+import com.myfamilypal.feature.foods.adapters.inbound.FoodBarcodeViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.FoodDetailRoute
 import com.myfamilypal.feature.foods.adapters.inbound.FoodDetailViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.FoodFormRoute
@@ -35,6 +38,7 @@ import com.myfamilypal.feature.foods.adapters.inbound.FoodsRoute
 import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
 import com.myfamilypal.feature.foods.adapters.inbound.DiaryRoute
+import com.myfamilypal.feature.foods.adapters.inbound.EditEntryRoute
 import com.myfamilypal.feature.foods.adapters.inbound.AddFoodRoute
 import com.myfamilypal.feature.foods.adapters.inbound.TargetsRoute
 import com.myfamilypal.feature.foods.adapters.inbound.TargetsEditRoute
@@ -120,6 +124,9 @@ class FoodsWorld(persona: FakePersona = FakePersona.Adult, service: (FoodsGatewa
     val navigator = RecordingNavigator()
     val reader = FakeBarcodeReader()
 
+    /** The connection of the diary (RN-ALI-DIARIO-019); `set(false)` drops it. */
+    val connectivity = FixedConnectivity()
+
     fun food(id: String) = state.family.firstOrNull { it.foodId == id }
 }
 
@@ -143,18 +150,23 @@ class FoodsScreens(
         idle()
     }
 
-    fun list() = FoodsListViewModel(world.useCases, world.changes).also { vm -> show { FoodsRoute(vm) } }
+    fun list() = FoodsListViewModel(world.diary, world.useCases, world.changes).also { vm -> show { FoodsRoute(vm) } }
+    fun barcode() = FoodBarcodeViewModel(world.diary, world.useCases, world.changes).also { vm -> show { FoodBarcodeRoute(vm) } }
     fun detail(id: String) = FoodDetailViewModel(world.diary, world.useCases, world.changes).also { vm -> show { FoodDetailRoute(id, vm) } }
     fun form(id: String? = null, barcode: String? = null, forRecipe: Boolean = false) =
         FoodFormViewModel(world.useCases, world.changes, world.createdFood).also { vm -> show { FoodFormRoute(id, vm, barcode, forRecipe) } }
     fun measures(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodMeasuresRoute(id, vm) } }
     fun allergens(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodAllergensRoute(id, vm) } }
     fun menuMeals(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodMenuMealsRoute(id, vm) } }
-    fun diary(member: String? = null, date: String? = null) = DiaryViewModel(world.diary, world.useCases, world.changes).also { vm -> show { DiaryRoute(member, date, vm) } }
+    fun diary(member: String? = null, date: String? = null) = DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity).also { vm -> show { DiaryRoute(member, date, vm) } }
     fun meal(meal: String, member: String = "guilherme", date: String = "2026-12-12") =
-        DiaryViewModel(world.diary, world.useCases, world.changes).also { vm -> show { MealDetailRoute(member, date, meal, vm) } }
+        DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity).also { vm -> show { MealDetailRoute(member, date, meal, vm) } }
+    /** Follows the last "Alterar registro" the diary opened (MfpRoute.DiaryEntryEdit). */
+    fun edit() = (world.navigator.routes.last() as com.myfamilypal.core.navigation.MfpRoute.DiaryEntryEdit).let { r ->
+        DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity).also { vm -> show { EditEntryRoute(r.memberId, r.date, r.entryId, vm) } }
+    }
     fun nutrients(member: String = "guilherme", date: String = "2026-12-12") =
-        DiaryViewModel(world.diary, world.useCases, world.changes).also { vm -> show { NutrientsRoute(member, date, vm) } }
+        DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity).also { vm -> show { NutrientsRoute(member, date, vm) } }
     private fun targetsVm() = TargetsViewModel(world.diary, world.useCases, world.changes)
     private fun restrictionsVm() = RestrictionsViewModel(world.diary, world.useCases, world.changes)
     fun targets(member: String = "guilherme") = targetsVm().also { vm -> show { TargetsRoute(member, vm) } }
@@ -180,6 +192,20 @@ class FoodsScreens(
         idle(400)
     }
 
+    /** Back to the top of the screen's scroll, as the prototype states draw it after a tap further down. */
+    fun top() {
+        // Every scroll on screen: in the wide layouts the day's column is not the first one (the section tabs scroll too).
+        val scrolls = compose.onAllNodes(androidx.compose.ui.test.hasScrollToIndexAction() or androidx.compose.ui.test.hasScrollAction())
+        // Only lists and columns scrolled down: a sheet's drag also answers ScrollBy, and scrolling it would close it.
+        scrolls.fetchSemanticsNodes().forEachIndexed { i, node ->
+            val range = node.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange) { null }
+            if (range != null && range.value() > 0f) {
+                scrolls[i].performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.ScrollBy) { it(0f, -100_000f) }
+            }
+        }
+        idle()
+    }
+
     /** Runs what is due on the main looper, moving the clock [ms] forward (debounce, reloads). */
     fun idle(ms: Long = 0) {
         compose.waitForIdle()
@@ -196,6 +222,23 @@ class FoodsScreens(
     /** Taps the element whose accessible name is [label] (icon buttons, the day title). */
     fun tap(label: String, substring: Boolean = false) {
         compose.onAllNodesWithContentDescription(label, substring = substring)[0].press()
+    }
+
+    /** Picks [option] of the choice field [label] (the layer over the field answers the tap, DIV-1160). */
+    fun pick(label: String, option: String) {
+        val nodes = compose.onAllNodesWithContentDescription(label)
+        nodes[nodes.fetchSemanticsNodes().size - 1].press()
+        clickLast(option)
+    }
+
+    /** Back to the top of a long form, where the prototype is drawn. */
+    fun scrollToTop() {
+        // In the large window the side navigation scrolls too, so every scrollable goes back.
+        val scrollables = compose.onAllNodes(androidx.compose.ui.test.hasScrollAction())
+        repeat(scrollables.fetchSemanticsNodes().size) { i ->
+            scrollables[i].performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, -100_000f) }
+        }
+        idle(1_000)
     }
 
     fun hasLabel(label: String, substring: Boolean = false) =

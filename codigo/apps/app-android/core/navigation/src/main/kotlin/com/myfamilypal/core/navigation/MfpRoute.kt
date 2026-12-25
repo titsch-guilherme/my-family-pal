@@ -16,6 +16,9 @@ sealed interface MfpRoute : NavKey {
     /** Introdução e login (RF-IDF-AUTH-002/-003), primeira tela sem sessão. */
     @Serializable data object Intro : MfpRoute
 
+    /** "Sua conta está bloqueada" (RF-IDF-AUTH-012), in place of the whole app; only the shell opens it. */
+    @Serializable data object AccountBlocked : MfpRoute
+
     /** Destino após o login (RF-IDF-AUTH-005): sem tela própria, decide termos, criar família ou início. */
     @Serializable data object AccountStart : MfpRoute
     @Serializable data object AccountTerms : MfpRoute
@@ -44,6 +47,9 @@ sealed interface MfpRoute : NavKey {
     /** "Cadastrar alimento" from the ingredient search of a recipe: the new food goes back to it (RF-ALI-RECEITA-003 C05). */
     @Serializable data object FoodCreateForRecipe : MfpRoute
 
+    /** "Ler código de barras" of the food list: the reader, then the food found or "Cadastrar com este código" (RF-ALI-ALIMENTO-002). */
+    @Serializable data object FoodBarcode : MfpRoute
+
     /** "Cadastrar com este código" of the barcode reader: the form with the code filled in (RF-ALI-ALIMENTO-008). */
     @Serializable data class FoodCreateWithCode(val barcode: String) : MfpRoute
     @Serializable data class FoodEdit(val foodId: String) : MfpRoute
@@ -62,6 +68,9 @@ sealed interface MfpRoute : NavKey {
     @Serializable data class DiaryAdd(val memberId: String, val date: String, val meal: String, val recipeId: String? = null) : MfpRoute
     @Serializable data class DiaryMeal(val memberId: String, val date: String, val meal: String) : MfpRoute
     @Serializable data class DiaryNutrients(val memberId: String, val date: String) : MfpRoute
+
+    /** "Alterar registro" of one diary entry (RF-ALI-DIARIO-008; prototype Diario `editar`). */
+    @Serializable data class DiaryEntryEdit(val memberId: String, val date: String, val entryId: String) : MfpRoute
 
     /** Meta nutricional de um membro: ver, editar e histórico. */
     @Serializable data class MacroTargets(val memberId: String) : MfpRoute
@@ -87,6 +96,9 @@ sealed interface MfpRoute : NavKey {
     /** Cardápio da família (módulo 02): ajustar uma refeição (`date` ISO, `meal` do contrato) e o cardápio de hoje. */
     @Serializable data class MenuMeal(val date: String, val meal: String) : MfpRoute
     @Serializable data object MenuToday : MfpRoute
+
+    /** The family's shopping list (RF-ALI-COMPRAS-001), opened from the menu. */
+    @Serializable data object ShoppingList : MfpRoute
     @Serializable data object Workouts : MfpRoute
     @Serializable data object Goals : MfpRoute
 
@@ -136,7 +148,7 @@ sealed interface MfpRoute : NavKey {
 
     companion object {
         /** Fluxos de entrada, sem a navegação do app (a pessoa ainda não tem família). */
-        val bare: Set<MfpRoute> get() = setOf(Intro, AccountStart, AccountTerms, FamilyCreate)
+        val bare: Set<MfpRoute> get() = setOf(Intro, AccountBlocked, AccountStart, AccountTerms, FamilyCreate)
         fun isBare(route: Any?): Boolean = route in bare || route is Invite
     }
 }

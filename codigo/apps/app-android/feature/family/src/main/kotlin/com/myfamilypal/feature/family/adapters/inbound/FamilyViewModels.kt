@@ -59,7 +59,12 @@ sealed interface FamilyEffect {
 }
 
 /** Texto montado na UI a partir de um recurso (a camada de estado não conhece Context). */
-enum class Message { AfterShare, DependentCreated, DependentRemoved, InviteCancelled, OfflineAction, AboutOffline }
+enum class Message(
+    /** The screen that sends it leaves right after: the screen that comes next shows it. */
+    val leavesScreen: Boolean = false,
+) {
+    AfterShare(true), DependentCreated(true), DependentRemoved(true), InviteCancelled(true), OfflineAction, AboutOffline
+}
 
 /** Tudo o que as telas da família leem de uma vez. */
 data class FamilyData(
@@ -858,7 +863,7 @@ class InviteViewModel @Inject constructor(useCases: FamilyUseCases, private val 
     override fun refresh() {
         val t = token ?: return
         viewModelScope.launch {
-            val preview = when (val r = useCases.gateway.getInvitePreview(t)) {
+            val preview = when (val r = useCases.invitePreview(t)) {
                 is MfpResult.Failure -> return@launch run { _state.value = State.NetworkError }
                 is MfpResult.Success -> r.value
             }

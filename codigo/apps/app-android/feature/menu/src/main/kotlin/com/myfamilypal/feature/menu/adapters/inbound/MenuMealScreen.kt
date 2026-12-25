@@ -129,7 +129,7 @@ private fun MealEditor(s: MenuMealViewModel.State, vm: MenuMealViewModel, snackb
         Column(Modifier.fillMaxWidth()) {
             SheetAction(null, stringResource(R.string.menu_swap_recipe)) { vm.loadRecipes(); sheet = MealSheet.Swap }
             SheetAction(null, stringResource(R.string.menu_repeat_other_days)) { sheet = MealSheet.Repeat }
-            SheetAction(null, stringResource(R.string.menu_leave_empty), vm::clear)
+            SheetAction(null, stringResource(R.string.menu_leave_empty), onClick = vm::clear)
         }
     }
 

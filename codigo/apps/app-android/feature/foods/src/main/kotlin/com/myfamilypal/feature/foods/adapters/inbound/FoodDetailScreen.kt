@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -43,6 +45,8 @@ import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpFoodBadge
 import com.myfamilypal.core.designsystem.components.MfpFoodBadgeKind
 import com.myfamilypal.core.designsystem.components.MfpIconButton
+import com.myfamilypal.core.designsystem.components.MfpList
+import com.myfamilypal.core.designsystem.components.MfpGlyphs
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpMacro
 import com.myfamilypal.core.designsystem.components.MfpMacroSplit
@@ -114,9 +118,11 @@ internal fun FoodDetailScreen(
     FoodsFrame(
         title = title,
         snackbar = snackbar,
+        overline = stringResource(R.string.nav_nutrition),
+        gap = 12.dp,
         actions = if (c != null && c.family && c.canEdit) ({ MfpIconButton(FoodIcons.More, moreLabel, { sheet = true }) }) else null,
         dock = if (c != null && !c.family && c.canEdit && !c.alreadyInFamily) ({
-            MfpActionDock(Modifier.semantics { contentDescription = mainLabel }) {
+            MfpActionDock(nutri = true, modifier = Modifier.semantics { contentDescription = mainLabel }) {
                 MfpButton(stringResource(R.string.foods_add_to_family), onAdd, large = true, busy = busy)
             }
         }) else null,
@@ -134,6 +140,7 @@ internal fun FoodDetailScreen(
     if (c == null) return
     if (sheet) {
         MfpSheet(onDismiss = { sheet = false }, title = c.food.name, closeLabel = stringResource(R.string.common_close)) {
+          MfpList {
             SheetAction(FoodIcons.Edit, stringResource(R.string.nutrition_edit)) {
                 sheet = false
                 onNavigate(MfpRoute.FoodEdit(c.food.foodId))
@@ -142,7 +149,8 @@ internal fun FoodDetailScreen(
                 sheet = false
                 onNavigate(MfpRoute.FoodMeasures(c.food.foodId))
             }
-            SheetAction(FoodIcons.Leaf, stringResource(R.string.foods_allergens_and_diets)) {
+            // The allergens and diets of a composite food come from its ingredients (RN-ALI-ALIMENTO-020).
+            if (c.food.composition == null) SheetAction(FoodIcons.Leaf, stringResource(R.string.foods_allergens_and_diets)) {
                 sheet = false
                 onNavigate(MfpRoute.FoodAllergens(c.food.foodId))
             }
@@ -151,6 +159,7 @@ internal fun FoodDetailScreen(
                 onClearError()
                 confirmDelete = true
             }
+          }
         }
     }
     if (confirmDelete) {
@@ -171,7 +180,7 @@ internal fun FoodDetailScreen(
 @Composable
 private fun SheetAction(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, danger: Boolean = false, onClick: () -> Unit) {
     val tint = if (danger) MfpTheme.colors.dangerFg else MfpTheme.colors.textPrimary
-    MfpListItem(title = title, leading = { Icon(icon, contentDescription = null, tint = tint) }, onClick = onClick)
+    MfpListItem(title = title, leading = { Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(20.dp)) }, onClick = onClick, titleColor = if (danger) tint else androidx.compose.ui.graphics.Color.Unspecified)
 }
 
 @Composable
@@ -186,7 +195,7 @@ private fun ColumnScope.DetailBody(c: FoodDetailViewModel.Content, error: Action
     } else {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             val note = stringResource(R.string.foods_detail_note_base, FoodsFormat.categoryName(f.category)) + (f.barcode?.let { " · " + stringResource(R.string.foods_barcode_line, it) } ?: "")
-            Text(note + if (f.verified) " ·" else "", color = MfpTheme.colors.textSecondary, fontSize = 13.sp)
+            Text(note + if (f.verified) " ·" else "", color = MfpTheme.colors.textSecondary, fontSize = 13.sp, lineHeight = 18.2.sp)
             if (f.verified) MfpFoodBadge(MfpFoodBadgeKind.Verified, stringResource(R.string.foods_verified))
         }
         RestrictionNotes(c)
@@ -201,7 +210,7 @@ private fun ColumnScope.DetailBody(c: FoodDetailViewModel.Content, error: Action
     if (!c.family) {
         Panel {
             PanelHeading(stringResource(R.string.foods_measures))
-            Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 val unit = FoodsFormat.unit(f.liquid)
                 f.measures.forEach { m ->
                     MfpListItem(
@@ -244,13 +253,13 @@ private fun MenuMealsPanel(food: FoodDetail, onOpen: (() -> Unit)?) {
     }
 }
 
-/** Surface block of the detail (mfp-nutri-panel): 16 dp corners, 1 dp border, padding 16, gap 12. */
+/** Surface block of the detail (mfp-nutri-panel): 16 dp corners, 1 dp border around the 16 dp padding, gap 12. */
 @Composable
 internal fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(16.dp)
     Column(
-        modifier.fillMaxWidth().background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape).padding(16.dp),
+        modifier.fillMaxWidth().background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape).padding(17.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         content = content,
     )
@@ -258,7 +267,14 @@ internal fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnSco
 
 @Composable
 internal fun PanelHeading(text: String) {
-    Text(text, Modifier.semantics { heading() }, color = MfpTheme.colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+    Text(text, Modifier.semantics { heading() }, color = MfpTheme.colors.textPrimary, fontSize = 16.sp, lineHeight = 20.8.sp, fontWeight = FontWeight.Bold)
+}
+
+/** "115 kcal" (sx-big): Fraunces 600 34/1.1, the unit in DM Sans 500 14. */
+@Composable
+internal fun BigCalories(kcal: Double) {
+    BigNumber(FoodsFormat.num(kcal, 0))
+    Text("kcal", Modifier.padding(bottom = 5.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
 }
 
 /** Big calories of the default measure, its line, and the split (hidden when no macro has calories, RF-014 C02). */
@@ -276,10 +292,9 @@ internal fun CaloriePanel(food: FoodDetail, measure: Measure?) {
     val s = food.split
     val caloriesLabel = stringResource(R.string.nutrition_calories)
     Panel(Modifier.semantics { contentDescription = caloriesLabel }) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(FoodsFormat.num(values.kcal, 0), color = MfpTheme.colors.textPrimary, fontSize = 34.sp, fontWeight = FontWeight.Bold, lineHeight = 38.sp)
-                Text("kcal", Modifier.padding(bottom = 5.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                BigCalories(values.kcal)
             }
             Text(line, color = MfpTheme.colors.textSecondary, fontSize = 13.sp)
         }
@@ -337,7 +352,7 @@ private fun RestrictionNotes(c: FoodDetailViewModel.Content) {
         val name = FoodsFormat.lower(FoodsFormat.allergenName(a))
         val restriction = r.restrictions.firstOrNull { id -> NutritionNames.restrictions.firstOrNull { it.id == id }?.allergens?.contains(a) == true }
         val what = restriction?.let { id -> FoodsFormat.lower(NutritionNames.restrictions.first { it.id == id }.name()) } ?: name
-        MfpBanner(stringResource(R.string.nutrition_restriction_warning, name, what, member), tone = MfpTone.Warning)
+        MfpBanner(stringResource(R.string.nutrition_restriction_warning, name, what, member), tone = MfpTone.Warning, icon = MfpGlyphs.Warning)
     }
 }
 

@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -26,11 +28,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -42,6 +48,7 @@ import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpFirstLoad
 import com.myfamilypal.core.designsystem.components.MfpIcons
+import com.myfamilypal.core.designsystem.components.MfpList
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpSectionNav
 import com.myfamilypal.core.designsystem.components.MfpSheet
@@ -60,6 +67,7 @@ import com.myfamilypal.core.designsystem.components.MfpTopBar
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.components.mfpStrokeIcon
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.designsystem.theme.cssLineBox
 import com.myfamilypal.core.navigation.LocalDestinationSections
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.rememberDestinationScrollState
@@ -79,12 +87,16 @@ internal object FoodIcons {
     val Search: ImageVector by lazy { mfpStrokeIcon("FoodSearch", "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4") }
     val Edit: ImageVector by lazy { mfpStrokeIcon("FoodEdit", "M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4") }
     val Measure: ImageVector by lazy { mfpStrokeIcon("FoodMeasure", "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2") }
+    val Calendar: ImageVector by lazy { mfpStrokeIcon("FoodCalendar", "M5 5h14v15H5zM5 9h14M9 3v4M15 3v4") }
     val Leaf: ImageVector by lazy { mfpStrokeIcon("FoodLeaf", "M5 19c8 0 14-6 14-14-8 0-14 6-14 14zM5 19l7-7") }
     val Target: ImageVector by lazy { mfpStrokeIcon("FoodTarget", "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01") }
     val Barcode: ImageVector by lazy { mfpStrokeIcon("FoodBarcode", "M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M16 8v8") }
     val Flash: ImageVector by lazy { mfpStrokeIcon("FoodFlash", "M13 3L5 14h6l-1 7 8-11h-6z") }
     val Keypad: ImageVector by lazy { mfpStrokeIcon("FoodKeypad", "M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M7 14h10") }
+    val CopyDay: ImageVector by lazy { mfpStrokeIcon("FoodCopyDay", "M8 8h11v12H8zM5 16V4h11") }
+    val Swap: ImageVector by lazy { mfpStrokeIcon("FoodSwap", "M4 7h13l-3-3M20 17H7l3 3") }
     val Trash: ImageVector by lazy { mfpStrokeIcon("FoodTrash", "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3") }
+    val Plus: ImageVector by lazy { mfpStrokeIcon("FoodPlus", "M12 5v14M5 12h14") }
     private const val HEART = "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"
     val Heart: ImageVector by lazy { mfpStrokeIcon("FoodHeart", HEART) }
 
@@ -103,46 +115,59 @@ internal enum class FoodsShape { List, Item, Day }
 
 /**
  * Frame of a food screen: fixed TopBar, scrollable body (16 dp margins on the phone, 24 dp from 600 dp) in a 720 dp
- * reading column, optional dock at the bottom and floating action.
+ * reading column, optional dock at the bottom and floating action. The bar lines up with the reading column
+ * and carries the large title under "Alimentação", as every prototype of the module.
  */
 @Composable
 internal fun FoodsFrame(
     title: String,
     snackbar: SnackbarHostState,
     modifier: Modifier = Modifier,
-    overline: String? = null,
+    // The Alimentação prototypes put "Alimentação" above every title unless the state says otherwise.
+    overline: String? = stringResource(R.string.nav_nutrition),
     back: Boolean = true,
     onBack: (() -> Unit)? = null,
-    large: Boolean = false,
+    // Every Alimentação prototype draws mfp-top-bar--large: h1 28 sp, wrapping.
+    large: Boolean = true,
     actions: (@Composable () -> Unit)? = null,
     dock: (@Composable () -> Unit)? = null,
     fab: (@Composable () -> Unit)? = null,
     gap: Dp = 16.dp,
     maxWidth: Dp = 720.dp,
+    scroll: androidx.compose.foundation.ScrollState? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val navigator = LocalMfpNavigator.current
+    val scrollState = scroll ?: rememberDestinationScrollState()
     Scaffold(
         modifier = modifier,
         containerColor = MfpTheme.colors.bgApp,
         topBar = {
-            MfpTopBar(
-                title = title,
-                overline = overline,
-                large = large,
-                onBack = if (back) onBack ?: navigator::back else null,
-                backLabel = stringResource(R.string.common_back),
-                actions = actions,
-            )
+            // The bar lines up with the content column (prototypes at expanded and large: title over the 720 dp column).
+            val barMargin = if (mfpCompactWindow()) 16.dp else 24.dp
+            Box(Modifier.fillMaxWidth().background(MfpTheme.colors.bgApp), contentAlignment = Alignment.TopCenter) {
+                MfpTopBar(
+                    title = title,
+                    modifier = Modifier.widthIn(max = maxWidth + barMargin * 2),
+                    overline = overline,
+                    large = large,
+                    onBack = if (back) onBack ?: navigator::back else null,
+                    backLabel = stringResource(R.string.common_back),
+                    actions = actions,
+                )
+            }
         },
         bottomBar = { dock?.invoke() },
-        floatingActionButton = { fab?.invoke() },
-        snackbarHost = { MfpSnackbarHost(snackbar, wideBottom = 84.dp) },
+        floatingActionButton = { if (snackbar.currentSnackbarData == null) fab?.invoke() },
+        // As the Alimentação prototypes (proto-snackbar, `bottom: 84px`): with nothing at the bottom of the screen, the
+        // snackbar floats 84 dp up, where the FAB or the TabBar would be, instead of on the edge.
+        // With a FAB, the prototypes (Alimentos `adicionado`) show the snackbar in its place, 16 dp above the bottom.
+        snackbarHost = { MfpSnackbarHost(snackbar, Modifier.padding(bottom = if (dock == null && fab == null) 84.dp else if (fab != null && dock == null) 16.dp else 0.dp), wideBottom = 84.dp) },
     ) { padding ->
         BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
             val margin = if (mfpCompactWindow()) 16.dp else 24.dp
             Column(
-                Modifier.fillMaxSize().verticalScroll(rememberDestinationScrollState()).padding(start = margin, end = margin, top = 8.dp, bottom = if (fab != null) 96.dp else 24.dp),
+                Modifier.fillMaxSize().verticalScroll(scrollState).padding(start = margin, end = margin, top = 8.dp, bottom = if (fab != null) 96.dp else 24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Column(Modifier.widthIn(max = maxWidth).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap), content = content)
@@ -201,6 +226,47 @@ internal fun GroupHeading(text: String, modifier: Modifier = Modifier) {
     )
 }
 
+/**
+ * List group title (mfp-nutri-group: "RECENTES", "DA FAMÍLIA (3)"): 12 sp 700 uppercase, 0.06 em tracking, secondary.
+ * Uppercase is only the look (CSS text-transform on the web): screen readers and tests get the catalog text.
+ */
+@Composable
+internal fun NutriGroup(text: String, modifier: Modifier = Modifier, top: androidx.compose.ui.unit.Dp = 6.dp) {
+    Text(
+        text.uppercase(),
+        modifier.fillMaxWidth().padding(top = top).clearAndSetSemantics { heading(); this.text = AnnotatedString(text) },
+        color = MfpTheme.colors.textSecondary, fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.72.sp,
+    )
+}
+
+/**
+ * A row of chips as the prototype lays it out: 40 dp pills 8 dp apart. Each chip keeps its 48 dp touch target, which
+ * overlaps the neighbour row by 4 dp instead of pushing the rows apart.
+ */
+internal fun Modifier.chipRows(): Modifier = layout { measurable, constraints ->
+    val slack = 4.dp.roundToPx()
+    val p = measurable.measure(constraints)
+    layout(p.width, (p.height - 2 * slack).coerceAtLeast(0)) { p.place(0, -slack) }
+}
+
+/** A small button in a column: 40 dp in the layout, as `mfp-button--sm`, while its touch target overflows it. */
+internal fun Modifier.smallInColumn(): Modifier = layout { measurable, constraints ->
+    val p = measurable.measure(constraints.copy(minHeight = 0))
+    val h = minOf(p.height, 40.dp.roundToPx())
+    layout(p.width, h) { p.place(0, (h - p.height) / 2) }
+}
+
+/** The big number of a panel (prototypes' `sx-big`: 600 34/1.1 display, tabular figures). */
+@Composable
+internal fun BigNumber(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text,
+        modifier.cssLineBox(37.4.sp),
+        color = MfpTheme.colors.textPrimary,
+        style = androidx.compose.material3.MaterialTheme.typography.displayLarge.copy(fontSize = 34.sp, lineHeight = 37.4.sp, fontFeatureSettings = "tnum"),
+    )
+}
+
 /** Small note under a block ("Fonte: catálogo base…"): 13 sp, secondary. */
 @Composable
 internal fun Note(text: String, modifier: Modifier = Modifier) {
@@ -220,6 +286,8 @@ internal fun SectionNav() {
 internal fun CollectEffects(effects: Flow<FoodsEffect>, snackbar: SnackbarHostState) {
     val navigator = LocalMfpNavigator.current
     val context = LocalContext.current
+    val undo = stringResource(R.string.nutrition_undo)
+    val viewDiary = stringResource(R.string.add_food_view_diary)
     LaunchedEffect(effects) {
         effects.collect { effect ->
             when (effect) {
@@ -227,8 +295,12 @@ internal fun CollectEffects(effects: Flow<FoodsEffect>, snackbar: SnackbarHostSt
                 FoodsEffect.Back -> navigator.back()
                 is FoodsEffect.Snackbar -> snackbar.showSnackbar(noticeText(context, effect.notice))
                 is FoodsEffect.Undoable -> launch {
-                    val result = snackbar.showSnackbar(MfpSnackbarVisuals(noticeText(context, effect.notice), actionLabel = context.getString(R.string.nutrition_undo)))
+                    val result = snackbar.showSnackbar(MfpSnackbarVisuals(noticeText(context, effect.notice), actionLabel = undo))
                     if (result == SnackbarResult.ActionPerformed) effect.undo()
+                }
+                is FoodsEffect.Logged -> launch {
+                    val result = snackbar.showSnackbar(MfpSnackbarVisuals(noticeText(context, effect.notice), actionLabel = viewDiary))
+                    if (result == SnackbarResult.ActionPerformed) navigator.replace(effect.diary)
                 }
             }
         }
@@ -254,8 +326,8 @@ internal fun noticeText(context: android.content.Context, notice: FoodsNotice): 
     is FoodsNotice.PlannedLogged -> context.getString(
         R.string.diary_planned_logged,
         DiaryFormat.mealName(context.resources, notice.meal),
-        notice.recipeName,
-        DiaryFormat.plannedPortion(context.resources, notice.portion, notice.serving),
+        notice.name,
+        notice.amount,
     )
     FoodsNotice.TargetsSaved -> context.getString(R.string.targets_saved)
     FoodsNotice.TargetsRemoved -> context.getString(R.string.targets_removed)
@@ -264,6 +336,7 @@ internal fun noticeText(context: android.content.Context, notice: FoodsNotice): 
         if (notice.name != null) context.getString(R.string.add_food_logged_one, notice.name, meal) else context.getString(R.string.add_food_logged_count, notice.count.toString(), meal)
     }
     is FoodsNotice.Copied -> context.getString(R.string.diary_copied_count, notice.count.toString(), FoodsFormat.lower(DiaryFormat.mealName(context.resources, notice.meal)))
+    FoodsNotice.Offline -> context.getString(R.string.data_offline_action)
 }
 
 /** Text of a refused command (problem+json `code`); anything unknown is a generic failure, as the web's `error-text.ts`. */
@@ -279,20 +352,25 @@ internal fun commandErrorText(error: ActionError): String = when (error.code) {
     "concurrent-update" -> stringResource(R.string.foods_error_concurrent)
     "barcode-in-family" -> stringResource(R.string.foods_error_barcode_taken)
     "food-in-recipe" -> stringResource(R.string.foods_error_in_recipes, FoodsFormat.joinNames(error.details.map { "“$it”" }))
+    "food-in-composite" -> stringResource(R.string.foods_error_in_composites, FoodsFormat.joinNames(error.details.map { "“$it”" }))
+    "composite-cycle" -> stringResource(R.string.foods_error_composite_cycle)
+    "composite-food" -> stringResource(R.string.foods_error_composite_food)
+    "serving-too-large" -> stringResource(R.string.foods_error_serving_too_large)
     "already-in-family" -> stringResource(R.string.foods_already_in_family)
     else -> stringResource(R.string.foods_error_generic)
 }
 
-/** A choice field (category, kind of measure): read-only field that opens a sheet with the options. */
+/**
+ * A choice field (category, kind of measure): opens a sheet with the options, drawn as the prototypes' select, an
+ * editable-looking field with no chevron.
+ */
 @Composable
 internal fun PickerField(label: String, value: String, options: List<Pair<String, String>>, onPick: (String) -> Unit, modifier: Modifier = Modifier, onOpen: (() -> Unit)? = null) {
     var open by remember { mutableStateOf(false) }
     val choosing = rememberMfpChoice(value)
     val shown = options.firstOrNull { it.first == value }?.second.orEmpty()
     Box(modifier) {
-        MfpField(label = label, value = shown, onValueChange = {}, readOnly = true, trailing = {
-            androidx.compose.material3.Icon(MfpIcons.ChevronRight, contentDescription = null, tint = MfpTheme.colors.textSecondary)
-        })
+        MfpField(label = label, value = shown, onValueChange = {}, readOnly = true, select = true)
         // Covers the field so a tap opens the options (the field itself is read-only); it hides the field from the
         // screen reader, so it says the name and the value itself.
         Box(Modifier.matchParentSize().clickable(interactionSource = null, indication = null, role = Role.DropdownList) { if (onOpen != null) onOpen() else open = true }
@@ -300,14 +378,44 @@ internal fun PickerField(label: String, value: String, options: List<Pair<String
     }
     if (open) {
         MfpSheet(onDismiss = { open = false }, title = label, closeLabel = stringResource(R.string.common_close)) {
-            options.forEach { (id, name) ->
-                MfpListItem(title = name.ifEmpty { "—" }, selected = id == value, onClick = {
-                    choosing()
-                    onPick(id)
-                    open = false
-                })
+            MfpList {
+                options.forEach { (id, name) ->
+                    MfpListItem(title = name.ifEmpty { "—" }, selected = id == value, onClick = {
+                        choosing()
+                        onPick(id)
+                        open = false
+                    })
+                }
             }
         }
     }
 }
 
+/**
+ * Two columns of the Alimentação pages (.mfp-nutri-split / .sx-split): one column, or, from a 700 dp content column
+ * (expanded and large windows), [left] at 2fr (at least 300 dp) and [right] at 3fr, 16 dp apart; [gap] between the
+ * blocks of each column.
+ */
+@Composable
+internal fun NutriSplit(
+    gap: Dp = 16.dp,
+    left: @Composable ColumnScope.() -> Unit,
+    right: @Composable ColumnScope.() -> Unit,
+) {
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+        if (maxWidth >= 700.dp) {
+            val between = 16.dp
+            val leftWidth = maxOf(300.dp, (maxWidth - between) * 2 / 5)
+            androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(between), verticalAlignment = Alignment.Top) {
+                Column(Modifier.width(leftWidth), verticalArrangement = Arrangement.spacedBy(gap), content = left)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(gap), content = right)
+            }
+        } else {
+            // In one column the two groups keep the split's own 16 dp between them.
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(gap), content = left)
+                Column(verticalArrangement = Arrangement.spacedBy(gap), content = right)
+            }
+        }
+    }
+}

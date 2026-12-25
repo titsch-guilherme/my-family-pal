@@ -12,6 +12,7 @@ export const WILDCARD_RESOURCE_ACTIONS: readonly string[] = [
   'xray:PutTraceSegments',
   'xray:PutTelemetryRecords',
   'route53:ListHostedZones',
+  'ec2:DescribeInstances',
 ];
 
 const EVERY_STACK: Ack[] = [
@@ -72,6 +73,8 @@ const AMPLIFY_SITE: Ack[] = [
 
 const byStack: Record<string, Ack[]> = {
   data: [SECRET],
+  'svc-agente-data': [{ id: 'AwsSolutions-S1', reason: 'A photo lives for seconds, and an access log would keep who sent one; the service records each request.' }],
+  'svc-identidade-familia-data': [{ id: 'AwsSolutions-S1', reason: 'An access log of the exports would keep who asked for their data; the trail of the backoffice records each export and each download.' }],
   'svc-lista-de-espera-data': [SECRET],
   'svc-identidade-familia': [...SERVICE_STACK, SECRET],
   'svc-agente': [
@@ -85,6 +88,7 @@ const byStack: Record<string, Ack[]> = {
   ],
   'svc-saude': SERVICE_STACK,
   'svc-alimentacao': SERVICE_STACK,
+  'svc-tarefas-e-calendario': SERVICE_STACK,
   'svc-lista-de-espera': [...SERVICE_STACK, ...CDK_CUSTOM_RESOURCES],
   api: [
     {
@@ -106,6 +110,13 @@ const byStack: Record<string, Ack[]> = {
   'backoffice-identity': [
     { id: 'AwsSolutions-COG8', reason: 'Essentials feature plan: Plus threat protection is open question 2 of ADR-0060, a cost decision not made yet.' },
   ],
+  'ci-runners': [
+    { id: 'AwsSolutions-VPC7', reason: 'The network only has disposable CI machines, with no inbound rule and no data of the environment.' },
+    {
+      id: 'AwsSolutions-IAM5',
+      reason: 'The id of a machine only exists after it starts; the statements are limited by subnet, type and tag, asserted in test/ci-runners.test.ts.',
+    },
+  ],
   preview: AMPLIFY_SITE,
   'backoffice-api': [
     {
@@ -113,8 +124,25 @@ const byStack: Record<string, Ack[]> = {
       reason: 'Only the two routes of the E2E test operators, behind their key and absent from prod (DEC-1205); the list is asserted in test/backoffice-api.test.ts.',
     },
   ],
+  'backoffice-data': [
+    { id: 'AwsSolutions-S1', reason: 'The bucket only holds, for a day, files the commands made: each export is already in the audit trail (RN-BKO-AUDIT-001).' },
+  ],
+  'mcp-backoffice': [
+    {
+      id: 'AwsSolutions-APIG4',
+      reason: 'The MCP server checks the token itself: its 401 has to say where to sign in, which the authorizer cannot (ADR-0062); the metadata is public. The list is asserted in test/environment-stacks.test.ts.',
+    },
+  ],
   'backoffice-web': AMPLIFY_SITE.filter(({ id }) => !id.startsWith('AwsSolutions-SF')),
 };
+
+/** Objects of the bucket of the exports (RF-BKO-ACAO-007). The finding names the environment, so it cannot be told by id. */
+const EXPORT_OBJECTS: Ack[] = [
+  {
+    id: 'AwsSolutions-IAM5',
+    reason: 'Objects of the exports: the key starts with the id of each one. The exact statements are asserted in test/environment-stacks.test.ts and test/family-management.test.ts.',
+  },
+];
 
 /** Constructs whose finding is narrower than their stack. */
 const byConstruct: Record<string, Record<string, Ack[]>> = {
@@ -128,7 +156,33 @@ const byConstruct: Record<string, Record<string, Ack[]>> = {
       },
     ],
   },
+  'svc-identidade-familia': { AdminCommand: EXPORT_OBJECTS, AdminQuery: EXPORT_OBJECTS },
+  'svc-saude': { DataExport: EXPORT_OBJECTS },
+  'svc-alimentacao': { DataExport: EXPORT_OBJECTS },
+  'svc-tarefas-e-calendario': { DataExport: EXPORT_OBJECTS },
+  'backoffice-api': {
+    Command: [
+      {
+        id: 'AwsSolutions-IAM5',
+        reason: 'Puts and reads the exported files, whose names are random, under audit/* of their bucket; the actions are asserted in test/backoffice-api.test.ts.',
+      },
+    ],
+  },
+  'svc-agente': {
+    DataExport: EXPORT_OBJECTS,
+    Chat: [
+      {
+        id: 'AwsSolutions-IAM5',
+        reason:
+          'Objects under `photos/` of its own bucket: the key has the id of the person and of the photo. The finding names the ' +
+          'environment, so it cannot be told by id; the exact statements are asserted in test/environment-stacks.test.ts.',
+      },
+    ],
+  },
 };
+
+/** Constructs an environment without the backoffice does not have. */
+const ONLY_WITH_BACKOFFICE: ReadonlySet<string> = new Set(['AdminCommand', 'AdminQuery', 'DataExport']);
 
 const layerOf = (stack: Stack, envName: string): string => stack.stackName.replace(`mfp-${envName}-`, '');
 
@@ -140,6 +194,7 @@ export const acknowledgeNagFindings = (app: App, envName: string): void => {
     Validations.of(child).acknowledge(...EVERY_STACK, ...(byStack[layer] ?? []));
     for (const [id, acks] of Object.entries(byConstruct[layer] ?? {})) {
       const target: IConstruct | undefined = child.node.tryFindChild(id);
+      if (!target && ONLY_WITH_BACKOFFICE.has(id)) continue;
       if (!target) throw new Error(`cdk-nag: ${child.stackName} has no construct "${id}" to acknowledge.`);
       Validations.of(target).acknowledge(...acks);
     }

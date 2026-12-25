@@ -48,6 +48,7 @@ const synth = (name: 'dev' | 'prod') => {
     userPool: identity.userPool,
     webAppClient: identity.clients['web-app'],
     managedLoginDomain: identity.domainUrl,
+    devices: { android: identity.clients.android, ios: identity.clients.ios, web: identity.clients['web-app'] },
   });
   return { api: Template.fromStack(api), flags: Template.fromStack(flags), identity: Template.fromStack(identity), service: Template.fromStack(service) };
 };

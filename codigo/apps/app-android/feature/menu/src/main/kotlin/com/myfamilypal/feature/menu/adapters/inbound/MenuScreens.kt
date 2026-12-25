@@ -47,6 +47,7 @@ import com.myfamilypal.core.designsystem.components.MfpProgressBar
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.menu.R
 import com.myfamilypal.feature.menu.domain.MenuRules
@@ -69,10 +70,17 @@ fun MenuRoute(viewModel: MenuWeekViewModel = hiltViewModel()) {
     CollectEffects(viewModel.effects, snackbar)
     ShowNotice(viewModel::takeNotice, snackbar)
     when (val s = state) {
-        is Load.Failed -> MenuFrame(stringResource(R.string.nav_menu_section), snackbar, back = false) { MenuLoadError(viewModel::retry) }
+        is Load.Failed -> MenuFrame(stringResource(R.string.nav_menu_section), snackbar, back = false, actions = { ShoppingListButton() }) { MenuLoadError(viewModel::retry) }
         // The first load draws in the page itself, so the skeleton goes on, without restarting, when the week is asked.
         else -> WeekScreen((s as? Load.Ready)?.value, viewModel, snackbar)
     }
+}
+
+/** The shopping list opens from the menu for every member, whatever the week shows (RF-ALI-COMPRAS-001 C01, C04). */
+@Composable
+private fun ShoppingListButton() {
+    val navigator = LocalMfpNavigator.current
+    MfpIconButton(MenuIcons.Cart, stringResource(R.string.shopping_title), { navigator.navigate(MfpRoute.ShoppingList) })
 }
 
 @Composable
@@ -84,13 +92,12 @@ private fun WeekScreen(s: MenuWeekViewModel.State?, vm: MenuWeekViewModel, snack
     var sheet by rememberSaveable { mutableStateOf<WeekSheet?>(null) }
     var approveOpen by rememberSaveable { mutableStateOf(false) }
     val menu = (s?.menu as? Load.Ready)?.value
-    val more: (@Composable () -> Unit)? = if (s != null && s.context.canEdit && menu != null && !s.past) {
-        { MfpIconButton(MenuIcons.More, stringResource(R.string.nutrition_more_actions), { sheet = WeekSheet.More }) }
-    } else {
-        null
+    val actions = @Composable {
+        ShoppingListButton()
+        if (s != null && s.context.canEdit && menu != null && !s.past) MfpIconButton(MenuIcons.More, stringResource(R.string.nutrition_more_actions), { sheet = WeekSheet.More })
     }
 
-    MenuFrame(stringResource(R.string.nav_menu_section), snackbar, back = false, actions = more) {
+    MenuFrame(stringResource(R.string.nav_menu_section), snackbar, back = false, actions = actions) {
         SectionNav()
         if (s != null) {
             val ctx = s.context
@@ -171,7 +178,7 @@ private fun WeekScreen(s: MenuWeekViewModel.State?, vm: MenuWeekViewModel, snack
             sheet = null
             vm.generate(replaceIt, lateSnack)
         }
-        WeekSheet.Repeat -> RepeatWeekSheet(vm, s.today, onClose = { sheet = null }) { source ->
+        WeekSheet.Repeat -> RepeatWeekSheet(vm, onClose = { sheet = null }) { source ->
             sheet = null
             vm.repeatWeek(source, s.weekStart, false)
         }
@@ -319,7 +326,7 @@ private fun GenerateSheet(s: MenuWeekViewModel.State, menu: WeeklyMenu?, vm: Men
 }
 
 @Composable
-private fun RepeatWeekSheet(vm: MenuWeekViewModel, today: LocalDate, onClose: () -> Unit, onPick: (LocalDate) -> Unit) {
+private fun RepeatWeekSheet(vm: MenuWeekViewModel, onClose: () -> Unit, onPick: (LocalDate) -> Unit) {
     val res = LocalContext.current.resources
     val weeks by vm.pastWeeks.collectAsStateWithLifecycle()
     MfpSheet(onDismiss = onClose, title = stringResource(R.string.menu_repeat_which_week), closeLabel = stringResource(R.string.common_close)) {
@@ -327,8 +334,8 @@ private fun RepeatWeekSheet(vm: MenuWeekViewModel, today: LocalDate, onClose: ()
             Load.Loading -> MenuLoading(MenuShape.List, modifier = Modifier.padding(horizontal = 16.dp))
             is Load.Failed -> Note(stringResource(R.string.common_load_error), Modifier.padding(horizontal = 16.dp))
             is Load.Ready -> {
-                // Only weeks that are over can be repeated (DEC-333: the member's local date).
-                val past = w.value.filter { MenuRules.isPastWeek(it.weekStart, today) }
+                // The weeks before the one on screen, the current week included: next week repeats this one (DIV-206).
+                val past = w.value
                 if (past.isEmpty()) Note(stringResource(R.string.menu_no_past_weeks), Modifier.padding(horizontal = 16.dp))
                 // mfp-list: the weeks 8 apart.
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

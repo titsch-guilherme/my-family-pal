@@ -54,7 +54,17 @@ public final class RecipesChanges {
     public private(set) var version = 0
     public var notice: RecipesNotice?
     @ObservationIgnored private var drafts: [String: RecipeForm] = [:]
+    @ObservationIgnored private var unread: Set<String> = []
+    /// The food registered from the recipe being written, until its form takes it (RF-ALI-RECEITA-003 C05, DIV-1167).
+    @ObservationIgnored var createdFood: String?
+    /// The waits between reads of something this app just created, about 8 s in all.
+    nonisolated static let createdDelays: [Duration] = [.seconds(1), .seconds(1), .seconds(2), .seconds(4)]
     nonisolated public init() {}
+
+    /// A recipe this app just created: until a read brings it, "not found" means the projection is behind, not that it is gone.
+    func created(_ id: String) { unread.insert(id) }
+    func awaitingFirstRead(_ id: String) -> Bool { unread.contains(id) }
+    func read(_ id: String) { unread.remove(id) }
 
     public func changed(_ notice: RecipesNotice? = nil) {
         version += 1
@@ -128,11 +138,19 @@ public final class RecipesListModel {
     var searchTask: Task<Void, Never>?
     var debounce: Duration = .milliseconds(300)
     private var seenVersion: Int
+    /// The search the results on screen answer: a reload of the same one keeps them meanwhile.
+    private var answered: String?
     public let useCases: RecipesUseCases
     public let changes: RecipesChanges
 
     /// Group the list opens on (RF-ALI-CARDAPIO-013 C02, the menu guide's "Adicionar").
-    let opening: Filter?
+    private(set) var opening: Filter?
+    /// The search typed while the list still loads: the first list opens on it.
+    private(set) var openingText = ""
+
+    /// What the search field and the chips show, also before the list arrives.
+    var shownText: String { current?.text ?? openingText }
+    var shownFilter: Filter? { if let s = current { s.filter } else { opening } }
 
     /// `meal`: `breakfast`, `lunchAndDinner` or `snacks`; an unknown one is "Todas".
     public init(useCases: RecipesUseCases, changes: RecipesChanges, meal: String? = nil) {
@@ -142,14 +160,19 @@ public final class RecipesListModel {
 
     var current: State? { state.value }
 
-    /// On appearing: the first load, or a refresh when something changed under another screen.
+    /// On appearing: the first load, or a refresh when something changed under another screen. The change
+    /// counts as seen only once read: after a read that failed, or was cancelled by leaving the screen, the next time
+    /// reads it again.
     public func load() async {
-        guard current != nil else { return await loadAll() }
-        guard changes.version != seenVersion else { return }
-        seenVersion = changes.version
-        await refresh()
+        guard let s = current else { return await loadAll() }
+        let version = changes.version
+        let changed = version != seenVersion
+        guard changed || s.results == .loading else { return }
+        if await refresh() { seenVersion = version }
+        guard changed, !Task.isCancelled else { return }
         try? await Task.sleep(for: .seconds(1))
-        await refresh()
+        if Task.isCancelled { return }
+        if await refresh() { seenVersion = version }
     }
 
     public func retry() async { await loadAll() }
@@ -159,10 +182,11 @@ public final class RecipesListModel {
         do {
             let ctx = try await useCases.context()
             let all = try await useCases.search(ctx)
-            state = .ready(State(context: ctx, all: all, filter: opening, results: .ready(all)))
+            state = .ready(State(context: ctx, all: all, text: openingText, filter: opening, results: .ready(all)))
+            if current?.searching == true { await search(debounced: false) }
             await loadExtras(ctx)
         } catch {
-            state = .failed(asRecipesError(error))
+            if !Task.isCancelled { state = .failed(asRecipesError(error)) }
         }
     }
 
@@ -177,34 +201,60 @@ public final class RecipesListModel {
         state = .ready(s)
     }
 
-    private func refresh() async {
-        guard let s = current else { return }
-        if let all = try? await useCases.search(s.context) { update { $0.all = all } }
-        await search(debounced: false)
+    /// Whether the list and the search on screen were read.
+    private func refresh() async -> Bool {
+        guard let s = current else { return false }
+        let all = try? await useCases.search(s.context)
+        if let all { update { $0.all = all } }
+        let found = await search(debounced: false)
         await loadExtras(s.context)
+        return all != nil && found
     }
 
-    public func setFilter(_ filter: Filter?) { update { $0.filter = $0.filter == filter ? nil : filter } }
+    public func setFilter(_ filter: Filter?) {
+        guard current != nil else {
+            opening = opening == filter ? nil : filter
+            return
+        }
+        update { $0.filter = $0.filter == filter ? nil : filter }
+    }
 
     public func setText(_ text: String) {
+        guard current != nil else {
+            openingText = text
+            return
+        }
         update { $0.text = text }
         searchTask?.cancel()
-        searchTask = Task { await search(debounced: true) }
+        searchTask = Task { _ = await search(debounced: true) }
     }
 
-    private func search(debounced: Bool) async {
+    /// Whether the answer arrived and is on screen.
+    @discardableResult
+    private func search(debounced: Bool) async -> Bool {
         if debounced {
             try? await Task.sleep(for: debounce)
-            if Task.isCancelled { return }
+            if Task.isCancelled { return false }
         }
-        guard let s = current else { return }
-        guard s.searching else { return update { $0.results = .ready($0.all) } }
-        update { $0.results = .loading }
+        guard let s = current else { return false }
+        guard s.searching else {
+            answered = nil
+            update { $0.results = .ready($0.all) }
+            return true
+        }
+        let text = RecipesUseCases.searchText(s.text)
+        // Data already shown is never covered (RN-APP-DADOS-007): the results stay while the same search is read again,
+        // even if that read fails.
+        let reload = !debounced && s.results.value != nil && answered == text
+        if !reload { update { $0.results = .loading } }
         let result: Load<[RecipeSummary]>
         do { result = .ready(try await useCases.search(s.context, text: s.text)) } catch { result = .failed(asRecipesError(error)) }
-        if Task.isCancelled { return }
-        guard current?.text == s.text else { return }
+        if Task.isCancelled { return false }
+        guard let now = current, RecipesUseCases.searchText(now.text) == text else { return false }
+        if reload, result.value == nil { return false }
+        answered = text
         update { $0.results = result }
+        return result.value != nil
     }
 }
 
@@ -228,6 +278,10 @@ public final class RecipeDetailModel: RecipesCommandModel {
     public var ingredient: RecipeIngredient?
     private var seenVersion: Int
     private var loaded = false
+    /// The second read after a change (tests await it) and its wait.
+    var rereadTask: Task<Void, Never>?
+    var rereadDelay: Duration = .seconds(1)
+    var createdDelays = RecipesChanges.createdDelays
 
     public init(recipeId: String, useCases: RecipesUseCases, changes: RecipesChanges) {
         self.recipeId = recipeId
@@ -239,9 +293,22 @@ public final class RecipeDetailModel: RecipesCommandModel {
 
     public func load() async {
         if loaded && changes.version == seenVersion { return }
+        let changed = loaded
         loaded = true
         seenVersion = changes.version
         await refresh()
+        // The person left while it was being read: coming back reads again (DIV-1306).
+        if Task.isCancelled {
+            if content == nil { loaded = false } else { seenVersion = -1 }
+            return
+        }
+        // Again after the projection had time to catch up, as the list does (eventual consistency).
+        guard changed else { return }
+        rereadTask?.cancel()
+        rereadTask = Task { [weak self, rereadDelay] in
+            try? await Task.sleep(for: rereadDelay)
+            if !Task.isCancelled { await self?.refresh() }
+        }
     }
 
     public func retry() async {
@@ -252,17 +319,30 @@ public final class RecipeDetailModel: RecipesCommandModel {
     func refresh() async {
         do {
             let ctx = try await useCases.context()
-            let recipe = try await useCases.recipe(ctx, recipeId)
+            let recipe = try await readRecipe(ctx)
+            changes.read(recipeId)
             let favorite = (try? await useCases.favorites(ctx))?.contains(recipeId) == true
             let restrictions = try? await useCases.restrictions(ctx)
             state = .ready(Content(context: ctx, recipe: recipe, favorite: favorite, restrictions: restrictions))
         } catch {
+            if Task.isCancelled { return } // not a failure to show: the screen is gone
             let e = asRecipesError(error)
             if content == nil || e.code == "recipe-not-found" { state = .failed(e) }
         }
     }
 
-    /// Marks or unmarks it as the member's favorite; returns the notice to show.
+    /// RF-ALI-RECEITA-003 C01: the recipe just saved is asked again while the read does not have it (DIV-1165, as Android).
+    private func readRecipe(_ ctx: RecipesContext) async throws -> RecipeDetail {
+        for delay in createdDelays where changes.awaitingFirstRead(recipeId) {
+            do { return try await useCases.recipe(ctx, recipeId) } catch {
+                guard asRecipesError(error).code == "recipe-not-found" else { throw error }
+            }
+            try await Task.sleep(for: delay)
+        }
+        return try await useCases.recipe(ctx, recipeId)
+    }
+
+    /// Marks or unmarks it as the family's favorite; returns the notice to show.
     public func toggleFavorite() async -> RecipesNotice? {
         guard var c = content else { return nil }
         let next = !c.favorite
@@ -313,6 +393,7 @@ public final class RecipeFormModel: RecipesCommandModel {
     public var quantity: IngredientQuantity?
     var searchTask: Task<Void, Never>?
     var debounce: Duration = .milliseconds(300)
+    var createdDelays = RecipesChanges.createdDelays
     private var draftId: String { recipeId ?? Self.new }
 
     public init(recipeId: String?, useCases: RecipesUseCases, changes: RecipesChanges) {
@@ -324,6 +405,14 @@ public final class RecipeFormModel: RecipesCommandModel {
 
     public func load() async {
         guard current == nil else { return }
+        await loadForm()
+        // Back from registering the missing food: how much of it goes in the recipe.
+        guard current?.context.canEdit == true, let foodId = changes.createdFood else { return }
+        changes.createdFood = nil
+        await chooseFood(foodId, justCreated: true)
+    }
+
+    private func loadForm() async {
         state = .loading
         do {
             let ctx = try await useCases.context()
@@ -364,6 +453,7 @@ public final class RecipeFormModel: RecipesCommandModel {
         var id: String?
         guard await run({ id = try await useCases.save(s.context, form: s.form, recipeId: recipeId) }) else { return nil }
         changes.clearDraft(draftId)
+        if recipeId == nil, let id { changes.created(id) }
         changes.changed(.saved)
         return id
     }
@@ -389,19 +479,32 @@ public final class RecipeFormModel: RecipesCommandModel {
         }
     }
 
-    public func chooseFood(_ foodId: String, editing: RecipeIngredient? = nil) async {
+    /// `justCreated`: the read may not have the food yet, so "not found" is asked again for about 8 s.
+    public func chooseFood(_ foodId: String, editing: RecipeIngredient? = nil, justCreated: Bool = false) async {
         step = .quantity(foodId: foodId, editing: editing)
         food = .loading
         quantity = nil
         guard let s = current else { return }
         do {
-            let f = try await useCases.food(s.context, foodId)
+            let f = try await readFood(s.context, foodId, delays: justCreated ? createdDelays : [])
+            // Another ingredient, or back to the search, while this one was being read.
+            guard case .quantity(foodId, _) = step else { return }
             food = .ready(f)
             let duplicate = s.form.ingredients.contains { $0.foodId == foodId && $0.foodId != editing?.foodId }
             quantity = IngredientQuantity(food: f, editing: editing, duplicate: duplicate)
         } catch {
             food = .failed(asRecipesError(error))
         }
+    }
+
+    private func readFood(_ c: RecipesContext, _ foodId: String, delays: [Duration]) async throws -> FoodDetail {
+        for delay in delays {
+            do { return try await useCases.food(c, foodId) } catch {
+                guard asRecipesError(error).code == "food-not-found" else { throw error }
+            }
+            try await Task.sleep(for: delay)
+        }
+        return try await useCases.food(c, foodId)
     }
 
     public func editIngredient(_ i: RecipeIngredient) async { await chooseFood(i.foodId, editing: i) }

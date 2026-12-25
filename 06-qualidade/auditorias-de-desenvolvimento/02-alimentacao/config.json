@@ -428,9 +428,83 @@
         "C02"
       ],
       "motivo": "Variação visível que o protótipo aprovado não desenha como estado próprio; reaproveita os componentes do estado capturado e fica provada por teste de componente. Se a implementação web mostrar diferença relevante, vira divergência e estado novo (regra 21)."
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-001",
+      "criterios": [
+        "C02",
+        "C04",
+        "C06"
+      ],
+      "motivo": "Regra do serviço: a tela é a do estado `lista`, com outros itens ou quantidades; provado por teste de unidade do serviço, sem captura própria."
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-002",
+      "criterios": [
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "motivo": "Regra do serviço: a tela é a do estado `lista`, com outros itens ou quantidades; provado por teste de unidade do serviço e, na unidade configurada (C06), do app, sem captura própria."
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-003",
+      "criterios": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "motivo": "Regra do serviço: a tela é a do estado `lista`, com outros itens ou quantidades; provado por teste de unidade do serviço, sem captura própria."
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-004",
+      "criterios": [
+        "C02",
+        "C04",
+        "C06"
+      ],
+      "motivo": "Validação de campo ou regra do serviço: a tela é a do estado `lista` ou `adicionar`; provado por teste de unidade e de componente, sem captura própria."
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-005",
+      "criterios": [
+        "C01",
+        "C03",
+        "C04"
+      ],
+      "motivo": "Regra do serviço: a tela é a do estado `lista`, com outros itens ou quantidades; provado por teste de unidade do serviço, sem captura própria."
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-006",
+      "criterios": [
+        "C01"
+      ],
+      "motivo": "Gesto de arrastar: o resultado é o estado `lista` em outra ordem; provado por teste de unidade e pelo E2E."
+    },
+    {
+      "rf": "RF-ALI-COMPRAS-007",
+      "criterios": [
+        "C02",
+        "C03"
+      ],
+      "motivo": "Regra do serviço: a tela é a do estado `lista`, com outros itens ou quantidades; provado por teste de unidade do serviço, sem captura própria."
     }
   ],
-  "estados_sem_captura": [],
+  "estados_sem_captura": [
+    {
+      "tela": "ListaDeCompras",
+      "estados": [
+        "arrastar",
+        "carregando"
+      ],
+      "motivo": "`arrastar` só existe com o dedo ou o mouse no meio do gesto, e `carregando` só dura a espera da resposta: a tabela de casos não pede captura de nenhum dos dois."
+    }
+  ],
   "excecoes_aderencia": [
     {
       "arquivo": "web-cardapio-vazio-large.png",
@@ -830,6 +904,133 @@
       "prototipo_hash": "e7588481b01d2184",
       "aderencia": 0.9101,
       "regioes": []
+    },
+    {
+      "arquivo": "and-cardapio-aprovado-compact-escuro-nativo.png",
+      "decisao": "DEC-1222",
+      "tela": "Cardapio",
+      "estado": "aprovado",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "prototipo_hash": "ea2c7b820db276a5",
+      "aderencia": 0.7302,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0315,
+          "x": 0.513,
+          "y": 0.578,
+          "w": 0.431,
+          "h": 0.161
+        }
+      ]
+    },
+    {
+      "arquivo": "and-cardapio-aprovado-compact-nativo.png",
+      "decisao": "DEC-1222",
+      "tela": "Cardapio",
+      "estado": "aprovado",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo_hash": "ea2c7b820db276a5",
+      "aderencia": 0.7354,
+      "regioes": []
+    },
+    {
+      "arquivo": "and-cardapio-aprovado-expanded-escuro-nativo.png",
+      "decisao": "DEC-1222",
+      "tela": "Cardapio",
+      "estado": "aprovado",
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "prototipo_hash": "ea2c7b820db276a5",
+      "aderencia": 0.7523,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0565,
+          "x": 0.336,
+          "y": 0.49,
+          "w": 0.57,
+          "h": 0.156
+        }
+      ]
+    },
+    {
+      "arquivo": "and-cardapio-aprovado-expanded-nativo.png",
+      "decisao": "DEC-1222",
+      "tela": "Cardapio",
+      "estado": "aprovado",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "prototipo_hash": "ea2c7b820db276a5",
+      "aderencia": 0.7817,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0422,
+          "x": 0.625,
+          "y": 0.656,
+          "w": 0.273,
+          "h": 0.229
+        }
+      ]
+    },
+    {
+      "arquivo": "and-cardapio-aprovado-medium-escuro-nativo.png",
+      "decisao": "DEC-1222",
+      "tela": "Cardapio",
+      "estado": "aprovado",
+      "tamanho": "medium",
+      "tema": "escuro",
+      "prototipo_hash": "ea2c7b820db276a5",
+      "aderencia": 0.7207,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0538,
+          "x": 0.344,
+          "y": 0.675,
+          "w": 0.605,
+          "h": 0.124
+        },
+        {
+          "tipo": "faltando",
+          "area": 0.0477,
+          "x": 0.32,
+          "y": 0.466,
+          "w": 0.629,
+          "h": 0.181
+        }
+      ]
+    },
+    {
+      "arquivo": "and-cardapio-aprovado-medium-nativo.png",
+      "decisao": "DEC-1222",
+      "tela": "Cardapio",
+      "estado": "aprovado",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo_hash": "ea2c7b820db276a5",
+      "aderencia": 0.7435,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0763,
+          "x": 0.261,
+          "y": 0.675,
+          "w": 0.712,
+          "h": 0.266
+        },
+        {
+          "tipo": "tom diferente",
+          "area": 0.0241,
+          "x": 0.32,
+          "y": 0.95,
+          "w": 0.641,
+          "h": 0.048
+        }
+      ]
     }
   ],
   "telas_por_plataforma": [],
@@ -893,6 +1094,39 @@
       "decisao": "DEC-748",
       "gatilho": "meta sugerida no Android e no iPhone",
       "motivo": "A execução é verificada por RF, sem limite por componente: no Android e no iPhone ainda não há teste da meta sugerida (DEC-743). Os testes do web que citam o RF continuam rodando nas suítes do 02."
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "telas": [
+        "Alimentos",
+        "AdicionarAlimento"
+      ],
+      "verificacoes": [
+        "visual",
+        "design",
+        "casos",
+        "criterios"
+      ],
+      "decisao": "DEC-1712",
+      "gatilho": "RF-ALI-ALIMENTO-020 no Android e no iPhone",
+      "motivo": "O produto de marca entra primeiro no serviço e no web; no Android e no iPhone vem em PR próprio, feito no Mac.",
+      "componentes": [
+        "app-android",
+        "app-ios"
+      ]
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-020",
+      "telas": [
+        "Alimentos",
+        "AdicionarAlimento"
+      ],
+      "verificacoes": [
+        "execucao"
+      ],
+      "decisao": "DEC-1712",
+      "gatilho": "RF-ALI-ALIMENTO-020 no Android e no iPhone",
+      "motivo": "A execução é verificada por RF, sem limite por componente: no Android e no iPhone ainda não há teste do produto de marca. Os testes do serviço e do web que citam o RF continuam rodando."
     }
   ]
 }

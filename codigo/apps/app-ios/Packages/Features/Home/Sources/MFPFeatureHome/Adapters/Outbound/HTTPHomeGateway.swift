@@ -13,9 +13,7 @@ public struct HTTPHomeGateway: HomeGateway {
     }
 
     public func weekMenu(familyId: String, weekStart: LocalDate) async throws -> WeekMenu? {
-        let r: WeeklyMenuResponse = try await client.send(.query(NutritionContracts.getWeeklyMenu, queryItems: [
-            URLQueryItem(name: "familyId", value: familyId), URLQueryItem(name: "weekStart", value: weekStart.iso),
-        ]))
+        let r: WeeklyMenuResponse = try await client.queryNutrition(NutritionContracts.getWeeklyMenu, ["familyId": familyId, "weekStart": weekStart.iso])
         guard let m = r.menu, let start = LocalDate(iso: m.weekStart) else { return nil }
         let meals = (m.meals ?? []).compactMap { meal -> MenuMeal? in
             guard let slot = MealSlot(rawValue: meal.meal), let date = LocalDate(iso: meal.date) else { return nil }
@@ -43,14 +41,17 @@ public struct HTTPHomeGateway: HomeGateway {
     }
 
     public func otherMembers(familyId: String, memberId: String) async throws -> Int {
-        let r: ListFamilyMembersResponse = try await client.send(.query(FamilyContracts.listFamilyMembersPath, queryItems: [
-            URLQueryItem(name: "familyId", value: familyId), URLQueryItem(name: "limit", value: "10"),
-        ]))
+        // Whoever was just added in Família counts at once (ADR-0078).
+        let r: ListFamilyMembersResponse = try await client.written.read(familyId) { [client] minVersion in
+            let params = ["familyId": familyId, "limit": "10"].withMinVersion(minVersion)
+            return try await client.send(.query(FamilyContracts.listFamilyMembersPath,
+                                                queryItems: params.sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
+        }
         return r.items.filter { $0.memberId != memberId && $0.status != "removed" }.count
     }
 
     public func recipes(familyId: String) async throws -> Int {
-        let r: Page = try await client.send(.query(NutritionContracts.searchRecipes, queryItems: [URLQueryItem(name: "familyId", value: familyId)]))
+        let r: Page = try await client.queryNutrition(NutritionContracts.searchRecipes, ["familyId": familyId])
         return r.items.count
     }
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { streamErrors } from '../contract.ts';
-import { cardOf } from '../chat.ts';
+import { cardOf, conversationOf } from '../chat.ts';
 import { ScriptedModel, call, say } from '../scripted-model.ts';
 import { PEOPLE, makeWorld } from './world.ts';
 
@@ -79,6 +79,23 @@ describe('a meal of the menu, with the real services', () => {
     expect(summariesOf(world)).toEqual(['Ajustar refeição: Jantar · 8 de dezembro: Peixe → Sopa']);
   });
 
+  it('[RN-ALI-CARDAPIO-018] the amount of a flexible ingredient changes for one person, and the card says of whom and from what', async () => {
+    const { world, menuId } = await setup();
+    const where = { menuId, date: TODAY, meal: 'dinner' };
+    const { foodId } = await world.onScreen<{ foodId: string }>(PEOPLE.marina, 'nutrition', 'CreateFood', { name: 'Arroz', state: 'solid', basis: { kind: 'per100' }, values: { kcal: 350, proteinG: 7, carbsG: 78, fatG: 1 } });
+    const { recipeId } = await world.onScreen<{ recipeId: string }>(PEOPLE.marina, 'nutrition', 'CreateRecipe', { name: 'Curry', servings: 1, meals: ['dinner'], ingredients: [{ foodId, measureId: 'gram', quantity: 60, flexible: true }] });
+    const { marinaId } = world.family;
+    const amountOf = (amount: number, id = foodId) => ({ ingredientAmounts: [{ memberId: marinaId, foodId: id, amount }] });
+    // Not of the recipe that is there, nor while it is swapped: the amounts of the new one are only known after.
+    expect(await refused(world, 'update_menu_meal', { ...where, ...amountOf(50) })).toContain('Only the flexible ingredients');
+    expect(await refused(world, 'update_menu_meal', { ...where, recipeId, ...amountOf(50) })).toContain('not while the recipe is swapped');
+    await world.onScreen(PEOPLE.marina, 'nutrition', 'UpdateMenuMeal', { ...where, recipeId, servings: [{ memberId: marinaId, servings: 1 }] });
+    expect((await ask(world, 'update_menu_meal', { ...where, ...amountOf(50) }, true)).meta).toBe('Jantar · Hoje: Curry · Arroz (Marina) 60 g → 50 g');
+    const dinner = (await menuOf(world))?.meals.find(({ date, meal }) => date === TODAY && meal === 'dinner');
+    expect(dinner).toMatchObject({ servings: expect.arrayContaining([expect.objectContaining({ memberId: marinaId, ingredientAmounts: { [foodId]: 50 } })]) });
+    expect(await refused(world, 'update_menu_meal', { ...where, ingredientAmounts: [{ memberId: 'stranger', foodId, amount: 50 }] })).toContain('not in the family');
+  });
+
   it('is repeated in others, saying what each one had', async () => {
     const { world, menuId, soup, approve } = await setup();
     await world.onScreen(PEOPLE.marina, 'nutrition', 'UpdateMenuMeal', { menuId, date: TODAY, meal: 'dinner', recipeId: soup });
@@ -121,5 +138,72 @@ describe('the menu of a week, with the real services', () => {
   it('the model cannot skip the touch', async () => {
     const { world } = await setup();
     expect(await refused(world, 'duplicate_weekly_menu', { sourceWeekStart: WEEK, targetWeekStart: WEEK, replaceExisting: true })).toContain('additional properties');
+  });
+});
+
+describe('a menu made from what was asked, with the real services', () => {
+  const noticesOf = (events: Awaited<ReturnType<World['send']>>['events']) =>
+    events.flatMap((event) => (event.type === 'part.added' && event.part.type === 'notice' ? [event.part] : []));
+
+  it('[RF-IA-CARDAPIO-001] C04 Cartão do cardápio', async () => {
+    const { world, soup } = await setup();
+    const options = { constraints: [{ type: 'pin_recipe', recipeId: soup, weekday: 'friday', meal: 'dinner' }, { type: 'max_prep_minutes', minutes: 30, weekdays: ['monday', 'tuesday'] }] };
+    const card = await ask(world, 'generate_weekly_menu', { weekStart: NEXT_WEEK, options }, true);
+    expect(card).toMatchObject({ title: 'Cardápio da semana', link: { destination: 'nutrition.menu', entityId: NEXT_WEEK } });
+    expect(card.meta).toBe('14 a 20 de dezembro · Rascunho · Jantar, sexta-feira: Sopa · ≤ 30 min (seg., ter.)');
+    const menu = await menuOf(world, NEXT_WEEK);
+    expect(menu?.status).toBe('draft');
+    expect(menu?.meals.find(({ date, meal }) => date === '2026-12-18' && meal === 'dinner')?.recipe.name).toBe('Sopa');
+  });
+
+  it('what could not be met is said, by the app and to the model', async () => {
+    const { world, soup } = await setup();
+    const pin = { type: 'pin_recipe', recipeId: soup, weekday: 'friday', meal: 'dinner' };
+    world.wait(1000);
+    world.model.add(call('generate_weekly_menu', { weekStart: NEXT_WEEK, options: { constraints: [pin, pin] } }), say('Pronto.'));
+    const { events } = await world.send('pedido', guilherme);
+    expect(events.flatMap(streamErrors)).toEqual([]);
+    expect(cardOf(events)).toMatchObject({ meta: '14 a 20 de dezembro · Rascunho · Jantar, sexta-feira: Sopa' });
+    expect(noticesOf(events)).toEqual([{ type: 'notice', kind: 'error', messageKey: 'assistant.menu.notApplied', params: { detail: 'Jantar, sexta-feira: Sopa' } }]);
+    expect(world.lastAnswers()[0]?.content).toContain('"notMet"');
+  });
+
+  it('where there is one, it waits for the touch, and says then what could not be met', async () => {
+    const { world, menuId, soup } = await setup();
+    const pin = { type: 'pin_recipe', recipeId: soup, weekday: 'friday', meal: 'dinner' };
+    world.wait(1000);
+    world.model.add(call('generate_weekly_menu', { weekStart: WEEK, options: { constraints: [pin, pin] } }));
+    const { events } = await world.send('pedido', guilherme);
+    const card = cardOf(events);
+    expect(card).toMatchObject({ level: 'simple', titleKey: 'menu.replaceWeekTitle', titleParams: { range: '7 a 13 de dezembro' }, confirmLabelKey: 'menu.replace' });
+    expect((await menuOf(world))?.menuId).toBe(menuId);
+    expect(await world.touch(card.pendingActionId, 'confirm', guilherme)).toBe('confirmed');
+    expect(await dishAt(world, '2026-12-11', 'dinner')).toBe('Sopa');
+    expect((await world.read(conversationOf(events), guilherme)).messages[1].parts).toMatchObject([{ state: 'confirmed' }, { messageKey: 'assistant.menu.notApplied', params: { detail: 'Jantar, sexta-feira: Sopa' } }]);
+  });
+
+  it('[RF-IA-CARDAPIO-001] C09 Restrições permanentes continuam valendo', async () => {
+    const { world, soup } = await setup();
+    const { foodId } = await world.onScreen<{ foodId: string }>(PEOPLE.marina, 'nutrition', 'CreateFood', { name: 'Pasta de amendoim', state: 'solid', basis: { kind: 'per100' }, values: { kcal: 100, proteinG: 7.5, carbsG: 12.5, fatG: 2.2 }, allergens: ['peanut'] });
+    await world.onScreen(PEOPLE.marina, 'nutrition', 'CreateRecipe', { name: 'Frango com amendoim', servings: 1, meals: ['lunch', 'dinner'], ingredients: [{ foodId, measureId: 'gram', quantity: 400 }] });
+    const options = { constraints: [{ type: 'pin_recipe', recipeId: soup, weekday: 'friday', meal: 'dinner' }] };
+    const dishesOf = async (weekStart: string) => new Set((await menuOf(world, weekStart))?.meals.map(({ recipe }) => recipe.name));
+
+    await ask(world, 'generate_weekly_menu', { weekStart: NEXT_WEEK, options }, true);
+    expect(await dishesOf(NEXT_WEEK)).toContain('Frango com amendoim');
+
+    // Nobody mentions the allergy: the service keeps it, whatever is asked.
+    await world.onScreen(PEOPLE.guilherme, 'nutrition', 'SetDietaryRestrictions', { memberId: world.family.liaId, diet: null, restrictions: ['allergy-peanut'] });
+    await ask(world, 'generate_weekly_menu', { weekStart: '2026-12-21', options }, true);
+    const dishes = await dishesOf('2026-12-21');
+    expect(dishes).toContain('Sopa');
+    expect(dishes).not.toContain('Frango com amendoim');
+  });
+
+  it('only for a week that starts on a Monday and is not over', async () => {
+    const { world } = await setup();
+    expect(await refused(world, 'generate_weekly_menu', { weekStart: TODAY })).toContain('has to be a Monday: 2026-12-07');
+    expect(await refused(world, 'generate_weekly_menu', { weekStart: '2026-11-30' })).toContain('is over');
+    expect(await refused(world, 'generate_weekly_menu', { weekStart: NEXT_WEEK, replaceExisting: true })).toContain('additional properties');
   });
 });

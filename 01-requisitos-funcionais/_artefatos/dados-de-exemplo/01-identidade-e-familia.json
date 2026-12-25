@@ -1,0 +1,467 @@
+{
+  "modulo": "01-identidade-e-familia",
+  "contrato": "family",
+  "data_de_referencia": "2026-12-08",
+  "observacao": "Dados sintéticos do módulo 01, na forma dos contratos: a família de Guilherme vista por cada pessoa. Os membros, as datas e os convites são os dos dados simulados do web-app.",
+  "nomes_dos_cenarios": [
+    "my-family-pal.com/invite/",
+    "my-family-pal.com/invite/k7Q2xR…",
+    "k7Q2xR",
+    "zz81Qa",
+    "marina@example.test",
+    "Fraunces",
+    "Hilt",
+    "Ktor",
+    "Lucide",
+    "Apache-2.0",
+    "OFL-1.1"
+  ],
+  "respostas": {
+    "GetFamily": [
+      {
+        "caso": "padrao",
+        "telas": [
+          "Familia:admin"
+        ],
+        "params": {
+          "familyId": "familia-guilherme"
+        },
+        "result": {
+          "familyId": "familia-guilherme",
+          "name": "Família de Guilherme",
+          "adminMemberIds": [
+            "m-guilherme"
+          ],
+          "activeMemberCount": 3
+        }
+      }
+    ],
+    "GetFeatureFlags": [
+      {
+        "caso": "senhaDesligada",
+        "telas": [
+          "Login:primeiro"
+        ],
+        "params": {},
+        "result": {
+          "flags": {
+            "auth.password-sign-in.enabled": false
+          }
+        }
+      },
+      {
+        "caso": "senhaLigada",
+        "telas": [
+          "LoginComSenha:padrao"
+        ],
+        "params": {},
+        "result": {
+          "flags": {
+            "auth.password-sign-in.enabled": true
+          }
+        }
+      }
+    ],
+    "GetInvitePreview": [
+      {
+        "caso": "valido",
+        "telas": [
+          "AceitarConvite:valido"
+        ],
+        "params": {
+          "inviteToken": "token-pedro-0000000000000"
+        },
+        "result": {
+          "state": "valid",
+          "type": "join",
+          "familyName": "Família de Guilherme",
+          "inviterFirstName": "Guilherme",
+          "invitedName": "Pedro"
+        }
+      },
+      {
+        "caso": "vinculo",
+        "telas": [
+          "AceitarConvite:vinculo"
+        ],
+        "params": {
+          "inviteToken": "token-lia-00000000000000000"
+        },
+        "result": {
+          "state": "valid",
+          "type": "link",
+          "familyName": "Família de Guilherme",
+          "inviterFirstName": "Guilherme",
+          "invitedName": "Lia"
+        }
+      },
+      {
+        "caso": "indisponivel",
+        "telas": [
+          "AceitarConvite:indisponivel"
+        ],
+        "params": {
+          "inviteToken": "token-ana-00000000000000000"
+        },
+        "result": {
+          "state": "unavailable"
+        }
+      }
+    ],
+    "GetInviteShareLink": [
+      {
+        "caso": "pedro",
+        "telas": [
+          "MembroPendente:valido"
+        ],
+        "params": {
+          "familyId": "familia-guilherme",
+          "inviteId": "i-pedro"
+        },
+        "result": {
+          "inviteId": "i-pedro",
+          "url": "https://my-family-pal.com/invite/token-pedro-0000000000000",
+          "expiresAt": "2026-12-13T15:00:00.000Z"
+        }
+      }
+    ],
+    "GetMemberProfile": [
+      {
+        "caso": "proprioAdmin",
+        "telas": [
+          "PerfilAdulto:proprioAdmin"
+        ],
+        "params": {
+          "familyId": "familia-guilherme",
+          "memberId": "m-guilherme"
+        },
+        "result": {
+          "memberId": "m-guilherme",
+          "displayName": "Guilherme",
+          "kind": "adult",
+          "role": "admin",
+          "status": "active",
+          "hasLinkedAccount": true,
+          "email": "guilherme@exemplo.com",
+          "joinedAt": "2026-11-08T15:00:00.000Z"
+        }
+      },
+      {
+        "caso": "adminVeMembro",
+        "telas": [
+          "PerfilAdulto:adminVeMembro"
+        ],
+        "params": {
+          "familyId": "familia-guilherme",
+          "memberId": "m-marina1"
+        },
+        "result": {
+          "memberId": "m-marina1",
+          "displayName": "Marina",
+          "kind": "adult",
+          "role": "member",
+          "status": "active",
+          "hasLinkedAccount": true,
+          "joinedAt": "2026-11-18T15:00:00.000Z"
+        }
+      },
+      {
+        "caso": "pendenteValido",
+        "telas": [
+          "MembroPendente:valido"
+        ],
+        "params": {
+          "familyId": "familia-guilherme",
+          "memberId": "m-pedro2"
+        },
+        "result": {
+          "memberId": "m-pedro2",
+          "displayName": "Pedro",
+          "kind": "adult",
+          "role": "member",
+          "status": "pending",
+          "hasLinkedAccount": false,
+          "joinedAt": "2026-12-06T15:00:00.000Z"
+        }
+      },
+      {
+        "caso": "pendenteExpirado",
+        "telas": [
+          "MembroPendente:expirado"
+        ],
+        "params": {
+          "familyId": "familia-guilherme",
+          "memberId": "m-ana3"
+        },
+        "result": {
+          "memberId": "m-ana3",
+          "displayName": "Ana",
+          "kind": "adult",
+          "role": "member",
+          "status": "pending",
+          "hasLinkedAccount": false,
+          "joinedAt": "2026-11-28T15:00:00.000Z"
+        }
+      },
+      {
+        "caso": "dependenteSemConta",
+        "telas": [
+          "Dependente:semConta"
+        ],
+        "params": {
+          "familyId": "familia-guilherme",
+          "memberId": "m-lia1"
+        },
+        "result": {
+          "memberId": "m-lia1",
+          "displayName": "Lia",
+          "kind": "dependent",
+          "role": null,
+          "status": "active",
+          "hasLinkedAccount": false,
+          "isGuardianOf": true,
+          "joinedAt": "2026-11-13T15:00:00.000Z",
+          "guardians": [
+            "m-guilherme",
+            "m-marina1"
+          ]
+        }
+      },
+      {
+        "caso": "dependenteVinculada",
+        "telas": [
+          "Dependente:vinculada"
+        ],
+        "params": {
+          "familyId": "familia-guilherme",
+          "memberId": "m-lia1"
+        },
+        "result": {
+          "memberId": "m-lia1",
+          "displayName": "Lia",
+          "kind": "dependent",
+          "role": null,
+          "status": "active",
+          "hasLinkedAccount": true,
+          "isGuardianOf": true,
+          "email": "lia.exemplo@gmail.com",
+          "joinedAt": "2026-11-13T15:00:00.000Z",
+          "guardians": [
+            "m-guilherme",
+            "m-marina1"
+          ]
+        }
+      }
+    ],
+    "GetMyContext": [
+      {
+        "caso": "admin",
+        "telas": [
+          "Familia:admin"
+        ],
+        "params": {},
+        "result": {
+          "userId": "u-guilherme",
+          "displayName": "Guilherme",
+          "family": {
+            "familyId": "familia-guilherme",
+            "name": "Família de Guilherme",
+            "memberId": "m-guilherme",
+            "kind": "adult",
+            "role": "admin"
+          },
+          "guardianOf": [
+            "m-lia1"
+          ],
+          "termsAcceptedVersion": "terms-0.1+privacy-0.1",
+          "termsAcceptedAt": "2026-12-08T14:00:00.000Z",
+          "currentTermsVersion": "terms-0.1+privacy-0.1"
+        }
+      },
+      {
+        "caso": "membro",
+        "telas": [
+          "Familia:membro"
+        ],
+        "params": {},
+        "result": {
+          "userId": "u-marina",
+          "displayName": "Marina",
+          "family": {
+            "familyId": "familia-guilherme",
+            "name": "Família de Guilherme",
+            "memberId": "m-marina1",
+            "kind": "adult",
+            "role": "member"
+          },
+          "guardianOf": [
+            "m-lia1"
+          ],
+          "termsAcceptedVersion": "terms-0.1+privacy-0.1",
+          "termsAcceptedAt": "2026-12-08T14:00:00.000Z",
+          "currentTermsVersion": "terms-0.1+privacy-0.1"
+        }
+      },
+      {
+        "caso": "dependente",
+        "telas": [
+          "InicioDependente:familia"
+        ],
+        "params": {},
+        "result": {
+          "userId": "u-lia",
+          "displayName": "Lia",
+          "family": {
+            "familyId": "familia-guilherme",
+            "name": "Família de Guilherme",
+            "memberId": "m-lia1",
+            "kind": "dependent",
+            "role": null
+          },
+          "guardianOf": [],
+          "termsAcceptedVersion": "terms-0.1+privacy-0.1",
+          "termsAcceptedAt": "2026-12-08T14:00:00.000Z",
+          "currentTermsVersion": "terms-0.1+privacy-0.1"
+        }
+      },
+      {
+        "caso": "semFamilia",
+        "telas": [
+          "CriarFamilia:padrao"
+        ],
+        "params": {},
+        "result": {
+          "userId": "u-guilherme",
+          "displayName": "Guilherme",
+          "family": null,
+          "guardianOf": [],
+          "termsAcceptedVersion": "terms-0.1+privacy-0.1",
+          "termsAcceptedAt": "2026-12-08T14:00:00.000Z",
+          "currentTermsVersion": "terms-0.1+privacy-0.1"
+        }
+      }
+    ],
+    "GetMyPreferences": [
+      {
+        "caso": "nuncaEscolhidas",
+        "telas": [
+          "Preferencias:adulto"
+        ],
+        "params": {},
+        "result": {}
+      },
+      {
+        "caso": "escolhidas",
+        "telas": [
+          "Preferencias:adulto"
+        ],
+        "params": {},
+        "result": {
+          "language": {
+            "value": "pt-BR",
+            "updatedAt": "2026-12-08T14:00:00.000Z"
+          },
+          "units": {
+            "value": {
+              "bodyWeight": "kg",
+              "bodyMeasures": "cm",
+              "trainingLoad": "kg",
+              "food": "metric"
+            },
+            "updatedAt": "2026-12-08T14:00:00.000Z"
+          }
+        }
+      }
+    ],
+    "ListFamilyMembers": [
+      {
+        "caso": "admin",
+        "telas": [
+          "Familia:admin"
+        ],
+        "params": {
+          "familyId": "familia-guilherme"
+        },
+        "result": {
+          "items": [
+            {
+              "memberId": "m-guilherme",
+              "displayName": "Guilherme",
+              "kind": "adult",
+              "role": "admin",
+              "status": "active",
+              "hasLinkedAccount": true
+            },
+            {
+              "memberId": "m-marina1",
+              "displayName": "Marina",
+              "kind": "adult",
+              "role": "member",
+              "status": "active",
+              "hasLinkedAccount": true
+            },
+            {
+              "memberId": "m-pedro2",
+              "displayName": "Pedro",
+              "kind": "adult",
+              "role": "member",
+              "status": "pending",
+              "hasLinkedAccount": false
+            },
+            {
+              "memberId": "m-ana3",
+              "displayName": "Ana",
+              "kind": "adult",
+              "role": "member",
+              "status": "pending",
+              "hasLinkedAccount": false
+            },
+            {
+              "memberId": "m-lia1",
+              "displayName": "Lia",
+              "kind": "dependent",
+              "role": null,
+              "status": "active",
+              "hasLinkedAccount": false,
+              "isGuardianOf": true
+            }
+          ],
+          "nextToken": null
+        }
+      }
+    ],
+    "ListPendingInvites": [
+      {
+        "caso": "admin",
+        "telas": [
+          "Familia:admin",
+          "MembroPendente:valido",
+          "MembroPendente:expirado"
+        ],
+        "params": {
+          "familyId": "familia-guilherme"
+        },
+        "result": {
+          "items": [
+            {
+              "inviteId": "i-pedro",
+              "type": "join",
+              "targetMemberId": "m-pedro2",
+              "invitedName": "Pedro",
+              "state": "open",
+              "expiresAt": "2026-12-13T15:00:00.000Z"
+            },
+            {
+              "inviteId": "i-ana",
+              "type": "join",
+              "targetMemberId": "m-ana3",
+              "invitedName": "Ana",
+              "state": "expired",
+              "expiresAt": "2026-12-05T15:00:00.000Z"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

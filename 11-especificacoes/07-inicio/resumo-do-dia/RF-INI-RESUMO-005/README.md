@@ -4,7 +4,7 @@ status: gerado
 rf: RF-INI-RESUMO-005
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-22
+atualizado: 2026-12-24
 ---
 
 # RF-INI-RESUMO-005 — Atalho para o assistente

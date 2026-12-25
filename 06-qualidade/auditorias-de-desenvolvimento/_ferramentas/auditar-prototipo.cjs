@@ -17,7 +17,8 @@
 // lista também serve para escrever o catálogo do módulo.
 //
 // Achado aceito pelo responsável: `auditoria_prototipo.aceitos` na config.json da auditoria do módulo,
-// `[{"tela", "checagem", "contem", "motivo", "decisao": "DEC-NNN"}]` (`contem` = trecho do detalhe do achado).
+// `[{"tela", "estado", "checagem", "contem", "motivo", "decisao": "DEC-NNN"}]` (`contem` = trecho do detalhe do achado;
+// sem `estado`, vale para todos os estados da tela).
 //
 // Uso (na raiz do repositório; o script sobe o próprio servidor de arquivos, numa porta livre, e o encerra):
 //   node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditar-prototipo.cjs <modulo> [--telas A,B] [--tamanhos compact,large] [--paralelo 6]
@@ -27,7 +28,7 @@
 const { spawnSync } = require('node:child_process');
 const crypto = require('node:crypto');
 const fs = require('node:fs');
-const http = require('node:http');
+const servir = require('./servir-repositorio.cjs');
 const os = require('node:os');
 const path = require('node:path');
 
@@ -41,7 +42,6 @@ function playwright() {
 const TAMANHOS = { compact: [390, 844], medium: [673, 841], expanded: [1024, 768], large: [1440, 900] };
 const ETAPAS = ['3-aprovado', '2-em-revisao', '1-rascunho'];
 const BLOQUEIAM = ['nativo', 'tamanho', 'vazamento', 'classe', 'estado'];
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.cjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
 
 function args() {
   const a = process.argv.slice(2);
@@ -73,7 +73,8 @@ function telasDoModulo(design) {
       const readme = path.join(dir, nome, 'README.md');
       if (!fs.existsSync(proto) || telas.some((t) => t.nome === nome)) continue;
       const linha = (fs.existsSync(readme) ? fs.readFileSync(readme, 'utf8') : '').split('\n').find((l) => /^\|\s*Estados/.test(l)) || '';
-      const estados = [...(linha.split('|')[2] || '').matchAll(/`([^`]+)`/g)].map((x) => x[1]);
+      const estados = [...(linha.split('|')[2] || '').matchAll(/`([^`]+)`/g)].map((x) => x[1])
+        .filter((x) => !x.startsWith('&'));    // `&pane=detail` é um parâmetro a mais de um estado, não um estado
       telas.push({ nome, etapa, rel: path.relative(raiz, proto), estados,
         hash: crypto.createHash('sha256').update(fs.readFileSync(proto)).digest('hex').slice(0, 16) });
     }
@@ -92,7 +93,13 @@ function carregarTextos(req, idioma = 'pt-BR') {
     const t = v && v[idioma];
     if (typeof t !== 'string') continue;
     const n = norm(t).toLowerCase();
-    if (/\{[^}]*\}/.test(n)) padroes.push(new RegExp('^' + n.split(/\{[^}]*\}/).map(escRx).join('.+?') + '$'));
+    if (/\{[^}]*\}/.test(n)) {
+      const fixos = n.split(/\{[^}]*\}/);
+      padroes.push(new RegExp('^' + fixos.map(escRx).join('.+?') + '$'));
+      // O protótipo desenha "{name} verá" em dois nós de texto: sobra só a parte fixa.
+      const comLetras = fixos.map((f) => f.trim()).filter((f) => /\p{L}{2}/u.test(f));
+      if (comLetras.length === 1) exatos.add(comLetras[0]);
+    }
     else exatos.add(n);
   }
   // Dados: toda string dos artefatos anexos (catálogos de alimentos, exercícios, medidas…) e dos dados de exemplo.
@@ -179,23 +186,11 @@ function examinar(janela) {
     if (!visivel(e)) continue;
     for (const a of ['placeholder', 'aria-label']) { const t = (e.getAttribute(a) || '').trim(); if (t.length > 1 && /\p{L}{2}/u.test(t)) textos.add(t); }
   }
+  // O que está digitado nos campos também distingue um estado do outro (o `innerText` não traz o valor de um `input`).
+  const campos = [...sc.querySelectorAll('input,textarea')].filter(visivel).map((e) => `${e.type}=${e.value}`).join(' ');
   return { nativos: [...new Set(nativos)], tamanho: [...new Set(tamanho)], vazamento: vaza.slice(0, 4).map((v) => v.txt), classes: [...classes],
     textos: [...textos], vazio: (moldura ? sc.innerText.trim() : [...textos].join(' ')).length < 3,
-    marca: (moldura ? sc.innerText : [...textos].join(' ')).replace(/\s+/g, ' ').trim().slice(0, 4000) };
-}
-
-// ---------------------------------------------------------------- servidor de arquivos próprio
-function servir() {
-  return new Promise((ok) => {
-    const srv = http.createServer((req, res) => {
-      const rel = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-      const arq = path.join(raiz, rel);
-      if (!arq.startsWith(raiz) || !fs.existsSync(arq) || fs.statSync(arq).isDirectory()) { res.writeHead(404); res.end(); return; }
-      res.writeHead(200, { 'content-type': MIME[path.extname(arq)] || 'application/octet-stream' });
-      fs.createReadStream(arq).pipe(res);
-    });
-    srv.listen(0, '127.0.0.1', () => ok(srv));
-  });
+    marca: (moldura ? sc.innerText : [...textos].join(' ')).replace(/\s+/g, ' ').trim().slice(0, 4000) + ` | ${campos}` };
 }
 
 (async () => {
@@ -229,6 +224,10 @@ function servir() {
     for (const e of t.estados) for (const z of tamanhos) fila.push({ t, e, z });
   }
   const marcas = {}; const textosDaTela = {};
+  const acharEm = (t, reg, e, z) => (checagem, detalhe) => {
+    const a = aceitos.find((k) => k.tela === t.nome && k.checagem === checagem && (!k.estado || k.estado === e) && detalhe.includes(k.contem || ''));
+    (a ? reg.aceitos : reg.achados).push({ checagem, estado: e, tamanho: z, detalhe, ...(a ? { decisao: a.decisao } : {}) });
+  };
   const trabalhar = async () => {
     for (let item = fila.shift(); item; item = fila.shift()) {
       const { t, e, z } = item; const [w, h] = TAMANHOS[z];
@@ -248,10 +247,7 @@ function servir() {
       // Sem moldura (FamiliaAdaptativa) ou com a moldura num iframe (landing): a página ocupa a janela do tamanho pedido.
       if (t.janela || !r || r.semTela) { const er = erros; const rj = await abrir(true); if (rj && !rj.semTela) { r = rj; t.janela = true; } else erros = er; }
       const reg = saida.telas[t.nome]; reg.renderizacoes += 1;
-      const acha = (checagem, detalhe) => {
-        const a = aceitos.find((k) => k.tela === t.nome && k.checagem === checagem && detalhe.includes(k.contem || ''));
-        (a ? reg.aceitos : reg.achados).push({ checagem, estado: e, tamanho: z, detalhe, ...(a ? { decisao: a.decisao } : {}) });
-      };
+      const acha = acharEm(t, reg, e, z);
       erros.forEach((x) => acha('estado', `erro de script: ${x}`));
       if (!r || r.semTela) { acha('estado', 'a página não desenhou `.proto-screen`'); continue; }
       if (r.vazio) acha('estado', 'o estado não desenha nada');
@@ -272,7 +268,7 @@ function servir() {
     const m = marcas[t.nome] || {}; const z0 = tamanhos[0]; const padrao = m[`${t.estados[0]}@${z0}`];
     for (const e of t.estados.slice(1)) {
       // Igual em todos os tamanhos: no celular, a lista-detalhe mostra só a lista, e o estado aparece do tablet em diante.
-      if (padrao && tamanhos.every((z) => m[`${e}@${z}`] === m[`${t.estados[0]}@${z}`])) reg.achados.push({ checagem: 'estado', estado: e, tamanho: z0, detalhe: `desenha o mesmo que \`${t.estados[0]}\`: o protótipo não trata esse estado?` });
+      if (padrao && tamanhos.every((z) => m[`${e}@${z}`] === m[`${t.estados[0]}@${z}`])) acharEm(t, reg, e, z0)('estado', `desenha o mesmo que \`${t.estados[0]}\`: o protótipo não trata esse estado?`);
     }
     // O mesmo achado em vários estados e tamanhos vira uma linha, com a contagem.
     const junta = (lista) => { const g = new Map(); for (const a of lista) { const k = `${a.checagem}|${a.detalhe}`; const v = g.get(k) || { ...a, onde: [] }; v.onde.push(`${a.estado}@${a.tamanho}`); g.set(k, v); }

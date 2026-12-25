@@ -1,4 +1,4 @@
-// RF-ALI-RECEITA-003, -004, -006, -008: create or edit a recipe (prototype Receitas, states "criar", "editar" and
+// RF-ALI-RECEITA-003, -004, -006, -008, -012: create or edit a recipe (prototype Receitas, states "criar", "editar" and
 // "ingrediente"). Values per serving are computed from the ingredients as they are added (no field to type them,
 // RF-006 C02). The recipe being written survives a trip to register a missing food, and the food registered comes
 // back as the ingredient to measure (RF-003 C05, DIV-197).
@@ -45,18 +45,27 @@ const FIELD_TEXT: Record<FormField, () => string> = {
   ingredients: () => t.recipes.addOneIngredient,
 };
 
+/** "Adicionar alimento" of the diary that opened this form (`?from=diary`), or null (RF-ALI-DIARIO-003 C04). */
+function diaryAdd(params: URLSearchParams, extra: Record<string, string> = {}): string | null {
+  if (params.get('from') !== 'diary') return null;
+  const kept = ['member', 'date', 'meal'].flatMap((k) => (params.get(k) ? [[k, params.get(k)!]] : []));
+  const query = new URLSearchParams([...kept, ...Object.entries(extra)]).toString();
+  return `${routes.diary.root()}/add${query ? `?${query}` : ''}`;
+}
+
 export function RecipeFormPage() {
   const { recipeId } = useParams();
+  const [params] = useSearchParams();
   const context = useRecipesContext();
   const recipe = useRecipe(context.data, recipeId ?? '');
   const draftId = recipeId ?? 'new';
-  const back = recipeId ? routes.recipes.recipe(recipeId) : routes.recipes.root();
+  const back = recipeId ? routes.recipes.recipe(recipeId) : (diaryAdd(params) ?? routes.recipes.root());
   const title = recipeId ? t.recipes.editTitle : t.recipes.newRecipeTitle;
 
   if (context.isPending || (recipeId && recipe.isPending)) {
     return (
       <Screen centered gap={5} topBar={<RecipeBar title={title} back={back} />}>
-        <Loading />
+        <Loading shape="item" />
       </Screen>
     );
   }
@@ -114,7 +123,8 @@ function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: 
     if (!done.ok) return;
     clearDraft(draftId);
     snackbar({ text: t.recipes.saved });
-    void navigate(routes.recipes.recipe(done.value), { replace: true, state: { fresh: true } });
+    const toDiary = recipeId ? null : diaryAdd(params, { createdRecipe: done.value });
+    void navigate(toDiary ?? routes.recipes.recipe(done.value), { replace: true, state: { fresh: true } });
   };
 
   if (step.kind === 'search') {
@@ -186,7 +196,7 @@ function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: 
           />
         ))}
         {shown('meals') ? (
-          <p className="mfp-field__error" id={mealsHelpId} role="alert">
+          <p className="mfp-field__error" id={mealsHelpId} role="alert" style={{ display: 'flex' }}>
             {shown('meals')}
           </p>
         ) : (
@@ -210,7 +220,7 @@ function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: 
         </ul>
       ) : null}
       {shown('ingredients') ? (
-        <p className="mfp-field__error" role="alert">
+        <p className="mfp-field__error" role="alert" style={{ display: 'flex' }}>
           {shown('ingredients')}
         </p>
       ) : null}
@@ -245,10 +255,12 @@ function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: 
 const sourceName = (source: 'base' | 'family') => (source === 'base' ? t.foods.baseCatalog : t.recipes.familyCatalog);
 
 function foodMacros(m: { readonly carbsG: number; readonly proteinG: number; readonly fatG: number }) {
+  // Less than 1 g keeps a decimal: "G 0,5 g" (prototype Receitas, `ingredienteFlexivel`).
+  const grams = (n: number) => num(n, n < 1 ? 1 : 0);
   return [
-    { kind: 'carbs' as const, text: t.foods.carbsShort(num(m.carbsG, 0)) },
-    { kind: 'protein' as const, text: t.foods.proteinShort(num(m.proteinG, 0)) },
-    { kind: 'fat' as const, text: t.foods.fatShort(num(m.fatG, 0)) },
+    { kind: 'carbs' as const, text: t.foods.carbsShort(grams(m.carbsG)) },
+    { kind: 'protein' as const, text: t.foods.proteinShort(grams(m.proteinG)) },
+    { kind: 'fat' as const, text: t.foods.fatShort(grams(m.fatG)) },
   ];
 }
 
@@ -262,7 +274,7 @@ function IngredientSearch(props: { readonly onBack: () => void; readonly onChoos
     <Screen centered gap={4} topBar={<RecipeBar title={t.recipes.chooseIngredient} onBack={props.onBack} />}>
       <Field type="search" label={t.foods.searchPlaceholder} hideLabel autoFocus placeholder={t.foods.searchPlaceholder} leading={<SearchIcon />} value={text} onChange={(e) => setText(e.target.value)} />
       {!searching ? null : search.isPending ? (
-        <Loading />
+        <Loading shape="list" what={t.recipes.ingredients} />
       ) : items.length === 0 ? (
         <EmptyState tone="alimentacao" illustration={<SearchIcon />} title={t.addFood.nothingFound(text.trim())} body={t.addFood.nothingFoundBody} actions={<Button onClick={props.onCreateFood}>{t.foods.createFood}</Button>} />
       ) : (
@@ -299,11 +311,11 @@ function IngredientQuantity(props: {
 }) {
   const context = useRecipesContext();
   const food = useFood(context.data, props.foodId, props.fresh);
-  const topBar = <RecipeBar title={props.editing?.name ?? t.recipes.ingredient} onBack={props.onBack} />;
+  const topBar = <RecipeBar title={t.recipes.ingredient} onBack={props.onBack} />;
   if (!food.data) {
     return (
       <Screen centered gap={4} topBar={topBar}>
-        {food.isError ? <EmptyState role="alert" tone="danger" title={t.common.loadError} /> : <Loading />}
+        {food.isError ? <EmptyState role="alert" tone="danger" title={t.common.loadError} /> : <Loading shape="item" what={t.recipes.ingredient} />}
       </Screen>
     );
   }
@@ -320,6 +332,9 @@ function QuantityForm(props: { readonly food: FoodDetail; readonly editing: Reci
   // Grams and millilitres are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
   const initialText = editing ? num(typedQuantity(editing.quantity, editing.measureId), 2) : '';
   const [quantity, setQuantity] = useState(initialText);
+  const [flexible, setFlexible] = useState(editing?.flexible === true);
+  // An ingredient without calories does not help with any target (RN-ALI-RECEITA-014).
+  const canFlex = food.per100.kcal > 0;
   const [tried, setTried] = useState(false);
   const measure = measures.find((m) => m.measureId === measureId)!;
   const typed = parseQuantity(quantity);
@@ -339,6 +354,7 @@ function QuantityForm(props: { readonly food: FoodDetail; readonly editing: Reci
       baseAmount: computed.baseAmount,
       baseUnit: unit,
       allergens: food.allergens ?? [],
+      flexible: canFlex && flexible,
     });
   };
 
@@ -375,6 +391,7 @@ function QuantityForm(props: { readonly food: FoodDetail; readonly editing: Reci
           {t.recipes.ingredientValues(foodAmount(computed.baseAmount, unit), kcal(computed.values.kcal), num(computed.values.carbsG, 0), num(computed.values.proteinG, 0), num(computed.values.fatG, 0))}
         </p>
       ) : null}
+      {canFlex ? <Checkbox label={t.recipes.flexibleQuantity} description={t.recipes.flexibleQuantityHint} checked={flexible} onChange={(e) => setFlexible(e.target.checked)} /> : null}
     </Screen>
   );
 }

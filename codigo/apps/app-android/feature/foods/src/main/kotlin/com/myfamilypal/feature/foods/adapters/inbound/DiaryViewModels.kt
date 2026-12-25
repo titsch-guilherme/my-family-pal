@@ -2,20 +2,24 @@ package com.myfamilypal.feature.foods.adapters.inbound
 
 import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.networking.ConnectivityMonitor
 import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
 import com.myfamilypal.feature.foods.domain.DiaryEntry
 import com.myfamilypal.feature.foods.domain.EntryKind
 import com.myfamilypal.feature.foods.domain.FoodDetail
+import com.myfamilypal.feature.foods.domain.FoodSummary
 import com.myfamilypal.feature.foods.domain.FoodDiary
 import com.myfamilypal.feature.foods.domain.FoodsContext
 import com.myfamilypal.feature.foods.domain.ItemKind
 import com.myfamilypal.feature.foods.domain.Meal
-import com.myfamilypal.feature.foods.domain.PlannedMeal
+import com.myfamilypal.feature.foods.domain.RecipeHit
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDate
 import java.time.LocalDateTime
 import javax.inject.Inject
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,7 +34,12 @@ data class CopySource(val date: LocalDate, val entries: List<DiaryEntry>)
 
 /** RF-ALI-DIARIO-001, -002, -006, -008, -010, -011, -013, -014, -015: the day of a member. */
 @HiltViewModel
-class DiaryViewModel @Inject constructor(private val diary: DiaryUseCases, useCases: FoodsUseCases, changes: FoodsChanges) : FoodsBaseViewModel(useCases, changes) {
+class DiaryViewModel @Inject constructor(
+    private val diary: DiaryUseCases,
+    useCases: FoodsUseCases,
+    changes: FoodsChanges,
+    private val connectivity: ConnectivityMonitor,
+) : FoodsBaseViewModel(useCases, changes) {
     data class Day(
         val context: FoodsContext,
         val memberId: String,
@@ -68,8 +77,25 @@ class DiaryViewModel @Inject constructor(private val diary: DiaryUseCases, useCa
 
     fun takeNotice() = changes.take()
 
+    /** The connection (ADR-0042): offline the diary is read only (RN-ALI-DIARIO-019). */
+    val online: StateFlow<Boolean> = connectivity.online
+
+    /**
+     * RN-ALI-DIARIO-019: logging, changing, removing, "Comi o planejado" and copying need the connection; offline they say so
+     * and nothing is queued. True when the change may go on.
+     */
+    fun canChange(): Boolean {
+        if (connectivity.online.value) return true
+        emit(FoodsEffect.Snackbar(FoodsNotice.Offline))
+        return false
+    }
+
     fun load(memberId: String?, date: String?) {
-        if (asked == memberId to date) return
+        if (asked == memberId to date) {
+            // Back on the diary: the menu, the targets or another member may have changed the day meanwhile (as the web).
+            refresh(quiet = true)
+            return
+        }
         asked = memberId to date
         _state.value = Load.Loading
         viewModelScope.launch {
@@ -138,23 +164,66 @@ class DiaryViewModel @Inject constructor(private val diary: DiaryUseCases, useCa
         refresh(quiet = true)
     }
 
-    /** RF-ALI-DIARIO-006: "Comi o planejado" logs the menu's recipe with the member's portion; the Snackbar undoes it. */
-    fun atePlanned(plan: PlannedMeal) {
+    /**
+     * RF-ALI-DIARIO-006: "Registrar tudo" logs each checked item of the planned meal, as it was planned, with another
+     * quantity or swapped; the Snackbar undoes them all.
+     */
+    fun logPlanned(meal: Meal, records: List<PlannedRecord>, onDone: () -> Unit) {
         val day = current() ?: return
-        run({ diary.logPlanned(day.context, day.memberId, day.date, plan.meal) }) { result ->
+        if (records.isEmpty() || !canChange()) return
+        run({ logAll(day, meal, records) }) { ids ->
             changed()
-            val entryId = result.entryIds.firstOrNull()
-            emit(
-                FoodsEffect.Undoable(FoodsNotice.PlannedLogged(plan.meal, plan.recipeName, plan.portion, plan.serving)) {
-                    if (entryId != null) run({ diary.remove(day.context, entryId) }) { changed() }
-                },
-            )
+            onDone()
+            val only = records.singleOrNull()
+            val notice = if (only != null) FoodsNotice.PlannedLogged(meal, only.name, only.amount) else FoodsNotice.Logged(records.size, null, meal)
+            emit(FoodsEffect.Undoable(notice) { run({ removeAll(day, ids) }) { changed() } })
         }
+    }
+
+    private suspend fun logAll(day: Day, meal: Meal, records: List<PlannedRecord>): MfpResult<List<String>> {
+        val ids = mutableListOf<String>()
+        for (r in records) {
+            when (val done = diary.logPlanned(day.context, day.memberId, day.date, meal, r.servings, r.replacement)) {
+                is MfpResult.Failure -> return done
+                is MfpResult.Success -> ids += done.value.entryIds
+            }
+        }
+        return MfpResult.Success(ids)
+    }
+
+    /** What "Trocar" found: the family's recipes first, then the foods (RF-ALI-DIARIO-005). */
+    data class SwapResults(val recipes: List<RecipeHit> = emptyList(), val foods: List<FoodSummary> = emptyList())
+
+    private val _swapResults = MutableStateFlow(SwapResults())
+    val swapResults: StateFlow<SwapResults> = _swapResults.asStateFlow()
+    private var swapJob: Job? = null
+
+    fun searchSwap(text: String) {
+        val day = current() ?: return
+        swapJob?.cancel()
+        val needle = FoodsUseCases.searchText(text)
+        if (needle.isEmpty()) {
+            _swapResults.value = SwapResults()
+            return
+        }
+        swapJob = viewModelScope.launch {
+            delay(300)
+            val foods = useCases.search(day.context, text, null)
+            val recipes = diary.gateway.searchRecipes(day.context.familyId, needle)
+            _swapResults.value = SwapResults((recipes as? MfpResult.Success)?.value.orEmpty(), (foods as? MfpResult.Success)?.value?.items.orEmpty())
+        }
+    }
+
+    /** The food picked in "Trocar", with its measures. */
+    fun swapFood(foodId: String, onFood: (FoodDetail) -> Unit) {
+        val day = current() ?: return
+        run({ useCases.food(day.context, foodId) }) { onFood(it) }
     }
 
     /** RF-ALI-DIARIO-008 C03: removes the entry; "Desfazer" logs it again from its source. */
     fun remove(entry: DiaryEntry) {
         val day = current() ?: return
+        if (!canChange()) return
         run({ diary.remove(day.context, entry.entryId) }) {
             changed()
             val again = DiaryUseCases.relogItem(entry)
@@ -176,6 +245,7 @@ class DiaryViewModel @Inject constructor(private val diary: DiaryUseCases, useCa
     /** RF-ALI-DIARIO-009 C01 from an entry of the day. */
     fun setFavorite(entry: DiaryEntry, favorite: Boolean) {
         val day = current() ?: return
+        if (!canChange()) return
         if (entry.sourceId == null) return
         run({ diary.setFavorite(day.context, day.memberId, entry, favorite) }) { changed() }
     }
@@ -194,6 +264,7 @@ class DiaryViewModel @Inject constructor(private val diary: DiaryUseCases, useCa
     /** RF-ALI-DIARIO-008 C01, C02: quantity, measure and meal; nothing changed closes without a command. */
     fun saveEdit(entry: DiaryEntry, meal: Meal, measureId: String?, quantity: Double?, onDone: () -> Unit) {
         val day = current() ?: return
+        if (!canChange()) return
         val newMeal = meal.takeIf { it != entry.meal }
         val newQuantity = quantity?.takeIf { entry.kind != EntryKind.Quick && it != entry.quantity }
         val newMeasure = measureId?.takeIf { it.isNotEmpty() && it != entry.measureId }
@@ -221,11 +292,27 @@ class DiaryViewModel @Inject constructor(private val diary: DiaryUseCases, useCa
     /** CMD-CopyDiaryMeal: the copied items add to the ones already there. */
     fun copy(fromDate: LocalDate, fromMeal: Meal, toMeal: Meal, onDone: () -> Unit) {
         val day = current() ?: return
+        if (!canChange()) return
         run({ diary.copy(day.context, day.memberId, fromDate, fromMeal, day.date, toMeal) }) { result ->
             changed()
             onDone()
-            emit(FoodsEffect.Snackbar(FoodsNotice.Copied(result.entryIds.size, toMeal)))
+            // As the web and the prototype `copiado`: "Desfazer" takes the copied items out again.
+            val ids = result.entryIds
+            emit(
+                FoodsEffect.Undoable(FoodsNotice.Copied(ids.size, toMeal)) {
+                    run({ removeAll(day, ids) }) { changed() }
+                },
+            )
         }
+    }
+
+    /** Removes the entries one by one, stopping at the first failure. */
+    private suspend fun removeAll(day: Day, ids: List<String>): MfpResult<Unit> {
+        for (id in ids) {
+            val r = diary.remove(day.context, id)
+            if (r is MfpResult.Failure) return r
+        }
+        return MfpResult.Success(Unit)
     }
 
     companion object {

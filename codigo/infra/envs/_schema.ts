@@ -48,6 +48,13 @@ export interface EnvConfig {
     readonly cognitoPrefix: string;
     readonly callbacks: readonly string[];
     readonly logouts: readonly string[];
+    /** App clients of the MCP server (ADR-0062 §2): only these may authorize, each with its callbacks. `name` is what the operator reads. */
+    readonly mcpClients: Readonly<Record<string, { readonly name: string; readonly callbacks: readonly string[] }>>;
+    /**
+     * Account with the immutable copy of the trail (RN-BKO-AUDIT-004), from `MFP_AWS_ACCOUNT_SECURITY`. Absent = no copy. Turn it
+     * on only after `mfp-security-audit` created the bucket of the environment.
+     */
+    readonly auditArchiveAccount?: string;
     /** First platform administrator (personal data: from `MFP_BACKOFFICE_ADMIN_EMAIL_<ENV>`, never committed). Empty = none. */
     readonly firstAdminEmail: string;
   };
@@ -90,11 +97,29 @@ export interface EnvConfig {
       readonly fields?: Readonly<Record<string, unknown>>;
     };
   };
+  /** Disposable GitHub Actions runners in EC2 (DEC-1652). Only in dev: jobs run the code of pull requests. */
+  readonly ciRunners?: {
+    readonly repository: string;
+    /** Only this workflow is looked at, so a job of another one never waits for a machine. */
+    readonly workflow: string;
+    readonly label: string;
+    readonly max: number;
+    /** In order of preference, x86_64. */
+    readonly instanceTypes: readonly string[];
+    /** Secret created by hand with a fine-grained token of the repository (07-devops/operacao §3.4). */
+    readonly tokenSecretName: string;
+  };
   /**
    * Apex zone of `mfp-shared` where prod writes its records (ADR-0003: prod lives on the apex) through the role
    * `mfp-dns-prod-writer`. The account id comes from `MFP_AWS_ACCOUNT_SHARED`.
    */
   readonly apexZone?: { readonly name: string; readonly writerRoleArn: string };
+  /**
+   * Branded products of Open Food Facts (RF-ALI-ALIMENTO-020), loaded from the bucket of `mfp-shared`. Left out, the
+   * environment has only the USDA catalog. Prod stays without them until the open copy of the data is online
+   * (ALI-P-55, DEC-1710).
+   */
+  readonly brandedFoods?: { readonly bucket: string };
   readonly data: { readonly retainOnDelete: boolean; readonly pointInTimeRecovery: boolean; readonly deletionProtection: boolean };
   /** ADR-0010, ADR-0011, ADR-0012, ADR-0014 and 03-arquitetura/.../08-observabilidade-e-feature-toggles. */
   readonly observability: {
@@ -120,7 +145,7 @@ export interface EnvConfig {
 }
 
 /** Remotes of the web-app, the same ids as MODULE_IDS of @mfp/web-navigation. */
-export const WEB_APP_MODULES = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant', 'onboarding'] as const;
+export const WEB_APP_MODULES = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant', 'onboarding', 'tasks'] as const;
 export type WebAppModule = (typeof WEB_APP_MODULES)[number];
 
 /** Modules of the web-app this environment publishes and lists in `config.json`. */
@@ -142,6 +167,7 @@ export const validate = (config: EnvConfig): EnvConfig => {
   // An alarm topic nobody subscribes to would let every critical alarm of prod go unseen (TRV-018).
   if (config.name === 'prod' && !config.observability.alarmEmail) throw new Error('prod needs the alarm e-mail: set MFP_ALARM_EMAIL_PROD.');
   if (config.name === 'prod' && config.auth.testAccounts) throw new Error('prod never has E2E test accounts nor password sign-in (ADR-0066).');
+  if (config.name === 'prod' && config.ciRunners) throw new Error('CI runners stay out of prod (DEC-1652).');
   if (!config.auth.googleClientId) {
     throw new Error(`Google OAuth client of ${config.name} missing: set MFP_GOOGLE_CLIENT_ID_${config.name.toUpperCase()} or envs/${config.name}.ts.`);
   }
@@ -154,6 +180,10 @@ export const validate = (config: EnvConfig): EnvConfig => {
   if (config.name === 'prod' && (!config.apexZone || !/^arn:aws:iam::\d{12}:role\//.test(config.apexZone.writerRoleArn))) {
     throw new Error('prod writes in the apex zone of mfp-shared: set MFP_AWS_ACCOUNT_SHARED.');
   }
+  if (config.backoffice && (config.name === 'prod' || config.backoffice.auditArchiveAccount !== undefined) && !/^\d{12}$/.test(config.backoffice.auditArchiveAccount ?? '')) {
+    throw new Error(`The backoffice of ${config.name} copies its trail to the security account: set MFP_AWS_ACCOUNT_SECURITY (RN-BKO-AUDIT-004).`);
+  }
+  if (config.brandedFoods && !/-\d{12}$/.test(config.brandedFoods.bucket)) throw new Error('The load bucket is in mfp-shared: set MFP_AWS_ACCOUNT_SHARED.');
   const hidden = config.webApp?.hiddenModules ?? [];
   const unknown = hidden.filter((id) => !(WEB_APP_MODULES as readonly string[]).includes(id));
   if (unknown.length) throw new Error(`Unknown web-app modules in webApp.hiddenModules: ${unknown.join(', ')}.`);

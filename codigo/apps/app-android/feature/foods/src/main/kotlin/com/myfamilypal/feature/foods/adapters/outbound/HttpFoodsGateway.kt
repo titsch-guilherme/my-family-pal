@@ -9,12 +9,14 @@ import com.myfamilypal.core.contracts.AddFoodToFamilyCatalogBody
 import com.myfamilypal.core.contracts.BarcodeLookupDto
 import com.myfamilypal.core.contracts.CommandAck
 import com.myfamilypal.core.contracts.CopyDiaryMealBody
+import com.myfamilypal.core.contracts.CreateCompositeFoodBody
 import com.myfamilypal.core.contracts.CreateFoodBody
 import com.myfamilypal.core.contracts.DiaryEntryDto
 import com.myfamilypal.core.contracts.DiaryEntryRefBody
 import com.myfamilypal.core.contracts.DietaryRestrictionsDto
 import com.myfamilypal.core.contracts.EntryIdsResult
 import com.myfamilypal.core.contracts.FamilyContracts
+import com.myfamilypal.core.contracts.CompositeIngredientBody
 import com.myfamilypal.core.contracts.FoodBasisDto
 import com.myfamilypal.core.contracts.FoodDetailDto
 import com.myfamilypal.core.contracts.FoodDiaryDto
@@ -42,11 +44,18 @@ import com.myfamilypal.core.contracts.SetFavoriteItemBody
 import com.myfamilypal.core.contracts.SetFoodAllergensBody
 import com.myfamilypal.core.contracts.SetFoodMenuMealsBody
 import com.myfamilypal.core.contracts.SetMemberMacroTargetsBody
+import com.myfamilypal.core.contracts.toWire
 import com.myfamilypal.core.contracts.TargetsDto
+import com.myfamilypal.core.contracts.UpdateCompositeFoodBody
 import com.myfamilypal.core.contracts.UpdateDiaryEntryBody
 import com.myfamilypal.core.contracts.UpdateFoodBody
 import com.myfamilypal.core.networking.ApiClient
+import com.myfamilypal.core.networking.NutritionApi
+import com.myfamilypal.core.networking.ReadYourWrites
+import com.myfamilypal.core.networking.ReadYourWrites.Companion.withMinVersion
 import com.myfamilypal.feature.foods.domain.BarcodeLookup
+import com.myfamilypal.feature.foods.domain.CompositeFoodInput
+import com.myfamilypal.feature.foods.domain.Composition
 import com.myfamilypal.feature.foods.domain.DiaryEntry
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
 import com.myfamilypal.feature.foods.domain.EntryKind
@@ -54,6 +63,7 @@ import com.myfamilypal.feature.foods.domain.FamilyMember
 import com.myfamilypal.feature.foods.domain.FoodChanges
 import com.myfamilypal.feature.foods.domain.FoodDetail
 import com.myfamilypal.feature.foods.domain.FoodDiary
+import com.myfamilypal.feature.foods.domain.FoodIngredient
 import com.myfamilypal.feature.foods.domain.FoodInput
 import com.myfamilypal.feature.foods.domain.FoodPage
 import com.myfamilypal.feature.foods.domain.FoodSource
@@ -83,6 +93,7 @@ import com.myfamilypal.feature.foods.domain.TargetsHistoryItem
 import com.myfamilypal.feature.foods.domain.TargetsInput
 import com.myfamilypal.feature.foods.domain.TargetsOrigin
 import java.time.LocalDate
+import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -91,7 +102,9 @@ import javax.inject.Singleton
  * come from the identity service (QRY-GetMyContext), as the account module reads them.
  */
 @Singleton
-class HttpFoodsGateway @Inject constructor(private val api: ApiClient) : FoodsGateway {
+class HttpFoodsGateway @Inject constructor(private val api: ApiClient, private val versions: ReadYourWrites) : FoodsGateway {
+    private val nutrition = NutritionApi(api, versions)
+
 
     override suspend fun getContext(): MfpResult<FoodsContext?> {
         val me = when (val r = api.query<MyContextDto>(FamilyContracts.getMyContextPath)) {
@@ -101,7 +114,10 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient) : FoodsGa
         val family = me.family ?: return MfpResult.Success(null)
         val dependent = family.kind == "dependent"
         // Names only decorate "cadastrado por" and the member chips; the screens work without them.
-        val members = (api.query<ListFamilyMembersResponse>(FamilyContracts.listFamilyMembersPath, mapOf("familyId" to family.familyId, "limit" to "100")) as? MfpResult.Success)?.value?.items.orEmpty()
+        val page = versions.read(family.familyId) { minVersion ->
+            api.query<ListFamilyMembersResponse>(FamilyContracts.listFamilyMembersPath, mapOf("familyId" to family.familyId, "limit" to "100").withMinVersion(minVersion))
+        }
+        val members = (page as? MfpResult.Success)?.value?.items.orEmpty()
         val active = members.filter { it.status == "active" && (!dependent || it.memberId == family.memberId) }
         return MfpResult.Success(
             FoodsContext(
@@ -120,14 +136,16 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient) : FoodsGa
             if (!text.isNullOrEmpty()) put("text", text)
             if (!category.isNullOrEmpty()) put("category", category)
             if (!cursor.isNullOrEmpty()) put("cursor", cursor)
+            put("locale", appLocale())
         }
-        return api.query<FoodPageDto>(N.searchFoods, params).map { page -> FoodPage(page.items.map { it.toDomain() }, page.nextCursor) }
+        return nutrition.query<FoodPageDto>(N.searchFoods, params).map { page -> FoodPage(page.items.map { it.toDomain() }, page.nextCursor) }
     }
 
-    override suspend fun getFood(familyId: String, foodId: String) = api.query<FoodDetailDto>(N.getFood, mapOf("familyId" to familyId, "foodId" to foodId)).map { it.toDomain() }
+    override suspend fun getFood(familyId: String, foodId: String) =
+        nutrition.query<FoodDetailDto>(N.getFood, mapOf("familyId" to familyId, "foodId" to foodId, "locale" to appLocale())).map { it.toDomain() }
 
     override suspend fun lookupFoodByBarcode(familyId: String, barcode: String) =
-        api.query<BarcodeLookupDto>(N.lookupFoodByBarcode, mapOf("familyId" to familyId, "barcode" to barcode)).map { BarcodeLookup(it.foodId, it.canCreate) }
+        nutrition.query<BarcodeLookupDto>(N.lookupFoodByBarcode, mapOf("familyId" to familyId, "barcode" to barcode)).map { BarcodeLookup(it.foodId, it.canCreate) }
 
     override suspend fun createFood(familyId: String, input: FoodInput): MfpResult<String> {
         val body = CreateFoodBody(
@@ -144,84 +162,96 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient) : FoodsGa
             allergens = input.allergens.ifEmpty { null },
             notForDiets = input.notForDiets.ifEmpty { null },
         )
-        return api.command<CreateFoodBody, CommandResult<FoodIdResult>>(N.createFood, body).map { it.result.foodId }
+        return nutrition.command<CreateFoodBody, CommandResult<FoodIdResult>>(N.createFood, body).map { it.result.foodId }
+    }
+
+    override suspend fun createCompositeFood(familyId: String, input: CompositeFoodInput): MfpResult<String> {
+        val body = CreateCompositeFoodBody(familyId, input.name, input.servingName, input.ingredients.map { it.body() }, input.category, input.menuMeals.map { it.wire }.ifEmpty { null }, appLocale())
+        return nutrition.command<CreateCompositeFoodBody, CommandResult<FoodIdResult>>(N.createCompositeFood, body).map { it.result.foodId }
+    }
+
+    override suspend fun updateCompositeFood(familyId: String, foodId: String, input: CompositeFoodInput): MfpResult<Unit> {
+        val body = UpdateCompositeFoodBody(familyId, foodId, input.name, input.servingName, input.ingredients.map { it.body() }, input.category, appLocale())
+        return nutrition.command<UpdateCompositeFoodBody, CommandAck>(N.updateCompositeFood, body).map { }
     }
 
     override suspend fun addFoodToFamilyCatalog(familyId: String, baseFoodId: String, defaultMeasure: NewMeasure?) =
-        api.command<AddFoodToFamilyCatalogBody, CommandResult<FoodIdResult>>(N.addFoodToFamilyCatalog, AddFoodToFamilyCatalogBody(familyId, baseFoodId, defaultMeasure?.dto())).map { it.result.foodId }
+        nutrition.command<AddFoodToFamilyCatalogBody, CommandResult<FoodIdResult>>(N.addFoodToFamilyCatalog, AddFoodToFamilyCatalogBody(familyId, baseFoodId, defaultMeasure?.dto(), appLocale())).map { it.result.foodId }
 
     override suspend fun updateFood(familyId: String, foodId: String, changes: FoodChanges) =
-        api.command<UpdateFoodBody, CommandAck>(N.updateFood, UpdateFoodBody(familyId, foodId, changes.name, changes.category, changes.values?.dto(), changes.nutrients)).map { }
+        nutrition.command<UpdateFoodBody, CommandAck>(N.updateFood, UpdateFoodBody(familyId, foodId, changes.name, changes.category, changes.values?.dto(), changes.nutrients)).map { }
 
-    override suspend fun deleteFood(familyId: String, foodId: String) = api.command<FoodRefBody, CommandAck>(N.deleteFood, FoodRefBody(familyId, foodId)).map { }
+    override suspend fun deleteFood(familyId: String, foodId: String) = nutrition.command<FoodRefBody, CommandAck>(N.deleteFood, FoodRefBody(familyId, foodId)).map { }
 
     override suspend fun addFoodMeasure(familyId: String, foodId: String, measure: NewMeasure) =
-        api.command<AddFoodMeasureBody, CommandAck>(N.addFoodMeasure, AddFoodMeasureBody(familyId, foodId, measure.dto())).map { }
+        nutrition.command<AddFoodMeasureBody, CommandAck>(N.addFoodMeasure, AddFoodMeasureBody(familyId, foodId, measure.dto())).map { }
 
     override suspend fun setFoodAllergens(familyId: String, foodId: String, allergens: List<String>, notForDiets: List<String>) =
-        api.command<SetFoodAllergensBody, CommandAck>(N.setFoodAllergens, SetFoodAllergensBody(familyId, foodId, allergens, notForDiets)).map { }
+        nutrition.command<SetFoodAllergensBody, CommandAck>(N.setFoodAllergens, SetFoodAllergensBody(familyId, foodId, allergens, notForDiets)).map { }
     override suspend fun setFoodMenuMeals(familyId: String, foodId: String, meals: List<Meal>) =
-        api.command<SetFoodMenuMealsBody, CommandAck>(N.setFoodMenuMeals, SetFoodMenuMealsBody(familyId, foodId, meals.map { it.wire })).map { }
+        nutrition.command<SetFoodMenuMealsBody, CommandAck>(N.setFoodMenuMeals, SetFoodMenuMealsBody(familyId, foodId, meals.map { it.wire })).map { }
 
     override suspend fun getFoodDiary(familyId: String, memberId: String, date: LocalDate) =
-        api.query<FoodDiaryDto>(N.getFoodDiary, mapOf("familyId" to familyId, "memberId" to memberId, "date" to date.toString())).map { it.toDomain() }
+        nutrition.query<FoodDiaryDto>(N.getFoodDiary, mapOf("familyId" to familyId, "memberId" to memberId, "date" to date.toString())).map { it.toDomain() }
 
     override suspend fun listRecentAndFavoriteItems(familyId: String, memberId: String) =
-        api.query<RecentAndFavoritesDto>(N.listRecentAndFavoriteItems, mapOf("familyId" to familyId, "memberId" to memberId)).map { r ->
+        nutrition.query<RecentAndFavoritesDto>(N.listRecentAndFavoriteItems, mapOf("familyId" to familyId, "memberId" to memberId, "locale" to appLocale())).map { r ->
             RecentAndFavorites(r.recent.map { it.toDomain() }, r.favorites.map { it.toDomain() })
         }
 
     override suspend fun logFood(familyId: String, memberId: String, date: LocalDate, meal: Meal, items: List<LogItem>): MfpResult<LogResult> {
-        val body = LogFoodBody(familyId, memberId, date.toString(), meal.wire, items.map { it.dto() })
-        return api.command<LogFoodBody, CommandResult<EntryIdsResult>>(N.logFood, body).map { LogResult(it.result.entryIds, it.result.warnings) }
+        val body = LogFoodBody(familyId, memberId, date.toString(), meal.wire, items.map { it.dto() }, appLocale())
+        return nutrition.command<LogFoodBody, CommandResult<EntryIdsResult>>(N.logFood, body).map { LogResult(it.result.entryIds, it.result.warnings) }
     }
 
     override suspend fun updateDiaryEntry(familyId: String, entryId: String, meal: Meal?, measureId: String?, quantity: Double?) =
-        api.command<UpdateDiaryEntryBody, CommandAck>(N.updateDiaryEntry, UpdateDiaryEntryBody(familyId, entryId, meal?.wire, measureId, quantity)).map { }
+        nutrition.command<UpdateDiaryEntryBody, CommandAck>(N.updateDiaryEntry, UpdateDiaryEntryBody(familyId, entryId, meal?.wire, measureId, quantity)).map { }
 
     override suspend fun deleteDiaryEntry(familyId: String, entryId: String) =
-        api.command<DiaryEntryRefBody, CommandAck>(N.deleteDiaryEntry, DiaryEntryRefBody(familyId, entryId)).map { }
+        nutrition.command<DiaryEntryRefBody, CommandAck>(N.deleteDiaryEntry, DiaryEntryRefBody(familyId, entryId)).map { }
 
-    override suspend fun logPlannedMeal(familyId: String, memberId: String, date: LocalDate, meal: Meal) =
-        api.command<LogPlannedMealBody, CommandResult<EntryIdsResult>>(N.logPlannedMeal, LogPlannedMealBody(familyId, memberId, date.toString(), meal.wire)).map { LogResult(it.result.entryIds) }
+    override suspend fun logPlannedMeal(familyId: String, memberId: String, date: LocalDate, meal: Meal, servings: Double?, replacement: LogItem?) =
+        nutrition.command<LogPlannedMealBody, CommandResult<EntryIdsResult>>(N.logPlannedMeal, LogPlannedMealBody(familyId, memberId, date.toString(), meal.wire, servings, replacement?.dto(), appLocale())).map { LogResult(it.result.entryIds) }
 
     override suspend fun copyDiaryMeal(familyId: String, memberId: String, fromDate: LocalDate, fromMeal: Meal, toDate: LocalDate, toMeal: Meal) =
-        api.command<CopyDiaryMealBody, CommandResult<EntryIdsResult>>(N.copyDiaryMeal, CopyDiaryMealBody(familyId, memberId, fromDate.toString(), fromMeal.wire, toDate.toString(), toMeal.wire)).map { LogResult(it.result.entryIds) }
+        nutrition.command<CopyDiaryMealBody, CommandResult<EntryIdsResult>>(N.copyDiaryMeal, CopyDiaryMealBody(familyId, memberId, fromDate.toString(), fromMeal.wire, toDate.toString(), toMeal.wire)).map { LogResult(it.result.entryIds) }
 
     override suspend fun searchRecipes(familyId: String, text: String) =
-        api.query<RecipePageDto>(N.searchRecipes, mapOf("familyId" to familyId, "text" to text)).map { page -> page.items.map { it.toDomain() } }
+        nutrition.query<RecipePageDto>(N.searchRecipes, mapOf("familyId" to familyId, "text" to text)).map { page -> page.items.map { it.toDomain() } }
 
     override suspend fun getRecipe(familyId: String, recipeId: String) =
-        api.query<RecipeItemDto>(N.getRecipe, mapOf("familyId" to familyId, "recipeId" to recipeId)).map { it.toDomain() }
+        nutrition.query<RecipeItemDto>(N.getRecipe, mapOf("familyId" to familyId, "recipeId" to recipeId)).map { it.toDomain() }
 
     override suspend fun setFavoriteItem(familyId: String, memberId: String, itemKind: ItemKind, itemId: String, favorite: Boolean) =
-        api.command<SetFavoriteItemBody, CommandAck>(N.setFavoriteItem, SetFavoriteItemBody(familyId, memberId, itemKind.wire, itemId, favorite)).map { }
+        nutrition.command<SetFavoriteItemBody, CommandAck>(N.setFavoriteItem, SetFavoriteItemBody(familyId, memberId, itemKind.wire, itemId, favorite)).map { }
 
     override suspend fun getMemberMacroTargets(familyId: String, memberId: String, includeHistory: Boolean): MfpResult<MemberTargets> {
         val params = buildMap { put("familyId", familyId); put("memberId", memberId); if (includeHistory) put("includeHistory", "true") }
-        return api.query<MemberTargetsDto>(N.getMemberMacroTargets, params).map { r ->
+        return nutrition.query<MemberTargetsDto>(N.getMemberMacroTargets, params).map { r ->
             MemberTargets(r.targets?.toDomain(), r.staleSuggestion, r.history.orEmpty().map { TargetsHistoryItem(it.targets.toDomain(), it.changedBy, it.changedAt) })
         }
     }
 
     override suspend fun setMemberMacroTargets(familyId: String, memberId: String, targets: TargetsInput): MfpResult<Unit> {
         val dto = TargetsDto(targets.kcal, targets.proteinG, targets.carbsG, targets.fatG, if (targets.percentMode) "percent" else "grams", targets.percent?.let { PercentDto(it.carbs, it.protein, it.fat) }, targets.origin?.wire)
-        return api.command<SetMemberMacroTargetsBody, CommandAck>(N.setMemberMacroTargets, SetMemberMacroTargetsBody(familyId, memberId, dto)).map { }
+        return nutrition.command<SetMemberMacroTargetsBody, CommandAck>(N.setMemberMacroTargets, SetMemberMacroTargetsBody(familyId, memberId, dto.toWire())).map { }
     }
 
     override suspend fun deleteMemberMacroTargets(familyId: String, memberId: String) =
-        api.command<MemberRefNutritionBody, CommandAck>(N.deleteMemberMacroTargets, MemberRefNutritionBody(familyId, memberId)).map { }
+        nutrition.command<MemberRefNutritionBody, CommandAck>(N.deleteMemberMacroTargets, MemberRefNutritionBody(familyId, memberId)).map { }
 
     override suspend fun getDietaryRestrictions(familyId: String, memberId: String) =
-        api.query<DietaryRestrictionsDto>(N.getDietaryRestrictions, mapOf("familyId" to familyId, "memberId" to memberId)).map { DietaryRestrictions(it.diet, it.restrictions, it.excludedAllergens) }
+        nutrition.query<DietaryRestrictionsDto>(N.getDietaryRestrictions, mapOf("familyId" to familyId, "memberId" to memberId)).map { DietaryRestrictions(it.diet, it.restrictions, it.excludedAllergens) }
 
     override suspend fun setDietaryRestrictions(familyId: String, memberId: String, diet: String?, restrictions: List<String>) =
-        api.command<SetDietaryRestrictionsBody, CommandAck>(N.setDietaryRestrictions, SetDietaryRestrictionsBody(familyId, memberId, diet, restrictions)).map { }
+        nutrition.command<SetDietaryRestrictionsBody, CommandAck>(N.setDietaryRestrictions, SetDietaryRestrictionsBody(familyId, memberId, diet, restrictions)).map { }
 }
 
 private fun MacrosDto.toDomain() = Macros(kcal, proteinG, carbsG, fatG)
 private fun Macros.dto() = MacrosDto(kcal, proteinG, carbsG, fatG)
 private fun NewMeasure.dto() = NewMeasureDto(kind, baseAmount, name, measureId)
+
+private fun FoodIngredient.body() = CompositeIngredientBody(foodId, measureId, quantity)
 
 private fun FoodSummaryDto.toDomain() = FoodSummary(
     foodId = foodId,
@@ -256,6 +286,9 @@ private fun FoodDetailDto.toDomain() = FoodDetail(
     createdBy = createdBy,
     createdAt = createdAt,
     menuMeals = menuMeals.mapNotNull { Meal.of(it) },
+    composition = composition?.let { c ->
+        Composition(c.servingName, c.servingAmount, c.ingredients.map { FoodIngredient(it.foodId, it.measureId, it.name, it.measureName, it.quantity, it.values.toDomain(), it.baseAmount, it.baseUnit == "mL") })
+    },
 )
 
 private fun LogItem.dto() = when (this) {
@@ -290,6 +323,7 @@ private fun DiaryEntryDto.toDomain() = DiaryEntry(
     warnings = warnings.orEmpty(),
     baseAmount = baseAmount,
     liquid = baseUnit == "mL",
+    fromMenu = fromMenu || kind == "planned",
 )
 
 private fun FoodDiaryDto.toDomain() = FoodDiary(
@@ -324,3 +358,6 @@ private fun QuickItemDto.toDomain() = QuickItem(
 )
 
 private fun RecipeItemDto.toDomain() = RecipeHit(recipeId, name, perServing.toDomain(), servings, allergens.orEmpty())
+
+/** Language of the base items' names (ADR-0075 option D): pt-BR unless the app runs in English, as the exercises. */
+internal fun appLocale(locale: Locale = Locale.getDefault()): String = if (locale.language == "en") "en-US" else "pt-BR"

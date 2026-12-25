@@ -1,0 +1,1050 @@
+{
+  "modulo": "05-backoffice",
+  "plataformas": [
+    "and",
+    "ios",
+    "web",
+    "mcp-mem"
+  ],
+  "motivos": [
+    "login-google",
+    "tempo",
+    "falha-induzida",
+    "sistema-operacional",
+    "segundo-aparelho",
+    "modulo-escondido",
+    "plataforma",
+    "so-visual"
+  ],
+  "linhas": [
+    {
+      "rf": "RF-BKO-ACESSO-001",
+      "cenario": "C01",
+      "titulo": "Entrar com passkey",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-confirmar-com-a-passkey"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-001",
+      "cenario": "C02",
+      "titulo": "Passkey sem verificação do usuário",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "03-sem-a-passkey"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-001",
+      "cenario": "C03",
+      "titulo": "Sem passkey no aparelho",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "03-sem-a-passkey"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-002",
+      "cenario": "C01",
+      "titulo": "Configuração obrigatória",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "03-sem-a-passkey"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-002",
+      "cenario": "C02",
+      "titulo": "Desistir no meio",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "03-sem-a-passkey"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-002",
+      "cenario": "C03",
+      "titulo": "Convite vencido",
+      "plataforma": "web",
+      "situacao": "nao-coberto",
+      "motivo": "tempo",
+      "nota": "O convite vence em 72 horas; o teste nativo do painel cobre a volta do login."
+    },
+    {
+      "rf": "RF-BKO-ACESSO-003",
+      "cenario": "C01",
+      "titulo": "MCP com a sessão já aberta",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-003",
+      "cenario": "C02",
+      "titulo": "API por um script",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-003",
+      "cenario": "C03",
+      "titulo": "Sessão vencida em todos os canais",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-003",
+      "cenario": "C04",
+      "titulo": "Sair de tudo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-004",
+      "cenario": "C01",
+      "titulo": "Excluir conta pede a passkey",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-004",
+      "cenario": "C02",
+      "titulo": "Reautenticação recente",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "02-confirmar-com-a-passkey"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-004",
+      "cenario": "C03",
+      "titulo": "Ação reversível",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-004",
+      "cenario": "C04",
+      "titulo": "Pelo MCP",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-005",
+      "cenario": "C01",
+      "titulo": "Ociosidade",
+      "plataforma": "web",
+      "situacao": "nao-coberto",
+      "motivo": "tempo",
+      "nota": "Pede a sessão parada por 30 minutos; o teste nativo do painel cobre com o relógio simulado."
+    },
+    {
+      "rf": "RF-BKO-ACESSO-005",
+      "cenario": "C02",
+      "titulo": "Prazo máximo",
+      "plataforma": "web",
+      "situacao": "nao-coberto",
+      "motivo": "tempo",
+      "nota": "Pede a sessão aberta até o prazo máximo; o teste nativo do painel cobre com o relógio simulado."
+    },
+    {
+      "rf": "RF-BKO-ACESSO-005",
+      "cenario": "C03",
+      "titulo": "Sair",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-equipe-com-acesso"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-006",
+      "cenario": "C01",
+      "titulo": "Convidar operador",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-006",
+      "cenario": "C02",
+      "titulo": "Mudar papel",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-equipe-com-acesso"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-006",
+      "cenario": "C03",
+      "titulo": "Desativar operador",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-equipe-com-acesso"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-006",
+      "cenario": "C04",
+      "titulo": "Último administrador",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-equipe-com-acesso"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-006",
+      "cenario": "C05",
+      "titulo": "Sem permissão",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-equipe-com-acesso"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-007",
+      "cenario": "C01",
+      "titulo": "Frontend esconde o que o papel não permite",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-007",
+      "cenario": "C02",
+      "titulo": "API recusa mesmo sem a tela",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-007",
+      "cenario": "C03",
+      "titulo": "MCP lista só as ferramentas do papel",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-008",
+      "cenario": "C01",
+      "titulo": "Entrar com o método de reserva e trocar a passkey",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-008",
+      "cenario": "C02",
+      "titulo": "Perdeu os dois métodos",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "05-perdeu-os-metodos"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-008",
+      "cenario": "C03",
+      "titulo": "Sem autoatendimento",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "03-sem-a-passkey"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-009",
+      "cenario": "C01",
+      "titulo": "Criado pelo pré-voo",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-equipe-com-acesso"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-009",
+      "cenario": "C03",
+      "titulo": "Grupos separados",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-equipe-com-acesso"
+    },
+    {
+      "rf": "RF-BKO-ACESSO-009",
+      "cenario": "C04",
+      "titulo": "Apagar no fim",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-MCPMEM-001",
+      "cenario": "C01",
+      "titulo": "Liberar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-MCPMEM-001",
+      "cenario": "C02",
+      "titulo": "Só aquele membro",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-MCPMEM-001",
+      "cenario": "C05",
+      "titulo": "Suporte não libera",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-MCPMEM-002",
+      "cenario": "C01",
+      "titulo": "Retirar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-MCPMEM-003",
+      "cenario": "C01",
+      "titulo": "Lista",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACAO-001",
+      "cenario": "C01",
+      "titulo": "Bloquear com um clique",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACAO-001",
+      "cenario": "C02",
+      "titulo": "O que a usuária vê",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACAO-001",
+      "cenario": "C03",
+      "titulo": "Desbloquear",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACAO-001",
+      "cenario": "C04",
+      "titulo": "Dados preservados",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACAO-002",
+      "cenario": "C01",
+      "titulo": "Bloquear a família",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACAO-002",
+      "cenario": "C02",
+      "titulo": "Desbloquear a família",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACAO-003",
+      "cenario": "C01",
+      "titulo": "Encerrar sessões",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACAO-003",
+      "cenario": "C02",
+      "titulo": "Sem desfazer",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACAO-004",
+      "cenario": "C01",
+      "titulo": "Cancelar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACAO-004",
+      "cenario": "C02",
+      "titulo": "Convite já aceito",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACAO-005",
+      "cenario": "C01",
+      "titulo": "Promover",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACAO-005",
+      "cenario": "C02",
+      "titulo": "Dependente não pode ser promovido",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACAO-005",
+      "cenario": "C03",
+      "titulo": "Desfazer",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACAO-006",
+      "cenario": "C01",
+      "titulo": "Remover adulto",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACAO-006",
+      "cenario": "C02",
+      "titulo": "Remover dependente",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACAO-006",
+      "cenario": "C03",
+      "titulo": "Último administrador",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACAO-007",
+      "cenario": "C02",
+      "titulo": "Prazo do pedido",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACAO-007",
+      "cenario": "C03",
+      "titulo": "Suporte não exporta",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACAO-008",
+      "cenario": "C01",
+      "titulo": "Excluir conta",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACAO-008",
+      "cenario": "C02",
+      "titulo": "Único administrador com outros adultos",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACAO-008",
+      "cenario": "C03",
+      "titulo": "Sem desfazer",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACAO-009",
+      "cenario": "C01",
+      "titulo": "Confirmação no próprio botão",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACAO-009",
+      "cenario": "C02",
+      "titulo": "Motivo reaproveitado",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACAO-009",
+      "cenario": "C03",
+      "titulo": "Resultado",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACAO-009",
+      "cenario": "C04",
+      "titulo": "Desfazer",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-ACAO-009",
+      "cenario": "C05",
+      "titulo": "Clique duplo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-API-007",
+      "cenario": "C01",
+      "titulo": "Documento do contrato",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-API-007",
+      "cenario": "C03",
+      "titulo": "Sem documento público",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-CATBASE-001",
+      "cenario": "C01",
+      "titulo": "Busca por código de barras",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-CATBASE-001",
+      "cenario": "C02",
+      "titulo": "Filtros",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-CATBASE-001",
+      "cenario": "C03",
+      "titulo": "Exportar o resultado",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-CATBASE-002",
+      "cenario": "C01",
+      "titulo": "Prévia",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-CATBASE-002",
+      "cenario": "C02",
+      "titulo": "Antes e depois",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-CATBASE-002",
+      "cenario": "C03",
+      "titulo": "Nada muda na prévia",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-CATBASE-002",
+      "cenario": "C04",
+      "titulo": "Arquivo grande demais",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-CATBASE-002",
+      "cenario": "C05",
+      "titulo": "Fora do modelo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-CATBASE-003",
+      "cenario": "C01",
+      "titulo": "Aplicar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-CATBASE-003",
+      "cenario": "C02",
+      "titulo": "Relatório",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-CATBASE-003",
+      "cenario": "C04",
+      "titulo": "Catálogo mudou desde a prévia",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-CATBASE-003",
+      "cenario": "C05",
+      "titulo": "Aplicar de novo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-CATBASE-004",
+      "cenario": "C01",
+      "titulo": "Desativar em lote",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-CATBASE-004",
+      "cenario": "C02",
+      "titulo": "Verificar em lote",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-CATBASE-004",
+      "cenario": "C03",
+      "titulo": "Sem exclusão",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-CATBASE-005",
+      "cenario": "C01",
+      "titulo": "Corrigir",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-CATBASE-005",
+      "cenario": "C02",
+      "titulo": "Alimento já copiado pela família",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-CATBASE-005",
+      "cenario": "C03",
+      "titulo": "Selo cai ao editar valores",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-CATBASE-006",
+      "cenario": "C01",
+      "titulo": "Aprovar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-CATBASE-006",
+      "cenario": "C02",
+      "titulo": "Duplicata",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-CATBASE-006",
+      "cenario": "C03",
+      "titulo": "Sem identificação",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-CATBASE-007",
+      "cenario": "C01",
+      "titulo": "Desfazer",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-CATBASE-007",
+      "cenario": "C02",
+      "titulo": "Item mudou depois do lote",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-CATBASE-008",
+      "cenario": "C01",
+      "titulo": "Histórico do item",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-CATBASE-008",
+      "cenario": "C02",
+      "titulo": "Lista de lotes",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-MCP-007",
+      "cenario": "C01",
+      "titulo": "Lista de clientes",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-MCP-007",
+      "cenario": "C02",
+      "titulo": "Desconectar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-AUDIT-001",
+      "cenario": "C01",
+      "titulo": "Ação pelo frontend",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-AUDIT-002",
+      "cenario": "C01",
+      "titulo": "Filtros",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-equipe-com-acesso"
+    },
+    {
+      "rf": "RF-BKO-AUDIT-002",
+      "cenario": "C02",
+      "titulo": "Próprias ações",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-equipe-com-acesso"
+    },
+    {
+      "rf": "RF-BKO-AUDIT-002",
+      "cenario": "C03",
+      "titulo": "Exportar para o titular",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "01-equipe-com-acesso"
+    },
+    {
+      "rf": "RF-BKO-USOIA-001",
+      "cenario": "C01",
+      "titulo": "Tela de parâmetros",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-USOIA-001",
+      "cenario": "C02",
+      "titulo": "Leitura não pode alterar",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-USOIA-002",
+      "cenario": "C02",
+      "titulo": "Reduzir o teto",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-USOIA-002",
+      "cenario": "C03",
+      "titulo": "Fora da faixa",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-USOIA-002",
+      "cenario": "C04",
+      "titulo": "A família não vê valor em dinheiro",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-USOIA-003",
+      "cenario": "C01",
+      "titulo": "Exceção com prazo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-USOIA-003",
+      "cenario": "C02",
+      "titulo": "Fim da exceção",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-USOIA-003",
+      "cenario": "C03",
+      "titulo": "Remover antes do prazo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-USOIA-003",
+      "cenario": "C04",
+      "titulo": "Suporte não define exceção",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-USOIA-004",
+      "cenario": "C02",
+      "titulo": "Faixa permitida",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-USOIA-004",
+      "cenario": "C03",
+      "titulo": "Erro de permissão continua sem repetição",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-USOIA-005",
+      "cenario": "C01",
+      "titulo": "Na ficha da família",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-USOIA-005",
+      "cenario": "C02",
+      "titulo": "Famílias perto do teto",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-USOIA-005",
+      "cenario": "C03",
+      "titulo": "Sem conteúdo de conversa",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-USOIA-006",
+      "cenario": "C01",
+      "titulo": "Histórico",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-USOIA-006",
+      "cenario": "C02",
+      "titulo": "Voltar ao valor anterior",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-USOIA-007",
+      "cenario": "C01",
+      "titulo": "Pausar uma família com prazo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-USOIA-007",
+      "cenario": "C02",
+      "titulo": "Pausar só uma pessoa",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-USOIA-007",
+      "cenario": "C03",
+      "titulo": "Retomar antes do prazo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-USOIA-007",
+      "cenario": "C06",
+      "titulo": "Suporte não pausa",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-USOIA-008",
+      "cenario": "C01",
+      "titulo": "Subir o nível",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-VISAO-001",
+      "cenario": "C01",
+      "titulo": "Busca por e-mail",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
+    },
+    {
+      "rf": "RF-BKO-VISAO-001",
+      "cenario": "C02",
+      "titulo": "Busca por nome",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
+    },
+    {
+      "rf": "RF-BKO-VISAO-001",
+      "cenario": "C03",
+      "titulo": "Busca por identificador",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
+    },
+    {
+      "rf": "RF-BKO-VISAO-001",
+      "cenario": "C04",
+      "titulo": "Nada encontrado",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
+    },
+    {
+      "rf": "RF-BKO-VISAO-001",
+      "cenario": "C05",
+      "titulo": "Busca registrada sem o termo na telemetria",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
+    },
+    {
+      "rf": "RF-BKO-VISAO-002",
+      "cenario": "C01",
+      "titulo": "Ficha",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
+    },
+    {
+      "rf": "RF-BKO-VISAO-002",
+      "cenario": "C02",
+      "titulo": "Motivo pedido uma vez por atendimento",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
+    },
+    {
+      "rf": "RF-BKO-VISAO-002",
+      "cenario": "C03",
+      "titulo": "Papel sem acesso",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
+    },
+    {
+      "rf": "RF-BKO-VISAO-003",
+      "cenario": "C01",
+      "titulo": "Ficha",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
+    },
+    {
+      "rf": "RF-BKO-VISAO-003",
+      "cenario": "C02",
+      "titulo": "Dependente sem dado sensível à vista",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
+    },
+    {
+      "rf": "RF-BKO-VISAO-003",
+      "cenario": "C03",
+      "titulo": "Família sem administrador ativo",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-BKO-VISAO-004",
+      "cenario": "C01",
+      "titulo": "Alimentação da família",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
+    },
+    {
+      "rf": "RF-BKO-VISAO-004",
+      "cenario": "C02",
+      "titulo": "Dados de saúde escondidos",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
+    },
+    {
+      "rf": "RF-BKO-VISAO-004",
+      "cenario": "C03",
+      "titulo": "Saúde e exercícios",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
+    },
+    {
+      "rf": "RF-BKO-VISAO-004",
+      "cenario": "C04",
+      "titulo": "Só leitura",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
+    },
+    {
+      "rf": "RF-BKO-VISAO-004",
+      "cenario": "C05",
+      "titulo": "Conteúdo de conversa nunca aparece",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
+    },
+    {
+      "rf": "RF-BKO-VISAO-005",
+      "cenario": "C01",
+      "titulo": "Revelar",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
+    },
+    {
+      "rf": "RF-BKO-VISAO-005",
+      "cenario": "C02",
+      "titulo": "Dependente",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
+    },
+    {
+      "rf": "RF-BKO-VISAO-005",
+      "cenario": "C03",
+      "titulo": "Papel Leitura",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
+    },
+    {
+      "rf": "RF-BKO-VISAO-005",
+      "cenario": "C04",
+      "titulo": "Prazo vencido",
+      "plataforma": "web",
+      "situacao": "nao-coberto",
+      "motivo": "tempo",
+      "nota": "O dado revelado some em 30 minutos; o teste do painel e os dos serviços cobrem com o prazo curto."
+    },
+    {
+      "rf": "RF-BKO-VISAO-006",
+      "cenario": "C01",
+      "titulo": "Eventos da família",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
+    },
+    {
+      "rf": "RF-BKO-VISAO-006",
+      "cenario": "C02",
+      "titulo": "Ações da equipe",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
+    },
+    {
+      "rf": "RF-BKO-VISAO-006",
+      "cenario": "C03",
+      "titulo": "Filtro",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
+    },
+    {
+      "rf": "RF-BKO-VISAO-006",
+      "cenario": "C04",
+      "titulo": "Sem conteúdo sensível",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "06-atender-uma-familia"
+    }
+  ]
+}

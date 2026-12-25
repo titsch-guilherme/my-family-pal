@@ -44,6 +44,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -116,7 +117,9 @@ import androidx.compose.ui.platform.LocalDensity
 
 private fun toneIcon(tone: MfpTone): ImageVector = when (tone) {
     MfpTone.Success -> MfpGlyphs.CheckCircle
-    MfpTone.Warning, MfpTone.Danger -> MfpIcons.Alert
+    // mfp-banner--warning draws the rounded triangle; danger keeps the circle.
+    MfpTone.Warning -> MfpGlyphs.WarningRound
+    MfpTone.Danger -> MfpIcons.Alert
     MfpTone.Info, MfpTone.Neutral -> MfpGlyphs.Info
 }
 
@@ -247,17 +250,17 @@ fun MfpCheckboxCard(
  * touch area is 44 dp. `radio` makes it one choice of a group, drawn round: selecting it never unselects.
  */
 @Composable
-fun MfpCheckboxMark(checked: Boolean, label: String, onCheckedChange: (Boolean) -> Unit, modifier: Modifier = Modifier, radio: Boolean = false) {
+fun MfpCheckboxMark(checked: Boolean, label: String, onCheckedChange: (Boolean) -> Unit, modifier: Modifier = Modifier, radio: Boolean = false, enabled: Boolean = true) {
     Box(
         modifier
             .size(44.dp)
             .then(
-                if (radio) Modifier.selectable(checked, role = Role.RadioButton, onClick = { onCheckedChange(true) })
-                else Modifier.toggleable(checked, role = Role.Checkbox, onValueChange = onCheckedChange),
+                if (radio) Modifier.selectable(checked, enabled = enabled, role = Role.RadioButton, onClick = { onCheckedChange(true) })
+                else Modifier.toggleable(checked, enabled = enabled, role = Role.Checkbox, onValueChange = onCheckedChange),
             )
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
-    ) { MfpCheckboxBox(checked, enabled = true, shape = if (radio) CircleShape else RoundedCornerShape(7.dp)) }
+    ) { MfpCheckboxBox(checked, enabled, shape = if (radio) CircleShape else RoundedCornerShape(7.dp)) }
 }
 
 /** mfp-checkbox__box: 24 dp, 2 dp `border-control` border, radius 7, `bg-surface`; checked fills with the primary action. */
@@ -294,7 +297,8 @@ private fun RowScope.CheckboxText(label: String, description: String?, enabled: 
 
 /**
  * Estado vazio, de erro de tela ou de busca sem resultado: ilustração de 96 dp (ícone de 40 dp no par do módulo, ou
- * neutro), título em Fraunces, até duas frases e até duas ações empilhadas (largura máxima 320 dp).
+ * neutro), título em Fraunces, até duas frases e até duas ações empilhadas (largura máxima 320 dp). `heading`: o estado
+ * é a tela inteira e o título dele é o da tela. `details`: conteúdo próprio depois do texto ([MfpEmptyStateText]).
  */
 @Composable
 fun MfpEmptyState(
@@ -305,6 +309,8 @@ fun MfpEmptyState(
     tone: MfpTone = MfpTone.Neutral,
     module: MfpModule? = null,
     contentPadding: PaddingValues = PaddingValues(vertical = 32.dp, horizontal = 24.dp),
+    heading: Boolean = false,
+    details: (@Composable ColumnScope.() -> Unit)? = null,
     actions: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     val (bg, fg) = if (module != null) moduleColors(module) else toneColors(tone)
@@ -320,12 +326,19 @@ fun MfpEmptyState(
                 Icon(icon, contentDescription = null, tint = fg, modifier = Modifier.size(40.dp))
             }
         }
-        Text(title, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp))
-        if (body != null) Text(body, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.5.sp), color = MfpTheme.colors.textSecondary, textAlign = TextAlign.Center)
+        Text(title, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp).semantics { if (heading) heading() })
+        if (body != null) MfpEmptyStateText(body)
+        details?.invoke(this)
         if (actions != null) {
             Column(Modifier.padding(top = 8.dp).widthIn(max = 320.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) { actions(this) }
         }
     }
+}
+
+/** Parágrafo do estado vazio (15/22,5, `text-secondary`, centralizado). */
+@Composable
+fun MfpEmptyStateText(text: String, modifier: Modifier = Modifier) {
+    Text(text, modifier, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.5.sp), color = MfpTheme.colors.textSecondary, textAlign = TextAlign.Center)
 }
 
 // ---------------------------------------------------------------------------------------------- Field
@@ -381,6 +394,8 @@ fun MfpField(
      * field (surface and control border), not as the dimmed read-only one.
      */
     select: Boolean = false,
+    /** Capital letters the keyboard offers in a text field; by default one per word (names) or per sentence (long text). */
+    capitalization: KeyboardCapitalization? = null,
 ) {
     val c = MfpTheme.colors
     val dimmed = readOnly && !select
@@ -406,6 +421,8 @@ fun MfpField(
         val singleLine = kind != MfpFieldKind.LongText
         val shape = RoundedCornerShape(12.dp)
         val textColor = if (enabled) c.textPrimary else c.textDisabled
+        // mfp-field--leading: a 20 dp icon and the text 44 dp from the edge (Material leaves 50).
+        val lead = if (leadingIcon != null) Modifier.offset(x = (-6).dp) else Modifier
         // mfp-field__input: 48 dp (Material's OutlinedTextField has a 56 dp minimum), padding 0 14, 1.5 dp border, 16/1.4.
         BasicTextField(
             value = value,
@@ -430,8 +447,8 @@ fun MfpField(
                 MfpFieldKind.Decimal -> KeyboardOptions(keyboardType = KeyboardType.Decimal)
                 MfpFieldKind.Email -> KeyboardOptions(keyboardType = KeyboardType.Email)
                 MfpFieldKind.Search -> KeyboardOptions(keyboardType = KeyboardType.Text)
-                MfpFieldKind.Text -> KeyboardOptions(capitalization = KeyboardCapitalization.Words)
-                MfpFieldKind.LongText -> KeyboardOptions(capitalization = KeyboardCapitalization.Sentences)
+                MfpFieldKind.Text -> KeyboardOptions(capitalization = capitalization ?: KeyboardCapitalization.Words)
+                MfpFieldKind.LongText -> KeyboardOptions(capitalization = capitalization ?: KeyboardCapitalization.Sentences)
             }.copy(imeAction = imeAction),
             keyboardActions = if (onSubmit == null) KeyboardActions.Default else KeyboardActions(
                 onDone = { onSubmit() },
@@ -442,14 +459,14 @@ fun MfpField(
         ) { inner ->
             OutlinedTextFieldDefaults.DecorationBox(
                 value = value,
-                innerTextField = inner,
+                innerTextField = if (leadingIcon != null) ({ Box(lead) { inner() } }) else inner,
                 enabled = enabled,
                 singleLine = singleLine,
                 visualTransformation = VisualTransformation.None,
                 interactionSource = interaction,
                 isError = error != null,
-                placeholder = placeholder?.let { { Text(it, style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 22.4.sp), color = c.textSecondary) } },
-                leadingIcon = leadingIcon?.let { { Icon(it, contentDescription = null, tint = c.textSecondary) } },
+                placeholder = placeholder?.let { { Text(it, lead, style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 22.4.sp), color = c.textSecondary) } },
+                leadingIcon = leadingIcon?.let { { Icon(it, contentDescription = null, tint = c.textSecondary, modifier = Modifier.size(20.dp)) } },
                 trailingIcon = when {
                     trailing != null -> trailing
                     // mfp-field__unit: 14 from the edge; the number ends 56 from it (padding-right 56).

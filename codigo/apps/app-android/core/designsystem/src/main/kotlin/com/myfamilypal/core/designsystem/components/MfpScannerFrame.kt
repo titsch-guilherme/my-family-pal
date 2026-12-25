@@ -6,7 +6,6 @@ import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -30,6 +29,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -44,16 +44,19 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import kotlin.math.hypot
 
 // ScannerFrame (05-design/design-system/componentes/3-aprovado/ScannerFrame; `.mfp-scanner` of mfp-components.css).
 
 private val ScannerBg = Color(0xFF101412)
 private val ScannerGlow = Color(0xFF2B332F)
-private val ScannerLine = Color(0xFF9FC5A8)
+private val ScannerLine = Color(0xFFA9B38A) // --mfp-color-salvia-300
 
 /**
  * The barcode reader: the camera behind ([camera], drawn by the feature with CameraX), the frame with corners, the
@@ -82,7 +85,12 @@ fun MfpScannerFrame(
                 .weight(1f)
                 .fillMaxWidth()
                 .heightIn(min = 340.dp)
-                .background(Brush.radialGradient(0f to ScannerGlow, 0.7f to ScannerBg)),
+                .drawBehind {
+                    // radial-gradient(circle at 50% 45%): the CSS circle reaches the farthest corner.
+                    val center = Offset(size.width / 2, size.height * 0.45f)
+                    val radius = hypot(size.width / 2, size.height * 0.55f)
+                    drawRect(Brush.radialGradient(0f to ScannerGlow, 0.7f to ScannerBg, center = center, radius = radius))
+                },
             contentAlignment = Alignment.Center,
         ) {
             camera()
@@ -107,12 +115,19 @@ fun MfpScannerFrame(
         MfpTheme(darkTheme = true) {
             Row(
                 Modifier.fillMaxWidth().background(Color.Black.copy(alpha = 0.45f)).padding(16.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+                horizontalArrangement = ScannerBar,
                 verticalAlignment = Alignment.CenterVertically,
                 content = actions,
             )
         }
     }
+}
+
+/** `.mfp-scanner__bar`: the buttons at the two ends, never closer than 12 dp. */
+private object ScannerBar : Arrangement.Horizontal {
+    override val spacing = 12.dp
+    override fun Density.arrange(totalSize: Int, sizes: IntArray, layoutDirection: LayoutDirection, outPositions: IntArray) =
+        with(Arrangement.SpaceBetween) { arrange(totalSize, sizes, layoutDirection, outPositions) }
 }
 
 /** The four corners (28 dp each, 3 dp white, radius 14) and the reading line. */
@@ -121,7 +136,20 @@ private fun ScannerCorners(modifier: Modifier) {
     val context = LocalContext.current
     val animate = remember { Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f }
     val position by if (animate) {
-        rememberInfiniteTransition(label = "scan").animateFloat(0.15f, 0.85f, infiniteRepeatable(tween(2400, easing = LinearEasing), RepeatMode.Reverse), label = "line")
+        // Starts in the middle, where the prototype draws the line, then sweeps down, up and back (2.4 s each way).
+        rememberInfiniteTransition(label = "scan").animateFloat(
+            0.5f,
+            0.5f,
+            infiniteRepeatable(
+                androidx.compose.animation.core.keyframes {
+                    durationMillis = 4800
+                    0.85f at 1200 using LinearEasing
+                    0.15f at 3600 using LinearEasing
+                },
+                RepeatMode.Restart,
+            ),
+            label = "line",
+        )
     } else {
         remember { androidx.compose.runtime.mutableFloatStateOf(0.5f) }
     }

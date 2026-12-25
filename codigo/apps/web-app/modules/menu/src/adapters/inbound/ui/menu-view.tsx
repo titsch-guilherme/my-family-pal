@@ -5,19 +5,21 @@ import { getMemberPreferences, subscribeMemberPreferences } from '@mfp/web-navig
 import { Fragment, useSyncExternalStore } from 'react';
 import { Link } from 'react-router';
 import { isMet, servingOf, type Coverage, type MenuContext, type MenuMeal } from '../../../domain/menu.ts';
-import { foodPortion, kcalText, macroShares, mealName, memberName, servingText, servingUnit } from './format.ts';
+import { foodPortion, kcalText, macroShares, mealName, memberName, ownAmounts, servingText, servingUnit } from './format.ts';
 import { MoreIcon } from './icons.tsx';
 import { t } from './texts.ts';
 
 /** The units chosen by whoever uses the app: a food in grams shows in ounces in US (RN-ALI-ALIMENTO-011). */
-const unitsChoice = () => getMemberPreferences().preferences.units?.value ?? null;
+export const unitsChoice = () => getMemberPreferences().preferences.units?.value ?? null;
+/** Renders again when the units change: another tab, or the preferences read after the page opened. */
+export const useMemberUnits = () => useSyncExternalStore(subscribeMemberPreferences, unitsChoice, unitsChoice);
 
 /** Avatar tones in the family's order, as the prototype (G tone 1, M tone 2, L tone 4). */
 const TONES: readonly AvatarTone[] = [1, 2, 4, 3];
 export const toneOf = (context: MenuContext, memberId: string): AvatarTone => TONES[Math.max(0, context.members.findIndex((m) => m.memberId === memberId)) % TONES.length]!;
 
 export function FamilyMealCard({ meal, context, adjustTo }: { readonly meal: MenuMeal; readonly context: MenuContext; readonly adjustTo?: string | undefined }) {
-  useSyncExternalStore(subscribeMemberPreferences, unitsChoice, unitsChoice);
+  useMemberUnits();
   const bar = macroShares(meal.perServing);
   return (
     <MealCard
@@ -30,6 +32,7 @@ export function FamilyMealCard({ meal, context, adjustTo }: { readonly meal: Men
         const servings = servingOf(meal, m.memberId);
         return { name: m.displayName, servings: servingText(servings), tone: toneOf(context, m.memberId), label: t.menu.servingChip(m.displayName, servingText(servings), servingUnit(servings)) };
       })}
+      note={ownAmounts(meal.flexibleIngredients ?? [], context.memberId)}
       action={
         adjustTo ? (
           <Link to={adjustTo} className={iconButtonClass(undefined, undefined, 'mfp-meal-card__action')} aria-label={t.menu.adjustNamed(meal.recipeName)}>

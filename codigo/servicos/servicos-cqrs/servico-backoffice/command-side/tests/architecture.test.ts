@@ -16,7 +16,7 @@ const imports = (file: string): string[] =>
     (m) => `${m[1] ? 'type:' : ''}${m[2]}`,
   );
 
-const FORBIDDEN_IN_CORE = [/^fastify/, /^@fastify\//, /^@aws-sdk\//, /(^|\/)adapters\//, /(^|\/)main\//];
+const FORBIDDEN_IN_CORE = [/^fastify/, /^@fastify\//, /^@aws-sdk\//, /(^|\/)adapters\//, /(^|\/)main\//, /^@mfp\/admin-kit\/(aws|local)$/];
 
 describe('dependency rules (hexagonal)', () => {
   for (const layer of ['domain', 'application', 'ports']) {
@@ -28,25 +28,25 @@ describe('dependency rules (hexagonal)', () => {
             FORBIDDEN_IN_CORE.some((r) => r.test(bare)),
             `${file} importa ${spec}`,
           ).toBe(false);
-          // The kit index pulls in Fastify: only types from it; values come from the pure subpaths (errors/authz).
-          if (bare === '@mfp/service-kit') expect(spec.startsWith('type:'), `${file}: value import from the kit`).toBe(true);
+          // The index of each kit pulls in Fastify: only types from it; values come from the pure subpaths (errors/authz/core).
+          if (['@mfp/service-kit', '@mfp/admin-kit'].includes(bare)) expect(spec.startsWith('type:'), `${file}: value import from the kit`).toBe(true);
         }
       }
     });
   }
 
-  it('domain/ only depends on itself and on @mfp/service-kit/errors', () => {
+  it('domain/ only depends on itself and on the pure subpaths of the kits', () => {
     for (const file of files(join(SRC, 'domain'))) {
       for (const spec of imports(file)) {
-        expect(spec.startsWith('.') || spec === '@mfp/service-kit/errors', `${file} importa ${spec}`).toBe(true);
+        expect(spec.startsWith('.') || ['@mfp/service-kit/errors', '@mfp/admin-kit/core'].includes(spec.replace(/^type:/, '')), `${file} importa ${spec}`).toBe(true);
       }
     }
   });
 
-  it('only adapters/outbound/cognito and dynamodb import the AWS SDK', () => {
+  it('only adapters/outbound/cognito, dynamodb and s3 import the AWS SDK', () => {
     for (const file of files(SRC)) {
       const usesSdk = imports(file).some((s) => s.includes('@aws-sdk/'));
-      expect(usesSdk, file).toBe(['cognito', 'dynamodb'].some((dir) => file.includes(`adapters/outbound/${dir}/`)));
+      expect(usesSdk, file).toBe(['cognito', 'dynamodb', 's3'].some((dir) => file.includes(`adapters/outbound/${dir}/`)));
     }
   });
 });

@@ -17,7 +17,7 @@ private struct MemberPage<Value: Equatable & Sendable, Content: View, Dock: View
     var body: some View {
         FoodsPage(title: title, onBack: onBack, maxWidth: 560, snackbar: snackbar) {
             switch model.state {
-            case .loading: FoodsLoading()
+            case .loading: FoodsLoading(shape: .item, what: title)
             case .failed: FoodsLoadError { Task { await model.retry() } }
             case .ready(let s): content(s)
             }
@@ -40,11 +40,14 @@ private struct TargetsSplit: View {
     var body: some View {
         let s = splitOf(t)
         func g(_ v: Double?) -> String { v.map { "\(DiaryFmt.kcal($0)) g" } ?? "—" }
-        return MfpMacroSplit([
+        let rows = [
             MfpMacroSplitRow(.carbs, label: T.nutritionCarbs, percent: s.carbs, percentText: Fmt.percent(s.carbs), amount: g(t.carbsG)),
             MfpMacroSplitRow(.protein, label: T.nutritionProtein, percent: s.protein, percentText: Fmt.percent(s.protein), amount: g(t.proteinG)),
             MfpMacroSplitRow(.fat, label: T.nutritionFat, percent: s.fat, percentText: Fmt.percent(s.fat), amount: g(t.fatG)),
-        ], label: T.nutritionSplitLabel(String(s.carbs), String(s.protein), String(s.fat)))
+        ]
+        // The legend is drawn only: VoiceOver gets the grams of the target from the chart's label (DIV-1173).
+        let split = T.nutritionSplitLabel(String(s.carbs), String(s.protein), String(s.fat))
+        return MfpMacroSplit(rows, label: "\(split). \(rows.map { "\($0.label) \($0.amount)" }.joined(separator: ", "))")
     }
 }
 
@@ -137,9 +140,10 @@ struct TargetsEditView: View {
             }
             .disabled(form.map { $0.percentMode && $0.sum != 100 } ?? true)
         }
-        .onChange(of: model.current?.data.targets, initial: true) { _, t in
-            if form == nil, model.current != nil {
-                var f = TargetsForm(t)
+        // Watches the load, not the target: a member without one has nil before and after it (DIV-1303).
+        .onChange(of: model.current != nil, initial: true) {
+            if form == nil, let s = model.current {
+                var f = TargetsForm(s.data.targets)
                 if percentFirst { f.switchMode(toPercent: true) }
                 form = f
             }

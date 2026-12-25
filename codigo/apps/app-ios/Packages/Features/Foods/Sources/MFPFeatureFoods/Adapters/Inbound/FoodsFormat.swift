@@ -10,7 +10,8 @@ enum Fmt {
 
     /// Up to `digits` decimals, no trailing zeros ("2,5", "28", "0,3").
     static func num(_ value: Double, _ digits: Int = 1) -> String {
-        value.formatted(.number.precision(.fractionLength(0...digits)).locale(locale))
+        // Half goes up, as the web-app and the service; the default goes to the even neighbor (DIV-1166).
+        value.formatted(.number.precision(.fractionLength(0...digits)).rounded(rule: .toNearestOrAwayFromZero).locale(locale))
     }
 
     /// Grams on a list or legend: whole grams from 1 g, one decimal below ("25 g", "0,3 g").
@@ -44,13 +45,13 @@ enum Fmt {
     static func defaultMeasureName(_ value: String) -> String { kinds.contains(value) ? lower(measureKindName(value)) : value }
 
     /// "12 de nov" style short date of `createdAt`.
-    static func shortDate(_ iso: String) -> String {
+    static func shortDate(_ iso: String, timeZone: TimeZone = .current) -> String {
         let parser = ISO8601DateFormatter()
         parser.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
         guard let date = parser.date(from: iso) ?? ISO8601DateFormatter().date(from: iso) else { return iso }
         let f = DateFormatter()
         f.locale = locale
-        f.timeZone = TimeZone(identifier: "UTC")
+        f.timeZone = timeZone
         f.dateFormat = pt ? "d 'de' MMM" : "MMM d"
         return f.string(from: date).replacingOccurrences(of: ".", with: "")
     }
