@@ -3307,21 +3307,21 @@
     {
       "rf": "RF-ALI-DIARIO-009",
       "cenario": "C03",
-      "titulo": "Favoritos são de cada membro",
+      "titulo": "Favoritos são da família",
       "plataforma": "and",
       "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-DIARIO-009",
       "cenario": "C03",
-      "titulo": "Favoritos são de cada membro",
+      "titulo": "Favoritos são da família",
       "plataforma": "ios",
       "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-DIARIO-009",
       "cenario": "C03",
-      "titulo": "Favoritos são de cada membro",
+      "titulo": "Favoritos são da família",
       "plataforma": "web",
       "situacao": "a-cobrir"
     },

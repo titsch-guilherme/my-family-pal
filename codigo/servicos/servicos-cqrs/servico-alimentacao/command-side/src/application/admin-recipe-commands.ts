@@ -2,23 +2,16 @@
 
 import type { AuditChange } from '@mfp/admin-kit/core';
 import type { Ingredient, Recipe } from '../domain/recipe.ts';
+import { MEAL_NAMES } from './admin-texts.ts';
 import { mirrorOf, type Change, type Described } from './admin-mirror.ts';
 import { recipeCommands, type CreateRecipeBody, type RecipeDeps, type RecipeRef, type UpdateRecipeBody } from './recipe-commands.ts';
 
-const MEAL_NAMES: Readonly<Record<string, string>> = {
-  breakfast: 'café da manhã',
-  lunch: 'almoço',
-  afternoon_snack: 'lanche da tarde',
-  dinner: 'jantar',
-  late_snack: 'lanche da noite',
-};
-
 const BASE_MEASURES: ReadonlySet<string> = new Set(['gram', 'milliliter']);
 
-/** With the measure, when it is not the gram or milliliter itself: changing only the measure is a change too. */
-const amountOf = ({ name, measureId, measureName, quantity, baseAmount, baseUnit }: Ingredient) => {
+/** With the measure, when it is not the gram or milliliter itself: changing only the measure or the mark is a change too. */
+const amountOf = ({ name, measureId, measureName, quantity, baseAmount, baseUnit, flexible }: Ingredient) => {
   const base = `${baseAmount.toLocaleString('pt-BR')} ${baseUnit}`;
-  return `${name}: ${BASE_MEASURES.has(measureId) ? base : `${quantity.toLocaleString('pt-BR')} ${measureName} (${base})`}`;
+  return `${name}: ${BASE_MEASURES.has(measureId) ? base : `${quantity.toLocaleString('pt-BR')} ${measureName} (${base})`}${flexible ? ', flexível' : ''}`;
 };
 
 /** Only the ingredients that differ, as they were and as they are. */
@@ -29,7 +22,7 @@ const ingredientChange = (before: Recipe, after: Recipe): AuditChange[] => {
   return gone.length + added.length > 0 ? [{ field: 'ingredients', before: gone, after: added }] : [];
 };
 
-const mealsOf = ({ meals }: Recipe) => meals.map((meal) => MEAL_NAMES[meal] ?? meal).join(', ');
+const mealsOf = ({ meals }: Recipe) => meals.map((meal) => MEAL_NAMES[meal]).join(', ');
 
 /** The method is long text: the trail only keeps that it changed. */
 const changesOf = (before: Recipe, after: Recipe): AuditChange[] => [

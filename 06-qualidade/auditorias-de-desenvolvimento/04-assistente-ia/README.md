@@ -11,7 +11,7 @@ Gerado por `auditoria_dev.py auditar 04-assistente-ia` (não edite à mão). Pro
 
 | Data | Commit | RFs completos | Cenários ok | Capturas | Relatório |
 |---|---|---|---|---|---|
-| 2026-12-24 | `f83b833d8` | 0/60 | 33/303 | 144 | [2026-12-24-auditoria-dev.html](2026-12-24-auditoria-dev.html) |
+| 2026-12-24 | `b6dff8e8ec` | 0/60 | 48/303 | 404 | [2026-12-24-auditoria-dev.html](2026-12-24-auditoria-dev.html) |
 | 2026-12-23 | `c848d78e` | 0/60 | 9/303 | 0 | [2026-12-23-auditoria-dev.html](2026-12-23-auditoria-dev.html) |
 
 Arquivos: `config.json` (suítes de teste), `roteiro-de-captura.json` (o que capturar), `capturas.json` (manifesto do que foi capturado), `historico.json`. As imagens ficam em `my-family-pal-screenshots/` (DEC-602) e o XML de testes em `_local/`, tudo fora do git (ADR-0043).

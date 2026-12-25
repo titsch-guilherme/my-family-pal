@@ -1,7 +1,7 @@
 ---
 id: ARQ-COMP-API-AGENTE
 status: proposto
-deriva_de: [AGENTS.md, 01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente, 03-arquitetura/01-sistema/09-modulos-e-camadas, ADR-0007, ADR-0016, ADR-0017, ADR-0024, ADR-0033, ADR-0072, DEC-1001]
+deriva_de: [AGENTS.md, 01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente, 03-arquitetura/01-sistema/09-modulos-e-camadas, ADR-0007, ADR-0016, ADR-0017, ADR-0024, ADR-0033, ADR-0072, DEC-1001, DEC-1443]
 afeta: [api-agente]
 atualizado: 2026-12-24
 ---
@@ -98,9 +98,13 @@ Modelo, limites e cotas são configuração: [variáveis do serviço](../../../c
 
 **Aviso de emergência** (`RN-IA-LIMITES-017`): vem de uma lista de expressões em português e inglês (`domain/emergency.ts`), nunca do modelo, e aparece mesmo quando o pedido é recusado ou falha.
 
+**Conversa longa** (`RNF-AGENTE-CUSTOS-002`): as últimas 20 mensagens vão inteiras para o modelo. Das 60 anteriores vai um resumo de até 2.500 caracteres, montado pelo serviço sem chamar o modelo: o que a pessoa pediu, cortado em 160 caracteres, e o que foi feito, pelo título dos cartões. O que o filtro de conteúdo recusou fica fora, e se não couber tudo saem os pedidos mais antigos.
+
+**Falta de permissão** (`RF-IA-CONVERSA-007`): quando os dados do cartão já mostram que o serviço recusaria a ação (remover outro adulto sem ser administrador, mudar o nome de outro adulto), a pessoa é avisada na hora, sem cartão. Quem decide continua sendo o serviço.
+
 **Modo treino** (`RF-IA-TREINO-*`, ADR-0065): com o `sessionContext`, o prompt ganha as instruções do treino e as ações valem para a sessão que está na tela. Sessão no serviço: o agente chama os commands de saúde. Sessão no aparelho: ele devolve um `session_action`, e quem grava é o app.
 
-As ações disponíveis estão na [situação do serviço](../../../codigo/servicos/api-agente/README.md#situação). Ainda não entram: cartões de consulta e o resumo do que passa das 20 últimas mensagens.
+As ações disponíveis estão na [situação do serviço](../../../codigo/servicos/api-agente/README.md#situação).
 
 ## Autenticação e autorização
 
@@ -130,11 +134,17 @@ Sem cache de dados de domínio (sempre consulta os serviços). Estado: históric
 | Registro de ação | `PK=USER#<userId>#ACTIONS`, `SK=<actionId>`; com membro-alvo, também em `PK=FAMILY#<familyId>#MEMBER#<memberId>#ACTIONS` | `ttl` de 365 dias; a tela mostra 90. A segunda chave é a do responsável pelo dependente. Apagar conversas não o alcança |
 | Leitura de dado de outro membro | As mesmas chaves, com `#LOOKUPS` | `ttl` de 365 dias. Nenhuma tela lista. A cópia imutável na conta de segurança (`RNF-OBS-007`) entra com a infraestrutura |
 | Uso por pessoa | `PK=USER#<userId>`, `SK=USAGE#<minuto ou dia em UTC>` | `ttl` de 2 dias. Contador de pedidos |
-| Custo por família | `PK=FAMILY#<familyId>`, `SK=USAGE#<AAAA-MM>` | `ttl` de 400 dias. Em milionésimos de dólar, no mês em UTC |
+| Uso por família | `PK=FAMILY#<familyId>`, `SK=USAGE#<AAAA-MM>` | `ttl` de 400 dias. Custo em milionésimos de dólar, no mês em UTC, pedidos cortados por limite e nome da família. Índice `byMonth` (`usageMonth` + `PK`), que só tem estes itens |
+| Cortes por dia | `PK=USAGE#CUTS`, `SK=<AAAA-MM-DD>` | `ttl` de 40 dias. Pedidos cortados por limite, de todas as famílias |
+| Teto e limites em vigor | `PK=SETTINGS`, `SK=USAGE` | Lido a cada pedido. `version` impede que uma mudança apague outra |
+| Histórico de teto e limites | `PK=SETTINGS#CHANGES`, `SK=<changeId>#<campo>` | Sem `ttl` |
+| Resposta de um command de gestão | `PK=IDEMPOTENCY#<operatorId>`, `SK=<chave>` | Com `ttl`; gravada na transação da mudança |
 
-A conversa que a pessoa envia à equipe ao avaliar fica em outra tabela, `mfp-<env>-agente-shared` (`PK=USER#<userId>`, `SK=SHARED#<messageId>`, `ttl` de 30 dias), para que quem a leia não alcance as outras conversas (ADR-0053, item 5). Ela também sai com a conversa e com a conta.
+A conversa que a pessoa envia à equipe ao avaliar fica em outra tabela, `mfp-<env>-agente-shared` (`PK=USER#<userId>`, `SK=SHARED#<messageId>`, `ttl` de 30 dias), para que quem a leia não alcance as outras conversas (ADR-0053, item 5). Ela também sai com a conversa e com a conta. Nenhuma função lê o conteúdo: a permissão delas só busca as chaves e o `conversationId`, para achar o que apagar, e não deixa a gravação nem a exclusão devolverem o item.
 
-Quando a conta é excluída (`EVT-UserAccountDeleted`), a reação `account-erasure` (fila com DLQ e Lambda própria) apaga tudo o que está em `USER#<userId>` e as mensagens das conversas (`RN-IDF-AUTH-010`, `RN-IA-CONVERSA-010`). O registro de ações é auditoria: fica até o `ttl` dele (`RN-IA-LIMITES-010`). O custo por família não identifica a pessoa.
+Quando a conta é excluída (`EVT-UserAccountDeleted`), a reação `account-erasure` (fila com DLQ e Lambda própria) apaga tudo o que está em `USER#<userId>` e as mensagens das conversas (`RN-IDF-AUTH-010`, `RN-IA-CONVERSA-010`). O registro de ações é auditoria: fica até o `ttl` dele (`RN-IA-LIMITES-010`). O uso por família fica. Quando a família é excluída (`EVT-FamilyDeleted`), a mesma reação apaga o nome dela dos itens de uso, e o painel mostra o id (`DEC-1443`).
+
+**Gestão pelo backoffice:** duas Lambdas próprias, ligadas à API de gestão (ADR-0061). Leem o índice `byMonth`, os cortes e os ajustes, e só a de commands grava, nos ajustes. Não alcançam conversas nem o registro de ações. A função do chat tem uma negação explícita de escrita nos ajustes, para que nada do que o modelo peça os mude.
 
 Retenção de 90 dias: a leitura já esconde o que venceu; o TTL apaga depois.
 

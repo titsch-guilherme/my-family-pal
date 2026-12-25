@@ -8,7 +8,7 @@ import type { AnswerEvent, Conversation, Message, MessagePart, Resolution } from
 const PATH = '/agent/v1';
 /** Most items the contracts give at a time. Both lists cover 90 days, so the pages are few. */
 const PAGE = 50;
-const DRAWN: ReadonlySet<string> = new Set<MessagePart['type']>(['text', 'tool_status', 'result_card', 'notice', 'confirmation', 'proposal', 'choice', 'attachment']);
+const DRAWN: ReadonlySet<string> = new Set<MessagePart['type']>(['text', 'tool_status', 'result_card', 'notice', 'confirmation', 'proposal', 'choice', 'attachment', 'view_card', 'session_action']);
 
 const isDrawn = (part: MessagePart): boolean => DRAWN.has(part.type) || (part.type === 'device_action' && (part.action === 'open_screen' || part.action === 'pick_photo'));
 /** Most time to send a photo, on a slow connection. */
@@ -83,7 +83,7 @@ export function createHttpAssistantGateway(http: StreamingHttpClient, upload: ty
 
     async conversation(conversationId, options) {
       const { data } = await http
-        .request<{ readonly conversationId: string; readonly messages: readonly Message[] }>({
+        .request<{ readonly conversationId: string; readonly messages: ReadonlyArray<Message & { readonly inputMode?: 'text' | 'voice' }> }>({
           method: 'GET',
           path: `${PATH}/queries/GetConversation`,
           query: { conversationId },
@@ -94,7 +94,14 @@ export function createHttpAssistantGateway(http: StreamingHttpClient, upload: ty
         });
       return {
         conversationId: data.conversationId,
-        messages: data.messages.map(({ messageId, role, state, parts, rating }) => ({ messageId, role, state, parts: parts.map(partOf), ...(rating ? { rating } : {}) })),
+        messages: data.messages.map(({ messageId, role, state, parts, rating, inputMode }) => ({
+          messageId,
+          role,
+          state,
+          parts: parts.map(partOf),
+          ...(rating ? { rating } : {}),
+          ...(inputMode === 'voice' ? { dictated: true } : {}),
+        })),
       } satisfies Conversation;
     },
 

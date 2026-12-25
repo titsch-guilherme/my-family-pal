@@ -8,7 +8,7 @@ import type { LibraryGateway } from '../domain/library-gateway.ts';
 import { resumeWorkout } from '../domain/session-pause.ts';
 import { lastNoteOf, suggestLoad, type LoadSuggestion } from '../domain/load-suggestion.ts';
 import type { Member } from '../domain/workouts.ts';
-import { afterLog, isFinished, logSet, withWorkoutSupersets, weighted, type ActiveSession, type FinishOptions, type SessionExercise, type SessionSet } from '../domain/session.ts';
+import { afterLog, isFinished, logSet, withWorkoutSupersets, weighted, type ActiveSession, type FinishOptions, type SessionExercise, type SessionProgress, type SessionSet } from '../domain/session.ts';
 import type { SessionDevice } from '../domain/session-device.ts';
 import type { SessionGateway } from '../domain/session-gateway.ts';
 import type { Call } from '../domain/household-gateway.ts';
@@ -71,7 +71,7 @@ export const ENDED_HOLD_MS = 30_000;
 
 export function createSessionUseCases(session: SessionGateway, library: LibraryGateway, household: HouseholdGateway, device: SessionDevice) {
   const iso = () => new Date(household.now()).toISOString();
-  const end = <R>(s: ActiveSession, result: R): R => {
+  const end = <R>(s: Pick<ActiveSession, 'sessionId' | 'memberId'>, result: R): R => {
     ended.set(s.sessionId, household.now() + ENDED_HOLD_MS);
     started.delete(s.memberId);
     return result;
@@ -82,18 +82,23 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
     if (mine?.session.sessionId === s.sessionId) started.set(s.memberId, { ...mine, session: s });
     return s;
   };
+  /** A read after the changes on their way, without a session ended here and with one started here (projection behind). */
+  async function settled<S extends SessionProgress>(memberId: string, read: () => Promise<S | null>): Promise<S | ActiveSession | null> {
+    await saving.get(memberId);
+    const found = await read();
+    if (found) return (ended.get(found.sessionId) ?? 0) > household.now() ? null : found;
+    const mine = started.get(memberId);
+    return mine && mine.until > household.now() ? mine.session : null;
+  }
   return {
     getHousehold: household.getHousehold,
     now: () => household.now(),
     device,
 
-    async getActiveSession(memberId: string, call?: Call): Promise<ActiveSession | null> {
-      await saving.get(memberId);
-      const read = await session.getActiveSession(memberId, call);
-      if (read) return (ended.get(read.sessionId) ?? 0) > household.now() ? null : read;
-      const mine = started.get(memberId);
-      return mine && mine.until > household.now() ? mine.session : null;
-    },
+    getActiveSession: (memberId: string, call?: Call): Promise<ActiveSession | null> => settled(memberId, () => session.getActiveSession(memberId, call)),
+
+    /** The session in progress for the screens that only point to it (Treinos, the card "Continuar"). */
+    getSessionProgress: (memberId: string, call?: Call): Promise<SessionProgress | null> => settled<SessionProgress>(memberId, () => session.getSessionProgress(memberId, call)),
 
     /** Runs the changes of a member's session one after the other (each one starts from what the previous one saved). */
     inOrder<T>(memberId: string, task: () => Promise<T>): Promise<T> {
@@ -156,7 +161,7 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
     /** RF-SAU-EXECUCAO-008: saves (idempotent by session); offline it stays "Não sincronizada" (RF-SAU-EXECUCAO-009). */
     finish: async (s: ActiveSession, options: Omit<FinishOptions, 'finishedAt'>) => end(s, await session.finishSession(s, { ...options, finishedAt: iso() })),
 
-    discard: async (s: ActiveSession) => end(s, await session.discardSession(s)),
+    discard: async (s: Pick<ActiveSession, 'sessionId' | 'memberId'>) => end(s, await session.discardSession(s)),
 
     /** Saved or discarded in this visit: the answer of a change still on its way must not bring it back to the screen. */
     hasEnded: (s: ActiveSession): boolean => ended.has(s.sessionId),
@@ -179,6 +184,10 @@ export function createSessionUseCases(session: SessionGateway, library: LibraryG
         return true;
       }
     },
+
+    /** RF-SAU-EXECUCAO-017: the summary of a workout already saved, and taking its changes to the workout. */
+    savedSession: session.getSavedSession,
+    takeToWorkout: session.takeToWorkout,
 
     /** Name of a workout of the library (the conflict dialog of RF-SAU-EXECUCAO-001 C04); null when unknown. */
     async workoutName(workoutId: string): Promise<string | null> {

@@ -1,6 +1,6 @@
 // HTTP adapter of SessionGateway (health service, @mfp/contracts health): QRY-GetActiveWorkoutSession,
 // CMD-StartWorkoutSession, CMD-LogWorkoutSet, CMD-UpdateWorkoutSessionDraft, CMD-FinishWorkoutSession,
-// CMD-DiscardWorkoutSession, QRY-GetExerciseHistory, QRY-SearchExercises, QRY-GetExercise and QRY-ListPersonalRecords
+// CMD-DiscardWorkoutSession, QRY-GetWorkoutSessionSummary, CMD-UpdateWorkoutFromSession, QRY-GetExerciseHistory, QRY-SearchExercises, QRY-GetExercise and QRY-ListPersonalRecords
 // (what the screen needs from the library). The exercise on screen and the rest are device state (localStorage):
 // the contract does not carry them (RF-SAU-EXECUCAO-009). Nothing of the workout itself (sets, loads, notes) is kept in
 // the browser (RN-SAU-EXECUCAO-010, ADR-0038, cr01 SAU-007): the draft lives in the service, and the draft revision
@@ -12,7 +12,7 @@ import type { Call } from '../../domain/household-gateway.ts';
 import type { LibraryGateway } from '../../domain/library-gateway.ts';
 import { pausedMs } from '../../domain/session-pause.ts';
 import { previousBest, type PreviousBest } from '../../domain/exercises.ts';
-import { isDone, withPreviousBest, type ActiveSession, type FinishResult, type SessionExercise, type SessionSet } from '../../domain/session.ts';
+import { doneSets, isDone, recordCount, setsOfRecords, withPreviousBest, type ActiveSession, type FinishResult, type SavedSession, type SessionExercise, type SessionProgress, type SessionSet } from '../../domain/session.ts';
 import type { ExerciseChoice, SessionGateway } from '../../domain/session-gateway.ts';
 import type { DoneSet, Equipment, ExerciseHistoryItem, LogType, Muscle, PersonalRecord, PlanView, Workout } from '../../domain/workouts.ts';
 import { createHealthCalls } from './health-calls.ts';
@@ -46,6 +46,28 @@ interface WireSession {
   /** Pause of the workout; absent in answers of an older service. */
   readonly pausedSeconds?: number;
   readonly pausedAt?: string | null;
+}
+/** Result of QRY-GetWorkoutSessionSummary; the last two are absent in answers of an older service. */
+interface WireSavedSession {
+  readonly sessionId: string;
+  readonly memberId: string;
+  readonly workoutName?: string | null;
+  readonly performedAt: string;
+  readonly durationMinutes: number;
+  readonly setCount: number;
+  readonly volumeKg: number;
+  readonly musclesPrimary: ReadonlyArray<Muscle>;
+  readonly musclesSecondary: ReadonlyArray<Muscle>;
+  readonly records: ReadonlyArray<Pick<PersonalRecord, 'exerciseId' | 'kind'>>;
+  readonly exercises: ReadonlyArray<WireExercise>;
+  readonly workoutChanges?: {
+    readonly swaps: ReadonlyArray<{ readonly from: string; readonly to: string }>;
+    readonly rests: ReadonlyArray<{ readonly exerciseName: string; readonly restSeconds: number }>;
+    readonly supersets: ReadonlyArray<ReadonlyArray<string>>;
+    readonly other: boolean;
+    readonly loadsDiffer: boolean;
+  };
+  readonly canSaveAsWorkout?: boolean;
 }
 interface WireExerciseDetail {
   readonly exerciseId: string;
@@ -120,6 +142,9 @@ const wireExercises = (s: ActiveSession) =>
 const isStale = (e: unknown): boolean =>
   typeof e === 'object' && e !== null && (e as { status?: number }).status === 409 && (e as { problem?: { code?: string } }).problem?.code === 'stale-draft';
 
+const isWorkoutChanged = (e: unknown): boolean =>
+  typeof e === 'object' && e !== null && (e as { status?: number }).status === 409 && (e as { problem?: { code?: string } }).problem?.code === 'workout-changed';
+
 const isOffline = (e: unknown): boolean => e instanceof TypeError || (typeof e === 'object' && e !== null && (e as { status?: number }).status === 0);
 
 /** Runs [task] at the next `online` event of the page, once; a failure waits for the next one. */
@@ -184,36 +209,10 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
     });
   }
 
-  async function toSession(w: WireSession, call?: Call): Promise<ActiveSession> {
-    const device = forgetLegacy(w.sessionId, readDevice(w.sessionId));
-    const best = await bests(w.memberId, call);
-    const exercises = await Promise.all(
-      w.exercises.map(async (e, i): Promise<SessionExercise> => {
-        const d = await detail(e.exerciseId, call);
-        const sets = [...e.sets].sort((a, b) => a.setIndex - b.setIndex).map(({ setIndex: _i, ...s }) => s);
-        const b = best.get(e.exerciseId);
-        const swapped = device.swapped?.[i];
-        const exercise: SessionExercise = {
-          exerciseId: e.exerciseId,
-          exerciseName: e.exerciseName ?? d?.name ?? e.exerciseId,
-          logType: d?.logType ?? 'weight_reps',
-          equipment: d?.equipment ?? 'other',
-          primaryMuscles: d?.primaryMuscles ?? [],
-          secondaryMuscles: d?.secondaryMuscles ?? [],
-          sets,
-          restSeconds: e.restSeconds ?? DEFAULT_REST,
-          supersetGroup: e.supersetGroup ?? null,
-          ...(e.note ? { note: e.note } : {}),
-          ...(e.skipped ? { skipped: true } : {}),
-          ...(swapped ? { swappedFrom: swapped } : {}),
-          ...device.changed?.[i],
-          ...(b ? { best: b } : {}),
-          ...(b?.oneRmKg ? { oneRm: { kg: b.oneRmKg, fromLastSession: true } } : {}),
-        };
-        // With a set already done the summary counts records, without the exercise ever being on screen here.
-        return sets.some(isDone) ? withPreviousBest(exercise, await bestBefore(w.sessionId, w.memberId, e.exerciseId)) : exercise;
-      }),
-    );
+  const setsOf = (e: WireExercise): SessionSet[] => [...e.sets].sort((a, b) => a.setIndex - b.setIndex).map(({ setIndex: _i, ...s }) => s);
+
+  /** The session as the service has it, with this device's state (exercise on screen, rest). */
+  function toProgress(w: WireSession, device: DeviceState): SessionProgress {
     return {
       sessionId: w.sessionId,
       memberId: w.memberId,
@@ -221,7 +220,7 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
       workoutName: w.workoutName ?? null,
       startedAt: w.startedAt,
       lastActivityAt: w.lastActivityAt,
-      exercises,
+      exercises: w.exercises.map((e) => ({ exerciseId: e.exerciseId, sets: setsOf(e), ...(e.skipped ? { skipped: true } : {}) })),
       ...(w.note ? { note: w.note } : {}),
       recordedBy: w.recordedBy,
       stale: w.stale,
@@ -233,6 +232,47 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
       pausedAt: w.pausedAt ?? null,
       ...(device.regrouped ? { regrouped: true } : {}),
     };
+  }
+
+  const deviceOf = (w: WireSession): DeviceState => forgetLegacy(w.sessionId, readDevice(w.sessionId));
+
+  /** An exercise of the service with what the screen needs of the library. */
+  async function described(e: WireExercise, call?: Call): Promise<SessionExercise> {
+    const d = await detail(e.exerciseId, call);
+    return {
+      exerciseId: e.exerciseId,
+      exerciseName: e.exerciseName ?? d?.name ?? e.exerciseId,
+      logType: d?.logType ?? 'weight_reps',
+      equipment: d?.equipment ?? 'other',
+      primaryMuscles: d?.primaryMuscles ?? [],
+      secondaryMuscles: d?.secondaryMuscles ?? [],
+      sets: setsOf(e),
+      restSeconds: e.restSeconds ?? DEFAULT_REST,
+      supersetGroup: e.supersetGroup ?? null,
+      ...(e.note ? { note: e.note } : {}),
+      ...(e.skipped ? { skipped: true } : {}),
+    };
+  }
+
+  async function toSession(w: WireSession, call?: Call): Promise<ActiveSession> {
+    const device = deviceOf(w);
+    const best = await bests(w.memberId, call);
+    const exercises = await Promise.all(
+      w.exercises.map(async (e, i): Promise<SessionExercise> => {
+        const b = best.get(e.exerciseId);
+        const swapped = device.swapped?.[i];
+        const exercise: SessionExercise = {
+          ...(await described(e, call)),
+          ...(swapped ? { swappedFrom: swapped } : {}),
+          ...device.changed?.[i],
+          ...(b ? { best: b } : {}),
+          ...(b?.oneRmKg ? { oneRm: { kg: b.oneRmKg, fromLastSession: true } } : {}),
+        };
+        // With a set already done the summary counts records, without the exercise ever being on screen here.
+        return exercise.sets.some(isDone) ? withPreviousBest(exercise, await bestBefore(w.sessionId, w.memberId, e.exerciseId)) : exercise;
+      }),
+    );
+    return { ...toProgress(w, device), exercises };
   }
 
   /** Position and name of the plan's next workout (the snackbar "Próximo: Dia 3, Pernas 1"); null when unknown. */
@@ -263,6 +303,10 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
       const { session } = await get<{ session: WireSession | null }>('GetActiveWorkoutSession', { memberId }, call);
       if (session) return toSession(session, call);
       return null;
+    },
+    async getSessionProgress(memberId, call) {
+      const { session } = await get<{ session: WireSession | null }>('GetActiveWorkoutSession', { memberId }, call);
+      return session ? toProgress(session, deviceOf(session)) : null;
     },
     async previewSession(memberId, workoutId, call) {
       const w = await get<Pick<Workout, 'name' | 'exercises'>>('GetWorkout', { workoutId }, call);
@@ -342,6 +386,48 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
     async discardSession(session) {
       await send('DiscardWorkoutSession', { sessionId: session.sessionId });
       writeDevice(session.sessionId, null);
+    },
+    async getSavedSession(sessionId, call): Promise<SavedSession> {
+      const w = await get<WireSavedSession>('GetWorkoutSessionSummary', { sessionId }, call);
+      const changes = w.workoutChanges;
+      const exercises = await Promise.all(
+        w.exercises.map(async (wire): Promise<SessionExercise> => {
+          const e = await described(wire, call);
+          const from = changes?.swaps.find((x) => x.to === e.exerciseName)?.from;
+          return {
+            ...e,
+            records: setsOfRecords(e.sets, w.records.filter((r) => r.exerciseId === e.exerciseId).map((r) => r.kind)),
+            // The service names the exercise that left the workout; its id is not needed to read.
+            ...(from ? { swappedFrom: { exerciseId: '', exerciseName: from } } : {}),
+          };
+        }),
+      );
+      return {
+        sessionId: w.sessionId,
+        memberId: w.memberId,
+        workoutName: w.workoutName ?? null,
+        performedAt: w.performedAt,
+        summary: {
+          durationMinutes: w.durationMinutes,
+          setCount: w.setCount,
+          volumeKg: w.volumeKg,
+          recordCount: recordCount({ exercises }),
+          musclesPrimary: w.musclesPrimary,
+          musclesSecondary: w.musclesSecondary,
+          exercises: exercises.filter((e) => doneSets(e) > 0),
+        },
+        changes: changes ? { ...changes, rests: changes.rests.map((r) => ({ name: r.exerciseName, seconds: r.restSeconds })) } : null,
+        canSaveAsWorkout: w.canSaveAsWorkout ?? false,
+      };
+    },
+    async takeToWorkout(sessionId, take) {
+      try {
+        await send('UpdateWorkoutFromSession', { sessionId, ...take });
+        return 'updated';
+      } catch (e) {
+        if (isWorkoutChanged(e)) return 'changed';
+        throw e;
+      }
     },
     exerciseHistory: history,
     async exerciseChoices(memberId, exerciseId, text, call): Promise<ReadonlyArray<ExerciseChoice>> {

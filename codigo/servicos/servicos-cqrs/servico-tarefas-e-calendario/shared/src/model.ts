@@ -69,6 +69,12 @@ interface Doc {
   readonly version: number;
 }
 
+export interface LastOccurrence {
+  readonly key: string;
+  /** Its cycle ends on this date: from then on it does not hold back the next one. */
+  readonly closesOn: string;
+}
+
 export interface TaskSeries extends Doc {
   readonly kind: 'TASK';
   readonly type: TaskType;
@@ -86,6 +92,8 @@ export interface TaskSeries extends Doc {
   readonly endsBefore: string | null;
   /** Members who left the series by an edit "for one member only": no occurrence for them on or after the date. */
   readonly memberEnds: Readonly<Record<string, string>>;
+  /** A chore that goes on from another series: the last occurrence there of each slot (member, `open` or `rotation`). */
+  readonly continues?: Readonly<Record<string, LastOccurrence>>;
   /** Changes to one occurrence only, by its key without the series id (`slotOf`). */
   readonly exceptions: Readonly<Record<string, OneTimeChange>>;
   /** After completion only: the open occurrence of each slot (member, `open` or `rotation`). */
@@ -132,13 +140,39 @@ export interface DayCompleted extends Doc {
   readonly completedAt: string;
 }
 
+/** A task kept to be created again (RN-TAR-MODELO-001): no date, no members. */
+export interface TaskTemplate extends Doc {
+  readonly kind: 'TEMPLATE';
+  readonly type: TaskType;
+  readonly title: string;
+  readonly icon: string | null;
+  readonly description: string | null;
+  readonly recurrence: Recurrence | null;
+  readonly dayParts: ReadonlyArray<DayPart>;
+  /** `HH:MM` to suggest, not an instant. */
+  readonly localTime: string | null;
+  /** Out of the box: only the id and the version stay. */
+  readonly deleted: boolean;
+  readonly createdBy: string;
+  readonly createdAt: string;
+  readonly updatedBy: string;
+  readonly updatedAt: string;
+}
+
 export interface DocMap {
   readonly TASK: TaskSeries;
   readonly MARK: TaskMark;
   readonly DAYDONE: DayCompleted;
+  readonly TEMPLATE: TaskTemplate;
 }
 export type DocKind = keyof DocMap;
 export type AnyDoc = DocMap[DocKind];
+
+/** Whether an operator blocked an account or a family (RN-BKO-ACAO-003), with a delivery guard of its own. */
+export interface AccessState {
+  readonly blocked: boolean;
+  readonly updatedAt: string;
+}
 
 /** A member as this service knows it, from the identity events (ADR-0086, item 3). */
 export interface DirectoryMember {
@@ -150,10 +184,13 @@ export interface DirectoryMember {
   /** Date the member left the family: from then on the rotation goes on without them (RN-TAR-CHORE-015). */
   readonly removedOn?: string;
   readonly updatedAt: string;
+  /** State of the linked account. */
+  readonly access?: AccessState | undefined;
 }
 
 /** Members in the order they joined, which is the order of the family. */
 export interface FamilyDirectory {
   readonly familyId: string;
   readonly members: ReadonlyArray<DirectoryMember>;
+  readonly access?: AccessState | undefined;
 }

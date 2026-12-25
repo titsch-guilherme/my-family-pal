@@ -8,7 +8,7 @@ atualizado: 2026-12-24
 
 # query-side (`@mfp/servico-tarefas-e-calendario-query`)
 
-Lado de leitura: `GetTaskBoard`, `GetTask` e `SearchTasks`, de `codigo/contratos/planner/queries` (`main/lambda.ts`), e o projetor SQS (`main/projector-lambda.ts`).
+Lado de leitura: `GetTaskBoard`, `GetTask`, `SearchTasks` e `ListTaskTemplates`, de `codigo/contratos/planner/queries` (`main/lambda.ts`), e o projetor SQS (`main/projector-lambda.ts`).
 
 ```
 src/
@@ -20,7 +20,7 @@ src/
 
 - **Quadro**: de 1 a 7 dias, até 12 meses para trás e para a frente. O dependente com conta recebe só o próprio grupo e as tarefas livres.
 - **Busca**: no título e na descrição, sem acentos nem maiúsculas, só entre as tarefas que ainda valem. Cada uma aparece uma vez, com a próxima vez que ninguém fez.
-- **Projetor**: um evento `mfp.planner.*` faz reler na `-write` a série e a marca, e copiá-las só se forem mais novas. Repetição e ordem trocada não mudam o resultado. Eventos `mfp.family.*` mantêm `FAMILY#<id>/DIRECTORY`, usado pela autorização dos dois lados.
+- **Projetor**: um evento `mfp.planner.*` faz reler na `-write` a série e a marca, e copiá-las só se forem mais novas. Repetição e ordem trocada não mudam o resultado. Eventos `mfp.family.*` mantêm `FAMILY#<id>/DIRECTORY`, usado pela autorização dos dois lados. O bloqueio pelo backoffice (`UserBlocked`, `FamilyBlocked` e os de desbloqueio) também fica ali: conta bloqueada recebe `403 account-blocked`.
 - **Ler a própria escrita** (ADR-0078): com `versions`, responde `409 projection-behind` e `Retry-After: 1` enquanto a `-read` estiver atrás. Quem não é da família recebe `403` antes disso.
 
 | Variável | Padrão | Uso |

@@ -302,7 +302,7 @@ public final class RecipeDetailModel: RecipesCommandModel {
         return try await useCases.recipe(ctx, recipeId)
     }
 
-    /// Marks or unmarks it as the member's favorite; returns the notice to show.
+    /// Marks or unmarks it as the family's favorite; returns the notice to show.
     public func toggleFavorite() async -> RecipesNotice? {
         guard var c = content else { return nil }
         let next = !c.favorite

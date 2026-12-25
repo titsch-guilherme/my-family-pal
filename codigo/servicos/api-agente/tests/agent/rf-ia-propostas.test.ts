@@ -28,6 +28,16 @@ const setup = async (tool: string, args: object) => {
   return { chat, clock, down, card: cardOf(events), commands, parts };
 };
 
+describe('RF-IA-FERRAMENTAS-003 Ferramentas espelham commands e queries', () => {
+  it('[RF-IA-FERRAMENTAS-003] C02 Ferramenta de proposta não grava', async () => {
+    const { chat, card, commands } = await setup('propose_meal_log', MEAL);
+    expect(card.type).toBe('proposal');
+    expect(commands()).toEqual([]);
+    await chat.touch(card.pendingActionId);
+    expect(commands()).toEqual(['LogFood']);
+  });
+});
+
 describe('RF-IA-REGISTRO-001 Registrar uma refeição a partir de uma descrição livre', () => {
   it('[RF-IA-REGISTRO-001] C03 Registrar', async () => {
     const { chat, card, commands, parts } = await setup('propose_meal_log', MEAL);
