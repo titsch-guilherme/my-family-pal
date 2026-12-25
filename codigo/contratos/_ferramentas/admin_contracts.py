@@ -156,7 +156,7 @@ op(kind="Q", svc="family", name="AdminGetUser", desc="Ficha do usuário: conta, 
               "block": nullable(obj({"since": DT, "by": s(120), "reasonCategory": d("reasonCategory")})), "locale": s(20), "unitSystem": enum("metric", "imperial"),
               "family": nullable(obj({"familyId": ID, "name": s(120), "role": enum("admin", "member", "dependent"), "joinedAt": DT})),
               "sessions": arr(obj({"device": enum("android", "ios", "web"), "lastUsedAt": DT}), 50),
-              "openPrivacyRequests": arr(d("privacyRequest"), 20)}, ["userId", "name", "email", "loginProviders", "createdAt", "lastAccessAt", "status", "block", "locale", "unitSystem", "family", "sessions", "openPrivacyRequests"]),
+              "openPrivacyRequests": arr(obj({**d("privacyRequest")["properties"], "exportId": ID}, ["number", "receivedAt", "exportId"]), 20)}, ["userId", "name", "email", "loginProviders", "createdAt", "lastAccessAt", "status", "block", "locale", "unitSystem", "family", "sessions", "openPrivacyRequests"]),
    rfs=["RF-BKO-VISAO-002", "RF-BKO-API-002"])
 op(kind="Q", svc="family", name="AdminGetFamily", desc="Ficha da família: estado, membros (tipo, papel, situação, conta vinculada, responsáveis) e convites pendentes, sem o link.",
    roles=R_SAL, reason=True, cls="read", tool="get_family",
@@ -168,7 +168,7 @@ op(kind="Q", svc="family", name="AdminGetFamily", desc="Ficha da família: estad
 op(kind="Q", svc="family", name="AdminGetFamilyTimeline", desc="Linha do tempo da família e das contas: eventos dos três serviços e ações da equipe, do mais recente, sem valores sensíveis; últimos 12 meses.",
    roles=R_SAL, reason=True, cls="read", tool="get_family_timeline",
    params=obj({"familyId": ID, "userId": ID, "types": arr(enum("account", "family", "nutrition", "health", "team"), 5), "cursor": d("cursor")}, []),
-   result=obj({"items": arr(obj({"at": DT, "type": enum("account", "family", "nutrition", "health", "team"), "event": s(80), "summaryKey": s(120), "actor": obj({"type": enum("user", "operator", "system", "agent"), "name": nullable(s(120))}), "channel": nullable(enum("app", "web", "agent", "api", "mcp")), "subjectMemberId": nullable(ID), "reason": nullable(d("reason"))}, ["at", "type", "event", "summaryKey", "actor"]), 50), "nextCursor": nullable(d("cursor"))}),
+   result=obj({"items": arr(obj({"at": DT, "type": enum("account", "family", "nutrition", "health", "team"), "event": s(80), "summaryKey": s(120), "actor": obj({"type": enum("user", "operator", "system", "agent"), "name": nullable(s(120))}), "channel": nullable(enum("app", "web", "agent", "api", "mcp")), "subjectMemberId": nullable(ID), "subjectName": {**nullable(s(120)), "description": "Nome do membro de `subjectMemberId`, enquanto ele está na família."}, "reason": nullable(d("reason"))}, ["at", "type", "event", "summaryKey", "actor"]), 50), "nextCursor": nullable(d("cursor"))}),
    rfs=["RF-BKO-VISAO-006"], extra_desc="`familyId` ou `userId` (um dos dois).")
 op(kind="C", svc="family", name="AdminRevealSensitiveData", desc="Revela por 30 minutos, para o operador, os dados sensíveis de um membro (saúde ou dependente), em todos os canais.",
    roles=R_SA, reason=True, cls="reversible", tool="reveal_sensitive_data",
@@ -187,7 +187,7 @@ op(kind="C", svc="family", name="AdminEndUserSessions", desc="Encerra todas as s
 op(kind="C", svc="family", name="AdminExportUserData", desc="Pedido do titular: gera o arquivo legível por máquina com os dados do usuário em todos os serviços, disponível por 7 dias só para quem o gerou.", roles=R_A, reason=True, cls="no-undo", tool="export_user_data",
    body=obj({"userId": ID, "privacyRequest": d("privacyRequest")}), result=obj({"exportId": ID, "status": enum("preparing")}), events=["EVT-UserDataExportRequested"], rfs=["RF-BKO-ACAO-007", "RF-BKO-API-006"])
 op(kind="Q", svc="family", name="AdminGetUserDataExport", desc="Estado da exportação e o link de download (só para quem a gerou, por 7 dias).", roles=R_A, reason=True, cls="read", tool="get_user_data_export",
-   params=obj({"exportId": ID}), result=obj({"exportId": ID, "status": enum("preparing", "ready", "expired", "failed"), "parts": arr(obj({"service": enum("family", "nutrition", "health", "agent"), "status": enum("pending", "ready", "failed")}), 4), "download": nullable(d("download"))}),
+   params=obj({"exportId": ID}), result=obj({"exportId": ID, "status": enum("preparing", "ready", "expired", "failed"), "parts": arr(obj({"service": enum("family", "nutrition", "health", "planner", "agent"), "status": enum("pending", "ready", "failed")}), 5), "download": nullable(d("download"))}),
    rfs=["RF-BKO-ACAO-007", "RF-BKO-MCP-006"])
 op(kind="C", svc="family", name="AdminRevokeInvite", desc="Cancela um convite pendente (o link deixa de valer).", roles=R_SA, reason=True, cls="reversible", tool="cancel_invite", mirrors="CMD-RevokeInvite",
    rfs=["RF-BKO-ACAO-004", "RF-BKO-API-006"])
@@ -313,8 +313,9 @@ op(kind="C", svc="agent", name="AdminSetAssistantMonthlyCap", desc="Altera o tet
    body=obj({"monthlyCapUsd": d("usd")}), result=obj({"previous": d("usd"), "current": d("usd"), "familiesOverCap": INT0}),
    preview_counts={"familiesLosing": "Famílias que ficam sem o assistente agora.", "familiesReturning": "Famílias que voltam a ter o assistente agora.",
                    "estimatedCostBeforeUsd": "Estimativa do custo do mês com o teto de hoje, em dólares inteiros.", "estimatedCostAfterUsd": "A mesma estimativa com o teto novo."}, events=[], rfs=["RF-BKO-USOIA-002"])
+LABEL = {"type": "string", "minLength": 1, "maxLength": 120, "description": "Nome que as listas do painel e a trilha mostram. Sem ele, mostram o id."}
 op(kind="C", svc="agent", name="AdminSetFamilyAssistantCapException", desc="Define ou troca a exceção de teto de uma família (valor, data final opcional); uma por família.", roles=R_A, reason=True, cls="config", tool="set_family_assistant_cap_exception",
-   body=obj({"familyId": ID, "monthlyCapUsd": d("usd"), "until": DATE}, ["familyId", "monthlyCapUsd"]), result=obj({"exception": d("capException")}), events=[], rfs=["RF-BKO-USOIA-003"])
+   body=obj({"familyId": ID, "familyName": LABEL, "monthlyCapUsd": d("usd"), "until": DATE}, ["familyId", "monthlyCapUsd"]), result=obj({"exception": d("capException")}), events=[], rfs=["RF-BKO-USOIA-003"])
 op(kind="C", svc="agent", name="AdminRemoveFamilyAssistantCapException", desc="Remove a exceção de teto de uma família; passa a valer o teto padrão.", roles=R_A, reason=True, cls="reversible", tool="remove_family_assistant_cap_exception",
    body=obj({"familyId": ID}), events=[], rfs=["RF-BKO-USOIA-003"])
 op(kind="C", svc="agent", name="AdminSetAssistantRequestLimits", desc="Altera os limites por pedido do agente (ADR-0063 §7); campos omitidos ficam como estão.", roles=R_A, reason=True, cls="config", tool="set_assistant_request_limits",
@@ -340,15 +341,17 @@ PAUSE = obj({"scope": enum("user", "family"), "userId": nullable(ID), "userName"
 ALERT = obj({"kind": enum("service-refusals", "executor-blocks", "third-party-content", "limited-requests", "early-monthly-cap"), "userId": nullable(ID), "userName": nullable(s(120)), "familyId": ID, "familyName": s(120),
              "detectedAt": DT, "counts": obj({"serviceRefusals": INT0, "executorBlocks": INT0, "limitedRequests": INT0})},
             ["kind", "userId", "userName", "familyId", "familyName", "detectedAt", "counts"])
+# What raises each alert (ADR-0072 §4). For `early-monthly-cap`, the threshold is the day of the month.
+ALERT_RULE = obj({"kind": enum("service-refusals", "executor-blocks", "third-party-content", "limited-requests", "early-monthly-cap"), "threshold": {"type": "integer", "minimum": 1}, "window": enum("ten-minutes", "day", "month")})
 OVERRIDE = obj({"tool": s(80), "contractLevel": enum("none", "simple", "reinforced", "conditional"), "level": CONF_LEVEL, "until": nullable(DATE), "setBy": s(120), "setAt": DT,
                 "confirmedShare30d": nullable({"type": "number", "minimum": 0, "maximum": 1}), "cards30d": INT0},
                ["tool", "contractLevel", "level", "until", "setBy", "setAt"])
 op(kind="Q", svc="agent", name="AdminListAssistantControls", desc="Pausas do assistente, alertas de segurança (só contagens, SIN-IA-17) e confirmações a mais em vigor (ADR-0072), com a proporção de cartões confirmados em 30 dias por ferramenta (SIN-IA-03).", roles=R_SAL, reason=False, cls="read", tool="list_assistant_controls",
    params=obj({"familyId": ID, "cursor": d("cursor")}, []),
-   result=obj({"pauses": arr(PAUSE, 100), "alerts": arr(ALERT, 100), "confirmationOverrides": arr(OVERRIDE, 100), "tools": arr(obj({"tool": s(80), "contractLevel": enum("none", "simple", "reinforced", "conditional"), "cards30d": INT0, "confirmedShare30d": nullable({"type": "number", "minimum": 0, "maximum": 1}), "flaggedForReview": BOOL}, ["tool", "contractLevel", "cards30d", "confirmedShare30d", "flaggedForReview"]), 100), "nextCursor": nullable(d("cursor"))}),
+   result=obj({"pauses": arr(PAUSE, 100), "alerts": arr(ALERT, 100), "alertRules": arr(ALERT_RULE, 10), "confirmationOverrides": arr(OVERRIDE, 100), "tools": arr(obj({"tool": s(80), "contractLevel": enum("none", "simple", "reinforced", "conditional"), "cards30d": INT0, "confirmedShare30d": nullable({"type": "number", "minimum": 0, "maximum": 1}), "flaggedForReview": BOOL}, ["tool", "contractLevel", "cards30d", "confirmedShare30d", "flaggedForReview"]), 100), "nextCursor": nullable(d("cursor"))}),
    rfs=["RF-BKO-USOIA-007", "RF-BKO-USOIA-008"])
 op(kind="C", svc="agent", name="AdminSuspendAssistant", desc="Pausa o assistente de uma pessoa ou de uma família inteira, com motivo e data final opcional; vale em até 1 minuto (ADR-0072 §2).", roles=R_A, reason=True, cls="config", tool="suspend_assistant",
-   body=obj({"scope": enum("user", "family"), "familyId": ID, "userId": ID, "until": DATE}, ["scope", "familyId"]), result=obj({"pause": PAUSE}), events=[], rfs=["RF-BKO-USOIA-007"])
+   body=obj({"scope": enum("user", "family"), "familyId": ID, "familyName": LABEL, "userId": ID, "userName": LABEL, "until": DATE}, ["scope", "familyId"]), result=obj({"pause": PAUSE}), events=[], rfs=["RF-BKO-USOIA-007"])
 op(kind="C", svc="agent", name="AdminResumeAssistant", desc="Retira a pausa do assistente de uma pessoa ou família antes do prazo.", roles=R_A, reason=True, cls="config", tool="resume_assistant",
    body=obj({"scope": enum("user", "family"), "familyId": ID, "userId": ID}, ["scope", "familyId"]), events=[], rfs=["RF-BKO-USOIA-007"])
 op(kind="C", svc="agent", name="AdminSetToolConfirmationOverride", desc="Exige confirmação a mais numa ferramenta do assistente, só acima do nível do contrato (ADR-0072 §3); valor menor é recusado.", roles=R_A, reason=True, cls="config", tool="set_tool_confirmation_override",
@@ -420,7 +423,7 @@ EVENT_CONSUMERS = {
     "SensitiveDataRevealed": ["servico-alimentacao", "servico-saude"],
     "MemberMcpAccessGranted": ["projeções"],
     "MemberMcpAccessRevoked": ["projeções"],
-    "UserDataExportRequested": ["servico-alimentacao", "servico-saude", "api-agente"],
+    "UserDataExportRequested": ["servico-alimentacao", "servico-saude", "servico-tarefas-e-calendario", "api-agente"],
     "BaseFoodChanged": ["servico-alimentacao (busca e recálculo de receitas)"],
     "CatalogBatchApplied": ["servico-alimentacao (relatório do lote)"],
 }

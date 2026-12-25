@@ -84,7 +84,7 @@ export interface DuplicateWeeklyMenuBody {
   readonly replaceExisting?: boolean;
 }
 
-const putMenu = (menu: WeeklyMenu, expectedVersion: number): Put => ({
+export const putMenu = (menu: WeeklyMenu, expectedVersion: number): Put => ({
   record: { familyId: menu.familyId, kind: 'menu', id: menu.weekStart, version: menu.version, data: menu },
   expectedVersion,
 });
@@ -105,7 +105,7 @@ const coverageOk = (menu: WeeklyMenu) => !menu.warnings.some((w) => w.startsWith
  * Active members of the family with their current target, daily foods and restrictions (RN-ALI-CARDAPIO-004, -016,
  * RN-ALI-RESTRICAO-004). A daily food the family deleted no longer counts.
  */
-const loadMembers = async (deps: MenuDeps, familyId: string): Promise<MenuMember[]> => {
+export const loadMembers = async (deps: MenuDeps, familyId: string): Promise<MenuMember[]> => {
   const directory = (await deps.directory.get(familyId)) as FamilyDirectory;
   const loadFood = foodLoader(deps);
   const active = directory.members.filter((m) => m.status === 'active');

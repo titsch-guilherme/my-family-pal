@@ -4,6 +4,7 @@
 import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
 import type { FastifyRequest } from 'fastify';
 import type { Actor, ActorType, FamilyRole, LocalIdentity } from '../context.ts';
+import { EXPORT_SERVICES, type ExportFile, type ExportFiles, type ExportParts, type ExportRequest, type ExportService, type StoredExport } from '../data-export/index.ts';
 import { CipherError, type CipherContext, type FieldCipher } from '../field-cipher.ts';
 import type { IdempotencyRecord, IdempotencyStore } from '../idempotency.ts';
 import { ROLES, buildActor } from '../plugins/auth-context.ts';
@@ -116,3 +117,23 @@ export function createLocalFieldCipher(keyBase64: string): FieldCipher {
 /** Fixed development key of the local cipher: protects nothing real (the local stack has no real invites). */
 export const LOCAL_DEVELOPMENT_KEY = Buffer.alloc(32, 7).toString('base64');
 
+
+/** Exports of personal data kept in memory: the parts as each service wrote them (RF-BKO-ACAO-007). */
+export class InMemoryExports implements ExportParts, ExportFiles {
+  readonly exports = new Map<string, Partial<Record<ExportService, unknown>>>();
+  readonly requests = new Map<string, ExportRequest>();
+
+  async put(exportId: string, service: ExportService, data: unknown, request?: ExportRequest): Promise<void> {
+    this.exports.set(exportId, { ...this.exports.get(exportId), [service]: structuredClone(data) });
+    if (request) this.requests.set(exportId, request);
+  }
+
+  async find(exportId: string): Promise<StoredExport | undefined> {
+    const request = this.requests.get(exportId);
+    return request && { ...request, ready: EXPORT_SERVICES.filter((service) => service in (this.exports.get(exportId) ?? {})) };
+  }
+
+  async link(exportId: string): Promise<ExportFile> {
+    return { url: `https://exports.local/${exportId}`, fileName: `my-family-pal-${exportId}.json`, sizeBytes: JSON.stringify(this.exports.get(exportId)).length };
+  }
+}

@@ -15,12 +15,14 @@ import type * as lambda from 'aws-cdk-lib/aws-lambda';
 import { SqsEventSource } from 'aws-cdk-lib/aws-lambda-event-sources';
 import * as s3 from 'aws-cdk-lib/aws-s3';
 import * as sqs from 'aws-cdk-lib/aws-sqs';
+import * as ssm from 'aws-cdk-lib/aws-ssm';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
+import { catalogFilesParameter } from '../backoffice-web-stack.ts';
 import { serviceDist } from '../paths.ts';
 import { SERVICE } from './alimentacao-data-stack.ts';
 import { BATCH_WORKER_TIMEOUT, catalogBatches } from './catalog-batches.ts';
-import { eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, type ServiceFunctionFactory } from './cqrs-service.ts';
+import { dataExport, eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, type ServiceFunctionFactory } from './cqrs-service.ts';
 import { grantManagement, managementFunctions, managementRoutes, managementVariables, type ManagementAccess, type ManagementFunctions } from './management-access.ts';
 import { dlqAlarm, type AlarmTarget } from '../observability/alarms.ts';
 
@@ -38,6 +40,8 @@ export interface AlimentacaoStackProps extends StackProps {
   readonly alarms: AlarmTarget;
   /** Management API of the operators; an environment without the backoffice has none. */
   readonly management?: ManagementAccess | undefined;
+  /** Where the copies of the data of a person go; an environment without the backoffice makes none. */
+  readonly exports?: s3.IBucket | undefined;
 }
 
 const SLUG = 'nutrition';
@@ -153,6 +157,15 @@ export class AlimentacaoStack extends Stack {
     // Minimum alarms of the service (ADR-0011; alertas-e-slos §2).
     serviceAlarms(this, props.alarms, SERVICE, { dlq, outboxDlq });
 
+    if (props.exports) {
+      const personalData = fn('DataExport', serviceDist(SERVICE, 'command-side', 'data-export'), 'index.handler', {
+        TABLE_NAME: props.writeTable.tableName,
+        READ_TABLE_NAME: props.readTable.tableName,
+        ...pseudonym.variables,
+      }, 60);
+      dataExport(this, prefix, personalData, { bus: props.bus, alarms: props.alarms, service: SERVICE, exports: props.exports, key: props.key, tables: [props.writeTable.tableArn, props.readTable.tableArn], pseudonym });
+    }
+
     // Routes (ADR-0018 paths), all behind the JWT authorizer.
     serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });
     // The data of a family, for the operators (RF-BKO-API-004, ADR-0061).
@@ -184,6 +197,8 @@ export class AlimentacaoStack extends Stack {
       alarms,
       service: SERVICE,
     });
+    // The dashboard lets its page reach this bucket.
+    new ssm.StringParameter(this, 'CatalogFilesParameter', { parameterName: catalogFilesParameter(config.name), stringValue: batches.variables.BATCH_BUCKET });
     const variables = { ...managementVariables(this, management), ...batches.variables, ...pseudonym.variables };
     const command = fn('ManagementCommand', serviceDist(SERVICE, 'command-side', 'management'), 'index.handler', { TABLE_NAME: writeTable.tableName, ...variables });
     const query = fn('ManagementQuery', serviceDist(SERVICE, 'query-side', 'management'), 'index.handler', { TABLE_NAME: writeTable.tableName, WRITE_TABLE_NAME: writeTable.tableName, ...variables }, 20);
@@ -259,8 +274,8 @@ export class AlimentacaoStack extends Stack {
     new events.Rule(this, 'FamilyFoodCreated', {
       ruleName: `${prefix}-food-suggestions`,
       eventBus: bus,
-      // A copy of a base item is no news to the catalog.
-      eventPattern: { source: [SOURCE], detailType: ['mfp.nutrition.FoodCreated.v1'], detail: { data: { fromBaseFoodId: [null] } } },
+      // Also the copies of a base item, which the function skips: CloudFormation takes no `null` to filter them here.
+      eventPattern: { source: [SOURCE], detailType: ['mfp.nutrition.FoodCreated.v1'] },
       targets: [new targets.SqsQueue(queue)],
     });
     dlqAlarm(this, alarms, 'FoodSuggestionsDlqAlarm', dlq, `${SERVICE}-food-suggestions`);

@@ -3,6 +3,7 @@ package com.myfamilypal.feature.home
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.config.AppConfig
 import com.myfamilypal.core.config.Environment
+import com.myfamilypal.core.contracts.AggregateVersion
 import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.MfpHttpClient
 import com.myfamilypal.core.networking.ReadYourWrites
@@ -51,12 +52,18 @@ class HttpHomeGatewayTest {
         respond(body, HttpStatusCode.OK, json)
     }
 
-    private fun gateway() = HttpHomeGateway(
+    private fun gateway(versions: ReadYourWrites = ReadYourWrites()) = HttpHomeGateway(
         ApiClient(MfpHttpClient.create(AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true), FakeSessionProvider(), engine(), timeZone = { "America/Sao_Paulo" })),
-        ReadYourWrites(),
+        versions,
     )
 
     private fun <T> MfpResult<T>.ok(): T = (this as MfpResult.Success).value
+
+    @Test fun `(RNF-CQRS-CONS-001) ADR-0078 the recipes of the Home wait for the recipe just written in Receitas`() = runTest {
+        val versions = ReadYourWrites().apply { record(listOf(AggregateVersion("recipe/R-2", 1))) }
+        assertEquals(2, gateway(versions).recipes("F-1").ok())
+        assertEquals(listOf("/api/nutrition/v1/queries/SearchRecipes?familyId=F-1&versions=recipe/R-2:1"), calls)
+    }
 
     @Test fun `RF-INI-RESUMO-009 cada cartão vem da consulta do serviço dono`() = runTest {
         val g = gateway()
