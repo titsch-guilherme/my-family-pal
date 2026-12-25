@@ -46,7 +46,14 @@
     "params": {
       "type": "object",
       "additionalProperties": false,
-      "properties": {}
+      "properties": {
+        "cursor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "description": "Cursor opaco da próxima página."
+        }
+      }
     },
     "result": {
       "type": "object",
@@ -172,7 +179,7 @@
             ]
           },
           "minItems": 0,
-          "maxItems": 1000
+          "maxItems": 100
         },
         "lastChanges": {
           "type": "object",
@@ -369,6 +376,19 @@
             "inputTokens",
             "transientRetries",
             "corrections"
+          ]
+        },
+        "nextCursor": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "description": "Cursor opaco da próxima página."
+            },
+            {
+              "type": "null"
+            }
           ]
         }
       },

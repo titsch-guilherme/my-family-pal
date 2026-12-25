@@ -25,8 +25,10 @@ export interface SessionGateway {
   startSession(memberId: string, workoutId: string | null, sessionId: string): Promise<ActiveSession>;
   /** Sends a logged set (CMD-LogWorkoutSet) and keeps the session as it is now. */
   logSet(session: ActiveSession, exercise: number, set: number): Promise<ActiveSession>;
-  /** Saves the draft after a change (CMD-UpdateWorkoutSessionDraft) and the device state (exercise, rest). */
+  /** Saves the draft after a change (CMD-UpdateWorkoutSessionDraft) and the device state (exercise, rest, clock of the set). */
   saveDraft(session: ActiveSession): Promise<ActiveSession>;
+  /** Keeps the device state alone (the clock of a set, the rest): nothing goes to the service. */
+  keepOnDevice(session: ActiveSession): Promise<ActiveSession>;
   finishSession(session: ActiveSession, options: FinishOptions): Promise<FinishResult>;
   discardSession(session: Pick<ActiveSession, 'sessionId' | 'memberId'>): Promise<void>;
   /** A session already saved, with what it can still take to its workout (RF-SAU-EXECUCAO-017). */

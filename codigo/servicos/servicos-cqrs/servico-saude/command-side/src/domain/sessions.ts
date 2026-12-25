@@ -408,14 +408,17 @@ const advancePlan = (work: Work, session: Session): Session => {
   return { ...session, planId: plan.id, planPosition: position };
 };
 
-/** Targets taken from what was done today (RN-SAU-EXECUCAO-008). */
+/**
+ * Targets taken from what was done today (RN-SAU-EXECUCAO-008). Without today's loads, a set of the workout keeps its
+ * target even when it has no load; only a set new to the workout brings the one of the session.
+ */
 const targetsFrom = (exercise: SessionExercise, original: WorkoutExercise | undefined, todayLoads: boolean): TargetSet[] =>
   exercise.sets.map((set) => {
     const before = original?.exerciseId === exercise.exerciseId ? original.sets[set.setIndex] : undefined;
     const byDuration = exercise.logType === 'duration' || exercise.logType === 'distance_duration';
     const reps = before?.reps ?? set.reps;
     const durationSeconds = before?.durationSeconds ?? set.durationSeconds;
-    const loadKg = todayLoads && set.completedAt !== undefined ? (set.loadKg ?? before?.loadKg) : (before?.loadKg ?? set.loadKg);
+    const loadKg = todayLoads && set.completedAt !== undefined ? (set.loadKg ?? before?.loadKg) : (before ?? set).loadKg;
     return {
       ...(byDuration ? { durationSeconds: durationSeconds ?? 60 } : { reps: reps ?? 1 }),
       ...(loadKg !== undefined && exercise.logType === 'weight_reps' ? { loadKg } : {}),

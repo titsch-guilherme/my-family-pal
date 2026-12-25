@@ -161,7 +161,7 @@ Schemas: [`codigo/contratos/nutrition/admin/`](../../../codigo/contratos/nutriti
 | `QRY-AdminGetDietaryRestrictions` (espelho de `QRY-GetDietaryRestrictions`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `minVersion`, `versions` | sim | sim | `admin_get_dietary_restrictions` | RF-BKO-API-005 |
 | `QRY-AdminGetFoodDiary` (espelho de `QRY-GetFoodDiary`) | Admin da plataforma, Suporte, Leitura | `familyId`, `memberId`, `date`, `versions` | sim | sim | `admin_get_food_diary` | RF-BKO-API-005 |
 | `QRY-AdminSearchBaseFoods` | Admin da plataforma, Suporte, Curador, Leitura | `term`, `status`, `verified`, `origin`, `category`, `cursor`, `limit` | não | não | `search_base_catalog` | RF-BKO-CATBASE-001 |
-| `QRY-AdminGetBaseFood` | Admin da plataforma, Suporte, Curador, Leitura | `baseFoodId` | não | não | `get_base_food` | RF-BKO-CATBASE-001, RF-BKO-CATBASE-008 |
+| `QRY-AdminGetBaseFood` | Admin da plataforma, Suporte, Curador, Leitura | `baseFoodId`, `cursor` | não | não | `get_base_food` | RF-BKO-CATBASE-001, RF-BKO-CATBASE-008 |
 | `QRY-AdminListCatalogBatches` | Admin da plataforma, Curador, Leitura | `state`, `cursor` | não | não | `list_catalog_batches` | RF-BKO-CATBASE-003, RF-BKO-CATBASE-008 |
 | `QRY-AdminGetCatalogBatch` | Admin da plataforma, Curador, Leitura | `batchId`, `lines`, `cursor` | não | não | `get_catalog_batch` | RF-BKO-CATBASE-002, RF-BKO-CATBASE-003, RF-BKO-CATBASE-008, RF-BKO-MCP-006 |
 | `QRY-AdminListFoodSuggestions` | Admin da plataforma, Curador | `cursor` | não | não | `list_food_suggestions` | RF-BKO-CATBASE-006 |
@@ -223,7 +223,7 @@ Schemas: [`codigo/contratos/agent/admin/`](../../../codigo/contratos/agent/admin
 
 | ID | Papéis | Parâmetros | Motivo | Sensível | Ferramenta MCP | Requisitos |
 |---|---|---|---|---|---|---|
-| `QRY-AdminGetAssistantUsageSettings` | Admin da plataforma, Suporte, Leitura | — | não | não | `get_assistant_usage_settings` | RF-BKO-USOIA-001 |
+| `QRY-AdminGetAssistantUsageSettings` | Admin da plataforma, Suporte, Leitura | `cursor` | não | não | `get_assistant_usage_settings` | RF-BKO-USOIA-001 |
 | `QRY-AdminGetAssistantUsage` | Admin da plataforma, Suporte, Leitura | `familyId`, `month`, `cursor` | opcional | não | `get_assistant_usage` | RF-BKO-USOIA-005 |
 | `QRY-AdminListAssistantSettingChanges` | Admin da plataforma, Suporte, Leitura | `cursor` | não | não | `list_assistant_setting_changes` | RF-BKO-USOIA-006 |
 | `QRY-AdminListAssistantControls` | Admin da plataforma, Suporte, Leitura | `familyId`, `cursor` | não | não | `list_assistant_controls` | RF-BKO-USOIA-007, RF-BKO-USOIA-008 |
