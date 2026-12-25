@@ -62,7 +62,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Revisar antes de enviar | and, ios |  |  |  |  |  |
 | C02 Revisar antes de enviar | web | mockado (Vitest + Testing Library) e screenshot | `codigo/apps/web-app/modules/assistant/tests/ditado.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Envio ao fim da fala no modo treino | and, ios |  |  |  |  |  |
-| C03 Envio ao fim da fala no modo treino | web | — | N/A — adiado até a tela do modo treino entrar no web (DEC-1523) | — | — | — |
+| C03 Envio ao fim da fala no modo treino | web | mockado (Vitest + Testing Library) | `codigo/apps/web-app/modules/assistant/tests/ditado.test.tsx` | Local (Vitest) | E1 | passou |
 | C04 O servidor só recebe texto | and, ios |  |  |  |  |  |
 | C04 O servidor só recebe texto | web | mockado (Vitest + Testing Library) e screenshot | `codigo/apps/web-app/modules/assistant/tests/ditado.test.tsx` | Local (Vitest) | E1 | passou |
 | C05 Aparelho sem transcrição local | and, ios |  |  |  |  |  |
@@ -103,3 +103,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 - Os testes usam um reconhecedor de fala simulado. Falta provar com microfone num Chrome real que o ditado roda no próprio aparelho.
 - C06: no web não há o botão "Abrir configurações" (DEC-1524, DIV-1520).
+- C03: o pedido vai sozinho quando o aparelho encerra a escuta pelo silêncio. Quem toca em "Parar de ouvir" fica com o texto no campo, para revisar, e o pedido também fica no campo quando não pode sair na hora (resposta em andamento ou texto acima do limite).
