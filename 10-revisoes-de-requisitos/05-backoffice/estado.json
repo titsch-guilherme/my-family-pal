@@ -7532,6 +7532,20 @@
           "hash": "f256cf1233276744",
           "hash_anterior": "1ab5c8f1b6bca4cc",
           "feedback": "correção mecânica (DEC-054: junção com a main (PR 738); cada texto mudou de um lado só); DIV-348"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: junção com a main (PR 740) sem mudança de texto",
+          "divergencias": [
+            "DIV-348"
+          ],
+          "hash": "698965f17b84887b",
+          "hash_anterior": "fdcee5fee4425d57",
+          "feedback": "correção mecânica (DEC-054: junção com a main (PR 740) sem mudança de texto); DIV-348"
         }
       ],
       "decisao": "aprovado",
@@ -7539,7 +7553,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "fdcee5fee4425d57"
+      "hash": "698965f17b84887b"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
