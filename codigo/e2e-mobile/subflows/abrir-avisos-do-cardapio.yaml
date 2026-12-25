@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+name: "abrir os avisos empilhados do cardápio"
+---
+# Com dois ou mais avisos, o app pode mostrar só o primeiro e "Mais N avisos"; sem o botão, nada a fazer.
+- runFlow:
+    when:
+      visible: "Mais \\d+ avisos?"
+    commands:
+      - tapOn: "Mais \\d+ avisos?"
+      - waitForAnimationToEnd

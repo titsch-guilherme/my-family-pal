@@ -422,6 +422,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "\\d+ (a \\d+ )?de .* · rascunho"
     timeout: 60000
+- runFlow: ../../subflows/abrir-avisos-do-cardapio.yaml
 - scrollUntilVisible:
     element: "Há poucas receitas para variar.*"
     direction: DOWN

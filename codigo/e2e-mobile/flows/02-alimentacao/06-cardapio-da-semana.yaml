@@ -161,6 +161,7 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Semana anterior"
     direction: UP
+- runFlow: ../../subflows/abrir-avisos-do-cardapio.yaml
 - scrollUntilVisible:
     element: "Há poucas receitas para variar: algumas se repetem mais de duas vezes na semana\\."
     direction: DOWN
@@ -624,6 +625,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "\\d+ (a \\d+ )?de .* · rascunho"
     timeout: 60000
+- runFlow: ../../subflows/abrir-avisos-do-cardapio.yaml
 - scrollUntilVisible:
     element: "Mais limitaram: .*amendoim.*"
     direction: DOWN

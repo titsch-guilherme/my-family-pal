@@ -41,10 +41,14 @@ onFlowComplete:
     timeout: 30000
 
 # A bebida: uma xícara de 200 g, pelo rótulo.
+# Sem nenhum alimento da família, o botão da lista vazia é "Cadastrar alimento".
 - extendedWaitUntil:
-    visible: "Adicionar"
+    visible: "Adicionar|Cadastrar alimento"
     timeout: 30000
-- tapOn: "Adicionar"
+- tapOn: "Adicionar|Cadastrar alimento"
+- extendedWaitUntil:
+    notVisible: "Buscar alimento"
+    timeout: 15000
 - extendedWaitUntil:
     visible: "Cadastrar alimento"
     timeout: 15000
