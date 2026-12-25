@@ -216,7 +216,8 @@
       "cenario": "C01",
       "titulo": "Entrar com o método de reserva e trocar a passkey",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-sem-a-passkey"
     },
     {
       "rf": "RF-BKO-ACESSO-008",

@@ -53,7 +53,8 @@ public struct MfpBannerStack<Item: Identifiable, Banner: View>: View {
                 }
                 .buttonStyle(.mfp(.text, size: .small, fullWidth: false))
                 .padding(.top, MfpSpace.s1)
-                .accessibilityValue(expanded ? "aberto" : "recolhido")
+                // The state is in the button's own text from the catalog ("Mais 2 avisos" or "Mostrar menos"), in the app's
+                // language: no fixed value in Portuguese (review of PR 402, finding 5).
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }

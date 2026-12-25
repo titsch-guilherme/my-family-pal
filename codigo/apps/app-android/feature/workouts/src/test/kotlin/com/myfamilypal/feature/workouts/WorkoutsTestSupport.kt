@@ -1,18 +1,28 @@
 package com.myfamilypal.feature.workouts
 
+import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.MfpDestinationMember
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore
 import com.myfamilypal.feature.workouts.application.ExerciseUseCases
 import com.myfamilypal.feature.workouts.application.WorkoutUseCases
 import com.myfamilypal.feature.workouts.domain.Exercise
+import com.myfamilypal.feature.workouts.domain.ExerciseRepository
 import com.myfamilypal.feature.workouts.domain.Workout
 import kotlin.test.assertIs
 
 /** The family of the prototypes (Guilherme, Marina and Theo) in memory, with the use cases over it. */
 class HealthWorld(val store: FakeHealthStore = FakeHealthStore.prototype()) {
     private var seq = 0
-    val exercises = ExerciseUseCases(store.exercises, store.healthMembers)
+    /** The count of workouts that use an exercise cannot be read, as without a connection. */
+    var countUnavailable = false
+    val exercises = ExerciseUseCases(
+        object : ExerciseRepository by store.exercises {
+            override suspend fun workoutsUsing(exerciseId: String): MfpResult<Int> =
+                if (countUnavailable) MfpResult.Failure(MfpError.NotFound()) else store.exercises.workoutsUsing(exerciseId)
+        },
+        store.healthMembers,
+    )
     val workouts = WorkoutUseCases(store.workoutRepository, store.exercises, store.healthMembers, store.sessionProbe, store.clock) { "id-${++seq}" }
 
     init {

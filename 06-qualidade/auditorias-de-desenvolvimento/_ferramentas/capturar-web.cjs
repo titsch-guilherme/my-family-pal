@@ -13,6 +13,7 @@
 // `web.pagina_inteira` (captura a página inteira, não só a primeira tela: páginas longas como a landing).
 // No roteiro, por item: `web.cookies` = "recusar" (padrão: fecha o aviso), "aceitar" ou "manter" (o aviso é o estado
 // capturado); `web.flags` = flags somadas ao /config.json só nesta captura; `web.userAgent` = navegador simulado (ex.: celular Android, para a página que muda por aparelho); `web.idioma` = idioma do navegador (padrão pt-BR; ex.: en-US, ou pt-BR numa página en-US para a sugestão de idioma).
+// `rolar_ate` = texto que fica no meio da tela, para o estado que só aparece abaixo da primeira dobra (`rolagem.cjs`).
 // Passos: clicar, preencher, marcar, esperar, ausente, tecla, pausa, topo, desfocar, ir; `capturar` marca onde a imagem é tirada num fluxo com vídeo.
 // Precisa do pacote `playwright` resolvível (global, NODE_PATH ou `pnpm dlx`). Dados sempre sintéticos.
 //
@@ -26,6 +27,7 @@
 const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
+const { rolarAte } = require('./rolagem.cjs');
 
 const TAMANHOS = { compact: [390, 844], medium: [673, 841], expanded: [1024, 768], large: [1440, 900] };
 
@@ -253,6 +255,8 @@ async function fecharCookies(page, modo = 'recusar') {
           ]));
           // Página inteira: volta ao topo (um passo pode ter rolado até o rodapé; o cabeçalho fixo sairia no meio da imagem).
           if (inteira) { await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(300); }
+          // `rolar_ate` no item: o estado só aparece abaixo da primeira dobra.
+          else if (c.rolar_ate) { await rolarAte(page.locator('body'), c.rolar_ate); await page.waitForTimeout(300); }
           await page.screenshot({ path: png, fullPage: inteira });
         };
         // `{"capturar": true}` no meio dos passos: a imagem sai ali (o estado do protótipo) e o vídeo segue o fluxo até o fim.

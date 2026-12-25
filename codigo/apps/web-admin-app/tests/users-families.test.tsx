@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // Search and records of users and families (RF-BKO-VISAO) with a simulated management API.
-import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createReasonBook } from '../src/modules/users-families/domain/reason.ts';
@@ -618,11 +618,17 @@ describe('Revelar dados sensíveis', () => {
   });
 
   it('[RF-BKO-VISAO-005] C04 hides the data when the time is over', async () => {
-    await openMember('Marina', granted(Date.now() + 400));
-    await reveal();
-    expect(await screen.findByText(/Visível até/)).toBeTruthy();
-    await waitFor(() => expect(button()).toBeTruthy(), { timeout: 2_000 });
-    expect(screen.queryByText(/Visível até/)).toBeNull();
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      await openMember('Marina', granted(Date.now() + 5 * 60_000));
+      await reveal();
+      expect(await screen.findByText(/Visível até/)).toBeTruthy();
+      await act(() => vi.advanceTimersByTimeAsync(5 * 60_000));
+      await waitFor(() => expect(button()).toBeTruthy());
+      expect(screen.queryByText(/Visível até/)).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('[RF-BKO-VISAO-005] C04 hides the data also when the timer fires before the clock gets there', async () => {

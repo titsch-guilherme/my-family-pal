@@ -55,6 +55,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Entrar com o método de reserva e trocar a passkey | bko | mockado | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/passkeys.test.ts` | Local (Vitest) | E6 | passou |
 | C01 Entrar com o método de reserva e trocar a passkey | admin | mockado | `codigo/apps/web-admin-app/tests/account.test.tsx` | Local (Vitest) | E6 | passou |
 | C01 Entrar com o método de reserva e trocar a passkey | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E6 | passou |
+| C01 Entrar com o método de reserva e trocar a passkey | admin | E2E | `codigo/e2e-web/journeys/05-backoffice/03-sem-a-passkey.spec.mjs` | dev (Playwright) | E7 | passou |
 | C04 A última passkey não sai | mcp | — | N/A — listar e remover passkeys só existem no painel (`RN-BKO-MCP-002`) | — | — | — |
 | C04 A última passkey não sai | bko | mockado | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/passkeys.test.ts` | Local (Vitest) | E6 | passou |
 | C04 A última passkey não sai | admin | mockado | `codigo/apps/web-admin-app/tests/account.test.tsx` | Local (Vitest) | E6 | passou |
@@ -71,6 +72,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-25 | `22dcd17d4` | Local (Vitest) | passou | PR da jornada de quem perdeu os métodos; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E5 | 2026-12-25 | `768e2f010` | dev (Playwright, deploy de `20a7a4321`) | passou | PR do acesso perdido e das jornadas de saída; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E6 | 2026-12-25 | `4c5464210` | Local (Vitest) | passou | PR da Trilha e da troca de passkey; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E7 | 2026-12-25 | `2d67f7df7` | dev (Playwright, deploy de `353d2e618`) | passou | PR da jornada da troca de passkey; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -93,4 +95,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Em C01, a passkey nova é cadastrada na página do login gerenciado, e remover a antiga chama o Cognito com o token do operador. O serviço prova o seu lado com um Cognito simulado, e o painel com a API simulada; a jornada no ambiente real espera o deploy em dev. A jornada 05 prova C02 em dev, no painel e no cliente MCP, até o convite novo, que vai por e-mail.
+Em C01, a jornada 03 prova em dev, com o Cognito real: quem entra com a senha e o código cadastra outra passkey, remove a perdida e volta a entrar com a nova. A jornada 05 prova C02 em dev, no painel e no cliente MCP, até o convite novo, que vai por e-mail.

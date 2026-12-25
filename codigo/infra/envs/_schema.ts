@@ -116,8 +116,7 @@ export interface EnvConfig {
   readonly apexZone?: { readonly name: string; readonly writerRoleArn: string };
   /**
    * Branded products of Open Food Facts (RF-ALI-ALIMENTO-020), loaded from the bucket of `mfp-shared`. Left out, the
-   * environment has only the USDA catalog. Prod stays without them until the open copy of the data is online
-   * (ALI-P-55, DEC-1710).
+   * environment has only the USDA catalog. Prod needs the open copy of the data online (RN-IDF-SOBRE-009, DEC-1714).
    */
   readonly brandedFoods?: { readonly bucket: string };
   readonly data: { readonly retainOnDelete: boolean; readonly pointInTimeRecovery: boolean; readonly deletionProtection: boolean };

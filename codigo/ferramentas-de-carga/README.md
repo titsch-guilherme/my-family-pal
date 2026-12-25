@@ -6,7 +6,7 @@ Geradores dos artefatos de carga dos catálogos base (ADR-0074). Cada pasta é u
 |---|---|---|---|
 | Exercícios (ART-EXERCICIOS) | [`exercicios/`](exercicios/) | `servico-saude` e os três apps | Arquivo no git, embutido nos apps e lido pelo serviço (`DEC-550`) |
 | Alimentos (`CATALOG#base`) | [`alimentos/`](alimentos/) | `servico-alimentacao` | Lambda `base-catalog-load`, chamada por um CDK Trigger no deploy (`DEC-540`) |
-| Produtos de marca (Open Food Facts) | [`alimentos-de-marca/`](alimentos-de-marca/) | `servico-alimentacao` | Lambda `branded-catalog-load`, que lê os arquivos do bucket de cargas da `mfp-shared` (`DEC-1711`); só em `dev` por enquanto |
+| Produtos de marca (Open Food Facts) | [`alimentos-de-marca/`](alimentos-de-marca/) | `servico-alimentacao` | Lambda `branded-catalog-load`, que lê os arquivos do bucket de cargas da `mfp-shared` (`DEC-1711`), em `dev` e em `prod` |
 | Receitas (`CATALOG#recipes-base`) | [`receitas/`](receitas/) | `servico-alimentacao` | A mesma Lambda `base-catalog-load`, depois dos alimentos (`DEC-1672`) |
 
 ## Alimentos

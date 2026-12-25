@@ -4,6 +4,7 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.workouts.domain.ExerciseOrigin
@@ -118,6 +119,19 @@ class ExerciseScreenTest {
         x.tap("Excluir")
         assertEquals(1, x.backs)
         assertTrue(world.store.workouts.values.none { w -> w.exercises.any { it.exerciseId == INVERTED_ROW } })
+    }
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-004) C02 Excluir em uso - sem a contagem avisa e o toque seguinte conta de novo`() {
+        runBlocking { world.workouts.addExercises(PULL1, listOf(INVERTED_ROW)).ok() }
+        world.countUnavailable = true
+        x.detail(INVERTED_ROW, GUILHERME)
+        x.tapLabel("Excluir")
+        x.sees("Não foi possível carregar. Tente de novo em instantes.")
+        compose.onNodeWithText("Excluir “Remada invertida na mesa”?").assertDoesNotExist()
+        world.countUnavailable = false
+        x.tapLabel("Excluir")
+        x.sees("Excluir “Remada invertida na mesa”?", "Ele sai de 1 treino. As sessões já registradas ficam.")
     }
 
     @Test

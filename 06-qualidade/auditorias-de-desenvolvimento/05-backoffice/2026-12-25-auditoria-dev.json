@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
   "titulo": "05-backoffice",
-  "gerado_em": "2026-12-25T21:39:54",
-  "sha": "d5c73e6b5e",
+  "gerado_em": "2026-12-25T22:51:07",
+  "sha": "2d67f7df7b",
   "rfs": [
     {
       "id": "RF-BKO-ACESSO-001",
@@ -49,36 +49,36 @@
             "nome": "sign-in > [RF-BKO-ACESSO-001] C01 Entrar com passkey: the button opens the managed login of the operators' pool",
             "classe": "tests/operator-access.test.tsx",
             "status": "passou",
-            "tempo": "0.258895144",
+            "tempo": "0.194362978",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in > [RF-BKO-ACESSO-001] C03 Sem passkey no aparelho: the authenticator code opens the same managed login",
             "classe": "tests/operator-access.test.tsx",
             "status": "passou",
-            "tempo": "0.025930094",
+            "tempo": "0.019357288",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in > [RF-BKO-ACESSO-001] C04 Página de login de outro pool: no family sign-in on the screen",
             "classe": "tests/operator-access.test.tsx",
             "status": "passou",
-            "tempo": "0.009197431",
+            "tempo": "0.00638842",
             "criterios": [
               "C04"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ],
@@ -87,21 +87,21 @@
             "nome": "[RF-BKO-ACESSO-001][RF-BKO-ACESSO-004][RF-BKO-ACESSO-006] 02 confirmar com a passkey",
             "classe": "05-backoffice/02-confirmar-com-a-passkey.spec.mjs",
             "status": "passou",
-            "tempo": "35.717",
+            "tempo": "26.986",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           },
           {
             "nome": "[RF-BKO-ACESSO-001][RF-BKO-ACESSO-002][RF-BKO-ACESSO-008] 03 sem a passkey: desistir no meio e entrar com a reserva",
             "classe": "05-backoffice/03-sem-a-passkey.spec.mjs",
             "status": "passou",
-            "tempo": "31.645",
+            "tempo": "60.414",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           }
         ]
       },
@@ -505,36 +505,36 @@
             "nome": "sign-in > [RF-BKO-ACESSO-002] C01 Configuração obrigatória: who skipped the passkey creates it before any screen, and goes on",
             "classe": "tests/operator-access.test.tsx",
             "status": "passou",
-            "tempo": "0.061890698",
+            "tempo": "0.03857831",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in > [RF-BKO-ACESSO-002] C02 Desistir no meio: who gives up can only create the passkey or sign out, and starts again there",
             "classe": "tests/operator-access.test.tsx",
             "status": "passou",
-            "tempo": "0.048057392",
+            "tempo": "0.035695493",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in > [RF-BKO-ACESSO-002] C03 Convite vencido: the entrance says who gives a new invitation",
             "classe": "tests/operator-access.test.tsx",
             "status": "passou",
-            "tempo": "0.023815939",
+            "tempo": "0.02041046",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ],
@@ -543,31 +543,31 @@
             "nome": "[RF-BKO-ACESSO-002][RF-BKO-ACESSO-005][RF-BKO-ACESSO-006][RF-BKO-ACESSO-009][RF-BKO-AUDIT-002] 01 equipe com acesso: primeiro acesso, papéis e saída",
             "classe": "05-backoffice/01-equipe-com-acesso.spec.mjs",
             "status": "passou",
-            "tempo": "56.421",
+            "tempo": "53.505",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           },
           {
             "nome": "[RF-BKO-ACESSO-001][RF-BKO-ACESSO-002][RF-BKO-ACESSO-008] 03 sem a passkey: desistir no meio e entrar com a reserva",
             "classe": "05-backoffice/03-sem-a-passkey.spec.mjs",
             "status": "passou",
-            "tempo": "31.645",
+            "tempo": "60.414",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           },
           {
             "nome": "[RF-BKO-ACESSO-008][RF-BKO-ACESSO-002] 05 perdeu os métodos: o administrador redefine e o acesso antigo acaba",
             "classe": "05-backoffice/05-perdeu-os-metodos.spec.mjs",
             "status": "passou",
-            "tempo": "27.714",
+            "tempo": "26.078",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           }
         ]
       },
@@ -1043,24 +1043,24 @@
             "nome": "connected clients (RF-BKO-MCP-007) > [RF-BKO-ACESSO-003] C03 Sessão vencida em todos os canais: asks for a new sign-in when the API ends the session",
             "classe": "tests/account.test.tsx",
             "status": "passou",
-            "tempo": "0.055684792",
+            "tempo": "0.028503611",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "connected clients (RF-BKO-MCP-007) > [RF-BKO-ACESSO-003] C04 signs out of every device and client, this session included",
             "classe": "tests/account.test.tsx",
             "status": "passou",
-            "tempo": "0.05321717",
+            "tempo": "0.03283282",
             "criterios": [
               "C04"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ]
@@ -1631,25 +1631,25 @@
             "nome": "own passkeys (RF-BKO-ACESSO-008) > [RF-BKO-ACESSO-004] C01 asks for the passkey first, and removes when the operator comes back from it",
             "classe": "tests/account.test.tsx",
             "status": "passou",
-            "tempo": "0.076557617",
+            "tempo": "0.050537281",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "approving an action of the MCP (RF-BKO-MCP-004) > [RF-BKO-MCP-004] C03 [RF-BKO-ACESSO-004] C04 Pelo MCP: asks for the passkey and finishes on the way back",
             "classe": "tests/approve-action.test.tsx",
             "status": "passou",
-            "tempo": "0.054471753",
+            "tempo": "0.069797177",
             "criterios": [
               "C03",
               "C04"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ],
@@ -1658,11 +1658,11 @@
             "nome": "[RF-BKO-ACESSO-001][RF-BKO-ACESSO-004][RF-BKO-ACESSO-006] 02 confirmar com a passkey",
             "classe": "05-backoffice/02-confirmar-com-a-passkey.spec.mjs",
             "status": "passou",
-            "tempo": "35.717",
+            "tempo": "26.986",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           }
         ]
       },
@@ -2057,84 +2057,84 @@
             "nome": "session limits (RN-BKO-ACESSO-004) > [RF-BKO-ACESSO-005] C01 Ociosidade: signs out after 30 minutes without use and says why",
             "classe": "tests/operator-access.test.tsx",
             "status": "passou",
-            "tempo": "0.058286453",
+            "tempo": "0.029899054",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "session limits (RN-BKO-ACESSO-004) > [RF-BKO-ACESSO-005] C01 Ociosidade: the other tabs say why too, even with a new sign-in in the first one",
             "classe": "tests/operator-access.test.tsx",
             "status": "passou",
-            "tempo": "0.01910079",
+            "tempo": "0.014480603",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "session limits (RN-BKO-ACESSO-004) > [RF-BKO-ACESSO-005] C01 Ociosidade: a tab that wakes up late finds out why the session ended",
             "classe": "tests/operator-access.test.tsx",
             "status": "passou",
-            "tempo": "0.017108654",
+            "tempo": "0.025128197",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "session limits (RN-BKO-ACESSO-004) > [RF-BKO-ACESSO-005] C01 Ociosidade: use in any tab keeps the session",
             "classe": "tests/operator-access.test.tsx",
             "status": "passou",
-            "tempo": "0.010762898",
+            "tempo": "0.010603298",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "session limits (RN-BKO-ACESSO-004) > [RF-BKO-ACESSO-005] C02 Prazo máximo: asks for a new sign-in at the limit even in use",
             "classe": "tests/operator-access.test.tsx",
             "status": "passou",
-            "tempo": "0.013960822",
+            "tempo": "0.013589804",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "session limits (RN-BKO-ACESSO-004) > [RF-BKO-ACESSO-005] C03 Sair: ends the session, here and in the other tabs",
             "classe": "tests/operator-access.test.tsx",
             "status": "passou",
-            "tempo": "0.042210165",
+            "tempo": "0.035264132",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "session limits (RN-BKO-ACESSO-004) > [RF-BKO-ACESSO-005] C03 Sair: a new sign-in in the other tab does not keep the old session here",
             "classe": "tests/operator-access.test.tsx",
             "status": "passou",
-            "tempo": "0.01389769",
+            "tempo": "0.012352001",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ],
@@ -2143,11 +2143,11 @@
             "nome": "[RF-BKO-ACESSO-002][RF-BKO-ACESSO-005][RF-BKO-ACESSO-006][RF-BKO-ACESSO-009][RF-BKO-AUDIT-002] 01 equipe com acesso: primeiro acesso, papéis e saída",
             "classe": "05-backoffice/01-equipe-com-acesso.spec.mjs",
             "status": "passou",
-            "tempo": "56.421",
+            "tempo": "53.505",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           }
         ]
       },
@@ -2691,60 +2691,60 @@
             "nome": "managing the operators > [RF-BKO-ACESSO-006] C01 Convidar operador: previews, confirms with the same id and lists the invited person",
             "classe": "tests/operators.test.tsx",
             "status": "passou",
-            "tempo": "0.469239691",
+            "tempo": "0.351073915",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "managing the operators > [RF-BKO-ACESSO-006] C02 Mudar papel: adds a role to the ones the operator has",
             "classe": "tests/operators.test.tsx",
             "status": "passou",
-            "tempo": "0.120055424",
+            "tempo": "0.109843734",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "managing the operators > [RF-BKO-ACESSO-006] C03 Desativar operador: with a reason, and no action is left for the person",
             "classe": "tests/operators.test.tsx",
             "status": "passou",
-            "tempo": "0.143117705",
+            "tempo": "0.115870695",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "managing the operators > [RF-BKO-ACESSO-006] C04 Último administrador: shows the refusal and changes nothing",
             "classe": "tests/operators.test.tsx",
             "status": "passou",
-            "tempo": "0.105952314",
+            "tempo": "0.066251637",
             "criterios": [
               "C04"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "areas by role > [RF-BKO-ACESSO-006] C05 Sem permissão: the area is not in the menu and its address refuses",
             "classe": "tests/operators.test.tsx",
             "status": "passou",
-            "tempo": "0.01165733",
+            "tempo": "0.007733611",
             "criterios": [
               "C05"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ],
@@ -2753,21 +2753,21 @@
             "nome": "[RF-BKO-ACESSO-002][RF-BKO-ACESSO-005][RF-BKO-ACESSO-006][RF-BKO-ACESSO-009][RF-BKO-AUDIT-002] 01 equipe com acesso: primeiro acesso, papéis e saída",
             "classe": "05-backoffice/01-equipe-com-acesso.spec.mjs",
             "status": "passou",
-            "tempo": "56.421",
+            "tempo": "53.505",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           },
           {
             "nome": "[RF-BKO-ACESSO-001][RF-BKO-ACESSO-004][RF-BKO-ACESSO-006] 02 confirmar com a passkey",
             "classe": "05-backoffice/02-confirmar-com-a-passkey.spec.mjs",
             "status": "passou",
-            "tempo": "35.717",
+            "tempo": "26.986",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           }
         ]
       },
@@ -3286,24 +3286,24 @@
             "nome": "areas by role > [RF-BKO-ACESSO-007] C01 Frontend esconde o que o papel não permite: the menu follows the matrix of the module",
             "classe": "tests/operators.test.tsx",
             "status": "passou",
-            "tempo": "0.066062571",
+            "tempo": "0.045964364",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "areas by role > [RF-BKO-ACESSO-007] C02 API recusa mesmo sem a tela: a role taken away meanwhile shows the refusal, and nothing changes",
             "classe": "tests/operators.test.tsx",
             "status": "passou",
-            "tempo": "0.06152739",
+            "tempo": "0.053153448",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ],
@@ -3312,11 +3312,11 @@
             "nome": "[RF-BKO-VISAO-001][RF-BKO-VISAO-002][RF-BKO-VISAO-003][RF-BKO-VISAO-004][RF-BKO-VISAO-005][RF-BKO-VISAO-006][RF-BKO-ACESSO-007] 06 atender uma família",
             "classe": "05-backoffice/06-atender-uma-familia.spec.mjs",
             "status": "passou",
-            "tempo": "87.055",
+            "tempo": "90.74",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           }
         ]
       },
@@ -3698,6 +3698,14 @@
           "onde": "Local (Vitest)",
           "resultado": "passou",
           "evidencia": "PR da Trilha e da troca de passkey; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
+        },
+        {
+          "id": "E7",
+          "data": "2026-12-25",
+          "sha": "2d67f7df7",
+          "onde": "dev (Playwright, deploy de `353d2e618`)",
+          "resultado": "passou",
+          "evidencia": "PR da jornada da troca de passkey; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
         }
       ],
       "a_revalidar": null,
@@ -3864,132 +3872,144 @@
             "nome": "connected clients (RF-BKO-MCP-007) > [RF-BKO-ACESSO-008] C02 closes the dashboard of an operator who was invited again or deactivated",
             "classe": "tests/account.test.tsx",
             "status": "passou",
-            "tempo": "0.061492088",
+            "tempo": "0.026394173",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "own passkeys (RF-BKO-ACESSO-008) > [RF-BKO-ACESSO-008] C01 goes to register another passkey, and says so on the way back only when there is one more",
             "classe": "tests/account.test.tsx",
             "status": "passou",
-            "tempo": "0.157549205",
+            "tempo": "0.100071075",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "own passkeys (RF-BKO-ACESSO-008) > [RF-BKO-ACESSO-008] C01 removes the lost one, told apart by the date, after asking",
             "classe": "tests/account.test.tsx",
             "status": "passou",
-            "tempo": "0.125295887",
+            "tempo": "0.086452923",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "own passkeys (RF-BKO-ACESSO-008) > [RF-BKO-ACESSO-008] C01 writes the date of a passkey registered today in full, in the middle of the sentence",
+            "classe": "tests/account.test.tsx",
+            "status": "passou",
+            "tempo": "0.027680273",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "web-admin-app",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "own passkeys (RF-BKO-ACESSO-008) > [RF-BKO-ACESSO-004] C01 asks for the passkey first, and removes when the operator comes back from it",
             "classe": "tests/account.test.tsx",
             "status": "passou",
-            "tempo": "0.076557617",
+            "tempo": "0.050537281",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "own passkeys (RF-BKO-ACESSO-008) > [RF-BKO-ACESSO-008] C04 A última passkey não sai: offers only to register another",
             "classe": "tests/account.test.tsx",
             "status": "passou",
-            "tempo": "0.015588064",
+            "tempo": "0.025409919",
             "criterios": [
               "C04"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "own passkeys (RF-BKO-ACESSO-008) > [RF-BKO-ACESSO-008] C04 says so when the API refuses the removal",
             "classe": "tests/account.test.tsx",
             "status": "passou",
-            "tempo": "0.056803767",
+            "tempo": "0.052017564",
             "criterios": [
               "C04"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "exporting the trail > [RF-BKO-ACESSO-008] C02 closes the dashboard when a command that keeps the dialog open is the first to be refused",
             "classe": "tests/audit.test.tsx",
             "status": "passou",
-            "tempo": "0.090352789",
+            "tempo": "0.074380413",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in > [RF-BKO-ACESSO-008] C01 Entrar com o método de reserva e trocar a passkey: who lost the passkey signs in with the authenticator",
             "classe": "tests/operator-access.test.tsx",
             "status": "passou",
-            "tempo": "0.062353431",
+            "tempo": "0.043399327",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "sign-in > [RF-BKO-ACESSO-008] C03 Sem autoatendimento: without both methods, only an administrator gives the access back",
             "classe": "tests/operator-access.test.tsx",
             "status": "passou",
-            "tempo": "0.020391354",
+            "tempo": "0.01705428",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "managing the operators > [RF-BKO-ACESSO-008] C02 Perdeu os dois métodos: resets them with a reason and the person is invited again",
             "classe": "tests/operators.test.tsx",
             "status": "passou",
-            "tempo": "0.179855381",
+            "tempo": "0.092287585",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Revelar dados sensíveis > [RF-BKO-ACESSO-008] C02 closes the dashboard when the reveal is the first to be refused",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.121545935",
+            "tempo": "0.079343551",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ],
@@ -3998,21 +4018,21 @@
             "nome": "[RF-BKO-ACESSO-001][RF-BKO-ACESSO-002][RF-BKO-ACESSO-008] 03 sem a passkey: desistir no meio e entrar com a reserva",
             "classe": "05-backoffice/03-sem-a-passkey.spec.mjs",
             "status": "passou",
-            "tempo": "31.645",
+            "tempo": "60.414",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           },
           {
             "nome": "[RF-BKO-ACESSO-008][RF-BKO-ACESSO-002] 05 perdeu os métodos: o administrador redefine e o acesso antigo acaba",
             "classe": "05-backoffice/05-perdeu-os-metodos.spec.mjs",
             "status": "passou",
-            "tempo": "27.714",
+            "tempo": "26.078",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           }
         ]
       },
@@ -4100,6 +4120,15 @@
               "teste": "`codigo/servicos/mcp-backoffice/tests/mcp.test.ts`",
               "onde": "Local (Vitest)",
               "execucao": "E6",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Entrar com o método de reserva e trocar a passkey",
+              "componente": "admin",
+              "nivel": "E2E",
+              "teste": "`codigo/e2e-web/journeys/05-backoffice/03-sem-a-passkey.spec.mjs`",
+              "onde": "dev (Playwright)",
+              "execucao": "E7",
               "resultado": "passou"
             }
           ],
@@ -4295,7 +4324,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "aviso",
-          "detalhe": "15/18 linhas critério × componente"
+          "detalhe": "16/19 linhas critério × componente"
         },
         {
           "chave": "status_teste",
@@ -4313,7 +4342,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "ok",
-          "detalhe": "26 teste(s) passaram"
+          "detalhe": "27 teste(s) passaram"
         },
         {
           "chave": "visual",
@@ -4331,20 +4360,12 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "8/10 caso × componente com teste na camada; faltam: C01 E2E × admin, C03 E2E × admin"
+          "detalhe": "9/10 caso × componente com teste na camada; faltam: C03 E2E × admin"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "admin",
-          "componente": "web-admin-app",
-          "titulo": "Entrar com o método de reserva e trocar a passkey",
-          "motivo": "sem jornada"
-        },
         {
           "caso": "C03",
           "camada": "e2e",
@@ -4376,7 +4397,7 @@
             "e2e": [
               [
                 "admin",
-                false
+                true
               ]
             ]
           }
@@ -4622,11 +4643,11 @@
             "nome": "[RF-BKO-ACESSO-002][RF-BKO-ACESSO-005][RF-BKO-ACESSO-006][RF-BKO-ACESSO-009][RF-BKO-AUDIT-002] 01 equipe com acesso: primeiro acesso, papéis e saída",
             "classe": "05-backoffice/01-equipe-com-acesso.spec.mjs",
             "status": "passou",
-            "tempo": "56.421",
+            "tempo": "53.505",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           }
         ]
       },
@@ -14647,36 +14668,36 @@
             "nome": "consulting the base catalog > [RF-BKO-CATBASE-001] C01 Busca por código de barras: finds the item and shows it, with the term out of the URL",
             "classe": "tests/base-catalog.test.tsx",
             "status": "passou",
-            "tempo": "0.582673389",
+            "tempo": "0.296597314",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "consulting the base catalog > [RF-BKO-CATBASE-001] C02 Filtros: the three filters go together, 50 per page",
             "classe": "tests/base-catalog.test.tsx",
             "status": "passou",
-            "tempo": "0.229581861",
+            "tempo": "0.120438777",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "consulting the base catalog > [RF-BKO-CATBASE-001] C03 Exportar o resultado: downloads the file of the current filters",
             "classe": "tests/base-catalog.test.tsx",
             "status": "passou",
-            "tempo": "0.070263364",
+            "tempo": "0.036644849",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ],
@@ -14685,11 +14706,11 @@
             "nome": "[RF-BKO-CATBASE-001][RF-BKO-CATBASE-002][RF-BKO-CATBASE-003][RF-BKO-CATBASE-004][RF-BKO-CATBASE-005][RF-BKO-CATBASE-006][RF-BKO-CATBASE-007][RF-BKO-CATBASE-008] 07 cuidar do catálogo base",
             "classe": "05-backoffice/07-cuidar-do-catalogo-base.spec.mjs",
             "status": "passou",
-            "tempo": "204.776",
+            "tempo": "126.002",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           }
         ]
       },
@@ -15238,96 +15259,96 @@
             "nome": "sending a file > [RF-BKO-CATBASE-002] C01 Prévia: the file goes to the bucket without the session, and the preview starts",
             "classe": "tests/catalog-batches.test.tsx",
             "status": "passou",
-            "tempo": "0.930964279",
+            "tempo": "0.908792243",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "sending a file > [RF-BKO-CATBASE-002] C03 Nada muda na prévia: only the operator, seeing it, applies the batch",
             "classe": "tests/catalog-batches.test.tsx",
             "status": "passou",
-            "tempo": "0.344232837",
+            "tempo": "0.341307319",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "a batch > [RF-BKO-CATBASE-002] C02 Antes e depois: the preview shows, line by line, before, after and the errors",
             "classe": "tests/catalog-batches.test.tsx",
             "status": "passou",
-            "tempo": "0.233224665",
+            "tempo": "0.200387744",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "a batch > [RF-BKO-CATBASE-002] C05 Fora do modelo: a file refused as a whole says why (missing-column)",
             "classe": "tests/catalog-batches.test.tsx",
             "status": "passou",
-            "tempo": "0.06335347",
+            "tempo": "0.064186226",
             "criterios": [
               "C05"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "a batch > [RF-BKO-CATBASE-002] C05 Fora do modelo: a file refused as a whole says why (unknown-column)",
             "classe": "tests/catalog-batches.test.tsx",
             "status": "passou",
-            "tempo": "0.064272339",
+            "tempo": "0.063652623",
             "criterios": [
               "C05"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "a batch > [RF-BKO-CATBASE-002] C04 Arquivo grande demais: a file refused as a whole says why (too-many-lines)",
             "classe": "tests/catalog-batches.test.tsx",
             "status": "passou",
-            "tempo": "0.065552433",
+            "tempo": "0.062128251",
             "criterios": [
               "C04"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "a batch > [RF-BKO-CATBASE-002] C05 Fora do modelo: a file refused as a whole says why (unreadable-file)",
             "classe": "tests/catalog-batches.test.tsx",
             "status": "passou",
-            "tempo": "0.06454467",
+            "tempo": "0.061703542",
             "criterios": [
               "C05"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "a batch > [RF-BKO-CATBASE-002] C05 Fora do modelo: a file refused as a whole says why (internal)",
             "classe": "tests/catalog-batches.test.tsx",
             "status": "passou",
-            "tempo": "0.064891306",
+            "tempo": "0.06243959",
             "criterios": [
               "C05"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ],
@@ -15336,11 +15357,11 @@
             "nome": "[RF-BKO-CATBASE-001][RF-BKO-CATBASE-002][RF-BKO-CATBASE-003][RF-BKO-CATBASE-004][RF-BKO-CATBASE-005][RF-BKO-CATBASE-006][RF-BKO-CATBASE-007][RF-BKO-CATBASE-008] 07 cuidar do catálogo base",
             "classe": "05-backoffice/07-cuidar-do-catalogo-base.spec.mjs",
             "status": "passou",
-            "tempo": "204.776",
+            "tempo": "126.002",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           }
         ]
       },
@@ -15947,72 +15968,72 @@
             "nome": "sending a file > [RF-BKO-CATBASE-003] C05 Aplicar de novo: a batch that stopped halfway goes on from the screen (DEC-1430)",
             "classe": "tests/catalog-batches.test.tsx",
             "status": "passou",
-            "tempo": "0.205025542",
+            "tempo": "0.192440165",
             "criterios": [
               "C05"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "a batch > [RF-BKO-CATBASE-003] C01 Aplicar: applies the valid lines, follows them and says until when it can be undone",
             "classe": "tests/catalog-batches.test.tsx",
             "status": "passou",
-            "tempo": "0.193120364",
+            "tempo": "0.184507273",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "a batch > [RF-BKO-CATBASE-003] C01 Aplicar: a small batch ends before the page looks, and the catalog is read again",
             "classe": "tests/catalog-batches.test.tsx",
             "status": "passou",
-            "tempo": "0.468900377",
+            "tempo": "0.464686749",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "a batch > [RF-BKO-CATBASE-003] C03 Prévia vencida: one that expired meanwhile is not applied: the screen says that nothing changed and shows it as it is",
             "classe": "tests/catalog-batches.test.tsx",
             "status": "passou",
-            "tempo": "0.285935875",
+            "tempo": "0.284507981",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "a batch > [RF-BKO-CATBASE-003] C04 Catálogo mudou desde a prévia: the line is left out, with the reason, among the ones with a problem",
             "classe": "tests/catalog-batches.test.tsx",
             "status": "passou",
-            "tempo": "0.063909412",
+            "tempo": "0.061906934",
             "criterios": [
               "C04"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "a batch > [RF-BKO-CATBASE-003] C02 Relatório: downloads it from an address asked for at that moment",
             "classe": "tests/catalog-batches.test.tsx",
             "status": "passou",
-            "tempo": "0.163800904",
+            "tempo": "0.163898281",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ],
@@ -16021,11 +16042,11 @@
             "nome": "[RF-BKO-CATBASE-001][RF-BKO-CATBASE-002][RF-BKO-CATBASE-003][RF-BKO-CATBASE-004][RF-BKO-CATBASE-005][RF-BKO-CATBASE-006][RF-BKO-CATBASE-007][RF-BKO-CATBASE-008] 07 cuidar do catálogo base",
             "classe": "05-backoffice/07-cuidar-do-catalogo-base.spec.mjs",
             "status": "passou",
-            "tempo": "204.776",
+            "tempo": "126.002",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           }
         ]
       },
@@ -16546,36 +16567,36 @@
             "nome": "sending a file > [RF-BKO-CATBASE-004] C03 Sem exclusão: gives the model of each operation, and none deletes an item",
             "classe": "tests/catalog-batches.test.tsx",
             "status": "passou",
-            "tempo": "0.225296926",
+            "tempo": "0.223219641",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "a batch > [RF-BKO-CATBASE-004] C01 Desativar em lote: the preview says what happens to each item",
             "classe": "tests/catalog-batches.test.tsx",
             "status": "passou",
-            "tempo": "0.063467131",
+            "tempo": "0.062077394",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "a batch > [RF-BKO-CATBASE-004] C02 Verificar em lote: the preview says what happens to each item",
             "classe": "tests/catalog-batches.test.tsx",
             "status": "passou",
-            "tempo": "0.064508335",
+            "tempo": "0.061363489",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ],
@@ -16584,11 +16605,11 @@
             "nome": "[RF-BKO-CATBASE-001][RF-BKO-CATBASE-002][RF-BKO-CATBASE-003][RF-BKO-CATBASE-004][RF-BKO-CATBASE-005][RF-BKO-CATBASE-006][RF-BKO-CATBASE-007][RF-BKO-CATBASE-008] 07 cuidar do catálogo base",
             "classe": "05-backoffice/07-cuidar-do-catalogo-base.spec.mjs",
             "status": "passou",
-            "tempo": "204.776",
+            "tempo": "126.002",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           }
         ]
       },
@@ -17107,36 +17128,36 @@
             "nome": "correcting an item > [RF-BKO-CATBASE-005] C01 Corrigir: sends only what changed, in two steps, and shows the new version",
             "classe": "tests/base-catalog.test.tsx",
             "status": "passou",
-            "tempo": "0.315123727",
+            "tempo": "0.199403372",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "correcting an item > [RF-BKO-CATBASE-005] C02 Alimento já copiado pela família: the form says that it does not change",
             "classe": "tests/base-catalog.test.tsx",
             "status": "passou",
-            "tempo": "0.056945097",
+            "tempo": "0.036105353",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "correcting an item > [RF-BKO-CATBASE-005] C03 Selo cai ao editar valores: unless the label was checked; undoing brings value and seal back",
             "classe": "tests/base-catalog.test.tsx",
             "status": "passou",
-            "tempo": "0.28489542",
+            "tempo": "0.212584956",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ],
@@ -17145,11 +17166,11 @@
             "nome": "[RF-BKO-CATBASE-001][RF-BKO-CATBASE-002][RF-BKO-CATBASE-003][RF-BKO-CATBASE-004][RF-BKO-CATBASE-005][RF-BKO-CATBASE-006][RF-BKO-CATBASE-007][RF-BKO-CATBASE-008] 07 cuidar do catálogo base",
             "classe": "05-backoffice/07-cuidar-do-catalogo-base.spec.mjs",
             "status": "passou",
-            "tempo": "204.776",
+            "tempo": "126.002",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           }
         ]
       },
@@ -17762,36 +17783,36 @@
             "nome": "suggestions of the families > [RF-BKO-CATBASE-006] C01 Aprovar: the item is created and the suggestion leaves the queue",
             "classe": "tests/base-catalog.test.tsx",
             "status": "passou",
-            "tempo": "0.134691108",
+            "tempo": "0.07883321",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "suggestions of the families > [RF-BKO-CATBASE-006] C02 Duplicata: is merged with the item it looks like",
             "classe": "tests/base-catalog.test.tsx",
             "status": "passou",
-            "tempo": "0.058284873",
+            "tempo": "0.040254324",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "suggestions of the families > [RF-BKO-CATBASE-006] C03 Sem identificação: says how many families sent it, never which",
             "classe": "tests/base-catalog.test.tsx",
             "status": "passou",
-            "tempo": "0.053002471",
+            "tempo": "0.042167285",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ],
@@ -17800,11 +17821,11 @@
             "nome": "[RF-BKO-CATBASE-001][RF-BKO-CATBASE-002][RF-BKO-CATBASE-003][RF-BKO-CATBASE-004][RF-BKO-CATBASE-005][RF-BKO-CATBASE-006][RF-BKO-CATBASE-007][RF-BKO-CATBASE-008] 07 cuidar do catálogo base",
             "classe": "05-backoffice/07-cuidar-do-catalogo-base.spec.mjs",
             "status": "passou",
-            "tempo": "204.776",
+            "tempo": "126.002",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           }
         ]
       },
@@ -18287,48 +18308,48 @@
             "nome": "a batch > [RF-BKO-CATBASE-007] C02 Item mudou depois do lote: the line is left out, with the reason, among the ones with a problem",
             "classe": "tests/catalog-batches.test.tsx",
             "status": "passou",
-            "tempo": "0.062724812",
+            "tempo": "0.061963106",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "undoing a batch > [RF-BKO-CATBASE-007] C01 Desfazer: asks why and opens the inverse batch, with its own preview",
             "classe": "tests/catalog-batches.test.tsx",
             "status": "passou",
-            "tempo": "0.681880338",
+            "tempo": "0.653938989",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "undoing a batch > [RF-BKO-CATBASE-007] C03 Prazo: is not offered after the 30 days",
             "classe": "tests/catalog-batches.test.tsx",
             "status": "passou",
-            "tempo": "0.065086506",
+            "tempo": "0.062759837",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "undoing a batch > [RF-BKO-CATBASE-007] C03 Prazo: is not offered when it was undone",
             "classe": "tests/catalog-batches.test.tsx",
             "status": "passou",
-            "tempo": "0.06592081",
+            "tempo": "0.0635981",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ],
@@ -18337,11 +18358,11 @@
             "nome": "[RF-BKO-CATBASE-001][RF-BKO-CATBASE-002][RF-BKO-CATBASE-003][RF-BKO-CATBASE-004][RF-BKO-CATBASE-005][RF-BKO-CATBASE-006][RF-BKO-CATBASE-007][RF-BKO-CATBASE-008] 07 cuidar do catálogo base",
             "classe": "05-backoffice/07-cuidar-do-catalogo-base.spec.mjs",
             "status": "passou",
-            "tempo": "204.776",
+            "tempo": "126.002",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           }
         ]
       },
@@ -18823,24 +18844,24 @@
             "nome": "consulting the base catalog > [RF-BKO-CATBASE-008] C01 Histórico do item: who, when, channel, batch, what changed and why",
             "classe": "tests/base-catalog.test.tsx",
             "status": "passou",
-            "tempo": "0.034434665",
+            "tempo": "0.020760501",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "list of batches > [RF-BKO-CATBASE-008] C02 Lista de lotes: shows every batch of 30 days with who, when, the channel and how it stands",
             "classe": "tests/catalog-batches.test.tsx",
             "status": "passou",
-            "tempo": "0.417956095",
+            "tempo": "0.253059936",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ],
@@ -18849,11 +18870,11 @@
             "nome": "[RF-BKO-CATBASE-001][RF-BKO-CATBASE-002][RF-BKO-CATBASE-003][RF-BKO-CATBASE-004][RF-BKO-CATBASE-005][RF-BKO-CATBASE-006][RF-BKO-CATBASE-007][RF-BKO-CATBASE-008] 07 cuidar do catálogo base",
             "classe": "05-backoffice/07-cuidar-do-catalogo-base.spec.mjs",
             "status": "passou",
-            "tempo": "204.776",
+            "tempo": "126.002",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           }
         ]
       },
@@ -20410,113 +20431,113 @@
             "nome": "approving an action of the MCP (RF-BKO-MCP-004) > [RF-BKO-MCP-004] C03 Irreversível pede a pessoa: shows who asked, the effect, the target and the reason, and approves",
             "classe": "tests/approve-action.test.tsx",
             "status": "passou",
-            "tempo": "0.208966935",
+            "tempo": "0.159823696",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "approving an action of the MCP (RF-BKO-MCP-004) > [RF-BKO-MCP-004] C03 [RF-BKO-ACESSO-004] C04 Pelo MCP: asks for the passkey and finishes on the way back",
             "classe": "tests/approve-action.test.tsx",
             "status": "passou",
-            "tempo": "0.054471753",
+            "tempo": "0.069797177",
             "criterios": [
               "C03",
               "C04"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "approving an action of the MCP (RF-BKO-MCP-004) > [RF-BKO-MCP-004] C03 never approves by itself: neither a link nor the approval of another request does it",
             "classe": "tests/approve-action.test.tsx",
             "status": "passou",
-            "tempo": "0.019261166",
+            "tempo": "0.012197211",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "approving an action of the MCP (RF-BKO-MCP-004) > does not go round in circles when the passkey is not enough",
             "classe": "tests/approve-action.test.tsx",
             "status": "passou",
-            "tempo": "0.021999652",
+            "tempo": "0.017364965",
             "criterios": [],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "approving an action of the MCP (RF-BKO-MCP-004) > [RF-BKO-MCP-004] C05 Aprovação recusada: refusing sends nothing and says so",
             "classe": "tests/approve-action.test.tsx",
             "status": "passou",
-            "tempo": "0.047854483",
+            "tempo": "0.036771057",
             "criterios": [
               "C05"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "approving an action of the MCP (RF-BKO-MCP-004) > [RF-BKO-MCP-004] C05 Aprovação vencida ou de outra pessoa: says to ask for the action again",
             "classe": "tests/approve-action.test.tsx",
             "status": "passou",
-            "tempo": "0.024535338",
+            "tempo": "0.020685425",
             "criterios": [
               "C05"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "approving an action of the MCP (RF-BKO-MCP-004) > [RF-BKO-MCP-004] C05 Aprovação vencida: the request that expires while it is on the screen is not approved",
             "classe": "tests/approve-action.test.tsx",
             "status": "passou",
-            "tempo": "0.030274651",
+            "tempo": "0.018786155",
             "criterios": [
               "C05"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "approving an action of the MCP (RF-BKO-MCP-004) > shows a request already approved as approved, and offers to try again when the API fails",
             "classe": "tests/approve-action.test.tsx",
             "status": "passou",
-            "tempo": "0.021855221",
+            "tempo": "0.020682624",
             "criterios": [],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "approving an action of the MCP (RF-BKO-MCP-004) > says that it did not work when the approval fails",
             "classe": "tests/approve-action.test.tsx",
             "status": "passou",
-            "tempo": "0.024089624",
+            "tempo": "0.021465498",
             "criterios": [],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "approving an action of the MCP (RF-BKO-MCP-004) > needs a session of the dashboard first",
             "classe": "tests/approve-action.test.tsx",
             "status": "passou",
-            "tempo": "0.016875194",
+            "tempo": "0.013240863",
             "criterios": [],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ]
@@ -21648,144 +21669,144 @@
             "nome": "connected clients (RF-BKO-MCP-007) > [RF-BKO-MCP-007] C01 Lista de clientes: shows each connection of the operator, from the name in the menu",
             "classe": "tests/account.test.tsx",
             "status": "passou",
-            "tempo": "0.324372478",
+            "tempo": "0.248345871",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "connected clients (RF-BKO-MCP-007) > [RF-BKO-MCP-007] C01 tells when no other client is connected",
             "classe": "tests/account.test.tsx",
             "status": "passou",
-            "tempo": "0.041543278",
+            "tempo": "0.02745683",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "connected clients (RF-BKO-MCP-007) > [RF-BKO-MCP-007] C02 Desconectar: asks first, disconnects that client in two steps and keeps the others",
             "classe": "tests/account.test.tsx",
             "status": "passou",
-            "tempo": "0.114747995",
+            "tempo": "0.068125186",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "connected clients (RF-BKO-MCP-007) > [RF-BKO-MCP-007] C02 treats a connection that had already ended as disconnected",
             "classe": "tests/account.test.tsx",
             "status": "passou",
-            "tempo": "0.071949899",
+            "tempo": "0.047872691",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "connected clients (RF-BKO-MCP-007) > [RF-BKO-MCP-007] C02 says so when it could not disconnect, and lets the operator try again",
             "classe": "tests/account.test.tsx",
             "status": "passou",
-            "tempo": "0.096185179",
+            "tempo": "0.058870024",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "connected clients (RF-BKO-MCP-007) > [RF-BKO-ACESSO-003] C03 Sessão vencida em todos os canais: asks for a new sign-in when the API ends the session",
             "classe": "tests/account.test.tsx",
             "status": "passou",
-            "tempo": "0.055684792",
+            "tempo": "0.028503611",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "connected clients (RF-BKO-MCP-007) > [RF-BKO-ACESSO-008] C02 closes the dashboard of an operator who was invited again or deactivated",
             "classe": "tests/account.test.tsx",
             "status": "passou",
-            "tempo": "0.061492088",
+            "tempo": "0.026394173",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "connected clients (RF-BKO-MCP-007) > [RF-BKO-ACESSO-003] C04 signs out of every device and client, this session included",
             "classe": "tests/account.test.tsx",
             "status": "passou",
-            "tempo": "0.05321717",
+            "tempo": "0.03283282",
             "criterios": [
               "C04"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "clients of the team (RF-BKO-MCP-007) > [RF-BKO-MCP-007] C01 lists the clients that may ask for a sign-in and who is using each one",
             "classe": "tests/account.test.tsx",
             "status": "passou",
-            "tempo": "0.141386205",
+            "tempo": "0.082461234",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "clients of the team (RF-BKO-MCP-007) > [RF-BKO-MCP-007] C02 revokes every sign-in open in that client, after asking, and no other",
             "classe": "tests/account.test.tsx",
             "status": "passou",
-            "tempo": "0.059176479",
+            "tempo": "0.039309323",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "clients of the team (RF-BKO-MCP-007) > [RF-BKO-MCP-007] C02 says so when one sign-in could not be ended, and a new try ends it",
             "classe": "tests/account.test.tsx",
             "status": "passou",
-            "tempo": "0.0552315",
+            "tempo": "0.047219465",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "clients of the team (RF-BKO-MCP-007) > [RF-BKO-MCP-007] C01 keeps the tab from who does not manage the operators",
             "classe": "tests/account.test.tsx",
             "status": "passou",
-            "tempo": "0.012297816",
+            "tempo": "0.008011727",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ]
@@ -22667,24 +22688,24 @@
             "nome": "the audit trail > [RF-BKO-AUDIT-001] C01 Ação pelo frontend: shows who, the channel, the action, the target, why, when and the result",
             "classe": "tests/audit.test.tsx",
             "status": "passou",
-            "tempo": "0.02597413",
+            "tempo": "0.023120502",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the audit trail > [RF-BKO-AUDIT-001] C03 Revelação: shows which groups were revealed and that they are of a dependent, named by the id only",
             "classe": "tests/audit.test.tsx",
             "status": "passou",
-            "tempo": "0.027915647",
+            "tempo": "0.015256304",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ]
@@ -23374,72 +23395,72 @@
             "nome": "[RF-BKO-AUDIT-002] C01 every operation of the management API has a name in the trail, not the one of its contract",
             "classe": "tests/audit-operations.test.ts",
             "status": "passou",
-            "tempo": "0.014338561",
+            "tempo": "0.012169348",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the audit trail > [RF-BKO-AUDIT-002] C01 Filtros: by family and by the last 30 days, of every operator and channel",
             "classe": "tests/audit.test.tsx",
             "status": "passou",
-            "tempo": "0.494431087",
+            "tempo": "0.384280215",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the audit trail > [RF-BKO-AUDIT-002] C01 Filtros: by operator, channel, only the actions and an identifier typed by hand",
             "classe": "tests/audit.test.tsx",
             "status": "passou",
-            "tempo": "0.217217252",
+            "tempo": "0.172952526",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the audit trail > [RF-BKO-AUDIT-002] C01 Filtros: tells apart two targets with the same name",
             "classe": "tests/audit.test.tsx",
             "status": "passou",
-            "tempo": "0.120197052",
+            "tempo": "0.079517781",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the audit trail > [RF-BKO-AUDIT-002] C02 Próprias ações: support and curator have no operator filter nor export; reading has the filter",
             "classe": "tests/audit.test.tsx",
             "status": "passou",
-            "tempo": "0.082618327",
+            "tempo": "0.059054216",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "exporting the trail > [RF-BKO-AUDIT-002] C03 Exportar para o titular: asks for a reason, repeats the same filter in both steps and downloads the file",
             "classe": "tests/audit.test.tsx",
             "status": "passou",
-            "tempo": "0.286977784",
+            "tempo": "0.186624786",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ],
@@ -23448,11 +23469,11 @@
             "nome": "[RF-BKO-ACESSO-002][RF-BKO-ACESSO-005][RF-BKO-ACESSO-006][RF-BKO-ACESSO-009][RF-BKO-AUDIT-002] 01 equipe com acesso: primeiro acesso, papéis e saída",
             "classe": "05-backoffice/01-equipe-com-acesso.spec.mjs",
             "status": "passou",
-            "tempo": "56.421",
+            "tempo": "53.505",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           }
         ]
       },
@@ -24296,36 +24317,36 @@
             "nome": "the settings in force > [RF-BKO-USOIA-001] C01 Tela de parâmetros: each value with its range, who changed it and when",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.349978859",
+            "tempo": "0.2112152",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the settings in force > [RF-BKO-USOIA-001] C02 Leitura não pode alterar: support reads the values, with nothing to change them",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.113698817",
+            "tempo": "0.06453918",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the settings in force > [RF-BKO-USOIA-001] C02 Leitura não pode alterar: read-only reads the values, with nothing to change them",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.118072018",
+            "tempo": "0.053685393",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ]
@@ -24669,158 +24690,158 @@
             "nome": "changing the settings > [RF-BKO-USOIA-002] C01 Aumentar o teto: previews who comes back, and only then changes it with the same confirmation",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.327721278",
+            "tempo": "0.2418267",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "changing the settings > [RF-BKO-USOIA-002] C02 Reduzir o teto: says how many families lose the assistant, and a new value asks for a new preview",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.241899211",
+            "tempo": "0.200721454",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "changing the settings > [RF-BKO-USOIA-002] C03 Fora da faixa: \"0,00\" is refused on screen and nothing is asked of the API",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.176538757",
+            "tempo": "0.146940067",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "changing the settings > [RF-BKO-USOIA-002] C03 Fora da faixa: \"20,01\" is refused on screen and nothing is asked of the API",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.187744821",
+            "tempo": "0.125418739",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "changing the settings > [RF-BKO-USOIA-002] C03 Fora da faixa: \"1.5\" is refused on screen and nothing is asked of the API",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.149654054",
+            "tempo": "0.120848135",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "changing the settings > [RF-BKO-USOIA-002] C03 Fora da faixa: \"-1\" is refused on screen and nothing is asked of the API",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.164218796",
+            "tempo": "0.103219916",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "changing the settings > [RF-BKO-USOIA-002] C03 Fora da faixa: \"dez\" is refused on screen and nothing is asked of the API",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.152915571",
+            "tempo": "0.106701257",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "changing the settings > [RF-BKO-USOIA-002] C03 Fora da faixa: \"\" is refused on screen and nothing is asked of the API",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.125751297",
+            "tempo": "0.084472761",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "changing the settings > [RF-BKO-USOIA-002] asks for the reason, and does nothing when no value changed",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.221479337",
+            "tempo": "0.142683703",
             "criterios": [],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "changing the settings > [RF-BKO-USOIA-002] explains why the change was not made (0)",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.174572903",
+            "tempo": "0.124581266",
             "criterios": [],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "changing the settings > [RF-BKO-USOIA-002] explains why the change was not made (1)",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.215113937",
+            "tempo": "0.134840636",
             "criterios": [],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "changing the settings > [RF-BKO-USOIA-002] explains why the change was not made (2)",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.208982965",
+            "tempo": "0.127766326",
             "criterios": [],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the sign-in a change asks for > [RF-BKO-USOIA-002] C01 Aumentar o teto: leaves for the passkey, and both changes are made on the way back",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.227812625",
+            "tempo": "0.17806599",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the sign-in a change asks for > [RF-BKO-USOIA-002] a change the operator gave up on never runs later",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.224963986",
+            "tempo": "0.154450219",
             "criterios": [],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ]
@@ -25292,94 +25313,94 @@
             "nome": "the cap exception > [RF-BKO-USOIA-003] C01 Exceção com prazo: sets the cap of the family until a day, with the reason of the record",
             "classe": "tests/assistant-family-card.test.tsx",
             "status": "passou",
-            "tempo": "0.469746734",
+            "tempo": "0.306124013",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the cap exception > [RF-BKO-USOIA-003] C01 Exceção com prazo: \"0,49\" is out of the range and nothing is asked of the API",
             "classe": "tests/assistant-family-card.test.tsx",
             "status": "passou",
-            "tempo": "0.190400604",
+            "tempo": "0.140047216",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the cap exception > [RF-BKO-USOIA-003] C01 Exceção com prazo: \"20,01\" is out of the range and nothing is asked of the API",
             "classe": "tests/assistant-family-card.test.tsx",
             "status": "passou",
-            "tempo": "0.195364417",
+            "tempo": "0.145941787",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the cap exception > [RF-BKO-USOIA-003] C01 Exceção com prazo: \"seis\" is out of the range and nothing is asked of the API",
             "classe": "tests/assistant-family-card.test.tsx",
             "status": "passou",
-            "tempo": "0.176992796",
+            "tempo": "0.132789102",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the cap exception > [RF-BKO-USOIA-003] C01 Exceção com prazo: \"\" is out of the range and nothing is asked of the API",
             "classe": "tests/assistant-family-card.test.tsx",
             "status": "passou",
-            "tempo": "0.15217856",
+            "tempo": "0.094153461",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the cap exception > [RF-BKO-USOIA-003] C03 Remover antes do prazo: the family goes back to the default cap",
             "classe": "tests/assistant-family-card.test.tsx",
             "status": "passou",
-            "tempo": "0.134338294",
+            "tempo": "0.099616153",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the cap exception > [RF-BKO-USOIA-003] C04 Suporte não define exceção: sees the exception, with nothing to change it",
             "classe": "tests/assistant-family-card.test.tsx",
             "status": "passou",
-            "tempo": "0.09020421",
+            "tempo": "0.060703844",
             "criterios": [
               "C04"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the pauses and the alerts > [RF-BKO-USOIA-003] reads every page of the exceptions",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.016431194",
+            "tempo": "0.010622372",
             "criterios": [],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ]
@@ -25889,102 +25910,102 @@
             "nome": "the settings in force > [RF-BKO-USOIA-004] C03 Erro de permissão continua sem repetição: the only retries on screen are of temporary errors",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.039986702",
+            "tempo": "0.020762942",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "changing the settings > [RF-BKO-USOIA-004] C01 Ajustar um limite: previews the requests that stopped at it in 7 days",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.154395801",
+            "tempo": "0.1207702",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "changing the settings > [RF-BKO-USOIA-004] C02 Faixa permitida: \"0\" tool calls show the range and change nothing",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.137325429",
+            "tempo": "0.100719757",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "changing the settings > [RF-BKO-USOIA-004] C02 Faixa permitida: \"50\" tool calls show the range and change nothing",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.140598368",
+            "tempo": "0.107191312",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "changing the settings > [RF-BKO-USOIA-004] C02 Faixa permitida: \"8,5\" tool calls show the range and change nothing",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.156446602",
+            "tempo": "0.109889071",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "changing the settings > [RF-BKO-USOIA-004] tells apart a change saved in part, and leaves only what is missing to save",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.236614887",
+            "tempo": "0.155868724",
             "criterios": [],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the sign-in a change asks for > [RF-BKO-USOIA-004] C01 Ajustar um limite: a sign-in that runs out halfway leaves only the limits for the way back",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.208978418",
+            "tempo": "0.166110613",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the sign-in a change asks for > [RF-BKO-USOIA-004] a sign-in longer than the confirmation makes nothing more, and says what was already saved (0)",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.198205082",
+            "tempo": "0.152539809",
             "criterios": [],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the sign-in a change asks for > [RF-BKO-USOIA-004] a sign-in longer than the confirmation makes nothing more, and says what was already saved (1)",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.195987587",
+            "tempo": "0.153049714",
             "criterios": [],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ]
@@ -26441,96 +26462,96 @@
             "nome": "the assistant in the record of the family > [RF-BKO-USOIA-005] C01 Na ficha da família: the use, the cap that applies, when it goes back to zero and the requests cut",
             "classe": "tests/assistant-family-card.test.tsx",
             "status": "passou",
-            "tempo": "0.505122541",
+            "tempo": "0.333565983",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the assistant in the record of the family > [RF-BKO-USOIA-005] C01 Na ficha da família: says that the family is at the cap, and counts every limit",
             "classe": "tests/assistant-family-card.test.tsx",
             "status": "passou",
-            "tempo": "0.109560859",
+            "tempo": "0.085620231",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the assistant in the record of the family > [RF-BKO-USOIA-005] C01 Na ficha da família: a family that has not used it this month is at zero",
             "classe": "tests/assistant-family-card.test.tsx",
             "status": "passou",
-            "tempo": "0.105698067",
+            "tempo": "0.080405121",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the assistant in the record of the family > [RF-BKO-USOIA-005] C03 Sem conteúdo de conversa: shows only counts, even if the API sent more",
             "classe": "tests/assistant-family-card.test.tsx",
             "status": "passou",
-            "tempo": "0.102375651",
+            "tempo": "0.075863785",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the month > [RF-BKO-USOIA-005] C02 Famílias perto do teto: the month against the target and the families by use, with the two filters",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.511782556",
+            "tempo": "0.328071892",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the month > [RF-BKO-USOIA-005] C02 Famílias perto do teto: loads the next page only while it may match the filter",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.104955728",
+            "tempo": "0.074019022",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the month > [RF-BKO-USOIA-005] C02 Famílias perto do teto: no notice at the target, and says when no family matches",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.046140676",
+            "tempo": "0.031409532",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the month > [RF-BKO-USOIA-005] C03 Sem conteúdo de conversa: shows only what the report names, even if the API sent more",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.04160139",
+            "tempo": "0.022683461",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ]
@@ -26964,24 +26985,24 @@
             "nome": "the history > [RF-BKO-USOIA-006] C01 Histórico: each change with the values, who, channel, reason, date and time",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.027348754",
+            "tempo": "0.018455011",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the history > [RF-BKO-USOIA-006] C02 Voltar ao valor anterior: the previous value goes to the form, with the same preview, passkey and reason",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.147230394",
+            "tempo": "0.093999284",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ]
@@ -27305,142 +27326,142 @@
             "nome": "the pause > [RF-BKO-USOIA-007] C01 Pausar uma família com prazo: everyone is without the assistant until the day",
             "classe": "tests/assistant-family-card.test.tsx",
             "status": "passou",
-            "tempo": "0.342431177",
+            "tempo": "0.263840535",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the pause > [RF-BKO-USOIA-007] C02 Pausar só uma pessoa: without an end, and the others can still be paused",
             "classe": "tests/assistant-family-card.test.tsx",
             "status": "passou",
-            "tempo": "0.197928914",
+            "tempo": "0.125622707",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the pause > [RF-BKO-USOIA-007] C02 Pausar só uma pessoa: the pause goes with who changed families, and no one else's shows",
             "classe": "tests/assistant-family-card.test.tsx",
             "status": "passou",
-            "tempo": "0.089583099",
+            "tempo": "0.064556719",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the pause > [RF-BKO-USOIA-007] C03 Retomar antes do prazo: the assistant is back for the family",
             "classe": "tests/assistant-family-card.test.tsx",
             "status": "passou",
-            "tempo": "0.127700026",
+            "tempo": "0.095739475",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the pause > [RF-BKO-USOIA-007] C03 Retomar antes do prazo: with two people paused, asks which one",
             "classe": "tests/assistant-family-card.test.tsx",
             "status": "passou",
-            "tempo": "0.141669788",
+            "tempo": "0.099525644",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the pause > [RF-BKO-USOIA-007] C05 Vindo de um alerta: the dialog opens with the person already chosen, and closing it forgets the alert",
             "classe": "tests/assistant-family-card.test.tsx",
             "status": "passou",
-            "tempo": "0.104296477",
+            "tempo": "0.094885498",
             "criterios": [
               "C05"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the pause > [RF-BKO-USOIA-007] C06 Suporte não pausa: sees the pause and why, with no button, even coming from an alert",
             "classe": "tests/assistant-family-card.test.tsx",
             "status": "passou",
-            "tempo": "0.110695111",
+            "tempo": "0.079332722",
             "criterios": [
               "C06"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the passkey > [RF-BKO-USOIA-007] C01 Pausar uma família com prazo: signs in again before the pause, which is made on the way back",
             "classe": "tests/assistant-family-card.test.tsx",
             "status": "passou",
-            "tempo": "0.200547921",
+            "tempo": "0.167716677",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the pauses and the alerts > [RF-BKO-USOIA-007] C02 Pausar só uma pessoa: a pause without an end is listed apart, for the weekly review",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.066787039",
+            "tempo": "0.042341817",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the pauses and the alerts > [RF-BKO-USOIA-007] C05 Vindo de um alerta: shows the counts that raised it, never the conversation, and the way to the pause",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.092087757",
+            "tempo": "0.060875548",
             "criterios": [
               "C05"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the pauses and the alerts > [RF-BKO-USOIA-007] C06 Suporte não pausa: the alert has no way to the pause, only to the record of the family",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.017209631",
+            "tempo": "0.011741654",
             "criterios": [
               "C06"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "the pauses and the alerts > [RF-BKO-USOIA-007] reads every page of the pauses",
             "classe": "tests/assistant-usage.test.tsx",
             "status": "passou",
-            "tempo": "0.019105893",
+            "tempo": "0.011797242",
             "criterios": [],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ]
@@ -28528,72 +28549,72 @@
             "nome": "Busca > [RF-BKO-VISAO-001] C01 finds the account by e-mail, with the family, the role and the status",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.483368558",
+            "tempo": "0.319045412",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Busca > [RF-BKO-VISAO-001] C02 finds by name, filters, and loads the next page",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.12557213",
+            "tempo": "0.085415027",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Busca > [RF-BKO-VISAO-001] C03 goes straight to the record of a pasted family id",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.126315933",
+            "tempo": "0.084046415",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Busca > [RF-BKO-VISAO-001] C04 says that nothing was found, and offers to try again after a failure",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.127659116",
+            "tempo": "0.085919228",
             "criterios": [
               "C04"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Busca > [RF-BKO-VISAO-001] C05 keeps the term out of every address, and searches only when the operator asks",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.089485172",
+            "tempo": "0.061506213",
             "criterios": [
               "C05"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Busca > [RF-BKO-VISAO-001] C05 asks the service again when the operator repeats a search",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.081147009",
+            "tempo": "0.071835532",
             "criterios": [
               "C05"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ],
@@ -28602,11 +28623,11 @@
             "nome": "[RF-BKO-VISAO-001][RF-BKO-VISAO-002][RF-BKO-VISAO-003][RF-BKO-VISAO-004][RF-BKO-VISAO-005][RF-BKO-VISAO-006][RF-BKO-ACESSO-007] 06 atender uma família",
             "classe": "05-backoffice/06-atender-uma-familia.spec.mjs",
             "status": "passou",
-            "tempo": "87.055",
+            "tempo": "90.74",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           }
         ]
       },
@@ -29282,108 +29303,108 @@
             "nome": "Ficha do usuário > [RF-BKO-VISAO-002] C01 shows the account, the family and the sessions, after the reason",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.209911165",
+            "tempo": "0.138273259",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Ficha do usuário > [RF-BKO-VISAO-002] C01 tells how the person signs in: [\"password\"]",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.065557424",
+            "tempo": "0.054251241",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Ficha do usuário > [RF-BKO-VISAO-002] C01 tells how the person signs in: [\"google\",\"password\"]",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.063071795",
+            "tempo": "0.047534012",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Ficha do usuário > [RF-BKO-VISAO-002] C01 tells how the person signs in: []",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.070283909",
+            "tempo": "0.048428047",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Ficha do usuário > [RF-BKO-VISAO-002] C02 uses the same reason for the family of the user",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.111050902",
+            "tempo": "0.089039333",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Ficha do usuário > [RF-BKO-VISAO-002] C02 keeps the reason while the operator visits another area",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.164923777",
+            "tempo": "0.124689548",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Ficha do usuário > [RF-BKO-VISAO-002] C02 opens from the search whoever is in a family with a reason already given",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.141488205",
+            "tempo": "0.109852614",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Ficha do usuário > [RF-BKO-VISAO-002] C02 asks again after 30 minutes, also for the family that shares the reason",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.000402048",
+            "tempo": "0.001594902",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Ficha do usuário > [RF-BKO-VISAO-002] C03 hides the search and the records from who only curates the catalog",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.008698366",
+            "tempo": "0.010033254",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ],
@@ -29392,11 +29413,11 @@
             "nome": "[RF-BKO-VISAO-001][RF-BKO-VISAO-002][RF-BKO-VISAO-003][RF-BKO-VISAO-004][RF-BKO-VISAO-005][RF-BKO-VISAO-006][RF-BKO-ACESSO-007] 06 atender uma família",
             "classe": "05-backoffice/06-atender-uma-familia.spec.mjs",
             "status": "passou",
-            "tempo": "87.055",
+            "tempo": "90.74",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           }
         ]
       },
@@ -29895,48 +29916,48 @@
             "nome": "Ficha da família > [RF-BKO-VISAO-003] C01 shows the members, their accounts and the pending invites",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.176084015",
+            "tempo": "0.128329537",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Ficha da família > [RF-BKO-VISAO-003] C02 shows who is responsible also for a dependent with an account",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.078429732",
+            "tempo": "0.056413982",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Ficha da família > [RF-BKO-VISAO-003] C02 shows who is responsible for a dependent, and none of the data of the dependent",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.091145065",
+            "tempo": "0.069465306",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Ficha da família > [RF-BKO-VISAO-003] C03 warns about a family without an active administrator",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.069408478",
+            "tempo": "0.054397869",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ],
@@ -29945,11 +29966,11 @@
             "nome": "[RF-BKO-VISAO-001][RF-BKO-VISAO-002][RF-BKO-VISAO-003][RF-BKO-VISAO-004][RF-BKO-VISAO-005][RF-BKO-VISAO-006][RF-BKO-ACESSO-007] 06 atender uma família",
             "classe": "05-backoffice/06-atender-uma-familia.spec.mjs",
             "status": "passou",
-            "tempo": "87.055",
+            "tempo": "90.74",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           }
         ]
       },
@@ -30575,72 +30596,72 @@
             "nome": "Dados do membro > [RF-BKO-VISAO-004] C01 shows the menu of the week with its state, the recipes and the foods of the family",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.200037529",
+            "tempo": "0.118878437",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Dados do membro > [RF-BKO-VISAO-004] C01 says when there is no menu, and tells a draft from an approved one",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.193649977",
+            "tempo": "0.136168886",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Dados do membro > [RF-BKO-VISAO-004] C02 hides the targets, the restrictions and the diary, with the button to reveal them",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.082764157",
+            "tempo": "0.063715876",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Dados do membro > [RF-BKO-VISAO-004] C03 hides the plan, the goals and the progress, and asks the health service for nothing",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.091531125",
+            "tempo": "0.065259803",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Dados do membro > [RF-BKO-VISAO-004] C04 has no field to change anything",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.092359123",
+            "tempo": "0.059086623",
             "criterios": [
               "C04"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Dados do membro > [RF-BKO-VISAO-004] C05 shows no conversation with the assistant",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.102005668",
+            "tempo": "0.063237802",
             "criterios": [
               "C05"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ],
@@ -30649,11 +30670,11 @@
             "nome": "[RF-BKO-VISAO-001][RF-BKO-VISAO-002][RF-BKO-VISAO-003][RF-BKO-VISAO-004][RF-BKO-VISAO-005][RF-BKO-VISAO-006][RF-BKO-ACESSO-007] 06 atender uma família",
             "classe": "05-backoffice/06-atender-uma-familia.spec.mjs",
             "status": "passou",
-            "tempo": "87.055",
+            "tempo": "90.74",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           }
         ]
       },
@@ -31495,108 +31516,108 @@
             "nome": "Revelar dados sensíveis > [RF-BKO-VISAO-005] C01 reveals with the reason already given, shows until when, and hides again",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.224195324",
+            "tempo": "0.15168879",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Revelar dados sensíveis > [RF-BKO-VISAO-005] C01 keeps the data revealed while the operator visits another area",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.245273361",
+            "tempo": "0.183344076",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Revelar dados sensíveis > [RF-BKO-VISAO-005] C01 shows the data as soon as each service knows of the reveal",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "1.150360146",
+            "tempo": "1.099745902",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Revelar dados sensíveis > [RF-BKO-VISAO-005] C02 asks for the reason and says that the data are of a dependent",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.119182725",
+            "tempo": "0.087972098",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Revelar dados sensíveis > [RF-BKO-VISAO-005] C03 offers nothing to who only reads",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.105653952",
+            "tempo": "0.069844122",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Revelar dados sensíveis > [RF-BKO-VISAO-005] C04 hides the data when the time is over",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.41245354",
+            "tempo": "0.728279473",
             "criterios": [
               "C04"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Revelar dados sensíveis > [RF-BKO-VISAO-005] C04 hides the data also when the timer fires before the clock gets there",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.728977999",
+            "tempo": "0.695231608",
             "criterios": [
               "C04"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Revelar dados sensíveis > [RF-BKO-VISAO-005] C04 checks the time again when the operator comes back to the tab",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.134632003",
+            "tempo": "0.092028323",
             "criterios": [
               "C04"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Revelar dados sensíveis > [RF-BKO-VISAO-005] C01 cannot be cancelled once it was confirmed, and shows the result",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.133965588",
+            "tempo": "0.092234694",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ],
@@ -31605,11 +31626,11 @@
             "nome": "[RF-BKO-VISAO-001][RF-BKO-VISAO-002][RF-BKO-VISAO-003][RF-BKO-VISAO-004][RF-BKO-VISAO-005][RF-BKO-VISAO-006][RF-BKO-ACESSO-007] 06 atender uma família",
             "classe": "05-backoffice/06-atender-uma-familia.spec.mjs",
             "status": "passou",
-            "tempo": "87.055",
+            "tempo": "90.74",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           }
         ]
       },
@@ -32457,60 +32478,60 @@
             "nome": "Linha do tempo > [RF-BKO-VISAO-006] C01 shows what happened to the family, when and who did it, with the reason of the opening",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.191581097",
+            "tempo": "0.09410487",
             "criterios": [
               "C01"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Linha do tempo > [RF-BKO-VISAO-006] C02 marks the actions of the team in the record of a user, with the reason and the channel",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.138564732",
+            "tempo": "0.083461113",
             "criterios": [
               "C02"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Linha do tempo > [RF-BKO-VISAO-006] C03 filters by type, and loads what is older",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.107841857",
+            "tempo": "0.070879472",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Linha do tempo > [RF-BKO-VISAO-006] C03 goes on past a page where the filter found nothing yet",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.093911667",
+            "tempo": "0.058869065",
             "criterios": [
               "C03"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           },
           {
             "nome": "Linha do tempo > [RF-BKO-VISAO-006] C04 shows only the fact, even if an answer carried a value",
             "classe": "tests/users-families.test.tsx",
             "status": "passou",
-            "tempo": "0.067601647",
+            "tempo": "0.048564237",
             "criterios": [
               "C04"
             ],
             "suite": "web-admin-app",
-            "sha": "391388ff36",
+            "sha": "2d67f7df7b",
             "sha_publicado": ""
           }
         ],
@@ -32519,11 +32540,11 @@
             "nome": "[RF-BKO-VISAO-001][RF-BKO-VISAO-002][RF-BKO-VISAO-003][RF-BKO-VISAO-004][RF-BKO-VISAO-005][RF-BKO-VISAO-006][RF-BKO-ACESSO-007] 06 atender uma família",
             "classe": "05-backoffice/06-atender-uma-familia.spec.mjs",
             "status": "passou",
-            "tempo": "87.055",
+            "tempo": "90.74",
             "criterios": [],
             "suite": "e2e",
-            "sha": "05c7555794",
-            "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+            "sha": "2d67f7df7b",
+            "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
           }
         ]
       },
@@ -33295,12 +33316,12 @@
       "componente": "web-admin-app",
       "nome": "web-admin-app",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/testes/web-admin-app__web-admin-app.xml",
-      "passou": 263,
+      "passou": 264,
       "falhou": 0,
       "pulou": 0,
-      "total": 263,
-      "sha": "391388ff36",
-      "data": "2026-12-25T21:31:29",
+      "total": 264,
+      "sha": "2d67f7df7b",
+      "data": "2026-12-25T22:37:05",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/testes/web-admin-app__web-admin-app.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -33313,12 +33334,12 @@
       "falhou": 0,
       "pulou": 0,
       "total": 6,
-      "sha": "05c7555794",
-      "data": "2026-12-25T21:10:31",
+      "sha": "2d67f7df7b",
+      "data": "2026-12-25T22:50:48",
       "comando": "MFP_E2E_OUTPUT_DIR=\"/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/testes/web-app__e2e\" MFP_E2E_JUNIT=\"/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/testes/web-app__e2e.xml\" node_modules/.bin/playwright test --trace off journeys/05-backoffice/",
       "codigo_saida": 0,
       "maquina": "Linux",
-      "sha_publicado": "424a3b7153d24550094b97151086074e9070e175"
+      "sha_publicado": "271c4fede4ebc98d7206bf01f74caeb3d3565be2"
     }
   ],
   "capturas": [
@@ -33339,9 +33360,9 @@
       "tema": "claro",
       "descricao": "Papel Leitura",
       "roteiro": "bko-busca-leitura",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:33:16",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:37:49",
       "origem": "playwright"
     },
     {
@@ -33361,9 +33382,9 @@
       "tema": "claro",
       "descricao": "Papel Leitura",
       "roteiro": "bko-busca-leitura",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:33:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:37:53",
       "origem": "playwright"
     },
     {
@@ -33384,9 +33405,9 @@
       "tema": "claro",
       "descricao": "Resultados (guilherme)",
       "roteiro": "bko-busca-resultados",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:00:48",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:37:30",
       "origem": "playwright"
     },
     {
@@ -33407,9 +33428,9 @@
       "tema": "claro",
       "descricao": "Resultados (guilherme)",
       "roteiro": "bko-busca-resultados",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:00:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:37:33",
       "origem": "playwright"
     },
     {
@@ -33428,9 +33449,9 @@
       "tema": "claro",
       "descricao": "Sem resultados",
       "roteiro": "bko-busca-sem-resultados",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:01:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:37:41",
       "origem": "playwright"
     },
     {
@@ -33449,9 +33470,9 @@
       "tema": "claro",
       "descricao": "Sem resultados",
       "roteiro": "bko-busca-sem-resultados",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:01:03",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:37:44",
       "origem": "playwright"
     },
     {
@@ -33468,9 +33489,9 @@
       "tema": "claro",
       "descricao": "Antes de buscar",
       "roteiro": "bko-busca-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:00:54",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:37:36",
       "origem": "playwright"
     },
     {
@@ -33487,9 +33508,9 @@
       "tema": "claro",
       "descricao": "Antes de buscar",
       "roteiro": "bko-busca-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:00:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:37:38",
       "origem": "playwright"
     },
     {
@@ -33929,9 +33950,9 @@
       "tema": "claro",
       "descricao": "Entrar com passkey",
       "roteiro": "bko-entrar-entrar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:34:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:38:41",
       "origem": "playwright"
     },
     {
@@ -33951,9 +33972,9 @@
       "tema": "claro",
       "descricao": "Entrar com passkey",
       "roteiro": "bko-entrar-entrar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:34:37",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:38:45",
       "origem": "playwright"
     },
     {
@@ -34014,9 +34035,9 @@
       "tema": "claro",
       "descricao": "Primeiro acesso: criar passkey",
       "roteiro": "bko-entrar-primeiro-acesso",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:35:44",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:38:48",
       "origem": "playwright"
     },
     {
@@ -34035,9 +34056,9 @@
       "tema": "claro",
       "descricao": "Primeiro acesso: criar passkey",
       "roteiro": "bko-entrar-primeiro-acesso",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:35:48",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:38:52",
       "origem": "playwright"
     },
     {
@@ -34059,9 +34080,9 @@
       "tema": "claro",
       "descricao": "Perdi minha passkey",
       "roteiro": "bko-entrar-recuperar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:35:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:38:55",
       "origem": "playwright"
     },
     {
@@ -34083,9 +34104,9 @@
       "tema": "claro",
       "descricao": "Perdi minha passkey",
       "roteiro": "bko-entrar-recuperar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:35:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:38:59",
       "origem": "playwright"
     },
     {
@@ -34102,9 +34123,9 @@
       "tema": "claro",
       "descricao": "Conta sem acesso",
       "roteiro": "bko-entrar-sem-acesso",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:36:10",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:39:02",
       "origem": "playwright"
     },
     {
@@ -34121,9 +34142,9 @@
       "tema": "claro",
       "descricao": "Conta sem acesso",
       "roteiro": "bko-entrar-sem-acesso",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:36:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:39:05",
       "origem": "playwright"
     },
     {
@@ -34145,9 +34166,9 @@
       "tema": "claro",
       "descricao": "Sessão terminou",
       "roteiro": "bko-entrar-sessao-expirada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:36:03",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:39:58",
       "origem": "playwright"
     },
     {
@@ -34169,9 +34190,9 @@
       "tema": "claro",
       "descricao": "Sessão terminou",
       "roteiro": "bko-entrar-sessao-expirada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:36:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:40:01",
       "origem": "playwright"
     },
     {
@@ -34272,9 +34293,9 @@
       "tema": "claro",
       "descricao": "Lia (dependente)",
       "roteiro": "bko-ficha-familia-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:02:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:40:39",
       "origem": "playwright"
     },
     {
@@ -34295,9 +34316,9 @@
       "tema": "claro",
       "descricao": "Lia (dependente)",
       "roteiro": "bko-ficha-familia-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:02:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:40:44",
       "origem": "playwright"
     },
     {
@@ -34483,9 +34504,9 @@
       "tema": "claro",
       "descricao": "Ficha (Marina selecionada), aberta pela ficha dela",
       "roteiro": "bko-ficha-familia-ficha",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:02:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:40:05",
       "origem": "playwright"
     },
     {
@@ -34507,9 +34528,9 @@
       "tema": "claro",
       "descricao": "Ficha (Marina selecionada), aberta pela ficha dela",
       "roteiro": "bko-ficha-familia-ficha",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:02:29",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:40:09",
       "origem": "playwright"
     },
     {
@@ -34528,9 +34549,9 @@
       "tema": "claro",
       "descricao": "Papel Leitura",
       "roteiro": "bko-ficha-familia-leitura",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:03:59",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:40:50",
       "origem": "playwright"
     },
     {
@@ -34549,9 +34570,9 @@
       "tema": "claro",
       "descricao": "Papel Leitura",
       "roteiro": "bko-ficha-familia-leitura",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:04:05",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:40:56",
       "origem": "playwright"
     },
     {
@@ -34574,9 +34595,9 @@
       "tema": "claro",
       "descricao": "Perfil de Marina com dados ocultos",
       "roteiro": "bko-ficha-familia-membro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:03:26",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:40:19",
       "origem": "playwright"
     },
     {
@@ -34599,9 +34620,9 @@
       "tema": "claro",
       "descricao": "Perfil de Marina com dados ocultos",
       "roteiro": "bko-ficha-familia-membro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:03:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:40:23",
       "origem": "playwright"
     },
     {
@@ -34618,9 +34639,9 @@
       "tema": "claro",
       "descricao": "Abrir a ficha da família: motivo",
       "roteiro": "bko-ficha-familia-motivo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:03:08",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:40:12",
       "origem": "playwright"
     },
     {
@@ -34637,9 +34658,9 @@
       "tema": "claro",
       "descricao": "Abrir a ficha da família: motivo",
       "roteiro": "bko-ficha-familia-motivo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:03:10",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:40:14",
       "origem": "playwright"
     },
     {
@@ -34912,9 +34933,9 @@
       "tema": "claro",
       "descricao": "Dados revelados por 30 min",
       "roteiro": "bko-ficha-familia-revelado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:03:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:40:29",
       "origem": "playwright"
     },
     {
@@ -34931,9 +34952,9 @@
       "tema": "claro",
       "descricao": "Dados revelados por 30 min",
       "roteiro": "bko-ficha-familia-revelado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:03:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:40:34",
       "origem": "playwright"
     },
     {
@@ -34952,9 +34973,9 @@
       "tema": "claro",
       "descricao": "Revelar dados: motivo",
       "roteiro": "bko-ficha-familia-revelar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:03:36",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:41:39",
       "origem": "playwright"
     },
     {
@@ -34973,9 +34994,9 @@
       "tema": "claro",
       "descricao": "Revelar dados: motivo",
       "roteiro": "bko-ficha-familia-revelar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:03:41",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:41:44",
       "origem": "playwright"
     },
     {
@@ -34994,9 +35015,9 @@
       "tema": "claro",
       "descricao": "Família sem administrador ativo",
       "roteiro": "bko-ficha-familia-sem-administrador",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:03:16",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:41:29",
       "origem": "playwright"
     },
     {
@@ -35015,9 +35036,9 @@
       "tema": "claro",
       "descricao": "Família sem administrador ativo",
       "roteiro": "bko-ficha-familia-sem-administrador",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:03:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:41:34",
       "origem": "playwright"
     },
     {
@@ -35037,9 +35058,9 @@
       "tema": "claro",
       "descricao": "Ficha",
       "roteiro": "bko-ficha-usuario-ficha",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:36:17",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:41:47",
       "origem": "playwright"
     },
     {
@@ -35059,9 +35080,9 @@
       "tema": "claro",
       "descricao": "Ficha",
       "roteiro": "bko-ficha-usuario-ficha",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:36:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:41:50",
       "origem": "playwright"
     },
     {
@@ -35082,9 +35103,9 @@
       "tema": "claro",
       "descricao": "Linha do tempo",
       "roteiro": "bko-ficha-usuario-linha-do-tempo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:04:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:41:59",
       "origem": "playwright"
     },
     {
@@ -35103,9 +35124,9 @@
       "tema": "claro",
       "descricao": "Linha do tempo só com conta e acesso",
       "roteiro": "bko-ficha-usuario-linha-do-tempo-filtrada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:04:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:42:08",
       "origem": "playwright"
     },
     {
@@ -35124,9 +35145,9 @@
       "tema": "claro",
       "descricao": "Linha do tempo só com conta e acesso",
       "roteiro": "bko-ficha-usuario-linha-do-tempo-filtrada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:05:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:42:13",
       "origem": "playwright"
     },
     {
@@ -35147,9 +35168,9 @@
       "tema": "claro",
       "descricao": "Linha do tempo",
       "roteiro": "bko-ficha-usuario-linha-do-tempo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:04:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:42:03",
       "origem": "playwright"
     },
     {
@@ -35166,9 +35187,9 @@
       "tema": "claro",
       "descricao": "Abrir a ficha: motivo",
       "roteiro": "bko-ficha-usuario-motivo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:04:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:41:52",
       "origem": "playwright"
     },
     {
@@ -35185,9 +35206,9 @@
       "tema": "claro",
       "descricao": "Abrir a ficha: motivo",
       "roteiro": "bko-ficha-usuario-motivo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 26181)",
-      "sha": "56629f0dc5",
-      "capturado_em": "2026-12-25T06:04:42",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:41:55",
       "origem": "playwright"
     },
     {
@@ -35678,9 +35699,9 @@
       "tema": "claro",
       "descricao": "Clientes conectados",
       "roteiro": "bko-conta-clientes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:33:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:37:55",
       "origem": "playwright"
     },
     {
@@ -35701,9 +35722,9 @@
       "tema": "claro",
       "descricao": "Clientes conectados",
       "roteiro": "bko-conta-clientes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:33:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:37:57",
       "origem": "playwright"
     },
     {
@@ -35806,9 +35827,9 @@
       "tema": "claro",
       "descricao": "Duas passkeys",
       "roteiro": "bko-conta-duas-passkeys",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:33:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:38:07",
       "origem": "playwright"
     },
     {
@@ -35827,9 +35848,9 @@
       "tema": "claro",
       "descricao": "Duas passkeys",
       "roteiro": "bko-conta-duas-passkeys",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:33:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:38:10",
       "origem": "playwright"
     },
     {
@@ -35848,9 +35869,9 @@
       "tema": "claro",
       "descricao": "Passkey nova cadastrada",
       "roteiro": "bko-conta-passkey-cadastrada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:33:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:38:00",
       "origem": "playwright"
     },
     {
@@ -35869,9 +35890,9 @@
       "tema": "claro",
       "descricao": "Passkey nova cadastrada",
       "roteiro": "bko-conta-passkey-cadastrada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:33:44",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:38:03",
       "origem": "playwright"
     },
     {
@@ -35890,9 +35911,9 @@
       "tema": "claro",
       "descricao": "Passkey removida",
       "roteiro": "bko-conta-passkey-removida",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:33:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:39:23",
       "origem": "playwright"
     },
     {
@@ -35911,9 +35932,9 @@
       "tema": "claro",
       "descricao": "Passkey removida",
       "roteiro": "bko-conta-passkey-removida",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:34:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:39:27",
       "origem": "playwright"
     },
     {
@@ -35932,9 +35953,9 @@
       "tema": "claro",
       "descricao": "Remover passkey: confirmação",
       "roteiro": "bko-conta-remover-passkey",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:35:08",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:39:14",
       "origem": "playwright"
     },
     {
@@ -35953,9 +35974,9 @@
       "tema": "claro",
       "descricao": "Remover passkey: confirmação",
       "roteiro": "bko-conta-remover-passkey",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:35:12",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:39:18",
       "origem": "playwright"
     },
     {
@@ -35974,9 +35995,9 @@
       "tema": "claro",
       "descricao": "Sair de todos: confirmação",
       "roteiro": "bko-conta-sair-de-todos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:35:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:39:08",
       "origem": "playwright"
     },
     {
@@ -35995,9 +36016,9 @@
       "tema": "claro",
       "descricao": "Sair de todos: confirmação",
       "roteiro": "bko-conta-sair-de-todos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:35:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:39:10",
       "origem": "playwright"
     },
     {
@@ -36102,9 +36123,9 @@
       "tema": "claro",
       "descricao": "Convite enviado",
       "roteiro": "bko-operadores-convidado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:37:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:42:17",
       "origem": "playwright"
     },
     {
@@ -36123,9 +36144,9 @@
       "tema": "claro",
       "descricao": "Convite enviado",
       "roteiro": "bko-operadores-convidado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:37:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:42:20",
       "origem": "playwright"
     },
     {
@@ -36142,9 +36163,9 @@
       "tema": "claro",
       "descricao": "Convidar operador",
       "roteiro": "bko-operadores-convidar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:37:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:42:56",
       "origem": "playwright"
     },
     {
@@ -36161,9 +36182,9 @@
       "tema": "claro",
       "descricao": "Convidar operador",
       "roteiro": "bko-operadores-convidar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:37:05",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:42:59",
       "origem": "playwright"
     },
     {
@@ -36180,9 +36201,9 @@
       "tema": "claro",
       "descricao": "Operador desativado",
       "roteiro": "bko-operadores-desativado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:37:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:43:23",
       "origem": "playwright"
     },
     {
@@ -36199,9 +36220,9 @@
       "tema": "claro",
       "descricao": "Operador desativado",
       "roteiro": "bko-operadores-desativado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:37:42",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:43:26",
       "origem": "playwright"
     },
     {
@@ -36220,9 +36241,9 @@
       "tema": "claro",
       "descricao": "Desativar: confirmação",
       "roteiro": "bko-operadores-desativar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:37:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:43:16",
       "origem": "playwright"
     },
     {
@@ -36241,9 +36262,9 @@
       "tema": "claro",
       "descricao": "Desativar: confirmação",
       "roteiro": "bko-operadores-desativar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:37:34",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:43:19",
       "origem": "playwright"
     },
     {
@@ -36260,9 +36281,9 @@
       "tema": "claro",
       "descricao": "Operadores",
       "roteiro": "bko-operadores-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:36:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:42:50",
       "origem": "playwright"
     },
     {
@@ -36279,9 +36300,9 @@
       "tema": "claro",
       "descricao": "Operadores",
       "roteiro": "bko-operadores-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:36:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:42:52",
       "origem": "playwright"
     },
     {
@@ -36300,9 +36321,9 @@
       "tema": "claro",
       "descricao": "Mudar papel: confirmação",
       "roteiro": "bko-operadores-mudar-papel",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:37:17",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:43:02",
       "origem": "playwright"
     },
     {
@@ -36321,9 +36342,9 @@
       "tema": "claro",
       "descricao": "Mudar papel: confirmação",
       "roteiro": "bko-operadores-mudar-papel",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:37:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:43:06",
       "origem": "playwright"
     },
     {
@@ -36340,9 +36361,9 @@
       "tema": "claro",
       "descricao": "Papel mudado",
       "roteiro": "bko-operadores-papel-mudado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:37:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:43:09",
       "origem": "playwright"
     },
     {
@@ -36359,9 +36380,9 @@
       "tema": "claro",
       "descricao": "Papel mudado",
       "roteiro": "bko-operadores-papel-mudado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:37:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:43:13",
       "origem": "playwright"
     },
     {
@@ -36378,9 +36399,9 @@
       "tema": "claro",
       "descricao": "Métodos redefinidos",
       "roteiro": "bko-operadores-redefinido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:38:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:43:29",
       "origem": "playwright"
     },
     {
@@ -36397,9 +36418,9 @@
       "tema": "claro",
       "descricao": "Métodos redefinidos",
       "roteiro": "bko-operadores-redefinido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:38:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:43:33",
       "origem": "playwright"
     },
     {
@@ -36418,9 +36439,9 @@
       "tema": "claro",
       "descricao": "Redefinir métodos: confirmação",
       "roteiro": "bko-operadores-redefinir",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:38:14",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:44:03",
       "origem": "playwright"
     },
     {
@@ -36439,9 +36460,9 @@
       "tema": "claro",
       "descricao": "Redefinir métodos: confirmação",
       "roteiro": "bko-operadores-redefinir",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:38:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:44:06",
       "origem": "playwright"
     },
     {
@@ -36463,9 +36484,9 @@
       "tema": "claro",
       "descricao": "Suporte abre o endereço de Operadores",
       "roteiro": "bko-operadores-sem-permissao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:38:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:44:09",
       "origem": "playwright"
     },
     {
@@ -36487,9 +36508,9 @@
       "tema": "claro",
       "descricao": "Suporte abre o endereço de Operadores",
       "roteiro": "bko-operadores-sem-permissao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 6485)",
-      "sha": "391388ff36",
-      "capturado_em": "2026-12-25T21:38:32",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 29149)",
+      "sha": "2d67f7df7b",
+      "capturado_em": "2026-12-25T22:44:12",
       "origem": "playwright"
     },
     {
@@ -37165,8 +37186,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:34:03"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:38:13"
       },
       {
         "arquivo": "web-bko-busca-leitura-large.png",
@@ -37188,8 +37209,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:34:05"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:38:14"
       },
       {
         "arquivo": "web-bko-busca-resultados-expanded.png",
@@ -37211,8 +37232,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:01:34"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:38:16"
       },
       {
         "arquivo": "web-bko-busca-resultados-large.png",
@@ -37234,8 +37255,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:01:36"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:38:18"
       },
       {
         "arquivo": "web-bko-busca-sem-resultados-expanded.png",
@@ -37257,8 +37278,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:01:37"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:38:20"
       },
       {
         "arquivo": "web-bko-busca-sem-resultados-large.png",
@@ -37280,8 +37301,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:01:39"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:38:22"
       },
       {
         "arquivo": "web-bko-busca-vazio-expanded.png",
@@ -37303,8 +37324,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:01:41"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:38:24"
       },
       {
         "arquivo": "web-bko-busca-vazio-large.png",
@@ -37326,8 +37347,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:01:43"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:38:26"
       },
       {
         "arquivo": "web-bko-catalogo-desativar-expanded.png",
@@ -37671,8 +37692,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:34:07"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:38:28"
       },
       {
         "arquivo": "web-bko-conta-clientes-large.png",
@@ -37694,8 +37715,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:34:09"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:38:29"
       },
       {
         "arquivo": "web-bko-conta-desconectado-expanded.png",
@@ -37809,8 +37830,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:34:19"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:38:31"
       },
       {
         "arquivo": "web-bko-conta-duas-passkeys-large.png",
@@ -37832,8 +37853,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:34:21"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:38:33"
       },
       {
         "arquivo": "web-bko-conta-passkey-cadastrada-expanded.png",
@@ -37855,8 +37876,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:34:23"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:38:35"
       },
       {
         "arquivo": "web-bko-conta-passkey-cadastrada-large.png",
@@ -37878,8 +37899,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:34:25"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:38:37"
       },
       {
         "arquivo": "web-bko-conta-passkey-removida-expanded.png",
@@ -37901,8 +37922,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:34:27"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:39:45"
       },
       {
         "arquivo": "web-bko-conta-passkey-removida-large.png",
@@ -37924,8 +37945,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:34:29"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:39:47"
       },
       {
         "arquivo": "web-bko-conta-remover-passkey-expanded.png",
@@ -37947,8 +37968,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:35:30"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:39:48"
       },
       {
         "arquivo": "web-bko-conta-remover-passkey-large.png",
@@ -37970,8 +37991,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:35:32"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:39:50"
       },
       {
         "arquivo": "web-bko-conta-sair-de-todos-expanded.png",
@@ -37993,8 +38014,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:35:34"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:39:52"
       },
       {
         "arquivo": "web-bko-conta-sair-de-todos-large.png",
@@ -38016,8 +38037,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:35:36"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:39:54"
       },
       {
         "arquivo": "web-bko-conta-so-este-expanded.png",
@@ -38223,8 +38244,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:35:27"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:39:30"
       },
       {
         "arquivo": "web-bko-entrar-entrar-large.png",
@@ -38246,8 +38267,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:35:28"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:39:32"
       },
       {
         "arquivo": "web-bko-entrar-pedido-invalido-expanded.png",
@@ -38315,8 +38336,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:36:31"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:39:34"
       },
       {
         "arquivo": "web-bko-entrar-primeiro-acesso-large.png",
@@ -38338,8 +38359,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:36:33"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:39:35"
       },
       {
         "arquivo": "web-bko-entrar-recuperar-expanded.png",
@@ -38361,8 +38382,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:36:35"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:39:37"
       },
       {
         "arquivo": "web-bko-entrar-recuperar-large.png",
@@ -38384,8 +38405,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:36:37"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:39:39"
       },
       {
         "arquivo": "web-bko-entrar-sem-acesso-expanded.png",
@@ -38407,8 +38428,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:36:39"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:39:41"
       },
       {
         "arquivo": "web-bko-entrar-sem-acesso-large.png",
@@ -38430,8 +38451,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:36:41"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:39:43"
       },
       {
         "arquivo": "web-bko-entrar-sessao-expirada-expanded.png",
@@ -38453,8 +38474,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:36:43"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:40:58"
       },
       {
         "arquivo": "web-bko-entrar-sessao-expirada-large.png",
@@ -38476,8 +38497,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:36:45"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:41:00"
       },
       {
         "arquivo": "web-bko-ficha-familia-assistente-pausado-expanded.png",
@@ -38591,8 +38612,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:02:58"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:41:02"
       },
       {
         "arquivo": "web-bko-ficha-familia-dependente-large.png",
@@ -38614,8 +38635,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:03:00"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:41:04"
       },
       {
         "arquivo": "web-bko-ficha-familia-duas-pausas-expanded.png",
@@ -38821,8 +38842,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:03:02"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:41:06"
       },
       {
         "arquivo": "web-bko-ficha-familia-ficha-large.png",
@@ -38844,8 +38865,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:03:04"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:41:08"
       },
       {
         "arquivo": "web-bko-ficha-familia-leitura-expanded.png",
@@ -38867,8 +38888,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:04:08"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:41:10"
       },
       {
         "arquivo": "web-bko-ficha-familia-leitura-large.png",
@@ -38890,8 +38911,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:04:10"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:41:11"
       },
       {
         "arquivo": "web-bko-ficha-familia-membro-expanded.png",
@@ -38913,8 +38934,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:04:12"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:41:13"
       },
       {
         "arquivo": "web-bko-ficha-familia-membro-large.png",
@@ -38936,8 +38957,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:04:14"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:41:15"
       },
       {
         "arquivo": "web-bko-ficha-familia-motivo-expanded.png",
@@ -38959,8 +38980,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:04:16"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:41:17"
       },
       {
         "arquivo": "web-bko-ficha-familia-motivo-large.png",
@@ -38982,8 +39003,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:04:18"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:41:19"
       },
       {
         "arquivo": "web-bko-ficha-familia-pausa-pessoa-expanded.png",
@@ -39281,8 +39302,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:04:19"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:41:21"
       },
       {
         "arquivo": "web-bko-ficha-familia-revelado-large.png",
@@ -39304,8 +39325,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:04:22"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:41:23"
       },
       {
         "arquivo": "web-bko-ficha-familia-revelar-expanded.png",
@@ -39327,8 +39348,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:04:24"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:42:23"
       },
       {
         "arquivo": "web-bko-ficha-familia-revelar-large.png",
@@ -39350,8 +39371,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:04:26"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:42:25"
       },
       {
         "arquivo": "web-bko-ficha-familia-sem-administrador-expanded.png",
@@ -39373,8 +39394,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:04:28"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:42:27"
       },
       {
         "arquivo": "web-bko-ficha-familia-sem-administrador-large.png",
@@ -39396,8 +39417,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:04:30"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:42:29"
       },
       {
         "arquivo": "web-bko-ficha-usuario-ficha-expanded.png",
@@ -39419,8 +39440,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:36:47"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:42:30"
       },
       {
         "arquivo": "web-bko-ficha-usuario-ficha-large.png",
@@ -39442,8 +39463,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:36:48"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:42:32"
       },
       {
         "arquivo": "web-bko-ficha-usuario-linha-do-tempo-expanded.png",
@@ -39465,8 +39486,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:05:23"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:42:34"
       },
       {
         "arquivo": "web-bko-ficha-usuario-linha-do-tempo-filtrada-expanded.png",
@@ -39488,8 +39509,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:05:25"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:42:36"
       },
       {
         "arquivo": "web-bko-ficha-usuario-linha-do-tempo-filtrada-large.png",
@@ -39511,8 +39532,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:05:27"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:42:38"
       },
       {
         "arquivo": "web-bko-ficha-usuario-linha-do-tempo-large.png",
@@ -39534,8 +39555,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:05:29"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:42:40"
       },
       {
         "arquivo": "web-bko-ficha-usuario-motivo-expanded.png",
@@ -39557,8 +39578,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:05:31"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:42:42"
       },
       {
         "arquivo": "web-bko-ficha-usuario-motivo-large.png",
@@ -39580,8 +39601,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "56629f0dc5",
-        "comparado_em": "2026-12-25T06:05:33"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:42:43"
       },
       {
         "arquivo": "web-bko-lotes-aplicado-expanded.png",
@@ -40109,8 +40130,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:37:45"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:42:45"
       },
       {
         "arquivo": "web-bko-operadores-convidado-large.png",
@@ -40132,8 +40153,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:37:47"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:42:47"
       },
       {
         "arquivo": "web-bko-operadores-convidar-expanded.png",
@@ -40155,8 +40176,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:37:49"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:43:35"
       },
       {
         "arquivo": "web-bko-operadores-convidar-large.png",
@@ -40178,8 +40199,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:37:51"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:43:37"
       },
       {
         "arquivo": "web-bko-operadores-desativado-expanded.png",
@@ -40201,8 +40222,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:37:53"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:43:39"
       },
       {
         "arquivo": "web-bko-operadores-desativado-large.png",
@@ -40224,8 +40245,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:37:55"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:43:41"
       },
       {
         "arquivo": "web-bko-operadores-desativar-expanded.png",
@@ -40247,8 +40268,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:37:57"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:43:43"
       },
       {
         "arquivo": "web-bko-operadores-desativar-large.png",
@@ -40270,8 +40291,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:37:59"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:43:45"
       },
       {
         "arquivo": "web-bko-operadores-lista-expanded.png",
@@ -40293,8 +40314,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:38:01"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:43:46"
       },
       {
         "arquivo": "web-bko-operadores-lista-large.png",
@@ -40316,8 +40337,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:38:03"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:43:48"
       },
       {
         "arquivo": "web-bko-operadores-mudar-papel-expanded.png",
@@ -40339,8 +40360,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:38:05"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:43:50"
       },
       {
         "arquivo": "web-bko-operadores-mudar-papel-large.png",
@@ -40362,8 +40383,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:38:07"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:43:52"
       },
       {
         "arquivo": "web-bko-operadores-papel-mudado-expanded.png",
@@ -40385,8 +40406,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:38:09"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:43:54"
       },
       {
         "arquivo": "web-bko-operadores-papel-mudado-large.png",
@@ -40408,8 +40429,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:38:11"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:43:56"
       },
       {
         "arquivo": "web-bko-operadores-redefinido-expanded.png",
@@ -40431,8 +40452,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:39:01"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:43:58"
       },
       {
         "arquivo": "web-bko-operadores-redefinido-large.png",
@@ -40454,8 +40475,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:39:03"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:44:00"
       },
       {
         "arquivo": "web-bko-operadores-redefinir-expanded.png",
@@ -40477,8 +40498,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:39:05"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:44:15"
       },
       {
         "arquivo": "web-bko-operadores-redefinir-large.png",
@@ -40500,8 +40521,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:39:07"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:44:17"
       },
       {
         "arquivo": "web-bko-operadores-sem-permissao-expanded.png",
@@ -40523,8 +40544,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:39:08"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:44:19"
       },
       {
         "arquivo": "web-bko-operadores-sem-permissao-large.png",
@@ -40546,8 +40567,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "391388ff36",
-        "comparado_em": "2026-12-25T21:39:10"
+        "sha": "2d67f7df7b",
+        "comparado_em": "2026-12-25T22:44:21"
       },
       {
         "arquivo": "web-bko-trilha-exportar-expanded.png",
@@ -41247,7 +41268,7 @@
       "id": "05/acesso-de-operadores",
       "completos": 0,
       "total": 9,
-      "faltam": 78
+      "faltam": 77
     },
     {
       "id": "05/acesso-mcp-de-membros",
@@ -41277,25 +41298,25 @@
       "id": "05/servidor-mcp",
       "completos": 0,
       "total": 8,
-      "faltam": 39
+      "faltam": 47
     },
     {
       "id": "05/trilha-de-auditoria",
       "completos": 0,
       "total": 3,
-      "faltam": 13
+      "faltam": 21
     },
     {
       "id": "05/uso-do-assistente",
       "completos": 0,
       "total": 8,
-      "faltam": 102
+      "faltam": 101
     },
     {
       "id": "05/visao-do-usuario-e-da-familia",
       "completos": 0,
       "total": 6,
-      "faltam": 97
+      "faltam": 81
     }
   ]
 }

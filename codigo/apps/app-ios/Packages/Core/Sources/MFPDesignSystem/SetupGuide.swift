@@ -53,7 +53,9 @@ public struct MfpSetupGuide<Footer: View>: View {
                     }
                 }
                 if let body_ { Text(body_).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary) }
+                // The approved prototypes keep the label's paragraph margin (13 pt) between the progress and the steps.
                 MfpProgressBar(progressText(done, steps.count), value: steps.isEmpty ? 0 : Double(done) / Double(steps.count))
+                    .padding(.bottom, 13)
                 VStack(spacing: 0) {
                     ForEach(Array(ordered.enumerated()), id: \.element.id) { i, step in
                         if i > 0 { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }

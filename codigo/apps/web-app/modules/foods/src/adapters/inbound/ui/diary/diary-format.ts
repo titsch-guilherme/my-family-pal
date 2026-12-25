@@ -42,7 +42,10 @@ export const timeOf = (iso: string) => new Intl.DateTimeFormat(lang(), { hour: '
 
 /** Plural of a measure name in pt-BR or en-US ("fatia" → "fatias", "porção" → "porções"); compound names stay. */
 function plural(name: string): string {
-  if (name.includes(' ')) return name;
+  // "colher de sopa" → "colheres de sopa" (prototype AdicionarAlimento: "3 colheres de sopa · 30 g").
+  const [first, ...rest] = name.split(' ');
+  if (first && rest[0] === 'de' && lang() === 'pt-BR') return [plural(first), ...rest].join(' ');
+  if (rest.length > 0) return name;
   if (lang() === 'en-US') return /s$/.test(name) ? name : `${name}s`;
   if (/ão$/.test(name)) return name.replace(/ão$/, 'ões');
   if (/[rzs]$/.test(name)) return /s$/.test(name) ? name : `${name}es`;
@@ -65,8 +68,10 @@ export function measureLabel(measureName: string | undefined, quantity: number |
   const universal = UNIVERSAL_MEASURES.find((m) => m.id === measureName);
   const plain = plainMeasureBase(universal?.id);
   if (plain) return foodUnitLabel(plain);
-  if (universal) return lower(universal[lang()]);
-  return measureName;
+  if (universal) return many ? plural(lower(universal[lang()])) : lower(universal[lang()]);
+  // A food names its own measures; one written as a known measure ("colher de chá") takes the plural as it does (DIV-2032).
+  const known = [...UNIVERSAL_MEASURES, ...MEASURE_KINDS].some((m) => lower(m[lang()]) === lower(measureName));
+  return many && known ? plural(measureName) : measureName;
 }
 
 /** "2 fatias · 100 g", "1 porção · do cardápio", "80 g"; nothing for quick calories. */
