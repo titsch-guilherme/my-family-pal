@@ -147,7 +147,7 @@ public enum FoodRules {
     /// RN-ALI-ALIMENTO-018: values of a label serving become values per 100.
     public static func servingToPer100(_ values: Macros, serving: Double) -> Macros { scale(values, 100 * 100 / serving) }
 
-    /// "4,2" and "4.2" are both 4.2, and "1.500" is 1500 in Portuguese; blank is nil; anything else is NaN.
+    /// "4,2" and "4.2" are both 4.2, and the thousands separator of the language is read as one (DEC-2011); blank is nil; anything else is NaN.
     public static func parseDecimal(_ text: String, portuguese: Bool = false) -> Double? {
         let t = TypedNumber.normalized(text, portuguese: portuguese)
         if t.isEmpty { return nil }

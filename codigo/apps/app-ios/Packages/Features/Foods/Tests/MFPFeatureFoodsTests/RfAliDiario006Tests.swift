@@ -113,7 +113,12 @@ import Testing
         #expect(read == [1500, 1500.5, 1500, 1.5, 1.5, 1.5, 0.5, 1.5])
         #expect(QuickCalories.number("1.200") == 1200)
         #expect(FoodRules.parseDecimal("1.500", portuguese: true) == 1500)
-        #expect(FoodRules.parseDecimal("1.500") == 1.5)
+    }
+
+    @Test("[RF-ALI-DIARIO-003] C05 em inglês, vírgula seguida de três algarismos é milhar (DEC-2011)")
+    func thousandsTypedInEnglish() {
+        let read = ["1,500", "1,500.5", "1,5", "1.500", "0,500"].map { FoodRules.parseDecimal($0) }
+        #expect(read == [1500, 1500.5, 1.5, 1.5, 0.5])
     }
 
     @Test("[RF-ALI-DIARIO-006] C05 trocar por um item quase sem calorias - a quantidade sugerida é lida como foi escrita, e acima do limite pede outra")

@@ -262,7 +262,7 @@ public enum RecipeRules {
                    instructions: r.instructions ?? "", ingredients: r.ingredients)
     }
 
-    /// "0,5" or "0.5", and "1.500" is 1500 in Portuguese; more than 0 and up to 10 000, two decimals.
+    /// "0,5" or "0.5", and the thousands separator of the language is read as one (DEC-2011); more than 0 and up to 10 000, two decimals.
     public static func parseQuantity(_ text: String, portuguese: Bool = false) -> Double? {
         guard let n = Double(TypedNumber.normalized(text, portuguese: portuguese)), n > 0, n <= 10_000 else { return nil }
         return round2(n)
