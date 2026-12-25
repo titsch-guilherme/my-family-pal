@@ -1,6 +1,6 @@
 ---
 status: ativo
-resumo: "Lista de compras automática (módulo 02): capacidade `lista-de-compras`, 7 RFs e protótipo aprovados na r22 (DEC-1220); auditoria dos 7 RFs passou; serviço e web implementados no PR 475 (DEC-1221); Android e iOS depois"
+resumo: "Lista de compras automática (módulo 02): capacidade `lista-de-compras`, 7 RFs e protótipo aprovados na r22 (DEC-1220); auditoria dos 7 RFs passou; serviço e web implementados no PR 475 (DEC-1221); Android no PR que substitui o 601; iOS depois"
 ---
 # 2026-12-24: Lista de compras automática (módulo 02)
 
@@ -48,3 +48,10 @@ resumo: "Lista de compras automática (módulo 02): capacidade `lista-de-compras
 - Nas capturas de adicionar e editar a moldura mantém o foco (`comFoco`): sair do campo salva e o fecha.
 - Falta: jornada E2E do Android depois do merge em dev (DEC-673) e o iPhone, em PR próprio.
 - Exceção para as 6 capturas `and-cardapio-aprovado-*` (72% a 78%): Guilherme, 21:13 UTC, "sim pode seguir assim" (DEC-1222, DIV-1222). Esta thread leva o `BannerStack` ao Android num PR próprio, logo depois do PR 601.
+
+## Android em cima da leitura da própria escrita (2026-12-25)
+
+- A main trouxe a versão gravada das leituras (ADR-0078, PR 672). A lista passou a usar `NutritionApi`, e o PR do Android saiu da branch do 601 para `claude/project-thread-qha5fg`, num PR novo que o substitui. O código da lista é o mesmo.
+- Suíte `unit-jvm` completa do `app-android` na nuvem, no commit 2ca8c40b6: 2.496 testes, nenhuma falha e nenhum pulado.
+- Capturas refeitas só da lista e do Cardápio (138). As da lista ficaram de 96% a 99%. As do Cardápio não mudaram além do ruído do desenho (até 0,3 ponto); as seis `and-cardapio-aprovado-*` seguem na exceção da DEC-1222, e o resto do Cardápio abaixo de 95% já estava assim e é da frente do visual do Android.
+- As jornadas Maestro 01 e 02 do módulo rodam no MacBook Air, pela thread do E2E.
