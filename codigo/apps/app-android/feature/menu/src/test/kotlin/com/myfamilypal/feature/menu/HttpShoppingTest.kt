@@ -133,6 +133,9 @@ class HttpShoppingTest {
         val snapshot = ShoppingSnapshot("f-1", FAKE_SHOPPING, 1_000)
         store.write(snapshot)
         assertEquals(snapshot, store.read())
+        store.clear()
+        assertNull(store.read())
+        assertEquals(false, map.values.any { "f-1" in it })
         map.keys.toList().forEach { map[it] = "{" }
         assertNull(store.read())
     }
