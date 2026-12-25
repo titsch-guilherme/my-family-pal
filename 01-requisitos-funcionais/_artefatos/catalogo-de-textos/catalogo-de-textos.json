@@ -9312,6 +9312,7 @@
       "destinos": [
         "android:foods",
         "android:menu",
+        "android:recipes",
         "web:foods",
         "web:recipes",
         "web:menu",
@@ -9325,6 +9326,7 @@
       "destinos": [
         "android:foods",
         "android:menu",
+        "android:recipes",
         "web:foods",
         "web:recipes",
         "web:menu",
@@ -9338,6 +9340,7 @@
       "destinos": [
         "android:foods",
         "android:menu",
+        "android:recipes",
         "web:foods",
         "web:recipes",
         "web:menu",
@@ -9351,6 +9354,7 @@
       "destinos": [
         "android:foods",
         "android:menu",
+        "android:recipes",
         "web:foods",
         "web:recipes",
         "web:menu",

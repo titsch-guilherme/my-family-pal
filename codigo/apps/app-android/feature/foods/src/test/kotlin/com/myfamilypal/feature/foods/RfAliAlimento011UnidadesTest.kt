@@ -116,4 +116,93 @@ class RfAliAlimento011UnidadesTest : FoodsScreenTest() {
         s.click("Salvar")
         assertEquals(28.35, s.world.state.family.first { it.name == "Biscoito de polvilho" }.measures.first().baseAmount)
     }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-011) C02 Unidade imperial - a preferência que chega com a troca do planejado aberta não troca a quantidade`() {
+        UnitsInUse.set(UnitChoice.International)
+        s.diary()
+        s.click("Comi o planejado")
+        s.tap("Trocar Omelete de legumes")
+        s.type("Buscar alimento ou receita", "arroz")
+        s.click("Arroz branco cozido")
+        s.click("Medida")
+        s.clickLast("gramas")
+        s.type("Quantidade", "200")
+        UnitsInUse.set(UnitChoice.Imperial)
+        s.idle()
+        assertEquals("7,1", s.valueOf("Quantidade"))
+        s.click("Registrar tudo")
+        assertEquals(200.0, s.logged().last().quantity)
+    }
+
+    /** The account's choice arrives after the screen, with a number typed in the units of the language. */
+    private fun imperialArrives() {
+        UnitsInUse.set(UnitChoice.Imperial)
+        s.idle()
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-011) C02 Unidade imperial - a preferência que chega ao escolher um alimento limpa a quantidade digitada`() {
+        UnitsInUse.set(UnitChoice.International)
+        s.dailyFoods()
+        s.click("Adicionar alimento")
+        s.type("Buscar alimento", "Arroz branco cozido")
+        s.clickLast("Arroz branco cozido")
+        s.click("Medida")
+        s.clickLast("gramas")
+        s.type("Quanto?", "100")
+        imperialArrives()
+        assertEquals("", s.valueOf("Quanto?"))
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-011) C02 Unidade imperial - a preferência que chega ao escolher um alimento mantém a quantidade em copos`() {
+        UnitsInUse.set(UnitChoice.International)
+        s.dailyFoods()
+        s.click("Adicionar alimento")
+        s.type("Buscar alimento", "Suco de laranja")
+        s.clickLast("Suco de laranja")
+        s.hasLabel("Medida: copo", substring = true)
+        s.type("Quanto?", "2")
+        imperialArrives()
+        assertEquals("2", s.valueOf("Quanto?"))
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-011) C02 Unidade imperial - a preferência que chega com a medida nova aberta limpa a equivalência digitada`() {
+        UnitsInUse.set(UnitChoice.International)
+        s.measures("alimento-granola-caseira")
+        s.fill(compose, "Equivale a, g", "100")
+        imperialArrives()
+        assertEquals("", s.valueOf("Equivale a, oz"))
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-011) C02 Unidade imperial - a preferência que chega com o cadastro aberto limpa a porção digitada`() {
+        UnitsInUse.set(UnitChoice.International)
+        s.form()
+        s.click("Por porção do rótulo")
+        s.fill(compose, "Nome", "Biscoito de polvilho")
+        s.fill(compose, "Porção do rótulo, g", "30")
+        imperialArrives()
+        assertEquals("", s.valueOf("Porção do rótulo, oz"))
+        assertEquals("Biscoito de polvilho", s.valueOf("Nome"))
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-011) C02 Unidade imperial - a preferência que chega com a escolha do ingrediente aberta limpa a porção digitada`() {
+        UnitsInUse.set(UnitChoice.International)
+        s.form()
+        s.click("Por porção do rótulo")
+        s.fill(compose, "Porção do rótulo, g", "30")
+        s.click("Pelos ingredientes")
+        s.click("Adicionar ingrediente")
+        imperialArrives()
+        s.type("Buscar alimento", "Açúcar")
+        s.clickLast("Açúcar")
+        s.type("Quanto?", "10")
+        s.click("Adicionar")
+        s.click("Por porção do rótulo")
+        assertEquals("", s.valueOf("Porção do rótulo, oz"))
+    }
 }

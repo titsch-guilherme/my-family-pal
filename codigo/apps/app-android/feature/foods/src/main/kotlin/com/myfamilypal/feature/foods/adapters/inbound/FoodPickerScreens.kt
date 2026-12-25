@@ -30,6 +30,7 @@ import com.myfamilypal.core.designsystem.components.MfpFoodMacro
 import com.myfamilypal.core.designsystem.components.MfpMacro
 import com.myfamilypal.core.designsystem.components.MfpModule
 import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.navigation.FoodUnits
 import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.CompositeRules
 import com.myfamilypal.feature.foods.domain.FoodDetail
@@ -104,6 +105,8 @@ private fun QuantityStep(food: FoodDetail, title: String, duplicate: Boolean, pi
     var quantity by rememberSaveable(food.foodId) { mutableStateOf("") }
     var tried by rememberSaveable(food.foodId) { mutableStateOf(false) }
     val measure = measures.firstOrNull { it.measureId == measureId } ?: measures.first()
+    // A slice or a serving is the same in both units.
+    OnUnitsChange(FoodUnits.us) { if (FoodUnits.plain(measure.measureId)) quantity = "" }
     // Grams and milliliters are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
     val typed = DiaryFormat.parseQuantity(quantity)?.let { FoodUnits.storedQuantity(it, measure.measureId) }
     val ingredient = typed?.let { CompositeRules.ingredient(food, measure, it) }
