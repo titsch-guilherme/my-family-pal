@@ -73,11 +73,25 @@ public actor HTTPRecipesGateway: RecipesGateway {
 
     // MARK: Recipes
 
+    /// The service answers 50 recipes a page, and the lists filter by meal and favorite on the device: they need them all.
+    private func allPages<Item>(_ params: [String: String], _ read: ([String: String]) async throws -> (items: [Item], nextCursor: String?)) async throws -> [Item] {
+        var out: [Item] = []
+        var params = params
+        while true {
+            let page = try await read(params)
+            out += page.items
+            guard let next = page.nextCursor, next != params["cursor"] else { return out }
+            params["cursor"] = next
+        }
+    }
+
     public func searchRecipes(familyId: String, text: String?) async throws -> [RecipeSummary] {
         var p = ["familyId": familyId]
         if let text, !text.isEmpty { p["text"] = text }
-        let page: RecipePageDTO = try await query(NutritionContracts.searchRecipes, p)
-        return page.items.map {
+        return try await allPages(p) { p in
+            let page: RecipePageDTO = try await query(NutritionContracts.searchRecipes, p)
+            return (page.items, page.nextCursor)
+        }.map {
             RecipeSummary(recipeId: $0.recipeId, name: $0.name, perServing: Self.macros($0.perServing), servings: $0.servings,
                           meals: Self.meals($0.meals), prepMinutes: $0.prepMinutes, allergens: $0.allergens ?? [])
         }
@@ -120,8 +134,10 @@ public actor HTTPRecipesGateway: RecipesGateway {
     public func searchAppRecipes(familyId: String, text: String?) async throws -> [AppRecipeSummary] {
         var p = ["familyId": familyId, "locale": locale]
         if let text, !text.isEmpty { p["text"] = text }
-        let page: BaseRecipePageDTO = try await query(NutritionContracts.searchBaseRecipes, p)
-        return page.items.map {
+        return try await allPages(p) { p in
+            let page: BaseRecipePageDTO = try await query(NutritionContracts.searchBaseRecipes, p)
+            return (page.items, page.nextCursor)
+        }.map {
             AppRecipeSummary(recipe: RecipeSummary(recipeId: $0.baseRecipeId, name: $0.name, perServing: Self.macros($0.perServing), servings: $0.servings,
                                                    meals: Self.meals($0.meals), allergens: $0.allergens ?? []),
                              familyRecipeId: $0.familyRecipeId)
