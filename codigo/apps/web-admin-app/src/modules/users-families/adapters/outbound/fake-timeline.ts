@@ -13,12 +13,12 @@ const items = (): readonly (Item & { readonly ofMarina: boolean })[] => [
   { ofMarina: true, at: today(9, 58), type: 'account', event: 'SignedIn', actor: MARINA, channel: 'app' },
   { ofMarina: true, at: today(9, 40), type: 'team', event: 'AdminEndUserSessions', actor: TEAM, channel: 'web', reason: { text: 'Caso 4821' } },
   { ofMarina: false, at: '2026-12-13T18:20:00-03:00', type: 'nutrition', event: 'WeeklyMenuApproved', actor: GUILHERME },
-  { ofMarina: true, at: '2026-12-12T21:05:00-03:00', type: 'nutrition', event: 'MacroTargetsSet', actor: MARINA, subjectMemberId: 'mbr_usr_M4R1' },
-  { ofMarina: false, at: '2026-12-12T19:10:00-03:00', type: 'account', event: 'InviteCreated', actor: GUILHERME, subjectMemberId: 'mbr_ped' },
-  { ofMarina: true, at: '2026-12-05T19:30:00-03:00', type: 'health', event: 'WorkoutCreated', actor: { type: 'agent', name: 'Marina' }, channel: 'agent', subjectMemberId: 'mbr_usr_M4R1' },
-  { ofMarina: false, at: '2026-12-05T12:00:00-03:00', type: 'account', event: 'InviteExpired', actor: { type: 'system', name: null }, subjectMemberId: 'mbr_ana' },
-  { ofMarina: true, at: '2026-12-03T18:02:00-03:00', type: 'family', event: 'MemberJoined', actor: MARINA, subjectMemberId: 'mbr_usr_M4R1' },
-  { ofMarina: false, at: '2026-12-02T18:30:00-03:00', type: 'family', event: 'DependentAdded', actor: GUILHERME, subjectMemberId: 'mbr_lia' },
+  { ofMarina: true, at: '2026-12-12T21:05:00-03:00', type: 'nutrition', event: 'MacroTargetsSet', actor: MARINA, subjectName: 'Marina' },
+  { ofMarina: false, at: '2026-12-12T19:10:00-03:00', type: 'account', event: 'InviteCreated', actor: GUILHERME, subjectName: 'Pedro' },
+  { ofMarina: true, at: '2026-12-05T19:30:00-03:00', type: 'health', event: 'WorkoutCreated', actor: { type: 'agent', name: 'Marina' }, channel: 'agent', subjectName: 'Marina' },
+  { ofMarina: false, at: '2026-12-05T12:00:00-03:00', type: 'account', event: 'InviteExpired', actor: { type: 'system', name: null }, subjectName: 'Ana' },
+  { ofMarina: true, at: '2026-12-03T18:02:00-03:00', type: 'family', event: 'MemberJoined', actor: MARINA, subjectName: 'Marina' },
+  { ofMarina: false, at: '2026-12-02T18:30:00-03:00', type: 'family', event: 'DependentAdded', actor: GUILHERME, subjectName: 'Lia' },
   { ofMarina: false, at: '2026-12-02T18:00:00-03:00', type: 'family', event: 'FamilyCreated', actor: GUILHERME },
 ];
 

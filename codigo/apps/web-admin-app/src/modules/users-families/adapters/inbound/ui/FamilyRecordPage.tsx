@@ -123,7 +123,7 @@ function Record({ family, reason }: { readonly family: FamilyRecord; readonly re
             members: members.map((m) => ({ memberId: m.id, name: m.name, userId: m.account?.userId ?? null, dependent: m.role === 'dependent' })),
           })}
           <Card titleAs="h2" title={t.opsFamily.timeline}>
-            <TimelineList owner={{ familyId: family.id }} reason={reason} nameOf={(id) => members.find((m) => m.id === id)?.name} />
+            <TimelineList owner={{ familyId: family.id }} reason={reason} />
           </Card>
         </div>
       </div>

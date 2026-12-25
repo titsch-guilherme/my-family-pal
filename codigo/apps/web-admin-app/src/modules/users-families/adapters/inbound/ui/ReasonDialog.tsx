@@ -28,6 +28,10 @@ export function ReasonDialog(props: {
   const [typed, setTyped] = useState(props.initial?.text ?? '');
   const [submitted, setSubmitted] = useState(false);
   const text = typed.trim();
+  // What was confirmed is already on its way: closing would hide that it happened.
+  const close = () => {
+    if (!props.busy) props.onClose();
+  };
   const submit = (event: FormEvent) => {
     event.preventDefault();
     setSubmitted(true);
@@ -39,10 +43,10 @@ export function ReasonDialog(props: {
       alert={false}
       title={props.title}
       body={props.body}
-      onClose={props.onClose}
+      onClose={close}
       actions={
         <>
-          <Button variant="text" onClick={props.onClose}>
+          <Button variant="text" disabled={props.busy ?? false} onClick={close}>
             {t.ops.cancel}
           </Button>
           <Button type="submit" form={formId} busy={props.busy ?? false}>

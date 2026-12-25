@@ -22,7 +22,7 @@ export const operator = (roles: readonly OperatorRole[], over: Record<string, un
   });
 export const problem = (status: number, code: string) => Response.json({ title: code, status, code }, { status, headers: { 'content-type': 'application/problem+json' } });
 
-export type Answer = (url: string, init: RequestInit | undefined) => Response;
+export type Answer = (url: string, init: RequestInit | undefined) => Response | Promise<Response>;
 
 export async function open(path: string, answer: Answer, session: SessionProvider = createDevSessionProvider()) {
   const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' } });
