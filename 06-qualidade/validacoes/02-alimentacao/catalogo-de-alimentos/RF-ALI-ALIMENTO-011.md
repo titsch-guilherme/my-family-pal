@@ -62,10 +62,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Cadastrar em mL | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento011Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C01 Cadastrar em mL | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-011.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Unidade imperial | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-011.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Unidade imperial | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento011UnidadesTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C02 Unidade imperial | and | screenshot (Roborazzi) | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/capturas/FoodsScreenshotTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C02 Unidade imperial | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento011UnidadesTest.kt` | Local (JVM, Gradle) | E8 | passou |
+| C02 Unidade imperial | and | unidade | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliAlimento011UnidadesTest.kt` | Local (JVM, Gradle) | E8 | passou |
+| C02 Unidade imperial | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliAlimento011MenuTest.kt` | Local (JVM, Gradle) | E8 | passou |
+| C02 Unidade imperial | and | screenshot (Roborazzi) | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/capturas/FoodsScreenshotTest.kt` | Local (JVM, Gradle) | E8 | passou |
 | C02 Unidade imperial | ios | — | N/A — o app ainda não tem a configuração de unidades (DEC-114) | — | — | — |
-| C02 Unidade imperial | web | componente | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-011-unidades.test.tsx` | Local (Vitest) | E7 | passou |
+| C02 Unidade imperial | web | componente | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-011-unidades.test.tsx` | Local (Vitest) | E10 | passou |
 | C02 Unidade imperial | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (Chromium) | E5 | passou |
 
 ## 2. Execuções
@@ -81,6 +83,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-25 | `9d090a20` | Local (Vitest e capturas do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#742; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E6 | 2026-12-25 | `cf77dff3` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#747; campos que começam vazios (DIV-1958): foods 237, recipes 65, menu 112, teclado 16 |
 | E7 | 2026-12-25 | `719c798e` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#747, correção da revisão: só o número digitado na unidade que mudou é limpo; foods 239, recipes 65, menu 112, teclado 16 |
+| E8 | 2026-12-25 | `ac00bd08` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#755; Receitas, Cardápio e campos que começam vazios (DIV-1958); suíte do Android com 2.852 testes |
+| E9 | 2026-12-25 | `fc03f00e` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#759; o limite de 10.000 vale para a quantidade guardada; foods 242, recipes 66, menu 112, teclado 16 |
+| E10 | 2026-12-25 | `fa7af781` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#759, correção da revisão: a quantidade entra no campo sem separador de milhar; foods 242, recipes 67, menu 112, teclado 16 |
 
 ## 3. RNF verificados junto
 

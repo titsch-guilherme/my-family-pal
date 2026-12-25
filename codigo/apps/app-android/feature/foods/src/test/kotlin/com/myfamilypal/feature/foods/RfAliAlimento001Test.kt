@@ -1,7 +1,7 @@
 package com.myfamilypal.feature.foods
 
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performTextInput
 import com.myfamilypal.feature.foods.adapters.inbound.FoodsListViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.Load
@@ -51,13 +51,17 @@ class RfAliAlimento001Test : FoodsScreenTest() {
     }
 
     @Test
-    fun `(RF-ALI-ALIMENTO-001) C04 Favoritos primeiro no Adicionar alimento (DEC-742)`() {
-        s.add(meal = "afternoon_snack")
+    fun `(RF-ALI-ALIMENTO-001) C04 Favoritos primeiro no Adicionar alimento (decidido em 2026-12-18, DEC-742)`() {
+        fun top(name: String) = compose.onNodeWithText(name).fetchSemanticsNode().positionInRoot.y
+        val names = listOf("Iogurte grego natural", "Iogurte natural integral")
+        s.world.state.diary.favorites = mutableMapOf()
+        s.add()
         s.type("Buscar alimento ou receita", "iogurte")
-        // The favorite first, then the order of the search, by name.
-        val shown = listOf("Iogurte grego natural", "Iogurte desnatado", "Iogurte natural integral")
-            .sortedBy { compose.onAllNodesWithText(it)[0].fetchSemanticsNode().positionInRoot.y }
-        assertEquals(listOf("Iogurte natural integral", "Iogurte desnatado", "Iogurte grego natural"), shown)
+        assertEquals(names, names.sortedBy(::top))
+        s.click(names[1])
+        s.tap("Marcar como favorito")
+        s.tap("Voltar")
+        assertEquals(names.reversed(), names.sortedBy(::top))
     }
 
     @Test

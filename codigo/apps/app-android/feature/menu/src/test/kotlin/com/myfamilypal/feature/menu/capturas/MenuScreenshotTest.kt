@@ -61,6 +61,10 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
 
         val casos: List<Caso<MenuScreens>> = listOf(
             semana("RF-ALI-CARDAPIO-001", "cardapio-semana") { week() },
+            semana("RF-ALI-CARDAPIO-003", "cardapio-semana-atendida") {
+                world.withTargetMet()
+                week()
+            },
             semana("RF-ALI-CARDAPIO-001", "cardapio-vazio") { week(NEXT_WEEK) },
             // The family that never planned a menu (the fake's FirstMenu persona over the shared world).
             semana("RF-ALI-CARDAPIO-013", "cardapio-guia") {
