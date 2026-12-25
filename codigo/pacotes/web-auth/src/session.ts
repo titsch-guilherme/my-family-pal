@@ -60,11 +60,17 @@ export interface SessionProvider {
    */
   block(): void;
   /**
-   * E-mail and password sign-in of E2E test accounts (ADR-0066, RF-IDF-TESTE-002). Only some adapters have it, and
-   * the server only accepts it where the environment allows (never in prod). Rejects with `AuthError`
-   * `invalid-credentials` for any refusal, without saying which part was wrong.
+   * E-mail and password sign-in (ADR-0071, RF-IDF-SENHA-003). Only some adapters have it, and the server refuses it
+   * while the toggle is off. Rejects with `AuthError`: `invalid-credentials` (wrong password or unknown e-mail, without
+   * saying which), `not-confirmed`, `too-many-attempts`, `password-sign-in-disabled`, `not-invited`, `account-blocked`
+   * or `sign-in-failed`.
    */
   signInWithPassword?(email: string, password: string): Promise<void>;
+  /**
+   * Confirms the e-mail of a new account with the code sent to it (RF-IDF-SENHA-002); creates no session. Rejects with
+   * `AuthError` `code-mismatch`, `code-expired`, `too-many-attempts` or `sign-in-failed`.
+   */
+  confirmSignUp?(email: string, code: string): Promise<void>;
 }
 
 export const ANONYMOUS: SessionSnapshot = Object.freeze({ status: 'anonymous', session: null });

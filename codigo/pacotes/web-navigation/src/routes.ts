@@ -6,6 +6,8 @@ const seg = (value: string): string => encodeURIComponent(value);
 /** `?member=<id>`: the screen opens filtered to that member (a dependent's data, FL-IDF-MEMBRO-02). */
 const forMember = (path: string, memberId?: string): string => (memberId ? `${path}?member=${seg(memberId)}` : path);
 
+const withReturnTo = (path: string, returnTo?: string): string => (returnTo ? `${path}?returnTo=${seg(returnTo)}` : path);
+
 /** Navigation state of an entry that takes the person to the assistant to write: it opens with the focus on the field (RN-INI-RESUMO-005). */
 export const TO_ASSISTANT_FIELD = 'assistant-field';
 
@@ -13,7 +15,12 @@ export const routes = {
   root: () => '/',
   auth: {
     callback: () => '/auth/callback',
-    signIn: (returnTo?: string) => (returnTo ? `/auth/sign-in?returnTo=${seg(returnTo)}` : '/auth/sign-in'),
+    signIn: (returnTo?: string) => withReturnTo('/auth/sign-in', returnTo),
+    /** Screens of the e-mail and password sign-in (RF-IDF-SENHA-001, -002 and -004). Never an e-mail in the address. */
+    createAccount: (returnTo?: string) => withReturnTo('/auth/create-account', returnTo),
+    confirmEmail: (returnTo?: string) => withReturnTo('/auth/confirm-email', returnTo),
+    forgotPassword: (returnTo?: string) => withReturnTo('/auth/forgot-password', returnTo),
+    newPassword: (returnTo?: string) => withReturnTo('/auth/new-password', returnTo),
   },
   account: {
     root: () => '/account',
@@ -114,6 +121,12 @@ export const routes = {
  * telemetria (nada de token de convite ou id em URL de RUM — ADR-0012/ADR-0014).
  */
 export const ROUTE_TEMPLATES: readonly string[] = [
+  '/auth/callback',
+  '/auth/sign-in',
+  '/auth/create-account',
+  '/auth/confirm-email',
+  '/auth/forgot-password',
+  '/auth/new-password',
   '/invite/:token',
   '/family/members/:memberId',
   '/family/about/licenses/:licenseId',

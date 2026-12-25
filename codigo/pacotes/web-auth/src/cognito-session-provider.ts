@@ -4,6 +4,7 @@
 // through the token handler at `/api/auth/v1/*`, which keeps the refresh token in an HttpOnly cookie. `initialize()`
 // then restores the session on every full page load (deep link, new tab, F5; RF-IDF-AUTH-006). Without it (local
 // environment), the refresh token stays in memory only and a page load needs a new login.
+// The password sign-in goes through the handler too (`/password`, DEC-355); without it, straight to the Cognito API.
 // The PKCE pair + state stay in sessionStorage only during the redirect (not a token) and are deleted in the callback.
 
 import { createInMemorySessionStore } from './in-memory-session-store.ts';
@@ -35,12 +36,15 @@ export interface CognitoSessionProviderOptions {
   /** Refreshes when less than this remains before expiry. Default 60 s. */
   readonly refreshSkewMs?: number;
   /**
-   * Region of the user pool, for the password sign-in of E2E test accounts (ADR-0066). Default: read from a Cognito
-   * prefix domain (`<prefix>.auth.<region>.amazoncognito.com`); without a region the password sign-in is not offered.
+   * Region of the user pool, for the calls to the Cognito API: confirming the e-mail and, without the token handler,
+   * the password sign-in (ADR-0071). Default: read from a Cognito prefix domain
+   * (`<prefix>.auth.<region>.amazoncognito.com`); without a region those calls are not offered.
    */
   readonly region?: string;
   /** Time limit of each token handler call. Default 5 s. */
   readonly tokenHandlerTimeoutMs?: number;
+  /** Time limit of a password sign-in: it has no other way to go, so it waits longer. Default 15 s. */
+  readonly passwordTimeoutMs?: number;
   /**
    * Base URL of the token handler (same origin, e.g. `https://my-family-pal.com/api/auth/v1`). When set, the refresh
    * token never stays in JavaScript: it lives in an HttpOnly cookie that survives page loads.
@@ -82,18 +86,39 @@ interface HandlerTokens {
 /** The token handler answered an error (`status` 0 = not reached). Internal: callers see `AuthError`. */
 class HandlerError extends Error {
   readonly status: number;
+  /** `error` of the answer, when it has one. */
+  readonly reason: string | undefined;
 
-  constructor(action: string, status: number) {
+  constructor(action: string, status: number, reason?: string) {
     super(`token handler /${action} answered ${status || 'nothing'}`);
     this.name = 'HandlerError';
     this.status = status;
+    this.reason = reason;
   }
 }
 
-export class AuthError extends Error {
-  readonly code: 'state-mismatch' | 'missing-code' | 'token-exchange-failed' | 'idp-error' | 'invalid-credentials' | 'account-blocked';
+export type AuthErrorCode =
+  | 'state-mismatch'
+  | 'missing-code'
+  | 'token-exchange-failed'
+  | 'idp-error'
+  | 'account-blocked'
+  // Password sign-in: wrong password and unknown e-mail are the same answer (RN-IDF-SENHA-007).
+  | 'invalid-credentials'
+  | 'not-confirmed'
+  | 'too-many-attempts'
+  | 'password-sign-in-disabled'
+  | 'not-invited'
+  // Code that confirms the e-mail.
+  | 'code-mismatch'
+  | 'code-expired'
+  // Network or provider: nothing about the account.
+  | 'sign-in-failed';
 
-  constructor(code: AuthError['code'], message: string) {
+export class AuthError extends Error {
+  readonly code: AuthErrorCode;
+
+  constructor(code: AuthErrorCode, message: string) {
     super(message);
     this.name = 'AuthError';
     this.code = code;
@@ -111,6 +136,27 @@ const isBlockedError = (error: unknown): boolean => error instanceof AuthError &
 /** Text of an error answer of Cognito, whatever its shape; empty when it cannot be read. */
 const errorText = (response: Response): Promise<string> => response.text().catch(() => '');
 
+/** `error` of `/password` (token handler) as the code of the screens; anything else is `sign-in-failed`. */
+const PASSWORD_ERRORS: Readonly<Record<string, AuthErrorCode>> = {
+  'incorrect-credentials': 'invalid-credentials',
+  'not-confirmed': 'not-confirmed',
+  'too-many-attempts': 'too-many-attempts',
+  'password-sign-in-disabled': 'password-sign-in-disabled',
+  forbidden: 'not-invited',
+};
+
+/** Exception of the Cognito API, in the same codes as the token handler (`passwordError`). */
+function apiErrorCode(text: string): AuthErrorCode {
+  const type = /"__type"\s*:\s*"(?:[^"]*#)?([^"]+)"/.exec(text)?.[1];
+  if (type === 'LimitExceededException' || type === 'TooManyRequestsException' || type === 'TooManyFailedAttemptsException' || /attempts exceeded/i.test(text)) return 'too-many-attempts';
+  if (type === 'UserNotConfirmedException') return 'not-confirmed';
+  if (type === 'CodeMismatchException') return 'code-mismatch';
+  if (type === 'ExpiredCodeException') return 'code-expired';
+  if (type === 'NotAuthorizedException' || type === 'UserNotFoundException' || type === 'PasswordResetRequiredException') return 'invalid-credentials';
+  if (type === 'UserLambdaValidationException') return /disabled/i.test(text) ? 'password-sign-in-disabled' : 'not-invited';
+  return 'sign-in-failed';
+}
+
 export function createCognitoSessionProvider(options: CognitoSessionProviderOptions): SessionProvider {
   const store = createInMemorySessionStore();
   const doFetch = options.fetch ?? ((input: RequestInfo | URL, init?: RequestInit) => globalThis.fetch(input, init));
@@ -126,9 +172,10 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
   // Set when the sign-in had to bypass the handler: the session then renews with the refresh token in memory.
   let renewInMemory = false;
   const handlerTimeoutMs = options.tokenHandlerTimeoutMs ?? 5_000;
+  const passwordTimeoutMs = options.passwordTimeoutMs ?? 15_000;
 
   /** POST to the token handler; the cookie goes with it (same origin). `null` when it answers no session. */
-  const callHandler = async (action: 'token' | 'refresh' | 'logout' | 'session', body?: object): Promise<TokenResponse | null> => {
+  const callHandler = async (action: 'token' | 'refresh' | 'logout' | 'password', body?: object): Promise<TokenResponse | null> => {
     const response = await doFetch(`${handlerUrl}/${action}`, {
       method: 'POST',
       credentials: 'same-origin',
@@ -136,13 +183,16 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       body: JSON.stringify(body ?? {}),
       // A stuck handler must not hold the bootstrap, the callback or the sign-out button: after this, the call counts
       // as not reached (the callback then exchanges the code directly; the sign-out leaves anyway).
-      signal: AbortSignal.timeout(handlerTimeoutMs),
+      signal: AbortSignal.timeout(action === 'password' ? passwordTimeoutMs : handlerTimeoutMs),
     }).catch(() => {
       throw new HandlerError(action, 0);
     });
-    if (response.status === 401) return null;
-    if (response.status === 403 && ((await response.json().catch(() => null)) as { error?: string } | null)?.error === 'account-blocked') throw blockedError();
-    if (!response.ok) throw new HandlerError(action, response.status);
+    if (response.status === 401 && action !== 'password') return null;
+    if (!response.ok) {
+      const reason = ((await response.json().catch(() => null)) as { error?: string } | null)?.error;
+      if (response.status === 403 && reason === 'account-blocked') throw blockedError();
+      throw new HandlerError(action, response.status, reason);
+    }
     if (action === 'logout') return null;
     const tokens = (await response.json()) as HandlerTokens;
     return { access_token: tokens.accessToken, expires_in: tokens.expiresIn, ...(tokens.idToken ? { id_token: tokens.idToken } : {}) };
@@ -150,16 +200,26 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
 
   const region = options.region ?? /\.auth\.([a-z0-9-]+)\.amazoncognito\.com$/.exec(new URL(options.domain).hostname)?.[1];
 
-  /** `InitiateAuth` of the Cognito API: public, no AWS credentials, allowed to browsers (CORS). */
-  const initiateAuth = async (flow: 'USER_PASSWORD_AUTH' | 'REFRESH_TOKEN_AUTH', parameters: Record<string, string>): Promise<TokenResponse> => {
+  /** Public operation of the Cognito API: no AWS credentials, allowed to browsers (CORS). Refusals are `AuthError`. */
+  const callApi = async <T>(operation: 'InitiateAuth' | 'ConfirmSignUp', body: object): Promise<T> => {
+    const failed = () => new AuthError('sign-in-failed', `Cognito ${operation} was not reached.`);
     const response = await doFetch(`https://cognito-idp.${region}.amazonaws.com/`, {
       method: 'POST',
-      headers: { 'content-type': 'application/x-amz-json-1.1', 'x-amz-target': 'AWSCognitoIdentityProviderService.InitiateAuth' },
-      body: JSON.stringify({ AuthFlow: flow, ClientId: options.clientId, AuthParameters: parameters }),
+      headers: { 'content-type': 'application/x-amz-json-1.1', 'x-amz-target': `AWSCognitoIdentityProviderService.${operation}` },
+      body: JSON.stringify({ ClientId: options.clientId, ...body }),
+      signal: AbortSignal.timeout(passwordTimeoutMs),
+    }).catch(() => {
+      throw failed();
     });
-    if (!response.ok && saysBlocked(await errorText(response))) throw blockedError();
-    const result = response.ok ? ((await response.json()) as { AuthenticationResult?: ApiAuthenticationResult }).AuthenticationResult : undefined;
-    // A challenge (new password, MFA) is not a session either: test accounts have none.
+    if (response.ok) return (await response.json().catch(() => Promise.reject(failed()))) as T;
+    const text = await errorText(response);
+    if (saysBlocked(text)) throw blockedError();
+    throw new AuthError(apiErrorCode(text), `Cognito ${operation} refused the request.`);
+  };
+
+  const initiateAuth = async (flow: 'USER_PASSWORD_AUTH' | 'REFRESH_TOKEN_AUTH', parameters: Record<string, string>): Promise<TokenResponse> => {
+    const { AuthenticationResult: result } = await callApi<{ AuthenticationResult?: ApiAuthenticationResult }>('InitiateAuth', { AuthFlow: flow, AuthParameters: parameters });
+    // A challenge (new password, MFA) is not a session either: no account of the app has one.
     if (!result?.AccessToken) throw new AuthError('invalid-credentials', 'The sign-in was refused.');
     return {
       access_token: result.AccessToken,
@@ -167,6 +227,19 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       ...(result.IdToken ? { id_token: result.IdToken } : {}),
       ...(result.RefreshToken ? { refresh_token: result.RefreshToken } : {}),
     };
+  };
+
+  /** The refresh token stays in the handler's cookie. No way around it: JavaScript never gets that token (DEC-355). */
+  const passwordThroughHandler = async (email: string, password: string): Promise<TokenResponse> => {
+    const failed = (code: AuthErrorCode = 'sign-in-failed') => new AuthError(code, 'The password sign-in was refused.');
+    try {
+      const tokens = await callHandler('password', { email, password });
+      if (tokens) return tokens;
+    } catch (error) {
+      if (isBlockedError(error)) throw error;
+      throw failed(error instanceof HandlerError ? PASSWORD_ERRORS[error.reason ?? ''] : undefined);
+    }
+    throw failed();
   };
 
   const tokenRequest = async (body: Record<string, string>): Promise<TokenResponse> => {
@@ -343,24 +416,27 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       return { returnTo: pending.returnTo };
     },
 
-    ...(region
+    ...(handlerUrl || region
       ? {
           async signInWithPassword(email: string, password: string) {
-            const tokens = await orBlocked(() => initiateAuth('USER_PASSWORD_AUTH', { USERNAME: email.trim(), PASSWORD: password }));
-            if (handlerUrl && tokens.refresh_token) {
-              // The handler keeps the refresh token in its cookie (only where test accounts exist); JS forgets it.
-              const kept = await callHandler('session', { refreshToken: tokens.refresh_token }).catch(() => null);
-              if (kept) {
-                renewInMemory = false;
-                const { refresh_token: _forgotten, ...withoutRefresh } = tokens;
-                applyTokens(withoutRefresh, null);
-                return;
-              }
-            }
-            refreshThroughApi = true;
-            // Without the handler's cookie, this session renews with its refresh token in memory.
-            renewInMemory = Boolean(handlerUrl);
+            const username = usernameOf(email);
+            const tokens = await orBlocked(() => (handlerUrl ? passwordThroughHandler(username, password) : initiateAuth('USER_PASSWORD_AUTH', { USERNAME: username, PASSWORD: password })));
+            // Without the handler (local environment), this session renews with its refresh token in memory.
+            refreshThroughApi = !handlerUrl;
+            renewInMemory = false;
             applyTokens(tokens, null);
+          },
+        }
+      : {}),
+
+    ...(region
+      ? {
+          async confirmSignUp(email: string, code: string) {
+            await callApi('ConfirmSignUp', { Username: usernameOf(email), ConfirmationCode: code.trim() }).catch((error: unknown) => {
+              // Already confirmed, or no such account: the same answer as a wrong code, which tells nothing.
+              if (error instanceof AuthError && error.code === 'invalid-credentials') throw new AuthError('code-mismatch', error.message);
+              throw error;
+            });
           },
         }
       : {}),
@@ -382,6 +458,9 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
     },
   };
 }
+
+/** E-mails are kept and compared in lower case, without spaces around (RN-IDF-SENHA-003). */
+const usernameOf = (email: string): string => email.trim().toLowerCase();
 
 function userFromIdToken(idToken: string) {
   const claims = decodeJwtPayload(idToken);

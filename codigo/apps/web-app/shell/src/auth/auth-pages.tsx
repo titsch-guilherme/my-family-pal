@@ -1,11 +1,15 @@
-import { Banner, BrandLogo, Button, EmptyState, EntryScreen, Field } from '@mfp/ui';
+import { Banner, BrandLogo, Button, EmptyState, EntryScreen } from '@mfp/ui';
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
-import { useWebRuntime } from '@mfp/web-runtime/react';
-import { useQuery } from '@tanstack/react-query';
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { usePasswordSignInEnabled } from '@mfp/web-runtime/react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { t } from '../texts.ts';
+import { MailIcon } from './password-parts.tsx';
+import { PasswordSignInForm, PasswordSignInNotice, type SignInRefusal } from './password-sign-in-form.tsx';
+import { safeReturnTo } from './return-to.ts';
+
+export { safeReturnTo };
 
 /** Exige sessão; anônimo vai para o login com `returnTo`. */
 export function RequireSession(props: { readonly children?: ReactNode }) {
@@ -29,77 +33,22 @@ const SIGN_IN_ERRORS = {
   },
 } as const;
 
-/** Catalog key of the toggle (`codigo/contratos/flags/flags.json`), evaluated by the server. */
-const FLAG_PASSWORD_SIGN_IN = 'auth.password-sign-in.enabled';
-
-/**
- * Whether the e-mail and password form of E2E test accounts is shown (RF-IDF-TESTE-002, RN-IDF-TESTE-006): never in
- * prod, only with an adapter that has the password sign-in, and only while `QRY-GetFeatureFlags` answers the toggle
- * on. While the answer is pending, or when it fails, the form stays hidden (safe default).
- */
-function usePasswordSignIn(): boolean {
-  const { config, http, session } = useWebRuntime();
-  const possible = config.environment !== 'prod' && typeof session.signInWithPassword === 'function';
-  const flags = useQuery({
-    queryKey: ['feature-flags'],
-    enabled: possible,
-    staleTime: 60_000,
-    retry: false,
-    queryFn: async () =>
-      (await http.api.request<{ flags?: Record<string, boolean> }>({ method: 'GET', path: '/api/family/v1/queries/GetFeatureFlags', authenticated: false })).data,
-  });
-  return possible && flags.data?.flags?.[FLAG_PASSWORD_SIGN_IN] === true;
-}
-
-/** E-mail and password of an E2E test account (RF-IDF-TESTE-002). One message for every refusal (RN-IDF-TESTE-007). */
-function PasswordSignInForm() {
-  const session = useSessionProvider();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
-
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    if (busy || !email.trim() || !password) return;
-    setBusy(true);
-    setFailed(false);
-    // On success the session changes and the page redirects by itself.
-    session
-      .signInWithPassword?.(email, password)
-      .catch(() => setFailed(true))
-      .finally(() => setBusy(false));
-  };
-
-  return (
-    <form onSubmit={submit} aria-label={t.intro.testSignIn} noValidate style={{ display: 'grid', gap: 12, textAlign: 'start' }}>
-      <p className="mfp-text-caption mfp-text-secondary">{t.intro.testOnly}</p>
-      {failed ? (
-        <Banner tone="danger" role="alert">
-          {t.intro.testSignInFailed}
-        </Banner>
-      ) : null}
-      <Field label={t.intro.testEmail} type="email" name="email" autoComplete="off" autoCapitalize="none" spellCheck={false} value={email} onChange={(event) => setEmail(event.target.value)} />
-      <Field label={t.intro.testPassword} type="password" name="password" autoComplete="off" value={password} onChange={(event) => setPassword(event.target.value)} />
-      <Button type="submit" variant="secondary" size="lg" block busy={busy} disabled={busy || !email.trim() || !password}>
-        {busy ? t.intro.signingIn : t.intro.testSignIn}
-      </Button>
-    </form>
-  );
-}
-
-/** Login no web-app (RF-IDF-AUTH-009): "Continuar com Google"; the destination comes from `/account/start`. */
+/** Entry screen of the web-app (RF-IDF-AUTH-009, RF-IDF-SENHA-003): Google and, with the toggle on, e-mail and password. */
 export function SignInPage() {
   const session = useSessionProvider();
   const { status } = useSession();
   const [params] = useSearchParams();
+  const location = useLocation();
   const returnTo = safeReturnTo(params.get('returnTo'));
   const error = SIGN_IN_ERRORS[params.get('error') as keyof typeof SIGN_IN_ERRORS] ?? null;
   const [busy, setBusy] = useState(false);
-  const passwordSignIn = usePasswordSignIn();
+  const passwordSignIn = usePasswordSignInEnabled() === true;
+  const [refusal, setRefusal] = useState<SignInRefusal | null>(null);
+  // First name of who invited, when the person comes from the invite (RF-IDF-SENHA-003 C07).
+  const inviter = passwordSignIn ? (location.state as { inviter?: string } | null)?.inviter : undefined;
 
   if (status === 'authenticated') return <Navigate to={returnTo} replace />;
-  // Layout of the approved Login prototype: entry screen with the cover art, lockup on top and the action at the bottom.
+  // Layout of the approved Login and LoginComSenha prototypes: cover art, lockup on top and the actions at the bottom.
   return (
     <main className="mfp-app mfp-entry-host" id="conteudo">
       <EntryScreen
@@ -112,11 +61,17 @@ export function SignInPage() {
         }
         bottom={
           <>
-            {error ? (
+            {error && !refusal ? (
               <Banner tone={'body' in error ? 'warning' : 'danger'} role="alert" title={'body' in error ? error.title : undefined}>
                 {'body' in error ? error.body : error.title}
               </Banner>
             ) : null}
+            {inviter ? (
+              <Banner tone="info" icon={<MailIcon />}>
+                {t.password.inviteSignIn(inviter)}
+              </Banner>
+            ) : null}
+            {passwordSignIn ? <PasswordSignInNotice refusal={refusal} /> : null}
             <Button
               variant="google"
               size="lg"
@@ -130,8 +85,8 @@ export function SignInPage() {
             >
               {busy ? t.intro.signingIn : t.intro.continue}
             </Button>
-            {passwordSignIn ? <PasswordSignInForm /> : null}
-            <p className="mfp-text-body-sm mfp-text-secondary mfp-entry__hint">{t.intro.inviteHint}</p>
+            {passwordSignIn ? <PasswordSignInForm returnTo={params.get('returnTo') ?? undefined} onRefusal={setRefusal} /> : null}
+            {inviter ? null : <p className="mfp-text-body-sm mfp-text-secondary mfp-entry__hint">{t.intro.inviteHint}</p>}
             <p className="mfp-text-caption mfp-text-secondary mfp-entry__hint" style={{ lineHeight: 1.5 }}>
               {t.intro.legalParts[0]}
               <a className="mfp-link" href="/terms" target="_blank" rel="noreferrer">
@@ -181,13 +136,4 @@ export function AuthCallbackPage() {
       actions={<Button onClick={() => navigate(routes.auth.signIn(), { replace: true })}>{t.common.retry}</Button>}
     />
   );
-}
-
-/** Só caminhos internos (evita open redirect via `returnTo`). */
-export function safeReturnTo(value: string | null | undefined): string {
-  // A backslash or control character can turn the path into another host once the URL is parsed (`/\evil.com`).
-  if (!value || !value.startsWith('/') || value.startsWith('//') || /[\\\u0000-\u001f]/.test(value) || value.startsWith('/auth/')) {
-    return routes.account.start();
-  }
-  return value;
 }

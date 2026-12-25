@@ -24,6 +24,7 @@ export {
 export {
   AuthError,
   createCognitoSessionProvider,
+  type AuthErrorCode,
   type CognitoSessionProviderOptions,
   type TransientStorage,
 } from './cognito-session-provider.ts';

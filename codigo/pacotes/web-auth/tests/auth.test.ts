@@ -203,10 +203,10 @@ describe('adaptador Cognito', () => {
       expect(JSON.parse(String(init?.body))).toMatchObject({ AuthFlow: 'REFRESH_TOKEN_AUTH', AuthParameters: { REFRESH_TOKEN: 'r-api' } });
     });
 
-    it('answers one error for a wrong password, an unknown e-mail, a disabled toggle or a challenge', async () => {
+    it('answers one error for a wrong password, an unknown e-mail or a challenge', async () => {
       const refusals = [
         () => Response.json({ __type: 'NotAuthorizedException', message: 'Incorrect username or password.' }, { status: 400 }),
-        () => Response.json({ __type: 'UserLambdaValidationException', message: 'PreTokenGeneration failed' }, { status: 400 }),
+        () => Response.json({ __type: 'UserNotFoundException', message: 'User does not exist.' }, { status: 400 }),
         () => Response.json({ ChallengeName: 'NEW_PASSWORD_REQUIRED' }),
       ];
       for (const refuse of refusals) {

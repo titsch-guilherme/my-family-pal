@@ -61,6 +61,22 @@ describe('RF-IDF-AUTH-005 Destino após o login', () => {
   });
 });
 
+describe('[RF-IDF-SENHA-001] C02 termos aceitos em "Criar conta"', () => {
+  const start = { pathname: '/account/start', state: { termsAccepted: true } };
+
+  it('[RF-IDF-SENHA-001] C02 a conta é registrada com a versão em vigor, sem pedir os termos de novo', async () => {
+    const { state } = await renderAccount(start, createFakeAccountState(null));
+    expect(await where()).toBe('/family/create');
+    expect(state.acceptedTerms).toBe(CURRENT_TERMS_VERSION);
+    expect((await screen.findByTestId('where')).getAttribute('data-state')).toBe('{"accountCreated":true}');
+  });
+
+  it('[RF-IDF-SENHA-001] C02 se o registro falhar, a tela de termos aparece para tentar de novo', async () => {
+    await renderAccount(start, createFakeAccountState(null), { registerUserAccount: async () => Promise.reject(new HttpError({ kind: 'http', status: 503, correlationId: 'test' })) });
+    expect(await screen.findByRole('heading', { name: 'Antes de começar' })).toBeTruthy();
+  });
+});
+
 describe('RF-IDF-AUTH-011 Aceitar termos no primeiro acesso', () => {
   it('[RF-IDF-AUTH-011] C01 aceitar cria a conta com a versão aceita', async () => {
     const { state } = await renderAccount('/account/terms', createFakeAccountState(null));

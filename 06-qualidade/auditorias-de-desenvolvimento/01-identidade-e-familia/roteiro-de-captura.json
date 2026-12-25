@@ -1811,7 +1811,28 @@
       "criterios": [
         "RF-IDF-SENHA-001:C01",
         "RF-IDF-SENHA-003:C04"
-      ]
+      ],
+      "web": {
+        "rota": "auth/sign-in?session=password",
+        "passos": [
+          {
+            "esperar": "Esqueci minha senha"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
     },
     {
       "id": "login-senha-visivel",
@@ -1829,7 +1850,39 @@
       "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); preencher os campos e tocar no olho do campo \"Senha\"",
       "criterios": [
         "RF-IDF-SENHA-003:C05"
-      ]
+      ],
+      "web": {
+        "rota": "auth/sign-in?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "minha frase de senha"
+            }
+          },
+          {
+            "clicar": "Mostrar senha"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
     },
     {
       "id": "login-senha-incorretos",
@@ -1847,7 +1900,43 @@
       "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); tentar entrar com a senha errada",
       "criterios": [
         "RF-IDF-SENHA-003:C03"
-      ]
+      ],
+      "web": {
+        "rota": "auth/sign-in?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "wrong password"
+            }
+          },
+          {
+            "clicar": "Entrar com e-mail"
+          },
+          {
+            "esperar": "E-mail ou senha incorretos."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
     },
     {
       "id": "login-senha-bloqueio",
@@ -1865,7 +1954,42 @@
       "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); errar a senha 5 vezes e tentar de novo",
       "criterios": [
         "RF-IDF-SENHA-006:C01"
-      ]
+      ],
+      "web": {
+        "rota": "auth/sign-in?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "locked password"
+            }
+          },
+          {
+            "clicar": "Entrar com e-mail"
+          },
+          {
+            "esperar": "Muitas tentativas."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
     },
     {
       "id": "login-senha-erro-rede",
@@ -1881,7 +2005,42 @@
         "and",
         "ios"
       ],
-      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); tentar entrar sem conexão"
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); tentar entrar sem conexão",
+      "web": {
+        "rota": "auth/sign-in?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "offline password"
+            }
+          },
+          {
+            "clicar": "Entrar com e-mail"
+          },
+          {
+            "esperar": "Não foi possível entrar."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
     },
     {
       "id": "criar-conta",
@@ -1900,7 +2059,52 @@
       "criterios": [
         "RF-IDF-SENHA-001:C02",
         "RF-IDF-SENHA-001:C03"
-      ]
+      ],
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Ana Lima"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Space"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
     },
     {
       "id": "criar-conta-sem-aceite",
@@ -1918,7 +2122,42 @@
       "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); preencher sem marcar o aceite",
       "criterios": [
         "RF-IDF-SENHA-001:C06"
-      ]
+      ],
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Ana Lima"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
     },
     {
       "id": "criar-conta-digitando",
@@ -1936,7 +2175,51 @@
       "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); digitar 7 caracteres na senha",
       "criterios": [
         "RF-IDF-SENHA-005:C05"
-      ]
+      ],
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Ana Lima"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "minha f"
+            }
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Space"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
     },
     {
       "id": "criar-conta-email-invalido",
@@ -1954,7 +2237,60 @@
       "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); informar um e-mail sem formato válido",
       "criterios": [
         "RF-IDF-SENHA-001:C08"
-      ]
+      ],
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Ana Lima"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Space"
+          },
+          {
+            "clicar": {
+              "texto": "Criar conta",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Informe um e-mail válido."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
     },
     {
       "id": "criar-conta-senha-curta",
@@ -1974,7 +2310,60 @@
       "criterios": [
         "RF-IDF-SENHA-001:C07",
         "RF-IDF-SENHA-005:C01"
-      ]
+      ],
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Ana Lima"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "minha f"
+            }
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Space"
+          },
+          {
+            "clicar": {
+              "texto": "Criar conta",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Use de 10 a 64 caracteres."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
     },
     {
       "id": "codigo-email",
@@ -1992,7 +2381,67 @@
       "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); criar a conta e digitar o código",
       "criterios": [
         "RF-IDF-SENHA-002:C01"
-      ]
+      ],
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Ana Lima"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Space"
+          },
+          {
+            "clicar": {
+              "texto": "Criar conta",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Confirme seu e-mail"
+          },
+          {
+            "preencher": {
+              "campo": "Código",
+              "valor": "482913"
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
     },
     {
       "id": "codigo-email-errado",
@@ -2012,7 +2461,72 @@
       "criterios": [
         "RF-IDF-SENHA-002:C02",
         "RF-IDF-SENHA-004:C04"
-      ]
+      ],
+      "web": {
+        "rota": "auth/create-account?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Nome",
+              "valor": "Ana Lima"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Tab"
+          },
+          {
+            "tecla": "Space"
+          },
+          {
+            "clicar": {
+              "texto": "Criar conta",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Confirme seu e-mail"
+          },
+          {
+            "preencher": {
+              "campo": "Código",
+              "valor": "000000"
+            }
+          },
+          {
+            "clicar": "Confirmar"
+          },
+          {
+            "esperar": "Código incorreto."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
     },
     {
       "id": "codigo-email-reenviado",
@@ -2030,7 +2544,42 @@
       "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); tocar em \"Reenviar código\"",
       "criterios": [
         "RF-IDF-SENHA-002:C04"
-      ]
+      ],
+      "web": {
+        "rota": "auth/sign-in?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Senha",
+              "valor": "unconfirmed password"
+            }
+          },
+          {
+            "clicar": "Entrar com e-mail"
+          },
+          {
+            "esperar": "Enviamos um novo código."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      }
     },
     {
       "id": "nova-senha",
@@ -2049,7 +2598,37 @@
       "criterios": [
         "RF-IDF-SENHA-004:C01",
         "RF-IDF-SENHA-004:C03"
-      ]
+      ],
+      "web": {
+        "rota": "auth/forgot-password?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "clicar": "Enviar código"
+          },
+          {
+            "esperar": "Criar nova senha"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
     },
     {
       "id": "esqueci-senha",
@@ -2064,7 +2643,31 @@
         "and",
         "ios"
       ],
-      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); \"Esqueci minha senha\""
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); \"Esqueci minha senha\"",
+      "web": {
+        "rota": "auth/forgot-password?session=password",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "E-mail",
+              "valor": "ana.lima@exemplo.com"
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
     },
     {
       "id": "perfil-com-senha",

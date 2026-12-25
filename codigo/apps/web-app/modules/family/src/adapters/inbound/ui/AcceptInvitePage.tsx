@@ -5,6 +5,7 @@
 import { Avatar, Banner, BrandLogo, Button, EmptyState, EntryScreen, ProgressBar } from '@mfp/ui';
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { legalHref, routes, uiLocale } from '@mfp/web-navigation';
+import { usePasswordSignInEnabled } from '@mfp/web-runtime/react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
@@ -93,6 +94,8 @@ export function AcceptInvitePage() {
   const { status } = useSession();
   const session = useSessionProvider();
   const useCases = useFamilyUseCases();
+  // RF-IDF-SENHA-003 C07: the same invite, signing in with e-mail and password.
+  const passwordSignIn = usePasswordSignInEnabled();
   const preview = useInvitePreview(token);
   const signedIn = status === 'authenticated';
   const context = useMyContext(signedIn);
@@ -178,6 +181,15 @@ export function AcceptInvitePage() {
             >
               {link ? t.accept.signInAndLink : t.accept.signInAndAccept}
             </Button>
+            {passwordSignIn ? (
+              <Link
+                className="mfp-button mfp-button--outline mfp-button--lg mfp-button--block"
+                to={routes.auth.signIn(`${routes.family.acceptInvite(token)}?accept=1`)}
+                state={{ inviter: valid.inviterFirstName }}
+              >
+                {t.password.inviteAccept}
+              </Link>
+            ) : null}
             <Legal />
           </>
         }
