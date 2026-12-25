@@ -1,7 +1,7 @@
 {
   "modulo": "05-backoffice",
-  "sha": "09b8ac1604",
-  "gerado_em": "2026-12-24T20:22:40",
+  "sha": "36bd46ab25",
+  "gerado_em": "2026-12-25T01:33:36",
   "tamanhos": [
     "compact",
     "medium",
@@ -86,9 +86,11 @@
     "FichaFamilia": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/FichaFamilia/FichaFamilia.dc.html",
       "etapa": "3-aprovado",
-      "hash": "844ffc4df0d57d5f",
+      "hash": "8643ac4ed53aaf42",
       "estados": [
         "ficha",
+        "motivo",
+        "semAdministrador",
         "membro",
         "revelar",
         "revelado",
@@ -108,12 +110,12 @@
         "retomarAssistente",
         "pausaSuporte"
       ],
-      "renderizacoes": 76,
+      "renderizacoes": 84,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 153,
+        "catalogo": 171,
         "dado": 10,
         "fora": 0
       },
@@ -122,9 +124,10 @@
     "FichaUsuario": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/FichaUsuario/FichaUsuario.dc.html",
       "etapa": "3-aprovado",
-      "hash": "84bc558a04100204",
+      "hash": "1ba0fe2ef9cb9f11",
       "estados": [
         "ficha",
+        "motivo",
         "confirmarBloqueio",
         "bloqueado",
         "confirmarDesbloqueio",
@@ -133,6 +136,7 @@
         "exportar",
         "excluir",
         "linhaDoTempo",
+        "linhaDoTempoFiltrada",
         "mcpNaoLiberado",
         "liberarMcp",
         "mcpLiberado",
@@ -141,12 +145,12 @@
         "mcpDependente",
         "mcpSuporte"
       ],
-      "renderizacoes": 64,
+      "renderizacoes": 72,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 119,
+        "catalogo": 130,
         "dado": 12,
         "fora": 0
       },
@@ -265,8 +269,8 @@
   },
   "resumo": {
     "telas": 9,
-    "estados": 100,
-    "renderizacoes": 400,
+    "estados": 104,
+    "renderizacoes": 416,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -277,7 +281,7 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 913,
+      "catalogo": 942,
       "dado": 63,
       "fora": 0
     }
