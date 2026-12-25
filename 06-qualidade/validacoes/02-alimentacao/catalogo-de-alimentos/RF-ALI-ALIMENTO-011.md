@@ -65,8 +65,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Unidade imperial | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento011UnidadesTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C02 Unidade imperial | and | screenshot (Roborazzi) | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/capturas/FoodsScreenshotTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C02 Unidade imperial | ios | — | N/A — o app ainda não tem a configuração de unidades (DEC-114) | — | — | — |
-| C02 Unidade imperial | web | componente | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-011-unidades.test.tsx` | Local (Vitest) | E3 | passou |
-| C02 Unidade imperial | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
+| C02 Unidade imperial | web | componente | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-011-unidades.test.tsx` | Local (Vitest) | E5 | passou |
+| C02 Unidade imperial | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (Chromium) | E5 | passou |
 
 ## 2. Execuções
 
@@ -78,6 +78,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-20 | `ccbd4807` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#395; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E4 | 2026-12-25 | `43b99060` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#735; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E5 | 2026-12-25 | `9d090a20` | Local (Vitest e capturas do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#742; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
