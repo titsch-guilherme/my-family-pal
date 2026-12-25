@@ -345,8 +345,8 @@ const startTime = (time: string, seen: string | null, date: string | null, recur
 const next = (series: TaskSeries, split: Split, changes: TaskChanges, today: string, seen: string | null): Partial<TaskSeries> => {
   const recurrence = changes.recurrence === undefined ? series.recurrence : changes.recurrence;
   const { from } = split;
-  // A new repetition does not bring back days that already went by.
-  const date = changes.date !== undefined ? changes.date : repeatsAnew(series, changes) && series.recurrence && from !== null && from < today ? today : from;
+  // A new repetition does not bring back days that already went by. One that stops repeating is still late (RN-TAR-CHORE-005).
+  const date = changes.date !== undefined ? changes.date : recurrence && repeatsAnew(series, changes) && series.recurrence && from !== null && from < today ? today : from;
   const zone = series.recurrence?.mode === 'scheduled' ? series.recurrence.timeZone : undefined;
   const shifted = series.time && series.date && date ? shiftTime(series.time, daysBetween(series.date, date), zone) : null;
   const time = changes.time ? startTime(changes.time, changes.date ?? seen, date, recurrence) : changes.time === null ? null : shifted;

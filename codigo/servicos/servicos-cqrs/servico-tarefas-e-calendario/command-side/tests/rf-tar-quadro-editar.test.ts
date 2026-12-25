@@ -56,6 +56,14 @@ describe('RF-TAR-QUADRO-007 Editar uma tarefa', () => {
       expect(await dated(t, WED)).toEqual([[MON, null, 'pending']]);
     });
 
+    it('[RF-TAR-QUADRO-007] C02 a late one that stops repeating is still late', async () => {
+      for (const [changes, time] of [[{}, '2026-12-21T22:00:00Z'], [{ time: '2026-12-21T11:00:00.000Z' }, '2026-12-21T11:00:00Z']] as const) {
+        const t = await trash({ time: '2026-12-14T22:00:00Z', recurrence: zoned });
+        expect((await t.update('jessica', t.id, { recurrence: null, ...changes }, { occurrenceKey: await keyOn(t, WED) })).status).toBe(200);
+        expect(await dated(t, WED)).toEqual([[MON, time, 'pending']]);
+      }
+    });
+
     it('[RF-TAR-QUADRO-007] C02 other days and another hour in a chore that is late', async () => {
       const t = await trash({ time: '2026-12-14T22:00:00Z', recurrence: zoned });
       const reply = await t.update('jessica', t.id, { time: '2026-12-21T11:00:00.000Z', recurrence: { ...weekly('TH'), timeZone: SP } }, { occurrenceKey: await keyOn(t, WED) });
