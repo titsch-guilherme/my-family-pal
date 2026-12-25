@@ -70,4 +70,18 @@ class RfAliAlimento011UnidadesTest : RecipesScreenTest() {
         s.clickLast("Salvar")
         assertEquals(before.quantity, s.world.recipe(CURRY)!!.ingredients.first { it.foodId == before.foodId }.quantity)
     }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-011) C02 Unidade imperial - a preferência que chega não mexe na quantidade em xícaras`() {
+        UnitsInUse.set(UnitChoice.International)
+        val before = s.world.recipe(CURRY)!!.ingredients.first { it.name == "Arroz branco cru" }
+        s.form(CURRY)
+        s.click(before.name)
+        s.type("Quanto?", "2")
+        UnitsInUse.set(UnitChoice.Imperial)
+        s.idle()
+        s.click("Salvar")
+        s.clickLast("Salvar")
+        assertEquals(2.0, s.world.recipe(CURRY)!!.ingredients.first { it.foodId == before.foodId }.quantity)
+    }
 }

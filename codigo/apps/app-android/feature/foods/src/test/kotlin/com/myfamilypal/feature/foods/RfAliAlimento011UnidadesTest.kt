@@ -148,9 +148,24 @@ class RfAliAlimento011UnidadesTest : FoodsScreenTest() {
         s.click("Adicionar alimento")
         s.type("Buscar alimento", "Arroz branco cozido")
         s.clickLast("Arroz branco cozido")
+        s.click("Medida")
+        s.clickLast("gramas")
         s.type("Quanto?", "100")
         imperialArrives()
         assertEquals("", s.valueOf("Quanto?"))
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-011) C02 Unidade imperial - a preferência que chega ao escolher um alimento mantém a quantidade em copos`() {
+        UnitsInUse.set(UnitChoice.International)
+        s.dailyFoods()
+        s.click("Adicionar alimento")
+        s.type("Buscar alimento", "Suco de laranja")
+        s.clickLast("Suco de laranja")
+        s.hasLabel("Medida: copo", substring = true)
+        s.type("Quanto?", "2")
+        imperialArrives()
+        assertEquals("2", s.valueOf("Quanto?"))
     }
 
     @Test
