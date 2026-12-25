@@ -14,7 +14,9 @@
       "RF-BKO-API-006"
     ],
     "status": "proposto",
-    "events": []
+    "events": [
+      "EVT-UserSessionsEnded"
+    ]
   },
   "x-admin": {
     "roles": [

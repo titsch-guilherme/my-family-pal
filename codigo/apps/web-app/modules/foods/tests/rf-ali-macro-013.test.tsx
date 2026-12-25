@@ -70,18 +70,18 @@ describe('RF-ALI-MACRO-013 Alimentos do dia a dia, descontados da meta no cardá
     expect(within(document.body).getByRole('button', { name: 'Adicionar alimento' })).toBeTruthy();
   });
 
-  it('[RF-ALI-MACRO-013] C01 a leitura espera o alimento que acabou de ser marcado, e só ele', async () => {
+  it('[RF-ALI-MACRO-013] C01 a leitura espera o alimento que acabou de ser marcado', async () => {
     const asked: string[] = [];
     const http: HttpClient = {
       request: async <T,>(request: { path: string; query?: unknown }) => {
         asked.push(`${request.path} ${JSON.stringify(request.query ?? {})}`);
-        return { status: 200, headers: new Headers(), data: { status: 'completed', versions: [{ aggregateId: 'dailyfoods/m-1', version: 3 }, { aggregateId: 'targets/m-1', version: 2 }] } as T, correlationId: 'c' };
+        return { status: 200, headers: new Headers(), data: { status: 'completed', versions: [{ aggregateId: 'dailyfoods/m-1', version: 3 }, { aggregateId: 'menu/2026-12-21', version: 2 }] } as T, correlationId: 'c' };
       },
     };
     const gateway = createHttpFoodsGateway(http);
     await gateway.setDailyFood('f-1', 'm-1', 'a-1', null);
     await gateway.getMemberMacroTargets('f-1', 'm-1', false);
     expect(asked.at(-1)).toContain('dailyfoods/m-1:3');
-    expect(asked.at(-1)).not.toContain('targets/m-1');
+    expect(asked.at(-1)).not.toContain('menu/');
   });
 });

@@ -7,8 +7,8 @@ rf: RF-ALI-RECEITA-003
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 1d826a026088182a
-atualizado: 2026-12-24
+base: 5c59875dd3b52de7
+atualizado: 2026-12-25
 ---
 
 # RF-ALI-RECEITA-003 · app-ios — Criar receita
@@ -230,7 +230,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-RECEITA-002` | `1736e8a53488fd98` |
 | RN | `RN-ALI-RECEITA-003` | `bc6f9f5ccc756bae` |
 | RN | `RN-ALI-RECEITA-007` | `4517d3a412af9bbc` |
-| Contrato | `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` | `75b812f8f64a3f74` |
+| Contrato | `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` | `2e1fd4831be42988` |
 | Contrato | `codigo/contratos/nutrition/events/RecipeCreated.v1.json` | `23987f975eb68651` |
 | Tela | `alimentacao/Receitas` | `e99fd27af1962b96` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -277,5 +277,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Tela `alimentacao/Receitas` (4d024142→8a15d005) |
 | 2026-12-23 | base alterada | Contrato `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` (14214927→75b812f8) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |
-| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/events/RecipeCreated.v1.json` (bc8c2e71→23987f97); Tela `alimentacao/Receitas` (8a15d005→36806a74) |
-| 2026-12-24 | base alterada | Tela `alimentacao/Receitas` (36806a74→e99fd27a) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` (75b812f8→2e1fd483) |
+| 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/events/RecipeCreated.v1.json` (bc8c2e71→23987f97); Tela `alimentacao/Receitas` (8a15d005→e99fd27a) |

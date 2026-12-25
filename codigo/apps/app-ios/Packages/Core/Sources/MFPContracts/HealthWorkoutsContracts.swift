@@ -13,16 +13,41 @@ public enum HealthWorkoutsContracts {
     public static let listWorkoutsPath = q("ListWorkouts")
     public static let getWorkoutPath = q("GetWorkout")
     public static let getWorkoutPlanPath = q("GetWorkoutPlan")
+    public static let getTrainingDefaultsPath = q("GetTrainingDefaults")
     public static let createCustomExercisePath = c("CreateCustomExercise")
     public static let updateCustomExercisePath = c("UpdateCustomExercise")
     public static let deleteCustomExercisePath = c("DeleteCustomExercise")
     public static let createWorkoutPath = c("CreateWorkout")
     public static let updateWorkoutPath = c("UpdateWorkout")
     public static let deleteWorkoutPath = c("DeleteWorkout")
+    public static let setTrainingDefaultsPath = c("SetTrainingDefaults")
     public static let setWorkoutPlanPath = c("SetWorkoutPlan")
     public static let copyWorkoutPath = c("CopyWorkout")
     public static let finishWorkoutSessionPath = c("FinishWorkoutSession")
     public static let discardWorkoutSessionPath = c("DiscardWorkoutSession")
+}
+
+/// Resultado de `QRY-GetTrainingDefaults` (`updatedAt` nulo: os padrões do app).
+public struct TrainingDefaultsDTO: Codable, Equatable, Sendable {
+    public let sets: Int
+    public let reps: Int
+    public let durationSeconds: Int
+    public let restSeconds: Int
+    public let updatedAt: String?
+}
+
+/// Corpo de `CMD-SetTrainingDefaults`: os quatro valores juntos.
+public struct SetTrainingDefaultsRequest: Codable, Equatable, Sendable {
+    public let familyId: String
+    public let memberId: String
+    public let sets: Int
+    public let reps: Int
+    public let durationSeconds: Int
+    public let restSeconds: Int
+    public init(familyId: String, memberId: String, sets: Int, reps: Int, durationSeconds: Int, restSeconds: Int) {
+        self.familyId = familyId; self.memberId = memberId; self.sets = sets; self.reps = reps
+        self.durationSeconds = durationSeconds; self.restSeconds = restSeconds
+    }
 }
 
 /// Item de `QRY-SearchExercises`.

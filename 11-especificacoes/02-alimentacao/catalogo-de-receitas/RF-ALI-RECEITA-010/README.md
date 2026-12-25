@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-RECEITA-010
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # RF-ALI-RECEITA-010 — Ver as receitas do app e adicionar à família
@@ -20,7 +20,7 @@ Requisito: [RF-ALI-RECEITA-010](../../../../01-requisitos-funcionais/02-alimenta
 | `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | implementada | pronta |
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
-| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
+| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 

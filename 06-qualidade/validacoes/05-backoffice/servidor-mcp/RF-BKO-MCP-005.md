@@ -19,12 +19,12 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-BKO-MCP-005` | `90927938e8d33d8b` | — |
-| Cenário | `Motivo obrigatório` | `22d7cd0f54fc3f15` | — |
-| Cenário | `Dado escondido` | `76494582e582095d` | — |
-| Cenário | `Revelar pelo MCP` | `42bdeba4e7ee71d3` | — |
-| RN | `RN-BKO-MCP-005` | `fac6a20c98b8ab79` | — |
-| Contrato | `codigo/contratos/family/admin/commands/AdminRevealSensitiveData.v1.json` | `33ad5b577361d68c` | — |
+| RF | `RF-BKO-MCP-005` | `90927938e8d33d8b` | E2 |
+| Cenário | `Motivo obrigatório` | `22d7cd0f54fc3f15` | E2 |
+| Cenário | `Dado escondido` | `76494582e582095d` | E2 |
+| Cenário | `Revelar pelo MCP` | `42bdeba4e7ee71d3` | E2 |
+| RN | `RN-BKO-MCP-005` | `fac6a20c98b8ab79` | E2 |
+| Contrato | `codigo/contratos/family/admin/commands/AdminRevealSensitiveData.v1.json` | `b37f136692e5b177` | E2 |
 
 ## 1. Critérios de aceite → testes
 
@@ -35,7 +35,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Motivo obrigatório | mcp | unitário | `codigo/servicos/mcp-backoffice/tests/domain.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Motivo obrigatório | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Dado escondido | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Revelar pelo MCP | mcp |  |  |  |  |  |
+| C03 Revelar pelo MCP | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -44,6 +44,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `fd43e3171` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#514; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-24 | `5248f3f6c` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#599; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -56,6 +57,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-24 | validação inicial | C01, C02, C03 | — | E2 |
 
 ## 5. Critérios retirados
 
@@ -66,4 +68,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-O C03 fica adiado até o contrato de `AdminRevealSensitiveData` pedir duas etapas (DIV-1460). O operador só vê a ferramenta quando o command existir.
+O C03 entrou com o contrato de `AdminRevealSensitiveData` em duas etapas (DIV-1460, corrigida). O teste usa a API simulada; o prazo de 30 minutos e a cópia por módulo são provados no `RF-BKO-VISAO-005`.

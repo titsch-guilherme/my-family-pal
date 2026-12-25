@@ -7,8 +7,8 @@ rf: RF-ALI-CARDAPIO-009
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 1264751612902b68
-atualizado: 2026-12-24
+base: fda4b33cad1d3157
+atualizado: 2026-12-25
 ---
 
 # RF-ALI-CARDAPIO-009 · app-ios — Avisos quando não é possível atender as metas
@@ -230,7 +230,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-CARDAPIO-006` | `fc5c4e68ab7c5f37` |
 | RN | `RN-ALI-CARDAPIO-007` | `1151cfc2273bfcf4` |
 | RN | `RN-ALI-CARDAPIO-015` | `89907886666a49be` |
-| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `ef9f23e8cffd8809` |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `3a8813e230071cd8` |
 | Tela | `alimentacao/Cardapio` | `c3860d37b297df52` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -280,3 +280,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | base alterada | Cenário `Dispensar um aviso` (novo); Cenário `O aviso dispensado volta quando o cardápio muda` (novo); Cenário `Vários avisos viram um` (novo); Componente `BannerStack` (novo); Componente `Chip` (e8dd6477→7b4bc821); Componente `SetupGuide` (novo); RF `RF-ALI-CARDAPIO-009` (1cccc628→93019fbe); RN `RN-ALI-CARDAPIO-006` (d6389a60→fc5c4e68); RN `RN-ALI-CARDAPIO-015` (novo); Tela `alimentacao/Cardapio` (4754c5a3→0fe378b8) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (3b1200bd→ef9f23e8); Tela `alimentacao/Cardapio` (0fe378b8→0b7b890f) |
 | 2026-12-24 | base alterada | Tela `alimentacao/Cardapio` (0b7b890f→c3860d37) |
+| 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (ef9f23e8→3a8813e2) |

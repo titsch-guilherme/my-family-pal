@@ -48,8 +48,8 @@ export interface EnvConfig {
     readonly cognitoPrefix: string;
     readonly callbacks: readonly string[];
     readonly logouts: readonly string[];
-    /** App clients of the MCP server (ADR-0062 §2), by the name of the client: only these may authorize, each with its callbacks. */
-    readonly mcpClients: Readonly<Record<string, readonly string[]>>;
+    /** App clients of the MCP server (ADR-0062 §2): only these may authorize, each with its callbacks. `name` is what the operator reads. */
+    readonly mcpClients: Readonly<Record<string, { readonly name: string; readonly callbacks: readonly string[] }>>;
     /** First platform administrator (personal data: from `MFP_BACKOFFICE_ADMIN_EMAIL_<ENV>`, never committed). Empty = none. */
     readonly firstAdminEmail: string;
   };
@@ -134,7 +134,7 @@ export interface EnvConfig {
 }
 
 /** Remotes of the web-app, the same ids as MODULE_IDS of @mfp/web-navigation. */
-export const WEB_APP_MODULES = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant', 'onboarding'] as const;
+export const WEB_APP_MODULES = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant', 'onboarding', 'tasks'] as const;
 export type WebAppModule = (typeof WEB_APP_MODULES)[number];
 
 /** Modules of the web-app this environment publishes and lists in `config.json`. */

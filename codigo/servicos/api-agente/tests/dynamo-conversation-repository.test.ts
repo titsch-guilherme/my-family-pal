@@ -119,6 +119,19 @@ describe('one request of a conversation', () => {
     expect(await repository.startTurn('g', turn('new', 2, 1))).toEqual({ state: 'started' });
   });
 
+  it('a new attempt takes the place of the failed one, and never of an answer that came', async () => {
+    const { repository } = setup();
+    await repository.startTurn('g', turn('new', 1, 0, 'oi'));
+    await repository.finishTurn('g', 'new', answer('m1-2', 'failed'), { updatedAt: at(1) });
+    const again = (n: number, minute: number): NewTurn => ({ ...turn('new', 1, minute), clientMessageId: `client-${n}` });
+    expect(await repository.startTurn('g', again(2, 2))).toEqual({ state: 'started' });
+    await repository.finishTurn('g', 'new', answer('m1-2', 'complete'), { updatedAt: at(3) });
+    expect(await repository.startTurn('g', again(3, 4))).toEqual({ state: 'busy' });
+    expect((await repository.find('g', 'new'))?.messages).toMatchObject([{ messageId: 'm1-1' }, { messageId: 'm1-2', state: 'complete' }]);
+    // The first one sent again finds the answer there is.
+    expect(await repository.findSent('g', 'client-1')).toEqual({ conversationId: 'new', messageId: 'm1-2' });
+  });
+
   it('a request that never finished holds the conversation only until its deadline', async () => {
     const { repository } = setup();
     await repository.startTurn('g', turn('b', 1, 0));
@@ -245,8 +258,9 @@ describe('one request of a conversation', () => {
     expect([await usage.takeRequest('g', nextMinute, quota), await usage.takeRequest('g', nextMinute, quota)]).toEqual([true, false]);
 
     expect(await usage.familyCost('f', '2026-12')).toBe(0);
-    await usage.addFamilyCost('f', '2026-12', 100);
-    await usage.addFamilyCost('f', '2026-12', 50);
+    const family = { familyId: 'f', familyName: 'F' };
+    await usage.addFamilyUse(family, now, { microUsd: 100 });
+    await usage.addFamilyUse(family, now, { microUsd: 50 });
     expect(await usage.familyCost('f', '2026-12')).toBe(150);
     expect(await usage.familyCost('f', '2027-01')).toBe(0);
   });

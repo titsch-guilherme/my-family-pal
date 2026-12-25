@@ -12,9 +12,86 @@ import { ConversationsPage } from '../src/adapters/inbound/ui/ConversationsPage.
 import { AssistantDependenciesProvider } from '../src/di/assistant-dependencies.tsx';
 import type { AssistantAction, AssistantGateway, AssistantRequest, AssistantStart, ConversationSummary } from '../src/domain/assistant-gateway.ts';
 import type { AnswerEvent, Conversation, Decision, Feedback, NoticePart, Resolution, UndoResult } from '../src/domain/conversation.ts';
+import type { Workout, WorkoutSet, WorkoutSummary } from '../src/domain/workout.ts';
+import type { WorkoutDevice, WorkoutGateway } from '../src/domain/workout-gateway.ts';
 import type { ReducePhoto } from '../src/domain/photo.ts';
 
 document.documentElement.lang = 'pt-BR';
+
+const set = (reps: number, loadKg?: number, done = false): WorkoutSet => ({ reps, ...(loadKg === undefined ? {} : { loadKg }), ...(done ? { completedAt: '2026-12-08T12:20:00.000Z' } : {}) });
+export const PULL: Workout = {
+  sessionId: 's1',
+  memberId: 'guilherme',
+  recordedBy: 'guilherme',
+  workoutId: 'puxar-1',
+  name: 'Puxar 1',
+  startedAt: '2026-12-08T12:00:00.000Z',
+  lastActivityAt: '2026-12-08T12:20:00.000Z',
+  pausedSeconds: 0,
+  pausedAt: null,
+  stale: false,
+  revision: 7,
+  current: 1,
+  rest: null,
+  exercises: [
+    { exerciseId: 'barra-fixa', name: 'Barra fixa', logType: 'reps', dumbbell: false, sets: [set(8, undefined, true)], restSeconds: 60, supersetGroup: null, skipped: false },
+    { exerciseId: 'puxada', name: 'Puxada na polia', logType: 'weight_reps', dumbbell: false, sets: [set(10, 30, true), set(10, 30), set(10, 30)], restSeconds: 90, supersetGroup: null, skipped: false },
+    { exerciseId: 'rosca', name: 'Rosca com halteres', logType: 'weight_reps', dumbbell: true, sets: [set(12, 8)], restSeconds: 60, supersetGroup: null, skipped: false },
+  ],
+};
+
+/** The health service, with one session. What the workout screen would have done is a change of `session`. */
+export class ScriptedWorkouts implements WorkoutGateway {
+  session: Workout | null;
+  readonly calls: string[] = [];
+  failing = false;
+  constructor(session: Workout | null = null) {
+    this.session = session;
+  }
+  active = () => Promise.resolve(this.session);
+  start = (workoutId: string, memberId?: string) => {
+    this.calls.push(memberId ? `start ${workoutId} for ${memberId}` : `start ${workoutId}`);
+    this.session = { ...PULL, current: 0 };
+    return Promise.resolve();
+  };
+  #take(call: string, workout: Workout) {
+    this.calls.push(call);
+    if (this.failing) return Promise.reject(new TypeError('offline'));
+    this.session = { ...workout, revision: workout.revision + 1 };
+    return Promise.resolve(this.session);
+  }
+  logSet = (workout: Workout, exercise: number, index: number) => this.#take(`logSet ${exercise}.${index}`, workout);
+  save = (workout: Workout) => this.#take('save', workout);
+  remember = ({ current, rest }: Workout) => {
+    if (this.session) this.session = { ...this.session, current, rest };
+  };
+  finish = (workout: Workout, finishedAt: string): Promise<WorkoutSummary> => {
+    this.calls.push(`finish ${finishedAt}`);
+    if (this.failing) return Promise.reject(new TypeError('offline'));
+    this.session = null;
+    return Promise.resolve({ sessionId: workout.sessionId, name: workout.name, exerciseCount: 3, durationMinutes: 58, setCount: 5, volumeKg: 6240, records: [{ exerciseName: 'Puxada na polia', kind: 'max_load', value: 32 }] });
+  };
+  discard = () => {
+    this.calls.push('discard');
+    this.session = null;
+    return Promise.resolve();
+  };
+}
+
+export class FakeDevice implements WorkoutDevice {
+  /** 31 min 20 s after the start. */
+  time = Date.parse('2026-12-08T12:31:20.000Z');
+  awake = 0;
+  pulses = 0;
+  vibrations = 0;
+  now = () => this.time;
+  pulse = () => void (this.pulses += 1);
+  vibrate = () => void (this.vibrations += 1);
+  keepAwake = () => {
+    this.awake += 1;
+    return () => void (this.awake -= 1);
+  };
+}
 
 export const START: AssistantStart = {
   availability: 'available',
@@ -106,7 +183,7 @@ const StartOfTheApp = () => (
   </>
 );
 
-export async function open(gateway = new ScriptedGateway(), conversation?: Conversation, path = '/assistant', reducePhoto?: ReducePhoto) {
+export async function open(gateway = new ScriptedGateway(), conversation?: Conversation, path = '/assistant', workouts: WorkoutGateway = new ScriptedWorkouts(), device: WorkoutDevice = new FakeDevice(), reducePhoto?: ReducePhoto, state?: unknown) {
   const runtime = createWebRuntime(parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} }), {
     app: 'web-app',
     origin: 'http://localhost',
@@ -114,9 +191,9 @@ export async function open(gateway = new ScriptedGateway(), conversation?: Conve
   });
   render(
     <WebRuntimeProvider runtime={runtime}>
-      <MemoryRouter initialEntries={[path]}>
+      <MemoryRouter initialEntries={[{ pathname: path, state }]}>
         <SnackbarProvider>
-          <AssistantDependenciesProvider gateway={gateway} {...(conversation ? { conversation } : {})} {...(reducePhoto ? { reducePhoto } : {})}>
+          <AssistantDependenciesProvider gateway={gateway} workouts={workouts} device={device} {...(conversation ? { conversation } : {})} {...(reducePhoto ? { reducePhoto } : {})}>
             <Routes>
               <Route path="/assistant" element={<AssistantPage />} />
               <Route path="/assistant/conversations" element={<ConversationsPage />} />

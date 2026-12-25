@@ -3,6 +3,7 @@
 import type { ClaimsSource } from '../http/session-hook.ts';
 import type { Operator } from '../operator.ts';
 import type { AuditRecord, AuditWriter, Confirmation, ConfirmationStore, OperatorAccounts } from '../ports.ts';
+import type { Reveals } from '../reveal.ts';
 
 /** Header (JSON) with the claims of the access token in local runs and tests. */
 export const DEV_CLAIMS_HEADER = 'x-dev-operator-claims';
@@ -61,9 +62,33 @@ export class MemoryConfirmationStore implements ConfirmationStore {
     this.#confirmations.set(confirmation.id, confirmation);
   }
 
-  async consume(id: string, operatorId: string, fingerprint: string, now: Date): Promise<boolean> {
+  async find(id: string, operatorId: string, now: Date): Promise<Confirmation | undefined> {
     const saved = this.#confirmations.get(id);
-    const valid = saved?.operatorId === operatorId && saved.fingerprint === fingerprint && saved.expiresAt > now;
+    return saved?.operatorId === operatorId && saved.expiresAt > now ? saved : undefined;
+  }
+
+  async approve(id: string, operatorId: string, now: Date): Promise<boolean> {
+    const saved = await this.find(id, operatorId, now);
+    if (!saved?.approval) return false;
+    await this.save({ ...saved, approval: { ...saved.approval, approved: true } });
+    return true;
+  }
+
+  async consume(id: string, operatorId: string, fingerprint: string, now: Date, { approved = false } = {}): Promise<boolean> {
+    const saved = await this.find(id, operatorId, now);
+    const valid = saved?.fingerprint === fingerprint && (!approved || saved.approval?.approved === true);
     return valid && this.#confirmations.delete(id);
+  }
+}
+
+export class MemoryReveals implements Reveals {
+  readonly #open = new Map<string, Date>();
+
+  open(familyId: string, memberId: string, operatorId: string, until: Date): void {
+    this.#open.set(`${familyId}|${memberId}|${operatorId}`, until);
+  }
+
+  until(familyId: string, memberId: string, operatorId: string): Promise<Date | undefined> {
+    return Promise.resolve(this.#open.get(`${familyId}|${memberId}|${operatorId}`));
   }
 }

@@ -7,8 +7,8 @@ rf: RF-ALI-ALIMENTO-018
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: dd2a92caf392c17d
-atualizado: 2026-12-24
+base: 245edeb5ae2e027b
+atualizado: 2026-12-25
 ---
 
 # RF-ALI-ALIMENTO-018 · servico-alimentacao — Cadastrar alimento composto
@@ -48,7 +48,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 4. Regras de negócio
 
-Nenhuma regra de negócio cita este RF.
+| Regra | Texto |
+|---|---|
+| `RN-ALI-ALIMENTO-020` | **Alimento composto:** um alimento da família feito de outros alimentos (da família, do catálogo base ou outros compostos, sem ciclo), cada um com a quantidade numa medida dele, como os ingredientes de uma receita (`RN-ALI-RECEITA-003`). A **porção** é a soma dos ingredientes, com um nome dado pela pessoa ("1 xícara"); mL contam como g. Calorias, macros e os outros nutrientes da porção são a soma dos ingredientes e o app os guarda por 100 g, como no cadastro por porção (`RN-ALI-ALIMENTO-018`). Precisa de ao menos 1 ingrediente. Alérgenos e dietas vêm dos ingredientes (`RN-ALI-RESTRICAO-003`). Editar um ingrediente recalcula o composto; os registros do diário já feitos guardam os valores do momento do registro. Na busca, no diário e nos alimentos do dia a dia (`RN-ALI-MACRO-017`) o composto se comporta como um alimento da família; nas refeições geradas do cardápio ele entra pelas refeições marcadas nele, como qualquer alimento (`RN-ALI-ALIMENTO-021`). |
+| `RN-ALI-ALIMENTO-021` | **Refeições do alimento no cardápio:** a família marca em quais refeições um alimento pode entrar quando o cardápio é gerado, com os mesmos grupos das receitas (`RN-ALI-RECEITA-002`, `RN-ALI-CARDAPIO-003`): **Café da manhã**, **Almoço e jantar** e **Lanches**. Vale para os alimentos do catálogo base, os da família e os compostos (`RN-ALI-ALIMENTO-020`). A marcação é da família: no catálogo base ela não altera o alimento nem o copia para a família. Sem nenhuma marcada (o padrão), o alimento não entra no cardápio gerado, só no diário. No cardápio, o alimento marcado entra como uma receita de 1 porção, a medida padrão do alimento (`RN-ALI-ALIMENTO-013`), com as porções de cada membro calculadas pela `RN-ALI-CARDAPIO-004` e o mesmo limite de 2 vezes por semana (`RN-ALI-CARDAPIO-006`). Alérgenos e dietas do alimento valem como os de uma receita (`RN-ALI-RESTRICAO-003`). Quem marca é qualquer membro adulto; dependente com conta só vê. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/regras-de-negocio/README.md).
 
 ## 5. Qualidade exigida
 
@@ -87,6 +92,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Ingrediente editado` | `63c752f39d9ba3b9` |
 | Cenário | `Sem ingredientes` | `6925697bb003083c` |
 | Cenário | `Valores pelos ingredientes` | `ac0ddd29534622ff` |
+| RN | `RN-ALI-ALIMENTO-020` | `258b354a9c023fad` |
+| RN | `RN-ALI-ALIMENTO-021` | `150df074b350ce06` |
 | Contrato | `codigo/contratos/nutrition/commands/CreateCompositeFood.v1.json` | `cd133b7c911542c1` |
 | Contrato | `codigo/contratos/nutrition/commands/UpdateCompositeFood.v1.json` | `28d1b8e2909c87c3` |
 | Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `73d0541bfa63d56f` |
@@ -109,3 +116,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | status a atualizar → implementada |  |
 | 2026-12-24 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/nutrition/commands/CreateCompositeFood.v1.json` (aedf88d3→cd133b7c); Contrato `codigo/contratos/nutrition/commands/UpdateCompositeFood.v1.json` (e9ad2884→28d1b8e2); Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (2a65da75→73d0541b) |
 | 2026-12-24 | status a atualizar → implementada |  |
+| 2026-12-25 | base alterada; status implementada → a atualizar | RN `RN-ALI-ALIMENTO-020` (novo); RN `RN-ALI-ALIMENTO-021` (novo) |
+| 2026-12-25 | status a atualizar → implementada |  |

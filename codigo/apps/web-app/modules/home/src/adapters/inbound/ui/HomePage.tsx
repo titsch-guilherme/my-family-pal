@@ -23,7 +23,7 @@ import {
   WidgetGrid,
   widgetRowClass,
 } from '@mfp/ui';
-import { publishWorkoutInProgress, routes, updateMemberPreferences, type ShortcutOption } from '@mfp/web-navigation';
+import { publishWorkoutInProgress, routes, TO_ASSISTANT_FIELD, updateMemberPreferences, type ShortcutOption } from '@mfp/web-navigation';
 import { useMainNavigation } from '@mfp/web-navigation/react';
 import type { UseQueryResult } from '@tanstack/react-query';
 import { Fragment, useCallback, useEffect, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
@@ -35,6 +35,7 @@ import type { Notice } from '../../../domain/notices.ts';
 import { bestStreak, celebratesNow, todayOf, diaryIsEmpty, diaryRings, familyWeek, goalWidget, menuWeek, panelOrder, todayMenu, todayWorkouts, trainingWeek, type DayProgress, type PanelSlot } from '../../../domain/panel.ts';
 import { useCelebrationStore } from '../../../di/home-dependencies.tsx';
 import { celebrationText, longDate, weekRange } from './format.ts';
+import { DependentHome } from './DependentHome.tsx';
 import { GuideCard } from './GuideCard.tsx';
 import { useHomeData, useNow, type HomeData, type HomeLaunched } from './home-state.ts';
 import { Glyph, ICON } from './icons.tsx';
@@ -60,6 +61,7 @@ function shortcutLabel(s: ShortcutOption): string {
     health: t.nav.workouts,
     assistant: t.nav.assistant,
     family: t.nav.family,
+    tasks: t.tasks.title,
   };
   return destinations[s.destination] ?? s.destination;
 }
@@ -262,8 +264,8 @@ export function HomePage() {
     <>
       <TopBar
         large
-        overline={longDate(now)}
-        title={greeting || t.nav.home}
+        overline={data.dependent ? t.create.hello(name) : longDate(now)}
+        title={data.dependent ? t.nav.home : greeting || t.nav.home}
         actions={
           <>
             <IconButton label={t.data.refresh} className={wide ? undefined : ASSISTIVE_ONLY} aria-disabled={refreshing || undefined} onClick={() => void refresh()}>
@@ -297,6 +299,8 @@ export function HomePage() {
           <EmptyState role="status" title={t.data.offlineAction} />
         ) : context.isLoadingError ? (
           <CardError text={t.common.loadError} query={context} />
+        ) : data.dependent ? (
+          <DependentHome data={data} launched={launchedHere} now={now} />
         ) : (
           <WidgetGrid>
             {data.familyId && launched.diary && !nutrition.isLoadingError ? (
@@ -335,7 +339,7 @@ export function HomePage() {
             {/* RF-INI-RESUMO-005 and -006: the assistant entry only when the Assistant is launched here */}
             {launched.assistant ? (
               <div className={`mfp-composer mfp-composer--entry ini-composer ${widgetRowClass}`}>
-                <Link className="mfp-composer__bar" to={routes.assistant.root()}>
+                <Link className="mfp-composer__bar" to={routes.assistant.root()} state={TO_ASSISTANT_FIELD}>
                   <svg className="mfp-composer__spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d={ICON.assistant} />
                   </svg>

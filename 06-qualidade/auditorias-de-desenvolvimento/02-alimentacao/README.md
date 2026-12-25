@@ -2,7 +2,7 @@
 id: AUD-DEV-02-alimentacao
 status: gerado
 deriva_de: [06-qualidade/auditorias-de-desenvolvimento/README.md, 06-qualidade/validacoes/02-alimentacao, 11-especificacoes/02-alimentacao]
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # Auditoria de desenvolvimento — 02-alimentacao
@@ -11,7 +11,8 @@ Gerado por `auditoria_dev.py auditar 02-alimentacao` (não edite à mão). Proce
 
 | Data | Commit | RFs completos | Cenários ok | Capturas | Relatório |
 |---|---|---|---|---|---|
-| 2026-12-24 | `f77f98270` | 1/86 | 229/287 | 1863 | [2026-12-24-auditoria-dev.html](2026-12-24-auditoria-dev.html) |
+| 2026-12-25 | `173a78e2a8` | 1/87 | 229/294 | 1879 | [2026-12-25-auditoria-dev.html](2026-12-25-auditoria-dev.html) |
+| 2026-12-24 | `e5b80cd1f` | 0/86 | 224/287 | 1855 | [2026-12-24-auditoria-dev.html](2026-12-24-auditoria-dev.html) |
 | 2026-12-23 | `37a50ddb2` | 0/79 | 190/254 | 1719 | [2026-12-23-auditoria-dev.html](2026-12-23-auditoria-dev.html) |
 | 2026-12-19 | `c17d73b2f` | 0/77 | 190/237 | 1584 | [2026-12-19-auditoria-dev.html](2026-12-19-auditoria-dev.html) |
 | 2026-12-18 | `9c4e2ec3a` | 0/71 | 182/199 | 1580 | [2026-12-18-auditoria-dev.html](2026-12-18-auditoria-dev.html) |

@@ -1,8 +1,9 @@
 import { ProtocolError, ProtocolErrorCode, Server, createMcpHandler, type CallToolResult, type McpHttpHandler, type Tool as McpTool } from '@modelcontextprotocol/server';
 import type { CallOutcome, CallTool } from '../../../application/call-tool.ts';
+import type { ListTools } from '../../../application/list-tools.ts';
 import { outputSchemaOf, summaryOf } from '../../../domain/answer.ts';
 import { SignInRequired, ToolFailure } from '../../../domain/failure.ts';
-import { isForRoles, type Tool } from '../../../domain/tool.ts';
+import type { Tool } from '../../../domain/tool.ts';
 import type { Operator } from '../../../ports/operator-authenticator.ts';
 
 const INSTRUCTIONS = [
@@ -11,6 +12,15 @@ const INSTRUCTIONS = [
   'O que muda dados tem duas etapas: mostre a prévia ao operador e só confirme com o ok dele.',
   'Quando faltar o motivo do acesso, pergunte ao operador.',
 ].join(' ');
+
+/** The answer of a tool or of the list when the API refused it. */
+const refusalOf = (error: unknown, exchange: McpExchange, name: string): ToolFailure => {
+  if (error instanceof SignInRequired) exchange.signInRequired = true;
+  else if (!(error instanceof ToolFailure)) throw error;
+  const refusal = error instanceof ToolFailure ? error : new ToolFailure('unauthenticated', 'O login do operador venceu.', 'sign-in');
+  exchange.observe(name, 'refused', refusal.code);
+  return refusal;
+};
 
 /** What the server knows about one HTTP request. The outcome of the calls goes back in it. */
 export interface McpExchange {
@@ -54,12 +64,13 @@ const failure = ({ code, message, nextStep, details }: ToolFailure): CallToolRes
 export interface McpServerDeps {
   readonly version: string;
   readonly tools: readonly Tool[];
+  readonly listTools: ListTools;
   readonly callTool: CallTool;
   readonly onerror: (error: Error) => void;
 }
 
 /** A server per request, with no state between them (ADR-0062 §1). */
-export const createBackofficeMcp = ({ version, tools, callTool, onerror }: McpServerDeps): McpHttpHandler => {
+export const createBackofficeMcp = ({ version, tools, listTools, callTool, onerror }: McpServerDeps): McpHttpHandler => {
   const byName = new Map(tools.map((tool) => [tool.name, tool]));
 
   const serverFor = (exchange: McpExchange): Server => {
@@ -69,7 +80,17 @@ export const createBackofficeMcp = ({ version, tools, callTool, onerror }: McpSe
       { capabilities: { tools: {} }, instructions: INSTRUCTIONS, cacheHints: { 'tools/list': { ttlMs: 60_000, cacheScope: 'private' } } },
     );
 
-    server.setRequestHandler('tools/list', () => ({ tools: tools.filter((tool) => isForRoles(tool, exchange.operator.roles)).map(listed) }));
+    const { operator, correlationId, traceparent } = exchange;
+    const caller = { operator, correlationId, traceparent };
+
+    server.setRequestHandler('tools/list', async () => {
+      try {
+        return { tools: (await listTools(caller)).map(listed) };
+      } catch (error) {
+        // An empty list would look like an operator with no role: the client gets the reason instead.
+        throw new ProtocolError(ProtocolErrorCode.InternalError, refusalOf(error, exchange, 'tools/list').message);
+      }
+    });
 
     server.setRequestHandler('tools/call', async ({ params }) => {
       const tool = byName.get(params.name);
@@ -77,15 +98,11 @@ export const createBackofficeMcp = ({ version, tools, callTool, onerror }: McpSe
       const args = params.arguments ?? {};
       try {
         // A tool of another role goes to the API as well: it refuses, and the attempt is in the audit trail.
-        const outcome = await callTool({ tool, args, operator: exchange.operator, correlationId: exchange.correlationId, traceparent: exchange.traceparent });
+        const outcome = await callTool({ ...caller, tool, args });
         exchange.observe(tool.name, outcome.answer.kind === 'preview' ? 'preview' : 'done');
         return server.projectCallToolResult(success(outcome, args.cursor === undefined), outputSchemaOf(tool));
       } catch (error) {
-        if (error instanceof SignInRequired) exchange.signInRequired = true;
-        else if (!(error instanceof ToolFailure)) throw error;
-        const refusal = error instanceof ToolFailure ? error : new ToolFailure('unauthenticated', 'O login do operador venceu.', 'sign-in');
-        exchange.observe(tool.name, 'refused', refusal.code);
-        return failure(refusal);
+        return failure(refusalOf(error, exchange, tool.name));
       }
     });
     return server;

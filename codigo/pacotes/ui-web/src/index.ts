@@ -244,6 +244,7 @@ export {
   type MealLogProps,
   type NutritionFactsRow,
 } from './nutrition.tsx';
+export { ViewCard, type ViewCardAmount, type ViewCardKind, type ViewCardMacro, type ViewCardProps, type ViewCardRow } from './view-card.tsx';
 export {
   WidgetArt,
   WidgetCelebration,
@@ -259,3 +260,5 @@ export {
   type WidgetLook,
   type WidgetMemberRingProps,
 } from './widget.tsx';
+export { TaskItem, type TaskItemProps, type TaskItemState } from './planner.tsx';
+export { WorkoutCoach, WorkoutCoachCollapsed, WorkoutCoachStrip, type CoachValue, type WorkoutCoachProps } from './workout-coach.tsx';

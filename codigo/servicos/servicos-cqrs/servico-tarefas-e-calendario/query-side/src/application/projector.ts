@@ -15,7 +15,8 @@ const nameOf = (type: string): string => type.replace(/^mfp\.[a-z-]+\./, '').rep
 
 /** Documents an event touched. A mark also moves its series: the open link of a chain, or a finished chore. */
 const touched = (event: CloudEvent, data: Data): Array<readonly [DocKind, string]> => {
-  const { seriesId, occurrenceKey, newSeriesId } = data;
+  const { seriesId, occurrenceKey, newSeriesId, templateId } = data;
+  if (typeof templateId === 'string') return [['TEMPLATE', templateId]];
   if (typeof occurrenceKey === 'string') return [['TASK', event.aggregateid as string], ['MARK', occurrenceKey]];
   return typeof seriesId === 'string' ? [seriesId, newSeriesId].flatMap((id) => (typeof id === 'string' ? [['TASK', id] as const] : [])) : [];
 };
@@ -28,14 +29,16 @@ const touched = (event: CloudEvent, data: Data): Array<readonly [DocKind, string
 export const createProjector = (read: ReadModelRepository, source: WriteModelSource) => {
   const projectFamily = async (event: CloudEvent): Promise<ProjectionOutcome> => {
     const name = nameOf(event.type);
-    const familyId = event.familyid;
+    const data = (event.data ?? {}) as Data;
+    // The events of an account belong to no family; the ones that matter here say which one it is in.
+    const familyId = typeof data['familyId'] === 'string' ? data['familyId'] : event.familyid;
     if (name === 'FamilyDeleted') {
       await read.deleteDirectory(familyId);
       return 'applied';
     }
     for (let attempt = 1; ; attempt += 1) {
       const stored = await read.getDirectory(familyId);
-      const next = applyFamilyEvent(stored?.directory ?? { familyId, members: [] }, name, (event.data ?? {}) as Data, event.time ?? new Date(0).toISOString());
+      const next = applyFamilyEvent(stored?.directory ?? { familyId, members: [] }, name, data, event.time ?? new Date(0).toISOString());
       if (next === 'unchanged') return 'ignored';
       try {
         await read.putDirectory(next, stored?.version);

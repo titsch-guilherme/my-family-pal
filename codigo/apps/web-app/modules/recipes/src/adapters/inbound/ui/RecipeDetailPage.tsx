@@ -15,7 +15,7 @@ import { EditIcon, HeartIcon, MoreIcon, PlusIcon, TrashIcon } from './icons.tsx'
 import { Loading, RecipeBar } from './RecipeBar.tsx';
 import { CaloriesPanel, factsRows, RestrictionWarnings } from './recipe-view.tsx';
 import { t } from './texts.ts';
-import { errorCode, useFavoriteRecipes, useMyRestrictions, useRecipe, useRecipeAction, useRecipesContext } from './use-recipes.ts';
+import { errorCode, recipesKeys, useFavoriteRecipes, useMyRestrictions, useRecipe, useRecipeAction, useRecipesContext } from './use-recipes.ts';
 
 export function RecipeDetailPage() {
   useFoodUnits();
@@ -62,7 +62,7 @@ export function RecipeDetailPage() {
     if (done.ok) snackbar({ text: favorite ? t.recipes.unmarkFavorite : t.recipes.markFavorite });
   };
   const remove = async () => {
-    const done = await action.run(() => gateway.deleteRecipe(ctx.familyId, r.recipeId));
+    const done = await action.run(() => gateway.deleteRecipe(ctx.familyId, r.recipeId), recipesKeys.recipe(ctx.familyId, recipeId));
     setDeleteOpen(false);
     if (done.ok) {
       snackbar({ text: t.recipes.deleted });

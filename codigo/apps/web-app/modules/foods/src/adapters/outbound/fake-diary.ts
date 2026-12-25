@@ -175,6 +175,11 @@ export function fakeDiaryMethods(
   | 'setDietaryRestrictions'
 > {
   const { wait } = deps;
+  // Favorites belong to the family (RN-ALI-DIARIO-009, DEC-1563); the data keeps who marked each one.
+  const familyFavorites = () => {
+    const all = Object.values(state.favorites).flat();
+    return all.filter((f, i) => all.findIndex((x) => x.itemKind === f.itemKind && x.itemId === f.itemId) === i);
+  };
   const access = (memberId: string, adultOnly = false) => {
     const me = deps.self();
     if (!me) throw new FoodsError('not-a-family-member');
@@ -322,7 +327,7 @@ export function fakeDiaryMethods(
           ...(e.nutrients && Object.keys(e.nutrients).length > 0 ? { nutrients: e.nutrients } : {}),
         });
       }
-      return { recent, favorites: state.favorites[memberId] ?? [] };
+      return { recent, favorites: familyFavorites() };
     },
     async logFood(_familyId, input) {
       await wait();
@@ -418,13 +423,12 @@ export function fakeDiaryMethods(
     async setFavoriteItem(_familyId, memberId, itemKind, itemId, favorite) {
       await wait();
       access(memberId);
-      const list = state.favorites[memberId] ?? [];
-      const without = list.filter((f) => !(f.itemKind === itemKind && f.itemId === itemId));
+      const same = (f: QuickItem) => f.itemKind === itemKind && f.itemId === itemId;
       if (!favorite) {
-        state.favorites[memberId] = without;
+        for (const [who, items] of Object.entries(state.favorites)) state.favorites[who] = items.filter((f) => !same(f));
         return;
       }
-      if (without.length !== list.length) return;
+      if (familyFavorites().some(same)) return;
       const food = itemKind === 'food' ? deps.foods().find((f) => f.foodId === itemId) : undefined;
       const recipe = itemKind === 'recipe' ? FAKE_DIARY_RECIPES.find((r) => r.recipeId === itemId) : undefined;
       if (!food && !recipe) throw new FoodsError(itemKind === 'food' ? 'food-not-found' : 'recipe-not-found');
@@ -433,7 +437,7 @@ export function fakeDiaryMethods(
       const item: QuickItem = food
         ? { itemKind, itemId, name: food.name, values: scale(food.per100, amount / 100), verified: food.verified, ...(m ? { measureName: m.name ?? m.kind, lastQuantity: 1 } : {}), baseAmount: amount, baseUnit: food.state === 'liquid' ? 'mL' : 'g' }
         : { itemKind, itemId, name: recipe!.name, values: recipe!.perServing, measureName: 'serving', lastQuantity: 1 };
-      state.favorites[memberId] = [item, ...list];
+      state.favorites[memberId] = [item, ...(state.favorites[memberId] ?? [])];
     },
     async getMemberMacroTargets(_familyId, memberId, includeHistory) {
       await wait();

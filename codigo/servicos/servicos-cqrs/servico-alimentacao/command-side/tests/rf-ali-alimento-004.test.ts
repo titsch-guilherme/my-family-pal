@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { copyName } from '../src/domain/food.ts';
 import { seedBaseFoods } from '../src/main/local.ts';
 import { FAMILY, PEOPLE, makeHarness } from './helpers.ts';
 
@@ -37,6 +38,22 @@ describe('RF-ALI-ALIMENTO-004 Adicionar alimento do catálogo base ao catálogo 
     expect(h.food(foodId)).toMatchObject({ name, verified: true });
     await h.ok(PEOPLE.marina, 'UpdateFood', { familyId: FAMILY, foodId, name });
     expect(h.food(foodId)).toMatchObject({ name, verified: true });
+  });
+
+  it('[RF-ALI-ALIMENTO-004] nome longo: a cópia perde primeiro a classe e a gordura aparada, e mantém o que muda os valores', () => {
+    expect(copyName('Beef, chuck eye roast, boneless, separable lean only, trimmed to 0" fat, all grades, cooked, roasted')).toBe(
+      'Beef, chuck eye roast, boneless, separable lean only, cooked, roasted',
+    );
+    const pork = (cut: string) => `Carne suína, fresca, lombo, raquete (bisteca ou assado), com osso, ${cut}, crua`;
+    expect(copyName(pork('só a parte magra'))).toBe('Carne suína, fresca, lombo, raquete (bisteca ou assado), só a parte magra, crua');
+    expect(copyName(pork('carne e gordura'))).toBe('Carne suína, fresca, lombo, raquete (bisteca ou assado), carne e gordura, crua');
+    // The second part is the food when the first one is only its group.
+    expect(copyName('Bebidas, bebida de suco tipo ponche de frutas, concentrado congelado, preparada com água')).toBe(
+      'Bebidas, bebida de suco tipo ponche de frutas, preparada com água',
+    );
+    expect(copyName('Biscoitos salgados de água e sal (saltines), com pouco sal (inclui oyster, soda, para sopa)')).toBe(
+      'Biscoitos salgados de água e sal (saltines), com pouco sal',
+    );
   });
 
   it('dependente não altera o catálogo; item inexistente responde 404', async () => {
