@@ -421,6 +421,12 @@ onFlowComplete:
       CAMPO: "Calorias, kcal"
       VALOR: "135"
       NOVO: "sim"
+# No iPhone o campo seguinte pode ficar atrás do teclado, e o toque não o alcança.
+- scrollUntilVisible:
+    element: "Carboidrato, g"
+    direction: DOWN
+    centerElement: true
+- waitForAnimationToEnd
 - runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
