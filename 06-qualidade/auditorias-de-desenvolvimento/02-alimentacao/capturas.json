@@ -31418,6 +31418,28 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-adicionar-alimento-detalhe-marca-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "detalheMarca",
+      "rfs": [
+        "RF-ALI-ALIMENTO-020"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-020:C01",
+        "RF-ALI-ALIMENTO-020:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Quanto? de um produto de marca",
+      "roteiro": "adicionar-alimento-detalhe-marca",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18511)",
+      "sha": "4fd3935d0",
+      "capturado_em": "2026-12-25T03:56:14",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-adicionar-alimento-detalhe-marca-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -31434,9 +31456,31 @@
       "tema": "claro",
       "descricao": "Quanto? de um produto de marca",
       "roteiro": "adicionar-alimento-detalhe-marca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13604)",
-      "sha": "b93d7c962",
-      "capturado_em": "2026-12-25T02:39:36",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18511)",
+      "sha": "4fd3935d0",
+      "capturado_em": "2026-12-25T03:55:20",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-detalhe-marca-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "detalheMarca",
+      "rfs": [
+        "RF-ALI-ALIMENTO-020"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-020:C01",
+        "RF-ALI-ALIMENTO-020:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Quanto? de um produto de marca",
+      "roteiro": "adicionar-alimento-detalhe-marca",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18511)",
+      "sha": "4fd3935d0",
+      "capturado_em": "2026-12-25T03:56:24",
       "origem": "playwright"
     },
     {
@@ -31456,9 +31500,31 @@
       "tema": "claro",
       "descricao": "Quanto? de um produto de marca",
       "roteiro": "adicionar-alimento-detalhe-marca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13604)",
-      "sha": "b93d7c962",
-      "capturado_em": "2026-12-25T02:39:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18511)",
+      "sha": "4fd3935d0",
+      "capturado_em": "2026-12-25T03:55:30",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-detalhe-marca-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "detalheMarca",
+      "rfs": [
+        "RF-ALI-ALIMENTO-020"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-020:C01",
+        "RF-ALI-ALIMENTO-020:C03"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Quanto? de um produto de marca",
+      "roteiro": "adicionar-alimento-detalhe-marca",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18511)",
+      "sha": "4fd3935d0",
+      "capturado_em": "2026-12-25T03:56:29",
       "origem": "playwright"
     },
     {
@@ -31478,9 +31544,31 @@
       "tema": "claro",
       "descricao": "Quanto? de um produto de marca",
       "roteiro": "adicionar-alimento-detalhe-marca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13604)",
-      "sha": "b93d7c962",
-      "capturado_em": "2026-12-25T02:39:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18511)",
+      "sha": "4fd3935d0",
+      "capturado_em": "2026-12-25T03:55:35",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-adicionar-alimento-detalhe-marca-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AdicionarAlimento",
+      "estado": "detalheMarca",
+      "rfs": [
+        "RF-ALI-ALIMENTO-020"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-020:C01",
+        "RF-ALI-ALIMENTO-020:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Quanto? de um produto de marca",
+      "roteiro": "adicionar-alimento-detalhe-marca",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18511)",
+      "sha": "4fd3935d0",
+      "capturado_em": "2026-12-25T03:56:19",
       "origem": "playwright"
     },
     {
@@ -31500,9 +31588,9 @@
       "tema": "claro",
       "descricao": "Quanto? de um produto de marca",
       "roteiro": "adicionar-alimento-detalhe-marca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13604)",
-      "sha": "b93d7c962",
-      "capturado_em": "2026-12-25T02:39:41",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18511)",
+      "sha": "4fd3935d0",
+      "capturado_em": "2026-12-25T03:55:25",
       "origem": "playwright"
     },
     {
@@ -33597,6 +33685,28 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-alimentos-detalhe-marca-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "detalheMarca",
+      "rfs": [
+        "RF-ALI-ALIMENTO-020"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-020:C01",
+        "RF-ALI-ALIMENTO-020:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Produto de marca do Open Food Facts",
+      "roteiro": "alimentos-detalhe-marca",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18511)",
+      "sha": "4fd3935d0",
+      "capturado_em": "2026-12-25T03:56:33",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-alimentos-detalhe-marca-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -33613,9 +33723,31 @@
       "tema": "claro",
       "descricao": "Produto de marca do Open Food Facts",
       "roteiro": "alimentos-detalhe-marca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13604)",
-      "sha": "b93d7c962",
-      "capturado_em": "2026-12-25T02:39:54",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18511)",
+      "sha": "4fd3935d0",
+      "capturado_em": "2026-12-25T03:55:38",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-detalhe-marca-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "detalheMarca",
+      "rfs": [
+        "RF-ALI-ALIMENTO-020"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-020:C01",
+        "RF-ALI-ALIMENTO-020:C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Produto de marca do Open Food Facts",
+      "roteiro": "alimentos-detalhe-marca",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18511)",
+      "sha": "4fd3935d0",
+      "capturado_em": "2026-12-25T03:56:40",
       "origem": "playwright"
     },
     {
@@ -33635,9 +33767,30 @@
       "tema": "claro",
       "descricao": "Produto de marca do Open Food Facts",
       "roteiro": "alimentos-detalhe-marca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13604)",
-      "sha": "b93d7c962",
-      "capturado_em": "2026-12-25T02:40:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18511)",
+      "sha": "4fd3935d0",
+      "capturado_em": "2026-12-25T03:55:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-detalhe-marca-familia-compact-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "detalheMarca",
+      "rfs": [
+        "RF-ALI-ALIMENTO-020"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-020:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "A cópia da família de um produto de marca mostra a mesma fonte (o protótipo não desenha este estado)",
+      "roteiro": "alimentos-detalhe-marca-familia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18511)",
+      "sha": "4fd3935d0",
+      "capturado_em": "2026-12-25T03:56:47",
       "origem": "playwright"
     },
     {
@@ -33656,9 +33809,30 @@
       "tema": "claro",
       "descricao": "A cópia da família de um produto de marca mostra a mesma fonte (o protótipo não desenha este estado)",
       "roteiro": "alimentos-detalhe-marca-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13604)",
-      "sha": "b93d7c962",
-      "capturado_em": "2026-12-25T02:40:10",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18511)",
+      "sha": "4fd3935d0",
+      "capturado_em": "2026-12-25T03:55:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-detalhe-marca-familia-expanded-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "detalheMarca",
+      "rfs": [
+        "RF-ALI-ALIMENTO-020"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-020:C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "A cópia da família de um produto de marca mostra a mesma fonte (o protótipo não desenha este estado)",
+      "roteiro": "alimentos-detalhe-marca-familia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18511)",
+      "sha": "4fd3935d0",
+      "capturado_em": "2026-12-25T03:56:57",
       "origem": "playwright"
     },
     {
@@ -33677,9 +33851,30 @@
       "tema": "claro",
       "descricao": "A cópia da família de um produto de marca mostra a mesma fonte (o protótipo não desenha este estado)",
       "roteiro": "alimentos-detalhe-marca-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13604)",
-      "sha": "b93d7c962",
-      "capturado_em": "2026-12-25T02:40:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18511)",
+      "sha": "4fd3935d0",
+      "capturado_em": "2026-12-25T03:56:03",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-detalhe-marca-familia-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "detalheMarca",
+      "rfs": [
+        "RF-ALI-ALIMENTO-020"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-020:C02"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "A cópia da família de um produto de marca mostra a mesma fonte (o protótipo não desenha este estado)",
+      "roteiro": "alimentos-detalhe-marca-familia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18511)",
+      "sha": "4fd3935d0",
+      "capturado_em": "2026-12-25T03:57:02",
       "origem": "playwright"
     },
     {
@@ -33698,9 +33893,30 @@
       "tema": "claro",
       "descricao": "A cópia da família de um produto de marca mostra a mesma fonte (o protótipo não desenha este estado)",
       "roteiro": "alimentos-detalhe-marca-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13604)",
-      "sha": "b93d7c962",
-      "capturado_em": "2026-12-25T02:40:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18511)",
+      "sha": "4fd3935d0",
+      "capturado_em": "2026-12-25T03:56:08",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-detalhe-marca-familia-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "detalheMarca",
+      "rfs": [
+        "RF-ALI-ALIMENTO-020"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-020:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "A cópia da família de um produto de marca mostra a mesma fonte (o protótipo não desenha este estado)",
+      "roteiro": "alimentos-detalhe-marca-familia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18511)",
+      "sha": "4fd3935d0",
+      "capturado_em": "2026-12-25T03:56:52",
       "origem": "playwright"
     },
     {
@@ -33719,9 +33935,31 @@
       "tema": "claro",
       "descricao": "A cópia da família de um produto de marca mostra a mesma fonte (o protótipo não desenha este estado)",
       "roteiro": "alimentos-detalhe-marca-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13604)",
-      "sha": "b93d7c962",
-      "capturado_em": "2026-12-25T02:40:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18511)",
+      "sha": "4fd3935d0",
+      "capturado_em": "2026-12-25T03:55:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-detalhe-marca-large-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "detalheMarca",
+      "rfs": [
+        "RF-ALI-ALIMENTO-020"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-020:C01",
+        "RF-ALI-ALIMENTO-020:C03"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Produto de marca do Open Food Facts",
+      "roteiro": "alimentos-detalhe-marca",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18511)",
+      "sha": "4fd3935d0",
+      "capturado_em": "2026-12-25T03:56:43",
       "origem": "playwright"
     },
     {
@@ -33741,9 +33979,31 @@
       "tema": "claro",
       "descricao": "Produto de marca do Open Food Facts",
       "roteiro": "alimentos-detalhe-marca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13604)",
-      "sha": "b93d7c962",
-      "capturado_em": "2026-12-25T02:40:05",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18511)",
+      "sha": "4fd3935d0",
+      "capturado_em": "2026-12-25T03:55:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-detalhe-marca-medium-escuro.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "detalheMarca",
+      "rfs": [
+        "RF-ALI-ALIMENTO-020"
+      ],
+      "criterios": [
+        "RF-ALI-ALIMENTO-020:C01",
+        "RF-ALI-ALIMENTO-020:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Produto de marca do Open Food Facts",
+      "roteiro": "alimentos-detalhe-marca",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18511)",
+      "sha": "4fd3935d0",
+      "capturado_em": "2026-12-25T03:56:36",
       "origem": "playwright"
     },
     {
@@ -33763,9 +34023,9 @@
       "tema": "claro",
       "descricao": "Produto de marca do Open Food Facts",
       "roteiro": "alimentos-detalhe-marca",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 13604)",
-      "sha": "b93d7c962",
-      "capturado_em": "2026-12-25T02:39:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18511)",
+      "sha": "4fd3935d0",
+      "capturado_em": "2026-12-25T03:55:42",
       "origem": "playwright"
     },
     {
