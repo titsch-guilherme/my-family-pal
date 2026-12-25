@@ -17,7 +17,8 @@
 // lista também serve para escrever o catálogo do módulo.
 //
 // Achado aceito pelo responsável: `auditoria_prototipo.aceitos` na config.json da auditoria do módulo,
-// `[{"tela", "checagem", "contem", "motivo", "decisao": "DEC-NNN"}]` (`contem` = trecho do detalhe do achado).
+// `[{"tela", "estado", "checagem", "contem", "motivo", "decisao": "DEC-NNN"}]` (`contem` = trecho do detalhe do achado;
+// sem `estado`, vale para todos os estados da tela).
 //
 // Uso (na raiz do repositório; o script sobe o próprio servidor de arquivos, numa porta livre, e o encerra):
 //   node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditar-prototipo.cjs <modulo> [--telas A,B] [--tamanhos compact,large] [--paralelo 6]
