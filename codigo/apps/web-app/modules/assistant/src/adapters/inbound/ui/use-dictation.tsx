@@ -13,7 +13,6 @@ export interface DictationOfTheMessage {
   readonly downloading: boolean;
   /** The person did not allow the microphone. */
   readonly denied: boolean;
-  readonly available: boolean;
   /** Stops hearing, and nothing said from here on reaches the field. */
   readonly end: () => void;
   readonly button: ReactNode;
@@ -110,7 +109,6 @@ export function useDictation({ text, onText, onSpoken, disabled, prominent = fal
     listening,
     downloading: state === 'downloading',
     denied: state === 'denied',
-    available: support !== 'none',
     end,
     button:
       support === 'none' ? undefined : listening ? (

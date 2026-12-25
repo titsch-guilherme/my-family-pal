@@ -193,7 +193,7 @@ export function AssistantPage() {
         ? t.assistant.proposal.adjustHint
         : workout.open && online
           ? t.assistant.workout.voiceHint
-          : takesPhotos || dictation.available
+          : takesPhotos
             ? t.assistant.inputShort
             : t.assistant.inputLabel;
 
