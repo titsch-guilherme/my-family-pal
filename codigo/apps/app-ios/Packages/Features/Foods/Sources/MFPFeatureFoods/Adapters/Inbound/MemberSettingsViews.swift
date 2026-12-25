@@ -440,7 +440,8 @@ struct DietView: View {
         MemberPage(title: T.restrictionsDiet, model: model, snackbar: nil, onBack: onBack) { s in
             RestrictionsBanner(isSelf: s.isSelf, dependent: s.dependent, name: s.memberName)
             let options: [(id: String?, name: String)] = [(nil, T.restrictionsNoDiet)] + NutritionNames.diets.map { (Optional($0.id), Fmt.dietName($0.id)) }
-            VStack(spacing: MfpSpace.s2) {
+            // 12 pt between the option cards, as the prototype `.sx-stack`.
+            VStack(spacing: MfpSpace.s3) {
                 ForEach(options, id: \.name) { o in
                     MfpCheckbox(o.name, isOn: Binding(get: { value(s.data) == o.id }, set: { if $0 { choice = .some(o.id) } }),
                                 description: o.id.flatMap { hints[$0] }, radio: true)
@@ -469,13 +470,18 @@ struct AllergiesView: View {
         MemberPage(title: T.restrictionsAllergiesAndIntolerances, model: model, snackbar: nil, onBack: onBack) { s in
             RestrictionsBanner(isSelf: s.isSelf, dependent: s.dependent, name: s.memberName)
             let v = value(s.data)
-            ForEach([("allergy", T.restrictionsAllergies), ("intolerance", T.restrictionsIntolerances)], id: \.0) { kind, legend in
-                GroupHeading(legend)
-                // Prototype Restricoes `alergias`: plain checkboxes, one per line.
-                VStack(alignment: .leading, spacing: MfpSpace.s3) {
-                    ForEach(NutritionNames.restrictions.filter { $0.kind == kind }, id: \.id) { r in
-                        let label = kind == "allergy" ? Fmt.allergenName(r.allergens.first ?? "") : Fmt.restrictionName(r.id)
-                        MfpCheckbox(label, isOn: Binding(get: { v.contains(r.id) }, set: { on in picked = on ? v + [r.id] : v.filter { $0 != r.id } }))
+            // Prototype Restricoes `alergias`: the two fieldsets 12 pt apart, the legend 14 pt above its checkboxes.
+            VStack(alignment: .leading, spacing: MfpSpace.s3) {
+                ForEach([("allergy", T.restrictionsAllergies), ("intolerance", T.restrictionsIntolerances)], id: \.0) { kind, legend in
+                    VStack(alignment: .leading, spacing: 14) {
+                        GroupHeading(legend)
+                        // Plain checkboxes, one per line.
+                        VStack(alignment: .leading, spacing: MfpSpace.s3) {
+                            ForEach(NutritionNames.restrictions.filter { $0.kind == kind }, id: \.id) { r in
+                                let label = kind == "allergy" ? Fmt.allergenName(r.allergens.first ?? "") : Fmt.restrictionName(r.id)
+                                MfpCheckbox(label, isOn: Binding(get: { v.contains(r.id) }, set: { on in picked = on ? v + [r.id] : v.filter { $0 != r.id } }))
+                            }
+                        }
                     }
                 }
             }
