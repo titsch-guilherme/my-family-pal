@@ -92,16 +92,16 @@ export const pseudonymSecretAccess = (scope: Stack, config: EnvConfig, key: kms.
   };
 };
 
-/** Projector queue with its DLQ (5 receives, 14 days) feeding the projector function with partial batch failures. */
-export const projectorQueue = (scope: Stack, prefix: string, projector: lambda.Function): { queue: sqs.Queue; dlq: sqs.Queue } => {
-  const dlq = new sqs.Queue(scope, 'ProjectorDlq', {
-    queueName: `${prefix}-projector-dlq`,
+/** Queue of a projector with its DLQ (5 receives, 14 days), feeding the function with partial batch failures. */
+export const projectorQueue = (scope: Stack, prefix: string, projector: lambda.Function, name: 'Projector' | 'Timeline' = 'Projector'): { queue: sqs.Queue; dlq: sqs.Queue } => {
+  const dlq = new sqs.Queue(scope, `${name}Dlq`, {
+    queueName: `${prefix}-${name.toLowerCase()}-dlq`,
     retentionPeriod: Duration.days(14),
     encryption: sqs.QueueEncryption.SQS_MANAGED,
     enforceSSL: true,
   });
-  const queue = new sqs.Queue(scope, 'ProjectorQueue', {
-    queueName: `${prefix}-projector`,
+  const queue = new sqs.Queue(scope, `${name}Queue`, {
+    queueName: `${prefix}-${name.toLowerCase()}`,
     visibilityTimeout: Duration.seconds(180),
     encryption: sqs.QueueEncryption.SQS_MANAGED,
     enforceSSL: true,
