@@ -223,10 +223,12 @@ export class BrandedIndex {
       if (!match) match = has;
       else for (let n = 0; n < match.length; n++) if (has[n]! < match[n]!) match[n] = has[n]!;
     }
-    // Any run of typed words that is a brand: "green field" in "green field granola".
-    for (let from = 0; from < words.length; from++) {
-      for (let to = from + 1; to <= words.length; to++) {
-        const key = brandKey(words.slice(from, to));
+    // Any run of typed words that is a brand: "green field" in "green field granola". Cut as the brands are in the file:
+    // the joining words that the pt-BR search leaves out stay here ("O Organics", "Café de Olla").
+    const asTyped = wordsOf(q.needle);
+    for (let from = 0; from < asTyped.length; from++) {
+      for (let to = from + 1; to <= asTyped.length; to++) {
+        const key = brandKey(asTyped.slice(from, to));
         const i = this.#brands.from(key);
         if (this.#brands.key(i) === key) this.#brands.each(i, (n) => { if (match![n]! > 0) match![n] = BRAND; });
       }

@@ -92,6 +92,7 @@ export interface FamilyFood extends FoodValues {
 export const NAME_MAX = 80;
 export const BRAND_MAX = 60;
 export const MEASURES_MAX = 20;
+const MEASURE_NAME_MAX = 40;
 
 export const round1 = (n: number) => Math.round(n * 10) / 10;
 export const round2 = (n: number) => Math.round(n * 100) / 100;
@@ -106,31 +107,50 @@ export const cleanText = (value: string, max: number, code: string, label: strin
   return text;
 };
 
-/** Parts of a USDA name that say little about the food: the grade and how much fat was trimmed off. */
+/** Parts of a USDA name that say little about the food: the grade, how much fat was trimmed off. */
 const MINOR_PART = /^(trimmed to .*|all grades|(usda )?(choice|select|prime)|gordura aparada.*|todas as classes|classe .*)$/i;
 
 /** Parts that change the values: lean or with fat, with skin, powder or ready to eat, raw or cooked. */
 const TELLING_PART =
   /separable lean|parte magra|carne e gordura|meat only|and skin|só a carne|carne e pele|powder|em pó|ready[- ]to|pront[ao] para|concentra|reconstitu|dilu|prepar|\bcook|\braw\b|\bcru[ao]?\b|cozid|assad/i;
 
+/** Of those, the ones that stay even in place of the second part of the name. */
+const KEY_PART = /separable lean|parte magra|carne e gordura|meat only|and skin|só a carne|carne e pele|powder|em pó|ready[- ]to|pront[ao] para/i;
+
 /**
  * The name of a base item within the limit of a family food (RN-ALI-ALIMENTO-005: 1 to 80 characters). USDA names go past
  * it ("Beef, chuck, … separable lean only, trimmed to 0" fat, all grades, cooked, braised"). The grade and the trimmed fat
- * go first, then the parts that do not change the values, from the end; the food and the last part always stay (DEC-1562).
+ * go first, then the parts that do not change the values, from the end. The first part always stays, and the
+ * second one, often the food itself ("Beverages, fruit punch drink, …"), gives its place only to a key part (DEC-1562).
  */
 export function copyName(name: string): string {
-  const parts = name.trim().replace(/\s+/g, ' ').split(', ');
+  const clean = name.trim().replace(/\s+/g, ' ');
+  if (clean.length <= NAME_MAX) return clean;
+  // A comma inside parentheses does not end a part.
+  const parts = clean.replace(/\s*\(Includes foods for USDA's Food Distribution Program\)/i, '').split(/, (?![^(]*\))/);
   const tooLong = () => parts.length > 2 && parts.join(', ').length > NAME_MAX;
-  const drop = (last: number, goes: (part: string) => boolean) => {
-    for (let i = last; i > 0 && tooLong(); i--) if (goes(parts[i]!)) parts.splice(i, 1);
+  const drop = (from: number, goes: (part: string) => boolean) => {
+    for (let i = parts.length - 2; i >= from && tooLong(); i--) if (goes(parts[i]!)) parts.splice(i, 1);
   };
-  drop(parts.length - 1, (part) => MINOR_PART.test(part));
-  drop(parts.length - 2, (part) => !TELLING_PART.test(part));
-  drop(parts.length - 2, () => true);
+  if (MINOR_PART.test(parts.at(-1)!) && tooLong()) parts.pop();
+  drop(1, (part) => MINOR_PART.test(part));
+  drop(2, (part) => part === 'cooked'); // How it was cooked comes next.
+  drop(2, (part) => !TELLING_PART.test(part));
+  drop(2, (part) => !KEY_PART.test(part));
+  // Only a key part takes the place of the second one; otherwise the end of the name is cut.
+  if (parts.slice(1, -1).some((part) => KEY_PART.test(part))) {
+    drop(1, (part) => !KEY_PART.test(part));
+    drop(1, () => true);
+  }
   const text = parts.join(', ');
   if (text.length <= NAME_MAX) return text;
-  // Cut at a word, and never inside parentheses left open.
-  return text.slice(0, NAME_MAX + 1).replace(/\s+\S*$/, '').replace(/\s*\([^)]*$/, '').replace(/[\s,;]+$/, '');
+  // Cut at a word, never inside parentheses left open nor after a loose "and" or "with".
+  return text
+    .slice(0, NAME_MAX + 1)
+    .replace(/\s+\S*$/, '')
+    .replace(/\s*\([^)]*$/, '')
+    .replace(/(\s+(e|ou|com|sem|de|da|do|em|and|or|with|without|of|in|from))+$/i, '')
+    .replace(/[\s,;]+$/, '');
 }
 
 /** RN-ALI-ALIMENTO-005: the three macros are required and add up to at most 100 g per 100 g (or mL). */
@@ -178,7 +198,7 @@ export function checkAllergens(allergens: ReadonlyArray<string> | undefined, die
   return { allergens: a, notForDiets: d };
 }
 
-export function checkMeasures(inputs: ReadonlyArray<MeasureInput>, nextId: () => string): Measure[] {
+export function checkMeasures(inputs: ReadonlyArray<MeasureInput>, nextId: () => string, nameMax = MEASURE_NAME_MAX): Measure[] {
   if (inputs.length > MEASURES_MAX) fail('too-many-measures', `A food has at most ${MEASURES_MAX} measures.`);
   // A measure of its own never takes a universal id nor repeats one: the diary would read "100 g" as the custom measure
   // (cr01 ALI-003, DEC-338).
@@ -186,7 +206,7 @@ export function checkMeasures(inputs: ReadonlyArray<MeasureInput>, nextId: () =>
   if (ids.some((id) => id in UNIVERSAL_MEASURES) || new Set(ids).size !== ids.length) fail('invalid-measure', 'A measure id is repeated or reserved.');
   return inputs.map((m) => {
     if (!(m.baseAmount > 0)) fail('invalid-measure', 'A measure must weigh more than 0.');
-    const name = m.name === undefined ? undefined : cleanText(m.name, 40, 'invalid-measure', 'The measure name');
+    const name = m.name === undefined ? undefined : cleanText(m.name, nameMax, 'invalid-measure', 'The measure name');
     // RF-ALI-ALIMENTO-016 C03: a custom measure needs a name ("fatia", "pote").
     if (m.kind === 'custom' && !name) fail('measure-name-required', 'A custom measure needs a name.');
     return { measureId: m.measureId ?? nextId(), kind: m.kind, ...(name ? { name } : {}), baseAmount: round2(m.baseAmount) };
@@ -218,9 +238,8 @@ export function calorieSplit(per: Pick<Macros, 'proteinG' | 'carbsG' | 'fatG'>):
   return { carbs: floors[0]!, protein: floors[1]!, fat: floors[2]! };
 }
 
-export interface NewFamilyFoodInput {
-  readonly foodId: string;
-  readonly familyId: string;
+/** A food as a person describes it, by 100 g (or mL) or by the label's serving. */
+export interface DescribedFood {
   readonly name: string;
   readonly brand?: string | undefined;
   readonly barcode?: string | undefined;
@@ -232,6 +251,11 @@ export interface NewFamilyFoodInput {
   readonly measures?: ReadonlyArray<MeasureInput> | undefined;
   readonly allergens?: ReadonlyArray<string> | undefined;
   readonly notForDiets?: ReadonlyArray<string> | undefined;
+}
+
+export interface NewFamilyFoodInput extends DescribedFood {
+  readonly foodId: string;
+  readonly familyId: string;
   readonly createdBy: string;
   readonly now: Date;
   readonly nextId: () => string;
@@ -239,6 +263,22 @@ export interface NewFamilyFoodInput {
 
 /** CMD-CreateFood (RF-ALI-ALIMENTO-005, -011, -012, -013, -016; RF-ALI-RESTRICAO-006). */
 export function newFamilyFood(input: NewFamilyFoodInput): FamilyFood {
+  const at = input.now.toISOString();
+  return {
+    foodId: input.foodId,
+    familyId: input.familyId,
+    ...foodValuesOf(input, input.nextId),
+    fromBaseFoodId: null,
+    verified: false,
+    createdBy: input.createdBy,
+    createdAt: at,
+    updatedAt: at,
+    version: 1,
+  };
+}
+
+/** The described food with the checks of the catalog, as the items keep it: per 100. */
+export function foodValuesOf(input: DescribedFood, nextId: () => string, measureNameMax?: number): FoodValues {
   const perServing = input.basis.kind === 'perServing';
   const serving = input.basis.servingAmount ?? 0;
   if (perServing && !(serving > 0)) fail('invalid-serving', 'The label serving must be greater than 0.');
@@ -251,11 +291,8 @@ export function newFamilyFood(input: NewFamilyFoodInput): FamilyFood {
     if (named >= 0) measureInputs[named] = { ...measureInputs[named]!, baseAmount: serving };
     else measureInputs.unshift({ kind: 'serving', baseAmount: serving });
   }
-  const measures = checkMeasures(measureInputs, input.nextId);
-  const at = input.now.toISOString();
+  const measures = checkMeasures(measureInputs, nextId, measureNameMax);
   return {
-    foodId: input.foodId,
-    familyId: input.familyId,
     name: cleanText(input.name, NAME_MAX, 'invalid-food-name', 'The food name'),
     brand: input.brand === undefined ? null : cleanText(input.brand, BRAND_MAX, 'invalid-brand', 'The brand'),
     barcode: checkBarcode(input.barcode),
@@ -266,12 +303,6 @@ export function newFamilyFood(input: NewFamilyFoodInput): FamilyFood {
     measures,
     defaultMeasureId: (measures.find((m) => m.kind === 'serving') ?? measures[0])?.measureId ?? null,
     ...checkAllergens(input.allergens, input.notForDiets),
-    fromBaseFoodId: null,
-    verified: false,
-    createdBy: input.createdBy,
-    createdAt: at,
-    updatedAt: at,
-    version: 1,
   };
 }
 

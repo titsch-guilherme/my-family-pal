@@ -826,6 +826,7 @@
         "web:goals",
         "ios:foods",
         "ios:menu",
+        "web:assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -966,7 +967,8 @@
         "ios:menu",
         "android:workouts",
         "web:tasks",
-        "web:calendar"
+        "web:calendar",
+        "ios:workouts"
       ]
     },
     "common.loading": {
@@ -2586,10 +2588,12 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ],
       "chaves": {
-        "web:family": "share.title"
+        "web:family": "share.title",
+        "web:assistant": "share.title"
       }
     },
     "share.message": {
@@ -2611,7 +2615,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "share.body": {
@@ -2622,28 +2627,32 @@
         "days:number"
       ],
       "destinos": [
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "share.linkLabel": {
       "en-US": "Invite link",
       "pt-BR": "Link do convite",
       "destinos": [
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "share.copy": {
       "en-US": "Copy link",
       "pt-BR": "Copiar link",
       "destinos": [
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "share.copied": {
       "en-US": "Link copied",
       "pt-BR": "Link copiado",
       "destinos": [
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "share.copiedSnack": {
@@ -2653,21 +2662,24 @@
         "name"
       ],
       "destinos": [
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "share.copyFailed": {
       "en-US": "Couldn't copy. Select the link and copy it by hand.",
       "pt-BR": "Não foi possível copiar. Selecione o link e copie manualmente.",
       "destinos": [
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "share.linkTitle": {
       "en-US": "Share link invite",
       "pt-BR": "Compartilhar convite de vínculo",
       "destinos": [
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "share.previewTitle": {
@@ -4163,7 +4175,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "dependent.cancelLinkBody": {
@@ -9621,6 +9634,7 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
+        "web:admin-users-families",
         "web:tasks"
       ],
       "nota": "Catálogo de alimentos (módulo 02), mensagens de erro e paginação da lista (code review do PR 67, DEC-071)."
@@ -15890,7 +15904,8 @@
         "android:goals",
         "ios:goals",
         "web:goals",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ],
       "nota": "Libras: carga e peso corporal em lb (RN-SAU-EXECUCAO-016, RN-SAU-PROGRESSO-012)."
     },
@@ -15956,7 +15971,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Duração em minutos."
     },
@@ -16662,7 +16678,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "exercises.metricHeaviest": {
@@ -16671,7 +16688,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "exercises.metricVolume": {
@@ -16715,7 +16733,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "exercises.recordVolume": {
@@ -16724,7 +16743,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "exercises.recordWithWeight": {
@@ -17275,7 +17295,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Sessão que começa sem exercícios (RF-SAU-EXECUCAO-001)."
     },
@@ -17469,7 +17490,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Plural: use a chave terminada em One quando a contagem for 1."
     },
@@ -17482,7 +17504,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "workouts.workoutsAndRests": {
@@ -23294,7 +23317,8 @@
       "en-US": "E-mail and password",
       "pt-BR": "E-mail e senha",
       "destinos": [
-        "android:account"
+        "android:account",
+        "web:admin-users-families"
       ],
       "nota": "Conta com senha no lugar de \"Conta Google\" (ADR-0071)."
     },
@@ -24545,6 +24569,30 @@
         "web:admin-audit"
       ]
     },
+    "ops.openRecordTitle": {
+      "en-US": "Why open this record?",
+      "pt-BR": "Por que abrir esta ficha?",
+      "destinos": [
+        "web:admin-users-families"
+      ],
+      "nota": "Fichas do backoffice (RF-BKO-VISAO-002, -003): textos que o protótipo aprovado não tinha."
+    },
+    "ops.openRecordBody": {
+      "en-US": "The reason applies to this family for 30 minutes and is recorded in the audit trail.",
+      "pt-BR": "O motivo vale para esta família por 30 minutos e entra na trilha de auditoria.",
+      "destinos": [
+        "web:admin-users-families"
+      ],
+      "nota": "Fichas do backoffice (RF-BKO-VISAO-002, -003): textos que o protótipo aprovado não tinha."
+    },
+    "ops.openRecord": {
+      "en-US": "Open record",
+      "pt-BR": "Abrir ficha",
+      "destinos": [
+        "web:admin-users-families"
+      ],
+      "nota": "Fichas do backoffice (RF-BKO-VISAO-002, -003): textos que o protótipo aprovado não tinha."
+    },
     "ops.passkeyRequired": {
       "en-US": "You will be asked for your passkey",
       "pt-BR": "Será pedida a sua passkey",
@@ -25622,6 +25670,30 @@
         "web:admin-users-families"
       ]
     },
+    "opsUser.units": {
+      "en-US": "Units",
+      "pt-BR": "Unidades",
+      "destinos": [
+        "web:admin-users-families"
+      ],
+      "nota": "Fichas do backoffice (RF-BKO-VISAO-002, -003): textos que o protótipo aprovado não tinha."
+    },
+    "opsUser.unitsMetric": {
+      "en-US": "metric",
+      "pt-BR": "métricas",
+      "destinos": [
+        "web:admin-users-families"
+      ],
+      "nota": "Fichas do backoffice (RF-BKO-VISAO-002, -003): textos que o protótipo aprovado não tinha."
+    },
+    "opsUser.unitsImperial": {
+      "en-US": "imperial",
+      "pt-BR": "imperiais",
+      "destinos": [
+        "web:admin-users-families"
+      ],
+      "nota": "Fichas do backoffice (RF-BKO-VISAO-002, -003): textos que o protótipo aprovado não tinha."
+    },
     "opsUser.createdOn": {
       "en-US": "Created on",
       "pt-BR": "Criada em",
@@ -26149,6 +26221,14 @@
       "destinos": [
         "web:admin-users-families"
       ]
+    },
+    "opsFamily.noAdmin": {
+      "en-US": "Family without an active administrator",
+      "pt-BR": "Família sem administrador ativo",
+      "destinos": [
+        "web:admin-users-families"
+      ],
+      "nota": "Fichas do backoffice (RF-BKO-VISAO-002, -003): textos que o protótipo aprovado não tinha."
     },
     "opsFamily.members": {
       "en-US": "Members ({count})",

@@ -36,7 +36,10 @@ const cognito: CognitoTokens = {
       headers: { 'content-type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({ grant_type: 'authorization_code', client_id: clientId, code, code_verifier: codeVerifier, redirect_uri: redirectUri }).toString(),
     });
-    if (!response.ok) throw new Error(`Cognito /oauth2/token answered ${response.status}`);
+    if (!response.ok) {
+      // The body says why, e.g. a refusal of the token trigger; the handler tells a blocked account from it.
+      throw new Error(`Cognito /oauth2/token answered ${response.status}: ${await response.text().catch(() => '')}`);
+    }
     const out = (await response.json()) as { access_token: string; id_token?: string; refresh_token?: string; expires_in: number };
     return {
       accessToken: out.access_token,

@@ -39,7 +39,7 @@ export class DynamoBrandedCatalogLoadStore implements BrandedCatalogLoadStore {
   }
 
   async listStored(shard: string) {
-    const out: { foodId: string; itemHash: string | undefined; origin: string; active: boolean }[] = [];
+    const out: { itemId: string; itemHash: string | undefined; origin: string; active: boolean }[] = [];
     let start: Record<string, unknown> | undefined;
     do {
       const page = (await this.#client.send(
@@ -52,7 +52,7 @@ export class DynamoBrandedCatalogLoadStore implements BrandedCatalogLoadStore {
           ExclusiveStartKey: start,
         }),
       )) as { Items?: { SK: string; origin: string; itemHash?: string; data?: { active?: boolean } }[]; LastEvaluatedKey?: Record<string, unknown> };
-      for (const i of page.Items ?? []) out.push({ foodId: i.SK.slice('FOOD#'.length), itemHash: i.itemHash, origin: i.origin, active: i.data?.active !== false });
+      for (const i of page.Items ?? []) out.push({ itemId: i.SK.slice('FOOD#'.length), itemHash: i.itemHash, origin: i.origin, active: i.data?.active !== false });
       start = page.LastEvaluatedKey;
     } while (start);
     return out;
