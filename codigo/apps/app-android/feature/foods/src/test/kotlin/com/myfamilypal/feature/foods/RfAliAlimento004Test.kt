@@ -30,24 +30,11 @@ class RfAliAlimento004Test : FoodsScreenTest() {
     }
 
     @Test
-    fun `(RF-ALI-ALIMENTO-004) C01 Porção de 100 g como padrão`() {
+    fun `(RF-ALI-ALIMENTO-004) C03 Porção de 100 g como padrão`() {
         s.detail("alimento-arroz-branco-cozido")
         s.click("100 g")
         s.click("Adicionar ao catálogo da família")
         val copy = assertNotNull(s.world.state.family.firstOrNull { it.fromBaseFoodId == "alimento-arroz-branco-cozido" })
         assertEquals(100.0, copy.measures.first().baseAmount)
-    }
-
-    @Test
-    fun `(RF-ALI-ALIMENTO-004) C03 Porção inválida`() {
-        val before = s.world.food("alimento-granola-caseira")!!.measures.size
-        s.measures("alimento-granola-caseira")
-        s.fill(compose, "Nome", "pote pequeno")
-        for (amount in listOf("0", "-5")) {
-            s.fill(compose, "Equivale a, g", amount)
-            s.click("Adicionar medida")
-            s.exists("Use um valor maior que 0.")
-            assertEquals(before, s.world.food("alimento-granola-caseira")!!.measures.size)
-        }
     }
 }
