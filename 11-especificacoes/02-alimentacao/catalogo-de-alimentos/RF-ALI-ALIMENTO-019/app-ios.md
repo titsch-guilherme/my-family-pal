@@ -1,7 +1,7 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-019-app-ios
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-ALI-ALIMENTO-019
 componente: app-ios
@@ -25,12 +25,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r19 (2026-12-19) |
-| Auditoria de prontidão do RF | ⛔ | Telas aprovadas: Alimentos (alterada depois da aprovação) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | Alimentos |
 | Componentes do design system em `3-aprovado` | ✅ | 20 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 5 publicados |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 

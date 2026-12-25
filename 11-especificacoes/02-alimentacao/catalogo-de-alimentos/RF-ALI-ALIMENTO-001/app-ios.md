@@ -25,7 +25,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-19-r18 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`).; Telas aprovadas: Alimentos (alterada depois da aprovação) |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-19-r18 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`). |
 | Telas em `3-aprovado` | ✅ | AdicionarAlimento, Alimentos |
 | Componentes do design system em `3-aprovado` | ✅ | 22 componentes |
 | Fluxos em `3-aprovado` | ✅ | 01-registrar-no-diario |

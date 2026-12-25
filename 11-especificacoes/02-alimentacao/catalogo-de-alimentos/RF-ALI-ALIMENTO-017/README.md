@@ -17,7 +17,7 @@ Requisito: [RF-ALI-ALIMENTO-017](../../../../01-requisitos-funcionais/02-aliment
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a atualizar | pronta |
+| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | em implementação | pronta |
 
 ## Contratos (costura entre componentes)
 
