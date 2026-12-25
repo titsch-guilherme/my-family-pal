@@ -43,30 +43,23 @@ export function ItemCard({ item }: { readonly item: CatalogItem }) {
     revise.reset();
     setOpen(what);
   };
+  // Promises, not the callbacks of `mutate`: a deactivated item leaves the list, and an unmounted card gets no callback.
+  const takeBack = (revision: ItemRevision) =>
+    undo.mutateAsync(revision).then(
+      ({ version }) => notify({ text: t.opsCatalog.savedDone(item.name, numberText(version)) }),
+      (error: unknown) => notify({ text: failureText(error), tone: 'error', duration: 0 }),
+    );
   const run = (revision: ItemRevision, done: (version: string) => string) =>
-    revise.mutate(revision, {
-      onSuccess: ({ version }) => {
+    revise.mutateAsync(revision).then(
+      ({ version }) => {
         setOpen(null);
         const back = undoOf(item, revision, version, t.opsCatalog.undoReason(numberText(version)));
-        notify({
-          text: done(numberText(version)),
-          ...(back
-            ? {
-                action: {
-                  label: t.ops.undo,
-                  onAction: () =>
-                    undo.mutate(back, {
-                      onSuccess: (undone) => notify({ text: t.opsCatalog.savedDone(item.name, numberText(undone.version)) }),
-                      onError: (error) => notify({ text: failureText(error), tone: 'error', duration: 0 }),
-                    }),
-                },
-              }
-            : {}),
-        });
+        notify({ text: done(numberText(version)), ...(back ? { action: { label: t.ops.undo, onAction: () => void takeBack(back) } } : {}) });
       },
-    });
+      () => undefined, // The form or the dialog shows `revise.error`.
+    );
   const changeStatus = (status: ItemStatus, reason: string) =>
-    run({ itemId: item.id, version: item.version, changes: { status }, labelChecked: false, reason }, () => (active ? t.opsCatalog.deactivatedDone : t.opsCatalog.reactivatedDone)(item.name));
+    void run({ itemId: item.id, version: item.version, changes: { status }, labelChecked: false, reason }, () => (active ? t.opsCatalog.deactivatedDone : t.opsCatalog.reactivatedDone)(item.name));
   const error = revise.error ? failureText(revise.error) : null;
 
   return (
@@ -83,7 +76,7 @@ export function ItemCard({ item }: { readonly item: CatalogItem }) {
           item={item}
           busy={revise.isPending}
           error={error}
-          onSave={(revision) => (revision ? run(revision, (version) => t.opsCatalog.savedDone(revision.changes.name ?? item.name, version)) : show(null))}
+          onSave={(revision) => (revision ? void run(revision, (version) => t.opsCatalog.savedDone(revision.changes.name ?? item.name, version)) : show(null))}
           onCancel={() => show(null)}
         />
       ) : (
