@@ -15,6 +15,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder out of the path
 import auditoria_dev as ad  # noqa: E402
+import cobertura_e2e  # noqa: E402
 
 RF_A, RF_B = "RF-IDF-SOBRE-006", "RF-IDF-SOBRE-001"
 
@@ -421,6 +422,64 @@ class SuiteStateTest(unittest.TestCase):
 
     def test_an_empty_result_of_a_command_that_ended_well_is_not_a_failure(self):
         self.assertEqual(self.state("", 0), (["suíte app-android/unit-jvm (03): resultado vazio (saída 0)"], False))
+
+
+class PartialRunTest(unittest.TestCase):
+    """DEC-2020: a run of some journeys joins the result of the suite, and never passes for the whole suite."""
+
+    SUITE = {"componente": "app-android", "nome": "e2e", "pasta": "codigo/e2e-mobile", "comando": 'sh scripts/rodar.sh and 03-a "{saida_dir}"'}
+    FAIL = "<failure/>"
+
+    def xml(self, **casos):
+        return "<testsuites><testsuite>" + "".join(f'<testcase name="[{RF_A}] {n}">{x}</testcase>' for n, x in casos.items()) + "</testsuite></testsuites>"
+
+    def join(self, antes, novo, pedidas, saida=0, saida_antes=0, jornadas=None):
+        with tempfile.TemporaryDirectory() as pasta:
+            arq = os.path.join(pasta, "s.xml")
+            if novo is not None:
+                Path(arq).write_text(novo, encoding="utf-8")
+            velho = {"sha": "old", "data": "d1", "codigo_saida": saida_antes, **({"jornadas": jornadas} if jornadas else {})}
+            meta = ad.juntar_rodada_parcial((antes, velho) if antes else None, arq, {"sha": "new", "data": "d2", "codigo_saida": saida},
+                                            {f"[{RF_A}] {x}" for x in pedidas})
+            return meta, {c["nome"].split("] ")[1]: c["status"] for c in ad.casos_junit(arq)}
+
+    def test_the_new_result_replaces_the_old_one_and_each_journey_keeps_its_sha(self):
+        meta, casos = self.join(self.xml(a="", b=self.FAIL), self.xml(b=""), "b", saida_antes=1)
+        self.assertEqual(casos, {"a": "passou", "b": "passou"})
+        self.assertEqual({n.split("] ")[1]: v["sha"] for n, v in meta["jornadas"].items()}, {"a": "old", "b": "new"})
+        self.assertEqual((meta["sha"], meta["codigo_saida"]), ("old", 0))
+
+    def test_a_third_run_keeps_the_sha_of_the_second(self):
+        sha = {f"[{RF_A}] b": {"sha": "mid", "data": "d"}}
+        meta, _ = self.join(self.xml(a="", b=""), self.xml(a=""), "a", jornadas=sha)
+        self.assertEqual({n.split("] ")[1]: v["sha"] for n, v in meta["jornadas"].items()}, {"a": "new", "b": "mid"})
+
+    def test_a_run_that_wrote_nothing_drops_the_old_result_of_what_was_asked(self):
+        meta, casos = self.join(self.xml(a="", b=""), None, "b", saida=2)
+        self.assertEqual((casos, meta["codigo_saida"]), ({"a": "passou"}, 2))
+
+    def test_an_old_failure_still_counts_while_its_journey_does_not_run_again(self):
+        self.assertEqual(self.join(self.xml(a="", b=self.FAIL), self.xml(a=""), "a", saida_antes=1)[0]["codigo_saida"], 1)
+
+    def test_an_old_exit_code_that_no_journey_explains_still_counts(self):
+        self.assertEqual(self.join(self.xml(a="", b=""), self.xml(a=""), "a", saida_antes=1)[0]["codigo_saida"], 1)
+
+    def test_a_first_partial_run_does_not_stand_for_the_suite(self):
+        meta, casos = self.join(None, self.xml(b=""), "b")
+        self.assertEqual((meta["sha"], casos), ("new", {"b": "passou"}))
+        with tempfile.TemporaryDirectory() as raiz, mock.patch.object(ad, "R", raiz):
+            fluxos = Path(raiz, "codigo/e2e-mobile/flows/03-a")
+            fluxos.mkdir(parents=True)
+            for nome, tag in (("a", "and"), ("b", "and"), ("c", "ios")):
+                Path(fluxos, f"{nome}.yaml").write_text(f'appId: x\nname: "[{RF_A}] {nome}"\ntags:\n  - {tag}\n---\n', encoding="utf-8")
+            arq = os.path.join(raiz, "s.xml")
+            Path(arq).write_text(self.xml(b=""), encoding="utf-8")
+            Path(arq + ".meta.json").write_text(json.dumps(meta), encoding="utf-8")
+            with mock.patch.object(ad, "_ferramenta", return_value=cobertura_e2e), \
+                    mock.patch.object(ad, "arquivo_da_suite", return_value=arq), mock.patch.object(ad, "mudou_desde", return_value=False):
+                self.assertEqual(ad.estado_da_suite("03-a", self.SUITE), (["suíte app-android/e2e (03): resultado parcial, sem 1 jornada(s): a"], False))
+                Path(arq).write_text(self.xml(a="", b=""), encoding="utf-8")
+                self.assertEqual(ad.estado_da_suite("03-a", self.SUITE), ([], False))
 
 
 class ProvaE2ETest(unittest.TestCase):
@@ -968,7 +1027,7 @@ class TestesExecutarTest(unittest.TestCase):
             for comando, existe in ((f"echo '{xml}' > \"{{saida}}\"", True), ("exit 2", False)):
                 suite = {"componente": "app-ios", "nome": "maestro", "pasta": ".", "comando": comando}
                 with mock.patch.object(ad, "config", return_value={"suites": [suite]}):
-                    ad.cmd_testes(SimpleNamespace(modulo="01-x", executar=True, componentes=None))
+                    ad.cmd_testes(SimpleNamespace(modulo="01-x", executar=True, componentes=None, jornadas=None))
                 self.assertEqual(resultado.exists(), existe)
 
 

@@ -3,6 +3,8 @@
 #   sh scripts/rodar.sh and|ios <modulo> [pasta de saída]      ex.: sh scripts/rodar.sh and 01-identidade-e-familia
 # Pede: o app `dev` instalado (com.myfamilypal.app.dev), o aparelho em pt-BR e MFP_E2E_TEST_KEY no ambiente ou no
 # .env da raiz do repositório. Com mais de um aparelho ligado: MFP_ANDROID_DEVICE / MFP_IOS_DEVICE (serial ou UDID).
+# Só algumas jornadas do módulo: MFP_JORNADAS com os nomes dos arquivos, sem a extensão, separados por vírgula
+# (ex.: MFP_JORNADAS=02-receitas-da-familia,03-diario-alimentar). A lista de um PR sai do jornadas_do_pr.py (README).
 # Antes de rodar, confira que o emulador ou o simulador não está em uso por outra thread.
 set -eu
 AQUI=$(cd "$(dirname "$0")/.." && pwd)
@@ -23,6 +25,20 @@ case "$PLAT" in
   *) echo "plataforma: and ou ios" >&2; exit 2 ;;
 esac
 
+# O que roda: a pasta do módulo ou só as jornadas pedidas. O Maestro não olha as tags quando recebe um arquivo só, então
+# a jornada que não é desta plataforma para aqui.
+set --
+if [ -n "${MFP_JORNADAS:-}" ]; then
+  for JORNADA in $(printf '%s' "$MFP_JORNADAS" | tr ',' ' '); do
+    FLUXO="flows/$MODULO/$JORNADA.yaml"
+    [ -f "$AQUI/$FLUXO" ] || { echo "Jornada $JORNADA não existe em flows/$MODULO." >&2; exit 2; }
+    sed '/^---/q' "$AQUI/$FLUXO" | grep -Eq "^[[:space:]]*-[[:space:]]*$PLAT[[:space:]]*$" \
+      || { echo "Jornada $JORNADA não roda em $PLAT (sem a tag)." >&2; exit 2; }
+    set -- "$@" "$FLUXO"
+  done
+fi
+[ $# -gt 0 ] || set -- "flows/$MODULO"
+
 # iOS: o simulador não pode estar com o teclado físico do Mac ligado. Com ele, o teclado de software some enquanto o
 # Maestro digita e volta no toque seguinte; o diálogo sobe e o toque cai fora do botão (README, "Teclado do simulador
 # iOS"). O pré-voo só confere: não muda o aparelho.
@@ -41,7 +57,7 @@ if [ "$PLAT" = ios ]; then
 fi
 
 # Android: o link de convite tem de abrir no app dev. Módulo sem jornada de convite não precisa dele.
-if [ "$PLAT" = and ] && grep -rqs 'openLink' "$AQUI/flows/$MODULO"; then
+if [ "$PLAT" = and ] && (cd "$AQUI" && grep -rqs 'openLink' "$@"); then
   sh "$AQUI/scripts/link-do-convite.sh" "$APARELHO"
 fi
 
@@ -66,7 +82,7 @@ fi
 # MAESTRO_MFP_E2E_TEST_KEY). Ela não é escrita em arquivo nem aparece no relatório.
 export MAESTRO_MFP_E2E_TEST_KEY="$MFP_E2E_TEST_KEY"
 unset MFP_E2E_TEST_KEY
-exec maestro --platform "$PLATAFORMA" ${APARELHO:+--device "$APARELHO"} test "flows/$MODULO" --config config.yaml \
+exec maestro --platform "$PLATAFORMA" ${APARELHO:+--device "$APARELHO"} test "$@" --config config.yaml \
   -e APP_ID=com.myfamilypal.app.dev -e PLAT="$PLAT" \
   -e MFP_E2E_BASE_URL="$MFP_E2E_BASE_URL" \
   --include-tags="$PLAT" --format JUNIT --output "$SAIDA/junit.xml" --test-output-dir "$SAIDA"

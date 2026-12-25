@@ -80,6 +80,12 @@ Na raiz do repositório (Python 3.9+; no macOS, `python3.14 -I ...` também serv
    python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py testes 01 --executar [--componentes app-android,app-ios]
    ```
    Suítes com `capturas` na `config.json` têm as imagens e vídeos importados pelo nome `<plataforma>-<id do roteiro>-<tamanho>[-escuro]` (testes nativos ganham o sufixo `-nativo`). XML e capturas de outra máquina entram copiando para `_local/testes/` e com `importar-capturas 01 --pasta <dir> --plataforma and|ios --origem maestro`.
+   **Só as jornadas do que mudou (`DEC-2020`).** `jornadas_do_pr.py` lê o diff e lista, por plataforma, as jornadas do Maestro ligadas aos RFs que o PR toca, as que ele muda e uma jornada curta para cada subflow mudado, com o tempo estimado e o comando pronto:
+   ```sh
+   python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/jornadas_do_pr.py [--base origin/main] [--rfs RF-...]
+   python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py testes 02 --executar --componentes app-android --jornadas 02-receitas-da-familia,03-diario-alimentar
+   ```
+   Com `--jornadas`, o resultado das pedidas entra no lugar do antigo e o das outras fica, cada uma com o SHA da própria rodada. A suíte em que falta alguma jornada aparece como `resultado parcial` e não vale pela suíte inteira. **O portão ainda pede a suíte completa:** a cobrança só das jornadas escolhidas vem no segundo PR da `DEC-2020`, junto com a rodada completa da noite.
 2. **Capturas web.** Com o web-app de pé (`pnpm local:up --profile memory --only web-app`, dados simulados; ou o perfil `full` com o seed):
    ```sh
    node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/capturar-web.cjs 01 [--so id1,id2] [--tema escuro]
