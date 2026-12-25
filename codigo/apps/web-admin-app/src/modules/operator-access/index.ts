@@ -4,7 +4,7 @@ export { useActionRequest, useApproveAction } from './adapters/inbound/ui/use-ac
 export { useConnectedClients, useDisconnectAll, useDisconnectClient } from './adapters/inbound/ui/use-connected-clients.ts';
 export { useAddPasskey, usePasskeys, useRemovePasskey } from './adapters/inbound/ui/use-passkeys.ts';
 export { ConfirmDialog } from './adapters/inbound/ui/ConfirmDialog.tsx';
-export { momentText } from './adapters/inbound/ui/moment.ts';
+export { dateTimeText, momentText } from './adapters/inbound/ui/moment.ts';
 export { OperatorAccessProvider } from './di/operator-access-dependencies.tsx';
 export { roleNames } from './adapters/inbound/ui/texts.ts';
 export { hasAnyRole, type Operator, type OperatorRole } from './domain/operator.ts';

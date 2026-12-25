@@ -1,6 +1,6 @@
 // Journey: Bia starts the first access and gives up, comes back, and then signs in without the passkey at hand.
 import { expect, givePasskeyDevice, test } from '../../support/admin-journey.mjs';
-import { addAuthenticator, addPasskey, answerWithPasskey, chooseOwnPassword, openPassword, resumeFirstAccess, signInWithCode, skipPasskey, tryPasskey } from '../../support/managed-login.mjs';
+import { addAuthenticator, addPasskey, answerWithPasskey, chooseOwnPassword, openPassword, resumeFirstAccess, signInWithCode, signInWithPasskey, skipPasskey, tryPasskey } from '../../support/managed-login.mjs';
 import { mcpClient, openIn } from '../../support/mcp-client.mjs';
 
 const menu = (page) => page.getByRole('navigation', { name: 'Navegação do backoffice' });
@@ -104,10 +104,15 @@ test('[RF-BKO-ACESSO-001][RF-BKO-ACESSO-002][RF-BKO-ACESSO-008] 03 sem a passkey
 
       // Newest first: the last one is of the lost device.
       await remove.last().click();
-      await other.getByRole('dialog').getByRole('button', { name: 'Remover' }).click();
+      await other.getByRole('alertdialog').getByRole('button', { name: 'Remover' }).click();
       if (await other.waitForURL(/amazoncognito\.com/, { timeout: 10_000 }).then(() => true, () => false)) await answerWithPasskey(other, env, bia);
       await expect(rows).toHaveCount(1);
       await expect(remove).toHaveCount(0);
+
+      // What is left is the new one: it still opens the dashboard.
+      await other.getByRole('button', { name: 'Sair', exact: true }).click();
+      await expect(entrance(other)).toBeVisible();
+      await signInWithPasskey(other, env, bia);
     });
   });
 });
