@@ -242,6 +242,18 @@ onFlowComplete:
 # O campo diz a medida escolhida: no Android junto do rótulo, no iPhone como valor.
 - tapOn: "Medida: .*|porção padrão"
 - tapOn: "fatia"
+# Medida com quantidade zero é recusada, e nada é gravado (cenário C03 do ALIMENTO-004, ainda sem marca na matriz: r29).
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Equivale a, g"
+      VALOR: "0"
+      NOVO: "sim"
+- tapOn: "Adicionar medida"
+- extendedWaitUntil:
+    visible: "Use um valor maior que 0\\."
+    timeout: 10000
+- assertNotVisible: "Medida adicionada."
 - runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
