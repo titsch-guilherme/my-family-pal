@@ -121,7 +121,7 @@ test('[RF-ALI-DIARIO-002][RF-ALI-DIARIO-006][RF-ALI-DIARIO-013][RF-ALI-DIARIO-01
     await meal(page, 'Almoço').getByRole('link', { name: 'Adicionar' }).click();
     await expect(summary(page)).toContainText(/Restam\s*1\.455\s*kcal/);
     await expect(summary(page)).toContainText('345 de 1.800');
-    await expect(summary(page).getByRole('progressbar').or(summary(page).getByRole('meter'))).not.toHaveCount(0);
+    await expect(summary(page).getByRole('progressbar')).toHaveCount(3);
     await expect(summary(page)).not.toContainText(/\d g\b/);
     await expect(page.getByRole('tab', { name: 'Recentes' })).toBeInViewport();
   });

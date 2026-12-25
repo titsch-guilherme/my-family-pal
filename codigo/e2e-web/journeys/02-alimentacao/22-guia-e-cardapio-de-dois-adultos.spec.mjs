@@ -125,7 +125,8 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-005][RF-ALI-CAR
   });
 
   await test.step('a cobertura do dia é a proteína das porções da Marina sobre os 120 g dela, e cada adulto vê a do outro (CARDAPIO-003 C01 e C02)', async () => {
-    await days(page).nth((new Date().getDay() + 6) % 7).click();
+    // The weekday of the browser: the machine that runs the journey may already be on the next day.
+    await days(page).nth(await page.evaluate(() => (new Date().getDay() + 6) % 7)).click();
     await expect(coverage(page)).toContainText(/Marina\s*\d+% da meta/);
     // Her screen still holds the week without a menu, read less than 30 s ago.
     await marina.reload();
@@ -146,6 +147,7 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-005][RF-ALI-CAR
     await approveMenu(page);
     await page.goto(`${env.appUrl}menu/today`);
     await expect(mealNamed(page, 'Jantar').first().getByRole('heading', { level: 3, name: CHICKEN })).toBeVisible();
+    await expect(mealNamed(page, 'Jantar').first().getByLabel(/^Guilherme Teste.*, [\d,]+ porç(ão|ões)$/)).toBeVisible();
     await expect(main(page).getByText('Rascunho', { exact: true })).toHaveCount(0);
     await openSection(page, 'Cardápio');
     await days(page).nth(5).click();
