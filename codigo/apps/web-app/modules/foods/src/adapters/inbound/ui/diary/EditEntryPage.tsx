@@ -13,7 +13,7 @@ import type { FoodDetail, Macros, Measure } from '../../../../domain/food.ts';
 import { UNIVERSAL_MEASURES } from '../../../../domain/reference-names.generated.ts';
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
-import { amount, grams, num } from '../format.ts';
+import { amount, grams, fieldQuantity, num } from '../format.ts';
 import { plainMeasureBase, plainMeasureName, storedQuantity, typedQuantity, useUnitsChange } from '../food-units.ts';
 import { t } from '../texts.ts';
 import { useFood, useFoodAction, useFoodsContext } from '../use-foods.ts';
@@ -78,7 +78,7 @@ function EditEntryForm({ entry, familyId, topBar, meta, back }: { readonly entry
   const food = useFood(isFood ? context.data : null, entry.sourceId ?? '');
   const action = useFoodAction();
   // Grams and millilitres are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
-  const initialText = num(typedQuantity(entry.quantity ?? 1, entry.measureId), 2);
+  const initialText = fieldQuantity(typedQuantity(entry.quantity ?? 1, entry.measureId));
   const [quantity, setQuantity] = useState(initialText);
   const [measureId, setMeasureId] = useState(entry.measureId ?? '');
   const [meal, setMeal] = useState<Meal>(entry.meal);

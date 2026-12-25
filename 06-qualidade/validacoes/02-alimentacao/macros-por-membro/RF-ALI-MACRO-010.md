@@ -119,7 +119,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E6 | 2026-12-23 | `f66b9ae04` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#402; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E7 | 2026-12-25 | `cf77dff3` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#747; peso digitado antes de a unidade chegar (DIV-1958): foods 237, teclado 16 |
 | E8 | 2026-12-25 | `719c798e` | Local (Vitest, nuvem) | passou | PR titsch-guilherme/my-family-pal#747, correção da revisão: o peso é limpo só quando a unidade do peso muda; foods 239, recipes 65, menu 112, teclado 16 |
-| E9 | 2026-12-25 | `a8395880` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#755; no Android, o peso digitado é limpo quando a unidade do peso muda (DIV-1958); suíte do Android com 2.837 testes |
+| E9 | 2026-12-25 | `ac00bd08` | Local (JVM, Gradle, nuvem) | passou | PR titsch-guilherme/my-family-pal#755; no Android, o peso digitado é limpo quando a unidade do peso muda (DIV-1958); suíte do Android com 2.852 testes |
 
 ## 3. RNF verificados junto
 
