@@ -73,7 +73,7 @@ pnpm --filter @mfp/api-agente generate:texts       # depois de mudar no catálog
 pnpm --filter @mfp/api-agente dev                 # http://localhost:4000/agent/v1/..., noutro (a borda já aponta para a 8080)
 ```
 
-`main/lambda.ts` é a entrada da Lambda (`dist/lambda`), a que está na AWS, e `main/runtime.ts` a do container do AgentCore (`dist/container`). `main/account-erasure-lambda.ts` (`dist/account-erasure`) apaga o histórico de quem excluiu a conta. `main/admin-commands-lambda.ts` e `main/admin-queries-lambda.ts` (`dist/admin-commands`, `dist/admin-queries`) atendem os operadores do backoffice, com o login deles e o `@mfp/admin-kit`; não têm acesso às conversas. `main/server.ts` e `main/local.ts` são só da máquina local: o `build` falha se algo deles chegar ao pacote (ADR-0067).
+`main/lambda.ts` é a entrada da Lambda (`dist/lambda`), a que está na AWS, e `main/runtime.ts` a do container do AgentCore (`dist/container`). `main/account-erasure-lambda.ts` (`dist/account-erasure`) apaga o histórico de quem excluiu a conta, e `main/data-export-lambda.ts` (`dist/data-export`) grava a parte do assistente na exportação pedida pelo titular (RF-BKO-ACAO-007). `main/admin-commands-lambda.ts` e `main/admin-queries-lambda.ts` (`dist/admin-commands`, `dist/admin-queries`) atendem os operadores do backoffice, com o login deles e o `@mfp/admin-kit`; não têm acesso às conversas. `main/server.ts` e `main/local.ts` são só da máquina local: o `build` falha se algo deles chegar ao pacote (ADR-0067).
 
 ## Configuração
 

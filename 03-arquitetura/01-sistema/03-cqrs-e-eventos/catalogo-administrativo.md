@@ -119,7 +119,7 @@ Schemas: [`codigo/contratos/family/admin/`](../../../codigo/contratos/family/adm
 | `EVT-FamilyBlocked` | Família bloqueada por um operador. | `familyId` | servico-alimentacao, servico-saude, servico-tarefas-e-calendario | RF-BKO-ACAO-002 |
 | `EVT-FamilyUnblocked` | Família desbloqueada. | `familyId` | servico-alimentacao, servico-saude, servico-tarefas-e-calendario | RF-BKO-ACAO-002 |
 | `EVT-SensitiveDataRevealed` | Revelação de dados sensíveis de um membro para um operador, com a validade; os outros serviços guardam a cópia até vencer (ADR-0061 item 4). | `familyId`, `memberId`, `operatorId`, `revealedUntil` | servico-alimentacao, servico-saude | RF-BKO-VISAO-005 |
-| `EVT-UserDataExportRequested` | Exportação de dados pedida: cada serviço grava a sua parte no local da exportação. | `exportId`, `userId` | servico-alimentacao, servico-saude, api-agente | RF-BKO-ACAO-007 |
+| `EVT-UserDataExportRequested` | Exportação de dados pedida: cada serviço grava a sua parte no local da exportação. | `exportId`, `userId` | servico-alimentacao, servico-saude, servico-tarefas-e-calendario, api-agente | RF-BKO-ACAO-007 |
 
 ### `servico-alimentacao` (slug `nutrition`)
 

@@ -24,8 +24,11 @@ const NOT_ANSWERED: ReadonlySet<DocKind> = new Set<DocKind>(['ACTIVE', 'PLANLOG'
 /**
  * Each document the change wrote with the version it reached, and each one it removed with the version after the last
  * one read (the projection keeps a removal as a tombstone, which satisfies any version: ids are never reused).
+ *
+ * A change without events answers none: the projection copies documents only after an event, so it never gets that
+ * version, and every read of a session would wait until it gave up (a set logged or a draft saved, DIV-1631).
  */
-export const versionsOf = (change: Change): DocVersion[] => [
+export const versionsOf = (change: Change): DocVersion[] => change.events.length === 0 ? [] : [
   ...change.puts.filter((doc) => !NOT_ANSWERED.has(doc.kind)).map((doc) => ({ aggregateId: versionedId(doc.kind, doc.id), version: doc.version })),
   ...change.deletes
     .filter((ref) => !NOT_ANSWERED.has(ref.kind))
