@@ -317,6 +317,29 @@ describe('a batch', () => {
     expect(screen.queryByRole('button', { name: /Aplicar/ })).toBeNull();
   });
 
+  it('[RF-BKO-CATBASE-003] C01 Aplicar: a small batch ends before the page looks, and the catalog is read again', async () => {
+    const service = api();
+    const searches: string[] = [];
+    await open('/catalog', (url, init) => {
+      if (url.includes('AdminSearchBaseFoods')) {
+        searches.push(url);
+        return Response.json({ items: [], nextCursor: null, total: 0 });
+      }
+      const answer = service.answer(url, init);
+      if (url.includes('AdminApplyCatalogBatch')) service.state.batches.set('L-0043', batch(APPLIED));
+      return answer;
+    });
+    await text('Nenhum item encontrado');
+    const before = searches.length;
+    await userEvent.click(screen.getByRole('link', { name: 'Lotes' }));
+    await userEvent.click(await screen.findByRole('link', { name: 'L-0043' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Aplicar 1.198 linhas válidas' }));
+    expect(await text('Lote L-0043 aplicado: 1.198 itens. Dá para desfazer até 12/01/2027.')).toBeTruthy();
+    // Seconds later, still within what the page keeps.
+    await userEvent.click(screen.getByRole('link', { name: 'Catálogo' }));
+    await waitFor(() => expect(searches.length).toBeGreaterThan(before));
+  });
+
   it('[RF-BKO-CATBASE-003] C03 Prévia vencida: one that expired meanwhile is not applied: the screen says that nothing changed and shows it as it is', async () => {
     const { answer, state } = api({ refuse: () => problem(409, 'batch_preview_expired') });
     await open('/batches/L-0043', answer);
