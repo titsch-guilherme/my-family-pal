@@ -55,6 +55,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Meta manual | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro-010.test.tsx` | Local (Vitest) | E2 | passou |
 | C01 Peso mudou | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro012Test.kt` | Local (JVM, Gradle) | E3 | passou |
 | C02 Meta manual | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro012Test.kt` | Local (JVM, Gradle) | E3 | passou |
+| C01 Peso mudou | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C01 Peso mudou | ios | screenshot (iOS) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (simulador iOS) | E4 | passou |
+| C02 Meta manual | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro010Tests.swift` | Local (swift test, macOS) | E4 | passou |
 
 ## 2. Execuções
 
@@ -65,6 +68,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-18 | `548e1ccf7` | Local (Vitest, Mac) | passou | PR titsch-guilherme/my-family-pal#343 |
 | E2 | 2026-12-18 | `45f721c0` | Local (Vitest e capturas do web) | passou | PR titsch-guilherme/my-family-pal#345; capturas `meta-nutricional-*` do roteiro do 02 de 95,7% a 99,9% de aderência; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-25 | `99bd39875` | Local (JVM, Gradle) | passou | branch `claude/project-thread-qha5fg` (PR da meta sugerida e do dia a dia no Android); suíte `app-android/unit-jvm` do 02 e capturas do roteiro; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E4 | 2026-12-25 | `dd1a6935a` | Local (swift test e simulador iOS) | passou | PR por tela do iPhone depois do PR titsch-guilherme/my-family-pal#402, fim do adiamento da DEC-748 no iPhone; suítes `app-ios/foods` (189) e `app-ios/snapshots` do 02, captura `meta-nutricional-antiga`; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

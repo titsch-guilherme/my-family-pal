@@ -1238,14 +1238,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "12ffa256c20c80ad"
+        },
+        {
+          "rodada": "2026-12-25-r29",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d4ddde584f09f4ad"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-25-r28",
+      "rodada": "2026-12-25-r29",
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "12ffa256c20c80ad"
+      "hash": "d4ddde584f09f4ad"
     },
     "RF:RF-ALI-CARDAPIO-001": {
       "tipo": "RF",
@@ -1669,14 +1677,30 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8c462aa1fd5860ca"
+        },
+        {
+          "rodada": "2026-12-25-r29",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b1d370d12eb4a8c4"
+        },
+        {
+          "rodada": "2026-12-25-r30",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "be69ac06a825e2bb"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-25-r27",
+      "rodada": "2026-12-25-r30",
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8c462aa1fd5860ca"
+      "hash": "be69ac06a825e2bb"
     },
     "RF:RF-ALI-ALIMENTO-001": {
       "tipo": "RF",
@@ -1785,14 +1809,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1b696924a85a0448"
+        },
+        {
+          "rodada": "2026-12-25-r29",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "425f17551f7ee155"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-25-r27",
+      "rodada": "2026-12-25-r29",
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1b696924a85a0448"
+      "hash": "425f17551f7ee155"
     },
     "RF:RF-ALI-ALIMENTO-005": {
       "tipo": "RF",
@@ -4063,18 +4095,26 @@
           "hash": "93d74113a7a1614b",
           "hash_anterior": "b02ff1dfa0b29eab",
           "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados (detalheMarca da r25 e o formulário do composto em duas linhas, DEC-1675)); DIV-1671"
+        },
+        {
+          "rodada": "2026-12-25-r30",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "fa94ae5e082c454e"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r25",
-      "data": "2026-12-24",
+      "rodada": "2026-12-25-r30",
+      "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "93d74113a7a1614b",
+      "hash": "fa94ae5e082c454e",
       "rfs_hash": {
         "RF-ALI-ALIMENTO-001": "14372c4ae43ee195",
         "RF-ALI-ALIMENTO-003": "aa2bf3132d41fe94",
-        "RF-ALI-ALIMENTO-004": "5e338b93bcc44064",
+        "RF-ALI-ALIMENTO-004": "425f17551f7ee155",
         "RF-ALI-ALIMENTO-005": "2c008965bd2c6d32",
         "RF-ALI-ALIMENTO-006": "46c5102579e87b87",
         "RF-ALI-ALIMENTO-007": "347ee81368996cef",
@@ -4085,11 +4125,12 @@
         "RF-ALI-ALIMENTO-013": "20541a1cef7368b6",
         "RF-ALI-ALIMENTO-014": "bd82afea6f7c9c45",
         "RF-ALI-ALIMENTO-015": "124017682113bbdd",
-        "RF-ALI-ALIMENTO-016": "743df0736daf1c49",
+        "RF-ALI-ALIMENTO-016": "aab69afc975aac2f",
         "RF-ALI-ALIMENTO-018": "fdf7a0f4d32b60b2",
         "RF-ALI-ALIMENTO-019": "0ffab381efd643de",
-        "RF-ALI-ALIMENTO-020": "cede1e3a7e7c2a0f",
-        "RF-ALI-RESTRICAO-006": "654c19d05924a970"
+        "RF-ALI-ALIMENTO-020": "d86c028bb40745e8",
+        "RF-ALI-ALIMENTO-021": "cf7595c9731f5728",
+        "RF-ALI-RESTRICAO-006": "5a5c9f1648aae9e7"
       }
     },
     "TELA:alimentacao/Cardapio": {
@@ -8905,6 +8946,48 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "fd57556523d596b3"
+    },
+    "RF:RF-ALI-ALIMENTO-021": {
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-021",
+      "titulo": "Dividir o alimento composto em porções",
+      "historico": [
+        {
+          "rodada": "2026-12-25-r30",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cf7595c9731f5728"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-25-r30",
+      "data": "2026-12-25",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "cf7595c9731f5728"
+    },
+    "CT:RF-ALI-ALIMENTO-021": {
+      "tipo": "CT",
+      "id": "RF-ALI-ALIMENTO-021 · casos de teste",
+      "titulo": "Dividir o alimento composto em porções",
+      "historico": [
+        {
+          "rodada": "2026-12-25-r30",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6964fe9c49c689a9"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-25-r30",
+      "data": "2026-12-25",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "6964fe9c49c689a9"
     }
   },
   "rodadas": [
@@ -9242,6 +9325,34 @@
       "propagado": {
         "em": "2026-12-25T12:44:20",
         "confirmado_por": "Guilherme, thread \"Cobrir a alimentação com jornadas no web\", cartão da r28, 2026-12-25 12:43 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-25-r29",
+      "gerada_em": "2026-12-25T17:58:51",
+      "itens": 301,
+      "registrada_em": "2026-12-25T18:45:57",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-25T18:45:57",
+        "confirmado_por": "Guilherme, thread \"Cobrir a alimentação com jornadas no web\", 2026-12-25 18:45"
+      }
+    },
+    {
+      "rodada": "2026-12-25-r30",
+      "gerada_em": "2026-12-25T19:25:32",
+      "itens": 303,
+      "registrada_em": "2026-12-25T19:50:22",
+      "revisor": "Guilherme",
+      "aprovados": 4,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-25T19:50:22",
+        "confirmado_por": "Guilherme, thread \"Definir porções no alimento composto\", 2026-12-25 19:49"
       }
     }
   ],

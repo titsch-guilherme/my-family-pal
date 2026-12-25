@@ -1588,11 +1588,13 @@
    "tela": "Alimentos",
    "estado": "criarComposto",
    "rfs": [
-    "RF-ALI-ALIMENTO-018"
+    "RF-ALI-ALIMENTO-018",
+    "RF-ALI-ALIMENTO-021"
    ],
    "criterios": [
-    "C01",
-    "C03"
+    "RF-ALI-ALIMENTO-018:C01",
+    "RF-ALI-ALIMENTO-018:C03",
+    "RF-ALI-ALIMENTO-021:C03"
    ],
    "descricao": "Cadastrar alimento composto pelos ingredientes",
    "plataformas": [
@@ -1711,6 +1713,361 @@
     ]
    },
    "como_chegar": "Alimentos, estado `criarComposto` do protótipo: \"Pelos ingredientes\" no cadastro de alimento"
+  },
+  {
+   "id": "alimentos-criar-composto-porcoes",
+   "tela": "Alimentos",
+   "estado": "criarCompostoPorcoes",
+   "rfs": [
+    "RF-ALI-ALIMENTO-021"
+   ],
+   "criterios": [
+    "C01"
+   ],
+   "descricao": "Alimento composto dividido em porções",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/new",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Nome",
+       "valor": "Carne moída refogada"
+      }
+     },
+     {
+      "clicar": "Pelos ingredientes"
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Carne moída"
+      }
+     },
+     {
+      "clicar": "Carne moída"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Cebola"
+      }
+     },
+     {
+      "clicar": "Cebola"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Sal"
+      }
+     },
+     {
+      "clicar": "Sal"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "2"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Pimenta-do-reino"
+      }
+     },
+     {
+      "clicar": "Pimenta-do-reino"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Páprica"
+      }
+     },
+     {
+      "clicar": "Páprica"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Rende (porções)",
+       "valor": "5"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Nome da porção",
+       "valor": "1 porção"
+      }
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `criarCompostoPorcoes` do protótipo: \"Pelos ingredientes\" com \"Rende (porções)\" em 5"
+  },
+  {
+   "id": "alimentos-criar-composto-erro",
+   "tela": "Alimentos",
+   "estado": "criarCompostoErro",
+   "rfs": [
+    "RF-ALI-ALIMENTO-021"
+   ],
+   "criterios": [
+    "C05"
+   ],
+   "descricao": "Alimento composto com número de porções inválido",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "foods/new",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Nome",
+       "valor": "Carne moída refogada"
+      }
+     },
+     {
+      "clicar": "Pelos ingredientes"
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Carne moída"
+      }
+     },
+     {
+      "clicar": "Carne moída"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Cebola"
+      }
+     },
+     {
+      "clicar": "Cebola"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Sal"
+      }
+     },
+     {
+      "clicar": "Sal"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "2"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Pimenta-do-reino"
+      }
+     },
+     {
+      "clicar": "Pimenta-do-reino"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "Páprica"
+      }
+     },
+     {
+      "clicar": "Páprica"
+     },
+     {
+      "preencher": {
+       "campo": "Quanto?",
+       "valor": "1"
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Rende (porções)",
+       "valor": "0"
+      }
+     },
+     {
+      "preencher": {
+       "campo": "Nome da porção",
+       "valor": "1 porção"
+      }
+     },
+     {
+      "clicar": "Salvar"
+     },
+     {
+      "desfocar": true
+     },
+     {
+      "topo": true
+     }
+    ],
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Alimentos, estado `criarCompostoErro` do protótipo: \"Rende (porções)\" em 0 e \"Salvar\""
   },
   {
    "id": "alimentos-medidas",
@@ -4013,11 +4370,13 @@
    "descricao": "Soma diferente de 100%: o anel mostra 105%, a tela pede o ajuste e não salva",
    "plataformas": [
     "web",
-    "and"
+    "and",
+    "ios"
    ],
    "so_evidencia": [
     "web",
-    "and"
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "diary/targets/edit",

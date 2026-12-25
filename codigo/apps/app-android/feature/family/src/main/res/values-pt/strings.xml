@@ -346,6 +346,8 @@
     <string name="about_usda_name">USDA FoodData Central</string>
     <string name="about_source_link">Ver a fonte</string>
     <string name="about_license_link">Ver a licença</string>
+    <string name="about_off_open_copy_body">A cópia que usamos, com as nossas adaptações, está aberta para baixar, sob a mesma licença. É um arquivo grande.</string>
+    <string name="about_open_data_link">Baixar os dados</string>
     <string name="about_offline">Sem conexão. Esta página abre quando a internet voltar.</string>
     <string name="about_faq_topics_item1">Família e convites</string>
     <string name="about_faq_topics_item2">Alimentação</string>

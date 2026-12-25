@@ -1,8 +1,8 @@
 {
   "modulo": "01-identidade-e-familia",
-  "sha": "440b83eaed",
-  "base": "38ea7ac03593de26641f29ea32c4a7e16a9087d5",
-  "gerado_em": "2026-12-25T00:54:42",
+  "sha": "c1bf943f3",
+  "base": "c1bf943f34ca73e93ff34f3a003c7cdd9f58becd",
+  "gerado_em": "2026-12-25T06:34:43",
   "telas": {
     "AceitarConvite": {
       "hash": "2afdb0cd774a4d9c",
@@ -625,7 +625,7 @@
       "mudou": {}
     },
     "SobreApp": {
-      "hash": "191845bd061605be",
+      "hash": "7309cbfb41878db8",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -656,7 +656,14 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {}
+      "mudou": {
+        "licencas": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "Termos": {
       "hash": "d2379822873cecfa",
@@ -727,7 +734,26 @@
       "mudou": {}
     }
   },
-  "escopo": {},
+  "escopo": {
+    "SobreApp": {
+      "rfs": [
+        "RF-IDF-SOBRE-001",
+        "RF-IDF-SOBRE-002",
+        "RF-IDF-SOBRE-003",
+        "RF-IDF-SOBRE-004",
+        "RF-IDF-SOBRE-005",
+        "RF-IDF-SOBRE-006"
+      ],
+      "capacidades": [
+        "sobre-o-app"
+      ],
+      "telas_sem_mudanca": [
+        "Familia",
+        "FamiliaAdaptativa",
+        "InicioDependente"
+      ]
+    }
+  },
   "achados": [
     {
       "checagem": "irmao",
@@ -767,7 +793,7 @@
   "resumo": {
     "telas": 21,
     "celulas": 644,
-    "telas_mudadas": 0,
+    "telas_mudadas": 1,
     "bloqueios": 0,
     "conferir": 3,
     "aceitos": 0

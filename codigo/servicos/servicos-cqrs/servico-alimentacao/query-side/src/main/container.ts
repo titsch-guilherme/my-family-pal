@@ -10,6 +10,7 @@ import { createHomeQueries } from '../application/home-queries.ts';
 import { createShoppingQueries } from '../application/shopping-queries.ts';
 import { waitingForVersions } from '../application/read-your-writes.ts';
 import type { BaseCatalogSource, BaseRecipeSource, ReadModel, WriteModelSource } from '../ports/read-model.ts';
+import type { OpenCopy } from '../adapters/outbound/search/open-copy.ts';
 import type { Config } from './config.ts';
 
 export interface Container {
@@ -19,6 +20,8 @@ export interface Container {
   readonly handlers: QueryHandlers;
   readonly views: ReadModel;
   readonly project: Projector;
+  /** Address of the open copy of the branded products; undefined where there is none. */
+  readonly openCopy: OpenCopy;
 }
 
 export interface Overrides {
@@ -28,6 +31,7 @@ export interface Overrides {
   readonly baseCatalog?: BaseCatalogSource;
   readonly baseRecipes?: BaseRecipeSource;
   readonly clock?: Clock;
+  readonly openCopy?: OpenCopy;
 }
 
 export type QueryHandlers = ReturnType<typeof createQueryHandlers> & ReturnType<typeof createMemberQueries> & ReturnType<typeof createRecipeQueries> & ReturnType<typeof createBaseRecipeQueries> & ReturnType<typeof createMenuQueries> & ReturnType<typeof createHomeQueries> & ReturnType<typeof createSuggestionQueries> & ReturnType<typeof createShoppingQueries>;
@@ -51,6 +55,11 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
     baseRecipes ??= new DynamoBaseRecipes(client, config.writeTableName as string);
     baseCatalog ??= (await import('./base-catalog.ts')).createBaseCatalog(client, config);
   }
+  let { openCopy } = overrides;
+  if (!openCopy && config.brandedTableName && config.loadBucket) {
+    const { signedDownload } = await import('../adapters/outbound/s3/load-bucket.ts');
+    openCopy = (await import('../adapters/outbound/search/open-copy.ts')).publishedOpenCopy(signedDownload(config.loadBucket));
+  }
   const clock = overrides.clock ?? { now: () => new Date() };
   return {
     config,
@@ -68,5 +77,6 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
       ...createShoppingQueries(views, clock),
     }),
     project: createProjector(source, views),
+    openCopy: openCopy ?? (async () => undefined),
   };
 };
