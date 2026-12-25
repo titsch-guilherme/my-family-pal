@@ -5,11 +5,13 @@ import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
 import com.myfamilypal.feature.foods.domain.DailyAmount
+import com.myfamilypal.feature.foods.domain.DiaryRules
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
 import com.myfamilypal.feature.foods.domain.FoodIngredient
 import com.myfamilypal.feature.foods.domain.HealthNoticeSeen
 import com.myfamilypal.feature.foods.domain.FoodsContext
 import com.myfamilypal.feature.foods.domain.MemberTargets
+import com.myfamilypal.feature.foods.domain.PercentSplit
 import com.myfamilypal.feature.foods.domain.TargetsInput
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -89,6 +91,23 @@ abstract class MemberDataViewModel<T>(protected val diary: DiaryUseCases, useCas
 @HiltViewModel
 class TargetsViewModel @Inject constructor(diary: DiaryUseCases, useCases: FoodsUseCases, changes: FoodsChanges) : MemberDataViewModel<MemberTargets>(diary, useCases, changes) {
     override suspend fun fetch(context: FoodsContext, memberId: String) = diary.gateway.getMemberMacroTargets(context.familyId, memberId, includeHistory = true)
+
+    private val _goalSplit = MutableStateFlow<PercentSplit?>(null)
+
+    /** The split "Restaurar" goes back to; `null` while it loads ([loadGoalSplit]). */
+    val goalSplit: StateFlow<PercentSplit?> = _goalSplit.asStateFlow()
+
+    /**
+     * RN-ALI-MACRO-012: the split of the member's weight goal, or the one of "Manter peso" without a goal, for a dependent
+     * (no suggestion, RN-ALI-MACRO-004) and when the goal cannot be read.
+     */
+    fun loadGoalSplit(s: MemberData<MemberTargets>) {
+        _goalSplit.value = null
+        viewModelScope.launch {
+            val goal = if (s.dependent) null else (diary.gateway.calculateSuggestedMacroTargets(s.context.familyId, s.memberId, null) as? MfpResult.Success)?.value?.prefill?.goal
+            _goalSplit.value = goal?.split ?: DiaryRules.DEFAULT_SPLIT
+        }
+    }
 
     /** CMD-SetMemberMacroTargets; back to the target, which says it was saved. */
     fun save(input: TargetsInput) {

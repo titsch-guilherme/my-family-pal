@@ -219,7 +219,7 @@ internal fun AddFoodScreen(
                 })
                 MfpListItem(title = stringResource(R.string.add_food_new_recipe), leading = { CreatePlus() }, meta = stringResource(R.string.add_food_new_recipe_hint), onClick = {
                     createOpen = false
-                    navigator.navigate(MfpRoute.Recipes())
+                    navigator.navigate(MfpRoute.RecipeCreate)
                 })
             }
         }
@@ -300,7 +300,7 @@ private fun AddFoodContent(
                     actions = if (s.context.canEdit) ({
                         val navigator = LocalMfpNavigator.current
                         MfpButton(stringResource(R.string.foods_create_food), { navigator.navigate(MfpRoute.FoodCreate) }, Modifier.fillMaxWidth())
-                        MfpButton(stringResource(R.string.add_food_create_recipe), { navigator.navigate(MfpRoute.Recipes()) }, Modifier.fillMaxWidth(), style = MfpButtonStyle.Outline)
+                        MfpButton(stringResource(R.string.add_food_create_recipe), { navigator.navigate(MfpRoute.RecipeCreate) }, Modifier.fillMaxWidth(), style = MfpButtonStyle.Outline)
                     }) else null,
                 )
             } else {
@@ -482,7 +482,7 @@ private fun HowMuchScreen(
         ?: measures.firstOrNull()?.measureId
         ?: ""
     var measureId by remember(item.key) { mutableStateOf("") }
-    var quantity by remember(item.key) { mutableStateOf(FoodsFormat.num(item.quantity, 2)) }
+    var quantity by remember(item.key) { mutableStateOf(FoodsFormat.fieldQuantity(item.quantity)) }
     var confirm by remember { mutableStateOf(false) }
     val chosenMeasureId = measureId.ifEmpty { initialMeasure }
     val measure = measures.firstOrNull { it.measureId == chosenMeasureId }

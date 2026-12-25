@@ -162,8 +162,8 @@
       "descricao": "De volta de \"Adicionar membro\": a Bia já está na lista, no lugar dela",
       "roteiro": "dados-voltou-da-criacao",
       "dados": "app com adaptadores simulados",
-      "sha": "36b86dab5",
-      "capturado_em": "2026-12-25T04:09:05",
+      "sha": "5f0e528e8",
+      "capturado_em": "2026-12-25T06:30:30",
       "origem": "roborazzi"
     },
     {
@@ -606,8 +606,8 @@
       "descricao": "Alimentação com as seções Cardápio, Diário, Receitas e Alimentos",
       "roteiro": "nav-secoes-alimentacao",
       "dados": "app com adaptadores simulados",
-      "sha": "dccfbd3a4",
-      "capturado_em": "2026-12-24T14:25:37",
+      "sha": "796592393",
+      "capturado_em": "2026-12-25T06:24:14",
       "origem": "roborazzi"
     },
     {
@@ -627,8 +627,8 @@
       "descricao": "Saúde com as seções Treinos, Objetivos e Medidas no topo",
       "roteiro": "nav-secoes",
       "dados": "app com adaptadores simulados",
-      "sha": "dccfbd3a4",
-      "capturado_em": "2026-12-24T14:25:37",
+      "sha": "796592393",
+      "capturado_em": "2026-12-25T06:24:14",
       "origem": "roborazzi"
     },
     {
@@ -667,8 +667,8 @@
       "descricao": "Seções de Saúde listadas na gaveta",
       "roteiro": "nav-secoes-gaveta",
       "dados": "app com adaptadores simulados",
-      "sha": "dccfbd3a4",
-      "capturado_em": "2026-12-24T14:25:37",
+      "sha": "796592393",
+      "capturado_em": "2026-12-25T06:24:14",
       "origem": "roborazzi"
     },
     {
@@ -791,8 +791,8 @@
       "descricao": "Folha acompanhando o dedo",
       "roteiro": "tela-folha-arrastando",
       "dados": "app com adaptadores simulados",
-      "sha": "dccfbd3a4",
-      "capturado_em": "2026-12-24T14:25:37",
+      "sha": "796592393",
+      "capturado_em": "2026-12-25T06:24:15",
       "origem": "roborazzi"
     },
     {
@@ -810,8 +810,8 @@
       "descricao": "Folha de ações da receita aberta",
       "roteiro": "tela-folha",
       "dados": "app com adaptadores simulados",
-      "sha": "dccfbd3a4",
-      "capturado_em": "2026-12-24T14:25:37",
+      "sha": "796592393",
+      "capturado_em": "2026-12-25T06:24:15",
       "origem": "roborazzi"
     },
     {
@@ -831,8 +831,8 @@
       "descricao": "Folha com campo acima do teclado",
       "roteiro": "tela-folha-teclado",
       "dados": "app com adaptadores simulados",
-      "sha": "dccfbd3a4",
-      "capturado_em": "2026-12-24T14:25:38",
+      "sha": "796592393",
+      "capturado_em": "2026-12-25T06:24:15",
       "origem": "roborazzi"
     },
     {
@@ -852,8 +852,8 @@
       "descricao": "Folha com campo acima do teclado",
       "roteiro": "tela-folha-teclado",
       "dados": "app com adaptadores simulados",
-      "sha": "dccfbd3a4",
-      "capturado_em": "2026-12-24T14:25:38",
+      "sha": "796592393",
+      "capturado_em": "2026-12-25T06:24:15",
       "origem": "roborazzi"
     },
     {

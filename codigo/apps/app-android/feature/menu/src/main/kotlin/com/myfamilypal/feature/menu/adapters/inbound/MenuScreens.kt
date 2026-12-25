@@ -13,6 +13,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -50,6 +51,7 @@ import com.myfamilypal.core.designsystem.components.MfpProgressBar
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.menu.R
 import com.myfamilypal.feature.menu.domain.MenuRules
@@ -67,15 +69,23 @@ private enum class WeekSheet { Generate, Repeat, More }
 
 @Composable
 fun MenuRoute(viewModel: MenuWeekViewModel = hiltViewModel()) {
+    LaunchedEffect(viewModel) { viewModel.shown() }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     CollectEffects(viewModel.effects, snackbar)
     ShowNotice(viewModel::takeNotice, snackbar)
     when (val s = state) {
-        Load.Loading -> MenuFrame(stringResource(R.string.nav_menu_section), snackbar, back = false) { MenuLoading() }
-        is Load.Failed -> MenuFrame(stringResource(R.string.nav_menu_section), snackbar, back = false) { MenuLoadError(viewModel::retry) }
+        Load.Loading -> MenuFrame(stringResource(R.string.nav_menu_section), snackbar, back = false, actions = { ShoppingListButton() }) { MenuLoading() }
+        is Load.Failed -> MenuFrame(stringResource(R.string.nav_menu_section), snackbar, back = false, actions = { ShoppingListButton() }) { MenuLoadError(viewModel::retry) }
         is Load.Ready -> WeekScreen(s.value, viewModel, snackbar)
     }
+}
+
+/** The shopping list opens from the menu for every member, whatever the week shows (RF-ALI-COMPRAS-001 C01, C04). */
+@Composable
+private fun ShoppingListButton() {
+    val navigator = LocalMfpNavigator.current
+    MfpIconButton(MenuIcons.Cart, stringResource(R.string.shopping_title), { navigator.navigate(MfpRoute.ShoppingList) })
 }
 
 @Composable
@@ -88,13 +98,12 @@ private fun WeekScreen(s: MenuWeekViewModel.State, vm: MenuWeekViewModel, snackb
     var approveOpen by rememberSaveable { mutableStateOf(false) }
     val menu = (s.menu as? Load.Ready)?.value
     val ctx = s.context
-    val more: (@Composable () -> Unit)? = if (ctx.canEdit && menu != null && !s.past) {
-        { MfpIconButton(MenuIcons.More, stringResource(R.string.nutrition_more_actions), { sheet = WeekSheet.More }) }
-    } else {
-        null
+    val actions = @Composable {
+        ShoppingListButton()
+        if (ctx.canEdit && menu != null && !s.past) MfpIconButton(MenuIcons.More, stringResource(R.string.nutrition_more_actions), { sheet = WeekSheet.More })
     }
 
-    MenuFrame(stringResource(R.string.nav_menu_section), snackbar, back = false, actions = more) {
+    MenuFrame(stringResource(R.string.nav_menu_section), snackbar, back = false, actions = actions) {
         SectionNav()
         WeekHeader(s, menu, vm)
         val generating = s.generating
@@ -349,6 +358,7 @@ private fun RepeatWeekSheet(vm: MenuWeekViewModel, today: LocalDate, onClose: ()
 
 @Composable
 fun MenuTodayRoute(viewModel: MenuTodayViewModel = hiltViewModel()) {
+    LaunchedEffect(viewModel) { viewModel.shown() }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     CollectEffects(viewModel.effects, snackbar)
@@ -397,6 +407,8 @@ private fun MenuSetupGuide(
     val res = LocalContext.current.resources
     val nameOf = { id: String? -> s.context.members.firstOrNull { it.memberId == id }?.displayName.orEmpty() }
     MfpSetupGuide(
+        // sx-stack: 12 below the week header, 4 less than the gap of the screen.
+        modifier = Modifier.trimVertical(4.dp),
         overline = stringResource(R.string.menu_guide_overline),
         title = stringResource(R.string.menu_guide_title),
         body = stringResource(R.string.menu_guide_body),

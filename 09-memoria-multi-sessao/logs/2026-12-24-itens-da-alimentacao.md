@@ -19,4 +19,4 @@ resumo: "Itens da alimentação (módulo 02): alimento composto (`RF-ALI-ALIMENT
 - 2026-12-25: a espera da leitura pela versão escrita é a comum do módulo `foods` (`read-scopes.json` ganhou `dailyfoods`), e os comandos do operador (`AdminMemberDeps`) recebem o catálogo base.
 - 2026-12-25: PR das receitas do app, depois do PR 655. A rodada r26 do 02 (favoritos da família, 5 itens) foi aprovada pelo Guilherme às 01:29 UTC e vai registrada nele. O limite de 20 alimentos do dia a dia deixou de contar o alimento que a família excluiu (achado da revisão do PR 655).
 - 2026-12-25: a jornada web `16-alimentos-do-dia-a-dia` cobre C01 a C04 do `RF-ALI-MACRO-013` e o C04 do `RF-ALI-ALIMENTO-018` e passou contra dev, com o deploy do PR 655.
-- Pendente: jornada web das receitas do app, depois do deploy deste PR.
+- 2026-12-25: a lista de receitas do web (da família e do app) lê todas as páginas de 50 (`http-recipes-gateway.ts`); antes, a família com mais de 50 receitas não via as últimas. A jornada web `17-receitas-do-app` cobre C01 a C03 do `RF-ALI-RECEITA-010`, confere em dev as 36 receitas da carga (C04 do `RF-ALI-RECEITA-011`) e passou.

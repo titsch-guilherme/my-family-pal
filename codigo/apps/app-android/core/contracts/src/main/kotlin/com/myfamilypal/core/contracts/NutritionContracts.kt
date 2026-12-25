@@ -160,6 +160,8 @@ data class DiaryEntryDto(
     val warnings: List<String>? = null,
     val baseAmount: Double? = null,
     val baseUnit: String? = null,
+    /** Logged with "Comi o planejado", also when swapped for a food (RN-ALI-DIARIO-020). */
+    val fromMenu: Boolean = false,
 )
 
 @Serializable data class PercentDto(val carbs: Int, val protein: Int, val fat: Int)
@@ -220,7 +222,8 @@ data class QuickItemDto(
 @Serializable data class EntryIdsResult(val entryIds: List<String> = emptyList(), val warnings: List<String> = emptyList())
 @Serializable data class UpdateDiaryEntryBody(val familyId: String, val entryId: String, val meal: String? = null, val measureId: String? = null, val quantity: Double? = null)
 @Serializable data class DiaryEntryRefBody(val familyId: String, val entryId: String)
-@Serializable data class LogPlannedMealBody(val familyId: String, val memberId: String, val date: String, val meal: String)
+/** `servings` changes the planned portion; `replacement` logs another food or recipe in its place (RN-ALI-DIARIO-020). */
+@Serializable data class LogPlannedMealBody(val familyId: String, val memberId: String, val date: String, val meal: String, val servings: Double? = null, val replacement: LogItemDto? = null, val locale: String? = null)
 @Serializable data class CopyDiaryMealBody(val familyId: String, val memberId: String, val fromDate: String, val fromMeal: String, val toDate: String, val toMeal: String)
 @Serializable data class SetFavoriteItemBody(val familyId: String, val memberId: String, val itemKind: String, val itemId: String, val favorite: Boolean)
 
@@ -440,6 +443,24 @@ data class WeeklyMenuDto(
 @Serializable data class MenuSetupGuideDto(val visible: Boolean, val completedSteps: Int = 0, val steps: List<MenuGuideStepDto> = emptyList())
 @Serializable data class DismissMenuSetupGuideBody(val familyId: String)
 
+// ------------------------------------------------------------------------------------------------- shopping list
+
+@Serializable data class ShoppingFoodDto(val foodId: String, val name: String)
+@Serializable data class ShoppingMeasureDto(val quantity: Double, val measureId: String, val measureName: String)
+@Serializable data class ShoppingAmountDto(val value: Double, val unit: String, val measure: ShoppingMeasureDto? = null)
+
+/** `kind` `menu`: [food] and [amount]; `written`: [text] (RN-ALI-COMPRAS-002). */
+@Serializable data class ShoppingItemDto(val itemId: String, val kind: String, val text: String? = null, val food: ShoppingFoodDto? = null, val amount: ShoppingAmountDto? = null, val checkedAt: String? = null)
+
+/** QRY-GetShoppingList (RF-ALI-COMPRAS-001): `ready` is false until the family's list is prepared. */
+@Serializable data class ShoppingListDto(val ready: Boolean, val toBuy: List<ShoppingItemDto> = emptyList(), val checked: List<ShoppingItemDto> = emptyList())
+@Serializable data class ShoppingListBody(val familyId: String)
+@Serializable data class AddShoppingItemsBody(val familyId: String, val texts: List<String>)
+@Serializable data class SetShoppingItemsCheckedBody(val familyId: String, val itemIds: List<String>, val checked: Boolean)
+@Serializable data class RemoveShoppingItemBody(val familyId: String, val itemId: String)
+@Serializable data class RestoreShoppingItemsBody(val familyId: String, val itemIds: List<String>)
+@Serializable data class ShoppingItemIdsResult(val itemIds: List<String> = emptyList())
+
 object NutritionContracts {
     private fun q(name: String) = ApiPaths.query(ServiceSlug.Nutrition, 1, name)
     private fun c(name: String) = ApiPaths.command(ServiceSlug.Nutrition, 1, name)
@@ -490,4 +511,14 @@ object NutritionContracts {
     val duplicateWeeklyMenu = c("DuplicateWeeklyMenu")
     val getMenuSetupGuide = q("GetMenuSetupGuide")
     val dismissMenuSetupGuide = c("DismissMenuSetupGuide")
+
+    val getShoppingList = q("GetShoppingList")
+    val prepareShoppingList = c("PrepareShoppingList")
+    val addShoppingItems = c("AddShoppingItems")
+    /** The body is a JSON object: `beforeItemId: null` (the end) is not the same as no `beforeItemId` (same place). */
+    val updateShoppingItem = c("UpdateShoppingItem")
+    val setShoppingItemsChecked = c("SetShoppingItemsChecked")
+    val removeShoppingItem = c("RemoveShoppingItem")
+    val clearCheckedShoppingItems = c("ClearCheckedShoppingItems")
+    val restoreShoppingItems = c("RestoreShoppingItems")
 }

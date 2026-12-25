@@ -110,7 +110,7 @@ internal object DiaryFormat {
         val q = e.quantity ?: 1.0
         val unit = measureLabel(res, e.measureName, q)
         val parts = mutableListOf("${FoodsFormat.num(q, 2)} $unit".trim())
-        if (e.kind == EntryKind.Planned) {
+        if (e.fromMenu) {
             parts += res.getString(R.string.diary_from_menu)
         } else if (e.baseAmount != null && unit != "g" && unit != "mL") {
             parts += "${FoodsFormat.num(e.baseAmount, 0)} ${FoodsFormat.unit(e.liquid)}"
@@ -143,6 +143,12 @@ internal object DiaryFormat {
         // A food of the menu: its servings in its default measure, "2 xícaras" or "150 g" (RF-ALI-ALIMENTO-019).
         val q = Math.round(portion * serving.quantity * 100) / 100.0
         return "${FoodsFormat.num(q, 2)} ${measureLabel(res, serving.measureName, q)}"
+    }
+
+    /** The measure of a planned item: "porção", "xícara" or "porção (150 g)". */
+    fun plannedUnit(res: Resources, serving: FoodServing?): String {
+        val one = res.getString(R.string.nutrition_serving)
+        return if (serving == null) one else if (serving.quantity == 1.0) measureLabel(res, serving.measureName, 1.0) else "$one (${plannedPortion(res, 1.0, serving)})"
     }
 
     /** "1,5 porções · Planejado" (or "2 xícaras · Planejado") of a planned meal on a future day. */

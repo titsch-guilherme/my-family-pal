@@ -2,6 +2,7 @@ package com.myfamilypal.feature.foods.adapters.inbound
 
 import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
 import com.myfamilypal.feature.foods.domain.BarcodeFormat
@@ -328,7 +329,10 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
     /** RF-ALI-DIARIO-009 C01: the heart of "Quanto?". */
     fun setFavorite(c: Chosen, favorite: Boolean) {
         val s = current() ?: return
-        run({ diary.gateway.setFavoriteItem(s.context.familyId, s.memberId, c.kind, c.id, favorite) }) { refreshQuick() }
+        run({ diary.gateway.setFavoriteItem(s.context.familyId, s.memberId, c.kind, c.id, favorite) }) {
+            changes.changed()
+            refreshQuick()
+        }
     }
 
     /** CMD-LogFood with the items; the snackbar says what was logged. */
@@ -345,7 +349,8 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
 
     /**
      * The person stays here to add more (prototype AdicionarAlimento `registrado`, as the web): the logged items leave the
-     * chosen ones, the day's summary counts them and the snackbar's "Ver diário" goes back.
+     * chosen ones, the day's summary counts them and the snackbar's "Ver diário" opens the diary of that day, also when the
+     * person came from a recipe.
      */
     private fun done(s: State, count: Int, name: String?, logged: List<Chosen> = emptyList()) {
         changes.changed()
@@ -353,6 +358,8 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
         update { it.copy(chosen = it.chosen.filterNot { c -> logged.any { l -> l.key == c.key } }, tab = Tab.Recent, text = "", search = null) }
         viewModelScope.launch { (diary.day(s.context, s.memberId, s.date) as? MfpResult.Success)?.value?.let { d -> update { it.copy(diary = d) } } }
         refreshQuick()
-        emit(FoodsEffect.Logged(FoodsNotice.Logged(count, name, s.meal)))
+        // The user's own day is the section's root route, so the diary already open keeps its place.
+        val diaryRoute = MfpRoute.Diary(s.memberId.takeIf { it != s.context.memberId }, s.date.takeIf { it != diary.today() }?.toString())
+        emit(FoodsEffect.Logged(FoodsNotice.Logged(count, name, s.meal), diaryRoute))
     }
 }
