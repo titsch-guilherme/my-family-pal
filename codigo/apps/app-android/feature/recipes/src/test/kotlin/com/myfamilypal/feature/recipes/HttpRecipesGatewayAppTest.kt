@@ -5,6 +5,7 @@ import com.myfamilypal.core.config.AppConfig
 import com.myfamilypal.core.config.Environment
 import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.MfpHttpClient
+import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.testing.ContractSchemas
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.feature.recipes.adapters.outbound.HttpRecipesGateway
@@ -46,6 +47,7 @@ class HttpRecipesGatewayAppTest {
                 timeZone = { "America/Sao_Paulo" },
             ),
         ),
+        ReadYourWrites(),
     )
 
     private fun <T> value(r: MfpResult<T>): T = assertIs<MfpResult.Success<T>>(r).value
