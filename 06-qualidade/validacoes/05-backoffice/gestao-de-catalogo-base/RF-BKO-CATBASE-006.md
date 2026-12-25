@@ -51,14 +51,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Aprovar | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-006.test.ts` | Local (Vitest) | E2 | passou |
-| C01 Aprovar | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-006.test.ts` | Local (Vitest) | E4 | passou |
-| C01 Aprovar | admin | mockado | `codigo/apps/web-admin-app/tests/base-catalog.test.tsx` | Local (Vitest) | E3 | passou |
-| C02 Duplicata | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-006.test.ts` | Local (Vitest) | E4 | passou |
-| C02 Duplicata | admin | mockado | `codigo/apps/web-admin-app/tests/base-catalog.test.tsx` | Local (Vitest) | E3 | passou |
-| C03 Sem identificação | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-006.test.ts` | Local (Vitest) | E4 | passou |
-| C03 Sem identificação | admin | mockado | `codigo/apps/web-admin-app/tests/base-catalog.test.tsx` | Local (Vitest) | E3 | passou |
+| C01 Aprovar | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-006.test.ts` | Local (Vitest) | E5 | passou |
+| C01 Aprovar | admin | mockado | `codigo/apps/web-admin-app/tests/base-catalog.test.tsx` | Local (Vitest) | E5 | passou |
+| C02 Duplicata | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-006.test.ts` | Local (Vitest) | E5 | passou |
+| C02 Duplicata | admin | mockado | `codigo/apps/web-admin-app/tests/base-catalog.test.tsx` | Local (Vitest) | E5 | passou |
+| C03 Sem identificação | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-006.test.ts` | Local (Vitest) | E5 | passou |
+| C03 Sem identificação | admin | mockado | `codigo/apps/web-admin-app/tests/base-catalog.test.tsx` | Local (Vitest) | E5 | passou |
 | C03 Sem identificação | admin | screenshot (Chromium, captura `bko-catalogo-sugestoes`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
-| C04 Em lote | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-006.test.ts` | Local (Vitest) | E4 | passou |
+| C04 Em lote | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-006.test.ts` | Local (Vitest) | E5 | passou |
 | C04 Em lote | admin | — | N/A — a aprovação em lote é pelo MCP; a tela decide uma sugestão por vez | — | — | N/A |
 
 ## 2. Execuções
@@ -71,6 +71,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-25 | `15d0ba248` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#652; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E3 | 2026-12-25 | `60572771a` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#678; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E4 | 2026-12-25 | `d70d5cc38` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#711; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E5 | 2026-12-25 | `e314aee76` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#718; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 

@@ -74,7 +74,8 @@ describe('RF-BKO-CATBASE-006: o que entra na fila de sugestões', () => {
     const client = {
       send: async ({ input }: { input: { TableName: string; Key: { SK: string } } }) => {
         keys.push([input.TableName, input.Key]);
-        return input.Key.SK === `FOOD#off-${ID.padStart(14, '0')}` ? { Item: { SK: input.Key.SK } } : {};
+        const active = { [`FOOD#off-${ID.padStart(14, '0')}`]: true, 'FOOD#off-00078000000024': false }[input.Key.SK];
+        return active === undefined ? {} : { Item: { SK: input.Key.SK, data: { active } } };
       },
     };
     const collect = collectSuggestion({ store, catalog: new OwnersWithBrands(catalog, client as never, 'branded'), suggestions, clock: { now: () => NOW } });
@@ -86,6 +87,7 @@ describe('RF-BKO-CATBASE-006: o que entra na fila de sugestões', () => {
     for (const barcode of [ID.padStart(12, '0'), CODE, ID.padStart(14, '0')]) expect(await register(barcode)).toBe(false);
     // One read for all the lengths of a code.
     expect(keys).toEqual(Array(3).fill(['branded', { PK: 'CATALOG#open-food-facts#17', SK: 'FOOD#off-00078000000017' }]));
+    // This one left the load.
     expect(await register('0078000000024')).toBe(true);
     expect(suggestions.suggestions.size).toBe(1);
   });
@@ -142,7 +144,7 @@ describe('RF-BKO-CATBASE-006: revisar as sugestões', () => {
 
   it('C02: o código de um produto de marca não vira item, e a sugestão sai da fila como repetida dele', async () => {
     const product = `off-${ID.padStart(14, '0')}`;
-    const client = { send: async ({ input }: { input: { Key: { SK: string } } }) => (input.Key.SK === `FOOD#${product}` ? { Item: { SK: input.Key.SK } } : {}) };
+    const client = { send: async ({ input }: { input: { Key: { SK: string } } }) => (input.Key.SK === `FOOD#${product}` ? { Item: { SK: input.Key.SK, data: { active: true } } } : {}) };
     const { register, command, confirm, catalog, suggestions } = setUp((base) => new OwnersWithBrands(base, client as never, 'branded'));
     await register(); // Before the product was loaded.
     const size = catalog.items.size;

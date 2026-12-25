@@ -11,7 +11,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
 import type { ActivityLevel, ProfileField, Suggestion, SuggestionHealthWrites, SuggestionParams, Targets, TargetsInput, WeightGoal } from '../../../../domain/diary.ts';
-import { ACTIVITY_LEVELS, NUTRITION_GOALS } from '../../../../domain/reference-names.generated.ts';
+import { ACTIVITY_LEVELS } from '../../../../domain/reference-names.generated.ts';
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
 import { lower, num, percent } from '../format.ts';
@@ -19,11 +19,9 @@ import { t } from '../texts.ts';
 import { useFoodAction } from '../use-foods.ts';
 import { shownWeight, storedWeight, useFoodUnits, weightUnitLabel } from '../food-units.ts';
 import { kcal } from './diary-format.ts';
-import { useDiaryParams, useRememberSavedTargets } from './use-diary.ts';
+import { goalOf, useDiaryParams, useRememberSavedTargets, useSuggestionPrefill } from './use-diary.ts';
 
-const GOAL_IDS: Readonly<Record<WeightGoal, string>> = { lose: 'lose-weight', maintain: 'maintain-weight', gain: 'gain-weight' };
 const GOALS: readonly WeightGoal[] = ['lose', 'maintain', 'gain'];
-const goalOf = (goal: WeightGoal) => NUTRITION_GOALS.find((g) => g.id === GOAL_IDS[goal])!;
 /** The catalog spells the level `very-active`; the contract, `very_active`. */
 const levelOf = (id: string) => id.replace('-', '_') as ActivityLevel;
 const levelName = (level: ActivityLevel) => ACTIVITY_LEVELS.find((a) => levelOf(a.id) === level)?.[uiLocale()] ?? level;
@@ -71,11 +69,7 @@ export function TargetsSuggestPage() {
   const [birthDate, setBirthDate] = useState('');
   const dependent = params.member?.kind === 'dependent';
 
-  const prefillQuery = useQuery({
-    queryKey: ['foods', context?.familyId ?? '', 'suggestion', memberId, 'prefill'],
-    queryFn: ({ signal }) => gateway.calculateSuggestedMacroTargets(context!.familyId, memberId, {}, { signal }),
-    enabled: !!context && !!memberId && !dependent,
-  });
+  const prefillQuery = useSuggestionPrefill(context?.familyId, memberId, !dependent);
   const prefill = prefillQuery.data?.prefill;
   // The saved name of the weight goal comes from the health area's goal query; without it, the default name (option B).
   const goalTitleQuery = useQuery({

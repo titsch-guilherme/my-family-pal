@@ -4,7 +4,7 @@ import { sameValue } from '@mfp/admin-kit/core';
 import { DomainError, NotFoundError } from '@mfp/service-kit/errors';
 import { restrictionWarnings } from '../domain/diary.ts';
 import type { MemberRestrictions } from '../domain/member-data.ts';
-import type { MenuMeal, WeeklyMenu } from '../domain/menu.ts';
+import type { FoodMenuMeals, MenuMeal, WeeklyMenu } from '../domain/menu.ts';
 import type { Recipe } from '../domain/recipe.ts';
 import { mirrorOf, type Change, type Described, type ReadOf } from './admin-mirror.ts';
 import { MEAL_NAMES, dayInWords } from './admin-texts.ts';
@@ -27,8 +27,10 @@ const describeGeneration = ({ before, after }: Change<WeeklyMenu>): Described =>
 /** What the app warns about before a swap. Whose restriction it is, and which, stays out: the trail keeps no health data. */
 const swapWarnings = ({ meal, recipe }: MenuMeal, readOf: ReadOf): string[] => {
   const chosen = readOf<Recipe>('recipe').find((r) => r.recipeId === recipe.recipeId);
+  const marked = readOf<FoodMenuMeals>('foodmeals').some((food) => food.foodId === recipe.recipeId && food.meals.includes(meal));
   return [
     ...(chosen && !chosen.meals.includes(meal) ? [`A receita não é indicada para ${MEAL_NAMES[meal]}.`] : []),
+    ...(recipe.food && !marked ? [`O alimento não está marcado para ${MEAL_NAMES[meal]}.`] : []),
     ...(readOf<MemberRestrictions>('restrictions').some((r) => restrictionWarnings(recipe, r).length > 0) ? [`${recipe.food ? 'O alimento' : 'A receita'} não combina com a restrição alimentar de alguém da família.`] : []),
   ];
 };
@@ -74,9 +76,17 @@ const refuseUnknownRecipe = (error: unknown): never => {
   throw error;
 };
 
+/** The marks of a food of the menu (RF-ALI-ALIMENTO-019), which only the effect needs: the family's command does not read them. */
+const readMarks = async ({ store }: MenuDeps, { familyId, recipeId }: UpdateMenuMealBody): Promise<void> => {
+  if (recipeId) await store.get<FoodMenuMeals>(familyId, 'foodmeals', recipeId);
+};
+
 export const adminMenuCommands = (deps: MenuDeps) => ({
   generateWeeklyMenu: mirrorOf<MenuDeps, GenerateWeeklyMenuBody, WeeklyMenu>(deps, 'menu', (d) => menuCommands(d).generateWeeklyMenu, describeGeneration),
-  updateMenuMeal: mirrorOf<MenuDeps, UpdateMenuMealBody, WeeklyMenu>(deps, 'menu', (d) => (envelope, body) => menuCommands(d).updateMenuMeal(envelope, body).catch(refuseUnknownRecipe), describeMeal),
+  updateMenuMeal: mirrorOf<MenuDeps, UpdateMenuMealBody, WeeklyMenu>(deps, 'menu', (d) => async (envelope, body) => {
+    await readMarks(d, body);
+    return menuCommands(d).updateMenuMeal(envelope, body).catch(refuseUnknownRecipe);
+  }, describeMeal),
 });
 
 export type AdminMenuCommands = ReturnType<typeof adminMenuCommands>;

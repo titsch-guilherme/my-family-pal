@@ -71,7 +71,8 @@ export function FoodDetailPage() {
   );
   const measures = f.measures;
   const defaultMeasure = defaultMeasureOf(f);
-  const already = action.error === 'already-in-family';
+  // RF-ALI-ALIMENTO-004 C02: known from the read; the refusal covers a copy made by someone else meanwhile.
+  const already = f.inFamily === true || action.error === 'already-in-family';
 
   const addToFamily = async () => {
     const choice = chosen && chosen !== defaultMeasure?.measureId ? choiceMeasure(f, chosen) : undefined;
