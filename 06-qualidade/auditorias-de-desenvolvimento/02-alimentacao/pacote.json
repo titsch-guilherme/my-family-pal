@@ -518,10 +518,10 @@
     "TEXTO:menu.dietFor": "41a07f838ab66004",
     "TEXTO:menu.noRestrictionsAtTable": "cc497dcc3d32e7fa",
     "TEXTO:menu.withoutFor": "397fcee7594484c9",
-    "TEXTO:diary.partialItemOf": "0bdd3a41a670a167",
-    "TEXTO:diary.partialItemsMany": "e53a2551c2abee1a",
-    "TEXTO:diary.partialItemsOf": "0b5467239b385832",
-    "TEXTO:addFood.overline": "513866cd1bda88ba",
+    "TEXTO:diary.partialItemOf": "f5aba7110243af36",
+    "TEXTO:diary.partialItemsMany": "e5f4736b360a448a",
+    "TEXTO:diary.partialItemsOf": "122fb603b99640af",
+    "TEXTO:addFood.overline": "8353aabad1b1f3cd",
     "TEXTO:assessment.birthDate": "a7f195dd92244e1f",
     "TEXTO:assessment.female": "564c091327ca2138",
     "TEXTO:assessment.male": "179d7046f6c96c16",
@@ -6052,6 +6052,42 @@
       "sha": "0bd136df2",
       "de": "8c9fcfb30e78faa4",
       "para": "30e0a66ab42026ca"
+    },
+    {
+      "item": "TEXTO:addFood.overline",
+      "classe": "mecanica",
+      "ref": "DIV-1960",
+      "em": "2026-12-25T05:02:20",
+      "sha": "c1c2e7fbf",
+      "de": "513866cd1bda88ba",
+      "para": "8353aabad1b1f3cd"
+    },
+    {
+      "item": "TEXTO:diary.partialItemOf",
+      "classe": "mecanica",
+      "ref": "DIV-1960",
+      "em": "2026-12-25T05:02:22",
+      "sha": "c1c2e7fbf",
+      "de": "0bdd3a41a670a167",
+      "para": "f5aba7110243af36"
+    },
+    {
+      "item": "TEXTO:diary.partialItemsMany",
+      "classe": "mecanica",
+      "ref": "DIV-1960",
+      "em": "2026-12-25T05:02:23",
+      "sha": "c1c2e7fbf",
+      "de": "e53a2551c2abee1a",
+      "para": "e5f4736b360a448a"
+    },
+    {
+      "item": "TEXTO:diary.partialItemsOf",
+      "classe": "mecanica",
+      "ref": "DIV-1960",
+      "em": "2026-12-25T05:02:25",
+      "sha": "c1c2e7fbf",
+      "de": "0b5467239b385832",
+      "para": "122fb603b99640af"
     }
   ]
 }

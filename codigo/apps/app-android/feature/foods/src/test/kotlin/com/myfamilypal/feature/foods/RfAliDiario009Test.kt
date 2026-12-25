@@ -21,6 +21,19 @@ class RfAliDiario009Test : FoodsScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-DIARIO-009) C01 Desmarcar tira dos favoritos na hora`() {
+        s.add()
+        s.click("Favoritos")
+        s.click("Pão italiano")
+        s.tap("Tirar dos favoritos")
+        // The heart of the open item follows the read made after the command (DIV-1625).
+        assertTrue(s.hasLabel("Marcar como favorito"))
+        s.tap("Voltar")
+        s.click("Favoritos")
+        s.absent("Pão italiano")
+    }
+
+    @Test
     fun `(RF-ALI-DIARIO-009) C02 Recentes`() {
         s.add()
         s.exists("Recentes")

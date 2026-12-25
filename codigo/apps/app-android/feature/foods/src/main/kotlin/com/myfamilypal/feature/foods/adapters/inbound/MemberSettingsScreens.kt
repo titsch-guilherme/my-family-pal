@@ -110,7 +110,7 @@ private fun TargetsSplit(t: Targets) {
 @Composable
 private fun BigKcal(value: Double) {
     Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        BigNumber(DiaryFormat.kcal(value))
+        Text(DiaryFormat.kcal(value), color = MfpTheme.colors.textPrimary, fontSize = 34.sp, fontWeight = FontWeight.Bold, lineHeight = 38.sp)
         Text("kcal", Modifier.padding(bottom = 5.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
     }
 }
@@ -259,7 +259,7 @@ private fun TargetsForm(title: String, s: MemberData<MemberTargets>, busy: Boole
     FoodsFrame(
         title = title,
         snackbar = snackbar,
-        dock = { MfpActionDock(nutri = true) { MfpButton(stringResource(R.string.common_save), ::save, Modifier.fillMaxWidth(), enabled = !(percentMode && sum != 100), busy = busy) } },
+        dock = { MfpActionDock { MfpButton(stringResource(R.string.common_save), ::save, Modifier.fillMaxWidth(), enabled = !(percentMode && sum != 100), busy = busy) } },
     ) {
         TargetsBanner(s)
         MfpSegmentedControl(
@@ -394,7 +394,7 @@ private fun RestrictionsEdit(
         state,
         snackbar,
         viewModel::retry,
-        dock = { s -> MfpActionDock(nutri = true) { MfpButton(stringResource(R.string.common_save), { onSave(s.data) }, Modifier.fillMaxWidth(), enabled = changed(s.data), busy = busy) } },
+        dock = { s -> MfpActionDock { MfpButton(stringResource(R.string.common_save), { onSave(s.data) }, Modifier.fillMaxWidth(), enabled = changed(s.data), busy = busy) } },
     ) { s ->
         RestrictionsBanner(s)
         content(s)

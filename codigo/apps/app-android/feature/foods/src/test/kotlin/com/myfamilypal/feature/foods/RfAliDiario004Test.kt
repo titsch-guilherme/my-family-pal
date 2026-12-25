@@ -60,6 +60,11 @@ class RfAliDiario004Test : FoodsScreenTest() {
         s.exists("Desligar lanterna")
         s.click("Desligar lanterna")
         assertFalse(s.world.reader.torch)
+        // Once offered it stays: the button does not come and go while the light changes.
+        s.world.reader.lowLight(false)
+        s.idle()
+        s.exists("Aponte para o código de barras")
+        s.exists("Lanterna")
     }
 
     @Test
