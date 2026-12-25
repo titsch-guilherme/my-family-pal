@@ -13210,42 +13210,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-antiga-compact-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-antiga-compact-escuro-nativo.png",
-      "ssim": 0.4301,
-      "layout": 0.8878,
-      "cor": 0.815,
-      "conteudo": 0.9656,
-      "aderencia": 0.6444,
-      "deslocamento": -4,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.1854,
-          "x": 0.062,
-          "y": 0.687,
-          "w": 0.903,
-          "h": 0.294
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0471,
-          "x": 0.369,
-          "y": 0.071,
-          "w": 0.595,
-          "h": 0.161
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0213,
-          "x": 0.39,
-          "y": 0.384,
-          "w": 0.533,
-          "h": 0.066
-        }
-      ],
+      "ssim": 0.9925,
+      "layout": 1,
+      "cor": 0.9965,
+      "conteudo": 0.6939,
+      "aderencia": 0.9956,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:53:24"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:49:32"
     },
     {
       "arquivo": "and-meta-nutricional-antiga-compact-nativo.png",
@@ -13258,42 +13233,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-antiga-compact-light-and.png",
       "diff_img": "diff-and-meta-nutricional-antiga-compact-nativo.png",
-      "ssim": 0.3768,
-      "layout": 0.842,
-      "cor": 0.986,
-      "conteudo": 0.9372,
-      "aderencia": 0.6382,
-      "deslocamento": 44,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.1006,
-          "x": 0.308,
-          "y": 0.028,
-          "w": 0.677,
-          "h": 0.322
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0879,
-          "x": 0.062,
-          "y": 0.673,
-          "w": 0.923,
-          "h": 0.142
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0741,
-          "x": 0.062,
-          "y": 0.815,
-          "w": 0.923,
-          "h": 0.085
-        }
-      ],
+      "ssim": 0.9898,
+      "layout": 1,
+      "cor": 0.9991,
+      "conteudo": 0.6508,
+      "aderencia": 0.9947,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:53:26"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:49:33"
     },
     {
       "arquivo": "and-meta-nutricional-antiga-expanded-escuro-nativo.png",
@@ -13306,34 +13256,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-antiga-expanded-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-antiga-expanded-escuro-nativo.png",
-      "ssim": 0.5422,
-      "layout": 0.8522,
-      "cor": 0.8305,
-      "conteudo": 0.6167,
-      "aderencia": 0.6929,
+      "ssim": 0.9613,
+      "layout": 1,
+      "cor": 0.9968,
+      "conteudo": 0.4495,
+      "aderencia": 0.98,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.1271,
-          "x": 0.313,
-          "y": 0.073,
-          "w": 0.594,
-          "h": 0.313
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0605,
-          "x": 0.492,
-          "y": 0.615,
-          "w": 0.414,
-          "h": 0.26
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:53:27"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:49:34"
     },
     {
       "arquivo": "and-meta-nutricional-antiga-expanded-nativo.png",
@@ -13346,34 +13279,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-antiga-expanded-light-and.png",
       "diff_img": "diff-and-meta-nutricional-antiga-expanded-nativo.png",
-      "ssim": 0.5026,
-      "layout": 0.8339,
-      "cor": 0.9946,
-      "conteudo": 0.5715,
-      "aderencia": 0.7004,
-      "deslocamento": -8,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.1313,
-          "x": 0.297,
-          "y": 0.094,
-          "w": 0.602,
-          "h": 0.302
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0394,
-          "x": 0.625,
-          "y": 0.688,
-          "w": 0.273,
-          "h": 0.177
-        }
-      ],
+      "ssim": 0.9563,
+      "layout": 1,
+      "cor": 0.9994,
+      "conteudo": 0.4178,
+      "aderencia": 0.978,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:53:28"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:49:36"
     },
     {
       "arquivo": "and-meta-nutricional-antiga-large-escuro-nativo.png",
@@ -13386,34 +13302,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-antiga-large-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-antiga-large-escuro-nativo.png",
-      "ssim": 0.5784,
-      "layout": 0.859,
-      "cor": 0.8703,
-      "conteudo": 0.4292,
-      "aderencia": 0.721,
+      "ssim": 0.9487,
+      "layout": 0.9965,
+      "cor": 0.9778,
+      "conteudo": 0.3209,
+      "aderencia": 0.9689,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0772,
-          "x": 0.45,
-          "y": 0.062,
-          "w": 0.422,
-          "h": 0.267
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0367,
-          "x": 0.578,
-          "y": 0.524,
-          "w": 0.294,
-          "h": 0.222
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:53:30"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:49:37"
     },
     {
       "arquivo": "and-meta-nutricional-antiga-large-nativo.png",
@@ -13426,26 +13325,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-antiga-large-light-and.png",
       "diff_img": "diff-and-meta-nutricional-antiga-large-nativo.png",
-      "ssim": 0.5379,
-      "layout": 0.8345,
-      "cor": 0.9957,
-      "conteudo": 0.4069,
-      "aderencia": 0.7185,
-      "deslocamento": -4,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.0777,
-          "x": 0.439,
-          "y": 0.076,
-          "w": 0.428,
-          "h": 0.258
-        }
-      ],
+      "ssim": 0.9399,
+      "layout": 0.9926,
+      "cor": 0.9993,
+      "conteudo": 0.2973,
+      "aderencia": 0.9676,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:53:32"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:49:38"
     },
     {
       "arquivo": "and-meta-nutricional-antiga-medium-escuro-nativo.png",
@@ -13458,42 +13348,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-antiga-medium-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-antiga-medium-escuro-nativo.png",
-      "ssim": 0.5594,
-      "layout": 0.8345,
-      "cor": 0.8465,
-      "conteudo": 0.8706,
-      "aderencia": 0.6993,
+      "ssim": 0.9898,
+      "layout": 1,
+      "cor": 0.9966,
+      "conteudo": 0.5655,
+      "aderencia": 0.9942,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.2042,
-          "x": 0.154,
-          "y": 0.665,
-          "w": 0.807,
-          "h": 0.314
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.1087,
-          "x": 0.356,
-          "y": 0.067,
-          "w": 0.605,
-          "h": 0.266
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0255,
-          "x": 0.356,
-          "y": 0.361,
-          "w": 0.57,
-          "h": 0.057
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:53:33"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:49:40"
     },
     {
       "arquivo": "and-meta-nutricional-antiga-medium-nativo.png",
@@ -13506,50 +13371,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-antiga-medium-light-and.png",
       "diff_img": "diff-and-meta-nutricional-antiga-medium-nativo.png",
-      "ssim": 0.491,
-      "layout": 0.7335,
-      "cor": 0.9948,
-      "conteudo": 0.816,
-      "aderencia": 0.6645,
+      "ssim": 0.9883,
+      "layout": 1,
+      "cor": 0.9993,
+      "conteudo": 0.5316,
+      "aderencia": 0.994,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.1724,
-          "x": 0.142,
-          "y": 0.77,
-          "w": 0.831,
-          "h": 0.228
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.1161,
-          "x": 0.32,
-          "y": 0.076,
-          "w": 0.653,
-          "h": 0.276
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0729,
-          "x": 0.142,
-          "y": 0.637,
-          "w": 0.831,
-          "h": 0.133
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0255,
-          "x": 0.356,
-          "y": 0.361,
-          "w": 0.57,
-          "h": 0.057
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:53:34"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:49:41"
     },
     {
       "arquivo": "and-meta-nutricional-dependente-compact-escuro-nativo.png",
@@ -13562,26 +13394,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-dependente-compact-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-dependente-compact-escuro-nativo.png",
-      "ssim": 0.7632,
-      "layout": 0.9792,
-      "cor": 0.9711,
-      "conteudo": 0.748,
-      "aderencia": 0.8696,
+      "ssim": 0.9741,
+      "layout": 1,
+      "cor": 0.996,
+      "conteudo": 0.7113,
+      "aderencia": 0.9862,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0299,
-          "x": 0.082,
-          "y": 0.673,
-          "w": 0.841,
-          "h": 0.057
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "f1f7abd1",
-      "comparado_em": "2026-12-24T14:14:38"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:49:42"
     },
     {
       "arquivo": "and-meta-nutricional-dependente-compact-nativo.png",
@@ -13594,26 +13417,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-dependente-compact-light-and.png",
       "diff_img": "diff-and-meta-nutricional-dependente-compact-nativo.png",
-      "ssim": 0.7374,
-      "layout": 0.9746,
-      "cor": 0.9838,
-      "conteudo": 0.6884,
-      "aderencia": 0.8579,
+      "ssim": 0.9638,
+      "layout": 1,
+      "cor": 0.9985,
+      "conteudo": 0.661,
+      "aderencia": 0.9816,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0325,
-          "x": 0.062,
-          "y": 0.673,
-          "w": 0.923,
-          "h": 0.057
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "f1f7abd1",
-      "comparado_em": "2026-12-24T14:14:40"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:49:44"
     },
     {
       "arquivo": "and-meta-nutricional-dependente-expanded-escuro-nativo.png",
@@ -13626,42 +13440,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-dependente-expanded-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-dependente-expanded-escuro-nativo.png",
-      "ssim": 0.6343,
-      "layout": 0.909,
-      "cor": 0.9329,
-      "conteudo": 0.567,
-      "aderencia": 0.7764,
+      "ssim": 0.9803,
+      "layout": 1,
+      "cor": 0.998,
+      "conteudo": 0.4167,
+      "aderencia": 0.9897,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0477,
-          "x": 0.172,
-          "y": 0.521,
-          "w": 0.742,
-          "h": 0.156
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0353,
-          "x": 0.102,
-          "y": 0.896,
-          "w": 0.586,
-          "h": 0.073
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0254,
-          "x": 0.539,
-          "y": 0.417,
-          "w": 0.375,
-          "h": 0.104
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "f1f7abd1",
-      "comparado_em": "2026-12-24T14:14:41"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:49:45"
     },
     {
       "arquivo": "and-meta-nutricional-dependente-expanded-nativo.png",
@@ -13674,42 +13463,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-dependente-expanded-light-and.png",
       "diff_img": "diff-and-meta-nutricional-dependente-expanded-nativo.png",
-      "ssim": 0.5919,
-      "layout": 0.8939,
-      "cor": 0.9346,
-      "conteudo": 0.5195,
-      "aderencia": 0.751,
+      "ssim": 0.9696,
+      "layout": 1,
+      "cor": 0.9987,
+      "conteudo": 0.354,
+      "aderencia": 0.9845,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0433,
-          "x": 0.172,
-          "y": 0.521,
-          "w": 0.734,
-          "h": 0.156
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0367,
-          "x": 0.094,
-          "y": 0.896,
-          "w": 0.594,
-          "h": 0.073
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0295,
-          "x": 0.523,
-          "y": 0.406,
-          "w": 0.383,
-          "h": 0.115
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "f1f7abd1",
-      "comparado_em": "2026-12-24T14:14:42"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:49:46"
     },
     {
       "arquivo": "and-meta-nutricional-dependente-large-escuro-nativo.png",
@@ -13722,34 +13486,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-dependente-large-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-dependente-large-escuro-nativo.png",
-      "ssim": 0.6471,
-      "layout": 0.9019,
-      "cor": 0.918,
-      "conteudo": 0.4142,
-      "aderencia": 0.7777,
+      "ssim": 0.9641,
+      "layout": 0.9963,
+      "cor": 0.9775,
+      "conteudo": 0.3024,
+      "aderencia": 0.9764,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0289,
-          "x": 0.35,
-          "y": 0.444,
-          "w": 0.528,
-          "h": 0.133
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0285,
-          "x": 0.239,
-          "y": 0.907,
-          "w": 0.539,
-          "h": 0.062
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "f1f7abd1",
-      "comparado_em": "2026-12-24T14:14:44"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:49:48"
     },
     {
       "arquivo": "and-meta-nutricional-dependente-large-nativo.png",
@@ -13762,34 +13509,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-dependente-large-light-and.png",
       "diff_img": "diff-and-meta-nutricional-dependente-large-nativo.png",
-      "ssim": 0.6079,
-      "layout": 0.8648,
-      "cor": 0.9292,
-      "conteudo": 0.3819,
-      "aderencia": 0.7492,
+      "ssim": 0.9489,
+      "layout": 0.9915,
+      "cor": 0.9985,
+      "conteudo": 0.2604,
+      "aderencia": 0.9716,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0431,
-          "x": 0.233,
-          "y": 0.907,
-          "w": 0.544,
-          "h": 0.089
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0263,
-          "x": 0.35,
-          "y": 0.444,
-          "w": 0.522,
-          "h": 0.133
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "f1f7abd1",
-      "comparado_em": "2026-12-24T14:14:45"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:49:49"
     },
     {
       "arquivo": "and-meta-nutricional-dependente-medium-escuro-nativo.png",
@@ -13802,34 +13532,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-dependente-medium-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-dependente-medium-escuro-nativo.png",
-      "ssim": 0.6272,
-      "layout": 0.9387,
-      "cor": 0.968,
-      "conteudo": 0.6344,
-      "aderencia": 0.7888,
+      "ssim": 0.9745,
+      "layout": 1,
+      "cor": 0.9923,
+      "conteudo": 0.5058,
+      "aderencia": 0.9857,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0393,
-          "x": 0.154,
-          "y": 0.551,
-          "w": 0.795,
-          "h": 0.067
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0227,
-          "x": 0.558,
-          "y": 0.38,
-          "w": 0.392,
-          "h": 0.076
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "f1f7abd1",
-      "comparado_em": "2026-12-24T14:14:47"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:49:51"
     },
     {
       "arquivo": "and-meta-nutricional-dependente-medium-nativo.png",
@@ -13842,42 +13555,201 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-dependente-medium-light-and.png",
       "diff_img": "diff-and-meta-nutricional-dependente-medium-nativo.png",
-      "ssim": 0.5967,
-      "layout": 0.912,
-      "cor": 0.9682,
-      "conteudo": 0.5833,
-      "aderencia": 0.7656,
+      "ssim": 0.9588,
+      "layout": 1,
+      "cor": 0.9987,
+      "conteudo": 0.4219,
+      "aderencia": 0.9791,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0411,
-          "x": 0.142,
-          "y": 0.513,
-          "w": 0.855,
-          "h": 0.105
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0302,
-          "x": 0.142,
-          "y": 0.903,
-          "w": 0.368,
-          "h": 0.095
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0229,
-          "x": 0.57,
-          "y": 0.371,
-          "w": 0.427,
-          "h": 0.076
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "f1f7abd1",
-      "comparado_em": "2026-12-24T14:14:48"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:49:52"
+    },
+    {
+      "arquivo": "and-meta-nutricional-dia-a-dia-compact-escuro-nativo.png",
+      "plataforma": "and",
+      "roteiro": "meta-nutricional-dia-a-dia",
+      "tela": "MetaNutricional",
+      "estado": "diaADia",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
+      "prototipo_img": "proto-MetaNutricional-diaADia-compact-dark-and.png",
+      "diff_img": "diff-and-meta-nutricional-dia-a-dia-compact-escuro-nativo.png",
+      "ssim": 0.9857,
+      "layout": 1,
+      "cor": 0.9972,
+      "conteudo": 0.4182,
+      "aderencia": 0.9923,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:49:53"
+    },
+    {
+      "arquivo": "and-meta-nutricional-dia-a-dia-compact-nativo.png",
+      "plataforma": "and",
+      "roteiro": "meta-nutricional-dia-a-dia",
+      "tela": "MetaNutricional",
+      "estado": "diaADia",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
+      "prototipo_img": "proto-MetaNutricional-diaADia-compact-light-and.png",
+      "diff_img": "diff-and-meta-nutricional-dia-a-dia-compact-nativo.png",
+      "ssim": 0.983,
+      "layout": 1,
+      "cor": 0.9968,
+      "conteudo": 0.4071,
+      "aderencia": 0.9909,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:49:55"
+    },
+    {
+      "arquivo": "and-meta-nutricional-dia-a-dia-expanded-escuro-nativo.png",
+      "plataforma": "and",
+      "roteiro": "meta-nutricional-dia-a-dia",
+      "tela": "MetaNutricional",
+      "estado": "diaADia",
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
+      "prototipo_img": "proto-MetaNutricional-diaADia-expanded-dark-and.png",
+      "diff_img": "diff-and-meta-nutricional-dia-a-dia-expanded-escuro-nativo.png",
+      "ssim": 0.9907,
+      "layout": 1,
+      "cor": 0.9984,
+      "conteudo": 0.2875,
+      "aderencia": 0.995,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:49:56"
+    },
+    {
+      "arquivo": "and-meta-nutricional-dia-a-dia-expanded-nativo.png",
+      "plataforma": "and",
+      "roteiro": "meta-nutricional-dia-a-dia",
+      "tela": "MetaNutricional",
+      "estado": "diaADia",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
+      "prototipo_img": "proto-MetaNutricional-diaADia-expanded-light-and.png",
+      "diff_img": "diff-and-meta-nutricional-dia-a-dia-expanded-nativo.png",
+      "ssim": 0.9891,
+      "layout": 1,
+      "cor": 0.9982,
+      "conteudo": 0.301,
+      "aderencia": 0.9942,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:49:57"
+    },
+    {
+      "arquivo": "and-meta-nutricional-dia-a-dia-large-escuro-nativo.png",
+      "plataforma": "and",
+      "roteiro": "meta-nutricional-dia-a-dia",
+      "tela": "MetaNutricional",
+      "estado": "diaADia",
+      "tamanho": "large",
+      "tema": "escuro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
+      "prototipo_img": "proto-MetaNutricional-diaADia-large-dark-and.png",
+      "diff_img": "diff-and-meta-nutricional-dia-a-dia-large-escuro-nativo.png",
+      "ssim": 0.9663,
+      "layout": 0.995,
+      "cor": 0.9737,
+      "conteudo": 0.2226,
+      "aderencia": 0.9764,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:49:59"
+    },
+    {
+      "arquivo": "and-meta-nutricional-dia-a-dia-large-nativo.png",
+      "plataforma": "and",
+      "roteiro": "meta-nutricional-dia-a-dia",
+      "tela": "MetaNutricional",
+      "estado": "diaADia",
+      "tamanho": "large",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
+      "prototipo_img": "proto-MetaNutricional-diaADia-large-light-and.png",
+      "diff_img": "diff-and-meta-nutricional-dia-a-dia-large-nativo.png",
+      "ssim": 0.9613,
+      "layout": 0.9903,
+      "cor": 0.9988,
+      "conteudo": 0.2265,
+      "aderencia": 0.9775,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:00"
+    },
+    {
+      "arquivo": "and-meta-nutricional-dia-a-dia-medium-escuro-nativo.png",
+      "plataforma": "and",
+      "roteiro": "meta-nutricional-dia-a-dia",
+      "tela": "MetaNutricional",
+      "estado": "diaADia",
+      "tamanho": "medium",
+      "tema": "escuro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
+      "prototipo_img": "proto-MetaNutricional-diaADia-medium-dark-and.png",
+      "diff_img": "diff-and-meta-nutricional-dia-a-dia-medium-escuro-nativo.png",
+      "ssim": 0.9864,
+      "layout": 1,
+      "cor": 0.995,
+      "conteudo": 0.372,
+      "aderencia": 0.9922,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:02"
+    },
+    {
+      "arquivo": "and-meta-nutricional-dia-a-dia-medium-nativo.png",
+      "plataforma": "and",
+      "roteiro": "meta-nutricional-dia-a-dia",
+      "tela": "MetaNutricional",
+      "estado": "diaADia",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
+      "prototipo_img": "proto-MetaNutricional-diaADia-medium-light-and.png",
+      "diff_img": "diff-and-meta-nutricional-dia-a-dia-medium-nativo.png",
+      "ssim": 0.9841,
+      "layout": 1,
+      "cor": 0.9993,
+      "conteudo": 0.3423,
+      "aderencia": 0.9919,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:03"
     },
     {
       "arquivo": "and-meta-nutricional-gramas-compact-escuro-nativo.png",
@@ -13890,26 +13762,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-gramas-compact-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-gramas-compact-escuro-nativo.png",
-      "ssim": 0.6267,
-      "layout": 0.9545,
-      "cor": 0.9762,
-      "conteudo": 0.6819,
-      "aderencia": 0.795,
+      "ssim": 0.9687,
+      "layout": 1,
+      "cor": 0.9957,
+      "conteudo": 0.5753,
+      "aderencia": 0.9835,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0583,
-          "x": 0.082,
-          "y": 0.569,
-          "w": 0.8,
-          "h": 0.114
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:53:47"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:04"
     },
     {
       "arquivo": "and-meta-nutricional-gramas-compact-nativo.png",
@@ -13922,26 +13785,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-gramas-compact-light-and.png",
       "diff_img": "diff-and-meta-nutricional-gramas-compact-nativo.png",
-      "ssim": 0.6063,
-      "layout": 0.9485,
-      "cor": 0.986,
-      "conteudo": 0.6588,
-      "aderencia": 0.7849,
-      "deslocamento": 4,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0561,
-          "x": 0.062,
-          "y": 0.569,
-          "w": 0.821,
-          "h": 0.114
-        }
-      ],
+      "ssim": 0.9573,
+      "layout": 1,
+      "cor": 0.9986,
+      "conteudo": 0.5575,
+      "aderencia": 0.9783,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:53:49"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:06"
     },
     {
       "arquivo": "and-meta-nutricional-gramas-expanded-escuro-nativo.png",
@@ -13954,50 +13808,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-gramas-expanded-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-gramas-expanded-escuro-nativo.png",
-      "ssim": 0.5611,
-      "layout": 0.8268,
-      "cor": 0.9227,
-      "conteudo": 0.5928,
-      "aderencia": 0.7131,
+      "ssim": 0.9763,
+      "layout": 1,
+      "cor": 0.9977,
+      "conteudo": 0.3348,
+      "aderencia": 0.9877,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.1199,
-          "x": 0.164,
-          "y": 0.406,
-          "w": 0.75,
-          "h": 0.271
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0353,
-          "x": 0.102,
-          "y": 0.896,
-          "w": 0.586,
-          "h": 0.073
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0307,
-          "x": 0.539,
-          "y": 0.302,
-          "w": 0.375,
-          "h": 0.104
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0201,
-          "x": 0.352,
-          "y": 0.667,
-          "w": 0.375,
-          "h": 0.073
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:53:50"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:07"
     },
     {
       "arquivo": "and-meta-nutricional-gramas-expanded-nativo.png",
@@ -14010,42 +13831,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-gramas-expanded-light-and.png",
       "diff_img": "diff-and-meta-nutricional-gramas-expanded-nativo.png",
-      "ssim": 0.5187,
-      "layout": 0.8119,
-      "cor": 0.9349,
-      "conteudo": 0.5655,
-      "aderencia": 0.6899,
+      "ssim": 0.9644,
+      "layout": 1,
+      "cor": 0.9987,
+      "conteudo": 0.2976,
+      "aderencia": 0.982,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.1367,
-          "x": 0.172,
-          "y": 0.406,
-          "w": 0.734,
-          "h": 0.333
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0367,
-          "x": 0.094,
-          "y": 0.896,
-          "w": 0.594,
-          "h": 0.073
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0346,
-          "x": 0.523,
-          "y": 0.292,
-          "w": 0.383,
-          "h": 0.115
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:53:51"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:08"
     },
     {
       "arquivo": "and-meta-nutricional-gramas-large-escuro-nativo.png",
@@ -14058,34 +13854,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-gramas-large-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-gramas-large-escuro-nativo.png",
-      "ssim": 0.5844,
-      "layout": 0.834,
-      "cor": 0.9054,
-      "conteudo": 0.4298,
-      "aderencia": 0.7235,
+      "ssim": 0.9577,
+      "layout": 0.9956,
+      "cor": 0.9738,
+      "conteudo": 0.2526,
+      "aderencia": 0.9723,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0728,
-          "x": 0.344,
-          "y": 0.347,
-          "w": 0.533,
-          "h": 0.231
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0285,
-          "x": 0.239,
-          "y": 0.907,
-          "w": 0.539,
-          "h": 0.062
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:53:53"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:10"
     },
     {
       "arquivo": "and-meta-nutricional-gramas-large-nativo.png",
@@ -14098,42 +13877,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-gramas-large-light-and.png",
       "diff_img": "diff-and-meta-nutricional-gramas-large-nativo.png",
-      "ssim": 0.5458,
-      "layout": 0.7979,
-      "cor": 0.9293,
-      "conteudo": 0.41,
-      "aderencia": 0.6981,
+      "ssim": 0.9416,
+      "layout": 0.9902,
+      "cor": 0.9984,
+      "conteudo": 0.2261,
+      "aderencia": 0.9676,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.083,
-          "x": 0.35,
-          "y": 0.347,
-          "w": 0.522,
-          "h": 0.284
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0431,
-          "x": 0.233,
-          "y": 0.907,
-          "w": 0.544,
-          "h": 0.089
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.021,
-          "x": 0.6,
-          "y": 0.249,
-          "w": 0.272,
-          "h": 0.098
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:53:54"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:11"
     },
     {
       "arquivo": "and-meta-nutricional-gramas-medium-escuro-nativo.png",
@@ -14146,42 +13900,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-gramas-medium-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-gramas-medium-escuro-nativo.png",
-      "ssim": 0.5621,
-      "layout": 0.8654,
-      "cor": 0.9511,
-      "conteudo": 0.6565,
-      "aderencia": 0.7309,
+      "ssim": 0.9736,
+      "layout": 1,
+      "cor": 0.993,
+      "conteudo": 0.4087,
+      "aderencia": 0.9854,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.1081,
-          "x": 0.154,
-          "y": 0.437,
-          "w": 0.795,
-          "h": 0.181
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.027,
-          "x": 0.273,
-          "y": 0.608,
-          "w": 0.57,
-          "h": 0.067
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0249,
-          "x": 0.558,
-          "y": 0.276,
-          "w": 0.392,
-          "h": 0.095
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:53:56"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:12"
     },
     {
       "arquivo": "and-meta-nutricional-gramas-medium-nativo.png",
@@ -14194,50 +13923,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-gramas-medium-light-and.png",
       "diff_img": "diff-and-meta-nutricional-gramas-medium-nativo.png",
-      "ssim": 0.5096,
-      "layout": 0.8341,
-      "cor": 0.9648,
-      "conteudo": 0.6047,
-      "aderencia": 0.698,
+      "ssim": 0.9612,
+      "layout": 1,
+      "cor": 0.9987,
+      "conteudo": 0.3433,
+      "aderencia": 0.9803,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.1045,
-          "x": 0.142,
-          "y": 0.39,
-          "w": 0.855,
-          "h": 0.228
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0302,
-          "x": 0.142,
-          "y": 0.903,
-          "w": 0.368,
-          "h": 0.095
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0292,
-          "x": 0.57,
-          "y": 0.266,
-          "w": 0.427,
-          "h": 0.105
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0282,
-          "x": 0.273,
-          "y": 0.608,
-          "w": 0.57,
-          "h": 0.067
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:53:57"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:14"
     },
     {
       "arquivo": "and-meta-nutricional-historico-compact-escuro-nativo.png",
@@ -14434,42 +14130,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-outroAdulto-compact-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-outro-adulto-compact-escuro-nativo.png",
-      "ssim": 0.4327,
-      "layout": 0.8392,
-      "cor": 0.9072,
-      "conteudo": 0.8404,
-      "aderencia": 0.6495,
-      "deslocamento": -48,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.1257,
-          "x": 0.082,
-          "y": 0.635,
-          "w": 0.882,
-          "h": 0.142
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0591,
-          "x": 0.082,
-          "y": 0.521,
-          "w": 0.882,
-          "h": 0.114
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0347,
-          "x": 0.082,
-          "y": 0.787,
-          "w": 0.841,
-          "h": 0.057
-        }
-      ],
+      "ssim": 0.992,
+      "layout": 1,
+      "cor": 0.9951,
+      "conteudo": 0.6121,
+      "aderencia": 0.995,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:10"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:15"
     },
     {
       "arquivo": "and-meta-nutricional-outro-adulto-compact-nativo.png",
@@ -14482,50 +14153,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-outroAdulto-compact-light-and.png",
       "diff_img": "diff-and-meta-nutricional-outro-adulto-compact-nativo.png",
-      "ssim": 0.4213,
-      "layout": 0.7884,
-      "cor": 0.9186,
-      "conteudo": 0.7987,
-      "aderencia": 0.6309,
-      "deslocamento": -48,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.1416,
-          "x": 0.062,
-          "y": 0.635,
-          "w": 0.923,
-          "h": 0.152
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0706,
-          "x": 0.062,
-          "y": 0.531,
-          "w": 0.923,
-          "h": 0.104
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0278,
-          "x": 0.226,
-          "y": 0.787,
-          "w": 0.554,
-          "h": 0.057
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0228,
-          "x": 0.718,
-          "y": 0.891,
-          "w": 0.267,
-          "h": 0.104
-        }
-      ],
+      "ssim": 0.9894,
+      "layout": 1,
+      "cor": 0.9979,
+      "conteudo": 0.5387,
+      "aderencia": 0.9943,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:11"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:16"
     },
     {
       "arquivo": "and-meta-nutricional-outro-adulto-expanded-escuro-nativo.png",
@@ -14538,42 +14176,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-outroAdulto-expanded-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-outro-adulto-expanded-escuro-nativo.png",
-      "ssim": 0.5016,
-      "layout": 0.7587,
-      "cor": 0.9597,
-      "conteudo": 0.554,
-      "aderencia": 0.6704,
+      "ssim": 0.994,
+      "layout": 1,
+      "cor": 0.9969,
+      "conteudo": 0.3855,
+      "aderencia": 0.9964,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.1094,
-          "x": 0.172,
-          "y": 0.563,
-          "w": 0.734,
-          "h": 0.219
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0338,
-          "x": 0.313,
-          "y": 0.208,
-          "w": 0.563,
-          "h": 0.073
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0248,
-          "x": 0.5,
-          "y": 0.073,
-          "w": 0.406,
-          "h": 0.073
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:13"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:18"
     },
     {
       "arquivo": "and-meta-nutricional-outro-adulto-expanded-nativo.png",
@@ -14586,34 +14199,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-outroAdulto-expanded-light-and.png",
       "diff_img": "diff-and-meta-nutricional-outro-adulto-expanded-nativo.png",
-      "ssim": 0.4421,
-      "layout": 0.706,
-      "cor": 0.9604,
-      "conteudo": 0.5073,
-      "aderencia": 0.6249,
-      "deslocamento": -48,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.1494,
-          "x": 0.18,
-          "y": 0.521,
-          "w": 0.719,
-          "h": 0.24
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0326,
-          "x": 0.625,
-          "y": 0.885,
-          "w": 0.352,
-          "h": 0.115
-        }
-      ],
+      "ssim": 0.9914,
+      "layout": 1,
+      "cor": 0.9986,
+      "conteudo": 0.3228,
+      "aderencia": 0.9954,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:14"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:19"
     },
     {
       "arquivo": "and-meta-nutricional-outro-adulto-large-escuro-nativo.png",
@@ -14626,34 +14222,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-outroAdulto-large-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-outro-adulto-large-escuro-nativo.png",
-      "ssim": 0.549,
-      "layout": 0.7806,
-      "cor": 0.9518,
-      "conteudo": 0.3926,
-      "aderencia": 0.699,
+      "ssim": 0.9743,
+      "layout": 0.996,
+      "cor": 0.9753,
+      "conteudo": 0.2834,
+      "aderencia": 0.981,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0664,
-          "x": 0.35,
-          "y": 0.48,
-          "w": 0.522,
-          "h": 0.187
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0205,
-          "x": 0.45,
-          "y": 0.178,
-          "w": 0.4,
-          "h": 0.062
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:16"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:21"
     },
     {
       "arquivo": "and-meta-nutricional-outro-adulto-large-nativo.png",
@@ -14666,34 +14245,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-outroAdulto-large-light-and.png",
       "diff_img": "diff-and-meta-nutricional-outro-adulto-large-nativo.png",
-      "ssim": 0.468,
-      "layout": 0.726,
-      "cor": 0.9637,
-      "conteudo": 0.3533,
-      "aderencia": 0.6446,
+      "ssim": 0.965,
+      "layout": 0.9909,
+      "cor": 0.9982,
+      "conteudo": 0.2414,
+      "aderencia": 0.9794,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0546,
-          "x": 0.356,
-          "y": 0.48,
-          "w": 0.511,
-          "h": 0.116
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0205,
-          "x": 0.439,
-          "y": 0.178,
-          "w": 0.417,
-          "h": 0.062
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:17"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:22"
     },
     {
       "arquivo": "and-meta-nutricional-outro-adulto-medium-escuro-nativo.png",
@@ -14706,42 +14268,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-outroAdulto-medium-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-outro-adulto-medium-escuro-nativo.png",
-      "ssim": 0.4683,
-      "layout": 0.8018,
-      "cor": 0.953,
-      "conteudo": 0.7004,
-      "aderencia": 0.6653,
+      "ssim": 0.9857,
+      "layout": 1,
+      "cor": 0.9959,
+      "conteudo": 0.4717,
+      "aderencia": 0.992,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.1471,
-          "x": 0.154,
-          "y": 0.542,
-          "w": 0.807,
-          "h": 0.238
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0249,
-          "x": 0.356,
-          "y": 0.209,
-          "w": 0.582,
-          "h": 0.067
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0219,
-          "x": 0.593,
-          "y": 0.067,
-          "w": 0.368,
-          "h": 0.086
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:18"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:23"
     },
     {
       "arquivo": "and-meta-nutricional-outro-adulto-medium-nativo.png",
@@ -14754,34 +14291,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-outroAdulto-medium-light-and.png",
       "diff_img": "diff-and-meta-nutricional-outro-adulto-medium-nativo.png",
-      "ssim": 0.4453,
-      "layout": 0.7369,
-      "cor": 0.9536,
-      "conteudo": 0.6362,
-      "aderencia": 0.6344,
-      "deslocamento": -48,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.232,
-          "x": 0.142,
-          "y": 0.513,
-          "w": 0.831,
-          "h": 0.314
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0295,
-          "x": 0.665,
-          "y": 0.893,
-          "w": 0.332,
-          "h": 0.105
-        }
-      ],
+      "ssim": 0.9871,
+      "layout": 1,
+      "cor": 0.9987,
+      "conteudo": 0.3769,
+      "aderencia": 0.9933,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:20"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:25"
     },
     {
       "arquivo": "and-meta-nutricional-percentual-compact-escuro-nativo.png",
@@ -14794,26 +14314,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-percentual-compact-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-percentual-compact-escuro-nativo.png",
-      "ssim": 0.6447,
-      "layout": 0.9173,
-      "cor": 0.9476,
-      "conteudo": 0.8257,
-      "aderencia": 0.7871,
-      "deslocamento": 4,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.1115,
-          "x": 0.082,
-          "y": 0.664,
-          "w": 0.841,
-          "h": 0.19
-        }
-      ],
+      "ssim": 0.9683,
+      "layout": 1,
+      "cor": 0.9951,
+      "conteudo": 0.7793,
+      "aderencia": 0.9832,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:21"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:26"
     },
     {
       "arquivo": "and-meta-nutricional-percentual-compact-nativo.png",
@@ -14826,26 +14337,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-percentual-compact-light-and.png",
       "diff_img": "diff-and-meta-nutricional-percentual-compact-nativo.png",
-      "ssim": 0.6341,
-      "layout": 0.9006,
-      "cor": 0.9728,
-      "conteudo": 0.7989,
-      "aderencia": 0.7818,
-      "deslocamento": 4,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.1191,
-          "x": 0.062,
-          "y": 0.616,
-          "w": 0.923,
-          "h": 0.237
-        }
-      ],
+      "ssim": 0.9602,
+      "layout": 1,
+      "cor": 0.9979,
+      "conteudo": 0.7772,
+      "aderencia": 0.9797,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:22"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:27"
     },
     {
       "arquivo": "and-meta-nutricional-percentual-expanded-escuro-nativo.png",
@@ -14858,42 +14360,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-percentual-expanded-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-percentual-expanded-escuro-nativo.png",
-      "ssim": 0.5848,
-      "layout": 0.8703,
-      "cor": 0.9472,
-      "conteudo": 0.6264,
-      "aderencia": 0.7429,
-      "deslocamento": 4,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0806,
-          "x": 0.391,
-          "y": 0.406,
-          "w": 0.523,
-          "h": 0.26
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0364,
-          "x": 0.102,
-          "y": 0.885,
-          "w": 0.586,
-          "h": 0.073
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0249,
-          "x": 0.172,
-          "y": 0.74,
-          "w": 0.547,
-          "h": 0.063
-        }
-      ],
+      "ssim": 0.9738,
+      "layout": 1,
+      "cor": 0.9978,
+      "conteudo": 0.4613,
+      "aderencia": 0.9865,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:24"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:29"
     },
     {
       "arquivo": "and-meta-nutricional-percentual-expanded-nativo.png",
@@ -14906,50 +14383,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-percentual-expanded-light-and.png",
       "diff_img": "diff-and-meta-nutricional-percentual-expanded-nativo.png",
-      "ssim": 0.5694,
-      "layout": 0.8275,
-      "cor": 0.9441,
-      "conteudo": 0.5832,
-      "aderencia": 0.7218,
-      "deslocamento": 4,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0552,
-          "x": 0.094,
-          "y": 0.885,
-          "w": 0.594,
-          "h": 0.104
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0384,
-          "x": 0.523,
-          "y": 0.406,
-          "w": 0.383,
-          "h": 0.115
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0362,
-          "x": 0.391,
-          "y": 0.521,
-          "w": 0.414,
-          "h": 0.146
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0248,
-          "x": 0.172,
-          "y": 0.74,
-          "w": 0.547,
-          "h": 0.063
-        }
-      ],
+      "ssim": 0.965,
+      "layout": 1,
+      "cor": 0.9987,
+      "conteudo": 0.4309,
+      "aderencia": 0.9823,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:25"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:30"
     },
     {
       "arquivo": "and-meta-nutricional-percentual-large-escuro-nativo.png",
@@ -14962,34 +14406,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-percentual-large-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-percentual-large-escuro-nativo.png",
-      "ssim": 0.5983,
-      "layout": 0.8794,
-      "cor": 0.9364,
-      "conteudo": 0.4494,
-      "aderencia": 0.7502,
-      "deslocamento": 4,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0484,
-          "x": 0.506,
-          "y": 0.347,
-          "w": 0.372,
-          "h": 0.222
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0287,
-          "x": 0.239,
-          "y": 0.907,
-          "w": 0.539,
-          "h": 0.062
-        }
-      ],
+      "ssim": 0.9599,
+      "layout": 0.9966,
+      "cor": 0.9791,
+      "conteudo": 0.3294,
+      "aderencia": 0.9748,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:27"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:32"
     },
     {
       "arquivo": "and-meta-nutricional-percentual-large-nativo.png",
@@ -15002,42 +14429,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-percentual-large-light-and.png",
       "diff_img": "diff-and-meta-nutricional-percentual-large-nativo.png",
-      "ssim": 0.5816,
-      "layout": 0.8272,
-      "cor": 0.9384,
-      "conteudo": 0.4223,
-      "aderencia": 0.7266,
-      "deslocamento": 4,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0433,
-          "x": 0.233,
-          "y": 0.907,
-          "w": 0.544,
-          "h": 0.089
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0231,
-          "x": 0.6,
-          "y": 0.347,
-          "w": 0.272,
-          "h": 0.098
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0217,
-          "x": 0.506,
-          "y": 0.444,
-          "w": 0.294,
-          "h": 0.124
-        }
-      ],
+      "ssim": 0.9481,
+      "layout": 0.9929,
+      "cor": 0.9992,
+      "conteudo": 0.3071,
+      "aderencia": 0.9718,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:28"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:33"
     },
     {
       "arquivo": "and-meta-nutricional-percentual-medium-escuro-nativo.png",
@@ -15050,42 +14452,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-percentual-medium-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-percentual-medium-escuro-nativo.png",
-      "ssim": 0.5666,
-      "layout": 0.913,
-      "cor": 0.9751,
-      "conteudo": 0.6865,
-      "aderencia": 0.7522,
+      "ssim": 0.9692,
+      "layout": 1,
+      "cor": 0.997,
+      "conteudo": 0.5623,
+      "aderencia": 0.984,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0324,
-          "x": 0.154,
-          "y": 0.675,
-          "w": 0.795,
-          "h": 0.057
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0308,
-          "x": 0.57,
-          "y": 0.38,
-          "w": 0.38,
-          "h": 0.095
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0295,
-          "x": 0.463,
-          "y": 0.475,
-          "w": 0.368,
-          "h": 0.133
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:30"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:34"
     },
     {
       "arquivo": "and-meta-nutricional-percentual-medium-nativo.png",
@@ -15098,50 +14475,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-percentual-medium-light-and.png",
       "diff_img": "diff-and-meta-nutricional-percentual-medium-nativo.png",
-      "ssim": 0.5389,
-      "layout": 0.8947,
-      "cor": 0.9726,
-      "conteudo": 0.6438,
-      "aderencia": 0.7324,
+      "ssim": 0.9598,
+      "layout": 1,
+      "cor": 0.9986,
+      "conteudo": 0.5138,
+      "aderencia": 0.9796,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0332,
-          "x": 0.142,
-          "y": 0.675,
-          "w": 0.819,
-          "h": 0.057
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0314,
-          "x": 0.57,
-          "y": 0.38,
-          "w": 0.427,
-          "h": 0.095
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0302,
-          "x": 0.142,
-          "y": 0.903,
-          "w": 0.368,
-          "h": 0.095
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0211,
-          "x": 0.487,
-          "y": 0.475,
-          "w": 0.344,
-          "h": 0.086
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:31"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:36"
     },
     {
       "arquivo": "and-meta-nutricional-remover-compact-escuro-nativo.png",
@@ -15154,34 +14498,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-remover-compact-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-remover-compact-escuro-nativo.png",
-      "ssim": 0.6437,
-      "layout": 0.9036,
-      "cor": 0.9944,
-      "conteudo": 0.7005,
-      "aderencia": 0.7918,
+      "ssim": 0.9394,
+      "layout": 0.9942,
+      "cor": 0.9936,
+      "conteudo": 0.6148,
+      "aderencia": 0.9667,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.027,
-          "x": 0.082,
-          "y": 0.891,
-          "w": 0.492,
-          "h": 0.085
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.026,
-          "x": 0.082,
-          "y": 0.787,
-          "w": 0.472,
-          "h": 0.085
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:33"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:37"
     },
     {
       "arquivo": "and-meta-nutricional-remover-compact-nativo.png",
@@ -15194,34 +14521,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-remover-compact-light-and.png",
       "diff_img": "diff-and-meta-nutricional-remover-compact-nativo.png",
-      "ssim": 0.5882,
-      "layout": 0.9021,
-      "cor": 0.9465,
-      "conteudo": 0.7267,
-      "aderencia": 0.754,
+      "ssim": 0.9142,
+      "layout": 0.9928,
+      "cor": 0.9782,
+      "conteudo": 0.6438,
+      "aderencia": 0.9505,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0327,
-          "x": 0.082,
-          "y": 0.882,
-          "w": 0.513,
-          "h": 0.085
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0213,
-          "x": 0.082,
-          "y": 0.787,
-          "w": 0.492,
-          "h": 0.076
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:34"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:38"
     },
     {
       "arquivo": "and-meta-nutricional-remover-expanded-escuro-nativo.png",
@@ -15234,17 +14544,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-remover-expanded-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-remover-expanded-escuro-nativo.png",
-      "ssim": 0.7528,
-      "layout": 0.9196,
-      "cor": 0.9968,
-      "conteudo": 0.3456,
-      "aderencia": 0.8516,
+      "ssim": 0.9558,
+      "layout": 0.998,
+      "cor": 0.9934,
+      "conteudo": 0.3039,
+      "aderencia": 0.976,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:35"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:40"
     },
     {
       "arquivo": "and-meta-nutricional-remover-expanded-nativo.png",
@@ -15257,26 +14567,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-remover-expanded-light-and.png",
       "diff_img": "diff-and-meta-nutricional-remover-expanded-nativo.png",
-      "ssim": 0.7075,
-      "layout": 0.9222,
-      "cor": 0.9785,
-      "conteudo": 0.3616,
-      "aderencia": 0.8261,
+      "ssim": 0.9503,
+      "layout": 0.9981,
+      "cor": 0.9859,
+      "conteudo": 0.3179,
+      "aderencia": 0.9718,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0214,
-          "x": 0.5,
-          "y": 0.177,
-          "w": 0.273,
-          "h": 0.125
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:37"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:41"
     },
     {
       "arquivo": "and-meta-nutricional-remover-large-escuro-nativo.png",
@@ -15289,17 +14590,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-remover-large-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-remover-large-escuro-nativo.png",
-      "ssim": 0.7376,
-      "layout": 0.9084,
-      "cor": 0.9977,
-      "conteudo": 0.2514,
-      "aderencia": 0.8409,
+      "ssim": 0.9466,
+      "layout": 0.9984,
+      "cor": 0.9947,
+      "conteudo": 0.2213,
+      "aderencia": 0.9718,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:38"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:43"
     },
     {
       "arquivo": "and-meta-nutricional-remover-large-nativo.png",
@@ -15312,17 +14613,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-remover-large-light-and.png",
       "diff_img": "diff-and-meta-nutricional-remover-large-nativo.png",
-      "ssim": 0.7075,
-      "layout": 0.9055,
-      "cor": 0.9822,
-      "conteudo": 0.2924,
-      "aderencia": 0.8218,
+      "ssim": 0.9294,
+      "layout": 0.9941,
+      "cor": 0.9752,
+      "conteudo": 0.2548,
+      "aderencia": 0.958,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:40"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:44"
     },
     {
       "arquivo": "and-meta-nutricional-remover-medium-escuro-nativo.png",
@@ -15335,17 +14636,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-remover-medium-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-remover-medium-escuro-nativo.png",
-      "ssim": 0.6998,
-      "layout": 0.9074,
-      "cor": 0.9944,
-      "conteudo": 0.4881,
-      "aderencia": 0.821,
+      "ssim": 0.9612,
+      "layout": 0.998,
+      "cor": 0.9933,
+      "conteudo": 0.438,
+      "aderencia": 0.9786,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:41"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:45"
     },
     {
       "arquivo": "and-meta-nutricional-remover-medium-nativo.png",
@@ -15358,17 +14659,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-remover-medium-light-and.png",
       "diff_img": "diff-and-meta-nutricional-remover-medium-nativo.png",
-      "ssim": 0.6564,
-      "layout": 0.9062,
-      "cor": 0.9629,
-      "conteudo": 0.5193,
-      "aderencia": 0.7927,
+      "ssim": 0.9591,
+      "layout": 0.9982,
+      "cor": 0.9942,
+      "conteudo": 0.4524,
+      "aderencia": 0.9778,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:43"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:47"
     },
     {
       "arquivo": "and-meta-nutricional-sem-compact-escuro-nativo.png",
@@ -15381,26 +14682,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sem-compact-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-sem-compact-escuro-nativo.png",
-      "ssim": 0.3111,
-      "layout": 0.8453,
-      "cor": 0.9405,
-      "conteudo": 0.4959,
-      "aderencia": 0.5972,
+      "ssim": 0.9917,
+      "layout": 0.9979,
+      "cor": 0.9946,
+      "conteudo": 0.4435,
+      "aderencia": 0.9941,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0765,
-          "x": 0.082,
-          "y": 0.474,
-          "w": 0.841,
-          "h": 0.123
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:44"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:48"
     },
     {
       "arquivo": "and-meta-nutricional-sem-compact-nativo.png",
@@ -15413,26 +14705,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sem-compact-light-and.png",
       "diff_img": "diff-and-meta-nutricional-sem-compact-nativo.png",
-      "ssim": 0.2358,
-      "layout": 0.8071,
-      "cor": 0.9722,
-      "conteudo": 0.4306,
-      "aderencia": 0.5545,
-      "deslocamento": -4,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0696,
-          "x": 0.062,
-          "y": 0.479,
-          "w": 0.903,
-          "h": 0.104
-        }
-      ],
+      "ssim": 0.9897,
+      "layout": 0.9952,
+      "cor": 0.9915,
+      "conteudo": 0.3627,
+      "aderencia": 0.9917,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:45"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:49"
     },
     {
       "arquivo": "and-meta-nutricional-sem-expanded-escuro-nativo.png",
@@ -15445,34 +14728,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sem-expanded-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-sem-expanded-escuro-nativo.png",
-      "ssim": 0.4768,
-      "layout": 0.8383,
-      "cor": 0.9586,
-      "conteudo": 0.2854,
-      "aderencia": 0.6816,
+      "ssim": 0.9931,
+      "layout": 0.9982,
+      "cor": 0.9964,
+      "conteudo": 0.2541,
+      "aderencia": 0.9953,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0337,
-          "x": 0.359,
-          "y": 0.51,
-          "w": 0.359,
-          "h": 0.146
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.027,
-          "x": 0.172,
-          "y": 0.042,
-          "w": 0.32,
-          "h": 0.135
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:47"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:51"
     },
     {
       "arquivo": "and-meta-nutricional-sem-expanded-nativo.png",
@@ -15485,34 +14751,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sem-expanded-light-and.png",
       "diff_img": "diff-and-meta-nutricional-sem-expanded-nativo.png",
-      "ssim": 0.3697,
-      "layout": 0.8131,
-      "cor": 0.9803,
-      "conteudo": 0.2346,
-      "aderencia": 0.6249,
+      "ssim": 0.9909,
+      "layout": 0.9963,
+      "cor": 0.9942,
+      "conteudo": 0.2028,
+      "aderencia": 0.9932,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.03,
-          "x": 0.359,
-          "y": 0.51,
-          "w": 0.359,
-          "h": 0.135
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0229,
-          "x": 0.172,
-          "y": 0.031,
-          "w": 0.305,
-          "h": 0.146
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:48"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:52"
     },
     {
       "arquivo": "and-meta-nutricional-sem-large-escuro-nativo.png",
@@ -15525,26 +14774,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sem-large-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-sem-large-escuro-nativo.png",
-      "ssim": 0.5607,
-      "layout": 0.8452,
-      "cor": 0.98,
-      "conteudo": 0.2279,
-      "aderencia": 0.7299,
+      "ssim": 0.9657,
+      "layout": 0.993,
+      "cor": 0.9673,
+      "conteudo": 0.2023,
+      "aderencia": 0.9742,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0204,
-          "x": 0.483,
-          "y": 0.436,
-          "w": 0.256,
-          "h": 0.124
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:50"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:53"
     },
     {
       "arquivo": "and-meta-nutricional-sem-large-nativo.png",
@@ -15557,17 +14797,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sem-large-light-and.png",
       "diff_img": "diff-and-meta-nutricional-sem-large-nativo.png",
-      "ssim": 0.4711,
-      "layout": 0.8178,
-      "cor": 0.9859,
-      "conteudo": 0.1928,
-      "aderencia": 0.6781,
+      "ssim": 0.9527,
+      "layout": 0.9839,
+      "cor": 0.9962,
+      "conteudo": 0.1669,
+      "aderencia": 0.9708,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:51"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:55"
     },
     {
       "arquivo": "and-meta-nutricional-sem-medium-escuro-nativo.png",
@@ -15580,26 +14820,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sem-medium-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-sem-medium-escuro-nativo.png",
-      "ssim": 0.4674,
-      "layout": 0.8674,
-      "cor": 0.9549,
-      "conteudo": 0.3828,
-      "aderencia": 0.6849,
+      "ssim": 0.9905,
+      "layout": 0.9997,
+      "cor": 0.995,
+      "conteudo": 0.3455,
+      "aderencia": 0.9942,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0507,
-          "x": 0.297,
-          "y": 0.466,
-          "w": 0.534,
-          "h": 0.143
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:53"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:56"
     },
     {
       "arquivo": "and-meta-nutricional-sem-medium-nativo.png",
@@ -15612,26 +14843,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sem-medium-light-and.png",
       "diff_img": "diff-and-meta-nutricional-sem-medium-nativo.png",
-      "ssim": 0.3324,
-      "layout": 0.8274,
-      "cor": 0.9822,
-      "conteudo": 0.2999,
-      "aderencia": 0.6108,
+      "ssim": 0.9864,
+      "layout": 0.9998,
+      "cor": 0.9938,
+      "conteudo": 0.2586,
+      "aderencia": 0.9919,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0474,
-          "x": 0.285,
-          "y": 0.466,
-          "w": 0.546,
-          "h": 0.133
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:54"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:57"
     },
     {
       "arquivo": "and-meta-nutricional-sugerida-compact-escuro-nativo.png",
@@ -15644,34 +14866,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sugerida-compact-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-sugerida-compact-escuro-nativo.png",
-      "ssim": 0.3873,
-      "layout": 0.8972,
-      "cor": 0.9221,
-      "conteudo": 0.9518,
-      "aderencia": 0.6472,
-      "deslocamento": -48,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.1591,
-          "x": 0.062,
-          "y": 0.72,
-          "w": 0.903,
-          "h": 0.275
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0386,
-          "x": 0.328,
-          "y": 0.142,
-          "w": 0.636,
-          "h": 0.076
-        }
-      ],
+      "ssim": 0.97,
+      "layout": 1,
+      "cor": 0.9965,
+      "conteudo": 0.7915,
+      "aderencia": 0.9843,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:55"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:50:59"
     },
     {
       "arquivo": "and-meta-nutricional-sugerida-compact-nativo.png",
@@ -15684,34 +14889,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sugerida-compact-light-and.png",
       "diff_img": "diff-and-meta-nutricional-sugerida-compact-nativo.png",
-      "ssim": 0.3374,
-      "layout": 0.8818,
-      "cor": 0.9361,
-      "conteudo": 0.9594,
-      "aderencia": 0.6204,
-      "deslocamento": -48,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.168,
-          "x": 0.062,
-          "y": 0.739,
-          "w": 0.923,
-          "h": 0.256
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0367,
-          "x": 0.328,
-          "y": 0.152,
-          "w": 0.656,
-          "h": 0.076
-        }
-      ],
+      "ssim": 0.9593,
+      "layout": 1,
+      "cor": 0.999,
+      "conteudo": 0.8198,
+      "aderencia": 0.9795,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:57"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:00"
     },
     {
       "arquivo": "and-meta-nutricional-sugerida-expanded-escuro-nativo.png",
@@ -15724,42 +14912,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sugerida-expanded-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-sugerida-expanded-escuro-nativo.png",
-      "ssim": 0.4966,
-      "layout": 0.8358,
-      "cor": 0.9597,
-      "conteudo": 0.6609,
-      "aderencia": 0.691,
+      "ssim": 0.98,
+      "layout": 1,
+      "cor": 0.9982,
+      "conteudo": 0.5024,
+      "aderencia": 0.9896,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.1397,
-          "x": 0.172,
-          "y": 0.698,
-          "w": 0.797,
-          "h": 0.271
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0469,
-          "x": 0.305,
-          "y": 0.115,
-          "w": 0.602,
-          "h": 0.094
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0228,
-          "x": 0.297,
-          "y": 0.49,
-          "w": 0.609,
-          "h": 0.073
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:58"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:01"
     },
     {
       "arquivo": "and-meta-nutricional-sugerida-expanded-nativo.png",
@@ -15772,50 +14935,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sugerida-expanded-light-and.png",
       "diff_img": "diff-and-meta-nutricional-sugerida-expanded-nativo.png",
-      "ssim": 0.4317,
-      "layout": 0.8131,
-      "cor": 0.9718,
-      "conteudo": 0.6454,
-      "aderencia": 0.6542,
+      "ssim": 0.9678,
+      "layout": 1,
+      "cor": 0.9993,
+      "conteudo": 0.5274,
+      "aderencia": 0.9837,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.1344,
-          "x": 0.172,
-          "y": 0.698,
-          "w": 0.805,
-          "h": 0.271
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0497,
-          "x": 0.305,
-          "y": 0.125,
-          "w": 0.594,
-          "h": 0.104
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0264,
-          "x": 0.414,
-          "y": 0.49,
-          "w": 0.484,
-          "h": 0.083
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.023,
-          "x": 0.422,
-          "y": 0.229,
-          "w": 0.359,
-          "h": 0.094
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:54:59"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:03"
     },
     {
       "arquivo": "and-meta-nutricional-sugerida-large-escuro-nativo.png",
@@ -15828,34 +14958,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sugerida-large-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-sugerida-large-escuro-nativo.png",
-      "ssim": 0.5372,
-      "layout": 0.7832,
-      "cor": 0.967,
-      "conteudo": 0.5368,
-      "aderencia": 0.697,
+      "ssim": 0.9482,
+      "layout": 0.9974,
+      "cor": 0.9875,
+      "conteudo": 0.4243,
+      "aderencia": 0.9708,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.165,
-          "x": 0.35,
-          "y": 0.596,
-          "w": 0.628,
-          "h": 0.373
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0285,
-          "x": 0.444,
-          "y": 0.098,
-          "w": 0.428,
-          "h": 0.08
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:55:01"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:04"
     },
     {
       "arquivo": "and-meta-nutricional-sugerida-large-nativo.png",
@@ -15868,34 +14981,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sugerida-large-light-and.png",
       "diff_img": "diff-and-meta-nutricional-sugerida-large-nativo.png",
-      "ssim": 0.4685,
-      "layout": 0.753,
-      "cor": 0.9782,
-      "conteudo": 0.5096,
-      "aderencia": 0.6558,
+      "ssim": 0.9385,
+      "layout": 0.9949,
+      "cor": 0.9994,
+      "conteudo": 0.437,
+      "aderencia": 0.9676,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.1525,
-          "x": 0.35,
-          "y": 0.596,
-          "w": 0.633,
-          "h": 0.4
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0302,
-          "x": 0.444,
-          "y": 0.107,
-          "w": 0.422,
-          "h": 0.089
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:55:03"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:06"
     },
     {
       "arquivo": "and-meta-nutricional-sugerida-medium-escuro-nativo.png",
@@ -15908,42 +15004,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sugerida-medium-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-sugerida-medium-escuro-nativo.png",
-      "ssim": 0.4873,
-      "layout": 0.8692,
-      "cor": 0.9364,
-      "conteudo": 0.8295,
-      "aderencia": 0.6917,
+      "ssim": 0.9564,
+      "layout": 0.9983,
+      "cor": 0.9956,
+      "conteudo": 0.6931,
+      "aderencia": 0.9768,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.1636,
-          "x": 0.154,
-          "y": 0.675,
-          "w": 0.807,
-          "h": 0.295
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.05,
-          "x": 0.332,
-          "y": 0.095,
-          "w": 0.629,
-          "h": 0.105
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0204,
-          "x": 0.32,
-          "y": 0.456,
-          "w": 0.641,
-          "h": 0.048
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:55:04"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:07"
     },
     {
       "arquivo": "and-meta-nutricional-sugerida-medium-nativo.png",
@@ -15956,34 +15027,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-sugerida-medium-light-and.png",
       "diff_img": "diff-and-meta-nutricional-sugerida-medium-nativo.png",
-      "ssim": 0.418,
-      "layout": 0.8179,
-      "cor": 0.9666,
-      "conteudo": 0.7896,
-      "aderencia": 0.6477,
+      "ssim": 0.9324,
+      "layout": 1,
+      "cor": 0.9991,
+      "conteudo": 0.6757,
+      "aderencia": 0.966,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.1908,
-          "x": 0.142,
-          "y": 0.637,
-          "w": 0.855,
-          "h": 0.361
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.048,
-          "x": 0.332,
-          "y": 0.095,
-          "w": 0.641,
-          "h": 0.114
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:55:05"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:08"
     },
     {
       "arquivo": "and-meta-nutricional-ver-compact-escuro-nativo.png",
@@ -15996,34 +15050,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-ver-compact-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-ver-compact-escuro-nativo.png",
-      "ssim": 0.4993,
-      "layout": 0.9034,
-      "cor": 0.9399,
-      "conteudo": 0.8919,
-      "aderencia": 0.7087,
-      "deslocamento": -20,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.2186,
-          "x": 0.062,
-          "y": 0.678,
-          "w": 0.903,
-          "h": 0.322
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0227,
-          "x": 0.369,
-          "y": 0.09,
-          "w": 0.595,
-          "h": 0.085
-        }
-      ],
+      "ssim": 0.9925,
+      "layout": 1,
+      "cor": 0.9964,
+      "conteudo": 0.6363,
+      "aderencia": 0.9955,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:55:07"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:10"
     },
     {
       "arquivo": "and-meta-nutricional-ver-compact-nativo.png",
@@ -16036,34 +15073,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-ver-compact-light-and.png",
       "diff_img": "diff-and-meta-nutricional-ver-compact-nativo.png",
-      "ssim": 0.4677,
-      "layout": 0.8768,
-      "cor": 0.9932,
-      "conteudo": 0.8832,
-      "aderencia": 0.6955,
-      "deslocamento": -20,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.1863,
-          "x": 0.062,
-          "y": 0.706,
-          "w": 0.923,
-          "h": 0.294
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0261,
-          "x": 0.328,
-          "y": 0.1,
-          "w": 0.656,
-          "h": 0.076
-        }
-      ],
+      "ssim": 0.9911,
+      "layout": 1,
+      "cor": 0.9987,
+      "conteudo": 0.6851,
+      "aderencia": 0.9953,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:55:08"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:11"
     },
     {
       "arquivo": "and-meta-nutricional-ver-expanded-escuro-nativo.png",
@@ -16076,34 +15096,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-ver-expanded-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-ver-expanded-escuro-nativo.png",
-      "ssim": 0.5091,
-      "layout": 0.8094,
-      "cor": 0.9563,
-      "conteudo": 0.5384,
-      "aderencia": 0.6886,
+      "ssim": 0.9544,
+      "layout": 1,
+      "cor": 0.9947,
+      "conteudo": 0.3708,
+      "aderencia": 0.9761,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0952,
-          "x": 0.313,
-          "y": 0.073,
-          "w": 0.594,
-          "h": 0.313
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0395,
-          "x": 0.508,
-          "y": 0.615,
-          "w": 0.398,
-          "h": 0.188
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:55:09"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:12"
     },
     {
       "arquivo": "and-meta-nutricional-ver-expanded-nativo.png",
@@ -16116,34 +15119,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-ver-expanded-light-and.png",
       "diff_img": "diff-and-meta-nutricional-ver-expanded-nativo.png",
-      "ssim": 0.4711,
-      "layout": 0.8111,
-      "cor": 0.9956,
-      "conteudo": 0.5136,
-      "aderencia": 0.678,
+      "ssim": 0.9503,
+      "layout": 1,
+      "cor": 0.999,
+      "conteudo": 0.3547,
+      "aderencia": 0.975,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.1025,
-          "x": 0.297,
-          "y": 0.083,
-          "w": 0.602,
-          "h": 0.323
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0263,
-          "x": 0.18,
-          "y": 0.49,
-          "w": 0.328,
-          "h": 0.125
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:55:11"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:14"
     },
     {
       "arquivo": "and-meta-nutricional-ver-large-escuro-nativo.png",
@@ -16156,34 +15142,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-ver-large-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-ver-large-escuro-nativo.png",
-      "ssim": 0.5546,
-      "layout": 0.8255,
-      "cor": 0.9723,
-      "conteudo": 0.3816,
-      "aderencia": 0.7194,
+      "ssim": 0.9409,
+      "layout": 0.9959,
+      "cor": 0.9732,
+      "conteudo": 0.2731,
+      "aderencia": 0.9639,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0578,
-          "x": 0.45,
-          "y": 0.062,
-          "w": 0.422,
-          "h": 0.267
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.024,
-          "x": 0.589,
-          "y": 0.524,
-          "w": 0.283,
-          "h": 0.16
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:55:12"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:15"
     },
     {
       "arquivo": "and-meta-nutricional-ver-large-nativo.png",
@@ -16196,26 +15165,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-ver-large-light-and.png",
       "diff_img": "diff-and-meta-nutricional-ver-large-nativo.png",
-      "ssim": 0.511,
-      "layout": 0.818,
-      "cor": 0.996,
-      "conteudo": 0.3623,
-      "aderencia": 0.7001,
+      "ssim": 0.9326,
+      "layout": 0.9915,
+      "cor": 0.9993,
+      "conteudo": 0.2591,
+      "aderencia": 0.9636,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0623,
-          "x": 0.439,
-          "y": 0.071,
-          "w": 0.428,
-          "h": 0.276
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:55:14"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:17"
     },
     {
       "arquivo": "and-meta-nutricional-ver-medium-escuro-nativo.png",
@@ -16228,34 +15188,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-ver-medium-dark-and.png",
       "diff_img": "diff-and-meta-nutricional-ver-medium-escuro-nativo.png",
-      "ssim": 0.6071,
-      "layout": 0.8699,
-      "cor": 0.9541,
-      "conteudo": 0.8055,
-      "aderencia": 0.7553,
+      "ssim": 0.9842,
+      "layout": 1,
+      "cor": 0.9961,
+      "conteudo": 0.5253,
+      "aderencia": 0.9913,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.2498,
-          "x": 0.154,
-          "y": 0.618,
-          "w": 0.807,
-          "h": 0.361
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0445,
-          "x": 0.356,
-          "y": 0.067,
-          "w": 0.605,
-          "h": 0.105
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:55:15"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:18"
     },
     {
       "arquivo": "and-meta-nutricional-ver-medium-nativo.png",
@@ -16268,58 +15211,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "prototipo_img": "proto-MetaNutricional-ver-medium-light-and.png",
       "diff_img": "diff-and-meta-nutricional-ver-medium-nativo.png",
-      "ssim": 0.535,
-      "layout": 0.8334,
-      "cor": 0.9954,
-      "conteudo": 0.7266,
-      "aderencia": 0.7166,
+      "ssim": 0.9868,
+      "layout": 1,
+      "cor": 0.9994,
+      "conteudo": 0.5382,
+      "aderencia": 0.9933,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0637,
-          "x": 0.142,
-          "y": 0.855,
-          "w": 0.831,
-          "h": 0.086
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0524,
-          "x": 0.142,
-          "y": 0.77,
-          "w": 0.831,
-          "h": 0.086
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0476,
-          "x": 0.32,
-          "y": 0.076,
-          "w": 0.653,
-          "h": 0.105
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0393,
-          "x": 0.142,
-          "y": 0.941,
-          "w": 0.831,
-          "h": 0.057
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0218,
-          "x": 0.522,
-          "y": 0.684,
-          "w": 0.451,
-          "h": 0.086
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:55:17"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:19"
     },
     {
       "arquivo": "and-receitas-acoes-compact-escuro-nativo.png",
@@ -18078,26 +16980,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-alergias-compact-dark-and.png",
       "diff_img": "diff-and-restricoes-alergias-compact-escuro-nativo.png",
-      "ssim": 0.5601,
-      "layout": 0.8509,
-      "cor": 0.9813,
-      "conteudo": 0.9599,
-      "aderencia": 0.7316,
+      "ssim": 0.9859,
+      "layout": 1,
+      "cor": 0.9944,
+      "conteudo": 0.4249,
+      "aderencia": 0.9918,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.4351,
-          "x": 0.226,
-          "y": 0.114,
-          "w": 0.738,
-          "h": 0.758
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:56:35"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:21"
     },
     {
       "arquivo": "and-restricoes-alergias-compact-nativo.png",
@@ -18110,66 +17003,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-alergias-compact-light-and.png",
       "diff_img": "diff-and-restricoes-alergias-compact-nativo.png",
-      "ssim": 0.4586,
-      "layout": 0.7898,
-      "cor": 0.9884,
-      "conteudo": 0.8963,
-      "aderencia": 0.6639,
-      "deslocamento": 4,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.18,
-          "x": 0.287,
-          "y": 0.502,
-          "w": 0.697,
-          "h": 0.284
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0595,
-          "x": 0.267,
-          "y": 0.218,
-          "w": 0.718,
-          "h": 0.095
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0561,
-          "x": 0.267,
-          "y": 0.123,
-          "w": 0.718,
-          "h": 0.095
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0542,
-          "x": 0.287,
-          "y": 0.313,
-          "w": 0.697,
-          "h": 0.095
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0385,
-          "x": 0.472,
-          "y": 0.408,
-          "w": 0.513,
-          "h": 0.095
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0282,
-          "x": 0.328,
-          "y": 0.787,
-          "w": 0.656,
-          "h": 0.076
-        }
-      ],
+      "ssim": 0.9816,
+      "layout": 1,
+      "cor": 0.9972,
+      "conteudo": 0.3858,
+      "aderencia": 0.9903,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:56:36"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:22"
     },
     {
       "arquivo": "and-restricoes-alergias-expanded-escuro-nativo.png",
@@ -18182,34 +17026,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-alergias-expanded-dark-and.png",
       "diff_img": "diff-and-restricoes-alergias-expanded-escuro-nativo.png",
-      "ssim": 0.6876,
-      "layout": 0.7511,
-      "cor": 0.9652,
-      "conteudo": 0.769,
-      "aderencia": 0.7622,
+      "ssim": 0.9935,
+      "layout": 1,
+      "cor": 0.997,
+      "conteudo": 0.2395,
+      "aderencia": 0.9962,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.4557,
-          "x": 0.258,
-          "y": 0.125,
-          "w": 0.648,
-          "h": 0.781
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0333,
-          "x": 0.102,
-          "y": 0.896,
-          "w": 0.594,
-          "h": 0.083
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:56:38"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:23"
     },
     {
       "arquivo": "and-restricoes-alergias-expanded-nativo.png",
@@ -18222,66 +17049,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-alergias-expanded-light-and.png",
       "diff_img": "diff-and-restricoes-alergias-expanded-nativo.png",
-      "ssim": 0.6271,
-      "layout": 0.7114,
-      "cor": 0.994,
-      "conteudo": 0.6545,
-      "aderencia": 0.7258,
+      "ssim": 0.9911,
+      "layout": 1,
+      "cor": 0.9983,
+      "conteudo": 0.1955,
+      "aderencia": 0.9952,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.1752,
-          "x": 0.281,
-          "y": 0.563,
-          "w": 0.633,
-          "h": 0.302
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0516,
-          "x": 0.281,
-          "y": 0.146,
-          "w": 0.617,
-          "h": 0.094
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0514,
-          "x": 0.281,
-          "y": 0.25,
-          "w": 0.617,
-          "h": 0.094
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.047,
-          "x": 0.289,
-          "y": 0.354,
-          "w": 0.609,
-          "h": 0.094
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0462,
-          "x": 0.328,
-          "y": 0.458,
-          "w": 0.57,
-          "h": 0.094
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0366,
-          "x": 0.094,
-          "y": 0.896,
-          "w": 0.609,
-          "h": 0.083
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:56:39"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:25"
     },
     {
       "arquivo": "and-restricoes-alergias-large-escuro-nativo.png",
@@ -18294,26 +17072,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-alergias-large-dark-and.png",
       "diff_img": "diff-and-restricoes-alergias-large-escuro-nativo.png",
-      "ssim": 0.6971,
-      "layout": 0.7503,
-      "cor": 0.9549,
-      "conteudo": 0.6106,
-      "aderencia": 0.7646,
+      "ssim": 0.9651,
+      "layout": 0.9946,
+      "cor": 0.9697,
+      "conteudo": 0.2073,
+      "aderencia": 0.9748,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.3693,
-          "x": 0.239,
-          "y": 0.107,
-          "w": 0.633,
-          "h": 0.871
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:56:40"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:26"
     },
     {
       "arquivo": "and-restricoes-alergias-large-nativo.png",
@@ -18326,74 +17095,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-alergias-large-light-and.png",
       "diff_img": "diff-and-restricoes-alergias-large-nativo.png",
-      "ssim": 0.6431,
-      "layout": 0.705,
-      "cor": 0.9957,
-      "conteudo": 0.5273,
-      "aderencia": 0.7322,
+      "ssim": 0.9535,
+      "layout": 0.9875,
+      "cor": 0.9991,
+      "conteudo": 0.1778,
+      "aderencia": 0.9728,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.1064,
-          "x": 0.428,
-          "y": 0.48,
-          "w": 0.45,
-          "h": 0.258
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0759,
-          "x": 0.233,
-          "y": 0.836,
-          "w": 0.633,
-          "h": 0.16
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0313,
-          "x": 0.428,
-          "y": 0.124,
-          "w": 0.439,
-          "h": 0.08
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0312,
-          "x": 0.428,
-          "y": 0.213,
-          "w": 0.439,
-          "h": 0.08
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0285,
-          "x": 0.433,
-          "y": 0.302,
-          "w": 0.433,
-          "h": 0.08
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0281,
-          "x": 0.461,
-          "y": 0.391,
-          "w": 0.406,
-          "h": 0.08
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0206,
-          "x": 0.428,
-          "y": 0.747,
-          "w": 0.439,
-          "h": 0.08
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:56:42"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:28"
     },
     {
       "arquivo": "and-restricoes-alergias-medium-escuro-nativo.png",
@@ -18406,34 +17118,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-alergias-medium-dark-and.png",
       "diff_img": "diff-and-restricoes-alergias-medium-escuro-nativo.png",
-      "ssim": 0.6601,
-      "layout": 0.81,
-      "cor": 0.9831,
-      "conteudo": 0.8974,
-      "aderencia": 0.7697,
+      "ssim": 0.9891,
+      "layout": 1,
+      "cor": 0.9947,
+      "conteudo": 0.3494,
+      "aderencia": 0.9935,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.4639,
-          "x": 0.261,
-          "y": 0.114,
-          "w": 0.7,
-          "h": 0.779
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0314,
-          "x": 0.154,
-          "y": 0.893,
-          "w": 0.795,
-          "h": 0.086
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:56:43"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:29"
     },
     {
       "arquivo": "and-restricoes-alergias-medium-nativo.png",
@@ -18446,74 +17141,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-alergias-medium-light-and.png",
       "diff_img": "diff-and-restricoes-alergias-medium-nativo.png",
-      "ssim": 0.598,
-      "layout": 0.7455,
-      "cor": 0.9928,
-      "conteudo": 0.7916,
-      "aderencia": 0.7212,
+      "ssim": 0.9854,
+      "layout": 1,
+      "cor": 0.9971,
+      "conteudo": 0.288,
+      "aderencia": 0.9921,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.179,
-          "x": 0.297,
-          "y": 0.513,
-          "w": 0.7,
-          "h": 0.285
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0579,
-          "x": 0.297,
-          "y": 0.133,
-          "w": 0.677,
-          "h": 0.095
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.057,
-          "x": 0.297,
-          "y": 0.228,
-          "w": 0.677,
-          "h": 0.095
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0517,
-          "x": 0.297,
-          "y": 0.323,
-          "w": 0.677,
-          "h": 0.095
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0498,
-          "x": 0.368,
-          "y": 0.418,
-          "w": 0.605,
-          "h": 0.095
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0334,
-          "x": 0.297,
-          "y": 0.798,
-          "w": 0.677,
-          "h": 0.095
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0315,
-          "x": 0.142,
-          "y": 0.903,
-          "w": 0.38,
-          "h": 0.095
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:56:45"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:30"
     },
     {
       "arquivo": "and-restricoes-dependente-compact-escuro-nativo.png",
@@ -18886,17 +17524,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-dieta-compact-dark-and.png",
       "diff_img": "diff-and-restricoes-dieta-compact-escuro-nativo.png",
-      "ssim": 0.5946,
-      "layout": 0.9686,
-      "cor": 0.85,
-      "conteudo": 0.4352,
-      "aderencia": 0.7579,
-      "deslocamento": -8,
+      "ssim": 0.9912,
+      "layout": 1,
+      "cor": 0.9971,
+      "conteudo": 0.4212,
+      "aderencia": 0.995,
+      "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:56:57"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:32"
     },
     {
       "arquivo": "and-restricoes-dieta-compact-nativo.png",
@@ -18909,17 +17547,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-dieta-compact-light-and.png",
       "diff_img": "diff-and-restricoes-dieta-compact-nativo.png",
-      "ssim": 0.5148,
-      "layout": 0.9617,
-      "cor": 0.8585,
-      "conteudo": 0.4462,
-      "aderencia": 0.7176,
-      "deslocamento": -8,
+      "ssim": 0.9821,
+      "layout": 1,
+      "cor": 0.999,
+      "conteudo": 0.4212,
+      "aderencia": 0.9908,
+      "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:56:58"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:33"
     },
     {
       "arquivo": "and-restricoes-dieta-expanded-escuro-nativo.png",
@@ -18932,26 +17570,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-dieta-expanded-dark-and.png",
       "diff_img": "diff-and-restricoes-dieta-expanded-escuro-nativo.png",
-      "ssim": 0.6461,
-      "layout": 0.9129,
-      "cor": 0.9115,
-      "conteudo": 0.3383,
-      "aderencia": 0.7792,
+      "ssim": 0.9901,
+      "layout": 1,
+      "cor": 0.999,
+      "conteudo": 0.288,
+      "aderencia": 0.9949,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.0409,
-          "x": 0.102,
-          "y": 0.896,
-          "w": 0.594,
-          "h": 0.083
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:57:00"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:34"
     },
     {
       "arquivo": "and-restricoes-dieta-expanded-nativo.png",
@@ -18964,26 +17593,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-dieta-expanded-light-and.png",
       "diff_img": "diff-and-restricoes-dieta-expanded-nativo.png",
-      "ssim": 0.6343,
-      "layout": 0.9328,
-      "cor": 0.9462,
-      "conteudo": 0.3678,
-      "aderencia": 0.7862,
-      "deslocamento": -4,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.0435,
-          "x": 0.094,
-          "y": 0.911,
-          "w": 0.602,
-          "h": 0.083
-        }
-      ],
+      "ssim": 0.9811,
+      "layout": 1,
+      "cor": 0.9993,
+      "conteudo": 0.2912,
+      "aderencia": 0.9904,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:57:01"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:36"
     },
     {
       "arquivo": "and-restricoes-dieta-large-escuro-nativo.png",
@@ -18996,26 +17616,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-dieta-large-dark-and.png",
       "diff_img": "diff-and-restricoes-dieta-large-escuro-nativo.png",
-      "ssim": 0.6841,
-      "layout": 0.9077,
-      "cor": 0.898,
-      "conteudo": 0.268,
-      "aderencia": 0.7939,
+      "ssim": 0.9661,
+      "layout": 0.9949,
+      "cor": 0.9741,
+      "conteudo": 0.2242,
+      "aderencia": 0.9763,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0283,
-          "x": 0.239,
-          "y": 0.916,
-          "w": 0.539,
-          "h": 0.062
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:57:03"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:37"
     },
     {
       "arquivo": "and-restricoes-dieta-large-nativo.png",
@@ -19028,26 +17639,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-dieta-large-light-and.png",
       "diff_img": "diff-and-restricoes-dieta-large-nativo.png",
-      "ssim": 0.668,
-      "layout": 0.9308,
-      "cor": 0.9595,
-      "conteudo": 0.292,
-      "aderencia": 0.8051,
-      "deslocamento": -4,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.0356,
-          "x": 0.233,
-          "y": 0.92,
-          "w": 0.739,
-          "h": 0.071
-        }
-      ],
+      "ssim": 0.9545,
+      "layout": 0.99,
+      "cor": 0.9988,
+      "conteudo": 0.2222,
+      "aderencia": 0.974,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:57:04"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:39"
     },
     {
       "arquivo": "and-restricoes-dieta-medium-escuro-nativo.png",
@@ -19060,26 +17662,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-dieta-medium-dark-and.png",
       "diff_img": "diff-and-restricoes-dieta-medium-escuro-nativo.png",
-      "ssim": 0.6288,
-      "layout": 0.9366,
-      "cor": 0.9264,
-      "conteudo": 0.4001,
-      "aderencia": 0.7806,
+      "ssim": 0.9858,
+      "layout": 0.988,
+      "cor": 0.9977,
+      "conteudo": 0.3708,
+      "aderencia": 0.9888,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0233,
-          "x": 0.154,
-          "y": 0.903,
-          "w": 0.368,
-          "h": 0.076
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:57:06"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:40"
     },
     {
       "arquivo": "and-restricoes-dieta-medium-nativo.png",
@@ -19092,26 +17685,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-dieta-medium-light-and.png",
       "diff_img": "diff-and-restricoes-dieta-medium-nativo.png",
-      "ssim": 0.6176,
-      "layout": 0.9629,
-      "cor": 0.9279,
-      "conteudo": 0.3832,
-      "aderencia": 0.7832,
-      "deslocamento": -4,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.0244,
-          "x": 0.142,
-          "y": 0.917,
-          "w": 0.38,
-          "h": 0.076
-        }
-      ],
+      "ssim": 0.977,
+      "layout": 1,
+      "cor": 0.9993,
+      "conteudo": 0.3383,
+      "aderencia": 0.9884,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:57:07"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:41"
     },
     {
       "arquivo": "and-restricoes-salvo-compact-escuro-nativo.png",
@@ -19124,34 +17708,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-salvo-compact-dark-and.png",
       "diff_img": "diff-and-restricoes-salvo-compact-escuro-nativo.png",
-      "ssim": 0.364,
-      "layout": 0.844,
-      "cor": 0.8946,
-      "conteudo": 0.7453,
-      "aderencia": 0.6142,
-      "deslocamento": 44,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.1206,
-          "x": 0.041,
-          "y": 0.455,
-          "w": 0.923,
-          "h": 0.171
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0258,
-          "x": 0.082,
-          "y": 0.815,
-          "w": 0.841,
-          "h": 0.038
-        }
-      ],
+      "ssim": 0.9753,
+      "layout": 0.9965,
+      "cor": 0.9777,
+      "conteudo": 0.5258,
+      "aderencia": 0.9821,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:57:09"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:43"
     },
     {
       "arquivo": "and-restricoes-salvo-compact-nativo.png",
@@ -19164,34 +17731,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-salvo-compact-light-and.png",
       "diff_img": "diff-and-restricoes-salvo-compact-nativo.png",
-      "ssim": 0.293,
-      "layout": 0.8079,
-      "cor": 0.9673,
-      "conteudo": 0.7256,
-      "aderencia": 0.5824,
-      "deslocamento": 40,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.1352,
-          "x": 0.062,
-          "y": 0.408,
-          "w": 0.923,
-          "h": 0.218
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0376,
-          "x": 0.062,
-          "y": 0.815,
-          "w": 0.923,
-          "h": 0.047
-        }
-      ],
+      "ssim": 0.9737,
+      "layout": 0.9963,
+      "cor": 0.9927,
+      "conteudo": 0.4994,
+      "aderencia": 0.9843,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:57:10"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:44"
     },
     {
       "arquivo": "and-restricoes-salvo-expanded-escuro-nativo.png",
@@ -19204,42 +17754,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-salvo-expanded-dark-and.png",
       "diff_img": "diff-and-restricoes-salvo-expanded-escuro-nativo.png",
-      "ssim": 0.5864,
-      "layout": 0.8011,
-      "cor": 0.9325,
-      "conteudo": 0.5184,
-      "aderencia": 0.72,
+      "ssim": 0.9799,
+      "layout": 0.9972,
+      "cor": 0.9854,
+      "conteudo": 0.3282,
+      "aderencia": 0.9862,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.1252,
-          "x": 0.172,
-          "y": 0.396,
-          "w": 0.734,
-          "h": 0.26
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0427,
-          "x": 0.344,
-          "y": 0.073,
-          "w": 0.563,
-          "h": 0.104
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0201,
-          "x": 0.203,
-          "y": 0.208,
-          "w": 0.672,
-          "h": 0.135
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:57:11"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:45"
     },
     {
       "arquivo": "and-restricoes-salvo-expanded-nativo.png",
@@ -19252,42 +17777,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-salvo-expanded-light-and.png",
       "diff_img": "diff-and-restricoes-salvo-expanded-nativo.png",
-      "ssim": 0.6197,
-      "layout": 0.7817,
-      "cor": 0.9923,
-      "conteudo": 0.4895,
-      "aderencia": 0.7428,
+      "ssim": 0.9778,
+      "layout": 0.9967,
+      "cor": 0.9952,
+      "conteudo": 0.299,
+      "aderencia": 0.987,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.1363,
-          "x": 0.172,
-          "y": 0.396,
-          "w": 0.727,
-          "h": 0.26
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0391,
-          "x": 0.336,
-          "y": 0.083,
-          "w": 0.563,
-          "h": 0.094
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.028,
-          "x": 0.211,
-          "y": 0.198,
-          "w": 0.672,
-          "h": 0.135
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:57:13"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:47"
     },
     {
       "arquivo": "and-restricoes-salvo-large-escuro-nativo.png",
@@ -19300,34 +17800,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-salvo-large-dark-and.png",
       "diff_img": "diff-and-restricoes-salvo-large-escuro-nativo.png",
-      "ssim": 0.623,
-      "layout": 0.8215,
-      "cor": 0.9333,
-      "conteudo": 0.3717,
-      "aderencia": 0.7446,
+      "ssim": 0.96,
+      "layout": 0.9932,
+      "cor": 0.9667,
+      "conteudo": 0.2495,
+      "aderencia": 0.9713,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.076,
-          "x": 0.35,
-          "y": 0.338,
-          "w": 0.522,
-          "h": 0.222
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0259,
-          "x": 0.472,
-          "y": 0.062,
-          "w": 0.4,
-          "h": 0.089
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:57:14"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:48"
     },
     {
       "arquivo": "and-restricoes-salvo-large-nativo.png",
@@ -19340,34 +17823,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-salvo-large-light-and.png",
       "diff_img": "diff-and-restricoes-salvo-large-nativo.png",
-      "ssim": 0.6386,
-      "layout": 0.7967,
-      "cor": 0.9932,
-      "conteudo": 0.3476,
-      "aderencia": 0.757,
+      "ssim": 0.9526,
+      "layout": 0.9876,
+      "cor": 0.9958,
+      "conteudo": 0.2252,
+      "aderencia": 0.9717,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0828,
-          "x": 0.35,
-          "y": 0.338,
-          "w": 0.517,
-          "h": 0.222
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0238,
-          "x": 0.467,
-          "y": 0.071,
-          "w": 0.4,
-          "h": 0.08
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:57:16"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:50"
     },
     {
       "arquivo": "and-restricoes-salvo-medium-escuro-nativo.png",
@@ -19380,50 +17846,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-salvo-medium-dark-and.png",
       "diff_img": "diff-and-restricoes-salvo-medium-escuro-nativo.png",
-      "ssim": 0.5823,
-      "layout": 0.8347,
-      "cor": 0.9146,
-      "conteudo": 0.5956,
-      "aderencia": 0.7245,
+      "ssim": 0.9733,
+      "layout": 0.997,
+      "cor": 0.9781,
+      "conteudo": 0.4238,
+      "aderencia": 0.9813,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0913,
-          "x": 0.154,
-          "y": 0.456,
-          "w": 0.807,
-          "h": 0.152
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0344,
-          "x": 0.392,
-          "y": 0.067,
-          "w": 0.57,
-          "h": 0.095
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0268,
-          "x": 0.178,
-          "y": 0.19,
-          "w": 0.76,
-          "h": 0.133
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0209,
-          "x": 0.629,
-          "y": 0.352,
-          "w": 0.332,
-          "h": 0.095
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:57:17"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:51"
     },
     {
       "arquivo": "and-restricoes-salvo-medium-nativo.png",
@@ -19436,42 +17869,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-salvo-medium-light-and.png",
       "diff_img": "diff-and-restricoes-salvo-medium-nativo.png",
-      "ssim": 0.591,
-      "layout": 0.8328,
-      "cor": 0.9903,
-      "conteudo": 0.5481,
-      "aderencia": 0.7434,
+      "ssim": 0.9742,
+      "layout": 0.9964,
+      "cor": 0.9947,
+      "conteudo": 0.3712,
+      "aderencia": 0.985,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.1251,
-          "x": 0.142,
-          "y": 0.38,
-          "w": 0.831,
-          "h": 0.228
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0331,
-          "x": 0.38,
-          "y": 0.076,
-          "w": 0.593,
-          "h": 0.086
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0315,
-          "x": 0.19,
-          "y": 0.181,
-          "w": 0.76,
-          "h": 0.124
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:57:19"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:52"
     },
     {
       "arquivo": "and-restricoes-ver-compact-escuro-nativo.png",
@@ -19484,34 +17892,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-ver-compact-dark-and.png",
       "diff_img": "diff-and-restricoes-ver-compact-escuro-nativo.png",
-      "ssim": 0.4489,
-      "layout": 0.7815,
-      "cor": 0.9437,
-      "conteudo": 0.7768,
-      "aderencia": 0.6476,
-      "deslocamento": 32,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.2215,
-          "x": 0.041,
-          "y": 0.464,
-          "w": 0.923,
-          "h": 0.284
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0445,
-          "x": 0.41,
-          "y": 0.303,
-          "w": 0.554,
-          "h": 0.152
-        }
-      ],
+      "ssim": 0.9874,
+      "layout": 1,
+      "cor": 0.9936,
+      "conteudo": 0.5225,
+      "aderencia": 0.9924,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:57:20"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:53"
     },
     {
       "arquivo": "and-restricoes-ver-compact-nativo.png",
@@ -19524,42 +17915,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-ver-compact-light-and.png",
       "diff_img": "diff-and-restricoes-ver-compact-nativo.png",
-      "ssim": 0.41,
-      "layout": 0.8124,
-      "cor": 0.9911,
-      "conteudo": 0.7275,
-      "aderencia": 0.6469,
-      "deslocamento": -4,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.1802,
-          "x": 0.062,
-          "y": 0.488,
-          "w": 0.923,
-          "h": 0.265
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0378,
-          "x": 0.431,
-          "y": 0.318,
-          "w": 0.513,
-          "h": 0.123
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0248,
-          "x": 0.41,
-          "y": 0.081,
-          "w": 0.574,
-          "h": 0.095
-        }
-      ],
+      "ssim": 0.985,
+      "layout": 1,
+      "cor": 0.9991,
+      "conteudo": 0.4802,
+      "aderencia": 0.9923,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:57:21"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:55"
     },
     {
       "arquivo": "and-restricoes-ver-expanded-escuro-nativo.png",
@@ -19572,50 +17938,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-ver-expanded-dark-and.png",
       "diff_img": "diff-and-restricoes-ver-expanded-escuro-nativo.png",
-      "ssim": 0.5441,
-      "layout": 0.6949,
-      "cor": 0.9645,
-      "conteudo": 0.6374,
-      "aderencia": 0.6734,
-      "deslocamento": 36,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.1897,
-          "x": 0.172,
-          "y": 0.469,
-          "w": 0.734,
-          "h": 0.281
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0656,
-          "x": 0.203,
-          "y": 0.292,
-          "w": 0.688,
-          "h": 0.135
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0486,
-          "x": 0.352,
-          "y": 0.042,
-          "w": 0.555,
-          "h": 0.104
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0253,
-          "x": 0.352,
-          "y": 0.198,
-          "w": 0.43,
-          "h": 0.073
-        }
-      ],
+      "ssim": 0.991,
+      "layout": 1,
+      "cor": 0.9968,
+      "conteudo": 0.3597,
+      "aderencia": 0.9949,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:57:23"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:56"
     },
     {
       "arquivo": "and-restricoes-ver-expanded-nativo.png",
@@ -19628,42 +17961,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-ver-expanded-light-and.png",
       "diff_img": "diff-and-restricoes-ver-expanded-nativo.png",
-      "ssim": 0.5748,
-      "layout": 0.7532,
-      "cor": 0.9951,
-      "conteudo": 0.5218,
-      "aderencia": 0.7124,
+      "ssim": 0.9893,
+      "layout": 1,
+      "cor": 0.9994,
+      "conteudo": 0.3044,
+      "aderencia": 0.9946,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.1649,
-          "x": 0.172,
-          "y": 0.479,
-          "w": 0.727,
-          "h": 0.271
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0418,
-          "x": 0.195,
-          "y": 0.323,
-          "w": 0.688,
-          "h": 0.115
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0402,
-          "x": 0.336,
-          "y": 0.083,
-          "w": 0.563,
-          "h": 0.104
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:57:24"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:57"
     },
     {
       "arquivo": "and-restricoes-ver-large-escuro-nativo.png",
@@ -19676,42 +17984,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-ver-large-dark-and.png",
       "diff_img": "diff-and-restricoes-ver-large-escuro-nativo.png",
-      "ssim": 0.5347,
-      "layout": 0.7937,
-      "cor": 0.9905,
-      "conteudo": 0.4039,
-      "aderencia": 0.7035,
+      "ssim": 0.9706,
+      "layout": 0.9958,
+      "cor": 0.9745,
+      "conteudo": 0.2664,
+      "aderencia": 0.9789,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0927,
-          "x": 0.35,
-          "y": 0.418,
-          "w": 0.522,
-          "h": 0.222
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0273,
-          "x": 0.372,
-          "y": 0.276,
-          "w": 0.489,
-          "h": 0.089
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0259,
-          "x": 0.472,
-          "y": 0.062,
-          "w": 0.4,
-          "h": 0.089
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:57:26"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:51:59"
     },
     {
       "arquivo": "and-restricoes-ver-large-nativo.png",
@@ -19724,42 +18007,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-ver-large-light-and.png",
       "diff_img": "diff-and-restricoes-ver-large-nativo.png",
-      "ssim": 0.5986,
-      "layout": 0.7708,
-      "cor": 0.996,
-      "conteudo": 0.3673,
-      "aderencia": 0.7298,
+      "ssim": 0.9618,
+      "layout": 0.9904,
+      "cor": 0.9992,
+      "conteudo": 0.2286,
+      "aderencia": 0.9778,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.1002,
-          "x": 0.35,
-          "y": 0.409,
-          "w": 0.517,
-          "h": 0.231
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0254,
-          "x": 0.367,
-          "y": 0.276,
-          "w": 0.489,
-          "h": 0.098
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0244,
-          "x": 0.467,
-          "y": 0.071,
-          "w": 0.4,
-          "h": 0.089
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:57:27"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:52:00"
     },
     {
       "arquivo": "and-restricoes-ver-medium-escuro-nativo.png",
@@ -19772,42 +18030,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-ver-medium-dark-and.png",
       "diff_img": "diff-and-restricoes-ver-medium-escuro-nativo.png",
-      "ssim": 0.5139,
-      "layout": 0.7581,
-      "cor": 0.9504,
-      "conteudo": 0.7112,
-      "aderencia": 0.6745,
-      "deslocamento": 36,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.1978,
-          "x": 0.154,
-          "y": 0.456,
-          "w": 0.807,
-          "h": 0.257
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0627,
-          "x": 0.178,
-          "y": 0.276,
-          "w": 0.783,
-          "h": 0.152
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0411,
-          "x": 0.404,
-          "y": 0.038,
-          "w": 0.558,
-          "h": 0.095
-        }
-      ],
+      "ssim": 0.9851,
+      "layout": 1,
+      "cor": 0.9908,
+      "conteudo": 0.4439,
+      "aderencia": 0.9907,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:57:29"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:52:02"
     },
     {
       "arquivo": "and-restricoes-ver-medium-nativo.png",
@@ -19820,50 +18053,17 @@
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html",
       "prototipo_img": "proto-Restricoes-ver-medium-light-and.png",
       "diff_img": "diff-and-restricoes-ver-medium-nativo.png",
-      "ssim": 0.5253,
-      "layout": 0.7493,
-      "cor": 0.9934,
-      "conteudo": 0.5946,
-      "aderencia": 0.6861,
+      "ssim": 0.9849,
+      "layout": 1,
+      "cor": 0.999,
+      "conteudo": 0.3647,
+      "aderencia": 0.9923,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.1818,
-          "x": 0.142,
-          "y": 0.447,
-          "w": 0.831,
-          "h": 0.266
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0525,
-          "x": 0.19,
-          "y": 0.295,
-          "w": 0.76,
-          "h": 0.152
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0408,
-          "x": 0.38,
-          "y": 0.076,
-          "w": 0.593,
-          "h": 0.095
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0235,
-          "x": 0.463,
-          "y": 0.19,
-          "w": 0.487,
-          "h": 0.095
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "d14089144",
-      "comparado_em": "2026-12-24T03:57:30"
+      "status": "ok",
+      "sha": "916fb77e0",
+      "comparado_em": "2026-12-25T06:52:03"
     },
     {
       "arquivo": "ios-adicionar-alimento-aviso-compact-escuro-nativo.png",
