@@ -629,7 +629,8 @@ fun MfpMealCard(
                 }
             }
         }
-        if (note != null) Text(note, style = sans(13f, 1.4f), color = c.textSecondary, modifier = Modifier.padding(top = 8.dp))
+        // The prototype draws the line 4 dp under the servings (Cardapio, hojeFlexivel).
+        if (note != null) Text(note, style = sans(13f, 1.4f), color = c.textSecondary, modifier = Modifier.padding(top = 4.dp))
     }
 }
 
