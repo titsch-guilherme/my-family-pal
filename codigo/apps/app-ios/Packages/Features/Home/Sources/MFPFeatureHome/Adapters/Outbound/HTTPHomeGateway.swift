@@ -13,9 +13,7 @@ public struct HTTPHomeGateway: HomeGateway {
     }
 
     public func weekMenu(familyId: String, weekStart: LocalDate) async throws -> WeekMenu? {
-        let r: WeeklyMenuResponse = try await client.send(.query(NutritionContracts.getWeeklyMenu, queryItems: [
-            URLQueryItem(name: "familyId", value: familyId), URLQueryItem(name: "weekStart", value: weekStart.iso),
-        ]))
+        let r: WeeklyMenuResponse = try await client.queryNutrition(NutritionContracts.getWeeklyMenu, ["familyId": familyId, "weekStart": weekStart.iso])
         guard let m = r.menu, let start = LocalDate(iso: m.weekStart) else { return nil }
         let meals = (m.meals ?? []).compactMap { meal -> MenuMeal? in
             guard let slot = MealSlot(rawValue: meal.meal), let date = LocalDate(iso: meal.date) else { return nil }
@@ -53,7 +51,7 @@ public struct HTTPHomeGateway: HomeGateway {
     }
 
     public func recipes(familyId: String) async throws -> Int {
-        let r: Page = try await client.send(.query(NutritionContracts.searchRecipes, queryItems: [URLQueryItem(name: "familyId", value: familyId)]))
+        let r: Page = try await client.queryNutrition(NutritionContracts.searchRecipes, ["familyId": familyId])
         return r.items.count
     }
 
