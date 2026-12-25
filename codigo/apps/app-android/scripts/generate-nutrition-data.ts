@@ -84,7 +84,7 @@ function food(f: Food): string {
             per100 = ${macros(f.per100)}, nutrientsPer100 = ${map(f.nutrientsPer100)},
             measures = ${measures},
             allergens = ${list(f.allergens)}, notForDiets = ${list(f.notForDiets)}, verified = ${f.verified},
-            createdBy = ${str(f.createdBy ?? null)}, createdAt = ${str(f.createdAt ?? null)}, fromBaseFoodId = ${str(f.fromBaseFoodId ?? null)}, defaultQuantity = ${f.defaultQuantity === undefined ? 'null' : num(f.defaultQuantity)}, active = ${f.active !== false},
+            createdBy = ${str(f.createdBy ?? null)}, createdAt = ${str(f.createdAt ?? null)}, fromBaseFoodId = ${str(f.fromBaseFoodId ?? null)}, defaultQuantity = ${f.defaultQuantity === undefined ? 'null' : num(f.defaultQuantity)}, active = ${f.active !== false},${f.dataSource === 'open-food-facts' ? ' branded = true,' : ''}
         ),`;
 }
 

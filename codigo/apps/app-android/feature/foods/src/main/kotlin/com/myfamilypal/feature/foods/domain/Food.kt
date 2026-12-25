@@ -56,6 +56,8 @@ data class FoodDetail(
     val notForDiets: List<String> = emptyList(),
     val verified: Boolean,
     val barcode: String? = null,
+    /** A product of Open Food Facts, or the family's copy of one: its license asks for the source (RN-ALI-ALIMENTO-022). */
+    val branded: Boolean = false,
     val createdBy: String? = null,
     val createdAt: String? = null,
     /** Meals where the generated menu may use the food, marked by the family (RF-ALI-ALIMENTO-019); empty: not used. */

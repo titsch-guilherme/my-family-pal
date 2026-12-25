@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -76,7 +75,6 @@ import com.myfamilypal.feature.foods.R
 import com.myfamilypal.core.common.nutrition.NutritionNames
 import com.myfamilypal.feature.foods.domain.FoodDetail
 import com.myfamilypal.feature.foods.domain.FoodRules
-import com.myfamilypal.feature.foods.domain.FoodSource
 import com.myfamilypal.feature.foods.domain.ItemKind
 import com.myfamilypal.feature.foods.domain.LogItem
 import com.myfamilypal.feature.foods.domain.Macros
@@ -512,7 +510,7 @@ private fun HowMuchScreen(
             val name = FoodsFormat.lower(FoodsFormat.allergenName(recipeConflict))
             stringResource(R.string.add_food_recipe_subtitle, item.servings.toString(), name, restrictionOf(recipeConflict) ?: name, memberName)
         }
-        else -> food?.let { f -> listOfNotNull(f.category?.let { FoodsFormat.categoryName(it) }, if (f.liquid) stringResource(R.string.foods_liquid_hint) else null).joinToString(" · ") }.orEmpty()
+        else -> food?.let { f -> listOfNotNull(f.category?.let { FoodsFormat.categoryName(it) }, f.brand.takeIf { f.branded }, f.barcode?.takeIf { f.branded }?.let { stringResource(R.string.foods_barcode_line, it) }, if (f.liquid) stringResource(R.string.foods_liquid_hint) else null).joinToString(" · ") }.orEmpty()
     }
     val line = if (measure != null) {
         stringResource(
@@ -547,10 +545,13 @@ private fun HowMuchScreen(
         },
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            // The line wraps beside the heart (prototype `receita`); the badge follows the text (`detalhe`).
-            Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(note + if (food?.verified == true && note.isNotEmpty()) " ·" else "", Modifier.weight(1f, fill = false), color = MfpTheme.colors.textSecondary, fontSize = 13.sp, lineHeight = 18.sp)
-                if (food?.verified == true) MfpFoodBadge(MfpFoodBadgeKind.Verified, stringResource(R.string.foods_verified))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                // The line wraps beside the heart (prototype `receita`); the badge follows the text (`detalhe`).
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(note + if (food?.verified == true && note.isNotEmpty()) " ·" else "", Modifier.weight(1f, fill = false), color = MfpTheme.colors.textSecondary, fontSize = 13.sp, lineHeight = 18.sp)
+                    if (food?.verified == true) MfpFoodBadge(MfpFoodBadgeKind.Verified, stringResource(R.string.foods_verified))
+                }
+                if (food?.branded == true && food.allergens.isEmpty()) Note(stringResource(R.string.nutrition_allergens_missing))
             }
             MfpIconButton(
                 if (favorite) FoodIcons.HeartFilled else FoodIcons.Heart,
@@ -623,14 +624,7 @@ private fun HowMuchScreen(
         if (food != null) {
             Panel {
                 PanelHeading(stringResource(R.string.nutrition_facts_per, FoodsFormat.amount(100.0, FoodsFormat.unit(food.liquid))))
-                MfpNutritionFacts(
-                    factsRows(food),
-                    note = when {
-                        food.source != FoodSource.Base -> null
-                        food.verified -> stringResource(R.string.foods_source_base_verified)
-                        else -> stringResource(R.string.foods_source_base)
-                    },
-                )
+                MfpNutritionFacts(factsRows(food), note = sourceLine(food))
             }
         }
         if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
