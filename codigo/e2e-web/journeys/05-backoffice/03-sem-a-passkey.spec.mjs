@@ -1,6 +1,6 @@
 // Journey: Bia starts the first access and gives up, comes back, and then signs in without the passkey at hand.
 import { expect, givePasskeyDevice, test } from '../../support/admin-journey.mjs';
-import { addAuthenticator, addPasskey, chooseOwnPassword, openPassword, resumeFirstAccess, signInWithCode, skipPasskey, tryPasskey } from '../../support/managed-login.mjs';
+import { addAuthenticator, addPasskey, answerWithPasskey, chooseOwnPassword, openPassword, resumeFirstAccess, signInWithCode, skipPasskey, tryPasskey } from '../../support/managed-login.mjs';
 import { mcpClient, openIn } from '../../support/mcp-client.mjs';
 
 const menu = (page) => page.getByRole('navigation', { name: 'Navegação do backoffice' });
@@ -80,6 +80,34 @@ test('[RF-BKO-ACESSO-001][RF-BKO-ACESSO-002][RF-BKO-ACESSO-008] 03 sem a passkey
     await elsewhere(async (other) => {
       await signInWithCode(other, env, bia);
       await expect(menu(other)).toContainText('Bia Teste');
+    });
+  });
+
+  await test.step('RF-BKO-ACESSO-008 C01 Entrar com o método de reserva e trocar a passkey', async () => {
+    await elsewhere(async (other) => {
+      const device = await givePasskeyDevice(other);
+      const table = other.getByRole('table', { name: 'As passkeys que abrem o backoffice com o seu login.' });
+      const rows = table.getByRole('row').filter({ has: other.getByRole('cell') });
+      const remove = other.getByRole('button', { name: /^Remover: / });
+
+      await signInWithCode(other, env, bia);
+      await other.getByRole('link', { name: /^Minha conta/ }).click();
+      await expect(rows).toHaveCount(1);
+      await expect(remove).toHaveCount(0);
+      await expect(other.getByText('Esta é a sua única passkey.', { exact: false })).toBeVisible();
+
+      await other.getByRole('button', { name: 'Cadastrar outra passkey' }).click();
+      await other.waitForURL(/amazoncognito\.com/);
+      await addPasskey(other, env);
+      await expect(rows).toHaveCount(2);
+      expect(await device.passkeys()).toBe(1);
+
+      // Newest first: the last one is of the lost device.
+      await remove.last().click();
+      await other.getByRole('dialog').getByRole('button', { name: 'Remover' }).click();
+      if (await other.waitForURL(/amazoncognito\.com/, { timeout: 10_000 }).then(() => true, () => false)) await answerWithPasskey(other, env, bia);
+      await expect(rows).toHaveCount(1);
+      await expect(remove).toHaveCount(0);
     });
   });
 });
