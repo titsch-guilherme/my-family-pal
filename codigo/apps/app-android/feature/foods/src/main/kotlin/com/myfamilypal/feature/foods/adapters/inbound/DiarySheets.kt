@@ -121,8 +121,9 @@ internal fun EditEntryScreen(
     val res = LocalContext.current.resources
     // Grams and milliliters are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
     val initialText = FoodsFormat.fieldQuantity(FoodUnits.typedQuantity(entry.quantity ?: 1.0, entry.measureId ?: entry.measureName))
-    var quantity by remember(entry.entryId) { mutableStateOf(initialText) }
-    var measureId by remember(entry.entryId) { mutableStateOf(entry.measureId.orEmpty()) }
+    // The units are a key: when the account's choice arrives with the screen open, the typed number would change its meaning.
+    var quantity by remember(entry.entryId, FoodUnits.us) { mutableStateOf(initialText) }
+    var measureId by remember(entry.entryId, FoodUnits.us) { mutableStateOf(entry.measureId.orEmpty()) }
     var meal by remember(entry.entryId) { mutableStateOf(entry.meal) }
     val hasQuantity = entry.kind != EntryKind.Quick
     // Untouched, the kept quantity stays exact: 100 g shown as 3,5 oz does not come back as 99,22 g.

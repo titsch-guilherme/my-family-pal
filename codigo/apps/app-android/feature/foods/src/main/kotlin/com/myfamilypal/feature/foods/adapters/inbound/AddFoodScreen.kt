@@ -479,10 +479,11 @@ private fun HowMuchScreen(
         ?: food?.defaultMeasure?.measureId
         ?: measures.firstOrNull()?.measureId
         ?: ""
-    var measureId by remember(item.key) { mutableStateOf("") }
+    // The units are a key: when the account's choice arrives with the screen open, the typed number would change its meaning.
+    var measureId by remember(item.key, FoodUnits.us) { mutableStateOf("") }
     // Grams and milliliters are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
     val initialText = FoodsFormat.fieldQuantity(FoodUnits.typedQuantity(item.quantity, item.measureId ?: item.measureName))
-    var quantity by remember(item.key) { mutableStateOf(initialText) }
+    var quantity by remember(item.key, FoodUnits.us) { mutableStateOf(initialText) }
     var confirm by remember { mutableStateOf(false) }
     val chosenMeasureId = measureId.ifEmpty { initialMeasure }
     val measure = measures.firstOrNull { it.measureId == chosenMeasureId }
