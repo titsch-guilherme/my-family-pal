@@ -186,14 +186,11 @@ private fun FormStep(title: String, s: RecipeFormViewModel.State, busy: Boolean,
 
 /* ------------------------------------------------------------------------------------------ ingredient */
 
-/** Less than 1 g keeps a decimal: "G 0,5 g" (prototype Receitas, `ingredienteFlexivel`). */
-private fun grams(n: Double) = RecipesFormat.num(n, if (n < 1) 1 else 0)
-
 @Composable
 private fun foodMacros(m: Macros) = listOf(
-    MfpFoodMacro(stringResource(R.string.foods_carbs_short, grams(m.carbsG)), MfpMacro.Kind.Carboidrato),
-    MfpFoodMacro(stringResource(R.string.foods_protein_short, grams(m.proteinG)), MfpMacro.Kind.Proteina),
-    MfpFoodMacro(stringResource(R.string.foods_fat_short, grams(m.fatG)), MfpMacro.Kind.Gordura),
+    MfpFoodMacro(stringResource(R.string.foods_carbs_short, RecipesFormat.grams(m.carbsG)), MfpMacro.Kind.Carboidrato),
+    MfpFoodMacro(stringResource(R.string.foods_protein_short, RecipesFormat.grams(m.proteinG)), MfpMacro.Kind.Proteina),
+    MfpFoodMacro(stringResource(R.string.foods_fat_short, RecipesFormat.grams(m.fatG)), MfpMacro.Kind.Gordura),
 )
 
 @Composable
