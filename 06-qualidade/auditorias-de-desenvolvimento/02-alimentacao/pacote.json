@@ -634,18 +634,18 @@
     "TEXTO:targets.dailyFoodsOne": "7936b728339562b2",
     "TEXTO:targets.errorTargetsRequired": "c16eb379a0083d99",
     "TEXTO:targets.errorTooManyDailyFoods": "d9c0f6f74993f7e4",
-    "TEXTO:recipes.addToFamily": "ef792e86945cc339",
-    "TEXTO:recipes.addedToFamily": "f118b64010556fa5",
-    "TEXTO:recipes.fromApp": "48ad2b6651157fb5",
-    "TEXTO:recipes.fromAppNote": "92edc79b07cb8a55",
-    "TEXTO:recipes.fromAppRecipeNote": "f4dc93fe53710c27",
-    "TEXTO:recipes.inFamily": "a9b9c27e9e0fbffb",
-    "TEXTO:recipes.viewFromApp": "0666860a51a32620",
-    "TEXTO:recipes.viewInFamily": "41a045b709089e37",
-    "TEXTO:recipes.flexible": "e4e3e03fc1e0dba6",
-    "TEXTO:recipes.flexibleNote": "0a58faa00634468a",
-    "TEXTO:recipes.flexibleQuantity": "c8a964fa96f2499e",
-    "TEXTO:recipes.flexibleQuantityHint": "280e0df82102b11c",
+    "TEXTO:recipes.addToFamily": "b37782ba85894666",
+    "TEXTO:recipes.addedToFamily": "6c2c0e6cbd93e4ae",
+    "TEXTO:recipes.fromApp": "18e3851516f3b40f",
+    "TEXTO:recipes.fromAppNote": "d2f878f38f82d31c",
+    "TEXTO:recipes.fromAppRecipeNote": "6af5562622a8baf7",
+    "TEXTO:recipes.inFamily": "aab3f5a06afbda9f",
+    "TEXTO:recipes.viewFromApp": "06188383e5c05b8b",
+    "TEXTO:recipes.viewInFamily": "da2198e04e5c8dc6",
+    "TEXTO:recipes.flexible": "7ceb4711413f6c25",
+    "TEXTO:recipes.flexibleNote": "edef310a10eb9ac3",
+    "TEXTO:recipes.flexibleQuantity": "eea41ad456bdf4c5",
+    "TEXTO:recipes.flexibleQuantityHint": "751225a68bfc745c",
     "TEXTO:menu.amountOfFood": "270c56fc9c3d6f49",
     "TEXTO:menu.flexibleFor": "091f6b710e1ed72c",
     "TEXTO:menu.flexibleHint": "64c8aa3f2f838e1b",
@@ -7173,6 +7173,114 @@
       "para": "726920a881703649"
     },
     {
+      "item": "TEXTO:recipes.addToFamily",
+      "classe": "mecanica",
+      "ref": "DIV-1990",
+      "em": "2026-12-25T01:18:23",
+      "sha": "464e6db78",
+      "de": "b1989b0a3afae3ac",
+      "para": "082fdbf4537fff55"
+    },
+    {
+      "item": "TEXTO:recipes.addedToFamily",
+      "classe": "mecanica",
+      "ref": "DIV-1990",
+      "em": "2026-12-25T01:18:25",
+      "sha": "464e6db78",
+      "de": "b636ca59ba49e8e5",
+      "para": "47e3a9f0ce04b246"
+    },
+    {
+      "item": "TEXTO:recipes.flexible",
+      "classe": "mecanica",
+      "ref": "DIV-1990",
+      "em": "2026-12-25T01:18:28",
+      "sha": "464e6db78",
+      "de": "bc6404e41b3a7e87",
+      "para": "de4d80e2c6be29c2"
+    },
+    {
+      "item": "TEXTO:recipes.flexibleNote",
+      "classe": "mecanica",
+      "ref": "DIV-1990",
+      "em": "2026-12-25T01:18:30",
+      "sha": "464e6db78",
+      "de": "741a7065a8c8e222",
+      "para": "9a9d1660168ad300"
+    },
+    {
+      "item": "TEXTO:recipes.flexibleQuantity",
+      "classe": "mecanica",
+      "ref": "DIV-1990",
+      "em": "2026-12-25T01:18:31",
+      "sha": "464e6db78",
+      "de": "d3cc9c78bc1c4cfe",
+      "para": "fb618c758fb75a95"
+    },
+    {
+      "item": "TEXTO:recipes.flexibleQuantityHint",
+      "classe": "mecanica",
+      "ref": "DIV-1990",
+      "em": "2026-12-25T01:18:33",
+      "sha": "464e6db78",
+      "de": "3d5ea666552eea6c",
+      "para": "7bbf22650bf260df"
+    },
+    {
+      "item": "TEXTO:recipes.fromApp",
+      "classe": "mecanica",
+      "ref": "DIV-1990",
+      "em": "2026-12-25T01:18:35",
+      "sha": "464e6db78",
+      "de": "ecf9f17b7488347c",
+      "para": "a57f819b4460c17c"
+    },
+    {
+      "item": "TEXTO:recipes.fromAppNote",
+      "classe": "mecanica",
+      "ref": "DIV-1990",
+      "em": "2026-12-25T01:18:37",
+      "sha": "464e6db78",
+      "de": "3b8e4935ebb67b84",
+      "para": "8ec721edabbadce9"
+    },
+    {
+      "item": "TEXTO:recipes.fromAppRecipeNote",
+      "classe": "mecanica",
+      "ref": "DIV-1990",
+      "em": "2026-12-25T01:18:40",
+      "sha": "464e6db78",
+      "de": "3351beb85aade351",
+      "para": "65074eac6f79fb20"
+    },
+    {
+      "item": "TEXTO:recipes.inFamily",
+      "classe": "mecanica",
+      "ref": "DIV-1990",
+      "em": "2026-12-25T01:18:42",
+      "sha": "464e6db78",
+      "de": "74fa9bedd1d10b17",
+      "para": "6b6f528776911f8f"
+    },
+    {
+      "item": "TEXTO:recipes.viewFromApp",
+      "classe": "mecanica",
+      "ref": "DIV-1990",
+      "em": "2026-12-25T01:18:44",
+      "sha": "464e6db78",
+      "de": "d4ba2d351efdc811",
+      "para": "41278060448c70b5"
+    },
+    {
+      "item": "TEXTO:recipes.viewInFamily",
+      "classe": "mecanica",
+      "ref": "DIV-1990",
+      "em": "2026-12-25T01:18:47",
+      "sha": "464e6db78",
+      "de": "61a2c443e153003b",
+      "para": "6bfae00ec3713f23"
+    },
+    {
       "item": "TEXTO:foods.sourceOff",
       "classe": "mecanica",
       "ref": "DIV-1711",
@@ -7282,6 +7390,15 @@
     },
     {
       "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-200",
+      "em": "2026-12-25T02:36:32",
+      "sha": "69312ca3d",
+      "de": "320ef53bddfd57c7",
+      "para": "067532a14e1ae98c"
+    },
+    {
+      "item": "ROTEIRO",
       "classe": "decisao",
       "ref": "DEC-1676",
       "em": "2026-12-25T03:21:30",
@@ -7342,6 +7459,42 @@
       "sha": "4780ca7a7",
       "de": "b8a2e7b2a7d46352",
       "para": "08d2027915d5f8b3"
+    },
+    {
+      "item": "TEXTO:recipes.flexible",
+      "classe": "mecanica",
+      "ref": "DIV-1990",
+      "em": "2026-12-25T04:30:54",
+      "sha": "370f84ed9",
+      "de": "e4e3e03fc1e0dba6",
+      "para": "7ceb4711413f6c25"
+    },
+    {
+      "item": "TEXTO:recipes.flexibleNote",
+      "classe": "mecanica",
+      "ref": "DIV-1990",
+      "em": "2026-12-25T04:30:57",
+      "sha": "370f84ed9",
+      "de": "0a58faa00634468a",
+      "para": "edef310a10eb9ac3"
+    },
+    {
+      "item": "TEXTO:recipes.flexibleQuantity",
+      "classe": "mecanica",
+      "ref": "DIV-1990",
+      "em": "2026-12-25T04:30:59",
+      "sha": "370f84ed9",
+      "de": "c8a964fa96f2499e",
+      "para": "eea41ad456bdf4c5"
+    },
+    {
+      "item": "TEXTO:recipes.flexibleQuantityHint",
+      "classe": "mecanica",
+      "ref": "DIV-1990",
+      "em": "2026-12-25T04:31:01",
+      "sha": "370f84ed9",
+      "de": "280e0df82102b11c",
+      "para": "751225a68bfc745c"
     },
     {
       "item": "TEXTO:shopping.clear",
@@ -7576,6 +7729,78 @@
       "sha": "bcb55337b",
       "de": "af2b7e9e1ead661b",
       "para": "9316da2e6028ab17"
+    },
+    {
+      "item": "TEXTO:recipes.addToFamily",
+      "classe": "mecanica",
+      "ref": "DIV-1990",
+      "em": "2026-12-25T06:44:15",
+      "sha": "09f13f8cc",
+      "de": "ef792e86945cc339",
+      "para": "b37782ba85894666"
+    },
+    {
+      "item": "TEXTO:recipes.addedToFamily",
+      "classe": "mecanica",
+      "ref": "DIV-1990",
+      "em": "2026-12-25T06:44:17",
+      "sha": "09f13f8cc",
+      "de": "f118b64010556fa5",
+      "para": "6c2c0e6cbd93e4ae"
+    },
+    {
+      "item": "TEXTO:recipes.fromApp",
+      "classe": "mecanica",
+      "ref": "DIV-1990",
+      "em": "2026-12-25T06:44:19",
+      "sha": "09f13f8cc",
+      "de": "48ad2b6651157fb5",
+      "para": "18e3851516f3b40f"
+    },
+    {
+      "item": "TEXTO:recipes.fromAppNote",
+      "classe": "mecanica",
+      "ref": "DIV-1990",
+      "em": "2026-12-25T06:44:22",
+      "sha": "09f13f8cc",
+      "de": "92edc79b07cb8a55",
+      "para": "d2f878f38f82d31c"
+    },
+    {
+      "item": "TEXTO:recipes.fromAppRecipeNote",
+      "classe": "mecanica",
+      "ref": "DIV-1990",
+      "em": "2026-12-25T06:44:24",
+      "sha": "09f13f8cc",
+      "de": "f4dc93fe53710c27",
+      "para": "6af5562622a8baf7"
+    },
+    {
+      "item": "TEXTO:recipes.inFamily",
+      "classe": "mecanica",
+      "ref": "DIV-1990",
+      "em": "2026-12-25T06:44:26",
+      "sha": "09f13f8cc",
+      "de": "a9b9c27e9e0fbffb",
+      "para": "aab3f5a06afbda9f"
+    },
+    {
+      "item": "TEXTO:recipes.viewFromApp",
+      "classe": "mecanica",
+      "ref": "DIV-1990",
+      "em": "2026-12-25T06:44:28",
+      "sha": "09f13f8cc",
+      "de": "0666860a51a32620",
+      "para": "06188383e5c05b8b"
+    },
+    {
+      "item": "TEXTO:recipes.viewInFamily",
+      "classe": "mecanica",
+      "ref": "DIV-1990",
+      "em": "2026-12-25T06:44:30",
+      "sha": "09f13f8cc",
+      "de": "41a045b709089e37",
+      "para": "da2198e04e5c8dc6"
     },
     {
       "item": "ROTEIRO",

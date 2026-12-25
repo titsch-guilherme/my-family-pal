@@ -205,16 +205,21 @@ struct PanelHeading: View {
 /// A tappable row: the design system ListItem with the kcal on the right.
 struct IngredientRow: View {
     let ingredient: RecipeIngredient
-    let action: () -> Void
+    /// "Flexível", on the family's recipe (RF-ALI-RECEITA-012).
+    var badge = false
+    /// nil: only read (a recipe of the app).
+    var action: (() -> Void)?
     var body: some View {
-        Button(action: action) {
-            MfpListItem(ingredient.name, meta: RFmt.ingredientMeta(ingredient)) {
-                EmptyView()
-            } trailing: {
-                Text("\(RFmt.kcal(ingredient.values.kcal)) kcal").font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
-            }
+        if let action { Button(action: action) { item }.buttonStyle(.plain) } else { item.accessibilityElement(children: .combine) }
+    }
+
+    private var item: some View {
+        MfpListItem(ingredient.name, meta: RFmt.ingredientMeta(ingredient)) {
+            EmptyView()
+        } trailing: {
+            if ingredient.flexible, badge { MfpBadge(T.recipesFlexible, tone: .info) }
+            Text("\(RFmt.kcal(ingredient.values.kcal)) kcal").font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
         }
-        .buttonStyle(.plain)
     }
 }
 
@@ -349,10 +354,13 @@ struct AllergenBadges: View {
     let allergens: [String]
     let excluded: [String]
     let member: String
+    /// "Na família", on a recipe of the app.
+    var lead: String?
     var body: some View {
         let badges = allergenBadgeTexts(allergens, excluded: excluded, member: member)
-        if !badges.isEmpty {
+        if lead != nil || !badges.isEmpty {
             HStack(spacing: MfpSpace.s2) {
+                if let lead { MfpBadge(lead, tone: .success) }
                 ForEach(badges, id: \.text) { MfpBadge($0.text, tone: .warning) }
             }
         }
@@ -404,7 +412,7 @@ func commandErrorText(_ error: ActionError) -> String {
     case "ingredient-required": T.recipesAddOneIngredient
     case "meal-required": T.recipesPickOneMeal
     case "duplicate-ingredient": T.recipesDuplicateIngredient
-    case "recipe-not-found": T.recipesNotFound
+    case "recipe-not-found", "base-recipe-not-found": T.recipesNotFound
     default: T.foodsErrorGeneric
     }
 }
@@ -415,5 +423,6 @@ func noticeText(_ notice: RecipesNotice) -> String {
     case .deleted: T.recipesDeleted
     case .favorited: T.recipesMarkFavorite
     case .unfavorited: T.recipesUnmarkFavorite
+    case .addedToFamily: T.recipesAddedToFamily
     }
 }
