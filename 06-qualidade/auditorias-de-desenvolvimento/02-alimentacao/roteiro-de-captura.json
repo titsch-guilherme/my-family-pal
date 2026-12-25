@@ -1851,6 +1851,34 @@
    "como_chegar": "Cardapio, estado `semana` do protótipo: Semana aprovada com a cobertura das metas"
   },
   {
+   "id": "cardapio-semana-flexivel",
+   "tela": "Cardapio",
+   "estado": "semanaFlexivel",
+   "rfs": [
+    "RF-ALI-CARDAPIO-014"
+   ],
+   "criterios": [
+    "C01",
+    "C07"
+   ],
+   "descricao": "Semana com ingredientes ajustados à meta de quem vê",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu?persona=flexivel",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `semanaFlexivel` do protótipo: Semana com ingredientes ajustados à meta de quem vê"
+  },
+  {
    "id": "cardapio-vazio",
    "tela": "Cardapio",
    "estado": "vazio",
@@ -2313,6 +2341,33 @@
    "como_chegar": "Cardapio, estado `refeicao` do protótipo: Ajustar uma refeição, restrição de quem come"
   },
   {
+   "id": "cardapio-refeicao-flexivel",
+   "tela": "Cardapio",
+   "estado": "refeicaoFlexivel",
+   "rfs": [
+    "RF-ALI-CARDAPIO-014"
+   ],
+   "criterios": [
+    "C08"
+   ],
+   "descricao": "Ajustar refeição com ingredientes flexíveis: quantidade de cada um e total a preparar",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/meal?date=2026-12-12&meal=lunch&persona=flexivel",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `refeicaoFlexivel` do protótipo: Ajustar refeição com ingredientes flexíveis: quantidade de cada um e total a preparar"
+  },
+  {
    "id": "cardapio-duplicar-refeicao",
    "tela": "Cardapio",
    "estado": "duplicarRefeicao",
@@ -2435,6 +2490,33 @@
     ]
    },
    "como_chegar": "Cardapio, estado `hoje` do protótipo: Cardápio de hoje e amanhã"
+  },
+  {
+   "id": "cardapio-hoje-flexivel",
+   "tela": "Cardapio",
+   "estado": "hojeFlexivel",
+   "rfs": [
+    "RF-ALI-CARDAPIO-014"
+   ],
+   "criterios": [
+    "C07"
+   ],
+   "descricao": "Hoje com ingredientes ajustados à meta de quem vê",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "menu/today?persona=flexivel",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Cardapio, estado `hojeFlexivel` do protótipo: Hoje com ingredientes ajustados à meta de quem vê"
   },
   {
    "id": "compras-lista",

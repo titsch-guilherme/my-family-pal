@@ -18,6 +18,24 @@ export interface MenuServing {
   readonly manual?: boolean | undefined;
 }
 
+/** A flexible ingredient of the recipe in this meal: what each member eats of it (RN-ALI-CARDAPIO-017, -018). */
+export interface FlexibleIngredient {
+  readonly foodId: string;
+  readonly name: string;
+  readonly unit: 'g' | 'mL';
+  /** What the recipe gives per serving. */
+  readonly amountPerServing: number;
+  readonly members: ReadonlyArray<{
+    readonly memberId: string;
+    readonly amount: number;
+    /** Different from what the recipe gives for the member's servings. */
+    readonly adjusted: boolean;
+    /** Set by hand. */
+    readonly manual: boolean;
+  }>;
+  readonly totalAmount: number;
+}
+
 export interface MenuMeal {
   readonly date: string;
   readonly meal: Meal;
@@ -29,6 +47,8 @@ export interface MenuMeal {
   readonly perServing: Macros;
   /** Only of a food: its default measure, which is one serving. */
   readonly serving?: FoodServing | undefined;
+  /** Absent when the recipe has none. */
+  readonly flexibleIngredients?: ReadonlyArray<FlexibleIngredient> | undefined;
 }
 
 /** What one serving of a food of the menu is: "1 xícara", "100 g". */
@@ -160,6 +180,13 @@ export function parseServing(text: string): number | null {
   const n = Number(text.trim().replace(',', '.'));
   if (!Number.isFinite(n) || n < SERVING_MIN || n > SERVING_MAX || Math.round(n * 4) / 4 !== n) return null;
   return n;
+}
+
+/** An amount typed by hand has no limit of its own, only what the service stores (RN-ALI-CARDAPIO-018). */
+export const AMOUNT_MAX = 10000;
+export function parseAmount(text: string): number | null {
+  const n = Number(text.trim().replace(',', '.'));
+  return text.trim() !== '' && Number.isFinite(n) && n >= 0 && n <= AMOUNT_MAX ? Math.round(n * 100) / 100 : null;
 }
 
 /** A step of the menu's first-use guide (QRY-GetMenuSetupGuide, RN-ALI-CARDAPIO-014), in the guide's order. */
