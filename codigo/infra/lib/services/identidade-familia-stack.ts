@@ -228,10 +228,11 @@ export class IdentidadeFamiliaStack extends Stack {
 
       // Search and records of the backoffice (RF-BKO-VISAO, ADR-0061): only reads the projections, the
       // timeline and what the trail says about one family or account, and writes the trail.
+      const appClients = this.toJsonString(Object.fromEntries(Object.entries(props.devices).map(([device, client]) => [client.userPoolClientId, device])));
       const adminQuery = fn('AdminQuery', serviceDist(SERVICE, 'query-side', 'admin-query'), 'index.handler', {
         TABLE_NAME: props.readTable.tableName,
         TIMELINE_TABLE: props.timelineTable.tableName,
-        APP_CLIENTS: this.toJsonString(Object.fromEntries(Object.entries(props.devices).map(([device, client]) => [client.userPoolClientId, device]))),
+        APP_CLIENTS: appClients,
         ...pseudonym.variables,
         ...managementVariables(this, props.management),
       });
@@ -241,13 +242,22 @@ export class IdentidadeFamiliaStack extends Stack {
       pseudonym.grantRead(adminQuery);
       grantManagement(adminQuery, 'query', props.management);
 
-      // Commands of the operators: the reveal of sensitive data (RF-BKO-VISAO-005), written with its event in one transaction.
+      // Commands of the operators: the reveal of sensitive data (RF-BKO-VISAO-005) and the actions (RF-BKO-ACAO). The state goes with its event in one transaction, and blocking or ending the
+      // sessions signs the account out of the user pool of the families.
       const adminCommand = fn('AdminCommand', serviceDist(SERVICE, 'command-side', 'admin-command'), 'index.handler', {
         TABLE_NAME: props.writeTable.tableName,
+        READ_TABLE_NAME: props.readTable.tableName,
+        USER_POOL_ID: props.userPool.userPoolId,
+        APP_CLIENTS: appClients,
         ...pseudonym.variables,
         ...managementVariables(this, props.management),
       });
-      props.writeTable.grant(adminCommand, 'dynamodb:GetItem', 'dynamodb:Query', 'dynamodb:PutItem');
+      props.writeTable.grant(adminCommand, 'dynamodb:GetItem', 'dynamodb:Query', 'dynamodb:PutItem', 'dynamodb:DeleteItem');
+      // Only counts the sessions it ends.
+      props.readTable.grant(adminCommand, 'dynamodb:Query');
+      adminCommand.addToRolePolicy(
+        new iam.PolicyStatement({ actions: ['cognito-idp:ListUsers', 'cognito-idp:AdminUserGlobalSignOut'], resources: [props.userPool.userPoolArn] }),
+      );
       pseudonym.grantRead(adminCommand);
       grantManagement(adminCommand, 'command', props.management);
       managementRoutes(props.management, SLUG, { command: adminCommand, query: adminQuery });

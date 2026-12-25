@@ -123,6 +123,10 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 add(meal = "breakfast")
                 click("Favoritos")
             },
+            adicionar("RF-ALI-DIARIO-009", "adicionar-alimento-favoritos-familia") {
+                add(meal = "breakfast", member = "marina")
+                click("Favoritos")
+            },
             adicionar("RF-ALI-DIARIO-017", "adicionar-alimento-escolhidos") {
                 escolherDois()
                 click("Escolhidos (2)")

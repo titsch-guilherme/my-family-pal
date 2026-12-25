@@ -397,15 +397,26 @@ export const PT_BR = {
   shopping: {
     clear: 'Limpar comprados',
   },
+  health: {
+    unitLb: 'lb',
+    durationMinutes: (minutes: number) => `${minutes} min`,
+  },
   exercises: {
+    metric1rm: '1RM estimado',
+    metricHeaviest: 'Maior carga',
+    recordMostReps: 'Mais repetições',
+    recordVolume: 'Maior volume',
     createTitle: 'Novo exercício da família',
     editTitle: 'Editar exercício',
     deleteTitle: (name: string) => `Excluir “${name}”?`,
   },
   workouts: {
     newWorkout: 'Novo treino',
+    freeWorkout: 'Treino livre',
     editTitle: 'Editar treino',
     activeWorkoutPlan: 'Plano de treino ativo',
+    countExercises: (count: number) => `${count} exercícios`,
+    countExercisesOne: (count: number) => `${count} exercício`,
     copyTitle: (plan: string) => `Copiar “${plan}” para…`,
     copy: 'Copiar',
     deleteTitle: (name: string) => `Excluir “${name}”?`,
@@ -832,15 +843,26 @@ export const EN_US: Texts = {
   shopping: {
     clear: 'Clear bought',
   },
+  health: {
+    unitLb: 'lb',
+    durationMinutes: (minutes: number) => `${minutes} min`,
+  },
   exercises: {
+    metric1rm: 'Estimated 1RM',
+    metricHeaviest: 'Heaviest weight',
+    recordMostReps: 'Most reps',
+    recordVolume: 'Highest volume',
     createTitle: 'New family exercise',
     editTitle: 'Edit exercise',
     deleteTitle: (name: string) => `Delete “${name}”?`,
   },
   workouts: {
     newWorkout: 'New workout',
+    freeWorkout: 'Empty workout',
     editTitle: 'Edit workout',
     activeWorkoutPlan: 'Active workout plan',
+    countExercises: (count: number) => `${count} exercises`,
+    countExercisesOne: (count: number) => `${count} exercise`,
     copyTitle: (plan: string) => `Copy “${plan}” to…`,
     copy: 'Copy',
     deleteTitle: (name: string) => `Delete “${name}”?`,

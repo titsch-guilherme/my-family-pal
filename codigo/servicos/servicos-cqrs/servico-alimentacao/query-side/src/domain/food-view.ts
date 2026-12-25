@@ -2,6 +2,7 @@
 // write model of the command side (family foods) and the base catalog items, as stored.
 
 import { ingredientLines, type RecipeRecord } from './recipe-view.ts';
+import { authorOf } from './team.ts';
 
 export type FoodState = 'solid' | 'liquid';
 export type Source = 'base' | 'family';
@@ -163,7 +164,7 @@ export function foodDetail(food: FoodValues, source: Source, menuMeals: Readonly
     verified: food.verified,
     barcode: food.barcode,
     menuMeals: [...menuMeals],
-    ...(family ? { createdBy: family.createdBy, createdAt: family.createdAt } : {}),
+    ...(family ? { createdBy: authorOf(family.createdBy), createdAt: family.createdAt } : {}),
     ...(family?.composition ? { composition: compositionOf(family.composition, family) } : {}),
   };
 }

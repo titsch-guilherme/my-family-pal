@@ -125,13 +125,35 @@ import MFPFeatureFamilyFakes
     @Test("[RF-IDF-MEMBRO-011] C07 Dependente com conta vinculada escolhe o próprio idioma: preferencias-dependente")
     func preferenciasDependente() async throws { try await preferencias("preferencias-dependente", dependente: true) }
 
+    private static let treinos = TrainingDefaults(sets: 4, reps: 10, durationSeconds: 45, restSeconds: 120)
+
+    @Test("[RF-SAU-TREINO-019] C01 Mudar os padrões: preferencias-treinos")
+    func preferenciasTreinos() async throws { try await preferencias("preferencias-treinos", treinos: .fixed(Self.treinos), treinosAberto: true) }
+
+    /// 25 series and "Salvar": the field says the limit.
+    @Test("[RF-SAU-TREINO-019] C06 Valor fora do limite: preferencias-treinos-erro")
+    func preferenciasTreinosErro() async throws {
+        let erro = TrainingDefaultsModel.fixed(Self.treinos, typed: TrainingDraft(sets: "25", reps: "10", duration: "45", rest: "2:00"))
+        try await preferencias("preferencias-treinos-erro", treinos: erro, treinosAberto: true)
+    }
+
+    @Test("[RF-SAU-TREINO-019] C05 Responsável define os do dependente: dependente-padroes-treino")
+    func dependentePadroesTreino() async throws {
+        let model = await World().loaded("m-lia1")
+        let treinos = try #require(model.trainingDefaults())
+        await treinos.load()
+        try await Captura.gravar("dependente-padroes-treino", tamanhos: [.compact]) { MemberView(model: model, navigator: navigator(), training: treinos) }
+    }
+
     private func preferencias(_ caso: String, tamanhos: [Captura.Tamanho] = [.compact], dependente: Bool = false,
-                              unidades: Bool = false, escolha: UnitChoice? = nil) async throws {
+                              unidades: Bool = false, escolha: UnitChoice? = nil,
+                              treinos: TrainingDefaultsModel? = nil, treinosAberto: Bool = false) async throws {
         let store = MemberPreferencesStore()
         if let escolha { store.update(units: .set(escolha)) }
+        let padroes = treinos ?? .fixed(TrainingDefaults(sets: 3, reps: 12, durationSeconds: 60, restSeconds: 90))
         try await Captura.gravar(caso, tamanhos: tamanhos) {
-            PreferencesView(model: .fixed(dependent: dependente), preferences: store, navigator: navigator(),
-                            systemLanguage: .portuguese, unitsOpen: unidades)
+            PreferencesView(model: .fixed(dependent: dependente, training: dependente ? nil : padroes), preferences: store, navigator: navigator(),
+                            systemLanguage: .portuguese, unitsOpen: unidades, trainingOpen: treinosAberto)
         }
     }
 

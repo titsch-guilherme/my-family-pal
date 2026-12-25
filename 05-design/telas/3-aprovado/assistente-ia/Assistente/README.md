@@ -5,7 +5,7 @@ modulo: assistente-ia
 componentes: [ChatBubble, ConfirmCard, ProposalCard, ViewCard, WorkoutCoach, StepProgress, RestTimer, StatGroup, Checkbox, Composer, Chip, Banner, Badge, Button, IconButton, Avatar, EmptyState, TopBar, TabBar, NavigationRail]
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 05-design/telas/assistente-ia.md, 05-design/conversa-com-assistente, 01-requisitos-funcionais/_artefatos/dados-de-exemplo/04-assistente-ia.json]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 aprovado_em: 2026-12-13
 ---
 
@@ -122,7 +122,7 @@ O campo de mensagem fica fixo no rodapé, acima da TabBar. Os botões de foto e 
 - `treino-descartar`: Modo treino: descartar o treino (RF-IA-TREINO-007).
 - `treino-concluido`: Treino concluído: cartão de resumo (RF-IA-TREINO-007).
 - `treino-nao-sincronizado`: Treino concluído sem conexão (RF-IA-TREINO-007, -008).
-- `treino-sem-conexao`: Modo treino sem conexão: o painel continua (RF-IA-TREINO-008).
+- `treino-sem-conexao`: Modo treino sem conexão (RF-IA-TREINO-008). Nos apps a sessão vive no aparelho e o painel continua; no web-app ela vive no serviço, e o painel espera a internet: "Registrar série" fica desligado e "Sem conexão. Não consigo registrar agora." ocupa o lugar de "Como fazer" e "Pular" (`RN-IA-TREINO-014`). A opção "Sessão do treino" do protótipo (`?sessao=servico`) mostra a versão do web.
 - `treino-parado`: Treino parado há mais de 6 horas (RF-IA-TREINO-008).
 - `treino-recolhido-saida`: Saiu do modo treino: voltar ao treino (RF-IA-TREINO-001).
 - `treino-dependente`: Modo treino: treino da Lia (RF-IA-TREINO-002).
