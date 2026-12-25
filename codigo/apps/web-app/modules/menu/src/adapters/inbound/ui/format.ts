@@ -3,7 +3,7 @@
 
 import type { Macro } from '@mfp/ui';
 import { effectiveUnits, fromSi, getMemberPreferences, shownFood, storedFood, uiLocale } from '@mfp/web-navigation';
-import { addDays, daysBetween, parseWarning, type FlexibleIngredient, type FoodServing, type Macros, type Meal, type MenuWarning, type Member } from '../../../domain/menu.ts';
+import { addDays, AMOUNT_MAX, daysBetween, parseAmount, parseWarning, type FlexibleIngredient, type FoodServing, type Macros, type Meal, type MenuWarning, type Member } from '../../../domain/menu.ts';
 import { ALLERGENS, DIETS, MEASURE_KINDS, RESTRICTIONS, UNIVERSAL_MEASURES } from '../../../domain/reference-names.generated.ts';
 import type { ShoppingAmount } from '../../../domain/shopping.ts';
 import { t } from './texts.ts';
@@ -76,8 +76,12 @@ const foodSystem = () => effectiveUnits(getMemberPreferences().preferences.units
  * separator, which the field would read back as a decimal ("1.250" as 1,25). */
 export const ingredientQuantity = (value: number, unit: 'g' | 'mL'): string =>
   new Intl.NumberFormat(lang(), { maximumFractionDigits: foodSystem() === 'us' ? 1 : 0, useGrouping: false }).format(shownFood(value, foodSystem(), unit));
-/** What was typed in the field, kept in g or mL. */
-export const storedIngredient = (typed: number, unit: 'g' | 'mL'): number => storedFood(typed, foodSystem(), unit);
+/** The amount typed for an ingredient, in g or mL; null when invalid. The limit is what the service stores: 400 oz fits the field and does not fit it. */
+export function typedIngredient(text: string, unit: 'g' | 'mL'): number | null {
+  const typed = parseAmount(text);
+  const stored = typed === null ? null : storedFood(typed, foodSystem(), unit);
+  return stored !== null && stored <= AMOUNT_MAX ? stored : null;
+}
 /** "46 g", "1,6 oz". */
 export const ingredientAmount = (value: number, unit: 'g' | 'mL'): string =>
   `${ingredientQuantity(value, unit)} ${foodSystem() === 'us' ? (unit === 'mL' ? t.nutrition.unitFlOz : t.nutrition.unitOz) : unit}`;
