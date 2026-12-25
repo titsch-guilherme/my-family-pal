@@ -2,6 +2,7 @@ import type { Operator } from '@mfp/admin-kit/core';
 import { DEV_CLAIMS_HEADER, LOCAL_MCP_CLIENT, LOCAL_WEB_CLIENT } from '@mfp/admin-kit/local';
 import { buildApp } from '../src/main/app.ts';
 import type { Config } from '../src/main/config.ts';
+import { MemoryOwnPasskeys } from '../src/adapters/outbound/memory/memory-backoffice.ts';
 import { createLocalAdapters, createLocalContainer } from '../src/main/local.ts';
 
 export const testConfig: Config = {
@@ -21,10 +22,13 @@ export const START = new Date('2026-12-23T12:00:00.000Z');
 export const MINUTE = 60_000;
 export const REASON = { category: 'other', text: 'Mudou de time' };
 
+/** Newest first, a day apart. */
+const passkeysOf = (count: number) => Array.from({ length: count }, (_, i) => ({ id: `pk-${count - i}`, name: `Passkey ${count - i}`, createdAt: new Date(START.getTime() - (i + 1) * 24 * 60 * MINUTE) }));
+
 /** Both apps over the same memory, with a clock the test moves. `as` is who calls, signed in `signedInAgo` ms ago. */
 export const makeApi = async ({ passkeys = 1 } = {}) => {
   const clock = { at: new Date(START), now() { return new Date(this.at); }, advance(ms: number) { this.at = new Date(this.at.getTime() + ms); } };
-  const adapters = { ...createLocalAdapters(clock), passkeys: { count: () => Promise.resolve(passkeys) } };
+  const adapters = { ...createLocalAdapters(clock), passkeys: new MemoryOwnPasskeys(passkeysOf(passkeys)) };
   const container = await createLocalContainer(testConfig, { adapters, clock });
   const logs: string[] = [];
   const extras = { logStream: { write: (line: string) => void logs.push(line) } };

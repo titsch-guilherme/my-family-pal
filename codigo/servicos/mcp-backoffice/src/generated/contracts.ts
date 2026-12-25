@@ -16,12 +16,14 @@ import backoffice_AdminChangeOperatorRoles_v1 from '@mfp/contracts/backoffice/ad
 import backoffice_AdminDeactivateOperator_v1 from '@mfp/contracts/backoffice/admin/commands/AdminDeactivateOperator.v1.json' with { type: 'json' };
 import backoffice_AdminExportAuditLog_v1 from '@mfp/contracts/backoffice/admin/commands/AdminExportAuditLog.v1.json' with { type: 'json' };
 import backoffice_AdminInviteOperator_v1 from '@mfp/contracts/backoffice/admin/commands/AdminInviteOperator.v1.json' with { type: 'json' };
+import backoffice_AdminRemoveMyPasskey_v1 from '@mfp/contracts/backoffice/admin/commands/AdminRemoveMyPasskey.v1.json' with { type: 'json' };
 import backoffice_AdminResetOperatorFactors_v1 from '@mfp/contracts/backoffice/admin/commands/AdminResetOperatorFactors.v1.json' with { type: 'json' };
 import backoffice_AdminRevokeConnectedClient_v1 from '@mfp/contracts/backoffice/admin/commands/AdminRevokeConnectedClient.v1.json' with { type: 'json' };
 import backoffice_AdminSignOutEverywhere_v1 from '@mfp/contracts/backoffice/admin/commands/AdminSignOutEverywhere.v1.json' with { type: 'json' };
 import backoffice_AdminGetActionRequest_v1 from '@mfp/contracts/backoffice/admin/queries/AdminGetActionRequest.v1.json' with { type: 'json' };
 import backoffice_AdminGetMyOperator_v1 from '@mfp/contracts/backoffice/admin/queries/AdminGetMyOperator.v1.json' with { type: 'json' };
 import backoffice_AdminListConnectedClients_v1 from '@mfp/contracts/backoffice/admin/queries/AdminListConnectedClients.v1.json' with { type: 'json' };
+import backoffice_AdminListMyPasskeys_v1 from '@mfp/contracts/backoffice/admin/queries/AdminListMyPasskeys.v1.json' with { type: 'json' };
 import backoffice_AdminListOperators_v1 from '@mfp/contracts/backoffice/admin/queries/AdminListOperators.v1.json' with { type: 'json' };
 import backoffice_AdminSearchAuditLog_v1 from '@mfp/contracts/backoffice/admin/queries/AdminSearchAuditLog.v1.json' with { type: 'json' };
 import family_AdminBlockFamily_v1 from '@mfp/contracts/family/admin/commands/AdminBlockFamily.v1.json' with { type: 'json' };
@@ -109,12 +111,14 @@ export const CONTRACTS: readonly unknown[] = [
   backoffice_AdminDeactivateOperator_v1,
   backoffice_AdminExportAuditLog_v1,
   backoffice_AdminInviteOperator_v1,
+  backoffice_AdminRemoveMyPasskey_v1,
   backoffice_AdminResetOperatorFactors_v1,
   backoffice_AdminRevokeConnectedClient_v1,
   backoffice_AdminSignOutEverywhere_v1,
   backoffice_AdminGetActionRequest_v1,
   backoffice_AdminGetMyOperator_v1,
   backoffice_AdminListConnectedClients_v1,
+  backoffice_AdminListMyPasskeys_v1,
   backoffice_AdminListOperators_v1,
   backoffice_AdminSearchAuditLog_v1,
   family_AdminBlockFamily_v1,

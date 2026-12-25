@@ -11,7 +11,9 @@
 .admin-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--mfp-space-4); flex-wrap: wrap; }
 .admin-head h1 { margin: 0; }
 .admin-account { display: flex; flex-direction: column; gap: var(--mfp-space-4); }
-.admin-account > h2, .admin-account > p { margin: 0; }
+.admin-account h2, .admin-account > p { margin: 0; }
+.admin-account--next { margin-top: var(--mfp-space-6); }
+.admin-account__head { display: flex; align-items: center; justify-content: space-between; gap: var(--mfp-space-4); flex-wrap: wrap; }
 .admin-account__actions { display: flex; justify-content: flex-end; }
 .admin-shell .mfp-snackbar-host { left: calc(var(--mfp-size-nav-drawer) + var(--mfp-space-6)); bottom: var(--mfp-space-6); justify-content: flex-start; }
 @media (max-width: 1199px) {

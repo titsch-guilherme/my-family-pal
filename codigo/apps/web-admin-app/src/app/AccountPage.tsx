@@ -2,6 +2,7 @@ import { Badge, Button, EmptyState, useSnackbar } from '@mfp/ui';
 import { useState } from 'react';
 import { ConfirmDialog, momentText, useConnectedClients, useDisconnectAll, useDisconnectClient, type ConnectedClient } from '../modules/operator-access/index.ts';
 import { useOperator, useSignOut } from './OperatorGate.tsx';
+import { PasskeysSection } from './PasskeysSection.tsx';
 import { t } from './texts.ts';
 
 export const ACCOUNT_PATH = '/account';
@@ -52,7 +53,7 @@ function ClientsTable(props: { readonly clients: readonly ConnectedClient[]; rea
   );
 }
 
-/** RF-BKO-MCP-007: where the sign-in of the operator is open, and how to end one connection or all of them. */
+/** RF-BKO-MCP-007: where the sign-in of the operator is open, and how to end one connection or all of them. The passkeys are RF-BKO-ACESSO-008. */
 export function AccountPage() {
   const { id, email } = useOperator();
   const clients = useConnectedClients(id);
@@ -108,6 +109,7 @@ export function AccountPage() {
         {clients.data?.every((client) => client.current) ? <p className="mfp-text-secondary">{t.opsAccount.onlyThis}</p> : null}
         <p className="mfp-text-caption mfp-text-secondary">{t.opsAccount.note}</p>
       </section>
+      <PasskeysSection />
       {asked === 'all' ? (
         <ConfirmDialog
           title={t.opsAccount.signOutTitle}

@@ -1,0 +1,67 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "05-backoffice",
+  "rodada": "2026-12-25-r23",
+  "gerado_em": "2026-12-25T07:34:41",
+  "exportado_em": "2026-12-25T20:40:58Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat do projeto em 2026-12-25 20:40 UTC (\"r23 e r33 aprovados\").",
+  "itens": {
+    "PQ:BKO-P-26": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0f8555d3976aee84",
+      "tipo": "PQ",
+      "id": "BKO-P-26",
+      "titulo": "Nas ações sobre um membro (revelar dados, promover, remover), a trilha guarda o nome da pessoa ou só o id?"
+    },
+    "RF:RF-BKO-ACESSO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ad775231244d772e",
+      "tipo": "RF",
+      "id": "RF-BKO-ACESSO-008",
+      "titulo": "Recuperar o acesso quando perde a passkey"
+    },
+    "CAP:acesso-de-operadores": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6aab29a94f30926f",
+      "tipo": "CAP",
+      "id": "CAP-BKO-ACESSO",
+      "titulo": "acesso-de-operadores"
+    },
+    "CAP:servidor-mcp": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "780dd61fe9e5b466",
+      "tipo": "CAP",
+      "id": "CAP-BKO-MCP",
+      "titulo": "servidor-mcp"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f7bc985403e756db",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "CT:RF-BKO-ACESSO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b270dad3b49702dd",
+      "tipo": "CT",
+      "id": "RF-BKO-ACESSO-008 · casos de teste",
+      "titulo": "Recuperar o acesso quando perde a passkey"
+    },
+    "TELA:backoffice/MinhaConta": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "595927a004b0187a",
+      "tipo": "TELA",
+      "id": "backoffice/MinhaConta",
+      "titulo": "10. Minha conta"
+    }
+  }
+}
