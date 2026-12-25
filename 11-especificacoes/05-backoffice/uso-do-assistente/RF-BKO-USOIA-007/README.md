@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-USOIA-007
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/uso-do-assistente]
 afeta: [web-admin-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-USOIA-007 — Pausar e retomar o assistente de uma pessoa ou de uma família
@@ -17,7 +17,7 @@ Requisito: [RF-BKO-USOIA-007](../../../../01-requisitos-funcionais/05-backoffice
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | bloqueada |
+| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 

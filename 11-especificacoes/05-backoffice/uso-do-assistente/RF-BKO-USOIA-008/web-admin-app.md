@@ -7,8 +7,8 @@ rf: RF-BKO-USOIA-008
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/uso-do-assistente/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: d87dc4a51c4218aa
-atualizado: 2026-12-24
+base: 90d95d575c69f4de
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-USOIA-008 · web-admin-app — Exigir confirmação a mais numa ferramenta do assistente
@@ -177,7 +177,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-BKO-USOIA-010` | `dfcd6be752f5a67e` |
 | Contrato | `codigo/contratos/agent/admin/commands/AdminRemoveToolConfirmationOverride.v1.json` | `0902211a921ed77f` |
 | Contrato | `codigo/contratos/agent/admin/commands/AdminSetToolConfirmationOverride.v1.json` | `18575a1d74940651` |
-| Contrato | `codigo/contratos/agent/admin/queries/AdminListAssistantControls.v1.json` | `faeb651433e0938e` |
+| Contrato | `codigo/contratos/agent/admin/queries/AdminListAssistantControls.v1.json` | `2f2f5d183b89185a` |
 | Tela | `backoffice/UsoDoAssistente` | `278cf7be323029c7` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -206,3 +206,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Tela `backoffice/UsoDoAssistente` (d5494f47→f7a03c02) |
 | 2026-12-24 | base alterada | Tela `backoffice/UsoDoAssistente` (f7a03c02→278cf7be) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/agent/admin/queries/AdminListAssistantControls.v1.json` (a0902905→faeb6514) |
+| 2026-12-25 | base alterada | Contrato `codigo/contratos/agent/admin/queries/AdminListAssistantControls.v1.json` (faeb6514→2f2f5d18) |

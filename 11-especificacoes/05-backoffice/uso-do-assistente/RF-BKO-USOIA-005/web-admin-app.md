@@ -1,7 +1,7 @@
 ---
 id: ESP-RF-BKO-USOIA-005-web-admin-app
 status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-USOIA-005
 componente: web-admin-app
@@ -25,14 +25,14 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-23-r09 (2026-12-23) |
-| Auditoria de prontidão do RF | ⛔ | Telas aprovadas: FichaFamilia (alterada depois da aprovação) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | FichaFamilia, UsoDoAssistente |
 | Componentes do design system em `3-aprovado` | ✅ | 14 componentes |
 | Fluxos em `3-aprovado` | ✅ | 03-calibrar-assistente |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: BKO-P-24 |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -63,7 +63,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | FichaFamilia | compact | NavigationRail | 1 | — | — | o próprio |
 | FichaFamilia | medium | NavigationRail | 1 | 2 colunas | — | o próprio |
 | FichaFamilia | expanded | NavigationRail | 1 | 2 colunas | — | o próprio |
-| FichaFamilia | large | rail expandido (gaveta) | 2 (lado a lado) | 2 colunas | — | o próprio |
+| FichaFamilia | large | rail expandido (gaveta) (1 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
 | UsoDoAssistente | compact | NavigationRail | 1 | — | — | o próprio |
 | UsoDoAssistente | medium | NavigationRail | 1 | 4 colunas | — | o próprio |
 | UsoDoAssistente | expanded | NavigationRail | 1 | 4 colunas | — | o próprio |
@@ -151,6 +151,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1200** (2026-12-24): (Faixa DEC-1200 a DEC-1219 da implementação do backoffice.) **O painel do backoffice em dev fica em `admin.dev.my-family-pal.com`, num app próprio do Amplify Hosting, até o CloudFront ser liberado.** É a mesma ponte da landing e do `web-app`, com a API de gestão na mesma origem (`/api`), CSP que só fala com o pool d…
 - **DEC-1400** (2026-12-24): **O motivo de abrir uma ficha é pedido num diálogo antes dela, e o membro escolhido na tabela da família leva à ficha dele.** O diálogo tem o tipo (cinco opções da `RN-BKO-VISAO-002`) e o texto; nada da ficha é pedido ao serviço antes dele. Quem vem da ficha de uma pessoa encontra essa pessoa já escolhida na família…
 - **DEC-1410** (2026-12-24): **Cada módulo decide sozinho se o dado sensível está revelado.** Alimentação e saúde guardam uma cópia da revelação, por membro e operador, que expira junto com os 30 minutos; sem ela, a consulta nem lê o dado. A tela só consulta a saúde depois da revelação e tenta de novo por até 15 segundos enquanto a cópia chega.… _(vigente, a revisar pelo responsável)_
+- **DEC-1426** (2026-12-24): **Um nome novo no catálogo base tira a tradução automática do nome antigo.** O operador corrige o nome principal do item; os apps em pt-BR mostram a tradução feita pela carga, que descreve o nome que deixou de valer. Sem tirá-la, a correção não chegaria a essas famílias. O item renomeado passa a ter um nome só, o qu…
 - **DEC-1440** (2026-12-24): **A tela Uso do assistente mostra tudo o que os requisitos aprovados pedem.** (Faixa DEC-1440 a DEC-1459 da frente de uso do assistente.) (1) Salvar tem dois passos: "Salvar" traz a prévia (famílias que perdem ou recuperam o assistente e a estimativa do custo; para um limite, os pedidos que pararam nele em 7 dias) e… _(vigente (rodada 05 r40))_
 - **DEC-1441** (2026-12-24): **Dois casos do uso do assistente ficam para os próximos PRs da frente.** `RF-BKO-USOIA-005` C01 (consumo na ficha da família) entra com o cartão do assistente na `FichaFamilia`, depois da tela da frente de busca e fichas. `RF-BKO-USOIA-002` C04 (a família não vê valor em dinheiro) é provado com o serviço de gestão…
 - **DEC-1442** (2026-12-24): **A aderência da tela Uso do assistente é medida sem as partes do protótipo que ainda não foram construídas.** Lotes, Trilha e as abas "Acesso ao MCP", "Pausas e alertas" e "Confirmações" ficam em `prototipo_ocultar` no roteiro de captura do módulo 05. Sem isso, 11 das 18 capturas ficam entre 89,4% e 94,8%. Cada sel…
