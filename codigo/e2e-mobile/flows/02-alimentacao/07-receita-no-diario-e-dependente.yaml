@@ -522,20 +522,11 @@ onFlowComplete:
     env:
       LINHA: "Frango grelhado"
       VALOR: "340 kcal"
-# No iPhone o jantar, que também tem 1 porção do cardápio, já está na tela: confere só o almoço.
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - assertNotVisible: "1 porção · do cardápio"
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      - assertNotVisible:
-          text: "1 porção · do cardápio"
-          below: "Almoço"
-          above: "Lanche da tarde"
+# O jantar, que também tem 1 porção do cardápio, pode já estar na tela: confere só o almoço.
+- assertNotVisible:
+    text: "1 porção · do cardápio"
+    below: "Almoço"
+    above: "Lanche da tarde"
 - scrollUntilVisible:
     element: "Próximo dia"
     direction: UP
