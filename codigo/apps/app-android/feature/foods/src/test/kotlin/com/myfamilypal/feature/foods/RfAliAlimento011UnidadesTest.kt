@@ -1,0 +1,86 @@
+package com.myfamilypal.feature.foods
+
+import com.myfamilypal.core.navigation.UnitChoice
+import com.myfamilypal.core.navigation.UnitsInUse
+import org.junit.After
+import org.junit.Before
+import kotlin.test.Test
+import kotlin.test.assertEquals
+
+/**
+ * RF-ALI-ALIMENTO-011 C02 (RN-ALI-ALIMENTO-011, DIV-336): the food amounts in the units of the account; the service keeps
+ * g and mL and the nutrients keep their units, as the web's `rf-ali-alimento-011-unidades.test.tsx`.
+ */
+class RfAliAlimento011UnidadesTest : FoodsScreenTest() {
+    @Before fun imperial() = UnitsInUse.set(UnitChoice.Imperial)
+
+    @After fun back() = UnitsInUse.set(UnitChoice.International)
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-011) C02 Unidade imperial - 200 mL aparecem e se digitam como 6,8 fl oz`() {
+        s.add()
+        s.openFood("suco", "Suco de laranja")
+        s.exists("copo (8,5 fl oz)")
+        s.pick("Medida: copo (8,5 fl oz)", "onças fluidas")
+        s.type("Quanto?", "6,8")
+        s.exists("6,8 fl oz")
+        // The values stay per 100 mL: the nutrients keep the unit of the label.
+        s.exists("Informação nutricional (por 100 mL)")
+        s.clickLast("Registrar")
+        val entry = s.logged().last()
+        assertEquals("milliliter", entry.measureId)
+        assertEquals(201.1, entry.quantity)
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-011) C02 Unidade imperial - o diário mostra os gramas em oz`() {
+        s.diary()
+        s.exists("2 fatias · 3,5 oz", substring = true)
+        s.absent("100 g", substring = true)
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-011) C02 Unidade imperial - a tela aberta acompanha a preferência que chega depois`() {
+        UnitsInUse.set(UnitChoice.International)
+        s.diary()
+        s.exists("2 fatias · 100 g", substring = true)
+        UnitsInUse.set(UnitChoice.Imperial)
+        s.idle()
+        s.exists("2 fatias · 3,5 oz", substring = true)
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-011) C02 Unidade imperial - a quantidade que ninguém mexeu continua exata`() {
+        s.openReader()
+        s.world.reader.read(YOGURT_CODE)
+        s.idle()
+        assertEquals("3,5", s.valueOf("Quanto?"))
+        s.clickLast("Registrar")
+        s.clickLast("Registrar") // the intolerance is confirmed
+        assertEquals(100.0, s.logged().last().quantity)
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-011) C02 Unidade imperial - a medida nova é digitada em oz e guardada em gramas`() {
+        s.measures("alimento-granola-caseira")
+        s.fill(compose, "Equivale a, oz", "1")
+        s.fill(compose, "Nome", "pote pequeno")
+        s.click("Adicionar medida")
+        assertEquals(28.35, s.world.food("alimento-granola-caseira")!!.measures.last().baseAmount)
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-011) C02 Unidade imperial - a porção do rótulo é digitada em oz e guardada em gramas`() {
+        s.form()
+        s.click("Por porção do rótulo")
+        s.fill(compose, "Nome", "Biscoito de polvilho")
+        s.fill(compose, "Porção do rótulo, oz", "1")
+        s.fill(compose, "Nome da porção", "pacote")
+        s.fill(compose, "Carboidrato, g", "24")
+        s.fill(compose, "Proteína, g", "0,3")
+        s.fill(compose, "Gordura, g", "3,6")
+        s.exists("cria a medida “pacote = 1 oz”.", substring = true)
+        s.click("Salvar")
+        assertEquals(28.35, s.world.state.family.first { it.name == "Biscoito de polvilho" }.measures.first().baseAmount)
+    }
+}

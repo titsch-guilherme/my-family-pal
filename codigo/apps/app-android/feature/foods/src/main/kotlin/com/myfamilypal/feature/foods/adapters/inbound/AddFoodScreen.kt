@@ -342,13 +342,11 @@ private fun AddFoodContent(
             // Prototype `escolhidos` (as the web): the lines as in the other tabs, the summary under them.
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 s.chosen.forEach { c ->
-                    val unit = DiaryFormat.measureLabel(res, c.measureName, c.quantity)
-                    val plain = c.measureName == "gram" || c.measureName == "milliliter"
                     MfpFoodItem(
                         name = c.name,
                         meta = listOfNotNull(
-                            "${FoodsFormat.num(c.quantity, 2)} $unit".trim(),
-                            c.unitBase?.takeIf { !plain }?.let { "${FoodsFormat.num(it * c.quantity, 0)} ${FoodsFormat.unit(c.liquid)}" },
+                            DiaryFormat.quantityText(res, c.quantity, c.measureName),
+                            c.unitBase?.takeIf { !FoodUnits.plain(c.measureName) }?.let { FoodUnits.baseAmount(res, it * c.quantity, c.liquid) },
                             "${DiaryFormat.kcal(c.values.kcal)} kcal",
                         ).joinToString(" · "),
                         macros = macrosOf(c.values, c.unitFiber?.times(c.quantity)),
@@ -388,10 +386,9 @@ private fun QuickRow(item: QuickItem, s: AddFoodViewModel.State, onDetail: (Chos
     val res = LocalContext.current.resources
     val c = s.current(Chosen.of(item))
     val q = item.lastQuantity ?: 1.0
-    val unit = DiaryFormat.measureLabel(res, item.measureName, q)
     val meta = listOfNotNull(
-        "${FoodsFormat.num(q, 2)} $unit".trim(),
-        item.baseAmount?.takeIf { unit != "g" && unit != "mL" }?.let { "${FoodsFormat.num(it, 0)} ${FoodsFormat.unit(item.liquid)}" },
+        DiaryFormat.quantityText(res, q, item.measureName),
+        item.baseAmount?.takeIf { !FoodUnits.plain(item.measureName) }?.let { FoodUnits.baseAmount(res, it, item.liquid) },
         "${DiaryFormat.kcal(item.values.kcal)} kcal",
     ).joinToString(" · ")
     val badges = listOfNotNull(
@@ -482,11 +479,14 @@ private fun HowMuchScreen(
         ?: measures.firstOrNull()?.measureId
         ?: ""
     var measureId by remember(item.key) { mutableStateOf("") }
-    var quantity by remember(item.key) { mutableStateOf(FoodsFormat.fieldQuantity(item.quantity)) }
+    // Grams and milliliters are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
+    val initialText = FoodsFormat.fieldQuantity(FoodUnits.typedQuantity(item.quantity, item.measureId ?: item.measureName))
+    var quantity by remember(item.key) { mutableStateOf(initialText) }
     var confirm by remember { mutableStateOf(false) }
     val chosenMeasureId = measureId.ifEmpty { initialMeasure }
     val measure = measures.firstOrNull { it.measureId == chosenMeasureId }
-    val q = DiaryFormat.parseQuantity(quantity)
+    // Untouched, the kept quantity stays exact: 100 g shown as 3,5 oz does not come back as 99,22 g.
+    val q = if (quantity == initialText && measureId.isEmpty()) item.quantity else DiaryFormat.parseQuantity(quantity)?.let { FoodUnits.storedQuantity(it, chosenMeasureId.ifEmpty { item.measureId ?: item.measureName }) }
     val unitValues = if (food != null && measure != null) Chosen.scale(food.per100, measure.baseAmount / 100) else item.unitValues
     val values = Chosen.scale(unitValues, q ?: 0.0)
     val conflicts = (food?.allergens ?: item.allergens).filter { it in excluded }
@@ -514,14 +514,17 @@ private fun HowMuchScreen(
         }
         else -> food?.let { f -> listOfNotNull(f.category?.let { FoodsFormat.categoryName(it) }, if (f.liquid) stringResource(R.string.foods_liquid_hint) else null).joinToString(" · ") }.orEmpty()
     }
-    val line = if (measure != null) {
+    val line = if (measure != null && FoodUnits.plain(measure.measureId)) {
+        // "100 g" or "3,5 oz", once: the measure is the amount itself, as the web.
+        FoodsFormat.amount(res, q ?: 0.0, liquid)
+    } else if (measure != null) {
         stringResource(
             R.string.foods_measure_with_amount,
             stringResource(R.string.foods_measure_line, FoodsFormat.num(q ?: 0.0, 2), FoodsFormat.measureName(measure)),
-            FoodsFormat.amount(measure.baseAmount * (q ?: 0.0), FoodsFormat.unit(liquid)),
+            FoodsFormat.amount(res, measure.baseAmount * (q ?: 0.0), liquid),
         )
     } else {
-        stringResource(R.string.foods_measure_line, FoodsFormat.num(q ?: item.quantity, 2), DiaryFormat.measureLabel(res, item.measureName, q ?: item.quantity))
+        DiaryFormat.quantityText(res, q ?: item.quantity, item.measureName)
     }
     val split = food?.split?.takeIf { it.any } ?: FoodRules.calorieSplit(values)
     FoodsFrame(
@@ -622,7 +625,7 @@ private fun HowMuchScreen(
         }
         if (food != null) {
             Panel {
-                PanelHeading(stringResource(R.string.nutrition_facts_per, FoodsFormat.amount(100.0, FoodsFormat.unit(food.liquid))))
+                PanelHeading(stringResource(R.string.nutrition_facts_per, FoodsFormat.basis(food.liquid)))
                 MfpNutritionFacts(
                     factsRows(food),
                     note = when {
