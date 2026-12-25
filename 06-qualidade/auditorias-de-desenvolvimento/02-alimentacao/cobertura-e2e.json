@@ -1198,9 +1198,8 @@
       "cenario": "C03",
       "titulo": "Porção inválida",
       "plataforma": "web",
-      "situacao": "nao-coberto",
-      "motivo": "plataforma",
-      "nota": "No web a porção padrão é escolhida entre as medidas do alimento, sem valor digitado; a recusa é do serviço"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-005",

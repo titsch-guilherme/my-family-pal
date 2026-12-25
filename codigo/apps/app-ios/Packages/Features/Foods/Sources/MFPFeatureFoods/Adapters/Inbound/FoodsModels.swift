@@ -110,6 +110,8 @@ public final class FoodsFlow {
     public var screen: FoodsScreen? { stack.last }
     public func push(_ s: FoodsScreen) { stack.append(s) }
     public func pop() { _ = stack.popLast() }
+    /// Pops only while `s` is still on top: a save that ends after the person went back closes nothing else (review of PR 402).
+    public func pop(_ s: FoodsScreen) { if stack.last == s { pop() } }
     /// Swaps the screen on top (the reader gives way to the food found or the form with the code).
     public func replace(_ s: FoodsScreen) { pop(); push(s) }
 }
