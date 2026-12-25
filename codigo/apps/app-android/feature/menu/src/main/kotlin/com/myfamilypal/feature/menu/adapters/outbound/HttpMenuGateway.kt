@@ -34,6 +34,7 @@ import com.myfamilypal.core.contracts.UpdateMenuMealBody
 import com.myfamilypal.core.contracts.WeeklyMenuDto
 import com.myfamilypal.core.contracts.WeeklyMenuResponse
 import com.myfamilypal.core.networking.ApiClient
+import com.myfamilypal.core.networking.NutritionApi
 import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.networking.ReadYourWrites.Companion.withMinVersion
 import com.myfamilypal.feature.menu.domain.Coverage
@@ -73,6 +74,7 @@ import kotlinx.serialization.json.put
  */
 @Singleton
 class HttpMenuGateway @Inject constructor(private val api: ApiClient, private val versions: ReadYourWrites) : MenuGateway {
+    private val nutrition = NutritionApi(api, versions)
 
     override suspend fun getContext(): MfpResult<MenuContext?> {
         val me = when (val r = api.query<MyContextDto>(FamilyContracts.getMyContextPath)) {
@@ -92,37 +94,37 @@ class HttpMenuGateway @Inject constructor(private val api: ApiClient, private va
     }
 
     override suspend fun getWeeklyMenu(familyId: String, weekStart: LocalDate) =
-        api.query<WeeklyMenuResponse>(N.getWeeklyMenu, mapOf("familyId" to familyId, "weekStart" to weekStart.toString())).map { it.menu?.toDomain() }
+        nutrition.query<WeeklyMenuResponse>(N.getWeeklyMenu, mapOf("familyId" to familyId, "weekStart" to weekStart.toString())).map { it.menu?.toDomain() }
 
     override suspend fun generateMenu(familyId: String, weekStart: LocalDate, replaceExisting: Boolean, includeLateSnack: Boolean) =
-        api.command<GenerateWeeklyMenuBody, CommandResult<GenerateWeeklyMenuResult>>(
+        nutrition.command<GenerateWeeklyMenuBody, CommandResult<GenerateWeeklyMenuResult>>(
             N.generateWeeklyMenu,
             GenerateWeeklyMenuBody(familyId, weekStart.toString(), replaceExisting, GenerateMenuOptionsDto(includeLateSnack), appLocale()),
-        ).also { if (it is MfpResult.Success) versions.record(it.value.versions) }.map { it.result.warnings }
+        ).map { it.result.warnings }
 
     override suspend fun updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String?, servings: List<ServingChange>): MfpResult<Unit> {
         val body = UpdateMenuMealBody(familyId, menuId, slot.date.toString(), slot.meal.wire, recipeId, servings.map { ServingChangeDto(it.memberId, it.servings) }.ifEmpty { null })
-        return api.command<UpdateMenuMealBody, CommandAck>(N.updateMenuMeal, body).recorded()
+        return nutrition.command<UpdateMenuMealBody, CommandAck>(N.updateMenuMeal, body).map { }
     }
 
     override suspend fun approveMenu(familyId: String, menuId: String) =
-        api.command<ApproveWeeklyMenuBody, CommandAck>(N.approveWeeklyMenu, ApproveWeeklyMenuBody(familyId, menuId)).recorded()
+        nutrition.command<ApproveWeeklyMenuBody, CommandAck>(N.approveWeeklyMenu, ApproveWeeklyMenuBody(familyId, menuId)).map { }
 
     override suspend fun duplicateMeal(familyId: String, menuId: String, from: Slot, to: List<Slot>) =
-        api.command<DuplicateMealBody, CommandAck>(N.duplicateMeal, DuplicateMealBody(familyId, menuId, from.dto(), to.map { it.dto() })).recorded()
+        nutrition.command<DuplicateMealBody, CommandAck>(N.duplicateMeal, DuplicateMealBody(familyId, menuId, from.dto(), to.map { it.dto() })).map { }
 
     override suspend fun duplicateWeek(familyId: String, sourceWeekStart: LocalDate, targetWeekStart: LocalDate, replaceExisting: Boolean) =
-        api.command<DuplicateWeeklyMenuBody, CommandAck>(
+        nutrition.command<DuplicateWeeklyMenuBody, CommandAck>(
             N.duplicateWeeklyMenu,
             DuplicateWeeklyMenuBody(familyId, sourceWeekStart.toString(), targetWeekStart.toString(), replaceExisting),
-        ).recorded()
+        ).map { }
 
     override suspend fun listRecipes(familyId: String): MfpResult<List<RecipeOption>> {
         val out = mutableListOf<RecipeOption>()
         var cursor: String? = null
         do {
             val params = buildMap { put("familyId", familyId); cursor?.let { put("cursor", it) } }
-            val page = when (val r = api.query<RecipePageDto>(N.searchRecipes, params)) {
+            val page = when (val r = nutrition.query<RecipePageDto>(N.searchRecipes, params)) {
                 is MfpResult.Success -> r.value
                 is MfpResult.Failure -> return r
             }
@@ -133,43 +135,40 @@ class HttpMenuGateway @Inject constructor(private val api: ApiClient, private va
     }
 
     override suspend fun getRecipe(familyId: String, recipeId: String) =
-        api.query<RecipeDetailDto>(N.getRecipe, mapOf("familyId" to familyId, "recipeId" to recipeId)).map { r ->
+        nutrition.query<RecipeDetailDto>(N.getRecipe, mapOf("familyId" to familyId, "recipeId" to recipeId)).map { r ->
             val sources = mutableMapOf<String, MutableList<String>>()
             r.ingredients.forEach { i -> i.allergens.orEmpty().forEach { a -> sources.getOrPut(a) { mutableListOf() } += i.name } }
             RecipeInfo(r.recipeId, r.name, meals(r.meals), r.allergens.orEmpty(), r.notForDiets.orEmpty(), sources)
         }
 
     override suspend fun getFood(familyId: String, foodId: String) =
-        api.query<FoodDetailDto>(N.getFood, mapOf("familyId" to familyId, "foodId" to foodId)).map { f ->
+        nutrition.query<FoodDetailDto>(N.getFood, mapOf("familyId" to familyId, "foodId" to foodId)).map { f ->
             RecipeInfo(f.foodId, f.name, meals(f.menuMeals), f.allergens.orEmpty(), f.notForDiets.orEmpty())
         }
 
     override suspend fun getRestrictions(familyId: String, memberId: String) =
-        api.query<DietaryRestrictionsDto>(N.getDietaryRestrictions, mapOf("familyId" to familyId, "memberId" to memberId)).map<DietaryRestrictionsDto, MemberRestrictions?> {
+        nutrition.query<DietaryRestrictionsDto>(N.getDietaryRestrictions, mapOf("familyId" to familyId, "memberId" to memberId)).map<DietaryRestrictionsDto, MemberRestrictions?> {
             MemberRestrictions(memberId, it.diet, it.restrictions, it.excludedAllergens)
         }
 
     override suspend fun getSetupGuide(familyId: String) =
-        api.query<MenuSetupGuideDto>(N.getMenuSetupGuide, mapOf("familyId" to familyId)).map { g ->
+        nutrition.query<MenuSetupGuideDto>(N.getMenuSetupGuide, mapOf("familyId" to familyId)).map { g ->
             MenuGuide(g.visible, g.steps.mapNotNull { s -> MenuGuideStep.Kind.of(s.step)?.let { MenuGuideStep(it, s.done, s.count, s.required, s.memberId) } })
         }
 
     override suspend fun dismissSetupGuide(familyId: String) =
-        api.command<DismissMenuSetupGuideBody, CommandAck>(N.dismissMenuSetupGuide, DismissMenuSetupGuideBody(familyId)).map { }
+        nutrition.command<DismissMenuSetupGuideBody, CommandAck>(N.dismissMenuSetupGuide, DismissMenuSetupGuideBody(familyId)).map { }
 
     /** Waits for what this run wrote: an item just checked never comes back unchecked, and "Ver lista" already shows the
      * menu approved a moment before (ADR-0078; `GetShoppingList` in `codigo/contratos/nutrition/read-scopes.json`). */
     override suspend fun getShoppingList(familyId: String): MfpResult<ShoppingList> =
-        versions.readMany({ it.startsWith("shopping/") }) { pending ->
-            val params = mapOf("familyId" to familyId)
-            api.query<ShoppingListDto>(N.getShoppingList, if (pending.isEmpty()) params else params + ("versions" to ReadYourWrites.versionsParam(pending)))
-        }.map { it.toDomain() }
+        nutrition.query<ShoppingListDto>(N.getShoppingList, mapOf("familyId" to familyId)).map { it.toDomain() }
 
     override suspend fun prepareShoppingList(familyId: String) =
-        api.command<ShoppingListBody, CommandAck>(N.prepareShoppingList, ShoppingListBody(familyId)).recorded()
+        nutrition.command<ShoppingListBody, CommandAck>(N.prepareShoppingList, ShoppingListBody(familyId)).map { }
 
     override suspend fun addShoppingItems(familyId: String, texts: List<String>) =
-        api.command<AddShoppingItemsBody, CommandResult<ShoppingItemIdsResult>>(N.addShoppingItems, AddShoppingItemsBody(familyId, texts)).itemIds()
+        nutrition.command<AddShoppingItemsBody, CommandResult<ShoppingItemIdsResult>>(N.addShoppingItems, AddShoppingItemsBody(familyId, texts)).itemIds()
 
     override suspend fun updateShoppingItem(familyId: String, itemId: String, change: ShoppingChange): MfpResult<Unit> {
         val body = buildJsonObject {
@@ -180,26 +179,23 @@ class HttpMenuGateway @Inject constructor(private val api: ApiClient, private va
                 is ShoppingChange.Place -> put("beforeItemId", change.beforeItemId?.let(::JsonPrimitive) ?: JsonNull)
             }
         }
-        return api.command<JsonObject, CommandAck>(N.updateShoppingItem, body).recorded()
+        return nutrition.command<JsonObject, CommandAck>(N.updateShoppingItem, body).map { }
     }
 
     override suspend fun setShoppingItemsChecked(familyId: String, itemIds: List<String>, checked: Boolean) =
-        api.command<SetShoppingItemsCheckedBody, CommandAck>(N.setShoppingItemsChecked, SetShoppingItemsCheckedBody(familyId, itemIds, checked)).recorded()
+        nutrition.command<SetShoppingItemsCheckedBody, CommandAck>(N.setShoppingItemsChecked, SetShoppingItemsCheckedBody(familyId, itemIds, checked)).map { }
 
     override suspend fun removeShoppingItem(familyId: String, itemId: String) =
-        api.command<RemoveShoppingItemBody, CommandAck>(N.removeShoppingItem, RemoveShoppingItemBody(familyId, itemId)).recorded()
+        nutrition.command<RemoveShoppingItemBody, CommandAck>(N.removeShoppingItem, RemoveShoppingItemBody(familyId, itemId)).map { }
 
     override suspend fun clearCheckedShoppingItems(familyId: String) =
-        api.command<ShoppingListBody, CommandResult<ShoppingItemIdsResult>>(N.clearCheckedShoppingItems, ShoppingListBody(familyId)).itemIds()
+        nutrition.command<ShoppingListBody, CommandResult<ShoppingItemIdsResult>>(N.clearCheckedShoppingItems, ShoppingListBody(familyId)).itemIds()
 
     override suspend fun restoreShoppingItems(familyId: String, itemIds: List<String>) =
-        api.command<RestoreShoppingItemsBody, CommandAck>(N.restoreShoppingItems, RestoreShoppingItemsBody(familyId, itemIds)).recorded()
-
-    /** Keeps the versions the command wrote, for the next read of the shopping list (ADR-0078). */
-    private fun MfpResult<CommandAck>.recorded(): MfpResult<Unit> = also { if (it is MfpResult.Success) versions.record(it.value.versions) }.map { }
+        nutrition.command<RestoreShoppingItemsBody, CommandAck>(N.restoreShoppingItems, RestoreShoppingItemsBody(familyId, itemIds)).map { }
 
     private fun MfpResult<CommandResult<ShoppingItemIdsResult>>.itemIds(): MfpResult<List<String>> =
-        also { if (it is MfpResult.Success) versions.record(it.value.versions) }.map { it.result.itemIds }
+        map { it.result.itemIds }
 }
 
 private fun meals(list: List<String>?) = list.orEmpty().mapNotNull { Meal.of(it) }
