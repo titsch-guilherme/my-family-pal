@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/hi
 afeta: []
 rf: RF-IA-CONVERSA-015
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # Validação — RF-IA-CONVERSA-015 Ditado por voz
@@ -78,7 +78,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-24 | `acd1cfc0` | Local Linux (nuvem): Vitest (assistant 132, ui-web 122) e capturas no Chromium (20, 12 comparadas) | passou | branch `claude/assistente-ditado-web`; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
+| E1 | 2026-12-25 | `a9eadd592` | Local Linux (nuvem): Vitest (assistant 222, ui-web 135) e capturas no Chromium (392 do Assistente, 380 comparadas) | passou | PR titsch-guilherme/my-family-pal#679; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 
