@@ -29,7 +29,7 @@ Estados e o que cada um mostra: `lista` e `vazio` mostram as receitas; `detalhe`
 Visão do módulo, rastreabilidade e decisões aplicadas: [`alimentacao.md`](../../../alimentacao.md).
 
 
-Receitas do app (feedback CAR-04, `BL-ALI-CARGA-02`, rodada r19, `RF-ALI-RECEITA-010`): a lista ganha o filtro "Do app". `catalogoBase` mostra as receitas do catálogo base, com o selo "Na família" na que a família já adicionou; `detalheBase` mostra os ingredientes e os valores por porção, só leitura, com "Adicionar à família". Só nome, rendimento, refeições e ingredientes, sem modo de preparo nem tempo (DEC-521).
+Receitas do app (feedback CAR-04, `BL-ALI-CARGA-02`, rodada r19, `RF-ALI-RECEITA-010`): a lista ganha o filtro "Do app". `catalogoBase` mostra as receitas do catálogo base, com o selo "Na família" na que a família já adicionou; `detalheBase` mostra os ingredientes e os valores por porção, só leitura, com "Adicionar à família". Só nome, rendimento, refeições e ingredientes, sem modo de preparo nem tempo (DEC-521). A família sem receitas chega a elas pelo botão "Ver receitas do app" do estado `vazio` (DEC-1677). As receitas do app vêm por nome (`RN-ALI-RECEITA-008`), com o aviso de restrição do membro (`RF-ALI-RESTRICAO-005`), e as quantidades em g ou mL, como a carga as guarda (DEC-1672, DIV-1675).
 
 Ingrediente flexível (feedback ALI-09, `RF-ALI-RECEITA-012`): todo ingrediente com calorias ganha a caixa "Quantidade flexível", desmarcada em `ingrediente` e marcada em `ingredienteFlexivel`. `detalheFlexivel` mostra a receita com o selo "Flexível" no arroz e no frango; as quantidades e os valores por porção são os da receita. Sem ingrediente flexível, o detalhe continua como em `detalhe`.
 

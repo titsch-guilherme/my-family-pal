@@ -7,7 +7,7 @@ rf: RF-ALI-ALIMENTO-003
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: f3b6e29a773cc184
+base: 917f5fb670f72a89
 atualizado: 2026-12-25
 ---
 
@@ -278,6 +278,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1673** (2026-12-24): **Escolhas de desenho dos alimentos do dia a dia, no serviço e no web.** (a) A lista fica num registro por membro, com até 20 alimentos, cada um uma vez: marcar de novo troca a quantidade. (b) Os valores são os do alimento de hoje: corrigir o alimento muda a soma e o próximo cardápio; o alimento que a família exclui…
 - **DEC-1674** (2026-12-24): **A linha "Alimentos do dia a dia" aparece também na meta de outro adulto e na meta sugerida que ficou antiga.** O protótipo `MetaNutricional` não a tinha nos estados `outroAdulto` e `antiga`; entra nos dois, no protótipo e no web, porque quem vê e altera a meta vê e altera a lista (`RN-ALI-MACRO-017`)
 - **DEC-1675** (2026-12-24): **As três opções de "Como informar os valores" quebram o texto em duas linhas quando não cabem no celular.** Os rótulos continuam os mesmos, e só este seletor muda; o `SegmentedControl` do design system segue como é
+- **DEC-1676** (2026-12-24): **Escolhas de desenho das receitas do app, no serviço e no web.** (a) "Do app" é um filtro que liga e desliga ao lado das refeições: as refeições filtram as receitas do app; "Todas" e "Favoritas" voltam às da família. (b) Depois de "Adicionar à família", a pessoa continua na receita do app, e o botão vira "Ver na fa…
 - **DEC-1691** (2026-12-24): **`ci-web-app` e `ci-servicos` rodam num job só cada**, no lugar de um job por pacote mais `changes`, `matrix complete` e `resultado`. Rodam os mesmos pacotes e as mesmas checagens, e o job se chama `resultado`. O motivo é a fila do GitHub: 522 jobs à espera em 2026-12-24, 207 deles do `ci-web-app`. A revisar pelo r…
 - **DEC-1710** (2026-12-24): (Faixa DEC-1710 a DEC-1719 dos produtos de marca.) **Produtos de marca do Open Food Facts, com a fonte à mostra.** Entram só os vendidos nos EUA com nome, código válido, calorias e macros. Aparecem na busca depois dos alimentos genéricos, e a marca escrita na busca traz os produtos dela primeiro. O nome fica como na…
 
@@ -323,7 +324,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Detalhes` | `33d0ee7938d27e83` |
 | RN | `RN-ALI-ALIMENTO-004` | `58034c7999f5e246` |
 | RN | `RN-ALI-ALIMENTO-011` | `a3c7eb168b5735e0` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `73d0541bfa63d56f` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `486cb941530372d7` |
 | Tela | `alimentacao/AdicionarAlimento` | `abb8ffcd6f04b711` |
 | Tela | `alimentacao/Alimentos` | `93d74113a7a1614b` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -381,3 +382,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Tela `alimentacao/Alimentos` (91b890bb→cab9c0f0) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (2a65da75→73d0541b) |
 | 2026-12-25 | base alterada | Tela `alimentacao/AdicionarAlimento` (e9bbd91c→abb8ffcd); Tela `alimentacao/Alimentos` (cab9c0f0→93d74113) |
+| 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (73d0541b→486cb941) |

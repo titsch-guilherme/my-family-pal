@@ -608,6 +608,13 @@
         "backoffice/FichaFamilia"
       ]
     },
+    "opsTimeline": {
+      "descricao": "Backoffice: linha do tempo da conta e da família.",
+      "telas": [
+        "backoffice/FichaUsuario",
+        "backoffice/FichaFamilia"
+      ]
+    },
     "opsCatalog": {
       "descricao": "Backoffice: catálogo base e sugestões.",
       "telas": [
@@ -6764,6 +6771,26 @@
     "foods.sourceBaseVerified": {
       "en-US": "Source: base catalog (USDA FoodData Central, public domain), reviewed by our team.",
       "pt-BR": "Fonte: catálogo base (USDA FoodData Central, domínio público), conferido pela equipe.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.sourceOff": {
+      "en-US": "Source: Open Food Facts (ODbL).",
+      "pt-BR": "Fonte: Open Food Facts (ODbL).",
+      "nota": "O nome Open Food Facts não se traduz (RF-ALI-ALIMENTO-020).",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.sourceOffVerified": {
+      "en-US": "Source: Open Food Facts (ODbL), reviewed by our team.",
+      "pt-BR": "Fonte: Open Food Facts (ODbL), conferido pela equipe.",
+      "nota": "O nome Open Food Facts não se traduz (RF-ALI-ALIMENTO-020).",
       "destinos": [
         "android:foods",
         "ios:foods",
@@ -15552,6 +15579,70 @@
       ],
       "nota": "Receitas da família (módulo 02), RF-ALI-RECEITA-004 C02 e RN-ALI-RECEITA-006 (DEC-105)."
     },
+    "recipes.fromApp": {
+      "pt-BR": "Do app",
+      "en-US": "From the app",
+      "destinos": [
+        "web:recipes"
+      ],
+      "nota": "RF-ALI-RECEITA-010, tela Receitas: filtro das receitas do app."
+    },
+    "recipes.fromAppNote": {
+      "pt-BR": "Receitas prontas do app. Adicione à família para usar no cardápio e editar.",
+      "en-US": "Ready-made recipes from the app. Add them to the family to use them in the menu and edit them.",
+      "destinos": [
+        "web:recipes"
+      ],
+      "nota": "RF-ALI-RECEITA-010, tela Receitas: estado catalogoBase."
+    },
+    "recipes.fromAppRecipeNote": {
+      "pt-BR": "Receita do app. Adicione à família para usar no cardápio e mudar os ingredientes.",
+      "en-US": "A recipe from the app. Add it to the family to use it in the menu and change the ingredients.",
+      "destinos": [
+        "web:recipes"
+      ],
+      "nota": "RF-ALI-RECEITA-010, tela Receitas: estado detalheBase."
+    },
+    "recipes.inFamily": {
+      "pt-BR": "Na família",
+      "en-US": "In the family",
+      "destinos": [
+        "web:recipes"
+      ],
+      "nota": "RF-ALI-RECEITA-010, tela Receitas: selo da receita do app que a família já adicionou."
+    },
+    "recipes.addToFamily": {
+      "pt-BR": "Adicionar à família",
+      "en-US": "Add to family",
+      "destinos": [
+        "web:recipes"
+      ],
+      "nota": "RF-ALI-RECEITA-010, tela Receitas: botão do estado detalheBase."
+    },
+    "recipes.viewInFamily": {
+      "pt-BR": "Ver na família",
+      "en-US": "View in family",
+      "destinos": [
+        "web:recipes"
+      ],
+      "nota": "RF-ALI-RECEITA-010, tela Receitas: botão da receita do app que a família já adicionou (RN-ALI-RECEITA-012)."
+    },
+    "recipes.addedToFamily": {
+      "pt-BR": "Adicionada à família",
+      "en-US": "Added to the family",
+      "destinos": [
+        "web:recipes"
+      ],
+      "nota": "RF-ALI-RECEITA-010, tela Receitas: aviso depois de adicionar."
+    },
+    "recipes.viewFromApp": {
+      "pt-BR": "Ver receitas do app",
+      "en-US": "See recipes from the app",
+      "destinos": [
+        "web:recipes"
+      ],
+      "nota": "RF-ALI-RECEITA-010, tela Receitas: botão do estado vazio."
+    },
     "common.delete": {
       "en-US": "Delete",
       "pt-BR": "Excluir",
@@ -15659,6 +15750,7 @@
         "android:goals",
         "ios:goals",
         "web:goals",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ],
@@ -18533,6 +18625,7 @@
       "en-US": "Log as done",
       "pt-BR": "Registrar como feito",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
@@ -18541,6 +18634,7 @@
       "en-US": "Without going through the session",
       "pt-BR": "Sem passar pela execução",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
@@ -18549,6 +18643,7 @@
       "en-US": "Log a finished workout",
       "pt-BR": "Registrar treino feito",
       "destinos": [
+        "android:workouts",
         "web:workouts",
         "web:assistant"
       ],
@@ -18561,6 +18656,7 @@
         "name"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
@@ -18574,6 +18670,7 @@
         "next"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`). done e next: workouts.dayN."
@@ -18582,6 +18679,7 @@
       "en-US": "Date",
       "pt-BR": "Data",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
@@ -18590,6 +18688,7 @@
       "en-US": "Time",
       "pt-BR": "Hora",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
@@ -18606,6 +18705,7 @@
       "en-US": "Enter a date from the last 30 days.",
       "pt-BR": "Informe uma data dos últimos 30 dias.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 C05: data digitada fora do limite."
@@ -18614,6 +18714,7 @@
       "en-US": "Enter a time up to now.",
       "pt-BR": "Informe uma hora até agora.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`). C05."
@@ -18622,6 +18723,7 @@
       "en-US": "The workout's estimate. Change it if it was different.",
       "pt-BR": "A estimada do treino. Ajuste se foi diferente.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
@@ -18633,6 +18735,7 @@
         "max:number"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
@@ -18641,6 +18744,7 @@
       "en-US": "Log",
       "pt-BR": "Registrar",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
@@ -18649,6 +18753,7 @@
       "en-US": "Couldn't log the workout. Try again.",
       "pt-BR": "Não foi possível registrar o treino. Tente de novo.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007: o serviço recusou ou não respondeu; a folha continua aberta."
@@ -18661,6 +18766,7 @@
         "when"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`). when: workouts.lastDoneToday, lastDoneYesterday ou lastDoneDaysAgo."
@@ -18674,6 +18780,7 @@
         "next"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`). next: workouts.dayN."
@@ -18682,6 +18789,7 @@
       "en-US": "Continue workout",
       "pt-BR": "Continuar treino",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 C06: há uma sessão guiada aberta do treino."
@@ -20662,6 +20770,7 @@
       "en-US": "Today",
       "pt-BR": "Hoje",
       "destinos": [
+        "android:workouts",
         "android:goals",
         "ios:goals"
       ],
@@ -20671,6 +20780,7 @@
       "en-US": "Yesterday",
       "pt-BR": "Ontem",
       "destinos": [
+        "android:workouts",
         "android:goals",
         "ios:goals"
       ],
@@ -22246,6 +22356,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22256,6 +22367,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22266,6 +22378,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22276,6 +22389,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22289,6 +22403,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22302,6 +22417,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22312,6 +22428,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22322,6 +22439,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22332,6 +22450,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22342,6 +22461,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22352,6 +22472,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22362,6 +22483,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22372,6 +22494,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22382,6 +22505,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ],
@@ -22393,6 +22517,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22411,6 +22536,7 @@
       "pt-BR": "Só datas depois de hoje podem ser escolhidas.",
       "destinos": [
         "web:goals",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22424,6 +22550,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ],
@@ -25139,8 +25266,8 @@
       ]
     },
     "opsLogin.createPasskeyBody": {
-      "en-US": "Your invitation was accepted. The passkey stays on your device and counts as the second factor. Then set up an authenticator app as a backup.",
-      "pt-BR": "Seu convite foi aceito. A passkey fica no seu aparelho e conta como segundo fator. Depois, cadastre um aplicativo autenticador como reserva.",
+      "en-US": "Your backup is set up. The passkey is missing: it stays on your device and counts as the second factor.",
+      "pt-BR": "Sua reserva já está cadastrada. Falta a passkey, que fica no seu aparelho e conta como segundo fator.",
       "destinos": [
         "web:admin-shell"
       ]
@@ -25180,9 +25307,9 @@
         "web:admin-shell"
       ]
     },
-    "opsLogin.backupRequired": {
-      "en-US": "Access is not granted until the backup is set up.",
-      "pt-BR": "Sem a reserva cadastrada, o acesso não é liberado.",
+    "opsLogin.passkeyRequired": {
+      "en-US": "Access is not granted until the passkey is set up.",
+      "pt-BR": "Sem a passkey cadastrada, o acesso não é liberado.",
       "destinos": [
         "web:admin-shell"
       ]
@@ -26403,6 +26530,17 @@
         "web:admin-users-families"
       ]
     },
+    "opsFamily.guardiansLine": {
+      "en-US": "{email} · guardians: {names}",
+      "pt-BR": "{email} · responsáveis: {names}",
+      "parametros": [
+        "email",
+        "names"
+      ],
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
     "opsFamily.promote": {
       "en-US": "Make {name} an administrator",
       "pt-BR": "Tornar {name} administrador",
@@ -26610,6 +26748,34 @@
         "web:admin-users-families"
       ]
     },
+    "opsFamily.menuApproved": {
+      "en-US": "Approved",
+      "pt-BR": "Aprovado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsFamily.menuDraft": {
+      "en-US": "Draft",
+      "pt-BR": "Rascunho",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsFamily.menuNone": {
+      "en-US": "No menu this week",
+      "pt-BR": "Sem cardápio nesta semana",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsFamily.previousMenus": {
+      "en-US": "Previous menus",
+      "pt-BR": "Cardápios anteriores",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
     "opsFamily.recipes": {
       "en-US": "Family recipes",
       "pt-BR": "Receitas da família",
@@ -26627,6 +26793,20 @@
         "web:admin-users-families"
       ]
     },
+    "opsFamily.recipesOne": {
+      "en-US": "1 recipe",
+      "pt-BR": "1 receita",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsFamily.familyFoods": {
+      "en-US": "Own foods",
+      "pt-BR": "Alimentos próprios",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
     "opsFamily.proteinTarget": {
       "en-US": "Daily protein target",
       "pt-BR": "Meta diária de proteína",
@@ -26637,6 +26817,13 @@
     "opsFamily.energyTarget": {
       "en-US": "Daily energy target",
       "pt-BR": "Meta diária de energia",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsFamily.targetNone": {
+      "en-US": "No target",
+      "pt-BR": "Sem meta",
       "destinos": [
         "web:admin-users-families"
       ]
@@ -26673,6 +26860,16 @@
         "web:admin-users-families"
       ]
     },
+    "opsFamily.todayDiaryOne": {
+      "en-US": "1 entry · {kcal} kcal",
+      "pt-BR": "1 registro · {kcal} kcal",
+      "parametros": [
+        "kcal"
+      ],
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
     "opsFamily.workoutPlan": {
       "en-US": "Workout plan",
       "pt-BR": "Plano de treino",
@@ -26680,9 +26877,59 @@
         "web:admin-users-families"
       ]
     },
+    "opsFamily.planWeekly": {
+      "en-US": "{name} · {count} per week",
+      "pt-BR": "{name} · {count} por semana",
+      "parametros": [
+        "name",
+        "count"
+      ],
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsFamily.planCycle": {
+      "en-US": "{name} · cycle of {count}",
+      "pt-BR": "{name} · ciclo de {count}",
+      "parametros": [
+        "name",
+        "count"
+      ],
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsFamily.planNone": {
+      "en-US": "No active plan",
+      "pt-BR": "Sem plano ativo",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
     "opsFamily.workouts": {
       "en-US": "Workouts",
       "pt-BR": "Treinos",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsFamily.recentSessions": {
+      "en-US": "Workouts done in {days} days",
+      "pt-BR": "Treinos feitos em {days} dias",
+      "parametros": [
+        "days"
+      ],
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsFamily.countAndLast": {
+      "en-US": "{count} · latest on {date}",
+      "pt-BR": "{count} · mais recente em {date}",
+      "parametros": [
+        "count",
+        "date"
+      ],
       "destinos": [
         "web:admin-users-families"
       ]
@@ -26708,9 +26955,45 @@
         "web:admin-users-families"
       ]
     },
+    "opsFamily.measureOf": {
+      "en-US": "{measure}: {value}",
+      "pt-BR": "{measure}: {value}",
+      "parametros": [
+        "measure",
+        "value"
+      ],
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsFamily.measureOn": {
+      "en-US": "{measure} on {date}",
+      "pt-BR": "{measure} em {date}",
+      "parametros": [
+        "measure",
+        "date"
+      ],
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsFamily.assessments": {
+      "en-US": "Body assessments",
+      "pt-BR": "Avaliações corporais",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
     "opsFamily.hidden": {
-      "en-US": "Hidden",
-      "pt-BR": "Oculto",
+      "en-US": "Health data hidden",
+      "pt-BR": "Dado de saúde escondido",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsFamily.revealing": {
+      "en-US": "Getting the revealed data…",
+      "pt-BR": "Buscando os dados revelados…",
       "destinos": [
         "web:admin-users-families"
       ]
@@ -26809,14 +27092,14 @@
       "en-US": "Assistant this month",
       "pt-BR": "Assistente neste mês",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.usageBar": {
       "en-US": "Use of the monthly cap",
       "pt-BR": "Uso do teto do mês",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.usagePercent": {
@@ -26826,7 +27109,7 @@
         "percent"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.usageDefaultCap": {
@@ -26836,7 +27119,7 @@
         "value"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.usageException": {
@@ -26847,21 +27130,21 @@
         "date"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.resetsOn": {
       "en-US": "Resets on",
       "pt-BR": "Volta a zerar",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.limitedRequests": {
       "en-US": "Requests cut by a limit",
       "pt-BR": "Pedidos cortados por limite",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.limitedRequestsValue": {
@@ -26873,28 +27156,28 @@
         "time"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capSet": {
       "en-US": "Set a cap exception",
       "pt-BR": "Definir exceção de teto",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capChange": {
       "en-US": "Change exception",
       "pt-BR": "Alterar exceção",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capTitle": {
       "en-US": "Assistant cap exception",
       "pt-BR": "Exceção de teto do assistente",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capBody": {
@@ -26905,28 +27188,28 @@
         "value"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capField": {
       "en-US": "Monthly cap",
       "pt-BR": "Teto mensal",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capRange": {
       "en-US": "Between 0.50 and 20.00",
       "pt-BR": "Entre 0,50 e 20,00",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capSave": {
       "en-US": "Save exception",
       "pt-BR": "Salvar exceção",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capSaved": {
@@ -26937,56 +27220,56 @@
         "date"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pause": {
       "en-US": "Pause",
       "pt-BR": "Pausar",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.resume": {
       "en-US": "Resume",
       "pt-BR": "Retomar",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.paused": {
       "en-US": "Paused",
       "pt-BR": "Pausado",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pauseTitle": {
       "en-US": "Pause the assistant?",
       "pt-BR": "Pausar o assistente?",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pauseBody": {
       "en-US": "Whoever is paused sees a notice in the app within 1 minute, without the reason. MCP access also stops. The rest of the app keeps working.",
       "pt-BR": "Quem for pausado vê um aviso no app em até 1 minuto, sem o motivo. O acesso ao MCP também para. O resto do app continua funcionando.",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pauseWho": {
       "en-US": "Who loses the assistant",
       "pt-BR": "Quem fica sem o assistente",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pauseFamily": {
       "en-US": "The whole family",
       "pt-BR": "Toda a família",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pausePerson": {
@@ -26996,7 +27279,7 @@
         "name"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.familyPausedUntil": {
@@ -27006,14 +27289,14 @@
         "date"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.familyPaused": {
       "en-US": "Assistant paused, no end date",
       "pt-BR": "Assistente pausado, sem data final",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.personPausedUntil": {
@@ -27024,7 +27307,7 @@
         "date"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.personPaused": {
@@ -27034,7 +27317,7 @@
         "name"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pausedReason": {
@@ -27046,14 +27329,14 @@
         "when"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.resumeTitle": {
       "en-US": "Resume the assistant?",
       "pt-BR": "Retomar o assistente?",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.resumeBodyFamilyUntil": {
@@ -27063,14 +27346,14 @@
         "date"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.resumeBodyFamily": {
       "en-US": "The assistant comes back right away for the whole family.",
       "pt-BR": "O assistente volta na hora para toda a família.",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.resumeBodyPerson": {
@@ -27080,12 +27363,870 @@
         "name"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.usageExceptionOpen": {
+      "en-US": "cap USD {value} (exception with no end date)",
+      "pt-BR": "teto USD {value} (exceção sem data final)",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.limitedRequestsAll": {
+      "en-US": "{total} (tools: {tools}, time: {time}, other: {other})",
+      "pt-BR": "{total} (ferramentas: {tools}, tempo: {time}, outros: {other})",
+      "parametros": [
+        "total",
+        "tools",
+        "time",
+        "other"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.capSavedOpen": {
+      "en-US": "Exception saved: USD {value}, no end date.",
+      "pt-BR": "Exceção salva: USD {value}, sem data final.",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.capRemove": {
+      "en-US": "Remove exception",
+      "pt-BR": "Remover exceção",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.capRemoveTitle": {
+      "en-US": "Remove the cap exception?",
+      "pt-BR": "Remover a exceção de teto?",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.capRemoveBody": {
+      "en-US": "The family goes back right away to the default cap of USD {value} a month.",
+      "pt-BR": "A família volta na hora ao teto padrão, de USD {value} por mês.",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.capRemoved": {
+      "en-US": "Exception removed. The default cap applies.",
+      "pt-BR": "Exceção removida. Vale o teto padrão.",
+      "destinos": [
+        "web:admin-assistant"
       ]
     },
     "opsFamily.timeline": {
       "en-US": "Timeline",
       "pt-BR": "Linha do tempo",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.filter": {
+      "en-US": "Show",
+      "pt-BR": "Mostrar",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.all": {
+      "en-US": "Everything",
+      "pt-BR": "Tudo",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.typeAccount": {
+      "en-US": "Account and access",
+      "pt-BR": "Conta e acesso",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.typeFamily": {
+      "en-US": "Family",
+      "pt-BR": "Família",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.typeNutrition": {
+      "en-US": "Food",
+      "pt-BR": "Alimentação",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.typeHealth": {
+      "en-US": "Health",
+      "pt-BR": "Saúde",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.typeTeam": {
+      "en-US": "Team",
+      "pt-BR": "Equipe",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.team": {
+      "en-US": "My Family Pal team",
+      "pt-BR": "Equipe My Family Pal",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.system": {
+      "en-US": "System",
+      "pt-BR": "Sistema",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.unknown": {
+      "en-US": "Someone who left",
+      "pt-BR": "Alguém que saiu",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.empty": {
+      "en-US": "Nothing here in the last 12 months.",
+      "pt-BR": "Nada por aqui nos últimos 12 meses.",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.other": {
+      "en-US": "Other activity",
+      "pt-BR": "Outra atividade",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventUserAccountRegistered": {
+      "en-US": "Account created",
+      "pt-BR": "Conta criada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventUserTermsAccepted": {
+      "en-US": "Terms accepted",
+      "pt-BR": "Termos aceitos",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventUserPreferencesUpdated": {
+      "en-US": "Preferences changed",
+      "pt-BR": "Preferências alteradas",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventSignedIn": {
+      "en-US": "Signed in",
+      "pt-BR": "Entrou na conta",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventInviteCreated": {
+      "en-US": "Invite created",
+      "pt-BR": "Convite criado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventInviteAccepted": {
+      "en-US": "Invite accepted",
+      "pt-BR": "Convite aceito",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventInviteRevoked": {
+      "en-US": "Invite canceled",
+      "pt-BR": "Convite cancelado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventInviteExpired": {
+      "en-US": "Invite expired",
+      "pt-BR": "Convite expirado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAccountLinkedToMember": {
+      "en-US": "Account linked to the member",
+      "pt-BR": "Conta vinculada ao membro",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAccountUnlinkedFromMember": {
+      "en-US": "Account unlinked from the member",
+      "pt-BR": "Conta desvinculada do membro",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventMcpNoticeAccepted": {
+      "en-US": "MCP notice accepted",
+      "pt-BR": "Aviso do MCP aceito",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventMcpNoticeWithdrawn": {
+      "en-US": "MCP notice withdrawn",
+      "pt-BR": "Aceite do aviso do MCP retirado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventMcpClientDisconnected": {
+      "en-US": "AI client disconnected",
+      "pt-BR": "Cliente de IA desconectado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventFamilyCreated": {
+      "en-US": "Family created",
+      "pt-BR": "Família criada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventFamilyRenamed": {
+      "en-US": "Family renamed",
+      "pt-BR": "Nome da família alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventDependentAdded": {
+      "en-US": "Dependent added",
+      "pt-BR": "Dependente adicionado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventDependentConvertedToAdult": {
+      "en-US": "Dependent became an adult",
+      "pt-BR": "Dependente passou a adulto",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventMemberJoined": {
+      "en-US": "Member joined",
+      "pt-BR": "Membro entrou",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventMemberProfileUpdated": {
+      "en-US": "Member profile changed",
+      "pt-BR": "Perfil do membro alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventMemberRoleChanged": {
+      "en-US": "Member role changed",
+      "pt-BR": "Papel do membro alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventMemberRemoved": {
+      "en-US": "Member removed",
+      "pt-BR": "Membro removido",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventMemberLeft": {
+      "en-US": "Member left",
+      "pt-BR": "Membro saiu",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventDiaryEntriesLogged": {
+      "en-US": "Meal logged",
+      "pt-BR": "Refeição registrada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventDiaryEntryUpdated": {
+      "en-US": "Diary entry changed",
+      "pt-BR": "Registro do diário alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventDiaryEntryDeleted": {
+      "en-US": "Diary entry deleted",
+      "pt-BR": "Registro do diário excluído",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventDietaryRestrictionsSet": {
+      "en-US": "Dietary restrictions changed",
+      "pt-BR": "Restrições alimentares alteradas",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventMacroTargetsSet": {
+      "en-US": "Macro targets changed",
+      "pt-BR": "Meta de macros alterada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventMacroTargetsDeleted": {
+      "en-US": "Macro targets removed",
+      "pt-BR": "Meta de macros removida",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventFoodCreated": {
+      "en-US": "Food created",
+      "pt-BR": "Alimento criado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventFoodUpdated": {
+      "en-US": "Food changed",
+      "pt-BR": "Alimento alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventFoodDeleted": {
+      "en-US": "Food deleted",
+      "pt-BR": "Alimento excluído",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventRecipeCreated": {
+      "en-US": "Recipe created",
+      "pt-BR": "Receita criada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventRecipeUpdated": {
+      "en-US": "Recipe changed",
+      "pt-BR": "Receita alterada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventRecipeDeleted": {
+      "en-US": "Recipe deleted",
+      "pt-BR": "Receita excluída",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWeeklyMenuGenerated": {
+      "en-US": "Weekly menu generated",
+      "pt-BR": "Cardápio gerado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWeeklyMenuUpdated": {
+      "en-US": "Weekly menu changed",
+      "pt-BR": "Cardápio alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWeeklyMenuApproved": {
+      "en-US": "Weekly menu approved",
+      "pt-BR": "Cardápio aprovado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventHealthProfileUpdated": {
+      "en-US": "Health profile changed",
+      "pt-BR": "Perfil de saúde alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventBodyAssessmentRecorded": {
+      "en-US": "Body assessment recorded",
+      "pt-BR": "Avaliação corporal registrada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventBodyAssessmentDeleted": {
+      "en-US": "Body assessment deleted",
+      "pt-BR": "Avaliação corporal excluída",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventProgressRecorded": {
+      "en-US": "Measurement recorded",
+      "pt-BR": "Medida registrada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventProgressEntryUpdated": {
+      "en-US": "Measurement changed",
+      "pt-BR": "Medida alterada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventProgressEntryDeleted": {
+      "en-US": "Measurement deleted",
+      "pt-BR": "Medida excluída",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventGoalCreated": {
+      "en-US": "Goal created",
+      "pt-BR": "Objetivo criado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventGoalUpdated": {
+      "en-US": "Goal changed",
+      "pt-BR": "Objetivo alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventGoalDeleted": {
+      "en-US": "Goal deleted",
+      "pt-BR": "Objetivo excluído",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWorkoutPlanSet": {
+      "en-US": "Workout plan set",
+      "pt-BR": "Plano de treino definido",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWorkoutPlanArchived": {
+      "en-US": "Workout plan archived",
+      "pt-BR": "Plano de treino arquivado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWorkoutPlanDeleted": {
+      "en-US": "Workout plan deleted",
+      "pt-BR": "Plano de treino excluído",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWorkoutCreated": {
+      "en-US": "Workout created",
+      "pt-BR": "Treino criado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWorkoutUpdated": {
+      "en-US": "Workout changed",
+      "pt-BR": "Treino alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWorkoutDeleted": {
+      "en-US": "Workout deleted",
+      "pt-BR": "Treino excluído",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWorkoutCopied": {
+      "en-US": "Workout copied",
+      "pt-BR": "Treino copiado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWorkoutSessionStarted": {
+      "en-US": "Workout started",
+      "pt-BR": "Treino iniciado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWorkoutSessionCompleted": {
+      "en-US": "Workout completed",
+      "pt-BR": "Treino concluído",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWorkoutSessionUpdated": {
+      "en-US": "Workout record changed",
+      "pt-BR": "Registro de treino alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWorkoutSessionDiscarded": {
+      "en-US": "Workout discarded",
+      "pt-BR": "Treino descartado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWorkoutSessionDeleted": {
+      "en-US": "Workout record deleted",
+      "pt-BR": "Registro de treino excluído",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventCustomExerciseCreated": {
+      "en-US": "Exercise created",
+      "pt-BR": "Exercício criado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventCustomExerciseUpdated": {
+      "en-US": "Exercise changed",
+      "pt-BR": "Exercício alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventCustomExerciseDeleted": {
+      "en-US": "Exercise deleted",
+      "pt-BR": "Exercício excluído",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventTrainingDefaultsSet": {
+      "en-US": "Workout defaults changed",
+      "pt-BR": "Padrões de treino alterados",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminBlockUser": {
+      "en-US": "Account blocked",
+      "pt-BR": "Conta bloqueada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminUnblockUser": {
+      "en-US": "Account unblocked",
+      "pt-BR": "Conta desbloqueada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminBlockFamily": {
+      "en-US": "Family blocked",
+      "pt-BR": "Família bloqueada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminUnblockFamily": {
+      "en-US": "Family unblocked",
+      "pt-BR": "Família desbloqueada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminEndUserSessions": {
+      "en-US": "Sessions ended",
+      "pt-BR": "Sessões encerradas",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminRevokeInvite": {
+      "en-US": "Invite canceled",
+      "pt-BR": "Convite cancelado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminPromoteMember": {
+      "en-US": "Member became an administrator",
+      "pt-BR": "Membro passou a administrador",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminDemoteMember": {
+      "en-US": "Administrator became a member",
+      "pt-BR": "Administrador passou a membro",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminRemoveMember": {
+      "en-US": "Member removed",
+      "pt-BR": "Membro removido",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminExportUserData": {
+      "en-US": "Account data exported",
+      "pt-BR": "Dados da conta exportados",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminDeleteUserAccount": {
+      "en-US": "Account deleted",
+      "pt-BR": "Conta excluída",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminRevealSensitiveData": {
+      "en-US": "Sensitive data revealed",
+      "pt-BR": "Dados sensíveis revelados",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminGrantMemberMcpAccess": {
+      "en-US": "MCP access granted",
+      "pt-BR": "Acesso ao MCP liberado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminRevokeMemberMcpAccess": {
+      "en-US": "MCP access removed",
+      "pt-BR": "Acesso ao MCP retirado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminCreateFood": {
+      "en-US": "Food created",
+      "pt-BR": "Alimento criado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminUpdateFood": {
+      "en-US": "Food changed",
+      "pt-BR": "Alimento alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminDeleteFood": {
+      "en-US": "Food deleted",
+      "pt-BR": "Alimento excluído",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminCreateRecipe": {
+      "en-US": "Recipe created",
+      "pt-BR": "Receita criada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminUpdateRecipe": {
+      "en-US": "Recipe changed",
+      "pt-BR": "Receita alterada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminDeleteRecipe": {
+      "en-US": "Recipe deleted",
+      "pt-BR": "Receita excluída",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminSetDietaryRestrictions": {
+      "en-US": "Dietary restrictions changed",
+      "pt-BR": "Restrições alimentares alteradas",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminSetMemberMacroTargets": {
+      "en-US": "Macro targets changed",
+      "pt-BR": "Meta de macros alterada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminGenerateWeeklyMenu": {
+      "en-US": "Weekly menu generated",
+      "pt-BR": "Cardápio gerado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminUpdateMenuMeal": {
+      "en-US": "Weekly menu changed",
+      "pt-BR": "Cardápio alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminCreateGoal": {
+      "en-US": "Goal created",
+      "pt-BR": "Objetivo criado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminUpdateGoal": {
+      "en-US": "Goal changed",
+      "pt-BR": "Objetivo alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminDeleteGoal": {
+      "en-US": "Goal deleted",
+      "pt-BR": "Objetivo excluído",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminCreateWorkout": {
+      "en-US": "Workout created",
+      "pt-BR": "Treino criado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminUpdateWorkout": {
+      "en-US": "Workout changed",
+      "pt-BR": "Treino alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminDeleteWorkout": {
+      "en-US": "Workout deleted",
+      "pt-BR": "Treino excluído",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminSetWorkoutPlan": {
+      "en-US": "Workout plan set",
+      "pt-BR": "Plano de treino definido",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminSetFamilyAssistantCapException": {
+      "en-US": "Assistant cap exception set",
+      "pt-BR": "Exceção de teto do assistente definida",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminRemoveFamilyAssistantCapException": {
+      "en-US": "Assistant cap exception removed",
+      "pt-BR": "Exceção de teto do assistente removida",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminSuspendAssistant": {
+      "en-US": "Assistant paused",
+      "pt-BR": "Assistente pausado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminResumeAssistant": {
+      "en-US": "Assistant resumed",
+      "pt-BR": "Assistente retomado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.about": {
+      "en-US": "{event}: {name}",
+      "pt-BR": "{event}: {name}",
+      "parametros": [
+        "event",
+        "name"
+      ],
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.reason": {
+      "en-US": "Reason: {reason}",
+      "pt-BR": "Motivo: {reason}",
+      "parametros": [
+        "reason"
+      ],
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.byAssistant": {
+      "en-US": "{name}, through the assistant",
+      "pt-BR": "{name}, pelo assistente",
+      "parametros": [
+        "name"
+      ],
       "destinos": [
         "web:admin-users-families"
       ]

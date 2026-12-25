@@ -1813,7 +1813,8 @@
       "cenario": "C04",
       "titulo": "Entra no cardápio como alimento do dia a dia",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-alimentos-do-dia-a-dia"
     },
     {
       "rf": "RF-ALI-ALIMENTO-018",
@@ -5132,7 +5133,8 @@
       "cenario": "C01",
       "titulo": "Marcar um alimento do dia a dia",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-alimentos-do-dia-a-dia"
     },
     {
       "rf": "RF-ALI-MACRO-013",
@@ -5153,7 +5155,8 @@
       "cenario": "C02",
       "titulo": "O cardápio desconta da meta",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-alimentos-do-dia-a-dia"
     },
     {
       "rf": "RF-ALI-MACRO-013",
@@ -5174,7 +5177,8 @@
       "cenario": "C03",
       "titulo": "Membro sem meta",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-alimentos-do-dia-a-dia"
     },
     {
       "rf": "RF-ALI-MACRO-013",
@@ -5195,7 +5199,8 @@
       "cenario": "C04",
       "titulo": "Tirar um alimento",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "16-alimentos-do-dia-a-dia"
     },
     {
       "rf": "RF-ALI-RESTRICAO-001",

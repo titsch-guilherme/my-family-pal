@@ -182,6 +182,18 @@ describe('RF-SAU-EXERCICIO-005 Histórico do exercício', () => {
     expect(summary.records).toEqual(expect.arrayContaining([expect.objectContaining({ kind: 'max_load', value: 16 })]));
   });
 
+  it('[RF-SAU-EXERCICIO-005] C01 Histórico: cada sessão diz o nome do treino quando foi feita; o treino livre não tem nome', async () => {
+    const h = await makeHarness();
+    const [first, last] = ['2026-12-06T10:00:00Z', '2026-12-08T10:00:00Z'] as const;
+    await h.save(
+      workout('W1', 'guilherme', 'Costas', [{ exerciseId: 'dumbbell-pullover' }]),
+      session('S-FREE', 'guilherme', last, [sessionExercise('dumbbell-pullover', sets(last, [16, 12]))]),
+      session('S-NAMED', 'guilherme', first, [sessionExercise('dumbbell-pullover', sets(first, [14, 12]))], { workoutId: 'W1', workoutName: 'Puxar 1' }),
+    );
+    const history = await h.ok<{ items: Array<{ sessionId: string; workoutName: string | null }> }>(PEOPLE.guilherme, 'GetExerciseHistory', { memberId: 'guilherme', exerciseId: 'dumbbell-pullover' });
+    expect(history.items.map((i) => [i.sessionId, i.workoutName])).toEqual([['S-FREE', null], ['S-NAMED', 'Puxar 1']]);
+  });
+
   it('[RF-SAU-EXERCICIO-005] C02 Durante a execução', async () => {
     const h = await makeHarness();
     await sixSessions(h);

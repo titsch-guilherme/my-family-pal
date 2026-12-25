@@ -1432,7 +1432,8 @@
       "cenario": "C01",
       "titulo": "Abrir o resumo do treino salvo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-resumo-do-treino-salvo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-017",
@@ -1453,7 +1454,8 @@
       "cenario": "C02",
       "titulo": "Levar as mudanças para o treino",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-resumo-do-treino-salvo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-017",
@@ -1474,7 +1476,8 @@
       "cenario": "C03",
       "titulo": "Usar as cargas de hoje",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-resumo-do-treino-salvo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-017",
@@ -1495,7 +1498,8 @@
       "cenario": "C08",
       "titulo": "Resumo de um dependente",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "13-resumo-do-treino-salvo"
     },
     {
       "rf": "RF-SAU-EXERCICIO-001",
@@ -2029,7 +2033,8 @@
       "cenario": "C01",
       "titulo": "Adicionar o vídeo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-exercicios-e-treinos"
     },
     {
       "rf": "RF-SAU-EXERCICIO-007",
@@ -2050,7 +2055,8 @@
       "cenario": "C05",
       "titulo": "Trocar ou tirar o vídeo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-exercicios-e-treinos"
     },
     {
       "rf": "RF-SAU-OBJETIVO-001",
@@ -4472,7 +4478,8 @@
       "cenario": "C02",
       "titulo": "Exercício por tempo",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-padroes-de-treino"
     },
     {
       "rf": "RF-SAU-TREINO-019",
@@ -4493,7 +4500,8 @@
       "cenario": "C03",
       "titulo": "Sem preferência",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-padroes-de-treino"
     },
     {
       "rf": "RF-SAU-TREINO-019",
@@ -4557,7 +4565,8 @@
       "cenario": "C06",
       "titulo": "Valor fora do limite",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-padroes-de-treino"
     },
     {
       "rf": "RF-SAU-TREINO-019",
@@ -4599,7 +4608,8 @@
       "cenario": "C08",
       "titulo": "Exercício com cronômetro (proposta, 2026-12-24)",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "14-padroes-de-treino"
     }
   ]
 }

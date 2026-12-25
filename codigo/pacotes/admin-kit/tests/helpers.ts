@@ -30,12 +30,15 @@ export const makeSide = (side: 'command' | 'query', operators: OperatorAccounts 
   const admin = createAdminApi(app, {
     slug: 'family', major: 1, claims: headerClaims, operators, channels: { [LOCAL_WEB_CLIENT]: 'web', [LOCAL_MCP_CLIENT]: 'mcp' }, calls: new MemoryCallCounter(), connections, confirmations, trail, clock, ids: { next: () => ulid() },
   });
-  const signedIn = (as: string) => ({ [DEV_CLAIMS_HEADER]: devClaims(as, START, clientId) });
+  /** `amr` as the authorizer of the API hands it over: how the operators signed in. */
+  const login = { amr: '[swk]' };
+  const signedIn = (as: string) => ({ [DEV_CLAIMS_HEADER]: devClaims(as, START, clientId, login.amr) });
   let key = 0;
   return {
     admin,
     app,
     clock,
+    login,
     confirmations,
     connections,
     trail,

@@ -113,7 +113,7 @@ myfamilypal/
 ├── 06-qualidade/                  estratégia de testes, avaliação do assistente, rastreabilidade e
 │                                  validacoes/ (registro por RF/RNF: critério → teste → execução → evidência)
 ├── 07-devops/                     ambientes, ci-cd, infra como código, operação
-├── 08-governanca/                 ways of working, riscos, backlog e perguntas em aberto, atas e decisões, pesquisas
+├── 08-governanca/                 ways of working, riscos, backlog e perguntas em aberto, atas e decisões, pesquisas, relatórios
 ├── 09-memoria-multi-sessao/       log de cada iteração, resumo, decisões adiadas e regras de aging
 ├── 10-revisoes-de-requisitos/     auditoria de prontidão e revisão holística por módulo (skills auditar/revisar-requisito)
 ├── 11-especificacoes/             spec de implementação por RF e componente, fila por componente e design system por plataforma
@@ -150,7 +150,7 @@ Componentes: `app-android`, `app-ios`, `web-app`, `web-admin-app`, `landing-page
 | `05-design` | Tokens, componentes visuais, telas, fluxos, marca (componentes, telas e fluxos na pasta da etapa: `1-rascunho`, `2-em-revisao`, `3-aprovado`) | Regras de negócio |
 | `06-qualidade` | Estratégia, conjuntos de avaliação, matriz de rastreabilidade, registros de validação por requisito (`validacoes/<modulo>/<capacidade>/<RF>.md`: critério → teste → execução → link da evidência) | Testes de um componente específico (ficam em `codigo/<...>/tests`); binários de evidência (ficam no PR, ADR-0036) |
 | `07-devops` | Pipelines, ambientes, infra, runbooks globais | Runbook de um único componente (fica em `04-componentes/<c>/docs/runbook`) |
-| `08-governanca` | Ways of working (`ways-of-working.md`), riscos, backlog, registro de perguntas em aberto, atas, pesquisas | Qualquer requisito vigente |
+| `08-governanca` | Ways of working (`ways-of-working.md`), riscos, backlog, registro de perguntas em aberto, atas, pesquisas, relatórios datados | Qualquer requisito vigente |
 | `09-memoria-multi-sessao` | Log por iteração, resumo do estado atual | Requisitos ou decisões (só links para eles) |
 | `10-revisoes-de-requisitos` | Auditorias de prontidão, páginas e decisões das rodadas de revisão por módulo (`estado.json`, `resumo.md`) | Requisitos, ADRs ou design (só o registro das decisões sobre eles) |
 | `11-especificacoes` | Specs geradas por `especificacao.py` (`<modulo>/<capacidade>/<RF>/<componente>.md`), filas por componente, specs de design system por plataforma, notas de implementação | Requisito, regra, contrato ou design novos (vão na casa do artefato; a spec só aponta) |

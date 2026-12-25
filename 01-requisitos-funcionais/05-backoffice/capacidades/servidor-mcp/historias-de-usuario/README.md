@@ -89,7 +89,7 @@ Cenário: Chamada fora do papel
 
 Cenário: Papel muda
   Quando "Rafa" retira um papel de "Bia"
-  Então o cliente dela deixa de listar as ferramentas desse papel no próximo token (em até 1 hora) e a API já recusa na hora
+  Então a próxima lista do cliente dela já não traz as ferramentas desse papel, e a API recusa na hora
 ```
 
 **Casos de teste**

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-ACAO-007
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acoes-de-familia]
 afeta: [servico-identidade-familia, web-admin-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-ACAO-007 — Exportar os dados de um usuário a pedido do titular
@@ -32,4 +32,4 @@ Requisito: [RF-BKO-ACAO-007](../../../../01-requisitos-funcionais/05-backoffice/
 
 ## Design
 
-[FichaUsuario](../../../../05-design/telas/3-aprovado/backoffice/FichaUsuario/README.md) · fluxos: [01-atender-suporte](../../../../05-design/fluxos/3-aprovado/backoffice/01-atender-suporte/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, DataTable, Field, InlineConfirm, NavigationRail, SegmentedControl, Snackbar
+[FichaUsuario](../../../../05-design/telas/3-aprovado/backoffice/FichaUsuario/README.md) · fluxos: [01-atender-suporte](../../../../05-design/fluxos/3-aprovado/backoffice/01-atender-suporte/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Chip, DataTable, Field, InlineConfirm, NavigationRail, SegmentedControl, Snackbar

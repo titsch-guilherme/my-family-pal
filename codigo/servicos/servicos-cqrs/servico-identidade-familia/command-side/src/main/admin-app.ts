@@ -1,5 +1,6 @@
 import { createAdminApi, type AdminApiOptions } from '@mfp/admin-kit';
 import { createServiceApp, type IdempotencyStore, type ServiceApp } from '@mfp/service-kit';
+import type { ExportParts } from '@mfp/service-kit/data-export';
 import { registerAdminCommands } from '../adapters/inbound/http/admin-routes.ts';
 import { createAdminActions } from '../application/admin-actions.ts';
 import { createRevealSensitiveData } from '../application/reveal-sensitive-data.ts';
@@ -17,12 +18,13 @@ export interface AdminContainer {
   readonly sessions: SessionDirectory;
   readonly accesses: AccessLog;
   readonly reveals: RevealStore;
+  readonly exports: ExportParts;
   readonly idempotencyStore: IdempotencyStore;
   readonly admin: Omit<AdminApiOptions, 'slug' | 'major'>;
 }
 
 /** App of the operators, apart from the families' one: another sign-in, another function (ADR-0061). */
-export const buildAdminApp = ({ config, repo, sessions, accesses, reveals, idempotencyStore, admin }: AdminContainer, extras: AppExtras = {}): ServiceApp => {
+export const buildAdminApp = ({ config, repo, sessions, accesses, reveals, exports, idempotencyStore, admin }: AdminContainer, extras: AppExtras = {}): ServiceApp => {
   const app = createServiceApp({
     service: `${SERVICE_NAME}-admin-command`,
     side: 'command',
@@ -36,7 +38,7 @@ export const buildAdminApp = ({ config, repo, sessions, accesses, reveals, idemp
   });
   const { clock, ids } = admin;
   registerAdminCommands(createAdminApi(app, { slug: SERVICE_SLUG, major: API_MAJOR, ...admin }), {
-    actions: createAdminActions({ repo, sessions, accesses, clock, ids }),
+    actions: createAdminActions({ repo, sessions, accesses, exports, clock, ids }),
     revealSensitiveData: createRevealSensitiveData({ families: repo, reveals, clock, ids }),
   });
   return app;

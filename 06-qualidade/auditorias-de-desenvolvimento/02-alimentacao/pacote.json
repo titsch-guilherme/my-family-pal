@@ -8,7 +8,7 @@
     "TELA:Cardapio": "ea2c7b820db276a5",
     "TELA:Diario": "04b9e991ec94c159",
     "TELA:MetaNutricional": "1ec1fd1f9300bb04",
-    "TELA:Receitas": "41cb05fc534336ca",
+    "TELA:Receitas": "9ba637d8bd10799d",
     "TELA:Restricoes": "291913cf9d8d80a7",
     "TEXTO:addFood.barcode": "68e56d91bd871124",
     "TEXTO:addFood.choose": "6613f5fd7ba709d4",
@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "1f6483f6e29e58e5",
-    "ROTEIRO": "bf13fee05253c77a",
+    "ROTEIRO": "30e0a66ab42026ca",
     "TEXTO:common.back": "9e6fd4d0027fdbd6",
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "4351bdcbe2a974a9",
@@ -624,6 +624,8 @@
     "TEXTO:foods.errorCompositeCycle": "ff91a8557508bbfd",
     "TEXTO:foods.errorCompositeFood": "2efce892454458be",
     "TEXTO:foods.errorInComposites": "257c715d011ccbd6",
+    "TEXTO:foods.sourceOff": "953f737287c96540",
+    "TEXTO:foods.sourceOffVerified": "735c298bef026b78",
     "TEXTO:targets.compositeFood": "ef3fa7ca753fdc2d",
     "TEXTO:targets.dailyFoods": "be5c21bf4f48e327",
     "TEXTO:targets.dailyFoodsCount": "1f7f9fa72e6268f6",
@@ -631,7 +633,15 @@
     "TEXTO:targets.dailyFoodsNoteOf": "3b53b7c67e836ff3",
     "TEXTO:targets.dailyFoodsOne": "2a80c997673e514f",
     "TEXTO:targets.errorTargetsRequired": "3f03ab715ea10507",
-    "TEXTO:targets.errorTooManyDailyFoods": "ab2bbed31bc0cbe4"
+    "TEXTO:targets.errorTooManyDailyFoods": "ab2bbed31bc0cbe4",
+    "TEXTO:recipes.addToFamily": "b1989b0a3afae3ac",
+    "TEXTO:recipes.addedToFamily": "b636ca59ba49e8e5",
+    "TEXTO:recipes.fromApp": "ecf9f17b7488347c",
+    "TEXTO:recipes.fromAppNote": "3b8e4935ebb67b84",
+    "TEXTO:recipes.fromAppRecipeNote": "3351beb85aade351",
+    "TEXTO:recipes.inFamily": "74fa9bedd1d10b17",
+    "TEXTO:recipes.viewFromApp": "d4ba2d351efdc811",
+    "TEXTO:recipes.viewInFamily": "61a2c443e153003b"
   },
   "mudancas": [
     {
@@ -5783,6 +5793,96 @@
       "para": "a2cf336ac6a57d36"
     },
     {
+      "item": "TEXTO:recipes.addToFamily",
+      "classe": "decisao",
+      "ref": "DEC-1676",
+      "em": "2026-12-24T20:04:07",
+      "sha": "fdf3af0a9",
+      "de": "",
+      "para": "b1989b0a3afae3ac"
+    },
+    {
+      "item": "TEXTO:recipes.addedToFamily",
+      "classe": "decisao",
+      "ref": "DEC-1676",
+      "em": "2026-12-24T20:04:08",
+      "sha": "fdf3af0a9",
+      "de": "",
+      "para": "b636ca59ba49e8e5"
+    },
+    {
+      "item": "TEXTO:recipes.fromApp",
+      "classe": "decisao",
+      "ref": "DEC-1676",
+      "em": "2026-12-24T20:04:10",
+      "sha": "fdf3af0a9",
+      "de": "",
+      "para": "ecf9f17b7488347c"
+    },
+    {
+      "item": "TEXTO:recipes.fromAppNote",
+      "classe": "decisao",
+      "ref": "DEC-1676",
+      "em": "2026-12-24T20:04:11",
+      "sha": "fdf3af0a9",
+      "de": "",
+      "para": "3b8e4935ebb67b84"
+    },
+    {
+      "item": "TEXTO:recipes.fromAppRecipeNote",
+      "classe": "decisao",
+      "ref": "DEC-1676",
+      "em": "2026-12-24T20:04:13",
+      "sha": "fdf3af0a9",
+      "de": "",
+      "para": "3351beb85aade351"
+    },
+    {
+      "item": "TEXTO:recipes.inFamily",
+      "classe": "decisao",
+      "ref": "DEC-1676",
+      "em": "2026-12-24T20:04:14",
+      "sha": "fdf3af0a9",
+      "de": "",
+      "para": "74fa9bedd1d10b17"
+    },
+    {
+      "item": "TEXTO:recipes.viewFromApp",
+      "classe": "decisao",
+      "ref": "DEC-1677",
+      "em": "2026-12-24T20:04:15",
+      "sha": "fdf3af0a9",
+      "de": "",
+      "para": "d4ba2d351efdc811"
+    },
+    {
+      "item": "TEXTO:recipes.viewInFamily",
+      "classe": "decisao",
+      "ref": "DEC-1676",
+      "em": "2026-12-24T20:04:17",
+      "sha": "fdf3af0a9",
+      "de": "",
+      "para": "61a2c443e153003b"
+    },
+    {
+      "item": "TELA:Receitas",
+      "classe": "decisao",
+      "ref": "DEC-1677",
+      "em": "2026-12-24T20:04:18",
+      "sha": "fdf3af0a9",
+      "de": "41cb05fc534336ca",
+      "para": "c1d19e54b1b222cb"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1674",
+      "em": "2026-12-24T20:04:20",
+      "sha": "fdf3af0a9",
+      "de": "a2cf336ac6a57d36",
+      "para": "6e1d8c8eaa105b36"
+    },
+    {
       "item": "ROTEIRO",
       "classe": "mecanica",
       "ref": "DIV-1656",
@@ -5790,6 +5890,15 @@
       "sha": "6b71d180c",
       "de": "4428e9e5ec93bb3f",
       "para": "acfe22e128116878"
+    },
+    {
+      "item": "TELA:Receitas",
+      "classe": "mecanica",
+      "ref": "DIV-1676",
+      "em": "2026-12-24T20:13:40",
+      "sha": "fdf3af0a9",
+      "de": "c1d19e54b1b222cb",
+      "para": "9ba637d8bd10799d"
     },
     {
       "item": "ROTEIRO",
@@ -6060,6 +6169,69 @@
       "sha": "759a824f2",
       "de": "dbc7ddac0c0f87b3",
       "para": "05c5ea3a242fbce1"
+    },
+    {
+      "item": "TEXTO:foods.sourceOff",
+      "classe": "mecanica",
+      "ref": "DIV-1711",
+      "em": "2026-12-25T01:30:02",
+      "sha": "c76d49768",
+      "de": "",
+      "para": "953f737287c96540"
+    },
+    {
+      "item": "TEXTO:foods.sourceOffVerified",
+      "classe": "mecanica",
+      "ref": "DIV-1711",
+      "em": "2026-12-25T01:30:03",
+      "sha": "c76d49768",
+      "de": "",
+      "para": "735c298bef026b78"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1711",
+      "em": "2026-12-25T01:30:04",
+      "sha": "c76d49768",
+      "de": "faf8027cd85f0981",
+      "para": "81ba711fd8c07a7c"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1711",
+      "em": "2026-12-25T01:53:15",
+      "sha": "2025240b0",
+      "de": "81ba711fd8c07a7c",
+      "para": "5d649fe8c072501a"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-1676",
+      "em": "2026-12-25T02:29:55",
+      "sha": "fb7daa1d6c",
+      "de": "bf13fee05253c77a",
+      "para": "b7d24e093c63045c"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1711",
+      "em": "2026-12-25T02:35:00",
+      "sha": "f95bc37f8",
+      "de": "5d649fe8c072501a",
+      "para": "8c9fcfb30e78faa4"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-1676",
+      "em": "2026-12-25T03:21:30",
+      "sha": "0bd136df2",
+      "de": "8c9fcfb30e78faa4",
+      "para": "30e0a66ab42026ca"
     }
   ]
 }

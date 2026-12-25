@@ -47,7 +47,7 @@ Tecnologia (Amazon Cognito com Google como provedor federado, App Links/Universa
 
 | Capacidade | Resumo | Requisitos |
 |---|---|---|
-| [autenticacao-google](capacidades/autenticacao-google/README.md) | Splash, introdução, login com Google, sessão, sair da conta, excluir conta, termos de uso, conta bloqueada | `RF-IDF-AUTH-001` a `RF-IDF-AUTH-012` (012 proposto em 2026-12-24); backlog `BL-IDF-AUTH-03` e `-04` (01 e 02 viraram `RF-IDF-SENHA-*`) |
+| [autenticacao-google](capacidades/autenticacao-google/README.md) | Splash, introdução, login com Google, sessão, sair da conta, excluir conta, termos de uso, conta bloqueada | `RF-IDF-AUTH-001` a `RF-IDF-AUTH-012`; backlog `BL-IDF-AUTH-03` e `-04` (01 e 02 viraram `RF-IDF-SENHA-*`) |
 | [convites](capacidades/convites/README.md) | Criar e compartilhar convite, link, aceite e seus estados, convite de vínculo de dependente | `RF-IDF-CONVITE-001` a `RF-IDF-CONVITE-015` |
 | [gestao-de-familia](capacidades/gestao-de-familia/README.md) | Primeira família, tela Família, nome, papéis, remoção, saída | `RF-IDF-FAMILIA-001` a `RF-IDF-FAMILIA-008` |
 | [cadastro-de-membros](capacidades/cadastro-de-membros/README.md) | Modelo do membro, dependente, vínculo de conta, perfil, matriz de permissões | `RF-IDF-MEMBRO-001` a `RF-IDF-MEMBRO-010` |
