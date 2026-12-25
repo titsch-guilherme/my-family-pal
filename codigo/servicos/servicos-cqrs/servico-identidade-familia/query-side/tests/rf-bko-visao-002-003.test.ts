@@ -123,11 +123,29 @@ describe('last access', () => {
     const handler = createPreTokenHandler(h.views, open, undefined, undefined, createAccessRecorder(h.views, now, () => {}));
     await handler(token(PEOPLE.marina.userId));
     await handler(token('not-registered'));
-    expect([...h.views.accesses.values()]).toEqual([{ userId: PEOPLE.marina.userId, clientId: 'client-a', lastUsedAt: now().toISOString() }]);
+    expect([...h.views.accesses.values()]).toEqual([{ userId: PEOPLE.marina.userId, clientId: 'client-a', lastUsedAt: now().toISOString(), loginProviders: ['google', 'password'] }]);
     const { items } = await createAdminSearch(h.views)({ term: 'Família' });
     expect(items[0]?.lastAccessAt).toBe(now().toISOString());
     await h.views.deleteUser(PEOPLE.marina.userId);
     expect(h.views.accesses.size).toBe(0);
+  });
+
+  it('[RF-BKO-VISAO-002] C01 tells how the person signs in: Google, e-mail and password, or both once linked', async () => {
+    const { h, records } = await setup();
+    const { userId } = PEOPLE.marina;
+    const now = h.commands.clock.now;
+    const handler = createPreTokenHandler(h.views, open, undefined, async () => true, createAccessRecorder(h.views, now, () => {}));
+    const providers = async () => (await records.getUser({ userId })).loginProviders;
+    expect(await providers()).toEqual([]);
+    const { identities: _, ...native } = token(userId).request.userAttributes;
+    for (const [attributes, expected] of [
+      [{ ...native, 'cognito:user_status': 'EXTERNAL_PROVIDER', identities: '[{"providerName":"Google"}]' }, ['google']],
+      [{ ...native, 'cognito:user_status': 'CONFIRMED' }, ['password']],
+      [{ ...native, 'cognito:user_status': 'CONFIRMED', identities: '[{"providerName":"Google"}]' }, ['google', 'password']],
+    ] as const) {
+      await handler({ ...token(userId), request: { userAttributes: attributes } });
+      expect(await providers()).toEqual(expected);
+    }
   });
 
   it('never fails or holds a sign-in', async () => {
@@ -142,20 +160,22 @@ describe('last access', () => {
   });
 
   it('is stored next to the account and deleted before it', async () => {
+    const access = { userId: 'U1', clientId: 'c1', lastUsedAt: '2026-01-01T00:00:00.000Z', loginProviders: ['google', 'password'] as const };
     const sent: Array<{ name: string; input: Record<string, unknown> }> = [];
     const model = new DynamoReadModel(
       {
         send: async (command) => {
           sent.push({ name: (command as object).constructor.name, input: (command as { input: Record<string, unknown> }).input });
-          return { Items: [{ PK: 'USER#U1', SK: 'ACCESS#c1', userId: 'U1', clientId: 'c1', lastUsedAt: '2026-01-01T00:00:00.000Z' }] };
+          return { Items: [{ PK: 'USER#U1', SK: 'ACCESS#c1', ...access }] };
         },
       },
       'table',
     );
-    await model.recordAccess({ userId: 'U1', clientId: 'c1', lastUsedAt: '2026-01-01T00:00:00.000Z' });
+    await model.recordAccess(access);
     expect(sent[0]?.input.Item).toMatchObject({ PK: 'USER#U1', SK: 'ACCESS#c1' });
+    expect(await model.listAccesses('U1')).toEqual([access]);
     await model.deleteUser('U1');
-    expect(sent.slice(2).map((s) => s.input.Key)).toEqual([
+    expect(sent.slice(3).map((s) => s.input.Key)).toEqual([
       { PK: 'USER#U1', SK: 'ACCESS#c1' },
       { PK: 'USER#U1', SK: 'VIEW' },
     ]);

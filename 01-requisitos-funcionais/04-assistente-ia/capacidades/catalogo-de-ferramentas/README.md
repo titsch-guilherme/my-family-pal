@@ -122,11 +122,11 @@ O módulo 02 foi aprovado sem depender do assistente (revisão r02, 2026-12-12):
 | `create_food` | C | catalogo-de-alimentos | adulto da família | — | nenhuma | — | RF-ALI-ALIMENTO-005, RF-ALI-ALIMENTO-008, RF-ALI-ALIMENTO-011, RF-ALI-ALIMENTO-012, RF-ALI-ALIMENTO-013, RF-ALI-ALIMENTO-016, RF-ALI-RESTRICAO-006 | `CMD-CreateFood` |
 | `delete_food` | C | catalogo-de-alimentos | adulto da família | — | simples | — | RF-ALI-ALIMENTO-007, RF-ALI-ALIMENTO-009 | `CMD-DeleteFood` |
 | `update_food` | C | catalogo-de-alimentos | adulto da família | — | nenhuma | — | RF-ALI-ALIMENTO-006, RF-ALI-ALIMENTO-009, RF-ALI-ALIMENTO-012, RF-ALI-ALIMENTO-013 | `CMD-UpdateFood` |
-| `get_recipe` | Q | catalogo-de-receitas | qualquer membro da família | — | nenhuma | — | RF-ALI-RECEITA-002, RF-ALI-RECEITA-006, RF-ALI-RECEITA-009 | `QRY-GetRecipe` |
+| `get_recipe` | Q | catalogo-de-receitas | qualquer membro da família | — | nenhuma | — | RF-ALI-RECEITA-002, RF-ALI-RECEITA-006, RF-ALI-RECEITA-009, RF-ALI-RECEITA-012 | `QRY-GetRecipe` |
 | `search_recipes` | Q | catalogo-de-receitas | qualquer membro da família | — | nenhuma | — | RF-ALI-RECEITA-001 | `QRY-SearchRecipes` |
-| `create_recipe` | C | catalogo-de-receitas | adulto da família | — | nenhuma | — | RF-ALI-RECEITA-003, RF-ALI-RECEITA-008 | `CMD-CreateRecipe` |
+| `create_recipe` | C | catalogo-de-receitas | adulto da família | — | nenhuma | — | RF-ALI-RECEITA-003, RF-ALI-RECEITA-008, RF-ALI-RECEITA-012 | `CMD-CreateRecipe` |
 | `delete_recipe` | C | catalogo-de-receitas | adulto da família | — | simples | — | RF-ALI-RECEITA-005 | `CMD-DeleteRecipe` |
-| `update_recipe` | C | catalogo-de-receitas | adulto da família | — | nenhuma | — | RF-ALI-RECEITA-004, RF-ALI-RECEITA-008 | `CMD-UpdateRecipe` |
+| `update_recipe` | C | catalogo-de-receitas | adulto da família | — | nenhuma | — | RF-ALI-RECEITA-004, RF-ALI-RECEITA-008, RF-ALI-RECEITA-012 | `CMD-UpdateRecipe` |
 | `get_food_diary` | Q | diario-alimentar | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-ALI-DIARIO-001, RF-ALI-DIARIO-002, RF-ALI-DIARIO-011, RF-ALI-DIARIO-012, RF-ALI-DIARIO-013, RF-ALI-DIARIO-014, RF-ALI-DIARIO-016, RF-ALI-ALIMENTO-019 | `QRY-GetFoodDiary` |
 | `copy_diary_meal` | C | diario-alimentar | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-ALI-DIARIO-010 | `CMD-CopyDiaryMeal` |
 | `delete_diary_entry` | C | diario-alimentar | self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio) | — | simples | — | RF-ALI-DIARIO-008 | `CMD-DeleteDiaryEntry` |
@@ -159,12 +159,13 @@ Toda ferramenta com alvo usa, por padrão, o próprio usuário; adultos leem e a
 | `finish_workout_session` | C | execucao-de-treino | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | condicional | — | RF-SAU-EXECUCAO-006, RF-SAU-EXECUCAO-007, RF-SAU-EXECUCAO-008, RF-SAU-EXECUCAO-009, RF-SAU-EXECUCAO-010 | `CMD-FinishWorkoutSession` |
 | `log_workout_set` | C | execucao-de-treino | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | — | nenhuma | — | RF-SAU-EXECUCAO-002, RF-SAU-EXECUCAO-003 | `CMD-LogWorkoutSet` |
 | `start_workout_session` | C | execucao-de-treino | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | abre a execução | RF-SAU-EXECUCAO-001, RF-SAU-EXECUCAO-010 | `CMD-StartWorkoutSession` |
-| `get_exercise` | Q | exercicios | qualquer membro da família | — | nenhuma | — | RF-SAU-EXERCICIO-002 | `QRY-GetExercise` |
+| `get_exercise` | Q | exercicios | qualquer membro da família | — | nenhuma | — | RF-SAU-EXERCICIO-002, RF-SAU-EXERCICIO-007 | `QRY-GetExercise` |
 | `get_exercise_history` | Q | exercicios | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-EXERCICIO-005, RF-SAU-EXECUCAO-009 | `QRY-GetExerciseHistory` |
 | `list_personal_records` | Q | exercicios | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-EXERCICIO-006, RF-SAU-EXECUCAO-007 | `QRY-ListPersonalRecords` |
 | `search_exercises` | Q | exercicios | qualquer membro da família | sim | nenhuma | — | RF-SAU-EXERCICIO-001, RF-SAU-TREINO-014 | `QRY-SearchExercises` |
 | `create_custom_exercise` | C | exercicios | adulto da família; dependent com conta | — | nenhuma | — | RF-SAU-EXERCICIO-003 | `CMD-CreateCustomExercise` |
 | `delete_custom_exercise` | C | exercicios | adulto da família; dependent com conta (os que criou) | — | simples | — | RF-SAU-EXERCICIO-004 | `CMD-DeleteCustomExercise` |
+| `set_exercise_video` | C | exercicios | adulto da família | — | nenhuma | — | RF-SAU-EXERCICIO-007 | `CMD-SetExerciseVideo` |
 | `update_custom_exercise` | C | exercicios | adulto da família; dependent com conta (os que criou) | — | nenhuma | — | RF-SAU-EXERCICIO-004 | `CMD-UpdateCustomExercise` |
 | `get_goal` | Q | objetivos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | — | nenhuma | — | RF-SAU-OBJETIVO-003 | `QRY-GetGoal` |
 | `list_goals` | Q | objetivos | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | sim | nenhuma | — | RF-SAU-OBJETIVO-001, RF-SAU-OBJETIVO-003, RF-SAU-OBJETIVO-007 | `QRY-ListGoals` |

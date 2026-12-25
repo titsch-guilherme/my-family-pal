@@ -897,6 +897,42 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "bd27333b3b974af2"
+        },
+        {
+          "rodada": "2026-12-24-r15",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "55ad9041f5fe4f82"
+        },
+        {
+          "rodada": "2026-12-24-r16",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados, a r15 e a r16",
+          "divergencias": [
+            "DIV-1533"
+          ],
+          "hash": "d9702e49fdf39657",
+          "hash_anterior": "e3676d7e48902c4b",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados, a r15 e a r16); DIV-1533"
+        },
+        {
+          "rodada": "2026-12-24-r18",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: soma de conteúdos já aprovados, r15, r16 e r18",
+          "divergencias": [
+            "DIV-1533"
+          ],
+          "hash": "532708e7e2673885",
+          "hash_anterior": "bd27333b3b974af2",
+          "feedback": "correção mecânica (DEC-054: soma de conteúdos já aprovados, r15, r16 e r18); DIV-1533"
         }
       ],
       "decisao": "aprovado",
@@ -904,7 +940,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "bd27333b3b974af2",
+      "hash": "532708e7e2673885",
       "rfs_hash": {
         "RF-IA-CARDAPIO-001": "dc8096d789c74493",
         "RF-IA-CONVERSA-001": "6f2c6c0816c55935",
@@ -4983,6 +5019,20 @@
       "propagado": {
         "em": "2026-12-24T11:35:38",
         "confirmado_por": "Guilherme, thread Implementar o módulo do assistente (cartão), 2026-12-24 11:35 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-24-r15",
+      "gerada_em": "2026-12-24T12:16:49",
+      "itens": 224,
+      "registrada_em": "2026-12-24T12:36:30",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-24T12:36:30",
+        "confirmado_por": "Guilherme, thread Conduzir o treino pelo assistente, 2026-12-24 12:36 UTC"
       }
     },
     {

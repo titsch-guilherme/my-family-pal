@@ -1,5 +1,5 @@
 // The reveal over HTTP, with the session, the reason, the two steps and the trail of `@mfp/admin-kit`.
-import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
+import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { Headers } from '@mfp/contracts';
 import { DuplicateRequestError } from '@mfp/service-kit/errors';
 import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
@@ -22,10 +22,12 @@ const setup = async () => {
   const app = buildAdminApp(
     {
       config: { ...testConfig, logLevel: 'info' },
-      families: h.repo,
+      repo: h.repo,
+      sessions: { endSessions: async () => {} },
+      accesses: { listAccesses: async () => [] },
       reveals: { save: async (commit) => void saved.push(commit) },
       idempotencyStore: new InMemoryIdempotencyStore(),
-      admin: { claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, confirmations: new MemoryConfirmationStore(), trail, clock, ids: { next: () => `01ADMIN${++seq}` } },
+      admin: { claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, calls: new MemoryCallCounter(), confirmations: new MemoryConfirmationStore(), trail, clock, ids: { next: () => `01ADMIN${++seq}` } },
     },
     { logStream: { write: (line) => void logs.push(line) } },
   );

@@ -334,7 +334,7 @@ data class WeeklyMenuDto(
 
 @Serializable data class WeeklyMenuResponse(val menu: WeeklyMenuDto? = null)
 @Serializable data class GenerateMenuOptionsDto(val includeLateSnack: Boolean)
-@Serializable data class GenerateWeeklyMenuBody(val familyId: String, val weekStart: String, val replaceExisting: Boolean, val options: GenerateMenuOptionsDto)
+@Serializable data class GenerateWeeklyMenuBody(val familyId: String, val weekStart: String, val replaceExisting: Boolean, val options: GenerateMenuOptionsDto, val locale: String? = null)
 @Serializable data class GenerateWeeklyMenuResult(val menuId: String = "", val warnings: List<String> = emptyList())
 @Serializable data class MenuSlotDto(val date: String, val meal: String)
 @Serializable data class ServingChangeDto(val memberId: String, val servings: Double)

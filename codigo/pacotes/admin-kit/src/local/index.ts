@@ -2,7 +2,8 @@
 // import it. The build of the services fails if it reaches a Lambda bundle.
 import type { ClaimsSource } from '../http/session-hook.ts';
 import type { Operator } from '../operator.ts';
-import type { AuditRecord, AuditWriter, Confirmation, ConfirmationStore, OperatorAccounts } from '../ports.ts';
+import type { AuditRecord, AuditWriter, CallCounter, Confirmation, ConfirmationStore, OperatorAccounts } from '../ports.ts';
+import type { Reveals } from '../reveal.ts';
 
 /** Header (JSON) with the claims of the access token in local runs and tests. */
 export const DEV_CLAIMS_HEADER = 'x-dev-operator-claims';
@@ -54,6 +55,21 @@ export class MemoryAuditWriter implements AuditWriter {
   }
 }
 
+export class MemoryCallCounter implements CallCounter {
+  readonly #counts = new Map<string, number>();
+
+  add(subject: string, now: Date): Promise<{ readonly inSecond: number; readonly inDay: number }> {
+    const instant = now.toISOString();
+    return Promise.resolve({ inSecond: this.#count(`${subject}#${instant.slice(0, 19)}`), inDay: this.#count(`${subject}#${instant.slice(0, 10)}`) });
+  }
+
+  #count(key: string): number {
+    const count = (this.#counts.get(key) ?? 0) + 1;
+    this.#counts.set(key, count);
+    return count;
+  }
+}
+
 export class MemoryConfirmationStore implements ConfirmationStore {
   readonly #confirmations = new Map<string, Confirmation>();
 
@@ -77,5 +93,17 @@ export class MemoryConfirmationStore implements ConfirmationStore {
     const saved = await this.find(id, operatorId, now);
     const valid = saved?.fingerprint === fingerprint && (!approved || saved.approval?.approved === true);
     return valid && this.#confirmations.delete(id);
+  }
+}
+
+export class MemoryReveals implements Reveals {
+  readonly #open = new Map<string, Date>();
+
+  open(familyId: string, memberId: string, operatorId: string, until: Date): void {
+    this.#open.set(`${familyId}|${memberId}|${operatorId}`, until);
+  }
+
+  until(familyId: string, memberId: string, operatorId: string): Promise<Date | undefined> {
+    return Promise.resolve(this.#open.get(`${familyId}|${memberId}|${operatorId}`));
   }
 }

@@ -230,6 +230,9 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
         }
     }
 
+    /** Favorites belong to the family (RN-ALI-DIARIO-009, DEC-1563); the data keeps who marked each one. */
+    private fun familyFavorites(): List<QuickItem> = d.favorites.values.flatten().distinctBy { it.itemKind to it.itemId }
+
     override suspend fun listRecentAndFavoriteItems(familyId: String, memberId: String): MfpResult<RecentAndFavorites> = guard {
         access(memberId)
         val since = d.today.minusDays(31)
@@ -246,7 +249,7 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
                 val food = if (kind == ItemKind.Food) foods().firstOrNull { it.foodId == e.sourceId } else null
                 recent += QuickItem(kind, e.sourceId!!, e.name, e.values, food?.verified == true, e.quantity, e.measureId, e.measureName, e.baseAmount, e.liquid, e.nutrients)
             }
-        RecentAndFavorites(recent, d.favorites[memberId].orEmpty())
+        RecentAndFavorites(recent, familyFavorites())
     }
 
     override suspend fun logFood(familyId: String, memberId: String, date: LocalDate, meal: Meal, items: List<LogItem>): MfpResult<LogResult> = guard {
@@ -308,11 +311,10 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
 
     override suspend fun setFavoriteItem(familyId: String, memberId: String, itemKind: ItemKind, itemId: String, favorite: Boolean): MfpResult<Unit> = guard {
         access(memberId)
-        val list = d.favorites[memberId].orEmpty()
-        val without = list.filterNot { it.itemKind == itemKind && it.itemId == itemId }
+        val same = { item: QuickItem -> item.itemKind == itemKind && item.itemId == itemId }
         if (!favorite) {
-            d.favorites[memberId] = without
-        } else if (without.size == list.size) {
+            d.favorites.keys.toList().forEach { who -> d.favorites[who] = d.favorites.getValue(who).filterNot(same) }
+        } else if (familyFavorites().none(same)) {
             val food = if (itemKind == ItemKind.Food) foods().firstOrNull { it.foodId == itemId } else null
             val recipe = if (itemKind == ItemKind.Recipe) d.recipes.firstOrNull { it.recipeId == itemId } else null
             if (food == null && recipe == null) throw Refused(if (itemKind == ItemKind.Food) "food-not-found" else "recipe-not-found")
@@ -323,7 +325,7 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
             } else {
                 QuickItem(itemKind, itemId, recipe!!.name, recipe.perServing, measureName = "serving", lastQuantity = 1.0)
             }
-            d.favorites[memberId] = listOf(item) + list
+            d.favorites[memberId] = listOf(item) + d.favorites[memberId].orEmpty()
         }
     }
 
