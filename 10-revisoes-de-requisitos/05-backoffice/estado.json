@@ -7208,6 +7208,20 @@
           "hash": "09d33b903d900605",
           "hash_anterior": "8c7cc5a1bf82adff",
           "feedback": "correção mecânica (DEC-054: vale o RF aprovado); DIV-1990"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o RF aprovado",
+          "divergencias": [
+            "DIV-1990"
+          ],
+          "hash": "0195b1d262c4113b",
+          "hash_anterior": "3ff4d422020fd527",
+          "feedback": "correção mecânica (DEC-054: vale o RF aprovado); DIV-1990"
         }
       ],
       "decisao": "aprovado",
@@ -7215,7 +7229,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3ff4d422020fd527"
+      "hash": "0195b1d262c4113b"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
