@@ -78,4 +78,13 @@ class SessionDataCleanupTest {
         cleanup.onSession("u-b")
         assertEquals(1, forgotten, "the same account keeps them")
     }
+
+    @Test
+    fun `(RF-IDF-AUTH-012) C01 a blocked account leaves nothing on the device, not even the workouts waiting to be sent`() = runTest {
+        readsOf("u-a")
+        cache.put(HttpSessionArchive.KEY, """{"s-1":{"userId":"u-a","body":{}}}""")
+        cleanup.onSession(null, blocked = true)
+        assertEquals(emptyMap(), cache.map)
+        assertEquals(2, forgotten)
+    }
 }

@@ -1,6 +1,6 @@
 import type { AdminCommandOutput, AuditChange, AuditTarget, Reason, Session, TwoStepCommand } from '@mfp/admin-kit/core';
 import { Draft } from '../domain/draft.ts';
-import type { MemberRole } from '../domain/model.ts';
+import { activeAdults, type Family, type MemberRole } from '../domain/model.ts';
 import * as rules from '../domain/operator-rules.ts';
 import type { AccessLog } from '../ports/access-log.ts';
 import type { Snapshot } from '../ports/identity-repository.ts';
@@ -15,6 +15,10 @@ export interface AdminActionDeps extends Pick<CommandDeps, 'repo' | 'clock' | 'i
 export interface UserBody {
   readonly userId: string;
   readonly reason: Reason;
+}
+/** What the holder of the data asked for, and until when it has to be answered (RN-BKO-ACAO-005). */
+export interface PrivacyRequestBody extends UserBody {
+  readonly privacyRequest: { readonly number: string; readonly receivedAt: string; readonly dueAt?: string | undefined };
 }
 export interface FamilyBody {
   readonly familyId: string;
@@ -38,6 +42,8 @@ interface Action<TBody, TResult> {
   readonly target: (body: TBody, before: Snapshot) => Target;
   /** What the operator reads before confirming. */
   readonly effect: (name: string, body: TBody, before: Snapshot) => string;
+  /** Whether an action on an account reaches its family too. */
+  readonly withFamily?: true;
   /** Whether the sessions of the accounts it changes end. */
   readonly signsOut?: true;
   /** Read before the action takes effect. */
@@ -58,13 +64,17 @@ const invited = ({ inviteId }: InviteBody, before: Snapshot): Target => {
   return { type: 'member', id: invite?.targetMemberId ?? inviteId, label: invite?.invitedName ?? inviteId };
 };
 
+/** The family of the only adult goes with the account. */
+const endsWithAccount = (home: Family): boolean => activeAdults(home).length === 1;
+const familyDeleted = ({ familyId }: Family): AuditChange[] => [{ field: 'family', before: 'active', after: 'deleted' }, { field: 'familyId', before: null, after: familyId }];
+
 /** Actions of the operators on accounts and families. The preview applies the same rules as the execution, without saving. */
 export const createAdminActions = (deps: AdminActionDeps) => {
   const { repo, clock, ids, sessions, accesses } = deps;
 
-  const action = <TBody extends UserBody | FamilyBody, TResult = object>({ apply, target, effect, signsOut, outcome }: Action<TBody, TResult>): TwoStepCommand<TBody, TResult> => ({
+  const action = <TBody extends UserBody | FamilyBody, TResult = object>({ apply, target, effect, withFamily, signsOut, outcome }: Action<TBody, TResult>): TwoStepCommand<TBody, TResult> => ({
     async preview(body, session) {
-      const before = 'userId' in body ? await loadSnapshot(repo, body.userId, '') : await loadSnapshot(repo, undefined, body.familyId);
+      const before = 'userId' in body ? await loadSnapshot(repo, body.userId, withFamily ? undefined : '') : await loadSnapshot(repo, undefined, body.familyId);
       apply(new Draft({ now: clock.now(), newId: () => ids.next() }, before.family, before.users), body, authorOf(session, body.reason));
       const about = target(body, before);
       return { effect: effect(about.label, body, before), target: about };
@@ -81,7 +91,7 @@ export const createAdminActions = (deps: AdminActionDeps) => {
         },
         {
           by: 'operator',
-          ...('userId' in body ? { subject: body.userId, familyId: '' } : { familyId: body.familyId }),
+          ...('userId' in body ? { subject: body.userId, ...(withFamily ? {} : { familyId: '' }) } : { familyId: body.familyId }),
           apply: (draft) => apply(draft, body, authorOf(session, body.reason)),
           // Before the commit: when the user pool fails nothing has changed, and the operator can try again.
           ...(signsOut ? { beforeCommit: ({ users }) => Promise.all(users.map(({ userId }) => sessions.endSessions(userId))) } : {}),
@@ -147,7 +157,8 @@ export const createAdminActions = (deps: AdminActionDeps) => {
       apply: (draft, { inviteId }) => rules.revokeInvite(draft, inviteId),
       target: invited,
       effect: (name) => `O link do convite de ${name} deixa de valer.`,
-      outcome: changed('invite', 'pending', 'revoked'),
+      // The trail points to the family, so the record says which of its invites.
+      outcome: async ({ inviteId }) => ({ result: {}, changes: [{ field: 'invite', before: 'pending', after: 'revoked' }, { field: 'inviteId', before: null, after: inviteId }] }),
     }),
     promoteMember: roleChange('admin', 'member', (name) => `${name} passa a administrar a família.`),
     demoteMember: roleChange('member', 'admin', (name) => `${name} volta a ser membro da família.`),
@@ -159,6 +170,20 @@ export const createAdminActions = (deps: AdminActionDeps) => {
           ? `${name} sai da família e os dados do perfil são excluídos. Esta ação não pode ser desfeita.`
           : `${name} sai da família. A conta continua existindo. Esta ação não pode ser desfeita.`,
       outcome: changed('membership', 'member', 'removed'),
+    }),
+    deleteUserAccount: action<PrivacyRequestBody>({
+      apply: (draft, { userId }) => rules.deleteAccount(draft, userId),
+      withFamily: true,
+      target: user,
+      effect: (name, _body, { family: home }) =>
+        home && endsWithAccount(home)
+          ? `A conta de ${name} e a família ${home.name}, que fica sem adultos, são excluídas com todos os dados. Esta ação não pode ser desfeita.`
+          : `A conta de ${name} e os dados pessoais são excluídos. Esta ação não pode ser desfeita.`,
+      async outcome({ userId, privacyRequest }) {
+        const { family: home } = await loadSnapshot(repo, userId, undefined);
+        const request = Object.entries(privacyRequest).map(([field, after]) => ({ field: `privacyRequest.${field}`, before: null, after }));
+        return { result: {}, changes: [{ field: 'account', before: 'active', after: 'deleted' }, ...(home && endsWithAccount(home) ? familyDeleted(home) : []), ...request] };
+      },
     }),
   };
 };

@@ -2,8 +2,9 @@
 // import it. The build of the services fails if it reaches a Lambda bundle.
 import type { ClaimsSource } from '../http/session-hook.ts';
 import type { Operator } from '../operator.ts';
-import type { AuditRecord, AuditWriter, Confirmation, ConfirmationStore, OperatorAccounts } from '../ports.ts';
+import { aboutOf, type AuditReader, type AuditRecord, type AuditWriter, type CallCounter, type Confirmation, type ConfirmationStore, type Connection, type ConnectionStore, type OperatorAccounts } from '../ports.ts';
 import type { Reveals } from '../reveal.ts';
+import { sessionIsOpen } from '../session.ts';
 
 /** Header (JSON) with the claims of the access token in local runs and tests. */
 export const DEV_CLAIMS_HEADER = 'x-dev-operator-claims';
@@ -21,9 +22,9 @@ export const headerClaims: ClaimsSource = (request) => {
   }
 };
 
-/** Value of the header for an operator who signed in at `signedInAt`. */
-export const devClaims = (operatorId: string, signedInAt: Date, clientId = LOCAL_WEB_CLIENT): string =>
-  JSON.stringify({ sub: operatorId, client_id: clientId, token_use: 'access', auth_time: String(Math.floor(signedInAt.getTime() / 1000)) });
+/** Value of the header for an operator who signed in at `signedInAt`, by default in the dashboard and with a passkey. */
+export const devClaims = (operatorId: string, signedInAt: Date, clientId = LOCAL_WEB_CLIENT, amr = '[swk]'): string =>
+  JSON.stringify({ sub: operatorId, client_id: clientId, token_use: 'access', auth_time: String(Math.floor(signedInAt.getTime() / 1000)), amr, origin_jti: `${operatorId}-${clientId}` });
 
 const operator = (operatorId: string, name: string, roles: Operator['roles']): Operator => ({
   operatorId,
@@ -46,12 +47,33 @@ export const localOperatorAccounts: OperatorAccounts = {
   ofAccount: (subject) => Promise.resolve(LOCAL_OPERATORS.find((o) => o.operatorId === subject)),
 };
 
-export class MemoryAuditWriter implements AuditWriter {
+export class MemoryAuditWriter implements AuditWriter, AuditReader {
   readonly records: AuditRecord[] = [];
 
   append(record: AuditRecord): Promise<void> {
     this.records.push(record);
     return Promise.resolve();
+  }
+
+  async *about(id: string, before?: string): AsyncGenerator<AuditRecord> {
+    const keyOf = (record: AuditRecord) => `${record.at.toISOString()}#${record.id}`;
+    const kept = this.records.filter((record) => aboutOf(record) === id && (!before || keyOf(record) < before));
+    yield* kept.sort((a, b) => (keyOf(a) < keyOf(b) ? 1 : -1));
+  }
+}
+
+export class MemoryCallCounter implements CallCounter {
+  readonly #counts = new Map<string, number>();
+
+  add(subject: string, now: Date): Promise<{ readonly inSecond: number; readonly inDay: number }> {
+    const instant = now.toISOString();
+    return Promise.resolve({ inSecond: this.#count(`${subject}#${instant.slice(0, 19)}`), inDay: this.#count(`${subject}#${instant.slice(0, 10)}`) });
+  }
+
+  #count(key: string): number {
+    const count = (this.#counts.get(key) ?? 0) + 1;
+    this.#counts.set(key, count);
+    return count;
   }
 }
 
@@ -78,6 +100,27 @@ export class MemoryConfirmationStore implements ConfirmationStore {
     const saved = await this.find(id, operatorId, now);
     const valid = saved?.fingerprint === fingerprint && (!approved || saved.approval?.approved === true);
     return valid && this.#confirmations.delete(id);
+  }
+}
+
+export class MemoryConnectionStore implements ConnectionStore {
+  readonly #connections = new Map<string, Connection>();
+  readonly #revoked = new Set<string>();
+
+  async use(connection: Connection): Promise<boolean> {
+    if (this.#revoked.has(connection.id)) return false;
+    this.#connections.set(connection.id, connection);
+    return true;
+  }
+
+  async list(operatorId: string, now: Date): Promise<ReadonlyArray<Connection>> {
+    return [...this.#connections.values()].filter((c) => c.operatorId === operatorId && sessionIsOpen(c.connectedAt, now));
+  }
+
+  async revoke(operatorId: string, id: string): Promise<boolean> {
+    if (this.#connections.get(id)?.operatorId !== operatorId) return false;
+    this.#revoked.add(id);
+    return this.#connections.delete(id);
   }
 }
 

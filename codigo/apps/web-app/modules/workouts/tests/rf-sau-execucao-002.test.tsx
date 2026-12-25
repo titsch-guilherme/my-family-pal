@@ -48,6 +48,20 @@ describe('RF-SAU-EXECUCAO-002 Registrar série', () => {
     await waitFor(() => expect(pullover(fake).sets[0]).toMatchObject({ loadKg: 14, reps: 10 }));
   });
 
+  it.each([
+    ['Repetições da série 1', '0'],
+    ['Repetições da série 1', '201'],
+    ['Carga da série 1', '1000'],
+  ])('[RF-SAU-EXECUCAO-002] C03 Valores que o serviço não aceita não são registrados: %s %s', async (field, typed) => {
+    const fake = await open('/workouts/session?state=serie');
+    await heading('Pullover com halter');
+    type(field, typed);
+    await click('Registrar série');
+    await settle();
+    expect(fake.state.session.logged).toEqual([]);
+    expect((screen.getByLabelText(field) as HTMLInputElement).value).toBe(typed);
+  });
+
   it('[RF-SAU-EXECUCAO-002] C04 Registrar pela tecla de envio do teclado', async () => {
     const fake = await open('/workouts/session?state=serie');
     await heading('Pullover com halter');

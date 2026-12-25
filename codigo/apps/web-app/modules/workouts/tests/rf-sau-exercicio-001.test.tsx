@@ -2,6 +2,7 @@
 // RF-SAU-EXERCICIO-001 — Buscar e filtrar exercícios na biblioteca.
 import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
+import { GUILHERME } from '../src/adapters/outbound/fake-household.ts';
 import { catalogExercises, searchLibrary } from '../src/domain/exercises.ts';
 import { button, renderWorkouts } from './harness.tsx';
 
@@ -179,5 +180,15 @@ describe('RF-SAU-EXERCICIO-001', () => {
     const rows = (await results()).getAllByRole('listitem').length;
     const panel = await openFilters();
     expect(panel.getByRole('button', { name: /^Ver \d+ exercícios?$/ }).textContent).toBe(`Ver ${rows} exercícios`);
+  });
+
+  it('[RF-SAU-EXERCICIO-001] C01 os usados há pouco seguem o instante, e não o texto da data', async () => {
+    await renderWorkouts('/workouts/exercises', {
+      // The squat was used two hours after the row: 22:00 in São Paulo is 01:00 UTC of the next day.
+      edit: (f) => void f.state.library.lastUsed.set(GUILHERME, new Map([['back-squat', '2026-12-05T22:00:00-03:00'], ['barbell-bent-over-row', '2026-12-05T23:00:00Z']])),
+    });
+    const rows = (await results()).getAllByRole('listitem').map((x) => x.textContent);
+    expect(rows[0]).toContain('Agachamento livre');
+    expect(rows[1]).toContain('Remada curvada com barra');
   });
 });

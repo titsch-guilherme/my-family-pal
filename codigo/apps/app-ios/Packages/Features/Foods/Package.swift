@@ -14,6 +14,8 @@ let package = Package(
         .package(path: "../../Core"),
         // Only in the tests: native screenshots of the development audit (ADR-0044)
         .package(url: "https://github.com/pointfreeco/swift-snapshot-testing", exact: "1.19.7"),
+        // Só nos testes: a tela montada com o modelo e os adaptadores simulados, lida e tocada (camada mockado, DEC-291)
+        .package(url: "https://github.com/nalexn/ViewInspector", exact: "0.10.5"),
     ],
     targets: [
         .target(
@@ -41,6 +43,7 @@ let package = Package(
                 "MFPFeatureFoods", "MFPFeatureFoodsFakes",
                 .product(name: "MFPTesting", package: "Core"),
                 .product(name: "SnapshotTesting", package: "swift-snapshot-testing"),
+                .product(name: "ViewInspector", package: "ViewInspector"),
             ]
         ),
     ],

@@ -50,18 +50,21 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 O que o dependente vê | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C01 O que o dependente vê | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C01 O que o dependente vê | web | mockado (tela com gateway falso) | `codigo/apps/web-app/modules/home/tests/inicio-do-dependente.test.tsx` | Local (Vitest) | E8 | passou |
+| C01 O que o dependente vê | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/01-identidade-e-familia/05-dependente-com-conta.spec.mjs` | dev | E9 | passou |
 | C02 O que o dependente faz | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-005.test.ts` | Local (Vitest) | E5 | passou |
 | C02 O que o dependente faz | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E5 | passou |
 | C02 O que o dependente faz | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C02 O que o dependente faz | web | mockado (tela com gateway falso) | `codigo/apps/web-app/modules/home/tests/inicio-do-dependente.test.tsx` | Local (Vitest) | E8 | passou |
+| C02 O que o dependente faz | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/01-identidade-e-familia/05-dependente-com-conta.spec.mjs` | dev | E9 | passou |
 | C03 Responsável e dependente alteram o mesmo dado | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-005.test.ts` | Local (Vitest) | E5 | passou |
 | C03 Responsável e dependente alteram o mesmo dado | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E5 | passou |
 | C03 Responsável e dependente alteram o mesmo dado | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E7 | passou |
-| C03 Responsável e dependente alteram o mesmo dado | web | — | N/A — só E2E no web, como na tabela de casos de teste; a jornada roda depois do deploy em dev (DEC-663) | — | — | — |
+| C03 Responsável e dependente alteram o mesmo dado | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/01-identidade-e-familia/05-dependente-com-conta.spec.mjs` | dev | E9 | passou |
 | C04 Dependente não altera dados de outros membros | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-005.test.ts` | Local (Vitest) | E5 | passou |
 | C04 Dependente não altera dados de outros membros | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E5 | passou |
 | C04 Dependente não altera dados de outros membros | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C04 Dependente não altera dados de outros membros | web | mockado (tela com gateway falso) | `codigo/apps/web-app/modules/home/tests/inicio-do-dependente.test.tsx` | Local (Vitest) | E8 | passou |
+| C04 Dependente não altera dados de outros membros | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/01-identidade-e-familia/05-dependente-com-conta.spec.mjs` | dev | E9 | passou |
 
 ## 2. Execuções
 
@@ -77,6 +80,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E6 | 2026-12-17 | `1b6c0ce78` | Local macOS: swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#281; iOS família 213. Cada caso somado aqui foi visto falhar com a regra quebrada no app |
 | E7 | 2026-12-17 | `2d8cd1182` | Local macOS: swift test e capturas no simulador (iOS) | passou | PR titsch-guilherme/my-family-pal#281; iOS: família 213, conta 30 e 115 capturas (código de `edd68f184`, igual) |
 | E8 | 2026-12-23 | `3348046bc` | Local macOS: Vitest e capturas (web-app) | passou | PR 616; web-app: home 160, family 189, shell 135, account 22, web-auth 20, ui-web 114 e teclado 16; 10 capturas da InicioDependente, de 97,2% a 99,6% de aderência. Repetido em 2026-12-24 em `a89e48e29`, com a `main` de `9242fb721`: home 173, family 198, shell 150, account 24, web-auth 20 e ui-web 125, sem falha; as mesmas capturas, de 97,3% a 99,6%. Repetido na revisão do PR em `b33e6d9a0`, no Linux: home 175, family 198, shell 150, account 24, web-auth 20, ui-web 125 e teclado 16, sem falha; as mesmas capturas, de 97,2% a 99,6% |
+| E9 | 2026-12-25 | `458053c35` | dev | passou | PR titsch-guilherme/my-family-pal#660; jornada web 01/05 no app publicado (`9a7054ab6`), três passadas. Repetido na revisão do PR em `9fb0837cb`, com a procura de "Sair da família" e "Remover" no perfil da dependente: passou |
 
 ## 3. RNF verificados junto
 
@@ -109,3 +113,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 - **C01 no iOS (2026-12-17):** o teste da família prova só a tela Família (vê os nomes, abre só o próprio perfil). O cardápio, as metas, os treinos e o progresso têm prova nos testes dos módulos deles: `RF-ALI-DIARIO-011` C03, `RF-ALI-MACRO-002` C03, `RF-SAU-PROGRESSO-006` C02 e C03 e `RF-SAU-TREINO-003` C04.
 - **Web (2026-12-24, r31, DEC-1340):** o Início da dependente entrou no web. Android e iPhone ainda não têm a tela (DEC-020): a revalidação deles nesta rodada foi por justificativa, porque os cenários e as regras não mudaram. Quando a tela entrar neles, ela precisa de prova própria.
+- **C03 no web, lado de quem é responsável (2026-12-24, DIV-1340):** a tela Meta nutricional da dependente passou a mostrar "Última alteração" com quem alterou e quando; `codigo/apps/web-app/modules/foods/tests/rf-ali-macro.test.tsx` cobre a tela. A jornada web 01/05 prova o critério de ponta a ponta em dev (E9).

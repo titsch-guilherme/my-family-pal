@@ -274,7 +274,9 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
     // O protótipo recebe a plataforma da captura (`plataforma=web|and|ios`): o que só uma plataforma desenha (ex.: o
     // botão "Atualizar" da TopBar larga, só no web-app, APP-P-09) aparece só na comparação dela. Protótipo que não lê o
     // parâmetro desenha igual para as três.
-    const chave = `${tela}-${estado || 'padrao'}-${tamanho}-${tema}-${c.plataforma}${nav ? `-nav${nav.prototipo}` : ''}${tela_app ? `-${tela_app.join('x')}` : ''}${ocultar ? `-${item.id}` : ''}`;
+    // The capture that opens the keyboard leaves the field focused; the prototype gets the same focus, by the same name.
+    const campoComFoco = c.plataforma === 'web' ? (item.web?.passos || []).findLast((p) => p.teclado)?.teclado : undefined;
+    const chave = `${tela}-${estado || 'padrao'}-${tamanho}-${tema}-${c.plataforma}${nav ? `-nav${nav.prototipo}` : ''}${tela_app ? `-${tela_app.join('x')}` : ''}${ocultar || campoComFoco ? `-${item.id}` : ''}`;
     const pPng = path.join(saida, `proto-${chave}.png`);
     if (!cacheProto.has(chave)) {
       const protoPng = pPng;
@@ -296,6 +298,7 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
       const el = page.locator('.proto-screen').first();
       if (await el.count()) {
         await el.waitFor({ timeout: 15000 });
+        if (campoComFoco) await el.getByRole('textbox', { name: campoComFoco, exact: true }).focus();
         await page.waitForTimeout(400);
         await el.screenshot({ path: protoPng });
       } else if (cfg.web && cfg.web.pagina_inteira) {

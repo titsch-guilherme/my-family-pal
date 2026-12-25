@@ -208,11 +208,12 @@ Cenário: Resposta grande demais
 ```gherkin
 Cenário: Lista de clientes
   Quando "Bia" abre "Minha conta > Clientes conectados" no frontend
-  Então vê cada cliente (Claude Code, Claude Desktop) com aparelho, data de conexão e último uso
+  Então vê cada conexão aberta com o login dela (o painel, o Claude Code), com data e último uso
 
 Cenário: Desconectar
-  Quando "Bia" desconecta o Claude Desktop
-  Então o token de renovação desse cliente é revogado e a próxima chamada pede novo login
+  Quando "Bia" desconecta o Claude Code
+  Então a próxima chamada desse cliente é recusada e pede novo login
+  E as outras conexões de "Bia" continuam
 
 Cenário: Desconectar de outro operador
   Quando "Rafa" desativa "Bia"

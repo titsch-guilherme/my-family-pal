@@ -9,6 +9,8 @@ import com.myfamilypal.feature.workouts.adapters.outbound.session.HttpSessionArc
  * family snapshot, the sessions in progress and every other read. Only the finished workouts still waiting to be sent
  * stay; each one is tagged with its user and is sent only when that user signs in again (DEC-445).
  *
+ * A blocked account keeps nothing, not even those workouts (RN-IDF-AUTH-015).
+ *
  * The owner of the cache is written in the cache itself, so a change of account is caught even across a restart.
  *
  * [forgetInMemory] drops what the screens keep in memory for the same account: the goals and members just created
@@ -16,11 +18,11 @@ import com.myfamilypal.feature.workouts.adapters.outbound.session.HttpSessionArc
  * device would see, for up to 60 s, an item of the previous family (review of PR 230).
  */
 class SessionDataCleanup(private val cache: LocalCache, private val forgetInMemory: () -> Unit = {}) {
-    suspend fun onSession(userId: String?) {
+    suspend fun onSession(userId: String?, blocked: Boolean = false) {
         val owner = cache.get(OWNER_KEY)
         if (userId == null) {
             forgetInMemory()
-            cache.clearExcept(KEPT)
+            cache.clearExcept(if (blocked) emptySet() else KEPT)
             return
         }
         if (owner != userId) {

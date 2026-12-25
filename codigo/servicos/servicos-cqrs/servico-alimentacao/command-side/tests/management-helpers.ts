@@ -1,9 +1,10 @@
 import type { ProblemDetails } from '@mfp/contracts';
 import type { AuditRecord } from '@mfp/admin-kit/core';
-import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
+import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, MemoryConnectionStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
 import { MemoryBaseCatalogStore } from '../src/adapters/outbound/memory/memory-base-catalog-store.ts';
 import { MemoryBatchFiles, MemoryBatchQueue, MemoryCatalogBatchStore } from '../src/adapters/outbound/memory/memory-catalog-batch-store.ts';
+import { MemoryFoodSuggestions } from '../src/adapters/outbound/memory/memory-food-suggestions.ts';
 import { lineShape } from '../src/adapters/outbound/contract/line-shape.ts';
 import { catalogBatchWorker } from '../src/application/catalog-batch-worker.ts';
 import type { BaseItem } from '../src/domain/base-catalog.ts';
@@ -18,7 +19,8 @@ export const REASON = { category: 'data-correction', text: 'Rótulo novo' };
 /** The operators' commands over memory: Caio is a curator, Rafa an administrator, Bia works in support. */
 export const makeManagement = (items: ReadonlyArray<BaseItem> = seedBaseFoods()) => {
   const batches = new MemoryCatalogBatchStore();
-  const catalog = new MemoryBaseCatalogStore(items, batches);
+  const suggestions = new MemoryFoodSuggestions();
+  const catalog = new MemoryBaseCatalogStore(items, batches, suggestions);
   const files = new MemoryBatchFiles();
   const queue = new MemoryBatchQueue();
   const time = { now: NOW };
@@ -33,7 +35,9 @@ export const makeManagement = (items: ReadonlyArray<BaseItem> = seedBaseFoods())
       claims: headerClaims,
       operators: localOperatorAccounts,
       channels: { [LOCAL_WEB_CLIENT]: 'web' },
+      calls: new MemoryCallCounter(),
       confirmations: new MemoryConfirmationStore(),
+      connections: new MemoryConnectionStore(),
       trail,
       clock,
       ids,
@@ -41,6 +45,7 @@ export const makeManagement = (items: ReadonlyArray<BaseItem> = seedBaseFoods())
       batches,
       files,
       queue,
+      suggestions,
       idempotencyStore: new InMemoryIdempotencyStore(),
     },
     { logStream: { write: (line) => void logs.push(line) } },
@@ -65,5 +70,5 @@ export const makeManagement = (items: ReadonlyArray<BaseItem> = seedBaseFoods())
   const drain = async () => {
     for (let step = queue.steps.shift(); step; step = queue.steps.shift()) await worker.run(step);
   };
-  return { batches, files, queue, worker, drain, time, catalog, trail: trail.records as ReadonlyArray<AuditRecord>, logs, command, confirm };
+  return { batches, suggestions, files, queue, worker, drain, time, catalog, trail: trail.records as ReadonlyArray<AuditRecord>, logs, command, confirm };
 };

@@ -986,22 +986,6 @@
       "decisao": "DEC-748",
       "gatilho": "meta sugerida no Android e no iPhone",
       "motivo": "A execução é verificada por RF, sem limite por componente: no Android e no iPhone ainda não há teste da meta sugerida (DEC-743). Os testes do web que citam o RF continuam rodando nas suítes do 02."
-    },
-    {
-      "rf": "RF-ALI-ALIMENTO-018",
-      "telas": [
-        "Alimentos"
-      ],
-      "verificacoes": [
-        "casos",
-        "criterios"
-      ],
-      "casos": [
-        "C04"
-      ],
-      "decisao": "DEC-1671",
-      "gatilho": "PR do RF-ALI-MACRO-013 (alimentos do dia a dia), o próximo desta mesma thread",
-      "motivo": "C04 marca o alimento composto nos alimentos do dia a dia, que só passam a existir com o RF-ALI-MACRO-013. O teste do C04 entra naquele PR, que apaga esta entrada."
     }
   ]
 }
