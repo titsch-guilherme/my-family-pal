@@ -133,7 +133,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E23 | 2026-12-24 | `dbccb5e13` | Local (swift test, macOS) | passou | [PR 598](https://github.com/titsch-guilherme/my-family-pal/pull/598); Workouts 262; PR dos padrões de série no iPhone, em que o exercício adicionado na hora continua com os valores de sempre |
 | E24 | 2026-12-24 | `dccfbd3a4` | Local (JVM, Gradle) | passou | [PR 561](https://github.com/titsch-guilherme/my-family-pal/pull/561), com a mesma execução de treino desta branch; unit-jvm do 03 com 798 testes |
 | E25 | 2026-12-24 | `a9e18c865` | Local (Vitest) | passou | [PR 598](https://github.com/titsch-guilherme/my-family-pal/pull/598); workouts 327 |
-| E26 | 2026-12-24 | `3223bc463` | Local (Vitest) | passou | [PR 650](https://github.com/titsch-guilherme/my-family-pal/pull/650); workouts 351; troca entre repetição e tempo (`DIV-1584`) |
+| E26 | 2026-12-24 | `83687df8a` | Local (Vitest) | passou | [PR 650](https://github.com/titsch-guilherme/my-family-pal/pull/650); workouts 352; troca entre repetição e tempo (`DIV-1584`) |
 
 ## 3. RNF verificados junto
 
