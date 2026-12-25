@@ -394,7 +394,7 @@ public enum SessionRules {
 
     /// Adicionar exercício na hora: entra depois do atual, com 3 séries (RF-SAU-EXECUCAO-005 C03).
     public static func addExercise(_ s: inout WorkoutSession, _ exercise: Exercise, id: String, history: [ExerciseHistoryEntry]?) {
-        var ex = sessionExercise(id: id, item: WorkoutRules.newItem(id: id, exercise: exercise), history: history ?? [])
+        var ex = sessionExercise(id: id, item: WorkoutRules.newSessionItem(id: id, exercise: exercise), history: history ?? [])
         if history == nil { ex.historyRead = false }
         ex.addedToday = true
         let at = s.exercises.isEmpty ? 0 : s.currentIndex + 1

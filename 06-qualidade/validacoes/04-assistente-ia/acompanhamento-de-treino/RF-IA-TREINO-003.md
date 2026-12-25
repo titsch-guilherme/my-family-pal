@@ -66,12 +66,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Um toque | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Um toque | and |  |  |  |  |  |
 | C01 Um toque | ios |  |  |  |  |  |
-| C01 Um toque | web |  |  |  |  |  |
+| C01 Um toque | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Ajustar antes de registrar | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Ajustar antes de registrar | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Ajustar antes de registrar | and |  |  |  |  |  |
 | C02 Ajustar antes de registrar | ios |  |  |  |  |  |
-| C02 Ajustar antes de registrar | web |  |  |  |  |  |
+| C02 Ajustar antes de registrar | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Ajustar antes de registrar | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C03 Por fala ou texto | sau | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
 | C03 Por fala ou texto | agente | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
 | C03 Por fala ou texto | and | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
@@ -96,17 +97,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Desfazer | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
 | C07 Desfazer | and |  |  |  |  |  |
 | C07 Desfazer | ios |  |  |  |  |  |
-| C07 Desfazer | web |  |  |  |  |  |
+| C07 Desfazer | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
 | C08 O toque não chama o modelo | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
 | C08 O toque não chama o modelo | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
 | C08 O toque não chama o modelo | and |  |  |  |  |  |
 | C08 O toque não chama o modelo | ios |  |  |  |  |  |
-| C08 O toque não chama o modelo | web |  |  |  |  |  |
+| C08 O toque não chama o modelo | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
 | C09 O treino mudou enquanto o assistente respondia | sau | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
 | C09 O treino mudou enquanto o assistente respondia | agente | unitário | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E1 | passou |
 | C09 O treino mudou enquanto o assistente respondia | and |  |  |  |  |  |
 | C09 O treino mudou enquanto o assistente respondia | ios |  |  |  |  |  |
-| C09 O treino mudou enquanto o assistente respondia | web |  |  |  |  |  |
+| C09 O treino mudou enquanto o assistente respondia | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
+| C09 O treino mudou enquanto o assistente respondia | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 
 ## 2. Execuções
 
@@ -115,6 +117,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `f6665a10` | Local Linux (nuvem): Vitest do `api-agente` com o `servico-saude` real em memória | passou | PR titsch-guilherme/my-family-pal#509 |
+| E2 | 2026-12-24 | `c1aa1aaa` | Local Linux (nuvem): Vitest (web-app: assistant 156, ui-web 126) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#520; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 

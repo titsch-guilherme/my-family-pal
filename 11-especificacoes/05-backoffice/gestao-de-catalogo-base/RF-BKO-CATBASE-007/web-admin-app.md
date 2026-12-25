@@ -7,8 +7,8 @@ rf: RF-BKO-CATBASE-007
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: e9c2185a8d5383e7
-atualizado: 2026-12-24
+base: 483d73dd23d66f16
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-CATBASE-007 · web-admin-app — Desfazer um lote aplicado
@@ -122,6 +122,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1204** (2026-12-24): **A aderência da tela Operadores é medida sem as partes do protótipo que ainda não foram construídas.** Lotes, Trilha e a aba "Clientes MCP e API" ficam em `prototipo_ocultar` no roteiro de captura do módulo 05. Sem isso, 6 das 20 capturas ficam entre 94,3% e 94,7%, sem divergência localizada. Cada seletor sai quand…
 - **DEC-1410** (2026-12-24): **Cada módulo decide sozinho se o dado sensível está revelado.** Alimentação e saúde guardam uma cópia da revelação, por membro e operador, que expira junto com os 30 minutos; sem ela, a consulta nem lê o dado. A tela só consulta a saúde depois da revelação e tenta de novo por até 15 segundos enquanto a cópia chega.… _(vigente, a revisar pelo responsável)_
 - **DEC-1420** (2026-12-24): **As telas do catálogo base seguem os requisitos.** `Catalogo` ganha exportar, "Sem selo", 50 por página com botões de página, data da última alteração, edição de nome, marca e os quatro valores com "Conferido no rótulo", e a confirmação com motivo para desativar e recusar. `Lotes` ganha o canal, o estado de arquivo…
+- **DEC-1425** (2026-12-24): **Os protótipos `Catalogo` e `Lotes` contam a mesma história (rodada r31).** A ficha salva mostra a versão 5; o L-0042 é o lote do selo em toda parte; o lote desfeito é o L-0040, pelo L-0041, que também aparece na lista; todo lote da lista abre; as categorias têm o nome do `ART-CATEGORIAS-ALIMENTOS`. Nenhum texto do…
 - **DEC-1426** (2026-12-24): **Um nome novo no catálogo base tira a tradução automática do nome antigo.** O operador corrige o nome principal do item; os apps em pt-BR mostram a tradução feita pela carga, que descreve o nome que deixou de valer. Sem tirá-la, a correção não chegaria a essas famílias. O item renomeado passa a ter um nome só, o qu…
 - **DEC-1442** (2026-12-24): **A aderência da tela Uso do assistente é medida sem as partes do protótipo que ainda não foram construídas.** Lotes, Trilha e as abas "Acesso ao MCP", "Pausas e alertas" e "Confirmações" ficam em `prototipo_ocultar` no roteiro de captura do módulo 05. Sem isso, 11 das 18 capturas ficam entre 89,4% e 94,8%. Cada sel…
 - **DEC-1461** (2026-12-24): **O `mcp-backoffice` não guarda estado: a prévia e a confirmação são as da API de gestão.** A API já cria, guarda e gasta o `confirmationId` em todos os canais (DEC-181), então a tabela `mcp-confirmations` do ADR-0062 §1 não é criada. O servidor decide só a etapa: sem `confirmationId`, a chamada vai sempre como prév…
@@ -129,6 +130,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1464** (2026-12-24): **A aprovação de uma ação do MCP fica na própria confirmação da API de gestão, e exige passkey usada depois do pedido.** A prévia de uma ação que pede passkey guarda, por 5 minutos, o cliente, o alvo, o efeito e o motivo; `AdminApproveActionRequest` marca essa confirmação, e só ela, como aprovada. Um login anterior…
 - **DEC-1467** (2026-12-24): **O PR da página de aprovação entra com três casos do `RF-BKO-ACESSO-004` adiados, só no painel.** A página entrega o C04 (pelo MCP), e por isso o portão cobra o RF inteiro. C01 (excluir conta pede a passkey), C02 (passkey recente não pede de novo) e C03 (bloquear um usuário não pede), com as capturas `bko-entrar-re…
 - **DEC-1469** (2026-12-24): **A lista de ferramentas do MCP do backoffice usa os papéis que a API de gestão devolve em `AdminGetMyOperator`, e não os do token.** Em `dev`, o primeiro cliente real conectou e recebeu zero ferramentas: a lista era filtrada pelo `cognito:groups` do token, que não trouxe nenhum papel. A API já lê os papéis do pool…
+- **DEC-1489** (2026-12-24): **A medida da DEC-1204 vale também para as fichas do usuário e da família.** No roteiro de captura do módulo 05, `prototipo_ocultar` esconde das telas `FichaUsuario` e `FichaFamilia` só as partes do protótipo que nenhum PR entregou ainda: Lotes e Trilha no menu; os botões das ações no cabeçalho e nos membros, até o…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -173,7 +175,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Prazo` | `2fff11567b4cfffc` |
 | RN | `RN-BKO-CATBASE-010` | `a67f61d538d102dd` |
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminUndoCatalogBatch.v1.json` | `14d79e8f7e63626d` |
-| Tela | `backoffice/Lotes` | `e1c189787c351640` |
+| Tela | `backoffice/Lotes` | `11d746c15108445d` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -203,3 +205,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |
 | 2026-12-24 | base alterada | Fluxo `backoffice/02-lote-do-catalogo` (3dedb889→37b4080f); Tela `backoffice/Lotes` (1642f2bb→e1c18978) |
+| 2026-12-25 | base alterada | Tela `backoffice/Lotes` (e1c18978→11d746c1) |

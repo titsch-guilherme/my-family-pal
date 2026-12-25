@@ -7,8 +7,8 @@ rf: RF-BKO-CATBASE-005
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: ebb0efba822cc2a3
-atualizado: 2026-12-24
+base: 548147c6b3ef5314
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-CATBASE-005 · web-admin-app — Corrigir um item pela tela
@@ -119,6 +119,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1200** (2026-12-24): (Faixa DEC-1200 a DEC-1219 da implementação do backoffice.) **O painel do backoffice em dev fica em `admin.dev.my-family-pal.com`, num app próprio do Amplify Hosting, até o CloudFront ser liberado.** É a mesma ponte da landing e do `web-app`, com a API de gestão na mesma origem (`/api`), CSP que só fala com o pool d…
 - **DEC-1410** (2026-12-24): **Cada módulo decide sozinho se o dado sensível está revelado.** Alimentação e saúde guardam uma cópia da revelação, por membro e operador, que expira junto com os 30 minutos; sem ela, a consulta nem lê o dado. A tela só consulta a saúde depois da revelação e tenta de novo por até 15 segundos enquanto a cópia chega.… _(vigente, a revisar pelo responsável)_
 - **DEC-1420** (2026-12-24): **As telas do catálogo base seguem os requisitos.** `Catalogo` ganha exportar, "Sem selo", 50 por página com botões de página, data da última alteração, edição de nome, marca e os quatro valores com "Conferido no rótulo", e a confirmação com motivo para desativar e recusar. `Lotes` ganha o canal, o estado de arquivo…
+- **DEC-1425** (2026-12-24): **Os protótipos `Catalogo` e `Lotes` contam a mesma história (rodada r31).** A ficha salva mostra a versão 5; o L-0042 é o lote do selo em toda parte; o lote desfeito é o L-0040, pelo L-0041, que também aparece na lista; todo lote da lista abre; as categorias têm o nome do `ART-CATEGORIAS-ALIMENTOS`. Nenhum texto do…
 - **DEC-1426** (2026-12-24): **Um nome novo no catálogo base tira a tradução automática do nome antigo.** O operador corrige o nome principal do item; os apps em pt-BR mostram a tradução feita pela carga, que descreve o nome que deixou de valer. Sem tirá-la, a correção não chegaria a essas famílias. O item renomeado passa a ter um nome só, o qu…
 - **DEC-1461** (2026-12-24): **O `mcp-backoffice` não guarda estado: a prévia e a confirmação são as da API de gestão.** A API já cria, guarda e gasta o `confirmationId` em todos os canais (DEC-181), então a tabela `mcp-confirmations` do ADR-0062 §1 não é criada. O servidor decide só a etapa: sem `confirmationId`, a chamada vai sempre como prév…
 - **DEC-1463** (2026-12-24): **O escopo do token do MCP do backoffice é `<endereço do MCP>/use`, e não `admin-api/mcp`.** Precisa os itens 2 e 3 do ADR-0062 (a API de gestão passa a aceitar esse mesmo token), pelo mesmo motivo da DEC-947: os clientes do Claude mandam o endereço do MCP como destino, e o Cognito só grava o destino no token quando…
@@ -173,7 +174,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-BKO-CATBASE-004` | `55a2116dc17daf60` |
 | RN | `RN-BKO-CATBASE-008` | `66c869de93df35f9` |
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminUpdateBaseFood.v1.json` | `58967d744734983d` |
-| Tela | `backoffice/Catalogo` | `002b982165b48090` |
+| Tela | `backoffice/Catalogo` | `d881a67d8084a30d` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -205,3 +206,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Componente `Checkbox` (novo); Componente `Sheet` (novo); Fluxo `backoffice/02-lote-do-catalogo` (3dedb889→37b4080f); Tela `backoffice/Catalogo` (28daadc3→002b9821) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/commands/AdminUpdateBaseFood.v1.json` (ece0af9c→a4de2eb3) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/commands/AdminUpdateBaseFood.v1.json` (a4de2eb3→58967d74) |
+| 2026-12-25 | base alterada | Tela `backoffice/Catalogo` (002b9821→d881a67d) |

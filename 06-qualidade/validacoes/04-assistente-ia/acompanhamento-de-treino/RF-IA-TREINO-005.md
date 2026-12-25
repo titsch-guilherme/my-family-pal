@@ -61,7 +61,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Como fazer | agente | — | N/A — a história só pede teste nos apps | — | — | — |
 | C01 Como fazer | and |  |  |  |  |  |
 | C01 Como fazer | ios |  |  |  |  |  |
-| C01 Como fazer | web |  |  |  |  |  |
+| C01 Como fazer | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/assistant/tests/treino.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Como fazer | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C02 Pergunta livre | sau | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
 | C02 Pergunta livre | agente | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
 | C02 Pergunta livre | and | — | N/A — comportamento do modelo, observado em uso (ADR-0053) | — | — | — |
@@ -90,6 +91,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `f6665a10` | Local Linux (nuvem): Vitest do `api-agente` com o `servico-saude` real em memória | passou | PR titsch-guilherme/my-family-pal#509 |
+| E2 | 2026-12-24 | `c1aa1aaa` | Local Linux (nuvem): Vitest (web-app: assistant 156, ui-web 126) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#520; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 
