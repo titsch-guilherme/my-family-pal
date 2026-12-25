@@ -5,7 +5,7 @@
 
 import { elapsedMs } from './session-pause.ts';
 import type { PreviousBest } from './exercises.ts';
-import { SUPERSET_MAX, setsInPlace } from './plan.ts';
+import { SUPERSET_MAX, byDuration, setsInPlace } from './plan.ts';
 import { APP_TRAINING_DEFAULTS, newSets } from './training-defaults.ts';
 import type { SetTimerState } from './session-timer.ts';
 import { estimatedOneRepMax, timerModeOf, type Equipment, type LogType, type Muscle, type TimerMode } from './workouts.ts';
@@ -223,17 +223,26 @@ export const applyLoad = (s: ActiveSession, exercise: number, loadKg: number): A
 
 export const skipExercise = (s: ActiveSession, exercise: number): ActiveSession => replaceExercise(withoutTimerOf(s, exercise), exercise, (ex) => ({ ...ex, skipped: true }));
 
-/** Swaps for today only: sets and reps stay, the load is cleared when the equipment changes (RF-SAU-EXECUCAO-005). */
-export function swapExercise(s: ActiveSession, exercise: number, by: Omit<SessionExercise, 'sets' | 'restSeconds'>): ActiveSession {
+/**
+ * Swaps for today only: sets and reps stay, the load is cleared when the equipment changes (RF-SAU-EXECUCAO-005). From
+ * repetitions to time, or back, nothing logged fits the new exercise and the service would refuse the whole session: its
+ * sets start again, to do, from the last session or the app's own target (DIV-1584). What was added today stays added.
+ */
+export function swapExercise(s: ActiveSession, exercise: number, by: Omit<SessionExercise, 'sets' | 'restSeconds'>, last: SessionSet = {}): ActiveSession {
   return replaceExercise(withoutTimerOf(s, exercise), exercise, (ex) => ({
     ...by,
-    sets: [
-      ...ex.sets.filter(isDone),
-      ...setsInPlace(by, ex.sets.filter((x) => !isDone(x))).map((x) => setValues({ reps: x.reps, durationSeconds: x.durationSeconds, loadKg: by.equipment === ex.equipment ? x.loadKg : undefined })),
-    ],
+    sets:
+      byDuration(ex.logType) === byDuration(by.logType)
+        ? [
+            ...ex.sets.filter(isDone),
+            ...setsInPlace(by, ex.sets.filter((x) => !isDone(x))).map((x) => setValues({ reps: x.reps, durationSeconds: x.durationSeconds, loadKg: by.equipment === ex.equipment ? x.loadKg : undefined })),
+          ]
+        : setsInPlace(by, ex.sets.map(() => ({}))).map((x) => (byDuration(by.logType) ? { durationSeconds: last.durationSeconds ?? x.durationSeconds! } : { reps: last.reps ?? x.reps! })),
     restSeconds: ex.restSeconds,
     supersetGroup: ex.supersetGroup ?? null,
-    swappedFrom: ex.swappedFrom ?? { exerciseId: ex.exerciseId, exerciseName: ex.exerciseName },
+    ...(ex.setsChanged ? { setsChanged: true } : {}),
+    ...(ex.restChanged ? { restChanged: true } : {}),
+    ...(ex.added ? { added: true } : { swappedFrom: ex.swappedFrom ?? { exerciseId: ex.exerciseId, exerciseName: ex.exerciseName } }),
   }));
 }
 

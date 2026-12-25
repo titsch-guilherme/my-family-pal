@@ -1,0 +1,64 @@
+package com.myfamilypal.feature.foods.domain
+
+// Composite food (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020): a family food made of others. The serving is the sum of the
+// ingredients and has a name; no value is typed.
+
+/** Ingredient of a composite food: a food in one of its measures, with its values. */
+data class FoodIngredient(
+    val foodId: String,
+    val measureId: String,
+    val name: String,
+    val measureName: String,
+    val quantity: Double,
+    val values: Macros,
+    val baseAmount: Double,
+    val liquid: Boolean = false,
+)
+
+/** What a composite food is made of. */
+data class Composition(val servingName: String, val servingAmount: Double, val ingredients: List<FoodIngredient>)
+
+/** Body of CMD-CreateCompositeFood; an edit does not send [menuMeals], which have their own screen. */
+data class CompositeFoodInput(
+    val name: String,
+    val servingName: String,
+    val ingredients: List<FoodIngredient>,
+    val category: String? = null,
+    val menuMeals: List<Meal> = emptyList(),
+)
+
+data class CompositeServing(val amount: Double, val values: Macros)
+
+object CompositeRules {
+    /** The serving is the sum of the ingredients, milliliters counted as grams. */
+    fun serving(ingredients: List<FoodIngredient>) = CompositeServing(
+        FoodRules.round2(ingredients.sumOf { it.baseAmount }),
+        Macros(
+            FoodRules.round1(ingredients.sumOf { it.values.kcal }),
+            FoodRules.round1(ingredients.sumOf { it.values.proteinG }),
+            FoodRules.round1(ingredients.sumOf { it.values.carbsG }),
+            FoodRules.round1(ingredients.sumOf { it.values.fatG }),
+        ),
+    )
+
+    /** [quantity] of [measure] of a food, with the values it adds. */
+    fun ingredient(food: FoodDetail, measure: Measure, quantity: Double): FoodIngredient {
+        val amount = FoodRules.round2(measure.baseAmount * quantity)
+        return FoodIngredient(food.foodId, measure.measureId, food.name, measure.name ?: measure.kind, quantity, FoodRules.scale(food.per100, amount), amount, food.liquid)
+    }
+}
+
+/** Fields of the composite form with an error; no ingredients disables "Salvar" instead (C06). */
+fun FoodForm.compositeErrors(): Map<FormField, FieldError> = buildMap {
+    if (cleanName(name).let { it.isEmpty() || it.length > 80 }) put(FormField.Name, FieldError.Name)
+    if (cleanName(servingName).isEmpty()) put(FormField.ServingName, FieldError.ServingName)
+}
+
+/** The command's body when the form is valid. */
+fun FoodForm.compositeInput(): CompositeFoodInput? {
+    if (compositeErrors().isNotEmpty() || ingredients.isEmpty()) return null
+    return CompositeFoodInput(cleanName(name), cleanName(servingName), ingredients, category.ifEmpty { null }, MenuMealGroup.meals(menuGroups))
+}
+
+/** A name as the service keeps it: no spaces around, one between words. */
+internal fun cleanName(text: String) = text.trim().replace(Regex("\\s+"), " ")

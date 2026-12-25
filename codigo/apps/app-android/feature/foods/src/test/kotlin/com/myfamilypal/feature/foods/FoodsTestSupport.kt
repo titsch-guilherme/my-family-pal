@@ -202,6 +202,23 @@ class FoodsScreens(
         compose.onAllNodesWithContentDescription(label, substring = substring)[0].press()
     }
 
+    /** Picks [option] of the choice field [label] (the layer over the field answers the tap, DIV-1160). */
+    fun pick(label: String, option: String) {
+        val nodes = compose.onAllNodesWithContentDescription(label)
+        nodes[nodes.fetchSemanticsNodes().size - 1].press()
+        clickLast(option)
+    }
+
+    /** Back to the top of a long form, where the prototype is drawn. */
+    fun scrollToTop() {
+        // In the large window the side navigation scrolls too, so every scrollable goes back.
+        val scrollables = compose.onAllNodes(androidx.compose.ui.test.hasScrollAction())
+        repeat(scrollables.fetchSemanticsNodes().size) { i ->
+            scrollables[i].performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, -100_000f) }
+        }
+        idle(1_000)
+    }
+
     fun hasLabel(label: String, substring: Boolean = false) =
         compose.onAllNodesWithContentDescription(label, substring = substring, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 

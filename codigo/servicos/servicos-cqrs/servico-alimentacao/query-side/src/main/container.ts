@@ -46,11 +46,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
     const client = createDocumentClient();
     views ??= new DynamoReadModel(client, config.tableName as string);
     source ??= new DynamoWriteModelSource(client, config.writeTableName as string);
-    if (!baseCatalog) {
-      const { DynamoBaseCatalog } = await import('../adapters/outbound/dynamodb/dynamo-read-model.ts');
-      const { lazyIndex } = await import('../adapters/outbound/search/packaged-index.ts');
-      baseCatalog = new DynamoBaseCatalog(client, config.writeTableName as string, lazyIndex());
-    }
+    baseCatalog ??= (await import('./base-catalog.ts')).createBaseCatalog(client, config);
   }
   const clock = overrides.clock ?? { now: () => new Date() };
   return {

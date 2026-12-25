@@ -33,7 +33,7 @@ export interface CatalogBatchStore {
   lines(batchId: string, from: number, to: number): Promise<ReadonlyArray<IndexedLine>>;
 }
 
-/** The files of the batches, private and kept for 30 days. */
+/** The files of the batches and the exports, private and kept for 30 days. */
 export interface BatchFiles {
   /** Address that takes this file, and only it, for a few minutes. */
   uploadAddress(uploadId: string, file: { readonly contentType: string; readonly sizeBytes: number }): Promise<{ readonly url: string; readonly expiresAt: Date }>;
@@ -42,6 +42,8 @@ export interface BatchFiles {
   putSource(batchId: string, body: string): Promise<void>;
   source(batchId: string): Promise<Uint8Array>;
   putReport(batchId: string, stage: ReportStage, csv: string): Promise<void>;
+  /** Keeps the file of an export and answers the address that downloads it, for a few minutes. */
+  putExport(exportId: string, csv: string, fileName: string): Promise<{ readonly url: string; readonly expiresAt: Date }>;
 }
 
 export type ReportStage = 'preview' | 'result';
