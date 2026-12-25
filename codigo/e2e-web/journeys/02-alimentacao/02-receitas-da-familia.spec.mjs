@@ -4,7 +4,7 @@
 // detail and the values per serving, filters and searches the list, changes an ingredient and deletes a recipe. Nothing is mocked.
 //
 // Covers (requirement · case), as the coverage matrix of the module records:
-//   RF-ALI-RECEITA-001 · C01 Lista com filtro; C02 Busca por nome
+//   RF-ALI-RECEITA-001 · C01 Lista com filtro; C02 Busca por nome; C03 Catálogo vazio (DEC-1952)
 //   RF-ALI-RECEITA-002 · C01 Detalhe
 //   RF-ALI-RECEITA-003 · C01 Receita válida; C05 Ingrediente inexistente
 //   RF-ALI-RECEITA-004 · C01 Alterar ingrediente
@@ -65,6 +65,8 @@ test('[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEIT
     await nav(page).getByRole('link', { name: 'Receitas' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Receitas' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Nenhuma receita ainda' })).toBeVisible();
+    await list(page).getByRole('button', { name: 'Criar receita' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Nova receita' })).toBeVisible();
   });
 
   await test.step('receita com ingredientes do catálogo base: calorias por porção calculadas enquanto edita; salvar abre a receita criada (RECEITA-003 C01)', async () => {

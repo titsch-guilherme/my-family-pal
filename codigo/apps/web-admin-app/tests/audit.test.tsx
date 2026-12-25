@@ -200,6 +200,18 @@ describe('exporting the trail', () => {
     expect(execution).toEqual({ filter: preview['filter'], reason: preview['reason'], confirmationId: 'conf-0001' });
   });
 
+  it('[RF-BKO-ACESSO-008] C02 closes the dashboard when a command that keeps the dialog open is the first to be refused', async () => {
+    let over = false;
+    const { answer } = api(['platform-admin']);
+    await open('/audit', (url, init) => (over ? problem(403, 'operator_inactive') : answer(url, init)));
+    const dialog = await ask();
+    await userEvent.type(dialog.getByRole('textbox', { name: 'Motivo' }), 'Pedido 42');
+    over = true;
+    await userEvent.click(dialog.getByRole('button', { name: 'Exportar CSV' }));
+    expect(await screen.findByRole('heading', { name: 'Sem acesso ao backoffice' })).toBeTruthy();
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
   it('explains a refusal and keeps the dialog', async () => {
     let refusal = problem(422, 'export_too_large');
     await open('/audit', api(['platform-admin'], { exporting: () => refusal.clone() }).answer);

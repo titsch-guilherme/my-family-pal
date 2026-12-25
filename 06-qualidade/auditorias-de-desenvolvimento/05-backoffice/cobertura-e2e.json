@@ -169,7 +169,8 @@
       "cenario": "C03",
       "titulo": "Desativar operador",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-equipe-com-acesso"
     },
     {
       "rf": "RF-BKO-ACESSO-006",
@@ -221,7 +222,8 @@
       "cenario": "C02",
       "titulo": "Perdeu os dois métodos",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-perdeu-os-metodos"
     },
     {
       "rf": "RF-BKO-ACESSO-008",
