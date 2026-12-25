@@ -17,5 +17,5 @@ name: "buscar e abrir um alimento"
     text: ${ALIMENTO}
     index: 1
 - extendedWaitUntil:
-    visible: "Informação nutricional.*"
+    visible: "Informação nutricional.*|Medidas"
     timeout: 20000

@@ -415,6 +415,12 @@ onFlowComplete:
     direction: DOWN
 - assertVisible: "340 kcal"
 - assertNotVisible: ".*[Pp]arcia.*"
+# O botão fica antes ou depois dos nutrientes, conforme o app.
+- scrollUntilVisible:
+    element: "Adicionar à refeição"
+    direction: DOWN
+    timeout: 12000
+    optional: true
 - scrollUntilVisible:
     element: "Adicionar à refeição"
     direction: UP
