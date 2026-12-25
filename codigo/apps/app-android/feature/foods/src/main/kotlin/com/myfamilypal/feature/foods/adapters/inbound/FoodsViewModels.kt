@@ -347,7 +347,7 @@ class FoodDetailViewModel @Inject constructor(private val diary: DiaryUseCases, 
                 is MfpResult.Failure -> if (!quiet || r.error.code == "food-not-found") _state.value = Load.Failed(r.error)
                 is MfpResult.Success -> {
                     val old = (state.value as? Load.Ready)?.value
-                    _state.value = Load.Ready(Content(context, r.value, old?.chosen, old?.alreadyInFamily ?: false, old?.restrictions))
+                    _state.value = Load.Ready(Content(context, r.value, old?.chosen, r.value.inFamily || old?.alreadyInFamily == true, old?.restrictions))
                     if (old?.restrictions == null) {
                         (diary.gateway.getDietaryRestrictions(context.familyId, context.memberId) as? MfpResult.Success)?.value?.let { rs -> update { it.copy(restrictions = rs) } }
                     }

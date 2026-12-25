@@ -56,6 +56,8 @@ public struct FoodDetail: Equatable, Sendable, Identifiable {
     public let per100: Macros, nutrientsPer100: [String: Double], measures: [Measure], defaultMeasureId: String?
     public let split: Split, allergens: [String], notForDiets: [String], verified: Bool, barcode: String?
     public let createdBy: String?, createdAt: String?
+    /// Only in a base item: the family already copied it (RF-ALI-ALIMENTO-004 C02).
+    public var inFamily = false
     public var id: String { foodId }
     public init(foodId: String, source: FoodSource, name: String, brand: String? = nil, liquid: Bool, category: String? = nil, per100: Macros,
                 nutrientsPer100: [String: Double] = [:], measures: [Measure], defaultMeasureId: String? = nil, split: Split,

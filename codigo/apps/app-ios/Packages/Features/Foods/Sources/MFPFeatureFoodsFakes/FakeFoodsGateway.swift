@@ -160,7 +160,9 @@ public actor FakeFoodsGateway: FoodsGateway {
         try check()
         if let f = familyFood(foodId) { return f.detail(.family) }
         guard let b = (state.base + state.extra).first(where: { $0.foodId == foodId }) else { throw refused("food-not-found") }
-        return b.detail(.base)
+        var food = b.detail(.base)
+        food.inFamily = state.family.contains { $0.fromBaseFoodId == foodId }
+        return food
     }
 
     public func lookupFood(familyId: String, barcode: String) async throws -> BarcodeLookup {

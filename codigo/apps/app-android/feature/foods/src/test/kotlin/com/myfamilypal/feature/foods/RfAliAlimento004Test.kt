@@ -24,6 +24,14 @@ class RfAliAlimento004Test : FoodsScreenTest() {
     fun `(RF-ALI-ALIMENTO-004) C02 Já adicionado`() {
         s.world.state.family = s.world.state.family + s.world.state.base[0].copy(foodId = "copia", fromBaseFoodId = "alimento-iogurte-natural-integral")
         s.detail("alimento-iogurte-natural-integral")
+        s.exists("Já está no catálogo da família")
+        s.absent("Adicionar ao catálogo da família")
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-004) C02 Já adicionado por outra pessoa com a tela aberta`() {
+        s.detail("alimento-iogurte-natural-integral")
+        s.world.state.family = s.world.state.family + s.world.state.base[0].copy(foodId = "copia", fromBaseFoodId = "alimento-iogurte-natural-integral")
         s.click("Adicionar ao catálogo da família")
         s.exists("Já está no catálogo da família")
         s.absent("Adicionar ao catálogo da família")

@@ -80,6 +80,8 @@ public struct FoodDetailDTO: Codable, Equatable, Sendable {
     public let state: String?
     public let category: String?, per100: MacrosDTO, nutrientsPer100: [String: Double]?, measures: [MeasureDTO]?, defaultMeasureId: String?
     public let split: SplitDTO?, allergens: [String]?, notForDiets: [String]?, verified: Bool?, barcode: String?, createdBy: String?, createdAt: String?
+    /// Only in a base item: the family already copied it (RF-ALI-ALIMENTO-004 C02).
+    public let inFamily: Bool?
 }
 
 public struct BarcodeLookupDTO: Codable, Equatable, Sendable { public let foodId: String?; public let canCreate: Bool }

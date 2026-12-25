@@ -1,5 +1,5 @@
 appId: ${APP_ID}
-name: "[RF-ALI-ALIMENTO-019][RF-ALI-DIARIO-006] 28 alimento no cardápio"
+name: "[RF-ALI-ALIMENTO-004][RF-ALI-ALIMENTO-019][RF-ALI-DIARIO-006] 28 alimento no cardápio"
 tags:
   - 02-alimentacao
   - and
@@ -9,9 +9,10 @@ onFlowComplete:
 # Jornada 28 — Alimentos no cardápio gerado (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de teste
 # vazia cadastra uma bebida medida em xícaras, marca as refeições dela e gera o cardápio sem nenhuma receita; no diário,
 # troca o item planejado do café da manhã por outro alimento; depois marca um item do catálogo base sem copiá-lo e gera a
-# semana seguinte. Nada é simulado.
+# semana seguinte; por fim, copia esse item para a família e o abre de novo pelo diário. Nada é simulado.
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-ALIMENTO-004 · C02 Já adicionado
 #   RF-ALI-ALIMENTO-019 · C01 Marcar as refeições de um alimento da família; C02 Marcar um alimento do catálogo base;
 #                         C03 O cardápio usa o alimento nas refeições marcadas
 #   RF-ALI-DIARIO-006 · C05 Trocar um item
@@ -377,3 +378,48 @@ onFlowComplete:
       - evalScript: ${output.dia = output.dia + 1}
 - assertTrue: ${output.bananas > 0}
 - takeScreenshot: ${PLAT}-e2e-02-28-cardapio-com-item-base
+
+# O item base registrado no diário vai para a família; aberto de novo por ali, ele diz que já está no catálogo e não
+# oferece a ação (ALIMENTO-004 C02). A busca não serve para isto: depois da cópia, ela só mostra o alimento da família.
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Café da manhã"
+- tapOn:
+    text: "Bananas, cruas"
+    below: "Café da manhã"
+- extendedWaitUntil:
+    visible: "Ver o alimento"
+    timeout: 15000
+- tapOn: "Ver o alimento"
+- extendedWaitUntil:
+    visible: "Adicionar ao catálogo da família"
+    timeout: 20000
+- assertNotVisible: "Já está no catálogo da família"
+- tapOn: "Adicionar ao catálogo da família"
+- extendedWaitUntil:
+    notVisible: "Adicionar ao catálogo da família"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Café da manhã"
+- tapOn:
+    text: "Bananas, cruas"
+    below: "Café da manhã"
+- extendedWaitUntil:
+    visible: "Ver o alimento"
+    timeout: 15000
+- tapOn: "Ver o alimento"
+- extendedWaitUntil:
+    visible: "Já está no catálogo da família"
+    timeout: 20000
+- assertNotVisible: "Adicionar ao catálogo da família"
+- takeScreenshot: ${PLAT}-e2e-02-28-ja-esta-na-familia

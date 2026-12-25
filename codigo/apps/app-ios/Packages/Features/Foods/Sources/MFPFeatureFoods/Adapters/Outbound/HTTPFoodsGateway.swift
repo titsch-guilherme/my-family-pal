@@ -238,12 +238,14 @@ public actor HTTPFoodsGateway: FoodsGateway {
     }
 
     static func detail(_ d: FoodDetailDTO) -> FoodDetail {
-        FoodDetail(foodId: d.foodId, source: d.source == "family" ? .family : .base, name: d.name, brand: d.brand, liquid: d.state == "liquid",
+        var food = FoodDetail(foodId: d.foodId, source: d.source == "family" ? .family : .base, name: d.name, brand: d.brand, liquid: d.state == "liquid",
                    category: d.category, per100: macros(d.per100), nutrientsPer100: d.nutrientsPer100 ?? [:],
                    measures: (d.measures ?? []).map { Measure($0.measureId, kind: $0.kind, name: $0.name, baseAmount: $0.baseAmount) },
                    defaultMeasureId: d.defaultMeasureId, split: d.split.map { Split($0.carbs, $0.protein, $0.fat) } ?? Split(0, 0, 0),
                    allergens: d.allergens ?? [], notForDiets: d.notForDiets ?? [], verified: d.verified == true, barcode: d.barcode,
                    createdBy: d.createdBy, createdAt: d.createdAt)
+        food.inFamily = d.inFamily == true
+        return food
     }
 
     static func targets(_ d: TargetsDTO) -> Targets {
