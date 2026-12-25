@@ -1,7 +1,7 @@
 {
   "modulo": "05-backoffice",
-  "sha": "efd9ba479",
-  "gerado_em": "2026-12-25T00:20:41",
+  "sha": "b6be2b451",
+  "gerado_em": "2026-12-25T02:07:59",
   "tamanhos": [
     "compact",
     "medium",
@@ -57,7 +57,7 @@
     "Entrar": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/Entrar/Entrar.dc.html",
       "etapa": "3-aprovado",
-      "hash": "ff5fc097ed875b9f",
+      "hash": "a9fc864af0d7113d",
       "estados": [
         "entrar",
         "primeiroAcesso",
@@ -181,6 +181,28 @@
       },
       "bloqueios": 0
     },
+    "MinhaConta": {
+      "prototipo": "05-design/telas/3-aprovado/backoffice/MinhaConta/MinhaConta.dc.html",
+      "etapa": "3-aprovado",
+      "hash": "9b28b985ce3a0902",
+      "estados": [
+        "lista",
+        "soEste",
+        "desconectar",
+        "desconectado",
+        "sairDeTodos"
+      ],
+      "renderizacoes": 20,
+      "achados": [],
+      "aceitos": [],
+      "textos_fora": [],
+      "textos": {
+        "catalogo": 41,
+        "dado": 3,
+        "fora": 0
+      },
+      "bloqueios": 0
+    },
     "Operadores": {
       "prototipo": "05-design/telas/3-aprovado/backoffice/Operadores/Operadores.dc.html",
       "etapa": "3-aprovado",
@@ -267,9 +289,9 @@
     }
   },
   "resumo": {
-    "telas": 9,
-    "estados": 103,
-    "renderizacoes": 412,
+    "telas": 10,
+    "estados": 108,
+    "renderizacoes": 432,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -280,8 +302,8 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 925,
-      "dado": 62,
+      "catalogo": 966,
+      "dado": 65,
       "fora": 0
     }
   }

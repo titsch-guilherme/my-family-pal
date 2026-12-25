@@ -87,11 +87,12 @@ const PUBLIC_ROUTES = {
 
 /** Functions allowed to write the write table of their service (policy id prefix in the service stack). */
 // BaseCatalogLoad: the base catalog loads applied at deploy, partitions CATALOG#base and CATALOG#recipes-base only (ADR-0074 items 3 and 8).
+// FoodSuggestions: the products the families register, in the operators' queue (RF-BKO-CATBASE-006).
 // BaseFoodRecipes: the families' recipes that use a corrected item (RN-BKO-CATBASE-004).
 // ManagementCommand and CatalogBatch: the operators' commands on the base catalog and their batches, with no access to a family's partition (ADR-0061).
 // BrandedCatalogLoad: the branded products, on their own table (RF-ALI-ALIMENTO-020).
 // AdminCommand: the commands of the backoffice, one function per service that has them (ADR-0061).
-const WRITE_TABLE_WRITERS = ['Command', 'AdminCommand', 'TestAccountPurge', 'InviteExpiry', 'Notifications', 'BaseCatalogLoad', 'BrandedCatalogLoad', 'ManagementCommand', 'CatalogBatch', 'BaseFoodRecipes'];
+const WRITE_TABLE_WRITERS = ['Command', 'AdminCommand', 'TestAccountPurge', 'InviteExpiry', 'Notifications', 'BaseCatalogLoad', 'BrandedCatalogLoad', 'ManagementCommand', 'CatalogBatch', 'BaseFoodRecipes', 'FoodSuggestions'];
 const WRITE_ACTIONS = ['dynamodb:PutItem', 'dynamodb:UpdateItem', 'dynamodb:DeleteItem', 'dynamodb:BatchWriteItem'];
 
 describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
@@ -233,9 +234,12 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
       ['Query', ['s3:GetObject']],
     ]);
     for (const s of reach) expect(JSON.stringify(s.Resource)).toContain('/alimentos-de-marca/*');
-    // Whoever reads the ingredients of a family's records finds the branded ones too.
+    // Whoever reads the ingredients of a family's records finds the branded ones too, and a branded code is no suggestion.
     const readers = ofType(stack, 'AWS::Lambda::Function').filter(([, r]) => JSON.stringify(r.Properties?.['Environment'] ?? {}).includes('BRANDED_TABLE_NAME')).map(([id]) => id.replace(/[0-9A-F]{8}$/, ''));
-    expect(readers.sort()).toEqual(['AdminCommand', 'AdminQuery', 'BaseFoodRecipes', 'BrandedCatalogLoad', 'Command', 'Query']);
+    expect(readers.sort()).toEqual(['AdminCommand', 'AdminQuery', 'BaseFoodRecipes', 'BrandedCatalogLoad', 'Command', 'FoodSuggestions', 'Query']);
+    const collects = statements(stack).filter((s) => s.id.startsWith('FoodSuggestions') && JSON.stringify(s.Resource).includes('Branded'));
+    expect(collects.length).toBeGreaterThan(0);
+    expect(collects.flatMap(actions).filter((action) => WRITE_ACTIONS.includes(action))).toEqual([]);
   });
 
   it.runIf(env === 'dev')('svc-agente: calls one model, through its US profile, always with the content filter', () => {
@@ -332,7 +336,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(reach).toEqual(
       env === 'dev'
         ? [
-            ['ManagementCommand', ['dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:DeleteItem', 'dynamodb:UpdateItem'], partitions('CATALOG#*', 'IDEMP#*')],
+            ['ManagementCommand', ['dynamodb:GetItem', 'dynamodb:BatchGetItem', 'dynamodb:Query', 'dynamodb:PutItem', 'dynamodb:BatchWriteItem', 'dynamodb:DeleteItem', 'dynamodb:UpdateItem'], partitions('CATALOG#*', 'IDEMP#*')],
             ['ManagementQuery', ['dynamodb:GetItem', 'dynamodb:BatchGetItem', 'dynamodb:Query'], partitions('CATALOG#*')],
             ['CatalogBatch', ['dynamodb:GetItem', 'dynamodb:BatchGetItem', 'dynamodb:Query', 'dynamodb:PutItem', 'dynamodb:BatchWriteItem', 'dynamodb:DeleteItem'], partitions('CATALOG#*')],
           ]

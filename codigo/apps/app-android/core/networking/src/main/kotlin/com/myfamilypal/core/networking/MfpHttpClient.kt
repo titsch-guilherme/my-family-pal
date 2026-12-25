@@ -19,6 +19,8 @@ import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
 import io.ktor.http.contentType
 import io.ktor.serialization.kotlinx.json.json
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 
 internal val MfpJson = Json {
@@ -56,7 +58,12 @@ object MfpHttpClient {
 
         HttpResponseValidator {
             handleResponseExceptionWithRequest { cause, _ ->
-                if (cause is ResponseException) throw cause.toApiProblem()
+                if (cause is ResponseException) {
+                    val refusal = cause.toApiProblem()
+                    // RN-IDF-AUTH-013: any service, any screen. The screen that asked may close meanwhile; the session still ends.
+                    if (refusal.problem.isAccountBlocked) withContext(NonCancellable) { session.block() }
+                    throw refusal
+                }
             }
         }
     }

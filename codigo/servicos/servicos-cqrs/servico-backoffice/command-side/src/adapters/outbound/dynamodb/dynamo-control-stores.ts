@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import { DeleteCommand, GetCommand, PutCommand, type GetCommandOutput } from '@aws-sdk/lib-dynamodb';
-import { DynamoCallCounter, DynamoConfirmationStore, type AwsClientLike } from '@mfp/admin-kit/aws';
+import { DeleteCommand, GetCommand, PutCommand, UpdateCommand, type GetCommandOutput } from '@aws-sdk/lib-dynamodb';
+import { DynamoCallCounter, DynamoConfirmationStore, DynamoConnectionStore, type AwsClientLike } from '@mfp/admin-kit/aws';
 import type { IdempotencyRecord } from '@mfp/service-kit';
 import { ConflictError } from '@mfp/service-kit/errors';
 import type { ControlStores } from '../../../ports/backoffice.ts';
@@ -25,14 +25,38 @@ export const createDynamoControlStores = (client: AwsClientLike, table: string, 
     activity: {
       async get(operatorId) {
         const item = await get(`ACTIVITY#${operatorId}`);
-        return item ? { lastAccessAt: new Date(item.lastAccessAt as string), passkeys: item.passkeys as number } : undefined;
+        return item ? { lastAccessAt: new Date(item.lastAccessAt as string), passkeys: (item.passkeys as number | undefined) ?? 0 } : undefined;
       },
-      async put(operatorId, { lastAccessAt, passkeys }) {
-        await put({ PK: `ACTIVITY#${operatorId}`, lastAccessAt: lastAccessAt.toISOString(), passkeys });
+      async note(operatorId, { lastAccessAt, passkeys }) {
+        await client.send(
+          new UpdateCommand({
+            TableName: table,
+            Key: { PK: `ACTIVITY#${operatorId}` },
+            UpdateExpression: passkeys === undefined ? 'SET lastAccessAt = :at' : 'SET lastAccessAt = :at, passkeys = :passkeys',
+            ExpressionAttributeValues: { ':at': lastAccessAt.toISOString(), ...(passkeys === undefined ? {} : { ':passkeys': passkeys }) },
+          }),
+        );
+      },
+      async forgetPasskeys(operatorId) {
+        try {
+          await client.send(
+            new UpdateCommand({
+              TableName: table,
+              Key: { PK: `ACTIVITY#${operatorId}` },
+              UpdateExpression: 'SET passkeys = :none',
+              // Who never opened a session has nothing noted, and an item without the last access would be broken.
+              ConditionExpression: 'attribute_exists(PK)',
+              ExpressionAttributeValues: { ':none': 0 },
+            }),
+          );
+        } catch (error) {
+          if (!conditionFailed(error)) throw error;
+        }
       },
     },
     calls: new DynamoCallCounter(client, table),
     confirmations: new DynamoConfirmationStore(client, table),
+    connections: new DynamoConnectionStore(client, table),
     adminLock: {
       async run(work) {
         const key = { PK: 'LOCK#admins' };

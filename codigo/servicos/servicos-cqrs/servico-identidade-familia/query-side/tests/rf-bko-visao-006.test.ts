@@ -1,5 +1,5 @@
 // The timeline over HTTP: real events of the command side and the trail of `@mfp/admin-kit`.
-import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
+import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, MemoryConnectionStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { InMemoryExports } from '@mfp/service-kit/local';
 import type { AuditRecord } from '@mfp/admin-kit/core';
 import type { CloudEvent } from '@mfp/contracts';
@@ -50,7 +50,7 @@ const setup = async () => {
     });
   const app = buildAdminApp({
     config: testConfig, directory: h.views, devices: { 'client-a': 'android' }, timeline, trail, exports: new InMemoryExports(),
-    admin: { claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, calls: new MemoryCallCounter(), confirmations: new MemoryConfirmationStore(), trail, clock, ids: { next: () => `01ADMIN${++seq}` } },
+    admin: { claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, calls: new MemoryCallCounter(), confirmations: new MemoryConfirmationStore(), connections: new MemoryConnectionStore(), trail, clock, ids: { next: () => `01ADMIN${++seq}` } },
   });
   const read = async (params: Record<string, string>) => {
     const answer = await app.inject({ method: 'GET', url: queryUrl('AdminGetFamilyTimeline', params), headers: { [DEV_CLAIMS_HEADER]: devClaims('bia', clock.now()), 'x-mfp-admin-params': REASON } });

@@ -1,5 +1,5 @@
 // Errors, limits and safe repetition of the management commands of the identity service (RF-BKO-API-008).
-import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
+import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, MemoryConnectionStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { Headers } from '@mfp/contracts';
 import { InMemoryExports, InMemoryIdempotencyStore } from '@mfp/service-kit/local';
 import { describe, expect, it } from 'vitest';
@@ -23,7 +23,7 @@ const setup = async () => {
     reveals: deps.reveals,
     exports: new InMemoryExports(),
     idempotencyStore: new InMemoryIdempotencyStore(),
-    admin: { ...deps, claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, calls: new MemoryCallCounter(), confirmations: new MemoryConfirmationStore(), trail },
+    admin: { ...deps, claims: headerClaims, operators: localOperatorAccounts, channels: { [LOCAL_WEB_CLIENT]: 'web' }, calls: new MemoryCallCounter(), confirmations: new MemoryConfirmationStore(), connections: new MemoryConnectionStore(), trail },
   });
   const target = { familyId, memberId: marinaId, reason: { category: 'support', text: 'Caso 4821' } };
   const send = async (as: string, body: object, key = `reveal-key-${++seq}`) => {

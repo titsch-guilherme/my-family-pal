@@ -91,9 +91,9 @@ export class BackofficeStack extends Stack {
       STORE: 'dynamodb',
       NODE_OPTIONS: '--enable-source-maps',
       ...managementVariables(this, this.management),
+      // What the operator reads about each client (RF-BKO-MCP-004 and RF-BKO-MCP-007).
+      MCP_CLIENTS: this.toJsonString(Object.fromEntries(Object.entries(backoffice.mcpClients).map(([id, { name, callbacks }]) => [mcpClients[id]?.userPoolClientId, { name, redirect: callbacks.join(', ') }]))),
       EXPORT_BUCKET: props.exportBucket.bucketName,
-      // What the operator reads in the page that approves an action of an MCP client (RF-BKO-MCP-004).
-      MCP_CLIENT_NAMES: this.toJsonString(Object.fromEntries(Object.entries(mcpClients).map(([id, client]) => [client.userPoolClientId, backoffice.mcpClients[id]?.name]))),
       ...pseudonym.variables,
     });
     // E2E test operators (DEC-1205): never in prod (`validate` refuses the configuration; this is the second lock). Same
@@ -110,12 +110,13 @@ export class BackofficeStack extends Stack {
     grantManagement(query, 'query', this.management);
     onPool(command, ['cognito-idp:ListUsers', ...CHANGE_POOL]);
     onPool(query, ['cognito-idp:ListUsers']);
-    // The approval of one action of an MCP client (DEC-1460).
+    // The approval of one action of an MCP client (DEC-1460), and the last access of each operator.
     controlTable.grant(command, 'dynamodb:UpdateItem');
-    // Last access of each operator, noted by a query, and the idempotency of the commands.
+    // The queries only note the last access: they never approve an action.
+    query.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:UpdateItem'], resources: [controlTable.tableArn], conditions: { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['ACTIVITY#*'] } } }));
     for (const target of [command, query]) {
       pseudonym.grantRead(target);
-      controlTable.grant(target, 'dynamodb:GetItem', 'dynamodb:PutItem');
+      controlTable.grant(target, 'dynamodb:GetItem');
       // Only here is the trail read; nobody may change or delete a record.
       // The days of the trail, not its index: the timelines read that one.
       target.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:Query'], resources: [auditTable.tableArn] }));

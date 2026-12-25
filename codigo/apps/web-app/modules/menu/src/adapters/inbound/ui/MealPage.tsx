@@ -80,7 +80,8 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
   useEffect(() => {
     const before = seeded.current;
     seeded.current = fresh;
-    setTexts((now) => Object.fromEntries(Object.entries(now).map(([id, text]) => [id, text === before[id] && fresh[id] !== undefined ? fresh[id]! : text])));
+    // By the members of now: one who came in a later read (a new family's list lags) starts with the serving of the menu.
+    setTexts((now) => Object.fromEntries(Object.entries(fresh).map(([id, text]) => [id, now[id] === undefined || now[id] === before[id] ? text : now[id]])));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `freshKey` is the content of `fresh`
   }, [freshKey]);
   const [sheet, setSheet] = useState<'swap' | 'repeat' | null>(null);
