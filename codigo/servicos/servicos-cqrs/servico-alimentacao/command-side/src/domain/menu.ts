@@ -151,6 +151,10 @@ export const effectiveKcal = (t: Targets | null): number | null => {
   return 4 * t.proteinG + 4 * t.carbsG + 9 * t.fatG;
 };
 
+/** Same calories and macros, whatever the way they were filled in: the menu plans the same with both. */
+export const samePlan = (a: Targets | null | undefined, b: Targets): boolean =>
+  !!a && effectiveKcal(a) === effectiveKcal(b) && a.proteinG === b.proteinG && a.carbsG === b.carbsG && a.fatG === b.fatG;
+
 const dailyTotal = (m: MenuMember, key: keyof Macros): number => (m.dailyFoods ?? []).reduce((sum, f) => sum + f.values[key], 0);
 
 /** RN-ALI-CARDAPIO-016: what is left of a target for the menu's meals. Zero or less gives the minimum serving. */

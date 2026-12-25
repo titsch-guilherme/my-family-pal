@@ -89,6 +89,18 @@ describe('RF-ALI-MACRO-004 Alterar meta de macros', () => {
     expect(menuOf(h)).toEqual(draft);
   });
 
+  it('[RF-ALI-MACRO-004] C02 editar a meta sugerida e salvar sem mudar os valores não avisa', async () => {
+    const h = await makeHarness();
+    await seedRecipes(h);
+    const same = { mode: 'percent', kcal: 2000, proteinG: null, carbsG: null, fatG: null, percent: { carbs: 45, protein: 25, fat: 30 } } as const;
+    await setTargets(h, MEMBERS.marina, { ...same, origin: 'suggested' });
+    await generate(h);
+    await setTargets(h, MEMBERS.marina, { ...same, origin: 'default_split' });
+    expect(notices(h)).toEqual([]);
+    await setTargets(h, MEMBERS.marina, { ...same, kcal: 2100, origin: 'default_split' });
+    expect(notices(h)).toEqual([`targets-changed:${MEMBERS.marina}`]);
+  });
+
   it('[RF-ALI-MACRO-004] C02 fechar o aviso vale para quem fechou, e o dependente só fecha o da própria meta', async () => {
     const h = await makeHarness();
     await seedRecipes(h);

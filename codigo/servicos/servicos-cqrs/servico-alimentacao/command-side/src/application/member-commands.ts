@@ -1,14 +1,13 @@
 // Commands on each member's data: macro targets (CMD-SetMemberMacroTargets, -DeleteMemberMacroTargets), daily foods
 // (CMD-SetDailyFood) and diet and allergies (CMD-SetDietaryRestrictions). Same access as the diary: self, any adult, a dependent only himself.
 
-import { isDeepStrictEqual } from 'node:util';
 import type { CommandOutput } from '@mfp/service-kit';
 import { DomainError, NotFoundError } from '@mfp/service-kit/errors';
 import { DAILY_FOODS_MAX, dailyFoodOf, withDailyFood, type MemberDailyFoods } from '../domain/daily-foods.ts';
 import { event } from '../domain/events.ts';
 import { checkRestrictions, checkTargets, type MemberRestrictions, type MemberTargets, type TargetsInput, type TargetsVersion } from '../domain/member-data.ts';
 import { localDateOf } from '../domain/local-date.ts';
-import { recalculateDraft, type WeeklyMenu } from '../domain/menu.ts';
+import { recalculateDraft, samePlan, type WeeklyMenu } from '../domain/menu.ts';
 import { weekEnded } from '../domain/shopping.ts';
 import type { Put } from '../ports/write-store.ts';
 import { loadMembers, putMenu } from './menu-commands.ts';
@@ -78,8 +77,8 @@ export function memberCommands(deps: RecipeDeps) {
           puts: [
             { record: { familyId: body.familyId, kind: 'targets', id: target.memberId, version: data.version, data }, expectedVersion: current?.version ?? 0 },
             version({ familyId: body.familyId, memberId: target.memberId, targets, changedBy: actor.memberId, changedAt: at }, eventId),
-            // Saving the same target again changes nothing in the drafts.
-            ...(isDeepStrictEqual(current?.data.targets, targets) ? [] : await drafts(env, data)),
+            // Saving the same target again changes nothing in the drafts, even when its origin does (suggested, then edited).
+            ...(samePlan(current?.data.targets, targets) ? [] : await drafts(env, data)),
           ],
           events: [event('MacroTargetsSet', { eventId, kind: 'targets', aggregateId: target.memberId, familyId: body.familyId, now: now(), data: { memberId: target.memberId, origin: targets.origin } })],
           aggregateId: target.memberId,
