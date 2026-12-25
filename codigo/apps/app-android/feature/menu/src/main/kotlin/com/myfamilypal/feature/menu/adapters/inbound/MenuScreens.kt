@@ -53,6 +53,7 @@ import com.myfamilypal.core.designsystem.components.MfpSetupGuide
 import com.myfamilypal.core.designsystem.components.MfpSetupGuideStep
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.mfpSwipePeriod
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
@@ -106,7 +107,8 @@ private fun WeekScreen(s: MenuWeekViewModel.State?, vm: MenuWeekViewModel, snack
         if (s != null && s.context.canEdit && menu != null && !s.past) MfpIconButton(MenuIcons.More, stringResource(R.string.nutrition_more_actions), { sheet = WeekSheet.More })
     }
 
-    MenuFrame(stringResource(R.string.nav_menu_section), snackbar, back = false, actions = actions) {
+    val swipe = if (s == null) Modifier else Modifier.mfpSwipePeriod({ vm.goWeek(s.weekStart.minusWeeks(1)) }, { vm.goWeek(s.weekStart.plusWeeks(1)) })
+    MenuFrame(stringResource(R.string.nav_menu_section), snackbar, swipe, back = false, actions = actions) {
         SectionNav()
         if (s != null) {
             val ctx = s.context

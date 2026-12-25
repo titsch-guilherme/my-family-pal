@@ -56,6 +56,7 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
 
     companion object {
         private const val ARROZ = "alimento-arroz-branco-cozido"
+        private const val BARRA = "off-00078000000017"
         private const val PAO_DE_QUEIJO = "alimento-pao-de-queijo-da-vo"
         private const val CURRY = "receita-frango-ao-curry-com-arroz"
 
@@ -133,6 +134,8 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             },
             diario("RF-ALI-DIARIO-002", "diario-ontem") { diary(date = "2026-12-11") },
             diario("RF-ALI-DIARIO-002", "diario-futuro") { diary(date = "2026-12-13") },
+            diario("RF-ALI-DIARIO-002", "diario-futuro-sem-cardapio") { diary(member = "marina", date = "2026-12-14") },
+            diario("RF-ALI-DIARIO-002", "diario-outra-data") { diary(date = "2026-12-10") },
             diario("RF-ALI-DIARIO-014", "diario-acima") {
                 world.state.diary.aboveTarget()
                 diary(member = "marina")
@@ -189,6 +192,10 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             adicionar("RF-ALI-DIARIO-003", "adicionar-alimento-detalhe") {
                 add(meal = "afternoon_snack")
                 openFood("iogurte", "Iogurte natural integral")
+            },
+            adicionar("RF-ALI-ALIMENTO-020", "adicionar-alimento-detalhe-marca") {
+                add(meal = "afternoon_snack")
+                openFood("granola", "Honey oat granola bar")
             },
             adicionar("RF-ALI-ALIMENTO-011", "adicionar-alimento-liquido") {
                 add(meal = "afternoon_snack")
@@ -301,6 +308,12 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             alimentos("RF-ALI-ALIMENTO-001", "alimentos-lista", abas = true) { list() },
             alimentos("RF-ALI-ALIMENTO-001", "alimentos-vazio-familia", abas = true) { list() },
             alimentos("RF-ALI-ALIMENTO-003", "alimentos-detalhe-base") { detail(ARROZ) },
+            alimentos("RF-ALI-ALIMENTO-020", "alimentos-detalhe-marca") { detail(BARRA) },
+            alimentos("RF-ALI-ALIMENTO-020", "alimentos-detalhe-marca-familia") {
+                detail(BARRA)
+                click("Adicionar ao catálogo da família")
+                detail(world.state.family.last().foodId)
+            },
             // Added, the app goes back to the list with the snackbar (prototype Alimentos `adicionado`).
             alimentos("RF-ALI-ALIMENTO-004", "alimentos-adicionado", abas = true) {
                 detail(ARROZ)

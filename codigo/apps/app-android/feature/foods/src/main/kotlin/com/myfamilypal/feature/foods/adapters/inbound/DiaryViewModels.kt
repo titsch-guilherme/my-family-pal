@@ -91,7 +91,14 @@ class DiaryViewModel @Inject constructor(
     }
 
     fun load(memberId: String?, date: String?) {
+        val logged = changes.takeDay()
         if (asked == memberId to date) {
+            val day = current()
+            if (logged != null && day != null && (logged.memberId != day.memberId || logged.date != day.date)) {
+                // "Ver diário" after a log, on a diary the arrows had moved to another day.
+                go(logged.date, logged.memberId)
+                return
+            }
             // Back on the diary: the menu, the targets or another member may have changed the day meanwhile (as the web).
             refresh(quiet = true)
             return
@@ -125,7 +132,10 @@ class DiaryViewModel @Inject constructor(
     fun go(date: LocalDate? = null, memberId: String? = null) {
         val day = current() ?: return
         clearError()
-        open(day.copy(date = date ?: day.date, memberId = memberId?.let { diary.memberOf(day.context, it) } ?: day.memberId, diary = Load.Loading))
+        val member = memberId?.let { diary.memberOf(day.context, it) } ?: day.memberId
+        // The favorites are of one member: another one starts without them until their own answer.
+        val favorites = if (member == day.memberId) day.favorites else emptySet()
+        open(day.copy(date = date ?: day.date, memberId = member, diary = Load.Loading, favorites = favorites))
     }
 
     private fun open(day: Day) {
@@ -139,23 +149,38 @@ class DiaryViewModel @Inject constructor(
         fetch(day)
     }
 
+    /** Number of the last reading asked for, and of the newest one already on screen (the day and the favorites apart). */
+    private var readings = 0
+    private var shownDay = 0
+    private var shownFavorites = 0
+
+    /**
+     * Reads the day and the favorites, each one shown as soon as it answers: a slow favorites query never holds the day
+     * just changed (RF-ALI-DIARIO-003). Readings overlap, so an older answer never covers a newer one.
+     */
     private fun fetch(day: Day) {
+        val reading = ++readings
         viewModelScope.launch {
-            val r = diary.day(day.context, day.memberId, day.date)
-            val favorites = (diary.favorites(day.context, day.memberId) as? MfpResult.Success)?.value?.favorites.orEmpty()
-            val now = current() ?: return@launch
-            if (now.memberId != day.memberId || now.date != day.date) return@launch
-            _state.value = Load.Ready(
-                now.copy(
-                    diary = when (r) {
-                        is MfpResult.Success -> Load.Ready(r.value)
-                        is MfpResult.Failure -> if (now.diary is Load.Ready) now.diary else Load.Failed(r.error)
-                    },
-                    favorites = favorites.map { "${it.itemKind.wire}#${it.itemId}" }.toSet(),
-                ),
-            )
+            val answer = diary.day(day.context, day.memberId, day.date)
+            val now = stillOn(day)?.takeIf { reading > shownDay } ?: return@launch
+            when (answer) {
+                is MfpResult.Success -> {
+                    shownDay = reading
+                    _state.value = Load.Ready(now.copy(diary = Load.Ready(answer.value)))
+                }
+                is MfpResult.Failure -> if (now.diary !is Load.Ready) _state.value = Load.Ready(now.copy(diary = Load.Failed(answer.error)))
+            }
+        }
+        viewModelScope.launch {
+            val answer = diary.favorites(day.context, day.memberId) as? MfpResult.Success ?: return@launch
+            val now = stillOn(day)?.takeIf { reading > shownFavorites } ?: return@launch
+            shownFavorites = reading
+            _state.value = Load.Ready(now.copy(favorites = answer.value.favorites.map { "${it.itemKind.wire}#${it.itemId}" }.toSet()))
         }
     }
+
+    /** The state on screen, while it is still the member and the day of the reading. */
+    private fun stillOn(day: Day) = current()?.takeIf { it.memberId == day.memberId && it.date == day.date }
 
     private fun current() = (state.value as? Load.Ready)?.value
 

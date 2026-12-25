@@ -95,6 +95,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Produto com dados ruins fica fora | web | N/A | N/A — a geração da carga não passa pela tela | — | — | — |
 | C07 Produto com dados ruins fica fora | and | N/A | N/A — a geração da carga não passa pela tela | — | — | — |
 | C07 Produto com dados ruins fica fora | ios | N/A | N/A — a geração da carga não passa pela tela | — | — | — |
+| C01 Fonte do produto no detalhe | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento020Test.kt` | Local (JVM, Gradle) | E9 | passou |
+| C02 A cópia da família mantém a fonte | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento020Test.kt` | Local (JVM, Gradle) | E9 | passou |
+| C03 Alérgenos que a fonte não informa | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento020Test.kt` | Local (JVM, Gradle) | E9 | passou |
 
 ## 2. Execuções
 
@@ -110,6 +113,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E6 | 2026-12-25 | `d1b04a9f9` | dev | passou | jornada 19 contra o site de dev, com a carga `2026-12-25.1` publicada pelo deploy-dev 51727025454 (`02a542544`). Carga conferida pela API: 60 de 60 códigos sorteados, com o primeiro e o último do arquivo, abrem o produto certo. Busca medida da nuvem, 36 chamadas: metade em até 74 ms e 95% em até 301 ms (antes da carga, 69 e 104 ms) |
 | E7 | 2026-12-25 | `f19c411cf` | Local (Vitest) e dev | passou | PR das jornadas 01, 04, 20 e 22 (branch `claude/jornadas-dos-alimentos-02`): o `QRY-GetFood` ganhou o campo opcional `inFamily` (PR titsch-guilherme/my-family-pal#720); command-side (417) e query-side (344) do `servico-alimentacao`, `foods` (228) e `menu` (112) do web-app; suíte E2E web do 02 contra dev, 25 de 25, com a jornada 19, sobre o deploy-dev 51746306669 (`beb2e362b`) |
 | E8 | 2026-12-25 | `6c9cb8670` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#744, rodada r27 (DEC-1953): testes deste RF no `servico-alimentacao` (13 no command-side e 14 no query-side) e no módulo `foods` do web-app (7). O código não mudou: o dígito verificador e a falta do selo de dieta já eram assim |
+| E9 | 2026-12-25 | `4471873b2` | Local (JVM, Gradle) | passou | branch `claude/project-thread-qha5fg` (PR dos produtos de marca no Android); suíte `app-android/unit-jvm` do 02 e capturas do roteiro; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

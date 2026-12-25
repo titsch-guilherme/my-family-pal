@@ -1115,7 +1115,8 @@
       "cenario": "C01",
       "titulo": "Adicionar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-004",
@@ -1158,7 +1159,9 @@
       "cenario": "C03",
       "titulo": "Porção inválida",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "nao-coberto",
+      "motivo": "plataforma",
+      "nota": "No web a porção padrão é escolhida entre as medidas do alimento, sem valor digitado; a recusa é do serviço"
     },
     {
       "rf": "RF-ALI-ALIMENTO-005",
@@ -1715,7 +1718,8 @@
       "cenario": "C02",
       "titulo": "Cadastro numa página",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-016",
@@ -1736,7 +1740,8 @@
       "cenario": "C03",
       "titulo": "Porção personalizada sem nome",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-018",
@@ -2433,7 +2438,8 @@
       "cenario": "C01",
       "titulo": "Conteúdo por porção",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "02-receitas-da-familia"
     },
     {
       "rf": "RF-ALI-RECEITA-009",
@@ -3888,7 +3894,8 @@
       "cenario": "C03",
       "titulo": "Exercício",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "20-codigo-de-barras-e-medidas"
     },
     {
       "rf": "RF-ALI-DIARIO-016",
@@ -4713,7 +4720,8 @@
       "cenario": "C02",
       "titulo": "Sem meta",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-meta-nutricional"
     },
     {
       "rf": "RF-ALI-MACRO-004",
@@ -4803,7 +4811,8 @@
       "cenario": "C01",
       "titulo": "Meta por calorias",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-meta-nutricional"
     },
     {
       "rf": "RF-ALI-MACRO-009",
@@ -5604,7 +5613,8 @@
       "cenario": "C01",
       "titulo": "Marcar depois de cadastrar",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "05-dieta-e-alergias"
     },
     {
       "rf": "RF-ALI-RESTRICAO-006",
