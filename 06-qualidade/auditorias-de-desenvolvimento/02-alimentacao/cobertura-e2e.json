@@ -5083,7 +5083,8 @@
       "cenario": "C02",
       "titulo": "Usar a sugestão",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-meta-sugerida"
     },
     {
       "rf": "RF-ALI-MACRO-010",
@@ -5105,7 +5106,8 @@
       "cenario": "C03",
       "titulo": "Objetivo de peso já existe",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-meta-sugerida"
     },
     {
       "rf": "RF-ALI-MACRO-010",
@@ -5127,7 +5129,8 @@
       "cenario": "C04",
       "titulo": "Gasto em repouso informado (decidido em 2026-12-12, revisão r01 do 02, ALI-P-15)",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-meta-sugerida"
     },
     {
       "rf": "RF-ALI-MACRO-010",
@@ -5149,7 +5152,8 @@
       "cenario": "C05",
       "titulo": "Ritmos aceitos",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-meta-sugerida"
     },
     {
       "rf": "RF-ALI-MACRO-010",
@@ -5171,7 +5175,8 @@
       "cenario": "C06",
       "titulo": "Manter o peso",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-meta-sugerida"
     },
     {
       "rf": "RF-ALI-MACRO-010",
@@ -5215,7 +5220,8 @@
       "cenario": "C08",
       "titulo": "Falta altura, sexo ou idade",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "08-meta-sugerida"
     },
     {
       "rf": "RF-ALI-MACRO-010",
