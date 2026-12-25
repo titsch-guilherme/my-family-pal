@@ -1,4 +1,4 @@
-import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
+import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, MemoryConnectionStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { Headers } from '@mfp/contracts';
 import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
 import { buildAdminApp } from '../src/main/admin-app.ts';
@@ -39,6 +39,7 @@ export const makeAdmin = (h: Harness) => {
         channels: { [LOCAL_WEB_CLIENT]: 'web' },
         calls: new MemoryCallCounter(),
         confirmations: new MemoryConfirmationStore(),
+        connections: new MemoryConnectionStore(),
         trail,
         clock: h.clock,
         ids: { next: () => `01ADMIN${String(++seq).padStart(6, '0')}` },

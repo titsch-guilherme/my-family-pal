@@ -38,7 +38,7 @@ admin.command(AdminBlockFamily, blockFamily(deps), ({ familyId }) => ({ target: 
 
 ## O que o pacote faz em cada chamada
 
-1. Lê o operador no pool, confere o canal, as 8 horas de sessão e o papel. Papel mudado vale na próxima chamada.
+1. Lê o operador no pool, confere o canal, as 8 horas de sessão e o papel. Papel mudado vale na próxima chamada. Anota o uso da conexão (`origin_jti`) e recusa com 401 a que foi desconectada (`ConnectionStore`, `DEC-1465`).
 2. Conta a chamada e, acima de 20 por segundo ou 10.000 por dia do operador, somando todos os serviços, responde 429 `rate_limited` com `Retry-After` (DEC-1506).
 3. Recusa com `sensitive_param_in_url` o termo ou o motivo na URL. Aceita-os em `X-Mfp-Admin-Params`: JSON em UTF-8, base64url, com as regras do contrato (`DEC-437`).
 4. Sem o motivo que o contrato pede, responde `reason_required`.

@@ -134,4 +134,25 @@ internal val DIARY_FOODS: List<FakeFood> = listOf(
             allergens = listOf("peanut"), notForDiets = emptyList(), verified = true,
             createdBy = null, createdAt = null, fromBaseFoodId = null, defaultQuantity = null, active = true,
         ),
+        FakeFood(
+            foodId = "alimento-cafe-coado", name = "Café coado", brand = null, barcode = null, liquid = true, category = "beverages",
+            per100 = Macros(2.0, 0.1, 0.3, 0.0), nutrientsPer100 = emptyMap(),
+            measures = emptyList(),
+            allergens = emptyList(), notForDiets = emptyList(), verified = true,
+            createdBy = null, createdAt = null, fromBaseFoodId = null, defaultQuantity = null, active = true,
+        ),
+        FakeFood(
+            foodId = "alimento-leite-integral", name = "Leite integral", brand = null, barcode = null, liquid = true, category = "dairy",
+            per100 = Macros(62.0, 3.2, 4.8, 3.3), nutrientsPer100 = emptyMap(),
+            measures = emptyList(),
+            allergens = listOf("milk"), notForDiets = emptyList(), verified = true,
+            createdBy = null, createdAt = null, fromBaseFoodId = null, defaultQuantity = null, active = true,
+        ),
+        FakeFood(
+            foodId = "alimento-acucar", name = "Açúcar", brand = null, barcode = null, liquid = false, category = "sweets-and-desserts",
+            per100 = Macros(387.0, 0.0, 100.0, 0.0), nutrientsPer100 = emptyMap(),
+            measures = emptyList(),
+            allergens = emptyList(), notForDiets = emptyList(), verified = true,
+            createdBy = null, createdAt = null, fromBaseFoodId = null, defaultQuantity = null, active = true,
+        ),
 )

@@ -32,7 +32,7 @@ export class DynamoAuditTrail extends DynamoAuditWriter implements AuditTrail {
       for (const [index, day] of group.entries()) {
         let page = first[index];
         while (page) {
-          yield* (page.Items ?? []).map(({ PK: _pk, SK: _sk, expiresAt: _expiresAt, at, ...item }) => ({ ...item, at: new Date(at as string) }) as AuditRecord);
+          yield* (page.Items ?? []).map(({ PK: _pk, SK: _sk, about: _about, expiresAt: _expiresAt, at, ...item }) => ({ ...item, at: new Date(at as string) }) as AuditRecord);
           page = page.LastEvaluatedKey ? await this.#page(day, from, to, page.LastEvaluatedKey) : undefined;
         }
       }

@@ -8,6 +8,8 @@ export interface EventMetadata {
   readonly traceparent: string;
   readonly causationId: string;
   readonly actorType: 'user' | 'assistant' | 'admin' | 'system';
+  /** Account of the person who did it, or for whom the assistant did. */
+  readonly actorId?: string | undefined;
 }
 
 /** State a command read, kept to commit only the differences under optimistic concurrency. */
