@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: "voltar ao diário depois de registrar"
+---
+# Onde o app fica em Adicionar alimento depois de registrar, o aviso traz "Ver diário"; onde ele volta sozinho, o passo só espera.
+- runFlow:
+    when:
+      visible: "Ver diário"
+    commands:
+      - tapOn: "Ver diário"
+# O diário pode voltar na refeição registrada, abaixo do resumo.
+- extendedWaitUntil:
+    visible: "Diário"
+    timeout: 20000
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Resumo do dia"
+    direction: UP
