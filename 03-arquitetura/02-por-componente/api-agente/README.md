@@ -146,6 +146,8 @@ Quando a conta é excluída (`EVT-UserAccountDeleted`), a reação `account-eras
 
 **Gestão pelo backoffice:** duas Lambdas próprias, ligadas à API de gestão (ADR-0061). Leem o índice `byMonth`, os cortes e os ajustes, e só a de commands grava, nos ajustes. Não alcançam conversas nem o registro de ações. A função do chat tem uma negação explícita de escrita nos ajustes, para que nada do que o modelo peça os mude.
 
+Quando o titular pede uma cópia dos dados (`EVT-UserDataExportRequested`, `RF-BKO-ACAO-007`), a reação `data-export` grava no bucket das exportações as conversas e o registro de ações da pessoa.
+
 Retenção de 90 dias: a leitura já esconde o que venceu; o TTL apaga depois.
 
 ## Observabilidade

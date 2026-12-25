@@ -156,7 +156,7 @@ op(kind="Q", svc="family", name="AdminGetUser", desc="Ficha do usuário: conta, 
               "block": nullable(obj({"since": DT, "by": s(120), "reasonCategory": d("reasonCategory")})), "locale": s(20), "unitSystem": enum("metric", "imperial"),
               "family": nullable(obj({"familyId": ID, "name": s(120), "role": enum("admin", "member", "dependent"), "joinedAt": DT})),
               "sessions": arr(obj({"device": enum("android", "ios", "web"), "lastUsedAt": DT}), 50),
-              "openPrivacyRequests": arr(d("privacyRequest"), 20)}, ["userId", "name", "email", "loginProviders", "createdAt", "lastAccessAt", "status", "block", "locale", "unitSystem", "family", "sessions", "openPrivacyRequests"]),
+              "openPrivacyRequests": arr(obj({**d("privacyRequest")["properties"], "exportId": ID}, ["number", "receivedAt", "exportId"]), 20)}, ["userId", "name", "email", "loginProviders", "createdAt", "lastAccessAt", "status", "block", "locale", "unitSystem", "family", "sessions", "openPrivacyRequests"]),
    rfs=["RF-BKO-VISAO-002", "RF-BKO-API-002"])
 op(kind="Q", svc="family", name="AdminGetFamily", desc="Ficha da família: estado, membros (tipo, papel, situação, conta vinculada, responsáveis) e convites pendentes, sem o link.",
    roles=R_SAL, reason=True, cls="read", tool="get_family",
@@ -187,7 +187,7 @@ op(kind="C", svc="family", name="AdminEndUserSessions", desc="Encerra todas as s
 op(kind="C", svc="family", name="AdminExportUserData", desc="Pedido do titular: gera o arquivo legível por máquina com os dados do usuário em todos os serviços, disponível por 7 dias só para quem o gerou.", roles=R_A, reason=True, cls="no-undo", tool="export_user_data",
    body=obj({"userId": ID, "privacyRequest": d("privacyRequest")}), result=obj({"exportId": ID, "status": enum("preparing")}), events=["EVT-UserDataExportRequested"], rfs=["RF-BKO-ACAO-007", "RF-BKO-API-006"])
 op(kind="Q", svc="family", name="AdminGetUserDataExport", desc="Estado da exportação e o link de download (só para quem a gerou, por 7 dias).", roles=R_A, reason=True, cls="read", tool="get_user_data_export",
-   params=obj({"exportId": ID}), result=obj({"exportId": ID, "status": enum("preparing", "ready", "expired", "failed"), "parts": arr(obj({"service": enum("family", "nutrition", "health", "agent"), "status": enum("pending", "ready", "failed")}), 4), "download": nullable(d("download"))}),
+   params=obj({"exportId": ID}), result=obj({"exportId": ID, "status": enum("preparing", "ready", "expired", "failed"), "parts": arr(obj({"service": enum("family", "nutrition", "health", "planner", "agent"), "status": enum("pending", "ready", "failed")}), 5), "download": nullable(d("download"))}),
    rfs=["RF-BKO-ACAO-007", "RF-BKO-MCP-006"])
 op(kind="C", svc="family", name="AdminRevokeInvite", desc="Cancela um convite pendente (o link deixa de valer).", roles=R_SA, reason=True, cls="reversible", tool="cancel_invite", mirrors="CMD-RevokeInvite",
    rfs=["RF-BKO-ACAO-004", "RF-BKO-API-006"])
@@ -420,7 +420,7 @@ EVENT_CONSUMERS = {
     "SensitiveDataRevealed": ["servico-alimentacao", "servico-saude"],
     "MemberMcpAccessGranted": ["projeções"],
     "MemberMcpAccessRevoked": ["projeções"],
-    "UserDataExportRequested": ["servico-alimentacao", "servico-saude", "api-agente"],
+    "UserDataExportRequested": ["servico-alimentacao", "servico-saude", "servico-tarefas-e-calendario", "api-agente"],
     "BaseFoodChanged": ["servico-alimentacao (busca e recálculo de receitas)"],
     "CatalogBatchApplied": ["servico-alimentacao (relatório do lote)"],
 }
