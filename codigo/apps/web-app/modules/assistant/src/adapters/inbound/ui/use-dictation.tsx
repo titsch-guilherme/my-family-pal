@@ -25,6 +25,8 @@ interface DictationOptions {
   /** The person went quiet with this in the field. Not called when they touch the button to stop: then they want to review it. */
   readonly onSpoken?: ((text: string) => void) | undefined;
   readonly disabled: boolean;
+  /** The microphone is the main way to answer here. */
+  readonly prominent?: boolean;
 }
 
 /** What the touch that started it knows of its own dictation. */
@@ -34,7 +36,7 @@ interface Turn {
   touched?: true;
 }
 
-export function useDictation({ text, onText, onSpoken, disabled }: DictationOptions): DictationOfTheMessage {
+export function useDictation({ text, onText, onSpoken, disabled, prominent = false }: DictationOptions): DictationOfTheMessage {
   const { dictation } = useAssistantDependencies();
   const locale = document.documentElement.lang === 'pt-BR' ? 'pt-BR' : 'en-US';
   const [support, setSupport] = useState<DictationSupport>('none');
@@ -116,7 +118,7 @@ export function useDictation({ text, onText, onSpoken, disabled }: DictationOpti
           <Glyph d={MICROPHONE} />
         </IconButton>
       ) : (
-        <IconButton label={t.assistant.voice.start} disabled={disabled || state === 'downloading'} onClick={() => void start()}>
+        <IconButton variant={prominent ? 'tonal' : 'standard'} label={t.assistant.voice.start} disabled={disabled || state === 'downloading'} onClick={() => void start()}>
           <Glyph d={MICROPHONE} />
         </IconButton>
       ),

@@ -118,7 +118,7 @@ export function AssistantPage() {
   const sendSpoken = (said: string) => {
     if (!busy && !disabled && !photo.preparing && [...said.trim()].length <= MAX_MESSAGE_LENGTH) submit(said.trim(), true);
   };
-  const dictation = useDictation({ text, onText: (said) => write(said, true), onSpoken: workout.open ? sendSpoken : undefined, disabled });
+  const dictation = useDictation({ text, onText: (said) => write(said, true), onSpoken: workout.open ? sendSpoken : undefined, disabled, prominent: workout.open });
   /** `undefined`: there is nothing to ask again. */
   const retryOf = (message: Message): (() => void) | undefined => {
     const request = message.role === 'user' ? message : requestOf(conversation, message);
