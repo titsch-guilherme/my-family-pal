@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-25-r28",
+  "gerado_em": "2026-12-25T12:41:53",
+  "exportado_em": "2026-12-25T12:43:11Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread \"Cobrir a alimentação com jornadas no web\" em 2026-12-25 12:43 UTC, no cartão da rodada r28 (\"Aprovar os 2 itens\"). Arquivo montado pela thread a partir dessa aprovação, com os dois itens para decidir da rodada.",
+  "itens": {
+    "CAP:cardapio-semanal": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "12ffa256c20c80ad",
+      "tipo": "CAP",
+      "id": "CAP-ALI-CARDAPIO",
+      "titulo": "cardapio-semanal"
+    },
+    "TELA:alimentacao/Cardapio": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e7483a7e2f2c5d33",
+      "tipo": "TELA",
+      "id": "alimentacao/Cardapio",
+      "titulo": "Cardápio"
+    }
+  }
+}

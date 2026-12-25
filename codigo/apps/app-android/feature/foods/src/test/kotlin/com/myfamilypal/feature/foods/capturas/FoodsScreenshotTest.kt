@@ -1,6 +1,8 @@
 package com.myfamilypal.feature.foods.capturas
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import com.myfamilypal.core.navigation.UnitChoice
+import com.myfamilypal.core.navigation.UnitsInUse
 import com.myfamilypal.feature.foods.domain.Macros
 import com.myfamilypal.feature.foods.FoodsScreens
 import com.myfamilypal.feature.foods.FoodsWorld
@@ -12,6 +14,7 @@ import com.myfamilypal.feature.foods.noTarget
 import com.myfamilypal.feature.foods.staleTarget
 import com.myfamilypal.feature.foods.openFood
 import com.myfamilypal.feature.foods.openReader
+import org.junit.After
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
@@ -35,6 +38,9 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
 
     @get:Rule
     val regras: RuleChain = RuleChain.outerRule(QualifiersRule(v)).around(compose)
+
+    @After
+    fun unidades() = UnitsInUse.set(UnitChoice.International)
 
     @Test
     fun captura() {
@@ -195,6 +201,14 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 // The prototype measures it in millilitres: 250 mL, not "1 copo".
                 pick("Medida: copo (250 mL)", "mililitros")
                 type("Quanto?", "250")
+            },
+            // Evidence of the units of the account (RN-ALI-ALIMENTO-011): the prototype draws only g and mL.
+            adicionar("RF-ALI-ALIMENTO-011", "adicionar-alimento-liquido-imperial") {
+                UnitsInUse.set(UnitChoice.Imperial)
+                add(meal = "afternoon_snack")
+                openFood("suco", "Suco de laranja")
+                pick("Medida: copo (8,5 fl oz)", "onças fluidas")
+                type("Quanto?", "6,8")
             },
             adicionar("RF-ALI-DIARIO-005", "adicionar-alimento-receita") { add(meal = "afternoon_snack", recipe = CURRY) },
             adicionar("RF-ALI-RESTRICAO-005", "adicionar-alimento-aviso") {

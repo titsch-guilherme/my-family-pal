@@ -59,14 +59,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Valores por porção | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento016Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C01 Valores por porção | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento016Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C01 Valores por porção | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-016.test.tsx` | Local (Vitest) | E1 | passou |
-| C02 Etapas | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-016.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Etapas | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento016Test.kt` | Local (JVM, Gradle) | E2 | passou |
-| C02 Etapas | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento016Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C02 Etapas | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-016.test.tsx` | Local (Vitest) | E2 | passou |
-| C03 Nome da porção obrigatório na porção personalizada | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-016.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Nome da porção obrigatório na porção personalizada | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento016Test.kt` | Local (JVM, Gradle) | E2 | passou |
-| C03 Nome da porção obrigatório na porção personalizada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento016Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C03 Nome da porção obrigatório na porção personalizada | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Cadastro numa página | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-016.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Cadastro numa página | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento016Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Cadastro numa página | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento016Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Cadastro numa página | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Porção personalizada sem nome | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-016.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Porção personalizada sem nome | and | — | N/A — sem teste do texto novo da r27: entra no próximo PR da plataforma | — | — | — |
+| C03 Porção personalizada sem nome | ios | — | N/A — sem teste do texto novo da r27: entra no próximo PR da plataforma | — | — | — |
+| C03 Porção personalizada sem nome | web | — | N/A — sem teste do texto novo da r27: entra no próximo PR da plataforma | — | — | — |
 
 ## 2. Execuções
 
@@ -98,4 +98,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+- A r27 (2026-12-25) trocou o C02 e o C03 pelo que a tela aprovada faz. No serviço, a porção do rótulo sem nome é conferida no teste do C01, que cadastra 30 g sem nome.

@@ -150,6 +150,9 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
     LaunchedEffect(Unit) { viewModel.refreshOnReturn() }
 
     val ready = (state as? Load.Ready)?.value
+    val opening by viewModel.opening.collectAsStateWithLifecycle()
+    // The name, the pencil and the action do not wait for the members (DadosEConexao · primeiraVez).
+    val header = ready?.let { FamilyOpening(it.viewer, it.family) } ?: opening.takeIf { state is Load.Loading }
     val wide = familyListDetail() && ready != null
     val online by viewModel.online.collectAsStateWithLifecycle()
     FamilyBadge(ready)
@@ -157,7 +160,7 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
         data = rememberFamilyDataUi(viewModel, hasData = ready != null),
         side = if (wide) ({ FamilyListPane(ready!!, selected = null) }) else null,
         title = stringResource(R.string.family_title),
-        overline = ready?.family?.name,
+        overline = header?.family?.name,
         large = true,
         back = false,
         // Familia.dc.html (aposCompartilhar) puts the snackbar at bottom: 156px (DEC-751). On the phone the dock and the
@@ -165,7 +168,7 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
         wideBottom = 156.dp,
         snackbarBottom = if (mfpCompactWindow() && ready?.viewer?.isGuardian == true) 8.dp else 0.dp,
         snackbar = snackbar,
-        actions = if (ready?.viewer?.isAdmin == true) ({
+        actions = if (header?.viewer?.isAdmin == true) ({
             OfflineGuard(online, viewModel::requireOnline) { enabled ->
                 MfpIconButton(MfpGlyphs.Edit, stringResource(R.string.family_rename), onClick = { renaming = true }, enabled = enabled)
             }
@@ -173,10 +176,10 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
         gap = 12.dp,
         maxWidth = 560.dp,
         // A member without the admin role adds only dependents: "Adicionar dependente" (Familia `membro`, DIV-015).
-        dock = if (ready?.viewer?.isGuardian == true) ({
+        dock = if (header?.viewer?.isGuardian == true) ({
             MfpActionDock(withTabBar = true) {
                 OfflineGuard(online, viewModel::requireOnline) { enabled ->
-                    MfpButton(stringResource(if (ready.viewer.isAdmin) R.string.family_add else R.string.family_add_dependent), onClick = { navigator.navigate(MfpRoute.FamilyAdd) }, icon = MfpGlyphs.Add, large = true, enabled = enabled)
+                    MfpButton(stringResource(if (header.viewer.isAdmin) R.string.family_add else R.string.family_add_dependent), onClick = { navigator.navigate(MfpRoute.FamilyAdd) }, icon = MfpGlyphs.Add, large = true, enabled = enabled)
                 }
             }
         }) else null,
@@ -215,11 +218,13 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
             Box(Modifier.padding(top = 12.dp)) { AboutEntry() }
         }
     }
-    if (renaming && ready != null) {
+    // The dialog opens before the members arrive, so it does not leave, with what was typed, when their read fails.
+    val named = header ?: opening
+    if (renaming && named != null) {
         val renameHelp = stringResource(R.string.family_rename_help)
         NameDialog(
             title = stringResource(R.string.family_rename_title),
-            initial = ready.family.name,
+            initial = named.family.name,
             help = { renameHelp },
             busy = busy,
             error = actionError,

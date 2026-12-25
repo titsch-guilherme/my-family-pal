@@ -129,7 +129,7 @@ internal fun FoodDetailScreen(
         }) else null,
     ) {
         when (state) {
-            Load.Loading -> FoodsLoading()
+            Load.Loading -> FoodsLoading(FoodsShape.Item)
             is Load.Failed -> if (state.error.code == "food-not-found") {
                 MfpEmptyState(title = stringResource(R.string.foods_not_found), module = MfpModule.Alimentacao)
             } else {
@@ -212,17 +212,17 @@ private fun ColumnScope.DetailBody(c: FoodDetailViewModel.Content, error: Action
         Panel {
             PanelHeading(stringResource(R.string.foods_measures))
             Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                val unit = FoodsFormat.unit(f.liquid)
+                val res = LocalContext.current.resources
                 f.measures.forEach { m ->
                     MfpListItem(
                         title = stringResource(R.string.foods_measure_line, "1", FoodsFormat.measureName(m)),
-                        meta = FoodsFormat.amount(m.baseAmount, unit),
+                        meta = FoodsFormat.amount(res, m.baseAmount, f.liquid),
                         selected = c.canEdit && c.selectedId == m.measureId,
                         onClick = if (c.canEdit) ({ onChoose(m.measureId) }) else null,
                     )
                 }
                 MfpListItem(
-                    title = FoodsFormat.amount(100.0, unit),
+                    title = FoodsFormat.basis(f.liquid),
                     meta = "${FoodsFormat.num(f.per100.kcal, 0)} kcal",
                     selected = c.canEdit && c.chosen == GRAMS_100,
                     onClick = if (c.canEdit) ({ onChoose(GRAMS_100) }) else null,
@@ -234,7 +234,7 @@ private fun ColumnScope.DetailBody(c: FoodDetailViewModel.Content, error: Action
     MenuMealsPanel(f, onOpen = if (c.canEdit && !c.alreadyInFamily) onMenuMeals else null)
     val note = sourceLine(f) ?: if (f.nutrientsPer100.isEmpty()) stringResource(R.string.foods_other_nutrients_missing) else null
     Panel {
-        PanelHeading(stringResource(R.string.nutrition_facts_per, FoodsFormat.amount(100.0, FoodsFormat.unit(f.liquid))))
+        PanelHeading(stringResource(R.string.nutrition_facts_per, FoodsFormat.basis(f.liquid)))
         MfpNutritionFacts(factsRows(f), note = note)
     }
 }
@@ -291,14 +291,14 @@ internal fun BigCalories(kcal: Double, unit: String = "kcal") {
 /** Big calories of the default measure, its line, and the split (hidden when no macro has calories, RF-014 C02). */
 @Composable
 internal fun CaloriePanel(food: FoodDetail, measure: Measure?) {
-    val unit = FoodsFormat.unit(food.liquid)
+    val res = LocalContext.current.resources
     val base = measure?.baseAmount ?: 100.0
     val values = FoodRules.scale(food.per100, base)
     // "100 g" is a choice of the detail, not a measure of the food: it has no id and is said only once.
     val line = if (measure != null && measure.measureId.isNotEmpty()) {
-        stringResource(R.string.foods_measure_with_amount, stringResource(R.string.foods_measure_line, "1", FoodsFormat.measureName(measure)), FoodsFormat.amount(base, unit))
+        stringResource(R.string.foods_measure_with_amount, stringResource(R.string.foods_measure_line, "1", FoodsFormat.measureName(measure)), FoodsFormat.amount(res, base, food.liquid))
     } else {
-        FoodsFormat.amount(100.0, unit)
+        FoodsFormat.basis(food.liquid)
     }
     val s = food.split
     val caloriesLabel = stringResource(R.string.nutrition_calories)
