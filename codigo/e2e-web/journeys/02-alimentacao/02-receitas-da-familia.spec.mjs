@@ -160,6 +160,13 @@ test('[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEIT
   });
 
   await test.step('alterar a quantidade de um ingrediente recalcula a porção (RECEITA-004 C01)', async () => {
+    // The point before three digits is a thousand: 1.500 g, not 1,5 g (DEC-2011).
+    await page.getByLabel('Quanto?').fill('1.500');
+    await expect(page.getByText('1.500 g = 1.335 kcal')).toBeVisible();
+    await page.getByRole('button', { name: 'Salvar', exact: true }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Editar receita' })).toBeVisible();
+    await list(page).getByRole('button', { name: /^Bananas, cruas/ }).click();
+    await expect(page.getByLabel('Quanto?')).toHaveValue('1500');
     await page.getByLabel('Quanto?').fill('120');
     await expect(page.getByText('120 g = 107 kcal')).toBeVisible();
     await page.getByRole('button', { name: 'Salvar', exact: true }).click();
