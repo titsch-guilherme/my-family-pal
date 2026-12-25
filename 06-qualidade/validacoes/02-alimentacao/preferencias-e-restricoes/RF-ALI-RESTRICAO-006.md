@@ -55,10 +55,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Marcar ao cadastrar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-restricao-006.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Marcar ao cadastrar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliRestricao006Test.kt` | Local (JVM, Gradle) | E2 | passou |
-| C01 Marcar ao cadastrar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliRestricao006Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C01 Marcar ao cadastrar | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-restricao-006.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Marcar depois de cadastrar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-restricao-006.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Marcar depois de cadastrar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliRestricao006Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Marcar depois de cadastrar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliRestricao006Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Marcar depois de cadastrar | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-restricao-006.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Alimento do catálogo base | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-restricao-006.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Alimento do catálogo base | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliRestricao006Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C02 Alimento do catálogo base | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliRestricao006Tests.swift` | Local (swift test, macOS) | E2 | passou |

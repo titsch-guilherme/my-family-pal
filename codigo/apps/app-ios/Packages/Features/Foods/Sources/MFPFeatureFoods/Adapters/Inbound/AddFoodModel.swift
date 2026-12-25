@@ -17,6 +17,8 @@ public struct Chosen: Equatable, Sendable, Identifiable {
     public var measureName: String?
     /// Allergens of a recipe (a food's come from GetFood in "Quanto?").
     public var allergens: [String] = []
+    /// Servings a recipe makes ("rende 4 porções").
+    public var servings: Int?
 
     public var id: String { "\(kind.rawValue)#\(itemId)" }
     public var values: Macros { unitValues * quantity }
@@ -33,7 +35,7 @@ public struct Chosen: Equatable, Sendable, Identifiable {
 
     /// A recipe is chosen with 1 serving (RF-ALI-DIARIO-005 C02).
     public static func of(_ item: RecipeHit) -> Chosen {
-        Chosen(kind: .recipe, itemId: item.recipeId, name: item.name, unitValues: item.perServing, quantity: 1, measureName: "serving", allergens: item.allergens)
+        Chosen(kind: .recipe, itemId: item.recipeId, name: item.name, unitValues: item.perServing, quantity: 1, measureName: "serving", allergens: item.allergens, servings: item.servings)
     }
 
     /// A product found by its code: per 100 g (or mL), the values of the label (RF-ALI-ALIMENTO-002 C01).
@@ -75,7 +77,9 @@ public struct HowMuch: Sendable {
         let chosenId = picked.isEmpty ? initial : picked
         measureId = chosenId
         let measure = measures.first { $0.measureId == chosenId }
-        let q = DiaryFmt.parseQuantity(text)
+        // Typed in oz or fl oz for the plain measures in US, kept in g or mL (RN-ALI-ALIMENTO-011); untouched, as chosen.
+        let q = picked.isEmpty && text == Self.typedText(item) ? item.quantity
+            : DiaryFmt.parseQuantity(text).map { FoodUnits.storedQuantity($0, chosenId) }
         quantity = q
         let unitValues = food.flatMap { f in measure.map { f.per100 * ($0.baseAmount / 100) } } ?? item.unitValues
         values = unitValues * (q ?? 0)
@@ -87,6 +91,11 @@ public struct HowMuch: Sendable {
         c.measureName = measure.map { $0.name ?? $0.kind } ?? item.measureName
         chosen = c
     }
+}
+
+extension HowMuch {
+    /// The quantity of the item as the field shows it at first ("100" g, or "3,5" oz in US).
+    static func typedText(_ item: Chosen) -> String { Fmt.num(FoodUnits.typedQuantity(item.quantity, item.measureId ?? item.measureName), 2) }
 }
 
 /// The fields of "Calorias rápidas" (RF-ALI-DIARIO-007): 1 to 5.000 kcal, macros 0 to 500 g, description up to 60.
@@ -126,7 +135,7 @@ public enum Scan: Equatable, Sendable {
 
 /// RF-ALI-DIARIO-003, -004, -005, -007, -009, -011 C01, -014 C05, -017.
 @Observable @MainActor
-public final class AddFoodModel: FoodsCommandModel {
+public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
     public enum Tab: Int, CaseIterable, Sendable { case recent, favorites, chosen }
 
     public struct Search: Equatable, Sendable { public let foods: [FoodSummary], recipes: [RecipeHit] }
@@ -136,9 +145,11 @@ public final class AddFoodModel: FoodsCommandModel {
         public let memberId: String
         public let date: DiaryDay
         public var meal: Meal
-        public let diary: FoodDiary
+        public var diary: FoodDiary
         public var quick = RecentAndFavorites(recent: [], favorites: [])
         public var excluded: [String] = []
+        /// The member's restrictions, for "atenção à intolerância à lactose" (DEC-740).
+        public var restrictions: [String] = []
         public var text = ""
         public var search: Load<Search>?
         public var tab: Tab = .recent
@@ -152,10 +163,17 @@ public final class AddFoodModel: FoodsCommandModel {
         public func isChosen(_ key: String) -> Bool { chosen.contains { $0.id == key } }
         public func current(_ c: Chosen) -> Chosen { chosen.first { $0.id == c.id } ?? c }
         public func isFavorite(_ key: String) -> Bool { quick.favorites.contains { $0.id == key } }
+        /// DEC-742: in each group of the search, the member's favorites come first, then the order of the search (by name).
+        public func favoritesFirst(_ foods: [FoodSummary]) -> [FoodSummary] {
+            foods.filter { isFavorite(current(.of($0)).id) } + foods.filter { !isFavorite(current(.of($0)).id) }
+        }
+        public func favoritesFirst(_ recipes: [RecipeHit]) -> [RecipeHit] {
+            recipes.filter { isFavorite(current(.of($0)).id) } + recipes.filter { !isFavorite(current(.of($0)).id) }
+        }
 
         public static func == (a: State, b: State) -> Bool {
             a.context == b.context && a.memberId == b.memberId && a.date == b.date && a.meal == b.meal && a.diary == b.diary && a.quick == b.quick
-                && a.excluded == b.excluded && a.text == b.text && a.search == b.search && a.tab == b.tab && a.chosen == b.chosen && a.scan == b.scan
+                && a.excluded == b.excluded && a.restrictions == b.restrictions && a.text == b.text && a.search == b.search && a.tab == b.tab && a.chosen == b.chosen && a.scan == b.scan
                 && a.found?.foodId == b.found?.foodId && a.found?.code == b.found?.code
         }
     }
@@ -165,8 +183,11 @@ public final class AddFoodModel: FoodsCommandModel {
     public private(set) var detailFood: FoodDetail?
     /// "Quanto?" to open: the product found by its code, or the recipe of "Registrar no diário" (RF-ALI-RECEITA-002).
     public var opening: Chosen?
-    /// Set once the items are logged: the view goes back to the diary, which says what was logged.
+    /// Set once items are logged.
     public private(set) var done = false
+    /// How many times items were logged here: the person stays to add more (prototype AdicionarAlimento `registrado`)
+    /// and the view says what was logged, with "Ver diário".
+    public private(set) var logs = 0
     /// Waits between searches while typing (300 ms; tests set 0).
     public var debounce: Duration = .milliseconds(300)
     /// Waits between lookups of a code just registered (eventual consistency; tests set 0).
@@ -202,7 +223,7 @@ public final class AddFoodModel: FoodsCommandModel {
             let diary = try await useCases.day(context, member: member, date: day)
             state = .ready(State(context: context, memberId: member, date: day, meal: meal ?? Meal.ofHour(useCases.now(), date: day), diary: diary))
             await refreshQuick()
-            if let r = try? await useCases.restrictions(context, member: member) { update { $0.excluded = r.excludedAllergens } }
+            if let r = try? await useCases.restrictions(context, member: member) { update { $0.excluded = r.excludedAllergens; $0.restrictions = r.restrictions } }
             if let recipeId, !recipeId.isEmpty, let recipe = try? await useCases.recipe(context, recipeId) { opening = .of(recipe) }
         } catch {
             state = .failed(asFoodsError(error))
@@ -281,7 +302,7 @@ public final class AddFoodModel: FoodsCommandModel {
     public func log(_ items: [Chosen], quickName: String? = nil) async {
         guard let s = current else { return }
         if await run({ try await useCases.log(s.context, member: s.memberId, date: s.date, meal: s.meal, items: items.map(\.logItem)) }) {
-            finish(s, count: items.count, name: items.count == 1 ? items[0].name : quickName)
+            await finish(s, count: items.count, name: items.count == 1 ? items[0].name : quickName, logged: items.map(\.id))
         }
     }
 
@@ -289,13 +310,23 @@ public final class AddFoodModel: FoodsCommandModel {
     public func logQuick(_ values: Macros, name: String?, defaultName: String) async {
         guard let s = current else { return }
         if await run({ try await useCases.log(s.context, member: s.memberId, date: s.date, meal: s.meal, items: [.quick(values: values, name: name)]) }) {
-            finish(s, count: 1, name: name ?? defaultName)
+            await finish(s, count: 1, name: name ?? defaultName, logged: [])
         }
     }
 
-    private func finish(_ s: State, count: Int, name: String?) {
+    private func finish(_ s: State, count: Int, name: String?, logged: [String]) async {
         changes.changed(.logged(count: count, name: name, meal: s.meal))
+        // Before the reads: what was logged leaves the chosen list and "Quanto?" closes at once, so a second tap on
+        // "Registrar" while the day is read again has nothing to log twice (review of PR 402, as the Android does).
+        update { st in
+            st.chosen.removeAll { logged.contains($0.id) }
+            st.tab = .recent; st.text = ""; st.search = nil; st.scan = nil; st.found = nil
+        }
         done = true
+        logs += 1
+        let diary = try? await useCases.day(s.context, member: s.memberId, date: s.date)
+        if let diary { update { $0.diary = diary } }
+        await refreshQuick()
     }
 
     // MARK: Barcode reader

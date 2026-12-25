@@ -6255,6 +6255,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -7232,6 +7233,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
@@ -7241,6 +7243,7 @@
       "pt-BR": "Registrar tudo",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
@@ -7253,6 +7256,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
@@ -7266,6 +7270,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
@@ -7275,6 +7280,7 @@
       "pt-BR": "Informe de 0,25 a 3 porções, de 0,25 em 0,25.",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
@@ -7284,6 +7290,7 @@
       "pt-BR": "Trocar",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
@@ -7296,6 +7303,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
@@ -7305,6 +7313,7 @@
       "pt-BR": "Quantidade sugerida para manter as calorias. Você pode mudar.",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
@@ -7820,6 +7829,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Calcular meta com o objetivo de peso ativo (RF-ALI-MACRO-010 C03, DIV-232): mostra o alvo que veio da saúde; goal como em goals.defaultNameReach."
@@ -9286,7 +9296,8 @@
         "android:menu",
         "web:foods",
         "web:recipes",
-        "web:menu"
+        "web:menu",
+        "ios:foods"
       ],
       "nota": "Onças: quantidade de alimento sólido no sistema dos EUA (RN-ALI-ALIMENTO-011, RN-IDF-MEMBRO-019)."
     },
@@ -9298,7 +9309,8 @@
         "android:menu",
         "web:foods",
         "web:recipes",
-        "web:menu"
+        "web:menu",
+        "ios:foods"
       ],
       "nota": "Onças fluidas: quantidade de líquido no sistema dos EUA (RN-ALI-ALIMENTO-011, RN-IDF-MEMBRO-019)."
     },
@@ -9310,7 +9322,8 @@
         "android:menu",
         "web:foods",
         "web:recipes",
-        "web:menu"
+        "web:menu",
+        "ios:foods"
       ],
       "nota": "Nome da medida universal de massa no sistema dos EUA, na lista de medidas (no métrico, gramas)."
     },
@@ -9322,7 +9335,8 @@
         "android:menu",
         "web:foods",
         "web:recipes",
-        "web:menu"
+        "web:menu",
+        "ios:foods"
       ],
       "nota": "Nome da medida universal de volume no sistema dos EUA, na lista de medidas (no métrico, mililitros)."
     },
@@ -15367,6 +15381,7 @@
       "pt-BR": "Fechar aviso",
       "destinos": [
         "android:menu",
+        "ios:menu",
         "web:menu"
       ],
       "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). O iPhone entra no PR dele."
@@ -15379,6 +15394,7 @@
       ],
       "destinos": [
         "android:menu",
+        "ios:menu",
         "web:menu"
       ],
       "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). O iPhone entra no PR dele."
@@ -15388,6 +15404,7 @@
       "pt-BR": "Mais 1 aviso",
       "destinos": [
         "android:menu",
+        "ios:menu",
         "web:menu"
       ],
       "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). O iPhone entra no PR dele."
@@ -15397,6 +15414,7 @@
       "pt-BR": "Mostrar menos",
       "destinos": [
         "android:menu",
+        "ios:menu",
         "web:menu"
       ],
       "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). O iPhone entra no PR dele."
@@ -16286,7 +16304,8 @@
         "android:goals",
         "ios:goals",
         "web:goals",
-        "web:foods"
+        "web:foods",
+        "ios:foods"
       ],
       "nota": "Unidade de massa no sistema métrico (ART-MEDIDAS)."
     },
@@ -16302,6 +16321,7 @@
         "ios:goals",
         "web:goals",
         "web:foods",
+        "ios:foods",
         "web:assistant"
       ],
       "nota": "Libras: carga e peso corporal em lb (RN-SAU-EXECUCAO-016, RN-SAU-PROGRESSO-012)."
@@ -21059,7 +21079,8 @@
         "android:goals",
         "ios:goals",
         "web:foods",
-        "web:goals"
+        "web:goals",
+        "ios:foods"
       ],
       "nota": "Nome sugerido para objetivo de peso. Valor já formatado com a unidade de exibição (kg ou lb; cm ou in), a partir do valor em SI (ART-MEDIDAS, PQ-147)."
     },
@@ -22312,7 +22333,8 @@
         "android:goals",
         "ios:goals",
         "web:foods",
-        "web:goals"
+        "web:goals",
+        "ios:foods"
       ]
     },
     "assessment.male": {
@@ -22323,7 +22345,8 @@
         "android:goals",
         "ios:goals",
         "web:foods",
-        "web:goals"
+        "web:goals",
+        "ios:foods"
       ]
     },
     "assessment.female": {
@@ -22334,7 +22357,8 @@
         "android:goals",
         "ios:goals",
         "web:foods",
-        "web:goals"
+        "web:goals",
+        "ios:foods"
       ]
     },
     "assessment.birthDate": {
@@ -22345,7 +22369,8 @@
         "android:goals",
         "ios:goals",
         "web:foods",
-        "web:goals"
+        "web:goals",
+        "ios:foods"
       ]
     },
     "assessment.errorUnder18": {
@@ -24561,6 +24586,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24569,6 +24595,7 @@
       "pt-BR": "Vira um registro de peso na área de saúde.",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24580,6 +24607,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24588,6 +24616,7 @@
       "pt-BR": "Cria o objetivo de peso na área de saúde.",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24601,6 +24630,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24609,6 +24639,7 @@
       "pt-BR": "Gasto em repouso (kcal por dia)",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24617,6 +24648,7 @@
       "pt-BR": "Para a conta pelo perfil, o app precisa de altura, sexo e data de nascimento. O que você informar aqui fica no seu perfil de saúde.",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24625,6 +24657,7 @@
       "pt-BR": "Altura (cm)",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24633,6 +24666,7 @@
       "pt-BR": "Sem esses dados, o cálculo não é feito. A meta manual continua disponível.",
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24647,6 +24681,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24666,6 +24701,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24677,6 +24713,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24689,6 +24726,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24701,6 +24739,7 @@
       ],
       "destinos": [
         "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
