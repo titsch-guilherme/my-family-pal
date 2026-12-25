@@ -188,4 +188,21 @@ class RfAliAlimento011UnidadesTest : FoodsScreenTest() {
         assertEquals("", s.valueOf("Porção do rótulo, oz"))
         assertEquals("Biscoito de polvilho", s.valueOf("Nome"))
     }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-011) C02 Unidade imperial - a preferência que chega com a escolha do ingrediente aberta limpa a porção digitada`() {
+        UnitsInUse.set(UnitChoice.International)
+        s.form()
+        s.click("Por porção do rótulo")
+        s.fill(compose, "Porção do rótulo, g", "30")
+        s.click("Pelos ingredientes")
+        s.click("Adicionar ingrediente")
+        imperialArrives()
+        s.type("Buscar alimento", "Açúcar")
+        s.clickLast("Açúcar")
+        s.type("Quanto?", "10")
+        s.click("Adicionar")
+        s.click("Por porção do rótulo")
+        assertEquals("", s.valueOf("Porção do rótulo, oz"))
+    }
 }

@@ -56,12 +56,13 @@ fun FoodFormRoute(foodId: String?, viewModel: FoodFormViewModel = hiltViewModel(
     val snackbar = remember { SnackbarHostState() }
     val step by viewModel.picker.state.collectAsStateWithLifecycle()
     CollectEffects(viewModel.effects, snackbar)
+    // Before the picker: the units may change with it open.
+    OnUnitsChange(FoodUnits.us) { viewModel.edit { it.copy(servingAmount = "") } }
     step?.let { s ->
         val chosen = (state as? Load.Ready)?.value?.form?.ingredients.orEmpty().map { it.foodId }.toSet()
         FoodPickerScreens(s, viewModel.picker, stringResource(R.string.recipes_ingredient), chosen, snackbar, onDone = viewModel::ingredientChosen)
         return
     }
-    OnUnitsChange(FoodUnits.us) { viewModel.edit { it.copy(servingAmount = "") } }
     FoodFormScreen(foodId != null, state, busy, error, snackbar, viewModel::edit, viewModel::addIngredient, viewModel::save)
 }
 

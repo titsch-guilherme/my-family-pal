@@ -44,6 +44,9 @@ import com.myfamilypal.feature.foods.domain.RecipeHit
 
 private const val SERVING = "serving"
 
+/** The most the service takes, as kept (CMD-LogPlannedMeal): the suggestion of a food with almost no calories may pass it. */
+private const val MAX_QUANTITY = 10_000.0
+
 /** One item "Registrar tudo" sends: [servings] when it is not the planned portion, or what was eaten instead. */
 data class PlannedRecord(val name: String, val amount: String, val servings: Double? = null, val replacement: LogItem? = null)
 
@@ -60,7 +63,7 @@ private data class Line(val plan: PlannedMeal, val quantity: String, val amount:
     val name get() = swap?.name ?: plan.recipeName
     private val kcalPerUnit get() = if (swap != null) swap.kcalPer[measureId] ?: 0.0 else if (plan.portion > 0) plan.kcal / plan.portion else 0.0
     val kcal get() = kcalPerUnit * (amount ?: 0.0)
-    val valid get() = if (swap != null) amount != null else DiaryRules.validServings(amount)
+    val valid get() = if (swap != null) amount != null && amount <= MAX_QUANTITY else DiaryRules.validServings(amount)
 
     fun typed(text: String) = copy(quantity = text, amount = DiaryFormat.parseQuantity(text)?.let { FoodUnits.storedQuantity(it, measureId) })
 
