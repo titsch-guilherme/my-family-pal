@@ -107,6 +107,9 @@ enum class WeekPosition { Earlier, Past, Current, Next, Later }
 /** Warning codes of the service (DEC-104), parsed. */
 sealed interface MenuWarning {
     data object NoTargets : MenuWarning
+
+    /** The member's target changed after the draft was planned (RN-ALI-MACRO-009). */
+    data class TargetChanged(val memberId: String) : MenuWarning
     data class NoRecipes(val meal: Meal) : MenuWarning
     data object RepeatedRecipes : MenuWarning
     data class Restrictions(val codes: List<String>) : MenuWarning
@@ -142,6 +145,7 @@ object MenuRules {
 
     fun parseWarning(code: String): MenuWarning? = when {
         code == "no-targets" -> MenuWarning.NoTargets
+        code.startsWith("targets-changed:") -> code.removePrefix("targets-changed:").takeIf { it.isNotEmpty() }?.let { MenuWarning.TargetChanged(it) }
         code == "repeated-recipes" -> MenuWarning.RepeatedRecipes
         code.startsWith("no-recipes:") -> Meal.of(code.removePrefix("no-recipes:"))?.let { MenuWarning.NoRecipes(it) }
         code.startsWith("restrictions:") -> MenuWarning.Restrictions(code.removePrefix("restrictions:").split(',').filter { it.isNotEmpty() })

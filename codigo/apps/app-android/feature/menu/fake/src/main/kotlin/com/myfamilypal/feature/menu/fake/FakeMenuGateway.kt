@@ -312,7 +312,7 @@ class FakeMenuGateway(val state: FakeMenuState = FakeMenuState()) : MenuGateway 
         val monday = MenuRules.mondayOf(weekStart)
         val dismissed = state.dismissedWarnings[monday]?.get(self()).orEmpty()
         val menu = state.menus[monday]?.let { m -> m.copy(warnings = m.warnings - dismissed) }
-        if (menu == null || state.persona != FakeMenuPersona.Dependent) menu else menu.copy(coverage = emptyList(), warnings = menu.warnings.filterNot { it.startsWith("coverage:") })
+        if (menu == null || state.persona != FakeMenuPersona.Dependent) menu else menu.copy(coverage = emptyList(), warnings = menu.warnings.filterNot { it.startsWith("coverage:") || (it.startsWith("targets-changed:") && it != "targets-changed:lia") })
     }
 
     override suspend fun generateMenu(familyId: String, weekStart: LocalDate, replaceExisting: Boolean, includeLateSnack: Boolean) = call {

@@ -133,6 +133,8 @@
     <string name="menu_no_menu_today">Ainda não há cardápio para hoje.</string>
     <string name="menu_open_week">Ver a semana</string>
     <string name="menu_today_menu">Cardápio de hoje</string>
+    <string name="menu_target_changed_title">A meta de %1$s mudou</string>
+    <string name="menu_target_changed_body">As porções deste rascunho usam a meta anterior. Gere o cardápio de novo para usar a nova.</string>
     <string name="menu_target_not_met_title">Meta de %1$s de %2$s não atendida</string>
     <string name="menu_target_not_met_body">A meta de %1$s de %2$s ficou em %3$s%% em %4$s.</string>
     <string name="menu_target_not_met_hint">Cadastre mais receitas ou ajuste a meta.</string>

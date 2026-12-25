@@ -133,6 +133,8 @@
     <string name="menu_no_menu_today">There is no menu for today yet.</string>
     <string name="menu_open_week">See the week</string>
     <string name="menu_today_menu">Today\'s menu</string>
+    <string name="menu_target_changed_title">%1$s\'s target changed</string>
+    <string name="menu_target_changed_body">The servings in this draft use the previous target. Generate the menu again to use the new one.</string>
     <string name="menu_target_not_met_title">%2$s\'s %1$s target not met</string>
     <string name="menu_target_not_met_body">%2$s\'s %1$s target was at %3$s%% on %4$s.</string>
     <string name="menu_target_not_met_hint">Add more recipes or adjust the target.</string>
