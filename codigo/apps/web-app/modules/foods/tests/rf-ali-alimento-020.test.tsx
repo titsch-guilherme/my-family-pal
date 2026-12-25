@@ -65,6 +65,7 @@ describe('RF-ALI-ALIMENTO-020 Usar um produto de marca do Open Food Facts', () =
     await renderFoods('/foods/off-00078000000017', { state });
     await heading(BAR);
     expect(screen.getByText('Alérgenos não informados')).toBeTruthy();
+    expect(document.querySelector('.mfp-nutri-chips')).toBeNull(); // no badge to show, so no empty row either
   });
 
   it('[RF-ALI-ALIMENTO-020] C03 a cópia não ganha selo de dieta que a embalagem não confirma', async () => {
