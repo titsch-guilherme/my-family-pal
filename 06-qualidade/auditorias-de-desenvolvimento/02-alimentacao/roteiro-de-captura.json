@@ -519,10 +519,12 @@
    ],
    "descricao": "Alimento líquido em fl oz, com o app em inglês sem escolha de unidades (sistema dos EUA, RN-IDF-MEMBRO-018)",
    "plataformas": [
-    "web"
+    "web",
+    "and"
    ],
    "so_evidencia": [
-    "web"
+    "web",
+    "and"
    ],
    "web": {
     "rota": "diary/add?meal=afternoon_snack",
