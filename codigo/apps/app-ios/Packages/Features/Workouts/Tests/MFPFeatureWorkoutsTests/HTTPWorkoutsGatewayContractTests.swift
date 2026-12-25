@@ -115,7 +115,9 @@ import Testing
 
     @Test("[RF-SAU-TREINO-007] C04 the quick log sent again does not reuse the session id as the idempotency key")
     func quickLogKeys() async throws {
-        let (gw, t) = gateway(Self.routes())
+        let t = RoutedTransport(Self.routes())
+        let client = APIClient(baseURL: URL(string: "https://api.example.test")!, transport: t, middlewares: [IdempotencyKeyMiddleware()])
+        let gw = HTTPWorkoutsGateway(client: client, timeZone: { TimeZone(identifier: "America/Sao_Paulo")! })
         for minutes in [62, 40] {
             try await gw.logSession(QuickLog(sessionId: "s-quick", memberId: World.g, workoutId: "w-1", performedAt: at(12, 8, 8, 14), durationMinutes: minutes))
         }
