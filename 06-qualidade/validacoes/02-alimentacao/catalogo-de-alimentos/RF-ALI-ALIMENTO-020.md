@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alim
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
 rf: RF-ALI-ALIMENTO-020
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # Validação — RF-ALI-ALIMENTO-020 Usar um produto de marca do Open Food Facts
@@ -33,7 +33,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/nutrition/queries/LookupFoodByBarcode.v1.json` | `986eab8274f2b607` | E1 |
 | Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `a656e74fefed95c9` | E1 |
 | Tela | `alimentacao/AdicionarAlimento` | `abb8ffcd6f04b711` | E1 |
-| Tela | `alimentacao/Alimentos` | `b02ff1dfa0b29eab` | E1 |
+| Tela | `alimentacao/Alimentos` | `93d74113a7a1614b` | E3 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E1 |
@@ -86,6 +86,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `1aa29d300` | Local (Vitest) | passou | PR #636, da carga e do serviço; suítes inteiras do `servico-alimentacao`: 265 testes no command-side e 272 no query-side |
 | E2 | 2026-12-24 | `468e50c78` | Local (Vitest) | passou | PR #636, na revisão, com a marca escrita com uma palavra de ligação; suítes inteiras do `servico-alimentacao` |
+| E3 | 2026-12-25 | `f247cec08` | Local (Vitest) | passou | revisão do PR titsch-guilherme/my-family-pal#655, na nuvem, junto com a main do PR 636: suítes inteiras do `servico-alimentacao` (357 testes no command-side e 320 no query-side) |
 
 ## 3. RNF verificados junto
 
@@ -99,6 +100,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-24 | validação inicial | C01, C02, C03, C04, C05, C06, C07 | — | E1 |
+| V2 | 2026-12-25 | Tela `alimentacao/Alimentos` b02ff1df→93d74113 | — | C01: o protótipo só mudou o formulário do alimento composto (DEC-1675), sem mudar os estados deste RF; C02: o protótipo só mudou o formulário do alimento composto (DEC-1675), sem mudar os estados deste RF; C03: o protótipo só mudou o formulário do alimento composto (DEC-1675), sem mudar os estados deste RF | E3 |
 
 ## 5. Critérios retirados
 

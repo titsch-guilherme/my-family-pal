@@ -15,7 +15,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-alimenta
 - **Ler a própria escrita** (ADR-0078, DEC-900): `read-scopes.json` diz os tipos de documento que cada query lê; toda query aceita `versions` e a de um item aceita `minVersion`.
 - **Eventos** (`events/<Nome>.v1.json`): campo `data` do envelope CloudEvents 1.0 (`type` = `mfp.nutrition.<Nome>.v1`), **sem** valores nutricionais, nomes de alimentos, metas nem restrições (dado de saúde, `RNF-PRIV-004`).
 - Unidades: valores por 100 g (sólido) ou 100 mL (líquido); quantidades na medida escolhida, convertidas pelo serviço (ADR-0047).
-- Validação: os 69 schemas passam no `check_schema` do draft 2020-12 (jsonschema, Python); compilar no Ajv 2020 do `@mfp/service-kit` quando o serviço for criado.
+- Validação: os 71 schemas passam no `check_schema` do draft 2020-12 (jsonschema, Python); compilar no Ajv 2020 do `@mfp/service-kit` quando o serviço for criado.
 
 | Contrato | O que faz | Ferramenta do assistente | Requisitos |
 |---|---|---|---|
@@ -40,6 +40,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-alimenta
 | [`CMD-SetFoodMenuMeals`](commands/SetFoodMenuMeals.v1.json) | Marca em quais refeições o cardápio gerado pode usar um alimento, da família ou do catálogo base; o do catálogo base continua sem cópia na família. | não exposto | RF-ALI-ALIMENTO-019 |
 | [`CMD-SetMemberMacroTargets`](commands/SetMemberMacroTargets.v1.json) | Define ou altera a meta diária do membro, em gramas ou por calorias e %; guarda a versão com autor e origem. | set_member_macro_targets | RF-ALI-MACRO-001, RF-ALI-MACRO-002, RF-ALI-MACRO-004, RF-ALI-MACRO-006, RF-ALI-MACRO-009, RF-ALI-MACRO-011 |
 | [`CMD-DeleteMemberMacroTargets`](commands/DeleteMemberMacroTargets.v1.json) | Remove a meta do membro; ele sai do cálculo de porções e das faixas do diário. | delete_member_macro_targets | RF-ALI-MACRO-005 |
+| [`CMD-SetDailyFood`](commands/SetDailyFood.v1.json) | Põe, altera ou tira um alimento do dia a dia de um membro com meta: o que ele come todo dia fora das refeições do cardápio, que o cardápio desconta da meta. | não exposto | RF-ALI-MACRO-013 |
 | [`CMD-LogFood`](commands/LogFood.v1.json) | Registra um ou vários itens (até 20) numa refeição do diário de um dia (hoje ou passado), com os valores congelados. | log_food | RF-ALI-DIARIO-003, RF-ALI-DIARIO-004, RF-ALI-DIARIO-005, RF-ALI-DIARIO-007, RF-ALI-DIARIO-015, RF-ALI-DIARIO-017 |
 | [`CMD-LogPlannedMeal`](commands/LogPlannedMeal.v1.json) | "Comi o planejado": registra a refeição do cardápio com a porção do membro. | log_planned_meal | RF-ALI-DIARIO-006 |
 | [`CMD-UpdateDiaryEntry`](commands/UpdateDiaryEntry.v1.json) | Muda quantidade, medida ou refeição de um registro do diário. | update_diary_entry | RF-ALI-DIARIO-008 |
@@ -62,7 +63,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-alimenta
 | [`QRY-SearchFoods`](queries/SearchFoods.v1.json) | Busca nos catálogos base e da família por nome ou marca, com filtro de categoria; mostra o selo de verificado. | search_foods | RF-ALI-ALIMENTO-001, RF-ALI-ALIMENTO-012, RF-ALI-ALIMENTO-015 |
 | [`QRY-GetFood`](queries/GetFood.v1.json) | Alimento com valores por 100 g/mL, medidas, nutrientes, distribuição das calorias por macro, categoria, alérgenos e selo. | get_food | RF-ALI-ALIMENTO-003, RF-ALI-ALIMENTO-010, RF-ALI-ALIMENTO-011, RF-ALI-ALIMENTO-013, RF-ALI-ALIMENTO-014, RF-ALI-ALIMENTO-015, RF-ALI-ALIMENTO-018, RF-ALI-ALIMENTO-019 |
 | [`QRY-LookupFoodByBarcode`](queries/LookupFoodByBarcode.v1.json) | Procura um produto pelo código (EAN/UPC) no catálogo da família e no base. | lookup_food_by_barcode | RF-ALI-ALIMENTO-002, RF-ALI-ALIMENTO-008, RF-ALI-DIARIO-004 |
-| [`QRY-GetMemberMacroTargets`](queries/GetMemberMacroTargets.v1.json) | Meta do membro (gramas, calorias, % e origem), aviso de meta sugerida antiga e, se pedido, o histórico de versões. | get_member_macro_targets | RF-ALI-MACRO-003, RF-ALI-MACRO-007, RF-ALI-MACRO-008, RF-ALI-MACRO-012 |
+| [`QRY-GetMemberMacroTargets`](queries/GetMemberMacroTargets.v1.json) | Meta do membro (gramas, calorias, % e origem), aviso de meta sugerida antiga e, se pedido, o histórico de versões. | get_member_macro_targets | RF-ALI-MACRO-003, RF-ALI-MACRO-007, RF-ALI-MACRO-008, RF-ALI-MACRO-012, RF-ALI-MACRO-013 |
 | [`QRY-CalculateSuggestedMacroTargets`](queries/CalculateSuggestedMacroTargets.v1.json) | Calcula a meta sugerida de um adulto (Mifflin-St Jeor × atividade, ajuste pelo ritmo, piso por sexo) e mostra a conta; não grava nada. | calculate_suggested_macro_targets | RF-ALI-MACRO-010, RF-ALI-MACRO-012 |
 | [`QRY-GetFoodDiary`](queries/GetFoodDiary.v1.json) | Diário do membro num dia: registros por refeição, totais, restante, macros, faixas por refeição com situação e nutrientes (parciais marcados). | get_food_diary | RF-ALI-DIARIO-001, RF-ALI-DIARIO-002, RF-ALI-DIARIO-011, RF-ALI-DIARIO-012, RF-ALI-DIARIO-013, RF-ALI-DIARIO-014, RF-ALI-DIARIO-016, RF-ALI-ALIMENTO-019 |
 | [`QRY-ListRecentAndFavoriteItems`](queries/ListRecentAndFavoriteItems.v1.json) | Recentes do membro (até 20, últimos 30 dias, com a última quantidade) e favoritos da família, para a busca do diário. | não exposto | RF-ALI-DIARIO-009, RF-ALI-DIARIO-017 |
@@ -82,6 +83,7 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-alimenta
 | [`EVT-FoodMenuMealsSet`](events/FoodMenuMealsSet.v1.json) | Refeições em que o cardápio pode usar um alimento marcadas ou desmarcadas pela família. | não exposto | RF-ALI-ALIMENTO-019 |
 | [`EVT-MacroTargetsSet`](events/MacroTargetsSet.v1.json) | Meta do membro definida ou alterada (sem os valores: só a referência e a origem). | não exposto | RF-ALI-MACRO-001, RF-ALI-MACRO-004, RF-ALI-MACRO-009 |
 | [`EVT-MacroTargetsDeleted`](events/MacroTargetsDeleted.v1.json) | Meta do membro removida. | não exposto | RF-ALI-MACRO-005 |
+| [`EVT-DailyFoodSet`](events/DailyFoodSet.v1.json) | Alimentos do dia a dia de um membro alterados. | não exposto | RF-ALI-MACRO-013 |
 | [`EVT-DiaryEntriesLogged`](events/DiaryEntriesLogged.v1.json) | Registros entraram no diário (sem valores nem nomes de alimentos). | não exposto | RF-ALI-DIARIO-003, RF-ALI-DIARIO-006, RF-ALI-DIARIO-010 |
 | [`EVT-DiaryEntryUpdated`](events/DiaryEntryUpdated.v1.json) | Registro do diário alterado. | não exposto | RF-ALI-DIARIO-008 |
 | [`EVT-DiaryEntryDeleted`](events/DiaryEntryDeleted.v1.json) | Registro do diário removido. | não exposto | RF-ALI-DIARIO-008 |
