@@ -12,7 +12,8 @@ export interface TimelineEvent {
   readonly name: string;
   readonly who: { readonly kind: 'person' | 'assistant' | 'team' | 'system'; /** `null` for who is no longer in the family. */ readonly name: string | null };
   readonly channel: EventChannel | null;
-  readonly memberId: string | null;
+  /** The member it is about, while in the family. */
+  readonly memberName: string | null;
   /** Why the team did it. */
   readonly reason: string | null;
 }
