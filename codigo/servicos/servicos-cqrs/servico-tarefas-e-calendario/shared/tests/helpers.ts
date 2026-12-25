@@ -22,6 +22,7 @@ export const series = (patch: Partial<TaskSeries>): TaskSeries => ({
   dayParts: [],
   recurrence: null,
   endsBefore: null,
+  follows: null,
   chain: null,
   reminder: false,
   stars: 0,

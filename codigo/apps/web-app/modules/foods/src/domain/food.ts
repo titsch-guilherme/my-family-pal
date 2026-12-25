@@ -57,6 +57,7 @@ export interface FoodPage {
 }
 
 /** Ingredient of a composite food: a food in one of its measures, with its values. */
+/** A food with an amount: an ingredient of a composite food, or a daily food. */
 export interface FoodIngredient {
   readonly foodId: string;
   readonly measureId: string;
