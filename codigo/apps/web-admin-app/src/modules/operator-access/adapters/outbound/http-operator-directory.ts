@@ -10,6 +10,7 @@ interface AdminGetMyOperatorDto {
     readonly email: string;
     readonly roles: readonly OperatorRole[];
     readonly status: 'invited' | 'active' | 'deactivated';
+    readonly factors: { readonly passkeys: number };
   };
   readonly sessionExpiresAt: string;
 }
@@ -24,8 +25,8 @@ export function createHttpOperatorDirectory(http: HttpClient): OperatorDirectory
           ...(options?.signal ? { signal: options.signal } : {}),
         });
         if (operator.status !== 'active') return { status: 'inactive' };
-        const { operatorId: id, name, email, roles } = operator;
-        return { status: 'active', operator: { id, name, email, roles, sessionExpiresAt: new Date(sessionExpiresAt) } };
+        const { operatorId: id, name, email, roles, factors } = operator;
+        return { status: 'active', operator: { id, name, email, roles, sessionExpiresAt: new Date(sessionExpiresAt), hasPasskey: factors.passkeys > 0 } };
       } catch (error) {
         if (error instanceof HttpError && error.status === 401) return { status: 'unauthenticated' };
         if (error instanceof HttpError && error.status === 403) return { status: 'inactive' };

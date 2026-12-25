@@ -5,7 +5,7 @@
   "itens": {
     "TELA:Busca": "9b8e191e457bf4fb",
     "TELA:Catalogo": "af71bcc9588d1375",
-    "TELA:Entrar": "ff5fc097ed875b9f",
+    "TELA:Entrar": "a9fc864af0d7113d",
     "TELA:FichaFamilia": "221e9bcaa51beee1",
     "TELA:FichaUsuario": "fd40ed3c977efed5",
     "TELA:Lotes": "c1ad74388587549b",
@@ -303,7 +303,6 @@
     "TEXTO:opsLogin.backToPasskey": "9f707ea55d6d9475",
     "TEXTO:opsLogin.backup": "fbac72af56b60df2",
     "TEXTO:opsLogin.backupOptions": "fc63819d170c6539",
-    "TEXTO:opsLogin.backupRequired": "65a7c178eff4cb9d",
     "TEXTO:opsLogin.client": "730669e3ce6b80ed",
     "TEXTO:opsLogin.clientBody": "d085c463e6c207dd",
     "TEXTO:opsLogin.clientNote": "c7b2011f71814733",
@@ -314,7 +313,7 @@
     "TEXTO:opsLogin.codeInvalid": "10b96de791b87b82",
     "TEXTO:opsLogin.codeTitle": "5ac184e3eda440d3",
     "TEXTO:opsLogin.createPasskey": "c8f13c1bae4206cf",
-    "TEXTO:opsLogin.createPasskeyBody": "35891d0e28247213",
+    "TEXTO:opsLogin.createPasskeyBody": "a059d9c9e13113f4",
     "TEXTO:opsLogin.createPasskeyTitle": "c8a9deefdb575f90",
     "TEXTO:opsLogin.expiredBody": "2bd16620b85a2eef",
     "TEXTO:opsLogin.expiredTitle": "5f0146383e7e7855",
@@ -579,7 +578,7 @@
     "TEXTO:opsUser.unblockedDone": "95da7d5ccab76ecd",
     "TEXTO:opsUser.who": "f4db6382af0e9d10",
     "DADOS": "7d9392d50c0a88ed",
-    "ROTEIRO": "3f08676855611b42",
+    "ROTEIRO": "993ec8f9b08f1d5b",
     "TEXTO:ops.checkingSession": "d9724679517030de",
     "TEXTO:ops.finishingSignIn": "23201bdc45c4b663",
     "TEXTO:ops.notFoundBody": "26027df98bb3b0b8",
@@ -620,6 +619,7 @@
     "TEXTO:opsAudit.opSearchAuditLog": "1b68d0176c6984b7",
     "TEXTO:opsAudit.opSignOutEverywhere": "33ca4cc21d5e2778",
     "TEXTO:opsAudit.refused": "3acb76bec8bdf3d8",
+    "TEXTO:opsLogin.passkeyRequired": "7e2920c93b66a352",
     "TEXTO:opsLogin.approvalGoneBody": "b2a8538a64909371",
     "TEXTO:opsLogin.approvalGoneTitle": "e93c49a4c0f54348",
     "TEXTO:opsLogin.approvalRefusedBody": "f02204aba47421c9",
@@ -2703,6 +2703,51 @@
       "para": "cc1bf30d184c4c53"
     },
     {
+      "item": "TEXTO:opsLogin.createPasskeyBody",
+      "classe": "decisao",
+      "ref": "DEC-1210",
+      "em": "2026-12-24T14:13:58",
+      "sha": "d3eaa721e",
+      "de": "35891d0e28247213",
+      "para": "a059d9c9e13113f4"
+    },
+    {
+      "item": "TEXTO:opsLogin.passkeyRequired",
+      "classe": "decisao",
+      "ref": "DEC-1210",
+      "em": "2026-12-24T14:14:00",
+      "sha": "d3eaa721e",
+      "de": "",
+      "para": "7e2920c93b66a352"
+    },
+    {
+      "item": "TEXTO:opsLogin.backupRequired",
+      "classe": "decisao",
+      "ref": "DEC-1210",
+      "em": "2026-12-24T14:14:01",
+      "sha": "d3eaa721e",
+      "de": "65a7c178eff4cb9d",
+      "para": ""
+    },
+    {
+      "item": "TELA:Entrar",
+      "classe": "decisao",
+      "ref": "DEC-1210",
+      "em": "2026-12-24T14:14:03",
+      "sha": "d3eaa721e",
+      "de": "4aa8c8c0fc2ed122",
+      "para": "3939a5201efb1cf7"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1209",
+      "em": "2026-12-24T14:14:04",
+      "sha": "d3eaa721e",
+      "de": "8dba1802fa6f2262",
+      "para": "e3b1d613387dc97f"
+    },
+    {
       "item": "DADOS",
       "classe": "mecanica",
       "ref": "DIV-1463",
@@ -3297,6 +3342,24 @@
       "para": "4505af71876b9e4d"
     },
     {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1210",
+      "em": "2026-12-24T22:02:06",
+      "sha": "fca593759",
+      "de": "f89f1bb766887a7f",
+      "para": "3855c376b036e3d3"
+    },
+    {
+      "item": "TELA:Entrar",
+      "classe": "mecanica",
+      "ref": "DIV-1210",
+      "em": "2026-12-24T22:02:08",
+      "sha": "fca593759",
+      "de": "ff5fc097ed875b9f",
+      "para": "a9fc864af0d7113d"
+    },
+    {
       "item": "DADOS",
       "classe": "mecanica",
       "ref": "DIV-1404",
@@ -3529,6 +3592,24 @@
       "sha": "a8f56d5b4",
       "de": "5c9d34a8f2859bd2",
       "para": "3f08676855611b42"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1210",
+      "em": "2026-12-25T01:34:20",
+      "sha": "b39edf5d7",
+      "de": "ce9923f84021c1ee",
+      "para": "19c3b6bcd57cf29b"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1210",
+      "em": "2026-12-25T02:07:28",
+      "sha": "b7cdde727",
+      "de": "19c3b6bcd57cf29b",
+      "para": "993ec8f9b08f1d5b"
     }
   ]
 }

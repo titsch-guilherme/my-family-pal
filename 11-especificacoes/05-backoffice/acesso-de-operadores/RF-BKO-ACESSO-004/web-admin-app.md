@@ -7,8 +7,8 @@ rf: RF-BKO-ACESSO-004
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: 61a1570304566e5b
-atualizado: 2026-12-24
+base: 5327ba465785336f
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-ACESSO-004 · web-admin-app — Reautenticar antes de ação irreversível
@@ -80,9 +80,9 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | FichaUsuario | compact | NavigationRail | 1 | — | — | o próprio |
 | FichaUsuario | medium | NavigationRail | 1 | 2 colunas | — | o próprio |
 | FichaUsuario | expanded | NavigationRail | 1 | 2 colunas | — | o próprio |
-| FichaUsuario | large | rail expandido (gaveta) (3 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
+| FichaUsuario | large | rail expandido (gaveta) (4 estado(s) diferem) | 2 (lado a lado) | 2 colunas | — | o próprio |
 
-- FichaUsuario: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
+- Entrar: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -147,13 +147,19 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1200** (2026-12-24): (Faixa DEC-1200 a DEC-1219 da implementação do backoffice.) **O painel do backoffice em dev fica em `admin.dev.my-family-pal.com`, num app próprio do Amplify Hosting, até o CloudFront ser liberado.** É a mesma ponte da landing e do `web-app`, com a API de gestão na mesma origem (`/api`), CSP que só fala com o pool d…
 - **DEC-1201** (2026-12-24): **O painel leva o operador ao login gerenciado e não repete as mensagens dele.** A tela `Entrar` envia o e-mail (`login_hint`); a passkey sem verificação do usuário é recusada pelo Cognito, sem mensagem do painel, e por isso `RF-BKO-ACESSO-001` C02 é provado no E2E, não em teste com a API simulada. O outro método se…
 - **DEC-1203** (2026-12-24): **O painel mostra só o que o papel e a situação do operador permitem.** Quem abre o endereço de `Operadores` sem ser Administrador da plataforma vê "Seu papel não permite esta ação.". A linha de quem está desativado não tem ações; para voltar, a pessoa é convidada de novo (DEC-1018). O Suporte vê "Catálogo", só para…
+- **DEC-1210** (2026-12-24): **Nenhum operador passa do primeiro acesso sem a passkey, e só a passkey conta como passkey recente.** O login gerenciado deixa pular o cadastro ("Not now"); o painel então mostra só "Crie sua passkey", que abre o cadastro no Cognito, e "Sair". O texto diz que a reserva já está cadastrada, porque o Cognito pede o au…
+- **DEC-1211** (2026-12-24): **Quem tenta usar um convite vencido é recusado pelo login gerenciado, sem mensagem do painel.** A senha provisória é digitada na página do Cognito, que o painel não desenha nem consulta (DEC-1201). "Perdi minha passkey", na tela Entrar, diz que só um administrador da plataforma gera um convite novo, e a lista Opera…
 - **DEC-1400** (2026-12-24): **O motivo de abrir uma ficha é pedido num diálogo antes dela, e o membro escolhido na tabela da família leva à ficha dele.** O diálogo tem o tipo (cinco opções da `RN-BKO-VISAO-002`) e o texto; nada da ficha é pedido ao serviço antes dele. Quem vem da ficha de uma pessoa encontra essa pessoa já escolhida na família…
+- **DEC-1406** (2026-12-24): **As ações da equipe vêm da trilha, por um índice por família ou conta.** A função da identidade só consulta esse índice; a trilha inteira continua lida só pelo `servico-backoffice`. A linha do tempo mostra as ações concluídas, com o motivo e sem o nome do operador, e deixa as consultas na trilha. O filtro "Conta e…
 - **DEC-1410** (2026-12-24): **Cada módulo decide sozinho se o dado sensível está revelado.** Alimentação e saúde guardam uma cópia da revelação, por membro e operador, que expira junto com os 30 minutos; sem ela, a consulta nem lê o dado. A tela só consulta a saúde depois da revelação e tenta de novo por até 15 segundos enquanto a cópia chega.… _(vigente, a revisar pelo responsável)_
 - **DEC-1411** (2026-12-24): **A ficha do usuário diz com que a conta entra: Google, e-mail e senha, ou os dois.** O gatilho de token do Cognito grava a forma de entrar junto com o último acesso, e `AdminGetUser` responde `loginProviders`, uma lista, no lugar de `loginProvider`, que só aceitava `google` (ADR-0071). Conta que ainda não entrou de… _(vigente, a revisar pelo responsável)_
+- **DEC-1426** (2026-12-24): **Um nome novo no catálogo base tira a tradução automática do nome antigo.** O operador corrige o nome principal do item; os apps em pt-BR mostram a tradução feita pela carga, que descreve o nome que deixou de valer. Sem tirá-la, a correção não chegaria a essas famílias. O item renomeado passa a ter um nome só, o qu…
 - **DEC-1461** (2026-12-24): **O `mcp-backoffice` não guarda estado: a prévia e a confirmação são as da API de gestão.** A API já cria, guarda e gasta o `confirmationId` em todos os canais (DEC-181), então a tabela `mcp-confirmations` do ADR-0062 §1 não é criada. O servidor decide só a etapa: sem `confirmationId`, a chamada vai sempre como prév…
 - **DEC-1463** (2026-12-24): **O escopo do token do MCP do backoffice é `<endereço do MCP>/use`, e não `admin-api/mcp`.** Precisa os itens 2 e 3 do ADR-0062 (a API de gestão passa a aceitar esse mesmo token), pelo mesmo motivo da DEC-947: os clientes do Claude mandam o endereço do MCP como destino, e o Cognito só grava o destino no token quando…
 - **DEC-1464** (2026-12-24): **A aprovação de uma ação do MCP fica na própria confirmação da API de gestão, e exige passkey usada depois do pedido.** A prévia de uma ação que pede passkey guarda, por 5 minutos, o cliente, o alvo, o efeito e o motivo; `AdminApproveActionRequest` marca essa confirmação, e só ela, como aprovada. Um login anterior…
+- **DEC-1465** (2026-12-24): **Desconectar um cliente é recusar, na API de gestão, todo token daquele login.** O Cognito só revoga uma renovação para quem tem o token dela, e o servidor não o tem. A API anota cada conexão pelo identificador do login que o Cognito põe em todo token (`origin_jti`), com o cliente, o início e o último uso, e recusa…
 - **DEC-1467** (2026-12-24): **O PR da página de aprovação entra com três casos do `RF-BKO-ACESSO-004` adiados, só no painel.** A página entrega o C04 (pelo MCP), e por isso o portão cobra o RF inteiro. C01 (excluir conta pede a passkey), C02 (passkey recente não pede de novo) e C03 (bloquear um usuário não pede), com as capturas `bko-entrar-re…
+- **DEC-1468** (2026-12-24): **O PR dos clientes conectados entra com dois casos do `RF-BKO-ACESSO-003` adiados.** "Sair de todos os aparelhos" entrega o C04, e por isso o portão cobra o RF inteiro. No painel, ficam adiados C01 (conectar o MCP com a sessão já aberta), C02 (login de um script) e a captura `bko-entrar-autorizar-cliente`: a autori…
 - **DEC-1469** (2026-12-24): **A lista de ferramentas do MCP do backoffice usa os papéis que a API de gestão devolve em `AdminGetMyOperator`, e não os do token.** Em `dev`, o primeiro cliente real conectou e recebeu zero ferramentas: a lista era filtrada pelo `cognito:groups` do token, que não trouxe nenhum papel. A API já lê os papéis do pool…
 - **DEC-1489** (2026-12-24): **A medida da DEC-1204 vale também para as fichas do usuário e da família.** No roteiro de captura do módulo 05, `prototipo_ocultar` esconde das telas `FichaUsuario` e `FichaFamilia` só as partes do protótipo que nenhum PR entregou ainda: Lotes e Trilha no menu; os botões das ações no cabeçalho e nos membros, até o…
 
@@ -215,7 +221,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/family/admin/commands/AdminDeleteUserAccount.v1.json` | `e36db12c67100b10` |
 | Contrato | `codigo/contratos/family/admin/commands/AdminGrantMemberMcpAccess.v1.json` | `b8d31b323a66533c` |
 | Contrato | `codigo/contratos/family/admin/commands/AdminRemoveMember.v1.json` | `d9869123666d822e` |
-| Tela | `backoffice/Entrar` | `38b3e4fbd7bb9256` |
+| Tela | `backoffice/Entrar` | `537eeb110e209a8a` |
 | Tela | `backoffice/FichaUsuario` | `14dd3083115a4fa2` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -250,3 +256,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/backoffice/admin/commands/AdminApproveActionRequest.v1.json` (novo); Contrato `codigo/contratos/backoffice/admin/queries/AdminGetActionRequest.v1.json` (novo); RN `RN-BKO-ACESSO-005` (ddbb96df→4e88c744); Tela `backoffice/Entrar` (b5ab2be2→38b3e4fb) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/agent/admin/commands/AdminSetAssistantMonthlyCap.v1.json` (36ef17cd→8b785f78); Contrato `codigo/contratos/agent/admin/commands/AdminSetAssistantRequestLimits.v1.json` (8b09df6a→feabb072); Contrato `codigo/contratos/agent/admin/commands/AdminSetFamilyAssistantCapException.v1.json` (feb73e0d→55d0eac6) |
 | 2026-12-24 | base alterada | Tela `backoffice/FichaUsuario` (3391510e→14dd3083) |
+| 2026-12-25 | base alterada | Tela `backoffice/Entrar` (38b3e4fb→537eeb11) |

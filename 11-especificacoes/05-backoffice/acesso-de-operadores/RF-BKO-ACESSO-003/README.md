@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-ACESSO-003
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores]
 afeta: [servico-backoffice, web-admin-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-ACESSO-003 — Um login para o frontend, a API e o MCP

@@ -22,9 +22,9 @@ export const MINUTE = 60_000;
 export const REASON = { category: 'other', text: 'Mudou de time' };
 
 /** Both apps over the same memory, with a clock the test moves. `as` is who calls, signed in `signedInAgo` ms ago. */
-export const makeApi = async () => {
+export const makeApi = async ({ passkeys = 1 } = {}) => {
   const clock = { at: new Date(START), now() { return new Date(this.at); }, advance(ms: number) { this.at = new Date(this.at.getTime() + ms); } };
-  const adapters = createLocalAdapters(clock);
+  const adapters = { ...createLocalAdapters(clock), passkeys: { count: () => Promise.resolve(passkeys) } };
   const container = await createLocalContainer(testConfig, { adapters, clock });
   const logs: string[] = [];
   const extras = { logStream: { write: (line: string) => void logs.push(line) } };
@@ -34,7 +34,7 @@ export const makeApi = async () => {
 
   const headers = (as: string, signedInAgo = 0, claims: Record<string, unknown> = {}) => ({
     [DEV_CLAIMS_HEADER]: JSON.stringify({
-      sub: as, client_id: LOCAL_WEB_CLIENT, token_use: 'access', origin_jti: `${as}-web`, auth_time: String((clock.now().getTime() - signedInAgo) / 1000), ...claims,
+      sub: as, client_id: LOCAL_WEB_CLIENT, token_use: 'access', amr: '[swk]', origin_jti: `${as}-web`, auth_time: String((clock.now().getTime() - signedInAgo) / 1000), ...claims,
     }),
   });
   const command = (as: string, name: string, body: object, { signedInAgo = 0, idempotencyKey = `test-key-${++key}`, claims = {} }: { signedInAgo?: number; idempotencyKey?: string; claims?: Record<string, unknown> } = {}) =>

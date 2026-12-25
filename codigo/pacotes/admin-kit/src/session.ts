@@ -18,7 +18,7 @@ export class InactiveOperatorError extends ForbiddenError {
 export const SESSION_TTL_MS = 8 * 60 * 60_000;
 export const sessionIsOpen = (signedInAt: Date, now: Date): boolean => signedInAt.getTime() + SESSION_TTL_MS > now.getTime();
 /**
- * RN-BKO-ACESSO-005: an action that is irreversible or gives access asks for a sign-in of the last 5 minutes. In the MCP the
+ * RN-BKO-ACESSO-005: an action that is irreversible or gives access asks for a passkey used in the last 5 minutes. In the MCP the
  * sign-in never counts: there the passkey approves one action, and not everything an AI client asks for (DEC-1460).
  */
 export const RECENT_SIGN_IN_MS = 5 * 60_000;
@@ -28,6 +28,8 @@ export interface TokenClaims {
   readonly subject: string;
   readonly clientId: string;
   readonly authTime: Date;
+  /** The sign-in was made with a passkey, not with the password and the code of the authenticator. */
+  readonly withPasskey: boolean;
   /** `origin_jti`: the same in every token renewed from one sign-in. */
   readonly connectionId: string;
 }
@@ -37,8 +39,10 @@ export interface Session {
   readonly clientId: string;
   readonly connectionId: string;
   readonly channel: Channel;
-  readonly signedInAt: Date;
+  /** When the passkey was used to sign in; nothing when it was the password with the code. */
+  readonly passkeyAt: Date | undefined;
   readonly expiresAt: Date;
+  /** Until when the passkey of this sign-in is recent; already past when the operator came in without one. */
   readonly recentUntil: Date;
 }
 
@@ -66,7 +70,9 @@ export const openSession =
     if (operator?.status !== 'active') throw new InactiveOperatorError(operator, channel);
     const connection = { id: claims.connectionId, operatorId: operator.operatorId, clientId: claims.clientId, channel, connectedAt: claims.authTime, lastUsedAt: clock.now() };
     if (!(await connections.use(connection))) throw new UnauthorizedError();
-    return { operator, clientId: claims.clientId, connectionId: claims.connectionId, channel, signedInAt: claims.authTime, expiresAt, recentUntil: new Date(claims.authTime.getTime() + (channel === 'mcp' ? 0 : RECENT_SIGN_IN_MS)) };
+    const passkeyAt = claims.withPasskey ? claims.authTime : undefined;
+    const recentUntil = new Date(claims.authTime.getTime() + (passkeyAt && channel !== 'mcp' ? RECENT_SIGN_IN_MS : 0));
+    return { operator, clientId: claims.clientId, connectionId: claims.connectionId, channel, passkeyAt, expiresAt, recentUntil };
   };
 
 export const assertRole = (session: Session, allowed: ReadonlyArray<OperatorRole>): void => {
