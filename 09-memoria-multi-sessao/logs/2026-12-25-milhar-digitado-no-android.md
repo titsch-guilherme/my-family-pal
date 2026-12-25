@@ -11,4 +11,4 @@ atualizado: 2026-12-25
 - Em inglês vale o mesmo para a vírgula ("1,500"); "1.500,5" é 1500,5 e "0.500" segue 0,5.
 - `typedNumber` (`core:common`) é a leitura única dos campos de número de alimentos, receitas e cardápio.
 - Web e iPhone seguem a mesma decisão em PRs próprios.
-- A revisar pelo Guilherme: DEC-2011.
+- DEC-2011 confirmada pelo Guilherme (2026-12-25 16:16 UTC).
