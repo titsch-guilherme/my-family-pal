@@ -84,7 +84,7 @@ function food(f: Food): string {
             per100 = ${macros(f.per100)}, nutrientsPer100 = ${map(f.nutrientsPer100)},
             measures = ${measures},
             allergens = ${list(f.allergens)}, notForDiets = ${list(f.notForDiets)}, verified = ${f.verified},
-            createdBy = ${str(f.createdBy ?? null)}, createdAt = ${str(f.createdAt ?? null)}, fromBaseFoodId = ${str(f.fromBaseFoodId ?? null)}, defaultQuantity = ${f.defaultQuantity === undefined ? 'null' : num(f.defaultQuantity)}, active = ${f.active !== false},
+            createdBy = ${str(f.createdBy ?? null)}, createdAt = ${str(f.createdAt ?? null)}, fromBaseFoodId = ${str(f.fromBaseFoodId ?? null)}, defaultQuantity = ${f.defaultQuantity === undefined ? 'null' : num(f.defaultQuantity)}, active = ${f.active !== false},${f.dataSource === 'open-food-facts' ? ' branded = true,' : ''}
         ),`;
 }
 
@@ -154,6 +154,32 @@ type Health = {
 };
 const weights = (ws: Health['weights']) => `listOf(${ws.map((w) => `FakeWeight(${date(w.date)}, ${str(w.createdAt)}, ${num(w.kg)})`).join(', ')})`;
 
+/** What the Android captures need and the web-app fake does not have. It lives here, so running the script keeps it. */
+const ANDROID_ONLY = {
+  granolaFibre: {
+    without: `measureId = "medida-colher-de-sopa",\n        nutrients = emptyMap(), baseAmount = 30.0`,
+    with: `measureId = "medida-colher-de-sopa",\n        // The fibre of the label, as the Recentes card of the prototype ("Fibras 2 g").\n        nutrients = mapOf("fiber" to 2.0), baseAmount = 30.0`,
+  },
+  plannedMarina: [{ meal: 'lunch', recipeId: 'receita-frango-ao-curry-com-arroz', recipeName: 'Frango ao curry com arroz', portion: 1, kcal: 620 }],
+  recipeMacros: `/** Per-serving macros of the planned recipes (kcal, protein, carbs, fat), as the menu fake: a future day's totals are
+ * the estimate of following the menu, macros included (RN-ALI-DIARIO-005, as the service). */
+internal val PLANNED_RECIPE_MACROS: Map<String, Macros> = mapOf(
+    "receita-omelete-de-legumes" to Macros(410.0, 36.0, 15.0, 23.0),
+    "receita-pao-integral-com-ovos-mexidos" to Macros(410.0, 24.0, 42.0, 16.0),
+    "receita-arroz-com-frango-grelhado" to Macros(620.0, 39.0, 62.0, 24.0),
+    "receita-mamao-com-aveia" to Macros(210.0, 7.0, 38.0, 4.0),
+)`,
+};
+/** The first Granola of the diary, the one the Recentes card shows, with the fibre of its label. */
+const diaryEntries = (text: string) => {
+  const { without, with: labelled } = ANDROID_ONLY.granolaFibre;
+  if (!text.includes(without)) throw new Error('The Granola entry of the diary changed: review ANDROID_ONLY.granolaFibre');
+  return text.replace(without, () => labelled);
+};
+/** The family's Granola caseira carries the Favorito badge on the Alimentos list (prototype Alimentos `lista`). */
+const withHomemadeGranola = (items: Quick[]) =>
+  items.flatMap((q) => (q.itemId === 'alimento-granola' ? [`        ${quick(q)},`, '        // The family\'s Granola caseira carries the Favorito badge on the Alimentos list (prototype Alimentos `lista`).', `        ${quick({ ...q, itemId: 'alimento-granola-caseira', name: 'Granola caseira' })},`] : [`        ${quick(q)},`]));
+
 async function diary(): Promise<string> {
   const d = await web('foods/src/adapters/outbound/fake-diary-data.ts');
   const f = await web('foods/src/adapters/outbound/fake-diary.ts');
@@ -180,7 +206,7 @@ import java.time.LocalDate
 val DIARY_TODAY: LocalDate = ${date(d.DIARY_TODAY)}
 
 internal val DIARY_ENTRIES: List<FakeEntry> = listOf(
-${d.DIARY_ENTRIES.map(entry).join('\n')}
+${diaryEntries(d.DIARY_ENTRIES.map(entry).join('\n'))}
 )
 
 /** Marina past her target (prototype Diario, state \`acima\`). */
@@ -189,10 +215,13 @@ ${d.ABOVE_TARGET_ENTRIES.map(entry).join('\n')}
 )
 
 internal val PLANNED_TODAY: List<PlannedMeal> = ${planned(d.PLANNED_TODAY)}
+internal val PLANNED_TODAY_MARINA: List<PlannedMeal> = ${planned(ANDROID_ONLY.plannedMarina)}
 internal val PLANNED_TODAY_LIA: List<PlannedMeal> = ${planned(d.PLANNED_TODAY_LIA)}
 internal val PLANNED_TOMORROW: List<PlannedMeal> = ${planned(d.PLANNED_TOMORROW)}
 
-internal val FAVORITES: Map<String, List<QuickItem>> = ${byMember(d.FAVORITES as Record<string, Quick[]>, (items) => `listOf(\n${items.map((q) => `        ${quick(q)},`).join('\n')}\n    )`)}
+${ANDROID_ONLY.recipeMacros}
+
+internal val FAVORITES: Map<String, List<QuickItem>> = ${byMember(d.FAVORITES as Record<string, Quick[]>, (items) => `listOf(\n${withHomemadeGranola(items).join('\n')}\n    )`)}
 
 internal val TARGETS: Map<String, FakeTargets> = ${byMember(d.TARGETS as Record<string, { targets: Targets | null; history: Array<{ targets: Targets; changedBy: string; changedAt: string }> }>, (t) => `FakeTargets(\n        ${targets(t.targets)},\n        listOf(${t.history.map((h) => `\n            TargetsHistoryItem(${targets(h.targets)}, ${str(h.changedBy)}, ${str(h.changedAt)}),`).join('')}${t.history.length ? '\n        ' : ''}),\n    )`)}
 

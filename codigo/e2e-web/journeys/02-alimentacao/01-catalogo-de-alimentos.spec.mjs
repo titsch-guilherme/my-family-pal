@@ -7,7 +7,7 @@
 //   RF-ALI-ALIMENTO-001 · C01 Busca encontra itens do catálogo base e da família; C02 Busca sem resultado; C03 Busca
 //                         curta demais
 //   RF-ALI-ALIMENTO-003 · C01 Detalhes
-//   RF-ALI-ALIMENTO-004 · C02 Já adicionado
+//   RF-ALI-ALIMENTO-004 · C01 Adicionar; C02 Já adicionado
 //   RF-ALI-ALIMENTO-005 · C01 Cadastro válido; C02 Dados obrigatórios ausentes; C03 Valores impossíveis
 //   RF-ALI-ALIMENTO-006 · C02 Item do catálogo base
 //   RF-ALI-ALIMENTO-007 · C01 Exclusão de alimento sem uso
@@ -17,11 +17,10 @@
 //   RF-ALI-ALIMENTO-013 · C02 Nutriente não informado; C03 Cadastrar nutrientes opcionais
 //   RF-ALI-ALIMENTO-014 · C01 Distribuição no detalhe
 //   RF-ALI-ALIMENTO-015 · C01 Item curado do catálogo base; C02 Alimento da família
-//   RF-ALI-ALIMENTO-016 · C01 Valores por porção
+//   RF-ALI-ALIMENTO-016 · C01 Valores por porção; C02 Cadastro numa página; C03 Porção personalizada sem nome
 // The base catalog of dev is the USDA load, named in the language of the app (DEC-346): the journey uses "Iogurte, natural, desnatado" where the scenarios
-// speak of "Iogurte natural integral". What the published app does not do as the scenario says stays out of this list
-// (the serving asked when adding from the base, the steps of the
-// registration, the serving name required, the refusal to delete a food in use; DIV-186 and DIV-188 to DIV-191).
+// speak of "Iogurte natural integral". Left out: ALIMENTO-004 C03, because on the web the default serving is picked among
+// the measures of the food and never typed.
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 
 const BASE_ITEM = 'Iogurte, natural, desnatado';
@@ -42,7 +41,7 @@ const register = async (page, food) => {
   if (food.serving) {
     await page.getByRole('radio', { name: 'Por porção do rótulo' }).check();
     await page.getByLabel('Porção do rótulo').fill(String(food.serving.grams));
-    await page.getByLabel('Nome da porção (opcional)').fill(food.serving.name);
+    if (food.serving.name) await page.getByLabel('Nome da porção (opcional)').fill(food.serving.name);
   }
   if (food.liquid) await page.getByRole('radio', { name: 'Líquido (mL)' }).check();
   for (const [label, amount] of Object.entries(food.values)) await page.getByLabel(label, { exact: true }).fill(String(amount));
@@ -101,13 +100,18 @@ test('[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-004][RF-ALI-ALI
     await expect(page.getByRole('button', { name: 'Editar' })).toHaveCount(0);
   });
 
-  await test.step('adicionar à família: volta à lista com a cópia da família; o item base diz que já está lá, sem a ação (ALIMENTO-004 C02)', async () => {
+  await test.step('adicionar à família: volta à lista com a cópia da família; o item base diz que já está lá, sem a ação (ALIMENTO-004 C01 e C02)', async () => {
     await page.getByRole('button', { name: 'Adicionar ao catálogo da família' }).click();
     await expect(page.getByRole('status').filter({ hasText: `${BASE_ITEM} agora é da família.` })).toBeVisible();
     await expect(page.getByText('Da família (1)')).toBeVisible();
     await expect(result(page, BASE_ITEM).first()).toContainText('100 g · 50 kcal');
     await search(page).fill('iogurte natural desnatado');
-    await page.getByRole('main').locator('a[href$="/foods/usda-2647437"]').click();
+    // The search now has it among the foods of the family, with the values copied from the base.
+    await expect(page.getByText('Da família (1)')).toBeVisible();
+    await expect(result(page, BASE_ITEM).first()).toContainText('100 g · 50 kcal');
+    // The base item leaves the search once the family has its copy, so its page is opened by address.
+    await expect(page.getByRole('main').locator('a[href$="/foods/usda-2647437"]')).toHaveCount(0);
+    await page.goto(page.url().replace(/(\/app\/).*$/, '$1foods/usda-2647437'));
     await expect(page.getByRole('heading', { level: 1, name: BASE_ITEM })).toBeVisible();
     await expect(page.getByText('Já está no catálogo da família')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Adicionar ao catálogo da família' })).toHaveCount(0);
@@ -115,8 +119,12 @@ test('[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-004][RF-ALI-ALI
     await expect(page.getByText('Da família (1)')).toBeVisible();
   });
 
-  await test.step('cadastro sem nome nem macros mostra os campos com erro e não salva (ALIMENTO-005 C02)', async () => {
+  await test.step('cadastro sem nome nem macros mostra os campos com erro e não salva; tudo numa página só (ALIMENTO-005 C02, ALIMENTO-016 C02)', async () => {
     await page.goto(page.url().replace(/(\/app\/).*$/, '$1foods/new'));
+    // One page asks for the name, how the values are given and the values, and saves them at once (ALIMENTO-016 C02).
+    await expect(page.getByLabel('Nome', { exact: true })).toBeVisible();
+    for (const basis of ['Por 100 g', 'Por porção do rótulo', 'Pelos ingredientes']) await expect(page.getByRole('radio', { name: basis })).toBeVisible();
+    for (const label of ['Calorias', 'Carboidrato', 'Proteína', 'Gordura']) await expect(page.getByLabel(label, { exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(page.getByLabel('Nome', { exact: true })).toHaveAttribute('aria-invalid', 'true');
     await expect(page.getByRole('alert').filter({ hasText: 'Digite o nome do alimento, até 80 caracteres.' })).toBeVisible();
@@ -195,6 +203,14 @@ test('[RF-ALI-ALIMENTO-001][RF-ALI-ALIMENTO-003][RF-ALI-ALIMENTO-004][RF-ALI-ALI
     await expect(value(per100, 'Gordura')).toHaveText('16,7 g');
     await expect(page.getByRole('region', { name: 'Calorias' })).toContainText('3 biscoitos');
     await expect(page.getByRole('region', { name: 'Calorias' })).toContainText('30 g');
+  });
+
+  await test.step('porção do rótulo sem nome: salva com a quantidade informada (ALIMENTO-016 C03)', async () => {
+    await register(page, { name: 'Biscoito de polvilho', serving: { grams: 40 }, values: { Calorias: 180, Proteína: 1, Carboidrato: 32, Gordura: 5 } });
+    await expect(page.getByRole('heading', { level: 1, name: 'Alimentos' })).toBeVisible();
+    await openFood(page, 'Biscoito de polvilho');
+    await expect(value(page.getByRole('region', { name: 'Informação nutricional (por 100 g)' }), 'Calorias')).toHaveText('450 kcal');
+    await expect(page.getByRole('region', { name: 'Calorias' })).toContainText('40 g');
   });
 
   await test.step('excluir um alimento sem uso, com confirmação (ALIMENTO-007 C01)', async () => {
