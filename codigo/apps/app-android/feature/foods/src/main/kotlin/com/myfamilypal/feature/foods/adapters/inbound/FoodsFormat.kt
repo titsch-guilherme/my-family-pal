@@ -55,7 +55,11 @@ internal object FoodsFormat {
 
     fun unit(liquid: Boolean) = if (liquid) "mL" else "g"
 
-    fun amount(value: Double, unit: String) = "${num(value, 2)} $unit"
+    /** A food amount in the unit of the preferences: "250 g", or "8,8 oz" in US (RN-ALI-ALIMENTO-011, DIV-336). */
+    fun amount(res: Resources, value: Double, liquid: Boolean) = "${num(FoodUnits.shown(value, liquid), 2)} ${FoodUnits.label(res, liquid)}"
+
+    /** The basis of the nutrient values, always 100 g or 100 mL: the nutrients keep the unit of the label. */
+    fun basis(liquid: Boolean) = "${num(100.0, 0)} ${unit(liquid)}"
 
     fun categoryName(id: String?) = NutritionNames.categories.nameOf(id, locale())
     fun allergenName(id: String) = NutritionNames.allergens.nameOf(id, locale())

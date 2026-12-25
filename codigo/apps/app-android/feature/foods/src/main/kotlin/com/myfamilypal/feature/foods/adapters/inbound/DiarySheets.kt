@@ -118,11 +118,16 @@ internal fun EditEntryScreen(
     onClose: () -> Unit,
 ) {
     val res = LocalContext.current.resources
-    var quantity by remember(entry.entryId) { mutableStateOf(FoodsFormat.fieldQuantity(entry.quantity ?: 1.0)) }
-    var measureId by remember(entry.entryId) { mutableStateOf(entry.measureId.orEmpty()) }
+    // Grams and milliliters are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
+    val initialText = FoodsFormat.fieldQuantity(FoodUnits.typedQuantity(entry.quantity ?: 1.0, entry.measureId ?: entry.measureName))
+    // The units are a key: when the account's choice arrives with the screen open, the typed number would change its meaning.
+    var quantity by remember(entry.entryId, FoodUnits.us) { mutableStateOf(initialText) }
+    var measureId by remember(entry.entryId, FoodUnits.us) { mutableStateOf(entry.measureId.orEmpty()) }
     var meal by remember(entry.entryId) { mutableStateOf(entry.meal) }
     val hasQuantity = entry.kind != EntryKind.Quick
-    val q = DiaryFormat.parseQuantity(quantity)
+    // Untouched, the kept quantity stays exact: 100 g shown as 3,5 oz does not come back as 99,22 g.
+    val untouched = quantity == initialText && measureId == entry.measureId.orEmpty()
+    val q = if (untouched) entry.quantity ?: 1.0 else DiaryFormat.parseQuantity(quantity)?.let { FoodUnits.storedQuantity(it, measureId.ifEmpty { entry.measureName }) }
     val foodOfEntry = food?.takeIf { entry.kind == EntryKind.Food && it.foodId == entry.sourceId }
     val measures = foodOfEntry?.let(DiaryFormat::recordableMeasures).orEmpty()
     val measure = measures.firstOrNull { it.measureId == measureId }

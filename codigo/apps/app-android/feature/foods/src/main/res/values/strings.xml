@@ -315,6 +315,10 @@
     <string name="recipes_add_ingredient">Add ingredient</string>
     <string name="recipes_ingredient">Ingredient</string>
 
+    <string name="nutrition_unit_oz">oz</string>
+    <string name="nutrition_unit_fl_oz">fl oz</string>
+    <string name="nutrition_ounces">ounces</string>
+    <string name="nutrition_fluid_ounces">fluid ounces</string>
     <string name="nutrition_serving">serving</string>
     <string name="nutrition_servings">servings</string>
 

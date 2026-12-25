@@ -9282,6 +9282,7 @@
       "en-US": "oz",
       "pt-BR": "oz",
       "destinos": [
+        "android:foods",
         "android:menu",
         "web:foods",
         "web:recipes",
@@ -9293,6 +9294,7 @@
       "en-US": "fl oz",
       "pt-BR": "fl oz",
       "destinos": [
+        "android:foods",
         "android:menu",
         "web:foods",
         "web:recipes",
@@ -9304,6 +9306,7 @@
       "en-US": "ounces",
       "pt-BR": "onças",
       "destinos": [
+        "android:foods",
         "web:foods",
         "web:recipes",
         "web:menu"
@@ -9314,6 +9317,7 @@
       "en-US": "fluid ounces",
       "pt-BR": "onças fluidas",
       "destinos": [
+        "android:foods",
         "web:foods",
         "web:recipes",
         "web:menu"

@@ -9,6 +9,7 @@ import com.myfamilypal.core.navigation.CreatedFood
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.common.nutrition.NutritionNames
 import com.myfamilypal.feature.foods.application.DiaryUseCases
+import com.myfamilypal.feature.foods.domain.FoodRules
 import com.myfamilypal.feature.foods.domain.ItemKind
 import com.myfamilypal.feature.foods.application.FoodsUseCases
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
@@ -317,7 +318,7 @@ class FoodDetailViewModel @Inject constructor(private val diary: DiaryUseCases, 
         val selectedId get() = chosen ?: food.defaultMeasure?.measureId
 
         fun choiceMeasure(id: String): Measure? =
-            if (id == GRAMS_100) Measure("", "serving", FoodsFormat.amount(100.0, FoodsFormat.unit(food.liquid)), 100.0) else food.measures.firstOrNull { it.measureId == id }
+            if (id == GRAMS_100) Measure("", "serving", FoodsFormat.basis(food.liquid), 100.0) else food.measures.firstOrNull { it.measureId == id }
     }
 
     private val _state = MutableStateFlow<Load<Content>>(Load.Loading)
@@ -394,11 +395,15 @@ class FoodDetailViewModel @Inject constructor(private val diary: DiaryUseCases, 
 class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: FoodsChanges, private val createdFood: CreatedFood) : FoodsBaseViewModel(useCases, changes) {
     data class Content(val context: FoodsContext, val foodId: String?, val initial: FoodForm, val form: FoodForm, val submitted: Boolean = false) {
         val editing get() = foodId != null
-        val errors get() = if (form.composite) form.compositeErrors() else form.validate().errors
+        val errors get() = if (form.composite) form.compositeErrors() else toSave.validate().errors
         val shownErrors get() = if (submitted) errors else emptyMap()
 
         /** A composite food needs an ingredient (RF-ALI-ALIMENTO-018 C06). */
         val canSave get() = !form.composite || form.ingredients.isNotEmpty()
+
+        /** The form as kept: the label serving is typed in the unit of the preferences and goes in g or mL (RN-ALI-ALIMENTO-011). */
+        val toSave: FoodForm get() = FoodRules.parseDecimal(form.servingAmount)?.takeIf { FoodUnits.us && !it.isNaN() }
+            ?.let { form.copy(servingAmount = FoodUnits.stored(it, form.liquid).toString()) } ?: form
     }
 
     private val _state = MutableStateFlow<Load<Content>>(Load.Loading)
@@ -458,7 +463,7 @@ class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: Fo
         val c = (state.value as? Load.Ready)?.value ?: return null
         _state.value = Load.Ready(c.copy(submitted = true))
         if (!c.canSave || c.errors.isNotEmpty()) return c.errors.keys.firstOrNull()
-        run({ useCases.save(c.context, c.form, c.foodId) }) { id ->
+        run({ useCases.save(c.context, c.toSave, c.foodId) }) { id ->
             val code = barcode
             if (forRecipe) createdFood.give(id)
             changes.changed(if (code != null && c.foodId == null && !c.form.composite && c.form.barcode.trim() == code) FoodsNotice.CreatedWithCode(code) else FoodsNotice.Saved)

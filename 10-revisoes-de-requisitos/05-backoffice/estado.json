@@ -7357,6 +7357,20 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: o destino do texto segue a tela aprovada de cada plataforma",
+          "divergencias": [
+            "DIV-336"
+          ],
+          "hash": "f1e6e72fdf464b5c",
+          "hash_anterior": "93dd3e7312ec2f27",
+          "feedback": "correção mecânica (DEC-054: o destino do texto segue a tela aprovada de cada plataforma); DIV-336"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: um texto já aprovado ganhou destinos do Android, como pede a RN-APP-DADOS-007; nenhum texto mudou",
           "divergencias": [
             "DIV-1601"
@@ -7392,6 +7406,20 @@
           "hash": "74dfc40176a0313a",
           "hash_anterior": "93dd3e7312ec2f27",
           "feedback": "correção mecânica (DEC-054: o destino do texto segue a tela aprovada de cada plataforma); DIV-1601"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o destino do texto segue a tela aprovada de cada plataforma",
+          "divergencias": [
+            "DIV-1601"
+          ],
+          "hash": "1ab5c8f1b6bca4cc",
+          "hash_anterior": "f1e6e72fdf464b5c",
+          "feedback": "correção mecânica (DEC-054: o destino do texto segue a tela aprovada de cada plataforma); DIV-1601"
         }
       ],
       "decisao": "aprovado",
@@ -7399,7 +7427,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "74dfc40176a0313a"
+      "hash": "1ab5c8f1b6bca4cc"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",
