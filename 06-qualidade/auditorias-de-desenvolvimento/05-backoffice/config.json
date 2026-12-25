@@ -76,6 +76,18 @@
    "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
   },
   {
+   "componente": "servico-tarefas-e-calendario",
+   "nome": "tarefas-command-side",
+   "pasta": "codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side",
+   "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+  },
+  {
+   "componente": "servico-tarefas-e-calendario",
+   "nome": "tarefas-query-side",
+   "pasta": "codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/query-side",
+   "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+  },
+  {
    "componente": "api-agente",
    "nome": "api-agente",
    "pasta": "codigo/servicos/api-agente",

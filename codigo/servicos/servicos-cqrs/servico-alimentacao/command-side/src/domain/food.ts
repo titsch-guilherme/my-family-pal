@@ -107,31 +107,50 @@ export const cleanText = (value: string, max: number, code: string, label: strin
   return text;
 };
 
-/** Parts of a USDA name that say little about the food: the grade and how much fat was trimmed off. */
+/** Parts of a USDA name that say little about the food: the grade, how much fat was trimmed off. */
 const MINOR_PART = /^(trimmed to .*|all grades|(usda )?(choice|select|prime)|gordura aparada.*|todas as classes|classe .*)$/i;
 
 /** Parts that change the values: lean or with fat, with skin, powder or ready to eat, raw or cooked. */
 const TELLING_PART =
   /separable lean|parte magra|carne e gordura|meat only|and skin|só a carne|carne e pele|powder|em pó|ready[- ]to|pront[ao] para|concentra|reconstitu|dilu|prepar|\bcook|\braw\b|\bcru[ao]?\b|cozid|assad/i;
 
+/** Of those, the ones that stay even in place of the second part of the name. */
+const KEY_PART = /separable lean|parte magra|carne e gordura|meat only|and skin|só a carne|carne e pele|powder|em pó|ready[- ]to|pront[ao] para/i;
+
 /**
  * The name of a base item within the limit of a family food (RN-ALI-ALIMENTO-005: 1 to 80 characters). USDA names go past
  * it ("Beef, chuck, … separable lean only, trimmed to 0" fat, all grades, cooked, braised"). The grade and the trimmed fat
- * go first, then the parts that do not change the values, from the end; the food and the last part always stay (DEC-1562).
+ * go first, then the parts that do not change the values, from the end. The first part always stays, and the
+ * second one, often the food itself ("Beverages, fruit punch drink, …"), gives its place only to a key part (DEC-1562).
  */
 export function copyName(name: string): string {
-  const parts = name.trim().replace(/\s+/g, ' ').split(', ');
+  const clean = name.trim().replace(/\s+/g, ' ');
+  if (clean.length <= NAME_MAX) return clean;
+  // A comma inside parentheses does not end a part.
+  const parts = clean.replace(/\s*\(Includes foods for USDA's Food Distribution Program\)/i, '').split(/, (?![^(]*\))/);
   const tooLong = () => parts.length > 2 && parts.join(', ').length > NAME_MAX;
-  const drop = (last: number, goes: (part: string) => boolean) => {
-    for (let i = last; i > 0 && tooLong(); i--) if (goes(parts[i]!)) parts.splice(i, 1);
+  const drop = (from: number, goes: (part: string) => boolean) => {
+    for (let i = parts.length - 2; i >= from && tooLong(); i--) if (goes(parts[i]!)) parts.splice(i, 1);
   };
-  drop(parts.length - 1, (part) => MINOR_PART.test(part));
-  drop(parts.length - 2, (part) => !TELLING_PART.test(part));
-  drop(parts.length - 2, () => true);
+  if (MINOR_PART.test(parts.at(-1)!) && tooLong()) parts.pop();
+  drop(1, (part) => MINOR_PART.test(part));
+  drop(2, (part) => part === 'cooked'); // How it was cooked comes next.
+  drop(2, (part) => !TELLING_PART.test(part));
+  drop(2, (part) => !KEY_PART.test(part));
+  // Only a key part takes the place of the second one; otherwise the end of the name is cut.
+  if (parts.slice(1, -1).some((part) => KEY_PART.test(part))) {
+    drop(1, (part) => !KEY_PART.test(part));
+    drop(1, () => true);
+  }
   const text = parts.join(', ');
   if (text.length <= NAME_MAX) return text;
-  // Cut at a word, and never inside parentheses left open.
-  return text.slice(0, NAME_MAX + 1).replace(/\s+\S*$/, '').replace(/\s*\([^)]*$/, '').replace(/[\s,;]+$/, '');
+  // Cut at a word, never inside parentheses left open nor after a loose "and" or "with".
+  return text
+    .slice(0, NAME_MAX + 1)
+    .replace(/\s+\S*$/, '')
+    .replace(/\s*\([^)]*$/, '')
+    .replace(/(\s+(e|ou|com|sem|de|da|do|em|and|or|with|without|of|in|from))+$/i, '')
+    .replace(/[\s,;]+$/, '');
 }
 
 /** RN-ALI-ALIMENTO-005: the three macros are required and add up to at most 100 g per 100 g (or mL). */

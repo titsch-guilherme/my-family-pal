@@ -46,6 +46,7 @@ import com.myfamilypal.feature.menu.domain.ServingChange
 import com.myfamilypal.feature.menu.domain.Slot
 import com.myfamilypal.feature.menu.domain.WeeklyMenu
 import java.time.LocalDate
+import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -77,7 +78,7 @@ class HttpMenuGateway @Inject constructor(private val api: ApiClient) : MenuGate
     override suspend fun generateMenu(familyId: String, weekStart: LocalDate, replaceExisting: Boolean, includeLateSnack: Boolean) =
         api.command<GenerateWeeklyMenuBody, CommandResult<GenerateWeeklyMenuResult>>(
             N.generateWeeklyMenu,
-            GenerateWeeklyMenuBody(familyId, weekStart.toString(), replaceExisting, GenerateMenuOptionsDto(includeLateSnack)),
+            GenerateWeeklyMenuBody(familyId, weekStart.toString(), replaceExisting, GenerateMenuOptionsDto(includeLateSnack), appLocale()),
         ).map { it.result.warnings }
 
     override suspend fun updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String?, servings: List<ServingChange>): MfpResult<Unit> {
@@ -153,3 +154,6 @@ private fun WeeklyMenuDto.toDomain() = WeeklyMenu(
     coverage = coverage.map { Coverage(it.memberId, LocalDate.parse(it.date), it.percent.kcal, it.percent.protein, it.percent.carbs, it.percent.fat) },
     warnings = warnings.orEmpty(),
 )
+
+/** Language of the base items' names in the menu (DEC-1565): pt-BR unless the app runs in English, as the foods. */
+internal fun appLocale(locale: Locale = Locale.getDefault()): String = if (locale.language == "en") "en-US" else "pt-BR"
