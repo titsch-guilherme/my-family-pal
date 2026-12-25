@@ -81,7 +81,7 @@ export function ExerciseSets({ exercise, onCorrect, typed }: { readonly exercise
         <thead>
           <tr>
             <th scope="col">{t.health.colSet}</th>
-            <th scope="col">{timerModeOf(exercise) ? t.session.timeColumn : t.summary.colWeightReps}</th>
+            <th scope="col">{exercise.sets.some((set) => isDone(set) && timedSet(exercise, set)) ? t.session.timeColumn : t.summary.colWeightReps}</th>
             <th scope="col">{t.summary.col1rm}</th>
           </tr>
         </thead>
@@ -142,14 +142,20 @@ function oneRmCell(ex: SessionExercise, reps: number | undefined, oneRm: number 
   return oneRm === null ? '—' : formatKg(roundHalf(oneRm));
 }
 
-/** "14 kg × 12", "12 repetições" or the seconds of a timed set. */
+/**
+ * What was done tells a time from repetitions: a workout already saved keeps its repetitions when the exercise is counted
+ * by time today (RN-SAU-TREINO-006). Only an empty set follows the exercise.
+ */
+const timedSet = (ex: SessionExercise, set: SessionSet): boolean => set.reps === undefined && (set.durationSeconds !== undefined || timerModeOf(ex) !== null);
+
+/** "14 kg × 12", "12 repetições" or the time of a timed set. */
 const valueText = (ex: SessionExercise, set: SessionSet): string =>
-  timerModeOf(ex) ? setTime(set.durationSeconds ?? 0) : weighted(ex) && set.loadKg !== undefined ? t.health.setWeightReps(formatKg(set.loadKg), formatNumber(set.reps ?? 0)) : set.reps === 1 ? t.health.countRepsOne(1) : t.health.countReps(set.reps ?? 0);
+  timedSet(ex, set) ? setTime(set.durationSeconds ?? 0) : weighted(ex) && set.loadKg !== undefined ? t.health.setWeightReps(formatKg(set.loadKg), formatNumber(set.reps ?? 0)) : set.reps === 1 ? t.health.countRepsOne(1) : t.health.countReps(set.reps ?? 0);
 
 /** The fields that correct a set; "Pronto" (or the keyboard's send key) takes them when they are filled. */
 function EditSet({ exercise, index, load: typedLoad, onDone }: { readonly exercise: SessionExercise; readonly index: number; readonly load?: string; readonly onDone: (values: SessionSet | null) => void }) {
   const set = exercise.sets[index]!;
-  const timed = timerModeOf(exercise) !== null;
+  const timed = timedSet(exercise, set);
   const count = timed ? set.durationSeconds : set.reps;
   const [load, setLoad] = useState(typedLoad ?? (set.loadKg === undefined ? '' : formatLoad(set.loadKg)));
   const [reps, setReps] = useState(count === undefined ? '' : timed ? setTime(count) : formatNumber(count));

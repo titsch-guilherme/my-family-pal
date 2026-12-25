@@ -3,6 +3,7 @@
 // gateways (rules in rf-sau-execucao-016-regras.test.ts). C11 (outside the app) is mobile only.
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
+import { savedSession } from '../src/adapters/outbound/fake-session-gateway.ts';
 import { createHttpHousehold } from '../src/adapters/outbound/http-household.ts';
 import { createHttpSessionGateway } from '../src/adapters/outbound/http-session-gateway.ts';
 import type { FakeWorkouts } from '../src/di/local-adapters.local.ts';
@@ -199,6 +200,21 @@ describe('RF-SAU-EXECUCAO-016 Marcar a série por tempo com cronômetro ou conta
     expect(screen.getByText('45 s')).toBeTruthy();
     expect(screen.getByText('1:30')).toBeTruthy();
     expect(screen.queryByText(/repetições/)).toBeNull();
+  });
+
+  it('[RF-SAU-EXECUCAO-016] C09 treino salvo antes de o exercício ser por tempo: as repetições continuam repetições', async () => {
+    const completedAt = '2026-12-08T12:50:00Z';
+    await open('/workouts/session/summary?session=S-9', {
+      edit: (f) => {
+        const saved = savedSession('jaSalvo');
+        const plank = { exerciseId: 'plank', exerciseName: 'Prancha', logType: 'duration', timerMode: 'countdown', equipment: 'bodyweight', primaryMuscles: ['abs'], secondaryMuscles: [], restSeconds: 60, sets: [{ reps: 12, completedAt }] } as const;
+        f.state.session.saved.set('S-9', { ...saved, sessionId: 'S-9', summary: { ...saved.summary, exercises: [{ ...saved.summary.exercises[0]!, ...plank, swappedFrom: null }] } });
+      },
+    });
+    await heading('Treino concluído');
+    expect(screen.getByText('12 repetições')).toBeTruthy();
+    expect(screen.queryByText('0 s')).toBeNull();
+    expect(screen.queryByRole('columnheader', { name: 'Tempo' })).toBeNull();
   });
 
   it('[RF-SAU-EXECUCAO-016] C10 Um relógio de série por vez', async () => {
