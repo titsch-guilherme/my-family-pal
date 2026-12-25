@@ -5,6 +5,7 @@ import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
+import com.myfamilypal.feature.foods.domain.HealthNoticeSeen
 import com.myfamilypal.feature.foods.domain.FoodsContext
 import com.myfamilypal.feature.foods.domain.MemberTargets
 import com.myfamilypal.feature.foods.domain.TargetsInput
@@ -58,6 +59,13 @@ abstract class MemberDataViewModel<T>(protected val diary: DiaryUseCases, useCas
 
     protected fun current() = (state.value as? Load.Ready)?.value
 
+    /** Another member's data on the same screen (the member chips). */
+    fun pick(memberId: String) {
+        if (memberId == current()?.memberId) return
+        loaded = false
+        load(memberId)
+    }
+
     private fun refresh() {
         viewModelScope.launch {
             val r = useCases.context()
@@ -101,7 +109,21 @@ class TargetsViewModel @Inject constructor(diary: DiaryUseCases, useCases: Foods
 
 /** RF-ALI-RESTRICAO-001, -002, -003. */
 @HiltViewModel
-class RestrictionsViewModel @Inject constructor(diary: DiaryUseCases, useCases: FoodsUseCases, changes: FoodsChanges) : MemberDataViewModel<DietaryRestrictions>(diary, useCases, changes) {
+class RestrictionsViewModel @Inject constructor(
+    diary: DiaryUseCases,
+    useCases: FoodsUseCases,
+    changes: FoodsChanges,
+    private val healthNotice: HealthNoticeSeen,
+) : MemberDataViewModel<DietaryRestrictions>(diary, useCases, changes) {
+    private val _firstOpening = MutableStateFlow(false)
+
+    /** The health notice shows only on the first opening on this device (prototype Restricoes, state `ver`). */
+    val firstOpening: StateFlow<Boolean> = _firstOpening.asStateFlow()
+
+    init {
+        viewModelScope.launch { _firstOpening.value = healthNotice.firstOpening() }
+    }
+
     override suspend fun fetch(context: FoodsContext, memberId: String) = diary.gateway.getDietaryRestrictions(context.familyId, memberId)
 
     fun save(diet: String?, restrictions: List<String>) {
