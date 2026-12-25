@@ -317,6 +317,22 @@ describe('correcting an item', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Reativar' }));
     expect(screen.getByRole('dialog', { name: 'Reativar Iogurte natural integral?' })).toBeTruthy();
   });
+
+  it('says that the item was taken out, and lets the operator undo it, when it leaves the list', async () => {
+    const other = summary(YOGURT, { baseFoodId: 'ali_2', name: 'Iogurte desnatado' });
+    const { answer, calls, state } = api({ search: () => Response.json({ items: state.item.status === 'active' ? [summary(state.item), other] : [other], total: 2, nextCursor: null }) });
+    await open('/catalog', answer);
+    await card();
+    await userEvent.click(button('Desativar'));
+    const dialog = within(screen.getByRole('alertdialog', { name: 'Desativar Iogurte natural integral?' }));
+    await userEvent.type(dialog.getByRole('textbox', { name: 'Motivo' }), 'Repetido');
+    await userEvent.click(dialog.getByRole('button', { name: 'Desativar' }));
+    expect(await text('Iogurte natural integral foi desativado.')).toBeTruthy();
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Iogurte natural integral' })).toBeNull());
+    await userEvent.click(button('Desfazer'));
+    expect(await text('Iogurte natural integral: versão 6 salva.')).toBeTruthy();
+    expect(calls.at(-1)!.body).toMatchObject({ baseFoodId: 'ali_1', expectedVersion: 5, changes: { status: 'active' } });
+  });
 });
 
 describe('suggestions of the families', () => {
