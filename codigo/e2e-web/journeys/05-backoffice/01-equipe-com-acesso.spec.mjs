@@ -16,6 +16,9 @@ test('[RF-BKO-ACESSO-002][RF-BKO-ACESSO-005][RF-BKO-ACESSO-006][RF-BKO-ACESSO-00
   const rafa = await operators.create('Rafa Teste', ['platform-admin']);
   const bia = await operators.create('Bia Teste', ['support']);
   await givePasskeyDevice(page);
+  // The browser of Bia, open until the end: what she loses, she loses there.
+  const context = await browser.newContext();
+  const other = await context.newPage();
 
   await test.step('RF-BKO-ACESSO-009 C01, RF-BKO-ACESSO-002 C01: entra como convidado, com senha própria e autenticador', async () => {
     await firstAccess(page, env, rafa);
@@ -41,8 +44,6 @@ test('[RF-BKO-ACESSO-002][RF-BKO-ACESSO-005][RF-BKO-ACESSO-006][RF-BKO-ACESSO-00
   });
 
   await test.step('RF-BKO-ACESSO-006 C05: quem é do suporte não vê Operadores', async () => {
-    const context = await browser.newContext();
-    const other = await context.newPage();
     await givePasskeyDevice(other);
     await firstAccess(other, env, bia);
     await expect(menu(other)).toContainText('Bia Teste');
@@ -55,7 +56,6 @@ test('[RF-BKO-ACESSO-002][RF-BKO-ACESSO-005][RF-BKO-ACESSO-006][RF-BKO-ACESSO-00
       await expect(other.getByLabel('Operador', { exact: true })).toHaveCount(0);
       await expect(other.getByRole('button', { name: 'Exportar' })).toHaveCount(0);
     });
-    await context.close();
   });
 
   await test.step('RF-BKO-AUDIT-002 C01 Filtros: tudo o que foi feito com a Bia em 30 dias', async () => {
@@ -69,23 +69,37 @@ test('[RF-BKO-ACESSO-002][RF-BKO-ACESSO-005][RF-BKO-ACESSO-006][RF-BKO-ACESSO-00
   });
 
   await test.step('RF-BKO-AUDIT-002 C03 Exportar para o titular: quem, quando e por quê, sem os dados', async () => {
+    // Test operators see the trail of one another: the reason tells this export from the one of another run.
+    const reason = `Pedido do titular ${bia.operatorId}`;
     await page.getByRole('button', { name: 'Exportar', exact: true }).click();
     const dialog = page.getByRole('dialog', { name: 'Exportar a trilha' });
-    await dialog.getByLabel('Motivo', { exact: true }).fill('Pedido do titular');
+    await dialog.getByLabel('Motivo', { exact: true }).fill(reason);
     const [download] = await Promise.all([page.waitForEvent('download'), dialog.getByRole('button', { name: 'Exportar CSV' }).click()]);
     const csv = await readFile(await download.path(), 'utf8');
     expect(csv).toContain('Rafa Teste');
     expect(csv).toContain('Jornada E2E');
     expect(csv).not.toContain('catalog-curator');
     await page.getByLabel('Alvo').fill('');
-    await expect(page.getByRole('button', { name: 'Exportou a trilha' })).toBeVisible();
+    await expect(page.getByRole('row').filter({ hasText: reason }).getByRole('button', { name: 'Exportou a trilha' })).toBeVisible();
     await menu(page).getByRole('link', { name: 'Operadores' }).click();
   });
 
-  await test.step('RF-BKO-ACESSO-006 C03: desativa a Bia', async () => {
+  await test.step('RF-BKO-ACESSO-006 C03: desativa a Bia, e o painel que ela tinha aberto para na hora', async () => {
     await rowOf(page, bia.email).getByRole('button', { name: 'Desativar: Bia Teste' }).click();
     await decide(page, { reason: 'Jornada E2E', confirm: 'Desativar' });
     await expect(rowOf(page, bia.email)).toContainText('Desativado');
+    // By the menu: a reload ends the session of the dashboard anyway and would prove nothing.
+    await menu(other).getByRole('link', { name: 'Busca' }).click();
+    await other.getByRole('searchbox').fill('Teste');
+    await other.getByRole('searchbox').press('Enter');
+    await expect(other.getByRole('heading', { name: 'Sem acesso ao backoffice' })).toBeVisible();
+    await expect(menu(other)).toHaveCount(0);
+    await context.close();
+    // What she did stays in the trail. Another run may have a Bia too, so the filter is her id.
+    await menu(page).getByRole('link', { name: 'Trilha' }).click();
+    await page.getByLabel('Operador', { exact: true }).selectOption(bia.operatorId);
+    await expect(page.getByRole('table').getByRole('row').filter({ hasText: 'Bia Teste' }).first()).toBeVisible();
+    await menu(page).getByRole('link', { name: 'Operadores' }).click();
   });
 
   await test.step('RF-BKO-ACESSO-006 C04: o último administrador não se desativa', async () => {

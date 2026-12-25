@@ -25,7 +25,9 @@ public struct MenuRootView: View {
     }
 
     public var body: some View {
-        screen
+        // The container is always there: on an empty view (the model of the screen comes in `prepare`) `onAppear` is lost when
+        // the section opens straight on an inner screen, and the screen stays blank (DIV-1300).
+        ZStack { screen }
             .onChange(of: flow.stack) { _, stack in onDepthChange(!stack.isEmpty); prepare() }
             .onChange(of: reselections) { _, _ in if !flow.stack.isEmpty { flow.stack = [] } }
             .onAppear { prepare(); onDepthChange(!flow.stack.isEmpty) }
@@ -41,7 +43,7 @@ public struct MenuRootView: View {
         case nil:
             MenuWeekView(model: week, sectionNav: sectionNav, snackbar: snackbar, onAdjust: { flow.push(.meal($0.date, $0.meal)) }, onLink: onLink)
         case .meal:
-            if let m = models.meal { MenuMealView(model: m, snackbar: snackbar, onBack: { flow.pop() }) }
+            if let m = models.meal { MenuMealView(model: m, snackbar: snackbar, onBack: { flow.pop() }).id(ObjectIdentifier(m)) } // DIV-1304
         case .today:
             if let t = models.today { MenuTodayView(model: t, onBack: { flow.pop() }, onOpenWeek: { flow.stack = [] }, onAdjust: { flow.push(.meal($0.date, $0.meal)) }) }
         }

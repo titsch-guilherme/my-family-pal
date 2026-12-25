@@ -101,6 +101,6 @@ class RfAliAlimento019DiaryTest {
         assertEquals("1 xícara", adapters.plannedPortion(res, 1.0, cup))
         assertEquals("1,5 xícara", adapters.plannedPortion(res, 1.5, cup)) // as the diary entries of a universal measure
         assertEquals("150 g", adapters.plannedPortion(res, 1.5, grams))
-        assertEquals("1,25 porções", adapters.plannedPortion(res, 1.25))
+        assertEquals("1,25 porção", adapters.plannedPortion(res, 1.25))
     }
 }

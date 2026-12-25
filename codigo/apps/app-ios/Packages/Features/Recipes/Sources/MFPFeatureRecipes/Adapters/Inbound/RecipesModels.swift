@@ -54,7 +54,17 @@ public final class RecipesChanges {
     public private(set) var version = 0
     public var notice: RecipesNotice?
     @ObservationIgnored private var drafts: [String: RecipeForm] = [:]
+    @ObservationIgnored private var unread: Set<String> = []
+    /// The food registered from the recipe being written, until its form takes it (RF-ALI-RECEITA-003 C05, DIV-1167).
+    @ObservationIgnored var createdFood: String?
+    /// The waits between reads of something this app just created, about 8 s in all.
+    nonisolated static let createdDelays: [Duration] = [.seconds(1), .seconds(1), .seconds(2), .seconds(4)]
     nonisolated public init() {}
+
+    /// A recipe this app just created: until a read brings it, "not found" means the projection is behind, not that it is gone.
+    func created(_ id: String) { unread.insert(id) }
+    func awaitingFirstRead(_ id: String) -> Bool { unread.contains(id) }
+    func read(_ id: String) { unread.remove(id) }
 
     public func changed(_ notice: RecipesNotice? = nil) {
         version += 1
@@ -268,6 +278,10 @@ public final class RecipeDetailModel: RecipesCommandModel {
     public var ingredient: RecipeIngredient?
     private var seenVersion: Int
     private var loaded = false
+    /// The second read after a change (tests await it) and its wait.
+    var rereadTask: Task<Void, Never>?
+    var rereadDelay: Duration = .seconds(1)
+    var createdDelays = RecipesChanges.createdDelays
 
     public init(recipeId: String, useCases: RecipesUseCases, changes: RecipesChanges) {
         self.recipeId = recipeId
@@ -279,9 +293,22 @@ public final class RecipeDetailModel: RecipesCommandModel {
 
     public func load() async {
         if loaded && changes.version == seenVersion { return }
+        let changed = loaded
         loaded = true
         seenVersion = changes.version
         await refresh()
+        // The person left while it was being read: coming back reads again (DIV-1306).
+        if Task.isCancelled {
+            if content == nil { loaded = false } else { seenVersion = -1 }
+            return
+        }
+        // Again after the projection had time to catch up, as the list does (eventual consistency).
+        guard changed else { return }
+        rereadTask?.cancel()
+        rereadTask = Task { [weak self, rereadDelay] in
+            try? await Task.sleep(for: rereadDelay)
+            if !Task.isCancelled { await self?.refresh() }
+        }
     }
 
     public func retry() async {
@@ -292,14 +319,27 @@ public final class RecipeDetailModel: RecipesCommandModel {
     func refresh() async {
         do {
             let ctx = try await useCases.context()
-            let recipe = try await useCases.recipe(ctx, recipeId)
+            let recipe = try await readRecipe(ctx)
+            changes.read(recipeId)
             let favorite = (try? await useCases.favorites(ctx))?.contains(recipeId) == true
             let restrictions = try? await useCases.restrictions(ctx)
             state = .ready(Content(context: ctx, recipe: recipe, favorite: favorite, restrictions: restrictions))
         } catch {
+            if Task.isCancelled { return } // not a failure to show: the screen is gone
             let e = asRecipesError(error)
             if content == nil || e.code == "recipe-not-found" { state = .failed(e) }
         }
+    }
+
+    /// RF-ALI-RECEITA-003 C01: the recipe just saved is asked again while the read does not have it (DIV-1165, as Android).
+    private func readRecipe(_ ctx: RecipesContext) async throws -> RecipeDetail {
+        for delay in createdDelays where changes.awaitingFirstRead(recipeId) {
+            do { return try await useCases.recipe(ctx, recipeId) } catch {
+                guard asRecipesError(error).code == "recipe-not-found" else { throw error }
+            }
+            try await Task.sleep(for: delay)
+        }
+        return try await useCases.recipe(ctx, recipeId)
     }
 
     /// Marks or unmarks it as the family's favorite; returns the notice to show.
@@ -353,6 +393,7 @@ public final class RecipeFormModel: RecipesCommandModel {
     public var quantity: IngredientQuantity?
     var searchTask: Task<Void, Never>?
     var debounce: Duration = .milliseconds(300)
+    var createdDelays = RecipesChanges.createdDelays
     private var draftId: String { recipeId ?? Self.new }
 
     public init(recipeId: String?, useCases: RecipesUseCases, changes: RecipesChanges) {
@@ -364,6 +405,14 @@ public final class RecipeFormModel: RecipesCommandModel {
 
     public func load() async {
         guard current == nil else { return }
+        await loadForm()
+        // Back from registering the missing food: how much of it goes in the recipe.
+        guard current?.context.canEdit == true, let foodId = changes.createdFood else { return }
+        changes.createdFood = nil
+        await chooseFood(foodId, justCreated: true)
+    }
+
+    private func loadForm() async {
         state = .loading
         do {
             let ctx = try await useCases.context()
@@ -404,6 +453,7 @@ public final class RecipeFormModel: RecipesCommandModel {
         var id: String?
         guard await run({ id = try await useCases.save(s.context, form: s.form, recipeId: recipeId) }) else { return nil }
         changes.clearDraft(draftId)
+        if recipeId == nil, let id { changes.created(id) }
         changes.changed(.saved)
         return id
     }
@@ -429,19 +479,32 @@ public final class RecipeFormModel: RecipesCommandModel {
         }
     }
 
-    public func chooseFood(_ foodId: String, editing: RecipeIngredient? = nil) async {
+    /// `justCreated`: the read may not have the food yet, so "not found" is asked again for about 8 s.
+    public func chooseFood(_ foodId: String, editing: RecipeIngredient? = nil, justCreated: Bool = false) async {
         step = .quantity(foodId: foodId, editing: editing)
         food = .loading
         quantity = nil
         guard let s = current else { return }
         do {
-            let f = try await useCases.food(s.context, foodId)
+            let f = try await readFood(s.context, foodId, delays: justCreated ? createdDelays : [])
+            // Another ingredient, or back to the search, while this one was being read.
+            guard case .quantity(foodId, _) = step else { return }
             food = .ready(f)
             let duplicate = s.form.ingredients.contains { $0.foodId == foodId && $0.foodId != editing?.foodId }
             quantity = IngredientQuantity(food: f, editing: editing, duplicate: duplicate)
         } catch {
             food = .failed(asRecipesError(error))
         }
+    }
+
+    private func readFood(_ c: RecipesContext, _ foodId: String, delays: [Duration]) async throws -> FoodDetail {
+        for delay in delays {
+            do { return try await useCases.food(c, foodId) } catch {
+                guard asRecipesError(error).code == "food-not-found" else { throw error }
+            }
+            try await Task.sleep(for: delay)
+        }
+        return try await useCases.food(c, foodId)
     }
 
     public func editIngredient(_ i: RecipeIngredient) async { await chooseFood(i.foodId, editing: i) }
