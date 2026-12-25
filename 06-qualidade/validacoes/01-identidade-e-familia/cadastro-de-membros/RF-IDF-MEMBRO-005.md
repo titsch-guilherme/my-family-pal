@@ -80,7 +80,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E6 | 2026-12-17 | `1b6c0ce78` | Local macOS: swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#281; iOS família 213. Cada caso somado aqui foi visto falhar com a regra quebrada no app |
 | E7 | 2026-12-17 | `2d8cd1182` | Local macOS: swift test e capturas no simulador (iOS) | passou | PR titsch-guilherme/my-family-pal#281; iOS: família 213, conta 30 e 115 capturas (código de `edd68f184`, igual) |
 | E8 | 2026-12-23 | `3348046bc` | Local macOS: Vitest e capturas (web-app) | passou | PR 616; web-app: home 160, family 189, shell 135, account 22, web-auth 20, ui-web 114 e teclado 16; 10 capturas da InicioDependente, de 97,2% a 99,6% de aderência. Repetido em 2026-12-24 em `a89e48e29`, com a `main` de `9242fb721`: home 173, family 198, shell 150, account 24, web-auth 20 e ui-web 125, sem falha; as mesmas capturas, de 97,3% a 99,6%. Repetido na revisão do PR em `b33e6d9a0`, no Linux: home 175, family 198, shell 150, account 24, web-auth 20, ui-web 125 e teclado 16, sem falha; as mesmas capturas, de 97,2% a 99,6% |
-| E9 | 2026-12-25 | `458053c35` | dev | passou | PR titsch-guilherme/my-family-pal#NNN; jornada web 01/05 no app publicado (`9a7054ab6`), três passadas |
+| E9 | 2026-12-25 | `458053c35` | dev | passou | PR titsch-guilherme/my-family-pal#660; jornada web 01/05 no app publicado (`9a7054ab6`), três passadas |
 
 ## 3. RNF verificados junto
 
