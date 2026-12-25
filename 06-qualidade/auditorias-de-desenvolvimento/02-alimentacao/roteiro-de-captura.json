@@ -78,8 +78,7 @@
      "large"
     ]
    },
-   "como_chegar": "AdicionarAlimento, estado `resultados` do protótipo: Resultados: família e catálogo base, com selo verificado",
-   "so_evidencia": []
+   "como_chegar": "AdicionarAlimento, estado `resultados` do protótipo: Resultados: família e catálogo base, com selo verificado"
   },
   {
    "id": "adicionar-alimento-favoritos",
@@ -3061,8 +3060,7 @@
      "large"
     ]
    },
-   "como_chegar": "Diario, estado `menuAdd` do protótipo: Botão Adicionar: escolher a refeição ou exercício",
-   "so_evidencia": []
+   "como_chegar": "Diario, estado `menuAdd` do protótipo: Botão Adicionar: escolher a refeição ou exercício"
   },
   {
    "id": "diario-refeicao",
@@ -3698,8 +3696,7 @@
      "large"
     ]
    },
-   "como_chegar": "Diario, estado `marina` do protótipo: Diário de outro adulto",
-   "so_evidencia": []
+   "como_chegar": "Diario, estado `marina` do protótipo: Diário de outro adulto"
   },
   {
    "id": "diario-lia",
@@ -3961,8 +3958,7 @@
      "large"
     ]
    },
-   "como_chegar": "MetaNutricional, estado `percentual` do protótipo: Calorias e % com restaurar padrão",
-   "so_evidencia": []
+   "como_chegar": "MetaNutricional, estado `percentual` do protótipo: Calorias e % com restaurar padrão"
   },
   {
    "id": "meta-nutricional-soma",
@@ -4259,8 +4255,7 @@
      "large"
     ]
    },
-   "como_chegar": "MetaNutricional, estado `historico` do protótipo: Histórico de alterações",
-   "so_evidencia": []
+   "como_chegar": "MetaNutricional, estado `historico` do protótipo: Histórico de alterações"
   },
   {
    "id": "meta-nutricional-remover",
