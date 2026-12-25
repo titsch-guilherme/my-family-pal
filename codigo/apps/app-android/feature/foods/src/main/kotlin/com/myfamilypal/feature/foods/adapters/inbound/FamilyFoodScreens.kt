@@ -65,7 +65,7 @@ private fun FamilyFoodFrame(
         dock = if (state is Load.Ready) ({ MfpActionDock(nutri = true, modifier = Modifier.semantics { contentDescription = mainLabel }) { dock(busy) } }) else null,
     ) {
         when (val s = state) {
-            Load.Loading -> FoodsLoading()
+            Load.Loading -> FoodsLoading(FoodsShape.Item)
             is Load.Failed -> FoodsLoadError(null)
             is Load.Ready -> content(s.value, error)
         }
@@ -81,6 +81,8 @@ fun FoodMeasuresRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltViewM
     var submitted by remember { mutableStateOf(false) }
     val amountFocus = remember { FocusRequester() }
     val nameFocus = remember { FocusRequester() }
+    // Typed in the unit of the preferences, kept in g or mL (RN-ALI-ALIMENTO-011).
+    val liquid = (viewModel.state.collectAsStateWithLifecycle().value as? Load.Ready)?.value?.food?.liquid == true
     val value = FoodRules.parseDecimal(equals)
     val amountInvalid = value == null || value.isNaN() || value <= 0
     val nameMissing = kind == "custom" && name.isBlank()
@@ -89,7 +91,7 @@ fun FoodMeasuresRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltViewM
         when {
             amountInvalid -> runCatching { amountFocus.requestFocus() }
             nameMissing -> runCatching { nameFocus.requestFocus() }
-            else -> viewModel.addMeasure(kind, value!!, name) {
+            else -> viewModel.addMeasure(kind, FoodUnits.stored(value!!, liquid), name) {
                 equals = ""
                 name = ""
                 submitted = false
@@ -105,13 +107,13 @@ fun FoodMeasuresRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltViewM
         dock = { busy -> MfpButton(stringResource(R.string.foods_add_measure), add, large = true, busy = busy) },
     ) { c, error ->
         val food = c.food
-        val unit = FoodsFormat.unit(food.liquid)
+        val res = LocalContext.current.resources
         Note(stringResource(R.string.foods_measures_of, food.name))
         if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
         val listLabel = stringResource(R.string.foods_measures)
         MfpList(Modifier.semantics { contentDescription = listLabel }) {
             food.measures.forEach { m ->
-                MfpListItem(title = stringResource(R.string.foods_measure_line, "1", FoodsFormat.measureName(m)), meta = FoodsFormat.amount(m.baseAmount, unit))
+                MfpListItem(title = stringResource(R.string.foods_measure_line, "1", FoodsFormat.measureName(m)), meta = FoodsFormat.amount(res, m.baseAmount, food.liquid))
             }
         }
         Panel {
@@ -132,7 +134,7 @@ fun FoodMeasuresRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltViewM
                         equals,
                         { equals = it },
                         Modifier.focusRequester(amountFocus),
-                        unit = unit,
+                        unit = FoodUnits.label(res, food.liquid),
                         kind = MfpFieldKind.Decimal,
                         error = if (submitted && amountInvalid) stringResource(R.string.foods_error_positive) else null,
                     )

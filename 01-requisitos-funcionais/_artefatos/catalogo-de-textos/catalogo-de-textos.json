@@ -1356,6 +1356,9 @@
       ],
       "destinos": [
         "web:shell",
+        "android:foods",
+        "android:menu",
+        "android:recipes",
         "web:foods",
         "web:menu",
         "web:recipes",
@@ -9289,6 +9292,7 @@
       "en-US": "oz",
       "pt-BR": "oz",
       "destinos": [
+        "android:foods",
         "android:menu",
         "web:foods",
         "web:recipes",
@@ -9301,6 +9305,7 @@
       "en-US": "fl oz",
       "pt-BR": "fl oz",
       "destinos": [
+        "android:foods",
         "android:menu",
         "web:foods",
         "web:recipes",
@@ -9313,6 +9318,8 @@
       "en-US": "ounces",
       "pt-BR": "onças",
       "destinos": [
+        "android:foods",
+        "android:menu",
         "web:foods",
         "web:recipes",
         "web:menu",
@@ -9324,6 +9331,8 @@
       "en-US": "fluid ounces",
       "pt-BR": "onças fluidas",
       "destinos": [
+        "android:foods",
+        "android:menu",
         "web:foods",
         "web:recipes",
         "web:menu",
@@ -15350,10 +15359,11 @@
       "en-US": "Close warning",
       "pt-BR": "Fechar aviso",
       "destinos": [
+        "android:menu",
         "ios:menu",
         "web:menu"
       ],
-      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). O iPhone entra no PR dele."
     },
     "menu.moreWarnings": {
       "en-US": "{count} more warnings",
@@ -15362,28 +15372,31 @@
         "count"
       ],
       "destinos": [
+        "android:menu",
         "ios:menu",
         "web:menu"
       ],
-      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). O iPhone entra no PR dele."
     },
     "menu.oneMoreWarning": {
       "en-US": "1 more warning",
       "pt-BR": "Mais 1 aviso",
       "destinos": [
+        "android:menu",
         "ios:menu",
         "web:menu"
       ],
-      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). O iPhone entra no PR dele."
     },
     "menu.fewerWarnings": {
       "en-US": "Show less",
       "pt-BR": "Mostrar menos",
       "destinos": [
+        "android:menu",
         "ios:menu",
         "web:menu"
       ],
-      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). O iPhone entra no PR dele."
     },
     "menu.servingChip": {
       "en-US": "{name}, {count} {unit}",
@@ -15417,6 +15430,7 @@
       "en-US": "Flexible ingredients",
       "pt-BR": "Ingredientes flexíveis",
       "destinos": [
+        "android:menu",
         "web:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
@@ -15428,6 +15442,7 @@
         "unit"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
@@ -15439,6 +15454,7 @@
         "amount"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
@@ -15450,6 +15466,7 @@
         "amount"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
@@ -15463,6 +15480,7 @@
         "unit"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
@@ -15471,6 +15489,7 @@
       "en-US": "Enter an amount, such as 60.",
       "pt-BR": "Informe uma quantidade, como 60.",
       "destinos": [
+        "android:menu",
         "web:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
@@ -15482,6 +15501,7 @@
         "amounts"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
@@ -15494,6 +15514,7 @@
         "food"
       ],
       "destinos": [
+        "android:menu",
         "web:menu"
       ],
       "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
@@ -15731,6 +15752,7 @@
       "pt-BR": "Do app",
       "en-US": "From the app",
       "destinos": [
+        "android:recipes",
         "web:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: filtro das receitas do app."
@@ -15739,6 +15761,7 @@
       "pt-BR": "Receitas prontas do app. Adicione à família para usar no cardápio e editar.",
       "en-US": "Ready-made recipes from the app. Add them to the family to use them in the menu and edit them.",
       "destinos": [
+        "android:recipes",
         "web:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: estado catalogoBase."
@@ -15747,6 +15770,7 @@
       "pt-BR": "Receita do app. Adicione à família para usar no cardápio e mudar os ingredientes.",
       "en-US": "A recipe from the app. Add it to the family to use it in the menu and change the ingredients.",
       "destinos": [
+        "android:recipes",
         "web:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: estado detalheBase."
@@ -15755,6 +15779,7 @@
       "pt-BR": "Na família",
       "en-US": "In the family",
       "destinos": [
+        "android:recipes",
         "web:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: selo da receita do app que a família já adicionou."
@@ -15763,6 +15788,7 @@
       "pt-BR": "Adicionar à família",
       "en-US": "Add to family",
       "destinos": [
+        "android:recipes",
         "web:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: botão do estado detalheBase."
@@ -15771,6 +15797,7 @@
       "pt-BR": "Ver na família",
       "en-US": "View in family",
       "destinos": [
+        "android:recipes",
         "web:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: botão da receita do app que a família já adicionou (RN-ALI-RECEITA-012)."
@@ -15779,6 +15806,7 @@
       "pt-BR": "Adicionada à família",
       "en-US": "Added to the family",
       "destinos": [
+        "android:recipes",
         "web:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: aviso depois de adicionar."
@@ -15787,6 +15815,7 @@
       "pt-BR": "Ver receitas do app",
       "en-US": "See recipes from the app",
       "destinos": [
+        "android:recipes",
         "web:recipes"
       ],
       "nota": "RF-ALI-RECEITA-010, tela Receitas: botão do estado vazio."

@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alim
 afeta: []
 rf: RF-ALI-ALIMENTO-011
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-20
+atualizado: 2026-12-25
 ---
 
 # Validação — RF-ALI-ALIMENTO-011 Alimento líquido em mililitros
@@ -62,9 +62,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Cadastrar em mL | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento011Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C01 Cadastrar em mL | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-011.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Unidade imperial | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-011.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Unidade imperial | and | — | N/A — o app ainda não tem a configuração de unidades (DEC-114) | — | — | — |
-| C02 Unidade imperial | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento011UnidadesTests.swift` | Local (swift test, macOS) | E4 | passou |
-| C02 Unidade imperial | ios | screenshot (iOS) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (simulador iOS) | E4 | passou |
+| C02 Unidade imperial | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento011UnidadesTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C02 Unidade imperial | and | screenshot (Roborazzi) | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/capturas/FoodsScreenshotTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C02 Unidade imperial | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento011UnidadesTests.swift` | Local (swift test, macOS) | E5 | passou |
+| C02 Unidade imperial | ios | screenshot (iOS) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (simulador iOS) | E5 | passou |
 | C02 Unidade imperial | web | componente | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-011-unidades.test.tsx` | Local (Vitest) | E3 | passou |
 | C02 Unidade imperial | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
 
@@ -77,7 +78,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-13 | `eba8eb4e` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-20 | `ccbd4807` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#395; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
-| E4 | 2026-12-25 | `241e7523f` | Local (swift test e simulador iOS) | passou | PR por tela do iPhone depois do PR titsch-guilherme/my-family-pal#402: oz e fl oz no iPhone (DIV-336, código do PR 402), foods 185 e captura `adicionar-alimento-liquido-imperial`; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E4 | 2026-12-25 | `43b99060` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#735; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E5 | 2026-12-25 | `241e7523f` | Local (swift test e simulador iOS) | passou | PR por tela do iPhone depois do PR titsch-guilherme/my-family-pal#402: oz e fl oz no iPhone (DIV-336, código do PR 402), foods 185 e captura `adicionar-alimento-liquido-imperial`; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

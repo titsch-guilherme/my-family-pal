@@ -3,6 +3,7 @@ package com.myfamilypal.feature.menu.capturas
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.myfamilypal.feature.menu.fake.FAKE_FIRST_MENU_RECIPES
 import com.myfamilypal.feature.menu.fake.FAKE_MENU_RECIPES
+import com.myfamilypal.feature.menu.fake.FAKE_MENU_TODAY
 import com.myfamilypal.feature.menu.MenuScreens
 import com.myfamilypal.feature.menu.MenuWorld
 import com.myfamilypal.feature.menu.NEXT_WEEK
@@ -85,6 +86,8 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
             semana("RF-ALI-CARDAPIO-009", "cardapio-avisos") {
                 world.withDraft()
                 week(NEXT_WEEK)
+                // Prototype `avisos`: the stack open (RN-ALI-CARDAPIO-015).
+                click("Mais 2 avisos")
             },
             semana("RF-ALI-CARDAPIO-005", "cardapio-aprovar") {
                 world.withDraft()
@@ -109,6 +112,18 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
             },
             semana("RF-ALI-CARDAPIO-008", "cardapio-semana-passada") { week(LocalDate.of(2026, 11, 30)) },
             interna("RF-ALI-CARDAPIO-011", "cardapio-hoje") { today() },
+            semana("RF-ALI-CARDAPIO-014", "cardapio-semana-flexivel") {
+                world.withFlexible()
+                week()
+            },
+            interna("RF-ALI-CARDAPIO-014", "cardapio-refeicao-flexivel") {
+                world.withFlexible()
+                meal(FAKE_MENU_TODAY, Meal.Lunch)
+            },
+            interna("RF-ALI-CARDAPIO-014", "cardapio-hoje-flexivel") {
+                world.withFlexible()
+                today()
+            },
             interna("RF-ALI-COMPRAS-002", "compras-lista") { shopping() },
             interna("RF-ALI-COMPRAS-004", "compras-adicionar", comFoco = true) {
                 shopping()

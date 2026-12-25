@@ -7244,6 +7244,217 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: o destino do texto segue a tela aprovada de cada plataforma",
+          "divergencias": [
+            "DIV-1961"
+          ],
+          "hash": "9c0d7b1aed80f323",
+          "hash_anterior": "8c7cc5a1bf82adff",
+          "feedback": "correção mecânica (DEC-054: o destino do texto segue a tela aprovada de cada plataforma); DIV-1961"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o destino do texto segue a tela aprovada de cada plataforma",
+          "divergencias": [
+            "DIV-1961"
+          ],
+          "hash": "ca96ce09b3cfe6f1",
+          "hash_anterior": "3ff4d422020fd527",
+          "feedback": "correção mecânica (DEC-054: o destino do texto segue a tela aprovada de cada plataforma); DIV-1961"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o destino do texto segue a tela aprovada de cada plataforma",
+          "divergencias": [
+            "DIV-1961"
+          ],
+          "hash": "75fb72d1d58c6adc",
+          "hash_anterior": "4c891a4cad8b3039",
+          "feedback": "correção mecânica (DEC-054: o destino do texto segue a tela aprovada de cada plataforma); DIV-1961"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o destino do texto segue a tela aprovada de cada plataforma",
+          "divergencias": [
+            "DIV-1961"
+          ],
+          "hash": "75fb72d1d58c6adc",
+          "hash_anterior": "fe35841912e63965",
+          "feedback": "correção mecânica (DEC-054: o destino do texto segue a tela aprovada de cada plataforma); DIV-1961"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só o destino Android de textos já aprovados",
+          "divergencias": [
+            "DIV-1972"
+          ],
+          "hash": "7529fd6f1508cf95",
+          "hash_anterior": "a9febbca60f2d564",
+          "feedback": "correção mecânica (DEC-054: só o destino Android de textos já aprovados); DIV-1972"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só destinos de plataforma e notas mudaram; nenhum texto mudou",
+          "divergencias": [
+            "DIV-1972"
+          ],
+          "hash": "bfa4e043779877a1",
+          "hash_anterior": "3ff4d422020fd527",
+          "feedback": "correção mecânica (DEC-054: só destinos de plataforma e notas mudaram; nenhum texto mudou); DIV-1972"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só destinos de plataforma e notas mudaram; nenhum texto mudou",
+          "divergencias": [
+            "DIV-1972"
+          ],
+          "hash": "bfa4e043779877a1",
+          "hash_anterior": "fe35841912e63965",
+          "feedback": "correção mecânica (DEC-054: só destinos de plataforma e notas mudaram; nenhum texto mudou); DIV-1972"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só destinos de plataforma e notas mudaram; nenhum texto mudou",
+          "divergencias": [
+            "DIV-1972",
+            "DIV-1961"
+          ],
+          "hash": "93dd3e7312ec2f27",
+          "hash_anterior": "75fb72d1d58c6adc",
+          "feedback": "correção mecânica (DEC-054: só destinos de plataforma e notas mudaram; nenhum texto mudou); DIV-1972, DIV-1961"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o destino do texto segue a tela aprovada de cada plataforma",
+          "divergencias": [
+            "DIV-336"
+          ],
+          "hash": "f1e6e72fdf464b5c",
+          "hash_anterior": "93dd3e7312ec2f27",
+          "feedback": "correção mecânica (DEC-054: o destino do texto segue a tela aprovada de cada plataforma); DIV-336"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: um texto já aprovado ganhou destinos do Android, como pede a RN-APP-DADOS-007; nenhum texto mudou",
+          "divergencias": [
+            "DIV-1601"
+          ],
+          "hash": "3d2be99395e778e5",
+          "hash_anterior": "9c0d7b1aed80f323",
+          "feedback": "correção mecânica (DEC-054: um texto já aprovado ganhou destinos do Android, como pede a RN-APP-DADOS-007; nenhum texto mudou); DIV-1601"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o destino do texto segue a tela aprovada de cada plataforma",
+          "divergencias": [
+            "DIV-1601"
+          ],
+          "hash": "d36e0616c8badf1c",
+          "hash_anterior": "75fb72d1d58c6adc",
+          "feedback": "correção mecânica (DEC-054: o destino do texto segue a tela aprovada de cada plataforma); DIV-1601"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o destino do texto segue a tela aprovada de cada plataforma",
+          "divergencias": [
+            "DIV-1601"
+          ],
+          "hash": "74dfc40176a0313a",
+          "hash_anterior": "93dd3e7312ec2f27",
+          "feedback": "correção mecânica (DEC-054: o destino do texto segue a tela aprovada de cada plataforma); DIV-1601"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o destino do texto segue a tela aprovada de cada plataforma",
+          "divergencias": [
+            "DIV-1601"
+          ],
+          "hash": "1ab5c8f1b6bca4cc",
+          "hash_anterior": "f1e6e72fdf464b5c",
+          "feedback": "correção mecânica (DEC-054: o destino do texto segue a tela aprovada de cada plataforma); DIV-1601"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destino novo não muda o texto aprovado",
+          "divergencias": [
+            "DIV-1945"
+          ],
+          "hash": "8fb6ca0df6edcb1e",
+          "hash_anterior": "93dd3e7312ec2f27",
+          "feedback": "correção mecânica (DEC-054: destino novo não muda o texto aprovado); DIV-1945"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destino novo não muda o texto aprovado",
+          "divergencias": [
+            "DIV-1945"
+          ],
+          "hash": "fdcee5fee4425d57",
+          "hash_anterior": "1ab5c8f1b6bca4cc",
+          "feedback": "correção mecânica (DEC-054: destino novo não muda o texto aprovado); DIV-1945"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: soma de conteúdos já aprovados",
           "divergencias": [
             "DIV-348"
@@ -7293,6 +7504,48 @@
           "hash": "6974a8abf433d1ed",
           "hash_anterior": "fe35841912e63965",
           "feedback": "correção mecânica (DEC-054: junção com a main (PR 731) sem mudança de texto); DIV-348"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: junção com a main (PRs 732, 734, 735, 736 e 737) sem mudança de texto",
+          "divergencias": [
+            "DIV-348"
+          ],
+          "hash": "76d5f984e206095c",
+          "hash_anterior": "f1e6e72fdf464b5c",
+          "feedback": "correção mecânica (DEC-054: junção com a main (PRs 732, 734, 735, 736 e 737) sem mudança de texto); DIV-348"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: junção com a main (PR 738); cada texto mudou de um lado só",
+          "divergencias": [
+            "DIV-348"
+          ],
+          "hash": "f256cf1233276744",
+          "hash_anterior": "1ab5c8f1b6bca4cc",
+          "feedback": "correção mecânica (DEC-054: junção com a main (PR 738); cada texto mudou de um lado só); DIV-348"
+        },
+        {
+          "rodada": "2026-12-24-r41",
+          "data": "2026-12-25",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: junção com a main (PR 740) sem mudança de texto",
+          "divergencias": [
+            "DIV-348"
+          ],
+          "hash": "698965f17b84887b",
+          "hash_anterior": "fdcee5fee4425d57",
+          "feedback": "correção mecânica (DEC-054: junção com a main (PR 740) sem mudança de texto); DIV-348"
         }
       ],
       "decisao": "aprovado",
@@ -7300,7 +7553,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6974a8abf433d1ed"
+      "hash": "698965f17b84887b"
     },
     "CT:RF-BKO-MCPMEM-001": {
       "tipo": "CT",

@@ -9,6 +9,7 @@ import com.myfamilypal.core.contracts.ApproveWeeklyMenuBody
 import com.myfamilypal.core.contracts.CommandAck
 import com.myfamilypal.core.contracts.DietaryRestrictionsDto
 import com.myfamilypal.core.contracts.DismissMenuSetupGuideBody
+import com.myfamilypal.core.contracts.DismissMenuWarningsBody
 import com.myfamilypal.core.contracts.MenuSetupGuideDto
 import com.myfamilypal.core.contracts.DuplicateMealBody
 import com.myfamilypal.core.contracts.DuplicateWeeklyMenuBody
@@ -16,6 +17,7 @@ import com.myfamilypal.core.contracts.FamilyContracts
 import com.myfamilypal.core.contracts.GenerateMenuOptionsDto
 import com.myfamilypal.core.contracts.GenerateWeeklyMenuBody
 import com.myfamilypal.core.contracts.GenerateWeeklyMenuResult
+import com.myfamilypal.core.contracts.IngredientAmountDto
 import com.myfamilypal.core.contracts.ListFamilyMembersResponse
 import com.myfamilypal.core.contracts.MenuSlotDto
 import com.myfamilypal.core.contracts.MyContextDto
@@ -37,7 +39,10 @@ import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.NutritionApi
 import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.networking.ReadYourWrites.Companion.withMinVersion
+import com.myfamilypal.feature.menu.domain.AmountChange
 import com.myfamilypal.feature.menu.domain.Coverage
+import com.myfamilypal.feature.menu.domain.FlexibleAmount
+import com.myfamilypal.feature.menu.domain.FlexibleIngredient
 import com.myfamilypal.feature.menu.domain.FoodServing
 import com.myfamilypal.feature.menu.domain.Macros
 import com.myfamilypal.feature.menu.domain.Meal
@@ -102,13 +107,20 @@ class HttpMenuGateway @Inject constructor(private val api: ApiClient, private va
             GenerateWeeklyMenuBody(familyId, weekStart.toString(), replaceExisting, GenerateMenuOptionsDto(includeLateSnack), appLocale()),
         ).map { it.result.warnings }
 
-    override suspend fun updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String?, servings: List<ServingChange>): MfpResult<Unit> {
-        val body = UpdateMenuMealBody(familyId, menuId, slot.date.toString(), slot.meal.wire, recipeId, servings.map { ServingChangeDto(it.memberId, it.servings) }.ifEmpty { null })
+    override suspend fun updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String?, servings: List<ServingChange>, amounts: List<AmountChange>): MfpResult<Unit> {
+        val body = UpdateMenuMealBody(
+            familyId, menuId, slot.date.toString(), slot.meal.wire, recipeId,
+            servings.map { ServingChangeDto(it.memberId, it.servings) }.ifEmpty { null },
+            amounts.map { IngredientAmountDto(it.memberId, it.foodId, it.amount) }.ifEmpty { null },
+        )
         return nutrition.command<UpdateMenuMealBody, CommandAck>(N.updateMenuMeal, body).map { }
     }
 
     override suspend fun approveMenu(familyId: String, menuId: String) =
         nutrition.command<ApproveWeeklyMenuBody, CommandAck>(N.approveWeeklyMenu, ApproveWeeklyMenuBody(familyId, menuId)).map { }
+
+    override suspend fun dismissWarnings(familyId: String, menuId: String, warnings: List<String>) =
+        nutrition.command<DismissMenuWarningsBody, CommandAck>(N.dismissMenuWarnings, DismissMenuWarningsBody(familyId, menuId, warnings)).map { }
 
     override suspend fun duplicateMeal(familyId: String, menuId: String, from: Slot, to: List<Slot>) =
         nutrition.command<DuplicateMealBody, CommandAck>(N.duplicateMeal, DuplicateMealBody(familyId, menuId, from.dto(), to.map { it.dto() })).map { }
@@ -208,7 +220,15 @@ private fun WeeklyMenuDto.toDomain() = WeeklyMenu(
     includeLateSnack = includeLateSnack == true,
     meals = meals.mapNotNull { m ->
         val meal = Meal.of(m.meal) ?: return@mapNotNull null
-        MenuMeal(LocalDate.parse(m.date), meal, m.recipeId, m.recipeName, m.servings.map { MenuServing(it.memberId, it.servings, it.manual == true) }, m.perServing.let { Macros(it.kcal, it.proteinG, it.carbsG, it.fatG) }, m.serving?.takeIf { m.itemKind == "food" }?.let { s -> FoodServing(s.quantity, s.measureId, s.measureName, s.baseAmount, s.baseUnit == "mL") })
+        MenuMeal(
+            LocalDate.parse(m.date), meal, m.recipeId, m.recipeName,
+            m.servings.map { MenuServing(it.memberId, it.servings, it.manual == true) },
+            m.perServing.let { Macros(it.kcal, it.proteinG, it.carbsG, it.fatG) },
+            m.serving?.takeIf { m.itemKind == "food" }?.let { s -> FoodServing(s.quantity, s.measureId, s.measureName, s.baseAmount, s.baseUnit == "mL") },
+            m.flexibleIngredients.orEmpty().map { i ->
+                FlexibleIngredient(i.foodId, i.name, i.unit == "mL", i.amountPerServing, i.members.map { FlexibleAmount(it.memberId, it.amount, it.adjusted, it.manual) }, i.totalAmount)
+            },
+        )
     },
     coverage = coverage.map { Coverage(it.memberId, LocalDate.parse(it.date), it.percent.kcal, it.percent.protein, it.percent.carbs, it.percent.fat) },
     warnings = warnings.orEmpty(),

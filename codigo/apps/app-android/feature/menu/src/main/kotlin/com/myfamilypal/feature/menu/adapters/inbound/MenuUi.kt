@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -28,6 +29,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
@@ -39,9 +41,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
+import com.myfamilypal.core.designsystem.components.MfpFirstLoad
 import com.myfamilypal.core.designsystem.components.MfpIconButton
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpMacro
@@ -49,9 +53,13 @@ import com.myfamilypal.core.designsystem.components.MfpMealCard
 import com.myfamilypal.core.designsystem.components.MfpMealServing
 import com.myfamilypal.core.designsystem.components.MfpProgressBar
 import com.myfamilypal.core.designsystem.components.MfpSectionNav
+import com.myfamilypal.core.designsystem.components.MfpSkeleton
+import com.myfamilypal.core.designsystem.components.MfpSkeletonCard
+import com.myfamilypal.core.designsystem.components.MfpSkeletonDetail
+import com.myfamilypal.core.designsystem.components.MfpSkeletonList
+import com.myfamilypal.core.designsystem.components.MfpSkeletonShape
 import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
 import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
-import com.myfamilypal.core.designsystem.components.MfpSpinner
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.MfpTopBar
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
@@ -60,6 +68,8 @@ import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalDestinationSections
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.navigation.UnitChoice
+import com.myfamilypal.core.navigation.UnitsInUse
 import com.myfamilypal.core.navigation.rememberDestinationScrollState
 import com.myfamilypal.feature.menu.R
 import com.myfamilypal.feature.menu.domain.Coverage
@@ -93,7 +103,8 @@ internal object MenuIcons {
     val MoveDown: ImageVector by lazy { mfpStrokeIcon("MenuMoveDown", "M12 5v14M6 13l6 6 6-6") }
 }
 
-internal const val MENU_SPINNER_TAG = "menu-spinner"
+/** What a menu screen draws while it loads for the first time: the shape of its own content. */
+internal enum class MenuShape { Week, Day, Meal, List }
 
 /** Pull to refresh of a menu screen. */
 internal class MenuRefresh(val refreshing: Boolean, val onRefresh: () -> Unit)
@@ -133,7 +144,7 @@ internal fun MenuFrame(
             },
             bottomBar = { dock?.invoke() },
             // With a dock the Snackbar sits above it; without one it floats over the content, as proto.css
-            // `.proto-snackbar` (84 dp from the bottom, 20 dp above the tab bar on the phone's root screens).
+            // `.proto-snackbar` (84 dp from the bottom, 16 dp above the tab bar on the phone's root screens).
             snackbarHost = { if (dock != null) MfpSnackbarHost(snackbar, wideBottom = 84.dp) },
         ) { padding ->
             RefreshBox(refresh, Modifier.fillMaxSize().padding(padding)) {
@@ -147,7 +158,7 @@ internal fun MenuFrame(
             }
         }
         if (dock == null) {
-            val bottom = snackbarBottom ?: if (!back && mfpCompactWindow()) 20.dp else 84.dp
+            val bottom = snackbarBottom ?: if (!back && mfpCompactWindow()) 16.dp else 84.dp
             MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = bottom), wideBottom = if (snackbarBottom == null) 84.dp else null)
         }
     }
@@ -159,12 +170,40 @@ private fun RefreshBox(refresh: MenuRefresh?, modifier: Modifier, content: @Comp
     if (refresh == null) Box(modifier) { content() } else PullToRefreshBox(refresh.refreshing, refresh.onRefresh, modifier) { content() }
 }
 
+/**
+ * First load of a menu screen: nothing for 300 ms, then the skeleton of its own content (RF-APP-DADOS-001 C02 to C04,
+ * RN-APP-DADOS-007). `Week`: the coverage panel and the day's meal cards, side by side from 840 dp as the page; `Day`:
+ * the title and the cards; `Meal`: one meal; `List`: the rows of a sheet. [what] names it for screen readers.
+ */
 @Composable
-internal fun MenuLoading() {
-    Box(Modifier.fillMaxWidth().padding(vertical = 48.dp), contentAlignment = Alignment.Center) {
-        val label = stringResource(R.string.common_loading)
-        MfpSpinner(Modifier.size(32.dp).semantics { contentDescription = label }.testTag(MENU_SPINNER_TAG))
+internal fun MenuLoading(shape: MenuShape, what: String = stringResource(R.string.nav_menu_section), modifier: Modifier = Modifier) {
+    val label = stringResource(R.string.shell_loading_module, what)
+    MfpFirstLoad(loading = true) {
+        when (shape) {
+            MenuShape.List -> MfpSkeletonList(label, modifier, leading = false, chip = false)
+            MenuShape.Meal -> MfpSkeletonDetail(label, modifier)
+            MenuShape.Day -> MfpSkeleton(label, modifier) { still -> DayCards(still) }
+            MenuShape.Week -> MfpSkeleton(label, modifier) { still ->
+                val coverage: @Composable () -> Unit = { MfpSkeletonShape(MfpSkeletonShape.Block, still, Modifier.height(180.dp)) }
+                if (LocalConfiguration.current.screenWidthDp >= 840) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                        Column(Modifier.weight(2f)) { coverage() }
+                        Column(Modifier.weight(3f), verticalArrangement = Arrangement.spacedBy(12.dp)) { DayCards(still) }
+                    }
+                } else {
+                    coverage()
+                    DayCards(still)
+                }
+            }
+        }
     }
+}
+
+/** The title of a day and its meal cards. */
+@Composable
+private fun DayCards(still: Boolean) {
+    MfpSkeletonShape(MfpSkeletonShape.Title, still)
+    repeat(3) { MfpSkeletonCard(still) }
 }
 
 @Composable
@@ -219,6 +258,7 @@ internal fun toneOf(context: MenuContext, memberId: String) = TONES[maxOf(0, con
 internal fun FamilyMealCard(meal: MenuMeal, context: MenuContext, onAdjust: (() -> Unit)? = null) {
     val res = LocalContext.current.resources
     val s = MenuFormat.macroShares(meal.perServing)
+    val units by UnitsInUse.state.collectAsStateWithLifecycle()
     MfpMealCard(
         time = MenuFormat.mealName(res, meal.meal),
         name = meal.recipeName,
@@ -236,6 +276,7 @@ internal fun FamilyMealCard(meal: MenuMeal, context: MenuContext, onAdjust: (() 
             MfpMealServing(m.displayName, text, toneOf(context, m.memberId), stringResource(R.string.menu_serving_chip, m.displayName, text, MenuFormat.servingUnit(res, servings)))
         },
         action = onAdjust?.let { adjust -> { MfpIconButton(MenuIcons.More, stringResource(R.string.menu_adjust_named, meal.recipeName), adjust) } },
+        note = MenuFormat.ownAmounts(res, meal.flexibleIngredients, context.memberId, us = units.food == UnitChoice.Food.Us),
     )
 }
 
