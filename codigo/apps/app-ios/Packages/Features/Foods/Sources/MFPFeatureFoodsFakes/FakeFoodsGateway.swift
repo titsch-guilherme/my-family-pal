@@ -21,6 +21,8 @@ public struct FakeFoodsState: Sendable {
     /// Family recipes that use a food, by food id: a food in use cannot be deleted (RF-ALI-ALIMENTO-007 C02).
     public var recipesUsing: [String: [String]] = ["alimento-pao-de-queijo-da-vo": ["Café colonial de domingo"]]
     public var nextId = 1
+    /// How long the diary read waits, for the tests of what the screen does while the day is read again.
+    public var diaryDelay: Duration = .zero
 
     // Diary, targets, restrictions and the approved menu of the example family.
     public var today: DiaryDay = FakeFoodsData.today
@@ -310,6 +312,7 @@ public actor FakeFoodsGateway: FoodsGateway {
 
     public func diary(familyId: String, memberId: String, date: DiaryDay) async throws -> FoodDiary {
         try access(memberId)
+        if state.diaryDelay > .zero { try await Task.sleep(for: state.diaryDelay) }
         let targets = state.targets[memberId]?.targets
         let target = targets?.effectiveKcal
         let planned = state.planned[memberId]?[date] ?? []

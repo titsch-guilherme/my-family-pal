@@ -316,15 +316,17 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
 
     private func finish(_ s: State, count: Int, name: String?, logged: [String]) async {
         changes.changed(.logged(count: count, name: name, meal: s.meal))
-        let diary = try? await useCases.day(s.context, member: s.memberId, date: s.date)
+        // Before the reads: what was logged leaves the chosen list and "Quanto?" closes at once, so a second tap on
+        // "Registrar" while the day is read again has nothing to log twice (review of PR 402, as the Android does).
         update { st in
             st.chosen.removeAll { logged.contains($0.id) }
             st.tab = .recent; st.text = ""; st.search = nil; st.scan = nil; st.found = nil
-            if let diary { st.diary = diary }
         }
-        await refreshQuick()
         done = true
         logs += 1
+        let diary = try? await useCases.day(s.context, member: s.memberId, date: s.date)
+        if let diary { update { $0.diary = diary } }
+        await refreshQuick()
     }
 
     // MARK: Barcode reader

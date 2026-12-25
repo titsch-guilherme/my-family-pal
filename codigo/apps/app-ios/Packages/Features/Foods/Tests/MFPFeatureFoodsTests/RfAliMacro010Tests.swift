@@ -73,6 +73,21 @@ import Testing
         #expect(m.result?.missingProfile.isEmpty == true)
     }
 
+    @Test("[RF-ALI-MACRO-010] C04 Gasto em repouso informado, editado no número que o campo mostra com ponto de milhar")
+    func c04Thousands() async throws {
+        let m = await FoodsWorld(edit: { s in
+            var p = FakeHealth.Profile(); p.activityLevel = "moderate"
+            s.health["guilherme"]?.profile = p
+        }).suggest()
+        m.goal = .maintain
+        m.resting = true
+        // "1.750" edited to "1.850": read as 1850 kcal, not as 1,85 (review of PR 402).
+        m.restingText = "1.850"
+        #expect(m.restingKcal == 1850)
+        m.restingText = "1,850"
+        #expect(m.restingKcal == 1850)
+    }
+
     @Test("[RF-ALI-MACRO-010] C05 Ritmos aceitos") func c05() async throws {
         let m = await FoodsWorld().suggest()
         #expect(NutritionNames.goals.first { $0.id == "lose-weight" }?.paces == [0.5, 0.75, 1])
