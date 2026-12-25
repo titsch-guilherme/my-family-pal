@@ -20,29 +20,35 @@ struct FoodsListView: View {
         let canEdit = s?.context.canEdit == true
         FoodsPage(title: T.foodsTitle, large: true, sectionNav: sectionNav,
                   fab: canEdit && s?.emptyFamily == false ? (T.nutritionAdd, onCreate) : nil, snackbar: snackbar) {
-            switch model.state {
-            case .loading: FoodsLoading()
-            case .failed: FoodsLoadError { Task { await model.retry() } }
-            case .ready(let s): body(s)
+            if case .failed = model.state {
+                FoodsLoadError { Task { await model.retry() } }
+            } else {
+                // The search and the chips are there from the first load; what the user asks meanwhile is kept.
+                searchControls
+                if let s, s.results != .loading { results(s) } else { FoodsLoading() }
             }
         }
         .task { await model.load() }
     }
 
-    @ViewBuilder private func body(_ s: FoodsListModel.State) -> some View {
-        MfpSearchField(T.foodsSearchPlaceholder, text: Binding(get: { s.text }, set: { model.setText($0) }), placeholder: T.foodsSearchPlaceholder)
-        if !s.emptyFamily {
+    @ViewBuilder private var searchControls: some View {
+        let category = model.shownCategory
+        MfpSearchField(T.foodsSearchPlaceholder, text: Binding(get: { model.shownText }, set: { model.setText($0) }), placeholder: T.foodsSearchPlaceholder)
+        if model.state.value?.emptyFamily != true {
             MfpCluster(spacing: MfpSpace.s2) {
-                MfpChip(T.foodsAll, selected: s.category.isEmpty, check: false) { Task { await model.setCategory("") } }
+                MfpChip(T.foodsAll, selected: category.isEmpty, check: false) { Task { await model.setCategory("") } }
                 ForEach(categoryChips, id: \.self) { id in
-                    MfpChip(Fmt.categoryName(id), selected: s.category == id, check: false) { Task { await model.setCategory(id) } }
+                    MfpChip(Fmt.categoryName(id), selected: category == id, check: false) { Task { await model.setCategory(id) } }
                 }
             }
             .accessibilityElement(children: .contain)
             .accessibilityLabel(T.foodsCategory)
         }
+    }
+
+    @ViewBuilder private func results(_ s: FoodsListModel.State) -> some View {
         switch s.results {
-        case .loading: FoodsLoading()
+        case .loading: EmptyView()
         case .failed: FoodsLoadError { Task { await model.retry() } }
         case .ready(let r):
             if s.emptyFamily {
@@ -123,7 +129,7 @@ struct FoodDetailView: View {
         FoodsPage(title: c?.food.name ?? T.foodsTitle, onBack: onBack,
                   onMore: c?.offersMoreActions == true ? { model.clearError(); model.sheet = true } : nil, snackbar: snackbar) {
             switch model.state {
-            case .loading: FoodsLoading()
+            case .loading: FoodsLoading(shape: .item)
             case .failed(let e):
                 if e.code == "food-not-found" { MfpEmptyState(T.foodsNotFound, module: .alimentacao) }
                 else { FoodsLoadError { Task { await model.refresh() } } }
@@ -309,7 +315,7 @@ struct FoodFormView: View {
     var body: some View {
         FoodsPage(title: model.foodId != nil ? T.foodsEditFood : T.foodsCreateFood, onBack: onBack, maxWidth: 560, spacing: 20) {
             switch model.state {
-            case .loading: FoodsLoading()
+            case .loading: FoodsLoading(shape: .item)
             case .failed: FoodsLoadError()
             case .ready(let c): form(c)
             }
@@ -441,7 +447,7 @@ struct FoodMeasuresView: View {
     var body: some View {
         FoodsPage(title: T.foodsMeasures, onBack: onBack, maxWidth: 560, snackbar: snackbar) {
             switch model.state {
-            case .loading: FoodsLoading()
+            case .loading: FoodsLoading(shape: .item)
             case .failed: FoodsLoadError()
             case .ready(let c): content(c.food)
             }
@@ -497,7 +503,7 @@ struct FoodAllergensView: View {
     var body: some View {
         FoodsPage(title: T.foodsAllergensAndDiets, onBack: onBack, maxWidth: 560) {
             switch model.state {
-            case .loading: FoodsLoading()
+            case .loading: FoodsLoading(shape: .item)
             case .failed: FoodsLoadError()
             case .ready(let c): content(c.food)
             }

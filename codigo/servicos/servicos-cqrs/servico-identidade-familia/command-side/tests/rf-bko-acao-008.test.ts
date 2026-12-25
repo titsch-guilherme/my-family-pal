@@ -60,6 +60,7 @@ describe('[RF-BKO-ACAO-008] delete an account at the request of its holder', () 
     expect(done.status).toBe(200);
     expect(h.family(ids.familyId)).toBeUndefined();
     expect(h.eventTypes().slice(-3)).toEqual(['MemberLeft', 'FamilyDeleted', 'UserAccountDeleted']);
+    expect(admin.trail.records.at(-1)?.changes).toEqual(expect.arrayContaining([{ field: 'family', before: 'active', after: 'deleted' }, { field: 'familyId', before: null, after: ids.familyId }]));
   });
 
   it('[RF-BKO-ACAO-008] only the platform admin does it, with a recent passkey and the number of the request', async () => {

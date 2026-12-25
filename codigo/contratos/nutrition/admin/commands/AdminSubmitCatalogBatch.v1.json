@@ -94,9 +94,9 @@
               "name": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 80,
+                "maxLength": 200,
                 "pattern": "^\\S(.*\\S)?$",
-                "description": "1 a 80 caracteres, sem espaços nas pontas."
+                "description": "Nome novo: 1 a 80 caracteres, sem espaços nas pontas. O nome que o item já tem é aceito como está, até 200."
               },
               "brand": {
                 "oneOf": [

@@ -18,7 +18,10 @@ class FakeSessionProvider(
     override suspend fun accessToken(): String? = token
     var nextSignIn: SignInOutcome = SignInOutcome.Success
     var signOuts = 0
+    private val blockedState = MutableStateFlow(false)
+    override val blocked: StateFlow<Boolean> = blockedState.asStateFlow()
     override suspend fun signIn(): SignInOutcome {
+        blockedState.value = nextSignIn == SignInOutcome.Blocked
         if (nextSignIn == SignInOutcome.Success) {
             token = "test-token"
             state.value = Session(userId = "user-1", familyId = null, role = null)
@@ -28,6 +31,13 @@ class FakeSessionProvider(
     override suspend fun signOut() {
         signOuts++
         token = null
+        blockedState.value = false
+        state.value = null
+    }
+    override suspend fun block() {
+        if (state.value == null) return
+        token = null
+        blockedState.value = true
         state.value = null
     }
 }

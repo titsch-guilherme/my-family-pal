@@ -181,8 +181,8 @@ describe('operators in Cognito', () => {
     const admin = { email: 'rafa@my-family-pal.com', name: 'Rafa', roles: ['platform-admin'] as const };
     await operators.resetFactors(await operators.invite(admin));
     (users.get('sub-2') as User).status = 'CONFIRMED';
-    const { adminLock } = createDynamoControlStores(fakeDynamo().client, 'control');
-    const command = deactivateOperator({ operators, adminLock, connections: new MemoryConnectionStore(), clock: { now: () => START } });
+    const { adminLock, activity } = createDynamoControlStores(fakeDynamo().client, 'control');
+    const command = deactivateOperator({ operators, adminLock, activity, connections: new MemoryConnectionStore(), clock: { now: () => START } });
     const execute = (body: { operatorId: string }) => command.execute(body, { operator: admin } as unknown as Session, {} as never);
     await expect(execute({ operatorId: 'sub-1' })).rejects.toMatchObject({ code: 'last_platform_admin' });
     for (const operatorId of ['sub-2', admin.email]) await expect(execute({ operatorId })).rejects.toMatchObject({ code: 'operator_not_found' });
@@ -218,6 +218,12 @@ const fakeDynamo = () => {
           items.set(pk, item);
           return {};
         }
+        if (constructor.name === 'UpdateCommand') {
+          if (input.ConditionExpression === 'attribute_exists(PK)' && !saved) throw failed();
+          const changes = String(input.UpdateExpression).replace('SET ', '').split(', ').map((change) => change.split(' = ') as [string, string]);
+          items.set(pk, { ...item, ...saved, ...Object.fromEntries(changes.map(([name, value]) => [name, values[value]])) });
+          return {};
+        }
         if (constructor.name === 'DeleteCommand') {
           if (saved?.owner !== values[':owner']) throw failed();
           items.delete(pk);
@@ -250,8 +256,13 @@ describe('control table', () => {
   it('keeps the activity and forgets an idempotency record after its time', async () => {
     let at = START;
     const { activity, idempotency } = createDynamoControlStores(fakeDynamo().client, 'control', () => at);
-    await activity.put('bia', { lastAccessAt: START, passkeys: 2 });
-    expect(await activity.get('bia')).toEqual({ lastAccessAt: START, passkeys: 2 });
+    await activity.note('bia', { lastAccessAt: START });
+    expect(await activity.get('bia')).toEqual({ lastAccessAt: START, passkeys: 0 });
+    await activity.note('bia', { lastAccessAt: START, passkeys: 2 });
+    await activity.note('bia', { lastAccessAt: later(1000) });
+    expect(await activity.get('bia')).toEqual({ lastAccessAt: later(1000), passkeys: 2 });
+    for (const operatorId of ['bia', 'caio']) await activity.forgetPasskeys(operatorId);
+    expect(await activity.get('bia')).toEqual({ lastAccessAt: later(1000), passkeys: 0 });
     expect(await activity.get('caio')).toBeUndefined();
     const record = { scope: 'bia', key: 'k', operation: 'X', fingerprint: 'f', status: 200, body: {}, createdAt: START.toISOString(), expiresAt: START.getTime() / 1000 + 60 };
     await idempotency.save(record);

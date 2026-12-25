@@ -1351,7 +1351,10 @@
         "web:shell",
         "web:foods",
         "web:menu",
-        "web:recipes"
+        "web:recipes",
+        "ios:foods",
+        "ios:menu",
+        "ios:recipes"
       ],
       "nota": "module é o nome do módulo (nav.*)."
     },
@@ -25194,8 +25197,8 @@
       ]
     },
     "opsLogin.createPasskeyBody": {
-      "en-US": "Your invitation was accepted. The passkey stays on your device and counts as the second factor. Then set up an authenticator app as a backup.",
-      "pt-BR": "Seu convite foi aceito. A passkey fica no seu aparelho e conta como segundo fator. Depois, cadastre um aplicativo autenticador como reserva.",
+      "en-US": "Your backup is set up. The passkey is missing: it stays on your device and counts as the second factor.",
+      "pt-BR": "Sua reserva já está cadastrada. Falta a passkey, que fica no seu aparelho e conta como segundo fator.",
       "destinos": [
         "web:admin-shell"
       ]
@@ -25235,9 +25238,9 @@
         "web:admin-shell"
       ]
     },
-    "opsLogin.backupRequired": {
-      "en-US": "Access is not granted until the backup is set up.",
-      "pt-BR": "Sem a reserva cadastrada, o acesso não é liberado.",
+    "opsLogin.passkeyRequired": {
+      "en-US": "Access is not granted until the passkey is set up.",
+      "pt-BR": "Sem a passkey cadastrada, o acesso não é liberado.",
       "destinos": [
         "web:admin-shell"
       ]

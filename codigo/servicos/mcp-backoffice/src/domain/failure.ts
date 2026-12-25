@@ -54,6 +54,10 @@ const approvalRequired = (approvalUrl: string, correlationId?: string): ToolFail
     { approvalUrl, correlationId },
   );
 
+/** Until the first access is complete, no tool answers (RN-BKO-ACESSO-002). */
+export const passkeyMissing = (): ToolFailure =>
+  new ToolFailure('reauth_required', 'O operador ainda não tem uma passkey. Peça que ele entre no painel do backoffice e crie a passkey; depois disso, repita a chamada.', 'ask-operator');
+
 export const operationUnavailable = (): ToolFailure =>
   new ToolFailure('operation_unavailable', 'Esta operação ainda não está disponível neste ambiente. Avise o operador.', 'ask-operator');
 
@@ -80,7 +84,7 @@ const INVALID_CONFIRMATION = new Set(['confirmation_mismatch', 'confirmation_req
  * The service's code and message, unless the MCP has its own code for the case (table of RN-BKO-MCP). `approvalUrl` is only
  * given when the call confirms an action.
  */
-export const failureOf = ({ status, body, retryAfterSeconds }: ApiProblem, operation: Operation, approvalUrl?: string): ToolFailure | SignInRequired => {
+export const failureOf = ({ status, body, retryAfterSeconds }: ApiProblem, operation: Pick<Operation, 'confirmation'>, approvalUrl?: string): ToolFailure | SignInRequired => {
   const { code, detail, correlationId, errors } = (body && typeof body === 'object' ? body : {}) as {
     readonly code?: string;
     readonly detail?: string;

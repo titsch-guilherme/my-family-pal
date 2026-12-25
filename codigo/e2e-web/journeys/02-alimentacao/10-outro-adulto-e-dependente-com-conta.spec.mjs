@@ -128,6 +128,20 @@ test('[RF-ALI-DIARIO-009][RF-ALI-DIARIO-011][RF-ALI-MACRO-002][RF-ALI-RECEITA-00
     await expect(main(bruno).getByRole('button', { name: /^Bananas, cruas / })).toBeVisible(SETTLED);
   });
 
+  await test.step('Bruno tira a banana dos favoritos, e ela sai também dos Favoritos da Ana (DIARIO-009 C03)', async () => {
+    await main(bruno).getByRole('button', { name: /^Bananas, cruas / }).click();
+    await bruno.getByRole('button', { name: 'Tirar dos favoritos' }).click();
+    await expect(bruno.getByRole('button', { name: 'Marcar como favorito' })).toBeVisible(SETTLED);
+    await page.reload(); // the same 30 s of the web, now for Ana
+    await openDiary(page);
+    await meal(page, 'Café da manhã').getByRole('link', { name: 'Adicionar' }).click();
+    // Her Recentes come in the same read as the favorites: with the banana there, the Favoritos below are loaded.
+    await expect(main(page).getByRole('button', { name: /^Bananas, cruas / })).toBeVisible(SETTLED);
+    await page.getByRole('tab', { name: 'Favoritos' }).click();
+    await expect(page.getByRole('tab', { name: 'Favoritos' })).toHaveAttribute('aria-selected', 'true');
+    await expect(main(page).getByRole('button', { name: /^Bananas, cruas / })).toHaveCount(0);
+  });
+
   await test.step('Bruno define a meta de proteína do Theo em 30 g, salva sem aprovação de ninguém (MACRO-002 C02)', async () => {
     await openDiary(bruno);
     await whose(bruno, 'Theo').click();
