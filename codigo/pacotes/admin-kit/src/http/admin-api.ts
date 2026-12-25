@@ -3,7 +3,7 @@ import { ConflictError, DomainError } from '@mfp/service-kit/errors';
 import type { FastifyRequest } from 'fastify';
 import { limitCalls } from '../call-limit.ts';
 import type { AdminCommand, CommandCall } from '../command.ts';
-import type { AuditTarget, AuditWriter, CallCounter, Channel, Clock, ConfirmationStore, IdGenerator, OperatorAccounts, Reason } from '../ports.ts';
+import type { AuditTarget, AuditWriter, CallCounter, Channel, Clock, ConfirmationStore, ConnectionStore, IdGenerator, OperatorAccounts, Reason } from '../ports.ts';
 import { assertRecentSignIn, openSession, reauthRequired, type Session } from '../session.ts';
 import { createAuditor } from './auditor.ts';
 import { assertNoneInUrl, headerParams } from './header-params.ts';
@@ -21,6 +21,7 @@ export interface AdminApiOptions {
   readonly operators: OperatorAccounts;
   /** Channel of each app client of the operators' pool; a client that is not here has no access. */
   readonly channels: Readonly<Record<string, Channel>>;
+  readonly connections: Pick<ConnectionStore, 'use'>;
   readonly calls: CallCounter;
   readonly confirmations: ConfirmationStore;
   readonly trail: AuditWriter;

@@ -39,16 +39,24 @@ export const managementVariables = (scope: Stack, { userPool, webClient, mcpClie
   BACKOFFICE_AUDIT_TABLE: auditTable.tableName,
 });
 
-/** `side`: only the commands take two steps, so only they write, read and spend confirmations. */
+/** `side`: only the commands take two steps, so only they write, read and spend confirmations. Every call notes its connection. */
 export const grantManagement = (fn: lambda.Function, side: 'command' | 'query', { key, userPool, controlTable, auditTable }: ManagementResources): void => {
   fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['cognito-idp:AdminGetUser', 'cognito-idp:AdminListGroupsForUser'], resources: [userPool.userPoolArn] }));
   // The trail is append-only: no function may change or delete a record, and only servico-backoffice reads it.
   // Only on the table: `grant` would add its indexes, which nobody writes.
   fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:PutItem'], resources: [auditTable.tableArn] }));
-  // The calls of each operator (RN-BKO-API-006), counted by every function.
-  fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:UpdateItem'], resources: [controlTable.tableArn], conditions: { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['CALLS#*'] } } }));
+  // The calls (RN-BKO-API-006) and the open sessions (RN-BKO-MCP-007) of each operator, written by every function.
+  fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:UpdateItem'], resources: [controlTable.tableArn], conditions: { 'ForAllValues:StringLike': { 'dynamodb:LeadingKeys': ['CALLS#*', 'CONNECTIONS#*'] } } }));
   if (side === 'command') controlTable.grant(fn, 'dynamodb:GetItem', 'dynamodb:PutItem', 'dynamodb:DeleteItem');
   key.grantEncryptDecrypt(fn);
+};
+
+/** Index of the trail by family or account (`DynamoAuditReader` of the kit). */
+export const AUDIT_ABOUT_INDEX = 'about';
+
+/** For a timeline: what was done to one family or account. The trail itself is read by servico-backoffice only. */
+export const grantTrailAbout = (fn: lambda.Function, { auditTable }: ManagementResources): void => {
+  fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:Query'], resources: [`${auditTable.tableArn}/index/${AUDIT_ABOUT_INDEX}`] }));
 };
 
 /** The functions a service has for its operators, and the exact operations of each side when it is not all of them. */
