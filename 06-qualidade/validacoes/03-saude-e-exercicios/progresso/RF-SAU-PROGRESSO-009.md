@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso
 afeta: []
 rf: RF-SAU-PROGRESSO-009
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-19
+atualizado: 2026-12-25
 ---
 
 # Validação — RF-SAU-PROGRESSO-009 Peso e medidas na unidade do usuário
@@ -59,28 +59,28 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Objetivo de peso em libras | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso009ScreenTest.kt` | Local (JVM, Gradle) | E1 | passou |
 | C01 Objetivo de peso em libras | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso009Tests.swift` | Local (swift test, macOS) | E1 | passou |
-| C01 Objetivo de peso em libras | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-009.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Objetivo de peso em libras | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-009.test.tsx` | Local (Vitest) | E3 | passou |
 | C02 Registrar peso em libras | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso009ScreenTest.kt` | Local (JVM, Gradle) | E1 | passou |
 | C02 Registrar peso em libras | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso009Tests.swift` | Local (swift test, macOS) | E1 | passou |
-| C02 Registrar peso em libras | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-009.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Registrar peso em libras | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-009.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Medidas em polegadas | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso009ScreenTest.kt` | Local (JVM, Gradle) | E1 | passou |
 | C03 Medidas em polegadas | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso009Tests.swift` | Local (swift test, macOS) | E1 | passou |
-| C03 Medidas em polegadas | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-009.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Medidas em polegadas | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-009.test.tsx` | Local (Vitest) | E3 | passou |
 | C04 Gordura, dobras e desempenho não mudam | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso009Test.kt` | Local (JVM, Gradle) | E1 | passou |
 | C04 Gordura, dobras e desempenho não mudam | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso009Tests.swift` | Local (swift test, macOS) | E1 | passou |
-| C04 Gordura, dobras e desempenho não mudam | web | unitário | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-009.test.tsx` | Local (Vitest) | E1 | passou |
+| C04 Gordura, dobras e desempenho não mudam | web | unitário | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-009.test.tsx` | Local (Vitest) | E3 | passou |
 | C05 Criar objetivo em libras | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso009ScreenTest.kt` | Local (JVM, Gradle) | E1 | passou |
 | C05 Criar objetivo em libras | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso009Tests.swift` | Local (swift test, macOS) | E1 | passou |
-| C05 Criar objetivo em libras | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-009.test.tsx` | Local (Vitest) | E1 | passou |
+| C05 Criar objetivo em libras | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-009.test.tsx` | Local (Vitest) | E3 | passou |
 | C01 Objetivo de peso em libras | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso009ScreenTest.kt` | Local (JVM, Gradle) | E1 | passou |
 | C02 Registrar peso em libras | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso009ScreenTest.kt` | Local (JVM, Gradle) | E1 | passou |
 | C03 Medidas em polegadas | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso009ScreenTest.kt` | Local (JVM, Gradle) | E1 | passou |
 | C05 Criar objetivo em libras | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso009ScreenTest.kt` | Local (JVM, Gradle) | E1 | passou |
-| C01 Objetivo de peso em libras | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-009-unidades.test.ts` | Local (Vitest) | E2 | passou |
-| C02 Registrar peso em libras | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-009-unidades.test.ts` | Local (Vitest) | E2 | passou |
-| C03 Medidas em polegadas | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-009-unidades.test.ts` | Local (Vitest) | E2 | passou |
-| C04 Gordura, dobras e desempenho não mudam | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-009-unidades.test.ts` | Local (Vitest) | E2 | passou |
-| C05 Criar objetivo em libras | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-009-unidades.test.ts` | Local (Vitest) | E2 | passou |
+| C01 Objetivo de peso em libras | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-009-unidades.test.ts` | Local (Vitest) | E3 | passou |
+| C02 Registrar peso em libras | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-009-unidades.test.ts` | Local (Vitest) | E3 | passou |
+| C03 Medidas em polegadas | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-009-unidades.test.ts` | Local (Vitest) | E3 | passou |
+| C04 Gordura, dobras e desempenho não mudam | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-009-unidades.test.ts` | Local (Vitest) | E3 | passou |
+| C05 Criar objetivo em libras | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-009-unidades.test.ts` | Local (Vitest) | E3 | passou |
 | C01 Objetivo de peso em libras | ios | mockado (modelos + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso009Tests.swift` | Local (swift test, macOS) | E1 | passou |
 | C02 Registrar peso em libras | ios | mockado (modelos + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso009Tests.swift` | Local (swift test, macOS) | E1 | passou |
 | C03 Medidas em polegadas | ios | mockado (modelos + serviço em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso009Tests.swift` | Local (swift test, macOS) | E1 | passou |
@@ -94,6 +94,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-19 | `5cd996321` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#375 |
 | E2 | 2026-12-19 | `39aa33f38` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#375 |
+| E3 | 2026-12-25 | `51a8c5bc` | Local (Vitest e capturas do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#PRNUM; peso e medida digitados antes de a unidade chegar (DIV-2001): goals 126, ui-web 135, teclado 16 |
 
 ## 3. RNF verificados junto
 
