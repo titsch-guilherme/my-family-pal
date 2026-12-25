@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
   "titulo": "03-saude-e-exercicios",
-  "gerado_em": "2026-12-25T02:08:05",
-  "sha": "73a4985458",
+  "gerado_em": "2026-12-25T02:10:17",
+  "sha": "73f8b217b8",
   "rfs": [
     {
       "id": "RF-SAU-EXERCICIO-001",
@@ -10797,28 +10797,38 @@
           "onde": "Local (JVM, Gradle)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#282"
+        },
+        {
+          "id": "E10",
+          "data": "2026-12-25",
+          "sha": "dd9e379d85",
+          "onde": "Local Linux (nuvem): Vitest (web-app: workouts 392, goals 119, ui-web 134), teclado e capturas no Chromium",
+          "resultado": "passou",
+          "evidencia": "[PR 670](https://github.com/titsch-guilherme/my-family-pal/pull/670): web-app `workouts` 392/392, com quem sai da tela (da lista ou do editor) antes de a exclusão responder ficando onde está; 47 capturas do web com 97,8% ou mais"
+        },
+        {
+          "id": "E11",
+          "data": "2026-12-25",
+          "sha": "41ff5dcc4",
+          "onde": "CI ci-app-android (JVM, na `main`)",
+          "resultado": "passou",
+          "evidencia": "[run 51693362647](https://github.com/titsch-guilherme/my-family-pal/actions/runs/51693362647); protótipo e componentes da tela sem mudança desde então"
+        },
+        {
+          "id": "E12",
+          "data": "2026-12-24",
+          "sha": "dbccb5e13",
+          "onde": "Local (swift test, macOS)",
+          "resultado": "passou",
+          "evidencia": "[PR 598](https://github.com/titsch-guilherme/my-family-pal/pull/598); Workouts 262; protótipo e componentes da tela sem mudança desde então"
         }
       ],
-      "a_revalidar": [
-        "app-android",
-        "app-ios",
-        "web-app"
-      ],
+      "a_revalidar": null,
       "base_adiada": {},
       "adiamentos": [],
       "criterios_adiados": {},
-      "erros_registro": [
-        "E10: teste não encontrado: Local (Vitest)",
-        "E10: 'Onde roda' deve começar por CI, Local, dev, prod",
-        "E10: execução branch `claude/treino-repetido-ao-salvar`, na nuvem: web-app `workouts` 392/392, com quem sai da tela (da lista ou do editor) antes de a exclusão responder ficando onde está; 47 capturas do web com 97,8% ou mais não está na tabela de execuções",
-        "C01 Exclusão: execução E10 não está na tabela de execuções",
-        "status_teste 'automatizado' exige todos os critérios cobertos e passando (5/7)"
-      ],
-      "avisos_registro": [
-        "critério que não existe mais na história: 'E10' (revalidar o retira)",
-        "a revalidar: Tela `saude-e-exercicios/TreinosPlano` b6970de6→ae9fbef8; Componente `ActionDock` falta em ios; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em ios; Componente `SetRow` falta em ios; Componente `Sheet` falta em ios; Componente `Snackbar` 40edabe7→4043294f → critérios C01",
-        "E10: nível '`dd9e379d85`' não diz a camada (comece por unitário, mockado, screenshot ou E2E)"
-      ],
+      "erros_registro": [],
+      "avisos_registro": [],
       "testes": {
         "web-app": [
           {
@@ -10975,7 +10985,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino005Test.kt`",
               "onde": "Local (JVM, Gradle)",
-              "execucao": "E9",
+              "execucao": "E11",
               "resultado": "passou"
             },
             {
@@ -10993,7 +11003,7 @@
               "nivel": "unidade",
               "teste": "`codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino005Tests.swift`",
               "onde": "Local (swift test, macOS)",
-              "execucao": "E3",
+              "execucao": "E12",
               "resultado": "passou"
             },
             {
@@ -11002,7 +11012,7 @@
               "nivel": "unitário (JUnit)",
               "teste": "`codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreinoPlanStatesTest.kt`",
               "onde": "Local (JVM, Gradle)",
-              "execucao": "E9",
+              "execucao": "E11",
               "resultado": "passou"
             },
             {
@@ -11011,7 +11021,7 @@
               "nivel": "mockado (Compose/Robolectric + repositórios em memória)",
               "teste": "`codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/WorkoutsScreenTest.kt`",
               "onde": "Local (JVM, Gradle)",
-              "execucao": "E9",
+              "execucao": "E11",
               "resultado": "passou"
             }
           ],
@@ -11049,14 +11059,14 @@
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "E10: teste não encontrado: Local (Vitest); E10: 'Onde roda' deve começar por CI, Local, dev, prod; E10: execução branch `claude/treino-repetido-ao-salvar`, na nuvem: web-app `workouts` 392/392, com quem sai da tela (da lista ou do editor) antes de a exclusão responder ficando onde está; 47 capturas do web com 97,8% ou mais não está na tabela de execuções; C01 Exclusão: execução E10 não está na tabela de execuções"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "aviso",
-          "detalhe": "6/7 linhas critério × componente"
+          "status": "ok",
+          "detalhe": "6/6 linhas critério × componente"
         },
         {
           "chave": "status_teste",
@@ -11067,8 +11077,8 @@
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "falha",
-          "detalhe": "a revalidar: Tela `saude-e-exercicios/TreinosPlano` b6970de6→ae9fbef8; Componente `ActionDock` falta em ios; Componente `Chip` e8dd6477→7b4bc821"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
@@ -58273,16 +58283,16 @@
       },
       "registro": {
         "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-        "ok": 16,
+        "ok": 17,
         "aviso": 41,
-        "falha": 1,
+        "falha": 0,
         "na": 0,
         "adiado": 0
       },
       "criterios": {
         "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-        "ok": 48,
-        "aviso": 8,
+        "ok": 49,
+        "aviso": 7,
         "falha": 0,
         "na": 0,
         "adiado": 2
@@ -58297,9 +58307,9 @@
       },
       "base": {
         "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-        "ok": 12,
+        "ok": 13,
         "aviso": 4,
-        "falha": 42,
+        "falha": 41,
         "na": 0,
         "adiado": 0
       },
@@ -114691,7 +114701,7 @@
       "id": "03/treinos",
       "completos": 0,
       "total": 19,
-      "faltam": 637
+      "faltam": 632
     },
     {
       "id": "03/execucao-de-treino",
