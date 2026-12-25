@@ -1,7 +1,7 @@
 // Journey: Caio, who takes care of the base catalog, sends a file with new items, finds and corrects them, verifies,
 // undoes and deactivates them by batch, and answers what a family registered. Black box against the real dev environment:
 // the file goes from the browser to the bucket, and the family side is the app. It only touches items it creates, with
-// codes of the range that shops keep for themselves; nothing is ever deleted from the catalog, so each run leaves three
+// codes of the range that shops keep for themselves; nothing is ever deleted from the catalog, so each run leaves four
 // deactivated items called "Jornada E2E …" in dev.
 //
 // Covers (requirement · case):
@@ -80,6 +80,16 @@ const apply = async (page) => {
   // "Novas" becomes "Criadas" when it ends.
   await expect(stat(page, 'Criadas')).toBeVisible(ARRIVES);
 };
+/** From the page of a batch: makes the batch that undoes it, and applies it. */
+const undo = async (page, batch) => {
+  await page.getByRole('button', { name: 'Desfazer lote' }).click();
+  const ask = page.getByRole('dialog', { name: `Desfazer o lote ${batch}?` });
+  await ask.getByRole('textbox', { name: 'Motivo' }).fill(REASON);
+  await ask.getByRole('button', { name: 'Gerar lote inverso' }).click();
+  await expect(page.getByRole('heading', { name: new RegExp(`Desfazer ${batch}$`) })).toBeVisible(ARRIVES);
+  await expect(applyButton(page)).toBeVisible(ARRIVES);
+  await apply(page);
+};
 const correct = async (page, name, { version, values = {}, checked = false }) => {
   // The card shows what it had until the read ends, and the form starts from the version on it.
   await expect(card(page, name).getByText(new RegExp(`versão ${version - 1}$`))).toBeVisible();
@@ -97,6 +107,7 @@ test('[RF-BKO-CATBASE-001][RF-BKO-CATBASE-002][RF-BKO-CATBASE-003][RF-BKO-CATBAS
   const run = Date.now().toString(36);
   const rice = { name: `Jornada E2E arroz ${run}`, code: shopCode() };
   const beans = { name: `Jornada E2E feijão ${run}`, code: shopCode() };
+  const oats = { name: `Jornada E2E aveia ${run}`, code: shopCode() };
   const granola = { name: `Jornada E2E granola ${run}`, code: shopCode() };
   const familyBeans = `Feijão da casa ${run}`;
 
@@ -120,6 +131,17 @@ test('[RF-BKO-CATBASE-001][RF-BKO-CATBASE-002][RF-BKO-CATBASE-003][RF-BKO-CATBAS
     }
   });
 
+  /** The app from the start, without what it had read, and a search in the foods of the family and of the base catalog. */
+  const searchInApp = async (name) => {
+    await app.goto(new URL('foods', `${appEnv.appUrl.replace(/\/$/, '')}/`).href);
+    await app.getByRole('searchbox', { name: 'Buscar alimento' }).fill(name);
+    return app.getByRole('main').getByRole('link', { name: new RegExp(`^${name}`) });
+  };
+  const notInApp = async (name) => {
+    await searchInApp(name);
+    await expect(app.getByText(`Nada encontrado para “${name}”`)).toBeVisible({ timeout: 5_000 });
+  };
+
   await givePasskeyDevice(page);
   await firstAccess(page, env, await operators.create('Caio Teste', ['catalog-curator']));
 
@@ -130,10 +152,11 @@ test('[RF-BKO-CATBASE-001][RF-BKO-CATBASE-002][RF-BKO-CATBASE-003][RF-BKO-CATBAS
     await expect(main(page).getByText('Lote acima de 10.000 linhas. Divida o arquivo.')).toBeVisible(ARRIVES);
   });
 
+  const COLUMNS = ['op', 'barcode', 'origin', 'name', 'state', 'category', 'kcal', 'proteinG', 'carbsG', 'fatG'];
+  const item = ({ name, code }, kcal) => ['create', code, 'team', name, 'solid', 'grains-and-cereals', kcal, '2.5', '28', '0.2'];
   let created;
   await test.step('RF-BKO-CATBASE-002 C01 a C03: a prévia mostra cada linha, com o erro, e nada muda', async () => {
-    const item = ({ name, code }, kcal) => ['create', code, 'team', name, 'solid', 'grains-and-cereals', kcal, '2.5', '28', '0.2'];
-    created = await send(page, 'novos.csv', csv(['op', 'barcode', 'origin', 'name', 'state', 'category', 'kcal', 'proteinG', 'carbsG', 'fatG'], [item(rice, '128'), item(beans, '76'), item({ name: `Jornada E2E errado ${run}`, code: shopCode() }, '-1')]));
+    created = await send(page, 'novos.csv', csv(COLUMNS, [item(rice, '128'), item(beans, '76'), item({ name: `Jornada E2E errado ${run}`, code: shopCode() }, '-1')]));
     await expect(applyButton(page)).toHaveText('Aplicar 2 linhas válidas', ARRIVES);
     await expect(stat(page, 'Linhas')).toHaveText('Linhas3');
     await expect(stat(page, 'Novas')).toHaveText('Novas2');
@@ -142,6 +165,7 @@ test('[RF-BKO-CATBASE-001][RF-BKO-CATBASE-002][RF-BKO-CATBASE-003][RF-BKO-CATBAS
     await openCatalog(page);
     await find(page, rice.code);
     await expect(main(page).getByText('Nenhum item encontrado')).toBeVisible();
+    await notInApp(beans.name);
     await openBatch(page, created);
   });
 
@@ -233,13 +257,7 @@ test('[RF-BKO-CATBASE-001][RF-BKO-CATBASE-002][RF-BKO-CATBASE-003][RF-BKO-CATBAS
     await openItem(page, rice);
     await correct(page, rice.name, { version: 6, values: { Gordura: '0,6' } });
     await openBatch(page, batch);
-    await page.getByRole('button', { name: 'Desfazer lote' }).click();
-    const ask = page.getByRole('dialog', { name: `Desfazer o lote ${batch}?` });
-    await ask.getByRole('textbox', { name: 'Motivo' }).fill(REASON);
-    await ask.getByRole('button', { name: 'Gerar lote inverso' }).click();
-    await expect(page.getByRole('heading', { name: new RegExp(`Desfazer ${batch}$`) })).toBeVisible(ARRIVES);
-    await expect(applyButton(page)).toBeVisible(ARRIVES);
-    await apply(page);
+    await undo(page, batch);
     await expect(lines(page, rice.name).first()).toContainText('item alterado depois do lote');
     await openItem(page, beans);
     await expect(card(page, beans.name)).toContainText('101');
@@ -248,6 +266,18 @@ test('[RF-BKO-CATBASE-001][RF-BKO-CATBASE-002][RF-BKO-CATBASE-003][RF-BKO-CATBAS
     await openBatches(page);
     const undone = main(page).getByRole('row').filter({ has: page.getByRole('link', { name: batch, exact: true }) });
     for (const text of ['corrigir-de-novo.csv', 'Caio Teste', 'hoje', 'web', 'Desfeito']) await expect(undone).toContainText(text);
+  });
+
+  await test.step('RF-BKO-CATBASE-007 C01: desfazer o lote que criou um item desativa o item, sem apagar', async () => {
+    const batch = await send(page, 'mais-um.csv', csv(COLUMNS, [item(oats, '389')]));
+    await expect(applyButton(page)).toHaveText(/^Aplicar 1 /, ARRIVES);
+    await apply(page);
+    await openItem(page, oats);
+    await expect(card(page, oats.name).getByText('Desativado', { exact: true })).toHaveCount(0);
+    await openBatch(page, batch);
+    await undo(page, batch);
+    await openItem(page, oats);
+    await expect(card(page, oats.name).getByText('Desativado', { exact: true })).toBeVisible();
   });
 
   /** The queue goes from the oldest on: what has just been sent may be some pages ahead. */
@@ -280,12 +310,6 @@ test('[RF-BKO-CATBASE-001][RF-BKO-CATBASE-002][RF-BKO-CATBASE-003][RF-BKO-CATBAS
     await expect(card(page, granola.name).getByText('Verificado', { exact: true })).toHaveCount(0);
   });
 
-  /** The app from the start, without what it had read, and a search in the foods of the family and of the base catalog. */
-  const searchInApp = async (name) => {
-    await app.goto(new URL('foods', `${appEnv.appUrl.replace(/\/$/, '')}/`).href);
-    await app.getByRole('searchbox', { name: 'Buscar alimento' }).fill(name);
-    return app.getByRole('main').getByRole('link', { name: new RegExp(`^${name}`) });
-  };
   await test.step('RF-BKO-CATBASE-004 C01: desativa os três por lote; somem da busca da família, e a cópia dela fica', async () => {
     // The beans show that the item leaves: the family has no copy of them. The copy of the rice hides its base item always.
     await expect(async () => expect(await searchInApp(beans.name)).toHaveCount(1, { timeout: 5_000 })).toPass(ARRIVES);
@@ -294,10 +318,7 @@ test('[RF-BKO-CATBASE-001][RF-BKO-CATBASE-002][RF-BKO-CATBASE-003][RF-BKO-CATBAS
     await apply(page);
     await openItem(page, rice);
     await expect(card(page, rice.name).getByText('Desativado', { exact: true })).toBeVisible();
-    await expect(async () => {
-      await searchInApp(beans.name);
-      await expect(app.getByText(`Nada encontrado para “${beans.name}”`)).toBeVisible({ timeout: 5_000 });
-    }).toPass(ARRIVES);
+    await expect(() => notInApp(beans.name)).toPass(ARRIVES);
     await expect(await searchInApp(rice.name)).toHaveCount(1);
     await context.close();
   });
