@@ -24,9 +24,6 @@ export const createTimelineProjector = (timeline: TimelineStore) => async (event
   const owner = family ?? account;
   if (!entry || !owner) return 'ignored';
   await timeline.put(owner, entry);
-  // The queue does not keep the order: this event may come after the deletion. The mark is written before the entries are
-  // read to be deleted, and looked for after the entry is written, so one of the two always removes it.
-  if (await timeline.wasDeleted(owner)) await timeline.delete(owner);
   return 'applied';
 };
 
