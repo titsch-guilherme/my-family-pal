@@ -18,6 +18,9 @@ const MAX_VERSIONS = 50;
 /** Services whose queries take `versions` (DEC-900). */
 const WITH_VERSIONS: ReadonlySet<ServiceSlug> = new Set<ServiceSlug>(['health', 'nutrition']);
 
+/** What every service answers to who the team blocked. */
+const BLOCKED = 'account-blocked';
+
 /** Which conversation a call comes from, for the services to record (RNF-AGENTE-SEG-016). */
 const CONVERSATION_HEADER = 'x-conversation-id';
 const TIME_ZONE_HEADER = 'x-time-zone';
@@ -38,8 +41,12 @@ export interface QueryOptions {
 /** `failed`: no usable answer, already counting the automatic repetition. */
 export type ServiceOutcome =
   | { readonly state: 'ok'; readonly body: unknown }
-  | { readonly state: 'refused'; readonly status: number }
+  /** `code`: only of an account or a family the team blocked, which the apps tell apart (RN-BKO-ACAO-003). */
+  | { readonly state: 'refused'; readonly status: number; readonly code?: typeof BLOCKED }
   | { readonly state: 'failed' };
+
+const isBlocked = (response: Response): Promise<boolean> =>
+  response.json().then((problem: { readonly code?: unknown } | null) => problem?.code === BLOCKED, () => false);
 
 /**
  * Only way out to the CQRS services: published contracts, on the one configured origin, with the user's own token
@@ -118,10 +125,11 @@ export class ServiceClient {
         if (body) return { state: 'ok', body: body.value };
         continue;
       }
-      await response?.body?.cancel();
+      const blocked = response?.status === 403 && (await isBlocked(response));
+      await response?.body?.cancel().catch(() => undefined);
       // The first one may still be running, or have just ended: this conflict says nothing about it.
       if (attempt > 0 && init.method === 'POST' && response?.status === 409) continue;
-      if (response && response.status !== 429 && response.status < 500) return { state: 'refused', status: response.status };
+      if (response && response.status !== 429 && response.status < 500) return { state: 'refused', status: response.status, ...(blocked ? { code: BLOCKED } : {}) };
     }
     return { state: 'failed' };
   }
@@ -133,7 +141,7 @@ export class ServiceClient {
     if (outcome.state === 'refused') {
       if (outcome.status === 404) return undefined;
       if (outcome.status === 401) throw new UnauthorizedError();
-      if (outcome.status === 403) throw new ForbiddenError();
+      if (outcome.status === 403) throw new ForbiddenError(undefined, outcome.code);
     }
     throw new DomainError('service-unavailable', 'A service the assistant depends on did not answer.', 503);
   }
