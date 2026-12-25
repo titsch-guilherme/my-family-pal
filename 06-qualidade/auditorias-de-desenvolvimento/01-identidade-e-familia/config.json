@@ -15,6 +15,18 @@
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
     },
     {
+      "componente": "servico-alimentacao",
+      "nome": "command-side",
+      "pasta": "codigo/servicos/servicos-cqrs/servico-alimentacao/command-side",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "servico-alimentacao",
+      "nome": "query-side",
+      "pasta": "codigo/servicos/servicos-cqrs/servico-alimentacao/query-side",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
       "componente": "web-app",
       "nome": "family",
       "pasta": "codigo/apps/web-app/modules/family",
@@ -526,6 +538,13 @@
         "C05"
       ],
       "motivo": "Regra de processo para fonte nova de dados, sem tela própria; Provado por teste de unidade ou de componente, sem estado próprio no protótipo (DEC-210)."
+    },
+    {
+      "rf": "RF-IDF-SOBRE-005",
+      "criterios": [
+        "C07"
+      ],
+      "motivo": "A versão nova dos produtos do Open Food Facts só chega a prod com o arquivo público já no ar: provado por teste no servico-alimentacao, sem tela."
     },
     {
       "rf": "RF-IDF-SOBRE-006",

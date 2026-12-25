@@ -4,11 +4,12 @@
 // authorizer, only the functions that own the writes can write a write table, and every queue and Pipe has a DLQ.
 // Needs the service bundles and the web builds, as the environment synth does.
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { WILDCARD_RESOURCE_ACTIONS } from '../lib/nag.ts';
+import { assertOpenCopy } from '../lib/services/alimentacao-stack.ts';
 
 type Statement = { Effect: string; Action: string | string[]; Resource: unknown; Condition?: unknown };
 type Resource = { Type: string; Properties?: Record<string, unknown> };
@@ -80,6 +81,8 @@ const PUBLIC_ROUTES = {
     'POST /api/waitlist/v1/unsubscribe',
   ],
   dev: [
+    // The open copy of the branded products (RN-IDF-SOBRE-009), where the environment has them.
+    'GET /api/nutrition/v1/open-data/open-food-facts',
     // The MCP server checks the token itself: its 401 says where to sign in (ADR-0062).
     'ANY /mcp',
     'GET /.well-known/oauth-protected-resource/mcp',
@@ -252,6 +255,12 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     expect(collects.flatMap(actions).filter((action) => WRITE_ACTIONS.includes(action))).toEqual([]);
   });
 
+  it('RN-IDF-SOBRE-009: the public file of ~46 MB has a low limit of its own, where there are branded products', () => {
+    const limits = stacks.flatMap((stack) => ofType(stack, 'AWS::ApiGatewayV2::Stage')).map(([, r]) => (r.Properties?.['RouteSettings'] ?? {}) as Record<string, unknown>);
+    const limit = limits.map((settings) => settings['GET /api/nutrition/v1/open-data/open-food-facts']).filter(Boolean);
+    expect(limit).toEqual(env === 'dev' ? [{ ThrottlingBurstLimit: 5, ThrottlingRateLimit: 0.1 }] : []);
+  });
+
   it.runIf(env === 'dev')('svc-agente: calls one model, through its US profile, always with the content filter', () => {
     const stack = services.find((s) => s.name === 'mfp-dev-svc-agente')!;
     const calls = statements(stack).filter((s) => actions(s).some((action) => action.startsWith('bedrock:')));
@@ -402,4 +411,20 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
       expect(JSON.stringify(pipes[0]![1].Properties)).toContain('DeadLetterConfig');
     },
   );
+});
+
+describe('[RF-IDF-SOBRE-005] C07 Cópia aberta de cada carga', () => {
+  const manifest = (extra: object): string => {
+    const dir = mkdtempSync(join(tmpdir(), 'mfp-manifest-'));
+    outdirs.push(dir);
+    const file = join(dir, 'manifesto.json');
+    writeFileSync(file, JSON.stringify({ versao: '2026-12-26.1', arquivos: [{ chave: 'alimentos-de-marca/2026-12-26.1/produtos.jsonl.gz' }], ...extra }));
+    return file;
+  };
+
+  it('prod refuses a load with no open copy, or with the one of another version', () => {
+    expect(() => assertOpenCopy(manifest({}))).toThrow(/2026-12-26\.1.*no open copy/);
+    expect(() => assertOpenCopy(manifest({ copiaAberta: { chave: 'alimentos-de-marca/2026-12-25.1/produtos.jsonl.gz' } }))).toThrow(/no open copy/);
+    expect(() => assertOpenCopy(manifest({ copiaAberta: { chave: 'alimentos-de-marca/2026-12-26.1/produtos.jsonl.gz' } }))).not.toThrow();
+  });
 });
