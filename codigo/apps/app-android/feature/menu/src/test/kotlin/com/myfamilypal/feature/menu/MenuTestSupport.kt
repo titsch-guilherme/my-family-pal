@@ -14,6 +14,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.TouchInjectionScope
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
@@ -22,12 +23,15 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.unit.dp
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
@@ -216,6 +220,14 @@ class MenuScreens(
         compose.onAllNodesWithContentDescription(label, substring = substring, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 
     fun tap(label: String, substring: Boolean = false) = compose.onAllNodesWithContentDescription(label, substring = substring)[0].press()
+    /** The finger going sideways over the content, as the hand does: to the left, the next period; to the right, the previous. */
+    fun swipeLeft() = swipe { swipeLeft(startX = right * 0.8f, endX = right * 0.2f) }
+    fun swipeRight() = swipe { swipeRight(startX = right * 0.2f, endX = right * 0.8f) }
+    private fun swipe(gesture: TouchInjectionScope.() -> Unit) {
+        compose.onRoot().performTouchInput(gesture)
+        idle()
+    }
+
     fun click(text: String, substring: Boolean = false) = compose.onAllNodesWithText(text, substring = substring)[0].press()
 
     /** Clicks without scrolling the page first: a capture keeps the page where the prototype shows it under a sheet. */
