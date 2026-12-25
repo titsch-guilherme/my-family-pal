@@ -101,10 +101,10 @@ class ShoppingViewModel @Inject constructor(private val useCases: ShoppingUseCas
                 }
                 when (val r = useCases.read()) {
                     is MfpResult.Success -> show(r.value)
-                    is MfpResult.Failure -> if (r.error.code == "family-not-found") {
-                        answered = null // the copy on the device is of a family the person has left
-                        _state.value = Load.Failed(r.error)
-                    } else if (answered == null) _state.value = Load.Failed(r.error) else if (asked) refused(r.error)
+                    is MfpResult.Failure -> {
+                        if (useCases.stored() == null) answered = null // it was of a family the person has left
+                        if (answered == null) _state.value = Load.Failed(r.error) else if (asked) refused(r.error)
+                    }
                 }
             } finally {
                 // A read that took this one's place keeps its own indicator.
