@@ -2,6 +2,7 @@ import { createWorker } from '@mfp/service-kit';
 import { describe, expect, it } from 'vitest';
 import { createFoodSuggestionsHandler } from '../src/adapters/inbound/sqs/food-suggestions-handler.ts';
 import { DynamoBaseCatalogStore } from '../src/adapters/outbound/dynamodb/dynamo-base-catalog-store.ts';
+import { OwnersWithBrands } from '../src/adapters/outbound/dynamodb/dynamo-branded-catalog.ts';
 import { DynamoFoodSuggestions } from '../src/adapters/outbound/dynamodb/dynamo-food-suggestions.ts';
 import { MemoryWriteStore } from '../src/adapters/outbound/memory/memory-write-store.ts';
 import { collectSuggestion } from '../src/application/food-suggestions.ts';
@@ -65,6 +66,28 @@ describe('RF-BKO-CATBASE-006: o que entra na fila de sugestões', () => {
     for (const over of [{ barcode: null }, { fromBaseFoodId: YOGURT }, { barcode: `0${item.barcode}`.slice(-14) }]) expect(await register(over)).toBe(false);
     expect(await collect({ familyId: FAMILY, foodId: 'excluido' })).toBe(false);
     expect(suggestions.suggestions.size).toBe(0);
+  });
+
+  it('não entra: código de um produto de marca, com ou sem os zeros à esquerda', async () => {
+    const { store, catalog, suggestions } = setUp();
+    const keys: unknown[] = [];
+    const client = {
+      send: async ({ input }: { input: { TableName: string; Key: { SK: string } } }) => {
+        keys.push([input.TableName, input.Key]);
+        return input.Key.SK === `FOOD#off-${ID.padStart(14, '0')}` ? { Item: { SK: input.Key.SK } } : {};
+      },
+    };
+    const collect = collectSuggestion({ store, catalog: new OwnersWithBrands(catalog, client as never, 'branded'), suggestions, clock: { now: () => NOW } });
+    const register = (barcode: string) => {
+      const data = product({ barcode });
+      store.records.set(`${FAMILY}#food#${data.foodId}`, { familyId: FAMILY, kind: 'food', id: data.foodId, version: 1, data });
+      return collect(data);
+    };
+    for (const barcode of [ID.padStart(12, '0'), CODE, ID.padStart(14, '0')]) expect(await register(barcode)).toBe(false);
+    // One read for all the lengths of a code.
+    expect(keys).toEqual(Array(3).fill(['branded', { PK: 'CATALOG#open-food-facts#17', SK: 'FOOD#off-00078000000017' }]));
+    expect(await register('0078000000024')).toBe(true);
+    expect(suggestions.suggestions.size).toBe(1);
   });
 
   it('só a mensagem que falha volta para a fila, e o log não diz qual alimento', async () => {

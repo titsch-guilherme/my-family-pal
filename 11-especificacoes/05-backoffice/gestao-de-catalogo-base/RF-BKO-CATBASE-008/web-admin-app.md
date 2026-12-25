@@ -7,7 +7,7 @@ rf: RF-BKO-CATBASE-008
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: 47a703a8668d2563
+base: c369aff3c4db444e
 atualizado: 2026-12-25
 ---
 
@@ -200,8 +200,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Histórico do item` | `d2f123aeb703ca39` |
 | Cenário | `Lista de lotes` | `3ebca45fe2afc8d5` |
 | RN | `RN-BKO-CATBASE-008` | `66c869de93df35f9` |
-| Contrato | `codigo/contratos/nutrition/admin/commands/AdminUpdateBaseFood.v1.json` | `58967d744734983d` |
-| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json` | `89baa3f3c95eaf90` |
+| Contrato | `codigo/contratos/nutrition/admin/commands/AdminUpdateBaseFood.v1.json` | `5c4156233d6e4962` |
+| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json` | `0c2afd6603f4cf32` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetCatalogBatch.v1.json` | `6c0d910a1630c9d3` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminListCatalogBatches.v1.json` | `89f1957edc29d479` |
 | Tela | `backoffice/Catalogo` | `3bf4356688dbe177` |
@@ -241,5 +241,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/commands/AdminUpdateBaseFood.v1.json` (ece0af9c→a4de2eb3); Contrato `codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json` (aa6676aa→2b4226e8); Contrato `codigo/contratos/nutrition/admin/queries/AdminGetCatalogBatch.v1.json` (b29195bc→b18c4d70); Contrato `codigo/contratos/nutrition/admin/queries/AdminListCatalogBatches.v1.json` (3f6ac48b→d605a1e4) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetCatalogBatch.v1.json` (b18c4d70→6c0d910a); Contrato `codigo/contratos/nutrition/admin/queries/AdminListCatalogBatches.v1.json` (d605a1e4→89f1957e) |
 | 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/admin/commands/AdminUpdateBaseFood.v1.json` (a4de2eb3→58967d74); Contrato `codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json` (2b4226e8→89baa3f3) |
-| 2026-12-25 | base alterada | Tela `backoffice/Catalogo` (002b9821→d881a67d); Tela `backoffice/Lotes` (e1c18978→11d746c1) |
+| 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetBaseFood.v1.json` (89baa3f3→0c2afd66); Tela `backoffice/Catalogo` (002b9821→d881a67d); Tela `backoffice/Lotes` (e1c18978→11d746c1) |
+| 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/admin/commands/AdminUpdateBaseFood.v1.json` (58967d74→5c415623) |
 | 2026-12-25 | base alterada | Fluxo `backoffice/02-lote-do-catalogo` (37b4080f→6dbac9d9); Tela `backoffice/Catalogo` (d881a67d→3bf43566); Tela `backoffice/Lotes` (11d746c1→b5a65dce) |

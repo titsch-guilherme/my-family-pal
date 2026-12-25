@@ -60,6 +60,20 @@ describe('RF-SAU-EXECUCAO-017 Atualizar o treino pelo resumo de um treino já sa
     expect(h.doc<Session>('SESSION', 'S-1')).toMatchObject({ exercises: saved.exercises, performedAt: saved.performedAt, durationMinutes: saved.durationMinutes, status: 'completed' });
   });
 
+  it('[RF-SAU-EXECUCAO-017] C02 Levar as mudanças para o treino: a carga de hoje não entra na série sem carga alvo', async () => {
+    const h = await makeHarness();
+    const id = await h.created(PEOPLE.guilherme, 'CreateWorkout', {
+      memberId: 'guilherme',
+      name: 'Puxar 1',
+      exercises: [{ exerciseId: EX.pullover, sets: [{ reps: 12 }, { reps: 12 }] }, { exerciseId: EX.row, sets: [{ reps: 10 }, { reps: 10 }] }],
+    });
+    await trainAndSave(h, id, { swap: true });
+    await take(h, { updateWorkout: true });
+    expect(workoutOf(h, id).exercises.map((e) => e.exerciseId)).toEqual([EX.pullover, EX.oneArmRow]);
+    // "Usar as cargas de hoje como alvo" was not chosen (RN-SAU-EXECUCAO-006).
+    expect(workoutOf(h, id).exercises[0]?.sets).toEqual([{ reps: 12 }, { reps: 12 }]);
+  });
+
   it('[RF-SAU-EXECUCAO-017] C02 Levar as mudanças para o treino: repetir o pedido não muda nada de novo', async () => {
     const h = await makeHarness();
     const id = await pull(h);
