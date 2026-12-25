@@ -89,8 +89,9 @@ public class MemberDataModel<Value: Equatable & Sendable>: FoodsCommandModel {
     }
 }
 
-/// RF-ALI-MACRO-001 to -005, -008, -009, -011.
-@MainActor
+/// RF-ALI-MACRO-001 to -005, -008, -009, -011. `@Observable` here too: the parent's macro does not reach `goalSplit` and
+/// `kept`, and the view would not redraw when they change (review of PR 752).
+@Observable @MainActor
 public final class TargetsModel: MemberDataModel<MemberTargets> {
     public init(useCases: FoodsUseCases, changes: FoodsChanges) {
         super.init(useCases: useCases, changes: changes) { u, c, m in try await u.targets(c, member: m, history: true) }
