@@ -8,7 +8,7 @@ atualizado: 2026-12-24
 
 # command-side (`@mfp/servico-tarefas-e-calendario-command`)
 
-Lado de escrita: `CreateRoutine`, `CreateChore`, `UpdateTask`, `DeleteTask`, `CompleteTaskOccurrence`, `ReopenTaskOccurrence`, `SkipTaskOccurrence`, `UnskipTaskOccurrence` e `ClaimTaskOccurrence`, de `codigo/contratos/planner/commands`. Uma função Lambda (`main/lambda.ts`) com escrita na tabela `-write` e leitura do item `DIRECTORY` da `-read`.
+Lado de escrita: `CreateRoutine`, `CreateChore`, `UpdateTask`, `DeleteTask`, `SaveTaskTemplate`, `UpdateTaskTemplate`, `DeleteTaskTemplate`, `CompleteTaskOccurrence`, `ReopenTaskOccurrence`, `SkipTaskOccurrence`, `UnskipTaskOccurrence` e `ClaimTaskOccurrence`, de `codigo/contratos/planner/commands`. Uma função Lambda (`main/lambda.ts`) com escrita na tabela `-write` e leitura do item `DIRECTORY` da `-read`.
 
 ```
 src/

@@ -21,6 +21,15 @@ describe('[RF-BKO-ACAO-001] a blocked account in the health queries', () => {
     expect((await listWorkouts(h, PEOPLE.marina)).status).toBe(200);
   });
 
+  it('[RF-BKO-ACAO-001] the link of the account delivered again does not lift a later block', async () => {
+    const h = await makeHarness();
+    const linked = { userId: PEOPLE.marina.userId, memberId: 'marina' };
+    await identityEvent(h, 'AccountLinkedToMember', linked, '2026-12-08T09:00:00.000Z');
+    await identityEvent(h, 'UserBlocked', { ...linked, familyId: FAMILY }, '2026-12-08T10:00:00.000Z');
+    await identityEvent(h, 'AccountLinkedToMember', linked, '2026-12-08T09:00:00.000Z');
+    expect(await h.refused(PEOPLE.marina, 'ListWorkouts', { memberId: 'marina' })).toBe('account-blocked');
+  });
+
   it('[RF-BKO-ACAO-001] a late block does not win over the unblock, nor is it lost behind another change of the member', async () => {
     const h = await makeHarness();
     await identityEvent(h, 'UserUnblocked', marina, '2026-12-08T11:00:00.000Z');

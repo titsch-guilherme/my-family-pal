@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-BKO-API-005-servico-alimentacao
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Implementar a API de gestão por módulo no backoffice
 rf: RF-BKO-API-005
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/api-de-gestao/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-alimentacao]
-base: 42844beef5b1a328
+base: 2ccb60b38b6c3c54
 atualizado: 2026-12-24
 ---
 
@@ -80,7 +80,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade (domínio e handlers) e integração (Fastify `inject`, adaptadores) em `tests/` de cada lado; contrato (payload validado pelo JSON Schema). Onde roda: CI ci-servicos-cqrs ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm typecheck && pnpm test && pnpm build` em `command-side` e `query-side` ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/05-backoffice/api-de-gestao/RF-BKO-API-005.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-API-005 --componentes id-fam,ali,sau,admin`. Cada componente preenche as próprias linhas (`Componente` = `ali`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
+- **Registro de validação:** [RF-BKO-API-005.md](../../../../06-qualidade/validacoes/05-backoffice/api-de-gestao/RF-BKO-API-005.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-API-005 --componentes id-fam,ali,sau,admin`. Cada componente preenche as próprias linhas (`Componente` = `ali`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 7. Base desta spec
@@ -102,7 +102,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminSetMemberMacroTargets.v1.json` | `f1aa2b6f70248a72` |
 | Contrato | `codigo/contratos/nutrition/admin/commands/AdminUpdateFood.v1.json` | `0368859c0c50aa0c` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetDietaryRestrictions.v1.json` | `ff3ecfa9a0ca1381` |
-| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` | `4d43d6a302505d88` |
+| Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` | `447b4e61f7433b56` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetFoodDiary.v1.json` | `f41dde77619c2537` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminGetMemberMacroTargets.v1.json` | `fcb083f151120cfc` |
 | Contrato | `codigo/contratos/nutrition/admin/queries/AdminSearchFoods.v1.json` | `52a79e005b79abfe` |
@@ -111,7 +111,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+- Usa o `admin-mirror.ts` do RF-BKO-API-004. O que é de um membro passa por `whileRevealed` do `@mfp/admin-kit` (commands) e `revealed` (consultas), sobre a cópia das revelações que o projetor guarda. Valores de saúde fora da prévia e da trilha (DEC-1504).
 <!-- manual:fim -->
 
 ## Histórico
@@ -120,4 +120,7 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` (8ec3b927→97a43ddf); Contrato `codigo/contratos/nutrition/admin/queries/AdminGetFoodDiary.v1.json` (1e8fec61→f41dde77) |
+| 2026-12-24 | status a fazer → implementada | Implementar a API de gestão por módulo no backoffice |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` (97a43ddf→4d43d6a3); Contrato `codigo/contratos/nutrition/admin/queries/AdminSearchFoods.v1.json` (abba1c3e→52a79e00) |
+| 2026-12-24 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` (4d43d6a3→447b4e61) |
+| 2026-12-24 | status a atualizar → implementada |  |

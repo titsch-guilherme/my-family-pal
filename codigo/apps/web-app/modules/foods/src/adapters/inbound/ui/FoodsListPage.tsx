@@ -75,7 +75,7 @@ export function FoodsListPage() {
   const [text, setText] = useState('');
   const [category, setCategory] = useState('');
   const search = useFoodSearch(context.data, text, category);
-  // The user's own favorites carry the badge on the list too (DEC-740, DIV-304).
+  // The family's favorites (DEC-1563) carry the badge on the list too (DEC-740, DIV-304).
   const quick = useQuickItems(context.data?.familyId, context.data?.memberId ?? '');
   const favorites = new Set((quick.data?.favorites ?? []).filter((f) => f.itemKind === 'food').map((f) => f.itemId));
   const canEdit = context.data?.canEdit ?? false;

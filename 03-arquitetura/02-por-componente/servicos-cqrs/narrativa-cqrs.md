@@ -107,7 +107,7 @@ O envelope é um CloudEvent 1.0 com estes campos:
 | `id`, `time`, `specversion`, `datacontenttype` | padrão CloudEvents |
 | `source` | `mfp/servico-<nome>` |
 | `type` | `mfp.<slug>.<Evento>.v1`. É o mesmo valor do `detail-type`, usado pelas regras |
-| `subject`, `aggregateid`, `familyid` | de quem é a mudança. `familyid` vale `none` em evento de conta |
+| `subject`, `aggregateid`, `familyid` | de quem é a mudança. `familyid` vale `none` em evento de conta e do catálogo base |
 | `correlationid`, `traceparent` | ligam o evento à requisição original |
 | `causationid` | a `Idempotency-Key` do comando |
 | `actortype` | que tipo de ator agiu |
@@ -173,7 +173,7 @@ Código: [`projector.ts da identidade`](../../../codigo/servicos/servicos-cqrs/s
 **[25] Query → `-write`, só leitura.** Duas exceções:
 
 - **Saúde:** a sessão de treino em andamento, porque a pessoa registra séries e não pode ver dado atrasado.
-- **Alimentação:** o catálogo base de alimentos, que mora em `CATALOG#base` e é igual para todos. A busca usa um índice empacotado na Lambda, e os itens vêm por `BatchGet`, com cache de 5 minutos por instância.
+- **Alimentação:** o catálogo base de alimentos, que mora em `CATALOG#base` e é igual para todos. A busca usa um índice empacotado na Lambda, e os itens vêm por `BatchGet`, com cache de 5 minutos por instância. A correção feita no backoffice chega à busca em até um minuto: cada instância lê a lista `CATALOG#base-changes` e corrige o próprio índice (`DEC-1421`).
 
 **[26] Resposta, com espera da própria escrita** ([ADR-0078](../../../03-arquitetura/01-sistema/02-decisoes-adr/0078-ler-a-propria-escrita-pela-versao-do-agregado.md)). O cliente devolve a versão recebida no elo [9]:
 

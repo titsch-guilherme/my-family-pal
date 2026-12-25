@@ -15,7 +15,7 @@ import type { EnvConfig } from '../../envs/_schema.ts';
 import type { AlarmTarget } from '../observability/alarms.ts';
 import { serviceDist } from '../paths.ts';
 import { dataExport, eventSource, outboxRelay, projectorQueue, pseudonymSecretAccess, serviceAlarms, serviceFunctions, serviceRoutes, subscribe } from './cqrs-service.ts';
-import { managementQuery, type ManagementAccess } from './management-access.ts';
+import { managementFunctions, type ManagementAccess } from './management-access.ts';
 import { SERVICE as FAMILY_SERVICE } from './identidade-familia-data-stack.ts';
 import { SLUG as FAMILY_SLUG } from './identidade-familia-stack.ts';
 import { SERVICE } from './saude-data-stack.ts';
@@ -115,6 +115,7 @@ export class SaudeStack extends Stack {
     // Routes (ADR-0018 paths); every health query needs a session.
     serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });
     // What a member has in this module, for the operators (RF-BKO-VISAO-004, ADR-0061).
-    if (props.management) managementQuery(this, fn, props.management, { service: SERVICE, slug: SLUG, readTable: props.readTable, pseudonym });
+    // And the commands on the workouts, the plan and the goals (RF-BKO-API-009).
+    if (props.management) managementFunctions(this, fn, props.management, { service: SERVICE, slug: SLUG, writeTable: props.writeTable, readTable: props.readTable, pseudonym });
   }
 }

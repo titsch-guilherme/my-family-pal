@@ -35,6 +35,7 @@ import type { Notice } from '../../../domain/notices.ts';
 import { bestStreak, celebratesNow, todayOf, diaryIsEmpty, diaryRings, familyWeek, goalWidget, menuWeek, panelOrder, todayMenu, todayWorkouts, trainingWeek, type DayProgress, type PanelSlot } from '../../../domain/panel.ts';
 import { useCelebrationStore } from '../../../di/home-dependencies.tsx';
 import { celebrationText, longDate, weekRange } from './format.ts';
+import { DependentHome } from './DependentHome.tsx';
 import { GuideCard } from './GuideCard.tsx';
 import { useHomeData, useNow, type HomeData, type HomeLaunched } from './home-state.ts';
 import { Glyph, ICON } from './icons.tsx';
@@ -60,6 +61,7 @@ function shortcutLabel(s: ShortcutOption): string {
     health: t.nav.workouts,
     assistant: t.nav.assistant,
     family: t.nav.family,
+    tasks: t.tasks.title,
   };
   return destinations[s.destination] ?? s.destination;
 }
@@ -262,8 +264,8 @@ export function HomePage() {
     <>
       <TopBar
         large
-        overline={longDate(now)}
-        title={greeting || t.nav.home}
+        overline={data.dependent ? t.create.hello(name) : longDate(now)}
+        title={data.dependent ? t.nav.home : greeting || t.nav.home}
         actions={
           <>
             <IconButton label={t.data.refresh} className={wide ? undefined : ASSISTIVE_ONLY} aria-disabled={refreshing || undefined} onClick={() => void refresh()}>
@@ -297,6 +299,8 @@ export function HomePage() {
           <EmptyState role="status" title={t.data.offlineAction} />
         ) : context.isLoadingError ? (
           <CardError text={t.common.loadError} query={context} />
+        ) : data.dependent ? (
+          <DependentHome data={data} launched={launchedHere} now={now} />
         ) : (
           <WidgetGrid>
             {data.familyId && launched.diary && !nutrition.isLoadingError ? (
