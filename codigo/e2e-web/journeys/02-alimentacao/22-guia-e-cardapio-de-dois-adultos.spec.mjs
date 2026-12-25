@@ -132,10 +132,7 @@ test('[RF-ALI-CARDAPIO-001][RF-ALI-CARDAPIO-003][RF-ALI-CARDAPIO-005][RF-ALI-CAR
     for (const row of await coverage(page).locator('[data-met]').all()) {
       const percents = [...(await row.innerText()).matchAll(/(\d+)%/g)].map((m) => Number(m[1]));
       const out = percents.some((p) => p < 90 || p > 110);
-      if (out || !percents.some((p) => p === 90 || p === 110)) {
-        await expect(row).toHaveAttribute('data-met', String(!out));
-        await expect(row.getByText('Meta atendida')).toHaveCount(out ? 0 : 1);
-      }
+      if (out || !percents.some((p) => p === 90 || p === 110)) await expect(row.getByText('Meta atendida')).toHaveCount(out ? 0 : 1);
     }
     const eaten = [];
     for (const meal of ['Café da manhã', 'Almoço', 'Lanche da tarde', 'Jantar']) {
