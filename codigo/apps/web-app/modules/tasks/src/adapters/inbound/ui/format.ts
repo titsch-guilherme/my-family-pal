@@ -23,6 +23,16 @@ export const capital = (s: string) => s.charAt(0).toLocaleUpperCase(lang()) + s.
 
 /** "dom", "Sun": the head of a day in the week table. */
 export const shortWeekday = (day: string): string => formatDay(day, { weekday: 'short' }).replace('.', '');
+/** "terça-feira" or "ter", of any week. */
+export const weekdayName = (day: Weekday, style: 'long' | 'short'): string => {
+  // 7 December 2026 is a Monday.
+  const name = formatDay(addDays('2026-12-07', WEEK.indexOf(day)), { weekday: style });
+  return style === 'long' ? capital(name) : name.replace('.', '');
+};
+/** "8 de mar. de 2027", "Mar 8, 2027". */
+export const fullDate = (day: string): string => formatDay(day, { day: 'numeric', month: 'short', year: 'numeric' });
+/** "terça-feira, 8 de dez.", "Tuesday, Dec 8". */
+export const dayText = (day: string): string => formatDay(day, { weekday: 'long', day: 'numeric', month: 'short' });
 export const dayNumber = (day: string): string => String(dateOf(day).getDate());
 /** "Terça-feira, 8", "Tuesday, 8". */
 export const dayHeading = (day: string): string => t.menu.dayGroup(capital(formatDay(day, { weekday: 'long' })), dayNumber(day));

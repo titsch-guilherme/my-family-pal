@@ -5,7 +5,8 @@
 import type { BoardContext, BoardDay, DayPart, Member, Occurrence, OccurrenceState } from '../../domain/board.ts';
 import { findOccurrence, isCorrectable, marked, unmarked, withOccurrence } from '../../domain/board.ts';
 import type { FoundTask } from '../../domain/search.ts';
-import { WEEKDAYS, type Recurrence, type TaskDetail } from '../../domain/task.ts';
+import { emptyForm, firstDates, formOf } from '../../domain/task-form.ts';
+import { WEEKDAYS, type NewChore, type Recurrence, type TaskDetail } from '../../domain/task.ts';
 import { TaskRefusedError, type TasksGateway } from '../../domain/tasks-gateway.ts';
 
 export const FAKE_TODAY = '2026-12-08';
@@ -14,10 +15,10 @@ const TOMORROW = '2026-12-09';
 
 /**
  * Cases of the sample data: `today`, nothing yet, Guilherme one task away from a complete day, somebody who takes a task
- * first, a first load that goes on, the Friday of the same week (a new cycle of the rubbish), and Theo's own
- * account.
+ * first, a first load that goes on, the Friday of the same week (a new cycle of the rubbish), what Marina does while the
+ * form is open (deletes or changes the task), a routine of two people, and Theo's own account.
  */
-export type FakeCase = 'today' | 'empty' | 'almostDone' | 'allDone' | 'taken' | 'loading' | 'newCycle' | 'dependent';
+export type FakeCase = 'today' | 'empty' | 'almostDone' | 'allDone' | 'taken' | 'loading' | 'newCycle' | 'deleted' | 'changed' | 'shared' | 'dependent';
 const isTheo = (which: FakeCase) => which === 'dependent';
 
 const MEMBERS: ReadonlyArray<Member> = [
@@ -202,24 +203,97 @@ const boardOf = (date: string, which: FakeCase): BoardDay => {
   return day;
 };
 
+/** The day with the progress of every group counted again. */
+const counted = (day: BoardDay): BoardDay => ({
+  ...day,
+  members: day.members.map((m) => {
+    const [first] = m.occurrences;
+    return first ? (withOccurrence(day, first).members.find((x) => x.memberId === m.memberId) ?? m) : { ...m, progress: { done: 0, total: 0 } };
+  }),
+});
+
 export interface FakeTasksState {
   readonly context: BoardContext;
   readonly days: Map<string, BoardDay>;
+  /** What was created, changed and deleted, applied to every day that is read. */
+  readonly edits: Array<(day: BoardDay) => BoardDay>;
+  /** Version of each task that was changed; the others are at 1. */
+  readonly versions: Map<string, number>;
   readonly which: FakeCase;
 }
 
 export const createFakeTasksState = (which: FakeCase = 'today'): FakeTasksState => ({
   context: { familyId: 'familia-guilherme', familyName: 'Família de Guilherme', memberId: isTheo(which) ? 'theo' : 'guilherme', isAdult: !isTheo(which), members: MEMBERS },
   days: new Map(),
+  edits: [],
+  versions: new Map(),
   which,
 });
 
 export function createFakeTasksGateway(state: FakeTasksState = createFakeTasksState(), now: () => Date = () => new Date(2026, 11, 8, 9, 40), latencyMs = 0): TasksGateway {
   const wait = () => new Promise<void>((resolve) => setTimeout(resolve, latencyMs));
   const dayAt = (date: string): BoardDay => {
-    const day = state.days.get(date) ?? boardOf(date, state.which);
+    const day = state.days.get(date) ?? state.edits.reduce((d, edit) => edit(d), boardOf(date, state.which));
     state.days.set(date, day);
     return day;
+  };
+  const edit = (to: (day: BoardDay) => BoardDay) => {
+    state.edits.push(to);
+    for (const [date, day] of state.days) state.days.set(date, to(day));
+  };
+  /** Every occurrence through `to`; `null` takes it out of the day. */
+  const eachOccurrence = (to: (o: Occurrence, date: string) => Occurrence | null) =>
+    edit((day) => {
+      const through = (list: ReadonlyArray<Occurrence>) => list.flatMap((o) => to(o, day.date) ?? []);
+      return counted({ ...day, open: through(day.open), members: day.members.map((m) => ({ ...m, occurrences: through(m.occurrences) })) });
+    });
+  let created = 0;
+  /** The case `changed`: what Marina saved while the form was open. */
+  let hers = false;
+  const create = (task: Omit<NewChore, 'date'> & { readonly date?: string; readonly dayParts?: ReadonlyArray<DayPart> }) => {
+    created += 1;
+    const { assignment, recurrence, dayParts = [], date } = task;
+    const detail: TaskDetail = {
+      seriesId: `n-${created}`,
+      type: dayParts.length > 0 ? 'routine' : 'chore',
+      title: task.title,
+      icon: task.icon ?? null,
+      description: task.description ?? null,
+      assignment,
+      date: date ?? null,
+      time: task.time ?? null,
+      dayParts,
+      recurrence: recurrence ?? null,
+      reminder: task.reminder ?? false,
+      stars: task.stars ?? 0,
+      durationMinutes: task.durationMinutes ?? null,
+      occurrence: null,
+      updatedBy: state.context.memberId,
+      version: 1,
+    };
+    const form = date ? { ...formOf(detail, date), until: '' } : emptyForm('chore', FAKE_TODAY, '');
+    edit((day) => {
+      const dates = !date ? [day.date] : recurrence?.mode === 'scheduled' ? firstDates({ ...form, until: day.date }, 400) : [date];
+      const turn = dates.indexOf(day.date);
+      if (turn < 0) return day;
+      const who = assignment.kind === 'open' ? [null] : assignment.kind === 'rotation' ? [assignment.memberIds[turn % assignment.memberIds.length] ?? null] : assignment.memberIds;
+      const added = who.flatMap((memberId) =>
+        (dayParts.length > 0 ? dayParts : [null]).map((part) =>
+          occurrence(day.date, memberId, detail.seriesId.replace(/^s-/, ''), detail.title, detail.icon ?? '', part, {
+            date: date ? day.date : null,
+            stars: detail.stars,
+            durationMinutes: detail.durationMinutes,
+            time: detail.time,
+            recurring: recurrence !== undefined,
+          }),
+        ),
+      );
+      return counted({
+        ...day,
+        open: [...day.open, ...added.filter((o) => o.memberId === null)],
+        members: day.members.map((m) => ({ ...m, occurrences: [...m.occurrences, ...added.filter((o) => o.memberId === m.memberId)] })),
+      });
+    });
   };
   const change = (key: string, date: string, to: (o: Occurrence) => Occurrence) => {
     const day = dayAt(date);
@@ -277,18 +351,59 @@ export function createFakeTasksGateway(state: FakeTasksState = createFakeTasksSt
         title: o.title,
         icon: o.icon,
         description: null,
-        assignment: o.open ? { kind: 'open' } : { kind: 'members', memberIds: memberIds.length > 0 ? memberIds : [o.memberId ?? state.context.memberId] },
+        assignment: o.open ? { kind: 'open' } : { kind: 'members', memberIds: state.which === 'shared' ? ['guilherme', 'marina'] : memberIds.length > 0 ? memberIds : [o.memberId ?? state.context.memberId] },
         date: o.date,
-        time: o.time,
-        dayParts: [...new Set(all.filter((x) => x.memberId === o.memberId).flatMap((x) => x.dayPart ?? []))],
+        time: hers ? at(8, '19:00') : o.time,
+        dayParts: state.which === 'shared' ? ['morning'] : [...new Set(all.filter((x) => x.memberId === o.memberId).flatMap((x) => x.dayPart ?? []))],
         recurrence,
         reminder: o.time !== null,
         stars: o.stars,
         durationMinutes: o.durationMinutes,
-        occurrence: !occurrenceKey ? null : { state: o.state, date: o.date, time: o.time, memberId: o.memberId },
+        occurrence: !occurrenceKey ? null : { state: o.state, date: o.date, time: hers ? at(8, '19:00') : o.time, memberId: o.memberId },
         updatedBy: 'marina',
-        version: 1,
+        version: state.versions.get(seriesId) ?? 1,
       };
+    },
+    async createRoutine({ memberIds, startDate, ...input }) {
+      await wait();
+      create({ ...input, assignment: { kind: 'members', memberIds }, date: startDate });
+    },
+    async createChore(input) {
+      await wait();
+      create(input);
+    },
+    async updateTask({ seriesId, occurrenceKey, scope, memberScope, changes, expectedVersion, today }) {
+      await wait();
+      const version = state.versions.get(seriesId) ?? 1;
+      if (state.which === 'deleted') throw new TaskRefusedError('gone');
+      if (state.which === 'changed' && !hers) {
+        hers = true;
+        state.versions.set(seriesId, version + 1);
+      }
+      if ((state.versions.get(seriesId) ?? 1) !== expectedVersion) throw new TaskRefusedError('changed');
+      state.versions.set(seriesId, version + 1);
+      const owner = occurrenceKey?.split(':')[2];
+      const { title, icon, stars, durationMinutes, time, assignment, date: movedTo } = changes;
+      if (scope === 'this' && occurrenceKey && (assignment?.kind === 'members' || movedTo !== undefined)) {
+        const o = findOccurrence(dayAt(today), occurrenceKey);
+        if (!o) throw new TaskRefusedError('gone');
+        const memberId = assignment?.kind === 'members' ? (assignment.memberIds[0] ?? o.memberId) : o.memberId;
+        const next: Occurrence = { ...o, memberId, date: movedTo === undefined ? o.date : movedTo, state: movedTo === undefined ? o.state : 'todo' };
+        const day = next.state === 'pending' || !next.date ? today : next.date;
+        eachOccurrence((x) => (x.occurrenceKey === occurrenceKey ? null : x));
+        edit((d) => (d.date === day ? counted({ ...d, members: d.members.map((m) => (m.memberId === memberId ? { ...m, occurrences: [...m.occurrences, next] } : m)) }) : d));
+        return;
+      }
+      // The simple fields only: dates, repetition and people are the service's to calculate again.
+      eachOccurrence((o, date) =>
+        o.seriesId === seriesId && (scope === 'this' ? o.occurrenceKey === occurrenceKey : date >= today) && (memberScope !== 'one' || o.memberId === owner)
+          ? { ...o, title: title ?? o.title, icon: icon === undefined ? o.icon : icon, stars: stars ?? o.stars, durationMinutes: durationMinutes === undefined ? o.durationMinutes : durationMinutes, time: time === undefined ? o.time : time }
+          : o,
+      );
+    },
+    async deleteTask({ seriesId, occurrenceKey, scope, today }) {
+      await wait();
+      eachOccurrence((o, date) => (o.seriesId === seriesId && (scope === 'all' || (scope === 'this' ? o.occurrenceKey === occurrenceKey : date >= today)) ? null : o));
     },
     async search({ text, today }) {
       await wait();

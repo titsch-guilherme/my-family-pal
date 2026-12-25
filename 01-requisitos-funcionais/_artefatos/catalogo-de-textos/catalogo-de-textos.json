@@ -8463,7 +8463,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ]
     },
     "recipes.instructions": {
@@ -8559,7 +8560,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ]
     },
     "recipes.calculated": {
@@ -8596,7 +8598,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ]
     },
     "recipes.editTitle": {
@@ -9429,6 +9432,7 @@
       "en-US": "By ingredients",
       "pt-BR": "Pelos ingredientes",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9440,6 +9444,7 @@
         "amount"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9452,6 +9457,7 @@
         "amount"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9465,6 +9471,7 @@
         "fat"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9476,6 +9483,7 @@
         "name"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9484,6 +9492,7 @@
       "en-US": "This food is already one of the ingredients.",
       "pt-BR": "Este alimento já está nos ingredientes.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9492,6 +9501,7 @@
       "en-US": "Enter the serving name.",
       "pt-BR": "Informe o nome da porção.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9500,6 +9510,7 @@
       "en-US": "The ingredients can add up to at most 5 kg.",
       "pt-BR": "Os ingredientes podem somar no máximo 5 kg.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9508,6 +9519,7 @@
       "en-US": "A food cannot be made of itself.",
       "pt-BR": "Um alimento não pode ser feito dele mesmo.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9516,6 +9528,7 @@
       "en-US": "The values and allergens of this food come from its ingredients.",
       "pt-BR": "Os valores e os alérgenos deste alimento vêm dos ingredientes dele.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9527,6 +9540,7 @@
         "names"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -10303,7 +10317,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -10329,7 +10344,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -10340,7 +10356,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -10384,7 +10401,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
