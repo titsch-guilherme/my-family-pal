@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "05-backoffice",
+  "rodada": "2026-12-25-r52",
+  "gerado_em": "2026-12-25T02:11:20",
+  "exportado_em": "2026-12-25T02:52:30Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no cartão da r52, na thread \"Implementar o servidor MCP do backoffice\", em 2026-12-25 02:52 UTC (\"Aprovar os 2 itens\"), e na mensagem \"r52 aprovado\", às 02:53 UTC.",
+  "itens": {
+    "RF:RF-BKO-MCP-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0951b7c953b4d4da",
+      "tipo": "RF",
+      "id": "RF-BKO-MCP-003",
+      "titulo": "Ferramentas conforme o papel"
+    },
+    "CAP:servidor-mcp": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3c4aa8d8592bab71",
+      "tipo": "CAP",
+      "id": "CAP-BKO-MCP",
+      "titulo": "servidor-mcp"
+    }
+  }
+}
