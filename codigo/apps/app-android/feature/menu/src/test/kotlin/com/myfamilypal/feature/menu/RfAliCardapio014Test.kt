@@ -127,6 +127,18 @@ class RfAliCardapio014Test : MenuScreenTest() {
     }
 
     @Test
+    fun `(RN-ALI-CARDAPIO-018) em onças, o limite vale para os gramas que o serviço guarda`() {
+        UnitsInUse.set(UnitChoice.Imperial)
+        val s = flexible()
+        s.meal(FAKE_MENU_TODAY, Meal.Lunch)
+        s.type(riceOf("Marina", "onças"), "400")
+        s.exists("Informe uma quantidade, como 60.")
+        assertTrue(s.isTextDisabled("Salvar"))
+        s.type(riceOf("Marina", "onças"), "352")
+        assertFalse(s.isTextDisabled("Salvar"))
+    }
+
+    @Test
     fun `(RN-ALI-ALIMENTO-011) as unidades que mudam com a tela aberta mudam o painel, e 50 g digitados não viram 50 onças`() {
         val s = flexible()
         s.meal(FAKE_MENU_TODAY, Meal.Lunch)

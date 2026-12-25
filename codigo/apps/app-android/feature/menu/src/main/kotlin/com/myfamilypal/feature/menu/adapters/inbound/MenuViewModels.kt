@@ -389,7 +389,8 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         fun amountOf(ingredient: FlexibleIngredient, member: FlexibleAmount, us: Boolean): Double? {
             val text = amountText(ingredient, member, us)
             if (text == MenuFormat.ingredientQuantity(member.amount, ingredient.liquid, us)) return member.amount
-            return MenuRules.parseAmount(text)?.let { UnitConversion.toSi(it, MenuFormat.ingredientUnit(ingredient.liquid, us)) }
+            // The limit is what the service stores, in g or mL: 400 oz fits the field and does not fit it.
+            return MenuRules.parseAmount(text)?.let { UnitConversion.toSi(it, MenuFormat.ingredientUnit(ingredient.liquid, us)) }?.takeIf { it <= MenuRules.AMOUNT_MAX }
         }
 
         private fun <T> amounts(block: (FlexibleIngredient, FlexibleAmount) -> T?): List<T> =
