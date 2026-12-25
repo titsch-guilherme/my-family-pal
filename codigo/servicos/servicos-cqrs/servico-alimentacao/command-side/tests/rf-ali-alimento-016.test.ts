@@ -12,14 +12,22 @@ describe('RF-ALI-ALIMENTO-016 Cadastrar alimento com os valores de uma porção 
     expect(food?.defaultMeasureId).toBe((food?.measures as Array<{ measureId: string }>)[0]?.measureId);
   });
 
-  it('[RF-ALI-ALIMENTO-016] C02 Etapas', async () => {
-    // As etapas são da interface; o serviço recebe o cadastro de uma vez e recusa porção do rótulo ausente.
+  it('[RF-ALI-ALIMENTO-016] C02 Cadastro numa página', async () => {
+    // O serviço recebe o cadastro de uma vez e recusa porção do rótulo ausente.
     const h = await makeHarness();
     const reply = await h.send(PEOPLE.marina, 'CreateFood', { ...BISCOITO, basis: { kind: 'perServing' } });
     expect([400, 422]).toContain(reply.status);
   });
 
-  it('[RF-ALI-ALIMENTO-016] C03 Nome da porção obrigatório na porção personalizada', async () => {
+  it('[RF-ALI-ALIMENTO-016] C03 Porção personalizada sem nome', async () => {
+    const h = await makeHarness();
+    const { foodId } = await h.ok<{ foodId: string }>(PEOPLE.marina, 'CreateFood', { ...BISCOITO, basis: { kind: 'perServing', servingAmount: 40 } });
+    const measure = (h.food(foodId)?.measures as Array<{ name?: string; baseAmount: number }>)[0];
+    expect(measure).toMatchObject({ kind: 'serving', baseAmount: 40 });
+    expect(measure?.name).toBeUndefined();
+  });
+
+  it('[RF-ALI-ALIMENTO-016] C01 Valores por porção: uma medida própria, fora da porção do rótulo, pede nome', async () => {
     const h = await makeHarness();
     const sem = await h.send(PEOPLE.marina, 'CreateFood', { ...BISCOITO, measures: [{ kind: 'custom', baseAmount: 30 }] });
     expect(sem.status).toBe(422);

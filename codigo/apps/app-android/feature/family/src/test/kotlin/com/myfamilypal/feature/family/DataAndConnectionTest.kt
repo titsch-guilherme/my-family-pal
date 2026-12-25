@@ -15,6 +15,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onChildren
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextReplacement
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.designsystem.components.SKELETON_SHINE_TAG
@@ -149,6 +150,23 @@ class DataAndConnectionTest {
         compose.mainClock.advanceTimeBy(2_000)
         compose.waitForIdle()
         assertTrue(count("Os Silva") > 0)
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-001) C02 Primeira vez no aparelho - the rename dialog stays open, with what was typed, when the members fail`() {
+        val w = World()
+        val g = Controlled(w.gateway).apply { hold = CompletableDeferred() }
+        family(w, g)
+        pastDelay()
+        compose.onNodeWithContentDescription("Renomear a família").performClick()
+        compose.waitForIdle()
+        compose.onNode(androidx.compose.ui.test.hasSetTextAction()).performTextReplacement("Os Silva")
+        g.networkDown = true
+        g.hold!!.complete(Unit)
+        compose.waitForIdle()
+        assertTrue(count("Tentar de novo") > 0, "the members failed")
+        assertTrue(count("Nome da família") > 0, "the dialog is still there")
+        assertTrue(count("Os Silva") > 0, "with what was typed")
     }
 
     @Test

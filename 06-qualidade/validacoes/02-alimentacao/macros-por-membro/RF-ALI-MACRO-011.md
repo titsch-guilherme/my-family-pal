@@ -52,10 +52,6 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Restaurar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro011Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C01 Restaurar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro011Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C01 Restaurar | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro.test.tsx` | Local (Vitest) | E2 | passou |
-| C02 Meta calculada | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-macro-011.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Meta calculada | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro011Test.kt` | Local (JVM, Gradle) | E2 | passou |
-| C02 Meta calculada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro011Tests.swift` | Local (swift test, macOS) | E2 | passou |
-| C02 Meta calculada | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -84,7 +80,8 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 | Critério retirado | Retirado em | Rodada | Última execução | Resultado |
 |---|---|---|---|---|
+| C02 Meta calculada | 2026-12-25 | r27 (DEC-1953) | E2 | passou |
 
 ## 6. Desvios e observações
 
-Nenhum.
+- A r27 (2026-12-25) retirou o C02: nenhuma tela tem o "Restaurar" das calorias. O teste citado só conferia a distribuição (`DIV-1950`), então a última execução não prova o cenário.
