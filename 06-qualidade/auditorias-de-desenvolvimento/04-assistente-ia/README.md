@@ -11,7 +11,7 @@ Gerado por `auditoria_dev.py auditar 04-assistente-ia` (não edite à mão). Pro
 
 | Data | Commit | RFs completos | Cenários ok | Capturas | Relatório |
 |---|---|---|---|---|---|
-| 2026-12-25 | `4da25f32c` | 0/60 | 48/303 | 408 | [2026-12-25-auditoria-dev.html](2026-12-25-auditoria-dev.html) |
+| 2026-12-25 | `d5395d1b2` | 0/60 | 48/303 | 408 | [2026-12-25-auditoria-dev.html](2026-12-25-auditoria-dev.html) |
 | 2026-12-24 | `b6dff8e8ec` | 0/60 | 48/303 | 404 | [2026-12-24-auditoria-dev.html](2026-12-24-auditoria-dev.html) |
 | 2026-12-23 | `c848d78e` | 0/60 | 9/303 | 0 | [2026-12-23-auditoria-dev.html](2026-12-23-auditoria-dev.html) |
 
