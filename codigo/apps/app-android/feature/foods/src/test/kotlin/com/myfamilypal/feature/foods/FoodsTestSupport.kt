@@ -180,6 +180,9 @@ class FoodsScreens(
     fun edit() = (world.navigator.routes.last() as com.myfamilypal.core.navigation.MfpRoute.DiaryEntryEdit).let { r ->
         DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity).also { vm -> show { EditEntryRoute(r.memberId, r.date, r.entryId, vm) } }
     }
+    /** "Alterar registro" of one entry of today. */
+    fun editEntry(entryId: String, member: String = "guilherme", date: String = "2026-12-12") =
+        DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity).also { vm -> show { EditEntryRoute(member, date, entryId, vm) } }
     fun nutrients(member: String = "guilherme", date: String = "2026-12-12") =
         DiaryViewModel(world.diary, world.useCases, world.changes, world.connectivity).also { vm -> show { NutrientsRoute(member, date, vm) } }
     private fun targetsVm() = TargetsViewModel(world.diary, world.useCases, world.changes)

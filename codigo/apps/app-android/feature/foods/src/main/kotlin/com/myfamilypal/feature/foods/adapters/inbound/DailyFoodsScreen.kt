@@ -44,9 +44,8 @@ internal fun dailyFoodsMeta(daily: DailyFoods?): String? {
 
 /** "1 xícara (210 g) · 73 kcal · alimento composto", "30 g · 118 kcal". */
 private fun itemMeta(res: Resources, food: DailyFood): String {
-    val measure = DiaryFormat.measureLabel(res, food.measureName, food.quantity)
-    val measured = "${FoodsFormat.num(food.quantity, 2)} $measure"
-    val size = if (measure == "g" || measure == "mL") measured else res.getString(R.string.foods_composite_serving, measured, FoodsFormat.amount(food.baseAmount, FoodsFormat.unit(food.liquid)))
+    val measured = DiaryFormat.quantityText(res, food.quantity, food.measureName)
+    val size = if (FoodUnits.plain(food.measureName)) measured else res.getString(R.string.foods_composite_serving, measured, FoodUnits.baseAmount(res, food.baseAmount, food.liquid))
     return listOfNotNull(size, "${DiaryFormat.kcal(food.values.kcal)} kcal", if (food.composite) res.getString(R.string.targets_composite_food) else null).joinToString(" · ")
 }
 
