@@ -7,8 +7,8 @@ rf: RF-ALI-CARDAPIO-009
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 6bc08e725085bcfa
-atualizado: 2026-12-24
+base: 197bc6f77ad5d181
+atualizado: 2026-12-25
 ---
 
 # RF-ALI-CARDAPIO-009 · servico-alimentacao — Avisos quando não é possível atender as metas
@@ -95,7 +95,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-CARDAPIO-006` | `fc5c4e68ab7c5f37` |
 | RN | `RN-ALI-CARDAPIO-007` | `1151cfc2273bfcf4` |
 | RN | `RN-ALI-CARDAPIO-015` | `89907886666a49be` |
-| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `ef9f23e8cffd8809` |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `3a8813e230071cd8` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -113,3 +113,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-14 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (ba89d172→3b1200bd) |
 | 2026-12-22 | base alterada | Cenário `Dispensar um aviso` (novo); Cenário `O aviso dispensado volta quando o cardápio muda` (novo); Cenário `Vários avisos viram um` (novo); RF `RF-ALI-CARDAPIO-009` (1cccc628→93019fbe); RN `RN-ALI-CARDAPIO-006` (d6389a60→fc5c4e68); RN `RN-ALI-CARDAPIO-015` (novo) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (3b1200bd→ef9f23e8) |
+| 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (ef9f23e8→3a8813e2) |

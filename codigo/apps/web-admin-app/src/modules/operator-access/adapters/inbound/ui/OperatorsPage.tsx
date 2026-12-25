@@ -3,11 +3,15 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router';
 import type { OperatorRole } from '../../../domain/operator.ts';
 import { TeamRefusal, type TeamAction } from '../../../domain/team.ts';
+import { ClientsPanel } from './ClientsPanel.tsx';
 import './operators.css';
 import { TeamActionDialog, type TeamRequest } from './TeamActionDialog.tsx';
 import { TeamTable } from './TeamTable.tsx';
 import { roleName, roleNames, t } from './texts.ts';
 import { CONFIRMED_PARAM, useConfirmTeamAction, useResumeTeamAction, useTeam } from './use-operator-team.ts';
+
+const TAB_PARAM = 'tab';
+const TABS = ['people', 'clients'] as const;
 
 const doneText = (action: TeamAction): string => {
   switch (action.type) {
@@ -68,7 +72,7 @@ function RolesCard() {
   );
 }
 
-/** RF-BKO-ACESSO-006 and -008: who has access to the backoffice. The tab of the MCP and API clients comes with the MCP server. */
+/** RF-BKO-ACESSO-006 and -008: who has access to the backoffice. The clients tab is RF-BKO-MCP-007. */
 export function OperatorsPage() {
   const { pathname } = useLocation();
   const [params, setParams] = useSearchParams();
@@ -79,6 +83,7 @@ export function OperatorsPage() {
   const [request, setRequest] = useState<TeamRequest | null>(null);
   const [changed, setChanged] = useState<string | null>(null);
   const confirmed = params.get(CONFIRMED_PARAM);
+  const tab = params.get(TAB_PARAM) === 'clients' ? 'clients' : 'people';
   const handled = useRef<string | null>(null);
 
   const done = (action: TeamAction) => {
@@ -123,26 +128,43 @@ export function OperatorsPage() {
         <Button onClick={() => open({ type: 'invite' })}>{t.opsTeam.invite}</Button>
       </header>
       <div className="mfp-tabs" role="tablist">
-        <button type="button" className="mfp-tabs__tab" role="tab" id="operators-people-tab" aria-selected aria-controls="operators-people">
-          {t.opsTeam.people}
-        </button>
+        {TABS.map((name) => (
+          <button
+            key={name}
+            type="button"
+            className="mfp-tabs__tab"
+            role="tab"
+            id={`operators-${name}-tab`}
+            aria-selected={tab === name}
+            aria-controls="operators-panel"
+            onClick={() => setParams(name === 'people' ? {} : { [TAB_PARAM]: name }, { replace: true })}
+          >
+            {t.opsTeam[name]}
+          </button>
+        ))}
       </div>
-      <div className="admin-team" id="operators-people" role="tabpanel" aria-labelledby="operators-people-tab">
-        {team.data ? (
-          <TeamTable members={team.data} selected={request && request.type !== 'invite' ? request.member.id : changed} onRequest={open} />
-        ) : team.isError ? (
-          <EmptyState
-            role="alert"
-            tone="danger"
-            title={t.ops.loadError}
-            actions={
-              <Button busy={team.isFetching} onClick={() => void team.refetch()}>
-                {t.ops.retry}
-              </Button>
-            }
-          />
-        ) : null}
-        <RolesCard />
+      <div className="admin-team" id="operators-panel" role="tabpanel" aria-labelledby={`operators-${tab}-tab`}>
+        {tab === 'clients' ? (
+          <ClientsPanel />
+        ) : (
+          <>
+            {team.data ? (
+              <TeamTable members={team.data} selected={request && request.type !== 'invite' ? request.member.id : changed} onRequest={open} />
+            ) : team.isError ? (
+              <EmptyState
+                role="alert"
+                tone="danger"
+                title={t.ops.loadError}
+                actions={
+                  <Button busy={team.isFetching} onClick={() => void team.refetch()}>
+                    {t.ops.retry}
+                  </Button>
+                }
+              />
+            ) : null}
+            <RolesCard />
+          </>
+        )}
       </div>
       {request ? (
         <TeamActionDialog

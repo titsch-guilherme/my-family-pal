@@ -6,6 +6,7 @@ import { resolveSecretVariables } from '@mfp/service-kit/secrets';
 import { createDocumentClient } from '../adapters/outbound/dynamodb/document-client.ts';
 import { DynamoBaseCatalogStore } from '../adapters/outbound/dynamodb/dynamo-base-catalog-store.ts';
 import { DynamoCatalogBatchStore } from '../adapters/outbound/dynamodb/dynamo-catalog-batch-store.ts';
+import { DynamoFoodSuggestions } from '../adapters/outbound/dynamodb/dynamo-food-suggestions.ts';
 import { DynamoIdempotencyStore } from '../adapters/outbound/dynamodb/dynamo-idempotency-store.ts';
 import { S3BatchFiles } from '../adapters/outbound/s3/s3-batch-files.ts';
 import { SqsBatchQueue } from '../adapters/outbound/sqs/sqs-batch-queue.ts';
@@ -26,6 +27,7 @@ const app = buildManagementApp(config, {
   batches: new DynamoCatalogBatchStore(client, config.tableName),
   files: new S3BatchFiles(bucket),
   queue: new SqsBatchQueue(queueUrl),
+  suggestions: new DynamoFoodSuggestions(client, config.tableName),
   idempotencyStore: new DynamoIdempotencyStore(client, config.tableName),
 });
 

@@ -139,6 +139,11 @@ public final class MenuWeekModel: MenuCommandModel {
 
     var current: State? { state.value }
     public var menu: WeeklyMenu? { current?.menu.value ?? nil }
+    /// The family or its week is being read, with nothing of it on screen yet.
+    var loadingWeek: Bool {
+        guard let s = current else { return state == .loading }
+        return s.menu == .loading && !s.generating
+    }
 
     func update(_ change: (inout State) -> Void) {
         guard var s = current else { return }

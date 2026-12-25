@@ -67,6 +67,8 @@ public final class DiaryModel: FoodsCommandModel {
     }
 
     public var day: Day? { state.value }
+    /// The family or its day is being read, with nothing of it on screen yet.
+    var loadingDay: Bool { if let day { day.diary == .loading } else { state == .loading } }
 
     /// Opens the diary of `memberId` (or the user) on `date` (or today). A later call, back on the diary, rereads the day: the menu
     /// or another member may have changed it meanwhile (as the web); after a change made here it rereads twice.

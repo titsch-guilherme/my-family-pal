@@ -6,9 +6,9 @@ import { sameValue, whileRevealed, type Reveals } from '@mfp/admin-kit/core';
 import type { MemberRestrictions, MemberTargets, Targets } from '../domain/member-data.ts';
 import { mirrorOf, type Change, type Described } from './admin-mirror.ts';
 import { memberCommands, type MemberRef, type SetDietaryRestrictionsBody, type SetMemberMacroTargetsBody } from './member-commands.ts';
-import type { RunDeps } from './run.ts';
+import type { RecipeDeps } from './recipe-commands.ts';
 
-export interface AdminMemberDeps extends RunDeps {
+export interface AdminMemberDeps extends RecipeDeps {
   readonly reveals: Reveals;
 }
 
