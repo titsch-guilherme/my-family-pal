@@ -33,7 +33,7 @@ const openDiary = async (page) => {
 
 /** Types the protein of the target on screen, in grams, and saves it. */
 const saveProtein = async (page, grams) => {
-  await page.getByLabel('Proteína').fill(String(grams));
+  await page.getByRole('textbox', { name: 'Proteína' }).fill(String(grams));
   await page.getByRole('button', { name: 'Salvar' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Meta salva.' })).toBeVisible();
 };
@@ -78,7 +78,8 @@ test('[RF-IDF-MEMBRO-005] 05 dependente com conta', async ({ page, env, accounts
     await expect(own).not.toHaveURL(/\/invite\//);
     await refuseCookies(own);
     await openHome(own);
-    await expect(own.getByRole('heading', { level: 1, name: 'Olá, Lia' })).toBeVisible(SETTLED);
+    await expect(own.getByRole('heading', { level: 1, name: 'Início' })).toBeVisible(SETTLED);
+    await expect(main(own).getByText('Olá, Lia', { exact: true })).toBeVisible();
     await expect(card(own, 'Minhas metas de hoje')).toContainText('Você ainda não tem meta', SETTLED);
     await expect(card(own, 'Minhas metas de hoje')).not.toContainText('77 g');
     await expect(card(own, 'Cardápio de hoje')).toContainText('Sem cardápio esta semana', SETTLED);
