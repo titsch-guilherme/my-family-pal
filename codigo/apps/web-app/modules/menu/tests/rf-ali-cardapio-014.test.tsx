@@ -107,6 +107,25 @@ describe('RF-ALI-CARDAPIO-014 Ajustar os ingredientes flexíveis à meta de cada
     expect(rice('Marina').value).toBe('1250');
   });
 
+  it('[RN-ALI-CARDAPIO-018] "1.500" digitado em português é 1500 (DEC-2011)', async () => {
+    const h = await renderMenu(lunch, { persona: 'flexible' });
+    await panel();
+    fireEvent.change(rice('Marina'), { target: { value: '1.500' } });
+    await click('Salvar');
+    await waitFor(() => expect(h.calls.updateMeal).toHaveBeenCalledTimes(1));
+    expect(h.calls.updateMeal.mock.calls[0]![2]).toEqual({ date: SATURDAY, meal: 'lunch', ingredientAmounts: [{ memberId: 'marina', foodId: RICE, amount: 1500 }] });
+  });
+
+  it('[RN-ALI-CARDAPIO-018] o limite da quantidade vale em gramas, não no número digitado em oz', async () => {
+    await useUnits();
+    await renderMenu(lunch, { persona: 'flexible' });
+    await panel();
+    const field = screen.getByRole<HTMLInputElement>('textbox', { name: 'Arroz branco cru para Marina, em onças' });
+    // 400 oz are 11,340 g, above the 10,000 the service takes.
+    fireEvent.change(field, { target: { value: '400' } });
+    expect((screen.getByRole('button', { name: 'Salvar' }) as HTMLButtonElement).disabled).toBe(true);
+  });
+
   it('[RF-ALI-CARDAPIO-014] C11 Receita sem ingrediente flexível: as telas continuam como antes', async () => {
     await renderMenu(lunch);
     await screen.findByRole('region', { name: 'Porções' });

@@ -10,9 +10,8 @@ const lang = () => uiLocale();
 
 export const num = (value: number, digits = 1) => new Intl.NumberFormat(lang(), { maximumFractionDigits: digits }).format(value);
 
-/** A number inside a field, without the thousands separator: "1.500" would be read back as 1.5. */
-export const fieldNum = (value: number, digits = 2) => new Intl.NumberFormat(lang(), { maximumFractionDigits: digits, useGrouping: false }).format(value);
-
+/** A quantity as its field shows it: as `num`, without the thousands separator, which the field would read back as a decimal ("1.250" as 1,25). */
+export const fieldQuantity = (value: number) => new Intl.NumberFormat(lang(), { maximumFractionDigits: 2, useGrouping: false }).format(value);
 export const kcal = (value: number) => num(value, 0);
 /** Whole grams from 1 g, one decimal below ("25 g", "0,3 g"). */
 export const grams = (value: number) => num(value, Math.abs(value) < 1 && value !== 0 ? 1 : 0);

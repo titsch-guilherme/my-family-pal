@@ -24,7 +24,7 @@ import {
   type RecipeIngredient,
 } from '../../../domain/recipe.ts';
 import { commandErrorText } from './error-text.ts';
-import { fieldNum, foodAmount, groupName, ingredientMeasures, ingredientMeta, kcal, measureOption, num, weeksText } from './format.ts';
+import { foodAmount, groupName, ingredientMeasures, ingredientMeta, kcal, measureOption, fieldQuantity, num, weeksText } from './format.ts';
 import { plainMeasureBase, storedQuantity, typedQuantity, useFoodUnits, useUnitsChange } from './food-units.ts';
 import { PlusIcon, SearchIcon } from './icons.tsx';
 import { Loading, RecipeBar } from './RecipeBar.tsx';
@@ -330,7 +330,7 @@ function QuantityForm(props: { readonly food: FoodDetail; readonly editing: Reci
   const initialMeasure = measures.some((m) => m.measureId === preferred) ? preferred : measures[0]!.measureId;
   const [measureId, setMeasureId] = useState(initialMeasure);
   // Grams and millilitres are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
-  const initialText = editing ? fieldNum(typedQuantity(editing.quantity, editing.measureId)) : '';
+  const initialText = editing ? fieldQuantity(typedQuantity(editing.quantity, editing.measureId)) : '';
   const [quantity, setQuantity] = useState(initialText);
   useUnitsChange(() => {
     if (!plainMeasureBase(measureId)) return;

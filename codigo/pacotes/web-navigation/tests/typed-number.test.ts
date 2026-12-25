@@ -13,11 +13,18 @@ describe('withoutThousands', () => {
     expect(withoutThousands(typed, 'pt-BR')).toBe(read);
   });
 
-  it.each(['1.5', '1.50', '0.250', '1,500', '1500.250', '1.5000', '', 'abc'])('keeps %s as typed', (typed) => {
+  it.each([
+    ['1,500', '1500'],
+    ['1,500.5', '1500.5'],
+  ])('reads %s as thousands in English', (typed, read) => {
+    expect(withoutThousands(typed, 'en-US')).toBe(read);
+  });
+
+  it.each(['1.5', '1.50', '0.500', '1,500', '1500.250', '1.5000', '', 'abc'])('keeps %s as typed in Portuguese', (typed) => {
     expect(withoutThousands(typed, 'pt-BR')).toBe(typed);
   });
 
-  it('keeps the dot as the decimal separator in English', () => {
-    expect(withoutThousands('1.500', 'en-US')).toBe('1.500');
+  it.each(['1.500', '0,500', '1,5'])('keeps %s as typed in English', (typed) => {
+    expect(withoutThousands(typed, 'en-US')).toBe(typed);
   });
 });

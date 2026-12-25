@@ -121,12 +121,16 @@ describe('RF-ALI-DIARIO-006 Registrar a refeição planejada no cardápio ("Comi
     fireEvent.change(within(sheet).getByRole('combobox', { name: 'Medida' }), { target: { value: 'milliliter' } });
     // The omelet's calories in black coffee are more than 10,000 mL.
     const quantity = within(sheet).getByLabelText('Quantidade') as HTMLInputElement;
+    // Without the thousands separator: with "25.900", deleting a digit would log 2.59 mL.
+    expect(quantity.value).toMatch(/^\d{5,}$/);
     expect(Number(quantity.value)).toBeGreaterThan(10_000);
     fireEvent.click(within(sheet).getByRole('button', { name: 'Registrar tudo' }));
     expect(await within(sheet).findByText('Informe uma quantidade maior que 0.')).toBeTruthy();
     expect(h.calls.logPlannedMeal).not.toHaveBeenCalled();
-    fireEvent.change(quantity, { target: { value: '200' } });
+    fireEvent.change(quantity, { target: { value: quantity.value.slice(0, -1) } });
     fireEvent.click(within(sheet).getByRole('button', { name: 'Registrar tudo' }));
     await waitFor(() => expect(h.calls.logPlannedMeal).toHaveBeenCalled());
+    const sent = h.calls.logPlannedMeal.mock.calls[0]![1] as { replacement: { quantity: number } };
+    expect(sent.replacement.quantity).toBeGreaterThan(1000);
   });
 });

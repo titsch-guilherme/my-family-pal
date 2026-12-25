@@ -12,7 +12,7 @@ import { defaultMeasureOf, type FoodsContext, type FoodSummary, type Measure } f
 import { commandErrorText } from '../error-text.ts';
 import { foodMeta } from '../FoodsListPage.tsx';
 import { SearchIcon } from '../icons.tsx';
-import { amount, fieldNum, lower, num } from '../format.ts';
+import { amount, lower, fieldQuantity, num } from '../format.ts';
 import { MAX_QUANTITY, plainMeasureBase, storedQuantity, typedQuantity, useUnitsChange } from '../food-units.ts';
 import { t } from '../texts.ts';
 import { useFoodAction, useFoodSearch, useRecipeSearch } from '../use-foods.ts';
@@ -47,7 +47,7 @@ interface Line {
 const kcalPerUnit = (line: Line) => (line.swap ? (line.swap.kcalPer[line.measureId] ?? 0) : line.plan.portion > 0 ? line.plan.kcal / line.plan.portion : 0);
 const lineKcal = (line: Line) => kcalPerUnit(line) * (line.kept ?? 0);
 /** What the field shows for a kept quantity, and what is kept for what was typed in it. */
-const shownIn = (kept: number, measureId: string) => ({ quantity: fieldNum(typedQuantity(kept, measureId)), kept });
+const shownIn = (kept: number, measureId: string) => ({ quantity: fieldQuantity(typedQuantity(kept, measureId)), kept });
 const typedIn = (quantity: string, measureId: string) => {
   const typed = parseQuantity(quantity);
   return { quantity, kept: typed === null ? null : storedQuantity(typed, measureId) };
