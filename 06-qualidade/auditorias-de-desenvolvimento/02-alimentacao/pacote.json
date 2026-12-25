@@ -5,7 +5,7 @@
   "itens": {
     "TELA:AdicionarAlimento": "ebcc17faa91ec410",
     "TELA:Alimentos": "05c5ea3a242fbce1",
-    "TELA:Cardapio": "ea2c7b820db276a5",
+    "TELA:Cardapio": "9cd802da564338d8",
     "TELA:Diario": "04b9e991ec94c159",
     "TELA:MetaNutricional": "1ec1fd1f9300bb04",
     "TELA:Receitas": "9ba637d8bd10799d",
@@ -7477,6 +7477,15 @@
       "sha": "dc0368ec44",
       "de": "b43c1e2cf0d22173",
       "para": "3ae403ac582b7157"
+    },
+    {
+      "item": "TELA:Cardapio",
+      "classe": "decisao",
+      "ref": "DEC-1954",
+      "em": "2026-12-25T12:46:15",
+      "sha": "c883a12b12",
+      "de": "ea2c7b820db276a5",
+      "para": "9cd802da564338d8"
     }
   ]
 }
