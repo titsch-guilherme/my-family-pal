@@ -24,8 +24,8 @@ const product = (over: Partial<FamilyFood> = {}): FamilyFood => ({
   ...over,
 });
 
-const setUp = () => {
-  const api = makeManagement();
+const setUp = (ownersIn?: Parameters<typeof makeManagement>[1]) => {
+  const api = makeManagement(undefined, ownersIn);
   const store = new MemoryWriteStore();
   const collect = collectSuggestion({ store, catalog: api.catalog, suggestions: api.suggestions, clock: { now: () => NOW } });
   const register = (over: Partial<FamilyFood> = {}) => {
@@ -138,6 +138,21 @@ describe('RF-BKO-CATBASE-006: revisar as sugestões', () => {
     expect(body.result).toEqual({ approved: 0, rejected: 1, merged: 1, batchId: null });
     expect(catalog.items.size).toBe(size);
     expect(suggestions.settled).toMatchObject([{ state: 'duplicate', baseFoodId: YOGURT, reason: REASON.text }, { state: 'rejected', baseFoodId: null }]);
+  });
+
+  it('C02: o código de um produto de marca não vira item, e a sugestão sai da fila como repetida dele', async () => {
+    const product = `off-${ID.padStart(14, '0')}`;
+    const client = { send: async ({ input }: { input: { Key: { SK: string } } }) => (input.Key.SK === `FOOD#${product}` ? { Item: { SK: input.Key.SK } } : {}) };
+    const { register, command, confirm, catalog, suggestions } = setUp((base) => new OwnersWithBrands(base, client as never, 'branded'));
+    await register(); // Before the product was loaded.
+    const size = catalog.items.size;
+    const refused = async (decision: object) => (await command('caio', REVIEW, { decisions: [{ suggestionId: ID, ...decision }], reason: REASON, dryRun: true })).body.code;
+    expect(await refused({ decision: 'approve' })).toBe('duplicate_barcode');
+    expect(await refused({ decision: 'duplicate', duplicateOf: 'off-00078000000024' })).toBe('base_food_not_found');
+    const { body } = await confirm('caio', REVIEW, { decisions: [{ suggestionId: ID, decision: 'duplicate', duplicateOf: product }], reason: REASON });
+    expect(body.result).toEqual({ approved: 0, rejected: 0, merged: 1, batchId: null });
+    expect(suggestions.settled).toMatchObject([{ suggestionId: ID, state: 'duplicate', baseFoodId: product }]);
+    expect(catalog.items.size).toBe(size);
   });
 
   it('uma sugestão recusada não volta quando outra família cadastra o mesmo código', async () => {
