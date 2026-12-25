@@ -6,6 +6,7 @@ import type { AssistantAction, AssistantGateway, AssistantStart, ConversationSum
 import type { AnswerEvent, ConfirmationPart, Conversation, Message, MessagePart, MessageState, Rating } from '../../domain/conversation.ts';
 import { adjustedPlan, lunch, lunchOfThePhoto, planOfLia, snackOfLia, replacedSoup, snackToCheck, soupReady, soupToSolve, strengthPlan, WHOLE_PLAN } from './prototype-proposals.ts';
 import { day, dayOfLia, emptyDay, week, weight, workoutOfToday } from './prototype-views.ts';
+import { WORKOUT_CONVERSATIONS } from './prototype-workouts.ts';
 
 const ADMIN: AssistantStart = {
   availability: 'available',
@@ -17,13 +18,14 @@ const ADMIN: AssistantStart = {
 const STARTS: Readonly<Record<string, AssistantStart>> = {
   'inicio-membro': { ...ADMIN, actingAs: { memberId: 'marina', displayName: 'Marina' }, suggestions: ['weeklyMenu', 'logMeal', 'createWorkout', 'logWeight'] },
   'inicio-dependente': { ...ADMIN, actingAs: { memberId: 'lia', displayName: 'Lia' }, suggestions: ['todayWorkout', 'logMeal', 'logWeight'] },
+  'treino-sem-plano': { ...ADMIN, actingAs: { memberId: 'marina', displayName: 'Marina' } },
   limite: { ...ADMIN, availability: 'limit_reached', suggestions: [], limitResetsOn: '2027-01-01' },
   pausado: { ...ADMIN, availability: 'paused', suggestions: [], pausedUntil: '2026-12-20' },
   'pausado-sem-data': { ...ADMIN, availability: 'paused', suggestions: [] },
 };
 
 /** States drawn with the photo button. The other ones have it with the dictation, in the same change of the captures. */
-const takesPhotos = (state: string): boolean => state === '' || /^(foto|receita)/.test(state);
+const takesPhotos = (state: string): boolean => state === '' || /^(foto|receita|treino-recolhido$)/.test(state);
 /** The prototype draws a symbol where the photo of the person goes. */
 export const prototypePhoto = (width: number, height: number, color: string): Blob =>
   new Blob(
@@ -130,6 +132,7 @@ const TO_SOLVE = text('Li a receita. Dois ingredientes precisam da sua atenção
 const PICK_PHOTO: readonly MessagePart[] = [text('Tire uma foto da receita escrita ou escolha uma da galeria.'), { type: 'device_action', action: 'pick_photo' }];
 
 export const PROTOTYPE_CONVERSATIONS: Readonly<Record<string, Conversation>> = {
+  ...WORKOUT_CONVERSATIONS,
   plano: {
     conversationId: 'conv-plano',
     messages: [

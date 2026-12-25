@@ -55,6 +55,9 @@ export function createDevSessionProvider(options: DevSessionProviderOptions = {}
       store.set(session);
       return { returnTo: '/' };
     },
+    block() {
+      if (store.getSnapshot().status === 'authenticated') store.setBlocked();
+    },
     async signOut() {
       if (options.persistSignOut) storage()?.setItem(SIGNED_OUT_KEY, '1');
       store.set(null);

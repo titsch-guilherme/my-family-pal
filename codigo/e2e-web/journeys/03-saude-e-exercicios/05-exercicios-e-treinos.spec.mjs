@@ -242,12 +242,18 @@ test('[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-003][RF-SAU-
     const minutes = page.getByRole('region', { name: 'Detalhe do dia' }).getByText(/^Cerca de \d+ min/);
     const before = await minutes.textContent();
     await expect.poll(() => dayOrder(page)).toEqual(['Prancha', PRESS, OWN, ROW]);
+    // The new order shows before the service has it: reloading right away could cancel the command on its way.
+    const saved = page.waitForResponse((r) => r.request().method() === 'POST' && r.url().endsWith('/commands/UpdateWorkout'));
     await dayExercises(page).filter({ hasText: ROW }).dragTo(dayExercises(page).filter({ hasText: 'Prancha' }));
     await expect.poll(() => dayOrder(page)).toEqual([ROW, 'Prancha', PRESS, OWN]);
     await expect(minutes).toHaveText(before);
-    await page.reload();
-    await workouts(page).filter({ hasText: 'Treino A' }).click();
-    await expect.poll(() => dayOrder(page)).toEqual([ROW, 'Prancha', PRESS, OWN]);
+    expect((await saved).ok()).toBe(true);
+    // The read model follows the command shortly after, and the page reads the workout once.
+    await expect(async () => {
+      await page.reload();
+      await workouts(page).filter({ hasText: 'Treino A' }).click();
+      await expect.poll(() => dayOrder(page), { timeout: 5_000 }).toEqual([ROW, 'Prancha', PRESS, OWN]);
+    }).toPass({ timeout: 40_000 });
   });
 
   await test.step('no treino salvo: carga em todas as séries, superset feito e desfeito, troca que mantém as séries', async () => {

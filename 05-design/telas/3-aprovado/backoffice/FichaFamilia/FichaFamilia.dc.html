@@ -34,6 +34,7 @@
     </nav>
     <main class="bko-main">
       <sc-if value="{{narrow}}"><div class="mfp-banner mfp-banner--warning bko-narrow"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v4M12 17h.01"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">Tela estreita</p><p class="mfp-banner__body">O backoffice foi feito para telas a partir de 1024 px. Abaixo disso as tabelas rolam na horizontal.</p></div></div></sc-if>
+      <sc-if value="{{aberta}}">
       <nav class="bko-row mfp-text-body-sm mfp-text-secondary" aria-label="Caminho"><a href="../Busca/Busca.dc.html">Busca</a><span aria-hidden="true">/</span><span>Família de Guilherme</span><sc-if value="{{noMembro}}"><span aria-hidden="true">/</span><span>{{sel.nome}}</span></sc-if></nav>
       <header class="bko-head">
         <div><p class="mfp-top-bar__overline">Família · fam_7Q2K · criada em 02/12/2026</p><div class="bko-row"><h1 class="mfp-text-h1">Família de Guilherme</h1><span class="{{famBadge}}">{{famSit}}</span></div></div>
@@ -53,6 +54,7 @@
         </div></sc-if>
       </header>
       <sc-if value="{{s.bloqueada}}"><div class="mfp-banner mfp-banner--danger"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v4M12 17h.01"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">Família bloqueada hoje, 11:02, por Rafa</p><p class="mfp-banner__body">Motivo: abuso (caso 4830). Os adultos veem no app a tela de conta bloqueada com o contato do suporte.</p></div></div></sc-if>
+      <sc-if value="{{s.semAdministrador}}"><div class="mfp-banner mfp-banner--warning"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v4M12 17h.01"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">Família sem administrador ativo</p></div></div></sc-if>
       <sc-if value="{{s.leitura}}"><div class="mfp-banner"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__body">Papel Leitura: sem ações e sem revelar dados sensíveis.</p></div></div></sc-if>
       <div class="bko-grid">
         <div class="bko-col">
@@ -61,7 +63,7 @@
             <thead><tr><th scope="col">Membro</th><th scope="col">Papel</th><th scope="col">Situação</th><th scope="col">Último acesso</th></tr></thead>
             <tbody>
               <sc-for list="{{members}}" as="m">
-                <tr aria-selected="{{m.sel}}"><td><button type="button" class="mfp-button mfp-button--text mfp-button--sm" style="padding:0" onClick="{{m.pick}}">{{m.nome}}</button><br><span class="mfp-data-table__muted">{{m.sub}}</span></td><td>{{m.papel}}</td><td><span class="{{m.badge}}">{{m.sit}}</span></td><td>{{m.ultimo}}</td></tr>
+                <tr aria-selected="{{m.sel}}"><td><button type="button" class="mfp-button mfp-button--text mfp-button--sm" style="padding:0;min-width:0" onClick="{{m.pick}}">{{m.nome}}</button><br><span class="mfp-data-table__muted">{{m.sub}}</span></td><td>{{m.papel}}</td><td><span class="{{m.badge}}">{{m.sit}}</span></td><td>{{m.ultimo}}</td></tr>
               </sc-for>
             </tbody>
           </table></div>
@@ -113,13 +115,13 @@
             <div class="mfp-card__actions">
               <sc-if value="{{canReveal}}"><button type="button" class="mfp-button mfp-button--secondary" onClick="{{askReveal}}">Revelar dados sensíveis</button></sc-if>
               <sc-if value="{{s.revelado}}"><span class="mfp-badge mfp-badge--warning">Visível até 11:42 (30 min)</span><button type="button" class="mfp-button mfp-button--text" onClick="{{toMembro}}">Esconder agora</button></sc-if>
-              <a class="mfp-button mfp-button--text" href="../FichaUsuario/FichaUsuario.dc.html">Abrir a ficha do usuário</a>
+              <sc-if value="{{sel.conta}}"><a class="mfp-button mfp-button--text" href="../FichaUsuario/FichaUsuario.dc.html">Abrir a ficha do usuário</a></sc-if>
             </div>
           </section>
         </div>
         <div class="bko-col">
           <section class="mfp-card"><h2 class="mfp-card__title">Família</h2>
-            <dl class="bko-facts"><dt>Administradores</dt><dd>{{admins}}</dd><dt>Adultos com conta</dt><dd>2</dd><dt>Convites pendentes</dt><dd>{{convites}}</dd><dt>Dependentes</dt><dd>1 (Lia)</dd><dt>Idioma</dt><dd>Português (Brasil)</dd></dl>
+            <dl class="bko-facts"><dt>Administradores</dt><dd>{{admins}}</dd><dt>Adultos com conta</dt><dd>2</dd><dt>Convites pendentes</dt><dd>{{convites}}</dd><dt>Dependentes</dt><dd>1 (Lia)</dd></dl>
           </section>
           <section class="mfp-card"><div class="bko-row" style="justify-content:space-between"><h2 class="mfp-card__title">Assistente neste mês</h2><span class="{{uso.badge}}">{{uso.sit}}</span></div>
             <div class="mfp-progress mfp-progress--assistente" style="--mfp-progress-value:{{uso.pct}};margin-top:12px" role="progressbar" aria-valuenow="{{uso.n}}" aria-valuemin="0" aria-valuemax="100" aria-label="Uso do teto do mês"><div class="mfp-progress__fill"></div></div>
@@ -133,8 +135,19 @@
           </section>
         </div>
       </div>
+      </sc-if>
     </main>
   </div>
+  <sc-if value="{{s.motivo}}">
+    <div class="bko-overlay"><div class="mfp-scrim"></div>
+      <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="mo-t">
+        <h2 class="mfp-dialog__title" id="mo-t">Por que abrir esta ficha?</h2>
+        <p class="mfp-dialog__body">O motivo vale para esta família por 30 minutos e entra na trilha de auditoria.</p>
+        <div class="mfp-field"><label class="mfp-field__label" for="mo-k">Tipo de motivo</label><select class="mfp-field__input" id="mo-k"><option>Atendimento</option><option>Privacidade</option><option>Abuso</option><option>Correção de dados</option><option>Outro</option></select></div>
+        <div class="mfp-field"><label class="mfp-field__label" for="mo-m">Motivo</label><input class="mfp-field__input" id="mo-m" maxlength="200" value="Caso 4821"></div>
+        <div class="mfp-dialog__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{cancel}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{cancel}}">Abrir ficha</button></div>
+      </section></div>
+  </sc-if>
   <sc-if value="{{s.revelar}}">
     <div class="bko-overlay"><div class="mfp-scrim"></div>
       <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="rv-t">
@@ -214,7 +227,7 @@ class Component extends DCLogic {
     const st = this.state || {};
     const B = window.mfpBko;
     const theme = st.theme || q.get('theme') || 'system';
-    const STATES = [["ficha", "Ficha (Marina selecionada)"], ["membro", "Perfil de Marina com dados ocultos"], ["revelar", "Revelar dados: motivo"], ["revelado", "Dados revelados por 30 min"], ["dependente", "Lia (dependente)"], ["bloquearFamilia", "Bloquear família: confirmação"], ["bloqueada", "Família bloqueada (Desfazer)"], ["promover", "Tornar administrador: confirmação"], ["promovida", "Marina administrador (Desfazer)"], ["cancelarConvite", "Cancelar convite: confirmação"], ["remover", "Remover membro: confirmação com passkey"], ["excecaoTeto", "Exceção de teto do assistente"], ["comExcecao", "Família com exceção de teto"], ["leitura", "Papel Leitura"], ["pausarAssistente", "Pausar o assistente: quem, até quando e motivo"], ["assistentePausado", "Assistente pausado para a família"], ["pausaPessoa", "Assistente pausado só para Guilherme, sem data"], ["retomarAssistente", "Retomar o assistente"], ["pausaSuporte", "Pausa vista pelo Suporte"]];
+    const STATES = [["ficha", "Ficha (Marina selecionada)"], ["motivo", "Abrir a ficha: motivo"], ["semAdministrador", "Família sem administrador ativo"], ["membro", "Perfil de Marina com dados ocultos"], ["revelar", "Revelar dados: motivo"], ["revelado", "Dados revelados por 30 min"], ["dependente", "Lia (dependente)"], ["bloquearFamilia", "Bloquear família: confirmação"], ["bloqueada", "Família bloqueada (Desfazer)"], ["promover", "Tornar administrador: confirmação"], ["promovida", "Marina administrador (Desfazer)"], ["cancelarConvite", "Cancelar convite: confirmação"], ["remover", "Remover membro: confirmação com passkey"], ["excecaoTeto", "Exceção de teto do assistente"], ["comExcecao", "Família com exceção de teto"], ["leitura", "Papel Leitura"], ["pausarAssistente", "Pausar o assistente: quem, até quando e motivo"], ["assistentePausado", "Assistente pausado para a família"], ["pausaPessoa", "Assistente pausado só para Guilherme, sem data"], ["retomarAssistente", "Retomar o assistente"], ["pausaSuporte", "Pausa vista pelo Suporte"]];
     const state = st.state || q.get('state') || STATES[0][0];
     const s = {}; STATES.forEach(([id]) => { s[id] = id === state; });
     const papel = st.papel || q.get('papel') || 'admin';
@@ -231,10 +244,10 @@ class Component extends DCLogic {
     const ok = 'mfp-badge mfp-badge--success', wait = 'mfp-badge mfp-badge--warning', info = 'mfp-badge mfp-badge--info', bad = 'mfp-badge mfp-badge--danger';
     const blk = s.bloqueada;
     const M = [
-      ['guilherme', 'Guilherme', 'guilherme@exemplo.com', 'Administrador', blk ? 'Bloqueado' : 'Ativo', blk ? bad : ok, 'hoje, 08:12'],
+      ['guilherme', 'Guilherme', 'guilherme@exemplo.com', 'Administrador', blk || s.semAdministrador ? 'Bloqueado' : 'Ativo', blk || s.semAdministrador ? bad : ok, 'hoje, 08:12'],
       ['marina', 'Marina', 'marina@exemplo.com', s.promovida ? 'Administrador' : 'Membro', blk ? 'Bloqueado' : 'Ativo', blk ? bad : ok, 'hoje, 09:58'],
-      ['pedro', 'Pedro', 'convite enviado em 12/12', 'Convidado', 'Pendente', wait, '—'],
-      ['ana', 'Ana', 'convite de 28/11', 'Convidado', 'Expirado', wait, '—'],
+      ['pedro', 'Pedro', 'convite enviado em 12/12/2026', 'Convidado', 'Pendente', wait, '—'],
+      ['ana', 'Ana', 'convite de 28/11/2026', 'Convidado', 'Expirado', wait, '—'],
       ['lia', 'Lia', 'sem conta · responsáveis: Guilherme, Marina', 'Dependente', 'Dependente', info, '—']
     ];
     const selId = lia ? 'lia' : 'marina';
@@ -250,13 +263,13 @@ class Component extends DCLogic {
     ];
     const dados = D.map(([mod, k, val, sens]) => ({ mod, k, v: val, oculto: sens && !rev, visivel: !sens || rev }));
     const comExc = s.comExcecao;
-    const v = { open, ask, done, cancel: go('ficha'), members, dados,
+    const v = { aberta: !s.motivo, open, ask, done, cancel: go('ficha'), members, dados,
       nav: B.nav('busca', papelEf), op: B.op(papelEf),
       canAct: papelEf === 'admin' || papelEf === 'suporte', isAdmin: papelEf === 'admin',
       canReveal: (papelEf === 'admin' || papelEf === 'suporte') && !rev,
       famAtiva: !blk, famBadge: blk ? bad : ok, famSit: blk ? 'Bloqueada' : 'Ativa',
-      admins: s.promovida ? 'Guilherme, Marina' : 'Guilherme', convites: s.cancelarConvite ? '2 (Pedro, Ana expirado)' : '2 (Pedro; Ana expirado)',
-      sel: lia ? { nome: 'Lia', dep: true, depTxt: ' e a marca "dado de dependente"', nota: 'Dependente sem conta. Os dados são cuidados pelos responsáveis.' } : { nome: 'Marina', dep: false, depTxt: '', nota: 'Cardápio e receitas aparecem direto. Dados de saúde ficam ocultos até você revelar com motivo.' },
+      admins: s.promovida ? 'Guilherme, Marina' : 'Guilherme', convites: '2 (Pedro: até 19/12/2026; Ana: expirado 05/12/2026)',
+      sel: lia ? { nome: 'Lia', dep: true, conta: false, depTxt: ' e a marca "dado de dependente"', nota: 'Dependente sem conta. Os dados são cuidados pelos responsáveis.' } : { nome: 'Marina', dep: false, conta: true, depTxt: '', nota: 'Cardápio e receitas aparecem direto. Dados de saúde ficam ocultos até você revelar com motivo.' },
       uso: comExc ? { pct: '41%', n: 41, teto: 'teto USD 6,00 (exceção até 31/01/2027)', sit: 'Com exceção', badge: info, acao: 'Alterar exceção' }
                   : { pct: '82%', n: 82, teto: 'teto padrão USD 3,00', sit: pausado ? 'Pausado' : 'Disponível', badge: pausado ? wait : ok, acao: 'Definir exceção de teto' },
       askReveal: go('revelar'), doReveal: go('revelado'), toMembro: go(lia ? 'dependente' : 'membro'), toFicha: go('ficha'),

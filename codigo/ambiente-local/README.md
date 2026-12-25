@@ -93,7 +93,7 @@ pnpm local:up --profile hybrid-dev --api dev  # web-app local, login real e a AP
 | Borda local (como `my-family-pal.com`) | `http://localhost:4000/` (landing), `/app/` (web-app), `/api/...` (serviços), `/agent/...` (assistente) |
 | Backoffice (como `admin.my-family-pal.com`) | `http://admin.localhost:4000/` (se o navegador não resolver `*.localhost`, o gateway também atende em `http://localhost:4001/`) |
 | Emissor OIDC local (login) | `http://localhost:4010/mfp-local` (os apps chegam a ele pela borda: `/oauth2/authorize`, `/oauth2/token`, `/logout`, os mesmos caminhos do login gerenciado do Cognito) |
-| `web-app` shell / remotes (dev servers) | `3000` / `3101`–`3109` (`account` … `assistant`) |
+| `web-app` shell / remotes (dev servers) | `3000` / `3101`–`3111` (`account` … `tasks`) |
 | `web-admin-app` (Vite) | `3200` |
 | `landing-page` (Vite) | `3300` (porta fixa, `strictPort`) |
 | `api-agente` (contrato AgentCore) | `8080` (`GET /ping`, `POST /invocations`) |
