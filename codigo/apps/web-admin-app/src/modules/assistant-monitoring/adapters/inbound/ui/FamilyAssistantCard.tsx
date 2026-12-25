@@ -80,7 +80,7 @@ export function FamilyAssistantCard({ family }: { readonly family: OpenFamily })
   const notify = useSnackbar();
   const month = useFamilyMonth(family);
   const settings = useSettings();
-  const controls = useFamilyPauses(family.familyId);
+  const controls = useFamilyPauses(family);
   const action = useFamilyAction(pathname);
   const [asked, setAsked] = useState<FamilyRequest | null>(null);
   const done = (made: FamilyAction) => {

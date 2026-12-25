@@ -32,4 +32,5 @@ export const isExceptionInForce = ({ until }: Pick<CapException, 'until'>, now: 
 export const isPauseInForce = ({ until }: Pick<Pause, 'until'>, now: Date): boolean => until === null || dayOf(now) < until;
 
 /** The one that keeps the person out for longer, when both the family and the person are paused. */
-export const longestPause = (pauses: readonly Pause[]): Pause | undefined => pauses.toSorted((a, b) => (b.until ?? '9999').localeCompare(a.until ?? '9999'))[0];
+export const pauseInForce = (pauses: readonly Pause[], now: Date): Pause | undefined =>
+  pauses.filter((pause) => isPauseInForce(pause, now)).toSorted((a, b) => (b.until ?? '9999').localeCompare(a.until ?? '9999'))[0];

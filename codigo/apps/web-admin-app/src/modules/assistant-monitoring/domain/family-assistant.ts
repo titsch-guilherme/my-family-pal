@@ -37,6 +37,10 @@ export const capOf = ({ values, exceptions }: UsageSettings, familyId: string): 
   return { capUsd: exception?.capUsd ?? values.monthlyCap, defaultUsd: values.monthlyCap, exception: exception ? { until: exception.until } : null };
 };
 
+/** A pause of a person goes with them when they change families. */
+export const holds = ({ familyId, members }: Pick<OpenFamily, 'familyId' | 'members'>, pause: Pick<Pause, 'familyId' | 'userId'>): boolean =>
+  pause.userId === null ? pause.familyId === familyId : members.some(({ userId }) => userId === pause.userId);
+
 /** Who is without the assistant: a person, or the whole family when `user` is `null`. */
 export interface PauseTarget {
   readonly user: { readonly userId: string; readonly name: string } | null;

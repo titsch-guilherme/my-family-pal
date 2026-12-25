@@ -67,4 +67,15 @@ describe('a deleted account takes its history of the assistant along (RN-IDF-AUT
     expect(await handler(sqs(event('mfp.family.FamilyDeleted.v1', { familyId: 'f' })))).toEqual({ batchItemFailures: [] });
     expect(new Set(table.items)).toEqual(new Set([use('f', '2026-11'), use('f', '2026-12'), { ...use('other', '2026-12'), familyName: 'Lima' }]));
   });
+
+  it('a deleted family leaves its name in no alert and in no pause of its people, who may still have an account', async () => {
+    const { table, handler } = setup();
+    const signal = (family: string, familyName: string): Item => ({ PK: 'USAGE#SIGNALS', SK: `2026-12-23T10:00:00.000Z#of-${family}`, userId: `of-${family}`, familyId: family, familyName });
+    const pause = (family: string, familyName: string): Item => ({ PK: 'SETTINGS#PAUSES', SK: `USER#of-${family}`, scope: 'user', userId: `of-${family}`, familyId: family, familyName, until: null });
+    table.items = [signal('f', 'Souza'), signal('other', 'Lima'), pause('f', 'Souza'), pause('other', 'Lima')];
+    for (let delivery = 1; delivery <= 2; delivery += 1) {
+      expect(await handler(sqs(event('mfp.family.FamilyDeleted.v1', { familyId: 'f' })))).toEqual({ batchItemFailures: [] });
+      expect(new Set(table.items)).toEqual(new Set([signal('f', 'f'), signal('other', 'Lima'), pause('f', 'f'), pause('other', 'Lima')]));
+    }
+  });
 });

@@ -112,7 +112,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
       conversations: createConversationHandlers({ conversations, clock }),
       listMyActions,
       rateMessage: rateMessageHandler({ conversations, clock }),
-      resolvePendingAction: resolvePendingActionHandler({ members, conversations, clock, actions, commands }),
+      resolvePendingAction: resolvePendingActionHandler({ members, conversations, clock, actions, commands, controls }),
       undoAction: undoActionHandler({ members, conversations, clock, actions, commands }),
       sendMessage: sendMessageHandler({
         members,

@@ -3,6 +3,7 @@ import type { Signal } from '../../../domain/alerts.ts';
 import { monthOf } from '../../../domain/limits.ts';
 import type { FamilyUse, RequestQuota, UsageRepository } from '../../../ports/usage-repository.ts';
 import type { DocumentClientLike } from './document-client.ts';
+import { forgetFamilyName } from './family-name.ts';
 
 const DAY_SECONDS = 24 * 60 * 60;
 
@@ -104,21 +105,7 @@ export class DynamoUsageRepository implements UsageRepository {
   }
 
   async forgetSignals(userId: string): Promise<void> {
-    let start: Record<string, unknown> | undefined;
-    const keys: Array<{ PK: string; SK: string }> = [];
-    do {
-      const page = (await this.#client.send(
-        new QueryCommand({
-          TableName: this.#tableName,
-          KeyConditionExpression: 'PK = :pk',
-          ExpressionAttributeValues: { ':pk': SIGNALS },
-          ConsistentRead: true,
-          ...(start ? { ExclusiveStartKey: start } : {}),
-        }),
-      )) as { Items?: Array<{ PK: string; SK: string; userId: string }>; LastEvaluatedKey?: Record<string, unknown> };
-      keys.push(...(page.Items ?? []).filter((item) => item.userId === userId).map(({ PK, SK }) => ({ PK, SK })));
-      start = page.LastEvaluatedKey;
-    } while (start);
+    const keys = (await this.#signals()).filter((item) => item.userId === userId).map(({ PK, SK }) => ({ PK, SK }));
     for (let from = 0; from < keys.length; from += BATCH) {
       const batch = keys.slice(from, from + BATCH).map((Key) => ({ DeleteRequest: { Key } }));
       const { UnprocessedItems } = (await this.#client.send(new BatchWriteCommand({ RequestItems: { [this.#tableName]: batch } }))) as { UnprocessedItems?: Record<string, unknown[]> };
@@ -138,5 +125,28 @@ export class DynamoUsageRepository implements UsageRepository {
       }),
     )) as { Items?: Array<{ PK: string; SK: string }> };
     await Promise.all(Items.map(({ PK, SK }) => this.#client.send(new UpdateCommand({ TableName: this.#tableName, Key: { PK, SK }, UpdateExpression: 'REMOVE familyName' }))));
+    // The alerts are of its people too, who may still have an account: only the name goes.
+    const signals = (await this.#signals()).filter((item) => item.familyId === familyId);
+    await Promise.all(signals.map(({ PK, SK }) => forgetFamilyName(this.#client, this.#tableName, { PK, SK }, familyId)));
+  }
+
+  /** Every one still kept: `SIGNALS_TTL_SECONDS`. */
+  async #signals(): Promise<ReadonlyArray<Pick<Signal, 'userId' | 'familyId'> & { readonly PK: string; readonly SK: string }>> {
+    const items: Array<Pick<Signal, 'userId' | 'familyId'> & { PK: string; SK: string }> = [];
+    let start: Record<string, unknown> | undefined;
+    do {
+      const page = (await this.#client.send(
+        new QueryCommand({
+          TableName: this.#tableName,
+          KeyConditionExpression: 'PK = :pk',
+          ExpressionAttributeValues: { ':pk': SIGNALS },
+          ConsistentRead: true,
+          ...(start ? { ExclusiveStartKey: start } : {}),
+        }),
+      )) as { Items?: typeof items; LastEvaluatedKey?: Record<string, unknown> };
+      items.push(...(page.Items ?? []));
+      start = page.LastEvaluatedKey;
+    } while (start);
+    return items;
   }
 }

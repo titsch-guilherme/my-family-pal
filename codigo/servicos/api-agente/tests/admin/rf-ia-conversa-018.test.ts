@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { createAvailabilityReader } from '../../src/application/availability.ts';
 import type { Pause } from '../../src/domain/team-controls.ts';
-import { makeChat } from '../chat.ts';
+import { cardOf, makeChat, type Service } from '../chat.ts';
 import { as, GUILHERME, NOW } from '../helpers.ts';
-import { ScriptedModel, say } from '../scripted-model.ts';
+import { ScriptedModel, call, say } from '../scripted-model.ts';
 import { makeAdmin, PAUSE, RESUME } from './world.ts';
 
 const FAMILY = { familyId: 'fam-1', familyName: 'Família de Guilherme' };
@@ -63,7 +63,8 @@ describe('RF-IA-CONVERSA-018 Assistente pausado pela equipe', () => {
     const clock = { now: () => now };
     const admin = makeAdmin(undefined, clock);
     const model = new ScriptedModel(...script);
-    const chat = await makeChat(model, { ...admin, clock });
+    const service: Service = ({ query }) => Response.json(query === 'ListPendingInvites' ? { items: [{ inviteId: 'inv-1', invitedName: 'Pedro' }] } : { commandId: 'c', status: 'completed' });
+    const chat = await makeChat(model, { ...admin, clock, service });
     const start = async (user = 'guilherme') => (await chat.app.inject({ url: '/agent/v1/queries/GetAssistantStart', headers: as(user) })).json() as Record<string, unknown>;
     return { admin, chat, model, start, moveTo: (day: string) => void (now = at(day)) };
   };
@@ -104,6 +105,25 @@ describe('RF-IA-CONVERSA-018 Assistente pausado pela equipe', () => {
     expect(events).toMatchObject([{ type: 'message.failed', notice: { messageKey: 'assistant.paused.title' } }]);
     expect(model.requests).toHaveLength(1);
     expect(chat.calls.filter(({ body }) => body !== undefined)).toEqual([]);
+  });
+
+  it('[RF-IA-CONVERSA-018] C04 Pausa no meio de uma conversa: a card already open confirms nothing until the team resumes it', async () => {
+    const { admin, chat } = await world(call('cancel_invite', { inviteId: 'inv-1' }));
+    const { pendingActionId } = cardOf((await chat.send('cancela o convite do pedro')).events);
+    const commands = () => chat.calls.filter(({ body }) => body !== undefined).map(({ query }) => query);
+    await admin.change('rafa', PAUSE, WHOLE_FAMILY);
+    expect(await chat.touch(pendingActionId)).toBe('assistant-paused');
+    expect(commands()).toEqual([]);
+    await admin.change('rafa', RESUME, { familyId: 'fam-1', scope: 'family' });
+    expect(await chat.touch(pendingActionId)).toBe('confirmed');
+    expect(commands()).toEqual(['RevokeInvite']);
+  });
+
+  it('[RF-IA-CONVERSA-018] C04 Pausa no meio de uma conversa: an open card can still be cancelled', async () => {
+    const { admin, chat } = await world(call('cancel_invite', { inviteId: 'inv-1' }));
+    const { pendingActionId } = cardOf((await chat.send('cancela o convite do pedro')).events);
+    await admin.change('rafa', PAUSE, ONE_PERSON);
+    expect(await chat.touch(pendingActionId, 'reject')).toBe('cancelled');
   });
 
   it('[RF-IA-CONVERSA-018] C05 Fim da pausa: when the team resumes it, and when the day comes', async () => {

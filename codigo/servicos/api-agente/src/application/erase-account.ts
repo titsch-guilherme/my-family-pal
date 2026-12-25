@@ -14,7 +14,7 @@ const idIn = (event: CloudEvent, field: 'userId' | 'familyId'): string => {
 
 /**
  * Deleting the account erases the history of the assistant too (RN-IDF-AUTH-010, RN-IA-CONVERSA-010). A deleted family leaves
- * its costs to the totals of the team, without its name.
+ * its costs to the totals of the team, and its alerts and the pauses of its people, without its name.
  */
 export const createAccountErasure =
   (conversations: Pick<ConversationRepository, 'erase'>, usage: Pick<UsageRepository, 'forgetFamilyName' | 'forgetSignals'>, controls: TeamControlsEraser) =>

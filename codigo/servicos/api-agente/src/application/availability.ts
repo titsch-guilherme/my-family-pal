@@ -1,4 +1,4 @@
-import { isExceptionInForce, isPauseInForce, longestPause } from '../domain/team-controls.ts';
+import { isExceptionInForce, pauseInForce } from '../domain/team-controls.ts';
 import { MICRO_USD, monthOf, nextMonthStart } from '../domain/limits.ts';
 import type { AvailabilityReader } from '../ports/availability-reader.ts';
 import type { Clock } from '../ports/conversation-repository.ts';
@@ -26,7 +26,7 @@ export const createAvailabilityReader = ({ usage, clock, settings, controls, has
       settings.read(),
       controls.controlsOf(member.familyId, userId),
     ]);
-    const pause = longestPause(pauses.filter((each) => isPauseInForce(each, now)));
+    const pause = pauseInForce(pauses, now);
     if (pause) return { state: 'paused', ...(pause.until ? { until: pause.until } : {}) };
     const capUsd = exception && isExceptionInForce(exception, now) ? exception.monthlyCapUsd : monthlyCapUsd;
     if (cost >= capUsd * MICRO_USD) return { state: 'limit_reached', resetsOn: nextMonthStart(now) };

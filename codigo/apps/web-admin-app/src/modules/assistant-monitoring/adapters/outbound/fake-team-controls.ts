@@ -18,8 +18,8 @@ export function createFakeTeamControls(): TeamControls {
     counts: { serviceRefusals, executorBlocks, limitedRequests: 0 },
   });
   return {
-    current: async ({ familyId } = {}) => ({
-      pauses: familyId ? pausesOf(familyId) : [
+    current: async ({ family } = {}) => ({
+      pauses: family ? pausesOf(family.familyId) : [
         { ...PERSON, until: null, reason: 'conta em análise (caso 4911)', by: 'Rafa', since: todayAt(11, 20) },
         { ...FAMILY, familyId: 'fam_5L6M', familyName: 'Família Lima', until: '2026-12-20', reason: 'uso fora do padrão em análise', by: 'Rafa', since: new Date(2026, 11, 11, 9, 0) },
       ],

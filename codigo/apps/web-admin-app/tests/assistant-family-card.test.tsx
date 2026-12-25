@@ -46,7 +46,7 @@ type Body = Record<string, unknown> & { readonly reason: { readonly category: st
 interface Options {
   readonly month?: Record<string, unknown> | null;
   readonly exception?: Exception | null;
-  readonly pauses?: readonly { readonly userId: string | null; readonly until: string | null }[];
+  readonly pauses?: readonly { readonly userId: string | null; readonly until: string | null; readonly familyId?: string }[];
   readonly passkeyAsked?: boolean;
   readonly refuse?: () => Response;
   readonly down?: string;
@@ -69,7 +69,7 @@ function api(options: Options = {}) {
     setBy: 'Rafa',
     setAt: '2026-12-02T11:20:00-03:00',
   });
-  let pauses = (options.pauses ?? []).map(({ userId, until }) => pauseOf(userId, until));
+  let pauses = (options.pauses ?? []).map(({ userId, until, familyId }) => ({ ...pauseOf(userId, until), ...(familyId ? { familyId, familyName: familyId } : {}) }));
   const calls: { readonly name: string; readonly body: Body; readonly key: string | null }[] = [];
   const answer = (url: string, init?: RequestInit): Response => {
     const name = new URL(url, 'http://localhost').pathname.split('/').pop()!;
@@ -239,6 +239,12 @@ describe('the pause', () => {
     await press('Pausar');
     expect(within(await dialog()).queryByRole('radio', { name: 'Só Guilherme' })).toBeNull();
     expect(within(await dialog()).getByRole('radio', { name: 'Só Marina' })).toBeTruthy();
+  });
+
+  it('[RF-BKO-USOIA-007] C02 Pausar só uma pessoa: the pause goes with who changed families, and no one else\'s shows', async () => {
+    await openRecord(api({ pauses: [{ userId: 'usr_g', until: null, familyId: 'fam_old' }, { userId: 'usr_x', until: null, familyId: 'fam_old' }, { userId: null, until: null, familyId: 'fam_old' }] }).answer);
+    expect(await screen.findByText('Assistente de Guilherme pausado, sem data final')).toBeTruthy();
+    expect(screen.getAllByText(/pausado, sem data final/)).toHaveLength(1);
   });
 
   it('[RF-BKO-USOIA-007] C03 Retomar antes do prazo: the assistant is back for the family', async () => {

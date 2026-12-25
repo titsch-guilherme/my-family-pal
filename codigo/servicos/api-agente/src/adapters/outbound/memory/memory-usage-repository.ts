@@ -50,6 +50,7 @@ export class MemoryUsageRepository implements UsageRepository, UsageLedger {
 
   forgetFamilyName(familyId: string): Promise<void> {
     for (const [key, item] of this.#months) if (item.familyId === familyId) this.#months.set(key, { ...item, familyName: undefined });
+    this.#signals = this.#signals.map((signal) => (signal.familyId === familyId ? { ...signal, familyName: familyId } : signal));
     return Promise.resolve();
   }
 

@@ -5,6 +5,7 @@ import type { CapException, Pause } from '../../../../domain/team-controls.ts';
 import type { ControlChange, ControlsStore, ExceptionChange } from '../../../../ports/admin/controls-store.ts';
 import type { TeamControls, TeamControlsEraser, TeamControlsReader } from '../../../../ports/team-controls.ts';
 import type { DocumentClientLike } from '../document-client.ts';
+import { forgetFamilyName } from '../family-name.ts';
 import { changePut, idempotencyPut } from './dynamo-settings-store.ts';
 
 const EXCEPTIONS = 'SETTINGS#EXCEPTIONS';
@@ -76,9 +77,10 @@ export class DynamoControlsStore implements ControlsStore, TeamControlsReader, T
     return this.#erase([{ PK: PAUSES, SK: `USER#${userId}` }]);
   }
 
-  /** The pauses of its people stay: they are of the person, who may be in another family. */
-  forgetFamily(familyId: string): Promise<void> {
-    return this.#erase([exceptionKey(familyId), { PK: PAUSES, SK: `FAMILY#${familyId}` }]);
+  async forgetFamily(familyId: string): Promise<void> {
+    await this.#erase([exceptionKey(familyId), { PK: PAUSES, SK: `FAMILY#${familyId}` }]);
+    const ofItsPeople = (await this.pauses()).filter((pause) => pause.familyId === familyId);
+    await Promise.all(ofItsPeople.map((pause) => forgetFamilyName(this.#client, this.#tableName, pauseKey(pause), familyId)));
   }
 
   async #erase(keys: readonly Key[]): Promise<void> {

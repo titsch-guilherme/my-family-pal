@@ -9,6 +9,7 @@ export interface TeamControls {
 /** What is about an account or a family goes with it. */
 export interface TeamControlsEraser {
   forgetUser(userId: string): Promise<void>;
+  /** The pauses of its people stay, without its name: they are of the person, who may be in another family. */
   forgetFamily(familyId: string): Promise<void>;
 }
 

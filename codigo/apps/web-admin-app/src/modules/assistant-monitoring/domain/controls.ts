@@ -1,5 +1,7 @@
 // What the team watches and holds: the pauses in force and the security alerts (RF-BKO-USOIA-007). Counts only, never content.
 
+import type { OpenFamily } from './family-assistant.ts';
+
 export type AlertKind = 'service-refusals' | 'executor-blocks' | 'third-party-content' | 'limited-requests' | 'early-monthly-cap';
 
 /** A person, or the whole family when `userId` is `null`. */
@@ -43,5 +45,6 @@ export const pausesByEnd = (pauses: readonly Pause[]) => ({
 
 /** Port: the controls of the team over the assistant. */
 export interface TeamControls {
-  current(options?: { readonly familyId?: string; readonly signal?: AbortSignal }): Promise<Controls>;
+  /** With `family`, only what holds that family. */
+  current(options?: { readonly family?: Pick<OpenFamily, 'familyId' | 'members'>; readonly signal?: AbortSignal }): Promise<Controls>;
 }
