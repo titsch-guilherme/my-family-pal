@@ -34,6 +34,14 @@ export const whenText = (at: Date): string => `${dateText(at)}, ${timeText(at)}`
 export const shortWhen = (at: Date): string =>
   at.getFullYear() === new Date().getFullYear() ? `${at.toLocaleDateString(language(), { day: '2-digit', month: '2-digit' })}, ${timeText(at)}` : whenText(at);
 
+const DAY_MS = 24 * 60 * 60_000;
+const dayOf = (at: Date): number => Date.UTC(at.getFullYear(), at.getMonth(), at.getDate());
+/** `hoje, 11:20`: the day by name next to today. */
+export const dayText = (at: Date): string => {
+  const days = (dayOf(at) - dayOf(new Date())) / DAY_MS;
+  return Math.abs(days) <= 1 ? `${new Intl.RelativeTimeFormat(language(), { numeric: 'auto' }).format(days, 'day')}, ${timeText(at)}` : shortWhen(at);
+};
+
 export const failureText = (error: unknown): string => {
   switch (error instanceof CatalogRefusal ? error.reason : 'not-done') {
     case 'version-conflict':
