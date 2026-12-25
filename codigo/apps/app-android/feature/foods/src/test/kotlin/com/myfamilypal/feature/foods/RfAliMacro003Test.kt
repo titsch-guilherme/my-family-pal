@@ -30,7 +30,7 @@ class RfAliMacro003Test : FoodsScreenTest() {
 
     @Test
     fun `(RF-ALI-MACRO-003) C01 Ver a própria meta - a última alteração sai no dia de quem lê, não em UTC (DIV-1172)`() {
-        assertEquals("23 de dez", FoodsFormat.shortDate("2026-12-24T00:55:00.000Z", ZoneId.of("America/Sao_Paulo")))
+        assertEquals("23 dez", FoodsFormat.shortDate("2026-12-24T00:55:00.000Z", ZoneId.of("America/Sao_Paulo")))
     }
 
     @Test
