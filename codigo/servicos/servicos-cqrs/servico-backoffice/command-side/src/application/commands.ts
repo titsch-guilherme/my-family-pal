@@ -1,13 +1,14 @@
 import { isTestOperator, type Clock, type ConnectionStore, type Effect, type Operator, type OperatorRole, type Session, type TwoStepCommand } from '@mfp/admin-kit/core';
 import { ConflictError, NotFoundError } from '@mfp/service-kit/errors';
 import { assertAdminRemains, assertRoomForTestOperator, inviteExpiresAt } from '../domain/operator.ts';
-import type { AdminLock, OperatorDirectory, OperatorReader } from '../ports/backoffice.ts';
+import type { ActivityStore, AdminLock, OperatorDirectory, OperatorReader } from '../ports/backoffice.ts';
 import { revokeAll } from './connected-clients.ts';
 import { assertSameGroup, teamOf } from './team.ts';
 
 export interface CommandDeps {
   readonly operators: OperatorDirectory;
   readonly adminLock: AdminLock;
+  readonly activity: Pick<ActivityStore, 'forgetPasskeys'>;
   readonly connections: ConnectionStore;
   readonly clock: Clock;
 }
@@ -50,7 +51,7 @@ export interface InvitedOperator {
 }
 
 /** Inviting a deactivated operator again is how it comes back (states of the operator, DEC-1018). */
-export const inviteOperator = ({ operators }: CommandDeps): TwoStepCommand<InviteOperator, InvitedOperator> => {
+export const inviteOperator = ({ operators, activity }: CommandDeps): TwoStepCommand<InviteOperator, InvitedOperator> => {
   const returning = async (email: string, session: Session): Promise<Operator | undefined> => {
     assertSameGroup(email, session);
     const team = await teamOf(operators, session).list();
@@ -71,6 +72,7 @@ export const inviteOperator = ({ operators }: CommandDeps): TwoStepCommand<Invit
       const invitation = { email: email.toLowerCase(), name, roles };
       const deactivated = await returning(email, session);
       const operator = await (deactivated ? operators.reactivate(deactivated, invitation) : operators.invite(invitation));
+      if (deactivated) await activity.forgetPasskeys(operator.operatorId);
       return { result: { operatorId: operator.operatorId, inviteExpiresAt: inviteExpiresAt(operator.invitedAt as Date).toISOString() } };
     },
   };
@@ -131,7 +133,7 @@ export const deactivateOperator = ({ operators, adminLock, ...clients }: Command
     }),
 });
 
-export const resetOperatorFactors = ({ operators, adminLock }: CommandDeps): TwoStepCommand<OperatorTarget> => ({
+export const resetOperatorFactors = ({ operators, adminLock, activity }: CommandDeps): TwoStepCommand<OperatorTarget> => ({
   async preview({ operatorId }, session) {
     const operator = notDeactivated(await leaving(teamOf(operators, session), operatorId));
     return { effect: `${operator.name} perde a passkey e o autenticador atuais e recebe um convite novo, válido por 72 horas.`, target: targetOf(operator) };
@@ -139,6 +141,8 @@ export const resetOperatorFactors = ({ operators, adminLock }: CommandDeps): Two
   execute: ({ operatorId }, session) =>
     adminLock.run(async () => {
       const operator = await operators.resetFactors(notDeactivated(await leaving(teamOf(operators, session), operatorId)));
+      // The new account can sign in with the password and the code: the old count would let its AI client in without a passkey (DEC-1210).
+      await activity.forgetPasskeys(operatorId);
       return { result: { inviteExpiresAt: inviteExpiresAt(operator.invitedAt as Date).toISOString() } };
     }),
 });

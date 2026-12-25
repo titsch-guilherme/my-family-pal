@@ -37,6 +37,8 @@ export interface SignInOptions {
   readonly reauthenticate?: boolean;
   /** Sign-in name typed before the redirect: the managed login opens with it filled in. */
   readonly loginHint?: string;
+  /** Registers a passkey in the managed login and comes back signed in, for who entered without one. */
+  readonly addPasskey?: boolean;
 }
 
 export interface SessionProvider {

@@ -65,7 +65,8 @@ Cenário: Desistir no meio
 Cenário: Convite vencido
   Dado que o convite de operador tem mais de 72 horas
   Quando "Bia" tenta usá-lo
-  Então vê "Convite vencido. Peça um novo ao administrador da plataforma"
+  Então o login gerenciado não aceita a senha provisória
+  E "Perdi minha passkey", na tela de entrada, diz que só um administrador da plataforma gera um convite novo
 ```
 
 **Casos de teste**
