@@ -12,7 +12,8 @@
       "projeções"
     ],
     "requirements": [
-      "RF-ALI-RECEITA-003"
+      "RF-ALI-RECEITA-003",
+      "RF-ALI-RECEITA-010"
     ]
   },
   "type": "object",

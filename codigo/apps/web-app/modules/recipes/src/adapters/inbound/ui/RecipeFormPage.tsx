@@ -186,7 +186,7 @@ function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: 
           />
         ))}
         {shown('meals') ? (
-          <p className="mfp-field__error" id={mealsHelpId} role="alert">
+          <p className="mfp-field__error" id={mealsHelpId} role="alert" style={{ display: 'flex' }}>
             {shown('meals')}
           </p>
         ) : (
@@ -210,7 +210,7 @@ function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: 
         </ul>
       ) : null}
       {shown('ingredients') ? (
-        <p className="mfp-field__error" role="alert">
+        <p className="mfp-field__error" role="alert" style={{ display: 'flex' }}>
           {shown('ingredients')}
         </p>
       ) : null}
