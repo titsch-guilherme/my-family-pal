@@ -32,4 +32,4 @@ Requisito: [RF-BKO-MCPMEM-001](../../../../01-requisitos-funcionais/05-backoffic
 
 ## Design
 
-[FichaUsuario](../../../../05-design/telas/3-aprovado/backoffice/FichaUsuario/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, DataTable, Field, InlineConfirm, NavigationRail, SegmentedControl, Snackbar
+[FichaUsuario](../../../../05-design/telas/3-aprovado/backoffice/FichaUsuario/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, Chip, DataTable, Field, InlineConfirm, NavigationRail, SegmentedControl, Snackbar

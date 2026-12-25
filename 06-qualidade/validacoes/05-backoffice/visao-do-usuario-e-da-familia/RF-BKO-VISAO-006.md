@@ -68,6 +68,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Filtro | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-bko-visao-006.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Sem conteúdo sensível | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-visao-006.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Sem conteúdo sensível | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-bko-visao-006.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Eventos da família | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Ações da equipe | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Filtro | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Sem conteúdo sensível | admin | mockado | `codigo/apps/web-admin-app/tests/users-families.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -76,6 +80,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-25 | `841ae3b10` | Local (Vitest) | passou | PR do serviço da linha do tempo; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-25 | `bd8a539d7` | Local (Vitest) | passou | PR das telas do revelar, dos dados do membro e da linha do tempo; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 

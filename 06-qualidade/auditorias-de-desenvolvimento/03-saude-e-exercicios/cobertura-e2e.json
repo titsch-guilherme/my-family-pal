@@ -1419,7 +1419,7 @@
       "titulo": "Abrir o resumo do treino salvo",
       "plataforma": "web",
       "situacao": "coberto",
-      "jornada": "15-treino-salvo-e-libras"
+      "jornada": "13-resumo-do-treino-salvo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-017",
@@ -1441,7 +1441,7 @@
       "titulo": "Levar as mudanças para o treino",
       "plataforma": "web",
       "situacao": "coberto",
-      "jornada": "15-treino-salvo-e-libras"
+      "jornada": "13-resumo-do-treino-salvo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-017",
@@ -1463,7 +1463,7 @@
       "titulo": "Usar as cargas de hoje",
       "plataforma": "web",
       "situacao": "coberto",
-      "jornada": "15-treino-salvo-e-libras"
+      "jornada": "13-resumo-do-treino-salvo"
     },
     {
       "rf": "RF-SAU-EXECUCAO-017",
@@ -1485,7 +1485,7 @@
       "titulo": "Resumo de um dependente",
       "plataforma": "web",
       "situacao": "coberto",
-      "jornada": "15-treino-salvo-e-libras"
+      "jornada": "13-resumo-do-treino-salvo"
     },
     {
       "rf": "RF-SAU-EXERCICIO-001",

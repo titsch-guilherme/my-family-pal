@@ -1,12 +1,9 @@
 // Journey 15 of module 03 — A workout already saved, and the pound. Black box against the real dev environment (ADR-0066):
-// one empty test account creates its family with a dependent and an exercise of the family, saves a workout with a note
-// and with one exercise swapped, opens the summary again later and takes the changes to the workout, renames the exercise,
-// and then does it all in pounds. Nothing is mocked or intercepted; what the service keeps is read in the answers and the
-// requests of the page, watched from outside.
+// one empty test account creates its family and an exercise of the family, saves a workout with a note and finds the note
+// in the summary opened later, renames the exercise, and then trains and weighs in pounds. Nothing is mocked or
+// intercepted; what the service keeps is read in the answers and the requests of the page, watched from outside.
 //   RF-SAU-EXECUCAO-006 · C02 Nota geral
 //   RF-SAU-EXECUCAO-013 · C02 Registrar em libras
-//   RF-SAU-EXECUCAO-017 · C01 Abrir o resumo do treino salvo; C02 Levar as mudanças para o treino; C03 Usar as cargas de
-//                         hoje; C08 Resumo de um dependente
 //   RF-SAU-EXERCICIO-004 · C01 Editar
 //   RF-SAU-EXERCICIO-006 · C02 Lista de recordes
 //   RF-SAU-PROGRESSO-009 · C02 Registrar peso em libras
@@ -20,7 +17,6 @@ const button = (page, name) => page.getByRole('button', { name, exact: true });
 const search = (page) => page.getByRole('searchbox', { name: 'Buscar exercício' });
 const workouts = (page) => page.getByRole('list', { name: 'Treinos' }).getByRole('link');
 const dayExercises = (page) => page.getByRole('list', { name: 'Exercícios do dia' }).getByRole('listitem');
-const whose = (page) => page.getByRole('group', { name: 'De quem são os treinos' });
 const load = (page, n) => page.getByRole('textbox', { name: `Carga da série ${n}` });
 const summaryOf = (page) => page.getByRole('region', { name: 'Resumo do treino' });
 /** The root of Treinos: "Saúde" alone goes back to where the person was in it. */
@@ -46,15 +42,6 @@ const logFirst = async (page, exercise, kilos) => {
   await button(page, 'Registrar série 1').click();
   await skipRest(page);
 };
-/** Swaps the exercise on screen for "Barra fixa", for today only. */
-const swapForPullUp = async (page) => {
-  await button(page, 'Mais ações do exercício').click();
-  await dialog(page).getByRole('button', { name: /^Trocar só hoje/ }).click();
-  await dialog(page).getByRole('button', { name: 'Buscar outro exercício' }).click();
-  await dialog(page).getByRole('searchbox', { name: 'Buscar exercício' }).fill('barra fixa');
-  await dialog(page).getByRole('button', { name: /^Barra fixa Costas ·/ }).click();
-  await expect(title(page, 'Barra fixa')).toBeVisible();
-};
 /** Saves the workout from its summary, changing nothing, and gives the id of the session. */
 const saveSession = async (page) => {
   const sent = commandBody(page, 'FinishWorkoutSession');
@@ -79,7 +66,7 @@ const newWorkout = async (page, name, exercises) => {
   await expect(dayExercises(page)).toHaveCount(exercises.length, SETTLED);
 };
 
-test('[RF-SAU-EXECUCAO-006][RF-SAU-EXECUCAO-013][RF-SAU-EXECUCAO-017][RF-SAU-EXERCICIO-004][RF-SAU-EXERCICIO-006][RF-SAU-PROGRESSO-009] 15 treino salvo e libras', async ({ page, env, accounts }) => {
+test('[RF-SAU-EXECUCAO-006][RF-SAU-EXECUCAO-013][RF-SAU-EXERCICIO-004][RF-SAU-EXERCICIO-006][RF-SAU-PROGRESSO-009] 15 treino salvo e libras', async ({ page, env, accounts }) => {
   test.setTimeout(480_000);
   page.setDefaultTimeout(30_000);
   const account = await accounts.create('Ana Teste');
@@ -91,19 +78,13 @@ test('[RF-SAU-EXECUCAO-006][RF-SAU-EXECUCAO-013][RF-SAU-EXECUCAO-017][RF-SAU-EXE
     return (await answer).json();
   };
 
-  await test.step('conta vazia: família com um dependente', async () => {
+  await test.step('conta vazia: criar a família', async () => {
     await openSignIn(page, env);
     await signInWithPassword(page, account);
     await button(page, 'Aceitar e criar conta').click();
     await button(page, 'Criar família').click();
     await expect(page).toHaveURL(/\/home$/);
     await page.getByRole('region', { name: 'Consentimento de cookies' }).getByRole('button', { name: 'Recusar' }).click();
-    await nav(page).getByRole('link', { name: 'Família', exact: true }).click();
-    await page.getByRole('link', { name: 'Adicionar membro' }).click();
-    await page.getByLabel('Nome', { exact: true }).fill('Leo');
-    await tick(page.getByRole('checkbox', { name: /É dependente/ }));
-    await button(page, 'Adicionar à família').click();
-    await expect(page).toHaveURL(/\/family\/members\//);
   });
 
   await test.step('um exercício da família e um treino que o usa', async () => {
@@ -118,7 +99,7 @@ test('[RF-SAU-EXECUCAO-006][RF-SAU-EXECUCAO-013][RF-SAU-EXECUCAO-017][RF-SAU-EXE
     await newWorkout(page, 'Treino C', ['Supino reto com barra', OWN, 'Remada curvada com barra']);
   });
 
-  await test.step('um treino com uma troca só de hoje, salvo com a nota geral e sem levar nada (EXECUCAO-006 C02)', async () => {
+  await test.step('um treino salvo com a nota geral (EXECUCAO-006 C02)', async () => {
     await button(page, 'Iniciar este treino').click();
     await expect(title(page, 'Supino reto com barra')).toBeVisible();
     // Fewer than the 12 of the next time: every mark can be beaten then.
@@ -126,45 +107,15 @@ test('[RF-SAU-EXECUCAO-006][RF-SAU-EXECUCAO-013][RF-SAU-EXECUCAO-017][RF-SAU-EXE
     await logFirst(page, 'Supino reto com barra', '40');
     await button(page, 'Próximo exercício').click();
     await logFirst(page, OWN, '20');
-    await button(page, 'Próximo exercício').click();
-    await expect(title(page, 'Remada curvada com barra')).toBeVisible();
-    await swapForPullUp(page);
-    await logFirst(page, 'Barra fixa');
     await button(page, 'Última página: resumo do treino').first().click();
     await summaryOf(page).getByRole('textbox', { name: 'Nota do treino (opcional)' }).fill('dormi mal');
     saved = await saveSession(page);
   });
 
-  await test.step('abrir o resumo do treino salvo: tudo o que foi feito, só para ler (EXECUCAO-017 C01)', async () => {
-    const answer = await openSaved(saved);
-    expect(JSON.stringify(answer)).toContain('"note":"dormi mal"');
-    const stats = main(page).locator('dl').first();
-    await expect(stats).toContainText(/Duração/);
-    // 40 × 10 + 20 × 12; the body weight has no load.
-    await expect(stats).toContainText(/Volume\s*640 kg/);
-    await expect(stats).toContainText(/Séries\s*3/);
-    await expect(page.getByRole('heading', { name: 'Músculos trabalhados' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: '3 exercícios' })).toBeVisible();
-    await expect(page.getByText('Troca só de hoje: no treino é “Remada curvada com barra”')).toBeVisible();
-    for (const name of ['Salvar treino', 'Descartar treino', /^Corrigir/]) await expect(page.getByRole('button', { name })).toHaveCount(0);
-    await expect(button(page, 'Atualizar treino')).toBeDisabled();
-  });
-
-  await test.step('levar as mudanças e as cargas de hoje: o treino muda e as opções somem (EXECUCAO-017 C02 e C03)', async () => {
-    const update = page.getByRole('checkbox', { name: /^Atualizar o treino com essas mudanças/ });
-    await expect(page.getByText('Remada curvada com barra vira Barra fixa em “Treino C”')).toBeVisible();
-    await tick(update);
-    await tick(page.getByRole('checkbox', { name: 'Usar as cargas de hoje como alvo' }));
-    await button(page, 'Atualizar treino').click();
-    await expect(page.getByText('Treino atualizado.')).toBeVisible();
-    await expect(update).toHaveCount(0);
-    await expect(button(page, 'Atualizar treino')).toHaveCount(0);
+  await test.step('o resumo do treino salvo traz a nota (EXECUCAO-006 C02)', async () => {
+    expect(JSON.stringify(await openSaved(saved))).toContain('"note":"dormi mal"');
     await health(page);
     await workouts(page).filter({ hasText: 'Treino C' }).click();
-    await expect(dayExercises(page).filter({ hasText: 'Barra fixa' })).toHaveCount(1, SETTLED);
-    await expect(dayExercises(page).filter({ hasText: 'Remada curvada com barra' })).toHaveCount(0);
-    await expect(dayExercises(page).filter({ hasText: 'Supino reto com barra' })).toContainText('40 kg');
-    await expect(dayExercises(page).filter({ hasText: OWN })).toContainText('20 kg');
   });
 
   await test.step('renomear o exercício: o treino mostra o nome novo, e a sessão guarda o de quando foi feita (EXERCICIO-004 C01)', async () => {
@@ -228,6 +179,8 @@ test('[RF-SAU-EXECUCAO-006][RF-SAU-EXECUCAO-013][RF-SAU-EXECUCAO-017][RF-SAU-EXE
     await expect(records.locator('div').filter({ hasText: 'Mais repetições' })).toContainText(/12.*\d{1,2}\/\d{1,2}/);
     await expect(records.locator('div').filter({ hasText: 'Maior carga' })).toContainText('135 lb');
     await expect(page.getByRole('list', { name: 'Sessões' }).getByRole('listitem').first()).toContainText('135 × 12');
+    // The history said "Treino livre" for every session until PR 681.
+    await expect(page.getByRole('list', { name: 'Sessões' }).getByRole('listitem').first()).toContainText('Treino C');
   });
 
   await test.step('180 no objetivo de peso aparece como 180 lb, e o serviço guarda 81,65 kg (PROGRESSO-009 C02)', async () => {
@@ -248,27 +201,5 @@ test('[RF-SAU-EXECUCAO-006][RF-SAU-EXECUCAO-013][RF-SAU-EXECUCAO-017][RF-SAU-EXE
     await sheet.getByRole('button', { name: 'Salvar registro' }).click();
     expect(JSON.stringify((await sent).postDataJSON())).toContain('81.65');
     await expect(page.getByRole('list', { name: 'Registros' }).getByRole('listitem').filter({ hasText: '180,0 lb' })).toHaveCount(1, SETTLED);
-  });
-
-  await test.step('o resumo salvo do dependente, e as opções mudam o treino dele (EXECUCAO-017 C08)', async () => {
-    await health(page);
-    await whose(page).getByRole('link', { name: 'Leo' }).click();
-    await newWorkout(page, 'Treino do Leo', ['Remada curvada com barra']);
-    await button(page, 'Iniciar este treino').click();
-    await expect(page.getByText('Treino do Leo · registrado por você')).toBeVisible();
-    await swapForPullUp(page);
-    await logFirst(page, 'Barra fixa');
-    await button(page, 'Última página: resumo do treino').first().click();
-    const session = await saveSession(page);
-    await openSaved(session);
-    await expect(main(page).getByRole('heading', { name: /Barra fixa/ })).toBeVisible();
-    await tick(page.getByRole('checkbox', { name: /^Atualizar o treino com essas mudanças/ }));
-    await button(page, 'Atualizar treino').click();
-    await expect(page.getByText('Treino atualizado.')).toBeVisible();
-    // Opened by its address, "Voltar" goes to the workouts of the dependent.
-    await page.getByRole('link', { name: 'Voltar' }).click();
-    await expect(whose(page).getByRole('link', { name: 'Leo' })).toHaveAttribute('aria-pressed', 'true');
-    await workouts(page).filter({ hasText: 'Treino do Leo' }).click();
-    await expect(dayExercises(page).filter({ hasText: 'Barra fixa' })).toHaveCount(1, SETTLED);
   });
 });
