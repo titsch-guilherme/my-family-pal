@@ -113,6 +113,26 @@ describe('the audit trail', () => {
     expect(factsOf('Bloqueou família')).toMatch(/hoje, \d\d:\d\d:\d\dOperadorRafa \(Administrador da plataforma\), passkey confirmadaCanalAPI · cliente ScriptAlvoFamília Souza · fam_2Motivocaso 4821AntesactiveDepoisblockedResultadookId/);
   });
 
+  it('[RF-BKO-AUDIT-001] C01 Ação pelo frontend: shows who, the channel, the action, the target, why, when and the result', async () => {
+    const block = event({ operation: 'AdminBlockUser', target: { type: 'user', id: 'usr_M4R1', label: 'Marina' }, reason: { category: 'abuse', text: 'caso 4830' }, changes: [{ field: 'status', before: 'active', after: 'blocked' }] });
+    await open('/audit', api(['platform-admin'], { search: () => Response.json({ items: [block], nextCursor: null }) }).answer);
+    await table('1 eventos nos últimos 7 dias');
+    expect(factsOf('Bloqueou conta')).toMatch(/hoje, \d\d:\d\d:\d\dOperadorBia \(Suporte\)Canalweb.*AlvoMarina · usr_M4R1Motivocaso 4830.*Resultadook/);
+  });
+
+  it('[RF-BKO-AUDIT-001] C03 Revelação: shows which groups were revealed and that they are of a dependent, named by the id only', async () => {
+    const reveal = event({
+      operation: 'AdminRevealSensitiveData', target: { type: 'member', id: 'mem_L1A', label: null },
+      changes: [{ field: 'revealedData', before: null, after: ['macroTargets', 'workoutHistory'] }, { field: 'dependentData', before: null, after: true }],
+    });
+    await open('/audit', api(['platform-admin'], { search: () => Response.json({ items: [reveal], nextCursor: null }) }).answer);
+    await table('1 eventos nos últimos 7 dias');
+    const facts = factsOf('Revelou dados sensíveis');
+    expect(facts).toContain('Alvomem_L1A');
+    expect(facts).toMatch(/macroTargets.*workoutHistory/);
+    expect(facts).toMatch(/dependent/);
+  });
+
   it('tells what was refused or never ended, and shows an operation without a text by its name', async () => {
     const items = [
       event({ operation: 'AdminBlockFamily', outcome: 'refused', errorCode: 'role_not_allowed' }),

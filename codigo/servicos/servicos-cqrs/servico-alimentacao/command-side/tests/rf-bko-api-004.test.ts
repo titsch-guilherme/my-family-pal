@@ -144,3 +144,19 @@ describe('management of the recipes of a family', () => {
     expect([...store.records.keys()].filter((key) => key.includes('#recipe#'))).toHaveLength(1);
   });
 });
+
+describe('trail of the refusals', () => {
+  it('[RF-BKO-AUDIT-001] C04 Falha também é registrada: refused by the role and by a rule of the domain, with the code', async () => {
+    const { preview, recipeId, trail } = await withRecipe();
+    expect((await preview('caio', 'AdminDeleteRecipe', { familyId: FAMILY, recipeId })).status).toBe(403);
+    expect(trail.records.at(-1)).toMatchObject({ operatorId: 'caio', operation: 'AdminDeleteRecipe', result: 'refused', code: 'role_not_allowed' });
+    expect((await preview('bia', 'AdminDeleteRecipe', { familyId: FAMILY, recipeId: 'nope' })).status).toBe(404);
+    expect(trail.records.at(-1)).toMatchObject({ operatorId: 'bia', operation: 'AdminDeleteRecipe', familyId: FAMILY, result: 'refused', code: 'recipe-not-found' });
+  });
+
+  it('[RF-BKO-AUDIT-001] C04 Falha também é registrada: the use case refuses with a code for the trail', async () => {
+    const deps = { store: new MemoryWriteStore(), baseCatalog: new MemoryBaseCatalog([]), directory: new MemoryDirectory([exampleDirectory()]), clock: { now: () => NOW }, ids: { next: () => 'ID' } };
+    const refusal = adminRecipeCommands(deps).deleteRecipe.preview({ familyId: FAMILY, recipeId: 'nope' }, { operator: { operatorId: 'bia' } } as never);
+    await expect(refusal).rejects.toMatchObject({ code: 'recipe-not-found' });
+  });
+});

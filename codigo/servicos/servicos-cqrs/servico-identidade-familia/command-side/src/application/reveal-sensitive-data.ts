@@ -65,6 +65,7 @@ export const createRevealSensitiveData = ({ families, reveals, clock, ids }: Rev
       });
       return {
         ...output,
+        target: { type: 'member', id: member.memberId, ...(member.kind === 'adult' ? { label: member.displayName } : {}) },
         changes: [{ field: 'revealedData', after: SENSITIVE_DATA }, ...(member.kind === 'dependent' ? [{ field: 'dependentData', after: true }] : [])],
       };
     },
