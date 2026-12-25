@@ -132,6 +132,26 @@ class RfAppDados001Test : RecipesScreenTest() {
     }
 
     @Test
+    fun `(RF-APP-DADOS-001) C02 Primeira vez no aparelho - tentar de novo guarda a busca que falhou, e nao a da carga`() {
+        val vm = s.list()
+        late()
+        s.type("Buscar", "omelete")
+        slow.answer.complete(Unit)
+        s.idle(400)
+        slow.typedOnly = true
+        slow.fails = true
+        s.type("Buscar", "frango")
+        s.idle(400)
+        s.exists("Tentar de novo")
+        slow.fails = false
+        compose.runOnIdle { vm.retry() }
+        s.idle(400)
+        s.exists("frango")
+        s.exists("Frango ao curry com arroz")
+        s.absent("Omelete de legumes")
+    }
+
+    @Test
     fun `(RF-APP-DADOS-001) C03 Primeira vez com movimento reduzido - o esqueleto fica parado`() {
         val resolver = ApplicationProvider.getApplicationContext<Context>().contentResolver
         Settings.Global.putFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 0f)

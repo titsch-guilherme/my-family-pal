@@ -193,7 +193,11 @@ class RecipesListViewModel @Inject constructor(useCases: RecipesUseCases, change
         reloadOnChanges { refresh() }
     }
 
-    fun retry() = load()
+    /** Loads again on the search and the chip now on screen, not on the ones asked during the first load. */
+    fun retry() {
+        (state.value as? Load.Ready)?.value?.let { _opening.value = Opening(it.text, it.filter) }
+        load()
+    }
 
     private fun load() {
         _state.value = Load.Loading
