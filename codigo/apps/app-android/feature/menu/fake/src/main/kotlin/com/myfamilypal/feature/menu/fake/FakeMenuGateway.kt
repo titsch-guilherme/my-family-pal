@@ -257,6 +257,14 @@ class FakeMenuState(val persona: FakeMenuPersona = FakeMenuPersona.Adult) {
         )
     }
 
+    /** The day Marina's target is met: the calories and every macro (prototype Cardapio, `semanaAtendida`). */
+    fun withTargetMet() = apply {
+        val weekStart = MenuRules.mondayOf(FAKE_MENU_TODAY)
+        val menu = menus.getValue(weekStart)
+        val met = Coverage("marina", FAKE_MENU_TODAY, 101.0, 95.0, 98.0, 104.0)
+        menus = menus + (weekStart to menu.copy(coverage = menu.coverage.map { if (it.memberId == met.memberId && it.date == met.date) met else it }))
+    }
+
     /** When set, every call fails with it (load error states). */
     var failWith: MfpError? = null
 }

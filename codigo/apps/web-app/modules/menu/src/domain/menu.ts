@@ -177,6 +177,8 @@ export function parseWarning(code: string): MenuWarning | null {
 
 /** RN-ALI-CARDAPIO-005: a macro is met between 90% and 110%. */
 export const isMet = (percent: number) => percent >= 90 && percent <= 110;
+/** The day's target is met when the calories and every macro of the member's target are (DEC-1954). */
+export const isTargetMet = ({ percent }: Coverage) => [percent.kcal, percent.protein, percent.carbs, percent.fat].every((p) => p === undefined || isMet(p));
 
 /** Servings move in steps of 0.25 between 0.5 and 3 (RN-ALI-CARDAPIO-004). */
 export const SERVING_MIN = 0.5;

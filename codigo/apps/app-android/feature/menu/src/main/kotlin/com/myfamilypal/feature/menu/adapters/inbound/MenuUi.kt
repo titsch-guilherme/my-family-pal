@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,6 +15,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.InlineTextContent
+import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -37,11 +40,17 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.myfamilypal.core.designsystem.components.MfpBadge
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
@@ -299,15 +308,15 @@ internal fun CoveragePanel(context: MenuContext, coverage: List<Coverage>, date:
             } else {
                 val pct = MenuFormat.pct(c.kcal)
                 val macros = listOfNotNull(
-                    c.protein?.let { stringResource(R.string.menu_protein_coverage, MenuFormat.pct(it)) },
-                    c.carbs?.let { stringResource(R.string.menu_carbs_coverage, MenuFormat.pct(it)) },
-                    c.fat?.let { stringResource(R.string.menu_fat_coverage, MenuFormat.pct(it)) },
+                    c.protein?.let { stringResource(R.string.menu_protein_coverage, MenuFormat.pct(it)) to MenuRules.isMet(it) },
+                    c.carbs?.let { stringResource(R.string.menu_carbs_coverage, MenuFormat.pct(it)) to MenuRules.isMet(it) },
+                    c.fat?.let { stringResource(R.string.menu_fat_coverage, MenuFormat.pct(it)) to MenuRules.isMet(it) },
                 )
-                val met = MenuRules.isMet(c.kcal)
+                val met = MenuRules.isTargetMet(c)
                 Column(Modifier.testTag("coverage-${m.memberId}${if (met) "-met" else ""}").padding(top = 1.dp)) {
-                    CoverageRow(name, stringResource(R.string.menu_coverage_percent, pct))
+                    CoverageRow(name, stringResource(R.string.menu_coverage_percent, pct), met)
                     MfpProgressBar(stringResource(R.string.menu_member_coverage, name, pct), Modifier.padding(top = 2.dp), value = (c.kcal / 100).toFloat().coerceIn(0f, 1f), showLabel = false)
-                    if (macros.isNotEmpty()) Note(macros.joinToString(" · "), Modifier.padding(top = 4.dp))
+                    if (macros.isNotEmpty()) MacroCoverage(macros, Modifier.padding(top = 4.dp))
                 }
             }
         }
@@ -315,12 +324,56 @@ internal fun CoveragePanel(context: MenuContext, coverage: List<Coverage>, date:
 }
 
 @Composable
-private fun CoverageRow(name: String, value: String) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+private fun CoverageRow(name: String, value: String, met: Boolean = false) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
         Text(name, color = MfpTheme.colors.textPrimary, fontSize = 15.sp, lineHeight = 21.sp)
-        Text(value, color = MfpTheme.colors.textSecondary, fontSize = 13.sp, lineHeight = 21.sp)
+        if (met) {
+            // The seal and the percentage wrap in a narrow panel (prototype Cardapio, `sx-seal`).
+            FlowRow(
+                Modifier.padding(start = 12.dp, bottom = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
+                MfpBadge(stringResource(R.string.menu_target_met), tone = MfpTone.Success)
+                CoverageValue(value)
+            }
+        } else {
+            CoverageValue(value)
+        }
     }
 }
+
+@Composable
+private fun CoverageValue(value: String) = Text(value, color = MfpTheme.colors.textSecondary, fontSize = 13.sp, lineHeight = 21.sp)
+
+private val MetIcon by lazy { mfpStrokeIcon("MacroMet", "M5 12.5l4.5 4.5L19 7.5", strokeWidth = 3f) }
+
+/** The macros of the coverage in one line; each met one (true) has the check, read as "Atendido", and the success colour. */
+@Composable
+private fun MacroCoverage(macros: List<Pair<String, Boolean>>, modifier: Modifier = Modifier) {
+    val success = MfpTheme.colors.successFg
+    val metText = stringResource(R.string.menu_macro_met)
+    val text = buildAnnotatedString {
+        macros.forEachIndexed { i, (macro, met) ->
+            if (i > 0) append(" · ")
+            if (met) {
+                withStyle(SpanStyle(color = success, fontWeight = FontWeight.Bold)) {
+                    appendInlineContent(MET, "$metText ")
+                    append(macro)
+                }
+            } else {
+                append(macro)
+            }
+        }
+    }
+    val check = InlineTextContent(Placeholder(16.sp, 14.sp, PlaceholderVerticalAlign.TextCenter)) {
+        Icon(MetIcon, contentDescription = null, tint = success, modifier = Modifier.padding(end = 2.dp).fillMaxSize())
+    }
+    Text(text, modifier.fillMaxWidth(), color = MfpTheme.colors.textSecondary, fontSize = 13.sp, lineHeight = 18.sp, inlineContent = mapOf(MET to check))
+}
+
+private const val MET = "met"
 
 @Composable
 internal fun SheetAction(icon: ImageVector?, title: String, enabled: Boolean = true, onClick: () -> Unit) {
