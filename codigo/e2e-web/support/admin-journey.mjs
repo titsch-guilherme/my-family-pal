@@ -1,0 +1,39 @@
+// Fixtures of a journey of the backoffice: test operators created in the pre-flight and deleted at the end, pass or fail,
+// and a device with a passkey authenticator, as the phone or the computer of a person has (RF-BKO-ACESSO-001).
+import { test as base, expect } from '@playwright/test';
+import { loadAdminEnv } from './env.mjs';
+import { createTestOperator, deleteTestOperator } from './test-operators.mjs';
+
+export const test = base.extend({
+  env: [async ({}, use) => use(loadAdminEnv()), { scope: 'worker' }],
+  /** `await operators.create('Rafa Teste', ['platform-admin'])`: an invited person who has not signed in yet. */
+  operators: async ({ env }, use) => {
+    const created = [];
+    await use({
+      create: async (name, roles) => {
+        const operator = await createTestOperator(env, name, roles);
+        created.push(operator);
+        return operator;
+      },
+    });
+    for (const operator of created) await deleteTestOperator(env, operator.email);
+  },
+});
+
+export { expect };
+
+/**
+ * Gives the page an authenticator that keeps passkeys, with the person's biometrics or PIN always right: what the
+ * browser asks of the device, not of the site. `verifies: false` is a device that cannot verify who is using it.
+ */
+export const givePasskeyDevice = async (page, { verifies = true } = {}) => {
+  const session = await page.context().newCDPSession(page);
+  await session.send('WebAuthn.enable');
+  const { authenticatorId } = await session.send('WebAuthn.addVirtualAuthenticator', {
+    options: { protocol: 'ctap2', transport: 'internal', hasResidentKey: true, hasUserVerification: true, isUserVerified: verifies, automaticPresenceSimulation: true },
+  });
+  return {
+    /** How many passkeys the device keeps. */
+    passkeys: async () => (await session.send('WebAuthn.getCredentials', { authenticatorId })).credentials.length,
+  };
+};

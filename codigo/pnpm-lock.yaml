@@ -1450,6 +1450,9 @@ importers:
 
   e2e-web:
     devDependencies:
+      '@modelcontextprotocol/client':
+        specifier: 2.6.0
+        version: 2.6.0
       '@playwright/test':
         specifier: 1.66.0
         version: 1.66.0
