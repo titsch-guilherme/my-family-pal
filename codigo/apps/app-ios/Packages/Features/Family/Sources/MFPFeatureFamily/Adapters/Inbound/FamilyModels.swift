@@ -529,6 +529,12 @@ public final class MemberModel: FamilyActionModel {
         }) != nil
     }
 
+    /// The dependent's training defaults, for the guardian to change (RF-SAU-TREINO-019 C05).
+    func trainingDefaults() -> TrainingDefaultsModel? {
+        guard let c = content, c.member.kind == .dependent, c.data.viewer.isGuardian else { return nil }
+        return TrainingDefaultsModel(useCases: useCases, familyId: c.data.viewer.familyId, memberId: memberId, dependentName: c.member.displayName)
+    }
+
     public func changeRole(_ role: MemberRole) async -> Bool {
         guard let c = content else { return false }
         // RF-IDF-FAMILIA-004/-005: the new role shows at once, even while the projection still holds the old one

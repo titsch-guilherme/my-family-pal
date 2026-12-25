@@ -966,7 +966,8 @@
         "ios:menu",
         "android:workouts",
         "web:tasks",
-        "web:calendar"
+        "web:calendar",
+        "ios:workouts"
       ]
     },
     "common.loading": {
@@ -15871,7 +15872,8 @@
         "android:goals",
         "ios:goals",
         "web:goals",
-        "web:foods"
+        "web:foods",
+        "web:assistant"
       ],
       "nota": "Libras: carga e peso corporal em lb (RN-SAU-EXECUCAO-016, RN-SAU-PROGRESSO-012)."
     },
@@ -15937,7 +15939,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Duração em minutos."
     },
@@ -16643,7 +16646,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "exercises.metricHeaviest": {
@@ -16652,7 +16656,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "exercises.metricVolume": {
@@ -16696,7 +16701,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "exercises.recordVolume": {
@@ -16705,7 +16711,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "exercises.recordWithWeight": {
@@ -17256,7 +17263,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Sessão que começa sem exercícios (RF-SAU-EXECUCAO-001)."
     },
@@ -17450,7 +17458,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ],
       "nota": "Plural: use a chave terminada em One quando a contagem for 1."
     },
@@ -17463,7 +17472,8 @@
       "destinos": [
         "android:workouts",
         "ios:workouts",
-        "web:workouts"
+        "web:workouts",
+        "web:assistant"
       ]
     },
     "workouts.workoutsAndRests": {
