@@ -6,6 +6,7 @@ const idOf = (owner: TimelineOwner): string => ('familyId' in owner ? owner.fami
 /** In-memory adapter (tests and the `memory` local profile). */
 export class MemoryTimeline implements TimelineStore {
   readonly entries = new Map<string, Map<string, TimelineEntry>>();
+  readonly #deleted = new Set<string>();
 
   async put(owner: TimelineOwner, entry: TimelineEntry): Promise<void> {
     const kept = this.entries.get(idOf(owner)) ?? new Map<string, TimelineEntry>();
@@ -18,6 +19,11 @@ export class MemoryTimeline implements TimelineStore {
   }
 
   async delete(owner: TimelineOwner): Promise<void> {
+    this.#deleted.add(idOf(owner));
     this.entries.delete(idOf(owner));
+  }
+
+  async wasDeleted(owner: TimelineOwner): Promise<boolean> {
+    return this.#deleted.has(idOf(owner));
   }
 }

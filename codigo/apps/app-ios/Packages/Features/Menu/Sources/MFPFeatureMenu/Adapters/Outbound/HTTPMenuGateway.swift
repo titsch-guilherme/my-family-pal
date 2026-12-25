@@ -35,10 +35,12 @@ public actor HTTPMenuGateway: MenuGateway {
         }
     }
 
-    /// A query of `aggregateId`, when it has one, waits for the version this run wrote of it (ADR-0078).
+    /// A query waits for what this run wrote (ADR-0078): of `aggregateId`, when it has one; else, of the kinds of nutrition
+    /// document it reads.
     private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String], of aggregateId: String? = nil) async throws -> T {
         try await mapped {
-            try await client.written.read(aggregateId) { [client] minVersion in
+            guard let aggregateId else { return try await client.queryNutrition(path, params) }
+            return try await client.written.read(aggregateId) { [client] minVersion in
                 try await client.send(.query(path, queryItems: params.withMinVersion(minVersion).sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
             }
         }
@@ -47,7 +49,7 @@ public actor HTTPMenuGateway: MenuGateway {
     @discardableResult
     private func command<B: Encodable>(_ path: String, _ body: B) async throws -> Data {
         let data = try encoder.encode(body)
-        return try await mapped { try await client.sendRaw(.command(path, body: data, idempotencyKey: UUID().uuidString.lowercased())) }
+        return try await mapped { try await client.commandNutrition(path, body: data) }
     }
 
     // MARK: Context
