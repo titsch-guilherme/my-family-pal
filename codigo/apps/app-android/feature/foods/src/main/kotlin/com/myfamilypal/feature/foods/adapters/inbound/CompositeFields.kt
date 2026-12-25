@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -25,7 +24,6 @@ import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpIconButton
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.theme.MfpTheme
-import com.myfamilypal.core.designsystem.theme.cssLineBox
 import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.CompositeRules
 import com.myfamilypal.feature.foods.domain.FieldError
@@ -69,14 +67,7 @@ internal fun CompositeFields(form: FoodForm, editing: Boolean, servingNameError:
         Panel(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {
             Note(stringResource(R.string.foods_composite_serving, form.servingName.trim().ifEmpty { stringResource(R.string.nutrition_serving) }, amount))
             Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                // sx-big: Fraunces 600 34/1.1, the unit in DM Sans 500 14.
-                Text(
-                    FoodsFormat.num(serving.values.kcal, 0),
-                    Modifier.cssLineBox(37.4.sp),
-                    style = MaterialTheme.typography.displayLarge.copy(fontSize = 34.sp, lineHeight = 37.4.sp, fontFeatureSettings = "tnum"),
-                    color = MfpTheme.colors.textPrimary,
-                )
-                Text("kcal", Modifier.padding(bottom = 5.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                BigCalories(serving.values.kcal)
             }
             Note(stringResource(R.string.foods_macros_line, FoodsFormat.num(serving.values.carbsG, 0), FoodsFormat.num(serving.values.proteinG, 0), FoodsFormat.num(serving.values.fatG, 0)))
         }

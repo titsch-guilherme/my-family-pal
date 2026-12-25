@@ -60,7 +60,7 @@ private fun FamilyFoodFrame(
     FoodsFrame(
         title = title,
         snackbar = snackbar,
-        gap = 16.dp,
+        gap = 12.dp,
         dock = if (state is Load.Ready) ({ MfpActionDock(nutri = true, modifier = Modifier.semantics { contentDescription = mainLabel }) { dock(busy) } }) else null,
     ) {
         when (val s = state) {
@@ -216,8 +216,8 @@ fun FoodMenuMealsRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltView
     ) { c, error ->
         Note(stringResource(R.string.foods_menu_meals_hint, c.food.name))
         if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
-        GroupHeading(stringResource(R.string.foods_menu_meals))
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        NutriGroup(stringResource(R.string.foods_menu_meals))
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             MenuMealGroup.entries.forEach { g ->
                 MfpCheckbox(FoodsFormat.menuGroupName(res, g), g in groups, { on -> groups = if (on) groups + g else groups - g })
             }

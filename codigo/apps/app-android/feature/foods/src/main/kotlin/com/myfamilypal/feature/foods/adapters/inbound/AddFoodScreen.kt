@@ -258,6 +258,7 @@ private fun AddFoodContent(
         value = s.meal.wire,
         options = Meal.entries.map { it.wire to DiaryFormat.mealName(res, it) },
         onPick = { Meal.of(it)?.let(vm::setMeal) },
+        select = true,
     )
     val placeholder = stringResource(R.string.add_food_search_placeholder)
     MfpField(label = placeholder, value = s.text, onValueChange = vm::setText, placeholder = placeholder, kind = MfpFieldKind.Search, leadingIcon = FoodIcons.Search, hideLabel = true)
@@ -743,7 +744,7 @@ internal fun ScanContent(scan: Scan, busy: Boolean, error: ActionError?, vm: Bar
             title = stringResource(R.string.add_food_code_not_found, scan.code),
             body = stringResource(if (scan.canCreate) R.string.add_food_code_not_found_body else R.string.add_food_only_adults_create),
             icon = FoodIcons.Barcode,
-            module = com.myfamilypal.core.designsystem.components.MfpModule.Alimentacao,
+            module = MfpModule.Alimentacao,
             actions = {
                 if (scan.canCreate) MfpButton(stringResource(R.string.add_food_create_with_code), { onCreateWithCode(scan.code) }, Modifier.fillMaxWidth())
                 MfpButton(stringResource(R.string.add_food_search_by_name), vm::closeScanner, Modifier.fillMaxWidth(), style = MfpButtonStyle.Outline)
@@ -782,7 +783,7 @@ private fun CameraReader(vm: BarcodeScanner) {
             title = stringResource(R.string.add_food_camera_title),
             body = stringResource(R.string.add_food_camera_body),
             icon = FoodIcons.Barcode,
-            module = com.myfamilypal.core.designsystem.components.MfpModule.Alimentacao,
+            module = MfpModule.Alimentacao,
             actions = {
                 MfpButton(stringResource(R.string.add_food_camera_allow), permission.request, Modifier.fillMaxWidth())
                 typeCode(MfpButtonStyle.Outline)
@@ -793,7 +794,7 @@ private fun CameraReader(vm: BarcodeScanner) {
             title = stringResource(R.string.add_food_camera_denied),
             body = stringResource(R.string.add_food_camera_denied_body),
             icon = FoodIcons.Barcode,
-            module = com.myfamilypal.core.designsystem.components.MfpModule.Alimentacao,
+            module = MfpModule.Alimentacao,
             actions = {
                 typeCode(MfpButtonStyle.Primary)
                 MfpButton(stringResource(R.string.add_food_search_by_name), vm::closeScanner, Modifier.fillMaxWidth(), style = MfpButtonStyle.Outline)

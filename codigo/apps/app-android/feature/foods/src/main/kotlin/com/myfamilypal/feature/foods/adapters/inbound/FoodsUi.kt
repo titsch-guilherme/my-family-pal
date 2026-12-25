@@ -27,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -35,7 +36,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -61,6 +61,7 @@ import com.myfamilypal.core.designsystem.components.MfpIcons
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.components.mfpStrokeIcon
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.designsystem.theme.cssLineBox
 import com.myfamilypal.core.navigation.LocalDestinationSections
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.rememberDestinationScrollState
@@ -104,8 +105,8 @@ internal const val FOODS_SPINNER_TAG = "foods-spinner"
 
 /**
  * Frame of a food screen: fixed TopBar, scrollable body (16 dp margins on the phone, 24 dp from 600 dp) in a 720 dp
- * reading column, optional dock at the bottom and floating action. [nutritionBar]: the bar of the Alimentos prototype, a
- * large title under "Alimentação" that lines up with the reading column.
+ * reading column, optional dock at the bottom and floating action. The bar lines up with the reading column
+ * and carries the large title under "Alimentação", as every prototype of the module.
  */
 @Composable
 internal fun FoodsFrame(
@@ -217,18 +218,18 @@ internal fun Modifier.chipRows(): Modifier = layout { measurable, constraints ->
     layout(p.width, (p.height - 2 * slack).coerceAtLeast(0)) { p.place(0, -slack) }
 }
 
-/** Small note under a block ("Fonte: catálogo base…"): 13 sp, secondary. */
 /** The big number of a panel (prototypes' `sx-big`: 600 34/1.1 display, tabular figures). */
 @Composable
 internal fun BigNumber(text: String, modifier: Modifier = Modifier) {
     Text(
         text,
-        modifier,
+        modifier.cssLineBox(37.4.sp),
         color = MfpTheme.colors.textPrimary,
-        style = androidx.compose.material3.MaterialTheme.typography.displayLarge.copy(fontSize = 34.sp, lineHeight = 37.sp, fontFeatureSettings = "tnum"),
+        style = androidx.compose.material3.MaterialTheme.typography.displayLarge.copy(fontSize = 34.sp, lineHeight = 37.4.sp, fontFeatureSettings = "tnum"),
     )
 }
 
+/** Small note under a block ("Fonte: catálogo base…"): 13 sp, secondary. */
 @Composable
 internal fun Note(text: String, modifier: Modifier = Modifier) {
     Text(text, modifier.fillMaxWidth(), color = MfpTheme.colors.textSecondary, fontSize = 13.sp, lineHeight = 18.sp)

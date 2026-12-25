@@ -1,5 +1,8 @@
 package com.myfamilypal.core.designsystem.components
 
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -10,9 +13,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -58,6 +58,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.designsystem.theme.cssLineBox
 
 // Components of the nutrition screens (module 02): FoodItem, FoodBadge, MacroSplit, NutritionFacts, Fab, EnergySummary,
 // EnergySummaryCompact, MealLog, MealCard, Chip and SegmentedControl (filter variant). Measures from
@@ -389,7 +390,8 @@ fun MfpEnergySummaryCompact(
             .background(c.bgSurface, shape)
             .border(1.dp, c.borderDefault, shape)
             .semantics { contentDescription = label }
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            // padding 10/12 + the 1 dp border, which a Compose border does not reserve.
+            .padding(horizontal = 13.dp, vertical = 11.dp),
     ) {
     val barsWidth = maxOf(88.dp, maxWidth * 0.34f)
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -404,7 +406,7 @@ fun MfpEnergySummaryCompact(
             Column(Modifier.width(barsWidth), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 macros.forEach { m ->
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(m.short, style = sans(10f, 1f, FontWeight.SemiBold), color = c.textSecondary, modifier = Modifier.width(10.dp).clearAndSetSemantics {})
+                        Text(m.short, style = sans(10f, 1f, FontWeight.SemiBold), color = c.textSecondary, modifier = Modifier.width(10.dp).cssLineBox(10.sp).clearAndSetSemantics {})
                         MacroBarTrack(m.percent, macroColor(m.kind), 5.dp, m.description)
                     }
                 }
@@ -637,7 +639,8 @@ fun MfpFilterChip(
                 .background(if (!enabled) c.bgSubtle else if (selected) c.actionSecondaryBg else c.bgSurface)
                 .then(if (!enabled) Modifier.dashedPill(border) else Modifier.border(1.5.dp, border, CircleShape))
                 .then(select)
-                .padding(horizontal = 16.dp),
+                // The 1.5 dp border takes room besides the 16 dp padding, as in CSS: a row of chips breaks where the prototype does.
+                .padding(horizontal = 17.5.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -646,6 +649,35 @@ fun MfpFilterChip(
             if (selected && check && avatar == null) Icon(MfpGlyphs.Check, contentDescription = null, tint = fg, modifier = Modifier.size(16.dp))
             avatar?.invoke()
             Text(text, style = sans(14f, 1.2f, if (selected) FontWeight.Bold else FontWeight.Medium), color = fg, maxLines = 1)
+        }
+    }
+}
+
+/** Tabs (mfp-tabs): text tabs over a 1 dp rule, 4 apart; the selected one in bold with a 3 dp `action-primary-bg` line. */
+@Composable
+fun MfpTabs(label: String, tabs: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
+    val c = MfpTheme.colors
+    Row(
+        modifier
+            .fillMaxWidth()
+            .drawBehind { drawRect(c.borderDefault, Offset(0f, size.height - 1.dp.toPx()), Size(size.width, 1.dp.toPx())) }
+            .horizontalScroll(rememberScrollState())
+            .selectableGroup()
+            .semantics { contentDescription = label },
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        tabs.forEachIndexed { i, text ->
+            val on = i == selected
+            Box(
+                Modifier
+                    .heightIn(min = 48.dp)
+                    .selectable(selected = on, role = Role.Tab, onClick = { onSelect(i) })
+                    .drawBehind { if (on) drawRect(c.actionPrimaryBg, Offset(0f, size.height - 3.dp.toPx()), Size(size.width, 3.dp.toPx())) }
+                    .padding(start = 16.dp, end = 16.dp, bottom = 3.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(text, style = sans(15f, 1.2f, if (on) FontWeight.Bold else FontWeight.Medium), color = if (on) c.textPrimary else c.textSecondary, maxLines = 1)
+            }
         }
     }
 }
@@ -701,35 +733,3 @@ fun MfpSegmentedControl(label: String, options: List<String>, selected: Int, onS
     }
 }
 
-/**
- * Tabs (mfp-tabs, DS-COMP-TABS): a row over a 1 dp rule; each tab 48 dp high with 16 dp sides, 15 sp 500 secondary;
- * the selected one 700 primary with a 3 dp underline in the primary action color. `selected` −1 leaves none selected
- * (the search results replace the tabs' lists). Scrolls sideways when the tabs do not fit.
- */
-@Composable
-fun MfpTabs(label: String, options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
-    val c = MfpTheme.colors
-    Row(
-        modifier
-            .fillMaxWidth()
-            .drawBehind { drawLine(c.borderDefault, Offset(0f, size.height - 0.5.dp.toPx()), Offset(size.width, size.height - 0.5.dp.toPx()), strokeWidth = 1.dp.toPx()) }
-            .horizontalScroll(rememberScrollState())
-            .semantics { contentDescription = label }
-            .selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        options.forEachIndexed { index, text ->
-            val on = index == selected
-            Box(
-                Modifier
-                    .heightIn(min = 48.dp)
-                    .selectable(selected = on, onClick = { onSelect(index) }, role = Role.Tab)
-                    .drawBehind { if (on) drawRect(c.actionPrimaryBg, Offset(0f, size.height - 3.dp.toPx()), Size(size.width, 3.dp.toPx())) }
-                    .padding(horizontal = 16.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(text, style = sans(15f, 1.2f, if (on) FontWeight.Bold else FontWeight.Medium), color = if (on) c.textPrimary else c.textSecondary, maxLines = 1)
-            }
-        }
-    }
-}
