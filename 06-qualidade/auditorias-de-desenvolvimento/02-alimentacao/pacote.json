@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "1f6483f6e29e58e5",
-    "ROTEIRO": "30e0a66ab42026ca",
+    "ROTEIRO": "08d2027915d5f8b3",
     "TEXTO:common.back": "9e6fd4d0027fdbd6",
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "4351bdcbe2a974a9",
@@ -641,7 +641,11 @@
     "TEXTO:recipes.fromAppRecipeNote": "3351beb85aade351",
     "TEXTO:recipes.inFamily": "74fa9bedd1d10b17",
     "TEXTO:recipes.viewFromApp": "d4ba2d351efdc811",
-    "TEXTO:recipes.viewInFamily": "61a2c443e153003b"
+    "TEXTO:recipes.viewInFamily": "61a2c443e153003b",
+    "TEXTO:recipes.flexible": "bc6404e41b3a7e87",
+    "TEXTO:recipes.flexibleNote": "741a7065a8c8e222",
+    "TEXTO:recipes.flexibleQuantity": "d3cc9c78bc1c4cfe",
+    "TEXTO:recipes.flexibleQuantityHint": "3d5ea666552eea6c"
   },
   "mudancas": [
     {
@@ -6052,6 +6056,60 @@
       "sha": "0bd136df2",
       "de": "8c9fcfb30e78faa4",
       "para": "30e0a66ab42026ca"
+    },
+    {
+      "item": "TEXTO:recipes.flexible",
+      "classe": "mecanica",
+      "ref": "DIV-1701",
+      "em": "2026-12-25T03:52:33",
+      "sha": "c92897a44",
+      "de": "",
+      "para": "bc6404e41b3a7e87"
+    },
+    {
+      "item": "TEXTO:recipes.flexibleNote",
+      "classe": "mecanica",
+      "ref": "DIV-1701",
+      "em": "2026-12-25T03:52:34",
+      "sha": "c92897a44",
+      "de": "",
+      "para": "741a7065a8c8e222"
+    },
+    {
+      "item": "TEXTO:recipes.flexibleQuantity",
+      "classe": "mecanica",
+      "ref": "DIV-1701",
+      "em": "2026-12-25T03:52:36",
+      "sha": "c92897a44",
+      "de": "",
+      "para": "d3cc9c78bc1c4cfe"
+    },
+    {
+      "item": "TEXTO:recipes.flexibleQuantityHint",
+      "classe": "mecanica",
+      "ref": "DIV-1701",
+      "em": "2026-12-25T03:52:37",
+      "sha": "c92897a44",
+      "de": "",
+      "para": "3d5ea666552eea6c"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1701",
+      "em": "2026-12-25T03:52:39",
+      "sha": "c92897a44",
+      "de": "30e0a66ab42026ca",
+      "para": "b8a2e7b2a7d46352"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1702",
+      "em": "2026-12-25T04:00:55",
+      "sha": "4780ca7a7",
+      "de": "b8a2e7b2a7d46352",
+      "para": "08d2027915d5f8b3"
     }
   ]
 }

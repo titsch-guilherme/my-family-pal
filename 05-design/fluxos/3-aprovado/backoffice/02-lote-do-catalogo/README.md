@@ -14,7 +14,7 @@ aprovado_em: 2026-12-13
 | | |
 |---|---|
 | Módulo | Backoffice |
-| Telas | [Catalogo](../../../../telas/3-aprovado/backoffice/Catalogo/README.md) (`lista`, `editar`, `salvo`, `desativar`, `sugestoes`, `recusar`), [Lotes](../../../../telas/3-aprovado/backoffice/Lotes/README.md) (`lista`, `enviar`, `validando`, `recusado`, `previa`, `vencida`, `aplicando`, `aplicado`, `desfazer`) |
+| Telas | [Catalogo](../../../../telas/3-aprovado/backoffice/Catalogo/README.md) (`lista`, `editar`, `salvo`, `desativar`, `sugestoes`, `recusar`), [Lotes](../../../../telas/3-aprovado/backoffice/Lotes/README.md) (`lista`, `enviar`, `validando`, `recusado`, `previa`, `vencida`, `aplicando`, `parado`, `aplicado`, `desfazer`) |
 | Requisitos | RF-BKO-CATBASE-001 a -008 |
 
 ```
@@ -27,6 +27,7 @@ Caio (Curador) revisa os nutrientes pela tabela TACO
             ├─ prévia com mais de 24 horas ──▶ [`vencida`] ──▶ "Gerar de novo"
             ├─ "Voltar aos lotes" ──▶ [`lista`]
             └─ "Aplicar 1.198 linhas válidas" ──▶ [`aplicando`] ──▶ [`aplicado`] (desfazer até 30 dias)
+                  ├─ sem avanço por 3 minutos ──▶ [`parado`] ──▶ "Continuar a aplicação" ──▶ [`aplicando`]
                   └─ "Desfazer lote" ──▶ [`desfazer`] motivo ──▶ lote inverso com prévia
 ```
 
