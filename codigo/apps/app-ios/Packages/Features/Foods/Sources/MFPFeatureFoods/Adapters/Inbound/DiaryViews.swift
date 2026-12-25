@@ -121,13 +121,12 @@ struct DiaryDayView: View {
     }
 
     private func itemSheet(_ day: DiaryModel.Day, _ entry: DiaryEntry) -> some View {
-        let who = DiaryFmt.who(day, entry)
         let firstMeta = DiaryFmt.entryMeta(entry).components(separatedBy: " · ").first ?? ""
         let title = [entry.name, firstMeta].filter { !$0.isEmpty }.joined(separator: " · ")
         return MfpContainedSheet(title, closeLabel: T.commonClose, onDismiss: { itemOpen = nil }) {
             VStack(spacing: MfpSpace.s2) {
-                TapRow(title: entry.kind == .quick || entry.sourceId == nil ? T.diaryEditEntry : T.diaryEditEntryHint,
-                       meta: T.diaryEntryLoggedBy(DiaryFmt.mealName(entry.meal), who, DiaryFmt.timeOf(entry.recordedAt))) {
+                // Who logged it and when shows on "Alterar registro" (prototype Diario `editar`), not on this row (`itemAcoes`).
+                TapRow(title: entry.kind == .quick || entry.sourceId == nil ? T.diaryEditEntry : T.diaryEditEntryHint) {
                     itemOpen = nil
                     guard model.canChange() else { return }
                     Task { await model.startEdit(entry) }
