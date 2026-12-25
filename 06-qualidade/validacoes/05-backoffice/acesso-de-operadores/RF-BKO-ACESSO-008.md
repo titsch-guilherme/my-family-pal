@@ -54,7 +54,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Sem autoatendimento | admin | mockado | `codigo/apps/web-admin-app/tests/operator-access.test.tsx` | Local (Vitest) | E2 | passou |
 | C01 Entrar com o método de reserva e trocar a passkey | bko | mockado | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/passkeys.test.ts` | Local (Vitest) | E6 | passou |
 | C01 Entrar com o método de reserva e trocar a passkey | admin | mockado | `codigo/apps/web-admin-app/tests/account.test.tsx` | Local (Vitest) | E6 | passou |
-| C01 Entrar com o método de reserva e trocar a passkey | mcp | — | N/A — listar e remover passkeys só existem no painel (`RN-BKO-MCP-002`) | — | — | — |
+| C01 Entrar com o método de reserva e trocar a passkey | mcp | mockado | `codigo/servicos/mcp-backoffice/tests/mcp.test.ts` | Local (Vitest) | E6 | passou |
 | C04 A última passkey não sai | mcp | — | N/A — listar e remover passkeys só existem no painel (`RN-BKO-MCP-002`) | — | — | — |
 | C04 A última passkey não sai | bko | mockado | `codigo/servicos/servicos-cqrs/servico-backoffice/command-side/tests/passkeys.test.ts` | Local (Vitest) | E6 | passou |
 | C04 A última passkey não sai | admin | mockado | `codigo/apps/web-admin-app/tests/account.test.tsx` | Local (Vitest) | E6 | passou |
@@ -70,7 +70,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-25 | `56629f0dc` | Local (Vitest) | passou | PR das correções das fichas e da perda de acesso no painel; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E4 | 2026-12-25 | `22dcd17d4` | Local (Vitest) | passou | PR da jornada de quem perdeu os métodos; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 | E5 | 2026-12-25 | `768e2f010` | dev (Playwright, deploy de `20a7a4321`) | passou | PR do acesso perdido e das jornadas de saída; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
-| E6 | 2026-12-25 | `5cb6b19e1` | Local (Vitest) | passou | PR da Trilha e da troca de passkey; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E6 | 2026-12-25 | `4c5464210` | Local (Vitest) | passou | PR da Trilha e da troca de passkey; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
 
 ## 3. RNF verificados junto
 

@@ -21,3 +21,4 @@ status: ativo
 - **Dados do membro por módulo (`RF-BKO-VISAO-004`):** prontos em branch local, nos serviços de alimentação e de saúde e na ficha da família (DIV-1402, DEC-1409 e DEC-1410). A r22 leva o protótipo e os textos ao responsável.
 - 2026-12-24 12:35 UTC: r22 aprovada pelo Guilherme (2 itens: `FichaFamilia`, textos), registrada e propagada.
 - 2026-12-25 20:40 UTC: r23 aprovada pelo Guilherme (7 itens: textos da Trilha, `BKO-P-26`, troca da passkey em Minha conta), registrada.
+- **Trilha e troca de passkey, num PR só:** cada operação com o próprio nome na Trilha, o nome do alvo adulto (DEC-1415) e a parte "Passkeys" em Minha conta (`RF-BKO-ACESSO-008` C01 e C04, DEC-1414). Falta a jornada do C01, que espera o deploy em dev.
