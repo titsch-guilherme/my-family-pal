@@ -582,7 +582,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Sem carnes e peixes\\."
     timeout: 15000
-- tapOn: "Vegetariana"
+- tapOn: "Vegetariana(, .*)?"
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "Alterar: Dieta"
