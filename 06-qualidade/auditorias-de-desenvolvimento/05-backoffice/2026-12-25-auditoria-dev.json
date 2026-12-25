@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
   "titulo": "05-backoffice",
-  "gerado_em": "2026-12-25T21:28:44",
-  "sha": "1031e7daf3",
+  "gerado_em": "2026-12-25T21:30:56",
+  "sha": "a03b087a05",
   "rfs": [
     {
       "id": "RF-BKO-ACESSO-001",
@@ -12376,7 +12376,7 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [
-        "a revalidar: Contrato `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` a0126bc5→9bfb6200 → critérios C01, C02, C03"
+        "a revalidar: Contrato `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` a0126bc5→31bf7a64 → critérios C01, C02, C03"
       ],
       "testes": {
         "servico-alimentacao": [
@@ -12665,7 +12665,7 @@
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
           "status": "aviso",
-          "detalhe": "a revalidar: Contrato `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` a0126bc5→9bfb6200 → critérios C01, C02, C03"
+          "detalhe": "a revalidar: Contrato `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` a0126bc5→31bf7a64 → critérios C01, C02, C03"
         },
         {
           "chave": "criterios",
@@ -12683,7 +12683,7 @@
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
           "status": "falha",
-          "detalhe": "a revalidar: Contrato `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` a0126bc5→9bfb6200"
+          "detalhe": "a revalidar: Contrato `codigo/contratos/nutrition/admin/queries/AdminGetFood.v1.json` a0126bc5→31bf7a64"
         },
         {
           "chave": "execucao",
@@ -17538,6 +17538,14 @@
           "onde": "dev (Playwright, Chromium)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#726: jornada `07-cuidar-do-catalogo-base`, com o PR 718 publicado; cobre C01, C02, C03"
+        },
+        {
+          "id": "E7",
+          "data": "2026-12-25",
+          "sha": "7080867ac",
+          "onde": "Local (Vitest e Chromium)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#782; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
         }
       ],
       "a_revalidar": null,
@@ -17845,7 +17853,7 @@
               "nivel": "mockado",
               "teste": "`codigo/apps/web-admin-app/tests/base-catalog.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E5",
+              "execucao": "E7",
               "resultado": "passou"
             },
             {
@@ -17884,7 +17892,7 @@
               "nivel": "mockado",
               "teste": "`codigo/apps/web-admin-app/tests/base-catalog.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E5",
+              "execucao": "E7",
               "resultado": "passou"
             },
             {
@@ -17923,7 +17931,7 @@
               "nivel": "mockado",
               "teste": "`codigo/apps/web-admin-app/tests/base-catalog.test.tsx`",
               "onde": "Local (Vitest)",
-              "execucao": "E5",
+              "execucao": "E7",
               "resultado": "passou"
             },
             {
@@ -17932,7 +17940,7 @@
               "nivel": "screenshot (Chromium, captura `bko-catalogo-sugestoes`)",
               "teste": "`06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json`",
               "onde": "Local (Chromium)",
-              "execucao": "E3",
+              "execucao": "E7",
               "resultado": "passou"
             },
             {
@@ -22441,7 +22449,7 @@
         {
           "id": "E1",
           "data": "2026-12-25",
-          "sha": "a1b638603",
+          "sha": "a03b087a0",
           "onde": "Local (Vitest)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#783; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/`"
@@ -22697,13 +22705,28 @@
               "onde": "—",
               "execucao": "—",
               "resultado": "—"
+            },
+            {
+              "criterio": "C01 Ação pelo frontend",
+              "componente": "ali",
+              "nivel": "—",
+              "teste": "N/A — a ação sobre a conta é da identidade; o registro comum vem do `@mfp/admin-kit`",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C01 Ação pelo frontend",
+              "componente": "sau",
+              "nivel": "—",
+              "teste": "N/A — a ação sobre a conta é da identidade; o registro comum vem do `@mfp/admin-kit`",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
             }
           ],
-          "sem_linha": [
-            "servico-alimentacao",
-            "servico-saude"
-          ],
-          "status": "aviso",
+          "sem_linha": [],
+          "status": "ok",
           "capturas": [
             "web-bko-trilha-lista-expanded.png",
             "web-bko-trilha-lista-large.png"
@@ -22739,13 +22762,28 @@
               "onde": "—",
               "execucao": "—",
               "resultado": "—"
+            },
+            {
+              "criterio": "C02 Leitura pelo MCP",
+              "componente": "ali",
+              "nivel": "—",
+              "teste": "N/A — a ficha da família é lida na identidade; o canal vem do `@mfp/admin-kit`",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
+            },
+            {
+              "criterio": "C02 Leitura pelo MCP",
+              "componente": "sau",
+              "nivel": "—",
+              "teste": "N/A — a ficha da família é lida na identidade; o canal vem do `@mfp/admin-kit`",
+              "onde": "—",
+              "execucao": "—",
+              "resultado": "—"
             }
           ],
-          "sem_linha": [
-            "servico-alimentacao",
-            "servico-saude"
-          ],
-          "status": "aviso",
+          "sem_linha": [],
+          "status": "ok",
           "capturas": []
         },
         {
@@ -22787,12 +22825,37 @@
               "onde": "—",
               "execucao": "—",
               "resultado": "—"
+            },
+            {
+              "criterio": "C03 Revelação",
+              "componente": "ali",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-bko-visao-004.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C03 Revelação",
+              "componente": "sau",
+              "nivel": "unitário",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-bko-visao-004.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C03 Revelação",
+              "componente": "id-fam",
+              "nivel": "mockado",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-visao-005.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
             }
           ],
-          "sem_linha": [
-            "servico-identidade-familia"
-          ],
-          "status": "aviso",
+          "sem_linha": [],
+          "status": "ok",
           "capturas": []
         },
         {
@@ -22899,8 +22962,8 @@
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "aviso",
-          "detalhe": "19/24 linhas critério × componente; sem linha no registro: C01 × servico-alimentacao, C01 × servico-saude, C02 × servico-alimentacao, C02 × servico-saude, C03 × Serviço (`auditoria_dev.py ligar`)"
+          "status": "ok",
+          "detalhe": "26/26 linhas critério × componente"
         },
         {
           "chave": "status_teste",
@@ -22936,36 +22999,10 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "15/18 caso × componente com teste na camada; faltam: C01 E2E × admin, C03 Unitário × ali, C03 Unitário × sau"
+          "detalhe": "17/18 caso × componente com teste na camada; faltam: C01 E2E × admin"
         }
       ],
-      "sem_linha": [
-        {
-          "cenario": "C01",
-          "titulo": "Ação pelo frontend",
-          "componente": "servico-alimentacao"
-        },
-        {
-          "cenario": "C01",
-          "titulo": "Ação pelo frontend",
-          "componente": "servico-saude"
-        },
-        {
-          "cenario": "C02",
-          "titulo": "Leitura pelo MCP",
-          "componente": "servico-alimentacao"
-        },
-        {
-          "cenario": "C02",
-          "titulo": "Leitura pelo MCP",
-          "componente": "servico-saude"
-        },
-        {
-          "cenario": "C03",
-          "titulo": "Revelação",
-          "componente": "servico-identidade-familia"
-        }
-      ],
+      "sem_linha": [],
       "adiamento": null,
       "casos_faltas": [
         {
@@ -22975,22 +23012,6 @@
           "componente": "web-admin-app",
           "titulo": "Ação pelo frontend",
           "motivo": "sem jornada"
-        },
-        {
-          "caso": "C03",
-          "camada": "unitário",
-          "abrev": "ali",
-          "componente": "servico-alimentacao",
-          "titulo": "Revelação",
-          "motivo": ""
-        },
-        {
-          "caso": "C03",
-          "camada": "unitário",
-          "abrev": "sau",
-          "componente": "servico-saude",
-          "titulo": "Revelação",
-          "motivo": ""
         }
       ],
       "casos_tabela": [
@@ -23045,11 +23066,11 @@
             "unitário": [
               [
                 "ali",
-                false
+                true
               ],
               [
                 "sau",
-                false
+                true
               ]
             ],
             "mockado": [
@@ -33023,7 +33044,7 @@
     "parciais": 56,
     "nao_iniciados": 7,
     "cenarios": 222,
-    "cenarios_ok": 109,
+    "cenarios_ok": 112,
     "por_check": {
       "requisito": {
         "rotulo": "Requisito pronto para desenvolvimento",
@@ -33051,8 +33072,8 @@
       },
       "criterios": {
         "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-        "ok": 31,
-        "aviso": 23,
+        "ok": 32,
+        "aviso": 22,
         "falha": 0,
         "na": 7,
         "adiado": 2
@@ -33449,9 +33470,9 @@
       "tema": "claro",
       "descricao": "Desativar: confirmação",
       "roteiro": "bko-catalogo-desativar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:38:57",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:45:28",
       "origem": "playwright"
     },
     {
@@ -33468,9 +33489,9 @@
       "tema": "claro",
       "descricao": "Desativar: confirmação",
       "roteiro": "bko-catalogo-desativar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:39:03",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:45:33",
       "origem": "playwright"
     },
     {
@@ -33490,9 +33511,9 @@
       "tema": "claro",
       "descricao": "Corrigir um item",
       "roteiro": "bko-catalogo-editar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:38:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:45:04",
       "origem": "playwright"
     },
     {
@@ -33512,9 +33533,9 @@
       "tema": "claro",
       "descricao": "Corrigir um item",
       "roteiro": "bko-catalogo-editar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:38:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:45:10",
       "origem": "playwright"
     },
     {
@@ -33531,9 +33552,9 @@
       "tema": "claro",
       "descricao": "Papel Leitura",
       "roteiro": "bko-catalogo-leitura",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:39:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:45:57",
       "origem": "playwright"
     },
     {
@@ -33550,9 +33571,9 @@
       "tema": "claro",
       "descricao": "Papel Leitura",
       "roteiro": "bko-catalogo-leitura",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:39:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:46:03",
       "origem": "playwright"
     },
     {
@@ -33574,9 +33595,9 @@
       "tema": "claro",
       "descricao": "Itens (busca \"arroz\")",
       "roteiro": "bko-catalogo-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:38:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:44:53",
       "origem": "playwright"
     },
     {
@@ -33598,9 +33619,9 @@
       "tema": "claro",
       "descricao": "Itens (busca \"arroz\")",
       "roteiro": "bko-catalogo-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:38:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:44:58",
       "origem": "playwright"
     },
     {
@@ -33617,9 +33638,9 @@
       "tema": "claro",
       "descricao": "Recusar sugestão: confirmação",
       "roteiro": "bko-catalogo-recusar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:39:17",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:45:47",
       "origem": "playwright"
     },
     {
@@ -33636,9 +33657,9 @@
       "tema": "claro",
       "descricao": "Recusar sugestão: confirmação",
       "roteiro": "bko-catalogo-recusar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:39:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:45:51",
       "origem": "playwright"
     },
     {
@@ -33657,9 +33678,9 @@
       "tema": "claro",
       "descricao": "Correção salva (Desfazer)",
       "roteiro": "bko-catalogo-salvo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:38:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:45:16",
       "origem": "playwright"
     },
     {
@@ -33678,9 +33699,9 @@
       "tema": "claro",
       "descricao": "Correção salva (Desfazer)",
       "roteiro": "bko-catalogo-salvo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:38:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:45:22",
       "origem": "playwright"
     },
     {
@@ -33701,9 +33722,9 @@
       "tema": "claro",
       "descricao": "Sugestões das famílias",
       "roteiro": "bko-catalogo-sugestoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:39:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:45:38",
       "origem": "playwright"
     },
     {
@@ -33724,9 +33745,9 @@
       "tema": "claro",
       "descricao": "Sugestões das famílias",
       "roteiro": "bko-catalogo-sugestoes",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:39:12",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:45:42",
       "origem": "playwright"
     },
     {
@@ -35150,9 +35171,9 @@
       "tema": "claro",
       "descricao": "Aplicado",
       "roteiro": "bko-lotes-aplicado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:46:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:58:23",
       "origem": "playwright"
     },
     {
@@ -35172,9 +35193,9 @@
       "tema": "claro",
       "descricao": "Aplicado",
       "roteiro": "bko-lotes-aplicado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:47:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:58:37",
       "origem": "playwright"
     },
     {
@@ -35191,9 +35212,9 @@
       "tema": "claro",
       "descricao": "Aplicando",
       "roteiro": "bko-lotes-aplicando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:40:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:46:51",
       "origem": "playwright"
     },
     {
@@ -35210,9 +35231,9 @@
       "tema": "claro",
       "descricao": "Aplicando",
       "roteiro": "bko-lotes-aplicando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:40:26",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:46:55",
       "origem": "playwright"
     },
     {
@@ -35232,9 +35253,9 @@
       "tema": "claro",
       "descricao": "Desfazer lote: confirmação",
       "roteiro": "bko-lotes-desfazer",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:47:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:58:42",
       "origem": "playwright"
     },
     {
@@ -35254,9 +35275,9 @@
       "tema": "claro",
       "descricao": "Desfazer lote: confirmação",
       "roteiro": "bko-lotes-desfazer",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:47:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:58:47",
       "origem": "playwright"
     },
     {
@@ -35277,9 +35298,9 @@
       "tema": "claro",
       "descricao": "Enviar lote",
       "roteiro": "bko-lotes-enviar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:39:44",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:46:14",
       "origem": "playwright"
     },
     {
@@ -35300,9 +35321,9 @@
       "tema": "claro",
       "descricao": "Enviar lote",
       "roteiro": "bko-lotes-enviar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:39:48",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:46:18",
       "origem": "playwright"
     },
     {
@@ -35321,9 +35342,9 @@
       "tema": "claro",
       "descricao": "Lote aplicado há mais de 30 dias: sem a opção de desfazer",
       "roteiro": "bko-lotes-fora-do-prazo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:47:19",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:58:51",
       "origem": "playwright"
     },
     {
@@ -35342,9 +35363,9 @@
       "tema": "claro",
       "descricao": "Lote aplicado há mais de 30 dias: sem a opção de desfazer",
       "roteiro": "bko-lotes-fora-do-prazo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:47:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:58:55",
       "origem": "playwright"
     },
     {
@@ -35363,9 +35384,9 @@
       "tema": "claro",
       "descricao": "Lista de lotes",
       "roteiro": "bko-lotes-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:39:36",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:46:06",
       "origem": "playwright"
     },
     {
@@ -35384,9 +35405,9 @@
       "tema": "claro",
       "descricao": "Lista de lotes",
       "roteiro": "bko-lotes-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:39:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:46:10",
       "origem": "playwright"
     },
     {
@@ -35405,9 +35426,9 @@
       "tema": "claro",
       "descricao": "Aplicação parada",
       "roteiro": "bko-lotes-parado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:43:32",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:55:03",
       "origem": "playwright"
     },
     {
@@ -35426,9 +35447,9 @@
       "tema": "claro",
       "descricao": "Aplicação parada",
       "roteiro": "bko-lotes-parado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:46:37",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:58:09",
       "origem": "playwright"
     },
     {
@@ -35449,9 +35470,9 @@
       "tema": "claro",
       "descricao": "Prévia pronta",
       "roteiro": "bko-lotes-previa",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:40:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:46:37",
       "origem": "playwright"
     },
     {
@@ -35472,9 +35493,9 @@
       "tema": "claro",
       "descricao": "Prévia pronta",
       "roteiro": "bko-lotes-previa",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:40:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:46:40",
       "origem": "playwright"
     },
     {
@@ -35494,9 +35515,9 @@
       "tema": "claro",
       "descricao": "Arquivo recusado",
       "roteiro": "bko-lotes-recusado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:40:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:46:29",
       "origem": "playwright"
     },
     {
@@ -35516,9 +35537,9 @@
       "tema": "claro",
       "descricao": "Arquivo recusado",
       "roteiro": "bko-lotes-recusado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:40:03",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:46:33",
       "origem": "playwright"
     },
     {
@@ -35536,9 +35557,9 @@
       "tema": "claro",
       "descricao": "Validando (prévia em andamento)",
       "roteiro": "bko-lotes-validando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:39:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:46:22",
       "origem": "playwright"
     },
     {
@@ -35556,9 +35577,9 @@
       "tema": "claro",
       "descricao": "Validando (prévia em andamento)",
       "roteiro": "bko-lotes-validando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:39:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:46:26",
       "origem": "playwright"
     },
     {
@@ -35577,9 +35598,9 @@
       "tema": "claro",
       "descricao": "Prévia vencida",
       "roteiro": "bko-lotes-vencida",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:40:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:46:44",
       "origem": "playwright"
     },
     {
@@ -35598,9 +35619,9 @@
       "tema": "claro",
       "descricao": "Prévia vencida",
       "roteiro": "bko-lotes-vencida",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 22841)",
-      "sha": "e314aee76",
-      "capturado_em": "2026-12-25T06:40:19",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3200: servidor desta worktree (pid 28041)",
+      "sha": "7080867ac8",
+      "capturado_em": "2026-12-25T20:46:48",
       "origem": "playwright"
     },
     {
@@ -37292,8 +37313,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:47:27"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:58:58"
       },
       {
         "arquivo": "web-bko-catalogo-desativar-large.png",
@@ -37315,8 +37336,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:47:29"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:00"
       },
       {
         "arquivo": "web-bko-catalogo-editar-expanded.png",
@@ -37338,8 +37359,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:47:31"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:02"
       },
       {
         "arquivo": "web-bko-catalogo-editar-large.png",
@@ -37361,8 +37382,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:47:33"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:04"
       },
       {
         "arquivo": "web-bko-catalogo-leitura-expanded.png",
@@ -37384,8 +37405,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:47:35"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:06"
       },
       {
         "arquivo": "web-bko-catalogo-leitura-large.png",
@@ -37407,8 +37428,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:47:37"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:08"
       },
       {
         "arquivo": "web-bko-catalogo-lista-expanded.png",
@@ -37430,8 +37451,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:47:39"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:10"
       },
       {
         "arquivo": "web-bko-catalogo-lista-large.png",
@@ -37453,8 +37474,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:47:41"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:12"
       },
       {
         "arquivo": "web-bko-catalogo-recusar-expanded.png",
@@ -37476,8 +37497,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:47:42"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:14"
       },
       {
         "arquivo": "web-bko-catalogo-recusar-large.png",
@@ -37499,8 +37520,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:47:44"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:16"
       },
       {
         "arquivo": "web-bko-catalogo-salvo-expanded.png",
@@ -37522,8 +37543,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:47:46"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:18"
       },
       {
         "arquivo": "web-bko-catalogo-salvo-large.png",
@@ -37536,17 +37557,17 @@
         "prototipo": "05-design/telas/3-aprovado/backoffice/Catalogo/Catalogo.dc.html",
         "prototipo_img": "proto-Catalogo-salvo-large-light-web.png",
         "diff_img": "diff-web-bko-catalogo-salvo-large.png",
-        "ssim": 0.9769,
+        "ssim": 0.9771,
         "layout": 0.9969,
         "cor": 0.9967,
-        "conteudo": 0.4358,
-        "aderencia": 0.9869,
+        "conteudo": 0.4356,
+        "aderencia": 0.987,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:47:48"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:20"
       },
       {
         "arquivo": "web-bko-catalogo-sugestoes-expanded.png",
@@ -37568,8 +37589,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:47:50"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:22"
       },
       {
         "arquivo": "web-bko-catalogo-sugestoes-large.png",
@@ -37591,8 +37612,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:47:52"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:24"
       },
       {
         "arquivo": "web-bko-conta-clientes-expanded.png",
@@ -39537,17 +39558,17 @@
         "prototipo": "05-design/telas/3-aprovado/backoffice/Lotes/Lotes.dc.html",
         "prototipo_img": "proto-Lotes-aplicado-expanded-light-web.png",
         "diff_img": "diff-web-bko-lotes-aplicado-expanded.png",
-        "ssim": 0.9723,
+        "ssim": 0.9725,
         "layout": 0.9979,
         "cor": 0.9955,
         "conteudo": 0.4506,
-        "aderencia": 0.9846,
+        "aderencia": 0.9847,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:47:54"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:26"
       },
       {
         "arquivo": "web-bko-lotes-aplicado-large.png",
@@ -39560,17 +39581,17 @@
         "prototipo": "05-design/telas/3-aprovado/backoffice/Lotes/Lotes.dc.html",
         "prototipo_img": "proto-Lotes-aplicado-large-light-web.png",
         "diff_img": "diff-web-bko-lotes-aplicado-large.png",
-        "ssim": 0.9813,
+        "ssim": 0.981,
         "layout": 0.9966,
         "cor": 0.996,
-        "conteudo": 0.3107,
-        "aderencia": 0.9888,
+        "conteudo": 0.3108,
+        "aderencia": 0.9887,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:47:56"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:28"
       },
       {
         "arquivo": "web-bko-lotes-aplicando-expanded.png",
@@ -39592,8 +39613,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:47:58"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:30"
       },
       {
         "arquivo": "web-bko-lotes-aplicando-large.png",
@@ -39615,8 +39636,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:48:00"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:32"
       },
       {
         "arquivo": "web-bko-lotes-desfazer-expanded.png",
@@ -39638,8 +39659,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:48:02"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:34"
       },
       {
         "arquivo": "web-bko-lotes-desfazer-large.png",
@@ -39661,8 +39682,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:48:04"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:36"
       },
       {
         "arquivo": "web-bko-lotes-enviar-expanded.png",
@@ -39684,8 +39705,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:48:06"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:38"
       },
       {
         "arquivo": "web-bko-lotes-enviar-large.png",
@@ -39707,8 +39728,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:48:08"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:40"
       },
       {
         "arquivo": "web-bko-lotes-lista-expanded.png",
@@ -39730,8 +39751,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:48:10"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:42"
       },
       {
         "arquivo": "web-bko-lotes-lista-large.png",
@@ -39753,8 +39774,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:48:12"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:44"
       },
       {
         "arquivo": "web-bko-lotes-parado-expanded.png",
@@ -39776,8 +39797,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:48:14"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:46"
       },
       {
         "arquivo": "web-bko-lotes-parado-large.png",
@@ -39799,8 +39820,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:48:16"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:48"
       },
       {
         "arquivo": "web-bko-lotes-previa-expanded.png",
@@ -39822,8 +39843,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:48:18"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:50"
       },
       {
         "arquivo": "web-bko-lotes-previa-large.png",
@@ -39845,8 +39866,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:48:20"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:52"
       },
       {
         "arquivo": "web-bko-lotes-recusado-expanded.png",
@@ -39868,8 +39889,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:48:22"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:54"
       },
       {
         "arquivo": "web-bko-lotes-recusado-large.png",
@@ -39891,8 +39912,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:48:24"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:56"
       },
       {
         "arquivo": "web-bko-lotes-validando-expanded.png",
@@ -39914,8 +39935,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:48:26"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T20:59:58"
       },
       {
         "arquivo": "web-bko-lotes-validando-large.png",
@@ -39937,8 +39958,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:48:28"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T21:00:00"
       },
       {
         "arquivo": "web-bko-lotes-vencida-expanded.png",
@@ -39960,8 +39981,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:48:30"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T21:00:02"
       },
       {
         "arquivo": "web-bko-lotes-vencida-large.png",
@@ -39983,8 +40004,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "e314aee76",
-        "comparado_em": "2026-12-25T06:48:32"
+        "sha": "7080867ac8",
+        "comparado_em": "2026-12-25T21:00:04"
       },
       {
         "arquivo": "web-bko-operadores-clientes-expanded.png",
@@ -41190,55 +41211,55 @@
       "id": "05/acesso-de-operadores",
       "completos": 0,
       "total": 9,
-      "faltam": 103
+      "faltam": 104
     },
     {
       "id": "05/acesso-mcp-de-membros",
       "completos": 0,
       "total": 3,
-      "faltam": 75
+      "faltam": 77
     },
     {
       "id": "05/acoes-de-familia",
       "completos": 0,
       "total": 9,
-      "faltam": 189
+      "faltam": 191
     },
     {
       "id": "05/api-de-gestao",
       "completos": 0,
       "total": 9,
-      "faltam": 110
+      "faltam": 115
     },
     {
       "id": "05/gestao-de-catalogo-base",
       "completos": 0,
       "total": 8,
-      "faltam": 53
+      "faltam": 56
     },
     {
       "id": "05/servidor-mcp",
       "completos": 0,
       "total": 8,
-      "faltam": 48
+      "faltam": 49
     },
     {
       "id": "05/trilha-de-auditoria",
       "completos": 0,
       "total": 3,
-      "faltam": 29
+      "faltam": 26
     },
     {
       "id": "05/uso-do-assistente",
       "completos": 0,
       "total": 8,
-      "faltam": 102
+      "faltam": 103
     },
     {
       "id": "05/visao-do-usuario-e-da-familia",
       "completos": 0,
       "total": 6,
-      "faltam": 99
+      "faltam": 104
     }
   ]
 }

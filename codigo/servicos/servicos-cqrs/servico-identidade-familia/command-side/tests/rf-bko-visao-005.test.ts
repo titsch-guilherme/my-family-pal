@@ -64,12 +64,11 @@ describe('[RF-BKO-VISAO-005] reveal of the sensitive data of a member', () => {
     expect(logs.join('')).not.toMatch(/meta errada|Marina/);
   });
 
-  it('[RF-BKO-VISAO-005] C02 [RF-BKO-AUDIT-001] C03 asks for the reason, and the trail has the groups revealed and marks the data of a dependent', async () => {
+  it('C02 asks for the reason and marks the data of a dependent in the trail', async () => {
     const { ids, saved, trail, send, reveal } = await setup();
     expect(await send({ familyId: ids.familyId, memberId: ids.liaId, dryRun: true })).toMatchObject({ status: 400, body: { code: 'reason_required' } });
     await reveal(ids.liaId);
     expect(saved).toHaveLength(1);
-    expect(trail.records.at(-1)?.changes).toContainEqual({ field: 'revealedData', after: expect.arrayContaining(['macroTargets', 'workoutHistory']) });
     expect(trail.records.at(-1)?.changes).toContainEqual({ field: 'dependentData', after: true });
     expect(trail.records.at(-1)?.target).toEqual({ type: 'member', id: ids.liaId });
   });
@@ -87,6 +86,18 @@ describe('[RF-BKO-VISAO-005] reveal of the sensitive data of a member', () => {
     const { ids, saved, send } = await setup();
     expect(await send({ familyId: ids.familyId, memberId: ids.marinaId, reason: REASON, dryRun: true }, 'caio')).toMatchObject({ status: 403, body: { code: 'role_not_allowed' } });
     expect(saved).toEqual([]);
+  });
+});
+
+describe('trail of a reveal', () => {
+  it('[RF-BKO-AUDIT-001] C03 Revelação: keeps which groups were revealed and that they are of a dependent, without the values', async () => {
+    const { ids, trail, reveal } = await setup();
+    await reveal(ids.liaId);
+    expect(trail.records.at(-1)).toMatchObject({ operation: 'AdminRevealSensitiveData', target: { type: 'member', id: ids.liaId }, familyId: ids.familyId, reason: REASON, result: 'done' });
+    expect(trail.records.at(-1)?.changes).toEqual([
+      { field: 'revealedData', after: expect.arrayContaining(['macroTargets', 'workoutHistory']) },
+      { field: 'dependentData', after: true },
+    ]);
   });
 });
 
