@@ -7,7 +7,7 @@ import { round1, round2 } from './food.ts';
 
 /** The filters of `QRY-AdminSearchBaseFoods`. */
 export interface BaseItemFilter {
-  /** Name, brand, barcode or id. */
+  /** Name in either language, brand, barcode or id. */
   readonly term?: string | undefined;
   readonly status?: 'active' | 'inactive' | 'any' | undefined;
   readonly verified?: boolean | undefined;
@@ -36,7 +36,7 @@ export function filterItems(items: ReadonlyArray<BaseItem>, { term, status = 'an
   const words = searchText(typed ?? '').split(' ').filter((word) => word !== '');
   const found = (item: BaseItem, wanted: string): boolean => {
     if (item.foodId === wanted || (item.barcode !== null && withoutZeros(item.barcode) === withoutZeros(wanted))) return true;
-    const text = searchText(`${item.name} ${item.brand ?? ''}`);
+    const text = searchText(`${item.name} ${item.names?.['pt-BR'] ?? ''} ${item.brand ?? ''}`);
     return words.length > 0 && words.every((word) => text.includes(word));
   };
   return items

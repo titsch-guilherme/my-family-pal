@@ -172,7 +172,8 @@ export function reviseItem(item: BaseItem, changes: BaseItemChanges, labelChecke
   const edited: { -readonly [Field in keyof BaseItem]: BaseItem[Field] } = {
     ...item,
     ...valuesPer100(item, changes, keepsNutrients),
-    name: changes.name === undefined ? item.name : cleanText(changes.name, NAME_MAX, 'invalid-food-name', 'The food name'),
+    // The names of the load go past the limit of a new one: sent back as it is, the name is not a change (DEC-1431).
+    name: changes.name === undefined || changes.name === item.name ? item.name : cleanText(changes.name, NAME_MAX, 'invalid-food-name', 'The food name'),
     brand: changes.brand == null ? (changes.brand === null ? null : item.brand) : cleanText(changes.brand, BRAND_MAX, 'invalid-brand', 'The brand'),
     barcode: changes.barcode === undefined ? item.barcode : checkBarcode(changes.barcode),
     state: changes.state ?? item.state,

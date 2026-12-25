@@ -63,7 +63,7 @@ export class DynamoFoodSuggestions implements FoodSuggestionStore {
     for (let attempt = 1; ; attempt += 1) {
       const known = (await this.findMany([suggestionId])).has(suggestionId);
       const change = known
-        ? [{ Update: { TableName, Key: suggestionKey(suggestionId), UpdateExpression: 'ADD suggestion.families :one', ConditionExpression: 'attribute_exists(PK)', ExpressionAttributeValues: { ':one': 1 } } }]
+        ? [{ Update: { TableName, Key: suggestionKey(suggestionId), UpdateExpression: 'SET suggestion.families = suggestion.families + :one', ConditionExpression: 'attribute_exists(PK)', ExpressionAttributeValues: { ':one': 1 } } }]
         : [
             { Put: { TableName, Item: { ...suggestionKey(suggestionId), entity: 'FoodSuggestion', suggestion }, ...absent } },
             { Put: { TableName, Item: { ...pendingKey(suggestion), entity: 'PendingSuggestion', suggestionId } } },
