@@ -2,7 +2,7 @@
 // "Frango ao curry com arroz" of the detail and the four recipes of the list. Values of new or edited recipes are
 // computed from the fake foods as the service does (RN-ALI-RECEITA-004, -010).
 
-import type { FoodDetail, FoodSummary, Macros, Meal, MemberRestrictions, RecipeDetail, RecipeIngredient, RecipeInput, RecipesContext } from '../../domain/recipe.ts';
+import type { AppRecipeDetail, FoodDetail, FoodSummary, Macros, Meal, MemberRestrictions, RecipeDetail, RecipeIngredient, RecipeInput, RecipesContext } from '../../domain/recipe.ts';
 import { perServing, round1, round2 } from '../../domain/recipe.ts';
 import { RESTRICTIONS, UNIVERSAL_MEASURES } from '../../domain/reference-names.generated.ts';
 import { RecipesError, type RecipesGateway } from '../../domain/recipes-gateway.ts';
@@ -114,7 +114,46 @@ export const FAKE_RECIPES: RecipeDetail[] = [
   simple('receita-salada-de-grao-de-bico', 'Salada de grão-de-bico', 3, 20, ['lunch', 'dinner'], kcal(350, 14, 45, 12), [ing('alimento-cebola', 'gram', 150, 150, kcal(60, 1.7, 13.5, 0.2))]),
 ];
 
+const grams = (foodId: string, name: string, quantity: number, k: number, allergens: string[] = []): RecipeIngredient => ({
+  foodId,
+  measureId: 'gram',
+  name,
+  measureName: 'gram',
+  quantity,
+  values: kcal(k, 0, 0, 0),
+  baseAmount: quantity,
+  baseUnit: 'g',
+  allergens,
+});
+
+const appRecipe = (baseRecipeId: string, name: string, servings: number, meals: Meal[], per: Macros, ingredients: RecipeIngredient[]): AppRecipeDetail => ({
+  baseRecipeId,
+  name,
+  servings,
+  meals,
+  perServing: per,
+  ingredients,
+  allergens: [...new Set(ingredients.flatMap((i) => i.allergens ?? []))],
+  familyRecipeId: null,
+});
+
+/** Recipes of the app (prototype Receitas, states "catalogoBase" and "detalheBase"), with the quantities in grams as the service has them. */
+export const FAKE_APP_RECIPES: AppRecipeDetail[] = [
+  appRecipe('receita-arroz-branco-soltinho', 'Arroz branco soltinho', 4, ['lunch', 'dinner'], kcal(198, 4, 40, 4), [grams('alimento-arroz-branco-cru', 'Arroz branco cru', 185, 670), grams('alimento-azeite', 'Azeite', 13, 115)]),
+  appRecipe('receita-feijao-caseiro', 'Feijão caseiro', 7, ['lunch', 'dinner'], kcal(195, 11, 32, 3), [
+    grams('alimento-feijao-carioca-cru', 'Feijão-carioca cru', 360, 1180),
+    grams('alimento-cebola', 'Cebola', 110, 44),
+    grams('alimento-alho', 'Alho', 9, 13),
+    grams('alimento-folha-de-louro', 'Folha de louro', 0.4, 1),
+    grams('alimento-azeite', 'Azeite', 13, 115),
+    grams('alimento-sal', 'Sal', 9, 0),
+  ]),
+  appRecipe('receita-peito-de-frango-grelhado', 'Peito de frango grelhado', 3, ['lunch', 'dinner'], kcal(240, 38, 1, 9), [grams('alimento-peito-de-frango', 'Peito de frango', 360, 594), grams('alimento-azeite', 'Azeite', 13, 115)]),
+  appRecipe('receita-cuscuz-de-milho-com-manteiga', 'Cuscuz de milho com manteiga', 4, ['breakfast'], kcal(230, 4, 38, 7), [grams('alimento-flocao-de-milho', 'Flocão de milho', 200, 720), grams('alimento-manteiga', 'Manteiga', 28, 200, ['milk'])]),
+];
+
 export interface FakeRecipesState {
+  appRecipes: AppRecipeDetail[];
   context: RecipesContext | null;
   recipes: RecipeDetail[];
   foods: FakeFood[];
@@ -138,6 +177,9 @@ export function createFakeRecipesState(persona: FakePersona = 'adult'): FakeReci
     context,
     recipes: persona === 'emptyFamily' ? [] : structuredClone(FAKE_RECIPES),
     foods: structuredClone(FAKE_FOODS),
+    // The family of the prototype has the rice already (badge "Na família"), though its list does not show it: here the
+    // button opens one of the four recipes of the list.
+    appRecipes: structuredClone(FAKE_APP_RECIPES).map((r) => (persona !== 'emptyFamily' && r.baseRecipeId === 'receita-arroz-branco-soltinho' ? { ...r, familyRecipeId: 'receita-feijoada' } : r)),
     favorites: {},
     restrictions: {
       guilherme: restrictionsOf(null, ['lactose-intolerance']),
@@ -225,6 +267,12 @@ export function createFakeRecipesGateway(state: FakeRecipesState, delayMs = 0): 
     return r;
   };
 
+  const findApp = (baseRecipeId: string) => {
+    const r = state.appRecipes.find((x) => x.baseRecipeId === baseRecipeId);
+    if (!r) throw new RecipesError('base-recipe-not-found');
+    return r;
+  };
+
   return {
     getContext: () => wait(() => state.context),
     searchRecipes: (_familyId, params) =>
@@ -238,6 +286,27 @@ export function createFakeRecipesGateway(state: FakeRecipesState, delayMs = 0): 
       }),
     // The curry is on the approved menu of 7 to 13 December (prototype Cardapio).
     getRecipe: (_familyId, recipeId) => wait(() => ({ ...find(recipeId), menuWeeks: recipeId === 'receita-frango-ao-curry-com-arroz' ? ['2026-12-07'] : [] })),
+    searchAppRecipes: (_familyId, params) =>
+      wait(() => {
+        const needle = params.text ? normalize(params.text) : '';
+        const items = state.appRecipes
+          .filter((r) => normalize(r.name).includes(needle))
+          .sort((a, b) => normalize(a.name).localeCompare(normalize(b.name), 'pt-BR'))
+          .map(({ ingredients: _, ...r }) => r);
+        return { items };
+      }),
+    getAppRecipe: (_familyId, baseRecipeId) => wait(() => findApp(baseRecipeId)),
+    addAppRecipeToFamily: (_familyId, baseRecipeId) =>
+      wait(() => {
+        adult();
+        const app = findApp(baseRecipeId);
+        if (app.familyRecipeId) throw new RecipesError('already-in-family');
+        const { baseRecipeId: _, familyRecipeId: __, ...copy } = app;
+        const recipeId = `receita-nova-${++state.seq}`;
+        state.recipes.push({ ...copy, recipeId, createdBy: state.context?.memberId ?? '' });
+        state.appRecipes = state.appRecipes.map((r) => (r === app ? { ...r, familyRecipeId: recipeId } : r));
+        return { recipeId };
+      }),
     createRecipe: (familyId, input) =>
       wait(() => {
         adult();
@@ -283,6 +352,7 @@ export function createFakeRecipesGateway(state: FakeRecipesState, delayMs = 0): 
         adult();
         find(recipeId);
         state.recipes = state.recipes.filter((r) => r.recipeId !== recipeId);
+        state.appRecipes = state.appRecipes.map((r) => (r.familyRecipeId === recipeId ? { ...r, familyRecipeId: null } : r));
       }),
     searchFoods: (_familyId, text) =>
       wait(() => {

@@ -50,6 +50,12 @@ const synthEnv = (env: 'dev' | 'prod'): StackTemplate[] => {
     }));
 };
 
+/** Where a template has a `null`, as `stack/logical id/property/…`. */
+const nullsIn = (value: unknown, path: string): string[] => {
+  if (value === null) return [path];
+  return typeof value === 'object' ? Object.entries(value).flatMap(([key, inner]) => nullsIn(inner, `${path}/${key}`)) : [];
+};
+
 const ofType = (stack: StackTemplate, type: string) => Object.entries(stack.resources).filter(([, r]) => r.Type === type);
 const statements = (stack: StackTemplate) =>
   ofType(stack, 'AWS::IAM::Policy').flatMap(([id, r]) =>
@@ -109,6 +115,10 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
       'svc-saude',
       'svc-tarefas-e-calendario',
     ]);
+  });
+
+  it('has no null in a template: the synth takes it, and CloudFormation refuses the whole stack', () => {
+    expect(stacks.flatMap(({ name, resources }) => nullsIn(resources, name))).toEqual([]);
   });
 
   it('puts Resource "*" only on actions with no resource-level permission (lib/nag.ts)', () => {

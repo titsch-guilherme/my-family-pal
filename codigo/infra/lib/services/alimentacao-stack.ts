@@ -270,8 +270,8 @@ export class AlimentacaoStack extends Stack {
     new events.Rule(this, 'FamilyFoodCreated', {
       ruleName: `${prefix}-food-suggestions`,
       eventBus: bus,
-      // A copy of a base item is no news to the catalog.
-      eventPattern: { source: [SOURCE], detailType: ['mfp.nutrition.FoodCreated.v1'], detail: { data: { fromBaseFoodId: [null] } } },
+      // Also the copies of a base item, which the function skips: CloudFormation takes no `null` to filter them here.
+      eventPattern: { source: [SOURCE], detailType: ['mfp.nutrition.FoodCreated.v1'] },
       targets: [new targets.SqsQueue(queue)],
     });
     dlqAlarm(this, alarms, 'FoodSuggestionsDlqAlarm', dlq, `${SERVICE}-food-suggestions`);
