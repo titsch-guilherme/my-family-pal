@@ -57,6 +57,24 @@ struct TargetsSplit: View {
     }
 }
 
+/// The split while it does not add up to 100% (RF-ALI-MACRO-009 C02): each macro takes its share of the ring and the
+/// center shows how much the three add up to, as in the web (`UnbalancedSplit`).
+struct UnbalancedSplit: View {
+    let split: PercentSplit
+    let sum: Int
+    var body: some View {
+        func row(_ kind: MfpMacroBar.Kind, _ label: String, _ v: Int) -> MfpMacroSplitRow {
+            MfpMacroSplitRow(kind, label: label, percent: Int((Double(v) * 100 / Double(sum)).rounded()), percentText: Fmt.percent(v), amount: "")
+        }
+        return ZStack(alignment: .leading) {
+            MfpMacroSplit([row(.carbs, T.nutritionCarbs, split.carbs), row(.protein, T.nutritionProtein, split.protein), row(.fat, T.nutritionFat, split.fat)],
+                          label: "\(Fmt.percent(sum)). \(T.nutritionSplitLabel(String(split.carbs), String(split.protein), String(split.fat)))")
+            Text(Fmt.percent(sum)).font(MfpFont.sans(15, .headline, .bold)).foregroundStyle(MfpColor.textPrimary)
+                .frame(width: 96, height: 96).accessibilityHidden(true)
+        }
+    }
+}
+
 /// RF-ALI-MACRO-003 (see), -005 (remove), -012 (stale suggestion); links to change (-001, -002, -004), to the suggested
 /// target (-010) and to the history (-008). Prototype MetaNutricional `ver`, `outroAdulto`, `dependente`, `antiga`, `sem`.
 struct TargetsView: View {
@@ -286,6 +304,8 @@ struct TargetsEditView: View {
                 }
             } else {
                 Text(T.targetsSumNot100).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.dangerFg)
+                // RF-ALI-MACRO-009 C02 (DIV-200): the ring keeps the real proportions and shows the sum in its center.
+                if f.sum > 0 { UnbalancedSplit(split: f.split, sum: f.sum) }
             }
             if f.split != DiaryRules.defaultSplit {
                 MfpButton(T.targetsRestoreSplit(splitText(DiaryRules.defaultSplit)), variant: .text, glyph: MfpGlyph.refresh) { form?.restoreSplit() }

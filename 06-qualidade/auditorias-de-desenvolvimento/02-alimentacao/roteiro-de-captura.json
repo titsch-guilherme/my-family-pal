@@ -3752,6 +3752,25 @@
    "como_chegar": "MetaNutricional, estado `percentual` do protótipo: Calorias e % com restaurar padrão"
   },
   {
+   "id": "meta-nutricional-soma",
+   "tela": "MetaNutricional",
+   "estado": "percentual",
+   "rfs": [
+    "RF-ALI-MACRO-009"
+   ],
+   "criterios": [
+    "RF-ALI-MACRO-009:C02"
+   ],
+   "descricao": "Soma diferente de 100%: o anel mostra 105%, a tela pede o ajuste e não salva",
+   "plataformas": [
+    "ios"
+   ],
+   "so_evidencia": [
+    "ios"
+   ],
+   "como_chegar": "MetaNutricional, estado `percentual`, com 50%, 25% e 30%. O protótipo não desenha este estado: a captura é só evidência do cenário."
+  },
+  {
    "id": "meta-nutricional-sugerida",
    "tela": "MetaNutricional",
    "estado": "sugerida",
