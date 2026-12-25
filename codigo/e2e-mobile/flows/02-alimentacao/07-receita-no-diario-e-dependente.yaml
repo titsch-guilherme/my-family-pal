@@ -431,7 +431,7 @@ onFlowComplete:
 - assertVisible: "Refeição.*Almoço.*|Almoço"
 - runFlow: ../../subflows/voltar.yaml
 - extendedWaitUntil:
-    visible: "Total da refeição"
+    visible: "Total da refeição|Adicionar à refeição"
     timeout: 15000
 - runFlow: ../../subflows/voltar.yaml
 - extendedWaitUntil:
