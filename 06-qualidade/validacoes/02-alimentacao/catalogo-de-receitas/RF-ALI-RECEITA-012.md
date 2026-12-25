@@ -72,7 +72,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Ingrediente sem calorias | web | mockado | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-012.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Cardápio que já existe | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C05 Cardápio que já existe | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C05 Cardápio que já existe | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
+| C05 Cardápio que já existe | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/18-ingrediente-flexivel.spec.mjs` | dev | E3 | passou |
 | C06 Receita trazida do app | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-012.test.ts` | Local (Vitest) | E2 | passou |
 | C06 Receita trazida do app | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
 | C06 Receita trazida do app | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
@@ -91,6 +91,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `255f2bf6a` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#614; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-25 | `c92897a44` | Local (Vitest) | passou | PR do web das receitas (branch `claude/project-thread-lr1tbl`): command-side (409) e query-side (333) do `servico-alimentacao`, módulo `recipes` (61) do web-app, `api-agente` (611); capturas do web refeitas |
+| E3 | 2026-12-25 | `3e07b4dfe` | dev (Playwright, web-app publicado) | passou | Jornada web `18-ingrediente-flexivel`: C01 a C05, contra o web e o serviço de dev |
 
 ## 3. RNF verificados junto
 

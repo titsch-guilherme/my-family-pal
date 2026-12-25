@@ -45,6 +45,23 @@ function TargetsSplit({ targets }: { readonly targets: Targets }) {
   );
 }
 
+/** The split while it does not add up to 100%: the ring shares the real proportions and shows the sum in its center. */
+function UnbalancedSplit({ split, sum }: { readonly split: Split; readonly sum: number }) {
+  const row = (kind: 'carbs' | 'protein' | 'fat', label: string) => ({ kind, label, percent: (split[kind] / sum) * 100, percentText: percent(split[kind]), amount: '' });
+  return (
+    <div style={{ position: 'relative' }}>
+      <MacroSplit
+        label={`${percent(sum)}. ${t.nutrition.splitLabel(String(split.carbs), String(split.protein), String(split.fat))}`}
+        rows={[row('carbs', t.nutrition.carbs), row('protein', t.nutrition.protein), row('fat', t.nutrition.fat)]}
+      />
+      {/* Over the 96 px donut of MacroSplit, which is vertically centered at the start of the row. */}
+      <strong aria-hidden="true" style={{ position: 'absolute', insetInlineStart: 0, insetBlock: 0, width: 96, display: 'grid', placeItems: 'center' }}>
+        {percent(sum)}
+      </strong>
+    </div>
+  );
+}
+
 export function useTargetsScreen(history = false) {
   const params = useDiaryParams();
   const { context, memberId } = params;
@@ -384,9 +401,13 @@ export function TargetsEditPage() {
               {fromPct ? <TargetsSplit targets={{ mode: 'percent', percent: split, kcal: pk as number, carbsG: fromPct.carbsG, proteinG: fromPct.proteinG, fatG: fromPct.fatG } as Targets} /> : null}
             </>
           ) : (
-            <p className="mfp-nutri-note" role="alert" style={{ color: 'var(--mfp-danger-fg)' }}>
-              {t.targets.sumNot100}
-            </p>
+            <>
+              <p className="mfp-nutri-note" role="alert" style={{ color: 'var(--mfp-danger-fg)' }}>
+                {t.targets.sumNot100}
+              </p>
+              {/* RF-ALI-MACRO-009 C02: the ring shows how much the three add up to. */}
+              {sum > 0 ? <UnbalancedSplit split={split} sum={sum} /> : null}
+            </>
           )}
           {restorable ? (
             <Button variant="text" icon={<RestoreIcon />} onClick={() => setP({ ...pct, carbs: String(goalSplit.carbs), protein: String(goalSplit.protein), fat: String(goalSplit.fat) })}>
