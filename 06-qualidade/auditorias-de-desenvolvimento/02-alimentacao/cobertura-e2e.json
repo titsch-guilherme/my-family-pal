@@ -2402,7 +2402,8 @@
       "cenario": "C01",
       "titulo": "Ver as receitas do app",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "17-receitas-do-app"
     },
     {
       "rf": "RF-ALI-RECEITA-010",
@@ -2423,7 +2424,8 @@
       "cenario": "C02",
       "titulo": "Ver uma receita do app",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "17-receitas-do-app"
     },
     {
       "rf": "RF-ALI-RECEITA-010",
@@ -2444,7 +2446,8 @@
       "cenario": "C03",
       "titulo": "Adicionar à família",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "17-receitas-do-app"
     },
     {
       "rf": "RF-ALI-RECEITA-012",
