@@ -3728,6 +3728,182 @@
       "origem": "roborazzi"
     },
     {
+      "arquivo": "and-alimentos-criar-composto-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "criarComposto",
+      "rfs": [
+        "RF-ALI-ALIMENTO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Cadastrar alimento composto pelos ingredientes",
+      "roteiro": "alimentos-criar-composto",
+      "dados": "app com adaptadores simulados",
+      "sha": "48f5b146e",
+      "capturado_em": "2026-12-24T21:47:10",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-criar-composto-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "criarComposto",
+      "rfs": [
+        "RF-ALI-ALIMENTO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Cadastrar alimento composto pelos ingredientes",
+      "roteiro": "alimentos-criar-composto",
+      "dados": "app com adaptadores simulados",
+      "sha": "48f5b146e",
+      "capturado_em": "2026-12-24T21:47:10",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-criar-composto-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "criarComposto",
+      "rfs": [
+        "RF-ALI-ALIMENTO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Cadastrar alimento composto pelos ingredientes",
+      "roteiro": "alimentos-criar-composto",
+      "dados": "app com adaptadores simulados",
+      "sha": "48f5b146e",
+      "capturado_em": "2026-12-24T21:47:10",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-criar-composto-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "criarComposto",
+      "rfs": [
+        "RF-ALI-ALIMENTO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Cadastrar alimento composto pelos ingredientes",
+      "roteiro": "alimentos-criar-composto",
+      "dados": "app com adaptadores simulados",
+      "sha": "48f5b146e",
+      "capturado_em": "2026-12-24T21:47:10",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-criar-composto-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "criarComposto",
+      "rfs": [
+        "RF-ALI-ALIMENTO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Cadastrar alimento composto pelos ingredientes",
+      "roteiro": "alimentos-criar-composto",
+      "dados": "app com adaptadores simulados",
+      "sha": "48f5b146e",
+      "capturado_em": "2026-12-24T21:47:10",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-criar-composto-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "criarComposto",
+      "rfs": [
+        "RF-ALI-ALIMENTO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Cadastrar alimento composto pelos ingredientes",
+      "roteiro": "alimentos-criar-composto",
+      "dados": "app com adaptadores simulados",
+      "sha": "48f5b146e",
+      "capturado_em": "2026-12-24T21:47:10",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-criar-composto-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "criarComposto",
+      "rfs": [
+        "RF-ALI-ALIMENTO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Cadastrar alimento composto pelos ingredientes",
+      "roteiro": "alimentos-criar-composto",
+      "dados": "app com adaptadores simulados",
+      "sha": "48f5b146e",
+      "capturado_em": "2026-12-24T21:47:10",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-alimentos-criar-composto-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Alimentos",
+      "estado": "criarComposto",
+      "rfs": [
+        "RF-ALI-ALIMENTO-018"
+      ],
+      "criterios": [
+        "C01",
+        "C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Cadastrar alimento composto pelos ingredientes",
+      "roteiro": "alimentos-criar-composto",
+      "dados": "app com adaptadores simulados",
+      "sha": "48f5b146e",
+      "capturado_em": "2026-12-24T21:47:10",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-alimentos-criar-erro-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
