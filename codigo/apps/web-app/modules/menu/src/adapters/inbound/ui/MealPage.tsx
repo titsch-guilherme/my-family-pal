@@ -2,7 +2,7 @@
 // member's serving and flexible ingredients, repeat it on other days or leave it empty. RF-ALI-CARDAPIO-004, -010, -014
 // and RF-ALI-RESTRICAO-004 C04.
 
-import { ActionDock, Banner, BannerIcon, Button, Checkbox, Dialog, EmptyState, Field, ListItem, Screen, Sheet, useSnackbar } from '@mfp/ui';
+import { ActionDock, Banner, BannerIcon, Button, Checkbox, Dialog, EmptyState, Field, ListItem, Screen, SelectField, Sheet, useSnackbar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
@@ -140,8 +140,8 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
       void navigate(back);
     }
   };
-  const repeat = async (dates: string[]) => {
-    const done = await action.run(() => gateway.duplicateMeal(context.familyId, menuId, { date: meal.date, meal: meal.meal }, dates.map((d) => ({ date: d, meal: meal.meal }))));
+  const repeat = async (dates: string[], into: Meal) => {
+    const done = await action.run(() => gateway.duplicateMeal(context.familyId, menuId, { date: meal.date, meal: meal.meal }, dates.map((d) => ({ date: d, meal: into }))));
     if (done.ok) {
       setSheet(null);
       snackbar({ text: (dates.length === 1 ? t.menu.mealRepeated : t.menu.mealRepeatedPlural)(String(dates.length)) });
@@ -255,7 +255,7 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
           </>
         }
       />
-      {sheet === 'repeat' ? <RepeatMealSheet meal={meal} today={today} busy={action.busy} onClose={() => setSheet(null)} onRepeat={(dates) => void repeat(dates)} /> : null}
+      {sheet === 'repeat' ? <RepeatMealSheet meal={meal} today={today} busy={action.busy} onClose={() => setSheet(null)} onRepeat={(dates, into) => void repeat(dates, into)} /> : null}
     </Screen>
   );
 }
@@ -333,11 +333,14 @@ function SwapSheet(props: { readonly open: boolean; readonly meal: Meal; readonl
   );
 }
 
-/** "Repetir o almoço de terça em": the other days of the week (RF-ALI-CARDAPIO-010; the week is not over yet). */
-function RepeatMealSheet(props: { readonly meal: MenuMeal; readonly today: string; readonly busy: boolean; readonly onClose: () => void; readonly onRepeat: (dates: string[]) => void }) {
-  const days = weekDays(mondayOf(props.meal.date)).filter((d) => d !== props.meal.date);
-  const [picked, setPicked] = useState<string[]>([]);
-  const toggle = (d: string) => setPicked((p) => (p.includes(d) ? p.filter((x) => x !== d) : [...p, d].sort()));
+/** "Repetir o almoço de terça em": the meal and the days of the week that receive it (RF-ALI-CARDAPIO-010; the week is not
+ * over yet). The meal starts as the same one; into another meal, the same day also counts. */
+function RepeatMealSheet(props: { readonly meal: MenuMeal; readonly today: string; readonly busy: boolean; readonly onClose: () => void; readonly onRepeat: (dates: string[], into: Meal) => void }) {
+  const [into, setInto] = useState<Meal>(props.meal.meal);
+  const days = weekDays(mondayOf(props.meal.date)).filter((d) => d !== props.meal.date || into !== props.meal.meal);
+  const [marked, setMarked] = useState<string[]>([]);
+  const picked = marked.filter((d) => days.includes(d));
+  const toggle = (d: string) => setMarked((p) => (p.includes(d) ? p.filter((x) => x !== d) : [...p, d].sort()));
   return (
     <Sheet
       open
@@ -347,10 +350,11 @@ function RepeatMealSheet(props: { readonly meal: MenuMeal; readonly today: strin
       dismissible={!props.busy}
     >
       <div className="mfp-nutri-sheet-body">
+        <SelectField label={t.nutrition.meal} value={into} options={MEALS.map((m) => ({ value: m, label: mealName(m) }))} onChange={(e) => setInto(e.target.value as Meal)} />
         {days.map((d) => (
           <Checkbox key={d} label={dayLong(d)} checked={picked.includes(d)} onChange={() => toggle(d)} />
         ))}
-        <Button block busy={props.busy} disabled={picked.length === 0} onClick={() => props.onRepeat(picked)}>
+        <Button block busy={props.busy} disabled={picked.length === 0} onClick={() => props.onRepeat(picked, into)}>
           {(picked.length <= 1 ? t.menu.repeatInDays : t.menu.repeatInDaysPlural)(String(Math.max(1, picked.length)))}
         </Button>
       </div>
