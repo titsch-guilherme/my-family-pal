@@ -189,6 +189,16 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
 
     private fun current() = (_state.value as? Load.Ready)?.value
 
+    /**
+     * The screen is back in front: the week is read again, because what it shows also changes outside the menu, as
+     * the steps of the guide (RF-ALI-CARDAPIO-013 C03), a member's target or restrictions. The week on screen stays meanwhile, and stays if it fails.
+     */
+    fun shown() {
+        val s = current()?.takeIf { it.menu is Load.Ready } ?: return
+        viewModelScope.launch { fetch(s.weekStart) }
+        rereadSoon() // the coverage of a new target is recalculated a moment later (DIV-1312)
+    }
+
     private suspend fun fetch(weekStart: LocalDate) {
         val s = current() ?: return
         val r = useCases.week(s.context, weekStart)
@@ -214,21 +224,6 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
                 current()?.let { s -> fetch(s.weekStart) }
             }
         }
-    }
-
-    private var seen = false
-
-    /**
-     * The screen came back: a target or a recipe changed in another section moves the guide and the coverage, so the week
-     * is read again, now and after the usual waits (RF-ALI-CARDAPIO-013 C03, DIV-1312).
-     */
-    fun shown() {
-        if (!seen) {
-            seen = true
-            return
-        }
-        reloadWeek()
-        rereadSoon()
     }
 
     fun retryWeek() {
@@ -500,17 +495,25 @@ class MenuTodayViewModel @Inject constructor(useCases: MenuUseCases, changes: Me
 
     fun retry() = load()
 
-    private fun load() {
+    /** The screen is back in front: the day is read again, as in [MenuWeekViewModel.shown]. */
+    fun shown() {
+        if (_state.value is Load.Ready) load(keep = true)
+    }
+
+    private fun load(keep: Boolean = false) {
+        fun fail(error: MfpError) {
+            if (!keep) _state.value = Load.Failed(error)
+        }
         viewModelScope.launch {
             val ctx = when (val r = useCases.context()) {
-                is MfpResult.Success -> r.value ?: kotlin.run { _state.value = Load.Failed(MfpError.NotFound("family-not-found")); return@launch }
-                is MfpResult.Failure -> { _state.value = Load.Failed(r.error); return@launch }
+                is MfpResult.Success -> r.value ?: return@launch fail(MfpError.NotFound("family-not-found"))
+                is MfpResult.Failure -> return@launch fail(r.error)
             }
             val today = useCases.today()
             val tomorrow = today.plusDays(1)
             val thisWeek = when (val r = useCases.week(ctx, today)) {
                 is MfpResult.Success -> r.value
-                is MfpResult.Failure -> { _state.value = Load.Failed(r.error); return@launch }
+                is MfpResult.Failure -> return@launch fail(r.error)
             }
             // Tomorrow may be in the next week's menu.
             val tomorrowWeek = if (MenuRules.mondayOf(tomorrow) == MenuRules.mondayOf(today)) thisWeek else (useCases.week(ctx, tomorrow) as? MfpResult.Success)?.value

@@ -69,10 +69,10 @@ private enum class WeekSheet { Generate, Repeat, More }
 
 @Composable
 fun MenuRoute(viewModel: MenuWeekViewModel = hiltViewModel()) {
+    LaunchedEffect(viewModel) { viewModel.shown() }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     CollectEffects(viewModel.effects, snackbar)
-    LaunchedEffect(Unit) { viewModel.shown() }
     ShowNotice(viewModel::takeNotice, snackbar)
     when (val s = state) {
         Load.Loading -> MenuFrame(stringResource(R.string.nav_menu_section), snackbar, back = false, actions = { ShoppingListButton() }) { MenuLoading() }
@@ -358,6 +358,7 @@ private fun RepeatWeekSheet(vm: MenuWeekViewModel, onClose: () -> Unit, onPick: 
 
 @Composable
 fun MenuTodayRoute(viewModel: MenuTodayViewModel = hiltViewModel()) {
+    LaunchedEffect(viewModel) { viewModel.shown() }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     CollectEffects(viewModel.effects, snackbar)
@@ -406,6 +407,8 @@ private fun MenuSetupGuide(
     val res = LocalContext.current.resources
     val nameOf = { id: String? -> s.context.members.firstOrNull { it.memberId == id }?.displayName.orEmpty() }
     MfpSetupGuide(
+        // sx-stack: 12 below the week header, 4 less than the gap of the screen.
+        modifier = Modifier.trimVertical(4.dp),
         overline = stringResource(R.string.menu_guide_overline),
         title = stringResource(R.string.menu_guide_title),
         body = stringResource(R.string.menu_guide_body),
