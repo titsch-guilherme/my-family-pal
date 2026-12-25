@@ -281,7 +281,8 @@ private fun DayContent(
     if (members.size > 1) {
         val whose = stringResource(R.string.nutrition_whose_data)
         Row(
-            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).selectableGroup().semantics { contentDescription = whose },
+            // .sx-members: 40 dp chips with 2 dp above and 4 dp below.
+            Modifier.fillMaxWidth().padding(top = 2.dp, bottom = 4.dp).chipRows().horizontalScroll(rememberScrollState()).selectableGroup().semantics { contentDescription = whose },
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             // Avatar tone by the member's place in the list, as in the health sections (prototype Diario).
@@ -355,8 +356,8 @@ private fun DayNavigation(day: DiaryViewModel.Day, onPickDate: () -> Unit, actio
         MfpIconButton(MfpIcons.ChevronRight, stringResource(R.string.diary_next_day), { actions.go(day.date.plusDays(1), null) })
     }
     if (day.date != day.today) {
-        // The prototype's small text button takes 32 dp of the column; the touch target overflows it, as on the web.
-        Row(Modifier.fillMaxWidth().height(32.dp), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+        // The prototype's small text button takes 40 dp of the column; the touch target overflows it, as on the web.
+        Row(Modifier.fillMaxWidth().height(40.dp), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
             MfpButton(
                 stringResource(R.string.nutrition_today),
                 { actions.go(day.today, null) },
@@ -445,10 +446,12 @@ private fun MealBlock(
             it == MealStatus.Within,
         )
     }
+    // RF-ALI-DIARIO-011: in someone else's diary, what a third adult logged says who (prototype Diario `lia`), as the web.
+    fun loggedBy(e: DiaryEntry) = if (e.recordedBy == day.context.memberId || e.recordedBy == day.memberId) "" else res.getString(R.string.diary_member_logged, day.context.memberNames[e.recordedBy] ?: e.recordedBy)
     val items = if (day.future) {
         planned.map { MfpMealLogItem(it.recipeId, it.recipeName, "${DiaryFormat.kcal(it.kcal)} kcal", DiaryFormat.plannedMeta(res, it.portion, it.serving)) }
     } else {
-        entries.map { e -> MfpMealLogItem(e.entryId, e.name, "${DiaryFormat.kcal(e.values.kcal)} kcal", DiaryFormat.entryMeta(res, e).ifEmpty { null }) { onOpen(e) } }
+        entries.map { e -> MfpMealLogItem(e.entryId, e.name, "${DiaryFormat.kcal(e.values.kcal)} kcal", listOf(DiaryFormat.entryMeta(res, e), loggedBy(e)).filter { it.isNotEmpty() }.joinToString(" · ").ifEmpty { null }) { onOpen(e) } }
     }
     // RF-ALI-DIARIO-006: a meal of the menu not logged from it yet offers "Comi o planejado" (prototype Diario, `hoje`).
     val plan = planned.firstOrNull()?.takeIf { !day.future && day.canLog && entries.none { it.kind == EntryKind.Planned } }

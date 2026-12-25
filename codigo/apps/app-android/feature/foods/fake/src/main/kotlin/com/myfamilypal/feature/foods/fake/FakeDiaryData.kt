@@ -180,6 +180,9 @@ internal val ABOVE_TARGET_ENTRIES: List<FakeEntry> = listOf(
 internal val PLANNED_TODAY: List<PlannedMeal> = listOf(
     PlannedMeal(Meal.Dinner, "receita-omelete-de-legumes", "Omelete de legumes", 1.25, 512.5),
 )
+internal val PLANNED_TODAY_MARINA: List<PlannedMeal> = listOf(
+    PlannedMeal(Meal.Lunch, "receita-frango-ao-curry-com-arroz", "Frango ao curry com arroz", 1.0, 620.0),
+)
 internal val PLANNED_TODAY_LIA: List<PlannedMeal> = listOf(
     PlannedMeal(Meal.Dinner, "receita-omelete-de-legumes", "Omelete de legumes", 1.0, 410.0),
 )

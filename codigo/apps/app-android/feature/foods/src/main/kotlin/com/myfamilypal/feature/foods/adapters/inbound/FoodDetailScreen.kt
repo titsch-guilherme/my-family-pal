@@ -254,13 +254,13 @@ private fun MenuMealsPanel(food: FoodDetail, onOpen: (() -> Unit)?) {
     }
 }
 
-/** Surface block of the detail (mfp-nutri-panel): 16 dp corners, 1 dp border, padding 16, gap 12. */
+/** Surface block of the detail (mfp-nutri-panel): 16 dp corners, 1 dp border around the 16 dp padding, gap 12. */
 @Composable
 internal fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(16.dp)
     Column(
-        modifier.fillMaxWidth().background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape).padding(16.dp),
+        modifier.fillMaxWidth().background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape).padding(17.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         content = content,
     )

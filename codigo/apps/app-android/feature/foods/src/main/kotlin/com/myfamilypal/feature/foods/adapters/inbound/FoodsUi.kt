@@ -321,18 +321,16 @@ internal fun commandErrorText(error: ActionError): String = when (error.code) {
 }
 
 /**
- * A choice field (category, kind of measure): read-only field that opens a sheet with the options. [select]: drawn as the
- * prototype's select, an editable-looking field with no chevron.
+ * A choice field (category, kind of measure): opens a sheet with the options, drawn as the prototypes' select, an
+ * editable-looking field with no chevron.
  */
 @Composable
-internal fun PickerField(label: String, value: String, options: List<Pair<String, String>>, onPick: (String) -> Unit, modifier: Modifier = Modifier, onOpen: (() -> Unit)? = null, select: Boolean = false) {
+internal fun PickerField(label: String, value: String, options: List<Pair<String, String>>, onPick: (String) -> Unit, modifier: Modifier = Modifier, onOpen: (() -> Unit)? = null) {
     var open by remember { mutableStateOf(false) }
     val choosing = rememberMfpChoice(value)
     val shown = options.firstOrNull { it.first == value }?.second.orEmpty()
     Box(modifier) {
-        MfpField(label = label, value = shown, onValueChange = {}, readOnly = true, select = select, trailing = if (select) null else ({
-            androidx.compose.material3.Icon(MfpIcons.ChevronRight, contentDescription = null, tint = MfpTheme.colors.textSecondary)
-        }))
+        MfpField(label = label, value = shown, onValueChange = {}, readOnly = true, select = true)
         // Covers the field so a tap opens the options (the field itself is read-only); it hides the field from the
         // screen reader, so it says the name and the value itself.
         Box(Modifier.matchParentSize().clickable(interactionSource = null, indication = null, role = Role.DropdownList) { if (onOpen != null) onOpen() else open = true }
@@ -373,9 +371,10 @@ internal fun NutriSplit(
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(gap), content = right)
             }
         } else {
-            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap)) {
-                left()
-                right()
+            // In one column the two groups keep the split's own 16 dp between them.
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(gap), content = left)
+                Column(verticalArrangement = Arrangement.spacedBy(gap), content = right)
             }
         }
     }

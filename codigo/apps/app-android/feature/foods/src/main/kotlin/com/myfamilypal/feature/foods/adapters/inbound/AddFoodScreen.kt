@@ -190,9 +190,9 @@ internal fun AddFoodScreen(
         onBack = back,
         scroll = scroll,
         dock = when {
-            scan is Scan.Typing -> ({ MfpActionDock(nutri = true) { MfpButton(stringResource(R.string.add_food_search), vm::searchTyped, Modifier.fillMaxWidth(), busy = busy) } })
+            scan is Scan.Typing -> ({ MfpActionDock(nutri = true) { MfpButton(stringResource(R.string.add_food_search), vm::searchTyped, Modifier.fillMaxWidth(), large = true, busy = busy) } })
             scan == null && chosenCount > 0 -> ({
-                MfpActionDock(nutri = true) { MfpButton(stringResource(R.string.add_food_log_count, chosenCount.toString()), { vm.log(s!!.chosen) }, Modifier.fillMaxWidth(), busy = busy) }
+                MfpActionDock(nutri = true) { MfpButton(stringResource(R.string.add_food_log_count, chosenCount.toString()), { vm.log(s!!.chosen) }, Modifier.fillMaxWidth(), large = true, busy = busy) }
             })
             else -> null
         },
@@ -258,7 +258,6 @@ private fun AddFoodContent(
         value = s.meal.wire,
         options = Meal.entries.map { it.wire to DiaryFormat.mealName(res, it) },
         onPick = { Meal.of(it)?.let(vm::setMeal) },
-        select = true,
     )
     val placeholder = stringResource(R.string.add_food_search_placeholder)
     MfpField(label = placeholder, value = s.text, onValueChange = vm::setText, placeholder = placeholder, kind = MfpFieldKind.Search, leadingIcon = FoodIcons.Search, hideLabel = true)
@@ -533,16 +532,16 @@ private fun HowMuchScreen(
         onBack = onClose,
         dock = {
             MfpActionDock(nutri = true) {
-                val choose = @Composable { MfpButton(stringResource(R.string.add_food_choose_one), { onChoose(next()) }, style = MfpButtonStyle.Outline, enabled = q != null) }
+                val choose = @Composable { MfpButton(stringResource(R.string.add_food_choose_one), { onChoose(next()) }, style = MfpButtonStyle.Outline, large = true, enabled = q != null) }
                 if (mfpCompactWindow()) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                         choose()
-                        MfpButton(stringResource(R.string.nutrition_log), { if (conflicts.isNotEmpty()) confirm = true else onLog(next()) }, Modifier.weight(1f), enabled = q != null, busy = busy)
+                        MfpButton(stringResource(R.string.nutrition_log), { if (conflicts.isNotEmpty()) confirm = true else onLog(next()) }, Modifier.weight(1f), large = true, enabled = q != null, busy = busy)
                     }
                 } else {
                     // Wider, as the prototype at expanded: Escolher at its own width, Registrar 280 dp on the right.
                     choose()
-                    MfpButton(stringResource(R.string.nutrition_log), { if (conflicts.isNotEmpty()) confirm = true else onLog(next()) }, enabled = q != null, busy = busy)
+                    MfpButton(stringResource(R.string.nutrition_log), { if (conflicts.isNotEmpty()) confirm = true else onLog(next()) }, large = true, enabled = q != null, busy = busy)
                 }
             }
         },
@@ -603,7 +602,7 @@ private fun HowMuchScreen(
         }
         val caloriesLabel = stringResource(R.string.nutrition_calories)
         Panel(Modifier.semantics { contentDescription = caloriesLabel }) {
-            Row(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
+            Row(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     BigNumber(DiaryFormat.kcal(values.kcal))
                     Text("kcal", Modifier.padding(bottom = 5.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
@@ -686,7 +685,7 @@ private fun QuickCaloriesScreen(mealName: String, busy: Boolean, error: ActionEr
                     if (valid) {
                         onLog(LogItem.Quick(Macros(k!!, number(protein) ?: 0.0, number(carbs) ?: 0.0, number(fat) ?: 0.0), name.trim().ifEmpty { null }))
                     }
-                }, Modifier.fillMaxWidth(), busy = busy)
+                }, Modifier.fillMaxWidth(), large = true, busy = busy)
             }
         },
     ) {
@@ -704,18 +703,23 @@ private fun QuickCaloriesScreen(mealName: String, busy: Boolean, error: ActionEr
         val proteinField = @Composable { m: Modifier -> MfpField(label = stringResource(R.string.nutrition_protein), value = protein, onValueChange = { protein = it }, modifier = m, optionalLabel = optional, kind = MfpFieldKind.Decimal, unit = "g", error = if (tried && !macroOk(protein)) macroError else null) }
         val fatField = @Composable { m: Modifier -> MfpField(label = stringResource(R.string.nutrition_fat), value = fat, onValueChange = { fat = it }, modifier = m, optionalLabel = optional, kind = MfpFieldKind.Decimal, unit = "g", error = if (tried && !macroOk(fat)) macroError else null) }
         if (mfpCompactWindow()) {
-            carbsField(Modifier)
-            proteinField(Modifier)
-            fatField(Modifier)
-        } else {
-            // Prototype `sx-fields` from 600 px: the macros in two columns, 16 apart.
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.Top) {
-                carbsField(Modifier.weight(1f))
-                proteinField(Modifier.weight(1f))
+            // Prototype `sx-fields`: the macros 16 dp apart, more than the 12 dp of the page.
+            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                carbsField(Modifier)
+                proteinField(Modifier)
+                fatField(Modifier)
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                fatField(Modifier.weight(1f))
-                Spacer(Modifier.weight(1f))
+        } else {
+            // From 600 px, in two columns.
+            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.Top) {
+                    carbsField(Modifier.weight(1f))
+                    proteinField(Modifier.weight(1f))
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    fatField(Modifier.weight(1f))
+                    Spacer(Modifier.weight(1f))
+                }
             }
         }
         if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
@@ -767,13 +771,18 @@ private fun CameraReader(vm: BarcodeScanner) {
         CameraAccess.Granted -> {
             var torch by remember { mutableStateOf(false) }
             var dark by remember { mutableStateOf(false) }
+            // Once offered it stays, so the button does not come and go with the light.
+            var offered by remember { mutableStateOf(false) }
             MfpScannerFrame(
                 label = stringResource(R.string.add_food_scanner_label),
                 hint = stringResource(if (dark && !torch) R.string.add_food_low_light else R.string.add_food_scan_hint),
-                camera = { reader.Viewfinder(torch, vm::scanned, { dark = it }, Modifier) },
+                camera = { reader.Viewfinder(torch, vm::scanned, {
+                    dark = it
+                    if (it) offered = true
+                }, Modifier) },
             ) {
                 // The flashlight is offered when it is dark, never turned on by itself (RF-ALI-DIARIO-004 C02, ADR-0048 item 5).
-                if (dark || torch) {
+                if (offered) {
                     MfpButton(stringResource(if (torch) R.string.add_food_flashlight_off else R.string.add_food_flashlight), { torch = !torch }, style = MfpButtonStyle.Outline, icon = FoodIcons.Flash)
                 }
                 MfpButton(stringResource(R.string.add_food_type_code), vm::typeCode, style = MfpButtonStyle.Outline, icon = FoodIcons.Keypad)

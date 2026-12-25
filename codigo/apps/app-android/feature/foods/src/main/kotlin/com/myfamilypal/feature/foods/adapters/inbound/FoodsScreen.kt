@@ -125,7 +125,7 @@ private fun ListBody(
         is Load.Failed -> FoodsLoadError(onRetry)
         is Load.Ready -> {
             val items = r.value.items
-            val create: (@Composable () -> Unit)? = if (s.context.canEdit) ({ MfpButton(stringResource(R.string.foods_create_food), onCreate) }) else null
+            val create: (@Composable () -> Unit)? = if (s.context.canEdit) ({ MfpButton(stringResource(R.string.foods_create_food), onCreate, Modifier.fillMaxWidth()) }) else null
             when {
                 s.emptyFamily -> MfpEmptyState(
                     title = stringResource(R.string.foods_empty_family_title),
@@ -135,7 +135,7 @@ private fun ListBody(
                     // Prototype Alimentos `vazioFamilia`: the barcode reader is the empty state's second action, not a chip.
                     actions = {
                         create?.invoke()
-                        MfpButton(stringResource(R.string.add_food_scan_title), onBarcode, style = MfpButtonStyle.Outline)
+                        MfpButton(stringResource(R.string.add_food_scan_title), onBarcode, Modifier.fillMaxWidth(), style = MfpButtonStyle.Outline)
                     },
                 )
                 items.isEmpty() -> MfpEmptyState(
@@ -167,7 +167,7 @@ private fun ListBody(
 
 @Composable
 private fun FoodStack(items: List<FoodSummary>, favorites: Set<String>, onOpen: (String) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         items.forEach { item -> FoodRow(item, favorite = item.foodId in favorites) { onOpen(item.foodId) } }
     }
 }

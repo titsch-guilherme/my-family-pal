@@ -142,6 +142,7 @@ internal fun EditEntryScreen(
                     stringResource(R.string.common_save),
                     { onSave(entry, meal, measureId.ifEmpty { null }, if (hasQuantity) q else null, onClose) },
                     modifier = Modifier.fillMaxWidth(),
+                    large = true,
                     enabled = !hasQuantity || q != null,
                     busy = busy,
                 )
@@ -150,10 +151,8 @@ internal fun EditEntryScreen(
     ) {
         if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
         Panel {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                PanelHeading(entry.name)
-                Note(meta)
-            }
+            PanelHeading(entry.name)
+            Note(meta)
             if (hasQuantity) {
                 // .mfp-nutri-qty: the quantity 120 dp wide, the measure takes the rest.
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -182,10 +181,9 @@ internal fun EditEntryScreen(
                 options = Meal.entries.map { it.wire to DiaryFormat.mealName(res, it) },
                 onPick = { Meal.of(it)?.let { m -> meal = m } },
             )
-            Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    BigNumber(DiaryFormat.kcal(values.kcal))
-                    Text("kcal", Modifier.padding(bottom = 4.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp)
+            Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    BigCalories(values.kcal)
                 }
                 Note(
                     listOf(
@@ -218,7 +216,7 @@ internal fun CopyMealSheet(
     val mealLower = FoodsFormat.lower(DiaryFormat.mealName(res, toMeal))
     val title = if (day.date == day.today) stringResource(R.string.diary_copy_to_title, mealLower) else "${stringResource(R.string.diary_copy_meal_from_other_day)} · ${DiaryFormat.mealName(res, toMeal)}"
     MfpSheet(onDismiss = onClose, title = title, closeLabel = stringResource(R.string.common_close), busy = busy) {
-        Note(stringResource(R.string.diary_copy_hint))
+        Note(stringResource(R.string.diary_copy_hint), Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp))
         if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
         if (other) {
             val (dayTitle, subtitle) = DiaryFormat.dayTitle(res, otherDate, day.today)

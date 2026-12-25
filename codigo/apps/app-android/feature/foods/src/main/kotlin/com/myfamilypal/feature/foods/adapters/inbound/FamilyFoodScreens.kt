@@ -32,6 +32,7 @@ import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpCheckbox
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpFieldKind
+import com.myfamilypal.core.designsystem.components.MfpList
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.feature.foods.R
@@ -108,7 +109,7 @@ fun FoodMeasuresRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltViewM
         Note(stringResource(R.string.foods_measures_of, food.name))
         if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
         val listLabel = stringResource(R.string.foods_measures)
-        Column(Modifier.semantics { contentDescription = listLabel }, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        MfpList(Modifier.semantics { contentDescription = listLabel }) {
             food.measures.forEach { m ->
                 MfpListItem(title = stringResource(R.string.foods_measure_line, "1", FoodsFormat.measureName(m)), meta = FoodsFormat.amount(m.baseAmount, unit))
             }
@@ -174,13 +175,13 @@ fun FoodAllergensRoute(foodId: String, viewModel: FamilyFoodViewModel = hiltView
         if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
         // Fieldsets of the prototype: group label, then the 44 dp boxes 12 dp apart (56 dp a row).
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            NutriGroup(stringResource(R.string.foods_contains_heading), top = 0.dp)
+            NutriGroup(stringResource(R.string.foods_contains_heading))
             FamilyFoodViewModel.ALLERGEN_IDS.forEach { id ->
                 MfpCheckbox(FoodsFormat.allergenName(id), id in allergens, { on -> allergens = if (on) allergens + id else allergens - id })
             }
         }
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            NutriGroup(stringResource(R.string.foods_fits_diets), top = 0.dp)
+            NutriGroup(stringResource(R.string.foods_fits_diets))
             NutritionNames.diets.forEach { d ->
                 val conflict = FamilyFoodViewModel.conflictingAllergens(d.id, allergens)
                 MfpCheckbox(

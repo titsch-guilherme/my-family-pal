@@ -128,6 +128,8 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 type("Buscar alimento ou receita", "iogurte")
             },
             adicionar("RF-ALI-DIARIO-009", "adicionar-alimento-favoritos") {
+                // The prototype's tab has three favorites; the family's own granola is one only in the Alimentos prototype.
+                world.state.diary.favorites = world.state.diary.favorites.mapValues { (_, v) -> v.filterNot { it.itemId == "alimento-granola-caseira" } }.toMutableMap()
                 add(meal = "afternoon_snack")
                 click("Favoritos")
             },
@@ -166,6 +168,9 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
             adicionar("RF-ALI-ALIMENTO-011", "adicionar-alimento-liquido") {
                 add(meal = "afternoon_snack")
                 openFood("suco", "Suco de laranja")
+                // The prototype measures it in millilitres: 250 mL, not "1 copo".
+                pick("Medida: copo (250 mL)", "mililitros")
+                type("Quanto?", "250")
             },
             adicionar("RF-ALI-DIARIO-005", "adicionar-alimento-receita") { add(meal = "afternoon_snack", recipe = CURRY) },
             adicionar("RF-ALI-RESTRICAO-005", "adicionar-alimento-aviso") {
@@ -173,7 +178,14 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 openFood("iogurte", "Iogurte natural integral")
                 clickLast("Registrar")
             },
-            adicionar("RF-ALI-DIARIO-004", "adicionar-alimento-leitor") { openReader(meal = "afternoon_snack") },
+            adicionar("RF-ALI-DIARIO-004", "adicionar-alimento-leitor") {
+                // The prototype draws the flashlight, which is offered in low light (ADR-0048 item 5).
+                openReader(meal = "afternoon_snack")
+                world.reader.lowLight(true)
+                idle()
+                world.reader.lowLight(false)
+                idle()
+            },
             adicionar("RF-ALI-DIARIO-004", "adicionar-alimento-digitar-codigo") {
                 // The prototype types the biscuit's code into the afternoon snack.
                 openReader(meal = "afternoon_snack")

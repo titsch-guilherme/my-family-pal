@@ -151,7 +151,6 @@ private fun FormBody(c: FoodFormViewModel.Content, error: ActionError?, focus: M
             value = form.category,
             options = listOf("" to "") + NutritionNames.categories.map { it.id to FoodsFormat.categoryName(it.id) },
             onPick = { v -> onEdit { it.copy(category = v) } },
-            select = true,
         )
     }
     val macros = @Composable {

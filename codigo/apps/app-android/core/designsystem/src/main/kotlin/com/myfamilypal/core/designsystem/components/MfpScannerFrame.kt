@@ -43,6 +43,8 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
@@ -106,12 +108,19 @@ fun MfpScannerFrame(
         MfpTheme(darkTheme = true) {
             Row(
                 Modifier.fillMaxWidth().background(Color.Black.copy(alpha = 0.45f)).padding(16.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+                horizontalArrangement = ScannerBar,
                 verticalAlignment = Alignment.CenterVertically,
                 content = actions,
             )
         }
     }
+}
+
+/** `.mfp-scanner__bar`: the buttons at the two ends, never closer than 12 dp. */
+private object ScannerBar : Arrangement.Horizontal {
+    override val spacing = 12.dp
+    override fun Density.arrange(totalSize: Int, sizes: IntArray, layoutDirection: LayoutDirection, outPositions: IntArray) =
+        with(Arrangement.SpaceBetween) { arrange(totalSize, sizes, layoutDirection, outPositions) }
 }
 
 /** The four corners (28 dp each, 3 dp white, radius 14) and the reading line. */

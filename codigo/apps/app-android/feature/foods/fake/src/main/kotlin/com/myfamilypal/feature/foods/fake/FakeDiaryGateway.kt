@@ -58,6 +58,7 @@ class FakeDiaryState {
     /** Approved menu per member and date (future days show it as planned). */
     var planned: MutableMap<String, Map<LocalDate, List<PlannedMeal>>> = mutableMapOf(
         "guilherme" to mapOf(DIARY_TODAY to PLANNED_TODAY, DIARY_TODAY.plusDays(1) to PLANNED_TOMORROW),
+        "marina" to mapOf(DIARY_TODAY to PLANNED_TODAY_MARINA),
         "lia" to mapOf(DIARY_TODAY to PLANNED_TODAY_LIA),
     )
     var recipes: List<FakeRecipe> = FAKE_DIARY_RECIPES

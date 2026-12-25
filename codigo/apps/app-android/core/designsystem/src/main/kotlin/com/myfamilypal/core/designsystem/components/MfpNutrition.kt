@@ -448,7 +448,7 @@ fun MfpMealLog(
 ) {
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(16.dp)
-    Column(modifier.fillMaxWidth().background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape).clip(shape)) {
+    Column(modifier.fillMaxWidth().background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape).clip(shape).padding(top = 1.dp)) {
         Column(
             Modifier
                 .fillMaxWidth()
@@ -457,13 +457,14 @@ fun MfpMealLog(
         ) {
             // Grid of the web (.mfp-meal-log__head): the total spans the name and the range only; the status comes below.
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                // Without a range the name stays in the first line of the grid, at the top.
+                Column(Modifier.weight(1f).align(if (range == null) Alignment.Top else Alignment.CenterVertically), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(name, style = sans(17f, 1.3f, FontWeight.Bold), color = c.textPrimary, modifier = Modifier.semantics { heading() })
                     if (range != null) Text(range, style = sans(13f, 1.35f), color = c.textSecondary)
                 }
                 Column(horizontalAlignment = Alignment.End) {
-                    Text(total, style = sans(17f, 1.2f, FontWeight.SemiBold, tabular = true), color = c.textPrimary)
-                    Text(unit, style = sans(12f, 1.3f), color = c.textSecondary)
+                    Text(total, style = sans(17f, 1.2f, FontWeight.SemiBold, tabular = true), color = c.textPrimary, modifier = Modifier.cssLineBox(20.4.sp))
+                    Text(unit, style = sans(12f, 1.3f), color = c.textSecondary, modifier = Modifier.cssLineBox(15.6.sp))
                 }
             }
             if (status != null) MfpMealStatusPill(status, Modifier.padding(top = 6.dp))

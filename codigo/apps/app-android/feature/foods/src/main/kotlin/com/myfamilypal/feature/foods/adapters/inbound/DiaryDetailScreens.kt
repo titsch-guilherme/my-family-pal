@@ -2,6 +2,7 @@ package com.myfamilypal.feature.foods.adapters.inbound
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -10,7 +11,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -149,13 +152,14 @@ fun MealDetailRoute(memberId: String, date: String, meal: String, viewModel: Dia
         FoodsFrame(title = stringResource(R.string.nav_diary), snackbar = remember { SnackbarHostState() }) { FoodsLoadError(null) }
         return
     }
-    DiaryDetail(DiaryFormat.mealName(res, m), memberId, date, viewModel) { day, diary -> MealDetail(day, diary, m, viewModel::canChange) }
+    DiaryDetail(DiaryFormat.mealName(res, m), memberId, date, viewModel) { day, diary -> MealDetail(day, diary, m, viewModel) }
 }
 
 @Composable
-private fun MealDetail(day: DiaryViewModel.Day, diary: FoodDiary, meal: Meal, canChange: () -> Boolean) {
+private fun MealDetail(day: DiaryViewModel.Day, diary: FoodDiary, meal: Meal, viewModel: DiaryViewModel) {
     val res = LocalContext.current.resources
     val navigator = LocalMfpNavigator.current
+    var copying by remember { mutableStateOf(false) }
     val entries = diary.entries.filter { it.meal == meal }
     val summary = diary.meals.firstOrNull { it.meal == meal }
     val sum = total(entries)
@@ -185,7 +189,7 @@ private fun MealDetail(day: DiaryViewModel.Day, diary: FoodDiary, meal: Meal, ca
                                 MealStatus.Above -> R.string.diary_above_range
                             },
                         )
-                        MfpMealStatusPill(MfpMealStatus(text, it == MealStatus.Within))
+                        MfpMealStatusPill(MfpMealStatus(text, it == MealStatus.Within), Modifier.padding(top = 4.dp))
                     }
                 }
             }
@@ -217,13 +221,36 @@ private fun MealDetail(day: DiaryViewModel.Day, diary: FoodDiary, meal: Meal, ca
             PartialNotes(sums)
         }
         if (day.canLog) {
-            MfpButton(
-                stringResource(R.string.diary_add_to_meal),
-                { navigator.navigate(MfpRoute.DiaryAdd(day.memberId, day.date.toString(), meal.wire)) },
-                style = MfpButtonStyle.Secondary,
-                icon = MfpGlyphs.Add,
-            )
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                MfpButton(
+                    stringResource(R.string.diary_add_to_meal),
+                    { if (viewModel.canChange()) navigator.navigate(MfpRoute.DiaryAdd(day.memberId, day.date.toString(), meal.wire)) },
+                    style = MfpButtonStyle.Secondary,
+                    icon = MfpGlyphs.Add,
+                )
+                // RF-ALI-DIARIO-010: copy a meal of another day into this one, as the prototype and the web.
+                MfpButton(
+                    stringResource(R.string.diary_copy_from_other_day),
+                    {
+                        if (viewModel.canChange()) {
+                            viewModel.loadCopySources(meal)
+                            copying = true
+                        }
+                    },
+                    style = MfpButtonStyle.Text,
+                    icon = FoodIcons.CopyDay,
+                )
+            }
         }
+    }
+    if (copying) {
+        val sources by viewModel.copySources.collectAsStateWithLifecycle()
+        val busy by viewModel.busy.collectAsStateWithLifecycle()
+        val error by viewModel.error.collectAsStateWithLifecycle()
+        CopyMealSheet(day, meal, sources, busy, error, onCopy = viewModel::copy, onClose = {
+            copying = false
+            viewModel.clearError()
+        })
     }
 }
 

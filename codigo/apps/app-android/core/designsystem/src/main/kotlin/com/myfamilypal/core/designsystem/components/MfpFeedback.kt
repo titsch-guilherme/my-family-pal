@@ -44,6 +44,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -418,6 +419,8 @@ fun MfpField(
         val singleLine = kind != MfpFieldKind.LongText
         val shape = RoundedCornerShape(12.dp)
         val textColor = if (enabled) c.textPrimary else c.textDisabled
+        // mfp-field--leading: a 20 dp icon and the text 44 dp from the edge (Material leaves 50).
+        val lead = if (leadingIcon != null) Modifier.offset(x = (-6).dp) else Modifier
         // mfp-field__input: 48 dp (Material's OutlinedTextField has a 56 dp minimum), padding 0 14, 1.5 dp border, 16/1.4.
         BasicTextField(
             value = value,
@@ -454,14 +457,14 @@ fun MfpField(
         ) { inner ->
             OutlinedTextFieldDefaults.DecorationBox(
                 value = value,
-                innerTextField = inner,
+                innerTextField = { Box(lead) { inner() } },
                 enabled = enabled,
                 singleLine = singleLine,
                 visualTransformation = VisualTransformation.None,
                 interactionSource = interaction,
                 isError = error != null,
-                placeholder = placeholder?.let { { Text(it, style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 22.4.sp), color = c.textSecondary) } },
-                leadingIcon = leadingIcon?.let { { Icon(it, contentDescription = null, tint = c.textSecondary) } },
+                placeholder = placeholder?.let { { Text(it, lead, style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 22.4.sp), color = c.textSecondary) } },
+                leadingIcon = leadingIcon?.let { { Icon(it, contentDescription = null, tint = c.textSecondary, modifier = Modifier.size(20.dp)) } },
                 trailingIcon = when {
                     trailing != null -> trailing
                     // mfp-field__unit: 14 from the edge; the number ends 56 from it (padding-right 56).
