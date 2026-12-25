@@ -8680,8 +8680,10 @@
       "en-US": "Makes (servings)",
       "pt-BR": "Rende (porções)",
       "destinos": [
+        "android:foods",
         "android:recipes",
         "ios:recipes",
+        "web:foods",
         "web:recipes"
       ]
     },
@@ -9624,6 +9626,20 @@
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
     },
+    "foods.compositeServingsHelp": {
+      "en-US": "Each serving is the sum of the ingredients ({total}) divided by {count}: {amount}.",
+      "pt-BR": "Cada porção é a soma dos ingredientes ({total}) dividida por {count}: {amount}.",
+      "parametros": [
+        "total",
+        "count",
+        "amount"
+      ],
+      "destinos": [
+        "android:foods",
+        "web:foods"
+      ],
+      "nota": "Porções do alimento composto (RF-ALI-ALIMENTO-021, RN-ALI-ALIMENTO-023; protótipo Alimentos, estados criarCompostoPorcoes e criarCompostoErro, rodada r30). Android e iPhone entram no PR de cada plataforma."
+    },
     "foods.compositeServing": {
       "en-US": "{serving} ({amount})",
       "pt-BR": "{serving} ({amount})",
@@ -10445,8 +10461,10 @@
       "en-US": "Enter 1 to 50 servings.",
       "pt-BR": "Informe de 1 a 50 porções.",
       "destinos": [
+        "android:foods",
         "android:recipes",
         "ios:recipes",
+        "web:foods",
         "web:recipes"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
@@ -23048,6 +23066,26 @@
         "web:family"
       ]
     },
+    "about.offOpenCopyBody": {
+      "en-US": "The copy we use, with our adaptations, is open to download under the same license. It's a large file.",
+      "pt-BR": "A cópia que usamos, com as nossas adaptações, está aberta para baixar, sob a mesma licença. É um arquivo grande.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Segundo parágrafo do cartão do Open Food Facts (RN-IDF-SOBRE-009)."
+    },
+    "about.openDataLink": {
+      "en-US": "Download the data",
+      "pt-BR": "Baixar os dados",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Baixa o arquivo público da cópia aberta (RN-IDF-SOBRE-009)."
+    },
     "about.offline": {
       "en-US": "No connection. This page opens when you're back online.",
       "pt-BR": "Sem conexão. Esta página abre quando a internet voltar.",
@@ -29003,6 +29041,13 @@
         "web:admin-catalog"
       ]
     },
+    "opsCatalog.duplicateBarcode": {
+      "en-US": "There is already an item with this barcode. Nothing changed.",
+      "pt-BR": "Já existe um item com este código de barras. Nada mudou.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
     "opsCatalog.versionConflict": {
       "en-US": "Someone else changed this item. Check the current version and correct it again.",
       "pt-BR": "Outra pessoa mudou este item. Confira a versão atual e corrija de novo.",
@@ -31433,6 +31478,552 @@
         "web:admin-audit"
       ]
     },
+    "opsAudit.opGetUser": {
+      "en-US": "Opened the user record",
+      "pt-BR": "Abriu a ficha do usuário",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetMemberData": {
+      "en-US": "Viewed the member's data",
+      "pt-BR": "Viu os dados do membro",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetFamilyTimeline": {
+      "en-US": "Viewed the timeline",
+      "pt-BR": "Viu a linha do tempo",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetUserDataExport": {
+      "en-US": "Checked the account export",
+      "pt-BR": "Consultou a exportação da conta",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opBlockUser": {
+      "en-US": "Blocked account",
+      "pt-BR": "Bloqueou conta",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opUnblockUser": {
+      "en-US": "Unblocked account",
+      "pt-BR": "Desbloqueou conta",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opUnblockFamily": {
+      "en-US": "Unblocked family",
+      "pt-BR": "Desbloqueou família",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opEndUserSessions": {
+      "en-US": "Ended the account's sessions",
+      "pt-BR": "Encerrou as sessões da conta",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opRevokeInvite": {
+      "en-US": "Canceled invite",
+      "pt-BR": "Cancelou convite",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opPromoteMember": {
+      "en-US": "Made the member an administrator",
+      "pt-BR": "Tornou o membro administrador",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opDemoteMember": {
+      "en-US": "Removed the administrator role",
+      "pt-BR": "Tirou o papel de administrador",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opDeleteUserAccount": {
+      "en-US": "Deleted account",
+      "pt-BR": "Excluiu conta",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opExportUserData": {
+      "en-US": "Exported the account data",
+      "pt-BR": "Exportou os dados da conta",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opListMemberMcpAccess": {
+      "en-US": "Viewed the MCP access",
+      "pt-BR": "Viu os acessos ao MCP",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGrantMemberMcpAccess": {
+      "en-US": "Granted MCP access",
+      "pt-BR": "Liberou o acesso ao MCP",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opRevokeMemberMcpAccess": {
+      "en-US": "Removed MCP access",
+      "pt-BR": "Retirou o acesso ao MCP",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opListConnectedClients": {
+      "en-US": "Viewed the connected clients",
+      "pt-BR": "Viu os clientes conectados",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opRevokeConnectedClient": {
+      "en-US": "Disconnected client",
+      "pt-BR": "Desconectou cliente",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetActionRequest": {
+      "en-US": "Opened an approval request",
+      "pt-BR": "Abriu um pedido de aprovação",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opApproveActionRequest": {
+      "en-US": "Approved an MCP request",
+      "pt-BR": "Aprovou um pedido do MCP",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSearchBaseFoods": {
+      "en-US": "Searched the base catalog",
+      "pt-BR": "Buscou no catálogo base",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetBaseFood": {
+      "en-US": "Opened a base catalog item",
+      "pt-BR": "Abriu item do catálogo base",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opUpdateBaseFood": {
+      "en-US": "Changed a base catalog item",
+      "pt-BR": "Alterou item do catálogo base",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opExportBaseFoods": {
+      "en-US": "Exported the base catalog",
+      "pt-BR": "Exportou o catálogo base",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opListCatalogBatches": {
+      "en-US": "Viewed the batches",
+      "pt-BR": "Viu os lotes",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetCatalogBatch": {
+      "en-US": "Opened batch",
+      "pt-BR": "Abriu lote",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opCreateCatalogBatchUpload": {
+      "en-US": "Prepared a batch upload",
+      "pt-BR": "Preparou o envio de lote",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSubmitCatalogBatch": {
+      "en-US": "Submitted batch",
+      "pt-BR": "Enviou lote",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opUndoCatalogBatch": {
+      "en-US": "Undid batch",
+      "pt-BR": "Desfez lote",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opListFoodSuggestions": {
+      "en-US": "Viewed the food suggestions",
+      "pt-BR": "Viu as sugestões de alimento",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opReviewFoodSuggestions": {
+      "en-US": "Reviewed food suggestions",
+      "pt-BR": "Revisou sugestões de alimento",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSearchFoods": {
+      "en-US": "Searched the family's foods",
+      "pt-BR": "Buscou alimentos da família",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetFood": {
+      "en-US": "Opened a family food",
+      "pt-BR": "Abriu alimento da família",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opCreateFood": {
+      "en-US": "Created a family food",
+      "pt-BR": "Criou alimento da família",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opUpdateFood": {
+      "en-US": "Changed a family food",
+      "pt-BR": "Alterou alimento da família",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opDeleteFood": {
+      "en-US": "Deleted a family food",
+      "pt-BR": "Excluiu alimento da família",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSearchRecipes": {
+      "en-US": "Searched the family's recipes",
+      "pt-BR": "Buscou receitas da família",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetRecipe": {
+      "en-US": "Opened a family recipe",
+      "pt-BR": "Abriu receita da família",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opCreateRecipe": {
+      "en-US": "Created a family recipe",
+      "pt-BR": "Criou receita da família",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opUpdateRecipe": {
+      "en-US": "Changed a family recipe",
+      "pt-BR": "Alterou receita da família",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opDeleteRecipe": {
+      "en-US": "Deleted a family recipe",
+      "pt-BR": "Excluiu receita da família",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetWeeklyMenu": {
+      "en-US": "Viewed the weekly menu",
+      "pt-BR": "Viu o cardápio",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGenerateWeeklyMenu": {
+      "en-US": "Generated a weekly menu",
+      "pt-BR": "Gerou cardápio",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opUpdateMenuMeal": {
+      "en-US": "Changed a menu meal",
+      "pt-BR": "Alterou refeição do cardápio",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetFoodDiary": {
+      "en-US": "Viewed the food diary",
+      "pt-BR": "Viu o diário alimentar",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetDietaryRestrictions": {
+      "en-US": "Viewed the dietary restrictions",
+      "pt-BR": "Viu as restrições alimentares",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSetDietaryRestrictions": {
+      "en-US": "Changed the dietary restrictions",
+      "pt-BR": "Alterou as restrições alimentares",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetMemberMacroTargets": {
+      "en-US": "Viewed the macro targets",
+      "pt-BR": "Viu a meta de macros",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSetMemberMacroTargets": {
+      "en-US": "Changed the macro targets",
+      "pt-BR": "Alterou a meta de macros",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opListGoals": {
+      "en-US": "Viewed the goals",
+      "pt-BR": "Viu os objetivos",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetGoal": {
+      "en-US": "Opened goal",
+      "pt-BR": "Abriu objetivo",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opCreateGoal": {
+      "en-US": "Created goal",
+      "pt-BR": "Criou objetivo",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opUpdateGoal": {
+      "en-US": "Changed goal",
+      "pt-BR": "Alterou objetivo",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opDeleteGoal": {
+      "en-US": "Deleted goal",
+      "pt-BR": "Excluiu objetivo",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetProgressHistory": {
+      "en-US": "Viewed the measurement history",
+      "pt-BR": "Viu o histórico de medidas",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opListBodyAssessments": {
+      "en-US": "Viewed the body assessments",
+      "pt-BR": "Viu as avaliações corporais",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opListWorkouts": {
+      "en-US": "Viewed the workouts",
+      "pt-BR": "Viu os treinos",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetWorkout": {
+      "en-US": "Opened workout",
+      "pt-BR": "Abriu treino",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opCreateWorkout": {
+      "en-US": "Created workout",
+      "pt-BR": "Criou treino",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opUpdateWorkout": {
+      "en-US": "Changed workout",
+      "pt-BR": "Alterou treino",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opDeleteWorkout": {
+      "en-US": "Deleted workout",
+      "pt-BR": "Excluiu treino",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetWorkoutPlan": {
+      "en-US": "Viewed the workout plan",
+      "pt-BR": "Viu o plano de treino",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSetWorkoutPlan": {
+      "en-US": "Set the workout plan",
+      "pt-BR": "Definiu o plano de treino",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetAssistantUsage": {
+      "en-US": "Viewed the assistant usage",
+      "pt-BR": "Viu o uso do assistente",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetAssistantUsageSettings": {
+      "en-US": "Viewed the assistant limits",
+      "pt-BR": "Viu os limites do assistente",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opListAssistantSettingChanges": {
+      "en-US": "Viewed the changes to the assistant limits",
+      "pt-BR": "Viu as mudanças nos limites do assistente",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opListAssistantControls": {
+      "en-US": "Viewed the assistant controls",
+      "pt-BR": "Viu os controles do assistente",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSetAssistantMonthlyCap": {
+      "en-US": "Changed the assistant monthly cap",
+      "pt-BR": "Alterou o teto mensal do assistente",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSetAssistantRequestLimits": {
+      "en-US": "Changed the assistant limits per request",
+      "pt-BR": "Alterou os limites por pedido do assistente",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSetFamilyAssistantCapException": {
+      "en-US": "Set an assistant cap exception",
+      "pt-BR": "Definiu exceção de teto do assistente",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opRemoveFamilyAssistantCapException": {
+      "en-US": "Removed an assistant cap exception",
+      "pt-BR": "Removeu exceção de teto do assistente",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSuspendAssistant": {
+      "en-US": "Paused the assistant",
+      "pt-BR": "Pausou o assistente",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opResumeAssistant": {
+      "en-US": "Resumed the assistant",
+      "pt-BR": "Retomou o assistente",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSetToolConfirmationOverride": {
+      "en-US": "Required confirmation for an assistant tool",
+      "pt-BR": "Exigiu confirmação numa ferramenta do assistente",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opRemoveToolConfirmationOverride": {
+      "en-US": "Removed the confirmation from an assistant tool",
+      "pt-BR": "Retirou a confirmação de uma ferramenta do assistente",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opListMyPasskeys": {
+      "en-US": "Viewed their own passkeys",
+      "pt-BR": "Viu as próprias passkeys",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opAddMyPasskey": {
+      "en-US": "Registered a passkey",
+      "pt-BR": "Cadastrou uma passkey",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opRemoveMyPasskey": {
+      "en-US": "Removed a passkey",
+      "pt-BR": "Removeu uma passkey",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
     "opsTeam.overline": {
       "en-US": "Team with access to the backoffice",
       "pt-BR": "Equipe com acesso ao backoffice",
@@ -31975,6 +32566,89 @@
     "opsAccount.signOutConfirm": {
       "en-US": "Sign out of all",
       "pt-BR": "Sair de todos",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.passkeys": {
+      "en-US": "Passkeys",
+      "pt-BR": "Passkeys",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.passkeysCaption": {
+      "en-US": "The passkeys that open the back office with your sign-in.",
+      "pt-BR": "As passkeys que abrem o backoffice com o seu login.",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.passkeyName": {
+      "en-US": "Passkey",
+      "pt-BR": "Passkey",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.passkeyCreated": {
+      "en-US": "Registered on",
+      "pt-BR": "Cadastrada em",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.addPasskey": {
+      "en-US": "Register another passkey",
+      "pt-BR": "Cadastrar outra passkey",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.onlyPasskey": {
+      "en-US": "This is your only passkey. To replace it, register the new one first.",
+      "pt-BR": "Esta é a sua única passkey. Para trocar, cadastre a nova antes.",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.passkeyAdded": {
+      "en-US": "Passkey registered.",
+      "pt-BR": "Passkey cadastrada.",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.removePasskey": {
+      "en-US": "Remove",
+      "pt-BR": "Remover",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.removePasskeyTitle": {
+      "en-US": "Remove the passkey {name}?",
+      "pt-BR": "Remover a passkey {name}?",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.removePasskeyBody": {
+      "en-US": "Registered on {date}. It stops opening the back office now, and this cannot be undone. If you lost the device, also sign out of all devices and clients.",
+      "pt-BR": "Cadastrada em {date}. Ela deixa de abrir o backoffice agora, e não dá para desfazer. Se você perdeu o aparelho, saia também de todos os aparelhos e clientes.",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.passkeyRemoved": {
+      "en-US": "Passkey removed.",
+      "pt-BR": "Passkey removida.",
       "destinos": [
         "web:admin-shell"
       ]

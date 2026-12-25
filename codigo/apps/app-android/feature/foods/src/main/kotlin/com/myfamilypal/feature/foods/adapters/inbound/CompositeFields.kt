@@ -21,6 +21,7 @@ import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpCheckbox
 import com.myfamilypal.core.designsystem.components.MfpField
+import com.myfamilypal.core.designsystem.components.MfpFieldKind
 import com.myfamilypal.core.designsystem.components.MfpIconButton
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.theme.MfpTheme
@@ -28,17 +29,27 @@ import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.CompositeRules
 import com.myfamilypal.feature.foods.domain.FieldError
 import com.myfamilypal.feature.foods.domain.FoodForm
+import com.myfamilypal.feature.foods.domain.FormField
 import com.myfamilypal.feature.foods.domain.MenuMealGroup
 
 /**
- * "Pelos ingredientes" (RF-ALI-ALIMENTO-018): the ingredients, the name of the serving they add up to, its values and,
- * in a new food, the meals of the generated menu. Prototype Alimentos, state `criarComposto`.
+ * "Pelos ingredientes" (RF-ALI-ALIMENTO-018, -021): the ingredients, how many servings they make, the name of one, its
+ * values and, in a new food, the meals of the generated menu. Prototype Alimentos, states `criarComposto`,
+ * `criarCompostoPorcoes` and `criarCompostoErro`.
  */
 @Composable
-internal fun CompositeFields(form: FoodForm, editing: Boolean, servingNameError: FieldError?, servingNameModifier: Modifier, onEdit: ((FoodForm) -> FoodForm) -> Unit, onAddIngredient: () -> Unit) {
+internal fun CompositeFields(form: FoodForm, editing: Boolean, errors: Map<FormField, FieldError>, at: (FormField) -> Modifier, onEdit: ((FoodForm) -> FoodForm) -> Unit, onAddIngredient: () -> Unit) {
     val res = LocalContext.current.resources
-    val serving = CompositeRules.serving(form.ingredients)
+    val servings = CompositeRules.servings(form.servings)
+    val serving = CompositeRules.serving(form.ingredients, servings ?: 1)
     val amount = FoodsFormat.amount(res, serving.amount, liquid = false)
+    // There is a serving to show: an invalid number of servings makes none.
+    val composed = form.ingredients.isNotEmpty() && servings != null
+    val servingHelp = when {
+        !composed -> null
+        servings == 1 -> stringResource(R.string.foods_composite_serving_help, amount)
+        else -> stringResource(R.string.foods_composite_servings_help, FoodsFormat.amount(res, CompositeRules.serving(form.ingredients).amount, liquid = false), servings.toString(), amount)
+    }
     NutriGroup(stringResource(R.string.recipes_ingredients))
     if (form.ingredients.isNotEmpty()) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -53,16 +64,30 @@ internal fun CompositeFields(form: FoodForm, editing: Boolean, servingNameError:
         }
     }
     MfpButton(stringResource(R.string.recipes_add_ingredient), onAddIngredient, Modifier.fillMaxWidth(), style = MfpButtonStyle.Secondary, icon = FoodIcons.Plus)
-    MfpField(
-        stringResource(R.string.foods_serving_name),
-        form.servingName,
-        { v -> onEdit { it.copy(servingName = v) } },
-        servingNameModifier,
-        help = if (form.ingredients.isNotEmpty()) stringResource(R.string.foods_composite_serving_help, amount) else null,
-        error = errorText(servingNameError),
-        maxLength = 40,
+    FieldGrid(
+        {
+            MfpField(
+                stringResource(R.string.recipes_yield_field),
+                form.servings,
+                { v -> onEdit { it.copy(servings = v) } },
+                at(FormField.Servings),
+                kind = MfpFieldKind.Integer,
+                error = errorText(errors[FormField.Servings]),
+            )
+        },
+        {
+            MfpField(
+                stringResource(R.string.foods_serving_name),
+                form.servingName,
+                { v -> onEdit { it.copy(servingName = v) } },
+                at(FormField.ServingName),
+                help = servingHelp,
+                error = errorText(errors[FormField.ServingName]),
+                maxLength = 40,
+            )
+        },
     )
-    if (form.ingredients.isNotEmpty()) {
+    if (composed) {
         // Read as one text when an ingredient changes the sum: serving, calories and macros.
         Panel(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {
             Note(stringResource(R.string.foods_composite_serving, form.servingName.trim().ifEmpty { stringResource(R.string.nutrition_serving) }, amount))

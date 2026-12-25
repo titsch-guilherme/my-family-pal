@@ -4,7 +4,7 @@
   "sha": "2cf150e1",
   "itens": {
     "TELA:AdicionarAlimento": "ebcc17faa91ec410",
-    "TELA:Alimentos": "05c5ea3a242fbce1",
+    "TELA:Alimentos": "21200a80203327b1",
     "TELA:Cardapio": "9cd802da564338d8",
     "TELA:Diario": "04b9e991ec94c159",
     "TELA:MetaNutricional": "1ec1fd1f9300bb04",
@@ -288,7 +288,7 @@
     "TEXTO:recipes.servingsCount": "00dcd175e6c3ad1a",
     "TEXTO:recipes.skeletonBody": "16aca3133fc9e9f6",
     "TEXTO:recipes.snacks": "44b45cb43e7f2590",
-    "TEXTO:recipes.yieldField": "bc9eb56fa64a6a4f",
+    "TEXTO:recipes.yieldField": "d8264c3fcfaf63e3",
     "TEXTO:recipes.yieldsShort": "45ee42d22d7bde1f",
     "TEXTO:restrictions.allergies": "e8b313a688cdab62",
     "TEXTO:restrictions.allergiesAndIntolerances": "5ce0b64efa10ba4d",
@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "1f6483f6e29e58e5",
-    "ROTEIRO": "5bfecdb5e7e1a275",
+    "ROTEIRO": "15452f54a093d2ed",
     "TEXTO:common.back": "9e6fd4d0027fdbd6",
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "4351bdcbe2a974a9",
@@ -503,7 +503,7 @@
     "TEXTO:recipes.removeIngredient": "3f4d8528d9ea543d",
     "TEXTO:recipes.saveChanges": "a198cf47a0141025",
     "TEXTO:recipes.saved": "d05bddcb7540323d",
-    "TEXTO:recipes.servingsInvalid": "ce82293a0ca3cbf4",
+    "TEXTO:recipes.servingsInvalid": "c31879e5ad96b361",
     "TEXTO:recipes.unmarkFavorite": "94c7543e5a30ca65",
     "TEXTO:restrictions.healthNotice": "383c194473857a60",
     "TEXTO:targets.changedBy": "c0caa486f03c0e94",
@@ -657,7 +657,8 @@
     "TEXTO:menu.targetChangedTitle": "d0140e6721ba1988",
     "TEXTO:menu.targetChangedBody": "c01f84f7e086eeed",
     "TEXTO:menu.macroMet": "ebe30b1a8a1fbfc0",
-    "TEXTO:menu.targetMet": "3465b42733229f2a"
+    "TEXTO:menu.targetMet": "3465b42733229f2a",
+    "TEXTO:foods.compositeServingsHelp": "b76d341bafb3b866"
   },
   "mudancas": [
     {
@@ -8970,6 +8971,15 @@
     {
       "item": "ROTEIRO",
       "classe": "mecanica",
+      "ref": "DIV-348",
+      "em": "2026-12-25T13:28:02",
+      "sha": "e87e4b1ba",
+      "de": "ab2a7ec92b5cb6fc",
+      "para": "5bfecdb5e7e1a275"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
       "ref": "DIV-1962",
       "em": "2026-12-25T13:34:17",
       "sha": "87f7c13b89",
@@ -9049,13 +9059,76 @@
       "para": "ab2a7ec92b5cb6fc"
     },
     {
+      "item": "TELA:Alimentos",
+      "classe": "decisao",
+      "ref": "DEC-2030",
+      "em": "2026-12-25T19:50:25",
+      "sha": "594509d0c",
+      "de": "05c5ea3a242fbce1",
+      "para": "21200a80203327b1"
+    },
+    {
+      "item": "TEXTO:foods.compositeServingsHelp",
+      "classe": "decisao",
+      "ref": "DEC-2030",
+      "em": "2026-12-25T21:16:04",
+      "sha": "c3857a1f7",
+      "de": "",
+      "para": "51349d1d00804743"
+    },
+    {
+      "item": "TEXTO:recipes.servingsInvalid",
+      "classe": "decisao",
+      "ref": "DEC-2030",
+      "em": "2026-12-25T21:16:05",
+      "sha": "c3857a1f7",
+      "de": "ce82293a0ca3cbf4",
+      "para": "669b48ddd7cb55b6"
+    },
+    {
+      "item": "TEXTO:recipes.yieldField",
+      "classe": "decisao",
+      "ref": "DEC-2030",
+      "em": "2026-12-25T21:16:07",
+      "sha": "c3857a1f7",
+      "de": "bc9eb56fa64a6a4f",
+      "para": "11df3b89fc3a858e"
+    },
+    {
       "item": "ROTEIRO",
       "classe": "mecanica",
       "ref": "DIV-348",
-      "em": "2026-12-25T13:28:02",
-      "sha": "e87e4b1ba",
-      "de": "ab2a7ec92b5cb6fc",
-      "para": "5bfecdb5e7e1a275"
+      "em": "2026-12-25T21:16:08",
+      "sha": "c3857a1f7",
+      "de": "5bfecdb5e7e1a275",
+      "para": "15452f54a093d2ed"
+    },
+    {
+      "item": "TEXTO:foods.compositeServingsHelp",
+      "classe": "decisao",
+      "ref": "DEC-2030",
+      "em": "2026-12-25T22:13:29",
+      "sha": "8e4fdb529",
+      "de": "51349d1d00804743",
+      "para": "b76d341bafb3b866"
+    },
+    {
+      "item": "TEXTO:recipes.servingsInvalid",
+      "classe": "decisao",
+      "ref": "DEC-2030",
+      "em": "2026-12-25T22:13:30",
+      "sha": "8e4fdb529",
+      "de": "669b48ddd7cb55b6",
+      "para": "c31879e5ad96b361"
+    },
+    {
+      "item": "TEXTO:recipes.yieldField",
+      "classe": "decisao",
+      "ref": "DEC-2030",
+      "em": "2026-12-25T22:13:31",
+      "sha": "8e4fdb529",
+      "de": "11df3b89fc3a858e",
+      "para": "d8264c3fcfaf63e3"
     }
   ]
 }

@@ -206,6 +206,11 @@ export function AboutLicensesPage() {
               <p className="mfp-text-body-sm mfp-text-secondary" style={{ marginTop: 6 }}>
                 {bodies[s.id]}
               </p>
+              {'openCopy' in s ? (
+                <p className="mfp-text-body-sm mfp-text-secondary" style={{ marginTop: 6 }}>
+                  {t.about.offOpenCopyBody}
+                </p>
+              ) : null}
               <div className="mfp-about-links">
                 <a className="mfp-button mfp-button--text mfp-button--sm" href={s.source} target="_blank" rel="noopener" onClick={guard}>
                   {t.about.sourceLink}
@@ -213,6 +218,11 @@ export function AboutLicensesPage() {
                 <a className="mfp-button mfp-button--text mfp-button--sm" href={s.license} target="_blank" rel="noopener" onClick={guard}>
                   {t.about.licenseLink}
                 </a>
+                {'openCopy' in s ? (
+                  <a className="mfp-button mfp-button--text mfp-button--sm" href={s.openCopy} target="_blank" rel="noopener" onClick={guard}>
+                    {t.about.openDataLink}
+                  </a>
+                ) : null}
               </div>
             </section>
           ))}

@@ -190,12 +190,12 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient, private v
     }
 
     override suspend fun createCompositeFood(familyId: String, input: CompositeFoodInput): MfpResult<String> {
-        val body = CreateCompositeFoodBody(familyId, input.name, input.servingName, input.ingredients.map { it.body() }, input.category, input.menuMeals.map { it.wire }.ifEmpty { null }, appLocale())
+        val body = CreateCompositeFoodBody(familyId, input.name, input.servingName, input.ingredients.map { it.body() }, input.category, input.menuMeals.map { it.wire }.ifEmpty { null }, appLocale(), input.servings)
         return nutrition.command<CreateCompositeFoodBody, CommandResult<FoodIdResult>>(N.createCompositeFood, body).map { it.result.foodId }
     }
 
     override suspend fun updateCompositeFood(familyId: String, foodId: String, input: CompositeFoodInput): MfpResult<Unit> {
-        val body = UpdateCompositeFoodBody(familyId, foodId, input.name, input.servingName, input.ingredients.map { it.body() }, input.category, appLocale())
+        val body = UpdateCompositeFoodBody(familyId, foodId, input.name, input.servingName, input.ingredients.map { it.body() }, input.category, appLocale(), input.servings)
         return nutrition.command<UpdateCompositeFoodBody, CommandAck>(N.updateCompositeFood, body).map { }
     }
 
@@ -386,7 +386,7 @@ private fun FoodDetailDto.toDomain() = FoodDetail(
     createdAt = createdAt,
     menuMeals = menuMeals.mapNotNull { Meal.of(it) },
     composition = composition?.let { c ->
-        Composition(c.servingName, c.servingAmount, c.ingredients.map { FoodIngredient(it.foodId, it.measureId, it.name, it.measureName, it.quantity, it.values.toDomain(), it.baseAmount, it.baseUnit == "mL") })
+        Composition(c.servingName, c.servingAmount, c.ingredients.map { FoodIngredient(it.foodId, it.measureId, it.name, it.measureName, it.quantity, it.values.toDomain(), it.baseAmount, it.baseUnit == "mL") }, c.servings)
     },
     inFamily = inFamily,
 )

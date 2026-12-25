@@ -221,10 +221,10 @@ const openComposites = (ingredients: ReadonlyArray<DishIngredient>, foods: Reado
   ingredients.flatMap((ingredient) => {
     const food = foods.get(ingredient.foodId);
     if (!food?.composition) return [ingredient];
-    const { servingMeasureId, ingredients: inside } = food.composition;
+    const { servingMeasureId, servings = 1, ingredients: inside } = food.composition;
     const share = ingredient.amount / food.measures.find((m) => m.measureId === servingMeasureId)!.baseAmount;
     return openComposites(
-      ingredientsPerServing({ servings: 1, ingredients: inside }).map((i) => ({ ...i, amount: i.amount * share })),
+      ingredientsPerServing({ servings, ingredients: inside }).map((i) => ({ ...i, amount: i.amount * share })),
       foods,
     );
   });

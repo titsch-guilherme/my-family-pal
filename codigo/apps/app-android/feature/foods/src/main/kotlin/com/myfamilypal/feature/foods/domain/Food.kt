@@ -161,9 +161,9 @@ object FoodRules {
 
 // ------------------------------------------------------------------------------------------- form rules
 
-enum class FieldError { Required, Name, Positive, MacrosOver100, Barcode, ServingName }
+enum class FieldError { Required, Name, Positive, MacrosOver100, Barcode, Servings, ServingName }
 
-enum class FormField { Name, Kcal, ProteinG, CarbsG, FatG, ServingAmount, Barcode, ServingName }
+enum class FormField { Name, Kcal, ProteinG, CarbsG, FatG, ServingAmount, Barcode, Servings, ServingName }
 
 /** How the values of a food are given; [Ingredients] makes a composite one (RF-ALI-ALIMENTO-018). */
 enum class FormBasis { Per100, PerServing, Ingredients }
@@ -181,6 +181,8 @@ data class FoodForm(
     val barcode: String = "",
     val servingAmount: String = "",
     val servingName: String = "",
+    /** "Rende (porções)" of a composite food (RF-ALI-ALIMENTO-021). */
+    val servings: String = "1",
     val ingredients: List<FoodIngredient> = emptyList(),
     val menuGroups: Set<MenuMealGroup> = emptySet(),
 ) {
@@ -204,6 +206,7 @@ data class FoodForm(
                 barcode = food.barcode.orEmpty(),
                 basis = if (food.composition != null) FormBasis.Ingredients else FormBasis.Per100,
                 servingName = food.composition?.servingName.orEmpty(),
+                servings = (food.composition?.servings ?: 1).toString(),
                 ingredients = food.composition?.ingredients.orEmpty(),
             )
         }

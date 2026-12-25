@@ -383,6 +383,19 @@ class AboutTest {
         assertEquals("https://creativecommons.org/publicdomain/zero/1.0/", assertNotNull(nextStarted()).dataString)
     }
 
+    @Test fun `(RF-IDF-SOBRE-005) C06 Baixar a cópia aberta - only Open Food Facts, in the browser, and offline the notice`() {
+        val w = World()
+        show { AboutLicensesRoute(aboutVm(w)) }
+        exists("A cópia que usamos, com as nossas adaptações, está aberta para baixar, sob a mesma licença. É um arquivo grande.")
+        assertEquals(1, count("Baixar os dados"))
+        compose.onNodeWithText("Baixar os dados").performScrollTo().performClick()
+        assertEquals("https://my-family-pal.com/api/nutrition/v1/open-data/open-food-facts", assertNotNull(nextStarted()).dataString)
+        w.connectivity.set(false)
+        compose.onNodeWithText("Baixar os dados").performClick()
+        assertNull(nextStarted())
+        exists("Sem conexão. Esta página abre quando a internet voltar.")
+    }
+
     @Test fun `(RF-IDF-SOBRE-005) C04 Links externos - the browser, offline, the notice and nothing opens`() {
         val w = World()
         show { AboutLicensesRoute(aboutVm(w)) }
