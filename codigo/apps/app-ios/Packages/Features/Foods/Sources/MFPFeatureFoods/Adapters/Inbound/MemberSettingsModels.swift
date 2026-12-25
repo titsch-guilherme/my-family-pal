@@ -107,6 +107,16 @@ public final class TargetsModel: MemberDataModel<MemberTargets> {
     private static var keptStale: Set<String> = []
     public func keep(_ key: String) { Self.keptStale.insert(key); kept = Self.keptStale }
 
+    /// Split of the member's weight goal (RN-ALI-MACRO-012, DIV-1952): "Restaurar a distribuição do objetivo" and the
+    /// `default_split` origin use it. Without an active goal, and for a dependent, the "Manter peso" split.
+    public private(set) var goalSplit: PercentSplit = DiaryRules.defaultSplit
+
+    public func loadGoalSplit() async {
+        guard let s = current, !s.dependent else { goalSplit = DiaryRules.defaultSplit; return }
+        let goal = try? await useCases.suggest(s.context, member: s.memberId, SuggestionParams()).prefill?.goal
+        goalSplit = goalSplitOf(goal)
+    }
+
     /// The draft of "Alterar meta": the suggestion "Ajustar" opened it with, once, else the target in force.
     public func takeDraft() -> Targets? { defer { changes.draftTargets = nil }; return changes.draftTargets }
 
@@ -342,13 +352,12 @@ public struct TargetsForm: Equatable, Sendable {
         tried = false
     }
 
-    public mutating func restoreSplit() {
-        let d = DiaryRules.defaultSplit
+    public mutating func restoreSplit(_ d: PercentSplit = DiaryRules.defaultSplit) {
         pctCarbs = String(d.carbs); pctProtein = String(d.protein); pctFat = String(d.fat)
     }
 
     /// The command's input, or nil with `tried` set to show what is wrong.
-    public mutating func input() -> TargetsInput? {
+    public mutating func input(goal: PercentSplit = DiaryRules.defaultSplit) -> TargetsInput? {
         tried = true
         if !percentMode {
             guard gramsOk, anyMacro else { return nil }
@@ -356,6 +365,12 @@ public struct TargetsForm: Equatable, Sendable {
         }
         guard kcalOk, sum == 100, let g = fromPercent else { return nil }
         return TargetsInput(percentMode: true, kcal: k, proteinG: Double(g.protein), carbsG: Double(g.carbs), fatG: Double(g.fat), percent: split,
-                            origin: split == DiaryRules.defaultSplit ? .defaultSplit : .manual)
+                            origin: split == goal ? .defaultSplit : .manual)
     }
+}
+
+/// The split of a weight goal in catalogo-de-objetivos-nutricionais (perder peso 45/25/30); nil is "Manter peso".
+func goalSplitOf(_ goal: WeightGoal?) -> PercentSplit {
+    guard let goal, let s = NutritionNames.goals.first(where: { $0.id == goal.catalogId })?.split, s.count == 3 else { return DiaryRules.defaultSplit }
+    return PercentSplit(carbs: s[0], protein: s[1], fat: s[2])
 }

@@ -127,6 +127,8 @@ struct TargetsView: View {
     /// "Última alteração" on one's own target and on a dependent's; another adult's target leaves it out, as the
     /// prototype MetaNutricional `outroAdulto` (DIV-1722).
     static func showsLastChange(isSelf: Bool, dependent: Bool) -> Bool { isSelf || dependent }
+    /// "Calcular uma meta sugerida": never for a dependent, on the own target too (RN-ALI-MACRO-004, DIV-1955).
+    static func offersSuggestion(dependent: Bool) -> Bool { !dependent }
 
     private func dailyPanel(_ s: MemberData<MemberTargets>, _ targets: Targets) -> some View {
         Panel {
@@ -175,7 +177,8 @@ struct TargetsView: View {
                         }
                         VStack(spacing: MfpSpace.s2) {
                             TapRow(title: T.targetsChange) { onNavigate(.targetsEdit) }
-                            TapRow(title: T.targetsCalculateSuggested) { onNavigate(.targetsCalculate) }
+                            // RN-ALI-MACRO-004 (DIV-1955): never for a dependent, not even on the own target.
+                            if TargetsView.offersSuggestion(dependent: s.dependent) { TapRow(title: T.targetsCalculateSuggested) { onNavigate(.targetsCalculate) } }
                             TapRow(title: T.targetsHistory) { onNavigate(.targetsHistory) }
                             DangerRow(title: T.targetsRemove) { model.clearError(); removeOpen = true }
                         }
@@ -239,7 +242,7 @@ struct TargetsEditView: View {
         } dock: { _ in
             FoodsDock(title: T.commonSave, busy: model.busy) {
                 guard var f = form else { return }
-                let input = f.input()
+                let input = f.input(goal: model.goalSplit)
                 form = f
                 if let input { Task { await model.save(input) } }
             }
@@ -254,6 +257,12 @@ struct TargetsEditView: View {
             }
         }
         .onChange(of: model.saved) { _, saved in if saved { onBack() } }
+        // The goal's split (DIV-1952); a member without a target starts from it, as the web.
+        .task(id: model.current?.memberId) {
+            guard let s = model.current else { return }
+            await model.loadGoalSplit()
+            if s.data.targets == nil, form?.split == DiaryRules.defaultSplit { form?.restoreSplit(model.goalSplit) }
+        }
     }
 
     private func bind(_ key: WritableKeyPath<TargetsForm, String>) -> Binding<String> {
@@ -311,8 +320,9 @@ struct TargetsEditView: View {
                 // RF-ALI-MACRO-009 C02 (DIV-200): the ring keeps the real proportions and shows the sum in its center.
                 if f.sum > 0 { UnbalancedSplit(split: f.split, sum: f.sum) }
             }
-            if f.split != DiaryRules.defaultSplit {
-                MfpButton(T.targetsRestoreSplit(splitText(DiaryRules.defaultSplit)), variant: .text, glyph: MfpGlyph.refresh) { form?.restoreSplit() }
+            // RN-ALI-MACRO-012 (DIV-1952): the split of the member's weight goal, "Manter peso" without one.
+            if f.split != model.goalSplit {
+                MfpButton(T.targetsRestoreSplit(splitText(model.goalSplit)), variant: .text, glyph: MfpGlyph.refresh) { form?.restoreSplit(model.goalSplit) }
             }
         }
     }
