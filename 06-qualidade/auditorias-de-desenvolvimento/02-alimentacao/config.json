@@ -2299,66 +2299,6 @@
       "dono": "frente 6 (RFs novos da alimentação no iPhone)"
     },
     {
-      "arquivo": "ios-receitas-lista-compact-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Receitas",
-      "estado": "lista",
-      "tamanho": "compact",
-      "tema": "escuro",
-      "prototipo_hash": "9ba637d8bd10799d",
-      "aderencia": 0.7898,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-receitas-lista-compact-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Receitas",
-      "estado": "lista",
-      "tamanho": "compact",
-      "tema": "claro",
-      "prototipo_hash": "9ba637d8bd10799d",
-      "aderencia": 0.7607,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-restricoes-dependente-compact-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Restricoes",
-      "estado": "dependente",
-      "tamanho": "compact",
-      "tema": "claro",
-      "prototipo_hash": "291913cf9d8d80a7",
-      "aderencia": 0.9345,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-restricoes-dependente-large-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Restricoes",
-      "estado": "dependente",
-      "tamanho": "large",
-      "tema": "claro",
-      "prototipo_hash": "291913cf9d8d80a7",
-      "aderencia": 0.9448,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-restricoes-dependente-medium-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Restricoes",
-      "estado": "dependente",
-      "tamanho": "medium",
-      "tema": "escuro",
-      "prototipo_hash": "291913cf9d8d80a7",
-      "aderencia": 0.94,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
       "arquivo": "ios-restricoes-dependente-medium-nativo.png",
       "decisao": "DEC-1981",
       "tela": "Restricoes",
