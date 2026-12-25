@@ -68,6 +68,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Desta em diante | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-quadro-editar.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Tarefa de vários membros | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-quadro-editar.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Tarefa excluída enquanto era editada | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-quadro-editar.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Só esta vez | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-007.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Desta em diante | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-007.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Tarefa de vários membros | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-007.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Tarefa excluída enquanto era editada | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-quadro-007.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -76,6 +80,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `dac6d258f` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#557; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
+| E2 | 2026-12-24 | `54445ad57e` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#659; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 

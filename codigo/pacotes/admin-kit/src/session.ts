@@ -1,6 +1,6 @@
 import { DomainError, ForbiddenError, UnauthorizedError } from '@mfp/service-kit/errors';
 import type { Operator, OperatorRole } from './operator.ts';
-import type { Channel, Clock, OperatorAccounts } from './ports.ts';
+import type { Channel, Clock, ConnectionStore, OperatorAccounts } from './ports.ts';
 
 /** The trail tells who tried, when the account is still known. */
 export class InactiveOperatorError extends ForbiddenError {
@@ -16,6 +16,7 @@ export class InactiveOperatorError extends ForbiddenError {
 
 /** RN-BKO-ACESSO-004: no channel keeps a session for longer than 8 hours after the sign-in. */
 export const SESSION_TTL_MS = 8 * 60 * 60_000;
+export const sessionIsOpen = (signedInAt: Date, now: Date): boolean => signedInAt.getTime() + SESSION_TTL_MS > now.getTime();
 /**
  * RN-BKO-ACESSO-005: an action that is irreversible or gives access asks for a sign-in of the last 5 minutes. In the MCP the
  * sign-in never counts: there the passkey approves one action, and not everything an AI client asks for (DEC-1460).
@@ -27,11 +28,14 @@ export interface TokenClaims {
   readonly subject: string;
   readonly clientId: string;
   readonly authTime: Date;
+  /** `origin_jti`: the same in every token renewed from one sign-in. */
+  readonly connectionId: string;
 }
 
 export interface Session {
   readonly operator: Operator;
   readonly clientId: string;
+  readonly connectionId: string;
   readonly channel: Channel;
   readonly signedInAt: Date;
   readonly expiresAt: Date;
@@ -40,6 +44,7 @@ export interface Session {
 
 export interface SessionDeps {
   readonly operators: OperatorAccounts;
+  readonly connections: Pick<ConnectionStore, 'use'>;
   /** Channel of each app client of the pool; a client that is not here has no access. */
   readonly channels: Readonly<Record<string, Channel>>;
   readonly clock: Clock;
@@ -47,18 +52,21 @@ export interface SessionDeps {
 
 /**
  * The operator behind a token. Reads the pool on every call instead of trusting the token: a role change is worth on the
- * next call, and a deactivated operator is out at once, although the token has minutes left (RF-BKO-ACESSO-006).
+ * next call, and a deactivated operator is out at once, although the token has minutes left (RF-BKO-ACESSO-006). So is a
+ * connection that was revoked (RF-BKO-MCP-007).
  */
 export const openSession =
-  ({ operators, channels, clock }: SessionDeps) =>
+  ({ operators, connections, channels, clock }: SessionDeps) =>
   async (claims: TokenClaims): Promise<Session> => {
     const channel = Object.hasOwn(channels, claims.clientId) ? channels[claims.clientId] : undefined;
     const expiresAt = new Date(claims.authTime.getTime() + SESSION_TTL_MS);
-    if (!channel || expiresAt <= clock.now()) throw new UnauthorizedError();
+    if (!channel || !sessionIsOpen(claims.authTime, clock.now())) throw new UnauthorizedError();
     const operator = await operators.ofAccount(claims.subject);
     // 403, not 401: signing in again does not help, and the dashboard then says so.
     if (operator?.status !== 'active') throw new InactiveOperatorError(operator, channel);
-    return { operator, clientId: claims.clientId, channel, signedInAt: claims.authTime, expiresAt, recentUntil: new Date(claims.authTime.getTime() + (channel === 'mcp' ? 0 : RECENT_SIGN_IN_MS)) };
+    const connection = { id: claims.connectionId, operatorId: operator.operatorId, clientId: claims.clientId, channel, connectedAt: claims.authTime, lastUsedAt: clock.now() };
+    if (!(await connections.use(connection))) throw new UnauthorizedError();
+    return { operator, clientId: claims.clientId, connectionId: claims.connectionId, channel, signedInAt: claims.authTime, expiresAt, recentUntil: new Date(claims.authTime.getTime() + (channel === 'mcp' ? 0 : RECENT_SIGN_IN_MS)) };
   };
 
 export const assertRole = (session: Session, allowed: ReadonlyArray<OperatorRole>): void => {

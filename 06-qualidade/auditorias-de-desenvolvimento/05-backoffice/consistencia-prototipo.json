@@ -1,8 +1,8 @@
 {
   "modulo": "05-backoffice",
-  "sha": "5e854ca65",
-  "base": "ba383d91245ab03f696911704e033addabf17d9f",
-  "gerado_em": "2026-12-25T01:43:40",
+  "sha": "5b64cb701",
+  "base": "137d220bc4a906bbe44d3792224141a163d1ef45",
+  "gerado_em": "2026-12-25T01:13:39",
   "telas": {
     "Busca": {
       "hash": "9b8e191e457bf4fb",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "Catalogo": {
-      "hash": "2dad8d05c6450dc5",
+      "hash": "af71bcc9588d1375",
       "por_tamanho": {
         "compact": {
           "nav": "rail",
@@ -70,38 +70,7 @@
           "estados_diferentes": 2
         }
       },
-      "mudou": {
-        "lista": [
-          "compact",
-          "medium",
-          "large",
-          "expanded"
-        ],
-        "editar": [
-          "expanded",
-          "large",
-          "compact",
-          "medium"
-        ],
-        "salvo": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "desativar": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "leitura": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ]
-      }
+      "mudou": {}
     },
     "Entrar": {
       "hash": "ff5fc097ed875b9f",
@@ -206,7 +175,7 @@
       "mudou": {}
     },
     "Lotes": {
-      "hash": "f79401f6638c4a7a",
+      "hash": "c1ad74388587549b",
       "por_tamanho": {
         "compact": {
           "nav": "rail",
@@ -233,6 +202,40 @@
           "nav": "gaveta",
           "paineis": 1,
           "grade": 5,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {}
+    },
+    "MinhaConta": {
+      "hash": "9b28b985ce3a0902",
+      "por_tamanho": {
+        "compact": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 1,
           "dock": "",
           "estados_diferentes": 0
         }
@@ -342,125 +345,15 @@
       "mudou": {}
     }
   },
-  "escopo": {
-    "Catalogo": {
-      "rfs": [
-        "RF-BKO-CATBASE-001",
-        "RF-BKO-CATBASE-005",
-        "RF-BKO-CATBASE-006",
-        "RF-BKO-CATBASE-008"
-      ],
-      "capacidades": [
-        "gestao-de-catalogo-base"
-      ],
-      "telas_sem_mudanca": [
-        "Lotes"
-      ]
-    }
-  },
-  "achados": [
-    {
-      "checagem": "parcial",
-      "tela": "Catalogo",
-      "detalhe": "`mfp-badge` \"2\": saiu em Catalogo: leitura@compact, leitura@expanded, leitura@large, leitura@medium; continua como era em Catalogo: desativar@compact, desativar@expanded, desativar@large, desativar@medium, editar@compact, editar@expanded (+18)",
-      "onde": [
-        "Catalogo:desativar@compact",
-        "Catalogo:desativar@expanded",
-        "Catalogo:desativar@large",
-        "Catalogo:desativar@medium",
-        "Catalogo:editar@compact",
-        "Catalogo:editar@expanded",
-        "Catalogo:editar@large",
-        "Catalogo:editar@medium",
-        "Catalogo:lista@compact",
-        "Catalogo:lista@expanded",
-        "Catalogo:lista@large",
-        "Catalogo:lista@medium"
-      ],
-      "ocorrencias": 24,
-      "bloqueia": false
-    },
-    {
-      "checagem": "parcial",
-      "tela": "Catalogo",
-      "detalhe": "`mfp-tabs` \"Itens Sugestões das famílias\": saiu em Catalogo: leitura@compact, leitura@expanded, leitura@large, leitura@medium; continua como era em Catalogo: desativar@compact, desativar@expanded, desativar@large, desativar@medium, editar@compact, editar@expanded (+18)",
-      "onde": [
-        "Catalogo:desativar@compact",
-        "Catalogo:desativar@expanded",
-        "Catalogo:desativar@large",
-        "Catalogo:desativar@medium",
-        "Catalogo:editar@compact",
-        "Catalogo:editar@expanded",
-        "Catalogo:editar@large",
-        "Catalogo:editar@medium",
-        "Catalogo:lista@compact",
-        "Catalogo:lista@expanded",
-        "Catalogo:lista@large",
-        "Catalogo:lista@medium"
-      ],
-      "ocorrencias": 24,
-      "bloqueia": false
-    },
-    {
-      "checagem": "parcial",
-      "tela": "Catalogo",
-      "detalhe": "`mfp-button` \"Arroz branco cozido\": largura/posição/fonte (3, 4, 14) → (4, 4, 14) (vigésimos da tela, px) em Catalogo: salvo@medium; continua como era em Catalogo: desativar@medium, editar@medium, leitura@medium, lista@medium",
-      "onde": [
-        "Catalogo:desativar@medium",
-        "Catalogo:editar@medium",
-        "Catalogo:leitura@medium",
-        "Catalogo:lista@medium"
-      ],
-      "ocorrencias": 4,
-      "bloqueia": false
-    },
-    {
-      "checagem": "parcial",
-      "tela": "Catalogo",
-      "detalhe": "`mfp-button` \"Arroz integral cozido\": largura/posição/fonte (3, 4, 14) → (4, 4, 14) (vigésimos da tela, px) em Catalogo: salvo@medium; continua como era em Catalogo: desativar@medium, editar@medium, leitura@medium, lista@medium",
-      "onde": [
-        "Catalogo:desativar@medium",
-        "Catalogo:editar@medium",
-        "Catalogo:leitura@medium",
-        "Catalogo:lista@medium"
-      ],
-      "ocorrencias": 4,
-      "bloqueia": false
-    },
-    {
-      "checagem": "parcial",
-      "tela": "Catalogo",
-      "detalhe": "`mfp-button` \"Arroz parboilizado Tio João\": largura/posição/fonte (2, 5, 14) → (3, 5, 14) (vigésimos da tela, px) em Catalogo: salvo@large; continua como era em Catalogo: desativar@large, editar@large, leitura@large, lista@large",
-      "onde": [
-        "Catalogo:desativar@large",
-        "Catalogo:editar@large",
-        "Catalogo:leitura@large",
-        "Catalogo:lista@large"
-      ],
-      "ocorrencias": 4,
-      "bloqueia": false
-    },
-    {
-      "checagem": "parcial",
-      "tela": "Catalogo",
-      "detalhe": "`mfp-button` \"Arroz parboilizado Tio João\": largura/posição/fonte (3, 4, 14) → (4, 4, 14) (vigésimos da tela, px) em Catalogo: salvo@medium; continua como era em Catalogo: desativar@medium, editar@medium, leitura@medium, lista@medium",
-      "onde": [
-        "Catalogo:desativar@medium",
-        "Catalogo:editar@medium",
-        "Catalogo:leitura@medium",
-        "Catalogo:lista@medium"
-      ],
-      "ocorrencias": 4,
-      "bloqueia": false
-    }
-  ],
+  "escopo": {},
+  "achados": [],
   "aceitos": [],
   "resumo": {
-    "telas": 9,
-    "celulas": 416,
-    "telas_mudadas": 1,
+    "telas": 10,
+    "celulas": 432,
+    "telas_mudadas": 0,
     "bloqueios": 0,
-    "conferir": 6,
+    "conferir": 0,
     "aceitos": 0
   }
 }
