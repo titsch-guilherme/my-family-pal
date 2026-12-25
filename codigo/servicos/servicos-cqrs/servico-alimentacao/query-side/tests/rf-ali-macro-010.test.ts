@@ -61,6 +61,15 @@ describe('RF-ALI-MACRO-010 Calcular uma meta sugerida a partir do objetivo de pe
     expect(r.body).toMatchObject({ suggested: { kcal: 2710 }, explanation: { bmrKcal: 1750 }, missingProfile: [] });
   });
 
+  it.each([['500', 200], ['600', 200], ['5000', 200], ['10000', 200], ['499', 400], ['10001', 400]])(
+    '[RF-ALI-MACRO-010] C04 Gasto em repouso informado: the same range as the health profile, %s kcal answers %i (DEC-1951)',
+    async (restingKcal, status) => {
+      const h = await makeHarness();
+      const r = await h.get(PEOPLE.guilherme, 'CalculateSuggestedMacroTargets', { memberId: MEMBERS.guilherme, goal: 'maintain', activityLevel: 'moderate', restingKcal });
+      expect(r.status).toBe(status);
+    },
+  );
+
   it('[RF-ALI-MACRO-010] C06 Manter o peso', async () => {
     const h = await makeHarness();
     for (const e of [marinaProfile(), weight('E1', 72, '2026-12-05')]) await h.container.project(e);
