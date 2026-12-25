@@ -224,6 +224,7 @@ test('[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-00
     await expect(meal(page, 'Café da manhã').getByRole('button', { name: 'Bananas, cruas, 100 g, 89 kcal' })).toBeVisible();
     await expect(meal(page, 'Café da manhã').getByRole('button', { name: 'Iogurte, natural, desnatado, 100 g, 50 kcal' })).toBeVisible();
     await expect(total(page, 'Café da manhã')).toContainText(/(^|\D)139\s*kcal/);
+    await expect(copy).toBeHidden(); // it closes after the day is read again, and the next step goes offline
   });
 
   await test.step('sem conexão o diário fica só leitura: o dia guardado com o aviso, sem o botão de adicionar; remover e Adicionar avisam e não enviam; com a conexão de volta, remove (RN-ALI-DIARIO-019)', async () => {
