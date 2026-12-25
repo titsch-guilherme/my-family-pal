@@ -11,6 +11,8 @@ import {
   type AllowlistSource,
 } from '../adapters/inbound/cognito/triggers.ts';
 import { CognitoUserDirectory } from '../adapters/outbound/cognito/cognito-user-directory.ts';
+import { createDocumentClient } from '../adapters/outbound/dynamodb/document-client.ts';
+import { DynamoTimeline } from '../adapters/outbound/dynamodb/dynamo-timeline.ts';
 import { createSecretReader } from '../adapters/outbound/secrets/secrets-manager.ts';
 import { loadConfig } from './config.ts';
 import { createContainer } from './container.ts';
@@ -47,8 +49,12 @@ const testAccounts = testAccountGate(process.env, flags);
 const passwordSignIn = passwordSignInGate(process.env, flags);
 const container = await createContainer(loadConfig(process.env));
 
+const { TIMELINE_TABLE } = process.env;
+/** Only the trigger of the tokens has the table. */
+const signIns = TIMELINE_TABLE ? new DynamoTimeline(createDocumentClient(), TIMELINE_TABLE) : { put: async () => {} };
 const recordAccess = createAccessRecorder(
   container.views,
+  signIns,
   () => new Date(),
   (error) => console.warn(JSON.stringify({ level: 'warn', msg: 'last access not recorded', error: error instanceof Error ? error.name : 'unknown' })),
 );
