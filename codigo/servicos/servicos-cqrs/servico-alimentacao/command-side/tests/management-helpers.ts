@@ -1,6 +1,6 @@
 import type { ProblemDetails } from '@mfp/contracts';
 import type { AuditRecord } from '@mfp/admin-kit/core';
-import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
+import { DEV_CLAIMS_HEADER, LOCAL_WEB_CLIENT, MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, MemoryConnectionStore, devClaims, headerClaims, localOperatorAccounts } from '@mfp/admin-kit/local';
 import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
 import { MemoryBaseCatalogStore } from '../src/adapters/outbound/memory/memory-base-catalog-store.ts';
 import { MemoryBatchFiles, MemoryBatchQueue, MemoryCatalogBatchStore } from '../src/adapters/outbound/memory/memory-catalog-batch-store.ts';
@@ -35,6 +35,7 @@ export const makeManagement = (items: ReadonlyArray<BaseItem> = seedBaseFoods())
       channels: { [LOCAL_WEB_CLIENT]: 'web' },
       calls: new MemoryCallCounter(),
       confirmations: new MemoryConfirmationStore(),
+      connections: new MemoryConnectionStore(),
       trail,
       clock,
       ids,
