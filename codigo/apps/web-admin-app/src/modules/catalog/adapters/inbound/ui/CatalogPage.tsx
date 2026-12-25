@@ -1,26 +1,56 @@
-import { EmptyState } from '@mfp/ui';
-import { useQuery } from '@tanstack/react-query';
-import { useCatalogUseCases } from '../../../di/catalog-dependencies.tsx';
+import { Badge, Button, useSnackbar } from '@mfp/ui';
+import { useState } from 'react';
+import { useCatalogDependencies } from '../../../di/catalog-dependencies.tsx';
+import type { CatalogFilter } from '../../../domain/base-catalog.ts';
+import './catalog.css';
+import { ItemsTab } from './ItemsTab.tsx';
+import { SuggestionsTab } from './SuggestionsTab.tsx';
+import { failureText, numberText, t } from './texts.ts';
+import { useCatalogSize, useExportItems, useSuggestions } from './use-base-catalog.ts';
+
+type Tab = 'items' | 'suggestions';
 
 export function CatalogPage() {
-  const { getCatalogOverview } = useCatalogUseCases();
-  const { data, error, isPending } = useQuery({ queryKey: ['catalog', 'overview'], queryFn: ({ signal }) => getCatalogOverview({ signal }) });
+  const { canChange } = useCatalogDependencies();
+  const [tab, setTab] = useState<Tab>('items');
+  const [filter, setFilter] = useState<CatalogFilter>({ status: 'active' });
+  const size = useCatalogSize();
+  const queue = useSuggestions(undefined).data;
+  const file = useExportItems();
+  const notify = useSnackbar();
+
+  const exportItems = () =>
+    file.mutate(filter, {
+      onSuccess: ({ items }) => notify({ text: t.opsCatalog.exportDone(numberText(items)) }),
+      onError: (error) => notify({ text: failureText(error), tone: 'error', duration: 0 }),
+    });
+  const tabButton = (id: Tab, label: string, badge?: string) => (
+    <button type="button" className="mfp-tabs__tab" role="tab" id={`catalog-${id}-tab`} aria-selected={tab === id} aria-controls={`catalog-${id}`} onClick={() => setTab(id)}>
+      {label} {badge ? <Badge tone="info">{badge}</Badge> : null}
+    </button>
+  );
+  const waiting = queue && queue.suggestions.length > 0 ? `${numberText(queue.suggestions.length)}${queue.nextCursor ? '+' : ''}` : undefined;
 
   return (
-    <section aria-labelledby="catalog-title">
-      <h1 id="catalog-title" className="mfp-text-title">
-        Catálogo base
-      </h1>
-      {isPending ? (
-        <p role="status">Carregando…</p>
-      ) : error ? (
-        <EmptyState role="alert" tone="danger" title="Não foi possível carregar o catálogo" />
-      ) : (
-        <p>
-          {data.foodCount} alimentos, {data.recipeCount} receitas, {data.pendingReviewCount} aguardando revisão.
-        </p>
-      )}
-      <EmptyState title="Curadoria em construção" body="A gestão do catálogo base (RF-BKO-CATBASE) será implementada nas próximas iterações." />
-    </section>
+    <>
+      <header className="admin-head">
+        <div>
+          <p className="mfp-top-bar__overline">{t.opsCatalog.overline(size.data === undefined ? '…' : numberText(size.data))}</p>
+          <h1 className="mfp-text-h1">{t.ops.catalog}</h1>
+        </div>
+        {tab === 'items' ? (
+          <Button variant="text" busy={file.isPending} onClick={exportItems}>
+            {t.opsCatalog.exportResults}
+          </Button>
+        ) : null}
+      </header>
+      <div className="mfp-tabs" role="tablist">
+        {tabButton('items', t.opsCatalog.items)}
+        {canChange ? tabButton('suggestions', t.opsCatalog.suggestions, waiting) : null}
+      </div>
+      <div className="admin-catalog" id={`catalog-${tab}`} role="tabpanel" aria-labelledby={`catalog-${tab}-tab`}>
+        {tab === 'items' ? <ItemsTab filter={filter} onFilter={setFilter} /> : <SuggestionsTab />}
+      </div>
+    </>
   );
 }
