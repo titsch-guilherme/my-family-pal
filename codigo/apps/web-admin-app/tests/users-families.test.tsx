@@ -2,7 +2,7 @@
 // Search and records of users and families (RF-BKO-VISAO) with a simulated management API.
 import { cleanup, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createReasonBook } from '../src/modules/users-families/domain/reason.ts';
 import { expectAccessible, open, operator, problem } from './support.tsx';
 
@@ -606,6 +606,23 @@ describe('Revelar dados sensíveis', () => {
     expect(await screen.findByText(/Visível até/)).toBeTruthy();
     await waitFor(() => expect(button()).toBeTruthy(), { timeout: 2_000 });
     expect(screen.queryByText(/Visível até/)).toBeNull();
+  });
+
+  it('[RF-BKO-VISAO-005] C04 hides the data also when the timer fires before the clock gets there', async () => {
+    const now = Date.now();
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(now);
+    try {
+      await openMember('Marina', granted(now + 300));
+      await reveal();
+      expect(await screen.findByText(/Visível até/)).toBeTruthy();
+      // The timer fires at 300 ms, and the clock still says the time is not over.
+      await new Promise((resolve) => setTimeout(resolve, 400));
+      expect(screen.queryByText(/Visível até/)).toBeTruthy();
+    } finally {
+      clock.mockRestore();
+    }
+    await waitFor(() => expect(button()).toBeTruthy(), { timeout: 2_000 });
+    expect(dataOf('Marina')['Saúde: Objetivo']).toBe(HIDDEN);
   });
 
   it('keeps the dialog open, with the reason, when the reveal fails', async () => {
