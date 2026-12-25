@@ -5,6 +5,9 @@ name: "limpar a busca de Alimentos"
 - extendedWaitUntil:
     visible: "Buscar alimento"
     timeout: 20000
-- tapOn: "Buscar alimento"
+# O toque no fim do campo põe o cursor depois do texto: no meio, um texto comprido ficaria pela metade.
+- tapOn:
+    text: "Buscar alimento"
+    point: "87%,50%"
 - eraseText: 30
 - runFlow: fechar-teclado.yaml
