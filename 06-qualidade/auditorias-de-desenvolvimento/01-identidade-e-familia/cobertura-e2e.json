@@ -2547,6 +2547,14 @@
       "plataforma": "web",
       "situacao": "coberto",
       "jornada": "04-sobre-o-app"
+    },
+    {
+      "rf": "RF-IDF-SOBRE-006",
+      "cenario": "C05",
+      "titulo": "Não encontrou a resposta (decidido em 2026-12-13, IDF-P-19)",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "04-sobre-o-app"
     }
   ]
 }
