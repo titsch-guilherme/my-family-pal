@@ -18,6 +18,11 @@ import com.myfamilypal.feature.menu.domain.MenuStatus
 import com.myfamilypal.feature.menu.domain.RecipeInfo
 import com.myfamilypal.feature.menu.domain.RecipeOption
 import com.myfamilypal.feature.menu.domain.ServingChange
+import com.myfamilypal.feature.menu.domain.ShoppingAmount
+import com.myfamilypal.feature.menu.domain.ShoppingChange
+import com.myfamilypal.feature.menu.domain.ShoppingItem
+import com.myfamilypal.feature.menu.domain.ShoppingList
+import com.myfamilypal.feature.menu.domain.ShoppingMeasure
 import com.myfamilypal.feature.menu.domain.Slot
 import com.myfamilypal.feature.menu.domain.WeeklyMenu
 import java.time.LocalDate
@@ -144,6 +149,32 @@ private fun planWeek(recipes: List<FakeMenuRecipe>, days: List<LocalDate>, lateS
 // lunch and dinner and none for a snack.
 val FAKE_FIRST_MENU_RECIPES = setOf("receita-pao-com-ovos-mexidos", "receita-frango-ao-curry-com-arroz", "receita-arroz-com-frango-grelhado", "receita-salada-de-grao-de-bico")
 
+private fun written(itemId: String, text: String, checkedAt: String? = null) = ShoppingItem.Written(itemId, text, checkedAt)
+private fun fromMenu(foodId: String, name: String, value: Double, liquid: Boolean = false, measure: ShoppingMeasure? = null) =
+    ShoppingItem.FromMenu(foodId, foodId, name, ShoppingAmount(value, liquid, measure))
+
+/** The family's list of the prototype ListaDeCompras: what the approved week needs, and two written items. */
+val FAKE_SHOPPING = ShoppingList(
+    ready = true,
+    toBuy = listOf(
+        written("parmesao", "Parmesão"),
+        written("papel-toalha", "Papel-toalha"),
+        fromMenu("cebola", "Cebola", 262.5, measure = ShoppingMeasure(1.75, "medida-grande", "large")),
+        fromMenu("arroz-branco-cru", "Arroz branco cru", 323.75),
+        fromMenu("creme-de-leite", "Creme de leite", 350.0),
+        fromMenu("peito-de-frango", "Peito de frango", 875.0),
+        fromMenu("azeite", "Azeite", 23.33),
+        fromMenu("curry-em-po", "Curry em pó", 14.0),
+        fromMenu("leite-de-coco", "Leite de coco", 350.0, liquid = true),
+    ),
+    checked = listOf(
+        written("ovos", "Ovos", "2026-12-12T15:00:00Z"),
+        written("limao", "Limão", "2026-12-12T14:00:00Z"),
+        written("extrato-de-baunilha", "Extrato de baunilha", "2026-12-12T13:00:00Z"),
+        written("tortilha", "Tortilha", "2026-12-12T12:00:00Z"),
+    ),
+)
+
 class FakeMenuState(val persona: FakeMenuPersona = FakeMenuPersona.Adult) {
     var recipes: List<FakeMenuRecipe> = when (persona) {
         FakeMenuPersona.EmptyFamily -> emptyList()
@@ -170,6 +201,10 @@ class FakeMenuState(val persona: FakeMenuPersona = FakeMenuPersona.Adult) {
             week(LocalDate.of(2026, 12, 7), "cardapio-2026-12-07"),
         ).associateBy { it.weekStart }
     }
+    var shopping: ShoppingList = if (persona == FakeMenuPersona.EmptyFamily || persona == FakeMenuPersona.FirstMenu) ShoppingList() else FAKE_SHOPPING
+
+    /** The list before the last removal or clearing, which "Desfazer" brings back. */
+    var shoppingBefore: ShoppingList? = null
     var seq = 0
 
     /** When set, every call fails with it (load error states). */
@@ -185,7 +220,7 @@ class FakeMenuGateway(val state: FakeMenuState = FakeMenuState()) : MenuGateway 
     private fun refuse(code: String): Nothing = throw Refused(
         when (code) {
             "adult-required" -> MfpError.Forbidden(code)
-            "menu-not-found", "meal-not-found", "recipe-not-found" -> MfpError.NotFound(code)
+            "menu-not-found", "meal-not-found", "recipe-not-found", "shopping-item-not-found" -> MfpError.NotFound(code)
             "menu-exists", "already-approved" -> MfpError.Conflict(code)
             else -> MfpError.Validation(code = code)
         },
@@ -320,6 +355,53 @@ class FakeMenuGateway(val state: FakeMenuState = FakeMenuState()) : MenuGateway 
     override suspend fun dismissSetupGuide(familyId: String) = call {
         adult()
         state.guideDismissed = state.guideDismissed + "guilherme"
+    }
+
+    // The shopping list: any member with an account changes it (RN-ALI-COMPRAS-013).
+
+    private fun shoppingItem(itemId: String) {
+        if ((state.shopping.toBuy + state.shopping.checked).none { it.itemId == itemId }) refuse("shopping-item-not-found")
+    }
+
+    override suspend fun getShoppingList(familyId: String) = call { state.shopping }
+
+    override suspend fun prepareShoppingList(familyId: String) = call { state.shopping = state.shopping.copy(ready = true) }
+
+    override suspend fun addShoppingItems(familyId: String, texts: List<String>) = call {
+        if (state.shopping.toBuy.size + texts.size > ShoppingList.MAX_TO_BUY) refuse("shopping-list-full")
+        val items = texts.map { written("item-${++state.seq}", it) }
+        state.shopping = state.shopping.withAdded(items)
+        items.map { it.itemId }
+    }
+
+    override suspend fun updateShoppingItem(familyId: String, itemId: String, change: ShoppingChange) = call {
+        shoppingItem(itemId)
+        state.shopping = when (change) {
+            is ShoppingChange.Text -> state.shopping.withText(itemId, change.text)
+            is ShoppingChange.Place -> state.shopping.withMoved(itemId, change.beforeItemId)
+        }
+    }
+
+    override suspend fun setShoppingItemsChecked(familyId: String, itemIds: List<String>, checked: Boolean) = call {
+        itemIds.forEach(::shoppingItem)
+        itemIds.forEach { state.shopping = state.shopping.withChecked(it, checked, "${today}T16:10:00Z") }
+    }
+
+    override suspend fun removeShoppingItem(familyId: String, itemId: String) = call {
+        shoppingItem(itemId)
+        state.shoppingBefore = state.shopping
+        state.shopping = state.shopping.without(itemId)
+    }
+
+    override suspend fun clearCheckedShoppingItems(familyId: String) = call {
+        val cleared = state.shopping.checked.map { it.itemId }
+        state.shoppingBefore = state.shopping
+        state.shopping = state.shopping.copy(checked = emptyList())
+        cleared
+    }
+
+    override suspend fun restoreShoppingItems(familyId: String, itemIds: List<String>) = call {
+        state.shopping = state.shoppingBefore ?: state.shopping
     }
 }
 

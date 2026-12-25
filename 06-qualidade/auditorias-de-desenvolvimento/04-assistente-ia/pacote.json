@@ -345,7 +345,7 @@
     "TEXTO:workouts.countExercises": "329ef4ccb79aa551",
     "TEXTO:workouts.countExercisesOne": "3893c1aa21cb16e2",
     "TEXTO:workouts.freeWorkout": "64fd3443f77a5320",
-    "TEXTO:shopping.clear": "f4db59d0a218f031",
+    "TEXTO:shopping.clear": "09e17f8b95ded0c2",
     "TEXTO:assistant.view.people": "b23157557bc1951c",
     "TEXTO:assistant.view.peopleOne": "24b5ed68f6c52975",
     "TEXTO:common.close": "4351bdcbe2a974a9",
@@ -2081,6 +2081,15 @@
       "para": "778f8ffdcc895dd1"
     },
     {
+      "item": "TEXTO:health.unitLb",
+      "classe": "mecanica",
+      "ref": "DIV-348",
+      "em": "2026-12-24T23:53:06",
+      "sha": "aca7ca0a4",
+      "de": "917fb7fa80b16215",
+      "para": "a8bde1eb45d94dff"
+    },
+    {
       "item": "ROTEIRO",
       "classe": "mecanica",
       "ref": "DIV-1523",
@@ -2090,13 +2099,13 @@
       "para": "43b2524291d55bea"
     },
     {
-      "item": "TEXTO:health.unitLb",
+      "item": "TEXTO:shopping.clear",
       "classe": "mecanica",
-      "ref": "DIV-348",
-      "em": "2026-12-24T23:53:06",
-      "sha": "aca7ca0a4",
-      "de": "917fb7fa80b16215",
-      "para": "a8bde1eb45d94dff"
+      "ref": "DIV-1221",
+      "em": "2026-12-25T04:53:16",
+      "sha": "65e776ca2",
+      "de": "f4db59d0a218f031",
+      "para": "09e17f8b95ded0c2"
     }
   ]
 }

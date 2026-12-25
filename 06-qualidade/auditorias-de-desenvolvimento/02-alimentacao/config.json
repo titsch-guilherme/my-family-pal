@@ -2958,6 +2958,133 @@
       "aderencia": 0.9475,
       "regioes": [],
       "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
+    },
+    {
+      "arquivo": "and-cardapio-aprovado-compact-escuro-nativo.png",
+      "decisao": "DEC-1222",
+      "tela": "Cardapio",
+      "estado": "aprovado",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "prototipo_hash": "ea2c7b820db276a5",
+      "aderencia": 0.7302,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0315,
+          "x": 0.513,
+          "y": 0.578,
+          "w": 0.431,
+          "h": 0.161
+        }
+      ]
+    },
+    {
+      "arquivo": "and-cardapio-aprovado-compact-nativo.png",
+      "decisao": "DEC-1222",
+      "tela": "Cardapio",
+      "estado": "aprovado",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo_hash": "ea2c7b820db276a5",
+      "aderencia": 0.7354,
+      "regioes": []
+    },
+    {
+      "arquivo": "and-cardapio-aprovado-expanded-escuro-nativo.png",
+      "decisao": "DEC-1222",
+      "tela": "Cardapio",
+      "estado": "aprovado",
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "prototipo_hash": "ea2c7b820db276a5",
+      "aderencia": 0.7523,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0565,
+          "x": 0.336,
+          "y": 0.49,
+          "w": 0.57,
+          "h": 0.156
+        }
+      ]
+    },
+    {
+      "arquivo": "and-cardapio-aprovado-expanded-nativo.png",
+      "decisao": "DEC-1222",
+      "tela": "Cardapio",
+      "estado": "aprovado",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "prototipo_hash": "ea2c7b820db276a5",
+      "aderencia": 0.7817,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0422,
+          "x": 0.625,
+          "y": 0.656,
+          "w": 0.273,
+          "h": 0.229
+        }
+      ]
+    },
+    {
+      "arquivo": "and-cardapio-aprovado-medium-escuro-nativo.png",
+      "decisao": "DEC-1222",
+      "tela": "Cardapio",
+      "estado": "aprovado",
+      "tamanho": "medium",
+      "tema": "escuro",
+      "prototipo_hash": "ea2c7b820db276a5",
+      "aderencia": 0.7207,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0538,
+          "x": 0.344,
+          "y": 0.675,
+          "w": 0.605,
+          "h": 0.124
+        },
+        {
+          "tipo": "faltando",
+          "area": 0.0477,
+          "x": 0.32,
+          "y": 0.466,
+          "w": 0.629,
+          "h": 0.181
+        }
+      ]
+    },
+    {
+      "arquivo": "and-cardapio-aprovado-medium-nativo.png",
+      "decisao": "DEC-1222",
+      "tela": "Cardapio",
+      "estado": "aprovado",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo_hash": "ea2c7b820db276a5",
+      "aderencia": 0.7435,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0763,
+          "x": 0.261,
+          "y": 0.675,
+          "w": 0.712,
+          "h": 0.266
+        },
+        {
+          "tipo": "tom diferente",
+          "area": 0.0241,
+          "x": 0.32,
+          "y": 0.95,
+          "w": 0.641,
+          "h": 0.048
+        }
+      ]
     }
   ],
   "telas_por_plataforma": [],

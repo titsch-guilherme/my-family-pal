@@ -3,18 +3,21 @@ package com.myfamilypal.feature.menu.adapters.inbound
 import android.content.res.Resources
 import com.myfamilypal.core.common.nutrition.NutritionNames
 import com.myfamilypal.core.common.nutrition.nameOf
+import com.myfamilypal.core.navigation.UnitConversion
 import com.myfamilypal.feature.menu.R
 import com.myfamilypal.feature.menu.domain.FoodServing
 import com.myfamilypal.feature.menu.domain.Macros
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.Member
 import com.myfamilypal.feature.menu.domain.MenuWarning
+import com.myfamilypal.feature.menu.domain.ShoppingAmount
 import java.math.RoundingMode
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.time.format.TextStyle
 import java.time.temporal.ChronoUnit
 import java.util.Locale
+import kotlin.math.ceil
 import kotlin.math.roundToInt
 
 // Words and numbers of the menu screens in the device language (RNF-I18N-001): meal and day names, the week range,
@@ -90,6 +93,12 @@ internal object MenuFormat {
 
     fun servingText(servings: Double) = num(servings)
 
+    /** Portuguese takes the plural from 2 on ("1,5 porção"); English, for anything but 1 (DIV-215, as the web-app). */
+    fun servingUnit(res: Resources, servings: Double): String {
+        val one = if (locale().language == "pt") servings < 2 else servings == 1.0
+        return res.getString(if (one) R.string.nutrition_serving else R.string.nutrition_servings)
+    }
+
     /** One serving of a food of the menu: "1 xícara", "2 fatias", "100 g" (RF-ALI-ALIMENTO-019). */
     fun foodPortion(res: Resources, s: FoodServing): String {
         val q = num(s.quantity)
@@ -100,7 +109,37 @@ internal object MenuFormat {
             ?: NutritionNames.universalMeasures.firstOrNull { it.id == s.measureName }?.name(locale())
         return "$q ${known?.let { lower(it) } ?: s.measureName}"
     }
-    fun servingUnit(res: Resources, servings: Double) = res.getString(if (servings == 1.0) R.string.nutrition_serving else R.string.nutrition_servings)
+
+    /** Plural of a measure in the UI language ("grande" → "grandes", "porção" → "porções"); sizes and compound names stay as they are in en-US. */
+    private fun plural(name: String): String = when {
+        ' ' in name || name.endsWith("s") -> name
+        locale().language == "en" -> if (name in setOf("small", "medium", "large", "custom")) name else "${name}s"
+        name.endsWith("ão") -> name.dropLast(2) + "ões"
+        name.endsWith("r") || name.endsWith("z") -> "${name}es"
+        name.endsWith("l") -> name.dropLast(1) + "is"
+        else -> "${name}s"
+    }
+
+    /** Rounded up to a multiple of [step]; the noise of adding decimals does not count as more. */
+    private fun upTo(value: Double, step: Double) = ceil(value / step - 1e-6) * step
+
+    /**
+     * An amount easy to buy, always rounded up (RN-ALI-COMPRAS-006): "2 grandes", "325 g", "1,4 kg", or "30,9 oz" in the
+     * [us] units of the preferences.
+     */
+    fun shoppingAmount(res: Resources, amount: ShoppingAmount, us: Boolean): String {
+        amount.measure?.let { m ->
+            val quantity = upTo(m.quantity, 1.0)
+            val name = NutritionNames.measureKinds.firstOrNull { it.id == m.measureName }?.let { lower(it.name(locale())) } ?: m.measureName
+            return "${num(quantity)} ${if (quantity == 1.0) name else plural(name)}"
+        }
+        if (us) {
+            val shown = UnitConversion.fromSi(amount.value, if (amount.liquid) UnitConversion.Shown.FlOz else UnitConversion.Shown.Oz)
+            return "${num(upTo(shown, 0.1), 1)} ${res.getString(if (amount.liquid) R.string.nutrition_unit_fl_oz else R.string.nutrition_unit_oz)}"
+        }
+        val rounded = upTo(amount.value, 5.0)
+        return if (rounded < 1000) "${num(rounded)} ${if (amount.liquid) "mL" else "g"}" else "${num(upTo(amount.value / 1000, 0.01))} ${if (amount.liquid) "L" else "kg"}"
+    }
 
     /** Share of the calories of protein, carbs and fat (the meal card's bar). */
     data class Shares(val protein: Int, val carbs: Int, val fat: Int)

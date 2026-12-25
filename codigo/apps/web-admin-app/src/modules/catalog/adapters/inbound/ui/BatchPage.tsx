@@ -115,7 +115,8 @@ function useAppliedNotice(batch: CatalogBatch | undefined) {
   const before = useRef<BatchState>(undefined);
   useEffect(() => {
     if (!batch) return;
-    if (before.current === 'applying' && batch.state === 'applied') {
+    // A small batch may end before the page ever sees it being applied.
+    if (before.current !== undefined && before.current !== 'applied' && batch.state === 'applied') {
       void refreshItems();
       // An inverse batch has no undo, and its page already says that it was applied.
       if (batch.undoUntil) notify({ text: t.opsBatch.appliedDone(batch.id, numberText(batch.counts.applied), dateText(batch.undoUntil)) });

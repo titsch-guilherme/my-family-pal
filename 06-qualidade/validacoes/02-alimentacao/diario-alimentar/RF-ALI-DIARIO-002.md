@@ -79,6 +79,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Dia futuro sem cardápio | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-002.test.tsx` | Local (Vitest) | E2 | passou |
 | C06 Deslizar para mudar o dia (decidido em 2026-12-16, DEC-526) | and, ios |  |  |  |  |  |
 | C06 Deslizar para mudar o dia (decidido em 2026-12-16, DEC-526) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario002Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C06 Deslizar para mudar o dia (decidido em 2026-12-16, DEC-526) | web | N/A | N/A — o gesto é só dos apps (tabela de casos de teste); no web, as setas e a data mudam o dia | — | — | — |
 
 ## 2. Execuções
 

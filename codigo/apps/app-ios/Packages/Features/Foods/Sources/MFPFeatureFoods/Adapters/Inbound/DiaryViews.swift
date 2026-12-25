@@ -325,6 +325,10 @@ struct DaySummary: View {
     var body: some View {
         let n = DiaryFmt.summaryNumbers(diary.targets, diary.totals)
         let consumedLabel = diary.estimated ? T.diaryEstimated : T.diaryConsumed
+        let macros = DiaryFmt.macroLines(diary.targets, diary.totals).map { m in
+            MfpEnergyMacro(m.kind, label: m.label, text: "\(DiaryFmt.kcal(m.consumed)) / \(DiaryFmt.kcal(m.target)) g", percent: m.percent,
+                           description: T.diaryMacroOf(m.label, DiaryFmt.kcal(m.consumed), DiaryFmt.kcal(m.target)), short: String(m.label.prefix(1)))
+        }
         if let target = n.target {
             let remaining = n.remaining ?? 0
             MfpEnergySummary(
@@ -337,12 +341,15 @@ struct DaySummary: View {
                     : T.diaryConsumedOf(DiaryFmt.kcal(n.consumed), DiaryFmt.kcal(target)),
                 sides: (left: (consumedLabel, DiaryFmt.kcal(n.consumed)), right: (T.diaryTarget, DiaryFmt.kcal(target))),
                 over: n.over,
-                macros: DiaryFmt.macroLines(diary.targets, diary.totals).map { m in
-                    MfpEnergyMacro(m.kind, label: m.label, text: "\(DiaryFmt.kcal(m.consumed)) / \(DiaryFmt.kcal(m.target)) g", percent: m.percent,
-                                   description: T.diaryMacroOf(m.label, DiaryFmt.kcal(m.consumed), DiaryFmt.kcal(m.target)), short: String(m.label.prefix(1)))
-                }
+                macros: macros
             ) {
                 MfpButton(T.diaryAdjustTarget, variant: .text, glyph: FoodGlyph.edit, fullWidth: false, action: onTargets)
+            }
+        } else if DiaryFmt.hasTarget(diary.targets) {
+            // A target with some macros and no calories: what is left per macro, no calorie ring (RN-ALI-DIARIO-003, DIV-1307).
+            MfpEnergySummary(label: T.diaryDaySummary, progress: 0, centerLabel: consumedLabel, centerValue: DiaryFmt.kcal(n.consumed),
+                             centerUnit: day.date == day.today ? T.diaryKcalToday : "kcal", macros: macros) {
+                MfpButton(T.diaryAdjustTarget, variant: .text, size: .small, fullWidth: false, action: onTargets)
             }
         } else {
             MfpEnergySummary(label: T.diaryDaySummary, progress: 0, centerLabel: consumedLabel, centerValue: DiaryFmt.kcal(n.consumed),
@@ -628,9 +635,8 @@ private func nutrientRows(_ sums: [NutrientSum], _ totals: Macros) -> [MfpNutrit
     return rows
 }
 
-/// The notes under the starred values: how many items lack the data, per nutrient (RN-ALI-DIARIO-013, DIV-199). When all
-/// starred nutrients lack it in the same number of items, one note ("1 item", "2 itens"); otherwise one line per count,
-/// naming its nutrients ("1 item sem fibras, gordura saturada e sódio", "2 itens sem açúcares"), as the web.
+/// The notes under the starred values: how many items lack the data, per nutrient (RN-ALI-DIARIO-013, DIV-199, DIV-1302).
+/// One note when all starred nutrients lack it in the same number of items; otherwise one per count, with its nutrients.
 func partialNotes(_ sums: [NutrientSum]) -> [String] {
     let counts = Set(sums.map(\.missing).filter { $0 > 0 }).sorted()
     if counts.count == 1 { return [counts[0] == 1 ? T.diaryPartialItems("1") : T.diaryPartialItemsMany(String(counts[0]))] }

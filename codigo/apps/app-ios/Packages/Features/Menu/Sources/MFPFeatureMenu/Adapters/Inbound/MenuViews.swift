@@ -195,6 +195,7 @@ struct MenuWeekView: View {
         MfpCluster(spacing: MfpSpace.s2) {
             ForEach(MenuRules.weekDays(s.weekStart), id: \.self) { d in MfpChip(MFmt.dayChip(d), selected: d == s.day, check: false) { model.selectDay(d) } }
         }
+        .accessibilityElement(children: .contain) // without it the label replaces the chips (DIV-1308)
         .accessibilityLabel(T.menuDay)
         if s.past {
             // A past week is for consulting what was served: the day chips and the meals, without the coverage or adjusting
@@ -243,8 +244,7 @@ struct MenuWeekView: View {
                     switch model.pastWeeks {
                     case .loading: MenuLoading(shape: .list)
                     case .failed: Note(T.commonLoadError).padding(.horizontal, MfpSpace.s4)
-                    case .ready(let all):
-                        let weeks = all
+                    case .ready(let weeks):
                         if weeks.isEmpty { Note(T.menuNoPastWeeks).padding(.horizontal, MfpSpace.s4) }
                         ForEach(weeks, id: \.menuId) { w in
                             Button { Task { show(await model.repeatWeek(source: w.weekStart, target: s.weekStart, replaceExisting: false)) } } label: {
