@@ -305,8 +305,9 @@ export function validateFoodForm(form: FoodForm): { errors: FormErrors; input?: 
 }
 
 /** Form filled from a family food (edit, RF-ALI-ALIMENTO-006): always per 100. */
-export const formFromFood = (food: FoodDetail): FoodForm => {
-  const text = (n: number) => String(n).replace('.', ',');
+export const formFromFood = (food: FoodDetail, decimal: ',' | '.'): FoodForm => {
+  // The decimal mark of the language: "1,125" would be read as a thousand in English (DEC-2011).
+  const text = (n: number) => String(n).replace('.', decimal);
   return {
     ...emptyForm(food.barcode ?? ''),
     name: food.name,
