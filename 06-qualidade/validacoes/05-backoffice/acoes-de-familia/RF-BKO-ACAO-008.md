@@ -52,7 +52,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Sem desfazer | id-fam, admin |  |  |  |  |  |
 | C01 Excluir conta | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-008.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Único administrador com outros adultos | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-008.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Sem desfazer | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-008.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Sem desfazer | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-008.test.ts` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -61,6 +61,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `e8be04cf` | Local (Vitest) | passou | PR da exclusão de conta pelo backoffice; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-25 | `cb9f35e9` | Local (Vitest) | passou | PR das pendências das revisões; a trilha diz quando a família foi excluída junto |
 
 ## 3. RNF verificados junto
 

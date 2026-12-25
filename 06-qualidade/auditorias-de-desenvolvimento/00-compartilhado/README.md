@@ -11,7 +11,7 @@ Gerado por `auditoria_dev.py auditar 00-compartilhado` (não edite à mão). Pro
 
 | Data | Commit | RFs completos | Cenários ok | Capturas | Relatório |
 |---|---|---|---|---|---|
-| 2026-12-24 | `2b5ecf24a` | 0/18 | 86/88 | 171 | [2026-12-24-auditoria-dev.html](2026-12-24-auditoria-dev.html) |
+| 2026-12-24 | `f3ff38f04` | 0/18 | 86/88 | 171 | [2026-12-24-auditoria-dev.html](2026-12-24-auditoria-dev.html) |
 | 2026-12-23 | `111c9d673` | 0/18 | 86/88 | 167 | [2026-12-23-auditoria-dev.html](2026-12-23-auditoria-dev.html) |
 | 2026-12-22 | `3ddd80ce2` | 0/18 | 86/88 | 167 | [2026-12-22-auditoria-dev.html](2026-12-22-auditoria-dev.html) |
 | 2026-12-20 | `317968d33` | 0/18 | 86/88 | 167 | [2026-12-20-auditoria-dev.html](2026-12-20-auditoria-dev.html) |

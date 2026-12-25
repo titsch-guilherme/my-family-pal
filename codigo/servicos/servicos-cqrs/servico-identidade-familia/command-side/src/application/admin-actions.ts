@@ -1,6 +1,6 @@
 import type { AdminCommandOutput, AuditChange, AuditTarget, Reason, Session, TwoStepCommand } from '@mfp/admin-kit/core';
 import { Draft } from '../domain/draft.ts';
-import { activeAdults, type MemberRole } from '../domain/model.ts';
+import { activeAdults, type Family, type MemberRole } from '../domain/model.ts';
 import * as rules from '../domain/operator-rules.ts';
 import type { AccessLog } from '../ports/access-log.ts';
 import type { Snapshot } from '../ports/identity-repository.ts';
@@ -63,6 +63,10 @@ const invited = ({ inviteId }: InviteBody, before: Snapshot): Target => {
   const invite = before.family?.invites.find((i) => i.inviteId === inviteId);
   return { type: 'member', id: invite?.targetMemberId ?? inviteId, label: invite?.invitedName ?? inviteId };
 };
+
+/** The family of the only adult goes with the account. */
+const endsWithAccount = (home: Family): boolean => activeAdults(home).length === 1;
+const familyDeleted = ({ familyId }: Family): AuditChange[] => [{ field: 'family', before: 'active', after: 'deleted' }, { field: 'familyId', before: null, after: familyId }];
 
 /** Actions of the operators on accounts and families. The preview applies the same rules as the execution, without saving. */
 export const createAdminActions = (deps: AdminActionDeps) => {
@@ -172,12 +176,13 @@ export const createAdminActions = (deps: AdminActionDeps) => {
       withFamily: true,
       target: user,
       effect: (name, _body, { family: home }) =>
-        home && activeAdults(home).length === 1
+        home && endsWithAccount(home)
           ? `A conta de ${name} e a família ${home.name}, que fica sem adultos, são excluídas com todos os dados. Esta ação não pode ser desfeita.`
           : `A conta de ${name} e os dados pessoais são excluídos. Esta ação não pode ser desfeita.`,
-      async outcome({ privacyRequest }) {
+      async outcome({ userId, privacyRequest }) {
+        const { family: home } = await loadSnapshot(repo, userId, undefined);
         const request = Object.entries(privacyRequest).map(([field, after]) => ({ field: `privacyRequest.${field}`, before: null, after }));
-        return { result: {}, changes: [{ field: 'account', before: 'active', after: 'deleted' }, ...request] };
+        return { result: {}, changes: [{ field: 'account', before: 'active', after: 'deleted' }, ...(home && endsWithAccount(home) ? familyDeleted(home) : []), ...request] };
       },
     }),
   };

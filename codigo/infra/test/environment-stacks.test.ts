@@ -50,6 +50,12 @@ const synthEnv = (env: 'dev' | 'prod'): StackTemplate[] => {
     }));
 };
 
+/** Where a template has a `null`, as `stack/logical id/property/…`. */
+const nullsIn = (value: unknown, path: string): string[] => {
+  if (value === null) return [path];
+  return typeof value === 'object' ? Object.entries(value).flatMap(([key, inner]) => nullsIn(inner, `${path}/${key}`)) : [];
+};
+
 const ofType = (stack: StackTemplate, type: string) => Object.entries(stack.resources).filter(([, r]) => r.Type === type);
 const statements = (stack: StackTemplate) =>
   ofType(stack, 'AWS::IAM::Policy').flatMap(([id, r]) =>
@@ -109,6 +115,10 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
       'svc-saude',
       'svc-tarefas-e-calendario',
     ]);
+  });
+
+  it('has no null in a template: the synth takes it, and CloudFormation refuses the whole stack', () => {
+    expect(stacks.flatMap(({ name, resources }) => nullsIn(resources, name))).toEqual([]);
   });
 
   it('puts Resource "*" only on actions with no resource-level permission (lib/nag.ts)', () => {
@@ -280,7 +290,7 @@ describe.each(['dev', 'prod'] as const)('environment app %s', (env) => {
     const operators = onTable.filter(({ id }) => id.startsWith('Admin'));
     for (const statement of operators) {
       if (JSON.stringify(statement.Resource).includes('/index/')) expect(JSON.stringify(statement.Resource)).toContain('/index/byMonth');
-      else expect(keys(statement)).toMatch(/^\{"ForAllValues:StringLike":\{"dynamodb:LeadingKeys":\["SETTINGS\*"(,"USAGE#CUTS")?(,"IDEMPOTENCY#\*")?\]\}\}$/);
+      else expect(keys(statement)).toMatch(/^\{"ForAllValues:StringLike":\{"dynamodb:LeadingKeys":\["SETTINGS\*"(,"USAGE#CUTS","USAGE#SIGNALS")?(,"IDEMPOTENCY#\*")?\]\}\}$/);
     }
     const writers = operators.filter((s) => actions(s).some((a) => a !== 'dynamodb:GetItem' && a !== 'dynamodb:Query'));
     expect(writers.map(({ id }) => id)).toEqual([expect.stringMatching(/^AdminCommand/)]);

@@ -1,0 +1,35 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "05-backoffice",
+  "rodada": "2026-12-24-r41",
+  "gerado_em": "2026-12-24T23:11:15",
+  "exportado_em": "2026-12-25T01:29:35Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat do projeto em 2026-12-25 01:29 UTC (\"Todas as revisões aprovadas\"), com a r41 pendente no cartão da thread \"Implementar o uso do assistente no backoffice\".",
+  "itens": {
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "28c7ce7f77032151",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "ART:dados-de-exemplo": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "078d6c0e07dec1df",
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos"
+    },
+    "TELA:backoffice/FichaFamilia": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e7793ee377bb9fc8",
+      "tipo": "TELA",
+      "id": "backoffice/FichaFamilia",
+      "titulo": "4. Ficha da família"
+    }
+  }
+}

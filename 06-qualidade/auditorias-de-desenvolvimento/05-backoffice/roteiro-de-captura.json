@@ -643,7 +643,17 @@
         "web"
       ],
       "web": {
-        "rota": "sign-in?state=primeiroAcesso",
+        "rota": "",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "no-passkey"
+            }
+          },
+          {
+            "ir": "/"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
@@ -655,9 +665,11 @@
       "tela": "Entrar",
       "estado": "recuperar",
       "rfs": [
+        "RF-BKO-ACESSO-002",
         "RF-BKO-ACESSO-008"
       ],
       "criterios": [
+        "RF-BKO-ACESSO-002:C03",
         "RF-BKO-ACESSO-008:C02",
         "RF-BKO-ACESSO-008:C03"
       ],
@@ -906,7 +918,8 @@
       "estado": "ficha",
       "rfs": [
         "RF-BKO-USOIA-005",
-        "RF-BKO-VISAO-003"
+        "RF-BKO-VISAO-003",
+        "RF-BKO-VISAO-006"
       ],
       "criterios": [
         "RF-BKO-VISAO-003:C01",
@@ -961,11 +974,42 @@
       "prototipo_ocultar": [
         ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".bko-head > .bko-row",
-        ".bko-col:first-child > .bko-row",
-        ".bko-col:first-child > .mfp-card > .mfp-data-table__wrap",
-        ".bko-col:first-child > .mfp-card .mfp-button--secondary",
-        ".bko-col:first-child > .mfp-card > .mfp-text-body-sm",
-        ".bko-col:nth-child(2) > .mfp-card:nth-child(n+2)"
+        ".bko-col:first-child > .bko-row"
+      ]
+    },
+    {
+      "id": "bko-ficha-familia-motivo",
+      "tela": "FichaFamilia",
+      "estado": "motivo",
+      "rfs": [
+        "RF-BKO-VISAO-003"
+      ],
+      "criterios": [],
+      "descricao": "Abrir a ficha da família: motivo",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/fam_7Q2K",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "desfocar": true
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]"
       ]
     },
     {
@@ -1035,11 +1079,7 @@
       "prototipo_ocultar": [
         ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".bko-head > .bko-row",
-        ".bko-col:first-child > .bko-row",
-        ".bko-col:first-child > .mfp-card > .mfp-data-table__wrap",
-        ".bko-col:first-child > .mfp-card .mfp-button--secondary",
-        ".bko-col:first-child > .mfp-card > .mfp-text-body-sm",
-        ".bko-col:nth-child(2) > .mfp-card:nth-child(n+2)"
+        ".bko-col:first-child > .bko-row"
       ]
     },
     {
@@ -1061,12 +1101,55 @@
         "web"
       ],
       "web": {
-        "rota": "families/fam_7Q2K?state=membro",
+        "rota": "families/users/usr_M4R1",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "clicar": {
+              "texto": "Família de Guilherme",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Membros (5)"
+          },
+          {
+            "esperar": "Alimentos próprios"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head > .bko-row",
+        ".bko-col:first-child > .bko-row"
+      ]
     },
     {
       "id": "bko-ficha-familia-revelar",
@@ -1083,12 +1166,62 @@
         "web"
       ],
       "web": {
-        "rota": "families/fam_7Q2K?state=revelar",
+        "rota": "families/users/usr_M4R1",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "clicar": {
+              "texto": "Família de Guilherme",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Membros (5)"
+          },
+          {
+            "clicar": {
+              "texto": "Revelar dados sensíveis",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Revelar por 30 min"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head > .bko-row",
+        ".bko-col:first-child > .bko-row"
+      ]
     },
     {
       "id": "bko-ficha-familia-revelado",
@@ -1103,12 +1236,72 @@
         "web"
       ],
       "web": {
-        "rota": "families/fam_7Q2K?state=revelado",
+        "rota": "families/users/usr_M4R1",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "clicar": {
+              "texto": "Família de Guilherme",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Membros (5)"
+          },
+          {
+            "clicar": {
+              "texto": "Revelar dados sensíveis",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Revelar por 30 min"
+          },
+          {
+            "clicar": {
+              "texto": "Revelar por 30 min",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Peso: 64,2 kg em 10/12/2026"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head > .bko-row",
+        ".bko-col:first-child > .bko-row"
+      ]
     },
     {
       "id": "bko-ficha-familia-dependente",
@@ -1164,7 +1357,10 @@
             }
           },
           {
-            "esperar": "Dado de dependente"
+            "esperar": "Dados de Lia"
+          },
+          {
+            "esperar": "Alimentos próprios"
           },
           {
             "desfocar": true
@@ -1181,10 +1377,7 @@
       "prototipo_ocultar": [
         ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".bko-head > .bko-row",
-        ".bko-col:first-child > .bko-row",
-        ".bko-col:first-child > .mfp-card > .mfp-data-table__wrap",
-        ".bko-col:first-child > .mfp-card > .mfp-card__actions",
-        ".bko-col:nth-child(2) > .mfp-card:nth-child(n+2)"
+        ".bko-col:first-child > .bko-row"
       ]
     },
     {
@@ -1207,7 +1400,8 @@
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": []
     },
     {
       "id": "bko-ficha-familia-bloqueada",
@@ -1229,7 +1423,8 @@
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": []
     },
     {
       "id": "bko-ficha-familia-promover",
@@ -1251,7 +1446,8 @@
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": []
     },
     {
       "id": "bko-ficha-familia-promovida",
@@ -1275,7 +1471,8 @@
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": []
     },
     {
       "id": "bko-ficha-familia-cancelar-convite",
@@ -1297,7 +1494,8 @@
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": []
     },
     {
       "id": "bko-ficha-familia-remover",
@@ -1320,7 +1518,8 @@
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": []
     },
     {
       "id": "bko-ficha-familia-excecao-teto",
@@ -1337,12 +1536,88 @@
         "web"
       ],
       "web": {
-        "rota": "families/fam_7Q2K?state=excecaoTeto",
+        "rota": "families/users/usr_M4R1",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "clicar": {
+              "texto": "Família de Guilherme",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Membros (5)"
+          },
+          {
+            "clicar": {
+              "texto": "Definir exceção de teto",
+              "exato": true
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Teto mensal",
+              "valor": "6,00"
+            }
+          },
+          {
+            "clicar": "Até"
+          },
+          {
+            "clicar": {
+              "texto": "Digitar",
+              "exato": true
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Até",
+              "valor": "31/01/2027"
+            }
+          },
+          {
+            "tecla": "Enter"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821: família em teste do modo treino"
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head > .bko-row",
+        ".bko-col:first-child > .bko-row"
+      ]
     },
     {
       "id": "bko-ficha-familia-com-excecao",
@@ -1352,19 +1627,104 @@
         "RF-BKO-USOIA-003"
       ],
       "criterios": [
-        "RF-BKO-USOIA-003:C03"
+        "RF-BKO-USOIA-003:C01"
       ],
       "descricao": "Família com exceção de teto",
       "plataformas": [
         "web"
       ],
       "web": {
-        "rota": "families/fam_7Q2K?state=comExcecao",
+        "rota": "families/users/usr_M4R1",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "clicar": {
+              "texto": "Família de Guilherme",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Membros (5)"
+          },
+          {
+            "clicar": {
+              "texto": "Definir exceção de teto",
+              "exato": true
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Teto mensal",
+              "valor": "6,00"
+            }
+          },
+          {
+            "clicar": "Até"
+          },
+          {
+            "clicar": {
+              "texto": "Digitar",
+              "exato": true
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Até",
+              "valor": "31/01/2027"
+            }
+          },
+          {
+            "tecla": "Enter"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821: família em teste do modo treino"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar exceção",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Exceção salva"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head > .bko-row",
+        ".bko-col:first-child > .bko-row"
+      ]
     },
     {
       "id": "bko-ficha-familia-leitura",
@@ -1381,12 +1741,63 @@
         "web"
       ],
       "web": {
-        "rota": "families/fam_7Q2K?state=leitura",
+        "rota": "",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "read-only"
+            }
+          },
+          {
+            "ir": "families/users/usr_M4R1"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "clicar": {
+              "texto": "Família de Guilherme",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Membros (5)"
+          },
+          {
+            "esperar": "Alimentos próprios"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head > .bko-row",
+        ".bko-col:first-child > .bko-row"
+      ]
     },
     {
       "id": "bko-ficha-familia-pausar-assistente",
@@ -1403,12 +1814,82 @@
         "web"
       ],
       "web": {
-        "rota": "families/fam_7Q2K?state=pausarAssistente",
+        "rota": "families/users/usr_M4R1",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "clicar": {
+              "texto": "Família de Guilherme",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Membros (5)"
+          },
+          {
+            "clicar": {
+              "texto": "Pausar",
+              "exato": true
+            }
+          },
+          {
+            "clicar": "Até"
+          },
+          {
+            "clicar": {
+              "texto": "Digitar",
+              "exato": true
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Até",
+              "valor": "31/12/2026"
+            }
+          },
+          {
+            "tecla": "Enter"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "caso 4907: pedidos em série recusados pelo serviço"
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head > .bko-row",
+        ".bko-col:first-child > .bko-row"
+      ]
     },
     {
       "id": "bko-ficha-familia-assistente-pausado",
@@ -1423,12 +1904,92 @@
         "web"
       ],
       "web": {
-        "rota": "families/fam_7Q2K?state=assistentePausado",
+        "rota": "families/users/usr_M4R1",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "clicar": {
+              "texto": "Família de Guilherme",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Membros (5)"
+          },
+          {
+            "clicar": {
+              "texto": "Pausar",
+              "exato": true
+            }
+          },
+          {
+            "clicar": "Até"
+          },
+          {
+            "clicar": {
+              "texto": "Digitar",
+              "exato": true
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Até",
+              "valor": "31/12/2026"
+            }
+          },
+          {
+            "tecla": "Enter"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "caso 4907: pedidos em série recusados pelo serviço"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Pausar",
+              "exato": true,
+              "ultimo": true
+            }
+          },
+          {
+            "esperar": "Assistente pausado até"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head > .bko-row",
+        ".bko-col:first-child > .bko-row"
+      ]
     },
     {
       "id": "bko-ficha-familia-pausa-pessoa",
@@ -1445,12 +2006,77 @@
         "web"
       ],
       "web": {
-        "rota": "families/fam_7Q2K?state=pausaPessoa",
+        "rota": "families/users/usr_M4R1",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "clicar": {
+              "texto": "Família de Guilherme",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Membros (5)"
+          },
+          {
+            "clicar": {
+              "texto": "Pausar",
+              "exato": true
+            }
+          },
+          {
+            "clicar": "Só Guilherme"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "conta em análise (caso 4911)"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Pausar",
+              "exato": true,
+              "ultimo": true
+            }
+          },
+          {
+            "esperar": "Assistente de Guilherme"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head > .bko-row",
+        ".bko-col:first-child > .bko-row"
+      ]
     },
     {
       "id": "bko-ficha-familia-retomar-assistente",
@@ -1467,12 +2093,104 @@
         "web"
       ],
       "web": {
-        "rota": "families/fam_7Q2K?state=retomarAssistente",
+        "rota": "families/users/usr_M4R1",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "clicar": {
+              "texto": "Família de Guilherme",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Membros (5)"
+          },
+          {
+            "clicar": {
+              "texto": "Pausar",
+              "exato": true
+            }
+          },
+          {
+            "clicar": "Até"
+          },
+          {
+            "clicar": {
+              "texto": "Digitar",
+              "exato": true
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Até",
+              "valor": "31/12/2026"
+            }
+          },
+          {
+            "tecla": "Enter"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "caso 4907: pedidos em série recusados pelo serviço"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Pausar",
+              "exato": true,
+              "ultimo": true
+            }
+          },
+          {
+            "esperar": "Assistente pausado até"
+          },
+          {
+            "clicar": {
+              "texto": "Retomar",
+              "exato": true
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "caso 4907: resolvido com a família"
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head > .bko-row",
+        ".bko-col:first-child > .bko-row"
+      ]
     },
     {
       "id": "bko-ficha-familia-pausa-suporte",
@@ -1491,12 +2209,694 @@
         "web"
       ],
       "web": {
-        "rota": "families/fam_7Q2K?state=pausaSuporte",
+        "rota": "families/users/usr_M4R1",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "clicar": {
+              "texto": "Família de Guilherme",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Membros (5)"
+          },
+          {
+            "clicar": {
+              "texto": "Pausar",
+              "exato": true
+            }
+          },
+          {
+            "clicar": "Até"
+          },
+          {
+            "clicar": {
+              "texto": "Digitar",
+              "exato": true
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Até",
+              "valor": "31/12/2026"
+            }
+          },
+          {
+            "tecla": "Enter"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "caso 4907: pedidos em série recusados pelo serviço"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Pausar",
+              "exato": true,
+              "ultimo": true
+            }
+          },
+          {
+            "esperar": "Assistente pausado até"
+          },
+          {
+            "sessao": {
+              "mfp.fake.operator-access": "support"
+            }
+          },
+          {
+            "ir": "families/users/usr_M4R1"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "clicar": {
+              "texto": "Família de Guilherme",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Membros (5)"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head > .bko-row",
+        ".bko-col:first-child > .bko-row"
+      ]
+    },
+    {
+      "id": "bko-ficha-familia-excecao-sem-data",
+      "tela": "FichaFamilia",
+      "estado": "excecaoSemData",
+      "rfs": [
+        "RF-BKO-USOIA-003"
+      ],
+      "criterios": [],
+      "descricao": "Família com exceção sem data final",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/users/usr_M4R1",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "clicar": {
+              "texto": "Família de Guilherme",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Membros (5)"
+          },
+          {
+            "clicar": {
+              "texto": "Definir exceção de teto",
+              "exato": true
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Teto mensal",
+              "valor": "6,00"
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821: família em teste do modo treino"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar exceção",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Exceção salva"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head > .bko-row",
+        ".bko-col:first-child > .bko-row"
+      ]
+    },
+    {
+      "id": "bko-ficha-familia-remover-excecao",
+      "tela": "FichaFamilia",
+      "estado": "removerExcecao",
+      "rfs": [
+        "RF-BKO-USOIA-003"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-003:C03"
+      ],
+      "descricao": "Remover a exceção de teto",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/users/usr_M4R1",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "clicar": {
+              "texto": "Família de Guilherme",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Membros (5)"
+          },
+          {
+            "clicar": {
+              "texto": "Definir exceção de teto",
+              "exato": true
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Teto mensal",
+              "valor": "6,00"
+            }
+          },
+          {
+            "clicar": "Até"
+          },
+          {
+            "clicar": {
+              "texto": "Digitar",
+              "exato": true
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Até",
+              "valor": "31/01/2027"
+            }
+          },
+          {
+            "tecla": "Enter"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821: família em teste do modo treino"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar exceção",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Exceção salva"
+          },
+          {
+            "clicar": {
+              "texto": "Remover exceção",
+              "exato": true
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821: fim do teste"
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head > .bko-row",
+        ".bko-col:first-child > .bko-row"
+      ]
+    },
+    {
+      "id": "bko-ficha-familia-excecao-removida",
+      "tela": "FichaFamilia",
+      "estado": "excecaoRemovida",
+      "rfs": [
+        "RF-BKO-USOIA-003"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-003:C03"
+      ],
+      "descricao": "Exceção removida",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/users/usr_M4R1",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "clicar": {
+              "texto": "Família de Guilherme",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Membros (5)"
+          },
+          {
+            "clicar": {
+              "texto": "Definir exceção de teto",
+              "exato": true
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Teto mensal",
+              "valor": "6,00"
+            }
+          },
+          {
+            "clicar": "Até"
+          },
+          {
+            "clicar": {
+              "texto": "Digitar",
+              "exato": true
+            }
+          },
+          {
+            "preencher": {
+              "campo": "Até",
+              "valor": "31/01/2027"
+            }
+          },
+          {
+            "tecla": "Enter"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821: família em teste do modo treino"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Salvar exceção",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Exceção salva"
+          },
+          {
+            "clicar": {
+              "texto": "Remover exceção",
+              "exato": true
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Remover exceção",
+              "exato": true,
+              "ultimo": true
+            }
+          },
+          {
+            "esperar": "Exceção removida"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head > .bko-row",
+        ".bko-col:first-child > .bko-row"
+      ]
+    },
+    {
+      "id": "bko-ficha-familia-duas-pausas",
+      "tela": "FichaFamilia",
+      "estado": "duasPausas",
+      "rfs": [
+        "RF-BKO-USOIA-007"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-007:C02"
+      ],
+      "descricao": "Assistente pausado para duas pessoas",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/users/usr_M4R1",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "clicar": {
+              "texto": "Família de Guilherme",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Membros (5)"
+          },
+          {
+            "clicar": {
+              "texto": "Pausar",
+              "exato": true
+            }
+          },
+          {
+            "clicar": "Só Guilherme"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "conta em análise (caso 4911)"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Pausar",
+              "exato": true,
+              "ultimo": true
+            }
+          },
+          {
+            "esperar": "Assistente de Guilherme"
+          },
+          {
+            "clicar": {
+              "texto": "Pausar",
+              "exato": true
+            }
+          },
+          {
+            "clicar": "Só Marina"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "conta em análise (caso 4911)"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Pausar",
+              "exato": true,
+              "ultimo": true
+            }
+          },
+          {
+            "esperar": "Assistente de Marina"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head > .bko-row",
+        ".bko-col:first-child > .bko-row"
+      ]
+    },
+    {
+      "id": "bko-ficha-familia-retomar-quem",
+      "tela": "FichaFamilia",
+      "estado": "retomarQuem",
+      "rfs": [
+        "RF-BKO-USOIA-007"
+      ],
+      "criterios": [
+        "RF-BKO-USOIA-007:C03"
+      ],
+      "descricao": "Retomar: escolher quem",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/users/usr_M4R1",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "clicar": {
+              "texto": "Família de Guilherme",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Membros (5)"
+          },
+          {
+            "clicar": {
+              "texto": "Pausar",
+              "exato": true
+            }
+          },
+          {
+            "clicar": "Só Guilherme"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "conta em análise (caso 4911)"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Pausar",
+              "exato": true,
+              "ultimo": true
+            }
+          },
+          {
+            "esperar": "Assistente de Guilherme"
+          },
+          {
+            "clicar": {
+              "texto": "Pausar",
+              "exato": true
+            }
+          },
+          {
+            "clicar": "Só Marina"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "conta em análise (caso 4911)"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Pausar",
+              "exato": true,
+              "ultimo": true
+            }
+          },
+          {
+            "esperar": "Assistente de Marina"
+          },
+          {
+            "clicar": {
+              "texto": "Retomar",
+              "exato": true
+            }
+          },
+          {
+            "clicar": "Só Marina"
+          },
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "caso 4907: resolvido com a família"
+            }
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head > .bko-row",
+        ".bko-col:first-child > .bko-row"
+      ]
     },
     {
       "id": "bko-ficha-usuario-ficha",
@@ -1545,7 +2945,6 @@
       "prototipo_ocultar": [
         ".mfp-nav-rail__item[href*=\"Lotes\"]",
         ".bko-head > .bko-row:nth-child(2)",
-        ".mfp-tabs",
         ".bko-col:nth-child(2)"
       ]
     },
@@ -1760,12 +3159,122 @@
         "web"
       ],
       "web": {
-        "rota": "families/users/usr_M4R1?state=linhaDoTempo",
+        "rota": "families/users/usr_M4R1",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "clicar": {
+              "texto": "Linha do tempo",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Entrou na conta"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
         "tamanhos": [
           "expanded",
           "large"
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head > .bko-row:nth-child(2)"
+      ]
+    },
+    {
+      "id": "bko-ficha-usuario-linha-do-tempo-filtrada",
+      "tela": "FichaUsuario",
+      "estado": "linhaDoTempoFiltrada",
+      "rfs": [
+        "RF-BKO-VISAO-006"
+      ],
+      "criterios": [
+        "RF-BKO-VISAO-006:C03"
+      ],
+      "descricao": "Linha do tempo só com conta e acesso",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "families/users/usr_M4R1",
+        "fuso": "America/Sao_Paulo",
+        "passos": [
+          {
+            "preencher": {
+              "campo": "Motivo",
+              "valor": "Caso 4821"
+            }
+          },
+          {
+            "clicar": {
+              "texto": "Abrir ficha",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões ativas"
+          },
+          {
+            "clicar": {
+              "texto": "Linha do tempo",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Entrou na conta"
+          },
+          {
+            "clicar": {
+              "texto": "Conta e acesso",
+              "ultimo": true,
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Sessões encerradas"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": "tudo"
+          }
+        ],
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".bko-head > .bko-row:nth-child(2)"
+      ]
     },
     {
       "id": "bko-ficha-usuario-mcp-nao-liberado",
@@ -2803,9 +4312,7 @@
       },
       "prototipo_ocultar": [
         ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(4)",
-        ".mfp-tabs__tab:nth-child(5)",
         ".mfp-tabs__tab:nth-child(6)"
       ]
     },
@@ -2842,9 +4349,7 @@
       },
       "prototipo_ocultar": [
         ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(4)",
-        ".mfp-tabs__tab:nth-child(5)",
         ".mfp-tabs__tab:nth-child(6)"
       ]
     },
@@ -2900,9 +4405,7 @@
       },
       "prototipo_ocultar": [
         ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(4)",
-        ".mfp-tabs__tab:nth-child(5)",
         ".mfp-tabs__tab:nth-child(6)"
       ]
     },
@@ -2958,9 +4461,7 @@
       },
       "prototipo_ocultar": [
         ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(4)",
-        ".mfp-tabs__tab:nth-child(5)",
         ".mfp-tabs__tab:nth-child(6)"
       ]
     },
@@ -3016,9 +4517,7 @@
       },
       "prototipo_ocultar": [
         ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(4)",
-        ".mfp-tabs__tab:nth-child(5)",
         ".mfp-tabs__tab:nth-child(6)"
       ]
     },
@@ -3082,9 +4581,7 @@
       },
       "prototipo_ocultar": [
         ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(4)",
-        ".mfp-tabs__tab:nth-child(5)",
         ".mfp-tabs__tab:nth-child(6)"
       ]
     },
@@ -3148,9 +4645,7 @@
       },
       "prototipo_ocultar": [
         ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(4)",
-        ".mfp-tabs__tab:nth-child(5)",
         ".mfp-tabs__tab:nth-child(6)"
       ]
     },
@@ -3190,9 +4685,7 @@
       },
       "prototipo_ocultar": [
         ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(4)",
-        ".mfp-tabs__tab:nth-child(5)",
         ".mfp-tabs__tab:nth-child(6)"
       ]
     },
@@ -3223,9 +4716,7 @@
       },
       "prototipo_ocultar": [
         ".mfp-nav-rail__item[href*=\"Lotes\"]",
-        ".mfp-nav-rail__item[href*=\"Trilha\"]",
         ".mfp-tabs__tab:nth-child(4)",
-        ".mfp-tabs__tab:nth-child(5)",
         ".mfp-tabs__tab:nth-child(6)"
       ]
     },
@@ -3301,7 +4792,8 @@
       "tela": "UsoDoAssistente",
       "estado": "pausas",
       "rfs": [
-        "RF-BKO-MCPMEM-003"
+        "RF-BKO-MCPMEM-003",
+        "RF-BKO-USOIA-007"
       ],
       "criterios": [],
       "descricao": "Pausas e alertas",
@@ -3309,12 +4801,22 @@
         "web"
       ],
       "web": {
-        "rota": "assistant-monitoring/pauses?state=pausas",
+        "rota": "assistant-monitoring/pauses",
         "tamanhos": [
           "expanded",
           "large"
+        ],
+        "passos": [
+          {
+            "esperar": "Alertas de segurança"
+          }
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-tabs__tab:nth-child(4)",
+        ".mfp-tabs__tab:nth-child(6)"
+      ]
     },
     {
       "id": "bko-uso-do-assistente-alerta",
@@ -3331,12 +4833,31 @@
         "web"
       ],
       "web": {
-        "rota": "assistant-monitoring/pauses?state=alerta",
+        "rota": "assistant-monitoring/pauses",
         "tamanhos": [
           "expanded",
           "large"
+        ],
+        "passos": [
+          {
+            "esperar": "Alertas de segurança"
+          },
+          {
+            "clicar": {
+              "texto": "Guilherme",
+              "exato": true
+            }
+          },
+          {
+            "esperar": "Só as contagens"
+          }
         ]
-      }
+      },
+      "prototipo_ocultar": [
+        ".mfp-nav-rail__item[href*=\"Lotes\"]",
+        ".mfp-tabs__tab:nth-child(4)",
+        ".mfp-tabs__tab:nth-child(6)"
+      ]
     },
     {
       "id": "bko-uso-do-assistente-confirmacoes",
