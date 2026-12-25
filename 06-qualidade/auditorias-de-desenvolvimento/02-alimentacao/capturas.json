@@ -40600,19 +40600,105 @@
       "tela": "Alimentos",
       "estado": "criarComposto",
       "rfs": [
-        "RF-ALI-ALIMENTO-018"
+        "RF-ALI-ALIMENTO-018",
+        "RF-ALI-ALIMENTO-021"
       ],
       "criterios": [
-        "C01",
-        "C03"
+        "RF-ALI-ALIMENTO-018:C01",
+        "RF-ALI-ALIMENTO-018:C03",
+        "RF-ALI-ALIMENTO-021:C03"
       ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Cadastrar alimento composto pelos ingredientes",
       "roteiro": "alimentos-criar-composto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22837)",
-      "sha": "9b5266fc1c",
-      "capturado_em": "2026-12-25T17:26:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 25040)",
+      "sha": "d5d23a618",
+      "capturado_em": "2026-12-25T20:03:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-criar-composto-erro-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criarCompostoErro",
+      "rfs": [
+        "RF-ALI-ALIMENTO-021"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Alimento composto com número de porções inválido",
+      "roteiro": "alimentos-criar-composto-erro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 25040)",
+      "sha": "d5d23a618",
+      "capturado_em": "2026-12-25T20:05:11",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-criar-composto-erro-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criarCompostoErro",
+      "rfs": [
+        "RF-ALI-ALIMENTO-021"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Alimento composto com número de porções inválido",
+      "roteiro": "alimentos-criar-composto-erro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 25040)",
+      "sha": "d5d23a618",
+      "capturado_em": "2026-12-25T20:05:38",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-criar-composto-erro-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criarCompostoErro",
+      "rfs": [
+        "RF-ALI-ALIMENTO-021"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Alimento composto com número de porções inválido",
+      "roteiro": "alimentos-criar-composto-erro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 25040)",
+      "sha": "d5d23a618",
+      "capturado_em": "2026-12-25T20:05:51",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-criar-composto-erro-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criarCompostoErro",
+      "rfs": [
+        "RF-ALI-ALIMENTO-021"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Alimento composto com número de porções inválido",
+      "roteiro": "alimentos-criar-composto-erro",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 25040)",
+      "sha": "d5d23a618",
+      "capturado_em": "2026-12-25T20:05:25",
       "origem": "playwright"
     },
     {
@@ -40622,19 +40708,21 @@
       "tela": "Alimentos",
       "estado": "criarComposto",
       "rfs": [
-        "RF-ALI-ALIMENTO-018"
+        "RF-ALI-ALIMENTO-018",
+        "RF-ALI-ALIMENTO-021"
       ],
       "criterios": [
-        "C01",
-        "C03"
+        "RF-ALI-ALIMENTO-018:C01",
+        "RF-ALI-ALIMENTO-018:C03",
+        "RF-ALI-ALIMENTO-021:C03"
       ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Cadastrar alimento composto pelos ingredientes",
       "roteiro": "alimentos-criar-composto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22837)",
-      "sha": "9b5266fc1c",
-      "capturado_em": "2026-12-25T17:27:19",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 25040)",
+      "sha": "d5d23a618",
+      "capturado_em": "2026-12-25T20:03:56",
       "origem": "playwright"
     },
     {
@@ -40644,19 +40732,21 @@
       "tela": "Alimentos",
       "estado": "criarComposto",
       "rfs": [
-        "RF-ALI-ALIMENTO-018"
+        "RF-ALI-ALIMENTO-018",
+        "RF-ALI-ALIMENTO-021"
       ],
       "criterios": [
-        "C01",
-        "C03"
+        "RF-ALI-ALIMENTO-018:C01",
+        "RF-ALI-ALIMENTO-018:C03",
+        "RF-ALI-ALIMENTO-021:C03"
       ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Cadastrar alimento composto pelos ingredientes",
       "roteiro": "alimentos-criar-composto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22837)",
-      "sha": "9b5266fc1c",
-      "capturado_em": "2026-12-25T17:27:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 25040)",
+      "sha": "d5d23a618",
+      "capturado_em": "2026-12-25T20:04:06",
       "origem": "playwright"
     },
     {
@@ -40666,19 +40756,105 @@
       "tela": "Alimentos",
       "estado": "criarComposto",
       "rfs": [
-        "RF-ALI-ALIMENTO-018"
+        "RF-ALI-ALIMENTO-018",
+        "RF-ALI-ALIMENTO-021"
       ],
       "criterios": [
-        "C01",
-        "C03"
+        "RF-ALI-ALIMENTO-018:C01",
+        "RF-ALI-ALIMENTO-018:C03",
+        "RF-ALI-ALIMENTO-021:C03"
       ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Cadastrar alimento composto pelos ingredientes",
       "roteiro": "alimentos-criar-composto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 22837)",
-      "sha": "9b5266fc1c",
-      "capturado_em": "2026-12-25T17:27:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 25040)",
+      "sha": "d5d23a618",
+      "capturado_em": "2026-12-25T20:03:46",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-criar-composto-porcoes-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criarCompostoPorcoes",
+      "rfs": [
+        "RF-ALI-ALIMENTO-021"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Alimento composto dividido em porções",
+      "roteiro": "alimentos-criar-composto-porcoes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 25040)",
+      "sha": "d5d23a618",
+      "capturado_em": "2026-12-25T20:04:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-criar-composto-porcoes-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criarCompostoPorcoes",
+      "rfs": [
+        "RF-ALI-ALIMENTO-021"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Alimento composto dividido em porções",
+      "roteiro": "alimentos-criar-composto-porcoes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 25040)",
+      "sha": "d5d23a618",
+      "capturado_em": "2026-12-25T20:04:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-criar-composto-porcoes-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criarCompostoPorcoes",
+      "rfs": [
+        "RF-ALI-ALIMENTO-021"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Alimento composto dividido em porções",
+      "roteiro": "alimentos-criar-composto-porcoes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 25040)",
+      "sha": "d5d23a618",
+      "capturado_em": "2026-12-25T20:04:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-criar-composto-porcoes-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "criarCompostoPorcoes",
+      "rfs": [
+        "RF-ALI-ALIMENTO-021"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Alimento composto dividido em porções",
+      "roteiro": "alimentos-criar-composto-porcoes",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 25040)",
+      "sha": "d5d23a618",
+      "capturado_em": "2026-12-25T20:04:32",
       "origem": "playwright"
     },
     {
