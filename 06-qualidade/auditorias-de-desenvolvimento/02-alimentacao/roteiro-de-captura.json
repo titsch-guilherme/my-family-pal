@@ -520,11 +520,13 @@
    "descricao": "Alimento líquido em fl oz, com o app em inglês sem escolha de unidades (sistema dos EUA, RN-IDF-MEMBRO-018)",
    "plataformas": [
     "web",
-    "and"
+    "and",
+    "ios"
    ],
    "so_evidencia": [
     "web",
-    "and"
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "diary/add?meal=afternoon_snack",
@@ -3487,6 +3489,25 @@
    "como_chegar": "Diario, estado `ontem` do protótipo: Outro dia: ontem"
   },
   {
+   "id": "diario-calendario",
+   "tela": "Diario",
+   "estado": "ontem",
+   "rfs": [
+    "RF-ALI-DIARIO-002"
+   ],
+   "criterios": [
+    "RF-ALI-DIARIO-002:C02"
+   ],
+   "descricao": "Escolher a data no calendário",
+   "plataformas": [
+    "ios"
+   ],
+   "so_evidencia": [
+    "ios"
+   ],
+   "como_chegar": "Diário, toque no título do dia: o calendário. O protótipo não desenha este estado (cenarios_sem_estado), então a captura é evidência, sem nota de aderência"
+  },
+  {
    "id": "diario-outra-data",
    "tela": "Diario",
    "estado": "ontem",
@@ -3579,11 +3600,13 @@
    "descricao": "Dia da semana que vem, sem cardápio: o aviso com o atalho",
    "plataformas": [
     "web",
-    "and"
+    "and",
+    "ios"
    ],
    "so_evidencia": [
     "web",
-    "and"
+    "and",
+    "ios"
    ],
    "web": {
     "rota": "diary?date=2026-12-14&member=marina",
@@ -4121,7 +4144,8 @@
    ],
    "descricao": "Dependente com conta vinculada altera a própria meta",
    "plataformas": [
-    "web"
+    "web",
+    "ios"
    ],
    "web": {
     "rota": "diary/targets/edit?persona=dependente",
@@ -4158,7 +4182,10 @@
      "large"
     ]
    },
-   "como_chegar": "MetaNutricional, estado `gramas` do protótipo: a dependente com conta vinculada vê o mesmo formulário da própria meta (persona `dependente` no web local)"
+   "como_chegar": "MetaNutricional, estado `gramas` do protótipo: a dependente com conta vinculada vê o mesmo formulário da própria meta (persona `dependente` no web local)",
+   "so_evidencia": [
+    "ios"
+   ]
   },
   {
    "id": "meta-nutricional-outro-adulto",

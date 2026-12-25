@@ -608,6 +608,8 @@ fun MfpMealCard(
     servings: List<MfpMealServing> = emptyList(),
     action: (@Composable () -> Unit)? = null,
     onClick: (() -> Unit)? = null,
+    /** Line under the servings, e.g. what the reader eats differently from the recipe ("Para você: 60 g de arroz"). */
+    note: String? = null,
 ) {
     val c = MfpTheme.colors
     MfpCard(modifier = modifier.fillMaxWidth(), onClick = onClick) {
@@ -645,6 +647,8 @@ fun MfpMealCard(
                 }
             }
         }
+        // The prototype draws the line 4 dp under the servings (Cardapio, hojeFlexivel).
+        if (note != null) Text(note, style = sans(13f, 1.4f), color = c.textSecondary, modifier = Modifier.padding(top = 4.dp))
     }
 }
 

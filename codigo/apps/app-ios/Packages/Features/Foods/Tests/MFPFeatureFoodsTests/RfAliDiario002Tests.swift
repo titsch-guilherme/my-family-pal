@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+import MFPDesignSystem
 @testable import MFPFeatureFoods
 @testable import MFPFeatureFoodsFakes
 
@@ -10,6 +11,20 @@ import Testing
         #expect(DiaryFmt.dayTitle(m.day!.date, today: m.day!.today).0 == "Ontem")
         #expect(m.d.entries.contains { $0.name.hasPrefix("Tapioca com queijo") })
         #expect(m.day!.date != m.day!.today)
+    }
+
+    @Test("[RF-ALI-DIARIO-002] C06 Deslizar para mudar o dia") func rfAliDiario002C06() async throws {
+        let m = await FoodsWorld().diary()
+        let today = m.day!.date
+        // Left to right is the previous day; a mostly vertical drag is a scroll and changes nothing.
+        #expect(MfpSwipe.page(CGSize(width: 120, height: 10)) == .previous)
+        #expect(MfpSwipe.page(CGSize(width: -120, height: 10)) == .next)
+        #expect(MfpSwipe.page(CGSize(width: 70, height: 90)) == nil)
+        #expect(MfpSwipe.page(CGSize(width: 40, height: 0)) == nil)
+        await m.go(date: today.adding(days: -1))
+        #expect(DiaryFmt.dayTitle(m.day!.date, today: m.day!.today).0 == "Ontem")
+        await m.go(date: m.day!.date.adding(days: 1))
+        #expect(m.day!.date == today)
     }
 
     @Test("[RF-ALI-DIARIO-002] C02 Escolher a data no calendário") func rfAliDiario002C02() async throws {

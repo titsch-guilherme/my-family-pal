@@ -3,6 +3,7 @@ package com.myfamilypal.feature.menu.capturas
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.myfamilypal.feature.menu.fake.FAKE_FIRST_MENU_RECIPES
 import com.myfamilypal.feature.menu.fake.FAKE_MENU_RECIPES
+import com.myfamilypal.feature.menu.fake.FAKE_MENU_TODAY
 import com.myfamilypal.feature.menu.MenuScreens
 import com.myfamilypal.feature.menu.MenuWorld
 import com.myfamilypal.feature.menu.NEXT_WEEK
@@ -114,6 +115,18 @@ class MenuScreenshotTest(private val v: Variante<MenuScreens>) {
             interna("RF-ALI-CARDAPIO-011", "cardapio-hoje") { today() },
             interna("RF-ALI-CARDAPIO-011", "cardapio-hoje-rascunho") {
                 world.state.menus = world.state.menus.mapValues { it.value.copy(status = MenuStatus.Draft) }
+                today()
+            },
+            semana("RF-ALI-CARDAPIO-014", "cardapio-semana-flexivel") {
+                world.withFlexible()
+                week()
+            },
+            interna("RF-ALI-CARDAPIO-014", "cardapio-refeicao-flexivel") {
+                world.withFlexible()
+                meal(FAKE_MENU_TODAY, Meal.Lunch)
+            },
+            interna("RF-ALI-CARDAPIO-014", "cardapio-hoje-flexivel") {
+                world.withFlexible()
                 today()
             },
             interna("RF-ALI-COMPRAS-002", "compras-lista") { shopping() },

@@ -17,6 +17,25 @@ import Testing
         #expect(entry.name == "Pão italiano" && entry.meal == .breakfast && entry.quantity == 2 && entry.measureId == "medida-fatia")
     }
 
+    @Test("[RF-ALI-DIARIO-003] C01 Registrar fecha na hora: com o dia ainda sendo relido, um segundo toque não grava de novo")
+    func rfAliDiario003C01NoDoubleLog() async throws {
+        let w = FoodsWorld()
+        let m = await w.add(meal: .lunch)
+        let bread = try await open(m, "pão it", "Pão italiano")
+        m.choose(HowMuch(bread, food: m.detailFood, quantity: "2").chosen)
+        let before = await logged(w).count
+        await w.gateway.update { $0.diaryDelay = .seconds(3) }
+        let first = Task { await m.log(m.current!.chosen) }
+        // The day is still being read: the chosen list is already empty and "Quanto?" already closed.
+        for _ in 0..<100 where m.logs == 0 { try await Task.sleep(for: .milliseconds(10)) }
+        #expect(m.logs == 1)
+        #expect(m.current!.chosen.isEmpty)
+        await m.log(m.current!.chosen)
+        await w.gateway.update { $0.diaryDelay = .zero }
+        await first.value
+        #expect(await logged(w).count == before + 1)
+    }
+
     @Test("[RF-ALI-DIARIO-003] C02 Trocar a medida") func rfAliDiario003C02() async throws {
         let m = await FoodsWorld().add()
         let bread = try await open(m, "pão it", "Pão italiano")

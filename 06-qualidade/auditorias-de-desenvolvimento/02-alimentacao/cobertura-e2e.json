@@ -392,29 +392,6 @@
     },
     {
       "rf": "RF-ALI-CARDAPIO-008",
-      "cenario": "C02",
-      "titulo": "Semana passada",
-      "plataforma": "and",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-ALI-CARDAPIO-008",
-      "cenario": "C02",
-      "titulo": "Semana passada",
-      "plataforma": "ios",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-ALI-CARDAPIO-008",
-      "cenario": "C02",
-      "titulo": "Semana passada",
-      "plataforma": "web",
-      "situacao": "nao-coberto",
-      "motivo": "tempo",
-      "nota": "Uma conta nova não tem semana passada com cardápio, e o app não deixa planejar no passado"
-    },
-    {
-      "rf": "RF-ALI-CARDAPIO-008",
       "cenario": "C03",
       "titulo": "Deslizar para mudar a semana (decidido em 2026-12-16, DEC-526)",
       "plataforma": "and",
@@ -1722,42 +1699,42 @@
     {
       "rf": "RF-ALI-ALIMENTO-016",
       "cenario": "C02",
-      "titulo": "Etapas",
+      "titulo": "Cadastro numa página",
       "plataforma": "and",
       "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-ALIMENTO-016",
       "cenario": "C02",
-      "titulo": "Etapas",
+      "titulo": "Cadastro numa página",
       "plataforma": "ios",
       "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-ALIMENTO-016",
       "cenario": "C02",
-      "titulo": "Etapas",
+      "titulo": "Cadastro numa página",
       "plataforma": "web",
       "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-ALIMENTO-016",
       "cenario": "C03",
-      "titulo": "Nome da porção obrigatório na porção personalizada",
+      "titulo": "Porção personalizada sem nome",
       "plataforma": "and",
       "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-ALIMENTO-016",
       "cenario": "C03",
-      "titulo": "Nome da porção obrigatório na porção personalizada",
+      "titulo": "Porção personalizada sem nome",
       "plataforma": "ios",
       "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-ALIMENTO-016",
       "cenario": "C03",
-      "titulo": "Nome da porção obrigatório na porção personalizada",
+      "titulo": "Porção personalizada sem nome",
       "plataforma": "web",
       "situacao": "a-cobrir"
     },
@@ -5121,27 +5098,6 @@
       "jornada": "04-meta-nutricional"
     },
     {
-      "rf": "RF-ALI-MACRO-011",
-      "cenario": "C02",
-      "titulo": "Meta calculada",
-      "plataforma": "and",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-ALI-MACRO-011",
-      "cenario": "C02",
-      "titulo": "Meta calculada",
-      "plataforma": "ios",
-      "situacao": "a-cobrir"
-    },
-    {
-      "rf": "RF-ALI-MACRO-011",
-      "cenario": "C02",
-      "titulo": "Meta calculada",
-      "plataforma": "web",
-      "situacao": "a-cobrir"
-    },
-    {
       "rf": "RF-ALI-MACRO-012",
       "cenario": "C01",
       "titulo": "Peso mudou",
@@ -5632,21 +5588,21 @@
     {
       "rf": "RF-ALI-RESTRICAO-006",
       "cenario": "C01",
-      "titulo": "Marcar ao cadastrar",
+      "titulo": "Marcar depois de cadastrar",
       "plataforma": "and",
       "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-RESTRICAO-006",
       "cenario": "C01",
-      "titulo": "Marcar ao cadastrar",
+      "titulo": "Marcar depois de cadastrar",
       "plataforma": "ios",
       "situacao": "a-cobrir"
     },
     {
       "rf": "RF-ALI-RESTRICAO-006",
       "cenario": "C01",
-      "titulo": "Marcar ao cadastrar",
+      "titulo": "Marcar depois de cadastrar",
       "plataforma": "web",
       "situacao": "a-cobrir"
     },
