@@ -14,6 +14,7 @@ import {
   cleanText,
   foodValuesOf,
   round1,
+  round2,
   scaleNutrients,
   servingToPer100,
   type DescribedFood,
@@ -106,11 +107,16 @@ const invalid = (code: string, message: string): never => {
 
 const MACROS = ['kcal', 'proteinG', 'carbsG', 'fatG'] as const;
 
+type Nutrients = Readonly<Record<string, number>>;
+
 /** The load keeps more decimals than the operators see: a value sent back as it was shown is not a change. */
 const keepUnchanged = (stored: Macros, given: Macros): Macros => {
   const value = (macro: (typeof MACROS)[number]) => (round1(stored[macro]) === given[macro] ? stored[macro] : given[macro]);
   return { kcal: value('kcal'), proteinG: value('proteinG'), carbsG: value('carbsG'), fatG: value('fatG') };
 };
+
+const keepUnchangedNutrients = (stored: Nutrients, given: Nutrients): Nutrients =>
+  Object.fromEntries(Object.entries(given).map(([id, value]) => [id, stored[id] !== undefined && round2(stored[id]) === value ? stored[id] : value]));
 
 /** The values given for 100 g (or mL) or for the label's serving, as the item keeps them: per 100. */
 const valuesPer100 = (item: BaseItem, changes: BaseItemChanges, keepsNutrients: boolean): Pick<BaseItem, 'per100' | 'nutrientsPer100'> => {
@@ -121,7 +127,7 @@ const valuesPer100 = (item: BaseItem, changes: BaseItemChanges, keepsNutrients: 
   return {
     per100: values ? keepUnchanged(item.per100, checkPer100(perServing ? servingToPer100(values, serving) : values)) : item.per100,
     nutrientsPer100: nutrients
-      ? { ...(keepsNutrients ? item.nutrientsPer100 : {}), ...checkNutrients(perServing ? scaleNutrients(nutrients, 100 / serving) : nutrients) }
+      ? { ...(keepsNutrients ? item.nutrientsPer100 : {}), ...keepUnchangedNutrients(item.nutrientsPer100, checkNutrients(perServing ? scaleNutrients(nutrients, 100 / serving) : nutrients)) }
       : item.nutrientsPer100,
   };
 };
@@ -166,7 +172,8 @@ export function reviseItem(item: BaseItem, changes: BaseItemChanges, labelChecke
   const edited: { -readonly [Field in keyof BaseItem]: BaseItem[Field] } = {
     ...item,
     ...valuesPer100(item, changes, keepsNutrients),
-    name: changes.name === undefined ? item.name : cleanText(changes.name, NAME_MAX, 'invalid-food-name', 'The food name'),
+    // The names of the load go past the limit of a new one: sent back as it is, the name is not a change (DEC-1431).
+    name: changes.name === undefined || changes.name === item.name ? item.name : cleanText(changes.name, NAME_MAX, 'invalid-food-name', 'The food name'),
     brand: changes.brand == null ? (changes.brand === null ? null : item.brand) : cleanText(changes.brand, BRAND_MAX, 'invalid-brand', 'The brand'),
     barcode: changes.barcode === undefined ? item.barcode : checkBarcode(changes.barcode),
     state: changes.state ?? item.state,

@@ -70,7 +70,7 @@ DEFS = {
 }
 DEFS["baseFood"]["properties"]["origin"] = DEFS["baseOrigin"]
 DEFS["baseFoodChanges"]["minProperties"] = 1
-# Names of the loaded sources go past the 80 characters of a family food; an operator's correction keeps the 80.
+# Names of the loaded sources go past the 80 characters of a family food; a new name an operator gives keeps the 80.
 DEFS["baseFood"]["properties"]["name"] = {"type": "string", "minLength": 1, "maxLength": 200}
 # Measures of the loaded sources: names up to 60 characters and a whole turkey of 5.7 kg. A family's own measure keeps 40 and 5,000.
 _BASE_MEASURES = json.loads(json.dumps(_FOOD_FIELDS["measures"]))
@@ -81,6 +81,10 @@ for _def in ("baseFood", "baseFoodChanges"):
 # `null` takes the brand or the barcode off the item.
 for _field in ("brand", "barcode"):
     DEFS["baseFoodChanges"]["properties"][_field] = {"oneOf": [_FOOD_FIELDS[_field], {"type": "null"}]}
+# A suggestion makes a new item: its name is a new one.
+DEFS["suggestionEdits"] = json.loads(json.dumps(DEFS["baseFoodChanges"]))
+# A line of a batch brings back the name the export wrote, whatever its size: the 80 are checked when the name changes.
+DEFS["baseFoodChanges"]["properties"]["name"] = dict(_FOOD_FIELDS["name"], maxLength=200, description="Nome novo: 1 a 80 caracteres, sem espaços nas pontas. O nome que o item já tem é aceito como está, até 200.")
 DEFS["batchLine"] = _o({"op": {"type": "string", "enum": ["create", "update", "deactivate", "reactivate", "verify"]},
                         "baseFoodId": _ID, "barcode": DEFS["barcode"], "origin": DEFS["baseOrigin"], "fields": DEFS["baseFoodChanges"]}, ["op"])
 DEFS["capException"] = _o({"familyId": _ID, "familyName": {"type": "string", "maxLength": 120}, "monthlyCapUsd": DEFS["usd"],
@@ -292,7 +296,7 @@ op(kind="Q", svc="nutrition", name="AdminListFoodSuggestions", desc="Fila de pro
    result=obj({"items": arr(obj({"suggestionId": ID, "barcode": nullable(d("barcode")), "name": s(120), "brand": nullable(s(80)), "energyKcalPer100": {"type": "number", "minimum": 0}, "proteinGPer100": {"type": "number", "minimum": 0}, "carbsGPer100": {"type": "number", "minimum": 0}, "fatGPer100": {"type": "number", "minimum": 0}, "state": enum("solid", "liquid"), "familiesCount": {"type": "integer", "minimum": 1}, "firstSeenAt": DT, "possibleDuplicateOf": nullable(ID)}, ["suggestionId", "name", "state", "familiesCount", "firstSeenAt", "possibleDuplicateOf"]), 100), "nextCursor": nullable(d("cursor"))}),
    rfs=["RF-BKO-CATBASE-006"])
 op(kind="C", svc="nutrition", name="AdminReviewFoodSuggestions", desc="Aprova (cria item `sugestao-revisada`), rejeita (com motivo) ou junta com um item existente uma ou várias sugestões; várias de uma vez viram um lote.", roles=R_CA, reason=True, cls="no-undo", tool="review_food_suggestions",
-   body=obj({"decisions": arr(obj({"suggestionId": ID, "decision": enum("approve", "reject", "duplicate"), "duplicateOf": ID, "edits": d("baseFoodChanges")}, ["suggestionId", "decision"]), 1000, 1)}),
+   body=obj({"decisions": arr(obj({"suggestionId": ID, "decision": enum("approve", "reject", "duplicate"), "duplicateOf": ID, "edits": d("suggestionEdits")}, ["suggestionId", "decision"]), 1000, 1)}),
    result=obj({"approved": INT0, "rejected": INT0, "merged": INT0, "batchId": nullable(ID)}), events=["EVT-BaseFoodChanged"], rfs=["RF-BKO-CATBASE-006"])
 op(kind="E", svc="nutrition", name="BaseFoodChanged", desc="Item do catálogo base criado, corrigido, desativado, reativado ou verificado (nova versão); receitas que usam o item recalculam.", data=obj({"baseFoodId": ID, "version": {"type": "integer", "minimum": 1}, "change": enum("created", "updated", "deactivated", "reactivated", "verified"), "batchId": nullable(ID)}), rfs=["RF-BKO-CATBASE-005"])
 op(kind="E", svc="nutrition", name="CatalogBatchApplied", desc="Lote do catálogo base terminou de aplicar (inclui o lote inverso do desfazer).", data=obj({"batchId": ID, "kind": enum("change", "undo", "suggestions"), "applied": INT0, "skipped": INT0}), rfs=["RF-BKO-CATBASE-003", "RF-BKO-CATBASE-007"])
