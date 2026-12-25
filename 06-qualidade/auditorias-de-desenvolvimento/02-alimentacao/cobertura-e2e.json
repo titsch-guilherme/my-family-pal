@@ -4840,7 +4840,8 @@
       "cenario": "C01",
       "titulo": "Alteração",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "17-meta-nova-no-cardapio"
     },
     {
       "rf": "RF-ALI-MACRO-004",
