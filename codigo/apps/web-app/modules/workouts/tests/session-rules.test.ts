@@ -7,6 +7,8 @@ import { suggestLoad } from '../src/domain/load-suggestion.ts';
 import { elapsedMs, pauseWorkout, restLeftMs, resumeWorkout, toggleRest } from '../src/domain/session-pause.ts';
 import { adjustRest, keepRest, restToKeep } from '../src/domain/session-rest.ts';
 import { addExerciseAfter, canLinkSuperset, hasChanges, linkSuperset, sessionChanges, skipExercise, suggestedLoad, summarize, supersetOf, swapExercise, unlinkSuperset, type ActiveSession } from '../src/domain/session.ts';
+import { swapExercise as swapInWorkout } from '../src/domain/plan.ts';
+import type { ExerciseSummary, WorkoutExercise } from '../src/domain/workouts.ts';
 import { sessionSteps } from '../src/adapters/inbound/ui/session-steps.ts';
 
 const MIN = 60_000;
@@ -63,6 +65,16 @@ describe('Regras da execução do treino', () => {
     expect(swapExercise(reps, 3, plank).exercises[3]!.sets).toEqual([{ durationSeconds: 60 }, { durationSeconds: 60 }]);
     expect(swapExercise(reps, 3, plank, { durationSeconds: 40 }).exercises[3]!.sets).toEqual([{ durationSeconds: 40 }, { durationSeconds: 40 }]);
     expect(swapExercise(time, 3, row).exercises[3]!.sets).toEqual([{ reps: 12 }, { reps: 12 }]);
+  });
+
+  it('[RF-SAU-TREINO-014] C02 Troca mantém as séries: com outra medida, o alvo recomeça (regra)', () => {
+    const row = { exerciseId: 'row', exerciseName: 'Remada', logType: 'weight_reps', equipment: 'barbell', sets: [{ reps: 10, loadKg: 40 }, { reps: 8, loadKg: 45 }], restSeconds: 90 } as WorkoutExercise;
+    const plank = { exerciseId: 'plank', name: 'Prancha', logType: 'duration', equipment: 'barbell' } as ExerciseSummary;
+    const press = { exerciseId: 'press', name: 'Supino', logType: 'weight_reps', equipment: 'barbell' } as ExerciseSummary;
+    expect(swapInWorkout(row, press).sets).toEqual(row.sets);
+    const timed = swapInWorkout(row, plank);
+    expect(timed.sets).toEqual([{ durationSeconds: 60 }, { durationSeconds: 60 }]);
+    expect(swapInWorkout(timed, press).sets).toEqual([{ reps: 12 }, { reps: 12 }]);
   });
 
   it('[RF-SAU-EXECUCAO-005] C03 Adicionar exercício na hora: trocado depois, continua adicionado (regra)', () => {
