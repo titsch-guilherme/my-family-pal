@@ -145,10 +145,9 @@ const HIDDEN_PARAMS = new Set(['replacement', 'estimateInputs', 'leftoverOf', 'r
 
 /**
  * Hidden only of one command: a workout done is logged without its sets, as on the screen; and the measures of a food are
- * replaced as a whole, which would lose the ones that recipes use (`AddFoodMeasure` adds one). The card of a changed meal
- * has no approved text for the amounts of the flexible ingredients (RF-ALI-CARDAPIO-014).
+ * replaced as a whole, which would lose the ones that recipes use (`AddFoodMeasure` adds one).
  */
-const HIDDEN_OF: Readonly<Record<string, readonly string[]>> = { LogWorkoutSession: ['exercises'], UpdateFood: ['measures'], UpdateMenuMeal: ['ingredientAmounts'] };
+const HIDDEN_OF: Readonly<Record<string, readonly string[]>> = { LogWorkoutSession: ['exercises'], UpdateFood: ['measures'] };
 
 /** Of the ones that only find what the command is about. */
 const REQUIRED_LOOKUPS = ['date', 'entryDate', 'sourceMemberId', 'weekStart'];

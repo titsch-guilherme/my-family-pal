@@ -45,12 +45,21 @@ const FIELD_TEXT: Record<FormField, () => string> = {
   ingredients: () => t.recipes.addOneIngredient,
 };
 
+/** "Adicionar alimento" of the diary that opened this form (`?from=diary`), or null (RF-ALI-DIARIO-003 C04). */
+function diaryAdd(params: URLSearchParams, extra: Record<string, string> = {}): string | null {
+  if (params.get('from') !== 'diary') return null;
+  const kept = ['member', 'date', 'meal'].flatMap((k) => (params.get(k) ? [[k, params.get(k)!]] : []));
+  const query = new URLSearchParams([...kept, ...Object.entries(extra)]).toString();
+  return `${routes.diary.root()}/add${query ? `?${query}` : ''}`;
+}
+
 export function RecipeFormPage() {
   const { recipeId } = useParams();
+  const [params] = useSearchParams();
   const context = useRecipesContext();
   const recipe = useRecipe(context.data, recipeId ?? '');
   const draftId = recipeId ?? 'new';
-  const back = recipeId ? routes.recipes.recipe(recipeId) : routes.recipes.root();
+  const back = recipeId ? routes.recipes.recipe(recipeId) : (diaryAdd(params) ?? routes.recipes.root());
   const title = recipeId ? t.recipes.editTitle : t.recipes.newRecipeTitle;
 
   if (context.isPending || (recipeId && recipe.isPending)) {
@@ -114,7 +123,8 @@ function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: 
     if (!done.ok) return;
     clearDraft(draftId);
     snackbar({ text: t.recipes.saved });
-    void navigate(routes.recipes.recipe(done.value), { replace: true, state: { fresh: true } });
+    const toDiary = recipeId ? null : diaryAdd(params, { createdRecipe: done.value });
+    void navigate(toDiary ?? routes.recipes.recipe(done.value), { replace: true, state: { fresh: true } });
   };
 
   if (step.kind === 'search') {

@@ -373,6 +373,10 @@
           "format": "date-time",
           "description": "Quando foi cadastrado."
         },
+        "inFamily": {
+          "type": "boolean",
+          "description": "Só no item do catálogo base: a família já tem uma cópia dele, então a ação de adicionar não é oferecida (RF-ALI-ALIMENTO-004 C02)."
+        },
         "menuMeals": {
           "type": "array",
           "items": {
