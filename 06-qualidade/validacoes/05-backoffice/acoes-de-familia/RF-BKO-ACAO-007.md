@@ -50,7 +50,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Prazo do pedido | id-fam, admin |  |  |  |  |  |
 | C03 Suporte não exporta | id-fam, admin |  |  |  |  |  |
 | C01 Gerar exportação | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-007.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Gerar exportação | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-acao-007.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Gerar exportação | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-acao-007.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Prazo do pedido | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-007.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Prazo do pedido | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-bko-acao-007.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Suporte não exporta | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-acao-007.test.ts` | Local (Vitest) | E1 | passou |
