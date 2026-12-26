@@ -51,7 +51,9 @@ onFlowComplete:
 - runFlow: ../../subflows/voltar-para-familia.yaml
 
 # Treinos: os chips ficam numa linha que rola para o lado; o de nome longo aparece inteiro.
-- tapOn: "Saúde"
+- tapOn:
+    text: "Saúde"
+    index: -1
 - extendedWaitUntil:
     visible: "Você"
     timeout: 30000

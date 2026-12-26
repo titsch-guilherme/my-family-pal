@@ -70,6 +70,20 @@ describe('RF-IA-CONVERSA-014 Foto na conversa', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
+  it('[RF-IA-CONVERSA-014] C11 Dependente com conta manda uma foto', async () => {
+    const lia = { ...START, actingAs: { memberId: 'lia', displayName: 'Lia' }, photoInput: true };
+    const gateway = await open(new ScriptedGateway(lia), undefined, '/assistant', undefined, undefined, () => Promise.resolve(REDUCED));
+    await choose();
+    await send('o que é isto?');
+    expect(gateway.requests).toMatchObject([{ text: 'o que é isto?', photo: REDUCED }]);
+  });
+
+  it('[RF-IA-CONVERSA-014] C12 Foto do dependente ainda não liberada no ambiente', async () => {
+    await open(new ScriptedGateway({ ...START, actingAs: { memberId: 'lia', displayName: 'Lia' }, photoInput: false }));
+    expect(field()).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Anexar foto' })).toBeNull();
+  });
+
   it('[RF-IA-CONVERSA-014] C02 Foto enviada', async () => {
     const gateway = await opened();
     await choose();

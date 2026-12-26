@@ -82,7 +82,9 @@ onFlowComplete:
 - evalScript: ${output.linkBruno = output.link}
 
 # Ana copia um alimento para o catálogo da família e cadastra uma receita.
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 - tapOn: "Alimentos"
 - extendedWaitUntil:
     visible: "Buscar alimento"
@@ -184,7 +186,9 @@ onFlowComplete:
 
 # Bruno escolhe a Ana no seletor do diário, vê o almoço dela e registra nele; o Theo também está no seletor
 # (DIARIO-011 C02 e C04).
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 - tapOn: "Diário"
 - extendedWaitUntil:
     visible: "Resumo do dia"
@@ -312,7 +316,9 @@ onFlowComplete:
       AREA: "Alimentação"
 
 # O diário do Theo não tem seletor de membro; ele registra dois itens, muda um e remove o outro (DIARIO-011 C03).
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 - tapOn: "Diário"
 - extendedWaitUntil:
     visible: "Resumo do dia"
@@ -480,7 +486,9 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Alimentação"
     timeout: 30000
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 - tapOn: "Diário"
 - extendedWaitUntil:
     visible: "Resumo do dia"

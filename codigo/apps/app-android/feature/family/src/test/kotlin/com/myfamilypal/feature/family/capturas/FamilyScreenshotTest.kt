@@ -272,6 +272,7 @@ class FamilyScreenshotTest(private val v: Variante) {
         val casos = listOf(
             Caso(listOf("RF-IDF-FAMILIA-002", "RF-IDF-CONVITE-003", "RF-IDF-CONVITE-005"), "familia-admin", ::familia, destino = true),
             Caso(listOf("RF-IDF-SOBRE-001"), "familia-carregando", ::familiaCarregando, atualizar, destino = true, preparar = guardarLista, tamanhos = semListaDetalhe),
+            Caso(listOf("RF-APP-DADOS-003"), "dados-atualizando", ::familiaCarregando, atualizar, destino = true, preparar = guardarLista, tamanhos = listOf(Tamanho.compact)),
             Caso(listOf("RF-APP-DADOS-001"), "dados-primeira-vez", ::primeiraVez, destino = true, preparar = semAnimacoes, tamanhos = listOf(Tamanho.compact)),
             Caso(listOf("RF-IDF-FAMILIA-003"), "familia-renomear", ::familia, { onNodeWithContentDescription("Renomear a família").performClick() }, destino = true, tamanhos = semListaDetalhe),
             Caso(listOf("RF-IDF-CONVITE-001"), "adicionar-membro", ::adicionar, detalhe = true),

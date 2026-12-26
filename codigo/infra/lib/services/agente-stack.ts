@@ -72,6 +72,7 @@ export class AgenteStack extends Stack {
         TABLE_NAME: props.table.tableName,
         SHARED_TABLE_NAME: props.sharedTable.tableName,
         PHOTO_BUCKET: props.photos.bucketName,
+        ...(config.assistant?.dependentPhotos ? { DEPENDENT_PHOTOS: 'true' } : {}),
         API_BASE_URL: props.apiBaseUrl,
         COGNITO_USER_POOL_ID: props.userPool.userPoolId,
         COGNITO_CLIENT_IDS: props.clients.map((client) => client.userPoolClientId).join(','),
