@@ -255,6 +255,13 @@ describe('the rest', () => {
     expect([device.pulses, device.restEnds]).toEqual([3, 1]);
     expect(button('Registrar série')).toBeTruthy();
   });
+
+  it('[RF-IA-TREINO-004] C03 Fim do descanso: um que acabou longe do painel não avisa atrasado', async () => {
+    const endsAt = new FakeDevice().time - 60_000;
+    const { device } = await train({ ...PULL, rest: { endsAt, totalSeconds: 90 } });
+    expect(button('Registrar série')).toBeTruthy();
+    expect([device.pulses, device.restEnds]).toEqual([0, 0]);
+  });
 });
 
 describe('doubts and other exercises', () => {

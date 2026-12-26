@@ -76,7 +76,8 @@ function OpenPanel({ coach, workout, values, ending, online, typing, onExpand, o
   useEffect(() => {
     if (!rest || rest.pausedLeftMs !== undefined) return;
     if (left === 0) {
-      device.restComplete();
+      // One that ended away from the panel (on the workout screen, or while it was closed) gives no late warning.
+      if (pulsed.current > 0) device.restComplete();
       coach.endRest();
     } else if (left <= PULSES && pulsed.current !== left) {
       device.pulse();
