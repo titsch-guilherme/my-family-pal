@@ -91,6 +91,8 @@ class SessionScreens(private val compose: ComposeContentTestRule) {
     fun tap(t: String) { text(t).performClick(); compose.waitForIdle() }
     fun tapLabel(l: String) { label(l).performClick(); compose.waitForIdle() }
     fun type(field: String, value: String) { label(field).performTextReplacement(value); compose.waitForIdle() }
+    /** The second of the summary's clock. */
+    fun follow() { runBlocking { summary.tick() }; compose.waitForIdle() }
     fun advance(seconds: Long) { w.clock.advance(seconds); compose.runOnIdle { vm.tick() }; compose.waitForIdle() }
 
     /** The system keyboard, as the window insets tell it to the screen. */

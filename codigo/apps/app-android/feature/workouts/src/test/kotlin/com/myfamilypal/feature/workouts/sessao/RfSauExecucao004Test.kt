@@ -1,5 +1,7 @@
 package com.myfamilypal.feature.workouts.sessao
 
+import com.myfamilypal.feature.workouts.fake.SessionSeed
+import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
 import android.app.Notification
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -118,6 +120,59 @@ class RfSauExecucao004Test {
         h.vm.tick()
         h.vm.tick()
         assertEquals(1, w.alerts.countdowns, "3 s left: rest-countdown.wav once (three pulses 1 s apart), on the alert channel")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-004) C07 o som para quando o descanso é pulado, ajustado ou pausado nos últimos 3 segundos`() = runTest {
+        val changes: List<Pair<String, suspend SessionWorld.(WorkoutSession) -> WorkoutSession>> = listOf(
+            "Pular descanso" to { sessions.skipRest(it) },
+            "+15 s" to { sessions.adjustRest(it, 15) },
+            "-15 s" to { sessions.adjustRest(it, -15) },
+            "Pausar o descanso" to { sessions.toggleRest(it) },
+            "Pausar o treino" to { sessions.toggleWorkout(it) },
+            "a série seguinte" to { sessions.log(it, pullover, 1) },
+        )
+        changes.forEach { (name, change) ->
+            val w = SessionWorld()
+            val s = w.sessions.log(w.sessions.goTo(w.start(PULL1), pullover), pullover, 0)
+            w.clock.advance(58)
+            w.change(s)
+            assertEquals(1, w.alerts.silenced, name)
+        }
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-004) C07 o som vai até o fim quando o descanso acaba, e nada para antes dos 3 segundos`() = runTest {
+        val w = SessionWorld()
+        val s = w.sessions.log(w.sessions.goTo(w.start(PULL1), pullover), pullover, 0)
+        w.clock.advance(50)
+        val adjusted = w.sessions.adjustRest(w.sessions.adjustRest(s, 15), -15)
+        w.clock.advance(8)
+        val noted = w.sessions.exerciseNote(adjusted, pullover, "Banco 2")
+        w.clock.advance(2)
+        w.sessions.skipRest(w.sessions.tick(noted))
+        assertEquals(0, w.alerts.silenced)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-016) o som para quando a contagem da série é pausada, cancelada ou concluída nos últimos 3 segundos`() = runTest {
+        val changes: List<Pair<String, suspend SessionWorld.(WorkoutSession) -> WorkoutSession>> = listOf(
+            "Pausar" to { sessions.toggleTimer(it) },
+            "Cancelar" to { sessions.cancelTimer(it) },
+            "Parar e registrar" to { sessions.nextOfTimer(it) },
+        )
+        changes.forEach { (name, change) ->
+            val w = SessionWorld().apply { SessionSeed.timed(store) }
+            val s = w.sessions.nextOfTimer(w.sessions.startTimer(w.sessions.goTo(w.start(SessionSeed.CARDIO_CORE), 1), 1, 30))
+            w.clock.advance(28)
+            w.change(s)
+            assertEquals(1, w.alerts.silenced, name)
+        }
+        val w = SessionWorld().apply { SessionSeed.timed(store) }
+        val s = w.sessions.nextOfTimer(w.sessions.startTimer(w.sessions.goTo(w.start(SessionSeed.CARDIO_CORE), 1), 1, 30))
+        w.clock.advance(30)
+        w.sessions.tick(s)
+        assertEquals(0, w.alerts.silenced, "zero: the sound goes to the end")
     }
 
     @Test

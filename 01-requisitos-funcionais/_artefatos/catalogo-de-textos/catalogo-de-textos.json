@@ -3829,6 +3829,7 @@
       "en-US": "Rest end sound",
       "pt-BR": "Som do fim do descanso",
       "destinos": [
+        "android:family",
         "web:family"
       ]
     },
@@ -3836,6 +3837,7 @@
       "en-US": "Plays in the last 3 seconds of a rest. To turn it off, use the workout session menu.",
       "pt-BR": "Toca nos últimos 3 segundos do descanso. Para desligar, use o menu da execução do treino.",
       "destinos": [
+        "android:family",
         "web:family"
       ]
     },
@@ -3843,6 +3845,7 @@
       "en-US": "Classic",
       "pt-BR": "Clássico",
       "destinos": [
+        "android:family",
         "web:family"
       ]
     },
@@ -3850,6 +3853,7 @@
       "en-US": "Three beeps and a long tone at the end. This is the default.",
       "pt-BR": "Três toques e um sinal longo no fim. É o padrão.",
       "destinos": [
+        "android:family",
         "web:family"
       ]
     },
@@ -3857,6 +3861,7 @@
       "en-US": "Low",
       "pt-BR": "Grave",
       "destinos": [
+        "android:family",
         "web:family"
       ]
     },
@@ -3864,6 +3869,7 @@
       "en-US": "The same beeps, in lower tones.",
       "pt-BR": "Os mesmos toques, em tons mais baixos.",
       "destinos": [
+        "android:family",
         "web:family"
       ]
     },

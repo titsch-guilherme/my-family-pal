@@ -17,6 +17,8 @@ import com.myfamilypal.core.navigation.LocalDestinationSections
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.workouts.domain.TimerMode
+import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.HealthWorld
 import com.myfamilypal.feature.workouts.R
 import com.myfamilypal.feature.workouts.adapters.inbound.EquipmentChip
@@ -249,6 +251,10 @@ class PlanScreenshotTest(private val v: PlanVariant) {
                 val vm = ExerciseCreateViewModel(w.exercises, w.workouts)
                 PlanScreen({ ExerciseCreateRoute(MfpRoute.ExerciseCreate(name = "Subida no caixote com mochila", workoutId = LEGS1), vm) }, { vm.selectMuscle("glutes"); vm.selectMuscle("quadriceps") })
             }, prepare = { w -> w.store.family.removeAll { it.id == BOX_STEP_UP } }),
+            PlanCase(listOf("RF-SAU-EXERCICIO-003"), "biblioteca-exercicios-criar-tempo", { w ->
+                val vm = ExerciseCreateViewModel(w.exercises, w.workouts)
+                PlanScreen({ ExerciseCreateRoute(MfpRoute.ExerciseCreate(name = "Cadeirinha na parede", workoutId = LEGS1), vm) }, { vm.selectMuscle("glutes"); vm.selectMuscle("quadriceps"); vm.setLogType(LogType.Duration, TimerMode.Countdown) })
+            }, scenario = "C05 Exercício por tempo"),
             PlanCase(listOf("RF-SAU-EXERCICIO-002", "RF-SAU-EXERCICIO-004"), "biblioteca-exercicios-detalhe", { w ->
                 val vm = ExerciseDetailViewModel(w.exercises, w.workouts)
                 PlanScreen({ ExerciseDetailRoute(MfpRoute.ExerciseDetail(PULLOVER, GUILHERME), vm) })
