@@ -407,4 +407,10 @@ enum T {
     static func summarySetWeight(_ n: Int) -> String { pick("Série \(n) · kg", "Set \(n) · kg") }
     static var summaryEditDone: String { pick("Pronto", "Done") }
     static func summaryEditSet(_ n: Int) -> String { pick("Corrigir a série \(n)", "Edit set \(n)") }
+    static func workoutsSessionBarLabel(_ workout: String, _ time: String, _ step: String) -> String { pick("Treino em andamento: \(workout), \(time), \(step). Continuar", "Workout in progress: \(workout), \(time), \(step). Continue") }
+    static func workoutsSessionBarPausedLabel(_ workout: String, _ time: String, _ step: String) -> String { pick("Treino pausado: \(workout), \(time), \(step). Continuar", "Workout paused: \(workout), \(time), \(step). Continue") }
+    static var workoutsSessionBarPaused: String { pick("Pausado", "Paused") }
+    static func workoutsSessionBarRestSpoken(_ seconds: Int) -> String { pick("descanso de \(seconds) segundos", "\(seconds) seconds of rest") }
+    static var workoutsSessionBarMinute: String { pick("1 minuto", "1 minute") }
+    static func workoutsSessionBarMinutes(_ minutes: Int) -> String { pick("\(minutes) minutos", "\(minutes) minutes") }
 }
