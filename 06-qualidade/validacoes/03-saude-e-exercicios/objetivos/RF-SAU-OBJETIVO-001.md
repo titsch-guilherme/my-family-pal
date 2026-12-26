@@ -17,34 +17,34 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-SAU-OBJETIVO-001` | `e5d4445d790b7500` | E2 | — |
-| Cenário | `Lista` | `e5b90bd7dd0bf946` | E2 | — |
-| Cenário | `Sem objetivos` | `e772d052ccbc38b9` | E2 | — |
-| Cenário | `Outro adulto` | `cb16727002778403` | E2 | — |
-| RN | `RN-SAU-OBJETIVO-001` | `12fc1cb159bee827` | E2 | — |
-| Contrato | `codigo/contratos/health/queries/ListGoals.v1.json` | `7c6b4a384870e2a9` | E16 | ios |
-| Tela | `saude-e-exercicios/Objetivos` | `d41b5bf0cb2d1786` | E16 | ios |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E3 | — |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
-| Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 | — |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E16 | ios |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E5 | ios |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 | — |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 | — |
-| Componente | `SessionBar` | `ec1771b240ca363b` | E16 | ios |
-| Componente | `Sheet` | `3bc0c698c67722db` | E3 | — |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E16 | ios |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E2 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-SAU-OBJETIVO-001` | `e5d4445d790b7500` | E2 |
+| Cenário | `Lista` | `e5b90bd7dd0bf946` | E2 |
+| Cenário | `Sem objetivos` | `e772d052ccbc38b9` | E2 |
+| Cenário | `Outro adulto` | `cb16727002778403` | E2 |
+| RN | `RN-SAU-OBJETIVO-001` | `12fc1cb159bee827` | E2 |
+| Contrato | `codigo/contratos/health/queries/ListGoals.v1.json` | `7c6b4a384870e2a9` | E18 |
+| Tela | `saude-e-exercicios/Objetivos` | `d41b5bf0cb2d1786` | E18 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E3 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E18 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E18 |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
+| Componente | `SessionBar` | `ec1771b240ca363b` | E18 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E3 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E18 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
 
 ## 1. Critérios de aceite → testes
 
@@ -64,9 +64,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Sem objetivos | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo001ScreenTest.kt` | Local (JVM, Gradle) | E16 | passou |
 | C03 Outro adulto | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo001ScreenTest.kt` | Local (JVM, Gradle) | E16 | passou |
 | C03 Outro adulto | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-001.test.tsx` | Local (Vitest) | E17 | passou |
-| C01 Lista | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo001Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C02 Sem objetivos | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo001Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C03 Outro adulto | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo001Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C01 Lista | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo001Tests.swift` | Local (swift test, macOS) | E18 | passou |
+| C02 Sem objetivos | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo001Tests.swift` | Local (swift test, macOS) | E18 | passou |
+| C03 Outro adulto | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo001Tests.swift` | Local (swift test, macOS) | E18 | passou |
 | C03 Outro adulto | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E17 | passou |
 
 ## 2. Execuções
@@ -92,6 +92,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E15 | 2026-12-18 | `7f6c61bf0` | Local macOS: JVM (Gradle) e Vitest | passou | PR titsch-guilherme/my-family-pal#317: depois da main com o Card novo; app-android unit-jvm 743, web-app goals 104, ui-web 88 |
 | E16 | 2026-12-26 | `0a349a9f32` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | PR titsch-guilherme/my-family-pal#829: app-android unit-jvm 832 (03); a tela não mostra nem grava os dados de quem usa o app no lugar da pessoa pedida (DIV-2095, `MembroPedidoTest`) |
 | E17 | 2026-12-26 | `0a349a9f32` | Local Linux (nuvem): Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#829: serviço de saúde 304 (comandos) e 182 (consultas), web-app goals 132; as telas do web recapturadas e comparadas com o protótipo atual (82 imagens) |
+| E18 | 2026-12-26 | `d42ec084b` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#794: pacote Goals do iPhone, 105 testes; desde esse commit não mudaram o requisito, os contratos, a tela, os componentes nem o pacote Goals; as capturas do iPhone são do PR 821 |
 
 ## 3. RNF verificados junto
 
@@ -110,6 +111,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V4 | 2026-12-17 | só and: Componente `NavigationRail` falta em and, ios | C01, C02, C03 | — | E5 |
 | V5 | 2026-12-18 | só and, web: Tela `saude-e-exercicios/Objetivos` 2e5e69d4→3f3266cf; Componente `NavigationRail` falta em ios | C01, C02, C03 | — | E14 |
 | V6 | 2026-12-26 | só and, sau, web: Contrato `codigo/contratos/health/queries/ListGoals.v1.json` b97dc54f→7c6b4a38; Tela `saude-e-exercicios/Objetivos` 3f3266cf→d41b5bf0; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em ios; Componente `SessionBar` novo; Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03 | — | E16 |
+| V7 | 2026-12-26 | só ios: Contrato `codigo/contratos/health/queries/ListGoals.v1.json` falta em ios; Tela `saude-e-exercicios/Objetivos` falta em ios; Componente `Chip` falta em ios; Componente `NavigationRail` falta em ios; Componente `SessionBar` falta em ios; Componente `Snackbar` falta em ios | C01, C02, C03 | — | E18 |
 
 ## 5. Critérios retirados
 
