@@ -100,6 +100,16 @@ import UIKit
     @Test("[RF-SAU-OBJETIVO-001] objetivos-vazio")
     func objetivosVazio() async throws { try await gravarLista("objetivos-vazio", await lista(World(), member: F.marina)) }
 
+    @Test("[RF-SAU-OBJETIVO-001] objetivos-outro-adulto")
+    func objetivosOutroAdulto() async throws {
+        try await gravarLista("objetivos-outro-adulto", await lista(World(viewer: F.marina), member: F.guilherme))
+    }
+
+    @Test("[RF-SAU-OBJETIVO-007] objetivos-dependente-proprio")
+    func objetivosDependenteProprio() async throws {
+        try await gravarLista("objetivos-dependente-proprio", await lista(World(viewer: F.theo)))
+    }
+
     @Test("[RF-SAU-OBJETIVO-002] objetivos-criar-tipo")
     func objetivosCriarTipo() async throws {
         try await gravarFormulario("objetivos-criar-tipo", try await formulario(World()) { $0.type = .bodyWeight })

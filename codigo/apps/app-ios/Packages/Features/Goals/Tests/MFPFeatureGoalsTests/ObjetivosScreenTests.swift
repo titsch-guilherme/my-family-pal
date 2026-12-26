@@ -164,6 +164,21 @@ private let g = FakeGoalsGateway.self
         }
     }
 
+    @Test("[RF-SAU-OBJETIVO-005] C02 Arquivar: o objetivo arquivado do Theo fica em Arquivados também para o responsável (DIV-2114)")
+    func archiveOfADependent() async throws {
+        let w = World()
+        let m = await list(w, member: g.theo)
+        // Only active goals: no tabs, as on Android and on the web.
+        #expect(try !screenTexts(screen(m)).contains(T.goalsTabArchived))
+        #expect(await m.archive(try await w.goal(g.theoGoal, of: g.theo)))
+        try screenButton(screen(m), T.goalsTabArchived).tap()
+        let cards = try screen(m).inspect().findAll(GoalCard.self).map { try $0.actualView().goal.goalId }
+        #expect(cards == [g.theoGoal])
+        #expect(await m.reactivate(try await w.goal(g.theoGoal, of: g.theo)))
+        #expect(try screen(m).inspect().findAll(GoalCard.self).count == 1)
+        #expect(try !screenTexts(screen(m)).contains(T.goalsTabArchived))
+    }
+
     @Test("[RF-SAU-OBJETIVO-007] C01 Responsável cria o objetivo: no perfil do Theo, sem aprovação dele")
     func guardianCreates() async throws {
         let w = World()
