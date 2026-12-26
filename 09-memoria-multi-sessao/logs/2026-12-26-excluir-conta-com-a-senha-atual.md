@@ -12,4 +12,6 @@ resumo: "Excluir conta" pede a senha atual para conta com senha, no web (DIV-219
 - **Landing:** a página "Como excluir a conta" ainda fala só do Google (DIV-2195).
 - **Texto do FAQ:** "Como excluo a minha conta?" passa a citar a senha só no web (`about.faqAccountAnswersWithPassword`). O Android e o iPhone ainda pedem só o Google e seguem com `about.faqAccountAnswers`; cada um troca o destino no próprio PR (RN-IDF-SOBRE-007).
 - **Feito depois do PR 879:** a `main` junta, as capturas do web refeitas e os registros fechados no web e no serviço. PR 884.
-- **Falta:** o mesmo no Android e no iPhone, que seguem esta branch, e a jornada E2E do C05 contra dev.
+- **Provado em dev:** a jornada `06-excluir-conta-com-senha` entra com uma conta de teste, espera mais de 5 minutos, erra a senha (a conta continua) e exclui com a certa; depois a mesma senha não entra. As 6 jornadas do módulo passaram.
+- **Ainda sem prova em dev:** a conta com senha e com Google (C07). A documentação do Cognito diz que o ID token traz todos os provedores ligados no `identities`, mas não diz se vale no login por senha. Uma conta de teste não se liga ao Google: precisa de uma conta Google de verdade.
+- **Falta:** o mesmo no Android e no iPhone, que seguem esta branch.

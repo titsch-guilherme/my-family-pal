@@ -46,10 +46,7 @@ onFlowComplete:
     timeout: 30000
 
 # Treino com um exercício de contagem regressiva (3 séries de 60 s) e um de cronômetro.
-- tapOn: "Novo treino"
-- extendedWaitUntil:
-    visible: "Buscar por nome"
-    timeout: 30000
+- runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "prancha"
 - hideKeyboard
@@ -76,7 +73,7 @@ onFlowComplete:
 - repeat:
     times: 3
     while:
-      visible: "Adicionar treino"
+      visible: "Adicionar treino|Criar plano de treino"
     commands:
       - tapOn: ".*2 exercícios.*"
       - waitForAnimationToEnd
@@ -123,9 +120,17 @@ onFlowComplete:
     visible: "Prancha, Série 1 de 3, (1:00|0:5[0-9])"
     timeout: 10000
 - pressKey: Home
-- swipe:
-    start: 50%, 0%
-    end: 50%, 70%
+# O gesto com a tela inicial ainda entrando às vezes não baixa as notificações: espera e repete até elas aparecerem.
+- waitForAnimationToEnd
+- repeat:
+    times: 3
+    while:
+      notVisible: "Prancha · Série 1 de 3"
+    commands:
+      - swipe:
+          start: 50%, 0%
+          end: 50%, 70%
+      - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Prancha · Série 1 de 3"
     timeout: 15000

@@ -2,7 +2,7 @@
 id: VAL-RF-ALI-ALIMENTO-022
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario]
-afeta: [codigo/apps/web-app]
+afeta: [codigo/apps/web-app, codigo/apps/app-android]
 rf: RF-ALI-ALIMENTO-022
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-26
@@ -57,9 +57,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Produto encontrado pela câmera | web | N/A | N/A — o web não tem câmera: o código é digitado (ADR-0048, DEC-741), provado no C02 | — | — | — |
+| C01 Produto encontrado pela câmera | and | mockado | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento022Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C02 Código digitado | web | mockado | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-022.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Código digitado | and | mockado | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento022Test.kt` | Local (JVM, Gradle) | E2 | passou |
 | C03 Código não encontrado | web | mockado | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-022.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Código não encontrado | and | mockado | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento022Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C03 Código não encontrado | and | mockado | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/IngredientBarcodeMockedTest.kt` | Local (JVM, Gradle) | E2 | passou |
 | C04 Desistir do código | web | mockado | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-022.test.tsx` | Local (Vitest) | E1 | passou |
+| C04 Desistir do código | and | mockado | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento022Test.kt` | Local (JVM, Gradle) | E2 | passou |
 
 ## 2. Execuções
 
@@ -68,6 +73,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-26 | `0a44956de` | Local (Vitest) | passou | PR do web do RF-ALI-RECEITA-013 e do RF-ALI-ALIMENTO-022 (branch `claude/project-thread-hh46n3`); módulos `foods` (296 testes) e `recipes` (77) do web-app; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-26 | `03a755026` | Local (JVM, Gradle) | passou | PR do Android do RF-ALI-RECEITA-013 e do RF-ALI-ALIMENTO-022 (branch `claude/project-thread-hh46n3`); suítes de `core:navigation`, `feature:foods`, `feature:recipes` e `app` (mock e dev); a câmera é simulada nos testes |
 
 ## 3. RNF verificados junto
 

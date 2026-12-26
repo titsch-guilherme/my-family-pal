@@ -46,10 +46,7 @@ onFlowComplete:
     timeout: 30000
 
 # Sem preferência: 3 × 12, 3 × 60 s por tempo e descanso de 1:30 (C03).
-- tapOn: "Novo treino"
-- extendedWaitUntil:
-    visible: "Buscar por nome"
-    timeout: 30000
+- runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "remada curvada"
 - hideKeyboard
@@ -76,7 +73,7 @@ onFlowComplete:
 - repeat:
     times: 3
     while:
-      visible: "Adicionar treino"
+      visible: "Adicionar treino|Criar plano de treino"
     commands:
       - tapOn: ".*2 exercícios.*"
       - waitForAnimationToEnd
@@ -89,9 +86,13 @@ onFlowComplete:
 - assertVisible:
     text: "3 × 60 s.*"
     below: "Prancha lateral"
-- runFlow: ../../subflows/voltar.yaml
+# O Voltar do Android sai da aba e vai ao Início: a volta à lista é por "Visão geral".
+- scrollUntilVisible:
+    element: "Visão geral"
+    direction: UP
+- tapOn: "Visão geral"
 - extendedWaitUntil:
-    visible: "Adicionar treino"
+    visible: "Adicionar treino|Criar plano de treino"
     timeout: 20000
 
 # Preferências mostra os valores do app; 25 séries é recusado ao salvar e nada muda (C06).
@@ -135,18 +136,17 @@ onFlowComplete:
       CAMPO: "Repetições"
       TEXTO: "10"
 - runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+# O subfluxo já fecha o teclado: fechar de novo seria um Voltar, que pergunta se descarta.
 - runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
       CAMPO: "Tempo por série, s"
       VALOR: "45"
-- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:
       CAMPO: "Descanso entre séries, min"
       VALOR: "2:00"
-- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
 - tapOn: "Salvar"
 - extendedWaitUntil:
     visible: "4 × 10 · 4 × 45 s por tempo · descanso 2:00"
@@ -167,7 +167,7 @@ onFlowComplete:
 - repeat:
     times: 3
     while:
-      visible: "Adicionar treino"
+      visible: "Adicionar treino|Criar plano de treino"
     commands:
       - tapOn: ".*2 exercícios.*"
       - waitForAnimationToEnd
@@ -213,7 +213,7 @@ onFlowComplete:
 - repeat:
     times: 3
     while:
-      visible: "Adicionar treino"
+      visible: "Adicionar treino|Criar plano de treino"
     commands:
       - tapOn: ".*5 exercícios.*"
       - waitForAnimationToEnd
@@ -253,9 +253,12 @@ onFlowComplete:
     visible: "1 × 20:00 · 2:00"
     timeout: 10000
 - runFlow: ../../subflows/voltar.yaml
-- runFlow: ../../subflows/voltar.yaml
+- scrollUntilVisible:
+    element: "Visão geral"
+    direction: UP
+- tapOn: "Visão geral"
 - extendedWaitUntil:
-    visible: "Adicionar treino"
+    visible: "Adicionar treino|Criar plano de treino"
     timeout: 20000
 
 # O responsável muda os do dependente no perfil dele, e os próprios não mudam (C05).
@@ -292,10 +295,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Treinos do Theo.*"
     timeout: 30000
-- tapOn: "Novo treino"
-- extendedWaitUntil:
-    visible: "Buscar por nome"
-    timeout: 30000
+- runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "remada curvada"
 - hideKeyboard
@@ -306,16 +306,21 @@ onFlowComplete:
 - tapOn: "Escolher Remada curvada com barra"
 - tapOn: "Adicionar 1.*"
 - extendedWaitUntil:
-    visible: ".* · 1 exercício"
+    visible: "Adicionar treino|Criar plano de treino"
+    timeout: 30000
+# Com o aviso do dependente no topo, o treino livre fica abaixo da dobra.
+- scrollUntilVisible:
+    element: ".*1 exercício.*"
+    direction: DOWN
     timeout: 30000
 # O toque com a lista ainda se acomodando pode se perder: toca de novo enquanto a lista estiver na tela.
 - waitForAnimationToEnd
 - repeat:
     times: 3
     while:
-      visible: "Adicionar treino"
+      visible: "Treinos livres"
     commands:
-      - tapOn: ".* · 1 exercício"
+      - tapOn: ".*1 exercício.*"
       - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Cerca de .* · 1 exercício.*"

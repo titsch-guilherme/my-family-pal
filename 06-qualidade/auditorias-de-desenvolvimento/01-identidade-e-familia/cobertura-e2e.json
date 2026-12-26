@@ -509,7 +509,8 @@
       "cenario": "C05",
       "titulo": "Conta com senha",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "06-excluir-conta-com-senha"
     },
     {
       "rf": "RF-IDF-AUTH-011",
@@ -732,18 +733,16 @@
       "cenario": "C02",
       "titulo": "O que o dependente faz",
       "plataforma": "and",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Registrar progresso e alterar metas entram na jornada do módulo de saúde, com a conta do dependente."
+      "situacao": "coberto",
+      "jornada": "07-o-que-o-dependente-com-conta-faz"
     },
     {
       "rf": "RF-IDF-MEMBRO-005",
       "cenario": "C02",
       "titulo": "O que o dependente faz",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-com-aceite-pelo-web",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "07-o-que-o-dependente-com-conta-faz"
     },
     {
       "rf": "RF-IDF-MEMBRO-005",
@@ -758,18 +757,16 @@
       "cenario": "C03",
       "titulo": "Responsável e dependente alteram o mesmo dado",
       "plataforma": "and",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "A meta alterada pelo dependente e vista pelo responsável entra na jornada do módulo de saúde."
+      "situacao": "coberto",
+      "jornada": "07-o-que-o-dependente-com-conta-faz"
     },
     {
       "rf": "RF-IDF-MEMBRO-005",
       "cenario": "C03",
       "titulo": "Responsável e dependente alteram o mesmo dado",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-com-aceite-pelo-web",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "07-o-que-o-dependente-com-conta-faz"
     },
     {
       "rf": "RF-IDF-MEMBRO-005",
@@ -784,18 +781,16 @@
       "cenario": "C04",
       "titulo": "Dependente não altera dados de outros membros",
       "plataforma": "and",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-entre-duas-contas",
-      "nota": "Metas, objetivos e treinos de outros membros entram na jornada do módulo de saúde."
+      "situacao": "coberto",
+      "jornada": "07-o-que-o-dependente-com-conta-faz"
     },
     {
       "rf": "RF-IDF-MEMBRO-005",
       "cenario": "C04",
       "titulo": "Dependente não altera dados de outros membros",
       "plataforma": "ios",
-      "situacao": "a-cobrir",
-      "jornada": "03-convites-com-aceite-pelo-web",
-      "nota": "Pede um segundo adulto ou uma conta vinculada: entra na jornada com duas contas."
+      "situacao": "coberto",
+      "jornada": "07-o-que-o-dependente-com-conta-faz"
     },
     {
       "rf": "RF-IDF-MEMBRO-005",
@@ -1062,7 +1057,8 @@
       "cenario": "C07",
       "titulo": "Dependente com conta vinculada escolhe o próprio idioma",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-o-que-o-dependente-com-conta-faz"
     },
     {
       "rf": "RF-IDF-MEMBRO-011",
