@@ -76,3 +76,4 @@ export {
   tr,
   localized,
 } from './site-locale.ts';
+export { withoutThousands } from './typed-number.ts';

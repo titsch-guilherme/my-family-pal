@@ -4,11 +4,11 @@
 // target (RF-ALI-MACRO-010) has its own page (TargetsSuggestPage); a stale one is flagged here (RF-ALI-MACRO-012).
 
 import { ActionDock, Banner, Button, Dialog, EmptyState, Field, ListItem, ListItemContent, MacroSplit, Screen, SegmentedControl, listItemClass, useSnackbar } from '@mfp/ui';
-import { routes } from '@mfp/web-navigation';
+import { routes, withoutThousands } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
-import { DEFAULT_SPLIT, effectiveKcal, gramsFromPercent, type Targets, type TargetsInput } from '../../../../domain/diary.ts';
+import { effectiveKcal, gramsFromPercent, type Targets, type TargetsInput } from '../../../../domain/diary.ts';
 import { calorieSplit } from '../../../../domain/food.ts';
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
@@ -20,7 +20,7 @@ import { RestoreIcon, TargetIcon } from '../icons.tsx';
 import { kcal } from './diary-format.ts';
 import { dailyFoodsMeta } from './DailyFoodsPage.tsx';
 import { MemberChips } from './MemberChips.tsx';
-import { useDiaryParams, useMemberTargets, useRememberSavedTargets } from './use-diary.ts';
+import { useDiaryParams, useGoalSplit, useMemberTargets, useRememberSavedTargets } from './use-diary.ts';
 
 type Split = { readonly carbs: number; readonly protein: number; readonly fat: number };
 
@@ -42,6 +42,23 @@ function TargetsSplit({ targets }: { readonly targets: Targets }) {
         { kind: 'fat', label: t.nutrition.fat, percent: s.fat, percentText: percent(s.fat), amount: g(targets.fatG) },
       ]}
     />
+  );
+}
+
+/** The split while it does not add up to 100%: the ring shares the real proportions and shows the sum in its center. */
+function UnbalancedSplit({ split, sum }: { readonly split: Split; readonly sum: number }) {
+  const row = (kind: 'carbs' | 'protein' | 'fat', label: string) => ({ kind, label, percent: (split[kind] / sum) * 100, percentText: percent(split[kind]), amount: '' });
+  return (
+    <div style={{ position: 'relative' }}>
+      <MacroSplit
+        label={`${percent(sum)}. ${t.nutrition.splitLabel(String(split.carbs), String(split.protein), String(split.fat))}`}
+        rows={[row('carbs', t.nutrition.carbs), row('protein', t.nutrition.protein), row('fat', t.nutrition.fat)]}
+      />
+      {/* Over the 96 px donut of MacroSplit, which is vertically centered at the start of the row. */}
+      <strong aria-hidden="true" style={{ position: 'absolute', insetInlineStart: 0, insetBlock: 0, width: 96, display: 'grid', placeItems: 'center' }}>
+        {percent(sum)}
+      </strong>
+    </div>
   );
 }
 
@@ -213,11 +230,14 @@ export function TargetsPage() {
                   <ListItemContent title={t.targets.change} />
                 </Link>
               </li>
-              <li>
-                <Link to={suggestLink} className={listItemClass()}>
-                  <ListItemContent title={t.targets.calculateSuggested} />
-                </Link>
-              </li>
+              {/* RN-ALI-MACRO-004: no suggestion for a dependent, not even on their own target. */}
+              {params.member?.kind === 'dependent' ? null : (
+                <li>
+                  <Link to={suggestLink} className={listItemClass()}>
+                    <ListItemContent title={t.targets.calculateSuggested} />
+                  </Link>
+                </li>
+              )}
               {dailyRow}
               <li>
                 <Link to={`${routes.diary.targets()}/history${q}`} className={listItemClass()}>
@@ -250,7 +270,7 @@ export function TargetsPage() {
 const toText = (v: number | null | undefined) => (v === null || v === undefined ? '' : String(v));
 const parseInt0 = (s: string): number | null | typeof Number.NaN => {
   if (s.trim() === '') return null;
-  const n = Number(s.replace(',', '.'));
+  const n = Number(withoutThousands(s).replace(',', '.'));
   return Number.isInteger(n) && n >= 0 ? n : Number.NaN;
 };
 
@@ -261,6 +281,7 @@ export function TargetsEditPage() {
   const snackbar = useSnackbar();
   const action = useFoodAction();
   const remember = useRememberSavedTargets();
+  const goalSplit = useGoalSplit(params);
   const current = query.data?.targets ?? null;
   const [mode, setMode] = useState<'grams' | 'percent' | null>(null);
   const [g, setG] = useState<{ carbs: string; protein: string; fat: string } | null>(null);
@@ -274,7 +295,7 @@ export function TargetsEditPage() {
   const start = fromSuggestion ?? current;
   const m = mode ?? start?.mode ?? 'grams';
   const grams = g ?? { carbs: toText(start?.carbsG), protein: toText(start?.proteinG), fat: toText(start?.fatG) };
-  const startSplit = start ? splitOf(start) : DEFAULT_SPLIT;
+  const startSplit = start ? splitOf(start) : goalSplit;
   const pct = p ?? { kcal: toText(effectiveKcal(start) ?? 2000), carbs: String(startSplit.carbs), protein: String(startSplit.protein), fat: String(startSplit.fat) };
 
   const gc = parseInt0(grams.carbs);
@@ -309,7 +330,7 @@ export function TargetsEditPage() {
       input = { mode: 'grams', kcal: null, carbsG: gc as number | null, proteinG: gp as number | null, fatG: gf as number | null, origin: 'manual' };
     } else {
       if (!kcalOk || sum !== 100 || !fromPct) return;
-      input = { mode: 'percent', kcal: pk as number, ...fromPct, percent: split, origin: split.carbs === DEFAULT_SPLIT.carbs && split.protein === DEFAULT_SPLIT.protein && split.fat === DEFAULT_SPLIT.fat ? 'default_split' : 'manual' };
+      input = { mode: 'percent', kcal: pk as number, ...fromPct, percent: split, origin: split.carbs === goalSplit.carbs && split.protein === goalSplit.protein && split.fat === goalSplit.fat ? 'default_split' : 'manual' };
     }
     const done = await action.run(async () => {
       await gateway.setMemberMacroTargets(params.context!.familyId, params.memberId, input);
@@ -321,7 +342,7 @@ export function TargetsEditPage() {
     void navigate(viewLink);
   };
 
-  const restorable = split.carbs !== DEFAULT_SPLIT.carbs || split.protein !== DEFAULT_SPLIT.protein || split.fat !== DEFAULT_SPLIT.fat;
+  const restorable = split.carbs !== goalSplit.carbs || split.protein !== goalSplit.protein || split.fat !== goalSplit.fat;
   return (
     <Screen
       centered
@@ -383,13 +404,17 @@ export function TargetsEditPage() {
               {fromPct ? <TargetsSplit targets={{ mode: 'percent', percent: split, kcal: pk as number, carbsG: fromPct.carbsG, proteinG: fromPct.proteinG, fatG: fromPct.fatG } as Targets} /> : null}
             </>
           ) : (
-            <p className="mfp-nutri-note" role="alert" style={{ color: 'var(--mfp-danger-fg)' }}>
-              {t.targets.sumNot100}
-            </p>
+            <>
+              <p className="mfp-nutri-note" role="alert" style={{ color: 'var(--mfp-danger-fg)' }}>
+                {t.targets.sumNot100}
+              </p>
+              {/* RF-ALI-MACRO-009 C02: the ring shows how much the three add up to. */}
+              {sum > 0 ? <UnbalancedSplit split={split} sum={sum} /> : null}
+            </>
           )}
           {restorable ? (
-            <Button variant="text" icon={<RestoreIcon />} onClick={() => setP({ ...pct, carbs: String(DEFAULT_SPLIT.carbs), protein: String(DEFAULT_SPLIT.protein), fat: String(DEFAULT_SPLIT.fat) })}>
-              {t.targets.restoreSplit(splitText(DEFAULT_SPLIT))}
+            <Button variant="text" icon={<RestoreIcon />} onClick={() => setP({ ...pct, carbs: String(goalSplit.carbs), protein: String(goalSplit.protein), fat: String(goalSplit.fat) })}>
+              {t.targets.restoreSplit(splitText(goalSplit))}
             </Button>
           ) : null}
         </>
@@ -415,10 +440,12 @@ export function TargetsHistoryPage() {
       <ul className="mfp-list">
         {items.map((h, i) => {
           const total = effectiveKcal(h.targets);
+          // The first target typed in grams reads as it was created, in grams; the others compare by calories and split.
+          const createdInGrams = i === items.length - 1 && h.targets.mode === 'grams';
           const title =
             h.targets.carbsG === null && h.targets.proteinG === null && h.targets.fatG === null
               ? t.targets.removedEntry
-              : total !== null
+              : total !== null && !createdInGrams
                 ? `${kcal(total)} kcal · ${splitText(splitOf(h.targets))}`
                 : t.targets.created(String(h.targets.carbsG ?? '—'), String(h.targets.proteinG ?? '—'), String(h.targets.fatG ?? '—'));
           const meta = [shortDate(h.changedAt), who(h.changedBy), h.targets.origin === 'suggested' ? t.targets.suggestedByGoal : null].filter(Boolean).join(' · ');

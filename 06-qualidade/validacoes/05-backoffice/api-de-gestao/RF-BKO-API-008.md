@@ -33,18 +33,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Repetição com a mesma chave | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Repetição com a mesma chave | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Repetição com a mesma chave | sau | mockado | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Limite de chamadas | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Limite de chamadas | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Limite de chamadas | sau | mockado | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Formato de erro | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Formato de erro | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Formato de erro | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Formato de erro | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Formato de erro | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Formato de erro | sau | mockado | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Repetição com a mesma chave | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E2 | passou |
+| C01 Repetição com a mesma chave | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E2 | passou |
+| C01 Repetição com a mesma chave | sau | mockado | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Limite de chamadas | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Limite de chamadas | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Limite de chamadas | sau | mockado | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E2 | passou |
+| C03 Formato de erro | id-fam | unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E2 | passou |
+| C03 Formato de erro | id-fam | mockado | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E2 | passou |
+| C03 Formato de erro | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E2 | passou |
+| C03 Formato de erro | ali | mockado | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E2 | passou |
+| C03 Formato de erro | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E2 | passou |
+| C03 Formato de erro | sau | mockado | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-bko-api-008.test.ts` | Local (Vitest) | E2 | passou |
 | C01 Repetição com a mesma chave | admin | N/A | N/A — o RF não tem tela (API e MCP) | — | — | N/A |
 | C02 Limite de chamadas | admin | N/A | N/A — o RF não tem tela (API e MCP) | — | — | N/A |
 | C03 Formato de erro | admin | N/A | N/A — o RF não tem tela (API e MCP) | — | — | N/A |
@@ -56,6 +56,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-25 | `c65a6b6c1` | Local (Vitest) | passou | PR do limite de chamadas da API de gestão; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-25 | `50390f1d3` | Local (Vitest) | passou | PR da prova em dev da API de gestão: o limite passa a valer também para o operador com a sessão vencida; `admin-kit` 43, identidade 230 e 152, alimentação 399 e 326, saúde 299 e 173; resultados em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E3 | 2026-12-25 | `9382f11b6` | dev | passou | PR da prova em dev da API de gestão. Com operador e família de teste, apagados no fim: três rodadas de 60 chamadas ao mesmo tempo, divididas entre identidade, alimentação e saúde. Nas duas que couberam em um segundo passaram exatamente 20, somando os serviços; o resto deu 429. A repetição da chave foi provada com as receitas (RF-BKO-API-004, E3) |
 
 ## 3. RNF verificados junto
 
@@ -79,4 +81,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-O limite e a contagem são do `@mfp/admin-kit` (`tests/limits.test.ts`), que também prova o limite do dia. A contagem fica na tabela de controle, comum aos serviços; a trilha guarda só a primeira recusa de cada segundo ou dia (DEC-1506). Falta provar em dev com o DynamoDB real, com chamadas a serviços diferentes ao mesmo tempo.
+O limite e a contagem são do `@mfp/admin-kit` (`tests/limits.test.ts`), que também prova o limite do dia. A contagem fica na tabela de controle, comum aos serviços; a trilha guarda só a primeira recusa de cada segundo ou dia (DEC-1506). Provado em dev (E3).

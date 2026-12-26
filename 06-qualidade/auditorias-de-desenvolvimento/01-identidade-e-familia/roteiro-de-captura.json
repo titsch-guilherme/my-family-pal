@@ -264,7 +264,8 @@
         "RF-IDF-SOBRE-004:C02",
         "RF-IDF-SOBRE-005:C01",
         "RF-IDF-SOBRE-005:C02",
-        "RF-IDF-SOBRE-005:C03"
+        "RF-IDF-SOBRE-005:C03",
+        "RF-IDF-SOBRE-005:C06"
       ],
       "descricao": "Licenças e atribuições: dados e conteúdo (Open Food Facts, USDA) antes das bibliotecas de código aberto",
       "plataformas": [

@@ -16,6 +16,11 @@ enum MenuGlyph {
     static let chevronRight = "m9 18 6-6-6-6"
     /// Warning triangle of the menu banners (prototype Cardapio, `avisos` and `refeicao`).
     static let warning = "M12 9v4M12 16.5v.5M10.3 4.2 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"
+    /// Shopping list and its actions (prototypes Cardapio and ListaDeCompras).
+    static let cart = "M3 4h2.2l2.3 11h10.2l2-8H6.2M9 20h.01M17 20h.01"
+    static let remove = "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"
+    static let up = "M12 19V5M6 11l6-6 6 6"
+    static let down = "M12 5v14M6 13l6 6 6-6"
     /// Clock of the past week banner (prototype Cardapio, `semanaPassada`).
     static let clock = "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"
 }
@@ -43,8 +48,14 @@ struct MenuPage<Content: View, Dock: View>: View {
     let title: String
     var onBack: (() -> Void)?
     var onMore: (() -> Void)?
+    /// Opens the shopping list (RF-ALI-COMPRAS-001 C01).
+    var onList: (() -> Void)?
     var sectionNav: AnyView?
     var snackbar: MfpSnackbarCenter?
+    /// Height of the Snackbar over the bottom edge, when the screen has no room to keep for a TabBar.
+    var snackbarBottom: CGFloat?
+    /// Pull to refresh.
+    var onRefresh: (() async -> Void)?
     /// Gap of the column: 16 (the page), 12 in the meal editor (`.mfp-nutri-stack`).
     var spacing: CGFloat = MfpSpace.s4
     @ViewBuilder let content: () -> Content
@@ -57,16 +68,22 @@ struct MenuPage<Content: View, Dock: View>: View {
             page(margin: margin, viewport: geo.size.width, leading: sizeClass != .regular ? 0 : geo.size.width >= 1000 ? 320 : 80)
         }
         .background(MfpColor.bgApp)
+        // The food prototypes keep the snackbar 84 above the window's bottom edge, also beside the rail (DEC-751), or lower
+        // in a screen that keeps no room for the tab bar (`proto-snackbar--no-tabbar`).
+        .environment(\.mfpSnackbarBottom, snackbarBottom ?? 84)
     }
 
     private func page(margin: CGFloat, viewport: CGFloat, leading: CGFloat) -> some View {
         VStack(spacing: 0) {
             Group {
-                if let onMore {
+                if onMore != nil || onList != nil {
                     MfpTopBar(title, overline: T.navNutrition, large: true, backLabel: T.commonBack, onBack: onBack) {
-                        Button(action: onMore) { MfpStrokeIcon(MenuGlyph.more, size: 24, lineWidth: 2.5) }
-                            .buttonStyle(.mfpIcon())
-                            .accessibilityLabel(T.nutritionMoreActions)
+                        if let onList { MfpIconButton(T.shoppingTitle, glyph: MenuGlyph.cart, action: onList) }
+                        if let onMore {
+                            Button(action: onMore) { MfpStrokeIcon(MenuGlyph.more, size: 24, lineWidth: 2.5) }
+                                .buttonStyle(.mfpIcon())
+                                .accessibilityLabel(T.nutritionMoreActions)
+                        }
                     }
                 } else {
                     MfpTopBar(title, overline: T.navNutrition, large: true, backLabel: T.commonBack, onBack: onBack)
@@ -85,6 +102,7 @@ struct MenuPage<Content: View, Dock: View>: View {
                 .padding(.bottom, MfpSpace.s6)
                 .frame(maxWidth: .infinity)
             }
+            .modifier(PullToRefresh(action: onRefresh))
             .mfpScrollsWithKeyboard()
             .mfpScrollsToTopOnReselect()
             .environment(\.menuViewportWidth, viewport)
@@ -95,7 +113,7 @@ struct MenuPage<Content: View, Dock: View>: View {
                     // Centred on the window, not on the page beside the rail (proto.css: left 0, right 0).
                     Color.clear.frame(height: 0).frame(maxWidth: .infinity).mfpSnackbar(snackbar)
                         .offset(x: -leading / 2)
-                        .padding(.bottom, sizeClass != .regular && onBack == nil ? 4 : 68)  // the Snackbar keeps 16 of its own below it
+                        .padding(.bottom, snackbarBottom.map { $0 - 12 } ?? (sizeClass != .regular && onBack == nil ? 4 : 68))  // the Snackbar keeps 12 of its own below it
                 }
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -111,9 +129,18 @@ struct MenuPage<Content: View, Dock: View>: View {
 }
 
 extension MenuPage where Dock == EmptyView {
-    init(title: String, onBack: (() -> Void)? = nil, onMore: (() -> Void)? = nil, sectionNav: AnyView? = nil,
-         snackbar: MfpSnackbarCenter? = nil, spacing: CGFloat = MfpSpace.s4, @ViewBuilder content: @escaping () -> Content) {
-        self.init(title: title, onBack: onBack, onMore: onMore, sectionNav: sectionNav, snackbar: snackbar, spacing: spacing, content: content, dock: { EmptyView() })
+    init(title: String, onBack: (() -> Void)? = nil, onMore: (() -> Void)? = nil, onList: (() -> Void)? = nil, sectionNav: AnyView? = nil,
+         snackbar: MfpSnackbarCenter? = nil, snackbarBottom: CGFloat? = nil, onRefresh: (() async -> Void)? = nil,
+         spacing: CGFloat = MfpSpace.s4, @ViewBuilder content: @escaping () -> Content) {
+        self.init(title: title, onBack: onBack, onMore: onMore, onList: onList, sectionNav: sectionNav, snackbar: snackbar, snackbarBottom: snackbarBottom,
+                  onRefresh: onRefresh, spacing: spacing, content: content, dock: { EmptyView() })
+    }
+}
+
+private struct PullToRefresh: ViewModifier {
+    let action: (() async -> Void)?
+    func body(content: Content) -> some View {
+        if let action { content.refreshable { await action() } } else { content }
     }
 }
 
@@ -377,6 +404,8 @@ func commandErrorText(_ e: ActionError) -> String {
     case "menu-exists": T.menuErrorMenuExists
     case "no-recipes": T.menuNoRecipesBody
     case "meal-not-found", "menu-not-found": T.menuMealNotFound
+    case ShoppingModel.listFull: T.shoppingFull
+    case "shopping-item-not-found": T.shoppingGone
     default: T.menuErrorGeneric
     }
 }

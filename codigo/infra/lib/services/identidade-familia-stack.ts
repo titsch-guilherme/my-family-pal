@@ -11,6 +11,7 @@ import type * as cognito from 'aws-cdk-lib/aws-cognito';
 import * as events from 'aws-cdk-lib/aws-events';
 import * as targets from 'aws-cdk-lib/aws-events-targets';
 import * as iam from 'aws-cdk-lib/aws-iam';
+import type * as s3 from 'aws-cdk-lib/aws-s3';
 import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
 import type * as kms from 'aws-cdk-lib/aws-kms';
 import type { Construct } from 'constructs';
@@ -45,7 +46,7 @@ export interface IdentidadeFamiliaStackProps extends StackProps {
   /** Kind of device of each app client of the user pool, for the sessions the operators see. */
   readonly devices: Readonly<Record<'android' | 'ios' | 'web', cognito.IUserPoolClient>>;
   /** API of the operators; an environment without the backoffice has none. */
-  readonly management?: ManagementAccess | undefined;
+  readonly management?: (ManagementAccess & { readonly exports: s3.IBucket }) | undefined;
 }
 
 /** Secret with the key of the test account API (`x-mfp-test-key`); the E2E runner reads it by name. */
@@ -214,10 +215,11 @@ export class IdentidadeFamiliaStack extends Stack {
     props.api.addRoutes({ path: `/api/${SLUG}/v1/queries/GetFeatureFlags`, methods: [apigw.HttpMethod.GET], integration: queries });
 
     if (props.management && props.timelineTable) {
+      const { exports } = props.management;
       // Timeline (RF-BKO-VISAO-006): the events of the three services -> SQS (+ DLQ) -> a table of its own, that only
       // this function and the sign-in trigger write.
       const timeline = fn('Timeline', serviceDist(SERVICE, 'query-side', 'timeline'), 'index.handler', { TIMELINE_TABLE: props.timelineTable.tableName, ...pseudonym.variables }, 30);
-      props.timelineTable.grant(timeline, 'dynamodb:PutItem', 'dynamodb:Query', 'dynamodb:BatchWriteItem');
+      props.timelineTable.grant(timeline, 'dynamodb:PutItem', 'dynamodb:ConditionCheckItem', 'dynamodb:Query', 'dynamodb:BatchWriteItem');
       props.key.grantEncryptDecrypt(timeline);
       pseudonym.grantRead(timeline);
       const { queue: timelineQueue, dlq: timelineDlq } = projectorQueue(this, prefix, timeline, 'Timeline');
@@ -233,6 +235,7 @@ export class IdentidadeFamiliaStack extends Stack {
         TABLE_NAME: props.readTable.tableName,
         TIMELINE_TABLE: props.timelineTable.tableName,
         APP_CLIENTS: appClients,
+        EXPORT_BUCKET: exports.bucketName,
         ...pseudonym.variables,
         ...managementVariables(this, props.management),
       });
@@ -241,6 +244,10 @@ export class IdentidadeFamiliaStack extends Stack {
       grantTrailAbout(adminQuery, props.management);
       pseudonym.grantRead(adminQuery);
       grantManagement(adminQuery, 'query', props.management);
+      // Puts the parts of an export together, and signs the link to it.
+      adminQuery.addToRolePolicy(new iam.PolicyStatement({ actions: ['s3:GetObject'], resources: [exports.arnForObjects('*')] }));
+      adminQuery.addToRolePolicy(new iam.PolicyStatement({ actions: ['s3:PutObject'], resources: [exports.arnForObjects('*/file.json')] }));
+      adminQuery.addToRolePolicy(new iam.PolicyStatement({ actions: ['s3:ListBucket'], resources: [exports.bucketArn] }));
 
       // Commands of the operators: the reveal of sensitive data (RF-BKO-VISAO-005) and the actions (RF-BKO-ACAO). The state goes with its event in one transaction, and blocking or ending the
       // sessions signs the account out of the user pool of the families.
@@ -249,6 +256,7 @@ export class IdentidadeFamiliaStack extends Stack {
         READ_TABLE_NAME: props.readTable.tableName,
         USER_POOL_ID: props.userPool.userPoolId,
         APP_CLIENTS: appClients,
+        EXPORT_BUCKET: exports.bucketName,
         ...pseudonym.variables,
         ...managementVariables(this, props.management),
       });
@@ -258,6 +266,7 @@ export class IdentidadeFamiliaStack extends Stack {
       adminCommand.addToRolePolicy(
         new iam.PolicyStatement({ actions: ['cognito-idp:ListUsers', 'cognito-idp:AdminUserGlobalSignOut'], resources: [props.userPool.userPoolArn] }),
       );
+      adminCommand.addToRolePolicy(new iam.PolicyStatement({ actions: ['s3:PutObject'], resources: [exports.arnForObjects('*/parts/family.json')] }));
       pseudonym.grantRead(adminCommand);
       grantManagement(adminCommand, 'command', props.management);
       managementRoutes(props.management, SLUG, { command: adminCommand, query: adminQuery });

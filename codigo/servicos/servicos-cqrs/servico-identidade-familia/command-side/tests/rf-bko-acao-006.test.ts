@@ -21,7 +21,7 @@ describe('[RF-BKO-ACAO-006] remove a member of the family', () => {
     expect(account).toMatchObject({ removedFromFamilyName: 'Família de Guilherme' });
     expect(account?.familyId).toBeUndefined();
     expect(h.repo.outbox.at(-1)).toMatchObject({ type: 'mfp.family.MemberRemoved.v1', actortype: 'admin', data: { memberId: ids.marinaId, kind: 'adult' } });
-    expect(admin.trail.records.at(-1)).toMatchObject({ operation: 'AdminRemoveMember', target: { type: 'member', id: ids.marinaId }, result: 'done' });
+    expect(admin.trail.records.at(-1)).toMatchObject({ operation: 'AdminRemoveMember', target: { type: 'member', id: ids.marinaId, label: 'Marina' }, result: 'done' });
     await h.ok(PEOPLE.marina, 'CreateFamily', { name: 'Outra' });
   });
 
@@ -32,6 +32,8 @@ describe('[RF-BKO-ACAO-006] remove a member of the family', () => {
     expect(done.status).toBe(200);
     expect(h.member(ids.familyId, ids.liaId)).toBeUndefined();
     expect(h.repo.outbox.at(-1)).toMatchObject({ data: { memberId: ids.liaId, kind: 'dependent' } });
+    // The trail lasts 2 years: of a dependent it keeps only the id.
+    expect(admin.trail.records.at(-1)?.target).toEqual({ type: 'member', id: ids.liaId });
   });
 
   it('[RF-BKO-ACAO-006] C03 Último administrador: is only removed after another adult is promoted', async () => {

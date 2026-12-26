@@ -1,5 +1,8 @@
 package com.myfamilypal.feature.family.capturas
 
+import androidx.test.core.app.ApplicationProvider
+import android.provider.Settings
+import android.content.Context
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.focus.FocusManager
 import androidx.compose.foundation.layout.fillMaxSize
@@ -60,6 +63,7 @@ import com.myfamilypal.feature.family.adapters.inbound.loadFamily
 import com.myfamilypal.feature.family.adapters.inbound.toSnapshot
 import com.myfamilypal.feature.family.application.FamilyUseCases
 import com.myfamilypal.feature.family.domain.FamilyGateway
+import com.myfamilypal.feature.family.domain.MemberItem
 import com.myfamilypal.feature.family.domain.MyContext
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.runBlocking
@@ -149,7 +153,7 @@ class FamilyScreenshotTest(private val v: Variante) {
                         // Selo de Família (RF-APP-NAV-006, DEC-036): no app aparece depois que a lista do administrador carrega
                         // (o convite da Ana expirou). Os protótipos Familia e FamiliaAdaptativa o mostram; os perfis avulsos não.
                         // Familia · carregando draws no badge: the list is still refreshing.
-                        val comSelo = (v.caso.destino && v.caso.id != "familia-carregando") || (v.tamanho == Tamanho.expanded && v.caso.id in listaDetalhe)
+                        val comSelo = (v.caso.destino && v.caso.id !in semSelo) || (v.tamanho == Tamanho.expanded && v.caso.id in listaDetalhe)
                         val itens = destinos.map { if (it.key == "familia" && comSelo) it.copy(badge = 1, badgeLabel = "1 convite falhou") else it }
                         MfpNavigationSuite(destinations = itens, selected = "familia", onSelect = {}, showTabBar = v.caso.destino) {
                             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { tela() }
@@ -227,6 +231,18 @@ class FamilyScreenshotTest(private val v: Variante) {
 
         /** Familia · carregando (RF-IDF-SOBRE-001 C04): the stored list on screen while it refreshes, "Sobre o app" still there. */
         private fun familiaCarregando(w: World): @Composable () -> Unit = { FamilyRoute(FamilyViewModel(FamilyUseCases(SemResposta(w.gateway)), w.data)) }
+
+        /** The family answers and its members never do (DadosEConexao · primeiraVez). */
+        private class SemMembros(d: FamilyGateway) : FamilyGateway by d {
+            override suspend fun listMembers(familyId: String): MfpResult<List<MemberItem>> = awaitCancellation()
+        }
+
+        private fun primeiraVez(w: World): @Composable () -> Unit = { FamilyRoute(FamilyViewModel(FamilyUseCases(SemMembros(w.gateway)), w.data)) }
+
+        /** DadosEConexao · primeiraVez: nothing stored and no members yet, with "Remover animações" on so the shine does not change the image. */
+        private val semAnimacoes: (World) -> Unit = {
+            Settings.Global.putFloat(ApplicationProvider.getApplicationContext<Context>().contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
+        }
         private val guardarLista: (World) -> Unit = { w ->
             runBlocking { (w.useCases.loadFamily() as MfpResult.Success).value.let { w.snapshots.write(it.toSnapshot(emptyMap(), World.NOW.toEpochMilli())) } }
         }
@@ -250,9 +266,13 @@ class FamilyScreenshotTest(private val v: Variante) {
         /** Perfis que, em expanded, são a lista-detalhe do FamiliaAdaptativa (roteiro, `design_por_tamanho`). */
         private val listaDetalhe = setOf("membro-adulto", "pendente-valido", "pendente-expirado", "dependente")
 
+        /** The list is still loading: no badge on Família yet. */
+        private val semSelo = setOf("familia-carregando", "dados-primeira-vez")
+
         val casos = listOf(
             Caso(listOf("RF-IDF-FAMILIA-002", "RF-IDF-CONVITE-003", "RF-IDF-CONVITE-005"), "familia-admin", ::familia, destino = true),
             Caso(listOf("RF-IDF-SOBRE-001"), "familia-carregando", ::familiaCarregando, atualizar, destino = true, preparar = guardarLista, tamanhos = semListaDetalhe),
+            Caso(listOf("RF-APP-DADOS-001"), "dados-primeira-vez", ::primeiraVez, destino = true, preparar = semAnimacoes, tamanhos = listOf(Tamanho.compact)),
             Caso(listOf("RF-IDF-FAMILIA-003"), "familia-renomear", ::familia, { onNodeWithContentDescription("Renomear a família").performClick() }, destino = true, tamanhos = semListaDetalhe),
             Caso(listOf("RF-IDF-CONVITE-001"), "adicionar-membro", ::adicionar, detalhe = true),
             Caso(listOf("RF-IDF-MEMBRO-001", "RF-IDF-CONVITE-001"), "adicionar-dependente", ::adicionar, {

@@ -182,7 +182,6 @@ private struct IngredientQuantityStep: View {
     @Bindable var model: RecipeFormModel
     let editing: RecipeIngredient?
     let snackbar: MfpSnackbarCenter
-    @State private var picking = false
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
@@ -197,9 +196,13 @@ private struct IngredientQuantityStep: View {
                 HStack(alignment: .top, spacing: MfpSpace.s3) {
                     MfpField(T.addFoodHowMuch, text: Binding(get: { model.quantity?.text ?? "" }, set: { model.quantity?.text = $0 }),
                              error: q.invalid ? T.addFoodQuantityInvalid : nil, kind: .decimal).frame(width: 120)
-                    PickerField(label: T.nutritionMeasure, value: q.measureId, options: options(q)) { picking = true }.frame(maxWidth: .infinity)
+                    PickerField(label: T.nutritionMeasure, value: q.measureId, options: options(q)) { model.choosingMeasure = true }.frame(maxWidth: .infinity)
                 }
                 if let text = quantityValuesText(q) { Note(text) }
+                if q.canFlex {
+                    MfpCheckbox(T.recipesFlexibleQuantity, isOn: Binding(get: { model.quantity?.flexible ?? false }, set: { model.quantity?.flexible = $0 }),
+                                description: T.recipesFlexibleQuantityHint)
+                }
             } dock: {
                 MfpActionDock {
                     if editing != nil {
@@ -212,8 +215,8 @@ private struct IngredientQuantityStep: View {
                     }
                 }
             }
-            .mfpSheet(isPresented: picking) {
-                PickerSheet(label: T.nutritionMeasure, value: q.measureId, options: options(q), pick: { model.quantity?.measureId = $0 }, close: { picking = false })
+            .mfpSheet(isPresented: model.choosingMeasure) {
+                PickerSheet(label: T.nutritionMeasure, value: q.measureId, options: options(q), pick: { model.quantity?.measureId = $0 }, close: { model.choosingMeasure = false })
             }
         } else {
             RecipesPage(title: title, onBack: { model.stepBack() }, snackbar: snackbar) {

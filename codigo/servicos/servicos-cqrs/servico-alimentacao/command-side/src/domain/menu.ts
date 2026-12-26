@@ -22,6 +22,8 @@ export const SERVING_STEP = 0.25;
 /** RN-ALI-CARDAPIO-006: a recipe at most twice a week, unless recipes are lacking. */
 export const MAX_USES = 2;
 export const WARNINGS_MAX = 20;
+/** Warning that a member's target changed after the draft was planned (RN-ALI-MACRO-009): `targets-changed:<memberId>`. */
+const TARGETS_CHANGED = 'targets-changed:';
 
 /**
  * Share of each meal in the calorie target (catalogo-de-objetivos-nutricionais, `mealDistribution`), the same table
@@ -149,6 +151,10 @@ export const effectiveKcal = (t: Targets | null): number | null => {
   return 4 * t.proteinG + 4 * t.carbsG + 9 * t.fatG;
 };
 
+/** Same calories and macros, whatever the way they were filled in: the menu plans the same with both. */
+export const samePlan = (a: Targets | null | undefined, b: Targets): boolean =>
+  !!a && effectiveKcal(a) === effectiveKcal(b) && a.proteinG === b.proteinG && a.carbsG === b.carbsG && a.fatG === b.fatG;
+
 const dailyTotal = (m: MenuMember, key: keyof Macros): number => (m.dailyFoods ?? []).reduce((sum, f) => sum + f.values[key], 0);
 
 /** RN-ALI-CARDAPIO-016: what is left of a target for the menu's meals. Zero or less gives the minimum serving. */
@@ -177,7 +183,7 @@ export interface DismissedMenuWarnings {
 
 /** Everyone sees every warning, except a dependent, who sees only his own coverage (PQ-028). */
 export const seesWarning = (member: { readonly memberId: string; readonly kind: 'adult' | 'dependent' }, code: string): boolean =>
-  member.kind === 'adult' || !code.startsWith('coverage:') || code.startsWith(`coverage:${member.memberId}:`);
+  member.kind === 'adult' || !(code.startsWith('coverage:') || code.startsWith(TARGETS_CHANGED)) || code.startsWith(`coverage:${member.memberId}:`) || code === `${TARGETS_CHANGED}${member.memberId}`;
 
 /** Meals the family marked on a food (RF-ALI-ALIMENTO-019); an empty list is the default, "Não usado". */
 export interface FoodMenuMeals {
@@ -215,10 +221,10 @@ const openComposites = (ingredients: ReadonlyArray<DishIngredient>, foods: Reado
   ingredients.flatMap((ingredient) => {
     const food = foods.get(ingredient.foodId);
     if (!food?.composition) return [ingredient];
-    const { servingMeasureId, ingredients: inside } = food.composition;
+    const { servingMeasureId, servings = 1, ingredients: inside } = food.composition;
     const share = ingredient.amount / food.measures.find((m) => m.measureId === servingMeasureId)!.baseAmount;
     return openComposites(
-      ingredientsPerServing({ servings: 1, ingredients: inside }).map((i) => ({ ...i, amount: i.amount * share })),
+      ingredientsPerServing({ servings, ingredients: inside }).map((i) => ({ ...i, amount: i.amount * share })),
       foods,
     );
   });
@@ -239,6 +245,8 @@ export function withOpenComposites(dish: Dish, foods: ReadonlyMap<string, Family
 
 const flexibleIngredients = (r: Dish): FlexibleIngredient[] => {
   const share = (n: number) => n / r.servings;
+  // Every meal of the week keeps them, and the menu is one DynamoDB item of at most 400 KB: no long fractions.
+  const nutrientShare = (n: number) => Number(share(n).toPrecision(4));
   const inServing = new Map(ingredientsPerServing(r).map((i) => [i.foodId, i]));
   return r.ingredients.flatMap((i) => {
     if (!('baseAmount' in i) || !i.flexible) return [];
@@ -246,7 +254,7 @@ const flexibleIngredients = (r: Dish): FlexibleIngredient[] => {
     return [{
       ...inServing.get(i.foodId)!,
       values: { kcal: share(kcal), proteinG: share(proteinG), carbsG: share(carbsG), fatG: share(fatG) },
-      nutrients: Object.fromEntries(Object.entries(i.nutrients).map(([id, n]) => [id, share(n)])),
+      nutrients: Object.fromEntries(Object.entries(i.nutrients).map(([id, n]) => [id, nutrientShare(n)])),
     }];
   });
 };
@@ -394,6 +402,18 @@ const generalWarnings = (warnings: ReadonlyArray<string>) => warnings.filter((w)
 export function withCoverage(menu: WeeklyMenu, members: ReadonlyArray<MenuMember>): WeeklyMenu {
   const coverage = coverageOf(menu.meals, members, menu.weekStart);
   return { ...menu, coverage, warnings: limitWarnings(generalWarnings(menu.warnings), coverageWarnings(coverage, menu.meals)) };
+}
+
+/**
+ * RN-ALI-MACRO-009: a draft whose members changed target shows the coverage of the current one. The dishes and the servings
+ * stay as planned: redoing the week is the family's choice, and a warning tells that the target of `changed` is not the one
+ * they were planned with. The warning that nobody has a target follows the change too.
+ */
+export function recalculateDraft(menu: WeeklyMenu, members: ReadonlyArray<MenuMember>, changed: string, now: Date): WeeklyMenu {
+  const notice = `${TARGETS_CHANGED}${changed}`;
+  const others = [notice, ...menu.warnings.filter((w) => w !== 'no-targets' && w !== notice)];
+  const warnings = members.some((m) => m.targets) ? others : ['no-targets', ...others];
+  return withCoverage({ ...menu, warnings, updatedAt: now.toISOString(), version: menu.version + 1 }, members);
 }
 
 /** Requests of one generation (RN-IA-CARDAPIO-001, contract `options.constraints`). They do not change anyone's restrictions. */
@@ -689,7 +709,8 @@ export function copyOfWeek(
 /** RF-ALI-CARDAPIO-005 / RN-ALI-CARDAPIO-010: Approved, with the targets and coverage of this moment. */
 export function approve(menu: WeeklyMenu, members: ReadonlyArray<MenuMember>, by: string, now: Date): WeeklyMenu {
   if (menu.status === 'approved') fail('already-approved', 'The menu is already approved.', 409);
-  const fresh = withCoverage(menu, members);
+  // Approving accepts the servings as they are: the warnings of a changed target go (RN-ALI-MACRO-009).
+  const fresh = withCoverage({ ...menu, warnings: menu.warnings.filter((w) => !w.startsWith(TARGETS_CHANGED)) }, members);
   const withTargets = members.filter((m) => m.targets);
   const approvedTargets = Object.fromEntries(withTargets.map((m) => [m.memberId, m.targets!]));
   const approvedDailyFoods = Object.fromEntries(withTargets.filter((m) => m.dailyFoods?.length).map((m) => [m.memberId, m.dailyFoods!]));

@@ -57,6 +57,8 @@ data class DiaryEntry(
     val warnings: List<String> = emptyList(),
     val baseAmount: Double? = null,
     val liquid: Boolean = false,
+    /** Logged with "Comi o planejado", also when a food took the place of the planned recipe. */
+    val fromMenu: Boolean = kind == EntryKind.Planned,
 )
 
 data class PercentSplit(val carbs: Int, val protein: Int, val fat: Int)
@@ -126,7 +128,38 @@ data class RecentAndFavorites(val recent: List<QuickItem>, val favorites: List<Q
 
 data class TargetsHistoryItem(val targets: Targets, val changedBy: String, val changedAt: String)
 
-data class MemberTargets(val targets: Targets?, val staleSuggestion: Boolean, val history: List<TargetsHistoryItem> = emptyList())
+/** What a member with a target eats every day outside the menu's meals (RF-ALI-MACRO-013). */
+data class DailyFood(
+    val foodId: String,
+    val name: String,
+    val composite: Boolean,
+    val measureId: String,
+    val measureName: String,
+    val quantity: Double,
+    val baseAmount: Double,
+    val liquid: Boolean,
+    val values: Macros,
+)
+
+/** [totals]: what the menu takes off the target (RN-ALI-MACRO-017). */
+data class DailyFoods(val totals: Macros, val items: List<DailyFood>)
+
+/** Amount of a daily food, in one of the food's measures or a universal one. */
+data class DailyAmount(val measureId: String, val quantity: Double)
+
+data class MemberTargets(
+    val targets: Targets?,
+    /** RN-ALI-MACRO-016: the weight moved 2 kg or more since the suggested target was calculated. */
+    val staleSuggestion: Boolean,
+    val history: List<TargetsHistoryItem> = emptyList(),
+    /** Null: no target, or no daily food. */
+    val dailyFoods: DailyFoods? = null,
+    /** Weight used by the suggested target in force and the latest weight record (RF-ALI-MACRO-012). */
+    val suggestionWeightKg: Double? = null,
+    val currentWeightKg: Double? = null,
+    /** Target of the active weight goal, for the note of a suggested target ("a partir do objetivo"). */
+    val weightGoalTargetKg: Double? = null,
+)
 
 data class DietaryRestrictions(val diet: String?, val restrictions: List<String>, val excludedAllergens: List<String>)
 
@@ -151,6 +184,18 @@ data class TargetsInput(
 data class LogResult(val entryIds: List<String>, val warnings: List<String> = emptyList())
 
 object DiaryRules {
+    /** Step of the suggested quantity: 5 g or mL, or a quarter of a measure (RN-ALI-DIARIO-020). */
+    fun quantityStep(measureId: String?) = if (measureId == "gram" || measureId == "milliliter") 5.0 else 0.25
+
+    /** The quantity of the new item closest to the calories of the one it replaces, at least one step (RN-ALI-DIARIO-020). */
+    fun swapQuantity(previousKcal: Double, kcalPerUnit: Double, step: Double, fallback: Double): Double {
+        if (previousKcal <= 0 || kcalPerUnit <= 0) return fallback
+        return ((previousKcal / kcalPerUnit / step).roundToInt().coerceAtLeast(1) * step * 100).roundToInt() / 100.0
+    }
+
+    /** A planned recipe or food is logged with 0.25 to 3 servings, in steps of 0.25 (CMD-LogPlannedMeal). */
+    fun validServings(q: Double?) = q != null && q in 0.25..3.0 && q * 4 == Math.floor(q * 4)
+
     /** Split of the "Manter peso" goal (catalogo-de-objetivos-nutricionais), used when the member has no weight goal. */
     val DEFAULT_SPLIT = PercentSplit(carbs = 50, protein = 20, fat = 30)
 

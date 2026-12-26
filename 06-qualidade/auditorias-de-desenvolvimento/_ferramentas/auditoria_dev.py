@@ -995,7 +995,7 @@ def coletar(mod: str) -> dict:
                        "status": FALHA if not reg_p or erros else (AVISO if avisos else OK),
                        "detalhe": "sem registro" if not reg_p else ("; ".join(erros[:4]) or "; ".join(avisos[:3]) or "sem erros")})
         crit = reg["criterios"] if reg else []
-        cobertos = sum(1 for c in crit if c["teste"].strip("` ") and (c["resultado"].lower().startswith("passou") or c["teste"].upper().startswith("N/A")))
+        cobertos = sum(1 for c in crit if val.criterio_coberto(c))
         # Cada cenário precisa de uma linha em cada componente do RF (teste ou `N/A — motivo`): linha que não existe
         # não conta como coberta.
         sem_linha = []
@@ -1012,7 +1012,7 @@ def coletar(mod: str) -> dict:
         crit_adiados: dict[tuple[str, str], dict] = {}
         linhas_adiadas = 0
         for l in crit:
-            passou = l["teste"].strip("` ") and (l["resultado"].lower().startswith("passou") or l["teste"].upper().startswith("N/A"))
+            passou = val.criterio_coberto(l)
             chave_l = (val.COMPONENTES.get(l["componente"], l["componente"]), cid_de.get(val.normalizar_titulo(l["criterio"]), ""))
             x = None if passou else criterio_adiado(adi_rf, *chave_l)
             if x:
@@ -1148,7 +1148,7 @@ def coletar(mod: str) -> dict:
         for i, (titulo, texto) in enumerate(val.cenarios_texto(rf.get("historia", "")), 1):
             cid = f"C{i:02d}"
             linhas = [c for c in crit if val.normalizar_titulo(c["criterio"]) == val.normalizar_titulo(titulo)]
-            ok_l = [l for l in linhas if l["teste"].strip("` ") and (l["resultado"].lower().startswith("passou") or l["teste"].upper().startswith("N/A"))]
+            ok_l = [l for l in linhas if val.criterio_coberto(l)]
             caps_c = [c["arquivo"] for c in caps if cita(c, rf["id"], cid)]
             falta_c = [x["componente"] for x in sem_linha if x["cenario"] == cid]
             cens.append({"id": cid, "titulo": titulo, "gherkin": texto.strip(), "linhas": linhas, "sem_linha": falta_c,
@@ -2100,7 +2100,7 @@ def cobrar_rf(r: dict, d: dict, afetados, plats_afetadas, com_e2e: bool) -> tupl
             t = l["teste"].strip("` ")
             if f"{comp_l}|{cen['id']}" in crit_adi:
                 continue
-            if comp_l in afetados and not crit_adiado and not t.upper().startswith("N/A") and not (t and l["resultado"].lower().startswith("passou")):
+            if comp_l in afetados and not crit_adiado and not val.criterio_coberto(l):
                 if not com_e2e and val.camada_do_nivel(l["nivel"]) == "e2e":
                     continue   # contado abaixo, com os casos da tabela
                 bloqueios.append(f"{rid}: cenário {cen['id']} sem teste passando em {ROTULO_COMP.get(comp_l, comp_l)} "
@@ -3281,7 +3281,7 @@ def cmd_specs(a) -> None:
                 continue
             comp, ab = s["componente"], abrev.get(s["componente"])
             linhas = [l for c in r["cenarios"] for l in c["linhas"] if l["componente"] in (ab, "apps" if ab in ("and", "ios", "web") else ab)]
-            provadas = [l for l in linhas if l["teste"].strip("` ") and (l["resultado"].lower().startswith("passou") or l["teste"].strip("` ").upper().startswith("N/A"))]
+            provadas = [l for l in linhas if val.criterio_coberto(l)]
             falta_linha = [x for x in r["sem_linha"] if x["componente"] == comp]
             casos = r["testes"].get(comp, [])
             motivo = ""

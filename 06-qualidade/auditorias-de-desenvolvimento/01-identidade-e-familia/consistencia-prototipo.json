@@ -1,8 +1,8 @@
 {
   "modulo": "01-identidade-e-familia",
-  "sha": "0def37dc3",
-  "base": "origin/main",
-  "gerado_em": "2026-12-24T22:35:35",
+  "sha": "c1bf943f3",
+  "base": "c1bf943f34ca73e93ff34f3a003c7cdd9f58becd",
+  "gerado_em": "2026-12-25T06:34:43",
   "telas": {
     "AceitarConvite": {
       "hash": "2afdb0cd774a4d9c",
@@ -591,90 +591,7 @@
       "mudou": {}
     },
     "Preferencias": {
-      "hash": "aba89e33aac1370d",
-      "por_tamanho": {
-        "compact": {
-          "nav": "sem",
-          "paineis": 1,
-          "grade": 1,
-          "dock": "",
-          "estados_diferentes": 0
-        },
-        "medium": {
-          "nav": "rail",
-          "paineis": 1,
-          "grade": 1,
-          "dock": "",
-          "estados_diferentes": 0
-        },
-        "expanded": {
-          "nav": "rail",
-          "paineis": 1,
-          "grade": 1,
-          "dock": "",
-          "estados_diferentes": 0
-        },
-        "large": {
-          "nav": "gaveta",
-          "paineis": 1,
-          "grade": 1,
-          "dock": "",
-          "estados_diferentes": 0
-        }
-      },
-      "mudou": {
-        "adulto": [
-          "compact",
-          "expanded",
-          "medium",
-          "large"
-        ],
-        "iphone": [
-          "compact",
-          "medium",
-          "large",
-          "expanded"
-        ],
-        "dependente": [
-          "medium",
-          "compact",
-          "expanded",
-          "large"
-        ],
-        "idioma": [
-          "compact",
-          "expanded",
-          "medium",
-          "large"
-        ],
-        "unidades": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "unidadesGranular": [
-          "compact",
-          "expanded",
-          "large",
-          "medium"
-        ],
-        "treinos": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "treinosErro": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ]
-      }
-    },
-    "SobreApp": {
-      "hash": "191845bd061605be",
+      "hash": "418663da94a411b4",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -706,6 +623,47 @@
         }
       },
       "mudou": {}
+    },
+    "SobreApp": {
+      "hash": "7309cbfb41878db8",
+      "por_tamanho": {
+        "compact": {
+          "nav": "sem",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "medium": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "expanded": {
+          "nav": "rail",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        },
+        "large": {
+          "nav": "gaveta",
+          "paineis": 1,
+          "grade": 1,
+          "dock": "",
+          "estados_diferentes": 0
+        }
+      },
+      "mudou": {
+        "licencas": [
+          "medium",
+          "compact",
+          "expanded",
+          "large"
+        ]
+      }
     },
     "Termos": {
       "hash": "d2379822873cecfa",
@@ -777,20 +735,22 @@
     }
   },
   "escopo": {
-    "Preferencias": {
+    "SobreApp": {
       "rfs": [
-        "RF-IDF-MEMBRO-011",
-        "RF-IDF-MEMBRO-012"
+        "RF-IDF-SOBRE-001",
+        "RF-IDF-SOBRE-002",
+        "RF-IDF-SOBRE-003",
+        "RF-IDF-SOBRE-004",
+        "RF-IDF-SOBRE-005",
+        "RF-IDF-SOBRE-006"
       ],
       "capacidades": [
-        "cadastro-de-membros"
+        "sobre-o-app"
       ],
       "telas_sem_mudanca": [
-        "Convite",
-        "Dependente",
-        "InicioDependente",
-        "MembroPendente",
-        "PerfilAdulto"
+        "Familia",
+        "FamiliaAdaptativa",
+        "InicioDependente"
       ]
     }
   },
@@ -832,7 +792,7 @@
   "aceitos": [],
   "resumo": {
     "telas": 21,
-    "celulas": 648,
+    "celulas": 644,
     "telas_mudadas": 1,
     "bloqueios": 0,
     "conferir": 3,

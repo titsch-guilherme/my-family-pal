@@ -152,7 +152,7 @@ test('[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-00
     await page.getByRole('button', { name: 'Calorias rápidas' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Calorias rápidas' })).toBeVisible();
     await page.getByLabel('Descrição (opcional)').fill('Café na padaria');
-    for (const kcal of ['0', '5001']) {
+    for (const kcal of ['0', '5001', '5.001']) { // 5.001 is a thousand, not five (DEC-2011)
       await page.getByLabel('Calorias', { exact: true }).fill(kcal);
       await page.getByRole('button', { name: 'Registrar' }).click();
       await expect(main(page).getByRole('alert')).toHaveText('Informe de 1 a 5.000 kcal.');
@@ -182,6 +182,12 @@ test('[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-00
     await nav(page).getByRole('link', { name: 'Diário' }).click();
     await itemMenu(page, 'Bananas, cruas, 80 g, 71 kcal', /^Alterar quantidade/);
     const edit = main(page).getByRole('region', { name: 'Bananas, cruas' });
+    // The point before three digits is a thousand: 1.500 g, not 1,5 g (DEC-2011).
+    await edit.getByLabel('Quantidade').fill('1.500');
+    await expect(edit).toContainText('1.335kcal');
+    await main(page).getByRole('button', { name: 'Salvar', exact: true }).click();
+    await itemMenu(page, 'Bananas, cruas, 1.500 g, 1.335 kcal', /^Alterar quantidade/);
+    await expect(edit.getByLabel('Quantidade')).toHaveValue('1500');
     await edit.getByLabel('Quantidade').fill('100');
     await expect(edit).toContainText('89kcal');
     await edit.getByRole('combobox', { name: 'Refeição' }).selectOption({ label: 'Jantar' });
@@ -224,6 +230,7 @@ test('[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-00
     await expect(meal(page, 'Café da manhã').getByRole('button', { name: 'Bananas, cruas, 100 g, 89 kcal' })).toBeVisible();
     await expect(meal(page, 'Café da manhã').getByRole('button', { name: 'Iogurte, natural, desnatado, 100 g, 50 kcal' })).toBeVisible();
     await expect(total(page, 'Café da manhã')).toContainText(/(^|\D)139\s*kcal/);
+    await expect(copy).toBeHidden(); // it closes after the day is read again, and the next step goes offline
   });
 
   await test.step('sem conexão o diário fica só leitura: o dia guardado com o aviso, sem o botão de adicionar; remover e Adicionar avisam e não enviam; com a conexão de volta, remove (RN-ALI-DIARIO-019)', async () => {

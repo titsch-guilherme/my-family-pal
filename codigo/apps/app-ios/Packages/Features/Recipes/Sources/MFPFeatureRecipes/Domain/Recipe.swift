@@ -1,4 +1,5 @@
 import Foundation
+import MFPCommon
 
 // Domain of the family's recipes (RF-ALI-RECEITA-*): the same types and rules as the web-app's recipes module and the
 // Android `Recipe.kt`. Values per serving always come from the ingredients (RN-ALI-RECEITA-002); nothing here is typed.
@@ -49,11 +50,13 @@ public struct RecipeSummary: Equatable, Sendable, Identifiable {
 public struct RecipeIngredient: Equatable, Sendable, Identifiable {
     public let foodId: String, name: String, quantity: Double, values: Macros
     public let measureId: String?, measureName: String?, baseAmount: Double?, liquid: Bool, allergens: [String]
+    /// The menu may change its quantity to reach each member's target (RN-ALI-RECEITA-014).
+    public var flexible: Bool
     public var id: String { foodId }
     public init(foodId: String, name: String, quantity: Double, values: Macros, measureId: String? = nil, measureName: String? = nil,
-                baseAmount: Double? = nil, liquid: Bool = false, allergens: [String] = []) {
+                baseAmount: Double? = nil, liquid: Bool = false, allergens: [String] = [], flexible: Bool = false) {
         self.foodId = foodId; self.name = name; self.quantity = quantity; self.values = values; self.measureId = measureId
-        self.measureName = measureName; self.baseAmount = baseAmount; self.liquid = liquid; self.allergens = allergens
+        self.measureName = measureName; self.baseAmount = baseAmount; self.liquid = liquid; self.allergens = allergens; self.flexible = flexible
     }
 }
 
@@ -73,9 +76,26 @@ public struct RecipeDetail: Equatable, Sendable {
     }
 }
 
+/// A recipe of the app in the list, and the family's copy of it, if there is one (RN-ALI-RECEITA-012). Its `recipeId` is
+/// the one of the app's catalog.
+public struct AppRecipeSummary: Equatable, Sendable, Identifiable {
+    public let recipe: RecipeSummary, familyRecipeId: String?
+    public var id: String { recipe.recipeId }
+    public init(recipe: RecipeSummary, familyRecipeId: String?) { self.recipe = recipe; self.familyRecipeId = familyRecipeId }
+}
+
+/// A recipe of the app, read only: no preparation and no address of another site (DEC-521).
+public struct AppRecipe: Equatable, Sendable {
+    public let recipe: RecipeDetail
+    public var familyRecipeId: String?
+    public init(recipe: RecipeDetail, familyRecipeId: String?) { self.recipe = recipe; self.familyRecipeId = familyRecipeId }
+}
+
 public struct IngredientInput: Equatable, Sendable {
-    public let foodId: String, measureId: String, quantity: Double
-    public init(foodId: String, measureId: String, quantity: Double) { self.foodId = foodId; self.measureId = measureId; self.quantity = quantity }
+    public let foodId: String, measureId: String, quantity: Double, flexible: Bool
+    public init(foodId: String, measureId: String, quantity: Double, flexible: Bool = false) {
+        self.foodId = foodId; self.measureId = measureId; self.quantity = quantity; self.flexible = flexible
+    }
 }
 
 public struct RecipeInput: Equatable, Sendable {
@@ -230,7 +250,9 @@ public enum RecipeRules {
             name: form.name.trimmingCharacters(in: .whitespacesAndNewlines),
             servings: integer(form.servings) ?? 0,
             meals: mealsOfGroups(form.groups),
-            ingredients: form.ingredients.map { IngredientInput(foodId: $0.foodId, measureId: $0.measureId ?? ($0.liquid ? "milliliter" : "gram"), quantity: $0.quantity) },
+            ingredients: form.ingredients.map {
+                IngredientInput(foodId: $0.foodId, measureId: $0.measureId ?? ($0.liquid ? "milliliter" : "gram"), quantity: $0.quantity, flexible: $0.flexible)
+            },
             instructions: instructions.isEmpty ? nil : instructions,
             prepMinutes: integer(form.prepMinutes))
     }
@@ -240,9 +262,9 @@ public enum RecipeRules {
                    instructions: r.instructions ?? "", ingredients: r.ingredients)
     }
 
-    /// "0,5" or "0.5"; more than 0 and up to 10 000, two decimals.
-    public static func parseQuantity(_ text: String) -> Double? {
-        guard let n = Double(text.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: ".")), n > 0, n <= 10_000 else { return nil }
+    /// "0,5" or "0.5", and the thousands separator of the language is read as one (DEC-2011); more than 0 and up to 10 000, two decimals.
+    public static func parseQuantity(_ text: String, portuguese: Bool = false) -> Double? {
+        guard let n = Double(TypedNumber.normalized(text, portuguese: portuguese)), n > 0, n <= 10_000 else { return nil }
         return round2(n)
     }
 }
