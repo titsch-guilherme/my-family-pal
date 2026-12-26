@@ -249,6 +249,43 @@ import Testing
         #expect(played == [3] && vibrated == [0])
     }
 
+    @Test("[RF-SAU-EXECUCAO-004] C07 Som nos últimos 3 segundos: pular, ajustar ou pausar cancela o som que começou")
+    @MainActor func soundCancelled() async throws {
+        // Cada ação com 2 s para o fim, quando os pulsos já estão tocando.
+        let actions: [(String, @MainActor (SessionModel) async -> Void)] = [
+            ("pular", { $0.skipRest() }), ("+15 s", { $0.adjustRest(by: 15) }), ("-15 s", { $0.adjustRest(by: -15) }),
+            ("pausar o descanso", { $0.toggleRest() }), ("pausar o treino", { $0.togglePause() }),
+            ("desligar o som", { await $0.toggleRestSound() }), ("descartar", { await $0.discard() }),
+        ]
+        for (name, act) in actions {
+            let (w, m) = try await screen()
+            #expect(m.logTyped())
+            var cancelled = 0
+            m.flow.cancelRestSound = { cancelled += 1 }
+            let left = try #require(m.session?.rest?.remaining(at: m.now))
+            w.clock.advance(Double(left - 2))
+            #expect(m.session?.rest?.remaining(at: m.now) == 2)
+            #expect(cancelled == 0)
+            await act(m)
+            #expect(cancelled == 1, "\(name)")
+        }
+    }
+
+    @Test("[RF-SAU-EXECUCAO-004] C07 Som nos últimos 3 segundos: no fim normal, e no que não mexe na contagem, o som segue")
+    @MainActor func soundNotCancelled() async throws {
+        let (w, m) = try await screen()
+        #expect(m.logTyped())
+        m.adjustRest(by: 15)
+        var cancelled = 0
+        m.flow.cancelRestSound = { cancelled += 1 }
+        m.keepRest()
+        let left = try #require(m.session?.rest?.remaining(at: m.now))
+        w.clock.advance(Double(left))
+        await m.becameActive()
+        #expect(m.session?.rest?.remaining(at: m.now) == 0)
+        #expect(cancelled == 0)
+    }
+
     @Test("[RF-SAU-EXECUCAO-004] C12 Som desligado: o menu desliga, o aparelho guarda e nada toca")
     @MainActor func soundOffScreen() async throws {
         let (_, m) = try await screen()

@@ -58,7 +58,14 @@ public enum LibraryPurpose: Equatable, Sendable {
 public final class WorkoutsFlow {
     public var memberId: String?
     public var stack: [WorkoutsScreen] = []
-    public var session: WorkoutSession? { didSet { if session?.id != oldValue?.id { closing = false } } }
+    public var session: WorkoutSession? {
+        didSet {
+            if session?.id != oldValue?.id { closing = false }
+            if RestCues.cancels(from: oldValue?.rest, to: session?.rest) { cancelRestSound() }
+        }
+    }
+    /// Os testes trocam para saber quando o som para.
+    @ObservationIgnored var cancelRestSound: @MainActor () -> Void = { RestSoundPlayer.cancel() }
     /// A sessão está sendo salva ou descartada: nada mais a muda.
     private(set) var closing = false
     /// Gravações no aparelho, uma de cada vez e na ordem em que aconteceram.
@@ -700,7 +707,11 @@ public final class SessionModel {
     public func toggleRestSound() async {
         restSound.toggle()
         await useCases.alerts.setSound(restSound)
-        if let s = session, !closed { await useCases.alerts.sessionChanged(s, language: flow.language) }
+        if !restSound { flow.cancelRestSound() }
+        guard let s = session, !closed else { return }
+        // Na fila das gravações: um treino concluído logo depois não recebe o aviso de volta.
+        let uc = useCases, lang = flow.language
+        flow.write { await uc.alerts.sessionChanged(s, language: lang) }
     }
 
     public var session: WorkoutSession? { flow.session }
