@@ -93,8 +93,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C10 Histórico | agente | — | N/A — a tabela de casos prova este cenário nas telas | — | — | — |
 | C10 Histórico | ali, and, ios |  |  |  |  |  |
 | C10 Histórico | web | mockado (Vitest + Testing Library) e screenshot | `codigo/apps/web-app/modules/assistant/tests/foto.test.tsx` | Local (Vitest) | E3 | passou |
-| C11 Dependente com conta manda uma foto | agente, and, ios, web |  |  |  |  |  |
-| C12 Foto do dependente ainda não liberada no ambiente | agente, and, ios, web |  |  |  |  |  |
+| C11 Dependente com conta manda uma foto | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa-photo.test.ts` | Local (Vitest) | E5 | passou |
+| C11 Dependente com conta manda uma foto | and, ios |  |  |  |  |  |
+| C11 Dependente com conta manda uma foto | web | mockado (Vitest + Testing Library) e screenshot | `codigo/apps/web-app/modules/assistant/tests/foto.test.tsx` | Local (Vitest) | E5 | passou |
+| C12 Foto do dependente ainda não liberada no ambiente | agente | unitário | `codigo/servicos/api-agente/tests/agent/rf-ia-conversa-photo.test.ts` | Local (Vitest) | E5 | passou |
+| C12 Foto do dependente ainda não liberada no ambiente | and, ios |  |  |  |  |  |
+| C12 Foto do dependente ainda não liberada no ambiente | web | mockado (Vitest + Testing Library) | `codigo/apps/web-app/modules/assistant/tests/foto.test.tsx` | Local (Vitest) | E5 | passou |
 
 ## 2. Execuções
 
@@ -106,6 +110,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-24 | `cac314cb` | Local Linux (nuvem): Vitest (api-agente 392) | passou | PR titsch-guilherme/my-family-pal#539; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E3 | 2026-12-24 | `1a3142d5` | Local Linux (nuvem): Vitest (assistant 122, ui-web 121) e capturas no Chromium (48, 44 comparadas) | passou | PR titsch-guilherme/my-family-pal#522; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 | E4 | 2026-12-24 | `6337adb24` | dev (deploy `17eed2c7`), pela sonda `sonda-foto.mjs` e pelo cliente do web, num Chromium | passou, sem a resposta do modelo | envio assinado ao S3 200; leitura sem assinatura e tamanho diferente do declarado 403; 11 MB e PDF 400; a mesma foto pela segunda vez dá `assistant.photo.unreadable`; o pedido com foto termina em `assistant.unavailable.title`, porque o Bedrock está bloqueado na conta |
+| E5 | 2026-12-26 | `06e937e9` | Local Linux (nuvem): Vitest (api-agente 673, assistant 229, infra 238) e capturas no Chromium | passou | PR do código da `DEC-2200`; anexos em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -131,4 +136,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 - O serviço está pronto; a parte das telas entra com os PRs do web e dos apps nativos. O teste com o modelo real espera a liberação da conta na AWS.
 - C05: o teste do serviço prova a busca do alimento pelo nome lido e, no Android e no iPhone, o botão que abre o leitor (`RN-IA-CONVERSA-019` c). Se o modelo de fato chama as duas ferramentas para uma embalagem, só o uso com o modelo real mostra.
 - A E4 achou um defeito que os testes não viam: o cliente do web lia a resposta do command por fora do envelope (`result`), e a foto não subia. Corrigido no `6337adb24`, com o envelope real nos testes. O filtro de imagem e a leitura da foto seguem sem prova até o modelo ser liberado.
-- C11 e C12 entraram com a rodada r22 (`DEC-2200`, 2026-12-26) e esperam o PR de código. Hoje o serviço recusa a foto do dependente em todos os ambientes.
+- C11 e C12 entraram com a rodada r22 (`DEC-2200`, 2026-12-26). A foto do dependente é liberada por ambiente (`DEPENDENT_PHOTOS`): ligada em `dev`, e a infraestrutura recusa ligá-la em `prod` antes da PQ-050. A jornada E2E do C11 espera o modelo do assistente em `dev`.
