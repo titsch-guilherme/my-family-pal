@@ -1,11 +1,11 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "1d0f86b8b",
-  "base": "cc67c9d13b59bd8d0d584253ace88697b45616ec",
-  "gerado_em": "2026-12-24T18:23:03",
+  "sha": "db93f1f03c",
+  "base": "db93f1f03c293aa73322c94dd8459e26342b0cb2",
+  "gerado_em": "2026-12-26T01:37:23",
   "telas": {
     "AdicionarAlimento": {
-      "hash": "4ce5f7249a118321",
+      "hash": "ebcc17faa91ec410",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "Alimentos": {
-      "hash": "70ae8866c55df257",
+      "hash": "21200a80203327b1",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -73,7 +73,7 @@
       "mudou": {}
     },
     "Cardapio": {
-      "hash": "ea2c7b820db276a5",
+      "hash": "9cd802da564338d8",
       "por_tamanho": {
         "compact": {
           "nav": "barra",
@@ -94,14 +94,14 @@
           "paineis": 1,
           "grade": 3,
           "dock": "fim",
-          "estados_diferentes": 8
+          "estados_diferentes": 9
         },
         "large": {
           "nav": "gaveta",
           "paineis": 1,
           "grade": 3,
           "dock": "fim",
-          "estados_diferentes": 8
+          "estados_diferentes": 9
         }
       },
       "mudou": {}
@@ -206,23 +206,10 @@
           "estados_diferentes": 0
         }
       },
-      "mudou": {
-        "antiga": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ],
-        "outroAdulto": [
-          "compact",
-          "medium",
-          "expanded",
-          "large"
-        ]
-      }
+      "mudou": {}
     },
     "Receitas": {
-      "hash": "41cb05fc534336ca",
+      "hash": "9ba637d8bd10799d",
       "por_tamanho": {
         "compact": {
           "nav": "sem",
@@ -290,31 +277,7 @@
       "mudou": {}
     }
   },
-  "escopo": {
-    "MetaNutricional": {
-      "rfs": [
-        "RF-ALI-MACRO-001",
-        "RF-ALI-MACRO-002",
-        "RF-ALI-MACRO-003",
-        "RF-ALI-MACRO-004",
-        "RF-ALI-MACRO-005",
-        "RF-ALI-MACRO-006",
-        "RF-ALI-MACRO-007",
-        "RF-ALI-MACRO-008",
-        "RF-ALI-MACRO-009",
-        "RF-ALI-MACRO-010",
-        "RF-ALI-MACRO-011",
-        "RF-ALI-MACRO-012",
-        "RF-ALI-MACRO-013"
-      ],
-      "capacidades": [
-        "macros-por-membro"
-      ],
-      "telas_sem_mudanca": [
-        "Cardapio"
-      ]
-    }
-  },
+  "escopo": {},
   "achados": [
     {
       "checagem": "regra",
@@ -323,18 +286,19 @@
       "onde": [
         "AdicionarAlimento:aviso@compact",
         "AdicionarAlimento:detalhe@compact",
+        "AdicionarAlimento:detalheMarca@compact",
         "AdicionarAlimento:liquido@compact",
         "AdicionarAlimento:receita@compact"
       ],
-      "ocorrencias": 4,
+      "ocorrencias": 5,
       "bloqueia": true
     }
   ],
   "aceitos": [],
   "resumo": {
     "telas": 8,
-    "celulas": 452,
-    "telas_mudadas": 1,
+    "celulas": 472,
+    "telas_mudadas": 0,
     "bloqueios": 1,
     "conferir": 0,
     "aceitos": 0

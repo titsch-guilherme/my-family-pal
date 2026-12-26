@@ -1,0 +1,18 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-26-r36",
+  "gerado_em": "2026-12-26T05:22:12",
+  "exportado_em": "2026-12-26T12:36:43Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovada pelo Guilherme no chat do projeto em 2026-12-26 12:36 UTC (\"Aprovado\", em resposta ao link da rodada). Antes, em 2026-12-26 05:23 UTC, o coordenador do projeto (agente) tinha aprovado pela delegação dele de 03:15 UTC. Sem exportação da página; arquivo montado pelo agente com o hash da rodada.",
+  "itens": {
+    "CAP:autenticacao-google": {
+      "tipo": "CAP",
+      "id": "CAP-IDF-AUTH",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0e90a0cfbef9397e"
+    }
+  }
+}

@@ -7,8 +7,8 @@ rf: RF-ALI-ALIMENTO-013
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: ea46f1bb05536a58
-atualizado: 2026-12-25
+base: 467ddf13bdabb8cd
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-ALIMENTO-013 · servico-alimentacao — Informação nutricional completa
@@ -89,7 +89,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-ALIMENTO-014` | `12dcfb6220a93410` |
 | Contrato | `codigo/contratos/nutrition/commands/CreateFood.v1.json` | `12c4c7e39baab125` |
 | Contrato | `codigo/contratos/nutrition/commands/UpdateFood.v1.json` | `0ee9e6df40cd8e37` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `c549be9b9a2e823b` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `26b293bf63b451fd` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -116,3 +116,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-25 | status a atualizar → implementada |  |
 | 2026-12-25 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (486cb941→c549be9b) |
 | 2026-12-25 | status a atualizar → implementada |  |
+| 2026-12-26 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (c549be9b→26b293bf) |
+| 2026-12-26 | status a atualizar → implementada |  |

@@ -1,5 +1,7 @@
-// What the panel asks of the browser. The sound follows the choice made on the workout screen ("Som do descanso").
+// What the panel asks of the browser. The end of the rest is the one of the workout screen (RN-IA-TREINO-008): the sound
+// chosen in Preferências, unless it was turned off on this device, and a vibration.
 
+import { playRestSound, restSoundChoice } from '@mfp/web-navigation';
 import type { WorkoutDevice } from '../../domain/workout-gateway.ts';
 
 const SOUND_KEY = 'mfp.workouts.restSound';
@@ -13,27 +15,13 @@ const soundOn = (): boolean => {
 };
 
 export function createBrowserWorkoutDevice(): WorkoutDevice {
-  let audio: AudioContext | undefined;
   return {
     now: () => Date.now(),
     pulse() {
-      if (!soundOn() || typeof AudioContext === 'undefined') return;
-      try {
-        // The same short tone of the workout screen, over whatever is playing (RN-SAU-EXECUCAO-013).
-        audio ??= new AudioContext();
-        const tone = audio.createOscillator();
-        const volume = audio.createGain();
-        tone.frequency.value = 880;
-        volume.gain.setValueAtTime(0.2, audio.currentTime);
-        volume.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.18);
-        tone.connect(volume).connect(audio.destination);
-        tone.start();
-        tone.stop(audio.currentTime + 0.2);
-      } catch {
-        // No way to make a sound: the panel still shows the end.
-      }
+      if (soundOn()) playRestSound(restSoundChoice(), 'pulse');
     },
-    vibrate() {
+    restComplete() {
+      if (soundOn()) playRestSound(restSoundChoice(), 'final');
       navigator.vibrate?.(300);
     },
     keepAwake() {

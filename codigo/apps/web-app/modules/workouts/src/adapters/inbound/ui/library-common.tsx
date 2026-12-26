@@ -2,10 +2,10 @@
 // the TopBar, the health header (sections, whose workouts, guardian banner), the member in the URL and the queries.
 
 import { Avatar, Banner, Button, EmptyState, FirstLoad, ProgressBar, SkeletonList, TopBar, iconButtonClass, type AvatarTone } from '@mfp/ui';
-import { DestinationSectionNav } from '@mfp/web-navigation/react';
+import { DestinationSectionNav, useAskedMember } from '@mfp/web-navigation/react';
 import { useMutation, useQuery, useQueryClient, type QueryClient, type UseQueryResult } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { Link } from 'react-router';
 import { useLibraryUseCases } from '../../../di/workouts-dependencies.tsx';
 import { visibleMembers } from '../../../domain/members.ts';
 import type { Household, Member } from '../../../domain/workouts.ts';
@@ -139,13 +139,12 @@ export function useCommand<A extends unknown[], R>(run: (...args: A) => Promise<
 export const CREATED_RETRIES = 5;
 export const CREATED_RETRY_MS = 800;
 
-/** The member whose workouts the screen shows (`?member=`), the viewer by default. */
-export function useMember(household: Household | undefined, fallback?: Member): Member | undefined {
-  const [params] = useSearchParams();
-  const asked = params.get('member');
-  const visible = household ? visibleMembers(household) : [];
-  return visible.find((m) => m.memberId === asked) ?? fallback ?? visible[0];
-}
+/**
+ * The member whose workouts the screen shows (`?member=`, the viewer by default) and the read of the family for
+ * `LoadState` while there is none. `whenGone`: see `useAskedMember`.
+ */
+export const useMember = (household: UseQueryResult<Household>, whenGone: 'viewer' | 'error' = 'error') =>
+  useAskedMember(household, { membersOf: visibleMembers, viewerOf: (h) => visibleMembers(h)[0], isStale: (h) => h.stale === true, whenGone });
 
 /** `member=` to keep on links ('' for the viewer). */
 export const memberParam = (household: Household, member: Member): Record<string, string> => (member.memberId === household.viewerMemberId ? {} : { member: member.memberId });

@@ -1,0 +1,35 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-26-r39",
+  "gerado_em": "2026-12-26T03:03:55",
+  "exportado_em": "2026-12-26T03:12:19Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado num cartão da thread \"Finalizar os RFs da Saúde com o gate passando\" em 2026-12-26 03:12 UTC (\"Aprovar os 4\").",
+  "itens": {
+    "RF:RF-SAU-EXECUCAO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c2710143176826b4",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-005",
+      "titulo": "Navegar, trocar, adicionar e pular exercícios durante a sessão"
+    },
+    "CAP:execucao-de-treino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f4c2ae21efeb15eb",
+      "tipo": "CAP",
+      "id": "CAP-SAU-EXECUCAO",
+      "titulo": "execucao-de-treino"
+    },
+    "CT:RF-SAU-EXECUCAO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4ca73d4d8c68e890",
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-005 · casos de teste",
+      "titulo": "Navegar, trocar, adicionar e pular exercícios durante a sessão"
+    }
+  }
+}
