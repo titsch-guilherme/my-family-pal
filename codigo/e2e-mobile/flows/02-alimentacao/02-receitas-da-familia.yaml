@@ -283,6 +283,17 @@ onFlowComplete:
     direction: DOWN
 - assertNotVisible: ".*colher de sopa.*"
 - tapOn: "Fechar"
+# "1.500" digitado em português é mil e quinhentos, não um e meio (DEC-2011). No iPhone entra com a regra de lá.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          file: ../../subflows/trocar-quantidade.yaml
+          env:
+            CAMPO: "Quanto\\?"
+            VALOR: "1.500"
+      - assertVisible: "1\\.500 g = 1\\.335 kcal.*"
 - runFlow:
     file: ../../subflows/trocar-quantidade.yaml
     env:

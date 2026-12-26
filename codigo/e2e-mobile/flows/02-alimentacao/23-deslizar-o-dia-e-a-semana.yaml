@@ -1,0 +1,89 @@
+appId: ${APP_ID}
+name: "[RF-ALI-DIARIO-002][RF-ALI-CARDAPIO-008] 23 deslizar o dia e a semana"
+tags:
+  - 02-alimentacao
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 23 — Mudar de dia no Diário e de semana no Cardápio deslizando a tela (módulo 02, Android). Caixa preta contra
+# dev (ADR-0066): uma conta de teste vazia. Nada é simulado. As setas estão nas jornadas 03 e 09. Precisa do app com o
+# gesto (DIV-1954).
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-DIARIO-002 · C06 Mudar de dia deslizando
+#   RF-ALI-CARDAPIO-008 · C03 Navegar entre semanas
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos, cria a família e abre o Diário.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- tapOn: "Alimentação"
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 30000
+
+# Da direita para a esquerda, o dia seguinte; no sentido contrário, o anterior (DIARIO-002 C06).
+- assertVisible: "Hoje, .*"
+- swipe:
+    start: "85%,60%"
+    end: "15%,60%"
+    duration: 400
+- extendedWaitUntil:
+    visible: "Amanhã, .*"
+    timeout: 15000
+- takeScreenshot: ${PLAT}-e2e-02-23-dia-seguinte
+- swipe:
+    start: "15%,60%"
+    end: "85%,60%"
+    duration: 400
+- extendedWaitUntil:
+    visible: "Hoje, .*"
+    timeout: 15000
+- swipe:
+    start: "15%,60%"
+    end: "85%,60%"
+    duration: 400
+- extendedWaitUntil:
+    visible: "Ontem, .*"
+    timeout: 15000
+
+# No Cardápio o mesmo gesto muda a semana (CARDAPIO-008 C03).
+- tapOn: "Cardápio"
+- extendedWaitUntil:
+    visible: "Esta semana"
+    timeout: 30000
+- swipe:
+    start: "85%,60%"
+    end: "15%,60%"
+    duration: 400
+- extendedWaitUntil:
+    notVisible: "Esta semana"
+    timeout: 15000
+- takeScreenshot: ${PLAT}-e2e-02-23-semana-seguinte
+- swipe:
+    start: "15%,60%"
+    end: "85%,60%"
+    duration: 400
+- extendedWaitUntil:
+    visible: "Esta semana"
+    timeout: 15000

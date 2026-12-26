@@ -1,0 +1,216 @@
+appId: ${APP_ID}
+name: "[RF-ALI-DIARIO-004] 16 código de barras do dependente com conta"
+tags:
+  - 02-alimentacao
+  - and
+  - ios
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 16 — O código de barras no diário do dependente com conta (módulo 02, Android e iPhone). Caixa preta contra dev
+# (ADR-0066): duas contas de teste num aparelho, uma por vez. A Ana cadastra um produto pelo código e cria a dependente
+# Lia; a Lia vincula a conta, registra o produto no próprio diário e, com um código que não existe, lê que só um adulto
+# cadastra. Nada é simulado. Usa "Digitar o código": a leitura pela câmera fica fora do E2E (DEC-340).
+#
+# No iPhone o link do convite abre no Safari (PQ-182): a pessoa aceita pelo web-app e segue no app.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-DIARIO-004 · C05 Dependente com conta
+
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - stopApp: com.apple.mobilesafari
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Ana Teste"
+      CONTA: ana
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Lia Teste"
+      CONTA: lia
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.ana.email}
+      SENHA: ${output.ana.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+
+# A câmera fica negada: o leitor abre direto na explicação, com "Digitar o código".
+- launchApp:
+    appId: ${APP_ID}
+    permissions:
+      camera: deny
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+
+# A Ana cadastra o produto com o código 7890000000017.
+- tapOn: "Alimentação"
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 30000
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Jantar"
+- runFlow:
+    file: ../../subflows/digitar-codigo-de-barras.yaml
+    env:
+      CODIGO: "7890000000017"
+- extendedWaitUntil:
+    visible: "Não encontramos o código 7890000000017"
+    timeout: 20000
+- tapOn: "Cadastrar com este código"
+- extendedWaitUntil:
+    visible: "Cadastrar alimento"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Nome"
+    direction: UP
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
+- inputText: "Pão italiano"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- tapOn: "Por porção do rótulo"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Porção do rótulo, g"
+      VALOR: "32"
+- runFlow:
+    file: ../../subflows/tocar-campo.yaml
+    env:
+      CAMPO: "Nome da porção.*"
+- inputText: "fatia"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Calorias, kcal"
+      VALOR: "80"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: "15"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "3"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, g"
+      VALOR: "1"
+- scrollUntilVisible:
+    element: "Salvar"
+    direction: DOWN
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Pão italiano encontrado|Produto encontrado.*"
+    timeout: 30000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Buscar alimento ou receita"
+    timeout: 15000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000
+
+# A dependente Lia, com o convite de vínculo.
+- runFlow: ../../subflows/abrir-familia.yaml
+- runFlow:
+    file: ../../subflows/adicionar-dependente.yaml
+    env:
+      NOME: "Lia"
+- scrollUntilVisible:
+    element: "Compartilhar convite de vínculo"
+    direction: DOWN
+- tapOn: "Compartilhar convite de vínculo"
+- runFlow: ../../subflows/copiar-link-do-convite.yaml
+- evalScript: ${output.linkLia = output.link}
+- extendedWaitUntil:
+    visible: "Vínculo pendente"
+    timeout: 20000
+- runFlow: ../../subflows/voltar-para-familia.yaml
+
+# Lia entra e vincula a conta ao perfil dela.
+- runFlow:
+    file: ../../subflows/entrar-pelo-convite.yaml
+    env:
+      DE: "Ana Teste"
+      EMAIL: ${output.lia.email}
+      SENHA: ${output.lia.senha}
+      LINK: ${output.linkLia}
+      BOTAO: "Vincular conta"
+      AREA: "Alimentação"
+
+# O código do produto da família: ela registra no próprio jantar.
+- tapOn: "Alimentação"
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 30000
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Jantar"
+- runFlow:
+    file: ../../subflows/digitar-codigo-de-barras.yaml
+    env:
+      CODIGO: "7890000000017"
+- extendedWaitUntil:
+    visible: "Pão italiano encontrado|Produto encontrado.*"
+    timeout: 20000
+- assertVisible: "Jantar"
+- tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: "Pão italiano registrado no jantar\\."
+    timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Jantar"
+- assertVisible:
+    text: "Pão italiano.*"
+    below: "Jantar"
+- takeScreenshot: ${PLAT}-e2e-02-16-registrado-pela-lia
+
+# Um código que não existe: o app explica que só um adulto cadastra, sem oferecer o cadastro.
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Jantar"
+- runFlow:
+    file: ../../subflows/digitar-codigo-de-barras.yaml
+    env:
+      CODIGO: "7890000000024"
+- extendedWaitUntil:
+    visible: "Não encontramos o código 7890000000024"
+    timeout: 20000
+- assertVisible: "Só um adulto da família cadastra alimentos\\. Peça a um adulto para cadastrar este produto, ou busque pelo nome\\."
+- assertNotVisible: "Cadastrar com este código"
+- takeScreenshot: ${PLAT}-e2e-02-16-so-adulto-cadastra

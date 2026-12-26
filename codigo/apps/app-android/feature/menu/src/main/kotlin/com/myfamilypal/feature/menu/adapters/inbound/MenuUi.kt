@@ -315,8 +315,8 @@ internal fun CoveragePanel(context: MenuContext, coverage: List<Coverage>, date:
                 )
                 val met = MenuRules.isTargetMet(c)
                 Column(Modifier.testTag("coverage-${m.memberId}${if (met) "-met" else ""}").padding(top = 1.dp)) {
-                    CoverageRow(name, stringResource(R.string.menu_coverage_percent, pct), met)
-                    MfpProgressBar(stringResource(R.string.menu_member_coverage, name, pct), Modifier.padding(top = 2.dp), value = (c.kcal / 100).toFloat().coerceIn(0f, 1f), showLabel = false)
+                    CoverageRow(name, if (c.hasKcalTarget) stringResource(R.string.menu_coverage_percent, pct) else "", met)
+                    if (c.hasKcalTarget) MfpProgressBar(stringResource(R.string.menu_member_coverage, name, pct), Modifier.padding(top = 2.dp), value = (c.kcal / 100).toFloat().coerceIn(0f, 1f), showLabel = false)
                     if (macros.isNotEmpty()) MacroCoverage(macros, Modifier.padding(top = 4.dp))
                 }
             }
@@ -337,7 +337,7 @@ private fun CoverageRow(name: String, value: String, met: Boolean = false) {
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
                 MfpBadge(stringResource(R.string.menu_target_met), tone = MfpTone.Success)
-                CoverageValue(value)
+                if (value.isNotEmpty()) CoverageValue(value)
             }
         } else {
             CoverageValue(value)

@@ -1,0 +1,81 @@
+appId: ${APP_ID}
+name: "registrar o próprio peso em Saúde > Medidas"
+---
+# De uma tela com a barra de abas: registra o peso e termina na lista de Medidas, com ele na tela.
+# No Android a medida entra pela Nova avaliação, escolhendo só o peso; no iPhone "Registrar medida" abre o peso (como na
+# jornada 03/02, de onde vêm os toques pela posição).
+# env: KG (inteiro).
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible: "Medidas"
+    timeout: 30000
+- tapOn: "Medidas"
+- extendedWaitUntil:
+    visible: "Registrar medida"
+    timeout: 30000
+- tapOn: "Registrar medida"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible: "Escolher as medidas"
+          timeout: 15000
+      - tapOn: "Escolher as medidas"
+      - tapOn: "Continuar"
+      - extendedWaitUntil:
+          visible: "Peso"
+          timeout: 15000
+      - tapOn: "Peso"
+      - tapOn: "kg"
+      - inputText: ${KG}
+      - runFlow: fechar-teclado.yaml
+      - scrollUntilVisible:
+          element: "Salvar avaliação"
+          direction: DOWN
+      - tapOn: "Salvar avaliação"
+      - runFlow:
+          when:
+            visible: "^Salvar$"
+          commands:
+            - tapOn: "^Salvar$"
+      - extendedWaitUntil:
+          visible: "Registrado em.*"
+          timeout: 30000
+      - tapOn: "Ver medidas"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Registrar peso"
+          timeout: 15000
+      - tapOn: "Registrar peso"
+      - waitForAnimationToEnd
+      - tapOn:
+          point: "50%,66%"
+      - waitForAnimationToEnd
+      - inputText: ${KG}
+      # O teclado do simulador pode repetir ou perder o que se digita (README): confere e digita de novo uma vez.
+      - runFlow:
+          when:
+            notVisible: "^${KG}$"
+          commands:
+            - tapOn:
+                point: "50%,66%"
+            - eraseText: 6
+            - inputText: ${KG}
+      - assertVisible: "^${KG}$"
+      - waitForAnimationToEnd
+      # O teclado sobe a folha: o primeiro toque em "Salvar registro" pode cair na posição de antes.
+      - repeat:
+          times: 2
+          while:
+            visible: "Salvar registro"
+          commands:
+            - tapOn: "Salvar registro"
+            - waitForAnimationToEnd
+      - tapOn: "Voltar"
+- extendedWaitUntil:
+    visible: ".*${KG},0 kg.*"
+    timeout: 30000

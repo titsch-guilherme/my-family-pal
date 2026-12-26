@@ -65,12 +65,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Cada passo leva à tela certa | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-cardapio-013.test.tsx` | Local (Vitest) | E1 | passou |
 | C03 Passo feito fica marcado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-013.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Passo feito fica marcado | web | N/A | N/A — o progresso vem do serviço a cada abertura (staleTime 0); coberto no `ali` | — | — | N/A |
-| C03 Passo feito fica marcado | ios |  | N/A — iPhone do guia em PR próprio (feedback ALI-01); pendente | — | — | pendente |
+| C03 Passo feito fica marcado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio013Tests.swift` | Local (swift test, macOS) | E5 | passou |
 | C04 Gerar sem terminar o guia | ali | N/A | N/A — gerar não depende do guia; regra do melhor esforço em RF-ALI-CARDAPIO-002 | — | — | N/A |
 | C04 Gerar sem terminar o guia | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-013.test.tsx` | Local (Vitest) | E1 | passou |
 | C05 O guia some com o primeiro cardápio | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-013.test.ts` | Local (Vitest) | E1 | passou |
 | C05 O guia some com o primeiro cardápio | web | N/A | N/A — a tela só mostra o guia com `visible` do serviço; coberto no `ali` | — | — | N/A |
-| C05 O guia some com o primeiro cardápio | ios |  | N/A — iPhone do guia em PR próprio (feedback ALI-01); pendente | — | — | pendente |
+| C05 O guia some com o primeiro cardápio | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio013Tests.swift` | Local (swift test, macOS) | E5 | passou |
 | C06 Dispensar o guia | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-013.test.ts` | Local (Vitest) | E1 | passou |
 | C06 Dispensar o guia | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-013.test.ts` | Local (Vitest) | E1 | passou |
 | C06 Dispensar o guia | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-013.test.tsx` | Local (Vitest) | E1 | passou |
@@ -95,6 +95,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-19 | `9ca7b94f` | Local (Chromium) | passou | PR titsch-guilherme/my-family-pal#372; captura `cardapio-guia` do roteiro do 02, anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E3 | 2026-12-25 | `5f0e528e8` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#717; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E4 | 2026-12-24 | `e4773fb97` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#402; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E5 | 2026-12-25 | `fa7050352` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#729; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
