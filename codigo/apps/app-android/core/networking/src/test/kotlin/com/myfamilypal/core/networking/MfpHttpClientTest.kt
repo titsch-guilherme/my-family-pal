@@ -13,6 +13,7 @@ import com.myfamilypal.core.contracts.ServiceSlug
 import com.myfamilypal.core.testing.FakeSessionProvider
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
+import io.ktor.client.engine.mock.toByteArray
 import io.ktor.client.request.HttpRequestData
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpMethod
@@ -209,5 +210,72 @@ class MfpHttpClientTest {
             assertEquals(false, session.blocked.value, "$status $code")
             assertNotNull(session.session.value, "$status $code")
         }
+    }
+
+    // ---- DIV-2125: a command the gateway refused for too many requests
+
+    private val pauses = mutableListOf<Long>()
+    private val throttled = Triple("""{"message":"Too Many Requests"}""", HttpStatusCode.TooManyRequests, json)
+
+    /** Answers [refusals] times with [refusal], then accepts. */
+    private fun throttledApi(captured: MutableList<HttpRequestData>, refusals: Int, refusal: Triple<String, HttpStatusCode, io.ktor.http.Headers> = throttled) = ApiClient(
+        MfpHttpClient.create(
+            config,
+            FakeSessionProvider(),
+            MockEngine { request ->
+                captured += request
+                val (body, status, headers) = if (captured.size <= refusals) refusal else Triple("""{"ok":true}""", HttpStatusCode.Accepted, json)
+                respond(body, status, headers)
+            },
+            pause = { pauses += it },
+        ),
+    )
+
+    private val createRecipe = ApiPaths.command(ServiceSlug.Nutrition, 1, "CreateRecipe")
+
+    @Test
+    fun `DIV-2125 a throttled command goes again with the same key and body until accepted`() = runTest {
+        val captured = mutableListOf<HttpRequestData>()
+
+        val result = throttledApi(captured, refusals = 3).command<Ping, Ping>(createRecipe, Ping(ok = false))
+
+        assertEquals(MfpResult.Success(Ping()), result)
+        assertEquals(4, captured.size)
+        assertNotNull(captured.map { it.headers[MfpHeaders.IDEMPOTENCY_KEY] }.distinct().single())
+        assertEquals("""{"ok":false}""", captured.map { it.body.toByteArray().decodeToString() }.distinct().single())
+    }
+
+    @Test
+    fun `DIV-2125 it gives up after three more tries, within 3,5 s`() = runTest {
+        val captured = mutableListOf<HttpRequestData>()
+
+        val result = throttledApi(captured, refusals = Int.MAX_VALUE).command<Ping, Ping>(createRecipe, Ping())
+
+        assertEquals(MfpResult.Failure(MfpError.Server(status = 429)), result)
+        assertEquals(4, captured.size)
+        assertEquals(3, pauses.size)
+        pauses.zip(listOf(250L..500L, 500L..1_000L, 1_000L..2_000L)).forEach { (waited, range) -> assertTrue(waited in range, "$waited in $range") }
+    }
+
+    @Test
+    fun `DIV-2125 the 429 of a service is an answer and does not go again`() = runTest {
+        val captured = mutableListOf<HttpRequestData>()
+        val refusal = Triple("""{"title":"Too many","status":429,"code":"too-many-attempts"}""", HttpStatusCode.TooManyRequests, problemJson)
+
+        val result = throttledApi(captured, refusals = 1, refusal).command<Ping, Ping>(createRecipe, Ping())
+
+        assertEquals(MfpResult.Failure(MfpError.Server(status = 429, code = "too-many-attempts")), result)
+        assertEquals(1, captured.size)
+    }
+
+    @Test
+    fun `DIV-2125 a query and any other failure of a command do not go again`() = runTest {
+        val queries = mutableListOf<HttpRequestData>()
+        assertIs<MfpResult.Failure>(throttledApi(queries, refusals = 1).query<Ping>(ApiPaths.query(ServiceSlug.Nutrition, 1, "GetRecipe")))
+        val commands = mutableListOf<HttpRequestData>()
+        // The service may have seen this one.
+        assertIs<MfpResult.Failure>(throttledApi(commands, refusals = 1, Triple("{}", HttpStatusCode.ServiceUnavailable, json)).command<Ping, Ping>(createRecipe, Ping()))
+        assertEquals(1 to 1, queries.size to commands.size)
+        assertTrue(pauses.isEmpty())
     }
 }
