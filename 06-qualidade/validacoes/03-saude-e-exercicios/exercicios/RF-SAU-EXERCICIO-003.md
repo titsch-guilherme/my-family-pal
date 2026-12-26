@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicio
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-EXERCICIO-003
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # Validação — RF-SAU-EXERCICIO-003 Criar exercício personalizado da família
@@ -17,37 +17,37 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por |
-|---|---|---|---|
-| RF | `RF-SAU-EXERCICIO-003` | `2047fd84120840a2` | E10 |
-| Cenário | `Criar` | `98dcb7b7ca98c6f4` | E2 |
-| Cenário | `Campos mínimos` | `deda0c591ce1f2da` | E2 |
-| Cenário | `Sem grupo muscular` | `2e2ca89f59dc0315` | E2 |
-| Cenário | `Atalho na busca (pedido de 2026-12-15, EXR-02)` | `bd6b9eeba099646f` | E3 |
-| Cenário | `Exercício por tempo (proposta, 2026-12-24)` | `32647dea4798def9` | E10 |
-| RN | `RN-SAU-EXERCICIO-002` | `9395e459b6e348e3` | E10 |
-| RN | `RN-SAU-EXERCICIO-003` | `5f598b980bc66eed` | E2 |
-| RN | `RN-SAU-EXERCICIO-010` | `5bde15160549fcab` | E10 |
-| Contrato | `codigo/contratos/health/commands/CreateCustomExercise.v1.json` | `b6433244ae05df1d` | E3 |
-| Contrato | `codigo/contratos/health/events/CustomExerciseCreated.v1.json` | `cf2f43ae2a6d74a6` | E2 |
-| Tela | `saude-e-exercicios/BibliotecaExercicios` | `74642d7f8267e7ab` | E10 |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E3 |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
-| Componente | `Button` | `14619664fcc3d575` | E2 |
-| Componente | `Card` | `45548f5420e11dbb` | E3 |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E3 |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E3 |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
-| Componente | `MuscleMap` | `e811b723aa42df93` | E2 |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E3 |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
-| Componente | `Sheet` | `3bc0c698c67722db` | E3 |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
-| Fluxo | `saude-e-exercicios/01-montar-plano` | `4255142c4160cce7` | E2 |
+| Tipo | Artefato | Hash | Validado por | Falta revalidar |
+|---|---|---|---|---|
+| RF | `RF-SAU-EXERCICIO-003` | `2047fd84120840a2` | E10 | — |
+| Cenário | `Criar` | `98dcb7b7ca98c6f4` | E2 | — |
+| Cenário | `Campos mínimos` | `deda0c591ce1f2da` | E2 | — |
+| Cenário | `Sem grupo muscular` | `2e2ca89f59dc0315` | E2 | — |
+| Cenário | `Atalho na busca (pedido de 2026-12-15, EXR-02)` | `bd6b9eeba099646f` | E3 | — |
+| Cenário | `Exercício por tempo (proposta, 2026-12-24)` | `32647dea4798def9` | E10 | — |
+| RN | `RN-SAU-EXERCICIO-002` | `9395e459b6e348e3` | E10 | — |
+| RN | `RN-SAU-EXERCICIO-003` | `5f598b980bc66eed` | E2 | — |
+| RN | `RN-SAU-EXERCICIO-010` | `5bde15160549fcab` | E10 | — |
+| Contrato | `codigo/contratos/health/commands/CreateCustomExercise.v1.json` | `b6433244ae05df1d` | E3 | — |
+| Contrato | `codigo/contratos/health/events/CustomExerciseCreated.v1.json` | `cf2f43ae2a6d74a6` | E2 | — |
+| Tela | `saude-e-exercicios/BibliotecaExercicios` | `72a2dec65d1f4cec` | E15 | and, web |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E3 | — |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
+| Componente | `Button` | `14619664fcc3d575` | E2 | — |
+| Componente | `Card` | `45548f5420e11dbb` | E3 | — |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E3 | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E3 | — |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
+| Componente | `MuscleMap` | `e811b723aa42df93` | E2 | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E3 | — |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | E3 | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
+| Fluxo | `saude-e-exercicios/01-montar-plano` | `4255142c4160cce7` | E2 | — |
 
 ## 1. Critérios de aceite → testes
 
@@ -64,9 +64,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Sem grupo muscular | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E13 | passou |
 | C03 Sem grupo muscular | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio003Test.kt` | Local (JVM, Gradle) | E12 | passou |
 | C03 Sem grupo muscular | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-003.test.tsx` | Local (Vitest) | E13 | passou |
-| C01 Criar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C02 Campos mínimos | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C03 Sem grupo muscular | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C01 Criar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003Tests.swift` | Local (swift test, macOS) | E15 | passou |
+| C02 Campos mínimos | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003Tests.swift` | Local (swift test, macOS) | E15 | passou |
+| C03 Sem grupo muscular | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003Tests.swift` | Local (swift test, macOS) | E15 | passou |
 | C01 Criar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E12 | passou |
 | C02 Campos mínimos | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E12 | passou |
 | C03 Sem grupo muscular | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E12 | passou |
@@ -75,11 +75,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Atalho na busca (pedido de 2026-12-15, EXR-02) | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Roborazzi) | E12 | passou |
 | C04 Atalho na busca (pedido de 2026-12-15, EXR-02) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-003.test.tsx` | Local (Vitest) | E13 | passou |
 | C04 Atalho na busca (pedido de 2026-12-15, EXR-02) | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E13 | passou |
-| C04 Atalho na busca (pedido de 2026-12-15, EXR-02) | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001ScreenTests.swift` | Local (swift test, macOS) | E14 | passou |
+| C04 Atalho na busca (pedido de 2026-12-15, EXR-02) | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio001ScreenTests.swift` | Local (swift test, macOS) | E15 | passou |
 | C05 Exercício por tempo (proposta, 2026-12-24) | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E13 | passou |
 | C05 Exercício por tempo (proposta, 2026-12-24) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-003.test.tsx` | Local (Vitest) | E13 | passou |
 | C05 Exercício por tempo (proposta, 2026-12-24) | and | N/A | N/A — cenário novo da r35, ainda sem código (DEC-1326): o teste entra no PR da plataforma que implementar | — | — | — |
-| C05 Exercício por tempo (proposta, 2026-12-24) | ios | unidade e mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003Tests.swift` | Local (swift test, macOS) | E15 | passou |
+| C05 Exercício por tempo (proposta, 2026-12-24) | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C01 Criar | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003ScreenTests.swift` | Local (swift test, macOS) | E15 | passou |
+| C02 Campos mínimos | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003ScreenTests.swift` | Local (swift test, macOS) | E15 | passou |
+| C03 Sem grupo muscular | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003ScreenTests.swift` | Local (swift test, macOS) | E15 | passou |
+| C05 Exercício por tempo (proposta, 2026-12-24) | ios | mockado (ViewInspector, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003ScreenTests.swift` | Local (swift test, macOS) | E15 | passou |
 | C01 Criar | agente | unidade | `codigo/servicos/api-agente/tests/conversations/workouts.test.ts` | Local (Vitest) | E13 | passou |
 | C05 Exercício por tempo (proposta, 2026-12-24) | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E13 | passou |
 | C05 Exercício por tempo (proposta, 2026-12-24) | agente | unidade | `codigo/servicos/api-agente/tests/conversations/workouts.test.ts` | Local (Vitest) | E13 | passou |
@@ -104,7 +108,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2026-12-24 | `bceb79991` | Local (JVM, Gradle; Roborazzi) | passou | [PR 547](https://github.com/titsch-guilherme/my-family-pal/pull/547); unit-jvm do 03: 791; telas da busca, dos filtros, da troca e da busca vazia de 96,7% a 99,3% do protótipo |
 | E13 | 2026-12-24 | `e78e94d5b` | Local Linux (nuvem): Vitest (serviço: command-side 279, query-side 148; web-app: workouts 380, goals 119, ui-web 133; api-agente 606), teclado e 73 capturas no Chromium (as capturas em `f4604019a`, sem mudança no web depois) | passou | PR my-family-pal#516 |
 | E14 | 2026-12-26 | `b0c2dabaf` | Local (swift test, macOS) | passou | branch `local/saude-ios`, PR a abrir; atalho ao lado de "Filtros", com a dica, e a criação sem músculo escolhido: Workouts 273. Capturas ainda por refazer no simulador |
-| E15 | 2026-12-26 | `28269a592` | Local (swift test, macOS) | passou | branch `local/relogio-ios`, PR a abrir; o tempo com contagem ou cronômetro na criação (C05), e a série que conta para baixo no treino (RF-SAU-EXECUCAO-016): Workouts 304. Captura `biblioteca-exercicios-criar-tempo` ainda por rodar no simulador |
+| E15 | 2026-12-26 | `97f08e208` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max em `141cd3779`) | passou | branch `local/saude-ios`, PR a abrir; Workouts 291. Capturas da biblioteca comparadas com o protótipo da DIV-2070; a criação agora é provada na tela |
+| E16 | 2026-12-26 | `28269a592` | Local (swift test, macOS) | passou | branch `local/relogio-ios`, PR a abrir; o tempo com contagem ou cronômetro na criação (C05), e a série que conta para baixo no treino (RF-SAU-EXECUCAO-016): Workouts 304. Captura `biblioteca-exercicios-criar-tempo` ainda por rodar no simulador |
 
 ## 3. RNF verificados junto
 
@@ -135,6 +140,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V16 | 2026-12-24 | só agente, sau, web: Contrato `codigo/contratos/health/commands/CreateCustomExercise.v1.json` f1e4bf55→b6433244 | C01, C02, C03, C04, C05 | — | E13 |
 | V17 | 2026-12-24 | só and: Contrato `codigo/contratos/health/commands/CreateCustomExercise.v1.json` falta em and, ios | — | C01: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma; C02: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma; C03: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma; C04: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma; C05: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma | E12 |
 | V18 | 2026-12-24 | só ios: Contrato `codigo/contratos/health/commands/CreateCustomExercise.v1.json` falta em ios | — | C01: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma; C02: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma; C03: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma; C04: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma; C05: o cenário não mudou, e o código deste app também não, o contrato só ganha o modo de tempo, opcional, e um máximo maior, e o relógio da série entra com o PR da plataforma | E3 |
+| V19 | 2026-12-25 | só ios: Tela `saude-e-exercicios/BibliotecaExercicios` 74642d7f→72a2dec6 | C01, C02, C03, C04, C05 | — | E15 |
 
 ## 5. Critérios retirados
 
