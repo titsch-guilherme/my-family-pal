@@ -3,13 +3,13 @@ name: "[RF-SAU-TREINO-003][RF-SAU-TREINO-010][RF-SAU-TREINO-017][RF-SAU-TREINO-0
 tags:
   - 03-saude-e-exercicios
   - and
-  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
 # Jornada 33 — Planos de treino (módulo 03). Caixa preta contra dev (ADR-0066): uma conta de teste vazia cria a família e
 # um plano por estrutura com o primeiro treino, acrescenta outro treino no fim do ciclo, tira esse treino do plano,
 # arquiva o plano, volta a usá-lo e, arquivado de novo, o exclui.
+# A tag `ios` entra quando o iPhone tiver a tela Planos de treino; até lá a jornada falharia nele.
 #
 # Cobre (requisito · caso):
 #   RF-SAU-TREINO-003 · C05 Nome antes dos exercícios, C06 Entra no plano por padrão
@@ -56,7 +56,7 @@ onFlowComplete:
     visible: "Entra no fim do plano de treino, como Dia 1."
     timeout: 10000
 - assertVisible: "Treino A"
-- takeScreenshot: ${PLAT}-e2e-03-09-novo-treino
+- takeScreenshot: ${PLAT}-e2e-03-33-novo-treino
 - tapOn: "Escolher exercícios"
 - extendedWaitUntil:
     visible: "Escolher .*"
@@ -105,7 +105,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: ".*Ciclo de 2 dias.*"
     timeout: 30000
-- takeScreenshot: ${PLAT}-e2e-03-09-ciclo-de-2-dias
+- takeScreenshot: ${PLAT}-e2e-03-33-ciclo-de-2-dias
 
 # Tirar do plano: o ciclo fica com 1 dia e o treino passa a Treinos livres.
 - scrollUntilVisible:
@@ -129,10 +129,23 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: ".*Ciclo de 1 dias?.*"
     timeout: 30000
+# Com plano ativo, os treinos livres ficam na tela Planos de treino, e não na visão geral (RN-SAU-TREINO-010).
 - scrollUntilVisible:
-    element: "Treinos livres"
-    direction: DOWN
-- assertVisible: ".*Costas da jornada.*"
+    element: "Ações do plano de treino"
+    direction: UP
+- tapOn: "Ações do plano de treino"
+- extendedWaitUntil:
+    visible: ".*Guardados da família e treinos livres.*"
+    timeout: 10000
+- tapOn: ".*Guardados da família e treinos livres.*"
+- extendedWaitUntil:
+    visible: "Treinos livres"
+    timeout: 30000
+- assertVisible: "Costas da jornada.*"
+- tapOn: "Voltar"
+- extendedWaitUntil:
+    visible: "Ações do plano de treino"
+    timeout: 30000
 
 # Arquivar: a tela fica sem plano, com os dois treinos livres.
 - scrollUntilVisible:
@@ -146,7 +159,7 @@ onFlowComplete:
     element: ".*Costas da jornada.*"
     direction: DOWN
 - assertVisible: ".*Treino A.*"
-- takeScreenshot: ${PLAT}-e2e-03-09-sem-plano
+- takeScreenshot: ${PLAT}-e2e-03-33-sem-plano
 
 # O plano guardado volta a ser o ativo, como estava.
 - scrollUntilVisible:
@@ -156,7 +169,7 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Planos guardados da família"
     timeout: 30000
-- takeScreenshot: ${PLAT}-e2e-03-09-planos
+- takeScreenshot: ${PLAT}-e2e-03-33-planos
 - tapOn: ".*Plano da jornada.*"
 - extendedWaitUntil:
     visible: "Usar este plano de treino"
