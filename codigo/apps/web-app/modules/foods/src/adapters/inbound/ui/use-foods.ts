@@ -54,8 +54,8 @@ export function useFoodsContext() {
     queryKey: foodsKeys.context,
     queryFn: ({ signal }) => untilFamily(() => gateway.getContext({ signal }), signal),
     staleTime: (query) => (membersRead(query.state.data) ? 60_000 : 0),
-    // The member list could not be read (a 429, for example): asked again until it comes (DIV-2123).
-    refetchInterval: (query) => (query.state.data && !membersRead(query.state.data) ? NO_MEMBERS_RETRY_MS : false),
+    // The member list, or the whole new read, failed (a 429, for example): asked again until it comes (DIV-2123).
+    refetchInterval: (query) => (query.state.data && (query.state.status === 'error' || !membersRead(query.state.data)) ? NO_MEMBERS_RETRY_MS : false),
     // `meta.household`: the context holds the members, so the family module reads it again after a change in the family
     // (its `settle`); a dependent created in Família shows here without waiting for the 60 s (review of PR 427).
     meta: { household: true },
