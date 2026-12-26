@@ -2,7 +2,7 @@
 id: VAL-RF-SAU-EXECUCAO-016
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario]
-afeta: [servico-saude, web-app]
+afeta: [servico-saude, app-ios, web-app]
 rf: RF-SAU-EXECUCAO-016
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-24
@@ -62,43 +62,72 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Iniciar a contagem regressiva | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E2 | passou |
 | C01 Iniciar a contagem regressiva | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E2 | passou |
 | C01 Iniciar a contagem regressiva | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C01 Iniciar a contagem regressiva | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C01 Iniciar a contagem regressiva | ios | mockado (SessionModel, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C01 Iniciar a contagem regressiva | ios | N/A | N/A — a captura já tem teste (`WorkoutsSnapshotTests.swift`) e compila; roda no simulador antes do PR | — | — | — |
 | C02 Contagem chega ao fim | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E2 | passou |
 | C02 Contagem chega ao fim | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E2 | passou |
 | C02 Contagem chega ao fim | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E2 | passou |
 | C02 Contagem chega ao fim | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C02 Contagem chega ao fim | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C02 Contagem chega ao fim | ios | mockado (SessionModel, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C02 Contagem chega ao fim | ios | N/A | N/A — a captura já tem teste (`WorkoutsSnapshotTests.swift`) e compila; roda no simulador antes do PR | — | — | — |
 | C03 Parar antes do fim | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E2 | passou |
 | C03 Parar antes do fim | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E2 | passou |
 | C03 Parar antes do fim | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Parar antes do fim | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C03 Parar antes do fim | ios | mockado (SessionModel, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C04 Um lado de cada vez | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C04 Um lado de cada vez | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E2 | passou |
 | C04 Um lado de cada vez | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 Um lado de cada vez | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C04 Um lado de cada vez | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C04 Um lado de cada vez | ios | mockado (SessionModel, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C04 Um lado de cada vez | ios | N/A | N/A — a captura já tem teste (`WorkoutsSnapshotTests.swift`) e compila; roda no simulador antes do PR | — | — | — |
 | C05 Registrar com o cronômetro | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E2 | passou |
 | C05 Registrar com o cronômetro | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E2 | passou |
 | C05 Registrar com o cronômetro | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Registrar com o cronômetro | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C05 Registrar com o cronômetro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C05 Registrar com o cronômetro | ios | mockado (SessionModel, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C05 Registrar com o cronômetro | ios | N/A | N/A — a captura já tem teste (`WorkoutsSnapshotTests.swift`) e compila; roda no simulador antes do PR | — | — | — |
 | C06 Cronômetro passa do alvo | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C06 Cronômetro passa do alvo | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E2 | passou |
 | C06 Cronômetro passa do alvo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E2 | passou |
 | C06 Cronômetro passa do alvo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C06 Cronômetro passa do alvo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C06 Cronômetro passa do alvo | ios | mockado (SessionModel, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C06 Cronômetro passa do alvo | ios | N/A | N/A — a captura já tem teste (`WorkoutsSnapshotTests.swift`) e compila; roda no simulador antes do PR | — | — | — |
 | C07 Pausar o relógio da série | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C07 Pausar o relógio da série | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E2 | passou |
 | C07 Pausar o relógio da série | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E2 | passou |
 | C07 Pausar o relógio da série | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C07 Pausar o relógio da série | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C07 Pausar o relógio da série | ios | mockado (SessionModel, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C07 Pausar o relógio da série | ios | N/A | N/A — a captura já tem teste (`WorkoutsSnapshotTests.swift`) e compila; roda no simulador antes do PR | — | — | — |
 | C08 Cancelar sem registrar | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C08 Cancelar sem registrar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C08 Cancelar sem registrar | ios | mockado (SessionModel, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C09 Digitar o tempo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E2 | passou |
 | C09 Digitar o tempo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E2 | passou |
 | C09 Digitar o tempo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C09 Digitar o tempo | ios | mockado (SessionModel, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C09 Digitar o tempo | ios | N/A | N/A — a captura já tem teste (`WorkoutsSnapshotTests.swift`) e compila; roda no simulador antes do PR | — | — | — |
 | C10 Um relógio de série por vez | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C10 Um relógio de série por vez | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C10 Um relógio de série por vez | ios | mockado (SessionModel, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C11 Fora do app | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C11 Fora do app | web | — | N/A — aviso fora do app só no Android e no iOS; a tabela de casos de teste não pede o web | — | — | — |
+| C11 Fora do app | ios | mockado (SessionModel, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C11 Fora do app | ios | N/A | N/A — a captura já tem teste (`WorkoutsSnapshotTests.swift`) e compila; roda no simulador antes do PR | — | — | — |
 | C12 App fechado durante a contagem | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C12 App fechado durante a contagem | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E2 | passou |
 | C12 App fechado durante a contagem | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C12 App fechado durante a contagem | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E3 | passou |
+| C12 App fechado durante a contagem | ios | mockado (SessionModel, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E3 | passou |
 | C13 Leitor de tela | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C13 Leitor de tela | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E2 | passou |
+| C13 Leitor de tela | ios | mockado (SessionModel, dados em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao016Tests.swift` | Local (swift test, macOS) | E3 | passou |
 
 ## 2. Execuções
 
@@ -108,6 +137,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `5ec42e8bb` | Local Linux (nuvem): Vitest (serviço: command-side 259, query-side 119; web-app: workouts 335, goals 116, ui-web 115), teclado e capturas no Chromium | passou | PR my-family-pal#516 |
 | E2 | 2026-12-24 | `e78e94d5b` | Local Linux (nuvem): Vitest (serviço: command-side 279, query-side 148; web-app: workouts 380, goals 119, ui-web 133; api-agente 606), teclado e 73 capturas no Chromium (as capturas em `f4604019a`, sem mudança no web depois) | passou | PR my-family-pal#516 |
+| E3 | 2026-12-26 | `28269a592` | Local (swift test, macOS) | passou | branch `local/relogio-ios`, PR a abrir: Workouts 304. A tela e a Live Activity compilam para o iOS; capturas, jornada e uso no simulador ainda por rodar |
 
 ## 3. RNF verificados junto
 
