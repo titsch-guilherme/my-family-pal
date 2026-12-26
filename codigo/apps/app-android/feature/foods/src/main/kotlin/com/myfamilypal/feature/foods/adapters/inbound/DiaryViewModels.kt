@@ -106,12 +106,18 @@ class DiaryViewModel @Inject constructor(
         asked = memberId to date
         _state.value = Load.Loading
         viewModelScope.launch {
-            when (val r = useCases.context()) {
+            val r = useCases.context()
+            // Another member or day was asked for meanwhile: this answer is late (DIV-2123).
+            if (asked != memberId to date) return@launch
+            when (r) {
                 is MfpResult.Failure -> _state.value = Load.Failed(r.error)
                 is MfpResult.Success -> {
                     val today = diary.today()
                     val day = runCatching { date?.let(LocalDate::parse) }.getOrNull() ?: today
-                    open(Day(r.value, diary.memberOf(r.value, memberId), day, today, diary.now(), Load.Loading))
+                    when (val member = diary.memberOf(r.value, memberId)) {
+                        is MfpResult.Failure -> _state.value = Load.Failed(member.error)
+                        is MfpResult.Success -> open(Day(r.value, member.value, day, today, diary.now(), Load.Loading))
+                    }
                 }
             }
         }
@@ -132,7 +138,11 @@ class DiaryViewModel @Inject constructor(
     fun go(date: LocalDate? = null, memberId: String? = null) {
         val day = current() ?: return
         clearError()
-        val member = memberId?.let { diary.memberOf(day.context, it) } ?: day.memberId
+        val member = when (val m = diary.memberOf(day.context, memberId ?: day.memberId)) {
+            is MfpResult.Success -> m.value
+            // The list of members was not read with the diary: read it again instead of showing the wrong person.
+            is MfpResult.Failure -> return load(memberId, (date ?: day.date).toString())
+        }
         // The favorites are of one member: another one starts without them until their own answer.
         val favorites = if (member == day.memberId) day.favorites else emptySet()
         open(day.copy(date = date ?: day.date, memberId = member, diary = Load.Loading, favorites = favorites))

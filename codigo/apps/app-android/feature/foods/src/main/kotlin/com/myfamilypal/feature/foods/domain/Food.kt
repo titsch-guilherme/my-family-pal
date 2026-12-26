@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.foods.domain
 
+import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.typedNumber
 import kotlin.math.floor
 import kotlin.math.roundToLong
@@ -85,6 +86,8 @@ data class FoodsContext(
     val memberNames: Map<String, String>,
     /** Members whose diary the user may open (all for an adult, only self for a dependent; DEC-101). */
     val members: List<FamilyMember> = emptyList(),
+    /** Why [members] could not be read: an empty list then says nothing about who is in the family (DIV-2123). */
+    val membersError: MfpError? = null,
 ) {
     /** Name of who recorded something; none once they left the family, when only their id is known (DIV-2121). */
     fun authorName(id: String): String? = memberNames[id]?.ifEmpty { null }

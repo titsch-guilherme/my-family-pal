@@ -309,7 +309,13 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
                 return@launch
             }
             val ctx = (r as MfpResult.Success).value
-            val member = diary.memberOf(ctx, memberId)
+            val member = when (val m = diary.memberOf(ctx, memberId)) {
+                is MfpResult.Failure -> {
+                    _state.value = Load.Failed(m.error)
+                    return@launch
+                }
+                is MfpResult.Success -> m.value
+            }
             val day = runCatching { LocalDate.parse(date) }.getOrDefault(diary.today())
             when (val d = diary.day(ctx, member, day)) {
                 is MfpResult.Failure -> _state.value = Load.Failed(d.error)

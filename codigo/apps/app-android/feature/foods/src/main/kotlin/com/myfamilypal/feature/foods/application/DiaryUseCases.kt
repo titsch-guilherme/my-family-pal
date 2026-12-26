@@ -21,9 +21,15 @@ class DiaryUseCases(val gateway: FoodsGateway, private val clock: FoodsClock) {
     fun now() = clock.now()
     fun today(): LocalDate = clock.now().toLocalDate()
 
-    /** The member asked for when the user may open their diary, else the user (as the web's `?member=`). */
-    fun memberOf(context: FoodsContext, asked: String?): String =
-        asked?.takeIf { id -> id == context.memberId || context.members.any { it.memberId == id } } ?: context.memberId
+    /**
+     * The member asked for when the user may open their diary, else the user (as the web's `?member=`). While the list of
+     * members could not be read there is no telling, and the user's own data never stands in for another member's (DIV-2123).
+     */
+    fun memberOf(context: FoodsContext, asked: String?): MfpResult<String> {
+        if (asked == null || asked == context.memberId) return MfpResult.Success(context.memberId)
+        context.membersError?.let { return MfpResult.Failure(it) }
+        return MfpResult.Success(if (context.members.any { it.memberId == asked }) asked else context.memberId)
+    }
 
     /** Records go up to tomorrow (the service refuses later days, `future-date`). */
     fun canLog(date: LocalDate) = date <= today()

@@ -85,7 +85,13 @@ abstract class MemberDataViewModel<T>(protected val diary: DiaryUseCases, useCas
                 return@launch
             }
             val ctx = (r as MfpResult.Success).value
-            val member = diary.memberOf(ctx, wanted)
+            val member = when (val m = diary.memberOf(ctx, wanted)) {
+                is MfpResult.Failure -> {
+                    if (wanted == asked) _state.value = Load.Failed(m.error)
+                    return@launch
+                }
+                is MfpResult.Success -> m.value
+            }
             val d = fetch(ctx, member)
             // Another member was picked meanwhile: this answer is late.
             if (wanted != asked) return@launch
