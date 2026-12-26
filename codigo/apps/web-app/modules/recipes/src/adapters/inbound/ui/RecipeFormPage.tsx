@@ -1,9 +1,9 @@
-// RF-ALI-RECEITA-003, -004, -006, -008, -012: create or edit a recipe (prototype Receitas, states "criar", "editar" and
-// "ingrediente"). Values per serving are computed from the ingredients as they are added (no field to type them,
+// RF-ALI-RECEITA-003, -004, -006, -008, -012, -013: create or edit a recipe (prototype Receitas, states "criar", "editar",
+// "escolherIngrediente" and "ingrediente"). Values per serving are computed from the ingredients as they are added (no field to type them,
 // RF-006 C02). The recipe being written survives a trip to register a missing food, and the food registered comes
 // back as the ingredient to measure (RF-003 C05, DIV-197).
 
-import { ActionDock, Banner, Button, Checkbox, EmptyState, Field, FoodBadge, FoodItem, ListItem, Screen, SelectField, foodItemLinkStyle, useSnackbar } from '@mfp/ui';
+import { ActionDock, Banner, Button, Checkbox, Chip, EmptyState, Field, FoodBadge, FoodItem, ListItem, Screen, SelectField, foodItemLinkStyle, useSnackbar } from '@mfp/ui';
 import { routes, withoutThousands } from '@mfp/web-navigation';
 import { useEffect, useId, useState } from 'react';
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
@@ -26,16 +26,19 @@ import {
 import { commandErrorText } from './error-text.ts';
 import { foodAmount, groupName, ingredientMeasures, ingredientMeta, kcal, measureOption, fieldQuantity, num, weeksText } from './format.ts';
 import { plainMeasureBase, storedQuantity, typedQuantity, useFoodUnits, useUnitsChange } from './food-units.ts';
-import { PlusIcon, SearchIcon } from './icons.tsx';
+import { BarcodeIcon, PlusIcon, SearchIcon } from './icons.tsx';
+import { IngredientBarcode } from './IngredientBarcode.tsx';
 import { Loading, RecipeBar } from './RecipeBar.tsx';
 import { clearDraft, loadDraft, saveDraft } from './recipe-draft.ts';
 import { t } from './texts.ts';
 import { searchText, useFood, useFoodSearch, useRecipe, useRecipeAction, useRecipesContext } from './use-recipes.ts';
 
-type Step = { readonly kind: 'form' } | { readonly kind: 'search' } | { readonly kind: 'quantity'; readonly foodId: string; readonly editing?: RecipeIngredient; readonly fresh?: boolean };
+type Step = { readonly kind: 'form' } | { readonly kind: 'search' } | { readonly kind: 'barcode' } | { readonly kind: 'quantity'; readonly foodId: string; readonly editing?: RecipeIngredient; readonly fresh?: boolean };
 
 /** The food the registration form sends back (`?food=`), with `returnTo` given by this form (RF-003 C05). */
 export const REGISTERED_FOOD = 'food';
+/** Giving up on registering the product of a barcode comes back to "Escolha o ingrediente" (RN-ALI-ALIMENTO-024). */
+export const PICKING = 'picking';
 
 const FIELD_TEXT: Record<FormField, () => string> = {
   name: () => t.recipes.nameRequired,
@@ -98,13 +101,14 @@ function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: 
   const location = useLocation();
   const [params, setParams] = useSearchParams();
   const registered = params.get(REGISTERED_FOOD);
+  const picking = params.has(PICKING);
   const [form, setForm] = useState<RecipeForm>(props.initial);
-  const [step, setStep] = useState<Step>(registered ? { kind: 'quantity', foodId: registered, fresh: true } : { kind: 'form' });
+  const [step, setStep] = useState<Step>(registered ? { kind: 'quantity', foodId: registered, fresh: true } : picking ? { kind: 'search' } : { kind: 'form' });
 
-  // The food registered for this recipe is now the open step; the address goes back to the plain form.
+  // The food registered for this recipe, or the search, is now the open step; the address goes back to the plain form.
   useEffect(() => {
-    if (registered) setParams((p) => (p.delete(REGISTERED_FOOD), p), { replace: true });
-  }, [registered, setParams]);
+    if (registered || picking) setParams((p) => (p.delete(REGISTERED_FOOD), p.delete(PICKING), p), { replace: true });
+  }, [registered, picking, setParams]);
   const [showErrors, setShowErrors] = useState(false);
   const mealsHelpId = useId();
 
@@ -127,15 +131,29 @@ function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: 
     void navigate(toDiary ?? routes.recipes.recipe(done.value), { replace: true, state: { fresh: true } });
   };
 
+  // The missing food is registered in the food form, which comes back here; the recipe waits in its draft.
+  const createFood = (extra: Record<string, string> = {}) => {
+    saveDraft(draftId, form);
+    void navigate(`${routes.foods.root()}/new?${new URLSearchParams({ ...extra, returnTo: location.pathname })}`);
+  };
+
+  if (step.kind === 'barcode') {
+    return (
+      <IngredientBarcode
+        context={ctx}
+        onFound={(foodId) => setStep({ kind: 'quantity', foodId })}
+        onCreate={(barcode) => createFood({ barcode })}
+        onSearchByName={() => setStep({ kind: 'search' })}
+      />
+    );
+  }
   if (step.kind === 'search') {
     return (
       <IngredientSearch
         onBack={() => setStep({ kind: 'form' })}
         onChoose={(food) => setStep({ kind: 'quantity', foodId: food.foodId })}
-        onCreateFood={() => {
-          saveDraft(draftId, form);
-          void navigate(`${routes.foods.root()}/new?returnTo=${encodeURIComponent(location.pathname)}`);
-        }}
+        onCreateFood={() => createFood()}
+        onBarcode={() => setStep({ kind: 'barcode' })}
       />
     );
   }
@@ -264,7 +282,7 @@ function foodMacros(m: { readonly carbsG: number; readonly proteinG: number; rea
   ];
 }
 
-function IngredientSearch(props: { readonly onBack: () => void; readonly onChoose: (food: FoodSummary) => void; readonly onCreateFood: () => void }) {
+function IngredientSearch(props: { readonly onBack: () => void; readonly onChoose: (food: FoodSummary) => void; readonly onCreateFood: () => void; readonly onBarcode: () => void }) {
   const context = useRecipesContext();
   const [text, setText] = useState('');
   const search = useFoodSearch(context.data, text);
@@ -273,6 +291,11 @@ function IngredientSearch(props: { readonly onBack: () => void; readonly onChoos
   return (
     <Screen centered gap={4} topBar={<RecipeBar title={t.recipes.chooseIngredient} onBack={props.onBack} />}>
       <Field type="search" label={t.foods.searchPlaceholder} hideLabel autoFocus placeholder={t.foods.searchPlaceholder} leading={<SearchIcon />} value={text} onChange={(e) => setText(e.target.value)} />
+      <div className="mfp-nutri-chips">
+        <Chip mode="action" icon={<BarcodeIcon />} onClick={props.onBarcode}>
+          {t.addFood.barcode}
+        </Chip>
+      </div>
       {!searching ? null : search.isPending ? (
         <Loading shape="list" what={t.recipes.ingredients} />
       ) : items.length === 0 ? (
