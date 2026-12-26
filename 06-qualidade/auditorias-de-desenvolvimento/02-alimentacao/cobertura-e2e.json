@@ -1190,7 +1190,8 @@
       "cenario": "C03",
       "titulo": "Porção inválida",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "01-catalogo-de-alimentos"
     },
     {
       "rf": "RF-ALI-ALIMENTO-004",
