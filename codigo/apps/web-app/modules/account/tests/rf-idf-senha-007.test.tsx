@@ -127,3 +127,12 @@ it('envia CMD-ChangePassword, sem Idempotency-Key', async () => {
   await createHttpAccountGateway({ request } as unknown as HttpClient).changePassword(CURRENT, NEXT);
   expect(request).toHaveBeenCalledWith({ method: 'POST', path: '/api/family/v1/commands/ChangePassword', body: { currentPassword: CURRENT, newPassword: NEXT } });
 });
+
+it('[RF-IDF-SENHA-005] C05 Indicação ao digitar: a nova senha diz se o tamanho já está certo', async () => {
+  await open();
+  const type = (value: string) => fireEvent.change(screen.getByLabelText('Nova senha'), { target: { value } });
+  type('minha f');
+  expect(screen.getByText('De 10 a 64 caracteres · faltam 3')).toBeTruthy();
+  type('minha frase');
+  expect(screen.getByText('De 10 a 64 caracteres · tamanho certo')).toBeTruthy();
+});

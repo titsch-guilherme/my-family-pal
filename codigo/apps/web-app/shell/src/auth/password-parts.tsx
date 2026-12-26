@@ -1,7 +1,7 @@
 // Pieces shared by the e-mail and password screens, as the approved prototypes draw them (LoginComSenha, CriarConta,
 // CodigoEmail, EsqueciSenha).
 import { Banner, BannerIcon, Button, EntryForm, Field, iconButtonClass, PasswordField, type PasswordFieldProps } from '@mfp/ui';
-import { checkPassword, PASSWORD_MAX, PASSWORD_MIN, passwordLength } from '@mfp/web-auth';
+import { checkPassword, passwordHint } from '@mfp/web-auth';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { t } from '../texts.ts';
@@ -89,14 +89,6 @@ export function refusedPassword(password: string, email: string): PasswordProble
   return refusal && (refusal === 'length' ? 'password-length' : 'password-equals-email');
 }
 
-/** Says whether the size is right while the person types, without a strength meter (RF-IDF-SENHA-005 C05). */
-function sizeHint(password: string): string {
-  const length = passwordLength(password);
-  if (length === 0) return t.password.passwordHelp;
-  if (length < PASSWORD_MIN) return t.password.lengthMissing(String(PASSWORD_MIN - length));
-  return length > PASSWORD_MAX ? t.password.passwordLength : t.password.lengthOk;
-}
-
 const revealLabels = () => ({ show: t.password.showPassword, hide: t.password.hidePassword });
 
 type SecretProps = Omit<PasswordFieldProps, 'revealLabels' | 'help'>;
@@ -104,10 +96,10 @@ type SecretProps = Omit<PasswordFieldProps, 'revealLabels' | 'help'>;
 export const CurrentPasswordField = (props: SecretProps) => <PasswordField autoComplete="current-password" revealLabels={revealLabels()} {...props} />;
 
 export const NewPasswordField = (props: SecretProps & { readonly value: string }) => (
-  <PasswordField autoComplete="new-password" revealLabels={revealLabels()} help={sizeHint(props.value)} {...props} />
+  <PasswordField autoComplete="new-password" revealLabels={revealLabels()} help={passwordHint(props.value, t.password)} {...props} />
 );
 
-export function CodeField({ value, onValue, error, readOnly }: { readonly value: string; readonly onValue: (code: string) => void; readonly error: string | undefined; readonly readOnly: boolean }) {
+export function CodeField({ value, onValue, error }: { readonly value: string; readonly onValue: (code: string) => void; readonly error: string | undefined }) {
   return (
     <Field
       label={t.password.code}
@@ -116,7 +108,6 @@ export function CodeField({ value, onValue, error, readOnly }: { readonly value:
       inputMode="numeric"
       value={value}
       onChange={(event) => onValue(event.target.value.replace(/\D/g, '').slice(0, 6))}
-      readOnly={readOnly}
       help={t.password.codeHelp}
       error={error}
     />

@@ -1,6 +1,6 @@
 // "Trocar senha" (RF-IDF-SENHA-007). Layout: TrocarSenha (05-design/telas/3-aprovado/identidade-e-familia/TrocarSenha).
 import { Banner, BannerIcon, Button, EntryForm, iconButtonClass, PasswordField } from '@mfp/ui';
-import { AuthError, checkPassword } from '@mfp/web-auth';
+import { AuthError, checkPassword, passwordHint } from '@mfp/web-auth';
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
 import { isHttpError } from '@mfp/web-networking';
@@ -113,7 +113,6 @@ export function ChangePasswordPage() {
           setCurrent(event.target.value);
           setProblem(null);
         }}
-        readOnly={busy}
         error={problem === 'current-wrong' ? t.password.currentWrong : undefined}
       />
       <PasswordField
@@ -126,8 +125,7 @@ export function ChangePasswordPage() {
           setPassword(event.target.value);
           setProblem(null);
         }}
-        readOnly={busy}
-        help={t.password.passwordHelp}
+        help={passwordHint(password, t.password)}
         error={newPasswordError(problem)}
       />
     </EntryForm>

@@ -24026,6 +24026,7 @@
       "destinos": [
         "android:account",
         "ios:account",
+        "web:account",
         "web:shell"
       ]
     },
@@ -24038,6 +24039,7 @@
       "destinos": [
         "android:account",
         "ios:account",
+        "web:account",
         "web:shell"
       ]
     },

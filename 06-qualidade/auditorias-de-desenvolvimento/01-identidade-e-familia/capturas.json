@@ -9172,6 +9172,25 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-aceitar-convite-com-senha-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "AceitarConvite",
+      "estado": "validoComSenha",
+      "rfs": [
+        "RF-IDF-SENHA-003"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Convite válido, sem sessão, com o login por e-mail e senha ligado",
+      "roteiro": "aceitar-convite-com-senha",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:13:34",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-aceitar-convite-compact-escuro.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -9681,6 +9700,270 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31954)",
       "sha": "6b6319e9c8",
       "capturado_em": "2026-12-26T14:26:22",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-codigo-email-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CodigoEmail",
+      "estado": "preenchido",
+      "rfs": [
+        "RF-IDF-SENHA-002"
+      ],
+      "criterios": [
+        "RF-IDF-SENHA-002:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmar o e-mail com o código",
+      "roteiro": "codigo-email",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:11:54",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-codigo-email-confirmando-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CodigoEmail",
+      "estado": "confirmando",
+      "rfs": [
+        "RF-IDF-SENHA-002"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Confirmando o e-mail",
+      "roteiro": "codigo-email-confirmando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:20:34",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-codigo-email-errado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CodigoEmail",
+      "estado": "codigoErrado",
+      "rfs": [
+        "RF-IDF-SENHA-002",
+        "RF-IDF-SENHA-004"
+      ],
+      "criterios": [
+        "RF-IDF-SENHA-002:C02",
+        "RF-IDF-SENHA-004:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Código incorreto",
+      "roteiro": "codigo-email-errado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:12:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-codigo-email-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CodigoEmail",
+      "estado": "preenchido",
+      "rfs": [
+        "RF-IDF-SENHA-002"
+      ],
+      "criterios": [
+        "RF-IDF-SENHA-002:C01"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Confirmar o e-mail com o código",
+      "roteiro": "codigo-email",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:12:01",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-codigo-email-limite-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CodigoEmail",
+      "estado": "limite",
+      "rfs": [
+        "RF-IDF-SENHA-002"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Muitas tentativas com o código",
+      "roteiro": "codigo-email-limite",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:15:00",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-codigo-email-padrao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CodigoEmail",
+      "estado": "padrao",
+      "rfs": [
+        "RF-IDF-SENHA-002"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Código recém-enviado, com a espera para reenviar",
+      "roteiro": "codigo-email-padrao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:14:29",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-codigo-email-reenviado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CodigoEmail",
+      "estado": "reenviado",
+      "rfs": [
+        "RF-IDF-SENHA-002"
+      ],
+      "criterios": [
+        "RF-IDF-SENHA-002:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Código reenviado",
+      "roteiro": "codigo-email-reenviado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:12:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-codigo-email-senha-nao-confere-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CodigoEmail",
+      "estado": "senhaNaoConfere",
+      "rfs": [
+        "RF-IDF-SENHA-002"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Código digitado numa conta criada antes com outra senha",
+      "roteiro": "codigo-email-senha-nao-confere",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:14:44",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-codigo-email-vencido-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CodigoEmail",
+      "estado": "codigoVencido",
+      "rfs": [
+        "RF-IDF-SENHA-002"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Código vencido",
+      "roteiro": "codigo-email-vencido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:14:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-nova-senha-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CodigoEmail",
+      "estado": "novaSenha",
+      "rfs": [
+        "RF-IDF-SENHA-004"
+      ],
+      "criterios": [
+        "RF-IDF-SENHA-004:C01",
+        "RF-IDF-SENHA-004:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Nova senha depois do pedido do código",
+      "roteiro": "nova-senha",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:12:20",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-nova-senha-comum-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CodigoEmail",
+      "estado": "novaSenhaComum",
+      "rfs": [
+        "RF-IDF-SENHA-004",
+        "RF-IDF-SENHA-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Nova senha muito comum",
+      "roteiro": "nova-senha-comum",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:15:07",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-nova-senha-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CodigoEmail",
+      "estado": "novaSenha",
+      "rfs": [
+        "RF-IDF-SENHA-004"
+      ],
+      "criterios": [
+        "RF-IDF-SENHA-004:C01",
+        "RF-IDF-SENHA-004:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Nova senha depois do pedido do código",
+      "roteiro": "nova-senha",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:12:25",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-nova-senha-salvando-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CodigoEmail",
+      "estado": "salvandoSenha",
+      "rfs": [
+        "RF-IDF-SENHA-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Salvando a nova senha",
+      "roteiro": "nova-senha-salvando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:20:41",
       "origem": "playwright"
     },
     {
@@ -10503,6 +10786,269 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-criar-conta-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CriarConta",
+      "estado": "preenchido",
+      "rfs": [
+        "RF-IDF-SENHA-001"
+      ],
+      "criterios": [
+        "RF-IDF-SENHA-001:C02",
+        "RF-IDF-SENHA-001:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Criar conta: só nome, e-mail e senha, com o aceite dos Termos",
+      "roteiro": "criar-conta",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:19:17",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-criar-conta-criando-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CriarConta",
+      "estado": "criando",
+      "rfs": [
+        "RF-IDF-SENHA-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Criando a conta",
+      "roteiro": "criar-conta-criando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:20:04",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-criar-conta-dev-restrito-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CriarConta",
+      "estado": "devRestrito",
+      "rfs": [
+        "RF-IDF-SENHA-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Ambiente de desenvolvimento, e-mail não convidado",
+      "roteiro": "criar-conta-dev-restrito",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:20:26",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-criar-conta-digitando-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CriarConta",
+      "estado": "digitando",
+      "rfs": [
+        "RF-IDF-SENHA-005"
+      ],
+      "criterios": [
+        "RF-IDF-SENHA-005:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Indicação do tamanho ao digitar a senha",
+      "roteiro": "criar-conta-digitando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:11:33",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-criar-conta-email-invalido-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CriarConta",
+      "estado": "emailInvalido",
+      "rfs": [
+        "RF-IDF-SENHA-001"
+      ],
+      "criterios": [
+        "RF-IDF-SENHA-001:C08"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "E-mail em formato inválido",
+      "roteiro": "criar-conta-email-invalido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:19:34",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-criar-conta-erro-rede-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CriarConta",
+      "estado": "erroRede",
+      "rfs": [
+        "RF-IDF-SENHA-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Falha de rede ao criar a conta",
+      "roteiro": "criar-conta-erro-rede",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:20:18",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-criar-conta-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CriarConta",
+      "estado": "preenchido",
+      "rfs": [
+        "RF-IDF-SENHA-001"
+      ],
+      "criterios": [
+        "RF-IDF-SENHA-001:C02",
+        "RF-IDF-SENHA-001:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Criar conta: só nome, e-mail e senha, com o aceite dos Termos",
+      "roteiro": "criar-conta",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:19:23",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-criar-conta-limite-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CriarConta",
+      "estado": "limite",
+      "rfs": [
+        "RF-IDF-SENHA-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Limite de códigos por e-mail",
+      "roteiro": "criar-conta-limite",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:20:11",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-criar-conta-sem-aceite-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CriarConta",
+      "estado": "semAceite",
+      "rfs": [
+        "RF-IDF-SENHA-001"
+      ],
+      "criterios": [
+        "RF-IDF-SENHA-001:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Termos não aceitos, botão desabilitado",
+      "roteiro": "criar-conta-sem-aceite",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:19:28",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-criar-conta-senha-comum-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CriarConta",
+      "estado": "senhaComum",
+      "rfs": [
+        "RF-IDF-SENHA-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Senha muito comum",
+      "roteiro": "criar-conta-senha-comum",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:14:01",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-criar-conta-senha-curta-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CriarConta",
+      "estado": "senhaCurta",
+      "rfs": [
+        "RF-IDF-SENHA-001",
+        "RF-IDF-SENHA-005"
+      ],
+      "criterios": [
+        "RF-IDF-SENHA-001:C07",
+        "RF-IDF-SENHA-005:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Senha fora das regras",
+      "roteiro": "criar-conta-senha-curta",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:11:47",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-criar-conta-senha-igual-email-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CriarConta",
+      "estado": "senhaIgualEmail",
+      "rfs": [
+        "RF-IDF-SENHA-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Senha igual ao e-mail",
+      "roteiro": "criar-conta-senha-igual-email",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:13:54",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-criar-conta-vazio-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CriarConta",
+      "estado": "vazio",
+      "rfs": [
+        "RF-IDF-SENHA-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Campos vazios ao tocar em \"Criar conta\"",
+      "roteiro": "criar-conta-vazio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:13:40",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-criar-familia-compact-escuro.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -11070,6 +11616,140 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31954)",
       "sha": "6b6319e9c8",
       "capturado_em": "2026-12-26T14:31:01",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-esqueci-senha-apos-confirmar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "EsqueciSenha",
+      "estado": "aposConfirmar",
+      "rfs": [
+        "RF-IDF-SENHA-002",
+        "RF-IDF-SENHA-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "E-mail confirmado, mas a senha do cadastro não entrou",
+      "roteiro": "esqueci-senha-apos-confirmar",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:15:43",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-esqueci-senha-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "EsqueciSenha",
+      "estado": "preenchido",
+      "rfs": [
+        "RF-IDF-SENHA-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Pedir o código para trocar a senha",
+      "roteiro": "esqueci-senha",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:12:30",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-esqueci-senha-email-invalido-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "EsqueciSenha",
+      "estado": "emailInvalido",
+      "rfs": [
+        "RF-IDF-SENHA-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "E-mail em formato inválido",
+      "roteiro": "esqueci-senha-email-invalido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:15:25",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-esqueci-senha-enviando-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "EsqueciSenha",
+      "estado": "enviando",
+      "rfs": [
+        "RF-IDF-SENHA-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Enviando o código",
+      "roteiro": "esqueci-senha-enviando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:20:46",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-esqueci-senha-erro-rede-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "EsqueciSenha",
+      "estado": "erroRede",
+      "rfs": [
+        "RF-IDF-SENHA-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Falha de rede ao pedir o código",
+      "roteiro": "esqueci-senha-erro-rede",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:15:35",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-esqueci-senha-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "EsqueciSenha",
+      "estado": "preenchido",
+      "rfs": [
+        "RF-IDF-SENHA-004"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Pedir o código para trocar a senha",
+      "roteiro": "esqueci-senha",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:12:34",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-esqueci-senha-limite-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "EsqueciSenha",
+      "estado": "limite",
+      "rfs": [
+        "RF-IDF-SENHA-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Limite de códigos por e-mail",
+      "roteiro": "esqueci-senha-limite",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:15:30",
       "origem": "playwright"
     },
     {
@@ -11999,6 +12679,279 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-login-senha-bloqueio-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "LoginComSenha",
+      "estado": "bloqueio",
+      "rfs": [
+        "RF-IDF-SENHA-006"
+      ],
+      "criterios": [
+        "RF-IDF-SENHA-006:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Bloqueio temporário por tentativas",
+      "roteiro": "login-senha-bloqueio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:11:04",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-login-senha-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "LoginComSenha",
+      "estado": "padrao",
+      "rfs": [
+        "RF-IDF-SENHA-001",
+        "RF-IDF-SENHA-003",
+        "RF-IDF-SENHA-009",
+        "RF-IDF-AUTH-002",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-TESTE-002"
+      ],
+      "criterios": [
+        "RF-IDF-SENHA-001:C01",
+        "RF-IDF-SENHA-003:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Introdução com Google, e-mail e senha; botão desabilitado com os campos vazios",
+      "roteiro": "login-senha",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:10:38",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-login-senha-convite-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "LoginComSenha",
+      "estado": "convite",
+      "rfs": [
+        "RF-IDF-SENHA-003"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Entrada a partir do convite",
+      "roteiro": "login-senha-convite",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:13:29",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-login-senha-criada-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "LoginComSenha",
+      "estado": "senhaCriada",
+      "rfs": [
+        "RF-IDF-SENHA-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Senha criada, e a entrada automática não funcionou",
+      "roteiro": "login-senha-criada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:13:18",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-login-senha-dev-restrito-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "LoginComSenha",
+      "estado": "devRestrito",
+      "rfs": [
+        "RF-IDF-SENHA-003"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Ambiente de desenvolvimento, e-mail não convidado",
+      "roteiro": "login-senha-dev-restrito",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:13:24",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-login-senha-entrando-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "LoginComSenha",
+      "estado": "entrando",
+      "rfs": [
+        "RF-IDF-SENHA-003"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Entrando com e-mail e senha",
+      "roteiro": "login-senha-entrando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:13:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-login-senha-erro-rede-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "LoginComSenha",
+      "estado": "erroRede",
+      "rfs": [
+        "RF-IDF-SENHA-003",
+        "RF-IDF-AUTH-007"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Falha de rede, com o e-mail mantido",
+      "roteiro": "login-senha-erro-rede",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:11:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-login-senha-incorretos-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "LoginComSenha",
+      "estado": "incorretos",
+      "rfs": [
+        "RF-IDF-SENHA-003"
+      ],
+      "criterios": [
+        "RF-IDF-SENHA-003:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "E-mail ou senha incorretos",
+      "roteiro": "login-senha-incorretos",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:10:53",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-login-senha-incorretos-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "LoginComSenha",
+      "estado": "incorretos",
+      "rfs": [
+        "RF-IDF-SENHA-003"
+      ],
+      "criterios": [
+        "RF-IDF-SENHA-003:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "E-mail ou senha incorretos",
+      "roteiro": "login-senha-incorretos",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:10:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-login-senha-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "LoginComSenha",
+      "estado": "padrao",
+      "rfs": [
+        "RF-IDF-SENHA-001",
+        "RF-IDF-SENHA-003",
+        "RF-IDF-SENHA-009",
+        "RF-IDF-AUTH-002",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-TESTE-002"
+      ],
+      "criterios": [
+        "RF-IDF-SENHA-001:C01",
+        "RF-IDF-SENHA-003:C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Introdução com Google, e-mail e senha; botão desabilitado com os campos vazios",
+      "roteiro": "login-senha",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:10:42",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-login-senha-nao-confirmada-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "LoginComSenha",
+      "estado": "naoConfirmada",
+      "rfs": [
+        "RF-IDF-SENHA-002",
+        "RF-IDF-SENHA-003"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Conta que não confirmou o e-mail, antes de receber um novo código",
+      "roteiro": "login-senha-nao-confirmada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:13:11",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-login-senha-preenchido-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "LoginComSenha",
+      "estado": "preenchido",
+      "rfs": [
+        "RF-IDF-SENHA-003"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "E-mail e senha preenchidos",
+      "roteiro": "login-senha-preenchido",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:13:00",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-login-senha-visivel-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "LoginComSenha",
+      "estado": "senhaVisivel",
+      "rfs": [
+        "RF-IDF-SENHA-003"
+      ],
+      "criterios": [
+        "RF-IDF-SENHA-003:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Senha visível",
+      "roteiro": "login-senha-visivel",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:10:48",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-pendente-cancelar-compact-escuro.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -12493,6 +13446,27 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-perfil-com-senha-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "PerfilAdulto",
+      "estado": "proprioComSenha",
+      "rfs": [
+        "RF-IDF-SENHA-007"
+      ],
+      "criterios": [
+        "RF-IDF-SENHA-007:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Item \"Trocar senha\" no próprio perfil",
+      "roteiro": "perfil-com-senha",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:19:42",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-perfil-proprio-admin-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -12653,6 +13627,27 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31954)",
       "sha": "6b6319e9c8",
       "capturado_em": "2026-12-26T14:33:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-perfil-senha-trocada-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "PerfilAdulto",
+      "estado": "senhaTrocada",
+      "rfs": [
+        "RF-IDF-SENHA-007"
+      ],
+      "criterios": [
+        "RF-IDF-SENHA-007:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "De volta ao perfil, com o aviso da senha trocada",
+      "roteiro": "perfil-senha-trocada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:21:04",
       "origem": "playwright"
     },
     {
@@ -13916,6 +14911,148 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31954)",
       "sha": "6b6319e9c8",
       "capturado_em": "2026-12-26T14:34:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-trocar-senha-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TrocarSenha",
+      "estado": "preenchido",
+      "rfs": [
+        "RF-IDF-SENHA-007"
+      ],
+      "criterios": [
+        "RF-IDF-SENHA-007:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Trocar a senha",
+      "roteiro": "trocar-senha",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:19:47",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-trocar-senha-comum-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TrocarSenha",
+      "estado": "senhaComum",
+      "rfs": [
+        "RF-IDF-SENHA-005",
+        "RF-IDF-SENHA-007"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Nova senha muito comum",
+      "roteiro": "trocar-senha-comum",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:16:00",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-trocar-senha-curta-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TrocarSenha",
+      "estado": "senhaCurta",
+      "rfs": [
+        "RF-IDF-SENHA-005",
+        "RF-IDF-SENHA-007"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Nova senha fora do tamanho",
+      "roteiro": "trocar-senha-curta",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:15:55",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-trocar-senha-errada-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TrocarSenha",
+      "estado": "atualErrada",
+      "rfs": [
+        "RF-IDF-SENHA-007"
+      ],
+      "criterios": [
+        "RF-IDF-SENHA-007:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Senha atual incorreta",
+      "roteiro": "trocar-senha-errada",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:19:57",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-trocar-senha-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TrocarSenha",
+      "estado": "preenchido",
+      "rfs": [
+        "RF-IDF-SENHA-007"
+      ],
+      "criterios": [
+        "RF-IDF-SENHA-007:C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Trocar a senha",
+      "roteiro": "trocar-senha",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:19:52",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-trocar-senha-limite-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TrocarSenha",
+      "estado": "limite",
+      "rfs": [
+        "RF-IDF-SENHA-006",
+        "RF-IDF-SENHA-007"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Muitas tentativas com a senha atual",
+      "roteiro": "trocar-senha-limite",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:16:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-trocar-senha-salvando-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "TrocarSenha",
+      "estado": "salvando",
+      "rfs": [
+        "RF-IDF-SENHA-007"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Salvando a senha nova",
+      "roteiro": "trocar-senha-salvando",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
+      "sha": "89d0cbed6f",
+      "capturado_em": "2026-12-26T15:20:52",
       "origem": "playwright"
     }
   ]

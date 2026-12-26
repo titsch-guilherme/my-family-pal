@@ -19,3 +19,19 @@ export function checkPassword(password: string, email: string): PasswordRefusal 
 }
 
 export const isEmail = (value: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+
+export interface PasswordHintTexts {
+  /** Shown before typing. */
+  readonly passwordHelp: string;
+  readonly passwordLength: string;
+  readonly lengthOk: string;
+  readonly lengthMissing: (missing: string) => string;
+}
+
+/** Says whether the size is right while the person types, without a strength meter (RF-IDF-SENHA-005 C05). */
+export function passwordHint(password: string, texts: PasswordHintTexts): string {
+  const length = passwordLength(password);
+  if (length === 0) return texts.passwordHelp;
+  if (length < PASSWORD_MIN) return texts.lengthMissing(String(PASSWORD_MIN - length));
+  return length > PASSWORD_MAX ? texts.passwordLength : texts.lengthOk;
+}

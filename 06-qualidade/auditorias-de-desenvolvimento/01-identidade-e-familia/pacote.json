@@ -4,12 +4,12 @@
   "sha": "3629e2b9c1",
   "itens": {
     "TELA:AceitarConvite": "977ffbc154dc889a",
-    "TELA:CodigoEmail": "63bd435be639637d",
+    "TELA:CodigoEmail": "d904f64c9b7564e9",
     "TELA:Compartilhar": "53a8b069af7a5003",
     "TELA:ContaBloqueada": "89fac528de053e9f",
     "TELA:Convite": "e34cebc125e4a1d6",
     "TELA:ConviteWeb": "e3da4d6974a6d917",
-    "TELA:CriarConta": "41da14d9e5303a41",
+    "TELA:CriarConta": "dc2c502baf1365b7",
     "TELA:CriarFamilia": "c848188070e2cd54",
     "TELA:Dependente": "05d7c98f096dd6c2",
     "TELA:EsqueciSenha": "c99ab760850a4fdb",
@@ -23,7 +23,7 @@
     "TELA:Preferencias": "aba89e33aac1370d",
     "TELA:SobreApp": "7309cbfb41878db8",
     "TELA:Termos": "d2379822873cecfa",
-    "TELA:TrocarSenha": "4921e77b661954f8",
+    "TELA:TrocarSenha": "5a857e700d5b3230",
     "TEXTO:about.dataSection": "75fc2cba18c34435",
     "TEXTO:about.entry": "8fd644e4ec562de6",
     "TEXTO:about.entryMeta": "e39600eafed9723b",
@@ -357,8 +357,8 @@
     "TEXTO:password.hidePassword": "773dd71b28ac28d4",
     "TEXTO:password.inviteAccept": "5f5bbe6ce51a303c",
     "TEXTO:password.inviteSignIn": "dedfb4f2a74183d2",
-    "TEXTO:password.lengthMissing": "6933041424ab4d2f",
-    "TEXTO:password.lengthOk": "0e1e94e725427f7f",
+    "TEXTO:password.lengthMissing": "5d5405b841d0f8c4",
+    "TEXTO:password.lengthOk": "a239398ceaff6a2c",
     "TEXTO:password.locked": "8a43b553aeb17cce",
     "TEXTO:password.name": "6c8a11d0432d3cd8",
     "TEXTO:password.nameRequired": "471b39be6297f594",
@@ -505,7 +505,7 @@
     "TEXTO:terms.title": "9eafbb8b9374ed11",
     "TEXTO:terms.version": "fda9b5d4b261fce4",
     "DADOS": "2bdc43ecf004e14d",
-    "ROTEIRO": "371c63a17f8f28f8",
+    "ROTEIRO": "0283e3ff279eb9b0",
     "TEXTO:about.offOpenCopyBody": "b8c2e99c481045ad",
     "TEXTO:about.openDataLink": "78740450c4041c1f",
     "TEXTO:preferences.restSound": "56a2bfadfb7a8b84",
@@ -863,6 +863,60 @@
       "sha": "16b8da54d0",
       "de": "196b9391325020a8",
       "para": "eb1040f79aee0776"
+    },
+    {
+      "item": "TELA:CriarConta",
+      "classe": "mecanica",
+      "ref": "DIV-2193",
+      "em": "2026-12-26T15:21:49",
+      "sha": "89d0cbed6f",
+      "de": "41da14d9e5303a41",
+      "para": "dc2c502baf1365b7"
+    },
+    {
+      "item": "TELA:CodigoEmail",
+      "classe": "mecanica",
+      "ref": "DIV-2193",
+      "em": "2026-12-26T15:21:51",
+      "sha": "89d0cbed6f",
+      "de": "63bd435be639637d",
+      "para": "d904f64c9b7564e9"
+    },
+    {
+      "item": "TELA:TrocarSenha",
+      "classe": "mecanica",
+      "ref": "DIV-2193",
+      "em": "2026-12-26T15:21:52",
+      "sha": "89d0cbed6f",
+      "de": "4921e77b661954f8",
+      "para": "5a857e700d5b3230"
+    },
+    {
+      "item": "TEXTO:password.lengthMissing",
+      "classe": "mecanica",
+      "ref": "DIV-2193",
+      "em": "2026-12-26T15:21:54",
+      "sha": "89d0cbed6f",
+      "de": "6933041424ab4d2f",
+      "para": "5d5405b841d0f8c4"
+    },
+    {
+      "item": "TEXTO:password.lengthOk",
+      "classe": "mecanica",
+      "ref": "DIV-2193",
+      "em": "2026-12-26T15:21:54",
+      "sha": "89d0cbed6f",
+      "de": "0e1e94e725427f7f",
+      "para": "a239398ceaff6a2c"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "decisao",
+      "ref": "DEC-1661",
+      "em": "2026-12-26T15:21:56",
+      "sha": "89d0cbed6f",
+      "de": "371c63a17f8f28f8",
+      "para": "0283e3ff279eb9b0"
     }
   ]
 }

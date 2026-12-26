@@ -106,7 +106,7 @@ class Component extends DCLogic {
       netError: s === 'erroRede',
       devOnly: s === 'devRestrito',
       accepted: s !== 'semAceite',
-      senhaHelpText: s === 'digitando' ? 'De 10 a 64 caracteres · faltam 3' : (s === 'preenchido' ? 'De 10 a 64 caracteres · tamanho certo' : 'De 10 a 64 caracteres. Uma frase fácil de lembrar funciona bem.'),
+      senhaHelpText: s === 'digitando' ? 'De 10 a 64 caracteres · faltam 3' : 'De 10 a 64 caracteres · tamanho certo',
       nomeValue: s === 'vazio' ? '' : 'Ana Lima',
       emailValue: s === 'vazio' ? '' : (s === 'emailInvalido' ? 'ana.lima@exemplo' : 'ana.lima@exemplo.com'),
       senhaValue: s === 'vazio' ? '' : (['senhaCurta', 'digitando'].includes(s) ? '•••••••' : (s === 'senhaIgualEmail' ? 'ana.lima@exemplo.com' : '••••••••••••')),

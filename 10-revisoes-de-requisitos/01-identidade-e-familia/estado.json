@@ -4854,6 +4854,20 @@
           "hash": "5b9ef9329e489914",
           "hash_anterior": "6d9d6f2b8d9f9c18",
           "feedback": "correção mecânica (DEC-054: correção mecânica, vale o requisito aprovado); DIV-2193"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica, vale o requisito aprovado",
+          "divergencias": [
+            "DIV-2193"
+          ],
+          "hash": "49f772f3d6a88cf7",
+          "hash_anterior": "5b9ef9329e489914",
+          "feedback": "correção mecânica (DEC-054: correção mecânica, vale o requisito aprovado); DIV-2193"
         }
       ],
       "decisao": "aprovado",
@@ -4861,7 +4875,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5b9ef9329e489914"
+      "hash": "49f772f3d6a88cf7"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
@@ -7865,6 +7879,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f2a4c098c5e770ff"
+        },
+        {
+          "rodada": "2026-12-13-r26",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica, vale o requisito aprovado",
+          "divergencias": [
+            "DIV-2193"
+          ],
+          "hash": "a66051b2c0f252c4",
+          "hash_anterior": "f2a4c098c5e770ff",
+          "feedback": "correção mecânica (DEC-054: correção mecânica, vale o requisito aprovado); DIV-2193"
         }
       ],
       "decisao": "aprovado",
@@ -7872,7 +7900,7 @@
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f2a4c098c5e770ff",
+      "hash": "a66051b2c0f252c4",
       "rfs_hash": {
         "RF-IDF-SENHA-002": "9a1b85ecb496fb93",
         "RF-IDF-SENHA-004": "9a69d7aec86ed7ab",
@@ -7906,6 +7934,20 @@
           "hash": "613c96272cbefa37",
           "hash_anterior": "745131750beb544f",
           "feedback": "correção mecânica (DEC-054: correção mecânica, vale o requisito aprovado); DIV-2193"
+        },
+        {
+          "rodada": "2026-12-13-r26",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica, vale o requisito aprovado",
+          "divergencias": [
+            "DIV-2193"
+          ],
+          "hash": "2a395cd168e3219f",
+          "hash_anterior": "613c96272cbefa37",
+          "feedback": "correção mecânica (DEC-054: correção mecânica, vale o requisito aprovado); DIV-2193"
         }
       ],
       "decisao": "aprovado",
@@ -7913,7 +7955,7 @@
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "613c96272cbefa37",
+      "hash": "2a395cd168e3219f",
       "rfs_hash": {
         "RF-IDF-SENHA-001": "0e9501050a8b18e5",
         "RF-IDF-SENHA-005": "e14cd98a370e9fa2",
@@ -8016,6 +8058,20 @@
           "hash": "f1175ff9c5bdc32a",
           "hash_anterior": "1f41efc2dce10731",
           "feedback": "correção mecânica (DEC-054: correção mecânica, vale o requisito aprovado); DIV-2193"
+        },
+        {
+          "rodada": "2026-12-13-r26",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: correção mecânica, vale o requisito aprovado",
+          "divergencias": [
+            "DIV-2193"
+          ],
+          "hash": "1812b654d9fbb234",
+          "hash_anterior": "f1175ff9c5bdc32a",
+          "feedback": "correção mecânica (DEC-054: correção mecânica, vale o requisito aprovado); DIV-2193"
         }
       ],
       "decisao": "aprovado",
@@ -8023,7 +8079,7 @@
       "data": "2026-12-14",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f1175ff9c5bdc32a",
+      "hash": "1812b654d9fbb234",
       "rfs_hash": {
         "RF-IDF-SENHA-005": "e14cd98a370e9fa2",
         "RF-IDF-SENHA-007": "bbdc65d21b15e255"

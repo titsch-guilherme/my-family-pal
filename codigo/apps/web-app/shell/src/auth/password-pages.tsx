@@ -111,7 +111,6 @@ export function CreateAccountPage() {
           setName(event.target.value);
           setMissingName(false);
         }}
-        readOnly={busy}
         error={missingName ? t.password.nameRequired : undefined}
       />
       <Field
@@ -126,7 +125,6 @@ export function CreateAccountPage() {
           setEmail(event.target.value);
           setEmailError(undefined);
         }}
-        readOnly={busy}
         error={emailError}
       />
       <NewPasswordField
@@ -137,13 +135,11 @@ export function CreateAccountPage() {
           setPassword(event.target.value);
           setProblem(null);
         }}
-        readOnly={busy}
         error={passwordMessage(problem)}
       />
       <Checkbox
         checked={accepted}
         onChange={(event) => setAccepted(event.target.checked)}
-        disabled={busy}
         label={t.password
           .acceptTerms('\u0001', '\u0002')
           .split(/([\u0001\u0002])/)
@@ -257,7 +253,6 @@ export function ConfirmEmailPage() {
           setCode(value);
           setProblem(null);
         }}
-        readOnly={busy}
         error={codeMessage(problem)}
       />
     </PasswordFrame>
@@ -319,7 +314,6 @@ export function ForgotPasswordPage() {
           setEmail(event.target.value);
           setProblem(null);
         }}
-        readOnly={busy}
         error={problem === 'email-invalid' ? t.password.emailInvalid : undefined}
       />
     </PasswordFrame>
@@ -385,7 +379,6 @@ export function NewPasswordPage() {
           setCode(value);
           setProblem(null);
         }}
-        readOnly={busy}
         error={codeMessage(problem)}
       />
       <NewPasswordField
@@ -396,7 +389,6 @@ export function NewPasswordPage() {
           setPassword(event.target.value);
           setProblem(null);
         }}
-        readOnly={busy}
         error={passwordMessage(problem)}
       />
     </PasswordFrame>

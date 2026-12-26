@@ -2722,13 +2722,37 @@
         "and",
         "ios"
       ],
-      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); abrir o próprio perfil com uma conta com senha",
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); abrir o próprio perfil com uma conta com senha, com outro administrador na família",
       "criterios": [
         "RF-IDF-SENHA-007:C01"
       ],
       "web": {
-        "rota": "family/members/m-guilherme?session=with-password",
+        "rota": "family/members/m-marina1?session=with-password",
         "passos": [
+          {
+            "clicar": "Tornar administrador"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": {
+              "texto": "Tornar administrador",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Voltar para Família"
+          },
+          {
+            "clicar": "Guilherme (você)"
+          },
+          {
+            "pausa": 400
+          },
           {
             "esperar": "Trocar senha"
           },
@@ -6295,8 +6319,53 @@
       ],
       "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); próprio perfil, \"Trocar senha\", senhas válidas e \"Salvar\"",
       "web": {
-        "rota": "account/change-password?session=with-password",
+        "rota": "account/change-password?session=with-password&account=family",
         "passos": [
+          {
+            "clicar": "Voltar"
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Voltar para Família"
+          },
+          {
+            "clicar": "Marina"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": "Tornar administrador"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": {
+              "texto": "Tornar administrador",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Voltar para Família"
+          },
+          {
+            "clicar": "Guilherme (você)"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": "Trocar senha"
+          },
+          {
+            "pausa": 400
+          },
           {
             "preencher": {
               "campo": "Senha atual",
