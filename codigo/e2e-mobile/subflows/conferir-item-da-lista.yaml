@@ -1,0 +1,32 @@
+appId: ${APP_ID}
+name: "conferir a quantidade de um item da lista de compras"
+---
+# O nome e a quantidade são filhos da mesma linha. Abre a lista de novo enquanto ela ainda mostra o valor de antes.
+# env: ITEM e QUANTIDADE (como aparece, ex. "1,4 kg").
+- evalScript: ${output.quantidade = QUANTIDADE.replace(/\s/g, '.')}
+- repeat:
+    times: 6
+    while:
+      notVisible:
+        containsChild:
+          text: ${ITEM}
+        containsDescendants:
+          - text: ${ITEM}
+          - text: ${output.quantidade}
+    commands:
+      - runFlow: voltar.yaml
+      - waitForAnimationToEnd
+      - extendedWaitUntil:
+          visible: "Lista de compras"
+          timeout: 15000
+      - tapOn: "Lista de compras"
+      - extendedWaitUntil:
+          visible: "Mover ${ITEM}"
+          timeout: 20000
+      - waitForAnimationToEnd
+- assertVisible:
+    containsChild:
+      text: ${ITEM}
+    containsDescendants:
+      - text: ${ITEM}
+      - text: ${output.quantidade}

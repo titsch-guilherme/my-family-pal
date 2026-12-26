@@ -1,0 +1,77 @@
+appId: ${APP_ID}
+name: "cadastrar um alimento da família"
+---
+# Da lista de Alimentos: cadastra com os valores por 100 g ou, com LIQUIDO "sim", por 100 mL, e volta à lista.
+# env: NOME, KCAL, CARBOIDRATO, PROTEINA, GORDURA e LIQUIDO ("sim" ou ausente).
+# Sem nenhum alimento da família, o botão da lista vazia é "Cadastrar alimento".
+- extendedWaitUntil:
+    visible: "Adicionar|Cadastrar alimento"
+    timeout: 30000
+- waitForAnimationToEnd
+- tapOn: "Adicionar|Cadastrar alimento"
+- waitForAnimationToEnd
+# Com a máquina ocupada o toque pode se perder: repete enquanto a lista estiver na tela.
+- repeat:
+    times: 2
+    while:
+      visible: "Buscar alimento"
+    commands:
+      - tapOn: "Adicionar|Cadastrar alimento"
+      - waitForAnimationToEnd
+- extendedWaitUntil:
+    notVisible: "Buscar alimento"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "Cadastrar alimento"
+    timeout: 15000
+- runFlow:
+    file: tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
+- inputText: ${NOME}
+- runFlow: fechar-teclado-da-folha.yaml
+- runFlow:
+    when:
+      true: ${typeof LIQUIDO !== 'undefined'}
+    commands:
+      - scrollUntilVisible:
+          element: "Líquido \\(mL\\)"
+          direction: DOWN
+          centerElement: true
+      - waitForAnimationToEnd
+      - tapOn: "Líquido \\(mL\\)"
+      # No Android a marca de selecionado fica em outro elemento.
+      - runFlow:
+          when:
+            platform: iOS
+          commands:
+            - assertVisible:
+                text: "Líquido \\(mL\\)"
+                selected: true
+- runFlow:
+    file: preencher-numero.yaml
+    env:
+      CAMPO: "Calorias, kcal"
+      VALOR: ${KCAL}
+- runFlow:
+    file: preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: ${CARBOIDRATO}
+- runFlow:
+    file: preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: ${PROTEINA}
+- runFlow:
+    file: preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, g"
+      VALOR: ${GORDURA}
+- scrollUntilVisible:
+    element: "Salvar"
+    direction: DOWN
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Buscar alimento"
+    timeout: 20000

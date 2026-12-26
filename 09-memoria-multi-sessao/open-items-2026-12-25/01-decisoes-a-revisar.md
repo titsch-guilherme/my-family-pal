@@ -1,6 +1,6 @@
 ---
 status: ativo
-atualizado: 2026-12-25
+atualizado: 2026-12-26
 ---
 
 # Decisões a revisar pelo Guilherme (2026-12-25)
@@ -11,10 +11,8 @@ Tomadas pelo coordenador ou pelas threads, por delegação, enquanto o Guilherme
 
 | Decisão | Por quê |
 |---|---|
-| [DEC-1539](../../08-governanca/atas-e-decisoes/decisoes/DEC-1539.md) (responde a [PQ-1530](../../08-governanca/backlog/perguntas/PQ-1530.md)) | No Android e no iPhone, o app começa o treino pedido na conversa. A conversa nativa está sendo construída em cima disso |
-| [DEC-1410](../../08-governanca/atas-e-decisoes/decisoes/DEC-1410.md) e [DEC-1412](../../08-governanca/atas-e-decisoes/decisoes/DEC-1412.md) | Dado sensível no backoffice: cópia da revelação em cada módulo e marca de exclusão por 30 dias |
+| [DEC-1412](../../08-governanca/atas-e-decisoes/decisoes/DEC-1412.md) | Backoffice: marca de exclusão guardada por 30 dias |
 | [DEC-1503](../../08-governanca/atas-e-decisoes/decisoes/DEC-1503.md) a [DEC-1506](../../08-governanca/atas-e-decisoes/decisoes/DEC-1506.md) | O que a trilha guarda quando a equipe altera dados de uma família, e o limite de chamadas por operador |
-| [DEC-1711](../../08-governanca/atas-e-decisoes/decisoes/DEC-1711.md) | Contraria uma frase da ADR-0074, que está aprovada |
 | [DEC-1180](../../08-governanca/atas-e-decisoes/decisoes/DEC-1180.md), [DEC-1713](../../08-governanca/atas-e-decisoes/decisoes/DEC-1713.md) e [DEC-1901](../../08-governanca/atas-e-decisoes/decisoes/DEC-1901.md) | Exceções de portão em PRs que já entraram (485, 665 e 671) |
 
 ## Todas, por assunto
@@ -48,7 +46,6 @@ Tomadas pelo coordenador ou pelas threads, por delegação, enquanto o Guilherme
 | [DEC-1405](../../08-governanca/atas-e-decisoes/decisoes/DEC-1405.md) | Os eventos passam a dizer a conta de quem agiu. |
 | [DEC-1406](../../08-governanca/atas-e-decisoes/decisoes/DEC-1406.md) | As ações da equipe vêm da trilha, por um índice por família ou conta. |
 | [DEC-1407](../../08-governanca/atas-e-decisoes/decisoes/DEC-1407.md) | O login entra na linha do tempo pelo gatilho de token do Cognito. |
-| [DEC-1410](../../08-governanca/atas-e-decisoes/decisoes/DEC-1410.md) | Cada módulo decide sozinho se o dado sensível está revelado. |
 | [DEC-1411](../../08-governanca/atas-e-decisoes/decisoes/DEC-1411.md) | A ficha do usuário diz com que a conta entra: Google, e-mail e senha, ou os dois. |
 | [DEC-1412](../../08-governanca/atas-e-decisoes/decisoes/DEC-1412.md) | A exclusão de uma família ou conta deixa uma marca na linha do tempo por 30 dias. |
 | [DEC-1421](../../08-governanca/atas-e-decisoes/decisoes/DEC-1421.md) | As buscas seguem o que o backoffice muda por uma lista de mudanças na tabela de escrita. |
@@ -56,11 +53,10 @@ Tomadas pelo coordenador ou pelas threads, por delegação, enquanto o Guilherme
 | [DEC-1423](../../08-governanca/atas-e-decisoes/decisoes/DEC-1423.md) | Uma correção do catálogo base recalcula os alimentos compostos e as receitas que usam o item lendo a tabela inteira, no máximo a cada minuto. |
 | [DEC-1424](../../08-governanca/atas-e-decisoes/decisoes/DEC-1424.md) | Só vira sugestão ao catálogo base o produto com código de barras que o catálogo não tem, e a fila guarda quantas famílias o cadastraram, nunca quais. |
 | [DEC-1428](../../08-governanca/atas-e-decisoes/decisoes/DEC-1428.md) | As medidas de um item do catálogo base aceitam o que a carga traz: nome de até 60 caracteres e até 10.000 g. |
-| [DEC-1429](../../08-governanca/atas-e-decisoes/decisoes/DEC-1429.md) | O PR 621 (carga em lote do catálogo base) entra com 1.936 linhas de produto, acima do teto de cerca de 1.500 da `DEC-732`. |
+| DEC-1429 ([arquivada](../../08-governanca/atas-e-decisoes/arquivo/decisoes-arquivadas.md)) | O PR 621 (carga em lote do catálogo base) entra com 1.936 linhas de produto, acima do teto de cerca de 1.500 da `DEC-732`. |
 | [DEC-1431](../../08-governanca/atas-e-decisoes/decisoes/DEC-1431.md) | A linha do lote e a correção do catálogo base aceitam de volta o nome que o item já tem, com até 200 caracteres; só um nome novo segue o limite de 80. |
 | [DEC-1480](../../08-governanca/atas-e-decisoes/decisoes/DEC-1480.md) | Conta bloqueada recebe um só código, `403 account-blocked`, também quando o bloqueio é da família. |
 | [DEC-1481](../../08-governanca/atas-e-decisoes/decisoes/DEC-1481.md) | As sessões são encerradas no Cognito antes de o bloqueio ser gravado. |
-| [DEC-1482](../../08-governanca/atas-e-decisoes/decisoes/DEC-1482.md) | Quem está bloqueado não exclui a própria conta nem sai da família pelo app. |
 | [DEC-1483](../../08-governanca/atas-e-decisoes/decisoes/DEC-1483.md) | Administrador bloqueado não conta como administrador ativo nas ações do backoffice. |
 | [DEC-1484](../../08-governanca/atas-e-decisoes/decisoes/DEC-1484.md) | Alimentação, saúde e tarefas recusam quem está bloqueado pelo diretório da família que já guardam. |
 | [DEC-1503](../../08-governanca/atas-e-decisoes/decisoes/DEC-1503.md) | Nos commands de gestão do cardápio, receita que não é da família responde 422 com o código do app (`recipe-not-found`). |
@@ -75,7 +71,6 @@ Tomadas pelo coordenador ou pelas threads, por delegação, enquanto o Guilherme
 | [DEC-1530](../../08-governanca/atas-e-decisoes/decisoes/DEC-1530.md) | Série registrada pelo assistente: o desfazer depende de onde a sessão vive. |
 | [DEC-1531](../../08-governanca/atas-e-decisoes/decisoes/DEC-1531.md) | Cada pedido registra no máximo uma série. |
 | [DEC-1532](../../08-governanca/atas-e-decisoes/decisoes/DEC-1532.md) | O web lê a sessão em andamento do serviço de saúde, e não do `GetAssistantStart`. |
-| [DEC-1539](../../08-governanca/atas-e-decisoes/decisoes/DEC-1539.md) | No Android e no iOS, o app começa o treino pedido na conversa. |
 | [DEC-1540](../../08-governanca/atas-e-decisoes/decisoes/DEC-1540.md) | Quando a resposta do assistente traz cartão de visualização. |
 | [DEC-1550](../../08-governanca/atas-e-decisoes/decisoes/DEC-1550.md) | O app diz de que plataforma é o pedido ao assistente, num cabeçalho. |
 | [DEC-1551](../../08-governanca/atas-e-decisoes/decisoes/DEC-1551.md) | Pelo assistente, as preferências que mudam são o idioma e as unidades. |
@@ -86,11 +81,9 @@ Tomadas pelo coordenador ou pelas threads, por delegação, enquanto o Guilherme
 
 | Decisão | O que diz |
 |---|---|
-| [DEC-1563](../../08-governanca/atas-e-decisoes/decisoes/DEC-1563.md) | Os favoritos de alimentos e receitas são da família, não de cada membro. |
 | [DEC-1565](../../08-governanca/atas-e-decisoes/decisoes/DEC-1565.md) | O alimento do catálogo base que o gerador põe no cardápio entra com o nome no idioma do app. |
 | [DEC-1676](../../08-governanca/atas-e-decisoes/decisoes/DEC-1676.md) | Escolhas de desenho das receitas do app, no serviço e no web. |
 | [DEC-1701](../../08-governanca/atas-e-decisoes/decisoes/DEC-1701.md) | O caso C06 do ingrediente flexível espera as receitas do app. |
-| [DEC-1711](../../08-governanca/atas-e-decisoes/decisoes/DEC-1711.md) | A carga dos produtos de marca roda num workflow manual do GitHub Actions (a ADR-0074 dizia "nunca no pipeline"), numa tabela à parte e com índice próprio em memória. |
 
 ### Treino, tarefas e identidade
 
@@ -99,7 +92,6 @@ Tomadas pelo coordenador ou pelas threads, por delegação, enquanto o Guilherme
 | [DEC-1257](../../08-governanca/atas-e-decisoes/decisoes/DEC-1257.md) | O web do módulo 08 entra em 5 PRs, e as capturas das telas de Tarefas ficam para o último. |
 | [DEC-1258](../../08-governanca/atas-e-decisoes/decisoes/DEC-1258.md) | A suíte `web-app/calendar` fica N/A no portão das cinco PRs do web de tarefas (`DEC-1257`). |
 | [DEC-1325](../../08-governanca/atas-e-decisoes/decisoes/DEC-1325.md) | O modo de tempo é do exercício (`timerMode`), não do treino. |
-| [DEC-1661](../../08-governanca/atas-e-decisoes/decisoes/DEC-1661.md) | 81 estados dos protótipos do módulo 01 ficam sem captura no roteiro. |
 | [DEC-1662](../../08-governanca/atas-e-decisoes/decisoes/DEC-1662.md) | Nove RFs do módulo 01 não pedem captura em uma segunda tela, e o estado `comFamilia` do Login desenha o mesmo que `primeiro`. |
 
 ### CI e infraestrutura
@@ -115,22 +107,13 @@ Tomadas pelo coordenador ou pelas threads, por delegação, enquanto o Guilherme
 
 | Decisão | Onde está | O que diz |
 |---|---|---|
-| DEC-1490 a 1492 | PR 683 | Exportação dos dados de uma conta: cada serviço grava a sua parte num bucket próprio por 7 dias; as conversas com o assistente vão inteiras no arquivo |
+| DEC-1492 | PR 683 (já na `main`) | O pedido do titular aparece na ficha enquanto o arquivo da exportação existe |
 | DEC-1432 | PR 678 | Catálogo e Lotes em dois PRs; o primeiro adia o C02 do RF-BKO-CATBASE-008 no painel |
 | DEC-1446 | branch `local/usage-ends` | Fim por data de uma pausa ou exceção gravado na trilha por uma função diária |
 
-## Já respondidas, com o registro desatualizado
+## Respondidas em 2026-12-26
 
-A memória do projeto diz que o Guilherme já respondeu a estas em 2026-12-24, mas o arquivo ainda diz "a revisar". Falta só um PR que corrija os registros.
-
-| Decisão | Resposta |
-|---|---|
-| DEC-1500 e 1501 | Mantidas (13:23 UTC) |
-| DEC-1541 | Confirmada (17:20 UTC) |
-| DEC-1489, 1533, 1537, 1538, 1560, 1650 e 1660 | Aprovadas (18:27 UTC). A DEC-1538 estava na lista de pendentes do coordenador; confirme se quiser revê-la |
-| DEC-1562 e a extensão da DEC-1560 | Aprovadas (20:13 UTC) |
-
-A DEC-1563 foi recusada na primeira forma, às 17:27 UTC. O texto atual já segue a escolha dele (favoritos são da família); o que falta rever são os detalhes que a thread escolheu.
+O Guilherme respondeu a 9 das 88 decisões da revisão [`2026-12-26-decisoes-pendentes`](../../08-governanca/atas-e-decisoes/revisoes/2026-12-26-decisoes-pendentes/decisoes.json): aprovou a DEC-1410, a 1482, a 1490, a 1491, a 1539, a 1563, a 1711 e a 2111, e recusou a DEC-1661. As outras 79 continuam a revisar. A lista completa e atual está em `itens.json`, na mesma pasta, e vale sobre as tabelas acima, que são de 2026-12-25. No mesmo PR, os registros que ele já tinha aprovado em 24 e 25 de dezembro deixaram de dizer "a revisar".
 
 ## Perguntas em aberto, com sugestão
 

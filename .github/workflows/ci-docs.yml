@@ -70,6 +70,9 @@ jobs:
       - name: Assistant tool catalog (generated tables match the contracts, RN-IA-FERRAMENTAS-006)
         if: always()
         run: python3 -I 06-qualidade/avaliacao-do-assistente/_ferramentas/avaliacao.py verificar
+      - name: E2E coverage matrices (every case has its row and every cited journey exists, ADR-0066)
+        if: always()
+        run: python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/cobertura_e2e.py verificar todos
       - name: Development audit tools (scenario citations in captures)
         if: always()
         run: |

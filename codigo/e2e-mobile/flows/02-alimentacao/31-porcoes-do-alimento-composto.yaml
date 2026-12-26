@@ -1,0 +1,262 @@
+appId: ${APP_ID}
+name: "[RF-ALI-ALIMENTO-021] 31 porções do alimento composto"
+tags:
+  - 02-alimentacao
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 31 — As porções do alimento composto (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de teste
+# vazia cadastra dois ingredientes, diz que a panela rende 5 porções e registra uma delas; depois um composto salvo com
+# 1 porção, já no diário, passa a render 5, e o registro fica como estava. Nada é simulado. Porte da jornada web 02/25.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-ALIMENTO-021 · C01 Panela dividida em porções; C02 Registrar uma porção no diário; C04 Mudar as porções de um
+#                         alimento que já existe; C05 Número de porções inválido
+# Os ingredientes são alimentos da família: os valores são os do cenário, diga o que disser o catálogo base.
+# A panela tem 613 g e 864 kcal; uma de 5 porções, 122,6 g e 173 kcal.
+
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- tapOn: "Alimentação"
+- tapOn: "Alimentos"
+- extendedWaitUntil:
+    visible: "Buscar alimento"
+    timeout: 30000
+- runFlow:
+    file: ../../subflows/cadastrar-alimento.yaml
+    env:
+      NOME: "Carne da feira"
+      KCAL: "176"
+      CARBOIDRATO: "0"
+      PROTEINA: "20"
+      GORDURA: "10"
+- runFlow:
+    file: ../../subflows/cadastrar-alimento.yaml
+    env:
+      NOME: "Cebola da feira"
+      KCAL: "41"
+      CARBOIDRATO: "9"
+      PROTEINA: "1"
+      GORDURA: "0"
+
+# 0, 51 e 2,5 porções são recusados: o campo mostra o erro, a soma some e o formulário continua aberto (ALIMENTO-021 C05).
+- runFlow:
+    file: ../../subflows/montar-composto.yaml
+    env:
+      NOME: "Carne moída refogada"
+- evalScript: ${output.invalidos = ["0", "51", "2,5"]}
+- evalScript: ${output.vez = 0}
+- repeat:
+    times: 3
+    commands:
+      - runFlow:
+          file: ../../subflows/trocar-porcoes.yaml
+          env:
+            VALOR: ${output.invalidos[output.vez]}
+      - scrollUntilVisible:
+          element: "Salvar"
+          direction: DOWN
+      - tapOn: "Salvar"
+      # O foco vai para o campo com erro, e o teclado nem sempre abre: escondê-lo aqui viraria "voltar" e sairia da tela.
+      - extendedWaitUntil:
+          visible: "Informe de 1 a 50 porções\\."
+          timeout: 15000
+      - assertVisible: "Cadastrar alimento"
+      - assertNotVisible: ".*1 porção \\(.*"
+      - evalScript: ${output.vez = output.vez + 1}
+- takeScreenshot: ${PLAT}-e2e-02-31-porcoes-invalidas
+
+# Com 5, "1 porção (122,6 g)" tem 173 kcal e vira a medida padrão (ALIMENTO-021 C01).
+- runFlow:
+    file: ../../subflows/trocar-porcoes.yaml
+    env:
+      VALOR: "5"
+- scrollUntilVisible:
+    element: ".*1 porção \\(122,6 g\\).*"
+    direction: DOWN
+- assertVisible: "(.*\\D)?173(\\D.*)?"
+- assertNotVisible: "Informe de 1 a 50 porções\\."
+- takeScreenshot: ${PLAT}-e2e-02-31-cinco-porcoes
+- scrollUntilVisible:
+    element: "Salvar"
+    direction: DOWN
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Buscar alimento"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/abrir-alimento.yaml
+    env:
+      ALIMENTO: "Carne moída refogada"
+- extendedWaitUntil:
+    visible: "(.*\\D)?1 porção.*12[23].*"
+    timeout: 15000
+- assertVisible: "(.*\\D)?173(\\D.*)?"
+- runFlow: ../../subflows/voltar.yaml
+
+# Uma porção no diário soma 173 kcal, e não as 864 da panela (ALIMENTO-021 C02).
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Almoço"
+- tapOn: "Buscar alimento ou receita"
+- inputText: "carne moída"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- scrollUntilVisible:
+    element: "Carne moída refogada"
+    direction: DOWN
+    timeout: 30000
+- assertVisible: ".*1 porção.*"
+- tapOn: "Carne moída refogada"
+- extendedWaitUntil:
+    visible: "Quanto\\?(, .+)?"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/trocar-quantidade.yaml
+    env:
+      CAMPO: "Quanto\\?"
+      VALOR: "1"
+- tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: "Carne moída refogada registrado no almoço\\."
+    timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
+# O Diário rola até a refeição do registro: o resumo fica acima.
+- scrollUntilVisible:
+    element: "Consumido 173 kcal hoje"
+    direction: UP
+    timeout: 30000
+- takeScreenshot: ${PLAT}-e2e-02-31-uma-porcao-no-diario
+
+# Um composto de 1 porção entra no diário com a panela inteira: 173 + 864 (ALIMENTO-021 C04).
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Alimentos"
+- runFlow: ../../subflows/limpar-busca-de-alimentos.yaml
+- runFlow:
+    file: ../../subflows/montar-composto.yaml
+    env:
+      NOME: "Panela de domingo"
+- scrollUntilVisible:
+    element: "Salvar"
+    direction: DOWN
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Buscar alimento"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Jantar"
+- tapOn: "Buscar alimento ou receita"
+- inputText: "panela de"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- scrollUntilVisible:
+    element: "Panela de domingo"
+    direction: DOWN
+    timeout: 30000
+- tapOn: "Panela de domingo"
+- extendedWaitUntil:
+    visible: "Quanto\\?(, .+)?"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/trocar-quantidade.yaml
+    env:
+      CAMPO: "Quanto\\?"
+      VALOR: "1"
+- tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: "Panela de domingo registrado no jantar\\."
+    timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
+- scrollUntilVisible:
+    element: "Consumido 1\\.037 kcal hoje"
+    direction: UP
+    timeout: 30000
+
+# Ao render 5, a porção do alimento muda e o que já estava no diário fica (ALIMENTO-021 C04).
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Alimentos"
+- runFlow:
+    file: ../../subflows/abrir-alimento.yaml
+    env:
+      ALIMENTO: "Panela de domingo"
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000
+- tapOn: "Mais ações"
+- extendedWaitUntil:
+    visible: "Editar"
+    timeout: 10000
+- tapOn: "Editar"
+- extendedWaitUntil:
+    visible: "Editar alimento"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Rende \\(porções\\)"
+    direction: DOWN
+- runFlow:
+    file: ../../subflows/trocar-porcoes.yaml
+    env:
+      VALOR: "5"
+- scrollUntilVisible:
+    element: ".*1 porção \\(122,6 g\\).*"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Salvar"
+    direction: DOWN
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "(.*\\D)?173(\\D.*)?"
+    timeout: 20000
+- takeScreenshot: ${PLAT}-e2e-02-31-porcoes-mudadas
+- runFlow: ../../subflows/voltar.yaml
+- runFlow:
+    file: ../../subflows/ir-para-secao.yaml
+    env:
+      SECAO: "Diário"
+- scrollUntilVisible:
+    element: "Consumido 1\\.037 kcal hoje"
+    direction: UP
+    timeout: 30000
+- takeScreenshot: ${PLAT}-e2e-02-31-diario-igual
