@@ -17,23 +17,48 @@ import com.myfamilypal.core.designsystem.R
 object MfpRestSound {
     fun raw(low: Boolean): Int = if (low) R.raw.rest_countdown_grave else R.raw.rest_countdown
 
+    /** The sound playing and the audio focus it holds. Kept here: a player nobody holds may never say that it finished. */
+    private class Playing(val player: MediaPlayer, val audio: AudioManager, val focus: AudioFocusRequest)
+
+    private var playing: Playing? = null
+
     /**
      * At the media volume, so it plays with the device in silent mode too, with transient ducking focus: the music keeps
-     * playing.
+     * playing, and gets its volume back when the sound ends or stops. One at a time: a new sound stops the one playing.
      */
+    @Synchronized
     fun play(context: Context, low: Boolean) {
-        val am = context.getSystemService(AudioManager::class.java) ?: return
+        stop()
+        val audio = context.getSystemService(AudioManager::class.java) ?: return
         val attrs = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
         val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK).setAudioAttributes(attrs).build()
-        am.requestAudioFocus(focus)
+        val now = Playing(MediaPlayer(), audio, focus)
+        playing = now
+        audio.requestAudioFocus(focus)
         runCatching {
-            MediaPlayer().apply {
+            with(now.player) {
                 setAudioAttributes(attrs)
                 setDataSource(context, Uri.parse("android.resource://${context.packageName}/${raw(low)}"))
-                setOnCompletionListener { it.release(); am.abandonAudioFocusRequest(focus) }
+                setOnCompletionListener { finish(now) }
+                setOnErrorListener { _, _, _ -> finish(now); true }
                 prepare()
                 start()
             }
-        }.onFailure { am.abandonAudioFocusRequest(focus) }
+        }.onFailure { finish(now) }
+    }
+
+    /** Stops the sound playing, if any. */
+    @Synchronized
+    fun stop() {
+        playing?.let(::finish)
+    }
+
+    @Synchronized
+    private fun finish(p: Playing) {
+        // Already stopped, by the person or by the sound that came after it.
+        if (playing !== p) return
+        playing = null
+        p.player.release()
+        p.audio.abandonAudioFocusRequest(p.focus)
     }
 }

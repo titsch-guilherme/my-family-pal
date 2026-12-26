@@ -121,7 +121,10 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
     }
 
     override fun soundOn() = soundOn(context)
-    override fun setSound(on: Boolean) = prefs.edit().putBoolean(KEY_SOUND, on).apply()
+    override fun setSound(on: Boolean) {
+        prefs.edit().putBoolean(KEY_SOUND, on).apply()
+        if (!on) MfpRestSound.stop()
+    }
 
     override fun appVisible(visible: Boolean) {
         inApp.value = visible
@@ -133,6 +136,12 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
         if (inApp.value && soundOn()) play(context)
     }
 
+    override fun silence() {
+        MfpRestSound.stop()
+        // Out of the app the notice comes with the sound, 3 s early: it would say that the rest is over.
+        NotificationManagerCompat.from(context).cancel(REST_ID)
+    }
+
     override fun restFinished() {
         // Out of the app the notification of the rest vibrates (its channel).
         if (inApp.value) vibrate(context)
@@ -140,6 +149,7 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
 
     override fun sessionEnded() {
         ongoing.value = null
+        MfpRestSound.stop()
         WorkManager.getInstance(context).cancelUniqueWork(WORK)
         with(NotificationManagerCompat.from(context)) {
             cancel(ONGOING_ID)

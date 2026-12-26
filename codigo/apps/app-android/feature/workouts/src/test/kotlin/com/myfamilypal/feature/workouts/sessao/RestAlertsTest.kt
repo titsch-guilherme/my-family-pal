@@ -6,6 +6,8 @@ import android.app.Notification
 import android.app.NotificationManager
 import android.media.AudioAttributes
 import android.media.AudioManager
+import android.net.Uri
+import android.os.Looper
 import android.os.VibratorManager
 import androidx.test.core.app.ApplicationProvider
 import com.myfamilypal.feature.workouts.adapters.outbound.session.AndroidRestAlerts
@@ -14,9 +16,12 @@ import com.myfamilypal.feature.workouts.domain.session.SessionPause
 import com.myfamilypal.feature.workouts.domain.session.TimerCue
 import com.myfamilypal.feature.workouts.fake.SessionSeed
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
+import com.myfamilypal.core.designsystem.sound.MfpRestSound
+import java.time.Duration
 import java.time.Instant
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -28,6 +33,8 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowMediaPlayer
+import org.robolectric.shadows.util.DataSource
 
 /** What the device does around the rest with the app out of sight (mocked layer): notification, sound and vibration. */
 @RunWith(RobolectricTestRunner::class)
@@ -51,6 +58,7 @@ class RestAlertsTest {
 
     @After
     fun reset() {
+        MfpRestSound.stop()
         alerts.setSound(true)
         com.myfamilypal.core.navigation.RestSoundInUse.set(com.myfamilypal.core.navigation.RestSound.Classic)
         AndroidRestAlerts.ongoing.value = null
@@ -174,5 +182,53 @@ class RestAlertsTest {
         alerts.setSound(false)
         AndroidRestAlerts.restEnded(app, resting)
         assertNull(shadowOf(audio).lastAudioFocusRequest, "no sound")
+    }
+
+    /** The two sounds as Android plays them: 4 s. */
+    private fun soundsOfTheDevice() = listOf(true, false).forEach { low ->
+        val uri = Uri.parse("android.resource://${app.packageName}/${MfpRestSound.raw(low)}")
+        ShadowMediaPlayer.addMediaInfo(DataSource.toDataSource(app, uri), ShadowMediaPlayer.MediaInfo(4000, 0))
+    }
+
+    private fun focusBack() = shadowOf(audio).lastAbandonedAudioFocusRequest
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-014) C01 Som padrão - a música volta ao volume dela quando o som acaba`() {
+        soundsOfTheDevice()
+        AndroidRestAlerts.restEnded(app, resting)
+        val focus = assertNotNull(shadowOf(audio).lastAudioFocusRequest).audioFocusRequest
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(3500))
+        assertNull(focusBack(), "the long tone is still playing")
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+        assertEquals(focus, focusBack())
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-004) o som para e o aviso sai quando o descanso deixa de acabar`() {
+        soundsOfTheDevice()
+        AndroidRestAlerts.restEnded(app, resting)
+        val focus = assertNotNull(shadowOf(audio).lastAudioFocusRequest).audioFocusRequest
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+        alerts.silence()
+        assertEquals(focus, focusBack(), "the sound stopped and the music is back")
+        assertNull(shown(AndroidRestAlerts.REST_ID), "the rest is not over")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-014) C04 Som desligado na execução - desligar para o som que está tocando`() {
+        soundsOfTheDevice()
+        AndroidRestAlerts.restEnded(app, resting)
+        alerts.setSound(false)
+        assertNotNull(focusBack())
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-014) C02 Escolher o som grave - o segundo som para o primeiro`() {
+        soundsOfTheDevice()
+        MfpRestSound.play(app, low = false)
+        val first = shadowOf(audio).lastAudioFocusRequest.audioFocusRequest
+        MfpRestSound.play(app, low = true)
+        assertEquals(first, focusBack())
+        assertNotEquals(first, shadowOf(audio).lastAudioFocusRequest.audioFocusRequest)
     }
 }
