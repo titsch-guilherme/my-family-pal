@@ -237,7 +237,7 @@ struct CaloriePanel: View {
         let line = measure.map { T.foodsMeasureWithAmount(T.foodsMeasureLine("1", Fmt.measureName($0)), Fmt.amount(base, unit)) } ?? Fmt.basis(unit)
         let s = food.split
         Panel {
-            HStack(alignment: .lastTextBaseline) {
+            HStack {
                 HStack(alignment: .lastTextBaseline, spacing: 4) {
                     Text(Fmt.num(values.kcal, 0)).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
                     Text("kcal").font(MfpFont.sans(14, .subheadline, .semibold)).foregroundStyle(MfpColor.textSecondary)

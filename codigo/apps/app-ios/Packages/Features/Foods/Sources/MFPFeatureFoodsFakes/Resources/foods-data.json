@@ -654,8 +654,8 @@
     {
      "measureId": "medida-libra",
      "kind": "custom",
-     "baseAmount": 453.59,
-     "name": "libra (454 g)"
+     "name": "libra (454 g)",
+     "baseAmount": 453.59
     }
    ],
    "allergens": [],
@@ -705,8 +705,8 @@
     {
      "measureId": "medida-colher-de-cha",
      "kind": "custom",
-     "baseAmount": 6,
-     "name": "colher de chá"
+     "name": "colher de chá",
+     "baseAmount": 6
     }
    ],
    "allergens": [],
@@ -731,8 +731,8 @@
     {
      "measureId": "medida-colher-de-cha",
      "kind": "custom",
-     "baseAmount": 2.3,
-     "name": "colher de chá"
+     "name": "colher de chá",
+     "baseAmount": 2.3
     }
    ],
    "allergens": [],
@@ -757,8 +757,8 @@
     {
      "measureId": "medida-colher-de-cha",
      "kind": "custom",
-     "baseAmount": 2.3,
-     "name": "colher de chá"
+     "name": "colher de chá",
+     "baseAmount": 2.3
     }
    ],
    "allergens": [],
