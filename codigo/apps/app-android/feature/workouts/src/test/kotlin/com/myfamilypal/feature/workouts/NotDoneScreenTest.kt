@@ -3,8 +3,11 @@ package com.myfamilypal.feature.workouts
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.testing.MainDispatcherRule
+import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseDetailViewModel
+import com.myfamilypal.feature.workouts.adapters.inbound.HealthEffect
 import com.myfamilypal.feature.workouts.adapters.inbound.Load
 import com.myfamilypal.feature.workouts.adapters.inbound.PlanNotice
+import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutEditViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutsPlanViewModel
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.INVERTED_ROW
@@ -14,6 +17,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -97,6 +101,68 @@ class PlanNotDoneTest {
         val vm = plan()
         fails(vm, { vm.openDay(2); vm.openWorkoutActions(); vm.askDeleteWorkout() }, vm::deleteWorkout)
         assertTrue(LEGS1 in world.store.workouts)
+    }
+
+    @Test
+    fun `DIV-2172 tocar duas vezes em Excluir exclui o treino e nao diz que falhou`() = runTest(main.dispatcher) {
+        val vm = plan()
+        vm.openDay(2)
+        vm.openWorkoutActions()
+        vm.askDeleteWorkout()
+        advanceUntilIdle()
+        vm.deleteWorkout()
+        vm.deleteWorkout()
+        advanceUntilIdle()
+        assertTrue(LEGS1 !in world.store.workouts)
+        assertNull(withTimeoutOrNull(1_000) { vm.notice.first() })
+    }
+
+    @Test
+    fun `DIV-2172 excluir de novo o treino que ja saiu, com a resposta perdida, termina`() = runTest(main.dispatcher) {
+        world.answersLost = true
+        val vm = plan()
+        fails(vm, { vm.openDay(2); vm.openWorkoutActions(); vm.askDeleteWorkout() }, vm::deleteWorkout)
+        assertTrue(LEGS1 !in world.store.workouts)
+        world.answersLost = false
+        vm.askDeleteWorkout()
+        vm.deleteWorkout()
+        advanceUntilIdle()
+        assertNull(withTimeoutOrNull(1_000) { vm.notice.first() })
+        assertTrue((vm.state.value as Load.Ready).value.overview.workouts.none { it.id == LEGS1 })
+    }
+
+    @Test
+    fun `DIV-2180 excluir de novo o exercicio que ja saiu volta uma vez so`() = runTest(main.dispatcher) {
+        world.answersLost = true
+        val vm = ExerciseDetailViewModel(world.exercises, world.workouts)
+        vm.load(INVERTED_ROW, GUILHERME)
+        advanceUntilIdle()
+        vm.confirmDelete()
+        advanceUntilIdle()
+        assertEquals(HealthEffect.NotSaved, vm.effect.first())
+        world.answersLost = false
+        vm.confirmDelete()
+        vm.confirmDelete()
+        advanceUntilIdle()
+        assertEquals(HealthEffect.Back, vm.effect.first())
+        assertNull(withTimeoutOrNull(1_000) { vm.effect.first() })
+    }
+
+    @Test
+    fun `DIV-2172 no editor, excluir de novo o treino que ja saiu volta uma vez so`() = runTest(main.dispatcher) {
+        world.answersLost = true
+        val vm = WorkoutEditViewModel(world.workouts)
+        vm.load(LEGS1)
+        advanceUntilIdle()
+        vm.delete()
+        advanceUntilIdle()
+        assertEquals(HealthEffect.NotSaved, vm.effect.first())
+        world.answersLost = false
+        vm.delete()
+        vm.delete()
+        advanceUntilIdle()
+        assertEquals(HealthEffect.Back, vm.effect.first())
+        assertNull(withTimeoutOrNull(1_000) { vm.effect.first() })
     }
 
     @Test

@@ -121,11 +121,17 @@ class WorkoutEditViewModel @Inject constructor(private val workouts: WorkoutUseC
         }
     }
 
+    /** The deletion was sent, and it was not refused: another touch must neither send it again nor go back twice. */
+    private var deleteSent = false
+
     /** "Excluir": the workout leaves the plan; its sessions stay (RF-SAU-TREINO-005). */
     fun delete() {
         val s = ui ?: return
+        if (deleteSent) return
+        deleteSent = true
         viewModelScope.launch {
             val deleted = workouts.delete(s.workout.id) is MfpResult.Success
+            deleteSent = deleted
             edit { it.copy(deleting = false) }
             effects.send(if (deleted) HealthEffect.Back else HealthEffect.NotSaved)
         }

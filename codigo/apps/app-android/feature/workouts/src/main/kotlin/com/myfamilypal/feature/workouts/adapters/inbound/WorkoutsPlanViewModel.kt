@@ -348,11 +348,18 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
 
     fun askDeleteWorkout() = edit { s -> ((s.overlay as? PlanOverlay.WorkoutActions)?.workoutId ?: s.day?.id)?.let { s.copy(overlay = PlanOverlay.DeleteWorkout(it)) } ?: s }
 
+    /** The workout being deleted: another touch on "Excluir" must not send it again and say that it failed. */
+    private var deletingId: String? = null
+
     /** Deletes the workout; it leaves the plan and the sessions stay (RF-SAU-TREINO-005). */
     fun deleteWorkout() {
         val o = ui?.overlay as? PlanOverlay.DeleteWorkout ?: return
+        if (deletingId == o.workoutId) return
+        deletingId = o.workoutId
         viewModelScope.launch {
-            if (planInTurn { workouts.delete(o.workoutId) } is MfpResult.Success) {
+            val deleted = planInTurn { workouts.delete(o.workoutId) } is MfpResult.Success
+            deletingId = null
+            if (deleted) {
                 edit { it.copy(overlay = null, dayPosition = it.overview.nextPosition, workoutId = null, dayTab = false) }
                 refresh()
             } else notDone(o)

@@ -37,7 +37,7 @@ class HealthWorld(val store: FakeHealthStore = FakeHealthStore.prototype()) {
     var exerciseInUse = false
     /** Workouts cannot be deleted, as without a connection. */
     var deleteUnavailable = false
-    /** The service saves the workout or the plan, but its answer never arrives. */
+    /** The service saves or deletes the workout or the plan, or deletes the exercise, but its answer never arrives. */
     var answersLost = false
     private fun <T> MfpResult<T>.orLost(): MfpResult<T> = if (answersLost) MfpResult.Failure(MfpError.Network()) else this
     /** While set, the reads wait for it. */
@@ -48,7 +48,7 @@ class HealthWorld(val store: FakeHealthStore = FakeHealthStore.prototype()) {
             override suspend fun workoutsUsing(exerciseId: String): MfpResult<Int> =
                 if (countUnavailable) MfpResult.Failure(MfpError.NotFound()) else store.exercises.workoutsUsing(exerciseId)
             override suspend fun deleteCustom(exerciseId: String): MfpResult<Unit> =
-                if (exerciseInUse) MfpResult.Failure(MfpError.Conflict()) else store.exercises.deleteCustom(exerciseId)
+                if (exerciseInUse) MfpResult.Failure(MfpError.Conflict()) else store.exercises.deleteCustom(exerciseId).orLost()
             override suspend fun createCustom(draft: ExerciseDraft): MfpResult<Exercise> =
                 if (createUnavailable) MfpResult.Failure(MfpError.Network()) else store.exercises.createCustom(draft)
         },
@@ -62,7 +62,7 @@ class HealthWorld(val store: FakeHealthStore = FakeHealthStore.prototype()) {
             override suspend fun copy(scope: CopyScope, sourceId: String, targetMemberId: String): MfpResult<CopyResult> =
                 if (copyUnavailable) MfpResult.Failure(MfpError.Network()) else store.workoutRepository.copy(scope, sourceId, targetMemberId)
             override suspend fun delete(workoutId: String): MfpResult<Unit> =
-                if (deleteUnavailable) MfpResult.Failure(MfpError.Network()) else store.workoutRepository.delete(workoutId)
+                if (deleteUnavailable) MfpResult.Failure(MfpError.Network()) else store.workoutRepository.delete(workoutId).orLost()
             override suspend fun savePlan(plan: WorkoutPlan): MfpResult<WorkoutPlan> =
                 planFailure?.let { MfpResult.Failure(it) } ?: store.workoutRepository.savePlan(plan).orLost()
             override suspend fun activePlan(memberId: String): MfpResult<WorkoutPlan?> =

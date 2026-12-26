@@ -147,9 +147,10 @@ class WorkoutUseCases(
 
     suspend fun delete(workoutId: String): MfpResult<Unit> {
         val viewer = members.viewer().orFail { return it }
-        val workout = workouts.get(workoutId).orFail { return it }
+        val workout = workouts.get(workoutId).orFail { return it.orGone(Unit) }
         if (!HealthAccess.canManage(viewer, workout.memberId)) return MfpResult.Failure(MfpError.Forbidden(ExerciseUseCases.FORBIDDEN))
-        return workouts.delete(workoutId)
+        workouts.delete(workoutId).orFail { return it.orGone(Unit) }
+        return MfpResult.Success(Unit)
     }
 
     suspend fun edit(workoutId: String, change: (List<WorkoutExercise>) -> List<WorkoutExercise>?): MfpResult<Workout> {

@@ -291,10 +291,16 @@ class ExerciseDetailViewModel @Inject constructor(private val exercises: Exercis
 
     fun dismissDelete() { deleting.value = null }
 
+    /** The deletion was sent, and it was not refused: another touch must neither send it again nor go back twice. */
+    private var deleteSent = false
+
     fun confirmDelete() {
         val id = ready?.exercise?.id ?: return
+        if (deleteSent) return
+        deleteSent = true
         viewModelScope.launch {
             val deleted = exercises.delete(id) is MfpResult.Success
+            deleteSent = deleted
             // The notice sits under the confirmation: it closes either way, and the member asks again (DIV-2180).
             deleting.value = null
             effects.send(if (deleted) HealthEffect.Back else HealthEffect.NotSaved)
