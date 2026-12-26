@@ -4,7 +4,7 @@
   "sha": "0d8c8a972",
   "itens": {
     "TELA:DadosEConexao": "025b2951c1eb445e",
-    "TELA:NavegacaoPrincipal": "ac513d4c61af2479",
+    "TELA:NavegacaoPrincipal": "0c1053d92ff36da2",
     "TELA:TecladoEFolhas": "5d77bc65d6cc0df2",
     "TEXTO:common.back": "9e6fd4d0027fdbd6",
     "TEXTO:common.cancel": "79493de11dd68b32",
@@ -573,6 +573,15 @@
       "sha": "8c463ea81",
       "de": "071e0c60b326f382",
       "para": "5cfd9c4817bc2e73"
+    },
+    {
+      "item": "TELA:NavegacaoPrincipal",
+      "classe": "mecanica",
+      "ref": "DIV-524",
+      "em": "2026-12-26T03:18:10",
+      "sha": "a7fc5fe9c7",
+      "de": "ac513d4c61af2479",
+      "para": "0c1053d92ff36da2"
     }
   ]
 }

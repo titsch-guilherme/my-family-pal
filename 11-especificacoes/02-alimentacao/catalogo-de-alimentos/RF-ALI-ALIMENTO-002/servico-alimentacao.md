@@ -7,8 +7,8 @@ rf: RF-ALI-ALIMENTO-002
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 91534a4076c0f8a8
-atualizado: 2026-12-25
+base: cfea270c949d8ef6
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-ALIMENTO-002 · servico-alimentacao — Buscar alimento por código de barras
@@ -48,7 +48,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-ALI-ALIMENTO-006` | **Código de barras:** de 8 a 14 dígitos (formatos EAN-8, UPC-A, EAN-13 e GTIN-14). Único no catálogo base e único no catálogo de cada família. A busca por código procura primeiro no catálogo da família e depois no base. |
+| `RN-ALI-ALIMENTO-006` | **Código de barras:** de 8 a 14 dígitos (formatos EAN-8, UPC-A, EAN-13 e GTIN-14). O dígito verificador é conferido nos itens carregados das fontes, e o item com o dígito errado fica fora. No código lido ou digitado pela família vale só o tamanho, porque a loja também imprime códigos próprios. Único no catálogo base e único no catálogo de cada família. A busca por código procura primeiro no catálogo da família e depois no base. |
 | `RN-ALI-ALIMENTO-008` | A leitura do código pela câmera depende de permissão do sistema; sem ela, o código pode ser digitado. O produto não encontrado leva ao cadastro com o código preenchido. [sugestão ALI-P-12]: o produto cadastrado pode ser sugerido ao catálogo base (fila de revisão do operador). |
 | `RN-ALI-ALIMENTO-012` | **Catálogo base inicial dos EUA:** o catálogo base começa com alimentos do mercado americano (fonte candidata: USDA FoodData Central para alimentos genéricos e Open Food Facts para produtos com código de barras; a escolha final e a licença seguem em `ALI-P-12` e na arquitetura). Nomes e textos do catálogo ficam em en-US inicialmente; a internacionalização da interface é tratada em `02-requisitos-nao-funcionais/01-sistema/internacionalizacao`. |
 
@@ -87,7 +87,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Código digitado` | `06af8b3c8bbe8c03` |
 | Cenário | `Código inválido` | `5068e1b24567a326` |
 | Cenário | `Produto encontrado pela câmera` | `82494969c1b8851f` |
-| RN | `RN-ALI-ALIMENTO-006` | `a1cfa03a409bf44f` |
+| RN | `RN-ALI-ALIMENTO-006` | `8d33bf3954ceab8f` |
 | RN | `RN-ALI-ALIMENTO-008` | `947745bb1e41f6d5` |
 | RN | `RN-ALI-ALIMENTO-012` | `e28eee5fdee080a2` |
 | Contrato | `codigo/contratos/nutrition/queries/LookupFoodByBarcode.v1.json` | `986eab8274f2b607` |
@@ -107,3 +107,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | base alterada | Contrato `codigo/contratos/nutrition/queries/LookupFoodByBarcode.v1.json` (92e08ab3→986eab82) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/LookupFoodByBarcode.v1.json` (92e08ab3→986eab82) |
 | 2026-12-25 | status a fazer → implementada |  |
+| 2026-12-26 | base alterada; status implementada → a atualizar | RN `RN-ALI-ALIMENTO-006` (a1cfa03a→8d33bf39) |
+| 2026-12-26 | status a atualizar → implementada |  |
