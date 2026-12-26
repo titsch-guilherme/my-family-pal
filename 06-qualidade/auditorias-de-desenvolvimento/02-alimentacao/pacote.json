@@ -10,7 +10,7 @@
     "TELA:MetaNutricional": "1ec1fd1f9300bb04",
     "TELA:Receitas": "ddfe0cb13628b140",
     "TELA:Restricoes": "291913cf9d8d80a7",
-    "TEXTO:addFood.barcode": "eba89aba6a0115e4",
+    "TEXTO:addFood.barcode": "37c8e22a0b4bc6a5",
     "TEXTO:addFood.choose": "6613f5fd7ba709d4",
     "TEXTO:addFood.chooseOne": "8b210e59bd5af087",
     "TEXTO:addFood.chosenSummary": "eca7a6e09fd2db10",
@@ -608,7 +608,7 @@
     "TEXTO:shopping.offline": "b8ca3787086dc4be",
     "TEXTO:shopping.remove": "7907c7680d269311",
     "TEXTO:shopping.removed": "8dca944867fdbca1",
-    "TEXTO:shopping.title": "15783eccc9439a0c",
+    "TEXTO:shopping.title": "386e3921f46ed7fd",
     "TEXTO:shopping.toBuy": "a013d9b2fece2021",
     "TEXTO:shopping.viewList": "4647c907436be70d",
     "TEXTO:shopping.viewMenu": "96171b08a68fc40a",
@@ -9698,6 +9698,15 @@
       "para": "bde427de87752e49"
     },
     {
+      "item": "TEXTO:addFood.barcode",
+      "classe": "mecanica",
+      "ref": "DIV-2221",
+      "em": "2026-12-26T18:25:16",
+      "sha": "03a7550265",
+      "de": "eba89aba6a0115e4",
+      "para": "37c8e22a0b4bc6a5"
+    },
+    {
       "item": "TEXTO:shopping.title",
       "classe": "mecanica",
       "ref": "DIV-2230",
@@ -9705,6 +9714,15 @@
       "sha": "7505e5b76",
       "de": "c8d8456c5854f483",
       "para": "15783eccc9439a0c"
+    },
+    {
+      "item": "TEXTO:shopping.title",
+      "classe": "mecanica",
+      "ref": "DIV-2231",
+      "em": "2026-12-26T19:10:59",
+      "sha": "d75161808",
+      "de": "15783eccc9439a0c",
+      "para": "386e3921f46ed7fd"
     },
     {
       "item": "TEXTO:common.network",

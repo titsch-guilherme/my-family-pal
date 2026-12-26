@@ -4,7 +4,7 @@ import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/re
 import { HttpError } from '@mfp/web-networking';
 import { termsRefused } from '@mfp/web-runtime/device-storage';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createFakeAccountState } from '../src/adapters/outbound/fake-account-gateway.ts';
+import { createFakeAccountGateway, createFakeAccountState } from '../src/adapters/outbound/fake-account-gateway.ts';
 import { createAccountUseCases } from '../src/application/account-use-cases.ts';
 import { CURRENT_TERMS_VERSION, type AccountContext } from '../src/domain/account.ts';
 import type { AccountGateway } from '../src/domain/account-gateway.ts';
@@ -263,6 +263,24 @@ describe('RF-IDF-AUTH-011 Nova versão dos termos', () => {
     expect(screen.queryByText('Conta não criada')).toBeNull();
     expect(session.getSnapshot().status).toBe('anonymous');
     expect(state.account?.termsAcceptedVersion).toBe('terms-0.0+privacy-0.0');
+  });
+
+  it('[RF-IDF-AUTH-011] C03 se a leitura da conta falha, volta ao começo com "Tentar de novo", sem o texto do primeiro acesso', async () => {
+    const state = olderTerms(false);
+    const read = createFakeAccountGateway(state).getMyContext;
+    let offline = true;
+    await renderAccount('/account/terms', state, {
+      getMyContext: async () => {
+        if (offline) throw new Error('offline');
+        return read();
+      },
+    });
+    const retry = await screen.findByRole('button', { name: 'Tentar de novo' });
+    expect(screen.queryByRole('button', { name: 'Aceitar e criar conta' })).toBeNull();
+    expect(state.acceptedTerms).toBeUndefined();
+    offline = false;
+    fireEvent.click(retry);
+    expect(await screen.findByRole('heading', { name: 'Os termos mudaram' })).toBeTruthy();
   });
 
   it('[RF-IDF-AUTH-011] C03 com a versão vigente aceita, abrir o app não pede os termos de novo', async () => {

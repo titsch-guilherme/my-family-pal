@@ -156,7 +156,10 @@ internal fun DiaryScreen(
         overline = stringResource(R.string.nav_nutrition) + (day?.takeIf { !it.self && it.memberName.isNotEmpty() }?.let { " · ${it.memberName}" } ?: ""),
         back = false,
         large = true,
-        actions = { MfpIconButton(FoodIcons.More, stringResource(R.string.nutrition_more_actions), { moreOpen = true }) },
+        actions = {
+            ShoppingListButton()
+            MfpIconButton(FoodIcons.More, stringResource(R.string.nutrition_more_actions), { moreOpen = true })
+        },
         fab = if (day?.canLog == true && day.diary is Load.Ready && online) ({ MfpFab(addLabel, { addOpen = true }) }) else null,
     ) {
         SectionNav()

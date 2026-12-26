@@ -51,10 +51,15 @@ onFlowComplete:
 - tapOn: "Buscar por nome"
 - inputText: "pullover com halter"
 - hideKeyboard
+# O campo de busca tem o mesmo texto do exercício: o toque é no da lista, abaixo de "Filtros".
 - extendedWaitUntil:
-    visible: "Pullover com halter"
+    visible:
+      text: "Pullover com halter"
+      below: "Filtros"
     timeout: 20000
-- tapOn: "Pullover com halter"
+- tapOn:
+    text: "Pullover com halter"
+    below: "Filtros"
 
 # Adicionar: o detalhe mostra o link e quem o adicionou (EXERCICIO-007 C01).
 - scrollUntilVisible:
