@@ -74,6 +74,16 @@ describe('RF-IDF-AUTH-006 Sessão mantida entre aberturas (web, token handler)',
     expect((await reauthenticate({}, {})).result.statusCode).toBe(403);
   });
 
+  it('[RF-IDF-AUTH-010] C02 a blocked account in the reauthentication does not end the session that was there (DIV-2143)', async () => {
+    const cognito = fakeCognito({ exchangeCode: async () => Promise.reject(new Error('PreTokenGeneration failed with error The account is blocked.')) });
+    const body = { code: 'c', codeVerifier: 'v', redirectUri: REDIRECT };
+    const token = (extra: object) => make(cognito)(event('token', { cookies: [`${COOKIE_NAME}=rt-1`], body: { ...body, ...extra } }));
+    const reauthentication = await token({ account: { userId: 'u-ana' } });
+    expect([reauthentication.statusCode, JSON.parse(reauthentication.body), reauthentication.cookies]).toEqual([403, { error: 'account-blocked' }, undefined]);
+    // A plain sign-in refused still clears it.
+    expect((await token({})).cookies?.[0]).toContain('Max-Age=0');
+  });
+
   it('[RF-IDF-AUTH-006] C01 C03 Reabrir o app com sessão válida e abrir um endereço do web-app: the cookie gives new tokens on a full page load', async () => {
     const result = await make()(event('refresh', { cookies: [`${COOKIE_NAME}=rt-1`] }));
     expect(result.statusCode).toBe(200);

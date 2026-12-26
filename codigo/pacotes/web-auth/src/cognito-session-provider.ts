@@ -118,6 +118,7 @@ const isBlockedError = (error: unknown): boolean => error instanceof AuthError &
 
 /** The reauthentication came back from another account (DIV-2141). */
 const otherAccountError = () => new AuthError('other-account', 'The reauthentication was made with another account.');
+const isOtherAccountError = (error: unknown): boolean => error instanceof AuthError && error.code === 'other-account';
 
 /** Text of an error answer of Cognito, whatever its shape; empty when it cannot be read. */
 const errorText = (response: Response): Promise<string> => response.text().catch(() => '');
@@ -260,6 +261,16 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
     }
   };
 
+  /**
+   * The reauthentication failed: who was signed in goes on, and nothing of theirs leaves the browser (DIV-2141, DIV-2143).
+   * If it is the current account that is blocked, its own refresh is refused and ends the session there.
+   */
+  const keepSession = async (error: Error): Promise<never> => {
+    renewInMemory = false;
+    await refresh();
+    throw error;
+  };
+
   const signIn = async (signInOptions?: SignInOptions): Promise<void> => {
     const pkce = await createPkcePair();
     const current = store.getSnapshot().session;
@@ -322,6 +333,7 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       // link with the message in its address must not be enough.
       const ours = pending !== null && (params.get('state') ?? pending.state) === pending.state;
       if (params.get('error') && ours && saysBlocked(params.get('error_description'))) {
+        if (pending.account) return keepSession(blockedError());
         endBlocked();
         throw blockedError();
       }
@@ -342,32 +354,30 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       const direct = () =>
         tokenRequest({ grant_type: 'authorization_code', code, redirect_uri: options.redirectUri, code_verifier: pending.verifier });
       const { account } = pending;
+      const orRefused = <T>(exchange: () => Promise<T>): Promise<T> =>
+        account ? exchange().catch((error: Error) => (isBlockedError(error) || isOtherAccountError(error) ? keepSession(error) : Promise.reject(error))) : orBlocked(exchange);
       let tokens: TokenResponse | null;
       if (handlerUrl) {
         try {
-          tokens = await orBlocked(() => callHandler('token', { code, codeVerifier: pending.verifier, redirectUri: options.redirectUri, ...(account ? { account } : {}) }));
+          tokens = await orRefused(() => callHandler('token', { code, codeVerifier: pending.verifier, redirectUri: options.redirectUri, ...(account ? { account } : {}) }));
           renewInMemory = false;
         } catch (error) {
           // Handler missing or unreachable (route not deployed, proxy error, network): the sign-in must not depend
           // on it. Exchange the code directly, as without the handler; the session then lasts only while the tab is
           // open. A 400 (Cognito refused the code) is not retried: the code is single use.
-          // The handler refused the other account and kept the cookie: who was signed in goes on.
-          if (error instanceof AuthError && error.code === 'other-account') await refresh();
           if (!(error instanceof HandlerError)) throw error;
           if (error.status === 400) throw new AuthError('token-exchange-failed', error.message);
-          tokens = await orBlocked(direct);
+          tokens = await orRefused(direct);
           // This session renews with its refresh token in memory, like the local environment.
           renewInMemory = true;
         }
       } else {
-        tokens = await orBlocked(direct);
+        tokens = await orRefused(direct);
       }
       if (!tokens) throw new AuthError('token-exchange-failed', 'the token handler refused the code');
       if (account && !sameAccount(account, accountOf(tokens.access_token))) {
         // Exchanged here, without the handler: these tokens are dropped, and its cookie, if any, is still the old one.
-        renewInMemory = false;
-        await refresh();
-        throw otherAccountError();
+        return keepSession(otherAccountError());
       }
       refreshThroughApi = false;
       applyTokens(tokens, null);

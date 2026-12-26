@@ -164,7 +164,7 @@ describe('adaptador Cognito', () => {
     const HANDLER = '/api/auth/v1';
 
     /** Ana is signed in, reauthenticates and comes back on a new page load with the token `back`. */
-    const reauthenticated = async (back: string, options: { handler?: 'answers' | 'unreachable'; reauthenticate?: boolean } = {}) => {
+    const reauthenticated = async (back: string, options: { handler?: 'answers' | 'unreachable'; reauthenticate?: boolean; blockedIn?: 'redirect' | 'exchange'; currentBlocked?: boolean } = {}) => {
       const navigate = vi.fn<(url: string) => void>();
       const asked: Array<{ url: string; body: string }> = [];
       const ana = token('s-1', 'u-ana');
@@ -173,8 +173,10 @@ describe('adaptador Cognito', () => {
       const fetchMock = vi.fn<typeof fetch>(async (input, init) => {
         const url = String(input);
         asked.push({ url, body: String(init?.body) });
+        if (url === `${HANDLER}/refresh` && options.currentBlocked) return Response.json({ error: 'account-blocked' }, { status: 403 });
         if (url === `${HANDLER}/refresh`) return Response.json({ accessToken: ana, expiresIn: 900 });
         if (url === `${HANDLER}/token`) {
+          if (returning && options.blockedIn) return Response.json({ error: 'account-blocked' }, { status: 403 });
           if (returning && options.handler === 'unreachable') throw new Error('offline');
           if (returning && back !== ana && (JSON.parse(String(init?.body)) as { account?: object }).account) return Response.json({ error: 'other-account' }, { status: 403 });
           return Response.json({ accessToken: answer, expiresIn: 900 });
@@ -183,7 +185,8 @@ describe('adaptador Cognito', () => {
       });
       const storage = memoryStorage();
       const create = () => createCognitoSessionProvider({ ...base, transientStorage: storage, navigate, fetch: fetchMock, ...(options.handler ? { tokenHandlerUrl: HANDLER } : {}) });
-      const callback = () => `${base.redirectUri}?code=c&state=${new URL(navigate.mock.lastCall![0]).searchParams.get('state')}`;
+      const callback = (answer = 'code=c') => `${base.redirectUri}?${answer}&state=${new URL(navigate.mock.lastCall![0]).searchParams.get('state')}`;
+      const refused = `error=invalid_request&error_description=${encodeURIComponent('PreTokenGeneration failed with error The account is blocked.')}`;
       const before = create();
       await before.signIn();
       await before.handleRedirectCallback(callback());
@@ -191,8 +194,8 @@ describe('adaptador Cognito', () => {
       answer = back;
       returning = true;
       const after = create();
-      const outcome = await after.handleRedirectCallback(callback()).catch((error: { code?: string }) => error.code);
-      return { outcome, token: after.getSnapshot().session?.accessToken ?? null, ana, asked };
+      const outcome = await after.handleRedirectCallback(callback(options.blockedIn === 'redirect' ? refused : undefined)).catch((error: { code?: string }) => error.code);
+      return { outcome, status: after.getSnapshot().status, token: after.getSnapshot().session?.accessToken ?? null, ana, asked };
     };
     const BIA = token('s-2', 'u-bia');
 
@@ -212,6 +215,17 @@ describe('adaptador Cognito', () => {
       const unreachable = await reauthenticated(BIA, { handler: 'unreachable' });
       expect(unreachable).toMatchObject({ outcome: 'other-account', token: unreachable.ana });
       expect(await reauthenticated(BIA)).toMatchObject({ outcome: 'other-account', token: null });
+    });
+
+    // DIV-2143: Cognito refuses a blocked account in the redirect or in the exchange, without saying whose it is.
+    it.each(['redirect', 'exchange'] as const)('a blocked account does not end the session of who was signed in, refused in the %s', async (where) => {
+      const result = await reauthenticated(BIA, { handler: 'answers', blockedIn: where });
+      expect(result).toMatchObject({ outcome: 'account-blocked', status: 'authenticated', token: result.ana });
+      expect(result.asked.map((a) => a.url)).not.toContain(`${HANDLER}/logout`);
+    });
+
+    it('when it is the current account that is blocked, its session ends as blocked', async () => {
+      expect(await reauthenticated(BIA, { handler: 'answers', blockedIn: 'exchange', currentBlocked: true })).toMatchObject({ outcome: 'account-blocked', status: 'blocked', token: null });
     });
 
     it('a plain sign-in may switch the account', async () => {

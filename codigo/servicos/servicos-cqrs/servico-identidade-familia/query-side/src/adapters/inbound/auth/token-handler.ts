@@ -177,7 +177,9 @@ export function createTokenHandler(options: TokenHandlerOptions) {
         try {
           tokens = await options.cognito.exchangeCode({ code, codeVerifier, redirectUri });
         } catch (failure) {
-          if (isBlocked(failure)) return blocked();
+          // In a reauthentication the blocked account may be another one, and the cookie is not of it (DIV-2143): the
+          // refresh that follows tells whether the current account is blocked too.
+          if (isBlocked(failure)) return body['account'] === undefined ? blocked() : error(403, 'account-blocked');
           return error(400, 'token-exchange-failed');
         }
         if (body?.['account'] !== undefined && !isAccount(body['account'], tokens.accessToken)) {
