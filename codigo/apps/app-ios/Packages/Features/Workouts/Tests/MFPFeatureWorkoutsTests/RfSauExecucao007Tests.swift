@@ -53,7 +53,7 @@ import Testing
 }
 
 /// Resumo pelo deslizar e "Salvar treino" com séries faltando (mockado: modelos sobre os repositórios em memória).
-@Suite struct RfSauExecucao007ScreenTests {
+@MainActor @Suite struct RfSauExecucao007ScreenTests {
     @Test("[RF-SAU-EXECUCAO-007] C03 Séries não feitas na tela")
     @MainActor func incompleteScreen() async throws {
         let w = await World()

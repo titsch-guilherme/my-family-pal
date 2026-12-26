@@ -68,7 +68,9 @@ public struct WorkoutsRootView: View {
         case .exercise:
             if let exercise {
                 ExerciseView(model: exercise, history: false, addLabel: addLabel, onBack: { flow.pop() },
-                             onHistory: { flow.push(.history(exercise.exerciseId)) }, onAdd: { addFromDetail(exercise.exerciseId) })
+                             onHistory: { flow.push(.history(exercise.exerciseId)) }, onAdd: { addFromDetail(exercise.exerciseId) },
+                             onChanged: { library?.changed($0) }, onCreated: created,
+                             onDeleted: { library?.forget(exercise.exerciseId); flow.pop() })
                     .id(ObjectIdentifier(exercise))
             }
         case .history:
@@ -87,6 +89,11 @@ public struct WorkoutsRootView: View {
     private var addLabel: String? {
         guard flow.stack.dropLast().last.map({ if case .library(let p) = $0, p != .browse { true } else { false } }) == true else { return nil }
         return T.exercisesAddToWorkout
+    }
+
+    /// The copy goes to the exercises being chosen or, outside a choice, opens in place of the original.
+    private func created(_ e: Exercise) {
+        if addLabel != nil, let library { library.pick(e); flow.pop() } else { flow.pop(); flow.push(.exercise(e.id)) }
     }
 
     private func addFromDetail(_ id: String) {

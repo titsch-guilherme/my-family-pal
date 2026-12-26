@@ -88,7 +88,7 @@ import Testing
 }
 
 /// Ir, trocar, adicionar e pular na tela da execução (mockado: SessionModel sobre os repositórios em memória).
-@Suite struct RfSauExecucao005SheetTests {
+@MainActor @Suite struct RfSauExecucao005SheetTests {
     @MainActor func screen() async throws -> (World, SessionModel) {
         let w = await World()
         let f = WorkoutsFlow(memberId: World.g)

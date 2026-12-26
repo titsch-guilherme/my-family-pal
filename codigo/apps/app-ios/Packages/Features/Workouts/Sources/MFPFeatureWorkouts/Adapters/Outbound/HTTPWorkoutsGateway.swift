@@ -14,6 +14,10 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     private struct LibraryDownload { let id: UUID, at: Date, task: Task<[ExerciseListItemDTO], any Error> }
     private var libraryCache: [String: LibraryDownload] = [:]
     static let libraryTTL: TimeInterval = 60
+    /// Family exercises created, changed or deleted (nil) on this device a moment ago: the read side answers a little
+    /// after the command, and an old answer would bring the previous name or the deleted exercise back.
+    private var written: [String: (exercise: Exercise?, at: Date)] = [:]
+    static let writtenTTL: TimeInterval = 120
 
     /// `timeZone`: the device zone sent in `X-Time-Zone` on every health call (DEC-120), whatever chain the client has.
     public init(client: APIClient, locale: String = "pt-BR", timeZone: @escaping @Sendable () -> TimeZone = { TimeZone.current }) {
@@ -160,7 +164,13 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     // MARK: Biblioteca
 
     public func exercises() async throws -> [Exercise] {
-        let out = try await library(memberId: nil).map(exercise)
+        var out = try await library(memberId: nil).map(exercise)
+        written = written.filter { Date.now.timeIntervalSince($0.value.at) < Self.writtenTTL }
+        if !written.isEmpty {
+            let read = Set(out.map(\.id))
+            out = out.compactMap { e in written[e.id].map(\.exercise) ?? e }
+            out += written.values.compactMap(\.exercise).filter { !read.contains($0.id) }
+        }
         for e in out { exerciseCache[e.id] = e }
         return out
     }
@@ -212,6 +222,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         created = Exercise(id: id, names: e.names, primary: e.primary, secondary: e.secondary, equipment: e.equipment, logType: e.logType,
                            origin: .family, steps: e.steps, createdBy: e.createdBy)
         exerciseCache[id] = created
+        written[id] = (created, .now)
         libraryCache = [:]
         return created
     }
@@ -221,12 +232,16 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         try await command(HealthWorkoutsContracts.updateCustomExercisePath, UpdateCustomExerciseRequest(
             familyId: fid, exerciseId: e.id, name: e.names.pt, primaryMuscles: e.primary.map(\.rawValue),
             secondaryMuscles: e.secondary.map(\.rawValue), equipment: e.equipment.rawValue, logType: e.logType.rawValue))
+        exerciseCache[e.id] = e
+        written[e.id] = (e, .now)
         libraryCache = [:]
     }
 
     public func deleteCustomExercise(id: String) async throws {
         let fid = try await familyId()
         try await command(HealthWorkoutsContracts.deleteCustomExercisePath, ["familyId": fid, "exerciseId": id])
+        exerciseCache[id] = nil
+        written[id] = (nil, .now)
         libraryCache = [:]
     }
 
