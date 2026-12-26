@@ -14,6 +14,9 @@ import com.myfamilypal.feature.workouts.domain.ExerciseDraft
 import com.myfamilypal.feature.workouts.domain.ExerciseOrigin
 import com.myfamilypal.feature.workouts.domain.ExerciseRepository
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
+import com.myfamilypal.feature.workouts.domain.FreeWorkout
+import com.myfamilypal.feature.workouts.domain.HealthAccess
+import com.myfamilypal.feature.workouts.domain.ExerciseVideo
 import com.myfamilypal.feature.workouts.domain.HealthMember
 import com.myfamilypal.feature.workouts.domain.HealthMembers
 import com.myfamilypal.feature.workouts.domain.HealthViewer
@@ -21,9 +24,14 @@ import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.LoggedSet
 import com.myfamilypal.feature.workouts.domain.Muscles
 import com.myfamilypal.feature.workouts.domain.PlanModel
+import com.myfamilypal.feature.workouts.domain.PlanPlacement
+import com.myfamilypal.feature.workouts.domain.PlanShelf
+import com.myfamilypal.feature.workouts.domain.PlanSlot
+import com.myfamilypal.feature.workouts.domain.PlanSummary
 import com.myfamilypal.feature.workouts.domain.Plans
 import com.myfamilypal.feature.workouts.domain.QuickLog
 import com.myfamilypal.feature.workouts.domain.SetTarget
+import com.myfamilypal.feature.workouts.domain.TrainingDefaults
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.WorkoutPlan
@@ -49,8 +57,19 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
         HealthMember(THEO, "Theo", tone = 3, dependent = true, guardedByViewer = true),
     )
     val family = mutableListOf<Exercise>()
+
+    /** The family's video of each exercise (RF-SAU-EXERCICIO-007), by exercise id. */
+    val videos = mutableMapOf<String, ExerciseVideo>()
+
+    /** Makes the next change of a video fail, as the service refusing or not answering. */
+    var videoFailure: MfpError? = null
     val workouts = linkedMapOf<String, Workout>()
+    /** The active plan of each member. */
     val plans = linkedMapOf<String, WorkoutPlan>()
+    /** The family's saved plans, with the day each one was saved. */
+    val savedPlans = mutableListOf<Pair<WorkoutPlan, LocalDate>>()
+    /** By member; who has none gets the app's own (RF-SAU-TREINO-019 C03). */
+    val trainingDefaults = mutableMapOf<String, TrainingDefaults>()
     val history = mutableMapOf<Pair<String, String>, MutableList<ExerciseSession>>()
     val lastUsed = mutableMapOf<String, MutableMap<String, Instant>>()
     val activeSessions = mutableMapOf<String, ActiveSessionInfo>()
@@ -64,8 +83,8 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
     /** A workout exercise from the library, with targets as (reps, load) pairs. */
     fun item(exerciseId: String, vararg sets: Pair<Int, Double?>, rest: Int = Workouts.DEFAULT_REST_SECONDS, group: Int? = null): WorkoutExercise {
         val e = requireNotNull(exercise(exerciseId)) { exerciseId }
-        val targets = sets.map { (v, load) -> if (e.logType == LogType.Duration) SetTarget(durationSeconds = v, loadKg = load) else SetTarget(reps = v, loadKg = load) }
-        return WorkoutExercise(newId("we"), e.id, e.name, e.logType, e.equipment, e.primaryMuscles, e.secondaryMuscles, targets, rest, group)
+        val targets = sets.map { (v, load) -> if (e.timer != null) SetTarget(durationSeconds = v, loadKg = load) else SetTarget(reps = v, loadKg = load) }
+        return WorkoutExercise(newId("we"), e.id, e.name, e.logType, e.equipment, e.primaryMuscles, e.secondaryMuscles, targets, rest, group, timerMode = e.timerMode, perSide = e.perSide)
     }
 
     private fun sets(n: Int, reps: Int, load: Double?) = Array(n) { reps to load }
@@ -162,6 +181,35 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
         )
     }
 
+    /** The saved plans and free workouts of TreinosPlano · planos (RF-SAU-TREINO-018), as the web app seeds them. */
+    fun seedSavedPlans() = apply {
+        fun add(id: String, memberId: String, name: String, minutes: Int, count: Int, last: LocalDate? = null) =
+            id.also { workouts[id] = Workout(id, memberId, name, SAVED_EXERCISES.take(count).map { item(it, *sets(3, 10, null)) }, manualMinutes = minutes, lastSessionOn = last) }
+        val strength = listOf(
+            add("w-f-1", GUILHERME, "Supino e ombros", 55, 7), add("w-f-2", GUILHERME, "Terra e costas", 55, 6), add("w-f-3", GUILHERME, "Agachamento", 55, 6), null,
+            add("w-f-4", GUILHERME, "Desenvolvimento", 55, 7), add("w-f-5", GUILHERME, "Braços e core", 55, 8),
+        )
+        savedPlans += WorkoutPlan(STRENGTH_PLAN, GUILHERME, "Força em 5 dias", PlanModel.Cycle, cycle = strength) to LocalDate.of(2026, 11, 2)
+        savedPlans += WorkoutPlan(
+            WHOLE_BODY_PLAN, MARINA, "Corpo todo 3 vezes", PlanModel.Weekly,
+            weekly = mapOf(
+                DayOfWeek.MONDAY to add("w-ct-a", MARINA, "Corpo todo A", 50, 6), DayOfWeek.WEDNESDAY to add("w-ct-b", MARINA, "Corpo todo B", 50, 6),
+                DayOfWeek.FRIDAY to add("w-ct-c", MARINA, "Corpo todo C", 55, 7),
+            ),
+        ) to LocalDate.of(2026, 9, 20)
+        add("w-mobilidade", GUILHERME, "Mobilidade de quadril", 20, 5, last = LocalDate.of(2026, 11, 29))
+        add("w-bracos", GUILHERME, "Braços", 45, 6)
+    }
+
+    /** The active plan of the member goes to the saved ones. */
+    fun archive(memberId: String) { plans.remove(memberId)?.let { savedPlans += it to LocalDate.now(clock) } }
+
+    private fun summary(p: WorkoutPlan, savedOn: LocalDate): PlanSummary {
+        val slots = if (p.model == PlanModel.Weekly) DayOfWeek.entries.map { it to p.weekly[it] } else p.cycle.map { null to it }
+        val n = slots.count { it.second != null }
+        return PlanSummary(p.id, p.memberId, p.name, p.model, slots.size, n, slots.size - n, savedOn, slots.map { (d, id) -> workouts[id].let { PlanSlot(d, it?.name, it?.exercises?.size ?: 0) } })
+    }
+
     /** Guilherme in the middle of Puxar 1 (TreinosPlano · emAndamento and sessaoAberta). */
     fun openSession() = apply {
         activeSessions[GUILHERME] = ActiveSessionInfo("s-open", GUILHERME, "Puxar 1", 3, 7, LocalTime.of(7, 42), PULL1)
@@ -175,15 +223,15 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
         override suspend fun lastUsed(memberId: String) = MfpResult.Success(lastUsed[memberId].orEmpty().toMap())
         override suspend fun history(memberId: String, exerciseId: String) = MfpResult.Success(history[memberId to exerciseId].orEmpty().sortedByDescending { it.date })
         override suspend fun createCustom(draft: ExerciseDraft): MfpResult<Exercise> {
-            val e = Exercise(newId("fam"), ExerciseOrigin.Family, draft.name, draft.primaryMuscles, draft.secondaryMuscles, draft.equipment, draft.logType, createdBy = viewerId, duplicatedFrom = draft.duplicatedFrom)
+            val e = Exercise(newId("fam"), ExerciseOrigin.Family, draft.name, draft.primaryMuscles, draft.secondaryMuscles, draft.equipment, draft.logType, createdBy = viewerId, duplicatedFrom = draft.duplicatedFrom, timerMode = draft.timerMode)
             family += e
             return MfpResult.Success(e)
         }
         override suspend fun updateCustom(exerciseId: String, draft: ExerciseDraft): MfpResult<Exercise> {
             val i = family.indexOfFirst { it.id == exerciseId }
             if (i < 0) return MfpResult.Failure(MfpError.NotFound())
-            family[i] = family[i].copy(name = draft.name, primaryMuscles = draft.primaryMuscles, secondaryMuscles = draft.secondaryMuscles, equipment = draft.equipment, logType = draft.logType)
-            workouts.replaceAll { _, w -> w.copy(exercises = w.exercises.map { if (it.exerciseId == exerciseId) it.copy(name = draft.name, equipment = draft.equipment, logType = draft.logType, primaryMuscles = draft.primaryMuscles) else it }) }
+            family[i] = family[i].copy(name = draft.name, primaryMuscles = draft.primaryMuscles, secondaryMuscles = draft.secondaryMuscles, equipment = draft.equipment, logType = draft.logType, timerMode = draft.timerMode)
+            workouts.replaceAll { _, w -> w.copy(exercises = w.exercises.map { if (it.exerciseId == exerciseId) it.copy(name = draft.name, equipment = draft.equipment, logType = draft.logType, timerMode = draft.timerMode, primaryMuscles = draft.primaryMuscles) else it }) }
             return MfpResult.Success(family[i])
         }
         override suspend fun deleteCustom(exerciseId: String): MfpResult<Unit> {
@@ -193,6 +241,12 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
             return MfpResult.Success(Unit)
         }
         override suspend fun workoutsUsing(exerciseId: String) = MfpResult.Success(workoutsUsingNow(exerciseId))
+        override suspend fun video(exerciseId: String) = MfpResult.Success(videos[exerciseId])
+        override suspend fun setVideo(exerciseId: String, url: String?): MfpResult<ExerciseVideo?> {
+            videoFailure?.let { videoFailure = null; return MfpResult.Failure(it) }
+            if (url == null) videos.remove(exerciseId) else videos[exerciseId] = ExerciseVideo(url, viewerId, java.time.LocalDate.now(clock))
+            return MfpResult.Success(videos[exerciseId])
+        }
     }
 
     private fun workoutsUsingNow(exerciseId: String) = workouts.values.count { w -> w.exercises.any { it.exerciseId == exerciseId } }
@@ -221,12 +275,61 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
             workouts[workout.id] = workout
             return MfpResult.Success(workout)
         }
+        override suspend fun create(workout: Workout, placement: PlanPlacement?): MfpResult<Workout> {
+            val plan = plans[workout.memberId]
+            when (placement) {
+                null -> Unit
+                PlanPlacement.CycleEnd -> when {
+                    plan == null -> Unit
+                    plan.model != PlanModel.Cycle -> return MfpResult.Failure(MfpError.Validation(code = "plan-placement-invalid"))
+                    plan.cycle.size >= Plans.CYCLE_MAX -> return MfpResult.Failure(MfpError.Validation(code = "plan-cycle-full"))
+                    else -> plans[workout.memberId] = plan.copy(cycle = plan.cycle + workout.id)
+                }
+                is PlanPlacement.Weekday -> when {
+                    plan == null -> Unit
+                    plan.model != PlanModel.Weekly -> return MfpResult.Failure(MfpError.Validation(code = "plan-placement-invalid"))
+                    else -> plans[workout.memberId] = plan.copy(weekly = plan.weekly + (placement.day to workout.id))
+                }
+            }
+            return save(workout)
+        }
+        override suspend fun removeFromPlan(plan: WorkoutPlan, position: Int): MfpResult<Unit> {
+            plans[plan.memberId] = Plans.removeDay(plans.getValue(plan.memberId), position) ?: return MfpResult.Failure(MfpError.Validation(code = "plan-needs-a-workout"))
+            return MfpResult.Success(Unit)
+        }
+        override suspend fun shelf(memberId: String): MfpResult<PlanShelf> {
+            val viewer = HealthViewer(viewerId, members)
+            val active = plans[memberId]
+            val inPlan = active?.let { it.cycle + it.weekly.values }.orEmpty().toSet()
+            return MfpResult.Success(
+                PlanShelf(
+                    active = active?.let { summary(it, LocalDate.now(clock)) },
+                    saved = savedPlans.filter { (p, _) -> HealthAccess.canManage(viewer, p.memberId) }.sortedByDescending { it.second }.map { (p, on) -> summary(p, on) },
+                    free = workouts.values.filter { it.memberId == memberId && it.id !in inPlan }.map(FreeWorkout::of),
+                ),
+            )
+        }
+        override suspend fun archivePlan(planId: String): MfpResult<Unit> {
+            archive(plans.values.firstOrNull { it.id == planId }?.memberId ?: return MfpResult.Failure(MfpError.NotFound()))
+            return MfpResult.Success(Unit)
+        }
+        override suspend fun choosePlan(memberId: String, planId: String): MfpResult<Unit> {
+            val chosen = savedPlans.firstOrNull { it.first.id == planId } ?: return MfpResult.Failure(MfpError.NotFound())
+            if (chosen.first.memberId != memberId) return if (copy(CopyScope.Plan, planId, memberId) is MfpResult.Success) MfpResult.Success(Unit) else MfpResult.Failure(MfpError.NotFound())
+            savedPlans -= chosen
+            archive(memberId)
+            plans[memberId] = chosen.first
+            return MfpResult.Success(Unit)
+        }
+        override suspend fun deletePlan(planId: String): MfpResult<Unit> =
+            if (savedPlans.removeAll { it.first.id == planId }) MfpResult.Success(Unit) else MfpResult.Failure(MfpError.NotFound())
         override suspend fun delete(workoutId: String): MfpResult<Unit> {
             workouts.remove(workoutId) ?: return MfpResult.Failure(MfpError.NotFound())
             plans.replaceAll { _, p -> p.copy(cycle = p.cycle.map { if (it == workoutId) null else it }, weekly = p.weekly.mapValues { (_, w) -> if (w == workoutId) null else w }) }
             return MfpResult.Success(Unit)
         }
         override suspend fun activePlan(memberId: String) = MfpResult.Success(plans[memberId])
+        override suspend fun trainingDefaults(memberId: String): MfpResult<TrainingDefaults> = MfpResult.Success(this@FakeHealthStore.trainingDefaults[memberId] ?: TrainingDefaults.App)
         override suspend fun savePlan(plan: WorkoutPlan): MfpResult<WorkoutPlan> {
             plans[plan.memberId] = plan
             return MfpResult.Success(plan)
@@ -242,11 +345,12 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
             return when (scope) {
                 CopyScope.Workout -> if (workouts.containsKey(sourceId)) copyWorkout(sourceId).let { MfpResult.Success(CopyResult(it, listOf(it), null)) } else MfpResult.Failure(MfpError.NotFound())
                 CopyScope.Plan -> {
-                    val plan = plans.values.firstOrNull { it.id == sourceId } ?: return MfpResult.Failure(MfpError.NotFound())
+                    val plan = (plans.values + savedPlans.map { it.first }).firstOrNull { it.id == sourceId } ?: return MfpResult.Failure(MfpError.NotFound())
                     val ids = (plan.cycle.filterNotNull() + plan.weekly.values.filterNotNull()).distinct().associateWith(::copyWorkout)
                     val author = members.firstOrNull { it.id == plan.memberId }?.name
-                    // "Montado por": the member the plan comes from. The target's active plan is kept as an inactive one (only the copy is active here).
+                    // "Montado por": the member the plan comes from. The target's active plan goes to the saved ones.
                     val copy = Plans.copyFor(plan, newId("p"), targetMemberId, ids, builtBy = author)
+                    archive(targetMemberId)
                     plans[targetMemberId] = copy
                     MfpResult.Success(CopyResult(copy.id, ids.values.toList(), copy.id))
                 }
@@ -287,6 +391,9 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
         const val PULLOVER = "dumbbell-pullover"
         const val INVERTED_ROW = "fam-inverted-row"
         const val BOX_STEP_UP = "fam-box-step-up"
+        const val STRENGTH_PLAN = "p-forca"
+        const val WHOLE_BODY_PLAN = "p-corpo-todo"
+        private val SAVED_EXERCISES = listOf("barbell-bench-press", "overhead-press", "lateral-raise", "face-pull", "push-up", "bench-dip", "dumbbell-curl", "crunch")
 
         /** The prototypes' day: 8 December 2026, 9 a.m. in São Paulo. */
         fun prototypeClock(): Clock = Clock.fixed(Instant.parse("2026-12-08T12:00:00Z"), ZoneOffset.ofHours(-3))

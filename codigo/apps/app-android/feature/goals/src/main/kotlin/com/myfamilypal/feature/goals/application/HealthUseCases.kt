@@ -41,7 +41,13 @@ class HealthUseCases(
     private fun invalid(code: String, field: String? = null): MfpResult.Failure =
         MfpResult.Failure(MfpError.Validation(code = code, fields = listOfNotNull(field?.let { com.myfamilypal.core.common.FieldError(it, code) })))
 
-    suspend fun snapshot(): MfpResult<HealthSnapshot> = gateway.snapshot().map(::withSavedGoals)
+    /** With [goalId], also which entries are of that goal; when that cannot be read, the goal shows every entry of its measure. */
+    suspend fun snapshot(goalId: String? = null): MfpResult<HealthSnapshot> {
+        val all = gateway.snapshot().map(::withSavedGoals)
+        val goal = goalId?.let { (all as? MfpResult.Success)?.value?.goal(it) } ?: return all
+        val entries = (gateway.goalEntries(goal) as? MfpResult.Success)?.value ?: return all
+        return all.map { it.copy(goalEntries = mapOf(goal.id to entries)) }
+    }
 
     /** The read, plus the goals saved here that it does not bring yet; a goal the read brings is forgotten. */
     fun withSavedGoals(snapshot: HealthSnapshot): HealthSnapshot = synchronized(savedGoals) {
@@ -57,8 +63,12 @@ class HealthUseCases(
 
     private fun forget(goalId: String) = synchronized(savedGoals) { savedGoals.remove(goalId) }
 
-    /** Forgets every goal created here: the session ended or another account signed in (they are this account's). */
-    fun forgetSaved() = synchronized(savedGoals) { savedGoals.clear() }
+    /** The session ended or another account signed in: what was created here and who was looking are of the previous one. */
+    fun forgetSaved() {
+        synchronized(savedGoals) { savedGoals.clear() }
+        savedAssessments.clear()
+        gateway.signedOut()
+    }
 
     /** RF-SAU-OBJETIVO-002, RF-SAU-OBJETIVO-007 */
     suspend fun createGoal(command: CreateGoalCommand): MfpResult<String> = when {

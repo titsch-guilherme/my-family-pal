@@ -17,6 +17,7 @@ import com.myfamilypal.feature.family.domain.MemberRole
 import com.myfamilypal.feature.family.domain.MemberStatus
 import com.myfamilypal.feature.family.domain.MyContext
 import com.myfamilypal.feature.family.domain.PendingInvite
+import com.myfamilypal.feature.family.domain.TrainingDefaults
 import java.time.Duration
 import java.time.Instant
 
@@ -33,6 +34,9 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
 
     class FakeState(val users: MutableMap<String, FakeUser>, val families: MutableMap<String, FakeFamily>, var currentUserId: String, var now: () -> Instant) {
         var recentSignIn = true
+
+        /** By member; who has none gets the app's own (RF-SAU-TREINO-019 C03). */
+        val trainingDefaults = mutableMapOf<String, TrainingDefaults>()
 
         /** A Lia com a conta vinculada de dependente (RF-IDF-MEMBRO-005) é quem está no app. */
         fun signInAsLinkedDependent() {
@@ -368,5 +372,23 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
         }
         state.users.remove(user.userId)
         Unit
+    }
+
+    override suspend fun getTrainingDefaults(familyId: String, memberId: String) = run {
+        val f = familyOf(familyId)
+        val viewer = viewerIn(f)
+        memberOf(f, memberId)
+        if (viewer.kind == MemberKind.Dependent && viewer.memberId != memberId) fail(MfpError.Forbidden("not-allowed"))
+        state.trainingDefaults[memberId] ?: TrainingDefaults(sets = 3, reps = 12, durationSeconds = 60, restSeconds = 90)
+    }
+
+    /** RN-SAU-TREINO-019: one's own, or a dependent's by a guardian; the dependent only reads. */
+    override suspend fun setTrainingDefaults(familyId: String, memberId: String, defaults: TrainingDefaults) = run {
+        val f = familyOf(familyId)
+        val viewer = viewerIn(f)
+        val target = memberOf(f, memberId)
+        if (viewer.kind == MemberKind.Dependent) fail(MfpError.Forbidden("dependent-not-allowed"))
+        if (viewer.memberId != memberId && target.kind != MemberKind.Dependent) fail(MfpError.Forbidden("own-training-defaults-only"))
+        state.trainingDefaults[memberId] = defaults
     }
 }

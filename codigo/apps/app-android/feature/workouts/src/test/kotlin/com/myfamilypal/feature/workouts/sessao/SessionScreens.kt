@@ -5,6 +5,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.test.SemanticsNodeInteraction
@@ -24,6 +27,10 @@ import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseDetailRoute
+import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseDetailViewModel
+import com.myfamilypal.feature.workouts.application.ExerciseUseCases
+import com.myfamilypal.feature.workouts.application.WorkoutUseCases
 import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSessionScreen
 import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSessionViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSummaryScreen
@@ -65,8 +72,16 @@ class SessionScreens(private val compose: ComposeContentTestRule) {
     fun session(s: WorkoutSession) {
         vm = SessionVmHarness(w).vm
         vm.open(s)
-        show { WorkoutSessionScreen(vm) }
+        show { detail?.let { ExerciseDetailRoute(it, detailVm) } ?: WorkoutSessionScreen(vm) }
     }
+
+    private var detail by mutableStateOf<MfpRoute.ExerciseDetail?>(null)
+    private val detailVm by lazy {
+        ExerciseDetailViewModel(ExerciseUseCases(w.store.exercises, w.store.healthMembers), WorkoutUseCases(w.store.workoutRepository, w.store.exercises, w.store.healthMembers, w.store.sessionProbe, w.store.clock) { "id" })
+    }
+
+    /** The detail the session sent the person to, over it (after [session]). */
+    fun followToDetail() { val route = navigated.last() as MfpRoute.ExerciseDetail; compose.runOnIdle { detail = route }; compose.waitForIdle() }
 
     fun route(route: MfpRoute.WorkoutSession) {
         vm = SessionVmHarness(w).vm
@@ -91,6 +106,8 @@ class SessionScreens(private val compose: ComposeContentTestRule) {
     fun tap(t: String) { text(t).performClick(); compose.waitForIdle() }
     fun tapLabel(l: String) { label(l).performClick(); compose.waitForIdle() }
     fun type(field: String, value: String) { label(field).performTextReplacement(value); compose.waitForIdle() }
+    /** The second of the summary's clock. */
+    fun follow() { runBlocking { summary.tick() }; compose.waitForIdle() }
     fun advance(seconds: Long) { w.clock.advance(seconds); compose.runOnIdle { vm.tick() }; compose.waitForIdle() }
 
     /** The system keyboard, as the window insets tell it to the screen. */

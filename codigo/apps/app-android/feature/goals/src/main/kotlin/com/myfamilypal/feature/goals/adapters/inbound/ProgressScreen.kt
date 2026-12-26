@@ -382,8 +382,8 @@ private fun entryMeta(e: ProgressEntry, s: HealthSnapshot, goal: Goal?, count: I
     val loc = locale()
     val parts = mutableListOf(if (today) stringResource(R.string.progress_today, shortDate(e.date, loc)) else shortDate(e.date, loc))
     if (e.authorId != e.memberId) {
-        parts += if (e.authorId == s.viewerId) stringResource(R.string.progress_recorded_by_you)
-        else stringResource(R.string.progress_recorded_by, s.member(e.authorId)?.name ?: "")
+        if (e.authorId == s.viewerId) parts += stringResource(R.string.progress_recorded_by_you)
+        else s.authorName(e.authorId)?.let { parts += stringResource(R.string.progress_recorded_by, it) }
     }
     if (e.source == EntrySource.EstimatedFromSkinfolds) parts += stringResource(R.string.progress_estimated_from_skinfolds)
     e.note?.let { parts += stringResource(R.string.health_note_ref, it) }
@@ -467,9 +467,9 @@ private fun EntrySheet(vm: ProgressViewModel, s: HealthSnapshot, sheet: Progress
         if (initial) {
             Text(stringResource(R.string.progress_start_entry_body, goal!!.title), style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp), color = MfpTheme.colors.textSecondary)
         } else {
-            val author = if (entry.authorId == s.viewerId) stringResource(R.string.health_you_lower) else s.member(entry.authorId)?.name ?: ""
+            val author = if (entry.authorId == s.viewerId) stringResource(R.string.health_you_lower) else s.authorName(entry.authorId)
             val time = DateTimeFormatter.ofPattern("H:mm", loc).format(entry.createdAt.atZone(ZoneId.systemDefault()))
-            Text(stringResource(R.string.progress_entry_meta, author, shortDate(entry.date, loc), time), style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp), color = MfpTheme.colors.textSecondary)
+            if (author != null) Text(stringResource(R.string.progress_entry_meta, author, shortDate(entry.date, loc), time), style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp), color = MfpTheme.colors.textSecondary)
         }
         MfpField(
             label = name,
