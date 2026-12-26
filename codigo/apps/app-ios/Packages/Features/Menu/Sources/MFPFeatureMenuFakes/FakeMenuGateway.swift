@@ -140,6 +140,9 @@ public struct FakeMenuState: Sendable {
     public var guideDismissed: Set<String>
     /// Warning codes each member closed, by menu; any change to the menu brings them back (RN-ALI-CARDAPIO-015).
     public var dismissedWarnings: [String: Set<String>] = [:]
+    /// The family's shopping list, and as it was before the last removal or clearing, which "Desfazer" brings back.
+    public var shopping: ShoppingList
+    public var shoppingBefore: ShoppingList?
     /// When set, every call fails with it (load error states).
     public var failWith: MenuError?
 
@@ -150,6 +153,7 @@ public struct FakeMenuState: Sendable {
         case .firstMenu: fakeMenuRecipes.filter { firstMenuRecipes.contains($0.recipeId) }
         default: fakeMenuRecipes
         }
+        shopping = persona == .emptyFamily || persona == .firstMenu ? ShoppingList() : fakeShoppingList
         withTargets = persona == .firstMenu ? ["guilherme"] : ["guilherme", "marina"]
         guideDismissed = persona == .emptyFamily ? ["guilherme"] : []
         menus = persona == .emptyFamily || persona == .firstMenu ? [:] : Dictionary(uniqueKeysWithValues: [
@@ -162,8 +166,8 @@ public struct FakeMenuState: Sendable {
 }
 
 public actor FakeMenuGateway: MenuGateway {
-    public private(set) var state: FakeMenuState
-    private let today = fakeMenuToday
+    public internal(set) var state: FakeMenuState
+    let today = fakeMenuToday
 
     public init(_ state: FakeMenuState = FakeMenuState()) { self.state = state }
 
@@ -172,16 +176,16 @@ public actor FakeMenuGateway: MenuGateway {
 
     private func isPast(_ weekStart: MenuDay) -> Bool { weekStart.adding(days: 6) < today.adding(days: -1) }
 
-    private func refuse(_ code: String) -> MenuError {
+    func refuse(_ code: String) -> MenuError {
         switch code {
         case "adult-required": MenuError(.forbidden, code)
-        case "menu-not-found", "meal-not-found", "recipe-not-found": MenuError(.notFound, code)
+        case "menu-not-found", "meal-not-found", "recipe-not-found", "shopping-item-not-found": MenuError(.notFound, code)
         case "menu-exists", "already-approved": MenuError(.conflict, code)
         default: MenuError(.validation, code)
         }
     }
 
-    private func check() throws { if let e = state.failWith { throw e } }
+    func check() throws { if let e = state.failWith { throw e } }
     private func adult() throws { if state.persona == .dependent { throw refuse("adult-required") } }
 
     private func find(_ menuId: String) throws -> WeeklyMenu {
@@ -264,6 +268,7 @@ public actor FakeMenuGateway: MenuGateway {
         var menu = try find(menuId)
         if menu.status == .approved { throw refuse("already-approved") }
         menu.status = .approved
+        menu.warnings.removeAll { $0.hasPrefix("targets-changed:") }  // the approved menu keeps its targets (RN-ALI-MACRO-009)
         save(menu)
     }
 

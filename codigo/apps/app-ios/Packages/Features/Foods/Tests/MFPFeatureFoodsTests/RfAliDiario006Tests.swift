@@ -1,4 +1,5 @@
 import Foundation
+import MFPNavigation
 import Testing
 @testable import MFPFeatureFoods
 @testable import MFPFeatureFoodsFakes
@@ -103,5 +104,45 @@ import Testing
         await w.gateway.update { $0.planned = ["guilherme": [FakeFoodsData.today: FakeFoodsData.plannedToday]] }
         await m.load()
         #expect(m.d.plannedMeals.contains { $0.meal == .dinner })
+    }
+
+    @Test("[RF-ALI-DIARIO-003] C05 em português, ponto seguido de três algarismos é milhar (DEC-2011)")
+    func thousandsTyped() {
+        T.portuguese = true
+        let read = ["1.500", "1.500,5", "1500", "1,5", "1.5", "1.50", "0.500", "1,500"].map(DiaryFmt.parseQuantity)
+        #expect(read == [1500, 1500.5, 1500, 1.5, 1.5, 1.5, 0.5, 1.5])
+        #expect(QuickCalories.number("1.200") == 1200)
+        #expect(FoodRules.parseDecimal("1.500", portuguese: true) == 1500)
+    }
+
+    @Test("[RF-ALI-DIARIO-003] C05 em inglês, vírgula seguida de três algarismos é milhar (DEC-2011)")
+    func thousandsTypedInEnglish() {
+        let read = ["1,500", "1,500.5", "1,5", "1.500", "0,500"].map { FoodRules.parseDecimal($0) }
+        #expect(read == [1500, 1500.5, 1.5, 1.5, 0.5])
+    }
+
+    @Test("[RF-ALI-DIARIO-006] C05 trocar por um item quase sem calorias - a quantidade sugerida é lida como foi escrita, e acima do limite pede outra")
+    func swapForAlmostNoCalories() async throws {
+        let w = FoodsWorld()
+        let m = await w.diary()
+        let plan = try #require(m.d.plannedMeals.first { $0.meal == .dinner })
+        func pick(_ kcalPerMl: Double) -> PlannedLog {
+            let log = PlannedLog(diary: m, meal: .dinner, plans: [plan])
+            log.pick(0, .init(kind: .food, id: "cafe", name: "Café", liquid: true, measures: [], kcalPer: ["milliliter": kcalPerMl]), measureId: "milliliter")
+            return log
+        }
+        // 1,500 mL keeps the calories: the field reads it back as 1500, not as 1.5.
+        let coffee = pick(plan.kcal / 1500)
+        #expect(coffee.lines[0].quantity == "1500")
+        #expect(coffee.qty(coffee.lines[0]) == 1500)
+        #expect(!coffee.invalid(coffee.lines[0]))
+        // 12,000 mL is above what the service takes, also when it is written in fl oz.
+        let water = pick(plan.kcal / 12_000)
+        #expect(water.invalid(water.lines[0]))
+        UnitsInUse.$override.withValue(.imperial) {
+            let ounces = pick(plan.kcal / 12_000)
+            #expect(DiaryFmt.parseQuantity(ounces.lines[0].quantity).map { $0 < 500 } == true)
+            #expect(ounces.invalid(ounces.lines[0]))
+        }
     }
 }

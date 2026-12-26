@@ -2029,6 +2029,94 @@
       "jornada": "19-produto-de-marca"
     },
     {
+      "rf": "RF-ALI-ALIMENTO-021",
+      "cenario": "C01",
+      "titulo": "Panela dividida em porções",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-021",
+      "cenario": "C01",
+      "titulo": "Panela dividida em porções",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-021",
+      "cenario": "C01",
+      "titulo": "Panela dividida em porções",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "25-porcoes-do-alimento-composto"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-021",
+      "cenario": "C02",
+      "titulo": "Registrar uma porção no diário",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-021",
+      "cenario": "C02",
+      "titulo": "Registrar uma porção no diário",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-021",
+      "cenario": "C02",
+      "titulo": "Registrar uma porção no diário",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "25-porcoes-do-alimento-composto"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-021",
+      "cenario": "C04",
+      "titulo": "Mudar as porções de um alimento que já existe",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-021",
+      "cenario": "C04",
+      "titulo": "Mudar as porções de um alimento que já existe",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-021",
+      "cenario": "C04",
+      "titulo": "Mudar as porções de um alimento que já existe",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "25-porcoes-do-alimento-composto"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-021",
+      "cenario": "C05",
+      "titulo": "Número de porções inválido",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-021",
+      "cenario": "C05",
+      "titulo": "Número de porções inválido",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-021",
+      "cenario": "C05",
+      "titulo": "Número de porções inválido",
+      "plataforma": "web",
+      "situacao": "coberto",
+      "jornada": "25-porcoes-do-alimento-composto"
+    },
+    {
       "rf": "RF-ALI-RECEITA-001",
       "cenario": "C01",
       "titulo": "Lista com filtro",

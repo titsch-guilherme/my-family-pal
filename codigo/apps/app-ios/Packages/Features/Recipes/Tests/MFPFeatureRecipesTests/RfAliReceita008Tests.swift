@@ -33,4 +33,16 @@ import Testing
         #expect(options.contains("onça (28,35 g)"))
         #expect(!options.contains { $0.contains("colher de sopa") })
     }
+
+    @Test("[RF-ALI-RECEITA-008] abrir um ingrediente de 1.500 g e salvar mantém 1.500 g")
+    func largeQuantityIsKept() async throws {
+        var typed = try #require(try await quantityOf("aveia", "Aveia em flocos").quantity)
+        typed.measureId = "gram"
+        typed.text = "1.500"
+        let ingredient = try #require(typed.ingredient)
+        #expect(ingredient.quantity == 1500)
+        let opened = IngredientQuantity(food: typed.food, editing: ingredient)
+        #expect(opened.quantity == 1500)
+        #expect(opened.ingredient == ingredient)
+    }
 }

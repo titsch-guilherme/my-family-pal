@@ -1,4 +1,5 @@
-import { TeamRefusal, type OperatorTeam, type TeamMember } from '../../domain/team.ts';
+import { ActionRefusal } from '../../domain/sensitive-action.ts';
+import type { OperatorTeam, TeamMember } from '../../domain/team.ts';
 
 const HOUR_MS = 60 * 60_000;
 /** The last time the clock showed this hour: today, or yesterday while it is still to come. */
@@ -38,7 +39,7 @@ export function createFakeOperatorTeam(): OperatorTeam {
   ];
   const change = (id: string, over: Partial<TeamMember>) => {
     members = members.map((m) => (m.id === id ? { ...m, ...over } : m));
-    if (!members.some((m) => m.status === 'active' && m.roles.includes('platform-admin'))) throw new TeamRefusal('last-admin');
+    if (!members.some((m) => m.status === 'active' && m.roles.includes('platform-admin'))) throw new ActionRefusal('last-admin');
   };
   return {
     list: async () => members,

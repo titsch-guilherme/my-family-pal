@@ -58,11 +58,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Edição propaga para receitas | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-006.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Edição propaga para receitas | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento006Test.kt` | Local (JVM, Gradle) | E2 | passou |
-| C01 Edição propaga para receitas | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento006Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Edição propaga para receitas | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento006Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C01 Edição propaga para receitas | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-006.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Item do catálogo base | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-006.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Item do catálogo base | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento006Test.kt` | Local (JVM, Gradle) | E2 | passou |
-| C02 Item do catálogo base | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento006Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Item do catálogo base | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento006Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C02 Item do catálogo base | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-006.test.tsx` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
@@ -73,6 +73,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-13 | `eba8eb4e` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E3 | 2026-12-25 | `c832f59f2` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#751; o formulário preenche no máximo duas casas (DEC-2011); pacote `Foods` do app-ios 192 de 192 |
+| E4 | 2026-12-25 | `e373f1814` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#751; com a main depois dos PRs 752 e 756; folha de ações como no protótipo; pacote `Foods` do app-ios 198 de 198 |
 
 ## 3. RNF verificados junto
 
