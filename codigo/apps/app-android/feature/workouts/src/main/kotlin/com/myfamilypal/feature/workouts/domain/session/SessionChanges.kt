@@ -28,16 +28,18 @@ data class SessionChanges(
         }
 
         fun of(s: WorkoutSession): SessionChanges {
-            val enters = s.exercises.filter { nameInWorkout(it) == it.item.name }
+            // An exercise that gave its place to another, with its sets done, does not go to the workout.
+            val taken = SessionRules.inWorkout(s.exercises)
+            val enters = taken.filter { nameInWorkout(it) == it.item.name }
             return SessionChanges(
                 swaps = enters.mapNotNull { e -> e.swappedFrom?.let { Swap(it, e.item.name) } },
                 rests = enters.filter { it.restChanged }.map { Rest(it.item.name, it.item.restSeconds) },
                 supersets = if (!s.regrouped) emptyList() else s.exercises.indices.mapNotNull { i ->
                     val block = SessionRules.blockOf(s, i)
-                    if (block.first() != i) null else block.mapNotNull { nameInWorkout(s.exercises[it]) }.takeIf { it.size > 1 }
+                    if (block.first() != i) null else block.map { s.exercises[it] }.filter { it in taken }.mapNotNull(::nameInWorkout).takeIf { it.size > 1 }
                 },
                 regrouped = s.regrouped,
-                other = enters.any { it.origin == SessionOrigin.Added || it.setsChanged },
+                other = enters.any { e -> e.origin == SessionOrigin.Added || s.exercises.any { it.place == e.place && it.setsChanged } },
             )
         }
     }

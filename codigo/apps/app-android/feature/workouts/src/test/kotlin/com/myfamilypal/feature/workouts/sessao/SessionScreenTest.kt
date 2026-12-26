@@ -375,6 +375,21 @@ class SessionScreenTest {
     }
 
     @Test
+    fun `(RF-SAU-EXECUCAO-005) C09 Trocar com séries já feitas`() {
+        x.session(x.prepare { sessions.log(sessions.goTo(start(PULL1), 1), 1, 0) })
+        x.tapLabel("Mais ações do exercício")
+        x.tap("Trocar só hoje")
+        val plank = x.w.store.exercise("plank")!!
+        compose.runOnIdle { x.vm.pick(plank) }
+        compose.waitForIdle()
+        x.sees(plank.name)
+        val (old, new) = x.current.exercises.slice(1..2)
+        assertEquals("barbell-bent-over-row" to 1, old.item.exerciseId to old.doneSets)
+        assertEquals("plank" to 2, new.item.exerciseId to new.sets.size)
+        x.sees("Exercício 3 de ${x.current.exercises.size}")
+    }
+
+    @Test
     fun `(RF-SAU-EXECUCAO-005) C03 Adicionar exercício na hora`() {
         openedPullover()
         x.tapLabel("Mais ações do exercício")

@@ -276,7 +276,7 @@ class SessionUseCases(
     suspend fun swap(s: WorkoutSession, exercise: Int, replacement: Exercise): WorkoutSession {
         val old = s.exercises[exercise].item
         val item = Workouts.swap(old, replacement)
-        return update(s) { SessionRules.swap(it, exercise, item, histories[s.id to replacement.id].orEmpty(), now()) }
+        return update(s) { SessionRules.swap(it, exercise, item, ids.newId(), histories[s.id to replacement.id].orEmpty(), now()) }
     }
 
     /** "Adicionar exercício" (after the current one; the first one of a free workout), with 3 sets. */
