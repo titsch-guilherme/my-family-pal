@@ -941,6 +941,17 @@ class ArquivoGeradoTest(unittest.TestCase):
                     Path(pasta, "a.ts").write_text(texto, encoding="utf-8")
                     self.assertEqual(ad.arquivo_gerado("a.ts", "HEAD"), gerado)
 
+    def test_a_binary_file_that_moved_is_read_from_the_base_without_failing(self):
+        with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta):
+            def git(*a):
+                subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", *a], cwd=pasta, check=True, capture_output=True)
+            git("init", "-q")
+            Path(pasta, "a.wav").write_bytes(b"RIFF\xbc\x00\xff")
+            git("add", "a.wav")
+            git("commit", "-qm", "sound")
+            Path(pasta, "a.wav").unlink()
+            self.assertFalse(ad.arquivo_gerado("a.wav", "HEAD"))
+
 
 class FaltaDeclararTest(unittest.TestCase):
     MAPA = {RF_A: "01-x/sobre"}

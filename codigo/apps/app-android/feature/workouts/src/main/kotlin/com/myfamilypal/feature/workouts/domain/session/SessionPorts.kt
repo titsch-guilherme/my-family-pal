@@ -83,6 +83,12 @@ interface RestAlerts {
      */
     fun countdown()
 
+    /**
+     * What the sound of the last 3 s announced will not end then: the rest was skipped, adjusted or paused, or the clock of
+     * the set was stopped (RN-SAU-EXECUCAO-013). The sound stops, and the notice of the end goes away.
+     */
+    fun silence()
+
     /** The rest reached zero with the app open: the device vibrates (RN-SAU-EXECUCAO-005). */
     fun restFinished()
 

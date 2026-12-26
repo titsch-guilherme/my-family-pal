@@ -30,6 +30,7 @@ import com.myfamilypal.feature.workouts.domain.session.SessionRest
 import com.myfamilypal.feature.workouts.domain.session.SessionRules
 import com.myfamilypal.feature.workouts.domain.session.SessionSet
 import com.myfamilypal.feature.workouts.domain.session.SetTimers
+import com.myfamilypal.feature.workouts.domain.session.TimerCue
 import com.myfamilypal.feature.workouts.domain.session.TimerPhase
 import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
 import java.time.Clock
@@ -198,7 +199,15 @@ class SessionUseCases(
             next.rest != null && (next.rest != session.rest || next.timer != session.timer) -> alerts.restStarted(next, next.rest)
             next.rest == null && session.rest != null -> alerts.restCleared()
         }
+        val now = now()
+        if (!endings(next, now).containsAll(endings(session, now))) alerts.silence()
         return next
+    }
+
+    /** What is in its last 3 s, with the sound playing. What got to zero by itself is not here: its sound goes to the end. */
+    private fun endings(s: WorkoutSession, now: Instant): Set<Any> = buildSet {
+        s.rest?.takeIf { it.paused == null && it.remainingSeconds(now) in 1..3 }?.let { add(it.endsAt) }
+        s.timer?.let { timer -> SetTimers.cue(timer, now)?.takeIf { it.kind == TimerCue.Kind.Ending }?.let { add(timer.exercise to it.id) } }
     }
 
     suspend fun log(s: WorkoutSession, exercise: Int, set: Int) =
