@@ -144,10 +144,12 @@ public struct MfpMacroSplit: View {
         // most a small shrink; with a large font the legend goes below the donut and, if it still does not fit, the
         // numbers go below the name. No name is cut or breaks in the middle of the word.
         ViewThatFits(in: .horizontal) {
-            // Beside the donut, the name in 14 pt or, in a narrow column, a little smaller, down to 11 pt (review of PR 812);
-            // narrower than that, the legend goes below. Discrete sizes keep the ideal width exact, so the full size wins
-            // whenever it fits.
+            // Beside the donut, the name in 14 pt or, in a narrow column, a little smaller (down to 9 pt, as the prototype
+            // squeezes "Carboidrato" in the recipe detail; a floor of 11 pt waits for a prototype round). Discrete sizes keep
+            // the ideal width exact, so the full size wins whenever it fits.
             ForEach(Self.nameSizes, id: \.self) { size in HStack(spacing: MfpSpace.s4) { donut; legend(nameSize: size) } }
+            // The narrowest card (meta in the side column at large sizes): the numbers shrink too and the gaps close.
+            HStack(spacing: MfpSpace.s3) { donut; legend(nameSize: 9, numberSize: 11, gap: MfpSpace.s2) }
             VStack(alignment: .leading, spacing: MfpSpace.s3) { donut; legend(nameSize: 14) }
             VStack(alignment: .leading, spacing: MfpSpace.s3) { donut; legendInTwoLines }
         }
@@ -189,20 +191,20 @@ public struct MfpMacroSplit: View {
         }
     }
 
-    private func numbers(_ r: MfpMacroSplitRow) -> some View {
-        HStack(spacing: MfpSpace.s3) {
-            Text(r.percentText).font(sans(14, .medium)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-            Text(r.amount).font(sans(14, .medium)).monospacedDigit().foregroundStyle(MfpColor.textSecondary)
+    private func numbers(_ r: MfpMacroSplitRow, size: CGFloat = 14, gap: CGFloat = MfpSpace.s3) -> some View {
+        HStack(spacing: gap) {
+            Text(r.percentText).font(sans(size, .medium)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+            Text(r.amount).font(sans(size, .medium)).monospacedDigit().foregroundStyle(MfpColor.textSecondary)
         }
         .fixedSize()
     }
 
-    private func legend(nameSize: CGFloat) -> some View {
+    private func legend(nameSize: CGFloat, numberSize: CGFloat = 14, gap: CGFloat = MfpSpace.s3) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             ForEach(rows, id: \.self) { r in
-                HStack(spacing: MfpSpace.s3) {
+                HStack(spacing: gap) {
                     name(r, size: nameSize).frame(maxWidth: .infinity, alignment: .leading)
-                    numbers(r)
+                    numbers(r, size: numberSize, gap: gap)
                 }
             }
         }
@@ -221,7 +223,7 @@ public struct MfpMacroSplit: View {
         .accessibilityHidden(true)
     }
 
-    static let nameSizes: [CGFloat] = [14, 13, 12, 11]
+    static let nameSizes: [CGFloat] = [14, 13, 12, 11, 10, 9]
 
     private func percent(_ kind: MfpMacroBar.Kind) -> Double { Double(rows.first { $0.kind == kind }?.percent ?? 0) }
 }
