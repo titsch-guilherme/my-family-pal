@@ -79,8 +79,8 @@
       "descricao": "Atualizando com conexão: só o indicador no topo, sem texto",
       "roteiro": "dados-atualizando",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:56:16",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:39:55",
       "origem": "roborazzi"
     },
     {
@@ -100,8 +100,8 @@
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:56:16",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:39:55",
       "origem": "roborazzi"
     },
     {
@@ -141,8 +141,8 @@
       "descricao": "Primeira vez no aparelho: o esqueleto da lista de membros; a captura sai com \"reduzir movimento\" ligado, para o brilho não mudar a imagem",
       "roteiro": "dados-primeira-vez",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:56:16",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:39:55",
       "origem": "roborazzi"
     },
     {
@@ -163,8 +163,8 @@
       "descricao": "Primeira vez no aparelho: o esqueleto da lista de membros; a captura sai com \"reduzir movimento\" ligado, para o brilho não mudar a imagem",
       "roteiro": "dados-primeira-vez",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:56:16",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:39:55",
       "origem": "roborazzi"
     },
     {
@@ -186,8 +186,8 @@
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:56:16",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:39:55",
       "origem": "roborazzi"
     },
     {

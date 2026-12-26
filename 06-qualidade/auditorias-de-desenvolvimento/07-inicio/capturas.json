@@ -18,8 +18,8 @@
       "descricao": "\"Peça algo ao assistente…\" abriu o Assistente, marcado na navegação e com o foco no campo de mensagem (a chegada é da tela Assistente, do módulo 04; no Android ela ainda é a provisória)",
       "roteiro": "painel-abrir-assistente",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:56:16",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:39:55",
       "origem": "roborazzi"
     },
     {
@@ -39,8 +39,8 @@
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-acao-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -60,8 +60,8 @@
       "descricao": "Sem conexão, tocar em \"Gerar cardápio\": aviso de ação indisponível (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-acao-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -81,8 +81,8 @@
       "descricao": "21:30: \"Acima +150 kcal\", sem vermelho",
       "roteiro": "painel-acima-da-meta",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -102,8 +102,8 @@
       "descricao": "21:30: \"Acima +150 kcal\", sem vermelho",
       "roteiro": "painel-acima-da-meta",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -165,8 +165,8 @@
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -228,8 +228,8 @@
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -291,8 +291,8 @@
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -354,8 +354,8 @@
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -417,8 +417,8 @@
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -480,8 +480,8 @@
       "descricao": "19:30: dia em andamento, convite no topo da pilha",
       "roteiro": "painel-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -501,8 +501,8 @@
       "descricao": "Mais destinos do que cabem na barra e nenhum atalho escolhido: os que estão em \"Mais\" viram atalhos (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-atalhos-padrao",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -522,8 +522,8 @@
       "descricao": "Mais destinos do que cabem na barra e nenhum atalho escolhido: os que estão em \"Mais\" viram atalhos (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-atalhos-padrao",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -543,8 +543,8 @@
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-aviso-dispensado",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -564,8 +564,8 @@
       "descricao": "Depois de dispensar o convite: o aviso do cardápio sobe (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-aviso-dispensado",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -585,8 +585,8 @@
       "descricao": "O aviso do rascunho foi dispensado e não volta na abertura seguinte (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-aviso-nao-volta",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -606,8 +606,8 @@
       "descricao": "O aviso do rascunho foi dispensado e não volta na abertura seguinte (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-aviso-nao-volta",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -627,8 +627,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "painel-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -648,8 +648,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "painel-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -669,8 +669,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "painel-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -690,8 +690,8 @@
       "descricao": "Primeira abertura: espaços reservados",
       "roteiro": "painel-carregando",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -713,8 +713,8 @@
       "descricao": "Atalhos escolhidos: Receitas e Medidas (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-com-atalhos",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -736,8 +736,8 @@
       "descricao": "Atalhos escolhidos: Receitas e Medidas (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-com-atalhos",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -759,8 +759,8 @@
       "descricao": "Atalhos escolhidos: Receitas e Medidas (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-com-atalhos",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -782,8 +782,8 @@
       "descricao": "Atalhos escolhidos: Receitas e Medidas (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-com-atalhos",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -804,8 +804,8 @@
       "descricao": "O convite foi reenviado: só o rascunho do cardápio pede ação (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-convite-resolvido",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -826,8 +826,8 @@
       "descricao": "O convite foi reenviado: só o rascunho do cardápio pede ação (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-convite-resolvido",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -847,8 +847,8 @@
       "descricao": "23:00 no web e 3:00 no Android: ainda é noite (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-de-madrugada",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -868,8 +868,8 @@
       "descricao": "23:00 no web e 3:00 no Android: ainda é noite (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-de-madrugada",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -889,8 +889,8 @@
       "descricao": "9:00 em Lisboa, 4:00 em Nova York: \"Bom dia\" (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-em-lisboa",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -910,8 +910,8 @@
       "descricao": "9:00 em Lisboa, 4:00 em Nova York: \"Bom dia\" (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-em-lisboa",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -935,8 +935,8 @@
       "descricao": "Saúde fora do ar: erro nos widgets de saúde, no Dia completo e na Sequência",
       "roteiro": "painel-erro-saude",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -960,8 +960,8 @@
       "descricao": "Saúde fora do ar: erro nos widgets de saúde, no Dia completo e na Sequência",
       "roteiro": "painel-erro-saude",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -985,8 +985,8 @@
       "descricao": "Saúde fora do ar: erro nos widgets de saúde, no Dia completo e na Sequência",
       "roteiro": "painel-erro-saude",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1010,8 +1010,8 @@
       "descricao": "Saúde fora do ar: erro nos widgets de saúde, no Dia completo e na Sequência",
       "roteiro": "painel-erro-saude",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1036,8 +1036,8 @@
       "descricao": "21:30: dia completo de todos, com a comemoração",
       "roteiro": "painel-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1062,8 +1062,8 @@
       "descricao": "21:30: dia completo de todos, com a comemoração",
       "roteiro": "painel-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1088,8 +1088,8 @@
       "descricao": "21:30: dia completo de todos, com a comemoração",
       "roteiro": "painel-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1114,8 +1114,8 @@
       "descricao": "21:30: dia completo de todos, com a comemoração",
       "roteiro": "painel-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1140,8 +1140,8 @@
       "descricao": "21:30: dia completo de todos, com a comemoração",
       "roteiro": "painel-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1166,8 +1166,8 @@
       "descricao": "21:30: dia completo de todos, com a comemoração",
       "roteiro": "painel-feito",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1188,8 +1188,8 @@
       "descricao": "Guia na aba Alimentação: \"1 de 4 passos feitos\", \"4 de 7 receitas\"",
       "roteiro": "painel-guia-alimentacao",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1210,8 +1210,8 @@
       "descricao": "Guia na aba Alimentação: \"1 de 4 passos feitos\", \"4 de 7 receitas\"",
       "roteiro": "painel-guia-alimentacao",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1231,8 +1231,8 @@
       "descricao": "Marina, a outra administradora da mesma família, ainda vê o guia que Guilherme dispensou (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-guia-da-outra-administradora",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1252,8 +1252,8 @@
       "descricao": "Marina, a outra administradora da mesma família, ainda vê o guia que Guilherme dispensou (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-guia-da-outra-administradora",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1273,8 +1273,8 @@
       "descricao": "O guia foi dispensado e não volta; o aviso do cardápio aparece no lugar (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-guia-dispensado",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1294,8 +1294,8 @@
       "descricao": "O guia foi dispensado e não volta; o aviso do cardápio aparece no lugar (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-guia-dispensado",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1315,8 +1315,8 @@
       "descricao": "Guia na aba Saúde: treino e plano feitos",
       "roteiro": "painel-guia-saude",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1336,8 +1336,8 @@
       "descricao": "Guia na aba Saúde: treino e plano feitos",
       "roteiro": "painel-guia-saude",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1359,8 +1359,8 @@
       "descricao": "12:30: sem avisos e sem guia, com o cardápio aprovado (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-nada-pendente",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1382,8 +1382,8 @@
       "descricao": "12:30: sem avisos e sem guia, com o cardápio aprovado (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-nada-pendente",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1404,8 +1404,8 @@
       "descricao": "\"Sem conexão, mostrando dados de 18:42\"",
       "roteiro": "painel-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1426,8 +1426,8 @@
       "descricao": "\"Sem conexão, mostrando dados de 18:42\"",
       "roteiro": "painel-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1449,8 +1449,8 @@
       "descricao": "\"0 dias\" e \"Recorde: 12 dias\"",
       "roteiro": "painel-sequencia-zerada",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1472,8 +1472,8 @@
       "descricao": "\"0 dias\" e \"Recorde: 12 dias\"",
       "roteiro": "painel-sequencia-zerada",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1493,8 +1493,8 @@
       "descricao": "18:20: \"Em andamento\" e \"Voltar ao treino\"",
       "roteiro": "painel-treino-em-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1514,8 +1514,8 @@
       "descricao": "18:20: \"Em andamento\" e \"Voltar ao treino\"",
       "roteiro": "painel-treino-em-andamento",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1551,8 +1551,8 @@
       "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
       "roteiro": "painel-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1588,8 +1588,8 @@
       "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
       "roteiro": "painel-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1625,8 +1625,8 @@
       "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
       "roteiro": "painel-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1662,8 +1662,8 @@
       "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
       "roteiro": "painel-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1699,8 +1699,8 @@
       "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
       "roteiro": "painel-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1736,8 +1736,8 @@
       "descricao": "9:00: família nova, guia na aba Família, widgets vazios e sem o resumo do dia",
       "roteiro": "painel-vazio",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1757,8 +1757,8 @@
       "descricao": "Aberto às 11:59, passa das 12:00 e a saudação vira \"Boa tarde\" (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-virada-da-saudacao",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1778,8 +1778,8 @@
       "descricao": "Aberto às 11:59, passa das 12:00 e a saudação vira \"Boa tarde\" (o protótipo do painel não desenha este estado)",
       "roteiro": "painel-virada-da-saudacao",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:49:35",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:37:14",
       "origem": "roborazzi"
     },
     {
@@ -1799,8 +1799,8 @@
       "descricao": "Personalizar navegação: Receitas e Medidas marcadas como atalhos do Início",
       "roteiro": "personalizar-atalhos",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:56:16",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:39:55",
       "origem": "roborazzi"
     },
     {
@@ -1820,8 +1820,8 @@
       "descricao": "Quatro atalhos marcados: as outras opções indisponíveis",
       "roteiro": "personalizar-atalhos-limite",
       "dados": "app com adaptadores simulados",
-      "sha": "b732d8ad98",
-      "capturado_em": "2026-12-26T02:56:16",
+      "sha": "b56d052c32",
+      "capturado_em": "2026-12-26T03:39:55",
       "origem": "roborazzi"
     },
     {
