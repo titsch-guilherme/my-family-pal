@@ -12,6 +12,7 @@ import com.myfamilypal.feature.workouts.application.WorkoutsOverview
 import com.myfamilypal.feature.workouts.domain.ActiveSessionInfo
 import com.myfamilypal.feature.workouts.domain.CopyScope
 import com.myfamilypal.feature.workouts.domain.Exercise
+import com.myfamilypal.feature.workouts.adapters.fieldTime
 import com.myfamilypal.feature.workouts.domain.ExerciseVocabulary
 import com.myfamilypal.feature.workouts.domain.Plans
 import com.myfamilypal.feature.workouts.domain.QuickLogs
@@ -20,6 +21,7 @@ import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.WorkoutPlan
 import com.myfamilypal.feature.workouts.domain.Workouts
+import com.myfamilypal.feature.workouts.domain.session.SetTimers
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
@@ -299,7 +301,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         s.copy(overlay = setsOf(e))
     }
 
-    private fun setsOf(e: WorkoutExercise) = PlanOverlay.Sets(e.id, e.sets.map { it.loadKg?.let(::plain).orEmpty() }, e.sets.map { (it.reps ?: it.durationSeconds)?.toString().orEmpty() }, clock(e.restSeconds))
+    private fun setsOf(e: WorkoutExercise) = PlanOverlay.Sets(e.id, e.sets.map { it.loadKg?.let(::plain).orEmpty() }, e.sets.map { s -> s.reps?.toString() ?: s.durationSeconds?.let(::fieldTime).orEmpty() }, clock(e.restSeconds))
 
     /** Something in the sets sheet is not as the workout has it: a value, a set added or removed, the "apply" box (DEC-631). */
     fun setsChanged(o: PlanOverlay.Sets, e: WorkoutExercise): Boolean = setsOf(e) != o.copy(current = 0, focused = false, saving = false)
@@ -333,9 +335,9 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         if (o.saving) return
         val e = s.exercise(o.exerciseId) ?: return
         val day = s.day ?: return
-        val byDuration = e.sets.any { it.durationSeconds != null } && e.sets.none { it.reps != null }
+        val byDuration = e.timer != null || e.sets.any { it.durationSeconds != null } && e.sets.none { it.reps != null }
         val sets = o.reps.indices.map { i ->
-            val value = o.reps[i].trim().toIntOrNull()
+            val value = if (byDuration) SetTimers.parse(o.reps[i]) else o.reps[i].trim().toIntOrNull()
             SetTarget(reps = if (byDuration) null else value, durationSeconds = if (byDuration) value else null, loadKg = o.loads[i].replace(',', '.').trim().toDoubleOrNull()?.let { storedLoad(it) })
         }
         val rest = parseRest(o.rest) ?: e.restSeconds

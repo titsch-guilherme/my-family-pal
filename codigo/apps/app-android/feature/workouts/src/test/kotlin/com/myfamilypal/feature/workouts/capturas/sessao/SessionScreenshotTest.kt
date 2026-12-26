@@ -274,6 +274,11 @@ class SessionScreenshotTest(private val v: SessionVariant) {
             AndroidRestAlerts.channels(ctx)
             val ongoing = AndroidRestAlerts.ongoingNotification(ctx, o, now)
             val done = AndroidRestAlerts.restDoneNotification(ctx, o)
+            return shade(ctx, listOf(ongoing to 0xFFF4F2EC.toInt(), done to 0xFF2B3240.toInt()))
+        }
+
+        /** The notifications as the system draws them, one under the other over a dark background. */
+        private fun shade(ctx: Context, items: List<Pair<Notification, Int>>): SessionScreen {
             fun inflate(n: Notification, parent: FrameLayout): View =
                 Notification.Builder.recoverBuilder(ctx, n).createBigContentView()?.apply(ctx, parent) ?: View(ctx)
             return SessionScreen({
@@ -283,15 +288,40 @@ class SessionScreenshotTest(private val v: SessionVariant) {
                             LinearLayout(c).apply {
                                 orientation = LinearLayout.VERTICAL
                                 val holder = FrameLayout(c)
-                                addView(inflate(ongoing, holder).apply { setBackgroundColor(0xFFF4F2EC.toInt()) })
-                                addView(View(c), LinearLayout.LayoutParams(1, 48))
-                                addView(inflate(done, holder).apply { setBackgroundColor(0xFF2B3240.toInt()) })
+                                items.forEachIndexed { i, (n, color) ->
+                                    if (i > 0) addView(View(c), LinearLayout.LayoutParams(1, 48))
+                                    addView(inflate(n, holder).apply { setBackgroundColor(color) })
+                                }
                             }
                         },
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
             })
+        }
+
+        /**
+         * "Cardio e core" of the timed states, [elapsed] seconds after the start, with the exercises before [exercise]
+         * done and, when [clock] is given, the clock of its set 1 started that many seconds ago ("Prepare-se" included).
+         */
+        private suspend fun SessionWorld.timed(exercise: Int, elapsed: Long, clock: Long? = null): WorkoutSession {
+            SessionSeed.timed(store)
+            var s = start(SessionSeed.CARDIO_CORE)
+            this.clock.advance(elapsed - (clock ?: 0))
+            for (i in 0 until exercise) s = logAll(s, i)
+            s = sessions.goTo(s, exercise)
+            if (clock == null) return s
+            s = sessions.startTimer(s, exercise, s.exercises[exercise].sets[0].durationSeconds)
+            this.clock.advance(clock)
+            return s
+        }
+
+        /** The clock of a set on the notification of the session, outside the app (C11): 12:46 of 20:00. */
+        private fun timerNotification(w: SessionWorld): SessionScreen {
+            val ctx = RuntimeEnvironment.getApplication() as Context
+            val o = run { AndroidRestAlerts.of(w.timed(0, 12 * 60 + 54L, clock = 12 * 60 + 46L), null) }
+            AndroidRestAlerts.channels(ctx)
+            return shade(ctx, listOf(AndroidRestAlerts.ongoingNotification(ctx, o, w.clock.instant()) to 0xFFF4F2EC.toInt()))
         }
 
         private val all = SessionSize.entries
@@ -389,6 +419,17 @@ class SessionScreenshotTest(private val v: SessionVariant) {
                 SessionScreen({ WorkoutSessionScreen(vm) })
             }),
             SessionCase(listOf("RF-SAU-EXECUCAO-004"), "execucao-treino-segundo-plano", ::notifications),
+            // ExecucaoTreino · sets done by time (RF-SAU-EXECUCAO-016).
+            SessionCase(listOf("RF-SAU-EXECUCAO-016"), "execucao-treino-contagem", session { timed(1, ELAPSED) }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-016"), "execucao-treino-contagem-preparo", session { timed(1, ELAPSED, clock = 1) }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-016"), "execucao-treino-contagem-correndo", session { timed(1, ELAPSED, clock = 5 + 12) }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-016"), "execucao-treino-contagem-pausada", session { sessions.toggleTimer(timed(1, ELAPSED, clock = 5 + 12)) }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-016"), "execucao-treino-contagem-fim", session { sessions.tick(timed(1, ELAPSED, clock = 5 + 30 + 2)) }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-016"), "execucao-treino-contagem-lado", session { timed(2, ELAPSED, clock = 5 + 30 + 1) }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-016"), "execucao-treino-cronometro", session { timed(0, 8) }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-016"), "execucao-treino-cronometro-correndo", session { timed(0, 12 * 60 + 54L, clock = 12 * 60 + 46L) }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-016"), "execucao-treino-cronometro-alvo", session { timed(0, 23 * 60 + 49L, clock = 23 * 60 + 41L) }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-016"), "execucao-treino-tempo-segundo-plano", ::timerNotification),
             SessionCase(listOf("RF-SAU-EXECUCAO-005"), "execucao-treino-trocar-na-hora", session({ openPicker(swap = true) }) { afterFirstPulloverSet() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-005"), "execucao-treino-trocar-busca", session({ openPicker(swap = true); searchOther(); search("supino") }) { afterFirstPulloverSet() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-005"), "execucao-treino-adicionar-na-hora", session({ openPicker(swap = false); search("encolhimento") }) { afterFirstPulloverSet() }),

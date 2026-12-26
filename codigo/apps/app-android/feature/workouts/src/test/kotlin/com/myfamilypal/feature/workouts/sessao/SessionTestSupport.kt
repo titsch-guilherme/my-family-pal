@@ -40,6 +40,9 @@ class RecordingRestAlerts(var asked: Boolean = true) : RestAlerts {
     override fun restStarted(session: WorkoutSession, rest: RestState) { started += rest }
     override fun restCleared() { cleared++ }
     override fun countdown() { countdowns++ }
+    /** The clocks the notification was told of; null: none counting. */
+    val clocks = mutableListOf<com.myfamilypal.feature.workouts.domain.session.SetTimer?>()
+    override fun timerChanged(session: WorkoutSession) { clocks += session.timer }
     var finished = 0
     override fun restFinished() { finished++ }
     val pauses = mutableListOf<Boolean>()

@@ -30,6 +30,7 @@ import com.myfamilypal.feature.workouts.domain.LoggedSet
 import com.myfamilypal.feature.workouts.domain.PlanModel
 import com.myfamilypal.feature.workouts.domain.QuickLog
 import com.myfamilypal.feature.workouts.domain.SetTarget
+import com.myfamilypal.feature.workouts.domain.TimerMode
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.WorkoutPlan
@@ -199,6 +200,7 @@ class HttpHealthStore(
             createdBy = createdBy,
             curated = local?.curated ?: false,
             perSide = local?.perSide ?: false,
+            timerMode = TimerMode.ofKey(timerMode),
         )
     }
 
@@ -254,10 +256,11 @@ class HttpHealthStore(
                 put("secondaryMuscles", JsonArray(draft.secondaryMuscles.map(::JsonPrimitive)))
                 put("equipment", draft.equipment)
                 put("logType", draft.logType.key)
+                draft.timerMode?.let { put("timerMode", it.key) }
                 draft.duplicatedFrom?.let { put("duplicatedFrom", it) }
             }
             send("CreateCustomExercise", body).map { a ->
-                Exercise(a.aggregateId.orEmpty(), ExerciseOrigin.Family, draft.name.trim(), draft.primaryMuscles, draft.secondaryMuscles, draft.equipment, draft.logType, createdBy = viewerId, duplicatedFrom = draft.duplicatedFrom)
+                Exercise(a.aggregateId.orEmpty(), ExerciseOrigin.Family, draft.name.trim(), draft.primaryMuscles, draft.secondaryMuscles, draft.equipment, draft.logType, createdBy = viewerId, duplicatedFrom = draft.duplicatedFrom, timerMode = draft.timerMode)
                     .also { family[it.id] = it }
             }
         }
@@ -271,11 +274,12 @@ class HttpHealthStore(
                 put("secondaryMuscles", JsonArray(draft.secondaryMuscles.map(::JsonPrimitive)))
                 put("equipment", draft.equipment)
                 put("logType", draft.logType.key)
+                draft.timerMode?.let { put("timerMode", it.key) }
             }
             send("UpdateCustomExercise", body).map {
                 val before = family[exerciseId]
                 (before ?: Exercise(exerciseId, ExerciseOrigin.Family, draft.name, draft.primaryMuscles, draft.secondaryMuscles, draft.equipment, draft.logType))
-                    .copy(name = draft.name.trim(), primaryMuscles = draft.primaryMuscles, secondaryMuscles = draft.secondaryMuscles, equipment = draft.equipment, logType = draft.logType)
+                    .copy(name = draft.name.trim(), primaryMuscles = draft.primaryMuscles, secondaryMuscles = draft.secondaryMuscles, equipment = draft.equipment, logType = draft.logType, timerMode = draft.timerMode)
                     .also { family[exerciseId] = it }
             }
         }
@@ -323,6 +327,8 @@ class HttpHealthStore(
                     restSeconds = x.restSeconds,
                     supersetGroup = x.supersetGroup,
                     note = x.note,
+                    timerMode = TimerMode.ofKey(x.timerMode),
+                    perSide = e?.perSide ?: false,
                 )
             },
             manualMinutes = if (estimatedMinutesSource == "manual") estimatedMinutes else null,
@@ -564,6 +570,7 @@ internal data class ExerciseDto(
     val secondaryMuscles: List<String> = emptyList(),
     val equipment: String,
     val logType: String,
+    val timerMode: String? = null,
     val steps: List<String>? = null,
     val status: String = "active",
     val createdBy: String? = null,
@@ -609,6 +616,7 @@ internal data class WorkoutExerciseDto(
     val exerciseName: String,
     val logType: String,
     val equipment: String,
+    val timerMode: String? = null,
 )
 
 @Serializable
