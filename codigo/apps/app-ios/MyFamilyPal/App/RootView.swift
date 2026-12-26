@@ -160,7 +160,8 @@ struct RootView: View {
         case .health where router.section(of: .health) == .workouts:
             // Treinos desenha a própria TopBar (sobretítulo "Saúde", biblioteca) com o seletor de seção abaixo dela.
             NavigationStack {
-                dependencies.workouts.makeRootView(sectionNav: AnyView(healthSections), onDepthChange: { router.workoutsDeep = $0 })
+                dependencies.workouts.makeRootView(sectionNav: AnyView(healthSections), savedSession: router.savedWorkout,
+                                                   onSavedSessionClosed: { router.closeSavedWorkout(back: $0) }, onDepthChange: { router.workoutsDeep = $0 })
                     .toolbar(.hidden, for: .navigationBar)
             }
         case .health where [.goals, .measurements].contains(router.section(of: .health)):

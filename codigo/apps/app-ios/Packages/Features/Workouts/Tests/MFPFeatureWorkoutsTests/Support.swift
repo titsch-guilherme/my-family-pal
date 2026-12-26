@@ -79,6 +79,13 @@ struct World {
 }
 
 /// Exercício do catálogo do serviço semente.
+/// A saved workout as the assistant leaves it: the numbers of a finished session, and what it can still take to the workout.
+func savedSession(of s: WorkoutSession, id: String = "s-saved", workoutName: String?, changes: SavedChanges? = nil, canSaveAsWorkout: Bool = false) -> SavedSession {
+    let end = s.endedAt ?? s.startedAt
+    return SavedSession(id: id, memberId: s.memberId, workoutName: workoutName, performedAt: s.startedAt, summary: SessionSummary(s, endedAt: end),
+                        changes: changes, canSaveAsWorkout: canSaveAsWorkout)
+}
+
 func ex(_ id: String) -> Exercise { FakeWorkoutsGateway.exercises.first { $0.id == id }! }
 
 func at(_ month: Int, _ day: Int, _ hour: Int = 9, _ minute: Int = 0) -> Date { FakeWorkoutsGateway.at(month, day, hour, minute) }

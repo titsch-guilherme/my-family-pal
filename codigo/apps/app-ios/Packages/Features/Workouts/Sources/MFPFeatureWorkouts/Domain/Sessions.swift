@@ -482,6 +482,14 @@ public struct SessionSummary: Sendable, Equatable {
     public let secondary: Set<MuscleGroup>
     public let exercises: [ExerciseRow]
 
+    /// O resumo que o serviço guardou de um treino salvo (RF-SAU-EXECUCAO-017).
+    public init(durationMinutes: Int, volumeKg: Double, sets: Int, primary: Set<MuscleGroup>, secondary: Set<MuscleGroup>, exercises done: [SessionExercise]) {
+        self.durationMinutes = durationMinutes; self.volumeKg = volumeKg; self.sets = sets
+        self.primary = primary; self.secondary = secondary
+        records = done.reduce(0) { $0 + $1.sets.filter(\.record).count }
+        exercises = Self.rows(done)
+    }
+
     public init(_ s: WorkoutSession, endedAt: Date) {
         // O tempo em pausa não entra na duração (RN-SAU-EXECUCAO-014).
         durationMinutes = max(0, Int((SessionPause.elapsed(s, at: endedAt) / 60).rounded()))
@@ -492,7 +500,12 @@ public struct SessionSummary: Sendable, Equatable {
         let p = Set(worked.flatMap(\.exercise.primary))
         primary = p
         secondary = Set(worked.flatMap(\.exercise.secondary)).subtracting(p)
-        exercises = worked.map { ex in
+        exercises = Self.rows(worked)
+    }
+
+    /// Só os exercícios com série feita, e só as séries feitas.
+    private static func rows(_ exercises: [SessionExercise]) -> [ExerciseRow] {
+        exercises.filter { $0.doneCount > 0 }.map { ex in
             ExerciseRow(exercise: ex, rows: ex.sets.enumerated().filter(\.element.done).map { i, set in
                 Row(index: i, set: set, oneRepMax: ex.exercise.logType.hasLoad ? OneRepMax.estimate(loadKg: set.value.loadKg, reps: set.value.reps) : nil)
             })

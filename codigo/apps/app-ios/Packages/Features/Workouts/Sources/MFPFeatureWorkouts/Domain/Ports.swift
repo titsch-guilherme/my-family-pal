@@ -75,6 +75,10 @@ public protocol WorkoutsGateway: Sendable {
     /// do plano e o treino criado com "salvar como novo", como o serviço respondeu.
     @discardableResult func finishSession(_ s: WorkoutSession, options: SaveOptions) async throws -> SessionFinish
     func discardSession(id: String) async throws
+    /// O resumo de um treino já salvo (RF-SAU-EXECUCAO-017).
+    func savedSession(id: String) async throws -> SavedSession
+    /// Leva para o treino as mudanças de uma sessão salva; `key` é a mesma ao repetir um pedido que falhou.
+    func takeToWorkout(sessionId: String, options: SaveOptions, key: String) async throws -> SavedTake
 }
 
 /// Resposta do FinishWorkoutSession: `nextWorkoutId` nulo sem plano ativo; `createdWorkoutId` só com "salvar como novo".

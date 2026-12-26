@@ -34,6 +34,8 @@ public enum WorkoutsScreen: Equatable, Sendable {
     case history(String)
     case session
     case summary
+    /// Resumo de um treino já salvo, pelo id da sessão (RF-SAU-EXECUCAO-017).
+    case savedSummary(String)
     /// "Editar treino" do treino `id` (RF-SAU-TREINO-004).
     case editWorkout(String)
 }

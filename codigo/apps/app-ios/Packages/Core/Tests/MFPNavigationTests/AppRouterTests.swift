@@ -98,6 +98,20 @@ import Testing
         #expect(r.nutritionEntries == stack + 1)
     }
 
+    @Test("[RF-SAU-EXECUCAO-017] C01 \"Abrir resumo\" opens the saved workout in Treinos, and back returns to the assistant")
+    func savedWorkoutSummary() {
+        let r = router()
+        r.go(to: .assistant)
+        r.go(to: .savedWorkoutSummary(sessionId: "s-1"))
+        #expect(r.selectedTab == .health && r.section(of: .health) == .workouts && r.savedWorkout == "s-1")
+        r.closeSavedWorkout(back: true)
+        #expect(r.selectedTab == .assistant && r.savedWorkout == nil)
+        // Closed by another way, the person stays where they are.
+        r.go(to: .savedWorkoutSummary(sessionId: "s-2"))
+        r.closeSavedWorkout(back: false)
+        #expect(r.selectedTab == .health && r.savedWorkout == nil)
+    }
+
     @Test("[RF-APP-NAV-005] C01 entry screens without navigation")
     func entryHidesNavigation() {
         let r = router()

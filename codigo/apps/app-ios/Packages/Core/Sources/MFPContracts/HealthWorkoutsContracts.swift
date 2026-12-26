@@ -10,6 +10,7 @@ public enum HealthWorkoutsContracts {
     public static let searchExercisesPath = q("SearchExercises")
     public static let getExercisePath = q("GetExercise")
     public static let getExerciseHistoryPath = q("GetExerciseHistory")
+    public static let getWorkoutSessionSummaryPath = q("GetWorkoutSessionSummary")
     public static let listWorkoutsPath = q("ListWorkouts")
     public static let getWorkoutPath = q("GetWorkout")
     public static let getWorkoutPlanPath = q("GetWorkoutPlan")
@@ -25,6 +26,7 @@ public enum HealthWorkoutsContracts {
     public static let copyWorkoutPath = c("CopyWorkout")
     public static let finishWorkoutSessionPath = c("FinishWorkoutSession")
     public static let discardWorkoutSessionPath = c("DiscardWorkoutSession")
+    public static let updateWorkoutFromSessionPath = c("UpdateWorkoutFromSession")
 }
 
 /// Resultado de `QRY-GetTrainingDefaults` (`updatedAt` nulo: os padrões do app).
@@ -400,5 +402,49 @@ public struct FinishWorkoutSessionRequest: Codable, Equatable, Sendable {
         try c.encodeIfPresent(useTodayLoadsAsTargets, forKey: .useTodayLoadsAsTargets)
         try c.encodeIfPresent(saveAsNewWorkoutName, forKey: .saveAsNewWorkoutName); try c.encodeIfPresent(recordedBy, forKey: .recordedBy)
         try c.encodeIfPresent(pausedSeconds, forKey: .pausedSeconds)
+    }
+}
+
+/// Resultado de `QRY-GetWorkoutSessionSummary`: um treino já salvo (RF-SAU-EXECUCAO-017). `workoutChanges` falta quando não
+/// há o que levar para o treino, ou quando ele mudou depois da sessão.
+public struct WorkoutSessionSummaryResponse: Codable, Equatable, Sendable {
+    public struct Record: Codable, Equatable, Sendable {
+        public let exerciseId: String
+        public let kind: String
+    }
+    public struct Changes: Codable, Equatable, Sendable {
+        public struct Swap: Codable, Equatable, Sendable { public let from: String; public let to: String }
+        public struct Rest: Codable, Equatable, Sendable { public let exerciseName: String; public let restSeconds: Int }
+        public let swaps: [Swap]
+        public let rests: [Rest]
+        public let supersets: [[String]]
+        public let other: Bool
+        public let loadsDiffer: Bool
+    }
+    public let sessionId: String
+    public let memberId: String
+    public let workoutName: String?
+    public let performedAt: String
+    public let durationMinutes: Int
+    public let setCount: Int
+    public let volumeKg: Double
+    public let musclesPrimary: [String]
+    public let musclesSecondary: [String]
+    public let records: [Record]
+    public let exercises: [FinishSessionExerciseDTO]
+    public let workoutChanges: Changes?
+    public let canSaveAsWorkout: Bool?
+}
+
+/// Corpo de `CMD-UpdateWorkoutFromSession`: só vão as opções marcadas.
+public struct UpdateWorkoutFromSessionRequest: Codable, Equatable, Sendable {
+    public let familyId: String
+    public let sessionId: String
+    public let updateWorkout: Bool?
+    public let useTodayLoadsAsTargets: Bool?
+    public let saveAsNewWorkoutName: String?
+    public init(familyId: String, sessionId: String, updateWorkout: Bool?, useTodayLoadsAsTargets: Bool?, saveAsNewWorkoutName: String?) {
+        self.familyId = familyId; self.sessionId = sessionId; self.updateWorkout = updateWorkout
+        self.useTodayLoadsAsTargets = useTodayLoadsAsTargets; self.saveAsNewWorkoutName = saveAsNewWorkoutName
     }
 }

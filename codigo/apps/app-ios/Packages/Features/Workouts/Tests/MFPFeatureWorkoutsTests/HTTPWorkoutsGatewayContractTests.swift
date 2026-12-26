@@ -46,6 +46,7 @@ import Testing
             "/CopyWorkout": #"{"commandId":"c","status":"completed","aggregateId":"w-2","result":{"workoutIds":["w-2"],"planId":null}}"#,
             "/FinishWorkoutSession": #"{"commandId":"c","status":"completed","aggregateId":"s-1","result":{"nextWorkoutId":null,"createdWorkoutId":null}}"#,
             "/DiscardWorkoutSession": #"{"commandId":"c","status":"completed"}"#,
+            "/UpdateWorkoutFromSession": #"{"commandId":"c","status":"completed","aggregateId":"w-1","result":{"workoutId":"w-1","createdWorkoutId":null}}"#,
         ]
     }
 
@@ -79,6 +80,8 @@ import Testing
         _ = try await gw.finishSession(session, options: SaveOptions(updateWorkout: true, useTodayLoads: true))
         _ = try await gw.finishSession(session, options: SaveOptions(newWorkoutName: "Novo"))
         try await gw.discardSession(id: session.id)
+        _ = try await gw.takeToWorkout(sessionId: "s-1", options: SaveOptions(updateWorkout: true, useTodayLoads: true), key: "k-1")
+        _ = try await gw.takeToWorkout(sessionId: "s-1", options: SaveOptions(newWorkoutName: "Novo"), key: "k-2")
     }
 
     @Test("SetWorkoutPlan writes rest days and rest positions as workoutId null (required by the contract)")
@@ -105,7 +108,7 @@ import Testing
             checked.insert(name)
         }
         #expect(checked == ["CreateCustomExercise", "UpdateCustomExercise", "DeleteCustomExercise", "CreateWorkout", "UpdateWorkout",
-                            "DeleteWorkout", "SetWorkoutPlan", "CopyWorkout", "FinishWorkoutSession", "DiscardWorkoutSession"])
+                            "DeleteWorkout", "SetWorkoutPlan", "CopyWorkout", "FinishWorkoutSession", "DiscardWorkoutSession", "UpdateWorkoutFromSession"])
     }
 
     @Test("B3 B4 every health call of the workouts gateway carries X-Time-Zone; family calls don't")

@@ -82,6 +82,18 @@ public final class AppRouter: Navigator {
     /// seção), não ao trocar de destino, para não descartar a tela em uso (RN-APP-NAV-004).
     public private(set) var nutritionEntries = 0
 
+    /// The saved workout whose summary was asked for, and the destination that asked: "Voltar" returns there.
+    public private(set) var savedWorkout: String?
+    private var savedWorkoutOrigin: Tab?
+
+    /// The summary left the screen; with `back`, the person returns to where they opened it (the conversation).
+    public func closeSavedWorkout(back: Bool) {
+        guard savedWorkout != nil else { return }
+        savedWorkout = nil
+        if back, let origin = savedWorkoutOrigin, available.contains(origin) { selectedTab = origin }
+        savedWorkoutOrigin = nil
+    }
+
     /// Tela raiz do destino atual (a barra aparece só nela, RN-APP-NAV-006).
     public var atRoot: Bool {
         switch selectedTab {
@@ -143,6 +155,11 @@ public final class AppRouter: Navigator {
             }
             nutritionEntry = route
             nutritionEntries += 1
+        case .savedWorkoutSummary(let id):
+            if savedWorkout == nil { savedWorkoutOrigin = selectedTab }
+            savedWorkout = id
+            selectedTab = .health
+            sections[.health] = .workouts
         case .workouts, .goals, .measurements:
             selectedTab = .health
             sections[.health] = route
@@ -167,6 +184,7 @@ public final class AppRouter: Navigator {
     /// depois não herdar as de outro membro (DEC-034); elas continuam no serviço.
     public func sessionEnded() {
         familyPath = []
+        savedWorkout = nil; savedWorkoutOrigin = nil
         preferences.configure(nil, member: nil)
         DestinationMember.shared.memberId = nil
         DestinationBadges.shared.clearAll()
