@@ -56,6 +56,15 @@ public enum NutritionContracts {
     public static let getMenuSetupGuide = q("GetMenuSetupGuide")
     public static let dismissMenuSetupGuide = c("DismissMenuSetupGuide")
     public static let dismissMenuWarnings = c("DismissMenuWarnings")
+
+    public static let getShoppingList = q("GetShoppingList")
+    public static let prepareShoppingList = c("PrepareShoppingList")
+    public static let addShoppingItems = c("AddShoppingItems")
+    public static let updateShoppingItem = c("UpdateShoppingItem")
+    public static let setShoppingItemsChecked = c("SetShoppingItemsChecked")
+    public static let removeShoppingItem = c("RemoveShoppingItem")
+    public static let clearCheckedShoppingItems = c("ClearCheckedShoppingItems")
+    public static let restoreShoppingItems = c("RestoreShoppingItems")
 }
 
 // MARK: - Foods

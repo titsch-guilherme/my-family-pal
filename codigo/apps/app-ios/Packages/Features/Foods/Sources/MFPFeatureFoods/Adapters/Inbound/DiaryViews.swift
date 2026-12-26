@@ -434,7 +434,7 @@ struct EditEntryPage: View {
 
     init(model: DiaryModel, entry: DiaryEntry, who: String, close: @escaping () -> Void) {
         self.model = model; self.entry = entry; self.who = who; self.close = close
-        _quantity = State(initialValue: Fmt.num(FoodUnits.typedQuantity(entry.quantity ?? 1, entry.measureId), 2))
+        _quantity = State(initialValue: Fmt.typed(FoodUnits.typedQuantity(entry.quantity ?? 1, entry.measureId)))
         _measureId = State(initialValue: entry.measureId ?? "")
         _meal = State(initialValue: entry.meal)
     }
@@ -442,8 +442,8 @@ struct EditEntryPage: View {
     var body: some View {
         let hasQuantity = entry.kind != .quick
         // Typed in oz or fl oz for the plain measures in US (RN-ALI-ALIMENTO-011); untouched, as logged.
-        let untouched = quantity == Fmt.num(FoodUnits.typedQuantity(entry.quantity ?? 1, entry.measureId), 2) && measureId == (entry.measureId ?? "")
-        let q = untouched ? (entry.quantity ?? 1) : DiaryFmt.parseQuantity(quantity).map { FoodUnits.storedQuantity($0, measureId) }
+        let untouched = quantity == Fmt.typed(FoodUnits.typedQuantity(entry.quantity ?? 1, entry.measureId)) && measureId == (entry.measureId ?? "")
+        let q = untouched ? (entry.quantity ?? 1) : DiaryFmt.parseQuantity(quantity).flatMap { FoodUnits.storedQuantity($0, measureId) }
         let food = model.editFood.flatMap { entry.kind == .food && $0.foodId == entry.sourceId ? $0 : nil }
         let measures = food.map(DiaryFmt.recordableMeasures) ?? []
         let measure = measures.first { $0.measureId == measureId }

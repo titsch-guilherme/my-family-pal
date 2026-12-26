@@ -37,7 +37,7 @@ public actor HTTPMenuGateway: MenuGateway {
 
     /// A query waits for what this run wrote (ADR-0078): of `aggregateId`, when it has one; else, of the kinds of nutrition
     /// document it reads.
-    private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String], of aggregateId: String? = nil) async throws -> T {
+    func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String], of aggregateId: String? = nil) async throws -> T {
         try await mapped {
             guard let aggregateId else { return try await client.queryNutrition(path, params) }
             return try await client.written.read(aggregateId) { [client] minVersion in
@@ -47,7 +47,7 @@ public actor HTTPMenuGateway: MenuGateway {
     }
 
     @discardableResult
-    private func command<B: Encodable>(_ path: String, _ body: B) async throws -> Data {
+    func command<B: Encodable>(_ path: String, _ body: B) async throws -> Data {
         let data = try encoder.encode(body)
         return try await mapped { try await client.commandNutrition(path, body: data) }
     }
@@ -80,7 +80,7 @@ public actor HTTPMenuGateway: MenuGateway {
     }
 
     /// Envelope of a command reply: the service answers `{ commandId, status, aggregateId, result }`.
-    private struct CommandReply<T: Decodable>: Decodable { let result: T }
+    struct CommandReply<T: Decodable>: Decodable { let result: T }
 
     public func updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String?, servings: [ServingChange]) async throws {
         try await command(NutritionContracts.updateMenuMeal, UpdateMenuMealBody(
