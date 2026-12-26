@@ -152,6 +152,10 @@ public struct TrainingView: View {
         }
         .background(MfpColor.bgApp)
         .mfpSheet(item: openSheet) { sheet($0) }
+        // Above "Salvar", as over the action bar of the plan.
+        .overlay { Color.clear.mfpSnackbar(snackbar).padding(.bottom, snackbarBottom(wide: false)).allowsHitTesting(snackbar.current != nil) }
+        .onChange(of: model.flow.flash) { _, flash in show(flash) }
+        .onChange(of: snackbar.current?.id) { _, id in if id == nil, model.flow.flash != nil { model.flow.flash = nil } }
     }
 
     private var deleteBinding: Binding<Bool> {
@@ -897,6 +901,7 @@ public struct TrainingView: View {
         case .removedFromPlan(let name): snackbar.show(MfpSnackbarMessage(T.workoutsRemovedFromPlan(name)))
         case .archived(let name): snackbar.show(MfpSnackbarMessage(T.workoutsArchived(name)))
         case .notSaved: snackbar.show(MfpSnackbarMessage(T.workoutsSaveFailed, error: true))
+        case .failed: snackbar.show(MfpSnackbarMessage(T.commonNetwork, error: true))
         }
     }
 }

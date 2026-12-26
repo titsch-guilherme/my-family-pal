@@ -30,6 +30,8 @@ public enum WorkoutsFlash: Equatable, Sendable {
     case archived(plan: String)
     /// A change of the plan that the service did not take.
     case notSaved
+    /// A command on a workout, or a copy, that the service refused or did not answer (DIV-2181).
+    case failed
 }
 
 /// Onde o usuário está dentro de Treinos.
@@ -358,7 +360,13 @@ public final class TrainingModel {
         await takeTurn()
         actionError = nil
         defer { endTurn() }
-        do { try await block(); await refresh(); return true } catch { actionError = asWorkoutsError(error); return false }
+        do { try await block() } catch {
+            actionError = asWorkoutsError(error)
+            flow.flash = .failed
+            return false
+        }
+        await refresh()
+        return true
     }
 
     /// Reads again until `done` says the reading side of the service caught up with a command (DIV-219).
@@ -738,6 +746,8 @@ public final class TrainingModel {
             return false
         } catch {
             actionError = asWorkoutsError(error)
+            sheet = nil
+            flow.flash = .failed
             return false
         }
     }
