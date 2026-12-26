@@ -31,6 +31,7 @@ import com.myfamilypal.feature.workouts.domain.PlanModel
 import com.myfamilypal.feature.workouts.domain.QuickLog
 import com.myfamilypal.feature.workouts.domain.SetTarget
 import com.myfamilypal.feature.workouts.domain.TimerMode
+import com.myfamilypal.feature.workouts.domain.TrainingDefaults
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.WorkoutPlan
@@ -78,16 +79,27 @@ class HttpHealthStore(
     @Inject constructor(api: ApiClient, versions: ReadYourWrites) : this(api, Clock.systemDefaultZone(), versions, { ExerciseCatalogSource.load() })
 
     private val mutex = Mutex()
-    @Volatile private var context: Context? = null
     private val base: ExerciseCatalog by lazy(baseCatalog)
-    private val family = linkedMapOf<String, Exercise>()
+    @Volatile private var kept = Kept()
 
-    /** Workouts known to exist in the service (an id not here is a new workout made on the device). */
-    private val knownWorkouts = mutableSetOf<String>()
-    private val lastSessions = mutableMapOf<String, java.time.LocalDate?>()
+    /**
+     * What is kept in memory for the account that is signed in. This store lives as long as the app, so all of it leaves
+     * with the account (DIV-2090): signing out puts an empty one in its place, and each operation writes in the one it
+     * started with, so an answer that arrives after the sign-out brings nothing back.
+     */
+    private inner class Kept {
+        @Volatile var context: Context? = null
+        val family = linkedMapOf<String, Exercise>()
 
-    /** The member's active plan as last read, so saving it unchanged (the session moved it on) sends nothing. */
-    private val activePlans = mutableMapOf<String, WorkoutPlan?>()
+        /** Workouts known to exist in the service (an id not here is a new workout made on the device). */
+        val knownWorkouts = mutableSetOf<String>()
+        val lastSessions = mutableMapOf<String, java.time.LocalDate?>()
+
+        /** The member's active plan as last read, so saving it unchanged (the session moved it on) sends nothing. */
+        val activePlans = mutableMapOf<String, WorkoutPlan?>()
+
+        fun known(id: String): Exercise? = family[id] ?: base.exercises.firstOrNull { it.id == id }
+    }
 
     /** [version]: the newest version of the family this run had written when it was read (ADR-0078). */
     internal data class Context(val familyId: String, val viewer: HealthViewer, val version: Int?)
@@ -96,14 +108,16 @@ class HttpHealthStore(
 
     // ------------------------------------------------------------------------------------------- family
 
-    internal suspend fun viewerContext(refresh: Boolean = false): MfpResult<Context> = mutex.withLock {
-        val kept = context?.takeUnless { refresh }
-        if (kept != null && kept.version == versions.latestVersion(kept.familyId)) return@withLock MfpResult.Success(kept)
+    internal suspend fun viewerContext(refresh: Boolean = false): MfpResult<Context> = viewerContext(kept, refresh)
+
+    private suspend fun viewerContext(account: Kept, refresh: Boolean = false): MfpResult<Context> = mutex.withLock {
+        val last = account.context?.takeUnless { refresh }
+        if (last != null && last.version == versions.latestVersion(last.familyId)) return@withLock MfpResult.Success(last)
         // A command of Família made the copy in memory old (DIV-373); without connection it still serves.
-        readContext().let { if (it is MfpResult.Failure && kept != null) MfpResult.Success(kept) else it }
+        readContext(account).let { if (it is MfpResult.Failure && last != null) MfpResult.Success(last) else it }
     }
 
-    private suspend fun readContext(): MfpResult<Context> {
+    private suspend fun readContext(account: Kept): MfpResult<Context> {
         val me = when (val r = api.query<MyContextDto>(FamilyContracts.getMyContextPath)) {
             is MfpResult.Failure -> return r
             is MfpResult.Success -> r.value.family ?: return MfpResult.Failure(MfpError.NotFound("no-family"))
@@ -119,7 +133,7 @@ class HttpHealthStore(
             }
         }
         val viewer = HealthViewer(me.memberId, members.sortedBy { if (it.id == me.memberId) 0 else 1 })
-        return MfpResult.Success(Context(me.familyId, viewer, version).also { context = it })
+        return MfpResult.Success(Context(me.familyId, viewer, version).also { account.context = it })
     }
 
     private suspend fun familyMembers(familyId: String, minVersion: Int?): MfpResult<List<FamilyMemberDto>> {
@@ -139,11 +153,18 @@ class HttpHealthStore(
     }
 
     /** The id does not change with the members: it never waits for the family's projection. */
-    internal suspend fun familyId(): MfpResult<String> = context?.let { MfpResult.Success(it.familyId) } ?: viewerContext().map { it.familyId }
+    internal suspend fun familyId(): MfpResult<String> = familyId(kept)
 
-    private suspend inline fun <T> withFamily(block: (String) -> MfpResult<T>): MfpResult<T> = when (val f = familyId()) {
-        is MfpResult.Failure -> f
-        is MfpResult.Success -> block(f.value)
+    private suspend fun familyId(account: Kept): MfpResult<String> =
+        account.context?.let { MfpResult.Success(it.familyId) } ?: viewerContext(account).map { it.familyId }
+
+    /** Runs [block] with the family's id, over what is kept for the account signed in when it started. */
+    private suspend inline fun <T> withFamily(block: Kept.(String) -> MfpResult<T>): MfpResult<T> {
+        val account = kept
+        return when (val f = familyId(account)) {
+            is MfpResult.Failure -> f
+            is MfpResult.Success -> account.block(f.value)
+        }
     }
 
     // ------------------------------------------------------------------------------------------- transport
@@ -178,11 +199,12 @@ class HttpHealthStore(
 
     // ------------------------------------------------------------------------------------------- members
 
-    val healthMembers: HealthMembers = HealthMembers { refresh -> viewerContext(refresh).map { it.viewer } }
+    val healthMembers: HealthMembers = object : HealthMembers {
+        override suspend fun viewer(refresh: Boolean): MfpResult<HealthViewer> = viewerContext(refresh).map { it.viewer }
+        override fun signedOut() { kept = Kept() }
+    }
 
     // ------------------------------------------------------------------------------------------- library
-
-    private fun known(id: String): Exercise? = family[id] ?: base.exercises.firstOrNull { it.id == id }
 
     private fun ExerciseDto.toDomain(): Exercise {
         val local = base.exercises.firstOrNull { it.id == exerciseId }
@@ -222,7 +244,7 @@ class HttpHealthStore(
             MfpResult.Success(base.copy(exercises = base.exercises + family.values))
         }
 
-        override suspend fun get(exerciseId: String): MfpResult<Exercise> = known(exerciseId)?.let { MfpResult.Success(it) } ?: withFamily { familyId ->
+        override suspend fun get(exerciseId: String): MfpResult<Exercise> = kept.known(exerciseId)?.let { MfpResult.Success(it) } ?: withFamily { familyId ->
             query<ExerciseDto>("GetExercise", mapOf("familyId" to familyId, "exerciseId" to exerciseId, "locale" to locale)).map { dto ->
                 dto.toDomain().also { if (it.origin == ExerciseOrigin.Family) family[it.id] = it }
             }
@@ -248,7 +270,7 @@ class HttpHealthStore(
         }
 
         override suspend fun createCustom(draft: ExerciseDraft): MfpResult<Exercise> = withFamily { familyId ->
-            val viewerId = (viewerContext() as? MfpResult.Success)?.value?.viewer?.memberId
+            val viewerId = (viewerContext(this) as? MfpResult.Success)?.value?.viewer?.memberId
             val body = buildJsonObject {
                 put("familyId", familyId)
                 put("name", draft.name.trim())
@@ -307,9 +329,9 @@ class HttpHealthStore(
 
     // ------------------------------------------------------------------------------------------- workouts and plans
 
-    private fun WorkoutDto.toDomain(): Workout {
+    private fun Kept.toDomain(w: WorkoutDto): Workout = with(w) {
         knownWorkouts += workoutId
-        return Workout(
+        Workout(
             id = workoutId,
             memberId = memberId,
             name = name,
@@ -369,14 +391,14 @@ class HttpHealthStore(
                 lastSessions[item.workoutId] = item.lastSessionAt?.let { Instant.parse(it).atZone(clock.zone).toLocalDate() }
                 when (val w = query<WorkoutDto>("GetWorkout", mapOf("familyId" to familyId, "workoutId" to item.workoutId))) {
                     is MfpResult.Failure -> return@withFamily w
-                    is MfpResult.Success -> out += w.value.toDomain()
+                    is MfpResult.Success -> out += toDomain(w.value)
                 }
             }
             MfpResult.Success(out)
         }
 
         override suspend fun get(workoutId: String): MfpResult<Workout> = withFamily { familyId ->
-            query<WorkoutDto>("GetWorkout", mapOf("familyId" to familyId, "workoutId" to workoutId)).map { it.toDomain() }
+            query<WorkoutDto>("GetWorkout", mapOf("familyId" to familyId, "workoutId" to workoutId)).map { toDomain(it) }
         }
 
         override suspend fun save(workout: Workout): MfpResult<Workout> = withFamily { familyId ->
@@ -462,6 +484,11 @@ class HttpHealthStore(
                 knownWorkouts += ids
                 CopyResult(a.aggregateId ?: ids.firstOrNull().orEmpty(), ids, planId)
             }
+        }
+
+        override suspend fun trainingDefaults(memberId: String): MfpResult<TrainingDefaults> = withFamily { familyId ->
+            query<TrainingDefaultsDto>("GetTrainingDefaults", mapOf("familyId" to familyId, "memberId" to memberId))
+                .map { TrainingDefaults(it.sets, it.reps, it.durationSeconds, it.restSeconds) }
         }
 
         override suspend fun logDone(log: QuickLog): MfpResult<Unit> = withFamily { familyId ->
@@ -596,6 +623,9 @@ internal data class ExerciseHistoryItemDto(
 
 @Serializable
 internal data class ExerciseHistoryResponse(override val items: List<ExerciseHistoryItemDto> = emptyList(), override val nextToken: String? = null) : Paged<ExerciseHistoryItemDto>
+
+@Serializable
+internal data class TrainingDefaultsDto(val sets: Int, val reps: Int, val durationSeconds: Int, val restSeconds: Int)
 
 @Serializable
 internal data class WorkoutListItemDto(val workoutId: String, val name: String, val lastSessionAt: String? = null)

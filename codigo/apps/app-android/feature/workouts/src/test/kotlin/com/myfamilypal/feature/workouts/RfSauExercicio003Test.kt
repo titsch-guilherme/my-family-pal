@@ -45,8 +45,8 @@ class RfSauExercicio003Test {
         val row = world.exercises.create(ExerciseDraft("Remo na garagem", logType = LogType.Duration, primaryMuscles = emptyList(), timerMode = TimerMode.Stopwatch)).ok()
         assertEquals(TimerMode.Countdown to TimerMode.Stopwatch, hold.timer to row.timer)
         // In a workout it starts with the usual time of its clock.
-        assertEquals(listOf(60, 60, 60), Workouts.newExercise("e-1", hold).sets.map { it.durationSeconds })
-        assertEquals(listOf(1200), Workouts.newExercise("e-2", row).sets.map { it.durationSeconds })
+        assertEquals(listOf(60, 60, 60), Workouts.newSessionExercise("e-1", hold).sets.map { it.durationSeconds })
+        assertEquals(listOf(1200), Workouts.newSessionExercise("e-2", row).sets.map { it.durationSeconds })
     }
 
     @Test

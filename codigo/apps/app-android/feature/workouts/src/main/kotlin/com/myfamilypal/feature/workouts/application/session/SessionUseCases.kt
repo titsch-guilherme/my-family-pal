@@ -81,6 +81,12 @@ class SessionUseCases(
     /** Sessions saved or discarded here: nothing puts them back. */
     private val ended: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
+    /** The session ended or another account signed in: nothing read for the previous one stays in memory (DIV-2090). */
+    fun signedOut() {
+        histories.clear()
+        members.signedOut()
+    }
+
     /**
      * The sessions changed on the device, by id: an action of the notification with the app in front changes the session
      * under the screen, which reads it again. Only the id: the session is of whoever is signed in.
@@ -336,7 +342,7 @@ class SessionUseCases(
 
     /** "Adicionar exercício" (after the current one; the first one of a free workout), with 3 sets. */
     suspend fun addAfter(s: WorkoutSession, exercise: Int, added: Exercise): WorkoutExercise {
-        val item = Workouts.newExercise(ids.newId(), added)
+        val item = Workouts.newSessionExercise(ids.newId(), added)
         update(s) { SessionRules.addAfter(it, exercise, item, histories[s.id to added.id].orEmpty(), now()) }
         return item
     }
