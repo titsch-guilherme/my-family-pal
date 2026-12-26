@@ -11,8 +11,7 @@ extension MFmt {
     static func shoppingAmount(_ amount: ShoppingAmount, units: UnitChoice = UnitsInUse.shared.units) -> String {
         if let m = amount.measure {
             let quantity = upTo(m.quantity, 1)
-            let name = NutritionNames.measureKinds.first { $0.id == m.measureName }.map { lower($0.name(pt)) } ?? m.measureName
-            return "\(num(quantity)) \(quantity == 1 ? name : MeasureText.plural(name, pt: pt))"
+            return "\(num(quantity)) \(MeasureText.label(m.measureName, quantity: quantity, pt: pt))"
         }
         if units.food == .us {
             let shown = UnitConversion.fromSi(amount.value, amount.liquid ? .floz : .oz)
