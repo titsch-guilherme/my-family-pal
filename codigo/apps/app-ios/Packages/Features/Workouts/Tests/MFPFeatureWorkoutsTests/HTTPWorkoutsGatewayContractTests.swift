@@ -55,6 +55,19 @@ import Testing
                                     timeZone: { TimeZone(identifier: timeZone)! }), t)
     }
 
+    @Test("[RF-SAU-TREINO-006][RF-SAU-TREINO-010] GetWorkoutPlan diz quem montou o plano, nos dois modelos", arguments: [
+        #""model":"cycle","cycle":[{"workoutId":"w-1"}]"#, #""model":"weekly","days":[{"weekday":"mon","workoutId":"w-1","time":null}]"#,
+    ])
+    func planAuthor(model: String) async throws {
+        var routes = Self.routes()
+        routes["/GetWorkoutPlan"] = #"{"active":{"planId":"p-1","name":"A",\#(model),"createdBy":"m-marina"},"next":null,"inactivePlans":[]}"#
+        #expect(try await gateway(routes).0.plan(memberId: "m-guilherme")?.createdBy == "m-marina")
+        // A service that does not send the author yet.
+        routes["/GetWorkoutPlan"] = #"{"active":{"planId":"p-1","name":"A",\#(model)},"next":null,"inactivePlans":[]}"#
+        let old = try #require(try await gateway(routes).0.plan(memberId: "m-guilherme"))
+        #expect(old.createdBy == nil)
+    }
+
     /// Calls every command the iOS sends, with domain data from the prototype family.
     private func callEverything(_ gw: HTTPWorkoutsGateway, updating: HTTPWorkoutsGateway) async throws {
         let w = await World()
