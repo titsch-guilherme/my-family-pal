@@ -163,12 +163,11 @@ public actor HTTPGoalsGateway: GoalsGateway {
         }
     }
 
-    /// `step`: part of a creation that goes on after it, so its answer does not end the attempt.
     @discardableResult
-    private func command(_ path: String, _ body: [String: JSONValue], idempotencyKey: String? = nil, step: Bool = false) async throws -> Data {
+    private func command(_ path: String, _ body: [String: JSONValue], idempotencyKey: String? = nil) async throws -> Data {
         let data = try encoder.encode(body)
         let answer = try await mapped { try await client.commandHealth(path, body: data, idempotencyKey: idempotencyKey) }
-        if !step { creations.answered() }
+        creations.answered(path)
         return answer
     }
 
@@ -178,7 +177,11 @@ public actor HTTPGoalsGateway: GoalsGateway {
         let key = try creations.key(path, body)
         var sent = body
         if let idField { sent[idField] = .string(key) }
-        do { return (try await command(path, sent, idempotencyKey: key), key) } catch {
+        do {
+            let answer = try await command(path, sent, idempotencyKey: key)
+            try creations.made(path, body)
+            return (answer, key)
+        } catch {
             try creations.lost(path, body, key: key)
             throw error
         }
@@ -302,8 +305,7 @@ public actor HTTPGoalsGateway: GoalsGateway {
     }
 
     public func updateHealthProfile(_ familyId: String, memberId: String, _ change: HealthProfileChange) async throws {
-        // An assessment saves the profile first: tried again, it must still find its key.
-        try await command(HealthGoalsPath.updateHealthProfile, Self.profileBody(familyId: familyId, memberId: memberId, change), step: true)
+        try await command(HealthGoalsPath.updateHealthProfile, Self.profileBody(familyId: familyId, memberId: memberId, change))
     }
 
     // MARK: Commands

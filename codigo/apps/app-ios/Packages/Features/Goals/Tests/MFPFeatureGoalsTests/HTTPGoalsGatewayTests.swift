@@ -86,6 +86,20 @@ import Testing
         expectKept(t.keys("RecordProgress"))
     }
 
+    @Test("[RF-SAU-PROGRESSO-003] Depois de editar o registro, o valor original de novo é outro registro (DIV-2156)")
+    func editedEntryIsNotSentAgain() async throws {
+        let t = LosingTransport("RecordProgress", [
+            "/RecordProgress": #"{"commandId":"c-2","status":"completed","aggregateId":"entry-7","result":{"entryId":"entry-7","goalIds":[],"reachedGoalIds":[],"suggestCreateGoal":false}}"#,
+            "/UpdateProgressEntry": #"{"commandId":"c-4","status":"completed","aggregateId":"entry-7","result":{"reachedGoalIds":[]}}"#])
+        let gw = HTTPGoalsGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: t, middlewares: [IdempotencyKeyMiddleware()]))
+        let draft = EntryDraft(memberId: "m-1", measure: .bodyWeight, unit: "kg", value: 80.9, date: Day(2026, 12, 8), note: "")
+        await #expect(throws: GoalsError.self) { _ = try await gw.recordProgress("f-1", draft) }
+        _ = try await gw.updateEntry("f-1", entryId: "entry-7", value: 81.5, date: Day(2026, 12, 8), note: "")
+        _ = try await gw.recordProgress("f-1", draft)
+        let keys = t.keys("RecordProgress")
+        #expect(keys.count == 2 && keys[0] != keys[1])
+    }
+
     @Test("[RF-SAU-PROGRESSO-007] A avaliação sem resposta vai de novo com a mesma chave e o mesmo id, mesmo gravando o perfil antes (DIV-2156)")
     func assessmentKeepsItsKey() async throws {
         let (gw, t) = losing("RecordBodyAssessment", #"{"commandId":"c-3","status":"completed","result":{"entryIds":["e-1"],"estimatedBodyFatPercent":null,"reachedGoalIds":[],"missingProfile":[]}}"#)
