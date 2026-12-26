@@ -142,6 +142,7 @@ import ViewInspector
         try tap(view, model.results.count == 1 ? "Ver 1 exercício" : "Ver \(model.results.count) exercícios")
         #expect(!model.filtersOpen)
         #expect(try texts(view).contains("2"))
+        #expect(try labels(view).contains("Filtros, 2 ativos"))
         #expect(try labels(view).filter { $0.hasPrefix("Tirar o filtro") } == ["Tirar o filtro Costas", "Tirar o filtro Halteres"])
         try takeOff(view, "Tirar o filtro Costas")
         await until { model.activeFilters == 1 }
