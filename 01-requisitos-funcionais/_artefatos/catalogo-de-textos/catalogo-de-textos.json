@@ -5629,6 +5629,7 @@
         "ios:recipes",
         "web:recipes",
         "android:menu",
+        "android:home",
         "ios:menu",
         "web:menu",
         "web:home"
@@ -5645,6 +5646,7 @@
         "ios:recipes",
         "web:recipes",
         "android:menu",
+        "android:home",
         "ios:menu",
         "web:menu",
         "web:home"
@@ -5661,6 +5663,7 @@
         "ios:recipes",
         "web:recipes",
         "android:menu",
+        "android:home",
         "ios:menu",
         "web:menu",
         "web:home"
@@ -6068,7 +6071,6 @@
         "android:menu",
         "ios:menu",
         "web:menu",
-        "android:home",
         "ios:home",
         "web:home"
       ]
@@ -7182,6 +7184,7 @@
       "pt-BR": "Resumo do dia",
       "destinos": [
         "android:foods",
+        "android:home",
         "ios:foods",
         "web:foods",
         "web:home"
@@ -10325,6 +10328,7 @@
       ],
       "destinos": [
         "android:foods",
+        "android:home",
         "ios:foods",
         "web:foods",
         "web:home"
@@ -13181,7 +13185,6 @@
       "en-US": "Add your first recipe",
       "pt-BR": "Cadastrar a primeira receita",
       "destinos": [
-        "android:home",
         "ios:home"
       ]
     },
@@ -13306,7 +13309,6 @@
       ],
       "nota": "{meal} é o nome da refeição (nutrition.*), sem horário.",
       "destinos": [
-        "android:home",
         "ios:home"
       ]
     },
@@ -13323,7 +13325,6 @@
       "en-US": "Couldn't load the workout",
       "pt-BR": "Não foi possível carregar o treino",
       "destinos": [
-        "android:home",
         "ios:home"
       ]
     },
@@ -13340,7 +13341,6 @@
       "en-US": "Couldn't load the getting started steps",
       "pt-BR": "Não foi possível carregar os primeiros passos",
       "destinos": [
-        "android:home",
         "ios:home"
       ]
     },
@@ -15135,6 +15135,7 @@
       "pt-BR": "Feito. ",
       "destinos": [
         "android:menu",
+        "android:home",
         "ios:menu",
         "web:menu",
         "web:home"
@@ -18358,7 +18359,6 @@
         "android:workouts",
         "ios:workouts",
         "web:workouts",
-        "android:home",
         "ios:home",
         "web:home"
       ],

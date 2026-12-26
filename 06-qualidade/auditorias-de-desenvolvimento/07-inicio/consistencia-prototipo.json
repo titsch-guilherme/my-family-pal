@@ -1,8 +1,8 @@
 {
   "modulo": "07-inicio",
-  "sha": "8cc493c62",
-  "base": "a80f0ede45e44ccab27fe53a7be7d1c14ba27a65",
-  "gerado_em": "2026-12-22T21:34:38",
+  "sha": "d2d88ceed4",
+  "base": "db93f1f03c293aa73322c94dd8459e26342b0cb2",
+  "gerado_em": "2026-12-26T02:03:18",
   "telas": {
     "Inicio": {
       "hash": "430bafc8f286538f",
@@ -39,7 +39,7 @@
       "mudou": {}
     },
     "InicioPainel": {
-      "hash": "ad1e383106fa4e50",
+      "hash": "0e5026bf8b371331",
       "por_tamanho": {
         "compact": {
           "nav": "barra",

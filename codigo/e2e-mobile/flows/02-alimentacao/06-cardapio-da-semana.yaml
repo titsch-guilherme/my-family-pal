@@ -45,7 +45,9 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Alimentação"
     timeout: 30000
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 - tapOn: "Cardápio"
 
 # Família sem cardápio vê o guia; dispensar deixa a semana vazia com o aviso e Gerar cardápio (CARDAPIO-013 C06,

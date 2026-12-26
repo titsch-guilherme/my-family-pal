@@ -116,7 +116,7 @@ describe('RF-IA-CONVERSA-014 Foto na conversa', () => {
     expect(photos.stored.size).toBe(0);
   });
 
-  it('is offered to adults, where there is a store for it', async () => {
+  it('[RF-IA-CONVERSA-014] C12 Foto do dependente ainda não liberada no ambiente: is offered to adults, where there is a store for it', async () => {
     const offered = async (overrides: Parameters<typeof makeChat>[1]) =>
       (await (await makeChat(new ScriptedModel(), overrides)).app.inject({ url: '/agent/v1/queries/GetAssistantStart', headers: as('guilherme') })).json().photoInput;
     const photos = new FakePhotos();
@@ -125,10 +125,23 @@ describe('RF-IA-CONVERSA-014 Foto na conversa', () => {
     expect(await offered({})).toBe(false);
   });
 
-  it('a dependent sends no photo, even without the button', async () => {
+  it('[RF-IA-CONVERSA-014] C12 Foto do dependente ainda não liberada no ambiente: refuses the photo, even without the button', async () => {
     const { chat, photos } = await withPhotos(new ScriptedModel(), asDependent);
     expect((await chat.post('CreateAttachmentUpload', { contentType: 'image/jpeg', sizeBytes: 10 }, 'guilherme')).json()).toMatchObject({ status: 403, code: 'adults-only' });
     expect((await chat.send({ attachmentId: photos.put('photo-1') })).problem).toMatchObject({ status: 403, code: 'adults-only' });
+  });
+
+  it('[RF-IA-CONVERSA-014] C11 Dependente com conta manda uma foto', async () => {
+    const { chat, photos } = await withPhotos(new ScriptedModel(say('É um prato de arroz.')), { ...asDependent, dependentPhotos: true });
+    expect((await chat.app.inject({ url: '/agent/v1/queries/GetAssistantStart', headers: as('guilherme') })).json().photoInput).toBe(true);
+    expect((await chat.post('CreateAttachmentUpload', { contentType: 'image/jpeg', sizeBytes: 10 }, 'guilherme')).statusCode).toBe(200);
+    const { events } = await chat.send({ text: 'o que é isso?', attachmentId: photos.put('photo-1') });
+    expect(textOf(events)).toBe('É um prato de arroz.');
+    expect(photos.stored.size).toBe(0);
+    // What the photo is for does not change what they may do: only the tools of a dependent, and the button of the photo.
+    const tools = chat.model.requests[0]?.tools.map(({ name }) => name) ?? [];
+    expect(tools).toContain('pick_photo');
+    expect(tools).not.toContain('propose_recipe');
   });
 });
 
