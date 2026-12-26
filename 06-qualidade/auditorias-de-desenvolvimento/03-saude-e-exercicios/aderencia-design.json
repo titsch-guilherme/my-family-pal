@@ -7105,8 +7105,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:00"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:08"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-criar-compact-nativo.png",
@@ -7128,8 +7128,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:01"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:09"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-criar-expanded-escuro-nativo.png",
@@ -7151,8 +7151,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:02"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:10"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-criar-expanded-nativo.png",
@@ -7174,8 +7174,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:04"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:11"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-criar-large-escuro-nativo.png",
@@ -7197,8 +7197,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:05"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:13"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-criar-large-nativo.png",
@@ -7220,8 +7220,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:06"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:14"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-criar-medium-escuro-nativo.png",
@@ -7243,8 +7243,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:07"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:15"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-criar-medium-nativo.png",
@@ -7266,8 +7266,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:09"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:17"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-criar-tempo-compact-escuro-nativo.png",
@@ -7289,8 +7289,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:10"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:18"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-criar-tempo-compact-nativo.png",
@@ -7312,8 +7312,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:11"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:19"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-criar-tempo-expanded-escuro-nativo.png",
@@ -7335,8 +7335,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:12"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:20"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-criar-tempo-expanded-nativo.png",
@@ -7358,8 +7358,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:13"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:21"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-criar-tempo-large-escuro-nativo.png",
@@ -7381,8 +7381,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:15"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:23"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-criar-tempo-large-nativo.png",
@@ -7404,8 +7404,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:16"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:24"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-criar-tempo-medium-escuro-nativo.png",
@@ -7427,8 +7427,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:17"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:25"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-criar-tempo-medium-nativo.png",
@@ -7450,8 +7450,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:18"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:26"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-detalhe-compact-escuro-nativo.png",
@@ -7473,8 +7473,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:20"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:28"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-detalhe-compact-nativo.png",
@@ -7505,8 +7505,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:21"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:29"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-detalhe-expanded-escuro-nativo.png",
@@ -7528,8 +7528,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:22"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:30"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-detalhe-expanded-nativo.png",
@@ -7551,8 +7551,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:24"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:31"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-detalhe-large-escuro-nativo.png",
@@ -7583,8 +7583,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:25"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:33"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-detalhe-large-nativo.png",
@@ -7615,8 +7615,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:27"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:34"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-detalhe-medium-escuro-nativo.png",
@@ -7663,8 +7663,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:28"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:35"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-detalhe-medium-nativo.png",
@@ -7703,8 +7703,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:29"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:36"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-filtro-compact-escuro-nativo.png",
@@ -7726,8 +7726,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:31"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:37"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-filtro-compact-nativo.png",
@@ -7749,8 +7749,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:32"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:39"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-filtro-expanded-escuro-nativo.png",
@@ -7772,8 +7772,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:33"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:40"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-filtro-expanded-nativo.png",
@@ -7795,8 +7795,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:35"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:41"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-filtro-large-escuro-nativo.png",
@@ -7818,8 +7818,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:36"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:43"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-filtro-large-nativo.png",
@@ -7841,8 +7841,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:37"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:44"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-filtro-medium-escuro-nativo.png",
@@ -7864,8 +7864,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:39"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:45"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-filtro-medium-nativo.png",
@@ -7887,8 +7887,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:40"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:47"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-filtros-compact-escuro-nativo.png",
@@ -7910,8 +7910,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:41"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:48"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-filtros-compact-nativo.png",
@@ -7933,8 +7933,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:42"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:50"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-historico-compact-escuro-nativo.png",
@@ -7956,8 +7956,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:43"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:51"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-historico-compact-nativo.png",
@@ -7979,8 +7979,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:45"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:52"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-historico-expanded-escuro-nativo.png",
@@ -8002,8 +8002,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:46"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:53"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-historico-expanded-nativo.png",
@@ -8025,8 +8025,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:47"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:55"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-historico-large-escuro-nativo.png",
@@ -8048,8 +8048,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:48"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:56"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-historico-large-nativo.png",
@@ -8071,8 +8071,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:50"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:57"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-historico-medium-escuro-nativo.png",
@@ -8094,8 +8094,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:51"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:58:59"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-historico-medium-nativo.png",
@@ -8117,8 +8117,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:52"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:00"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-ingles-compact-escuro-nativo.png",
@@ -8140,8 +8140,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:53"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:01"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-ingles-compact-nativo.png",
@@ -8163,8 +8163,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:54"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:02"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-ingles-expanded-escuro-nativo.png",
@@ -8186,8 +8186,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:56"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:04"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-ingles-expanded-nativo.png",
@@ -8209,8 +8209,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:57"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:05"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-ingles-large-escuro-nativo.png",
@@ -8232,8 +8232,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:58"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:06"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-ingles-large-nativo.png",
@@ -8255,8 +8255,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:35:59"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:07"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-ingles-medium-escuro-nativo.png",
@@ -8278,8 +8278,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:36:01"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:09"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-ingles-medium-nativo.png",
@@ -8301,8 +8301,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:36:02"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:10"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-lista-compact-escuro-nativo.png",
@@ -8324,8 +8324,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:36:03"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:11"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-lista-compact-nativo.png",
@@ -8347,8 +8347,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:36:04"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:12"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-lista-expanded-escuro-nativo.png",
@@ -8370,8 +8370,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:36:06"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:13"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-lista-expanded-nativo.png",
@@ -8393,8 +8393,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:36:07"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:15"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-lista-large-escuro-nativo.png",
@@ -8416,8 +8416,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:36:08"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:16"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-lista-large-nativo.png",
@@ -8439,8 +8439,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:36:09"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:17"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-lista-medium-escuro-nativo.png",
@@ -8462,8 +8462,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:36:11"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:19"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-lista-medium-nativo.png",
@@ -8485,8 +8485,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:36:12"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:20"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-compact-escuro-nativo.png",
@@ -8508,8 +8508,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:36:13"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:21"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-compact-nativo.png",
@@ -8531,8 +8531,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:36:14"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:22"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-expanded-escuro-nativo.png",
@@ -8554,8 +8554,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:36:16"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:23"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-expanded-nativo.png",
@@ -8577,8 +8577,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:36:17"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:25"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-large-escuro-nativo.png",
@@ -8600,8 +8600,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:36:18"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:26"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-large-nativo.png",
@@ -8623,8 +8623,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:36:19"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:27"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-medium-escuro-nativo.png",
@@ -8646,8 +8646,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:36:20"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:28"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-medium-nativo.png",
@@ -8669,8 +8669,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:36:22"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:30"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-vazio-compact-escuro-nativo.png",
@@ -8692,8 +8692,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:36:23"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:31"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-vazio-compact-nativo.png",
@@ -8715,8 +8715,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:36:24"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:32"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-vazio-expanded-escuro-nativo.png",
@@ -8738,8 +8738,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:36:25"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:33"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-vazio-expanded-nativo.png",
@@ -8761,8 +8761,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:36:26"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:35"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-vazio-large-escuro-nativo.png",
@@ -8784,8 +8784,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:36:28"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:36"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-vazio-large-nativo.png",
@@ -8807,8 +8807,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:36:29"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:37"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-vazio-medium-escuro-nativo.png",
@@ -8830,8 +8830,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:36:30"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:38"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-vazio-medium-nativo.png",
@@ -8853,8 +8853,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "22949f707",
-      "comparado_em": "2026-12-26T08:36:31"
+      "sha": "fc7ffb407c",
+      "comparado_em": "2026-12-26T08:59:39"
     },
     {
       "arquivo": "ios-execucao-treino-adicionar-na-hora-compact-escuro-nativo.png",
