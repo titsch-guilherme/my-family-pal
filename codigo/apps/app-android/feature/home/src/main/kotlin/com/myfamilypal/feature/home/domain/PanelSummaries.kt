@@ -34,7 +34,15 @@ data class HomeNutritionSummary(val date: LocalDate, val from: LocalDate, val me
 
 enum class WorkoutState { NoPlan, Rest, Scheduled, InProgress, Done }
 
-data class HealthToday(val state: WorkoutState, val workoutId: String?, val workoutName: String?, val time: String?, val sessionId: String?)
+/** [onThisDevice]: the session in progress is the one of this device, the only one it can go back to (ADR-0038). */
+data class HealthToday(
+    val state: WorkoutState,
+    val workoutId: String?,
+    val workoutName: String?,
+    val time: String?,
+    val sessionId: String?,
+    val onThisDevice: Boolean = false,
+)
 
 data class HealthDay(val date: LocalDate, val sessions: Int, val workoutRequired: Boolean, val workoutComplete: Boolean)
 

@@ -26,6 +26,7 @@ import com.myfamilypal.feature.home.domain.MenuMeal
 import com.myfamilypal.feature.home.domain.NutritionDay
 import com.myfamilypal.feature.home.domain.NutritionSetup
 import com.myfamilypal.feature.home.domain.NutritionToday
+import com.myfamilypal.feature.home.domain.OpenWorkout
 import com.myfamilypal.feature.home.domain.PanelMember
 import com.myfamilypal.feature.home.domain.PanelSlot
 import com.myfamilypal.feature.home.domain.Streak
@@ -51,6 +52,7 @@ import com.myfamilypal.feature.home.domain.streakOf
 import com.myfamilypal.feature.home.domain.todayMenu
 import com.myfamilypal.feature.home.domain.todayOf
 import com.myfamilypal.feature.home.domain.todayWorkouts
+import com.myfamilypal.feature.home.domain.withOpenWorkout
 import com.myfamilypal.feature.home.domain.trainingWeek
 import java.time.LocalDate
 import org.junit.Assert.assertEquals
@@ -190,9 +192,23 @@ class PanelRulesTest {
 
     @Test fun `RF-INI-PAINEL-004 C02 treino em andamento`() {
         val open = Training(WorkoutState.InProgress, workout = "Treino A")
-        assertEquals(TodayWorkouts.OpenSession("W", "S"), todayWorkouts(family, health("guilherme" to open), "guilherme")?.inProgress)
+        assertEquals(TodayWorkouts.OpenSession("W", "S", here = false), todayWorkouts(family, health("guilherme" to open), "guilherme")?.inProgress)
         // "Voltar ao treino" is only for one's own session.
         assertNull(todayWorkouts(family, health("marina" to open), "guilherme")!!.inProgress)
+    }
+
+    @Test fun `RF-INI-PAINEL-004 C02 a sessão aberta neste aparelho só muda o treino de hoje de quem a abriu`() {
+        fun mine(training: Training, open: OpenWorkout?) =
+            todayWorkouts(family, health("guilherme" to training, "marina" to Training(WorkoutState.Scheduled)).withOpenWorkout("guilherme", open), "guilherme")
+        val today = Training(WorkoutState.Scheduled, "18:00", "Treino A")
+        val open = mine(today, OpenWorkout("S-HERE", "W"))!!
+        assertEquals(TodayWorkouts.OpenSession("W", "S-HERE", here = true), open.inProgress)
+        assertEquals(listOf(WorkoutState.InProgress, WorkoutState.Scheduled), open.rows.map { it.state })
+        assertEquals(0 to 2, open.done to open.total)
+        // Nothing open, a free workout, another workout, one already done, a day off and no plan: today stays as it was.
+        assertEquals(mine(today, null), mine(today, OpenWorkout("S-HERE", null)))
+        assertEquals(mine(today, null), mine(today, OpenWorkout("S-HERE", "OTHER")))
+        for (other in listOf(Training(WorkoutState.Done), Training(WorkoutState.Rest), Training())) assertEquals(mine(other, null), mine(other, OpenWorkout("S-HERE", "W")))
     }
 
     @Test fun `RF-INI-PAINEL-004 C03 ninguém tem plano`() {

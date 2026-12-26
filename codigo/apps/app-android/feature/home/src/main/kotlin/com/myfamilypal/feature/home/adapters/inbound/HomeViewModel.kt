@@ -7,6 +7,7 @@ import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.MemberPreferencesStore
 import com.myfamilypal.core.navigation.PreferencesState
 import com.myfamilypal.core.networking.ConnectivityMonitor
+import com.myfamilypal.feature.home.domain.DeviceWorkout
 import com.myfamilypal.feature.home.domain.FailedInvite
 import com.myfamilypal.feature.home.domain.GuideFacts
 import com.myfamilypal.feature.home.domain.GuideTab
@@ -19,6 +20,7 @@ import com.myfamilypal.feature.home.domain.HomeSnapshot
 import com.myfamilypal.feature.home.domain.HomeStore
 import com.myfamilypal.feature.home.domain.MemberStatus
 import com.myfamilypal.feature.home.domain.Notice
+import com.myfamilypal.feature.home.domain.OpenWorkout
 import com.myfamilypal.feature.home.domain.PanelMember
 import com.myfamilypal.feature.home.domain.PanelSlot
 import com.myfamilypal.feature.home.domain.SummaryPeriod
@@ -32,6 +34,7 @@ import com.myfamilypal.feature.home.domain.panelOrder
 import com.myfamilypal.feature.home.domain.setupGuide
 import com.myfamilypal.feature.home.domain.streakOf
 import com.myfamilypal.feature.home.domain.weekStartOf
+import com.myfamilypal.feature.home.domain.withOpenWorkout
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -71,11 +74,14 @@ data class HomeUiState(
     /** The session's name: the greeting while GetMyContext loads (prototype "carregando"). */
     val sessionName: String? = null,
     val refreshing: Boolean = false,
-    /** When the shown data was read (epoch millis), for "Sem conexão. Mostrando dados de 14:32". */
+    /** When the oldest of the shown data was read (epoch millis), for "Sem conexão. Mostrando dados de 14:32". */
     val savedAt: Long? = null,
     /** Grows each time a refresh the member asked for ends: announced as "Atualizado", or that it could not. */
     val refreshedTick: Int = 0,
-    /** The refresh the member asked for failed in some source, with what was read before still on screen (CMP-003 of cr01). */
+    /**
+     * What was read before is still on screen because its refresh failed, asked for or not (DEC-415, APP-P-10); or the refresh
+     * the member asked for failed in some source (CMP-003 of cr01).
+     */
     val refreshFailed: Boolean = false,
 )
 
@@ -92,6 +98,7 @@ class HomeViewModel @Inject constructor(
     private val connectivity: ConnectivityMonitor,
     private val clock: HomeClock,
     private val session: SessionProvider,
+    private val deviceWorkout: DeviceWorkout,
 ) : ViewModel() {
 
     private data class Data(
@@ -103,6 +110,8 @@ class HomeViewModel @Inject constructor(
         val earlierDays: Load<Int> = Load.Loading,
         val invites: Load<List<FailedInvite>> = Load.Loading,
         val conversations: Load<Int?> = Load.Loading,
+        /** Of whoever is using the app, on this device. Never kept with the summary: the workout module keeps it. */
+        val openWorkout: OpenWorkout? = null,
         /** The day being celebrated since the Home opened. */
         val celebrating: LocalDate? = null,
         val refreshing: Boolean = false,
@@ -111,7 +120,7 @@ class HomeViewModel @Inject constructor(
         val failed: Boolean = false,
     ) {
         /** Another family or another person: nothing of the one before stays on screen. */
-        fun forgotten() = Data(context = context, refreshing = refreshing, savedAt = savedAt, tick = tick, failed = failed)
+        fun forgotten() = Data(context = context, refreshing = refreshing, tick = tick)
 
         /** A widget that failed gives its place back to the loading shape while it is read again. */
         fun askedAgain() = copy(
@@ -123,6 +132,9 @@ class HomeViewModel @Inject constructor(
     private val launched = MutableStateFlow(HomeLaunched())
     private val data = MutableStateFlow(Data())
     private val now = MutableStateFlow(clock.now())
+
+    /** How a source answered: [Stale] failed and left on screen what was read before; [Missing] failed with nothing to show. */
+    private enum class Answer { Fresh, Stale, Missing }
 
     /** The first read waits for [open]: a module hidden here is never read, not even once (DEC-330). */
     private var started = false
@@ -159,6 +171,7 @@ class HomeViewModel @Inject constructor(
             started = true
             restore()
         }
+        readOpenWorkout()
         load().join()
     }
 
@@ -231,7 +244,7 @@ class HomeViewModel @Inject constructor(
         val ctx = gateway.myContext().ok()
         if (ctx == null) {
             data.update { if (it.context is Load.Ready) it else it.copy(context = Load.Failed) }
-            ended(user, allAnswered = false)
+            ended(user, listOf(if (data.value.context is Load.Ready) Answer.Stale else Answer.Missing))
             return
         }
         data.update { d ->
@@ -242,10 +255,12 @@ class HomeViewModel @Inject constructor(
         val familyId = ctx.familyId
         val memberId = ctx.memberId
         if (familyId == null || memberId == null) {
-            data.update { it.copy(savedAt = clock.millis()) }
-            ended(user, allAnswered = true)
+            ended(user, listOf(Answer.Fresh))
+            // Out of the family: what was kept of it does not open again.
+            if (store.snapshot() != null) keep(ctx)
             return
         }
+        readOpenWorkout()
 
         val here = launched.value
         val shown = here.forWhom(ctx)
@@ -265,26 +280,32 @@ class HomeViewModel @Inject constructor(
                     null
                 },
             ).awaitAll()
-        }.all { it }
-        val allAnswered = readEarlierDays(familyId, memberId, period, shown.health) && answered
+        }
+        ended(user, answered + readEarlierDays(familyId, memberId, period, shown.health))
         keep(ctx)
-        ended(user, allAnswered)
         settle()
     }
 
+    /** The session open on this device, whatever the services answer. */
+    private suspend fun readOpenWorkout() {
+        val memberId = data.value.context.value()?.memberId ?: return
+        val open = deviceWorkout.open(memberId)
+        data.update { if (it.context.value()?.memberId == memberId) it.copy(openWorkout = open) else it }
+    }
+
     /**
-     * One read, shown as soon as it answers; false when it failed. A failed refresh keeps what was shown (RF-APP-DADOS-003); a
+     * One read, shown as soon as it answers. A failed refresh keeps what was shown (RF-APP-DADOS-003); a
      * first read that fails shows the widget's error.
      */
-    private suspend fun <T> read(now: (Data) -> Load<T>, put: Data.(Load<T>) -> Data, ask: suspend () -> MfpResult<T>): Boolean =
+    private suspend fun <T> read(now: (Data) -> Load<T>, put: Data.(Load<T>) -> Data, ask: suspend () -> MfpResult<T>): Answer =
         when (val answer = ask()) {
             is MfpResult.Success -> {
-                data.update { it.put(Load.Ready(answer.value)).copy(savedAt = clock.millis()) }
-                true
+                data.update { it.put(Load.Ready(answer.value)) }
+                Answer.Fresh
             }
             is MfpResult.Failure -> {
                 data.update { if (now(it) is Load.Ready) it else it.put(Load.Failed) }
-                false
+                if (now(data.value) is Load.Ready) Answer.Stale else Answer.Missing
             }
         }
 
@@ -294,10 +315,10 @@ class HomeViewModel @Inject constructor(
     }
 
     /** A streak that fills the period goes on in the ones before it: read back until the day that broke it. */
-    private suspend fun readEarlierDays(familyId: String, memberId: String, period: SummaryPeriod, withHealth: Boolean): Boolean {
-        val nutrition = data.value.nutrition.value() ?: return true
+    private suspend fun readEarlierDays(familyId: String, memberId: String, period: SummaryPeriod, withHealth: Boolean): Answer {
+        val nutrition = data.value.nutrition.value() ?: return Answer.Fresh
         val health = data.value.health.value()
-        if (withHealth && health == null || !streakOf(memberId, nutrition, health.takeIf { withHealth }).openEnded) return true
+        if (withHealth && health == null || !streakOf(memberId, nutrition, health.takeIf { withHealth }).openEnded) return Answer.Fresh
         return read({ it.earlierDays }, { copy(earlierDays = it) }) { earlierDays(familyId, memberId, period, withHealth) }
     }
 
@@ -333,10 +354,13 @@ class HomeViewModel @Inject constructor(
         )
     }
 
-    private fun ended(user: Boolean, allAnswered: Boolean) = data.update {
+    /** With something of an earlier read still on screen, the time shown stays the one of that read. */
+    private fun ended(user: Boolean, answers: List<Answer>) = data.update {
+        val stale = Answer.Stale in answers
         it.copy(
             refreshing = false,
-            failed = if (allAnswered) false else if (user) it.context is Load.Ready else it.failed,
+            savedAt = if (!stale && Answer.Fresh in answers) clock.millis() else it.savedAt,
+            failed = stale || (user && Answer.Missing in answers && it.context is Load.Ready),
             tick = it.tick + if (user) 1 else 0,
         )
     }
@@ -392,7 +416,7 @@ class HomeViewModel @Inject constructor(
             members = d.members.map { panelMembers(it, me) },
             menus = d.menus,
             nutrition = d.nutrition,
-            health = d.health.takeIf { shown.health },
+            health = d.health.map { it.withOpenWorkout(me, d.openWorkout) }.takeIf { shown.health },
             earlierDays = d.earlierDays,
             keptBest = p.preferences.homeBestStreak?.value,
         )

@@ -43,6 +43,7 @@ import com.myfamilypal.feature.home.domain.HomeContext
 import com.myfamilypal.feature.home.domain.HomeGateway
 import com.myfamilypal.feature.home.fake.FakeHomeGateway
 import com.myfamilypal.feature.home.fake.InMemoryHomeStore
+import com.myfamilypal.feature.home.openIn
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
@@ -151,7 +152,7 @@ class HomeScreenshotTest(private val v: Variante) {
         val clock = Relogio(v.caso.hora ?: FakeHomeGateway.timeOf(estado))
         val sample = FakeHomeGateway(estado)
         val gateway = v.caso.pessoa?.let { person -> object : HomeGateway by sample { override suspend fun myContext() = MfpResult.Success(person) } } ?: sample
-        val vm = HomeViewModel(gateway, preferences, InMemoryHomeStore(), connectivity, clock, FakeSessionProvider(Session("U-GUILHERME", "F-SILVA", "admin", displayName = "Guilherme Silva")))
+        val vm = HomeViewModel(gateway, preferences, InMemoryHomeStore(), connectivity, clock, FakeSessionProvider(Session("U-GUILHERME", "F-SILVA", "admin", displayName = "Guilherme Silva")), { openIn(estado) })
         var offline by mutableIntStateOf(0)
         compose.setContent {
             MfpTheme(darkTheme = v.escuro) {

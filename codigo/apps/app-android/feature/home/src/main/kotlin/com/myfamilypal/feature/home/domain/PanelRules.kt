@@ -133,7 +133,8 @@ fun todayMenu(menus: List<WeekMenu?>, now: LocalDateTime): TodayMenu? {
 /** [total] are the workouts of the day: rest does not count. [inProgress] is one's own session, for "Voltar ao treino". */
 data class TodayWorkouts(val rows: List<Row>, val done: Int, val total: Int, val inProgress: OpenSession?) {
     data class Row(val member: PanelMember, val state: WorkoutState, val workoutName: String?, val time: String?)
-    data class OpenSession(val workoutId: String?, val sessionId: String?)
+    /** [here]: open on this device. One started on the web or by the assistant has no way back here: opening it would start another. */
+    data class OpenSession(val workoutId: String?, val sessionId: String?, val here: Boolean)
 }
 
 /** Today's workout (RN-INI-PAINEL-005). `null`: nobody has a plan. */
@@ -146,7 +147,7 @@ fun todayWorkouts(members: List<PanelMember>, health: HomeHealthSummary, me: Str
         rows = rows,
         done = rows.count { it.state == WorkoutState.Done },
         total = rows.count { it.state != WorkoutState.Rest },
-        inProgress = health.of(me)?.today?.takeIf { it.state == WorkoutState.InProgress }?.let { TodayWorkouts.OpenSession(it.workoutId, it.sessionId) },
+        inProgress = health.of(me)?.today?.takeIf { it.state == WorkoutState.InProgress }?.let { TodayWorkouts.OpenSession(it.workoutId, it.sessionId, it.onThisDevice) },
     )
 }
 

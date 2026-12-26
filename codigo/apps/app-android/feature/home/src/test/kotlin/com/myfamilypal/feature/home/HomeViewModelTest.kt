@@ -16,12 +16,16 @@ import com.myfamilypal.feature.home.adapters.inbound.HomeLaunched
 import com.myfamilypal.feature.home.adapters.inbound.HomeViewModel
 import com.myfamilypal.feature.home.adapters.inbound.Load
 import com.myfamilypal.feature.home.adapters.inbound.value
+import com.myfamilypal.feature.home.domain.DeviceWorkout
 import com.myfamilypal.feature.home.domain.HomeClock
 import com.myfamilypal.feature.home.domain.HomeContext
 import com.myfamilypal.feature.home.domain.HomeGateway
 import com.myfamilypal.feature.home.domain.HomeStore
+import com.myfamilypal.feature.home.domain.OpenWorkout
 import com.myfamilypal.feature.home.domain.PanelSlot
 import com.myfamilypal.feature.home.domain.SummaryPeriod
+import com.myfamilypal.feature.home.domain.WorkoutState
+import com.myfamilypal.feature.home.domain.of
 import com.myfamilypal.feature.home.fake.FakeHomeGateway
 import com.myfamilypal.feature.home.fake.InMemoryHomeStore
 import java.time.LocalDate
@@ -81,7 +85,8 @@ class HomeViewModelTest {
         preferences: MemberPreferencesStore = MemberPreferencesStore(),
         connectivity: ConnectivityMonitor = FixedConnectivity(true),
         clock: HomeClock = Clock(FakeHomeGateway.timeOf(state)),
-    ) = HomeViewModel(service, preferences, store, connectivity, clock, session)
+        deviceWorkout: DeviceWorkout = DeviceWorkout { null },
+    ) = HomeViewModel(service, preferences, store, connectivity, clock, session, deviceWorkout)
 
     private suspend fun opened(state: String? = null, service: HomeGateway = FakeHomeGateway(state), launched: HomeLaunched = HomeLaunched()) =
         make(service, state).also { it.open(launched) }
@@ -144,6 +149,16 @@ class HomeViewModelTest {
         val vm = opened(service = service)
         assertEquals(listOf("context"), service.reads)
         assertNull(vm.ui.panel)
+    }
+
+    @Test fun `quem saiu da família não vê os dados dela ao abrir de novo`() = runBlocking {
+        val store = InMemoryHomeStore()
+        make(FakeHomeGateway(), store = store).open(HomeLaunched())
+        make(Service(context = HomeContext("Guilherme", null, null, isAdmin = false)), store = store).open(HomeLaunched())
+        val vm = make(Service(null, "all"), store = store)
+        vm.open(HomeLaunched())
+        assertNull(vm.ui.panel)
+        assertNull(store.snapshot()?.members)
     }
 
     // --------------------------------------------------------------------------------------------- opening again
@@ -261,6 +276,57 @@ class HomeViewModelTest {
         vm.refresh()
         assertTrue(vm.ui.refreshFailed)
         assertEquals(2, vm.ui.refreshedTick)
+    }
+
+    @Test fun `APP-P-10 a releitura sozinha que falha avisa, com a hora do dado mais antigo na tela (DEC-415)`() = runBlocking {
+        val service = Service()
+        val store = InMemoryHomeStore()
+        val clock = Clock(FakeHomeGateway.timeOf(null))
+        val vm = make(service, store = store, clock = clock)
+        vm.open(HomeLaunched())
+        clock.stamp = FIRST + HOUR
+        service.down = setOf("health")
+        vm.open(HomeLaunched())
+        assertTrue(vm.ui.refreshFailed)
+        assertEquals(0, vm.ui.refreshedTick)
+        assertEquals(FIRST, vm.ui.savedAt)
+        assertEquals(FIRST, store.snapshot()?.savedAt)
+        service.down = emptySet()
+        vm.open(HomeLaunched())
+        assertFalse(vm.ui.refreshFailed)
+        assertEquals(FIRST + HOUR, vm.ui.savedAt)
+    }
+
+    @Test fun `RF-INI-RESUMO-007 C01 a fonte que nunca respondeu mostra o erro no lugar dela, sem o aviso de dado antigo`() = runBlocking {
+        val clock = Clock(FakeHomeGateway.timeOf(null))
+        val vm = make(Service(null, "health"), clock = clock)
+        vm.open(HomeLaunched())
+        clock.stamp = FIRST + HOUR
+        vm.open(HomeLaunched())
+        assertTrue(PanelSlot.Goals in vm.failed())
+        assertFalse(vm.ui.refreshFailed)
+        assertEquals(FIRST + HOUR, vm.ui.savedAt)
+    }
+
+    @Test fun `RF-INI-PAINEL-004 C02 o treino aberto neste aparelho aparece em andamento, e sai ao ser concluído`() = runBlocking {
+        val asked = mutableListOf<String>()
+        var open: OpenWorkout? = null
+        val service = Service("andamento")
+        val vm = make(service, "andamento", deviceWorkout = { asked += it; open })
+        vm.open(HomeLaunched())
+        fun mine() = vm.ui.panel!!.health!!.value()!!.of("M-GUILHERME")!!.today
+        val planned = mine()
+        assertEquals(WorkoutState.Scheduled, planned.state)
+        open = OpenWorkout("S-HERE", planned.workoutId)
+        // Offline too: the session lives on the device.
+        service.down = setOf("all")
+        vm.open(HomeLaunched())
+        assertEquals(WorkoutState.InProgress, mine().state)
+        assertEquals("S-HERE", mine().sessionId)
+        open = null
+        vm.open(HomeLaunched())
+        assertEquals(planned, mine())
+        assertEquals(setOf("M-GUILHERME"), asked.toSet())
     }
 
     @Test fun `a família recém-criada que o serviço ainda não mostra aparece sozinha (DIV-1373)`() = runBlocking {

@@ -81,7 +81,7 @@ class HomeScreenTest {
         clock: HomeClock = HomeClock { FakeHomeGateway.timeOf(state) },
         store: HomeStore = InMemoryHomeStore(),
     ): HomeViewModel {
-        val vm = HomeViewModel(gateway, preferences, store, online, clock, FakeSessionProvider(Session("U-GUILHERME", "F-SILVA", "admin", displayName = "Guilherme Silva")))
+        val vm = HomeViewModel(gateway, preferences, store, online, clock, FakeSessionProvider(Session("U-GUILHERME", "F-SILVA", "admin", displayName = "Guilherme Silva")), { null })
         compose.setContent {
             MfpTheme {
                 val ui by vm.uiState.collectAsStateWithLifecycle()
@@ -274,10 +274,12 @@ class HomeScreenTest {
 
     @Test fun `RF-APP-DADOS-003 a atualização que falha diz de quando são os dados`() {
         val vm = show(gateway = unreachable, store = kept())
-        text("Não foi possível atualizar, mostrando dados de 18:42").assertDoesNotExist()
+        fun warned() = compose.onAllNodesWithText("Não foi possível atualizar, mostrando dados de 18:42", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        // The read of the opening failed on its own, and the one the member asks for too (DEC-415).
+        assertTrue(warned())
         vm.refresh()
         compose.waitForIdle()
-        assertTrue(compose.onAllNodesWithText("Não foi possível atualizar, mostrando dados de 18:42", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+        assertTrue(warned())
     }
 
     @Test fun `RF-INI-RESUMO-007 C04 sem conexão a ação que muda dados da família não abre e explica`() {

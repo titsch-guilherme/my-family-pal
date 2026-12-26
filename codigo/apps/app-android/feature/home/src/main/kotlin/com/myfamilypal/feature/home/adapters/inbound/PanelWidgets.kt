@@ -391,14 +391,15 @@ fun TodayWorkoutWidget(workouts: TodayWorkouts?, navigate: (MfpRoute) -> Unit) {
         MfpWidgetListItem(r.member.memberId, r.member.displayName, avatarToneFor(r.member.memberId), state, done = r.state == WorkoutState.Done)
     }
     val resume = stringResource(R.string.home_workout_resume)
+    val here = open?.takeIf { it.here }
     MfpWidget(
         MfpWidgetFormat.Rect,
         Modifier.testTag(PanelTags.WORKOUT_TODAY),
-        label = sentence(title, summary, *items.map { "${it.name} ${it.state}" }.toTypedArray(), resume.takeIf { open != null }),
-        onClick = { navigate(if (open != null) MfpRoute.WorkoutSession(workoutId = open.workoutId) else MfpRoute.Workouts) },
+        label = sentence(title, summary, *items.map { "${it.name} ${it.state}" }.toTypedArray(), resume.takeIf { here != null }),
+        onClick = { navigate(if (here != null) MfpRoute.WorkoutSession(workoutId = here.workoutId) else MfpRoute.Workouts) },
         module = MfpModule.Saude,
         done = workouts.total > 0 && workouts.done == workouts.total,
-        foot = if (open != null) { { MfpWidgetAction(resume, primary = true) } } else null,
+        foot = if (here != null) { { MfpWidgetAction(resume, primary = true) } } else null,
     ) {
         MfpWidgetHead(title, icon = HealthIcon)
         MfpWidgetLabel(summary)

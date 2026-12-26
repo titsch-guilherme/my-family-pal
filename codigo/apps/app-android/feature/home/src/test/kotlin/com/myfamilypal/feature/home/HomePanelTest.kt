@@ -25,6 +25,9 @@ import com.myfamilypal.feature.home.adapters.inbound.PanelEnergy
 import com.myfamilypal.feature.home.adapters.inbound.PanelFirstLoad
 import com.myfamilypal.feature.home.adapters.inbound.PanelTags
 import com.myfamilypal.feature.home.adapters.inbound.PanelUiState
+import com.myfamilypal.feature.home.domain.SummaryPeriod
+import com.myfamilypal.feature.home.fake.FakePanel
+import java.time.LocalDate
 import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -222,6 +225,14 @@ class HomePanelTest {
         show(panelOf("treinoEmAndamento"))
         compose.onNodeWithTag(PanelTags.WORKOUT_TODAY).performClick()
         assertEquals(listOf<MfpRoute>(MfpRoute.WorkoutSession(workoutId = "W-TREINO-A")), opened)
+    }
+
+    @Test fun `RF-INI-PAINEL-004 C02 a sessão aberta no web ou pelo assistente aparece, sem começar outra neste aparelho`() {
+        val elsewhere = Load.Ready(FakePanel("treinoEmAndamento").health(SummaryPeriod.of(LocalDate.of(2026, 12, 8))))
+        show(panelOf("treinoEmAndamento").copy(health = elsewhere))
+        says(PanelTags.WORKOUT_TODAY, "Em andamento")
+        compose.onNodeWithTag(PanelTags.WORKOUT_TODAY).performClick()
+        assertEquals(listOf<MfpRoute>(MfpRoute.Workouts), opened)
     }
 
     @Test fun `RF-INI-RESUMO-007 C01 Saúde com erro não derruba a Alimentação`() {
