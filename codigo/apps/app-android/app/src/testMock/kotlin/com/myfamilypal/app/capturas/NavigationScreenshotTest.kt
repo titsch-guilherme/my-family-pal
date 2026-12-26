@@ -191,7 +191,7 @@ class NavigationScreenshotTest(private val case: Case) {
             tap("Personalizar navegação")
             see("Atalhos no Início")
             names.forEach { onAllNodesWithText(it).onLast().performScrollTo().performClick() }
-            onAllNodesWithText("Início").onFirst().performScrollTo()
+            onNodeWithText("Arraste para mudar a ordem", substring = true).performScrollTo()
         }
 
         private fun wide(id: String, size: Size) = Case(listOf("RF-APP-NAV-001", "RF-APP-NAV-002", "RF-APP-NAV-004"), id, size) { family() }
