@@ -80,6 +80,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Mudar as porções de um alimento que já existe | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento021Test.kt` | Local (JVM) | E3 | passou |
 | C05 Número de porções inválido | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento021Test.kt` | Local (JVM) | E3 | passou |
 | C06 Só a parte da porção na lista de compras | and | N/A | N/A — a lista de compras é montada pelo serviço; o app só mostra o que ele devolve | — | — | — |
+| C01 Panela dividida em porções | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento021Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C02 Registrar uma porção no diário | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento021Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C03 Uma porção quando nada é informado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento021Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C04 Mudar as porções de um alimento que já existe | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento021Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C05 Número de porções inválido | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento021Tests.swift` | Local (swift test, macOS) | E5 | passou |
+| C06 Só a parte da porção na lista de compras | ios | N/A | N/A — a lista de compras é montada pelo serviço; o app só mostra o que ele devolve | — | — | — |
 
 ## 2. Execuções
 
@@ -91,6 +97,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-25 | `c3857a1f7` | Local (Vitest) | passou | branch `claude/project-thread-u0ky2k` (PR das porções do composto no web): suíte do web-app do 02 e capturas do roteiro refeitas |
 | E3 | 2026-12-25 | `8e4fdb529` | Local (JVM) | passou | PR das porções do composto no Android: suíte unit-jvm do app (2908) e capturas do roteiro refeitas |
 | E4 | 2026-12-25 | `911109f01` | Local (Vitest) e dev | passou | PR do plural das medidas no web (DIV-2032): módulos `foods` (256) e `menu` (127) do web-app, capturas dos alimentos e do diário refeitas e jornada E2E web 02/25 contra dev, com o web do PR titsch-guilherme/my-family-pal#784 |
+| E5 | 2026-12-25 | `f153428ee` | Local (swift test, macOS) | passou | PR dos alimentos no iPhone (branch `claude/project-thread-ys3azg`); pacotes `Foods` 227 de 227 do app-ios |
 
 ## 3. RNF verificados junto
 
