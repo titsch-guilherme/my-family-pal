@@ -32,15 +32,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Som padrão | id-fam | unidade | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-sau-execucao-014.test.ts` | Local (Vitest) |  |  |
+| C01 Som padrão | id-fam | unidade | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-sau-execucao-014.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Som padrão | and |  |  |  |  |  |
 | C01 Som padrão | ios |  |  |  |  |  |
 | C01 Som padrão | web |  |  |  |  |  |
-| C02 Escolher o som grave | id-fam | unidade | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-sau-execucao-014.test.ts` | Local (Vitest) |  |  |
+| C02 Escolher o som grave | id-fam | unidade | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-sau-execucao-014.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Escolher o som grave | and |  |  |  |  |  |
 | C02 Escolher o som grave | ios |  |  |  |  |  |
 | C02 Escolher o som grave | web |  |  |  |  |  |
-| C03 A escolha vale em todos os aparelhos | id-fam | unidade | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-sau-execucao-014.test.ts` | Local (Vitest) |  |  |
+| C03 A escolha vale em todos os aparelhos | id-fam | unidade | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-sau-execucao-014.test.ts` | Local (Vitest) | E1 | passou |
 | C03 A escolha vale em todos os aparelhos | and |  |  |  |  |  |
 | C03 A escolha vale em todos os aparelhos | ios |  |  |  |  |  |
 | C03 A escolha vale em todos os aparelhos | web |  |  |  |  |  |
@@ -55,6 +55,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-26 | `5a0d2bc419` | Local (Vitest) | passou | [PR 825](https://github.com/titsch-guilherme/my-family-pal/pull/825); servico-identidade-familia: command-side 246, query-side 160 |
 
 ## 3. RNF verificados junto
 
