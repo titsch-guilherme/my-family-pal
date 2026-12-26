@@ -958,6 +958,7 @@
       "destinos": [
         "android:workouts",
         "android:family",
+        "android:workouts",
         "ios:family",
         "web:family",
         "web:workouts"
@@ -20522,35 +20523,40 @@
       "en-US": "Take to the workout",
       "pt-BR": "Levar para o treino",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "android:workouts"
       ]
     },
     "summary.updateAction": {
       "en-US": "Update workout",
       "pt-BR": "Atualizar treino",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "android:workouts"
       ]
     },
     "summary.saveNewAction": {
       "en-US": "Save new workout",
       "pt-BR": "Salvar treino novo",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "android:workouts"
       ]
     },
     "summary.workoutUpdated": {
       "en-US": "Workout updated.",
       "pt-BR": "Treino atualizado.",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "android:workouts"
       ]
     },
     "summary.workoutChanged": {
       "en-US": "The workout changed after this session. Nothing was updated.",
       "pt-BR": "O treino mudou depois desta sessão. Nada foi atualizado.",
       "destinos": [
-        "web:workouts"
+        "web:workouts",
+        "android:workouts"
       ]
     },
     "summary.savedPlain": {

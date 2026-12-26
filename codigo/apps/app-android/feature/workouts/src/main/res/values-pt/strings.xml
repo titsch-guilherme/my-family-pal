@@ -428,6 +428,11 @@
     <string name="summary_discard_title">Descartar este treino?</string>
     <string name="summary_discard_body">Nada do que você registrou hoje será guardado, e o plano continua no %1$s.</string>
     <string name="summary_saved">Treino salvo. Próximo: %1$s.</string>
+    <string name="summary_bring_to_workout">Levar para o treino</string>
+    <string name="summary_update_action">Atualizar treino</string>
+    <string name="summary_save_new_action">Salvar treino novo</string>
+    <string name="summary_workout_updated">Treino atualizado.</string>
+    <string name="summary_workout_changed">O treino mudou depois desta sessão. Nada foi atualizado.</string>
     <string name="summary_saved_plain">Treino salvo.</string>
     <string name="summary_save_as_new">Salvar como treino novo</string>
     <string name="summary_save_as_new_help">Entra na sua lista de treinos com os exercícios e as séries de hoje</string>

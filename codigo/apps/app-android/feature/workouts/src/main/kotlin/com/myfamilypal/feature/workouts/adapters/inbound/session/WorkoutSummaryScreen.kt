@@ -43,6 +43,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -77,8 +78,11 @@ import com.myfamilypal.feature.workouts.adapters.inbound.kg
 import com.myfamilypal.feature.workouts.domain.Equipment
 import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.Strength
+import com.myfamilypal.feature.workouts.domain.session.SessionChanges
 import com.myfamilypal.feature.workouts.domain.session.SessionExercise
 import com.myfamilypal.feature.workouts.domain.session.SessionOrigin
+import com.myfamilypal.feature.workouts.domain.session.SessionSummary
+import java.time.LocalDate
 
 /** ResumoTreino (route [MfpRoute.WorkoutSummary]). */
 @Composable
@@ -145,12 +149,7 @@ private fun SummaryContent(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
     val compact = mfpCompactWindow()
     val margin = if (compact) 16.dp else 24.dp
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        // mfp-top-bar with the overline only: "Puxar 1 · terça, 8 de dezembro".
-        Row(Modifier.align(Alignment.CenterHorizontally).widthIn(max = 720.dp + margin * 2).fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = margin, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            MfpIconButton(MfpIcons.ChevronLeft, stringResource(R.string.summary_back_to_workout), vm::backToWorkout, style = MfpIconButtonStyle.Outline)
-            val name = s.workoutName.ifEmpty { stringResource(R.string.workouts_free_workout) }
-            Text(stringResource(R.string.health_join_dot, name, weekdayDate(ui.date)), color = c.textSecondary, style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp, lineHeight = 16.9.sp, fontWeight = FontWeight.Medium))
-        }
+        SummaryTopBar(s.workoutName, ui.date, stringResource(R.string.summary_back_to_workout), vm::backToWorkout, margin, Modifier.align(Alignment.CenterHorizontally))
         val offline = ui.saved?.synced == false
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().swipePages(vm::backToWorkout, {}), contentAlignment = Alignment.TopCenter) {
             val wide = maxWidth >= 840.dp
@@ -164,50 +163,17 @@ private fun SummaryContent(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
                 }
                 val pending = sum.canSave && !sum.complete
                 Column {
-                    Text(
-                        stringResource(if (!sum.canSave) R.string.summary_empty_title else if (pending) R.string.summary_title_pending else R.string.summary_title),
-                        color = c.textPrimary,
-                        style = MaterialTheme.typography.headlineLarge.copy(fontSize = 30.sp, lineHeight = 33.sp),
-                        modifier = Modifier.semantics { heading() },
-                    )
+                    SummaryTitle(stringResource(if (!sum.canSave) R.string.summary_empty_title else if (pending) R.string.summary_title_pending else R.string.summary_title))
                     val sub = when {
                         !sum.canSave -> stringResource(R.string.summary_empty_body)
                         pending -> if (sum.unfinished.size == 1) stringResource(R.string.summary_pending_body, sum.unfinished.first()) else stringResource(R.string.summary_incomplete_body, joinedList(sum.unfinished))
-                        sum.records > 0 -> stringResource(R.string.summary_subtitle, ui.context.member.name, recordsText(sum.records))
-                        else -> stringResource(R.string.summary_subtitle_no_records, ui.context.member.name)
+                        else -> praise(ui.context.member.name, sum)
                     }
                     // Without network after a restart the name is not known: no greeting with a blank.
-                    if (!sum.canSave || pending || ui.context.member.name.isNotEmpty()) Text(sub, color = c.textSecondary, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 19.6.sp), modifier = Modifier.padding(top = 6.dp))
+                    if (!sum.canSave || pending || ui.context.member.name.isNotEmpty()) SummarySubtitle(sub)
                     if (pending) Text(stringResource(R.string.session_step_partial, sum.doneSets, sum.totalSets), color = c.warningFg, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 19.6.sp, fontWeight = FontWeight.Bold), modifier = Modifier.padding(top = 4.dp))
                 }
-                MfpStatGroup(
-                    listOf(
-                        MfpStat(stringResource(R.string.summary_duration), "${sum.durationMinutes} ${stringResource(R.string.health_unit_minutes)}"),
-                        MfpStat(stringResource(R.string.summary_volume), kg(sum.volumeKg)),
-                        MfpStat(stringResource(R.string.summary_sets), sum.doneSets.toString()),
-                        MfpStat(stringResource(R.string.summary_records), sum.records.toString(), accent = sum.records > 0),
-                    ),
-                    columns = if (compact) 2 else 4,
-                )
-                val muscles: @Composable (Modifier) -> Unit = { m ->
-                    MfpCard(m) {
-                        MfpCardTitle(stringResource(R.string.summary_muscles_worked))
-                        val front = stringResource(R.string.health_map_front)
-                        val back = stringResource(R.string.health_map_back)
-                        MfpMuscleMap(muscleMap(sum.primaryMuscles, sum.secondaryMuscles), front, back, front, back, Modifier.padding(top = 4.dp))
-                        MfpMuscleLegend(stringResource(R.string.health_muscle_primary), stringResource(R.string.health_muscle_secondary))
-                    }
-                }
-                val list: @Composable (Modifier) -> Unit = { m -> ExerciseList(ui, vm, m) }
-                if (wide) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                        muscles(Modifier.weight(1f))
-                        list(Modifier.weight(1f))
-                    }
-                } else {
-                    muscles(Modifier.fillMaxWidth())
-                    list(Modifier.fillMaxWidth())
-                }
+                SummaryNumbers(sum, compact, wide) { m -> ExerciseList(ui, vm, m) }
                 // ResumoTreino · semRede: after the offline save, only the banner and "Pronto" (nothing left to decide).
                 if (sum.canSave && !offline) BeforeSave(ui, vm)
             }
@@ -236,6 +202,72 @@ private fun SummaryContent(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
     }
 }
 
+/** mfp-top-bar with the overline only: "Puxar 1 · terça, 8 de dezembro". */
+@Composable
+internal fun SummaryTopBar(workoutName: String, date: LocalDate, backLabel: String, onBack: () -> Unit, margin: Dp, modifier: Modifier = Modifier) {
+    Row(modifier.widthIn(max = 720.dp + margin * 2).fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = margin, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        MfpIconButton(MfpIcons.ChevronLeft, backLabel, onBack, style = MfpIconButtonStyle.Outline)
+        val name = workoutName.ifEmpty { stringResource(R.string.workouts_free_workout) }
+        Text(stringResource(R.string.health_join_dot, name, weekdayDate(date)), color = MfpTheme.colors.textSecondary, style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp, lineHeight = 16.9.sp, fontWeight = FontWeight.Medium))
+    }
+}
+
+@Composable
+internal fun SummaryTitle(text: String) = Text(
+    text,
+    color = MfpTheme.colors.textPrimary,
+    style = MaterialTheme.typography.headlineLarge.copy(fontSize = 30.sp, lineHeight = 33.sp),
+    modifier = Modifier.semantics { heading() },
+)
+
+@Composable
+internal fun SummarySubtitle(text: String) =
+    Text(text, color = MfpTheme.colors.textSecondary, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 19.6.sp), modifier = Modifier.padding(top = 6.dp))
+
+/** "Mandou bem, Guilherme. Você bateu 2 recordes hoje." */
+@Composable
+internal fun praise(name: String, sum: SessionSummary): String =
+    if (sum.records > 0) stringResource(R.string.summary_subtitle, name, recordsText(sum.records)) else stringResource(R.string.summary_subtitle_no_records, name)
+
+/** The numbers, and the muscles beside the exercises ([list]) in the wide window. */
+@Composable
+internal fun SummaryNumbers(sum: SessionSummary, compact: Boolean, wide: Boolean, list: @Composable (Modifier) -> Unit) {
+    MfpStatGroup(
+        listOf(
+            MfpStat(stringResource(R.string.summary_duration), "${sum.durationMinutes} ${stringResource(R.string.health_unit_minutes)}"),
+            MfpStat(stringResource(R.string.summary_volume), kg(sum.volumeKg)),
+            MfpStat(stringResource(R.string.summary_sets), sum.doneSets.toString()),
+            MfpStat(stringResource(R.string.summary_records), sum.records.toString(), accent = sum.records > 0),
+        ),
+        columns = if (compact) 2 else 4,
+    )
+    val muscles: @Composable (Modifier) -> Unit = { m ->
+        MfpCard(m) {
+            MfpCardTitle(stringResource(R.string.summary_muscles_worked))
+            val front = stringResource(R.string.health_map_front)
+            val back = stringResource(R.string.health_map_back)
+            MfpMuscleMap(muscleMap(sum.primaryMuscles, sum.secondaryMuscles), front, back, front, back, Modifier.padding(top = 4.dp))
+            MfpMuscleLegend(stringResource(R.string.health_muscle_primary), stringResource(R.string.health_muscle_secondary))
+        }
+    }
+    if (wide) {
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            muscles(Modifier.weight(1f))
+            list(Modifier.weight(1f))
+        }
+    } else {
+        muscles(Modifier.fillMaxWidth())
+        list(Modifier.fillMaxWidth())
+    }
+}
+
+/** What the workout would take: each swap, each new rest and the supersets, one per line. */
+@Composable
+internal fun changeLines(changes: SessionChanges, workoutName: String): List<String> =
+    changes.swaps.map { stringResource(R.string.summary_update_workout_help, it.from, it.to, workoutName) } +
+        changes.rests.map { stringResource(R.string.health_join_dot, it.exercise, stringResource(R.string.session_rest_chip, clock(it.seconds))) } +
+        changes.supersets.map { stringResource(R.string.health_join_dot, stringResource(R.string.workouts_superset), joinedList(it)) }
+
 @Composable
 private fun recordsText(n: Int): String = if (n == 1) stringResource(R.string.summary_count_records_one, n) else stringResource(R.string.summary_count_records, n)
 
@@ -243,6 +275,14 @@ private fun recordsText(n: Int): String = if (n == 1) stringResource(R.string.su
 private fun ExerciseList(ui: SummaryUi, vm: WorkoutSummaryViewModel, modifier: Modifier) {
     if (!ui.summary.canSave) return
     val worked = ui.session.exercises.withIndex().filter { it.value.doneSets > 0 }
+    WorkedExercises(worked, ui.showAll, vm::showAll, modifier) { i, e ->
+        ExerciseCard(e, ui.editing?.takeIf { it.exercise == i }, onEdit = if (ui.saved == null) ({ set -> vm.editSet(i, set) }) else null) { x -> EditSet(e, x, vm) }
+    }
+}
+
+/** "7 exercícios" and the card of each one: the first ones, then "Ver os outros N exercícios". */
+@Composable
+internal fun WorkedExercises(worked: List<IndexedValue<SessionExercise>>, all: Boolean, onShowAll: () -> Unit, modifier: Modifier, card: @Composable (Int, SessionExercise) -> Unit) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         val count = worked.size
         Text(
@@ -252,11 +292,11 @@ private fun ExerciseList(ui: SummaryUi, vm: WorkoutSummaryViewModel, modifier: M
             modifier = Modifier.semantics { heading() },
         )
         // The preview follows the workout order: the first exercises done, then "Ver os outros N exercícios" (r12).
-        val shown = if (ui.showAll) worked else worked.take(PREVIEW)
-        shown.forEach { (i, e) -> ExerciseCard(e, ui.editing?.takeIf { it.exercise == i }, onEdit = if (ui.saved == null) ({ set -> vm.editSet(i, set) }) else null, vm) }
+        val shown = if (all) worked else worked.take(PREVIEW)
+        shown.forEach { (i, e) -> card(i, e) }
         val others = count - shown.size
-        if (!ui.showAll && others > 0) {
-            MfpButton(stringResource(R.string.summary_view_others, others), vm::showAll, style = MfpButtonStyle.Text)
+        if (!all && others > 0) {
+            MfpButton(stringResource(R.string.summary_view_others, others), onShowAll, style = MfpButtonStyle.Text)
         }
     }
 }
@@ -265,7 +305,7 @@ private const val PREVIEW = 4
 
 /** rs-ex: the exercise with its sets (load × reps), records and estimated 1RM. A tap on a set opens its fields under the table. */
 @Composable
-private fun ExerciseCard(e: SessionExercise, editing: SummaryEdit?, onEdit: ((Int) -> Unit)?, vm: WorkoutSummaryViewModel) {
+internal fun ExerciseCard(e: SessionExercise, editing: SummaryEdit? = null, onEdit: ((Int) -> Unit)? = null, editor: @Composable (SummaryEdit) -> Unit = {}) {
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(16.dp)
     val small = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium)
@@ -325,7 +365,7 @@ private fun ExerciseCard(e: SessionExercise, editing: SummaryEdit?, onEdit: ((In
                 }
             }
         }
-        if (editing != null) EditSet(e, editing, vm)
+        if (editing != null) editor(editing)
     }
 }
 
@@ -365,10 +405,7 @@ private fun BeforeSave(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
                     MfpField(stringResource(R.string.workouts_workout_name), name, vm::setNewWorkoutName, Modifier.fillMaxWidth(), maxLength = 60)
                 }
             } else {
-                // What the workout would take: each swap, each new rest and the supersets, one per line.
-                val lines = changes.swaps.map { stringResource(R.string.summary_update_workout_help, it.from, it.to, ui.session.workoutName) } +
-                    changes.rests.map { stringResource(R.string.health_join_dot, it.exercise, stringResource(R.string.session_rest_chip, clock(it.seconds))) } +
-                    changes.supersets.map { stringResource(R.string.health_join_dot, stringResource(R.string.workouts_superset), joinedList(it)) }
+                val lines = changeLines(changes, ui.session.workoutName)
                 if (changes.any) MfpCheckbox(stringResource(R.string.summary_update_workout), ui.options.updateWorkout, vm::toggleUpdate, description = lines.joinToString("\n").ifEmpty { null })
                 if (ui.loadsDiffer) MfpCheckbox(stringResource(R.string.summary_use_today_weights), ui.options.useTodayLoads, vm::toggleLoads)
             }
