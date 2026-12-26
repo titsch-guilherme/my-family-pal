@@ -1,3 +1,4 @@
+import MFPAuth
 import MFPConfig
 import MFPNetworking
 import Foundation
@@ -545,6 +546,15 @@ struct World {
         await model.reauthenticate()
         #expect(!model.needsReauth)
     }
+
+    @Test("[RF-IDF-AUTH-010] C02 (DIV-2102) no perfil de quem tem família, entrar de novo pede a reautenticação, e não um login comum")
+    func reauthenticationIsNotAPlainSignIn() async {
+        let w = World("u-marina")
+        let session = SignInRecorder()
+        let model = MemberModel(memberId: "m-marina1", useCases: w.useCases, flash: w.flash, session: session)
+        await model.reauthenticate()
+        #expect(await session.calls == ["reauthenticate"])
+    }
 }
 
 @MainActor @Suite struct InviteTests {
@@ -798,6 +808,15 @@ struct World {
         guard case .linkInFamily = model.state else { Issue.record("esperava conta já em família, veio \(model.state)"); return }
         #expect(await w.gateway.member("m-lia1")?.userId == nil)
     }
+}
+
+/// Session that records which sign-in was asked for.
+private actor SignInRecorder: SessionProvider {
+    private(set) var calls: [String] = []
+    func accessToken() async -> String? { nil }
+    func signIn() async -> SignInOutcome { calls.append("signIn"); return .success }
+    func reauthenticate() async -> SignInOutcome { calls.append("reauthenticate"); return .success }
+    func signOut() async {}
 }
 
 private actor Misses {

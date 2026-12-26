@@ -595,7 +595,7 @@ public final class MemberModel: FamilyActionModel {
 
     public func reauthenticate() async {
         needsReauth = false
-        _ = await session.signIn()
+        _ = await session.reauthenticate()
     }
 
     private func request(_ link: InviteLink) { share = ShareRequest(name: content?.member.displayName ?? "", url: link.url, inviter: inviter, family: familyName) }
