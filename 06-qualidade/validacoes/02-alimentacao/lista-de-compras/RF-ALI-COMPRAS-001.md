@@ -65,24 +65,24 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Abrir a lista pelo Cardápio | ali | N/A | N/A — a entrada pelo Cardápio é só da tela | — | — | — |
-| C01 Abrir a lista pelo Cardápio | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C01 Abrir a lista pelo Cardápio | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCompras001Tests.swift` | Local (swift test, macOS) | E10 | passou |
 | C01 Abrir a lista pelo Cardápio | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-001.test.tsx` | Local (Vitest) | E9 | passou |
 | C02 A mesma lista para todos | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-001.test.ts` | Local (Vitest) | E3 | passou |
-| C02 A mesma lista para todos | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 A mesma lista para todos | ios | N/A | N/A — regra do serviço, provada em `ali`; no iPhone entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C02 A mesma lista para todos | and | N/A | N/A — regra do serviço, provada em `ali`; no Android entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C02 A mesma lista para todos | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C03 Lista vazia | ali | N/A | N/A — o estado vazio é só da tela | — | — | — |
-| C03 Lista vazia | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C03 Lista vazia | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCompras001Tests.swift` | Local (swift test, macOS) | E10 | passou |
 | C03 Lista vazia | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-001.test.tsx` | Local (Vitest) | E9 | passou |
 | C04 Dependente com conta usa a lista | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-001.test.ts` | Local (Vitest) | E3 | passou |
-| C04 Dependente com conta usa a lista | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Dependente com conta usa a lista | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCompras001Tests.swift` | Local (swift test, macOS) | E10 | passou |
 | C04 Dependente com conta usa a lista | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-001.test.tsx` | Local (Vitest) | E9 | passou |
 | C05 Sem conexão | ali | N/A | N/A — sem conexão é só do cliente | — | — | — |
-| C05 Sem conexão | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C05 Sem conexão | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCompras001Tests.swift` | Local (swift test, macOS) | E10 | passou |
 | C05 Sem conexão | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-001.test.tsx` | Local (Vitest) | E9 | passou |
 | C06 Quem não é da família | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-001.test.ts` | Local (Vitest) | E3 | passou |
 | C06 Quem não é da família | ali | mockado (HTTP + leitura em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-compras-001.test.ts` | Local (Vitest) | E3 | passou |
-| C06 Quem não é da família | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C06 Quem não é da família | ios | N/A | N/A — regra do serviço, provada em `ali`; no iPhone entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C06 Quem não é da família | and | N/A | N/A — regra do serviço, provada em `ali`; no Android entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C06 Quem não é da família | web | N/A | N/A — regra do serviço, provada em `ali`; no web entra na jornada E2E depois do merge em dev (DEC-673) | — | — | — |
 | C01 Abrir a lista pelo Cardápio | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras001Test.kt` | Local (JVM, Gradle) | E8 | passou |
@@ -105,6 +105,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-25 | `5f0e528e8` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#717; suíte `unit-jvm` do 02 com 2502 testes; teste novo da cópia apagada para quem saiu da família; capturas da lista acima de 99% |
 | E8 | 2026-12-25 | `f5f123be5` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#741; suíte `unit-jvm` do 02 com 2792 testes; teste novo da cópia apagada para quem trocou de família. O protótipo do Cardápio só ganhou as marcas de meta atendida (rodada r28), sem mudar a lista |
 | E9 | 2026-12-25 | `579f91213` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#741; módulo `menu` do web-app 112 de 112, com o protótipo do Cardápio da rodada r28 |
+| E10 | 2026-12-25 | `671c8f345` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#751; pacote `Menu` do app-ios 96 de 96 |
 
 ## 3. RNF verificados junto
 

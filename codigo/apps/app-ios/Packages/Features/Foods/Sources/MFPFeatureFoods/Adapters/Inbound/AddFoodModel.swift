@@ -1,4 +1,5 @@
 import Foundation
+import MFPCommon
 import Observation
 
 // Screen state of "Adicionar alimento" (prototype AdicionarAlimento): the meal, search, recents, favorites, the items
@@ -79,7 +80,7 @@ public struct HowMuch: Sendable {
         let measure = measures.first { $0.measureId == chosenId }
         // Typed in oz or fl oz for the plain measures in US, kept in g or mL (RN-ALI-ALIMENTO-011); untouched, as chosen.
         let q = picked.isEmpty && text == Self.typedText(item) ? item.quantity
-            : DiaryFmt.parseQuantity(text).map { FoodUnits.storedQuantity($0, chosenId) }
+            : DiaryFmt.parseQuantity(text).flatMap { FoodUnits.storedQuantity($0, chosenId) }
         quantity = q
         let unitValues = food.flatMap { f in measure.map { f.per100 * ($0.baseAmount / 100) } } ?? item.unitValues
         values = unitValues * (q ?? 0)
@@ -95,7 +96,7 @@ public struct HowMuch: Sendable {
 
 extension HowMuch {
     /// The quantity of the item as the field shows it at first ("100" g, or "3,5" oz in US).
-    static func typedText(_ item: Chosen) -> String { Fmt.num(FoodUnits.typedQuantity(item.quantity, item.measureId ?? item.measureName), 2) }
+    static func typedText(_ item: Chosen) -> String { Fmt.typed(FoodUnits.typedQuantity(item.quantity, item.measureId ?? item.measureName)) }
 }
 
 /// The fields of "Calorias rápidas" (RF-ALI-DIARIO-007): 1 to 5.000 kcal, macros 0 to 500 g, description up to 60.
@@ -104,8 +105,8 @@ public struct QuickCalories: Equatable, Sendable {
     public init() {}
 
     static func number(_ text: String) -> Double? {
-        let t = text.trimmingCharacters(in: .whitespaces)
-        return t.isEmpty ? nil : Double(t.replacingOccurrences(of: ",", with: ".")) ?? .nan
+        let t = TypedNumber.normalized(text, portuguese: Fmt.pt)
+        return t.isEmpty ? nil : Double(t) ?? .nan
     }
     static func macroOk(_ text: String) -> Bool { number(text).map { !$0.isNaN && $0 >= 0 && $0 <= 500 } ?? true }
 

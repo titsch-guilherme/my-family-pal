@@ -367,7 +367,7 @@
       ]
     },
     "shopping": {
-      "descricao": "Lista de compras da família: itens a comprar, comprados, adicionar, editar, mover e limpar. No web e no Android; o iPhone entra no PR da plataforma.",
+      "descricao": "Lista de compras da família: itens a comprar, comprados, adicionar, editar, mover e limpar.",
       "capacidades": [
         "CAP-ALI-COMPRAS"
       ],
@@ -9318,7 +9318,8 @@
         "web:foods",
         "web:recipes",
         "web:menu",
-        "ios:foods"
+        "ios:foods",
+        "ios:menu"
       ],
       "nota": "Onças: quantidade de alimento sólido no sistema dos EUA (RN-ALI-ALIMENTO-011, RN-IDF-MEMBRO-019)."
     },
@@ -9332,7 +9333,8 @@
         "web:foods",
         "web:recipes",
         "web:menu",
-        "ios:foods"
+        "ios:foods",
+        "ios:menu"
       ],
       "nota": "Onças fluidas: quantidade de líquido no sistema dos EUA (RN-ALI-ALIMENTO-011, RN-IDF-MEMBRO-019)."
     },
@@ -14700,6 +14702,7 @@
       ],
       "destinos": [
         "android:menu",
+        "ios:menu",
         "web:menu"
       ],
       "nota": "RF-ALI-MACRO-004 C02 (rodada r27 do módulo 02)."
@@ -14709,6 +14712,7 @@
       "pt-BR": "As porções deste rascunho usam a meta anterior. Gere o cardápio de novo para usar a nova.",
       "destinos": [
         "android:menu",
+        "ios:menu",
         "web:menu"
       ],
       "nota": "RF-ALI-MACRO-004 C02 (rodada r27 do módulo 02)."
@@ -15585,7 +15589,8 @@
       "pt-BR": "Lista de compras",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.viewList": {
@@ -15593,7 +15598,8 @@
       "pt-BR": "Ver lista",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.viewMenu": {
@@ -15601,7 +15607,8 @@
       "pt-BR": "Ver cardápio",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.toBuy": {
@@ -15609,7 +15616,8 @@
       "pt-BR": "A comprar",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.checked": {
@@ -15617,7 +15625,8 @@
       "pt-BR": "Comprados",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.checkedOne": {
@@ -15625,7 +15634,8 @@
       "pt-BR": "1 comprado",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.checkedMany": {
@@ -15636,7 +15646,8 @@
       ],
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.add": {
@@ -15644,7 +15655,8 @@
       "pt-BR": "Adicionar item",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.newItem": {
@@ -15652,7 +15664,8 @@
       "pt-BR": "Novo item",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.newItemPlaceholder": {
@@ -15660,7 +15673,8 @@
       "pt-BR": "Escreva um item",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.item": {
@@ -15668,7 +15682,8 @@
       "pt-BR": "Item",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.remove": {
@@ -15676,7 +15691,8 @@
       "pt-BR": "Remover",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.removed": {
@@ -15687,7 +15703,8 @@
       ],
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.clear": {
@@ -15696,7 +15713,8 @@
       "destinos": [
         "android:menu",
         "web:menu",
-        "web:assistant"
+        "web:assistant",
+        "ios:menu"
       ]
     },
     "shopping.clearedOne": {
@@ -15704,7 +15722,8 @@
       "pt-BR": "1 comprado apagado.",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.clearedMany": {
@@ -15715,7 +15734,8 @@
       ],
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.move": {
@@ -15726,7 +15746,8 @@
       ],
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.moveUp": {
@@ -15734,7 +15755,8 @@
       "pt-BR": "Mover para cima",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.moveDown": {
@@ -15742,7 +15764,8 @@
       "pt-BR": "Mover para baixo",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.emptyTitle": {
@@ -15750,7 +15773,8 @@
       "pt-BR": "Nada para comprar",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.emptyBody": {
@@ -15758,7 +15782,8 @@
       "pt-BR": "Aprove o cardápio da semana e os ingredientes aparecem aqui, ou escreva um item.",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.full": {
@@ -15766,7 +15791,8 @@
       "pt-BR": "A lista chegou a 300 itens. Marque ou remova algum para adicionar outro.",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.offline": {
@@ -15777,7 +15803,8 @@
       ],
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.loading": {
@@ -15785,7 +15812,8 @@
       "pt-BR": "Carregando",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.gone": {
@@ -15793,7 +15821,8 @@
       "pt-BR": "Este item já saiu da lista.",
       "destinos": [
         "android:menu",
-        "web:menu"
+        "web:menu",
+        "ios:menu"
       ]
     },
     "recipes.inMenuEditNote": {

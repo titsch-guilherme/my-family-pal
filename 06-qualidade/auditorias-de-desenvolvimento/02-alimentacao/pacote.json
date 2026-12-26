@@ -355,7 +355,7 @@
     "TEXTO:targets.whoSees": "7852dc10e9c31ce3",
     "TEXTO:targets.whoSeesBody": "37e036ccdfcb84ee",
     "DADOS": "1f6483f6e29e58e5",
-    "ROTEIRO": "194d0af0c91b530a",
+    "ROTEIRO": "f7caa4e1f36ad4f1",
     "TEXTO:common.back": "9e6fd4d0027fdbd6",
     "TEXTO:common.cancel": "79493de11dd68b32",
     "TEXTO:common.close": "4351bdcbe2a974a9",
@@ -571,8 +571,8 @@
     "TEXTO:diary.swapSuggested": "fe596f96ae34ae59",
     "TEXTO:nutrition.fluidOunces": "72bb983f25fa70b1",
     "TEXTO:nutrition.ounces": "63c090239718a5b0",
-    "TEXTO:nutrition.unitFlOz": "9546b6a6c78678ff",
-    "TEXTO:nutrition.unitOz": "3b76bf9c92fe9a67",
+    "TEXTO:nutrition.unitFlOz": "b9d1b9575d32e9a1",
+    "TEXTO:nutrition.unitOz": "2cf8740d360bd735",
     "TEXTO:health.unitKg": "8a1cc46c39f042c8",
     "TEXTO:health.unitLb": "0d6d6e074332650d",
     "TEXTO:data.offlineAction": "efa8fa0e60555cf4",
@@ -587,31 +587,31 @@
     "TEXTO:menu.moreWarnings": "e2aa4461704cdcfe",
     "TEXTO:menu.oneMoreWarning": "cdfe684acf6e8cc6",
     "TELA:ListaDeCompras": "b64404393f5430c0",
-    "TEXTO:shopping.add": "6382e9aebacaa29c",
-    "TEXTO:shopping.checked": "f9cdac63415ae021",
-    "TEXTO:shopping.checkedMany": "f2003bcc32ab15ec",
-    "TEXTO:shopping.checkedOne": "c4a4acf863fda35b",
-    "TEXTO:shopping.clear": "09e17f8b95ded0c2",
-    "TEXTO:shopping.clearedMany": "d98910a5b2c9d985",
-    "TEXTO:shopping.clearedOne": "e61ed9cd979cf062",
-    "TEXTO:shopping.emptyBody": "7a64c4dbe648836b",
-    "TEXTO:shopping.emptyTitle": "ec9e03fb7989cb63",
-    "TEXTO:shopping.full": "d62fca06b1269e7a",
-    "TEXTO:shopping.gone": "e0990f8a9afd8d3a",
-    "TEXTO:shopping.item": "c39c3d8c759c8315",
-    "TEXTO:shopping.loading": "2e8ba229c3238fe1",
-    "TEXTO:shopping.move": "7c77a25cdd069617",
-    "TEXTO:shopping.moveDown": "305fd798b268540c",
-    "TEXTO:shopping.moveUp": "bc6e0177be036046",
-    "TEXTO:shopping.newItem": "12d3ed8825616141",
-    "TEXTO:shopping.newItemPlaceholder": "43949ae1a81c3abb",
-    "TEXTO:shopping.offline": "57b51cbf864fd655",
-    "TEXTO:shopping.remove": "4fe99a4a135cefef",
-    "TEXTO:shopping.removed": "de49206d83f4be31",
-    "TEXTO:shopping.title": "f673c6581a733a26",
-    "TEXTO:shopping.toBuy": "bb092c9bac25eaeb",
-    "TEXTO:shopping.viewList": "c60f972bf5e3d1b8",
-    "TEXTO:shopping.viewMenu": "b3163d33de3c13ce",
+    "TEXTO:shopping.add": "701f5d9dafa06a75",
+    "TEXTO:shopping.checked": "3ecde5c2e46441fc",
+    "TEXTO:shopping.checkedMany": "c906f1d9632660ae",
+    "TEXTO:shopping.checkedOne": "c5dae2a71723bec5",
+    "TEXTO:shopping.clear": "9b6bc60c4c4376ec",
+    "TEXTO:shopping.clearedMany": "3dbfe33145e05690",
+    "TEXTO:shopping.clearedOne": "6ab512735d3ce116",
+    "TEXTO:shopping.emptyBody": "9076a4fe58c3627b",
+    "TEXTO:shopping.emptyTitle": "491ed16129661b7e",
+    "TEXTO:shopping.full": "3b396fec59683d5a",
+    "TEXTO:shopping.gone": "f88ecc4104282d82",
+    "TEXTO:shopping.item": "cf5de37e0c79b9c9",
+    "TEXTO:shopping.loading": "68a7154402d2f769",
+    "TEXTO:shopping.move": "2a507ae5f8dfa62c",
+    "TEXTO:shopping.moveDown": "5aa98ad47677eedc",
+    "TEXTO:shopping.moveUp": "3f2084053cb3266d",
+    "TEXTO:shopping.newItem": "830a129c0865857b",
+    "TEXTO:shopping.newItemPlaceholder": "29856228f0069761",
+    "TEXTO:shopping.offline": "b8ca3787086dc4be",
+    "TEXTO:shopping.remove": "7907c7680d269311",
+    "TEXTO:shopping.removed": "8dca944867fdbca1",
+    "TEXTO:shopping.title": "c8d8456c5854f483",
+    "TEXTO:shopping.toBuy": "a013d9b2fece2021",
+    "TEXTO:shopping.viewList": "4647c907436be70d",
+    "TEXTO:shopping.viewMenu": "96171b08a68fc40a",
     "TEXTO:shell.loadingModule": "5cfd9c4817bc2e73",
     "TEXTO:foods.byIngredients": "f0d8f6ea9012ac9f",
     "TEXTO:foods.compositeServingHelp": "6e11c875d5a68628",
@@ -654,8 +654,8 @@
     "TEXTO:menu.flexibleInvalid": "b7a6c42974cde5b3",
     "TEXTO:menu.flexibleTotal": "847a9b31ebda539e",
     "TEXTO:menu.ownAmounts": "579d98344a57ba63",
-    "TEXTO:menu.targetChangedTitle": "d0140e6721ba1988",
-    "TEXTO:menu.targetChangedBody": "c01f84f7e086eeed",
+    "TEXTO:menu.targetChangedTitle": "1103ed3e83aa9fea",
+    "TEXTO:menu.targetChangedBody": "e59289418d9bbba1",
     "TEXTO:menu.macroMet": "ebe30b1a8a1fbfc0",
     "TEXTO:menu.targetMet": "3465b42733229f2a",
     "TEXTO:foods.compositeServingsHelp": "b76d341bafb3b866"
@@ -8258,6 +8258,267 @@
       "para": "434959be0d10f0cf"
     },
     {
+      "item": "TEXTO:menu.targetChangedBody",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:51:12",
+      "sha": "671c8f345",
+      "de": "",
+      "para": "54f2b2bdb60caf65"
+    },
+    {
+      "item": "TEXTO:menu.targetChangedTitle",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:51:14",
+      "sha": "671c8f345",
+      "de": "",
+      "para": "3f56f618e6f72e15"
+    },
+    {
+      "item": "TEXTO:nutrition.unitFlOz",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:51:17",
+      "sha": "671c8f345",
+      "de": "035c0499b19ab11a",
+      "para": "d39cdfbea18e6ea2"
+    },
+    {
+      "item": "TEXTO:nutrition.unitOz",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:51:19",
+      "sha": "671c8f345",
+      "de": "8047db260f0004f2",
+      "para": "ff3dc00aed7a4f75"
+    },
+    {
+      "item": "TEXTO:shopping.add",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:51:21",
+      "sha": "671c8f345",
+      "de": "6382e9aebacaa29c",
+      "para": "701f5d9dafa06a75"
+    },
+    {
+      "item": "TEXTO:shopping.checked",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:51:23",
+      "sha": "671c8f345",
+      "de": "f9cdac63415ae021",
+      "para": "3ecde5c2e46441fc"
+    },
+    {
+      "item": "TEXTO:shopping.checkedMany",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:51:26",
+      "sha": "671c8f345",
+      "de": "f2003bcc32ab15ec",
+      "para": "c906f1d9632660ae"
+    },
+    {
+      "item": "TEXTO:shopping.checkedOne",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:51:28",
+      "sha": "671c8f345",
+      "de": "c4a4acf863fda35b",
+      "para": "c5dae2a71723bec5"
+    },
+    {
+      "item": "TEXTO:shopping.clear",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:51:31",
+      "sha": "671c8f345",
+      "de": "09e17f8b95ded0c2",
+      "para": "9b6bc60c4c4376ec"
+    },
+    {
+      "item": "TEXTO:shopping.clearedMany",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:51:33",
+      "sha": "671c8f345",
+      "de": "d98910a5b2c9d985",
+      "para": "3dbfe33145e05690"
+    },
+    {
+      "item": "TEXTO:shopping.clearedOne",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:51:35",
+      "sha": "671c8f345",
+      "de": "e61ed9cd979cf062",
+      "para": "6ab512735d3ce116"
+    },
+    {
+      "item": "TEXTO:shopping.emptyBody",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:51:37",
+      "sha": "671c8f345",
+      "de": "7a64c4dbe648836b",
+      "para": "9076a4fe58c3627b"
+    },
+    {
+      "item": "TEXTO:shopping.emptyTitle",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:51:39",
+      "sha": "671c8f345",
+      "de": "ec9e03fb7989cb63",
+      "para": "491ed16129661b7e"
+    },
+    {
+      "item": "TEXTO:shopping.full",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:51:41",
+      "sha": "671c8f345",
+      "de": "d62fca06b1269e7a",
+      "para": "3b396fec59683d5a"
+    },
+    {
+      "item": "TEXTO:shopping.gone",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:51:42",
+      "sha": "671c8f345",
+      "de": "e0990f8a9afd8d3a",
+      "para": "f88ecc4104282d82"
+    },
+    {
+      "item": "TEXTO:shopping.item",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:51:45",
+      "sha": "671c8f345",
+      "de": "c39c3d8c759c8315",
+      "para": "cf5de37e0c79b9c9"
+    },
+    {
+      "item": "TEXTO:shopping.loading",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:51:47",
+      "sha": "671c8f345",
+      "de": "2e8ba229c3238fe1",
+      "para": "68a7154402d2f769"
+    },
+    {
+      "item": "TEXTO:shopping.move",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:51:49",
+      "sha": "671c8f345",
+      "de": "7c77a25cdd069617",
+      "para": "2a507ae5f8dfa62c"
+    },
+    {
+      "item": "TEXTO:shopping.moveDown",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:51:51",
+      "sha": "671c8f345",
+      "de": "305fd798b268540c",
+      "para": "5aa98ad47677eedc"
+    },
+    {
+      "item": "TEXTO:shopping.moveUp",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:51:53",
+      "sha": "671c8f345",
+      "de": "bc6e0177be036046",
+      "para": "3f2084053cb3266d"
+    },
+    {
+      "item": "TEXTO:shopping.newItem",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:51:55",
+      "sha": "671c8f345",
+      "de": "12d3ed8825616141",
+      "para": "830a129c0865857b"
+    },
+    {
+      "item": "TEXTO:shopping.newItemPlaceholder",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:51:57",
+      "sha": "671c8f345",
+      "de": "43949ae1a81c3abb",
+      "para": "29856228f0069761"
+    },
+    {
+      "item": "TEXTO:shopping.offline",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:51:59",
+      "sha": "671c8f345",
+      "de": "57b51cbf864fd655",
+      "para": "b8ca3787086dc4be"
+    },
+    {
+      "item": "TEXTO:shopping.remove",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:52:01",
+      "sha": "671c8f345",
+      "de": "4fe99a4a135cefef",
+      "para": "7907c7680d269311"
+    },
+    {
+      "item": "TEXTO:shopping.removed",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:52:03",
+      "sha": "671c8f345",
+      "de": "de49206d83f4be31",
+      "para": "8dca944867fdbca1"
+    },
+    {
+      "item": "TEXTO:shopping.title",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:52:05",
+      "sha": "671c8f345",
+      "de": "f673c6581a733a26",
+      "para": "c8d8456c5854f483"
+    },
+    {
+      "item": "TEXTO:shopping.toBuy",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:52:08",
+      "sha": "671c8f345",
+      "de": "bb092c9bac25eaeb",
+      "para": "a013d9b2fece2021"
+    },
+    {
+      "item": "TEXTO:shopping.viewList",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:52:10",
+      "sha": "671c8f345",
+      "de": "c60f972bf5e3d1b8",
+      "para": "4647c907436be70d"
+    },
+    {
+      "item": "TEXTO:shopping.viewMenu",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T08:52:12",
+      "sha": "671c8f345",
+      "de": "b3163d33de3c13ce",
+      "para": "96171b08a68fc40a"
+    },
+    {
       "item": "TEXTO:menu.closeWarning",
       "classe": "mecanica",
       "ref": "DIV-1961",
@@ -9014,6 +9275,51 @@
       "para": "7c4eadcc6c600c55"
     },
     {
+      "item": "TEXTO:menu.targetChangedBody",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T15:08:11",
+      "sha": "6e272b2c7",
+      "de": "c01f84f7e086eeed",
+      "para": "e59289418d9bbba1"
+    },
+    {
+      "item": "TEXTO:menu.targetChangedTitle",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T15:08:13",
+      "sha": "6e272b2c7",
+      "de": "d0140e6721ba1988",
+      "para": "1103ed3e83aa9fea"
+    },
+    {
+      "item": "TEXTO:nutrition.unitFlOz",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T15:08:14",
+      "sha": "6e272b2c7",
+      "de": "9546b6a6c78678ff",
+      "para": "b9d1b9575d32e9a1"
+    },
+    {
+      "item": "TEXTO:nutrition.unitOz",
+      "classe": "mecanica",
+      "ref": "DIV-1991",
+      "em": "2026-12-25T15:08:16",
+      "sha": "6e272b2c7",
+      "de": "3b76bf9c92fe9a67",
+      "para": "2cf8740d360bd735"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1992",
+      "em": "2026-12-25T15:08:36",
+      "sha": "6e272b2c7",
+      "de": "5bfecdb5e7e1a275",
+      "para": "69ac62e82afdd647"
+    },
+    {
       "item": "TEXTO:nutrition.fluidOunces",
       "classe": "mecanica",
       "ref": "DIV-1958",
@@ -9057,6 +9363,15 @@
       "sha": "5afaee1398",
       "de": "7c4eadcc6c600c55",
       "para": "ab2a7ec92b5cb6fc"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1992",
+      "em": "2026-12-25T17:22:21",
+      "sha": "680b22c42",
+      "de": "15452f54a093d2ed",
+      "para": "5245477a85910be2"
     },
     {
       "item": "TELA:Alimentos",
@@ -9138,6 +9453,15 @@
       "sha": "90194330a1",
       "de": "15452f54a093d2ed",
       "para": "194d0af0c91b530a"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
+      "ref": "DIV-1992",
+      "em": "2026-12-25T18:54:45",
+      "sha": "cb2a137f3",
+      "de": "194d0af0c91b530a",
+      "para": "f7caa4e1f36ad4f1"
     }
   ]
 }

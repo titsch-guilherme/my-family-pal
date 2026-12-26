@@ -61,18 +61,28 @@ func guideSteps(_ s: MenuWeekModel.State, _ guide: MenuGuide, onLink: ((MenuLink
     }
 }
 
+/// The message of an action; approving the menu fills the shopping list, and "Ver lista" opens it (RF-ALI-COMPRAS-002 C01).
+@MainActor func showMenuNotice(_ notice: MenuNotice, _ snackbar: MfpSnackbarCenter, onList: @escaping () -> Void) {
+    if case .approved = notice {
+        snackbar.show(MfpSnackbarMessage(noticeText(notice), actionLabel: T.shoppingViewList), action: onList)
+    } else {
+        snackbar.show(MfpSnackbarMessage(noticeText(notice)))
+    }
+}
+
 struct MenuWeekView: View {
     @Bindable var model: MenuWeekModel
     let sectionNav: AnyView?
     let snackbar: MfpSnackbarCenter
     let onAdjust: (MenuMeal) -> Void
     let onLink: ((MenuLink) -> Void)?
+    var onList: () -> Void = {}
 
     var body: some View {
         let s = model.state.value
         let menu = model.menu
         MenuPage(title: T.navMenuSection, onMore: s.flatMap { $0.context.canEdit && menu != nil && !$0.past ? { model.sheet = .more } : nil },
-                 sectionNav: sectionNav, snackbar: snackbar) {
+                 onList: onList, sectionNav: sectionNav, snackbar: snackbar) {
             if let s { week(s, menu) }
             if case .failed = model.state { MenuLoadError { Task { await model.retry() } } }
             // One loading for the family and the week, so the skeleton neither restarts nor is announced twice.
@@ -85,7 +95,7 @@ struct MenuWeekView: View {
         .task { await model.load() }
     }
 
-    private func show(_ notice: MenuNotice?) { if let notice { snackbar.show(MfpSnackbarMessage(noticeText(notice))) } }
+    private func show(_ notice: MenuNotice?) { if let notice { showMenuNotice(notice, snackbar, onList: onList) } }
 
     @ViewBuilder private func week(_ s: MenuWeekModel.State, _ menu: WeeklyMenu?) -> some View {
         // The banners name `onDismiss: nil` so the trailing closure goes to `actions`: without it, it became the banner's
@@ -115,7 +125,7 @@ struct MenuWeekView: View {
                 if s.canEdit { MfpButton(T.menuApprove, variant: .secondary, fullWidth: false) { model.clearError(); model.approveOpen = true } }
             }
         }
-        if !s.generating, let menu, !s.past, s.context.canEdit {
+        if !s.generating, let menu, !s.past {
             // RN-ALI-CARDAPIO-015: two or more warnings fold into one (BannerStack), each with "Fechar aviso".
             MfpBannerStack(warningViews(menu.warnings, context: s.context),
                            more: { $0 == 1 ? T.menuOneMoreWarning : T.menuMoreWarnings(String($0)) }, less: T.menuFewerWarnings,
@@ -184,10 +194,12 @@ struct MenuWeekView: View {
                 MfpCluster(spacing: MfpSpace.s2) {
                     if v.recipes { MfpButton(T.menuViewRecipes, variant: .text, fullWidth: false) { onLink(.recipes) } }
                     if let id = v.targetOf { MfpButton(T.menuViewTargetOf(s.context.name(id)), variant: .text, fullWidth: false) { onLink(.targets(memberId: id)) } }
+                    if v.generate { MfpButton(T.menuGenerate, variant: .text, fullWidth: false) { model.clearError(); model.sheet = .generate } }
                     if v.setTargets { MfpButton(T.menuSetTargets, variant: .text, fullWidth: false) { onLink(.targets(memberId: s.context.memberId)) } }
                 }
             }
         }
+        .tightBody()
     }
 
     @ViewBuilder private func body(_ s: MenuWeekModel.State, _ menu: WeeklyMenu) -> some View {

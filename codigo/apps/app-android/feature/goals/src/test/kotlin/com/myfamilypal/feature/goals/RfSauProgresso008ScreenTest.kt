@@ -2,11 +2,15 @@ package com.myfamilypal.feature.goals
 
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createComposeRule
+import com.myfamilypal.core.navigation.MfpDestination
+import com.myfamilypal.core.navigation.MfpNavState
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.goals.domain.EntrySource
 import com.myfamilypal.feature.goals.domain.Sex
 import java.time.LocalDate
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -30,6 +34,10 @@ class RfSauProgresso008ScreenTest {
     /** The three skinfolds of a man, up to the confirmation. */
     private fun assess(member: String? = null, choose: Boolean = false) = HealthScreens(compose).apply {
         assessment(member)
+        fillAndSave(choose)
+    }
+
+    private fun HealthScreens.fillAndSave(choose: Boolean = false) {
         if (choose) tap("3 dobras (Jackson e Pollock)")
         tap("Continuar")
         type("Peitoral", "12,0")
@@ -89,6 +97,50 @@ class RfSauProgresso008ScreenTest {
         app.tap("Calcular e salvar")
         app.tap("Ver medidas")
         assertEquals(listOf<MfpRoute>(MfpRoute.Measurements), app.replaced)
+    }
+
+    @Test
+    fun `(RF-SAU-PROGRESSO-007) C06 Conta para os objetivos - after Ver medidas no assessment is left in the app's stack (DIV-1627)`() {
+        val nav = MfpNavState(MfpRoute.AccountStart).apply { reset(MfpRoute.Home) }
+        nav.select(MfpDestination.Health)
+        nav.navigate(MfpRoute.Measurements)
+        nav.navigate(MfpRoute.BodyAssessment())
+        nav.replace(MfpRoute.Measurements)
+        assertEquals(MfpRoute.Measurements, nav.top)
+        assertFalse(nav.backStack.any { it is MfpRoute.BodyAssessment })
+    }
+
+    @Test
+    fun `(RF-SAU-PROGRESSO-007) C06 Conta para os objetivos - Registrar medida is a new assessment with the saved one still open in Saude (DIV-1974)`() {
+        val app = HealthScreens(compose)
+        val nav = MfpNavState(MfpRoute.AccountStart).apply { reset(MfpRoute.Home) }
+        nav.navigate(MfpRoute.Measurements)
+        app.measures()
+        app.tap("Registrar medida")
+        val saved = app.navigated.last()
+        nav.navigate(saved)
+        app.follow()
+        app.fillAndSave()
+        app.tap("Calcular e salvar")
+
+        // The side rail goes to Início, and its shortcut comes back to Medidas: the result stays below.
+        nav.select(MfpDestination.Home)
+        nav.navigate(MfpRoute.Measurements)
+        app.measures()
+        app.tap("Registrar medida")
+        nav.navigate(app.navigated.last())
+        assertTrue(nav.top is MfpRoute.BodyAssessment)
+        assertNotEquals<Any?>(saved, nav.top)
+        assertTrue(saved in nav.stackOf(MfpDestination.Health))
+    }
+
+    @Test
+    fun `(RF-SAU-PROGRESSO-007) C06 Conta para os objetivos - Registrar medida goes back to the assessment not saved yet (DIV-1974)`() {
+        val app = HealthScreens(compose)
+        app.measures()
+        app.tap("Registrar medida")
+        app.tap("Registrar medida")
+        assertEquals(1, app.navigated.toSet().size)
     }
 
     @Test

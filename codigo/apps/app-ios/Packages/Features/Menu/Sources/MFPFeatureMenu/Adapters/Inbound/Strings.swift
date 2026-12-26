@@ -110,6 +110,8 @@ enum T {
     static func menuMealsCount(_ count: String) -> String { pick("\(count) refeições", "\(count) meals") }
     static var menuPastWeekBanner: String { pick("Semana passada. Só consulta: para usar de novo, repita a semana.", "Last week. View only: to use it again, repeat the week.") }
     static var menuRepeatThisWeek: String { pick("Repetir esta semana", "Repeat this week") }
+    static var nutritionUnitOz: String { pick("oz", "oz") }
+    static var nutritionUnitFlOz: String { pick("fl oz", "fl oz") }
     static var nutritionServing: String { pick("porção", "serving") }
     static var nutritionServings: String { pick("porções", "servings") }
     static func menuProteinCoverage(_ percent: String) -> String { pick("Prot. \(percent)%", "Prot. \(percent)%") }
@@ -126,6 +128,8 @@ enum T {
     static var menuNoMenuToday: String { pick("Ainda não há cardápio para hoje.", "There is no menu for today yet.") }
     static var menuOpenWeek: String { pick("Ver a semana", "See the week") }
     static var menuTodayMenu: String { pick("Cardápio de hoje", "Today's menu") }
+    static func menuTargetChangedTitle(_ name: String) -> String { pick("A meta de \(name) mudou", "\(name)'s target changed") }
+    static var menuTargetChangedBody: String { pick("As porções deste rascunho usam a meta anterior. Gere o cardápio de novo para usar a nova.", "The servings in this draft use the previous target. Generate the menu again to use the new one.") }
     static func menuTargetNotMetTitle(_ macro: String, _ name: String) -> String { pick("Meta de \(macro) de \(name) não atendida", "\(name)'s \(macro) target not met") }
     static func menuTargetNotMetBody(_ macro: String, _ name: String, _ percent: String, _ day: String) -> String { pick("A meta de \(macro) de \(name) ficou em \(percent)% em \(day).", "\(name)'s \(macro) target was at \(percent)% on \(day).") }
     static var menuTargetNotMetHint: String { pick("Cadastre mais receitas ou ajuste a meta.", "Add more recipes or adjust the target.") }
@@ -193,4 +197,29 @@ enum T {
     static var menuFewerWarnings: String { pick("Mostrar menos", "Show less") }
     static func menuServingChip(_ name: String, _ count: String, _ unit: String) -> String { pick("\(name), \(count) \(unit)", "\(name), \(count) \(unit)") }
     static func menuWeekOf(_ range: String) -> String { pick("Semana de \(range)", "Week of \(range)") }
+    static var shoppingTitle: String { pick("Lista de compras", "Shopping list") }
+    static var shoppingViewList: String { pick("Ver lista", "View list") }
+    static var shoppingViewMenu: String { pick("Ver cardápio", "View menu") }
+    static var shoppingToBuy: String { pick("A comprar", "To buy") }
+    static var shoppingChecked: String { pick("Comprados", "Bought") }
+    static var shoppingCheckedOne: String { pick("1 comprado", "1 bought") }
+    static func shoppingCheckedMany(_ count: String) -> String { pick("\(count) comprados", "\(count) bought") }
+    static var shoppingAdd: String { pick("Adicionar item", "Add item") }
+    static var shoppingNewItem: String { pick("Novo item", "New item") }
+    static var shoppingNewItemPlaceholder: String { pick("Escreva um item", "Write an item") }
+    static var shoppingItem: String { pick("Item", "Item") }
+    static var shoppingRemove: String { pick("Remover", "Remove") }
+    static func shoppingRemoved(_ name: String) -> String { pick("\(name) removido.", "\(name) removed.") }
+    static var shoppingClear: String { pick("Limpar comprados", "Clear bought") }
+    static var shoppingClearedOne: String { pick("1 comprado apagado.", "1 bought item deleted.") }
+    static func shoppingClearedMany(_ count: String) -> String { pick("\(count) comprados apagados.", "\(count) bought items deleted.") }
+    static func shoppingMove(_ name: String) -> String { pick("Mover \(name)", "Move \(name)") }
+    static var shoppingMoveUp: String { pick("Mover para cima", "Move up") }
+    static var shoppingMoveDown: String { pick("Mover para baixo", "Move down") }
+    static var shoppingEmptyTitle: String { pick("Nada para comprar", "Nothing to buy") }
+    static var shoppingEmptyBody: String { pick("Aprove o cardápio da semana e os ingredientes aparecem aqui, ou escreva um item.", "Approve the week's menu and the ingredients show up here, or write an item.") }
+    static var shoppingFull: String { pick("A lista chegou a 300 itens. Marque ou remova algum para adicionar outro.", "The list has reached 300 items. Check or remove one to add another.") }
+    static func shoppingOffline(_ time: String) -> String { pick("Sem conexão, mostrando dados de \(time). Conecte-se para mudar a lista.", "Offline, showing data from \(time). Connect to change the list.") }
+    static var shoppingLoading: String { pick("Carregando", "Loading") }
+    static var shoppingGone: String { pick("Este item já saiu da lista.", "This item is no longer on the list.") }
 }

@@ -438,7 +438,7 @@ public final class FoodFormModel: FoodsCommandModel {
         public var form: FoodForm
         public var submitted = false
         public var editing: Bool { foodId != nil }
-        public var shownErrors: [FormField: FieldError] { submitted ? form.validate().errors : [:] }
+        public var shownErrors: [FormField: FieldError] { submitted ? form.validate(portuguese: Fmt.pt).errors : [:] }
     }
 
     public let foodId: String?
@@ -493,12 +493,12 @@ public final class FoodFormModel: FoodsCommandModel {
         // The serving is typed in oz or fl oz in US and kept in g or mL (RN-ALI-ALIMENTO-011).
         let unit = Fmt.unit(c.form.liquid)
         let stored: @Sendable (Double) -> Double = { FoodUnits.stored($0, unit) }
-        let validation = c.form.validate(stored: stored)
+        let validation = c.form.validate(portuguese: Fmt.pt, stored: stored)
         guard validation.input != nil else {
             let order: [FormField] = [.name, .servingAmount, .kcal, .carbsG, .proteinG, .fatG, .barcode]
             return order.first { validation.errors[$0] != nil }
         }
-        if await run({ savedId = try await useCases.save(c.context, form: c.form, foodId: c.foodId, stored: stored) }) {
+        if await run({ savedId = try await useCases.save(c.context, form: c.form, foodId: c.foodId, portuguese: Fmt.pt, stored: stored) }) {
             let code = barcode
             changes.changed(code != nil && c.foodId == nil && c.form.barcode.trimmingCharacters(in: .whitespaces) == code ? .createdWithCode(code!) : .saved)
             saved = true
@@ -549,7 +549,7 @@ public final class FamilyFoodModel: FoodsCommandModel {
         }
     }
 
-    public var amountInvalid: Bool { FoodRules.parseDecimal(equals).map { $0.isNaN || $0 <= 0 } ?? true }
+    public var amountInvalid: Bool { FoodRules.parseDecimal(equals, portuguese: Fmt.pt).map { $0.isNaN || $0 <= 0 } ?? true }
     public var nameMissing: Bool { kind == "custom" && name.trimmingCharacters(in: .whitespaces).isEmpty }
 
     public enum Field: Sendable { case amount, name }
@@ -559,7 +559,7 @@ public final class FamilyFoodModel: FoodsCommandModel {
         submitted = true
         if amountInvalid { return .amount }
         if nameMissing { return .name }
-        guard let c = content, let typed = FoodRules.parseDecimal(equals) else { return nil }
+        guard let c = content, let typed = FoodRules.parseDecimal(equals, portuguese: Fmt.pt) else { return nil }
         let value = FoodUnits.stored(typed, Fmt.unit(c.food.liquid))
         if await run({ try await useCases.addMeasure(c.context, foodId: c.food.foodId, kind: kind, amount: value, name: name) }) {
             equals = ""; name = ""; submitted = false
