@@ -73,29 +73,6 @@ internal object DiaryFormat {
     fun timeOf(iso: String, zone: ZoneId = ZoneId.systemDefault()): String =
         runCatching { clock(OffsetDateTime.parse(iso).atZoneSameInstant(zone).toLocalTime()) }.getOrDefault(iso)
 
-    /** Plural of a measure name in pt-BR or en-US ("fatia" → "fatias", "porção" → "porções"); compound names stay. */
-    private fun plural(name: String): String = when {
-        // "colher de sopa" → "colheres de sopa" (prototype AdicionarAlimento: "3 colheres de sopa · 30 g").
-        name.contains(" de ") && pt() -> plural(name.substringBefore(' ')) + " " + name.substringAfter(' ')
-        // The fluid ounce is the compound measure of the catalog without "de": "2 onças fluidas", "2 fluid ounces" (DIV-2033).
-        name.endsWith(" fluida") -> plural(name.substringBefore(' ')) + " fluidas"
-        name.endsWith(" ounce") -> "${name}s"
-        name.contains(' ') -> name
-        // A size is an adjective in English: "2 large", as in the shopping list.
-        !pt() -> if (name.endsWith("s") || name in setOf("small", "medium", "large", "custom")) name else "${name}s"
-        name.endsWith("ão") -> name.removeSuffix("ão") + "ões"
-        name.endsWith("s") -> name
-        name.endsWith("r") || name.endsWith("z") -> "${name}es"
-        name.endsWith("l") -> name.removeSuffix("l") + "is"
-        else -> "${name}s"
-    }
-
-    /**
-     * A name the family made up takes the plural when it is a whole word ("3 escumadeiras", RF-ALI-DIARIO-006 C05); an
-     * abbreviation ("un") or a phrase ("pote da vó") stays as written (DIV-2035).
-     */
-    private fun wholeWord(name: String) = Regex(if (pt()) "\\p{L}{3,}[aeiouáéíóúrzl]" else "\\p{L}{4,}", RegexOption.IGNORE_CASE).matches(name)
-
     /** Name of the measure of an entry: the custom name, a kind ("fatia") or a universal one ("g", "xícara"). */
     fun measureLabel(res: Resources, measureName: String?, quantity: Double?): String {
         if (measureName.isNullOrEmpty()) return ""
@@ -105,17 +82,17 @@ internal object DiaryFormat {
         if (measureName == "serving") return if (many) FoodsFormat.lower(res.getString(R.string.nutrition_servings)) else res.getString(R.string.nutrition_serving)
         NutritionNames.measureKinds.firstOrNull { it.id == measureName }?.let { kind ->
             val name = FoodsFormat.lower(kind.name(locale()))
-            return if (many) plural(name) else name
+            return if (many) MeasurePlural.of(name, pt()) else name
         }
         NutritionNames.universalMeasures.firstOrNull { it.id == measureName }?.let { u ->
             if (FoodUnits.plain(u.id)) return FoodUnits.label(res, u.id == "milliliter")
             // "3 colheres de sopa", "2 xícaras": the universal measures take the plural too (DIV-215).
-            return FoodsFormat.lower(u.name(locale())).let { if (many) plural(it) else it }
+            return FoodsFormat.lower(u.name(locale())).let { if (many) MeasurePlural.of(it, pt()) else it }
         }
         // A food names its own measures; one written as a known measure ("colher de chá") takes the plural as it does.
         val known = NutritionNames.universalMeasures.any { it.name(locale()).equals(measureName, ignoreCase = true) } ||
             NutritionNames.measureKinds.any { it.name(locale()).equals(measureName, ignoreCase = true) }
-        return if (many && (known || wholeWord(measureName))) plural(measureName) else measureName
+        return if (many && (known || MeasurePlural.applies(measureName, pt()))) MeasurePlural.of(measureName, pt()) else measureName
     }
 
     /** "2 fatias", "80 g" or "2,8 oz": a kept quantity in its measure, plain amounts in the unit of the preferences. */

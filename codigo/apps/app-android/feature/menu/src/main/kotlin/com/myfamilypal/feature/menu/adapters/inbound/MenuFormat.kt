@@ -116,38 +116,12 @@ internal object MenuFormat {
         return measureText(s.quantity, s.measureName)
     }
 
-    /**
-     * A name the family made up takes the plural when it is a whole word ("3 escumadeiras", RF-ALI-DIARIO-006 C05); an
-     * abbreviation ("un") or a phrase ("pote da vó") stays as written (DIV-2035).
-     */
-    private fun wholeWord(name: String) = Regex(if (locale().language == "pt") "\\p{L}{3,}[aeiouáéíóúrzl]" else "\\p{L}{4,}", RegexOption.IGNORE_CASE).matches(name)
-
     /** "2 fatias", "3 escumadeiras", "2 un": a kind or a universal measure comes as an id, in the language of the app; a measure of the food has its own name. */
     private fun measureText(quantity: Double, measureName: String): String {
         val known = NutritionNames.measureKinds.associate { it.id to lower(it.name(locale())) } + NutritionNames.universalMeasures.associate { it.id to lower(it.name(locale())) }
         val name = known[measureName] ?: measureName
         val one = if (locale().language == "pt") quantity < 2 else quantity == 1.0
-        return "${num(quantity)} ${if (one || !(lower(name) in known.values || wholeWord(name))) name else plural(name)}"
-    }
-
-    /** Plural of a measure in the UI language ("grande" → "grandes", "porção" → "porções"); sizes and compound names stay as they are in en-US. */
-    private fun plural(name: String): String {
-        val words = name.split(' ')
-        val first = words.first()
-        val second = words.getOrNull(1)
-        return when {
-            name.endsWith("s") -> name
-            // Sizes and compound names stay as they are in English, but for the ones of the catalog.
-            locale().language != "pt" -> if (name in setOf("small", "medium", "large", "custom") || (second != null && name !in setOf("fluid ounce", "standard serving"))) name else "${name}s"
-            // "colheres de sopa", "porções padrão": the first word takes the plural; in "onças fluidas" the adjective agrees.
-            second == "de" || second == "padrão" -> (listOf(plural(first)) + words.drop(1)).joinToString(" ")
-            second == "fluida" -> plural(first) + " fluidas"
-            second != null -> name
-            name.endsWith("ão") -> name.dropLast(2) + "ões"
-            name.endsWith("r") || name.endsWith("z") -> "${name}es"
-            name.endsWith("l") -> name.dropLast(1) + "is"
-            else -> "${name}s"
-        }
+        return "${num(quantity)} ${if (one || !(lower(name) in known.values || MeasurePlural.applies(name, locale().language == "pt"))) name else MeasurePlural.of(name, locale().language == "pt")}"
     }
 
     /** Rounded up to a multiple of [step]; the noise of adding decimals does not count as more. */
