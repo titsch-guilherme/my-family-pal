@@ -820,7 +820,8 @@
       "cenario": "C01",
       "titulo": "Ajuste distribuído no dia",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "19-ingrediente-flexivel"
     },
     {
       "rf": "RF-ALI-CARDAPIO-014",
@@ -842,7 +843,8 @@
       "cenario": "C07",
       "titulo": "Ver as próprias quantidades",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "19-ingrediente-flexivel"
     },
     {
       "rf": "RF-ALI-CARDAPIO-014",
@@ -864,7 +866,8 @@
       "cenario": "C08",
       "titulo": "Ver as quantidades de todos e o total a preparar",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "19-ingrediente-flexivel"
     },
     {
       "rf": "RF-ALI-CARDAPIO-014",
@@ -886,7 +889,8 @@
       "cenario": "C09",
       "titulo": "Mudar uma quantidade à mão",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "19-ingrediente-flexivel"
     },
     {
       "rf": "RF-ALI-CARDAPIO-014",
@@ -908,7 +912,8 @@
       "cenario": "C10",
       "titulo": "Registrar o que estava no cardápio",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "19-ingrediente-flexivel"
     },
     {
       "rf": "RF-ALI-CARDAPIO-014",
@@ -2005,7 +2010,8 @@
       "cenario": "C01",
       "titulo": "Fonte do produto no detalhe",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "27-produto-de-marca"
     },
     {
       "rf": "RF-ALI-ALIMENTO-020",
@@ -2027,7 +2033,8 @@
       "cenario": "C02",
       "titulo": "A cópia da família mantém a fonte",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "27-produto-de-marca"
     },
     {
       "rf": "RF-ALI-ALIMENTO-020",
@@ -2049,7 +2056,8 @@
       "cenario": "C03",
       "titulo": "Alérgenos que a fonte não informa",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "27-produto-de-marca"
     },
     {
       "rf": "RF-ALI-ALIMENTO-020",
@@ -2071,7 +2079,8 @@
       "cenario": "C04",
       "titulo": "Alimento genérico antes do produto de marca",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "27-produto-de-marca"
     },
     {
       "rf": "RF-ALI-ALIMENTO-020",
@@ -2093,7 +2102,8 @@
       "cenario": "C01",
       "titulo": "Panela dividida em porções",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "31-porcoes-do-alimento-composto"
     },
     {
       "rf": "RF-ALI-ALIMENTO-021",
@@ -2115,7 +2125,8 @@
       "cenario": "C02",
       "titulo": "Registrar uma porção no diário",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "31-porcoes-do-alimento-composto"
     },
     {
       "rf": "RF-ALI-ALIMENTO-021",
@@ -2137,7 +2148,8 @@
       "cenario": "C04",
       "titulo": "Mudar as porções de um alimento que já existe",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "31-porcoes-do-alimento-composto"
     },
     {
       "rf": "RF-ALI-ALIMENTO-021",
@@ -2159,7 +2171,8 @@
       "cenario": "C05",
       "titulo": "Número de porções inválido",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "31-porcoes-do-alimento-composto"
     },
     {
       "rf": "RF-ALI-ALIMENTO-021",
@@ -2634,7 +2647,8 @@
       "cenario": "C01",
       "titulo": "Ver as receitas do app",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "26-receitas-do-app"
     },
     {
       "rf": "RF-ALI-RECEITA-010",
@@ -2656,7 +2670,8 @@
       "cenario": "C02",
       "titulo": "Ver uma receita do app",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "26-receitas-do-app"
     },
     {
       "rf": "RF-ALI-RECEITA-010",
@@ -2678,7 +2693,8 @@
       "cenario": "C03",
       "titulo": "Adicionar à família",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "26-receitas-do-app"
     },
     {
       "rf": "RF-ALI-RECEITA-010",
@@ -2700,7 +2716,8 @@
       "cenario": "C01",
       "titulo": "Marcar como flexível",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "19-ingrediente-flexivel"
     },
     {
       "rf": "RF-ALI-RECEITA-012",
@@ -2722,7 +2739,8 @@
       "cenario": "C02",
       "titulo": "Ingrediente novo vem fixo",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "19-ingrediente-flexivel"
     },
     {
       "rf": "RF-ALI-RECEITA-012",
@@ -2744,7 +2762,8 @@
       "cenario": "C03",
       "titulo": "Desmarcar",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "19-ingrediente-flexivel"
     },
     {
       "rf": "RF-ALI-RECEITA-012",
@@ -2766,7 +2785,8 @@
       "cenario": "C04",
       "titulo": "Ingrediente sem calorias",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "19-ingrediente-flexivel"
     },
     {
       "rf": "RF-ALI-RECEITA-012",
@@ -2788,7 +2808,8 @@
       "cenario": "C05",
       "titulo": "Cardápio que já existe",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "19-ingrediente-flexivel"
     },
     {
       "rf": "RF-ALI-RECEITA-012",
@@ -5134,7 +5155,8 @@
       "cenario": "C01",
       "titulo": "Perder peso",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "29-meta-pelo-perfil-e-peso-novo"
     },
     {
       "rf": "RF-ALI-MACRO-010",
@@ -5271,7 +5293,8 @@
       "cenario": "C07",
       "titulo": "Piso de segurança",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "29-meta-pelo-perfil-e-peso-novo"
     },
     {
       "rf": "RF-ALI-MACRO-010",
@@ -5316,7 +5339,8 @@
       "cenario": "C09",
       "titulo": "Dependente",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "29-meta-pelo-perfil-e-peso-novo"
     },
     {
       "rf": "RF-ALI-MACRO-010",
@@ -5362,7 +5386,8 @@
       "cenario": "C01",
       "titulo": "Peso mudou",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "29-meta-pelo-perfil-e-peso-novo"
     },
     {
       "rf": "RF-ALI-MACRO-012",
@@ -5384,7 +5409,8 @@
       "cenario": "C02",
       "titulo": "Meta manual",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "29-meta-pelo-perfil-e-peso-novo"
     },
     {
       "rf": "RF-ALI-MACRO-012",
@@ -5429,7 +5455,8 @@
       "cenario": "C02",
       "titulo": "O cardápio desconta da meta",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "30-dia-a-dia-descontado-do-cardapio"
     },
     {
       "rf": "RF-ALI-MACRO-013",
@@ -5474,7 +5501,8 @@
       "cenario": "C04",
       "titulo": "Tirar um alimento",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "30-dia-a-dia-descontado-do-cardapio"
     },
     {
       "rf": "RF-ALI-MACRO-013",
