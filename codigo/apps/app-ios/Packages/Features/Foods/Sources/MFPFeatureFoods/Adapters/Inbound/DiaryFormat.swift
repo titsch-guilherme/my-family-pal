@@ -69,40 +69,14 @@ enum DiaryFmt {
         return clock(hour: cal.component(.hour, from: date), minute: cal.component(.minute, from: date))
     }
 
-    /// Plural of a measure name in pt-BR or en-US ("fatia" → "fatias", "porção" → "porções"); compound names stay.
-    private static func plural(_ name: String) -> String {
-        // "colher de sopa" → "colheres de sopa" (prototype AdicionarAlimento: "3 colheres de sopa · 30 g").
-        if Fmt.pt, let of = name.range(of: " de ") { return plural(String(name[..<of.lowerBound])) + name[of.lowerBound...] }
-        if name.contains(" ") { return name }
-        if !Fmt.pt { return name.hasSuffix("s") ? name : name + "s" }
-        if name.hasSuffix("ão") { return String(name.dropLast(2)) + "ões" }
-        if name.hasSuffix("s") { return name }
-        if name.hasSuffix("r") || name.hasSuffix("z") { return name + "es" }
-        if name.hasSuffix("l") { return String(name.dropLast()) + "is" }
-        return name + "s"
-    }
-
-    /// The language decides where the plural starts: 2 in pt-BR ("1,5 porção", RF-ALI-DIARIO-005 C01; DIV-215), anything
-    /// but 1 in en-US ("1.5 servings"), as the CLDR rules the web reads with `Intl.PluralRules`.
-    static func isPlural(_ quantity: Double) -> Bool { Fmt.pt ? quantity >= 2 : quantity != 1 }
+    static func isPlural(_ quantity: Double) -> Bool { MeasureText.isPlural(quantity, pt: Fmt.pt) }
 
     /// Name of the measure of an entry: the custom name, a kind ("fatia") or a universal one ("g", "xícara").
     static func measureLabel(_ measureName: String?, _ quantity: Double?) -> String {
         guard let measureName, !measureName.isEmpty else { return "" }
-        let many = quantity.map(Self.isPlural) ?? false
-        if measureName == "serving" { return many ? Fmt.lower(T.nutritionServings) : T.nutritionServing }
-        if let kind = NutritionNames.measureKinds.first(where: { $0.id == measureName }) {
-            let name = Fmt.lower(kind.name(Fmt.pt))
-            return many ? plural(name) : name
-        }
-        if let u = NutritionNames.universalMeasures.first(where: { $0.id == measureName }) {
-            if let plain = FoodUnits.plainBase(u.id) { return FoodUnits.label(plain) }
-            let name = Fmt.lower(u.name(Fmt.pt))
-            return many ? plural(name) : name
-        }
-        // A food names its own measures; one written as a known measure ("colher de chá") takes the plural as it does (DIV-2032).
-        let known = (NutritionNames.measureKinds.map { $0.name(Fmt.pt) } + NutritionNames.universalMeasures.map { $0.name(Fmt.pt) }).contains { Fmt.lower($0) == measureName }
-        return many && known ? plural(measureName) : measureName
+        if measureName == "serving" { return quantity.map(isPlural) ?? false ? Fmt.lower(T.nutritionServings) : T.nutritionServing }
+        if let plain = FoodUnits.plainBase(measureName) { return FoodUnits.label(plain) }
+        return MeasureText.label(measureName, quantity: quantity ?? 1, pt: Fmt.pt)
     }
 
     /// "2 fatias · 100 g", "1 porção · do cardápio", "80 g"; nothing for quick calories.
