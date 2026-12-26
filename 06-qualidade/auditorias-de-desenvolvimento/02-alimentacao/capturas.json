@@ -428,8 +428,8 @@
       "descricao": "Cadastrar: alimento ou receita",
       "roteiro": "adicionar-alimento-cadastrar",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:47",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:24",
       "origem": "roborazzi"
     },
     {
@@ -451,8 +451,8 @@
       "descricao": "Cadastrar: alimento ou receita",
       "roteiro": "adicionar-alimento-cadastrar",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:47",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:24",
       "origem": "roborazzi"
     },
     {
@@ -474,8 +474,8 @@
       "descricao": "Cadastrar: alimento ou receita",
       "roteiro": "adicionar-alimento-cadastrar",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:47",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:24",
       "origem": "roborazzi"
     },
     {
@@ -497,8 +497,8 @@
       "descricao": "Cadastrar: alimento ou receita",
       "roteiro": "adicionar-alimento-cadastrar",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:47",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:24",
       "origem": "roborazzi"
     },
     {
@@ -520,8 +520,8 @@
       "descricao": "Cadastrar: alimento ou receita",
       "roteiro": "adicionar-alimento-cadastrar",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:47",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:24",
       "origem": "roborazzi"
     },
     {
@@ -543,8 +543,8 @@
       "descricao": "Cadastrar: alimento ou receita",
       "roteiro": "adicionar-alimento-cadastrar",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:47",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:24",
       "origem": "roborazzi"
     },
     {
@@ -566,8 +566,8 @@
       "descricao": "Cadastrar: alimento ou receita",
       "roteiro": "adicionar-alimento-cadastrar",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:47",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:24",
       "origem": "roborazzi"
     },
     {
@@ -589,8 +589,8 @@
       "descricao": "Cadastrar: alimento ou receita",
       "roteiro": "adicionar-alimento-cadastrar",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:47",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:25",
       "origem": "roborazzi"
     },
     {
@@ -4208,8 +4208,8 @@
       "descricao": "Cadastrar alimento por 100 g ou 100 mL",
       "roteiro": "alimentos-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:52",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:25",
       "origem": "roborazzi"
     },
     {
@@ -4235,8 +4235,8 @@
       "descricao": "Cadastrar alimento por 100 g ou 100 mL",
       "roteiro": "alimentos-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:52",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:25",
       "origem": "roborazzi"
     },
     {
@@ -4259,8 +4259,8 @@
       "descricao": "Cadastrar alimento composto pelos ingredientes",
       "roteiro": "alimentos-criar-composto",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:52",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:25",
       "origem": "roborazzi"
     },
     {
@@ -4283,8 +4283,8 @@
       "descricao": "Cadastrar alimento composto pelos ingredientes",
       "roteiro": "alimentos-criar-composto",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:52",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:25",
       "origem": "roborazzi"
     },
     {
@@ -4304,8 +4304,8 @@
       "descricao": "Alimento composto com número de porções inválido",
       "roteiro": "alimentos-criar-composto-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:52",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:25",
       "origem": "roborazzi"
     },
     {
@@ -4325,8 +4325,8 @@
       "descricao": "Alimento composto com número de porções inválido",
       "roteiro": "alimentos-criar-composto-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:52",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:25",
       "origem": "roborazzi"
     },
     {
@@ -4346,8 +4346,8 @@
       "descricao": "Alimento composto com número de porções inválido",
       "roteiro": "alimentos-criar-composto-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:52",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:25",
       "origem": "roborazzi"
     },
     {
@@ -4367,8 +4367,8 @@
       "descricao": "Alimento composto com número de porções inválido",
       "roteiro": "alimentos-criar-composto-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:52",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:25",
       "origem": "roborazzi"
     },
     {
@@ -4388,8 +4388,8 @@
       "descricao": "Alimento composto com número de porções inválido",
       "roteiro": "alimentos-criar-composto-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:52",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:25",
       "origem": "roborazzi"
     },
     {
@@ -4409,8 +4409,8 @@
       "descricao": "Alimento composto com número de porções inválido",
       "roteiro": "alimentos-criar-composto-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:52",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:25",
       "origem": "roborazzi"
     },
     {
@@ -4430,8 +4430,8 @@
       "descricao": "Alimento composto com número de porções inválido",
       "roteiro": "alimentos-criar-composto-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:52",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:25",
       "origem": "roborazzi"
     },
     {
@@ -4451,8 +4451,8 @@
       "descricao": "Alimento composto com número de porções inválido",
       "roteiro": "alimentos-criar-composto-erro",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:52",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:25",
       "origem": "roborazzi"
     },
     {
@@ -4475,8 +4475,8 @@
       "descricao": "Cadastrar alimento composto pelos ingredientes",
       "roteiro": "alimentos-criar-composto",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:52",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:25",
       "origem": "roborazzi"
     },
     {
@@ -4499,8 +4499,8 @@
       "descricao": "Cadastrar alimento composto pelos ingredientes",
       "roteiro": "alimentos-criar-composto",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:52",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:25",
       "origem": "roborazzi"
     },
     {
@@ -4523,8 +4523,8 @@
       "descricao": "Cadastrar alimento composto pelos ingredientes",
       "roteiro": "alimentos-criar-composto",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:52",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:25",
       "origem": "roborazzi"
     },
     {
@@ -4547,8 +4547,8 @@
       "descricao": "Cadastrar alimento composto pelos ingredientes",
       "roteiro": "alimentos-criar-composto",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:52",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:25",
       "origem": "roborazzi"
     },
     {
@@ -4571,8 +4571,8 @@
       "descricao": "Cadastrar alimento composto pelos ingredientes",
       "roteiro": "alimentos-criar-composto",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:52",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:25",
       "origem": "roborazzi"
     },
     {
@@ -4595,8 +4595,8 @@
       "descricao": "Cadastrar alimento composto pelos ingredientes",
       "roteiro": "alimentos-criar-composto",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:52",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:25",
       "origem": "roborazzi"
     },
     {
@@ -4616,8 +4616,8 @@
       "descricao": "Alimento composto dividido em porções",
       "roteiro": "alimentos-criar-composto-porcoes",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:52",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:25",
       "origem": "roborazzi"
     },
     {
@@ -4637,8 +4637,8 @@
       "descricao": "Alimento composto dividido em porções",
       "roteiro": "alimentos-criar-composto-porcoes",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:52",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:25",
       "origem": "roborazzi"
     },
     {
@@ -4658,8 +4658,8 @@
       "descricao": "Alimento composto dividido em porções",
       "roteiro": "alimentos-criar-composto-porcoes",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:52",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:25",
       "origem": "roborazzi"
     },
     {
@@ -4679,8 +4679,8 @@
       "descricao": "Alimento composto dividido em porções",
       "roteiro": "alimentos-criar-composto-porcoes",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:52",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:25",
       "origem": "roborazzi"
     },
     {
@@ -4700,8 +4700,8 @@
       "descricao": "Alimento composto dividido em porções",
       "roteiro": "alimentos-criar-composto-porcoes",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:52",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:25",
       "origem": "roborazzi"
     },
     {
@@ -4721,8 +4721,8 @@
       "descricao": "Alimento composto dividido em porções",
       "roteiro": "alimentos-criar-composto-porcoes",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:52",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:25",
       "origem": "roborazzi"
     },
     {
@@ -4742,8 +4742,8 @@
       "descricao": "Alimento composto dividido em porções",
       "roteiro": "alimentos-criar-composto-porcoes",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:52",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:25",
       "origem": "roborazzi"
     },
     {
@@ -4763,8 +4763,8 @@
       "descricao": "Alimento composto dividido em porções",
       "roteiro": "alimentos-criar-composto-porcoes",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:52",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:26",
       "origem": "roborazzi"
     },
     {
@@ -4958,8 +4958,8 @@
       "descricao": "Cadastrar alimento por 100 g ou 100 mL",
       "roteiro": "alimentos-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:53",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:26",
       "origem": "roborazzi"
     },
     {
@@ -4985,8 +4985,8 @@
       "descricao": "Cadastrar alimento por 100 g ou 100 mL",
       "roteiro": "alimentos-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:53",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:26",
       "origem": "roborazzi"
     },
     {
@@ -5012,8 +5012,8 @@
       "descricao": "Cadastrar alimento por 100 g ou 100 mL",
       "roteiro": "alimentos-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:53",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:26",
       "origem": "roborazzi"
     },
     {
@@ -5039,8 +5039,8 @@
       "descricao": "Cadastrar alimento por 100 g ou 100 mL",
       "roteiro": "alimentos-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:53",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:26",
       "origem": "roborazzi"
     },
     {
@@ -5066,8 +5066,8 @@
       "descricao": "Cadastrar alimento por 100 g ou 100 mL",
       "roteiro": "alimentos-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:53",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:26",
       "origem": "roborazzi"
     },
     {
@@ -5093,8 +5093,8 @@
       "descricao": "Cadastrar alimento por 100 g ou 100 mL",
       "roteiro": "alimentos-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:53",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:26",
       "origem": "roborazzi"
     },
     {
@@ -8346,8 +8346,8 @@
       "descricao": "Refeições em que o alimento entra no cardápio",
       "roteiro": "alimentos-refeicoes",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:56",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:26",
       "origem": "roborazzi"
     },
     {
@@ -8367,8 +8367,8 @@
       "descricao": "Refeições em que o alimento entra no cardápio",
       "roteiro": "alimentos-refeicoes",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:56",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:26",
       "origem": "roborazzi"
     },
     {
@@ -8388,8 +8388,8 @@
       "descricao": "Refeições em que o alimento entra no cardápio",
       "roteiro": "alimentos-refeicoes",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:56",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:26",
       "origem": "roborazzi"
     },
     {
@@ -8409,8 +8409,8 @@
       "descricao": "Refeições em que o alimento entra no cardápio",
       "roteiro": "alimentos-refeicoes",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:56",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:26",
       "origem": "roborazzi"
     },
     {
@@ -8430,8 +8430,8 @@
       "descricao": "Refeições em que o alimento entra no cardápio",
       "roteiro": "alimentos-refeicoes",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:56",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:26",
       "origem": "roborazzi"
     },
     {
@@ -8451,8 +8451,8 @@
       "descricao": "Refeições em que o alimento entra no cardápio",
       "roteiro": "alimentos-refeicoes",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:56",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:26",
       "origem": "roborazzi"
     },
     {
@@ -8472,8 +8472,8 @@
       "descricao": "Refeições em que o alimento entra no cardápio",
       "roteiro": "alimentos-refeicoes",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:56",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:26",
       "origem": "roborazzi"
     },
     {
@@ -8493,8 +8493,8 @@
       "descricao": "Refeições em que o alimento entra no cardápio",
       "roteiro": "alimentos-refeicoes",
       "dados": "app com adaptadores simulados",
-      "sha": "3946baf3bc",
-      "capturado_em": "2026-12-26T04:38:56",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:26",
       "origem": "roborazzi"
     },
     {
@@ -18741,8 +18741,8 @@
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:12",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:26",
       "origem": "roborazzi"
     },
     {
@@ -18763,8 +18763,8 @@
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:12",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:26",
       "origem": "roborazzi"
     },
     {
@@ -18785,8 +18785,8 @@
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:12",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:26",
       "origem": "roborazzi"
     },
     {
@@ -18807,8 +18807,8 @@
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:12",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:26",
       "origem": "roborazzi"
     },
     {
@@ -18829,8 +18829,8 @@
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:12",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:26",
       "origem": "roborazzi"
     },
     {
@@ -18851,8 +18851,8 @@
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
       "dados": "app com adaptadores simulados",
-      "sha": "e40ca77fd",
-      "capturado_em": "2026-12-25T17:55:12",
+      "sha": "d4e095b4f4",
+      "capturado_em": "2026-12-26T18:45:26",
       "origem": "roborazzi"
     },
     {
