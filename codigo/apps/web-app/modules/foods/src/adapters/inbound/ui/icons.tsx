@@ -11,6 +11,7 @@ const icon = (d: string) =>
 
 export const BackIcon = icon('M15 6l-6 6 6 6');
 export const MoreIcon = icon('M5 12h.01M12 12h.01M19 12h.01');
+export const CartIcon = icon('M3 4h2.2l2.3 11h10.2l2-8H6.2M9 20h.01M17 20h.01');
 export const SearchIcon = icon('M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4');
 export const EditIcon = icon('M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4');
 export const MeasureIcon = icon('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2');
