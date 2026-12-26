@@ -1,4 +1,5 @@
 #if canImport(UIKit)
+import AVFAudio
 import Foundation
 import MFPDesignSystem
 import SnapshotTesting
@@ -19,6 +20,38 @@ import UIKit
     init() {
         T.portuguese = true
         Fmt.timeZone = FakeWorkoutsGateway.calendar.timeZone
+    }
+
+    /// Não é captura: está aqui porque a sessão de áudio só existe no iOS, e esta é a suíte que roda no simulador.
+    @Test("[RF-SAU-EXECUCAO-004] C11 Som com o aparelho no silencioso: toca no volume de mídia, por cima da música")
+    func somNoSilencioso() throws {
+        let raiz = (1...9).reduce(URL(filePath: #filePath)) { u, _ in u.deletingLastPathComponent() }
+        let sons = try #require(Bundle(url: raiz.appending(path: "05-design/design-system/sons")))
+        #expect(MfpRestSoundPlayer.play(fileName: "rest-countdown.wav", bundle: sons))
+        // `.playback` ignora a chave de silencioso; `.mixWithOthers` deixa a música de outro app tocando.
+        let audio = AVAudioSession.sharedInstance()
+        #expect(audio.category == .playback)
+        #expect(audio.categoryOptions.contains([.mixWithOthers, .duckOthers]))
+        MfpRestSoundPlayer.cancel()
+    }
+
+    /// Também no simulador, por causa da sessão de áudio (RN-SAU-EXECUCAO-013: a música só abaixa durante o som).
+    @Test("[RF-SAU-EXECUCAO-004] C07 Som nos últimos 3 segundos: a música volta ao volume dela quando o som acaba ou para")
+    func musicaVolta() async throws {
+        let raiz = (1...9).reduce(URL(filePath: #filePath)) { u, _ in u.deletingLastPathComponent() }
+        let sons = try #require(Bundle(url: raiz.appending(path: "05-design/design-system/sons")))
+        // Parado nos pulsos.
+        #expect(MfpRestSoundPlayer.play(fileName: "rest-countdown.wav", bundle: sons))
+        #expect(MfpRestSoundPlayer.holdsAudio)
+        MfpRestSoundPlayer.cancel()
+        #expect(!MfpRestSoundPlayer.holdsAudio)
+        // Até o fim: no sinal longo o descanso já acabou, e cancelar não o corta.
+        #expect(MfpRestSoundPlayer.play(fileName: "rest-countdown.wav", bundle: sons))
+        try await Task.sleep(for: .seconds(3.4))
+        MfpRestSoundPlayer.cancel()
+        #expect(MfpRestSoundPlayer.holdsAudio)
+        for _ in 0..<40 where MfpRestSoundPlayer.holdsAudio { try await Task.sleep(for: .milliseconds(100)) }
+        #expect(!MfpRestSoundPlayer.holdsAudio)
     }
 
     // MARK: Montagem

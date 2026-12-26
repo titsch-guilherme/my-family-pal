@@ -564,8 +564,15 @@ public struct SessionGlance: Sendable, Equatable, Codable {
 public enum RestCues {
     /// Três pulsos nos últimos 3 segundos (RN-SAU-EXECUCAO-005), com 1 s de intervalo.
     public static func pulse(remaining: Int) -> Bool { (1...3).contains(remaining) }
+    /// O som de 4 s começa a 3 s do fim; desligado no menu da execução, nada toca (a vibração do fim continua).
+    public static func plays(remaining: Int, soundOn: Bool) -> Bool { soundOn && remaining == 3 }
     /// O descanso acabou agora, com a contagem na tela (não quando a pessoa volta ao app com ele já acabado).
     public static func finished(from old: Int, to new: Int) -> Bool { new == 0 && pulse(remaining: old) }
+    /// A contagem em que o som começou não vale mais: o descanso foi pulado, ajustado ou pausado, ou deu lugar a outro.
+    public static func cancels(from old: RestState?, to new: RestState?) -> Bool {
+        guard let old else { return false }
+        return old.endsAt != new?.endsAt || old.pausedLeft != new?.pausedLeft
+    }
 }
 
 /// Pausa da sessão guiada (RF-SAU-EXECUCAO-011, RN-SAU-EXECUCAO-014): pausar o treino para o relógio e o descanso;
