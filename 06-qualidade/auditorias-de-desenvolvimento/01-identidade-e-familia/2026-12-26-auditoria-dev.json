@@ -1,8 +1,8 @@
 {
   "modulo": "01-identidade-e-familia",
   "titulo": "01-identidade-e-familia",
-  "gerado_em": "2026-12-26T15:48:34",
-  "sha": "229ad04f18",
+  "gerado_em": "2026-12-26T16:18:21",
+  "sha": "843908ee59",
   "rfs": [
     {
       "id": "RF-IDF-AUTH-001",
@@ -1306,70 +1306,70 @@
             "nome": "RF-IDF-AUTH-005 Destino após o login > [RF-IDF-AUTH-005] primeiro acesso vai para os termos",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.23797711",
+            "tempo": "0.129657597",
             "criterios": [],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-005 Destino após o login > [RF-IDF-AUTH-005] C03 conta sem família vai para \"Criar sua família\"",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.065617676",
+            "tempo": "0.016293177",
             "criterios": [
               "C03"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-005 Destino após o login > [RF-IDF-AUTH-005] C01 conta com família vai para o início",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.049910647",
+            "tempo": "0.013693711",
             "criterios": [
               "C01"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-005 Destino após o login > [RF-IDF-AUTH-005] C01 leitura recusada por excesso de pedidos (429): tenta de novo sozinha e segue para o início",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "1.019673621",
+            "tempo": "1.047173907",
             "criterios": [
               "C01"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-005 Destino após o login > [RF-IDF-AUTH-005] C01 qualquer outra falha da leitura aparece na hora, com \"Tentar de novo\"",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.021795086",
+            "tempo": "0.159842103",
             "criterios": [
               "C01"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-009 Login no web-app > [RF-IDF-AUTH-009] C03 Mesma regra de destino: depois do login com Google no web-app o destino segue RF-IDF-AUTH-005",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.025756692",
+            "tempo": "0.075351689",
             "criterios": [
               "C03"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
@@ -2902,46 +2902,46 @@
             "nome": "RF-IDF-AUTH-008 Sair da conta > [RF-IDF-AUTH-008] C01 sair pede confirmação e encerra a sessão",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.034905891",
+            "tempo": "0.231339364",
             "criterios": [
               "C01"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-008 Sair da conta > [RF-IDF-AUTH-008] C01 se a leitura da conta falha, o perfil avisa com \"Tentar de novo\" e volta quando a leitura volta",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.016134357",
+            "tempo": "0.133129794",
             "criterios": [
               "C01"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-008 Sair da conta > [RF-IDF-AUTH-008] C01 sem ter lido a conta, dá para sair",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.014381362",
+            "tempo": "0.085865067",
             "criterios": [
               "C01"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-008 Sair da conta > [RF-IDF-AUTH-008] com família, o perfil é o do membro",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.007180865",
+            "tempo": "0.076739797",
             "criterios": [],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
@@ -3475,12 +3475,12 @@
             "nome": "RF-IDF-AUTH-009 Login no web-app > [RF-IDF-AUTH-009] C03 Mesma regra de destino: depois do login com Google no web-app o destino segue RF-IDF-AUTH-005",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.025756692",
+            "tempo": "0.075351689",
             "criterios": [
               "C03"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
@@ -3954,36 +3954,36 @@
             "nome": "RF-IDF-AUTH-010 Excluir conta > [RF-IDF-MEMBRO-008] C03 sem família, Excluir conta fica na zona de perigo, com o que apaga",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.010496468",
+            "tempo": "0.129687575",
             "criterios": [
               "C03"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-010 Excluir conta > [RF-IDF-AUTH-010] C01 exclui após confirmação reforçada e sai",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.021646412",
+            "tempo": "0.14597264",
             "criterios": [
               "C01"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-010 Excluir conta > [RF-IDF-AUTH-010] C04 login antigo pede para entrar de novo",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.023398368",
+            "tempo": "0.214459427",
             "criterios": [
               "C04"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
@@ -4875,120 +4875,132 @@
             "nome": "RF-IDF-AUTH-011 Aceitar termos no primeiro acesso > [RF-IDF-AUTH-011] C01 aceitar cria a conta com a versão aceita",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.025587961",
+            "tempo": "0.182880406",
             "criterios": [
               "C01"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-011 Aceitar termos no primeiro acesso > [RF-IDF-AUTH-011] C01 aceitar espera a leitura alcançar a conta nova antes de seguir",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.001048261",
+            "tempo": "0.011216518",
             "criterios": [
               "C01"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-011 Aceitar termos no primeiro acesso > [RF-LND-LEGAL-002] C02 o link dos termos abre a página pública no idioma do app",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.017152485",
+            "tempo": "0.135383524",
             "criterios": [
               "C02"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-011 Aceitar termos no primeiro acesso > [RF-IDF-AUTH-011] C02 recusar sai da conta e não cria nada",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.018318094",
+            "tempo": "0.157671669",
             "criterios": [
               "C02"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-IDF-AUTH-011 Aceitar termos no primeiro acesso > [RF-IDF-AUTH-011] C02 \"Voltar ao início\" leva à entrada, onde quem usa senha também pode entrar",
+            "classe": "tests/rf-idf-auth.test.tsx",
+            "status": "passou",
+            "tempo": "0.162306745",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "account",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-011 Aceitar termos no primeiro acesso > [RF-IDF-AUTH-011] C02 a marca da recusa fica na aba para a volta do logout do Cognito, e a tela a apaga",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.01997675",
+            "tempo": "0.133919934",
             "criterios": [
               "C02"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-011 Nova versão dos termos > [RF-IDF-AUTH-011] C03 Nova versão dos termos: ao abrir o app, precisa aceitar a nova versão para continuar",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.021277168",
+            "tempo": "0.22474528",
             "criterios": [
               "C03"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-011 Nova versão dos termos > [RF-IDF-AUTH-011] C03 Nova versão dos termos: recusar não deixa continuar",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.017790189",
+            "tempo": "0.087409454",
             "criterios": [
               "C03"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-011 Nova versão dos termos > [RF-IDF-AUTH-011] C03 com a versão vigente aceita, abrir o app não pede os termos de novo",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.005888342",
+            "tempo": "0.050522577",
             "criterios": [
               "C03"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-011 Nova versão dos termos > [RF-IDF-AUTH-011] C03 a versão em vigor vem do serviço: pede o aceite e envia a versão do serviço",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.020145658",
+            "tempo": "0.118622553",
             "criterios": [
               "C03"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "RF-IDF-AUTH-011 Nova versão dos termos > [RF-IDF-AUTH-011] C03 a versão aceita igual à do serviço não pede os termos, mesmo diferente da embarcada",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.00652192",
+            "tempo": "0.036309824",
             "criterios": [
               "C03"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
@@ -5335,7 +5347,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "16 teste(s) passaram; sem resultado de: Serviço, Android, iOS"
+          "detalhe": "17 teste(s) passaram; sem resultado de: Serviço, Android, iOS"
         },
         {
           "chave": "visual",
@@ -15626,12 +15638,12 @@
             "nome": "RF-IDF-AUTH-010 Excluir conta > [RF-IDF-MEMBRO-008] C03 sem família, Excluir conta fica na zona de perigo, com o que apaga",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.010496468",
+            "tempo": "0.129687575",
             "criterios": [
               "C03"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
@@ -33429,26 +33441,26 @@
             "nome": "[RF-IDF-SENHA-001] C02 termos aceitos em \"Criar conta\" > [RF-IDF-SENHA-001] C02 a conta é registrada com a versão em vigor, sem pedir os termos de novo",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.010650222",
+            "tempo": "0.038523643",
             "criterios": [
               "C02",
               "C02"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-IDF-SENHA-001] C02 termos aceitos em \"Criar conta\" > [RF-IDF-SENHA-001] C02 se o registro falhar, a tela de termos aparece para tentar de novo",
             "classe": "tests/rf-idf-auth.test.tsx",
             "status": "passou",
-            "tempo": "0.017800705",
+            "tempo": "0.173321329",
             "criterios": [
               "C02",
               "C02"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
@@ -37988,48 +38000,48 @@
             "nome": "[RF-IDF-SENHA-005] C01 a nova senha \"curta\" é recusada antes de enviar",
             "classe": "tests/rf-idf-senha-007.test.tsx",
             "status": "passou",
-            "tempo": "0.014631386",
+            "tempo": "0.017076328",
             "criterios": [
               "C01"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-IDF-SENHA-005] C03 a nova senha \"guilherme@exemplo.com\" é recusada antes de enviar",
             "classe": "tests/rf-idf-senha-007.test.tsx",
             "status": "passou",
-            "tempo": "0.015608242",
+            "tempo": "0.016012546",
             "criterios": [
               "C03"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-IDF-SENHA-005] C04 a nova senha comum é recusada pelo serviço",
             "classe": "tests/rf-idf-senha-007.test.tsx",
             "status": "passou",
-            "tempo": "0.018650101",
+            "tempo": "0.023121926",
             "criterios": [
               "C04"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-IDF-SENHA-005] C05 Indicação ao digitar: a nova senha diz se o tamanho já está certo",
             "classe": "tests/rf-idf-senha-007.test.tsx",
             "status": "passou",
-            "tempo": "0.009238356",
+            "tempo": "0.015052189",
             "criterios": [
               "C05"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
@@ -38849,12 +38861,12 @@
             "nome": "[RF-IDF-SENHA-006] C05 muitas tentativas com a senha atual",
             "classe": "tests/rf-idf-senha-007.test.tsx",
             "status": "passou",
-            "tempo": "0.019500984",
+            "tempo": "0.021147464",
             "criterios": [
               "C05"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
@@ -39488,72 +39500,72 @@
             "nome": "[RF-IDF-SENHA-007] C01 Item no perfil: a conta com senha vê \"Trocar senha\" no próprio perfil",
             "classe": "tests/rf-idf-senha-007.test.tsx",
             "status": "passou",
-            "tempo": "0.346079662",
+            "tempo": "0.17779125",
             "criterios": [
               "C01"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-IDF-SENHA-007] C02 Conta só com Google: sem o item, e o endereço da tela volta ao perfil",
             "classe": "tests/rf-idf-senha-007.test.tsx",
             "status": "passou",
-            "tempo": "0.039696408",
+            "tempo": "0.029139848",
             "criterios": [
               "C02"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-IDF-SENHA-007] C03 Trocar: confere a atual, troca, entra de novo com a nova e volta ao perfil com o aviso",
             "classe": "tests/rf-idf-senha-007.test.tsx",
             "status": "passou",
-            "tempo": "0.10265474",
+            "tempo": "0.07718881",
             "criterios": [
               "C03"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-IDF-SENHA-007] C03 o segundo toque em \"Salvar\" não troca de novo",
             "classe": "tests/rf-idf-senha-007.test.tsx",
             "status": "passou",
-            "tempo": "0.048045296",
+            "tempo": "0.045811176",
             "criterios": [
               "C03"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-IDF-SENHA-007] C04 Senha atual errada: a mensagem fica no campo e nada muda",
             "classe": "tests/rf-idf-senha-007.test.tsx",
             "status": "passou",
-            "tempo": "0.02677615",
+            "tempo": "0.030832268",
             "criterios": [
               "C04"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
             "nome": "[RF-IDF-SENHA-007] C04 a senha atual recusada pelo serviço, ou vazia, dá a mesma mensagem",
             "classe": "tests/rf-idf-senha-007.test.tsx",
             "status": "passou",
-            "tempo": "0.034948781",
+            "tempo": "0.039488477",
             "criterios": [
               "C04"
             ],
             "suite": "account",
-            "sha": "73d152968e",
+            "sha": "843908ee59",
             "sha_publicado": ""
           },
           {
@@ -43142,12 +43154,12 @@
       "componente": "web-app",
       "nome": "account",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/web-app__account.xml",
-      "passou": 40,
+      "passou": 41,
       "falhou": 0,
       "pulou": 0,
-      "total": 40,
-      "sha": "73d152968e",
-      "data": "2026-12-26T15:23:03",
+      "total": 41,
+      "sha": "843908ee59",
+      "data": "2026-12-26T16:05:19",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/wt-senha/06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/testes/web-app__account.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
@@ -52408,9 +52420,9 @@
       "tema": "claro",
       "descricao": "Convite válido, sem sessão, com o login por e-mail e senha ligado",
       "roteiro": "aceitar-convite-com-senha",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:40:48",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:12:18",
       "origem": "playwright"
     },
     {
@@ -52458,9 +52470,9 @@
       "tema": "claro",
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:29:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:06:41",
       "origem": "playwright"
     },
     {
@@ -52634,9 +52646,9 @@
       "tema": "claro",
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "roteiro": "aceitar-convite",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:29:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:06:49",
       "origem": "playwright"
     },
     {
@@ -52941,9 +52953,9 @@
       "tema": "claro",
       "descricao": "Confirmar o e-mail com o código",
       "roteiro": "codigo-email",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "f06e22398d",
-      "capturado_em": "2026-12-26T15:33:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:09:27",
       "origem": "playwright"
     },
     {
@@ -52960,9 +52972,9 @@
       "tema": "claro",
       "descricao": "Confirmando o e-mail",
       "roteiro": "codigo-email-confirmando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:41:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:13:23",
       "origem": "playwright"
     },
     {
@@ -52983,9 +52995,9 @@
       "tema": "claro",
       "descricao": "Código incorreto",
       "roteiro": "codigo-email-errado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "f06e22398d",
-      "capturado_em": "2026-12-26T15:33:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:09:42",
       "origem": "playwright"
     },
     {
@@ -53004,9 +53016,9 @@
       "tema": "claro",
       "descricao": "Confirmar o e-mail com o código",
       "roteiro": "codigo-email",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "f06e22398d",
-      "capturado_em": "2026-12-26T15:33:37",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:09:34",
       "origem": "playwright"
     },
     {
@@ -53023,9 +53035,9 @@
       "tema": "claro",
       "descricao": "Muitas tentativas com o código",
       "roteiro": "codigo-email-limite",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:42:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:13:46",
       "origem": "playwright"
     },
     {
@@ -53042,9 +53054,9 @@
       "tema": "claro",
       "descricao": "Código recém-enviado, com a espera para reenviar",
       "roteiro": "codigo-email-padrao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:41:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:13:15",
       "origem": "playwright"
     },
     {
@@ -53063,9 +53075,9 @@
       "tema": "claro",
       "descricao": "Código reenviado",
       "roteiro": "codigo-email-reenviado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "f06e22398d",
-      "capturado_em": "2026-12-26T15:33:51",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:09:48",
       "origem": "playwright"
     },
     {
@@ -53082,9 +53094,9 @@
       "tema": "claro",
       "descricao": "Código digitado numa conta criada antes com outra senha",
       "roteiro": "codigo-email-senha-nao-confere",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:41:59",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:13:30",
       "origem": "playwright"
     },
     {
@@ -53101,9 +53113,9 @@
       "tema": "claro",
       "descricao": "Código vencido",
       "roteiro": "codigo-email-vencido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:42:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:13:38",
       "origem": "playwright"
     },
     {
@@ -53123,9 +53135,9 @@
       "tema": "claro",
       "descricao": "Nova senha depois do pedido do código",
       "roteiro": "nova-senha",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "f06e22398d",
-      "capturado_em": "2026-12-26T15:33:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:09:53",
       "origem": "playwright"
     },
     {
@@ -53143,9 +53155,9 @@
       "tema": "claro",
       "descricao": "Nova senha muito comum",
       "roteiro": "nova-senha-comum",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:42:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:13:52",
       "origem": "playwright"
     },
     {
@@ -53165,9 +53177,9 @@
       "tema": "claro",
       "descricao": "Nova senha depois do pedido do código",
       "roteiro": "nova-senha",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "f06e22398d",
-      "capturado_em": "2026-12-26T15:34:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:09:59",
       "origem": "playwright"
     },
     {
@@ -53184,9 +53196,9 @@
       "tema": "claro",
       "descricao": "Salvando a nova senha",
       "roteiro": "nova-senha-salvando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:42:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:13:59",
       "origem": "playwright"
     },
     {
@@ -53327,9 +53339,9 @@
       "tema": "claro",
       "descricao": "Sua conta está bloqueada",
       "roteiro": "conta-bloqueada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:30:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:07:38",
       "origem": "playwright"
     },
     {
@@ -53348,9 +53360,9 @@
       "tema": "claro",
       "descricao": "Endereço do suporte copiado",
       "roteiro": "conta-bloqueada-copiado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:30:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:07:52",
       "origem": "playwright"
     },
     {
@@ -53369,9 +53381,9 @@
       "tema": "claro",
       "descricao": "Endereço do suporte copiado",
       "roteiro": "conta-bloqueada-copiado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:30:49",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:07:56",
       "origem": "playwright"
     },
     {
@@ -53390,9 +53402,9 @@
       "tema": "claro",
       "descricao": "Sua conta está bloqueada",
       "roteiro": "conta-bloqueada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:30:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:07:45",
       "origem": "playwright"
     },
     {
@@ -53411,9 +53423,9 @@
       "tema": "claro",
       "descricao": "Sua conta está bloqueada",
       "roteiro": "conta-bloqueada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:30:42",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:07:48",
       "origem": "playwright"
     },
     {
@@ -53432,9 +53444,9 @@
       "tema": "claro",
       "descricao": "Sua conta está bloqueada",
       "roteiro": "conta-bloqueada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:30:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:07:42",
       "origem": "playwright"
     },
     {
@@ -54025,9 +54037,9 @@
       "tema": "claro",
       "descricao": "Criar conta: só nome, e-mail e senha, com o aceite dos Termos",
       "roteiro": "criar-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "f06e22398d",
-      "capturado_em": "2026-12-26T15:32:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:08:47",
       "origem": "playwright"
     },
     {
@@ -54044,9 +54056,9 @@
       "tema": "claro",
       "descricao": "Criando a conta",
       "roteiro": "criar-conta-criando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:41:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:12:32",
       "origem": "playwright"
     },
     {
@@ -54063,9 +54075,9 @@
       "tema": "claro",
       "descricao": "Ambiente de desenvolvimento, e-mail não convidado",
       "roteiro": "criar-conta-dev-restrito",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:41:37",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:13:08",
       "origem": "playwright"
     },
     {
@@ -54084,9 +54096,9 @@
       "tema": "claro",
       "descricao": "Indicação do tamanho ao digitar a senha",
       "roteiro": "criar-conta-digitando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "f06e22398d",
-      "capturado_em": "2026-12-26T15:33:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:09:05",
       "origem": "playwright"
     },
     {
@@ -54105,9 +54117,9 @@
       "tema": "claro",
       "descricao": "E-mail em formato inválido",
       "roteiro": "criar-conta-email-invalido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "f06e22398d",
-      "capturado_em": "2026-12-26T15:33:16",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:09:12",
       "origem": "playwright"
     },
     {
@@ -54124,9 +54136,9 @@
       "tema": "claro",
       "descricao": "Falha de rede ao criar a conta",
       "roteiro": "criar-conta-erro-rede",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:41:29",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:13:01",
       "origem": "playwright"
     },
     {
@@ -54146,9 +54158,9 @@
       "tema": "claro",
       "descricao": "Criar conta: só nome, e-mail e senha, com o aceite dos Termos",
       "roteiro": "criar-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "f06e22398d",
-      "capturado_em": "2026-12-26T15:32:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:08:53",
       "origem": "playwright"
     },
     {
@@ -54165,9 +54177,9 @@
       "tema": "claro",
       "descricao": "Limite de códigos por e-mail",
       "roteiro": "criar-conta-limite",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:41:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:12:53",
       "origem": "playwright"
     },
     {
@@ -54186,9 +54198,9 @@
       "tema": "claro",
       "descricao": "Termos não aceitos, botão desabilitado",
       "roteiro": "criar-conta-sem-aceite",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "f06e22398d",
-      "capturado_em": "2026-12-26T15:33:03",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:08:58",
       "origem": "playwright"
     },
     {
@@ -54205,9 +54217,9 @@
       "tema": "claro",
       "descricao": "Senha muito comum",
       "roteiro": "criar-conta-senha-comum",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:41:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:12:47",
       "origem": "playwright"
     },
     {
@@ -54228,9 +54240,9 @@
       "tema": "claro",
       "descricao": "Senha fora das regras",
       "roteiro": "criar-conta-senha-curta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "f06e22398d",
-      "capturado_em": "2026-12-26T15:33:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:09:19",
       "origem": "playwright"
     },
     {
@@ -54247,9 +54259,9 @@
       "tema": "claro",
       "descricao": "Senha igual ao e-mail",
       "roteiro": "criar-conta-senha-igual-email",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:41:08",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:12:40",
       "origem": "playwright"
     },
     {
@@ -54266,9 +54278,9 @@
       "tema": "claro",
       "descricao": "Campos vazios ao tocar em \"Criar conta\"",
       "roteiro": "criar-conta-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:40:54",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:12:25",
       "origem": "playwright"
     },
     {
@@ -54316,9 +54328,9 @@
       "tema": "claro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:30:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:07:59",
       "origem": "playwright"
     },
     {
@@ -54442,9 +54454,9 @@
       "tema": "claro",
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:30:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:08:02",
       "origem": "playwright"
     },
     {
@@ -54501,9 +54513,9 @@
       "tema": "claro",
       "descricao": "Confirmação de sair da conta, sem família",
       "roteiro": "criar-familia-sair-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:36:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:10:38",
       "origem": "playwright"
     },
     {
@@ -54620,9 +54632,9 @@
       "tema": "claro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:29:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:06:30",
       "origem": "playwright"
     },
     {
@@ -54696,9 +54708,9 @@
       "tema": "claro",
       "descricao": "Diálogo de editar o nome da dependente",
       "roteiro": "dependente-editar-nome",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:37:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:10:43",
       "origem": "playwright"
     },
     {
@@ -54758,9 +54770,9 @@
       "tema": "claro",
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "roteiro": "dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:29:17",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:06:33",
       "origem": "playwright"
     },
     {
@@ -54856,9 +54868,9 @@
       "tema": "claro",
       "descricao": "E-mail confirmado, mas a senha do cadastro não entrou",
       "roteiro": "esqueci-senha-apos-confirmar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:42:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:14:29",
       "origem": "playwright"
     },
     {
@@ -54875,9 +54887,9 @@
       "tema": "claro",
       "descricao": "Pedir o código para trocar a senha",
       "roteiro": "esqueci-senha",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "f06e22398d",
-      "capturado_em": "2026-12-26T15:34:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:10:04",
       "origem": "playwright"
     },
     {
@@ -54894,9 +54906,9 @@
       "tema": "claro",
       "descricao": "E-mail em formato inválido",
       "roteiro": "esqueci-senha-email-invalido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:42:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:14:10",
       "origem": "playwright"
     },
     {
@@ -54913,9 +54925,9 @@
       "tema": "claro",
       "descricao": "Enviando o código",
       "roteiro": "esqueci-senha-enviando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:42:34",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:14:05",
       "origem": "playwright"
     },
     {
@@ -54932,9 +54944,9 @@
       "tema": "claro",
       "descricao": "Falha de rede ao pedir o código",
       "roteiro": "esqueci-senha-erro-rede",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:42:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:14:21",
       "origem": "playwright"
     },
     {
@@ -54951,9 +54963,9 @@
       "tema": "claro",
       "descricao": "Pedir o código para trocar a senha",
       "roteiro": "esqueci-senha",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "f06e22398d",
-      "capturado_em": "2026-12-26T15:34:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:10:09",
       "origem": "playwright"
     },
     {
@@ -54970,9 +54982,9 @@
       "tema": "claro",
       "descricao": "Limite de códigos por e-mail",
       "roteiro": "esqueci-senha-limite",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:42:45",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:14:15",
       "origem": "playwright"
     },
     {
@@ -55624,9 +55636,9 @@
       "tema": "claro",
       "descricao": "Login de quem já tem família: a mesma tela, que leva ao Início",
       "roteiro": "login-com-familia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:37:54",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:10:51",
       "origem": "playwright"
     },
     {
@@ -55684,9 +55696,9 @@
       "tema": "claro",
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:30:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:07:26",
       "origem": "playwright"
     },
     {
@@ -55703,9 +55715,9 @@
       "tema": "claro",
       "descricao": "Conta não convidada para o ambiente de desenvolvimento",
       "roteiro": "login-dev-restrito",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:38:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:11:00",
       "origem": "playwright"
     },
     {
@@ -55722,9 +55734,9 @@
       "tema": "claro",
       "descricao": "Conta não convidada para o ambiente de desenvolvimento",
       "roteiro": "login-dev-restrito",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:38:57",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:11:08",
       "origem": "playwright"
     },
     {
@@ -55858,9 +55870,9 @@
       "tema": "claro",
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:30:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:07:35",
       "origem": "playwright"
     },
     {
@@ -55917,9 +55929,9 @@
       "tema": "claro",
       "descricao": "Bloqueio temporário por tentativas",
       "roteiro": "login-senha-bloqueio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "f06e22398d",
-      "capturado_em": "2026-12-26T15:32:41",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:08:35",
       "origem": "playwright"
     },
     {
@@ -55944,9 +55956,9 @@
       "tema": "claro",
       "descricao": "Introdução com Google, e-mail e senha; botão desabilitado com os campos vazios",
       "roteiro": "login-senha",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:32:16",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:08:07",
       "origem": "playwright"
     },
     {
@@ -55963,9 +55975,9 @@
       "tema": "claro",
       "descricao": "Entrada a partir do convite",
       "roteiro": "login-senha-convite",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:40:44",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:12:14",
       "origem": "playwright"
     },
     {
@@ -55982,9 +55994,9 @@
       "tema": "claro",
       "descricao": "Senha criada, e a entrada automática não funcionou",
       "roteiro": "login-senha-criada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:40:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:12:02",
       "origem": "playwright"
     },
     {
@@ -56001,9 +56013,9 @@
       "tema": "claro",
       "descricao": "Ambiente de desenvolvimento, e-mail não convidado",
       "roteiro": "login-senha-dev-restrito",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:40:39",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:12:09",
       "origem": "playwright"
     },
     {
@@ -56020,9 +56032,9 @@
       "tema": "claro",
       "descricao": "Entrando com e-mail e senha",
       "roteiro": "login-senha-entrando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:40:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:11:50",
       "origem": "playwright"
     },
     {
@@ -56040,9 +56052,9 @@
       "tema": "claro",
       "descricao": "Falha de rede, com o e-mail mantido",
       "roteiro": "login-senha-erro-rede",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "f06e22398d",
-      "capturado_em": "2026-12-26T15:32:46",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:08:40",
       "origem": "playwright"
     },
     {
@@ -56061,9 +56073,9 @@
       "tema": "claro",
       "descricao": "E-mail ou senha incorretos",
       "roteiro": "login-senha-incorretos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:32:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:08:23",
       "origem": "playwright"
     },
     {
@@ -56082,9 +56094,9 @@
       "tema": "claro",
       "descricao": "E-mail ou senha incorretos",
       "roteiro": "login-senha-incorretos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:32:36",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:08:29",
       "origem": "playwright"
     },
     {
@@ -56109,9 +56121,9 @@
       "tema": "claro",
       "descricao": "Introdução com Google, e-mail e senha; botão desabilitado com os campos vazios",
       "roteiro": "login-senha",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:32:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:08:12",
       "origem": "playwright"
     },
     {
@@ -56129,9 +56141,9 @@
       "tema": "claro",
       "descricao": "Conta que não confirmou o e-mail, antes de receber um novo código",
       "roteiro": "login-senha-nao-confirmada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:40:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:11:55",
       "origem": "playwright"
     },
     {
@@ -56148,9 +56160,9 @@
       "tema": "claro",
       "descricao": "E-mail e senha preenchidos",
       "roteiro": "login-senha-preenchido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:40:16",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:11:44",
       "origem": "playwright"
     },
     {
@@ -56169,9 +56181,9 @@
       "tema": "claro",
       "descricao": "Senha visível",
       "roteiro": "login-senha-visivel",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:32:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:08:17",
       "origem": "playwright"
     },
     {
@@ -56253,9 +56265,9 @@
       "tema": "claro",
       "descricao": "Corrigir o nome de um membro pendente",
       "roteiro": "pendente-corrigir-nome",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:29:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:06:26",
       "origem": "playwright"
     },
     {
@@ -56448,9 +56460,9 @@
       "tema": "claro",
       "descricao": "Diálogo de editar o próprio nome",
       "roteiro": "editar-proprio-nome",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:39:57",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:11:24",
       "origem": "playwright"
     },
     {
@@ -56490,9 +56502,9 @@
       "tema": "claro",
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:30:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:07:10",
       "origem": "playwright"
     },
     {
@@ -56509,9 +56521,9 @@
       "tema": "claro",
       "descricao": "Confirmação de excluir a conta do único adulto: a família deixa de existir",
       "roteiro": "excluir-conta-unico-adulto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:39:49",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:11:16",
       "origem": "playwright"
     },
     {
@@ -56585,9 +56597,9 @@
       "tema": "claro",
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:28:37",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:06:19",
       "origem": "playwright"
     },
     {
@@ -56642,9 +56654,9 @@
       "tema": "claro",
       "descricao": "Administrador vê o perfil de um membro adulto",
       "roteiro": "membro-adulto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:28:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:06:22",
       "origem": "playwright"
     },
     {
@@ -56684,9 +56696,9 @@
       "tema": "claro",
       "descricao": "Item \"Trocar senha\" no próprio perfil",
       "roteiro": "perfil-com-senha",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "f06e22398d",
-      "capturado_em": "2026-12-26T15:34:19",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:10:17",
       "origem": "playwright"
     },
     {
@@ -56756,9 +56768,9 @@
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:29:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:06:59",
       "origem": "playwright"
     },
     {
@@ -56809,9 +56821,9 @@
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:29:59",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:07:03",
       "origem": "playwright"
     },
     {
@@ -56868,9 +56880,9 @@
       "tema": "claro",
       "descricao": "De volta ao perfil, com o aviso da senha trocada",
       "roteiro": "perfil-senha-trocada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:43:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:15:05",
       "origem": "playwright"
     },
     {
@@ -57055,9 +57067,9 @@
       "tema": "claro",
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "roteiro": "sair-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:30:14",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:07:18",
       "origem": "playwright"
     },
     {
@@ -58013,9 +58025,9 @@
       "tema": "claro",
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:29:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:06:52",
       "origem": "playwright"
     },
     {
@@ -58055,9 +58067,9 @@
       "tema": "claro",
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "ee67a33826",
-      "capturado_em": "2026-12-26T15:29:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:06:56",
       "origem": "playwright"
     },
     {
@@ -58074,9 +58086,9 @@
       "tema": "claro",
       "descricao": "Quem já tem conta aceita a versão nova dos termos",
       "roteiro": "termos-nova-versao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:40:00",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:11:27",
       "origem": "playwright"
     },
     {
@@ -58093,9 +58105,9 @@
       "tema": "claro",
       "descricao": "Quem já tem conta aceita a versão nova dos termos",
       "roteiro": "termos-nova-versao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:40:03",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:11:30",
       "origem": "playwright"
     },
     {
@@ -58112,9 +58124,9 @@
       "tema": "claro",
       "descricao": "Não aceitou: a conta não é criada",
       "roteiro": "termos-recusou",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:40:07",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:11:34",
       "origem": "playwright"
     },
     {
@@ -58131,9 +58143,9 @@
       "tema": "claro",
       "descricao": "Não aceitou: a conta não é criada",
       "roteiro": "termos-recusou",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:40:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:11:39",
       "origem": "playwright"
     },
     {
@@ -58152,9 +58164,9 @@
       "tema": "claro",
       "descricao": "Trocar a senha",
       "roteiro": "trocar-senha",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "f06e22398d",
-      "capturado_em": "2026-12-26T15:34:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:10:23",
       "origem": "playwright"
     },
     {
@@ -58172,9 +58184,9 @@
       "tema": "claro",
       "descricao": "Nova senha muito comum",
       "roteiro": "trocar-senha-comum",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:43:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:14:46",
       "origem": "playwright"
     },
     {
@@ -58192,9 +58204,9 @@
       "tema": "claro",
       "descricao": "Nova senha fora do tamanho",
       "roteiro": "trocar-senha-curta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:43:10",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:14:41",
       "origem": "playwright"
     },
     {
@@ -58213,9 +58225,9 @@
       "tema": "claro",
       "descricao": "Senha atual incorreta",
       "roteiro": "trocar-senha-errada",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "f06e22398d",
-      "capturado_em": "2026-12-26T15:34:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:10:34",
       "origem": "playwright"
     },
     {
@@ -58234,9 +58246,9 @@
       "tema": "claro",
       "descricao": "Trocar a senha",
       "roteiro": "trocar-senha",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "f06e22398d",
-      "capturado_em": "2026-12-26T15:34:29",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:10:28",
       "origem": "playwright"
     },
     {
@@ -58254,9 +58266,9 @@
       "tema": "claro",
       "descricao": "Muitas tentativas com a senha atual",
       "roteiro": "trocar-senha-limite",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:43:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:14:52",
       "origem": "playwright"
     },
     {
@@ -58273,9 +58285,9 @@
       "tema": "claro",
       "descricao": "Salvando a senha nova",
       "roteiro": "trocar-senha-salvando",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 27960)",
-      "sha": "229ad04f18",
-      "capturado_em": "2026-12-26T15:43:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:4600: servidor desta worktree (pid 17853)",
+      "sha": "843908ee59",
+      "capturado_em": "2026-12-26T16:14:35",
       "origem": "playwright"
     }
   ],
@@ -66173,8 +66185,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:43:44"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:17"
       },
       {
         "arquivo": "web-aceitar-convite-compact-escuro.png",
@@ -66219,8 +66231,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:43:46"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:18"
       },
       {
         "arquivo": "web-aceitar-convite-erro-rede-compact.png",
@@ -66357,8 +66369,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:43:51"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:20"
       },
       {
         "arquivo": "web-aceitar-convite-outra-familia-compact.png",
@@ -66909,8 +66921,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:08"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:21"
       },
       {
         "arquivo": "web-codigo-email-confirmando-compact.png",
@@ -66923,17 +66935,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/CodigoEmail/CodigoEmail.dc.html",
         "prototipo_img": "proto-CodigoEmail-confirmando-compact-light-web.png",
         "diff_img": "diff-web-codigo-email-confirmando-compact.png",
-        "ssim": 0.9517,
+        "ssim": 0.9515,
         "layout": 0.9847,
-        "cor": 0.9976,
+        "cor": 0.9977,
         "conteudo": 0.3654,
-        "aderencia": 0.9708,
+        "aderencia": 0.9707,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:09"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:22"
       },
       {
         "arquivo": "web-codigo-email-errado-compact.png",
@@ -66955,8 +66967,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:11"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:23"
       },
       {
         "arquivo": "web-codigo-email-large.png",
@@ -66978,8 +66990,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:12"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:25"
       },
       {
         "arquivo": "web-codigo-email-limite-compact.png",
@@ -67001,8 +67013,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:13"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:26"
       },
       {
         "arquivo": "web-codigo-email-padrao-compact.png",
@@ -67024,8 +67036,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:15"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:27"
       },
       {
         "arquivo": "web-codigo-email-reenviado-compact.png",
@@ -67047,8 +67059,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:16"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:28"
       },
       {
         "arquivo": "web-codigo-email-senha-nao-confere-compact.png",
@@ -67070,8 +67082,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:17"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:30"
       },
       {
         "arquivo": "web-codigo-email-vencido-compact.png",
@@ -67093,8 +67105,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:19"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:31"
       },
       {
         "arquivo": "web-compartilhar-convite-compact-escuro.png",
@@ -67208,8 +67220,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:29"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:37"
       },
       {
         "arquivo": "web-conta-bloqueada-copiado-compact.png",
@@ -67231,8 +67243,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:31"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:39"
       },
       {
         "arquivo": "web-conta-bloqueada-copiado-large.png",
@@ -67254,8 +67266,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:32"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:40"
       },
       {
         "arquivo": "web-conta-bloqueada-expanded.png",
@@ -67277,8 +67289,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:33"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:41"
       },
       {
         "arquivo": "web-conta-bloqueada-large.png",
@@ -67300,8 +67312,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:34"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:42"
       },
       {
         "arquivo": "web-conta-bloqueada-medium.png",
@@ -67323,8 +67335,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:36"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:44"
       },
       {
         "arquivo": "web-convite-indisponivel-compact-escuro.png",
@@ -67714,8 +67726,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:49"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:45"
       },
       {
         "arquivo": "web-criar-conta-criando-compact.png",
@@ -67728,17 +67740,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/CriarConta/CriarConta.dc.html",
         "prototipo_img": "proto-CriarConta-criando-compact-light-web.png",
         "diff_img": "diff-web-criar-conta-criando-compact.png",
-        "ssim": 0.9964,
+        "ssim": 0.9967,
         "layout": 1,
-        "cor": 0.9995,
+        "cor": 0.9996,
         "conteudo": 0.4947,
-        "aderencia": 0.9981,
+        "aderencia": 0.9983,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:50"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:46"
       },
       {
         "arquivo": "web-criar-conta-dev-restrito-compact.png",
@@ -67760,8 +67772,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:51"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:48"
       },
       {
         "arquivo": "web-criar-conta-digitando-compact.png",
@@ -67783,8 +67795,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:52"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:49"
       },
       {
         "arquivo": "web-criar-conta-email-invalido-compact.png",
@@ -67806,8 +67818,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:54"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:50"
       },
       {
         "arquivo": "web-criar-conta-erro-rede-compact.png",
@@ -67829,8 +67841,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:55"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:51"
       },
       {
         "arquivo": "web-criar-conta-large.png",
@@ -67852,8 +67864,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:56"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:53"
       },
       {
         "arquivo": "web-criar-conta-limite-compact.png",
@@ -67875,8 +67887,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:58"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:54"
       },
       {
         "arquivo": "web-criar-conta-sem-aceite-compact.png",
@@ -67898,8 +67910,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:59"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:55"
       },
       {
         "arquivo": "web-criar-conta-senha-comum-compact.png",
@@ -67921,8 +67933,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:45:00"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:57"
       },
       {
         "arquivo": "web-criar-conta-senha-curta-compact.png",
@@ -67944,8 +67956,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:45:01"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:58"
       },
       {
         "arquivo": "web-criar-conta-senha-igual-email-compact.png",
@@ -67967,8 +67979,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:45:03"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:59"
       },
       {
         "arquivo": "web-criar-conta-vazio-compact.png",
@@ -67990,8 +68002,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:45:04"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:00"
       },
       {
         "arquivo": "web-criar-familia-compact-escuro.png",
@@ -68036,8 +68048,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:45:05"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:02"
       },
       {
         "arquivo": "web-criar-familia-criando-compact.png",
@@ -68174,8 +68186,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:45:12"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:03"
       },
       {
         "arquivo": "web-criar-familia-removido-compact.png",
@@ -68243,8 +68255,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:45:16"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:04"
       },
       {
         "arquivo": "web-criar-familia-vazio-compact.png",
@@ -68358,8 +68370,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:45:21"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:05"
       },
       {
         "arquivo": "web-dependente-converter-compact.png",
@@ -68450,8 +68462,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:45:26"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:07"
       },
       {
         "arquivo": "web-dependente-large-escuro.png",
@@ -68496,8 +68508,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:45:27"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:08"
       },
       {
         "arquivo": "web-dependente-padroes-treino-compact.png",
@@ -68611,8 +68623,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:46:48"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:42"
       },
       {
         "arquivo": "web-esqueci-senha-apos-confirmar-compact.png",
@@ -68634,8 +68646,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:45:33"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:09"
       },
       {
         "arquivo": "web-esqueci-senha-compact.png",
@@ -68657,8 +68669,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:45:35"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:11"
       },
       {
         "arquivo": "web-esqueci-senha-email-invalido-compact.png",
@@ -68680,8 +68692,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:45:36"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:12"
       },
       {
         "arquivo": "web-esqueci-senha-enviando-compact.png",
@@ -68694,17 +68706,17 @@
         "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/EsqueciSenha/EsqueciSenha.dc.html",
         "prototipo_img": "proto-EsqueciSenha-enviando-compact-light-web.png",
         "diff_img": "diff-web-esqueci-senha-enviando-compact.png",
-        "ssim": 0.9969,
+        "ssim": 0.9967,
         "layout": 1,
-        "cor": 0.9989,
+        "cor": 0.999,
         "conteudo": 0.2921,
-        "aderencia": 0.9982,
+        "aderencia": 0.9981,
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:45:37"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:13"
       },
       {
         "arquivo": "web-esqueci-senha-erro-rede-compact.png",
@@ -68726,8 +68738,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:45:38"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:14"
       },
       {
         "arquivo": "web-esqueci-senha-large.png",
@@ -68749,8 +68761,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:45:40"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:16"
       },
       {
         "arquivo": "web-esqueci-senha-limite-compact.png",
@@ -68772,8 +68784,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:45:41"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:17"
       },
       {
         "arquivo": "web-excluir-conta-compact-escuro.png",
@@ -68818,8 +68830,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:46:49"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:43"
       },
       {
         "arquivo": "web-excluir-conta-unico-adulto-compact.png",
@@ -68841,8 +68853,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:46:50"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:45"
       },
       {
         "arquivo": "web-familia-admin-compact-escuro.png",
@@ -69531,8 +69543,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:46:10"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:18"
       },
       {
         "arquivo": "web-login-compact-escuro.png",
@@ -69577,8 +69589,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:46:11"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:19"
       },
       {
         "arquivo": "web-login-dev-restrito-compact.png",
@@ -69600,8 +69612,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:46:12"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:21"
       },
       {
         "arquivo": "web-login-dev-restrito-large.png",
@@ -69623,8 +69635,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:46:14"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:22"
       },
       {
         "arquivo": "web-login-entrando-compact.png",
@@ -69761,8 +69773,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:46:20"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:23"
       },
       {
         "arquivo": "web-login-senha-bloqueio-compact.png",
@@ -69784,8 +69796,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:46:24"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:24"
       },
       {
         "arquivo": "web-login-senha-compact.png",
@@ -69807,8 +69819,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:46:25"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:26"
       },
       {
         "arquivo": "web-login-senha-convite-compact.png",
@@ -69830,8 +69842,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:46:26"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:27"
       },
       {
         "arquivo": "web-login-senha-criada-compact.png",
@@ -69853,8 +69865,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:46:28"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:28"
       },
       {
         "arquivo": "web-login-senha-dev-restrito-compact.png",
@@ -69876,8 +69888,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:46:29"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:29"
       },
       {
         "arquivo": "web-login-senha-entrando-compact.png",
@@ -69899,8 +69911,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:46:30"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:31"
       },
       {
         "arquivo": "web-login-senha-erro-rede-compact.png",
@@ -69922,8 +69934,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:46:31"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:32"
       },
       {
         "arquivo": "web-login-senha-incorretos-compact.png",
@@ -69945,8 +69957,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:46:33"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:33"
       },
       {
         "arquivo": "web-login-senha-incorretos-large.png",
@@ -69968,8 +69980,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:46:34"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:35"
       },
       {
         "arquivo": "web-login-senha-large.png",
@@ -69991,8 +70003,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:46:35"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:36"
       },
       {
         "arquivo": "web-login-senha-nao-confirmada-compact.png",
@@ -70014,8 +70026,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:46:37"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:37"
       },
       {
         "arquivo": "web-login-senha-preenchido-compact.png",
@@ -70037,8 +70049,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:46:38"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:38"
       },
       {
         "arquivo": "web-login-senha-visivel-compact.png",
@@ -70060,8 +70072,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:46:39"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:40"
       },
       {
         "arquivo": "web-login-sessao-terminou-compact.png",
@@ -70175,8 +70187,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:46:53"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:46"
       },
       {
         "arquivo": "web-membro-adulto-large-escuro.png",
@@ -70221,8 +70233,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:46:54"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:47"
       },
       {
         "arquivo": "web-membro-ve-outro-compact.png",
@@ -70267,8 +70279,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:20"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:32"
       },
       {
         "arquivo": "web-nova-senha-comum-compact.png",
@@ -70290,8 +70302,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:21"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:33"
       },
       {
         "arquivo": "web-nova-senha-large.png",
@@ -70313,8 +70325,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:23"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:35"
       },
       {
         "arquivo": "web-nova-senha-salvando-compact.png",
@@ -70336,8 +70348,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:44:24"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:15:36"
       },
       {
         "arquivo": "web-pendente-cancelar-compact-escuro.png",
@@ -70428,8 +70440,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:46:42"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:41"
       },
       {
         "arquivo": "web-pendente-expirado-compact-escuro.png",
@@ -70635,8 +70647,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:46:57"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:49"
       },
       {
         "arquivo": "web-perfil-proprio-admin-compact.png",
@@ -70704,8 +70716,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:46:59"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:50"
       },
       {
         "arquivo": "web-perfil-proprio-large-escuro.png",
@@ -70750,8 +70762,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:47:01"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:51"
       },
       {
         "arquivo": "web-perfil-proprio-membro-compact.png",
@@ -70819,8 +70831,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:47:04"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:52"
       },
       {
         "arquivo": "web-preferencias-compact.png",
@@ -71187,8 +71199,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:47:09"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:54"
       },
       {
         "arquivo": "web-sair-familia-bloqueado-compact.png",
@@ -71946,8 +71958,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:47:41"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:55"
       },
       {
         "arquivo": "web-termos-large-escuro.png",
@@ -71992,8 +72004,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:47:42"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:56"
       },
       {
         "arquivo": "web-termos-nova-versao-compact.png",
@@ -72015,8 +72027,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:47:44"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:58"
       },
       {
         "arquivo": "web-termos-nova-versao-large.png",
@@ -72038,8 +72050,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:47:45"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:16:59"
       },
       {
         "arquivo": "web-termos-recusou-compact.png",
@@ -72061,8 +72073,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:47:46"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:17:00"
       },
       {
         "arquivo": "web-termos-recusou-large.png",
@@ -72084,8 +72096,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:47:48"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:17:01"
       },
       {
         "arquivo": "web-trocar-senha-compact.png",
@@ -72107,8 +72119,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:47:49"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:17:03"
       },
       {
         "arquivo": "web-trocar-senha-comum-compact.png",
@@ -72130,8 +72142,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:47:50"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:17:04"
       },
       {
         "arquivo": "web-trocar-senha-curta-compact.png",
@@ -72153,8 +72165,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:47:51"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:17:05"
       },
       {
         "arquivo": "web-trocar-senha-errada-compact.png",
@@ -72176,8 +72188,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:47:53"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:17:06"
       },
       {
         "arquivo": "web-trocar-senha-large.png",
@@ -72199,8 +72211,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:47:54"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:17:08"
       },
       {
         "arquivo": "web-trocar-senha-limite-compact.png",
@@ -72222,8 +72234,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:47:55"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:17:09"
       },
       {
         "arquivo": "web-trocar-senha-salvando-compact.png",
@@ -72245,8 +72257,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "229ad04f18",
-        "comparado_em": "2026-12-26T15:47:57"
+        "sha": "843908ee59",
+        "comparado_em": "2026-12-26T16:17:10"
       }
     ]
   },
@@ -72256,7 +72268,7 @@
       "id": "01/autenticacao-google",
       "completos": 0,
       "total": 12,
-      "faltam": 152
+      "faltam": 153
     },
     {
       "id": "01/gestao-de-familia",
@@ -72268,7 +72280,7 @@
       "id": "01/cadastro-de-membros",
       "completos": 0,
       "total": 12,
-      "faltam": 239
+      "faltam": 247
     },
     {
       "id": "01/convites",
