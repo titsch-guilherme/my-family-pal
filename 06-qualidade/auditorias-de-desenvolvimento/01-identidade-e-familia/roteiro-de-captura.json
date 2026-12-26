@@ -1065,6 +1065,576 @@
       ]
     },
     {
+      "id": "excluir-conta-senha",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticarSenha",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C05"
+      ],
+      "descricao": "Senha atual pedida depois da confirmação reforçada",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-marina1?session=with-password",
+        "passos": [
+          {
+            "clicar": "Tornar administrador"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": {
+              "texto": "Tornar administrador",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Voltar para Família"
+          },
+          {
+            "clicar": "Guilherme (você)"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "sessao": {
+              "mfp.dev-fake.old-sign-in": "1"
+            }
+          },
+          {
+            "clicar": "Excluir conta"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": "Excluir minha conta"
+          },
+          {
+            "esperar": "Confirme que é você"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Mais de 5 minutos depois do login: Seu perfil → Excluir conta → Excluir minha conta"
+    },
+    {
+      "id": "excluir-conta-senha-errada",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticarSenhaErrada",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C06"
+      ],
+      "descricao": "Senha atual errada: a conta não é excluída",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-marina1?session=with-password",
+        "passos": [
+          {
+            "clicar": "Tornar administrador"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": {
+              "texto": "Tornar administrador",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Voltar para Família"
+          },
+          {
+            "clicar": "Guilherme (você)"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "sessao": {
+              "mfp.dev-fake.old-sign-in": "1"
+            }
+          },
+          {
+            "clicar": "Excluir conta"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": "Excluir minha conta"
+          },
+          {
+            "esperar": "Confirme que é você"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "preencher": {
+              "campo": "Senha atual",
+              "valor": "wrong password"
+            }
+          },
+          {
+            "clicar": "Excluir minha conta"
+          },
+          {
+            "esperar": "Senha atual incorreta."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Mais de 5 minutos depois do login: Seu perfil → Excluir conta → Excluir minha conta → senha errada"
+    },
+    {
+      "id": "excluir-conta-senha-limite",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticarSenhaLimite",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C06"
+      ],
+      "descricao": "Muitas tentativas com a senha errada",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-marina1?session=with-password",
+        "passos": [
+          {
+            "clicar": "Tornar administrador"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": {
+              "texto": "Tornar administrador",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Voltar para Família"
+          },
+          {
+            "clicar": "Guilherme (você)"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "sessao": {
+              "mfp.dev-fake.old-sign-in": "1"
+            }
+          },
+          {
+            "clicar": "Excluir conta"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": "Excluir minha conta"
+          },
+          {
+            "esperar": "Confirme que é você"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "preencher": {
+              "campo": "Senha atual",
+              "valor": "locked password"
+            }
+          },
+          {
+            "clicar": "Excluir minha conta"
+          },
+          {
+            "esperar": "Muitas tentativas."
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Mais de 5 minutos depois do login: Seu perfil → Excluir conta → Excluir minha conta → várias senhas erradas"
+    },
+    {
+      "id": "excluir-conta-senha-excluindo",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticarSenhaExcluindo",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C05"
+      ],
+      "descricao": "Senha certa: excluindo, com o botão ocupado",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-marina1?session=with-password",
+        "passos": [
+          {
+            "clicar": "Tornar administrador"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": {
+              "texto": "Tornar administrador",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Voltar para Família"
+          },
+          {
+            "clicar": "Guilherme (você)"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "sessao": {
+              "mfp.dev-fake.old-sign-in": "1"
+            }
+          },
+          {
+            "sessao": {
+              "mfp.dev-session.slow": "1"
+            }
+          },
+          {
+            "clicar": "Excluir conta"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": "Excluir minha conta"
+          },
+          {
+            "esperar": "Confirme que é você"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "preencher": {
+              "campo": "Senha atual",
+              "valor": "minha frase "
+            }
+          },
+          {
+            "clicar": "Excluir minha conta"
+          },
+          {
+            "esperar": "Excluindo…"
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Mais de 5 minutos depois do login: Seu perfil → Excluir conta → Excluir minha conta → senha certa"
+    },
+    {
+      "id": "excluir-conta-senha-ou-google",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticarSenhaOuGoogle",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C07"
+      ],
+      "descricao": "Conta com senha e Google: escolhe um dos dois",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-marina1?session=with-both",
+        "passos": [
+          {
+            "clicar": "Tornar administrador"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": {
+              "texto": "Tornar administrador",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Voltar para Família"
+          },
+          {
+            "clicar": "Guilherme (você)"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "sessao": {
+              "mfp.dev-fake.old-sign-in": "1"
+            }
+          },
+          {
+            "clicar": "Excluir conta"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": "Excluir minha conta"
+          },
+          {
+            "esperar": "Confirme que é você"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Mais de 5 minutos depois do login: Seu perfil → Excluir conta → Excluir minha conta, com a conta ligada ao Google (RF-IDF-SENHA-008)"
+    },
+    {
+      "id": "excluir-conta-google",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticarGoogle",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C02"
+      ],
+      "descricao": "Conta só com Google: entrar de novo",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-marina1",
+        "passos": [
+          {
+            "clicar": "Tornar administrador"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": {
+              "texto": "Tornar administrador",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Voltar para Família"
+          },
+          {
+            "clicar": "Guilherme (você)"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "sessao": {
+              "mfp.dev-fake.old-sign-in": "1"
+            }
+          },
+          {
+            "clicar": "Excluir conta"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": "Excluir minha conta"
+          },
+          {
+            "esperar": "Confirme que é você"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "desfocar": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Mais de 5 minutos depois do login: Seu perfil → Excluir conta → Excluir minha conta, com uma conta só com Google"
+    },
+    {
+      "id": "excluir-conta-recusada",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticacaoRecusada",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C08"
+      ],
+      "descricao": "De volta do Google com outra conta: nada foi excluído",
+      "plataformas": [
+        "web"
+      ],
+      "web": {
+        "rota": "family/members/m-marina1",
+        "passos": [
+          {
+            "clicar": "Tornar administrador"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "clicar": {
+              "texto": "Tornar administrador",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "clicar": "Voltar para Família"
+          },
+          {
+            "clicar": "Guilherme (você)"
+          },
+          {
+            "pausa": 400
+          },
+          {
+            "sessao": {
+              "mfp.dev-fake.old-sign-in": "1"
+            }
+          },
+          {
+            "sessao": {
+              "mfp.dev-session.other-account": "1"
+            }
+          },
+          {
+            "clicar": "Excluir conta"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": "Excluir minha conta"
+          },
+          {
+            "esperar": "Confirme que é você"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": "Entrar de novo"
+          },
+          {
+            "esperar": "Não deu para confirmar"
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "desfocar": true
+          },
+          {
+            "topo": true
+          }
+        ],
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Mais de 5 minutos depois do login: Seu perfil → Excluir conta → Excluir minha conta → Entrar de novo, com outra conta Google"
+    },
+    {
       "id": "sair-conta",
       "tela": "PerfilAdulto",
       "estado": "confirmarSairConta",
