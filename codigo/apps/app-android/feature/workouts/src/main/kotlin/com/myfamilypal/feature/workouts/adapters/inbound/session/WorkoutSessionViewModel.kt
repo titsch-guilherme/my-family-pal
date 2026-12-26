@@ -135,8 +135,9 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
     private var inFront = true
 
     init {
-        // "Concluir série", "Pausar" or "Pular descanso" of the notification with this screen in front.
-        viewModelScope.launch { sessions.kept.collect { id -> if (inFront && ui?.session?.id == id) readKept(id, onlyChanged = true) } }
+        // "Concluir série", "Pausar" or "Pular descanso" of the notification. Also out of the app: the rest goes on ticking
+        // here, and its end would put back the session from before the notification changed it.
+        viewModelScope.launch { sessions.kept.collect { id -> if (ui?.session?.id == id) readKept(id, onlyChanged = true) } }
     }
 
     val ui: SessionScreenUi? get() = (_state.value as? SessionLoad.Ready)?.ui
@@ -229,7 +230,10 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
             SessionScreenUi(ctx, sessions.clock.instant(), load, reps, overlay, preview = preview, sound = sessions.alerts.soundOn()).let { it.copy(suggestion = suggestion(it)) },
         )
         // The app may have been closed while the clock counted: the notification comes back with it.
-        if (session.timer != null && !preview) sessions.alerts.timerChanged(session)
+        if (session.timer != null && !preview) {
+            val rest = session.rest?.takeIf { it.paused == null && it.remainingSeconds(sessions.clock.instant()) > 0 }
+            if (rest != null) sessions.alerts.restStarted(session, rest) else sessions.alerts.timerChanged(session)
+        }
         syncTicker()
         // What comes from the network arrives with the session already on screen (RN-APP-DADOS-007).
         viewModelScope.launch {
@@ -557,7 +561,8 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         val now = sessions.clock.instant()
         val timer = u.session.timer
         signal(timer?.let { SetTimers.cue(it, now) })
-        if (timer != null && SetTimers.read(timer, now).finished != null) {
+        // Out of the app the notification logs it, and says so.
+        if (inFront && timer != null && SetTimers.read(timer, now).finished != null) {
             // Zero: the set is logged by itself and the rest starts (C02); after the last set, the summary.
             val done = TimeUp(timer.set + 1, u.session.exercises[timer.exercise].item.name)
             return apply(overlay = u.overlay, then = { edit { x -> x.copy(timeUp = done) }; if (it.allDone) openSummary() }) { sessions.tick(it) }

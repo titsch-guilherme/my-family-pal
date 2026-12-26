@@ -26,6 +26,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import java.time.Duration
 import java.time.LocalDate
 import javax.inject.Inject
 
@@ -130,7 +131,7 @@ class WorkoutSummaryViewModel @Inject constructor(private val sessions: SessionU
     private val changes = Mutex()
     private var ticker: Job? = null
 
-    /** The 1 s ticker of a set's clock still running; tests and captures drive [follow] themselves. */
+    /** The 1 s ticker of a set's clock still running; tests and captures drive [tick] themselves. */
     var tickerEnabled = true
 
     private val following: Boolean get() = ui?.let { it.session.timer != null && !it.busy && it.saved == null } == true
@@ -140,19 +141,22 @@ class WorkoutSummaryViewModel @Inject constructor(private val sessions: SessionU
         ticker = viewModelScope.launch {
             while (isActive && following) {
                 delay(WorkoutSessionViewModel.TICK_MS)
-                changes.withLock { if (following) follow() }
+                tick()
             }
         }
     }
+
+    /** One second of the clock, with the time the notification needs to log the set and say so (RF-SAU-EXECUCAO-016 C11). */
+    suspend fun tick() = changes.withLock { if (following) follow(NOTICE) }
 
     /**
      * The summary opened with the clock of a set running (RF-SAU-EXECUCAO-016): the set logged at zero, or from the
      * notification, enters the numbers and what is saved.
      */
-    suspend fun follow(): WorkoutSession? {
+    private suspend fun follow(grace: Duration = Duration.ZERO): WorkoutSession? {
         val seen = ui?.session ?: return null
         if (seen.timer == null) return seen
-        val now = sessions.followInSummary(seen)
+        val now = sessions.followInSummary(seen, grace)
         if (now != seen) {
             edit { it.copy(context = it.context.copy(session = now), summary = SessionRules.summary(now, sessions.clock.instant())) }
             if (now.doneSets != seen.doneSets) readLoads()
@@ -269,5 +273,10 @@ class WorkoutSummaryViewModel @Inject constructor(private val sessions: SessionU
             closeDialog()
             _effects.send(SummaryEffect.Back)
         }
+    }
+
+    private companion object {
+        /** The notification looks at the clock every second. */
+        val NOTICE: Duration = Duration.ofSeconds(3)
     }
 }
