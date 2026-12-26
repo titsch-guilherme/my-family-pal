@@ -132,19 +132,22 @@ public struct MfpMacroSplitRow: Hashable, Sendable {
 public struct MfpMacroSplit: View {
     let rows: [MfpMacroSplitRow]
     let label: String
-    public init(_ rows: [MfpMacroSplitRow], label: String) { self.rows = rows; self.label = label }
+    let center: String?
+    /// `center`: a short text inside the ring, such as the sum of a split that is not 100% (RF-ALI-MACRO-009 C02), as the
+    /// Android `center`. It stays in the ring wherever the legend goes.
+    public init(_ rows: [MfpMacroSplitRow], label: String, center: String? = nil) {
+        self.rows = rows; self.label = label; self.center = center
+    }
 
     public var body: some View {
         // As the Android (PR 773) and adaptatividade.md, section 6, rule 3: beside the donut while the name fits with at
         // most a small shrink; with a large font the legend goes below the donut and, if it still does not fit, the
         // numbers go below the name. No name is cut or breaks in the middle of the word.
         ViewThatFits(in: .horizontal) {
-            // Beside the donut, the name in 14 pt or, in a narrow column, a little smaller (down to 9 pt, as the prototype
-            // squeezes "Carboidrato" in the recipe detail). Discrete sizes keep the ideal width exact, so the full size wins
+            // Beside the donut, the name in 14 pt or, in a narrow column, a little smaller, down to 11 pt (review of PR 812);
+            // narrower than that, the legend goes below. Discrete sizes keep the ideal width exact, so the full size wins
             // whenever it fits.
             ForEach(Self.nameSizes, id: \.self) { size in HStack(spacing: MfpSpace.s4) { donut; legend(nameSize: size) } }
-            // The narrowest card (meta in the side column at large sizes): the numbers shrink too and the gaps close.
-            HStack(spacing: MfpSpace.s3) { donut; legend(nameSize: 9, numberSize: 11, gap: MfpSpace.s2) }
             VStack(alignment: .leading, spacing: MfpSpace.s3) { donut; legend(nameSize: 14) }
             VStack(alignment: .leading, spacing: MfpSpace.s3) { donut; legendInTwoLines }
         }
@@ -167,6 +170,12 @@ public struct MfpMacroSplit: View {
             }
         }
         .frame(width: 96, height: 96)
+        .overlay {
+            if let center {
+                Text(center).font(MfpFont.sans(15, .headline, .bold)).foregroundStyle(MfpColor.textPrimary)
+                    .lineLimit(1).minimumScaleFactor(0.5).frame(width: 96 - 2 * 48 * (1 - 0.545 * 1.4142))
+            }
+        }
         .accessibilityElement()
         .accessibilityLabel(label)
         .accessibilityAddTraits(.isImage)
@@ -180,20 +189,20 @@ public struct MfpMacroSplit: View {
         }
     }
 
-    private func numbers(_ r: MfpMacroSplitRow, size: CGFloat = 14, gap: CGFloat = MfpSpace.s3) -> some View {
-        HStack(spacing: gap) {
-            Text(r.percentText).font(sans(size, .medium)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-            Text(r.amount).font(sans(size, .medium)).monospacedDigit().foregroundStyle(MfpColor.textSecondary)
+    private func numbers(_ r: MfpMacroSplitRow) -> some View {
+        HStack(spacing: MfpSpace.s3) {
+            Text(r.percentText).font(sans(14, .medium)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+            Text(r.amount).font(sans(14, .medium)).monospacedDigit().foregroundStyle(MfpColor.textSecondary)
         }
         .fixedSize()
     }
 
-    private func legend(nameSize: CGFloat, numberSize: CGFloat = 14, gap: CGFloat = MfpSpace.s3) -> some View {
+    private func legend(nameSize: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             ForEach(rows, id: \.self) { r in
-                HStack(spacing: gap) {
+                HStack(spacing: MfpSpace.s3) {
                     name(r, size: nameSize).frame(maxWidth: .infinity, alignment: .leading)
-                    numbers(r, size: numberSize, gap: gap)
+                    numbers(r)
                 }
             }
         }
@@ -212,7 +221,7 @@ public struct MfpMacroSplit: View {
         .accessibilityHidden(true)
     }
 
-    static let nameSizes: [CGFloat] = [14, 13, 12, 11, 10, 9]
+    static let nameSizes: [CGFloat] = [14, 13, 12, 11]
 
     private func percent(_ kind: MfpMacroBar.Kind) -> Double { Double(rows.first { $0.kind == kind }?.percent ?? 0) }
 }
