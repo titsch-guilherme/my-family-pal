@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-TREINO-014-app-ios
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-014
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
 base: 2bb909c4ef90f1a4
-atualizado: 2026-12-24
+atualizado: 2026-12-26
 ---
 
 # RF-SAU-TREINO-014 · app-ios — Trocar um exercício do treino por outro equivalente
@@ -350,3 +350,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (caa361d9→ae9fbef8) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Tela `saude-e-exercicios/BibliotecaExercicios` (4daa60d8→74642d7f) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/health/commands/UpdateWorkout.v1.json` (a7987878→836b0155); Contrato `codigo/contratos/health/queries/SearchExercises.v1.json` (4edc440f→544a27ae) |
+| 2026-12-26 | status a atualizar → implementada |  |

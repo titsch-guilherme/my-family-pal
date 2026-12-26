@@ -28,6 +28,7 @@
       {
         "exerciseId" : "plank",
         "exerciseName" : "Prancha",
+        "replacesExerciseId" : null,
         "restSeconds" : 60,
         "sets" : [
           {

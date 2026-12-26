@@ -132,7 +132,7 @@ public struct SummaryView: View {
     }
 
     private func updateHelp(_ s: WorkoutSession) -> String? {
-        guard let swapped = s.exercises.first(where: { $0.swappedFrom != nil }), let from = swapped.swappedFrom else { return nil }
+        guard let swapped = SessionRules.swapToKeep(s), let from = swapped.swappedFrom else { return nil }
         return T.summaryUpdateWorkoutHelp(from.name(Fmt.language), swapped.exercise.name(Fmt.language), s.workoutName)
     }
 
