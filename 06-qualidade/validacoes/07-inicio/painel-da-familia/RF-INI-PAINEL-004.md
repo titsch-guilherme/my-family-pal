@@ -80,8 +80,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Plano por estrutura no dia do treino | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/PanelRulesTest.kt` | Local (JVM, Gradle) | E12 | passou |
 | C05 Plano por estrutura no dia de folga | and, ios, web |  |  |  |  |  |
 | C05 Plano por estrutura no dia de folga | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E2 | passou |
-| C05 Plano por estrutura no dia de folga | sau | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E1 | passou |
-| C05 Plano por estrutura no dia de folga | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/PanelRulesTest.kt` | Local (JVM, Gradle) | E12 | passou |
+| C05 Plano por estrutura no dia de folga | sau | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E14 | passou |
+| C05 Plano por estrutura no dia de folga | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/PanelRulesTest.kt` | Local (JVM, Gradle) | E13 | passou |
 | C06 Treino de outro membro em andamento no celular dele | and, ios, web |  |  |  |  |  |
 | C06 Treino de outro membro em andamento no celular dele | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/painel-dominio.test.ts` | Local (Vitest) | E2 | passou |
 | C06 Treino de outro membro em andamento no celular dele | sau | — | N/A — a sessão do celular vive no aparelho (ADR-0038, INI-P-22) e só chega ao serviço quando é salva | — | — | — |
@@ -105,6 +105,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E10 | 2026-12-26 | `cf8bde52d9` | dev | passou | PR titsch-guilherme/my-family-pal#804; jornada 07/01 do Android no emulador `MFP_E2E`, com o app de dev do PR |
 | E11 | 2026-12-26 | `215938f155` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#804; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E12 | 2026-12-26 | `783ffa472f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#804; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
+| E13 | 2026-12-26 | `6cca7423d3` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#881; 433 testes do 07 no Android; treino do ciclo adiantado em dia de folga (DIV-2052) |
+| E14 | 2026-12-26 | `6cca7423d3` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#881; `servico-saude`: command-side 324 e query-side 183 testes |
 
 ## 3. RNF verificados junto
 
