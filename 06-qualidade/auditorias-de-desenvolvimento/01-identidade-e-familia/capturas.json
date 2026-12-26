@@ -11813,6 +11813,28 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-preferencias-som-descanso-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Preferencias",
+      "estado": "somDescanso",
+      "rfs": [
+        "RF-SAU-EXECUCAO-014"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-014:C01",
+        "RF-SAU-EXECUCAO-014:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
+      "roteiro": "preferencias-som-descanso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6523)",
+      "sha": "1b9fa150bf",
+      "capturado_em": "2026-12-26T05:27:21",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-preferencias-treinos-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
