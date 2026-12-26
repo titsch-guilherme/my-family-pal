@@ -41,7 +41,7 @@ Administrador, membro adulto (cadastram e editam), dependente com conta vinculad
 | RF-ALI-ALIMENTO-019 | Refeições em que o alimento entra no cardápio | feedback ALI-06; (decidido em 2026-12-19, rodada r19 do 02: "falta adicionar em quais refeições um alimento pode ser adicionado no cardápio, tanto para alimentos pre cadastrados quanto alimentos da família, e alimentos compostos") | aprovado |
 | RF-ALI-ALIMENTO-020 | Usar um produto de marca do Open Food Facts | feedback CAR-02; ADR-0046 | aprovado |
 | RF-ALI-ALIMENTO-021 | Dividir o alimento composto em porções | pedido do responsável em 2026-12-25 | aprovado |
-| RF-ALI-ALIMENTO-022 | Escolher o ingrediente do alimento composto pelo código de barras | pedido do responsável em 2026-12-26 | proposto |
+| RF-ALI-ALIMENTO-022 | Escolher o ingrediente do alimento composto pelo código de barras | pedido do responsável em 2026-12-26 | aprovado |
 
 ## Documentos
 

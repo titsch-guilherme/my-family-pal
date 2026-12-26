@@ -1693,14 +1693,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "be69ac06a825e2bb"
+        },
+        {
+          "rodada": "2026-12-26-r31",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "50dbd0e959379a46"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-25-r30",
-      "data": "2026-12-25",
+      "rodada": "2026-12-26-r31",
+      "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "be69ac06a825e2bb"
+      "hash": "50dbd0e959379a46"
     },
     "RF:RF-ALI-ALIMENTO-001": {
       "tipo": "RF",
@@ -4103,14 +4111,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "fa94ae5e082c454e"
+        },
+        {
+          "rodada": "2026-12-26-r31",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1b4e5ba6466b9112"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-25-r30",
-      "data": "2026-12-25",
+      "rodada": "2026-12-26-r31",
+      "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "fa94ae5e082c454e",
+      "hash": "1b4e5ba6466b9112",
       "rfs_hash": {
         "RF-ALI-ALIMENTO-001": "14372c4ae43ee195",
         "RF-ALI-ALIMENTO-003": "aa2bf3132d41fe94",
@@ -4130,6 +4146,7 @@
         "RF-ALI-ALIMENTO-019": "0ffab381efd643de",
         "RF-ALI-ALIMENTO-020": "d86c028bb40745e8",
         "RF-ALI-ALIMENTO-021": "cf7595c9731f5728",
+        "RF-ALI-ALIMENTO-022": "79f84b6f08f9deb3",
         "RF-ALI-RESTRICAO-006": "5a5c9f1648aae9e7"
       }
     },
@@ -4748,25 +4765,33 @@
           "hash": "e99fd27af1962b96",
           "hash_anterior": "36806a74563631eb",
           "feedback": "correção mecânica (DEC-1677: filtro Do app na lista de receitas, aprovado na r24 pelo Guilherme em 2026-12-24); DIV-1676"
+        },
+        {
+          "rodada": "2026-12-26-r31",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4c4ede84a65059aa"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r24",
-      "data": "2026-12-24",
+      "rodada": "2026-12-26-r31",
+      "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e99fd27af1962b96",
+      "hash": "4c4ede84a65059aa",
       "rfs_hash": {
-        "RF-ALI-RECEITA-001": "24feed9b2679167b",
+        "RF-ALI-RECEITA-001": "a5f3f969f7dc86c1",
         "RF-ALI-RECEITA-002": "d259ba0ca3b85187",
         "RF-ALI-RECEITA-003": "f0e9daf1ccbe07e9",
         "RF-ALI-RECEITA-004": "c45496fb9c64ecd1",
         "RF-ALI-RECEITA-005": "59e118b1ef5257a1",
-        "RF-ALI-RECEITA-007": null,
         "RF-ALI-RECEITA-008": "534e42cfe24c19ee",
-        "RF-ALI-RECEITA-009": "c64a8e03c6d0fc0b",
+        "RF-ALI-RECEITA-009": "7736e3aaffce54f0",
         "RF-ALI-RECEITA-010": "5ed4d788356dd3d2",
         "RF-ALI-RECEITA-012": "8d8e03a0a47e5a1a",
+        "RF-ALI-RECEITA-013": "75af964eb9a7c41d",
         "RF-ALI-RESTRICAO-005": "ff7c2d5a0d0359b0"
       }
     },
@@ -8988,6 +9013,90 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "6964fe9c49c689a9"
+    },
+    "RF:RF-ALI-ALIMENTO-022": {
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-022",
+      "titulo": "Escolher o ingrediente do alimento composto pelo código de barras",
+      "historico": [
+        {
+          "rodada": "2026-12-26-r31",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "79f84b6f08f9deb3"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-26-r31",
+      "data": "2026-12-26",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "79f84b6f08f9deb3"
+    },
+    "RF:RF-ALI-RECEITA-013": {
+      "tipo": "RF",
+      "id": "RF-ALI-RECEITA-013",
+      "titulo": "Escolher o ingrediente pelo código de barras",
+      "historico": [
+        {
+          "rodada": "2026-12-26-r31",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "75af964eb9a7c41d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-26-r31",
+      "data": "2026-12-26",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "75af964eb9a7c41d"
+    },
+    "CT:RF-ALI-ALIMENTO-022": {
+      "tipo": "CT",
+      "id": "RF-ALI-ALIMENTO-022 · casos de teste",
+      "titulo": "Escolher o ingrediente do alimento composto pelo código de barras",
+      "historico": [
+        {
+          "rodada": "2026-12-26-r31",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d92e324f81ce5422"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-26-r31",
+      "data": "2026-12-26",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "d92e324f81ce5422"
+    },
+    "CT:RF-ALI-RECEITA-013": {
+      "tipo": "CT",
+      "id": "RF-ALI-RECEITA-013 · casos de teste",
+      "titulo": "Escolher o ingrediente pelo código de barras",
+      "historico": [
+        {
+          "rodada": "2026-12-26-r31",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b5ea80b2d3c054e3"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-26-r31",
+      "data": "2026-12-26",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "b5ea80b2d3c054e3"
     }
   },
   "rodadas": [
@@ -9359,7 +9468,15 @@
       "rodada": "2026-12-26-r31",
       "gerada_em": "2026-12-26T17:04:56",
       "itens": 307,
-      "registrada_em": null
+      "registrada_em": "2026-12-26T17:10:57",
+      "revisor": "Guilherme",
+      "aprovados": 7,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-26T17:10:57",
+        "confirmado_por": "Guilherme, thread \"Buscar ingrediente por código de barras\", 2026-12-26 17:10 UTC (\"aprovado\")"
+      }
     }
   ],
   "auditorias": [
