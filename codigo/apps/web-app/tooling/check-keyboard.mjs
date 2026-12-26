@@ -1,5 +1,5 @@
 // Real-browser check of the on-screen keyboard, of the sheets (RF-APP-TELA-001, RF-APP-TELA-002) and of the navigation
-// with a larger font (RF-APP-NAV-004): layout and touch gestures, which jsdom does not have. Chromium cannot open a phone's keyboard, so `visualViewport` is replaced by one
+// with a larger font (RF-APP-NAV-004), and of the macro legend in narrow columns: layout and touch gestures, which jsdom does not have. Chromium cannot open a phone's keyboard, so `visualViewport` is replaced by one
 // that shrinks as a phone's does; the touches are real (DevTools protocol).
 //
 //   pnpm --filter "./apps/web-app/**" --parallel dev          (in another terminal)
@@ -174,6 +174,23 @@ for (const [width, height, keyboard] of [[360, 640, 300], [320, 568, 260], [375,
   );
   check(`[RF-APP-NAV-004] C04 Fonte grande: the bar labels stay whole, on one line, at 12 px or more, with 200% zoom on a 640 px window`, labels.length === 5 && labels.every((l) => l.size >= 12 && l.lines === 1 && !l.cut), labels);
   await picture(page, 'tab-bar-200');
+}
+
+// --- Design system in narrow columns (DIV-2124)
+for (const [route, width] of [['diary/targets', 1280], ['diary/targets', 320], ['diary/meal/lunch', 840]]) {
+  const page = await open(route, { width, height: 720 });
+  const legend = page.locator('.mfp-macro-split__legend').first();
+  await legend.waitFor();
+  const ran = await legend.evaluate((el) =>
+    [...el.children].flatMap(({ children: [name, percent] }) => {
+      const text = document.createRange();
+      text.selectNodeContents(name);
+      const over = text.getBoundingClientRect().right - percent.getBoundingClientRect().left;
+      return over > 0 ? [`${name.textContent} +${Math.round(over)}px`] : [];
+    }),
+  );
+  check(`MacroSplit at ${width}px (${route}): no name runs over its percentage`, ran.length === 0, ran);
+  await page.context().close();
 }
 
 await browser.close();

@@ -259,6 +259,17 @@ button.mfp-shopping__text:disabled { cursor: not-allowed; }
 @media (min-width: 600px) { .mfp-nutri-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1200px) { .mfp-nutri-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
+/* MacroSplit in a narrow column (DIV-2124): "Carboidrato" ran over its percentage. The legend gets smaller there, and
+   goes under the donut when it still does not fit, as in the apps. */
+.mfp-macro-split { display: flex; flex-wrap: wrap; container-type: inline-size; }
+.mfp-macro-split__legend { flex: 1 1 auto; grid-template-columns: minmax(max-content, 1fr) auto auto; }
+.mfp-macro-split__legend dt::before { flex: none; }
+@container (max-width: 290px) {
+  .mfp-macro-split__legend { gap: 6px 5px; font-size: 12px; }
+  .mfp-macro-split__legend dt { gap: 5px; }
+  .mfp-macro-split__legend dt::before { width: 8px; height: 8px; }
+}
+
 /* Skeleton with reduced motion (RF-APP-DADOS-001 C03): the shapes stand still also when the page sets it, not only the
    media query of mfp-components.css. */
 .mfp-skeleton--still .mfp-skeleton__shape { animation: none; }
