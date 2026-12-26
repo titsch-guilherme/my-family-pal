@@ -157,8 +157,13 @@ public final class GoalsListModel: GoalsActionModel {
 
     public var goals: [Goal] { data?.goals(status) ?? [] }
 
+    /// Medidas never shows the list, so it never loads it: the actions of a goal opened from there run on what that screen
+    /// has read, and "Você atingiu o alvo" stays for Objetivos to offer (DIV-2110).
+    func act(on data: MemberHealth) { offScreen = true; state = .ready(data) }
+    @ObservationIgnored private var offScreen = false
+
     override func didLoad(_ data: MemberHealth) {
-        if reachedPrompt == nil, let g = data.goals(.active).first(where: { $0.targetReached && !session.promptedGoals.contains($0.goalId) }) {
+        if !offScreen, reachedPrompt == nil, let g = data.goals(.active).first(where: { $0.targetReached && !session.promptedGoals.contains($0.goalId) }) {
             session.promptedGoals.insert(g.goalId)
             reachedPrompt = g
         }

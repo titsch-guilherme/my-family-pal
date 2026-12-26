@@ -173,7 +173,7 @@ public struct ProgressDetailView: View {
         }
         .mfpDialog(item: $model.reachedPrompt) { g in
             // O mesmo aviso da lista (RF-SAU-OBJETIVO-005 C01), logo depois de salvar o valor que atingiu o alvo.
-            MfpDialog(T.goalsReachedTitle(GFmt.plain(g.targetValue, g.unit)), actions: [
+            MfpDialog(T.goalsReachedTitle(GFmt.plain(g.targetValue, g.unit, g.measure)), actions: [
                 MfpDialogAction(T.commonNotNow) { model.skipReachedPrompt() },
                 MfpDialogAction(T.goalsCompleteGoal, variant: .primary) { model.skipReachedPrompt(); onGoalAction(.complete, g) },
             ], onDismiss: { model.skipReachedPrompt() }) {
