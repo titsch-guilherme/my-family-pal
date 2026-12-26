@@ -570,9 +570,9 @@ public struct MfpSetTimer: View {
         }
         .frame(maxWidth: .infinity)
         .padding(MfpSpace.s4)
-        .background(MfpColor.bgSurface, in: Self.shape)
+        // The shadow belongs to the panel alone: on the whole view it would also outline the digits and the buttons.
+        .background { Self.shape.fill(MfpColor.bgSurface).shadow(color: .black.opacity(0.12), radius: 8, y: -2) }
         .overlay { Self.shape.stroke(MfpColor.borderDefault, lineWidth: 1) }
-        .shadow(color: .black.opacity(0.12), radius: 8, y: -2)
         .accessibilityElement(children: .contain)
     }
 

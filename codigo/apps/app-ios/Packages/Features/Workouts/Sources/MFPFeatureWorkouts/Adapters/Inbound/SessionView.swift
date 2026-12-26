@@ -108,7 +108,8 @@ public struct SessionView: View {
                 guard abs(dx) > 80, abs(dx) > 2 * abs(dy), !s.exercises.isEmpty else { return }
                 if dx < 0 { model.goNext() } else { model.goPrevious() }
             })
-            bottom(s, regular: regular)
+            // On a short screen the page scrolls and the clock keeps its size: it would split the height with the page and shrink.
+            bottom(s, regular: regular).layoutPriority(1)
         }
     }
 
@@ -180,7 +181,8 @@ public struct SessionView: View {
         let total = s.exercises.count
         let steps = Self.steps(s, page: s.currentIndex)
         var label = T.sessionStep(s.currentIndex + 1, total)
-        if s.currentIndex == 0, let e = s.current { label = T.healthJoinDot(label, e.exercise.name(Fmt.language)) }
+        // The approved screens name the first exercise here, except in the ones done by time.
+        if s.currentIndex == 0, let e = s.current, !e.exercise.logType.hasDuration { label = T.healthJoinDot(label, e.exercise.name(Fmt.language)) }
         if let skipped = s.exercises.prefix(s.currentIndex).last(where: \.skipped) {
             label = T.healthJoinDot(label, T.sessionSkipped(skipped.exercise.name(Fmt.language)))
         }
@@ -460,7 +462,6 @@ public struct SessionView: View {
                 if regular { Spacer(minLength: 0) }
                 Button { if s.current != nil { Task { await model.openSwap() } } } label: { MfpStrokeIcon(HealthGlyph.swap) }
                     .buttonStyle(.mfpIcon(.outline, large: true))
-                    .frame(width: 56, height: 56)
                     .accessibilityLabel(T.exercisesSwapTitle)
                 Group {
                     if let r = model.clock {
