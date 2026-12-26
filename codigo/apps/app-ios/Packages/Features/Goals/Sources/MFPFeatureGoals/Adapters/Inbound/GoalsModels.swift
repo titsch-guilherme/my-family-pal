@@ -497,7 +497,7 @@ public final class AssessmentModel: GoalsActionModel {
     /// Measures of the protocol found blank when saving: marked as required, with "Salvar como avaliação livre" offered,
     /// until something changes (RF-SAU-PROGRESSO-007 C04).
     public private(set) var required: Set<String> = []
-    public var date: Day = Day(2000, 1, 1)
+    public var date: Day = Day(2000, 1, 1) { didSet { if date != oldValue { required = [] } } }
     /// "Before calculating" step: sex and date of birth, filled from the health profile (C03) or entered (C02).
     public var sex: Sex?
     public var birthDate: Day?

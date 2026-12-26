@@ -177,6 +177,20 @@ import ViewInspector
         #expect(try !screenTexts(view).contains(T.assessmentSaveAsFree))
     }
 
+    @Test("[RF-SAU-PROGRESSO-007] C04 Data futura depois da recusa: a avaliação livre deixa de ser oferecida, porque não daria para salvar")
+    func futureDateAfterTheRefusal() async throws {
+        let m = await assessment(World())
+        m.choice = MeasureCatalog.jp3Male
+        m.step = .values
+        m.texts = ["skinfold-chest": "12,0", "skinfold-abdominal": "22,5"]
+        let view = AssessmentView(model: m)
+        #expect(!m.requestSave())
+        #expect(try screenTexts(view).contains(T.assessmentSaveAsFree))
+        m.date = World.today.adding(days: 1)
+        #expect(try !screenTexts(view).contains(T.assessmentSaveAsFree))
+        #expect(try screenButton(view, T.assessmentSave).isDisabled())
+    }
+
     @Test("[RF-SAU-PROGRESSO-008] C04 Dependente: as dobras são oferecidas e salvas sem estimativa")
     func dependentSkinfolds() async throws {
         let w = World()
