@@ -906,7 +906,8 @@
         "android:workouts",
         "ios:workouts",
         "web:tasks",
-        "web:calendar"
+        "web:calendar",
+        "ios:goals"
       ],
       "chaves": {
         "web:account": "start.retry"
@@ -1057,7 +1058,8 @@
         "ios:foods",
         "ios:recipes",
         "ios:menu",
-        "ios:workouts"
+        "ios:workouts",
+        "ios:goals"
       ],
       "chaves": {
         "android:home": "home_error",

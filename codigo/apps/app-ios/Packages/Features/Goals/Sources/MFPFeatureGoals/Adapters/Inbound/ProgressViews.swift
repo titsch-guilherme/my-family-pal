@@ -22,7 +22,7 @@ public struct MeasuresView: View {
         GeometryReader { geo in
             HealthPage(title: T.navMeasurements, overline: data.map { $0.member.kind == .dependent ? T.healthOverlineMember($0.member.displayName) : T.navHealth } ?? T.navHealth,
                        sectionNav: sectionNav, data: data, select: { id in Task { await model.select(member: id) } }) {
-                if let d = data { content(d, wide: geo.size.width >= 840) }
+                if let d = data { content(d, wide: geo.size.width >= 840) } else { GoalsNotRead(model: model) }
             } dock: {
                 if data?.canManage ?? false { GoalsDock(T.progressRecordAnyMeasure) { onRecord() } }
             }
@@ -154,7 +154,7 @@ public struct ProgressDetailView: View {
                        },
                        sectionNav: sectionNav, data: data, select: { id in Task { await model.select(member: id) } },
                        largeTitle: data?.member.kind != .dependent, snackbar: snackbar) {
-                if let d = data { content(d, wide: geo.size.width >= 840) }
+                if let d = data { content(d, wide: geo.size.width >= 840) } else { GoalsNotRead(model: model) }
             } dock: {
                 // Com uma folha ou diálogo aberto a tela não mostra o dock (como no protótipo).
                 if data?.canManage ?? false, model.deleting == nil, model.form == nil, model.actionsFor == nil, model.reachedPrompt == nil {

@@ -225,6 +225,26 @@ struct HealthPage<Content: View, Dock: View>: View {
 }
 
 /// `sx-dock`: no celular, o botão ocupa a largura; a partir de 600 pt, alinhado ao fim com no mínimo 280 pt.
+/// The place of the content while nothing was read: the loading, or the error with "Tentar de novo" (RN-APP-DADOS-007, DIV-2163).
+struct GoalsNotRead: View {
+    let model: GoalsActionModel
+
+    var body: some View {
+        switch model.state {
+        case .loading:
+            // First load: the skeleton of the list after 300 ms.
+            MfpFirstLoad { MfpSkeletonList(label: T.commonLoading) }
+        case .failed:
+            MfpEmptyState(T.goalsError, tone: .danger) {
+                if model.canRetry { MfpButton(T.commonRetry, fullWidth: false) { Task { await model.retry() } } }
+            }
+            .frame(maxWidth: .infinity)
+        default:
+            EmptyView()
+        }
+    }
+}
+
 struct GoalsDock<Leading: View>: View {
     let title: String
     var disabled = false

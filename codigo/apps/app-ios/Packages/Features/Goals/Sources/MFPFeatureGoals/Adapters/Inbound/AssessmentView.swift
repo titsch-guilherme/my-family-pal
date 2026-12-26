@@ -45,14 +45,18 @@ public struct AssessmentView: View {
     public var body: some View {
         HealthPage(title: title, overline: overline, onBack: back, sectionNav: AnyView(EmptyView()), data: nil, select: { _ in },
                    form: true) {
-            switch model.step {
-            case .chooseProtocol: protocolStep
-            case .values: valuesStep
-            case .profile: profileStep
-            case .result: resultStep
+            if data == nil {
+                GoalsNotRead(model: model)
+            } else {
+                switch model.step {
+                case .chooseProtocol: protocolStep
+                case .values: valuesStep
+                case .profile: profileStep
+                case .result: resultStep
+                }
             }
         } dock: {
-            dock
+            if data != nil { dock }
         }
         .task { if model.state == .loading { await model.refresh() } }
         .mfpDialog(isPresented: $confirming) { confirmDialog }

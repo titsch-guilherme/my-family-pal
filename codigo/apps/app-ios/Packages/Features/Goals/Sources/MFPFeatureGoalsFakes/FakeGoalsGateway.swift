@@ -184,7 +184,14 @@ public actor FakeGoalsGateway: GoalsGateway {
 
     // MARK: Queries
 
-    public func viewer() async throws -> HealthViewer { viewerValue() }
+    /// Without network, no read starts.
+    public func setOffline(_ on: Bool) { offline = on }
+    private var offline = false
+
+    public func viewer() async throws -> HealthViewer {
+        if offline { throw GoalsError(.network) }
+        return viewerValue()
+    }
     public func members(_ familyId: String) async throws -> [HealthMember] { members }
     public func today() async -> Day { todayValue }
     /// The member leaves the family.

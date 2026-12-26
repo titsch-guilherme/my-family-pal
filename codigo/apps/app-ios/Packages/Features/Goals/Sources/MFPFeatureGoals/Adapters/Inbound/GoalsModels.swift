@@ -116,6 +116,20 @@ public class GoalsActionModel {
         }
     }
 
+    /// "Tentar de novo" where nothing could be read: the loading shows meanwhile, not the error (RN-APP-DADOS-007).
+    public func retry() async {
+        guard canRetry else { return }
+        state = .loading
+        await refresh()
+    }
+
+    /// The first read failed. A screen opened for someone who left the family does not read again: it would bring the
+    /// data of who uses the app (DIV-2116).
+    public var canRetry: Bool {
+        guard case .failed(let error) = state else { return false }
+        return picksMember || error.kind != .forbidden
+    }
+
     private func show(_ read: MemberHealth) {
         let d = session.withSaved(read)
         session.memberId = d.member.memberId

@@ -21,9 +21,9 @@ public struct GoalFormView: View {
     public var body: some View {
         HealthPage(title: editing ? T.goalsEditTitle : T.goalsNew, overline: T.navHealth, onBack: back, sectionNav: sectionNav,
                    data: model.data, select: { id in Task { await model.select(member: id) } }, form: true, spacing: 10) {
-            if editing { editFields } else { steps }
+            if model.data == nil { GoalsNotRead(model: model) } else if editing { editFields } else { steps }
         } dock: {
-            GoalsDock(dockTitle, disabled: !model.canContinue, busy: model.busy) { primary() }
+            if model.data != nil { GoalsDock(dockTitle, disabled: !model.canContinue, busy: model.busy) { primary() } }
         }
         .task { if model.state == .loading { await model.refresh() } }
     }

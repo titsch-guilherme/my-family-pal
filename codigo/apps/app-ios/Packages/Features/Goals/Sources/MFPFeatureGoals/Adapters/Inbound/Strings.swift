@@ -12,7 +12,9 @@ enum T {
     static var commonSave: String { pick("Salvar", "Save") }
     static var commonClose: String { pick("Fechar", "Close") }
     static var commonBack: String { pick("Voltar", "Back") }
+    static var commonRetry: String { pick("Tentar de novo", "Try again") }
     static var commonLoading: String { pick("Carregando…", "Loading…") }
+    static var goalsError: String { pick("Não foi possível carregar. Tente de novo em instantes.", "Couldn't load. Try again in a moment.") }
     static var commonMainAction: String { pick("Ação principal", "Main action") }
     static var goalsTitle: String { pick("Objetivos", "Goals") }
     static var navHealth: String { pick("Saúde", "Health") }
