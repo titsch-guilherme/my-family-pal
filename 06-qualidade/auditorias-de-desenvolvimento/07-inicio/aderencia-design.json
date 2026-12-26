@@ -69,8 +69,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "db64c01122",
-      "comparado_em": "2026-12-26T02:16:23"
+      "sha": "98efbd35f7",
+      "comparado_em": "2026-12-26T15:07:58"
     },
     {
       "arquivo": "and-painel-andamento-compact-nativo.png",
@@ -92,8 +92,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "db64c01122",
-      "comparado_em": "2026-12-26T02:16:25"
+      "sha": "98efbd35f7",
+      "comparado_em": "2026-12-26T15:07:59"
     },
     {
       "arquivo": "and-painel-andamento-expanded-escuro-nativo.png",
@@ -115,8 +115,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "db64c01122",
-      "comparado_em": "2026-12-26T02:16:26"
+      "sha": "98efbd35f7",
+      "comparado_em": "2026-12-26T15:08:00"
     },
     {
       "arquivo": "and-painel-andamento-expanded-nativo.png",
@@ -138,8 +138,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "db64c01122",
-      "comparado_em": "2026-12-26T02:16:28"
+      "sha": "98efbd35f7",
+      "comparado_em": "2026-12-26T15:08:02"
     },
     {
       "arquivo": "and-painel-andamento-medium-escuro-nativo.png",
@@ -161,8 +161,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "db64c01122",
-      "comparado_em": "2026-12-26T02:16:29"
+      "sha": "98efbd35f7",
+      "comparado_em": "2026-12-26T15:08:03"
     },
     {
       "arquivo": "and-painel-andamento-medium-nativo.png",
@@ -184,8 +184,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "db64c01122",
-      "comparado_em": "2026-12-26T02:16:31"
+      "sha": "98efbd35f7",
+      "comparado_em": "2026-12-26T15:08:04"
     },
     {
       "arquivo": "and-painel-carregando-compact-escuro-nativo.png",
@@ -713,8 +713,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "db64c01122",
-      "comparado_em": "2026-12-26T02:17:04"
+      "sha": "98efbd35f7",
+      "comparado_em": "2026-12-26T15:08:06"
     },
     {
       "arquivo": "and-painel-treino-em-andamento-compact-nativo.png",
@@ -736,8 +736,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "db64c01122",
-      "comparado_em": "2026-12-26T02:17:06"
+      "sha": "98efbd35f7",
+      "comparado_em": "2026-12-26T15:08:07"
     },
     {
       "arquivo": "and-painel-vazio-compact-escuro-nativo.png",
