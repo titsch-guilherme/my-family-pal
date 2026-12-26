@@ -2,8 +2,9 @@
 // The address asks for a member (`?member=`). While the member list could not be read, the screen waits and reads it
 // again: it never shows, or changes, the data of the person who is looking in its place (DIV-2123).
 import type { HttpClient, HttpRequest } from '@mfp/web-networking';
-import { cleanup, fireEvent, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { onlineManager } from '@tanstack/react-query';
+import { act, cleanup, fireEvent, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
 import { createFakeFoodsState } from '../src/adapters/outbound/fake-foods-gateway.ts';
 import { createHttpFoodsGateway } from '../src/adapters/outbound/http-foods-gateway.ts';
 import { renderFoods } from './harness.tsx';
@@ -16,6 +17,12 @@ const late = (failures: number) => {
   return { state, gateway: { getContext: async () => (++reads <= failures ? without : state.context) } };
 };
 const LIA = 'Meta da Lia.';
+
+// A screen left open keeps reading the list every 3 seconds, even after the test environment is gone.
+afterEach(() => {
+  cleanup();
+  onlineManager.setOnline(true);
+});
 
 describe('DIV-2123 Pessoa pedida no endereço sem a lista de membros', () => {
   it('a meta espera a lista e mostra a da pessoa pedida, nunca a de quem está usando', async () => {
@@ -50,6 +57,50 @@ describe('DIV-2123 Pessoa pedida no endereço sem a lista de membros', () => {
     expect(await screen.findByText(LIA, { exact: false }, { timeout: 6000 })).toBeTruthy();
     expect(h.calls.getMemberMacroTargets.mock.calls.map((c) => c[1])).not.toContain('guilherme');
   }, 10_000);
+
+  it.each([
+    ['enquanto a nova leitura está em andamento', () => new Promise<never>(() => {})],
+    ['quando a nova leitura falha por inteiro', async () => Promise.reject(new Error('429'))],
+  ])('uma lista guardada sem a pessoa não vale %s', async (_, second) => {
+    const state = createFakeFoodsState();
+    const old = { ...state.context!, members: state.context!.members!.filter((m) => m.memberId !== 'lia') };
+    let reads = 0;
+    const getContext = async () => (++reads <= 1 ? old : reads === 2 ? second() : state.context);
+    const h = await renderFoods('/diary/targets?member=lia', { state, gateway: { getContext } });
+    expect(await screen.findByRole('region', { name: 'Meta diária' })).toBeTruthy();
+    // As the family module does after a change in the family.
+    await act(async () => {
+      void h.client.invalidateQueries({ predicate: (query) => query.meta?.['household'] === true });
+      await new Promise((resolve) => setTimeout(resolve, 200));
+    });
+    expect(screen.queryByRole('region', { name: 'Meta diária' })).toBeNull();
+  });
+
+  it('depois de uma nova leitura que falhou por inteiro, a tela abre a pessoa pedida assim que a lista chega', async () => {
+    const state = createFakeFoodsState();
+    const old = { ...state.context!, members: state.context!.members!.filter((m) => m.memberId !== 'lia') };
+    let reads = 0;
+    const h = await renderFoods('/diary/targets?member=lia', { state, gateway: { getContext: async () => (++reads === 1 ? old : reads === 2 ? Promise.reject(new Error('429')) : state.context) } });
+    await screen.findByRole('region', { name: 'Meta diária' });
+    void h.client.invalidateQueries({ predicate: (query) => query.meta?.['household'] === true });
+    expect(await screen.findByText(LIA, { exact: false }, { timeout: 6000 })).toBeTruthy();
+  }, 10_000);
+
+  it('sem conexão, a nova leitura parada não faz valer a lista guardada sem a pessoa', async () => {
+    const state = createFakeFoodsState();
+    const old = { ...state.context!, members: state.context!.members!.filter((m) => m.memberId !== 'lia') };
+    let reads = 0;
+    const h = await renderFoods('/diary/targets?member=lia', { state, gateway: { getContext: async () => (++reads === 1 ? old : state.context) } });
+    await screen.findByRole('region', { name: 'Meta diária' });
+    await act(async () => {
+      onlineManager.setOnline(false);
+      void h.client.invalidateQueries({ predicate: (query) => query.meta?.['household'] === true });
+      await new Promise((resolve) => setTimeout(resolve, 200));
+    });
+    expect(screen.queryByRole('region', { name: 'Meta diária' })).toBeNull();
+    act(() => onlineManager.setOnline(true));
+    expect(await screen.findByText(LIA, { exact: false }, { timeout: 3000 })).toBeTruthy();
+  });
 
   it('quem não é da família, com a lista em dia, continua abrindo a própria tela', async () => {
     await renderFoods('/diary/targets?member=outra-pessoa', { state: createFakeFoodsState() });
