@@ -2,7 +2,8 @@
 import { assertFeatureModule } from '@mfp/web-navigation/react';
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { HttpError } from '@mfp/web-networking';
-import { afterEach, describe, expect, it } from 'vitest';
+import { termsRefused } from '@mfp/web-runtime/device-storage';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createFakeAccountState } from '../src/adapters/outbound/fake-account-gateway.ts';
 import { createAccountUseCases } from '../src/application/account-use-cases.ts';
 import { CURRENT_TERMS_VERSION, type AccountContext } from '../src/domain/account.ts';
@@ -110,6 +111,25 @@ describe('RF-IDF-AUTH-011 Aceitar termos no primeiro acesso', () => {
     expect(await screen.findByText('Conta não criada')).toBeTruthy();
     expect(state.account).toBeNull();
     expect(session.getSnapshot().status).toBe('anonymous');
+  });
+
+  it('[RF-IDF-AUTH-011] C02 a marca da recusa fica na aba para a volta do logout do Cognito, e a tela a apaga', async () => {
+    const { session } = await renderAccount('/account/terms', createFakeAccountState(null));
+    let marked = false;
+    const signOut = session.signOut;
+    vi.spyOn(session, 'signOut').mockImplementation(async () => {
+      marked = termsRefused.marked();
+      await signOut();
+    });
+    fireEvent.click(await screen.findByRole('button', { name: 'Não aceito' }));
+    await screen.findByText('Conta não criada');
+    expect(marked).toBe(true);
+    expect(termsRefused.marked()).toBe(true);
+    // The page left for the logout and opened again, signed out, where the shell brings it.
+    cleanup();
+    await renderAccount({ pathname: '/account/terms', state: { signedOut: true } }, createFakeAccountState(null));
+    expect(await screen.findByText('Conta não criada')).toBeTruthy();
+    expect(termsRefused.marked()).toBe(false);
   });
 });
 

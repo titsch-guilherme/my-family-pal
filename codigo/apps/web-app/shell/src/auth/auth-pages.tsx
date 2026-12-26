@@ -1,6 +1,7 @@
 import { Banner, BannerIcon, BrandLogo, Button, EmptyState, EntryScreen, Field } from '@mfp/ui';
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
+import { termsRefused } from '@mfp/web-runtime/device-storage';
 import { useWebRuntime } from '@mfp/web-runtime/react';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
@@ -11,9 +12,14 @@ import { t } from '../texts.ts';
 export function RequireSession(props: { readonly children?: ReactNode }) {
   const { status } = useSession();
   const location = useLocation();
+  useEffect(() => {
+    if (status === 'authenticated') termsRefused.clear();
+  }, [status]);
   if (status === 'unknown') return <p role="status">{t.shell.checkingSession}</p>;
-  // Refusing the terms signs out and stays on "Conta não criada" (RF-IDF-AUTH-011 C02).
+  // Refusing the terms signs out and stays on "Conta não criada" (RF-IDF-AUTH-011 C02). With Cognito the page leaves for
+  // its logout and opens again at the start of the app: the mark left in the tab brings the person back here.
   const signedOutHere = (location.state as { signedOut?: boolean } | null)?.signedOut === true;
+  if (status === 'anonymous' && !signedOutHere && termsRefused.marked()) return <Navigate to={routes.account.terms()} replace state={{ signedOut: true }} />;
   if (status === 'anonymous' && !signedOutHere) return <Navigate to={routes.auth.signIn(`${location.pathname}${location.search}`)} replace />;
   return props.children;
 }
