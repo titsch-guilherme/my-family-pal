@@ -64,8 +64,9 @@ body,
 }
 .mfp-entry__top, .mfp-entry__bottom { display: flex; flex-direction: column; gap: var(--mfp-space-4); }
 .mfp-entry__inline-art { height: 220px; flex: none; }
+/* `safe`: content taller than the window starts at the top, where the scroll reaches it (DIV-2240). */
 @media (min-width: 600px) {
-  .mfp-entry__pane { width: 100%; max-width: var(--mfp-size-form-max); margin: 0 auto; justify-content: center; gap: var(--mfp-space-8); padding: 48px 32px; }
+  .mfp-entry__pane { width: 100%; max-width: var(--mfp-size-form-max); margin: 0 auto; justify-content: safe center; gap: var(--mfp-space-8); padding: 48px 32px; }
   .mfp-entry__inline-art { height: 260px; }
 }
 @media (min-width: 840px) {
