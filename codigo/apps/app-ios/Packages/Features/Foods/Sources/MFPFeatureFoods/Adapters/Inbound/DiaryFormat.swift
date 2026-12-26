@@ -12,6 +12,14 @@ enum DiaryFmt {
         entry.recordedBy == day.context.memberId ? T.diaryYouLower : day.context.authorName(entry.recordedBy)
     }
 
+    /// The line of an entry in the day: in someone else's diary, or in the person's own, what another adult logged says
+    /// who (prototype Diario, `lia`; RN-ALI-DIARIO-008).
+    @MainActor static func dayMeta(_ day: DiaryModel.Day, _ entry: DiaryEntry) -> String {
+        let other = entry.recordedBy != day.context.memberId && entry.recordedBy != day.memberId
+        let author = other ? day.context.authorName(entry.recordedBy).map(T.diaryMemberLogged) : nil
+        return [entryMeta(entry), author ?? ""].filter { !$0.isEmpty }.joined(separator: " · ")
+    }
+
     /// "Café da manhã · registrado por você às 7:42", or the meal and the time without the author.
     static func entryLine(_ entry: DiaryEntry, who: String?) -> String {
         let time = timeOf(entry.recordedAt)
