@@ -21,6 +21,7 @@ import com.myfamilypal.feature.workouts.domain.ExerciseDraft
 import com.myfamilypal.feature.workouts.domain.ExerciseOrigin
 import com.myfamilypal.feature.workouts.domain.ExerciseRepository
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
+import com.myfamilypal.feature.workouts.domain.FreeWorkout
 import com.myfamilypal.feature.workouts.domain.HealthAccess
 import com.myfamilypal.feature.workouts.domain.HealthMember
 import com.myfamilypal.feature.workouts.domain.HealthMembers
@@ -28,6 +29,10 @@ import com.myfamilypal.feature.workouts.domain.HealthViewer
 import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.LoggedSet
 import com.myfamilypal.feature.workouts.domain.PlanModel
+import com.myfamilypal.feature.workouts.domain.PlanPlacement
+import com.myfamilypal.feature.workouts.domain.PlanShelf
+import com.myfamilypal.feature.workouts.domain.PlanSlot
+import com.myfamilypal.feature.workouts.domain.PlanSummary
 import com.myfamilypal.feature.workouts.domain.QuickLog
 import com.myfamilypal.feature.workouts.domain.SetTarget
 import com.myfamilypal.feature.workouts.domain.Workout
@@ -77,16 +82,27 @@ class HttpHealthStore(
     @Inject constructor(api: ApiClient, versions: ReadYourWrites) : this(api, Clock.systemDefaultZone(), versions, { ExerciseCatalogSource.load() })
 
     private val mutex = Mutex()
-    @Volatile private var context: Context? = null
     private val base: ExerciseCatalog by lazy(baseCatalog)
-    private val family = linkedMapOf<String, Exercise>()
+    @Volatile private var kept = Kept()
 
-    /** Workouts known to exist in the service (an id not here is a new workout made on the device). */
-    private val knownWorkouts = mutableSetOf<String>()
-    private val lastSessions = mutableMapOf<String, java.time.LocalDate?>()
+    /**
+     * What is kept in memory for the account that is signed in. This store lives as long as the app, so all of it leaves
+     * with the account (DIV-2090): signing out puts an empty one in its place, and each operation writes in the one it
+     * started with, so an answer that arrives after the sign-out brings nothing back.
+     */
+    private inner class Kept {
+        @Volatile var context: Context? = null
+        val family = linkedMapOf<String, Exercise>()
 
-    /** The member's active plan as last read, so saving it unchanged (the session moved it on) sends nothing. */
-    private val activePlans = mutableMapOf<String, WorkoutPlan?>()
+        /** Workouts known to exist in the service (an id not here is a new workout made on the device). */
+        val knownWorkouts = mutableSetOf<String>()
+        val lastSessions = mutableMapOf<String, java.time.LocalDate?>()
+
+        /** The member's active plan as last read, so saving it unchanged (the session moved it on) sends nothing. */
+        val activePlans = mutableMapOf<String, WorkoutPlan?>()
+
+        fun known(id: String): Exercise? = family[id] ?: base.exercises.firstOrNull { it.id == id }
+    }
 
     /** [version]: the newest version of the family this run had written when it was read (ADR-0078). */
     internal data class Context(val familyId: String, val viewer: HealthViewer, val version: Int?)
@@ -95,14 +111,16 @@ class HttpHealthStore(
 
     // ------------------------------------------------------------------------------------------- family
 
-    internal suspend fun viewerContext(refresh: Boolean = false): MfpResult<Context> = mutex.withLock {
-        val kept = context?.takeUnless { refresh }
-        if (kept != null && kept.version == versions.latestVersion(kept.familyId)) return@withLock MfpResult.Success(kept)
+    internal suspend fun viewerContext(refresh: Boolean = false): MfpResult<Context> = viewerContext(kept, refresh)
+
+    private suspend fun viewerContext(account: Kept, refresh: Boolean = false): MfpResult<Context> = mutex.withLock {
+        val last = account.context?.takeUnless { refresh }
+        if (last != null && last.version == versions.latestVersion(last.familyId)) return@withLock MfpResult.Success(last)
         // A command of Família made the copy in memory old (DIV-373); without connection it still serves.
-        readContext().let { if (it is MfpResult.Failure && kept != null) MfpResult.Success(kept) else it }
+        readContext(account).let { if (it is MfpResult.Failure && last != null) MfpResult.Success(last) else it }
     }
 
-    private suspend fun readContext(): MfpResult<Context> {
+    private suspend fun readContext(account: Kept): MfpResult<Context> {
         val me = when (val r = api.query<MyContextDto>(FamilyContracts.getMyContextPath)) {
             is MfpResult.Failure -> return r
             is MfpResult.Success -> r.value.family ?: return MfpResult.Failure(MfpError.NotFound("no-family"))
@@ -118,7 +136,7 @@ class HttpHealthStore(
             }
         }
         val viewer = HealthViewer(me.memberId, members.sortedBy { if (it.id == me.memberId) 0 else 1 })
-        return MfpResult.Success(Context(me.familyId, viewer, version).also { context = it })
+        return MfpResult.Success(Context(me.familyId, viewer, version).also { account.context = it })
     }
 
     private suspend fun familyMembers(familyId: String, minVersion: Int?): MfpResult<List<FamilyMemberDto>> {
@@ -138,11 +156,18 @@ class HttpHealthStore(
     }
 
     /** The id does not change with the members: it never waits for the family's projection. */
-    internal suspend fun familyId(): MfpResult<String> = context?.let { MfpResult.Success(it.familyId) } ?: viewerContext().map { it.familyId }
+    internal suspend fun familyId(): MfpResult<String> = familyId(kept)
 
-    private suspend inline fun <T> withFamily(block: (String) -> MfpResult<T>): MfpResult<T> = when (val f = familyId()) {
-        is MfpResult.Failure -> f
-        is MfpResult.Success -> block(f.value)
+    private suspend fun familyId(account: Kept): MfpResult<String> =
+        account.context?.let { MfpResult.Success(it.familyId) } ?: viewerContext(account).map { it.familyId }
+
+    /** Runs [block] with the family's id, over what is kept for the account signed in when it started. */
+    private suspend inline fun <T> withFamily(block: Kept.(String) -> MfpResult<T>): MfpResult<T> {
+        val account = kept
+        return when (val f = familyId(account)) {
+            is MfpResult.Failure -> f
+            is MfpResult.Success -> account.block(f.value)
+        }
     }
 
     // ------------------------------------------------------------------------------------------- transport
@@ -177,11 +202,12 @@ class HttpHealthStore(
 
     // ------------------------------------------------------------------------------------------- members
 
-    val healthMembers: HealthMembers = HealthMembers { refresh -> viewerContext(refresh).map { it.viewer } }
+    val healthMembers: HealthMembers = object : HealthMembers {
+        override suspend fun viewer(refresh: Boolean): MfpResult<HealthViewer> = viewerContext(refresh).map { it.viewer }
+        override fun signedOut() { kept = Kept() }
+    }
 
     // ------------------------------------------------------------------------------------------- library
-
-    private fun known(id: String): Exercise? = family[id] ?: base.exercises.firstOrNull { it.id == id }
 
     private fun ExerciseDto.toDomain(): Exercise {
         val local = base.exercises.firstOrNull { it.id == exerciseId }
@@ -220,7 +246,7 @@ class HttpHealthStore(
             MfpResult.Success(base.copy(exercises = base.exercises + family.values))
         }
 
-        override suspend fun get(exerciseId: String): MfpResult<Exercise> = known(exerciseId)?.let { MfpResult.Success(it) } ?: withFamily { familyId ->
+        override suspend fun get(exerciseId: String): MfpResult<Exercise> = kept.known(exerciseId)?.let { MfpResult.Success(it) } ?: withFamily { familyId ->
             query<ExerciseDto>("GetExercise", mapOf("familyId" to familyId, "exerciseId" to exerciseId, "locale" to locale)).map { dto ->
                 dto.toDomain().also { if (it.origin == ExerciseOrigin.Family) family[it.id] = it }
             }
@@ -246,7 +272,7 @@ class HttpHealthStore(
         }
 
         override suspend fun createCustom(draft: ExerciseDraft): MfpResult<Exercise> = withFamily { familyId ->
-            val viewerId = (viewerContext() as? MfpResult.Success)?.value?.viewer?.memberId
+            val viewerId = (viewerContext(this) as? MfpResult.Success)?.value?.viewer?.memberId
             val body = buildJsonObject {
                 put("familyId", familyId)
                 put("name", draft.name.trim())
@@ -303,9 +329,9 @@ class HttpHealthStore(
 
     // ------------------------------------------------------------------------------------------- workouts and plans
 
-    private fun WorkoutDto.toDomain(): Workout {
+    private fun Kept.toDomain(w: WorkoutDto): Workout = with(w) {
         knownWorkouts += workoutId
-        return Workout(
+        Workout(
             id = workoutId,
             memberId = memberId,
             name = name,
@@ -363,14 +389,14 @@ class HttpHealthStore(
                 lastSessions[item.workoutId] = item.lastSessionAt?.let { Instant.parse(it).atZone(clock.zone).toLocalDate() }
                 when (val w = query<WorkoutDto>("GetWorkout", mapOf("familyId" to familyId, "workoutId" to item.workoutId))) {
                     is MfpResult.Failure -> return@withFamily w
-                    is MfpResult.Success -> out += w.value.toDomain()
+                    is MfpResult.Success -> out += toDomain(w.value)
                 }
             }
             MfpResult.Success(out)
         }
 
         override suspend fun get(workoutId: String): MfpResult<Workout> = withFamily { familyId ->
-            query<WorkoutDto>("GetWorkout", mapOf("familyId" to familyId, "workoutId" to workoutId)).map { it.toDomain() }
+            query<WorkoutDto>("GetWorkout", mapOf("familyId" to familyId, "workoutId" to workoutId)).map { toDomain(it) }
         }
 
         override suspend fun save(workout: Workout): MfpResult<Workout> = withFamily { familyId ->
@@ -381,13 +407,27 @@ class HttpHealthStore(
                     workout
                 }
             } else {
-                // The device id only serves as the idempotency key; the workout keeps the service's id.
-                send("CreateWorkout", buildJsonObject { put("familyId", familyId); put("memberId", workout.memberId); workoutBody(workout) }, key = workout.id).map { a ->
-                    val id = a.aggregateId ?: workout.id
-                    knownWorkouts += id
-                    lastSessions[id] = workout.lastSessionOn
-                    workout.copy(id = id)
+                create(workout, null)
+            }
+        }
+
+        override suspend fun create(workout: Workout, placement: PlanPlacement?): MfpResult<Workout> = withFamily { familyId ->
+            val body = buildJsonObject {
+                put("familyId", familyId)
+                put("memberId", workout.memberId)
+                workoutBody(workout)
+                when (placement) {
+                    null -> Unit
+                    PlanPlacement.CycleEnd -> put("placement", buildJsonObject { put("cycle", "end") })
+                    is PlanPlacement.Weekday -> put("placement", buildJsonObject { put("weekday", weekday(placement.day)) })
                 }
+            }
+            // The device id only serves as the idempotency key; the workout keeps the service's id.
+            send("CreateWorkout", body, key = workout.id).map { a ->
+                val id = a.aggregateId ?: workout.id
+                knownWorkouts += id
+                lastSessions[id] = workout.lastSessionOn
+                workout.copy(id = id)
             }
         }
 
@@ -443,6 +483,35 @@ class HttpHealthStore(
             send("SetWorkoutPlan", body).map { a -> plan.copy(id = a.aggregateId ?: plan.id).also { activePlans[plan.memberId] = it } }
         }
 
+        override suspend fun removeFromPlan(plan: WorkoutPlan, position: Int): MfpResult<Unit> = planCommand("RemoveWorkoutFromPlan") {
+            put("planId", plan.id)
+            if (plan.model == PlanModel.Weekly) put("weekday", weekday(DayOfWeek.entries[position])) else put("position", position)
+        }
+
+        override suspend fun shelf(memberId: String): MfpResult<PlanShelf> = withFamily { familyId ->
+            query<WorkoutPlansResponse>("ListWorkoutPlans", mapOf("familyId" to familyId, "memberId" to memberId)).map { r ->
+                PlanShelf(
+                    active = r.active?.toDomain(),
+                    saved = r.saved.map { it.toDomain() },
+                    free = r.freeWorkouts.map { FreeWorkout(it.workoutId, it.name, it.exerciseCount, it.estimatedMinutes, it.lastSessionAt?.let(::dateOf)) },
+                )
+            }
+        }
+
+        override suspend fun archivePlan(planId: String): MfpResult<Unit> = planCommand("ArchiveWorkoutPlan") { put("planId", planId) }
+
+        override suspend fun choosePlan(memberId: String, planId: String): MfpResult<Unit> = planCommand("ChooseWorkoutPlan") {
+            put("memberId", memberId)
+            put("planId", planId)
+        }
+
+        override suspend fun deletePlan(planId: String): MfpResult<Unit> = planCommand("DeleteWorkoutPlan") { put("planId", planId) }
+
+        /** A command that changes which plan is active or what is in it: the plan as last read is no longer the current one. */
+        private suspend fun planCommand(name: String, body: JsonObjectBuilder.() -> Unit): MfpResult<Unit> = withFamily { familyId ->
+            send(name, buildJsonObject { put("familyId", familyId); body() }).map { activePlans.clear() }
+        }
+
         override suspend fun copy(scope: CopyScope, sourceId: String, targetMemberId: String): MfpResult<CopyResult> = withFamily { familyId ->
             val body = buildJsonObject {
                 put("familyId", familyId)
@@ -472,6 +541,20 @@ class HttpHealthStore(
             send("LogWorkoutSession", body).map { }
         }
     }
+
+    private fun dateOf(instant: String): java.time.LocalDate = Instant.parse(instant).atZone(clock.zone).toLocalDate()
+
+    private fun PlanSummaryDto.toDomain() = PlanSummary(
+        id = planId,
+        memberId = memberId,
+        name = name,
+        model = if (model == "weekly") PlanModel.Weekly else PlanModel.Cycle,
+        days = days,
+        workouts = workouts,
+        rests = rests,
+        updatedOn = dateOf(updatedAt),
+        slots = positions.map { p -> PlanSlot(p.weekday?.let(::dayOf), p.workoutName.takeIf { p.workoutId != null }, p.exerciseCount ?: 0) },
+    )
 
     private fun WorkoutPlanResponse.toDomain(memberId: String): WorkoutPlan? {
         val a = active ?: return null
@@ -636,6 +719,28 @@ internal data class PlanNextDto(val position: Int? = null, val weekday: String? 
 
 @Serializable
 internal data class WorkoutPlanResponse(val active: ActivePlanDto? = null, val next: PlanNextDto? = null)
+
+@Serializable
+internal data class PlanPositionDto(val weekday: String? = null, val workoutId: String? = null, val workoutName: String? = null, val exerciseCount: Int? = null)
+
+@Serializable
+internal data class PlanSummaryDto(
+    val planId: String,
+    val memberId: String,
+    val name: String,
+    val model: String,
+    val days: Int,
+    val workouts: Int,
+    val rests: Int,
+    val updatedAt: String,
+    val positions: List<PlanPositionDto> = emptyList(),
+)
+
+@Serializable
+internal data class FreeWorkoutDto(val workoutId: String, val name: String, val exerciseCount: Int, val estimatedMinutes: Int, val lastSessionAt: String? = null)
+
+@Serializable
+internal data class WorkoutPlansResponse(val active: PlanSummaryDto? = null, val saved: List<PlanSummaryDto> = emptyList(), val freeWorkouts: List<FreeWorkoutDto> = emptyList())
 
 /** The JSON array of a result field, empty when absent. */
 internal fun JsonElement?.asArray(): JsonArray = (this as? JsonArray) ?: JsonArray(emptyList())

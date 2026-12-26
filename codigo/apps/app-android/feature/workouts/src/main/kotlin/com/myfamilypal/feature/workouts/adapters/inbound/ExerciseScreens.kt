@@ -27,6 +27,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.ui.unit.Dp
 import androidx.compose.runtime.CompositionLocalProvider
@@ -89,7 +90,6 @@ import com.myfamilypal.core.designsystem.components.MfpMuscleMap
 import com.myfamilypal.core.designsystem.components.MfpRemovableChip
 import com.myfamilypal.core.designsystem.components.MfpSegmented
 import com.myfamilypal.core.designsystem.components.MfpSheet
-import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
@@ -143,11 +143,15 @@ fun ExerciseLibraryRoute(route: MfpRoute.ExerciseLibrary, viewModel: ExerciseLib
     val ui = (state as? Load.Ready)?.value
     val swap = ui?.mode == LibraryMode.Swap
     val title = stringResource(if (swap) R.string.exercises_swap_title else R.string.exercises_title)
-    val overline = if (swap && ui?.swapping != null && ui.workout != null) stringResource(R.string.health_join_dot, ui.swapping.name, ui.workout.name) else stringResource(R.string.health_overline_workouts)
+    val overline = if (swap && ui?.swapping != null && ui.workout != null) stringResource(R.string.health_join_dot, ui.swapping.name, ui.workout.name) else ui?.newName ?: stringResource(R.string.health_overline_workouts)
+    val snackbar = remember { SnackbarHostState() }
+    val failure = ui?.failure?.let { stringResource(if (it == SaveFailure.Place) R.string.workouts_place_refused else R.string.workouts_save_failed) }
+    LaunchedEffect(failure) { if (failure != null) snackbar.showSnackbar(MfpSnackbarVisuals(failure)) }
     HealthFrame(
         title = title,
         overline = overline,
-        snackbar = null,
+        snackbar = snackbar,
+        snackbarAboveDock = true,
         scrim = ui?.filtersOpen == true,
         dock = if (ui != null && ui.mode == LibraryMode.Pick && ui.selected.isNotEmpty()) ({
             val count = ui.selected.size

@@ -97,6 +97,10 @@ object Workouts {
     /** Minutes shown: the ones typed by the member, or the calculation rounded to minutes. */
     fun estimatedMinutes(workout: Workout): Int = workout.manualMinutes ?: (estimatedSeconds(workout.exercises) / 60.0).roundToInt()
 
+    /** The most common rest of a workout, for the day header ("descanso padrão 1:30"); in a tie, the one that comes first. */
+    fun usualRest(exercises: List<WorkoutExercise>): Int =
+        exercises.groupingBy { it.restSeconds }.eachCount().maxByOrNull { it.value }?.key ?: DEFAULT_REST_SECONDS
+
     /** Consecutive exercises of the same superset group form one block; the others are blocks of one. */
     fun blocks(exercises: List<WorkoutExercise>): List<List<WorkoutExercise>> {
         val out = mutableListOf<MutableList<WorkoutExercise>>()

@@ -956,6 +956,7 @@
       "en-US": "Enter a name with 1 to 60 characters.",
       "pt-BR": "Digite um nome de 1 a 60 caracteres.",
       "destinos": [
+        "android:workouts",
         "android:family",
         "ios:family",
         "web:family",
@@ -17662,7 +17663,6 @@
       "en-US": "Create a workout with exercises, sets and weights. Then organize your workouts into a weekly plan or a rotation of workouts and rest days (like \"A B C rest\"). You can also copy a family member's plan.",
       "pt-BR": "Crie um treino com os exercícios, as séries e as cargas. Depois, organize os treinos num plano por dia da semana ou numa estrutura de treinos e folgas (como \"A B C folga\"). Você também pode copiar o plano de alguém da família.",
       "destinos": [
-        "android:workouts",
         "ios:workouts"
       ]
     },
@@ -17670,6 +17670,7 @@
       "en-US": "Create a workout with exercises, sets and weights. Then organize your workouts into a workout plan by structure, with workouts and rest days (like \"A B C rest\"), or by weekday. You can also copy a family member's plan.",
       "pt-BR": "Crie um treino com os exercícios, as séries e as cargas. Depois, organize os treinos num plano de treino por estrutura de treinos e folgas (como \"A B C folga\") ou por dia da semana. Você também pode copiar o plano de alguém da família.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Web, TRE-12: \"Plano de treino\" por extenso, como no protótipo TreinosPlano da r31."
@@ -17688,6 +17689,7 @@
       "en-US": "Workout",
       "pt-BR": "Treino",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
@@ -17696,6 +17698,7 @@
       "en-US": "Day in the workout plan",
       "pt-BR": "Dia no plano de treino",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
@@ -17704,6 +17707,7 @@
       "en-US": "On a day that already has a workout, the new one takes its place, and the old one goes to Free workouts.",
       "pt-BR": "Num dia que já tem treino, o novo toma o lugar dele, e o antigo vai para Treinos livres.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
@@ -17715,6 +17719,7 @@
         "day"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
@@ -17726,6 +17731,7 @@
         "max:number"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
@@ -17734,6 +17740,7 @@
       "en-US": "You don't have a workout plan yet. It goes to Free workouts.",
       "pt-BR": "Você ainda não tem um plano de treino. Ele fica em Treinos livres.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
@@ -17742,6 +17749,7 @@
       "en-US": "Free workout",
       "pt-BR": "Treino livre",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
@@ -17750,6 +17758,7 @@
       "en-US": "Stays out of the workout plan, in Free workouts",
       "pt-BR": "Fica fora do plano de treino, em Treinos livres",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
@@ -17758,6 +17767,7 @@
       "en-US": "Choose exercises",
       "pt-BR": "Escolher exercícios",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
@@ -17766,6 +17776,7 @@
       "en-US": "Use a workout I already have",
       "pt-BR": "Usar um treino que já existe",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-003 (r31, TreinosPlano `novoTreino`)."
@@ -17774,7 +17785,6 @@
       "en-US": "Create plan",
       "pt-BR": "Criar plano",
       "destinos": [
-        "android:workouts",
         "ios:workouts"
       ]
     },
@@ -17839,7 +17849,6 @@
       "en-US": "Plan actions",
       "pt-BR": "Ações do plano",
       "destinos": [
-        "android:workouts",
         "ios:workouts"
       ]
     },
@@ -17847,6 +17856,7 @@
       "en-US": "Workout plan actions",
       "pt-BR": "Ações do plano de treino",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Web, TRE-12: \"Plano de treino\" por extenso, como no protótipo TreinosPlano da r31."
@@ -17855,7 +17865,6 @@
       "en-US": "Rotation",
       "pt-BR": "Por estrutura",
       "destinos": [
-        "android:workouts",
         "ios:workouts"
       ],
       "nota": "Modelo de plano por ciclo de treinos e folgas (RF-SAU-TREINO-010)."
@@ -17864,6 +17873,7 @@
       "en-US": "By structure",
       "pt-BR": "Por estrutura",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Web, TRE-08 e TRE-09: o termo \"rotation\" não é usado (RN-SAU-TREINO-010)."
@@ -17882,7 +17892,6 @@
       "en-US": "Plan model",
       "pt-BR": "Modelo do plano",
       "destinos": [
-        "android:workouts",
         "ios:workouts"
       ]
     },
@@ -17890,6 +17899,7 @@
       "en-US": "Workout plan type",
       "pt-BR": "Modelo do plano de treino",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Web, TRE-12: \"Plano de treino\" por extenso, como no protótipo TreinosPlano da r31."
@@ -18096,7 +18106,6 @@
       "en-US": "Plan view",
       "pt-BR": "Visão do plano",
       "destinos": [
-        "android:workouts",
         "ios:workouts"
       ]
     },
@@ -18104,6 +18113,7 @@
       "en-US": "Workout plan view",
       "pt-BR": "Visão do plano de treino",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Web, TRE-12: \"Plano de treino\" por extenso, como no protótipo TreinosPlano da r31."
@@ -18256,7 +18266,6 @@
       "en-US": "Other workouts",
       "pt-BR": "Outros treinos",
       "destinos": [
-        "android:workouts",
         "ios:workouts"
       ]
     },
@@ -18785,7 +18794,6 @@
         "name"
       ],
       "destinos": [
-        "android:workouts",
         "ios:workouts"
       ]
     },
@@ -18796,6 +18804,7 @@
         "name"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Web, TRE-12: \"Plano de treino\" por extenso, como no protótipo TreinosPlano da r31."
@@ -18890,6 +18899,7 @@
         "duration"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Duração estimada de um treino livre (\"cerca de 20 min\"); RF-SAU-TREINO-018."
@@ -18898,6 +18908,7 @@
       "en-US": "Create workout plan",
       "pt-BR": "Criar plano de treino",
       "destinos": [
+        "android:workouts",
         "web:workouts",
         "web:assistant"
       ],
@@ -18907,6 +18918,7 @@
       "en-US": "not done yet",
       "pt-BR": "ainda não feito",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Treino livre que ainda não teve sessão (tela de planos, RF-SAU-TREINO-018)."
@@ -18915,6 +18927,7 @@
       "en-US": "Take out of the plan",
       "pt-BR": "Tirar do plano",
       "destinos": [
+        "android:workouts",
         "web:workouts",
         "web:assistant"
       ],
@@ -18924,6 +18937,7 @@
       "en-US": "It stays in Free workouts",
       "pt-BR": "Ele fica em Treinos livres",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
@@ -18935,6 +18949,7 @@
         "name"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts",
         "web:assistant"
       ],
@@ -19120,6 +19135,7 @@
         "days:number"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Plano por estrutura; RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
@@ -19128,6 +19144,7 @@
       "en-US": "That day becomes a rest day. The workout and its sessions stay, in Free workouts.",
       "pt-BR": "Esse dia passa a ser folga. O treino e as sessões ficam, em Treinos livres.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Plano semanal (RF-SAU-TREINO-017 C02)."
@@ -19139,6 +19156,7 @@
         "name"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-017 (r31, TreinosPlano `tirarDoPlano`)."
@@ -19147,6 +19165,7 @@
       "en-US": "The plan needs at least one workout",
       "pt-BR": "O plano precisa de ao menos um treino",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-017 C03, código plan-needs-a-workout."
@@ -19155,6 +19174,7 @@
       "en-US": "To stop following the workout plan, archive it. The workouts stay in Free workouts.",
       "pt-BR": "Para deixar de seguir o plano de treino, arquive-o. Os treinos continuam em Treinos livres.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-017 C03: oferece workouts.archivePlan."
@@ -19163,6 +19183,7 @@
       "en-US": "Workout plans",
       "pt-BR": "Planos de treino",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Ação do plano e título da tela de planos; RF-SAU-TREINO-018 (r31, TreinosPlano)."
@@ -19171,6 +19192,7 @@
       "en-US": "The family's saved plans and free workouts",
       "pt-BR": "Guardados da família e treinos livres",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 (r31, TreinosPlano)."
@@ -19179,6 +19201,7 @@
       "en-US": "Archive workout plan",
       "pt-BR": "Arquivar plano de treino",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 (r31, TreinosPlano)."
@@ -19187,6 +19210,7 @@
       "en-US": "The workouts stay in Free workouts",
       "pt-BR": "Os treinos ficam em Treinos livres",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 (r31, TreinosPlano)."
@@ -19195,6 +19219,7 @@
       "en-US": "Archive",
       "pt-BR": "Arquivar",
       "destinos": [
+        "android:workouts",
         "web:workouts",
         "web:assistant"
       ],
@@ -19207,6 +19232,7 @@
         "name"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts",
         "web:assistant"
       ],
@@ -19219,6 +19245,7 @@
         "workouts"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "workouts vem de workouts.countWorkouts (\"6 treinos\"); RF-SAU-TREINO-018 C02."
@@ -19230,6 +19257,7 @@
         "name"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 C02 (snackbar do estado semPlano)."
@@ -19238,6 +19266,7 @@
       "en-US": "No workout plan",
       "pt-BR": "Sem plano de treino",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 C02 (estado semPlano)."
@@ -19246,6 +19275,7 @@
       "en-US": "Your workouts are still here, as free workouts. Create a workout plan or choose one of the family's saved plans.",
       "pt-BR": "Seus treinos continuam aqui, como treinos livres. Crie um plano de treino ou escolha um dos planos guardados da família.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 C02."
@@ -19254,6 +19284,7 @@
       "en-US": "Choose a workout plan",
       "pt-BR": "Escolher plano de treino",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 (r31, TreinosPlano)."
@@ -19262,6 +19293,7 @@
       "en-US": "Free workouts",
       "pt-BR": "Treinos livres",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Treinos fora do plano ativo; RF-SAU-TREINO-017 e -018."
@@ -19270,6 +19302,7 @@
       "en-US": "Workouts outside the workout plan. You can start them any time.",
       "pt-BR": "Treinos fora do plano de treino. Você pode iniciá-los quando quiser.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 (r31, TreinosPlano)."
@@ -19278,6 +19311,7 @@
       "en-US": "Active workout plan",
       "pt-BR": "Plano de treino ativo",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Seção da tela de planos; RF-SAU-TREINO-018 (r31, TreinosPlano)."
@@ -19286,6 +19320,7 @@
       "en-US": "The family's saved plans",
       "pt-BR": "Planos guardados da família",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 (r31, TreinosPlano)."
@@ -19294,6 +19329,7 @@
       "en-US": "Choose one to use. Yours comes back as it was; someone else's becomes your own copy.",
       "pt-BR": "Escolha um para usar. O seu volta como estava; o de outra pessoa vira uma cópia sua.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 (r31, TreinosPlano)."
@@ -19305,6 +19341,7 @@
         "date"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "date em formato curto (\"2 de nov.\"); RF-SAU-TREINO-018 (r31, TreinosPlano)."
@@ -19313,6 +19350,7 @@
       "en-US": "Use this workout plan",
       "pt-BR": "Usar este plano de treino",
       "destinos": [
+        "android:workouts",
         "web:workouts",
         "web:assistant"
       ],
@@ -19322,6 +19360,7 @@
       "en-US": "It comes back as it was, with its history. Your current workout plan is saved.",
       "pt-BR": "Ele volta como estava, com o histórico. O plano de treino de agora fica guardado.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 C03."
@@ -19330,6 +19369,7 @@
       "en-US": "Use a copy",
       "pt-BR": "Usar uma cópia",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 C04."
@@ -19341,6 +19381,7 @@
         "name"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 C04. Forma sem pronome, que não depende do gênero (o protótipo diz \"da Marina\" e \"dela\")."
@@ -19349,6 +19390,7 @@
       "en-US": "Delete workout plan",
       "pt-BR": "Excluir plano de treino",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-018 C05; a confirmação usa workouts.deleteTitle."
@@ -19360,6 +19402,7 @@
         "workouts"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "workouts vem de workouts.countWorkouts; RF-SAU-TREINO-018 C05."
@@ -24848,6 +24891,7 @@
       "en-US": "Workouts and rest days in a sequence you follow at your own pace, with no fixed weekday.",
       "pt-BR": "Treinos e folgas numa sequência que você segue no seu ritmo, sem dia fixo.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-010 C09 (TreinosPlano `criarPlano`)."
@@ -24856,6 +24900,7 @@
       "en-US": "Each workout on a fixed weekday, with a time if you want.",
       "pt-BR": "Cada treino num dia fixo da semana, com horário se quiser.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-010 C09 (TreinosPlano `criarPlano`)."
@@ -24864,6 +24909,7 @@
       "en-US": "Couldn't save. Try again.",
       "pt-BR": "Não foi possível salvar. Tente de novo.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Editor do treino, quando o serviço não responde (RF-SAU-TREINO-003 e -010)."
@@ -24936,6 +24982,7 @@
       "en-US": "The plan changed and the place you chose is gone. Save again to keep this as a free workout.",
       "pt-BR": "O plano de treino mudou e o lugar escolhido não existe mais. Salve de novo para guardar como treino livre.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "Editor do treino novo, quando o serviço recusa o lugar no plano (RF-SAU-TREINO-003 C06 e C07)."

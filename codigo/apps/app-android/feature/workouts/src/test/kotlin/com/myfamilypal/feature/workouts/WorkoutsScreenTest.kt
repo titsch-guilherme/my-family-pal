@@ -56,9 +56,10 @@ class WorkoutsScreenTest {
     /** Opens the day of [workout] from the overview. */
     private fun day(workout: String) { x.plan(); x.tap(workout) }
 
-    /** "Novo treino" with the exercises picked in the library; returns the workout made. */
+    /** From the sheet of the new workout: "Escolher exercícios", the ones picked in the library; returns the workout made. */
     private fun create(vararg names: String): String {
         val before = world.store.workouts.keys.toSet()
+        x.tap("Escolher exercícios")
         x.follow()
         names.forEach(x::pick)
         x.tap("Adicionar ${names.size}")
@@ -78,9 +79,10 @@ class WorkoutsScreenTest {
     fun `(RF-SAU-TREINO-001) C02 Sem treinos na tela`() {
         withoutWorkouts(GUILHERME)
         x.plan()
-        x.sees("Nenhum treino ainda", "Novo treino", "Criar plano")
+        x.sees("Nenhum treino ainda", "Novo treino", "Criar plano de treino")
         x.tap("Novo treino")
-        assertEquals(MfpRoute.ExerciseLibrary(mode = "pick", memberId = GUILHERME), x.navigated.single())
+        x.tap("Escolher exercícios")
+        assertEquals(MfpRoute.ExerciseLibrary(mode = "pick", memberId = GUILHERME, newName = "Treino A"), x.navigated.single())
     }
 
     @Test
@@ -188,6 +190,7 @@ class WorkoutsScreenTest {
     fun `(RF-SAU-TREINO-003) C03 Treino sem exercicios na tela`() {
         x.plan()
         x.tap("Adicionar treino")
+        x.tap("Escolher exercícios")
         x.follow()
         x.doesNotSee("Adicionar 0")
         x.open(MfpRoute.WorkoutEdit(LEGS1))
@@ -205,8 +208,8 @@ class WorkoutsScreenTest {
         x.doesNotSee("Marina")
         assertEquals("no chip to choose another person", 0, x.count("Guilherme"))
         x.tap("Adicionar treino")
-        assertEquals(THEO, (x.navigated.single() as MfpRoute.ExerciseLibrary).memberId)
         assertEquals(THEO, world.workout(create("Prancha")).memberId)
+        assertEquals(THEO, (x.navigated.single() as MfpRoute.ExerciseLibrary).memberId)
     }
 
     @Test
@@ -240,7 +243,7 @@ class WorkoutsScreenTest {
     @Test
     fun `(RF-SAU-TREINO-006) C01 Montar o plano na tela`() {
         x.plan()
-        x.tapLabel("Ações do plano")
+        x.tapLabel("Ações do plano de treino")
         x.tap("Por dia da semana")
         listOf("Segunda" to "Empurrar 1", "Terça" to "Folga", "Quarta" to "Puxar 1", "Quinta" to "Folga", "Sexta" to "Pernas 1", "Sábado" to "Folga", "Domingo" to "Folga").forEach { (d, w) -> x.choose(d, w) }
         x.tap("Salvar")
@@ -253,10 +256,10 @@ class WorkoutsScreenTest {
     @Test
     fun `(RF-SAU-TREINO-006) C01 Montar o plano na tela, com horario`() {
         x.plan("Marina")
-        x.tapLabel("Ações do plano")
+        x.tapLabel("Ações do plano de treino")
         x.tap("Por estrutura")
         assertEquals(PlanModel.Cycle, plan(MARINA).model)
-        x.tapLabel("Ações do plano")
+        x.tapLabel("Ações do plano de treino")
         x.tap("Por dia da semana")
         x.fill("Horário de Segunda", "25:00")
         x.text("Salvar").let { compose.onNode(androidx.compose.ui.test.hasText("Salvar") and androidx.compose.ui.test.hasClickAction()).assertIsNotEnabled() }
@@ -398,7 +401,7 @@ class WorkoutsScreenTest {
     fun `(RF-SAU-TREINO-010) C08 Trocar o modelo do plano na tela`() {
         val workouts = world.store.workouts.toMap()
         x.plan()
-        x.tapLabel("Ações do plano")
+        x.tapLabel("Ações do plano de treino")
         x.tap("Por dia da semana")
         x.label("Segunda: Empurrar 1").assertExists()
         x.label("Quinta: Folga").assertExists()
@@ -583,11 +586,11 @@ class WorkoutsScreenTest {
     @Test
     fun `(RF-SAU-TREINO-016) C01 Copiar para outro adulto na tela`() {
         x.plan()
-        x.tapLabel("Ações do plano")
+        x.tapLabel("Ações do plano de treino")
         x.tap("Copiar para…")
         x.sees("Copiar “Empurrar, puxar e pernas” para…")
         x.tap("Copiar")
-        x.sees("Plano copiado para Marina. As mudanças daqui em diante não se propagam.")
+        x.sees("Plano de treino copiado para Marina. As mudanças daqui em diante não se propagam.")
         val copy = plan(MARINA)
         assertEquals("Guilherme", copy.builtBy)
         assertTrue(copy.cycle.filterNotNull().map(world::workout).all { it.memberId == MARINA && it.lastSessionOn == null })
@@ -613,7 +616,7 @@ class WorkoutsScreenTest {
     @Test
     fun `(RF-SAU-TREINO-016) C03 Copia independente na tela`() {
         x.plan()
-        x.tapLabel("Ações do plano")
+        x.tapLabel("Ações do plano de treino")
         x.tap("Copiar para…")
         x.tap("Copiar")
         val copied = plan(MARINA).cycle.filterNotNull().map(world::workout)
@@ -631,7 +634,7 @@ class WorkoutsScreenTest {
     fun `(RF-SAU-TREINO-016) C04 Sem permissao na tela`() {
         world.signInAs(THEO)
         x.plan()
-        x.tapLabel("Ações do plano")
+        x.tapLabel("Ações do plano de treino")
         x.tap("Copiar para…")
         x.doesNotSee("Marina", "Adulto")
         assertEquals(0, x.count("Guilherme"))

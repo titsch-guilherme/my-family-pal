@@ -66,6 +66,7 @@ val mfpNavKeys = SerializersModule {
         subclass(MfpRoute.ExerciseDetail::class)
         subclass(MfpRoute.ExerciseHistory::class)
         subclass(MfpRoute.ExerciseCreate::class)
+        subclass(MfpRoute.WorkoutPlans::class)
         subclass(MfpRoute.WorkoutEdit::class)
         subclass(MfpRoute.WorkoutSession::class)
         subclass(MfpRoute.WorkoutSummary::class)
