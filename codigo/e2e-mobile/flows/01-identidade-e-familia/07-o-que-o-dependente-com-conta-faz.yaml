@@ -72,7 +72,9 @@ onFlowComplete:
       AREA: "Alimentação"
 
 # A Lia só vê os próprios dados (MEMBRO-005 C04).
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 - tapOn: "Diário"
 - extendedWaitUntil:
     visible: "Definir meta"
@@ -110,7 +112,9 @@ onFlowComplete:
 - scrollUntilVisible:
     element: "Próximo dia"
     direction: UP
-- tapOn: "Saúde"
+- tapOn:
+    text: "Saúde"
+    index: -1
 - tapOn: "Objetivos"
 - extendedWaitUntil:
     visible: "Nenhum objetivo ainda"
@@ -126,7 +130,9 @@ onFlowComplete:
 - assertNotVisible: "Ana.*"
 
 # Na Família, nada de convidar, adicionar nem sair (MEMBRO-005 C02).
-- tapOn: "Família"
+- tapOn:
+    text: "Família"
+    index: -1
 - extendedWaitUntil:
     visible: "Lia.* \\(você\\)"
     timeout: 20000
@@ -191,7 +197,9 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Alimentação"
     timeout: 30000
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 - tapOn: "Diário"
 - extendedWaitUntil:
     visible: "Resumo do dia"
