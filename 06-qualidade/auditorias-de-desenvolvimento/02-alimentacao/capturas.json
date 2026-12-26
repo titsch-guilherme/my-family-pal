@@ -48594,9 +48594,9 @@
       "tema": "claro",
       "descricao": "Diário do dependente, sem meta, aviso de alergia",
       "roteiro": "diario-lia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27946)",
-      "sha": "10ece28c5",
-      "capturado_em": "2026-12-26T06:41:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31092)",
+      "sha": "d1b8599783",
+      "capturado_em": "2026-12-26T06:58:47",
       "origem": "playwright"
     },
     {
@@ -48654,9 +48654,9 @@
       "tema": "claro",
       "descricao": "Diário do dependente, sem meta, aviso de alergia",
       "roteiro": "diario-lia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27946)",
-      "sha": "10ece28c5",
-      "capturado_em": "2026-12-26T06:41:09",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31092)",
+      "sha": "d1b8599783",
+      "capturado_em": "2026-12-26T06:58:55",
       "origem": "playwright"
     },
     {
@@ -48714,9 +48714,9 @@
       "tema": "claro",
       "descricao": "Diário do dependente, sem meta, aviso de alergia",
       "roteiro": "diario-lia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27946)",
-      "sha": "10ece28c5",
-      "capturado_em": "2026-12-26T06:41:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31092)",
+      "sha": "d1b8599783",
+      "capturado_em": "2026-12-26T06:58:59",
       "origem": "playwright"
     },
     {
@@ -48774,9 +48774,9 @@
       "tema": "claro",
       "descricao": "Diário do dependente, sem meta, aviso de alergia",
       "roteiro": "diario-lia",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27946)",
-      "sha": "10ece28c5",
-      "capturado_em": "2026-12-26T06:41:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31092)",
+      "sha": "d1b8599783",
+      "capturado_em": "2026-12-26T06:58:51",
       "origem": "playwright"
     },
     {
@@ -48816,9 +48816,9 @@
       "tema": "claro",
       "descricao": "Dependente com conta no próprio diário, sem seletor de membro",
       "roteiro": "diario-lia-propria",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 2632)",
-      "sha": "9476c109ff",
-      "capturado_em": "2026-12-26T05:45:21",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31092)",
+      "sha": "d1b8599783",
+      "capturado_em": "2026-12-26T06:59:03",
       "origem": "playwright"
     },
     {
@@ -48858,9 +48858,9 @@
       "tema": "claro",
       "descricao": "Dependente com conta no próprio diário, sem seletor de membro",
       "roteiro": "diario-lia-propria",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 2632)",
-      "sha": "9476c109ff",
-      "capturado_em": "2026-12-26T05:45:29",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31092)",
+      "sha": "d1b8599783",
+      "capturado_em": "2026-12-26T06:59:11",
       "origem": "playwright"
     },
     {
@@ -48900,9 +48900,9 @@
       "tema": "claro",
       "descricao": "Dependente com conta no próprio diário, sem seletor de membro",
       "roteiro": "diario-lia-propria",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 2632)",
-      "sha": "9476c109ff",
-      "capturado_em": "2026-12-26T05:45:32",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31092)",
+      "sha": "d1b8599783",
+      "capturado_em": "2026-12-26T06:59:16",
       "origem": "playwright"
     },
     {
@@ -48942,9 +48942,9 @@
       "tema": "claro",
       "descricao": "Dependente com conta no próprio diário, sem seletor de membro",
       "roteiro": "diario-lia-propria",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 2632)",
-      "sha": "9476c109ff",
-      "capturado_em": "2026-12-26T05:45:25",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31092)",
+      "sha": "d1b8599783",
+      "capturado_em": "2026-12-26T06:59:07",
       "origem": "playwright"
     },
     {
@@ -49142,9 +49142,9 @@
       "tema": "claro",
       "descricao": "Diário de outro adulto",
       "roteiro": "diario-marina",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 2632)",
-      "sha": "9476c109ff",
-      "capturado_em": "2026-12-26T05:44:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31092)",
+      "sha": "d1b8599783",
+      "capturado_em": "2026-12-26T06:58:29",
       "origem": "playwright"
     },
     {
@@ -49190,9 +49190,9 @@
       "tema": "claro",
       "descricao": "Diário de outro adulto",
       "roteiro": "diario-marina",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 2632)",
-      "sha": "9476c109ff",
-      "capturado_em": "2026-12-26T05:44:58",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31092)",
+      "sha": "d1b8599783",
+      "capturado_em": "2026-12-26T06:58:38",
       "origem": "playwright"
     },
     {
@@ -49238,9 +49238,9 @@
       "tema": "claro",
       "descricao": "Diário de outro adulto",
       "roteiro": "diario-marina",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 2632)",
-      "sha": "9476c109ff",
-      "capturado_em": "2026-12-26T05:45:02",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31092)",
+      "sha": "d1b8599783",
+      "capturado_em": "2026-12-26T06:58:43",
       "origem": "playwright"
     },
     {
@@ -49286,9 +49286,9 @@
       "tema": "claro",
       "descricao": "Diário de outro adulto",
       "roteiro": "diario-marina",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 2632)",
-      "sha": "9476c109ff",
-      "capturado_em": "2026-12-26T05:44:54",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31092)",
+      "sha": "d1b8599783",
+      "capturado_em": "2026-12-26T06:58:34",
       "origem": "playwright"
     },
     {
@@ -51818,9 +51818,9 @@
       "tema": "claro",
       "descricao": "Meta do dependente",
       "roteiro": "meta-nutricional-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27946)",
-      "sha": "10ece28c5",
-      "capturado_em": "2026-12-26T06:41:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31092)",
+      "sha": "d1b8599783",
+      "capturado_em": "2026-12-26T06:59:21",
       "origem": "playwright"
     },
     {
@@ -51866,9 +51866,9 @@
       "tema": "claro",
       "descricao": "Meta do dependente",
       "roteiro": "meta-nutricional-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27946)",
-      "sha": "10ece28c5",
-      "capturado_em": "2026-12-26T06:41:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31092)",
+      "sha": "d1b8599783",
+      "capturado_em": "2026-12-26T06:59:30",
       "origem": "playwright"
     },
     {
@@ -51914,9 +51914,9 @@
       "tema": "claro",
       "descricao": "Meta do dependente",
       "roteiro": "meta-nutricional-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27946)",
-      "sha": "10ece28c5",
-      "capturado_em": "2026-12-26T06:41:33",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31092)",
+      "sha": "d1b8599783",
+      "capturado_em": "2026-12-26T06:59:35",
       "origem": "playwright"
     },
     {
@@ -51962,9 +51962,9 @@
       "tema": "claro",
       "descricao": "Meta do dependente",
       "roteiro": "meta-nutricional-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27946)",
-      "sha": "10ece28c5",
-      "capturado_em": "2026-12-26T06:41:23",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31092)",
+      "sha": "d1b8599783",
+      "capturado_em": "2026-12-26T06:59:26",
       "origem": "playwright"
     },
     {
@@ -51983,9 +51983,9 @@
       "tema": "claro",
       "descricao": "Dependente com conta vinculada altera a própria meta",
       "roteiro": "meta-nutricional-dependente-propria",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27946)",
-      "sha": "10ece28c5",
-      "capturado_em": "2026-12-26T06:41:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31092)",
+      "sha": "d1b8599783",
+      "capturado_em": "2026-12-26T06:59:40",
       "origem": "playwright"
     },
     {
@@ -52004,9 +52004,9 @@
       "tema": "claro",
       "descricao": "Dependente com conta vinculada altera a própria meta",
       "roteiro": "meta-nutricional-dependente-propria",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27946)",
-      "sha": "10ece28c5",
-      "capturado_em": "2026-12-26T06:41:49",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31092)",
+      "sha": "d1b8599783",
+      "capturado_em": "2026-12-26T06:59:51",
       "origem": "playwright"
     },
     {
@@ -52025,9 +52025,9 @@
       "tema": "claro",
       "descricao": "Dependente com conta vinculada altera a própria meta",
       "roteiro": "meta-nutricional-dependente-propria",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27946)",
-      "sha": "10ece28c5",
-      "capturado_em": "2026-12-26T06:41:54",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31092)",
+      "sha": "d1b8599783",
+      "capturado_em": "2026-12-26T06:59:57",
       "origem": "playwright"
     },
     {
@@ -52046,9 +52046,9 @@
       "tema": "claro",
       "descricao": "Dependente com conta vinculada altera a própria meta",
       "roteiro": "meta-nutricional-dependente-propria",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 27946)",
-      "sha": "10ece28c5",
-      "capturado_em": "2026-12-26T06:41:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31092)",
+      "sha": "d1b8599783",
+      "capturado_em": "2026-12-26T06:59:46",
       "origem": "playwright"
     },
     {
