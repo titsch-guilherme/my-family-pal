@@ -51,9 +51,10 @@ const targetSet = (info: ExerciseInfo, set: TargetSet, pointer: string): TargetS
 
 /**
  * Supersets: 2 to 4 consecutive exercises with the same group (RN-SAU-TREINO-013). Groups are renumbered 1..n in
- * order, so moving a superset as a block keeps it valid.
+ * order, so moving a superset as a block keeps it valid. In a session, an exercise swapped after some sets shares the
+ * place of the one that took it, so it does not count towards the 4.
  */
-export const normalizeSupersets = <E extends { readonly supersetGroup: number | null }>(exercises: ReadonlyArray<E>): E[] => {
+export const normalizeSupersets = <E extends { readonly supersetGroup: number | null; readonly replaced?: boolean }>(exercises: ReadonlyArray<E>): E[] => {
   const seen = new Set<number>();
   const renumber = new Map<number, number>();
   exercises.forEach((e, index) => {
@@ -71,8 +72,8 @@ export const normalizeSupersets = <E extends { readonly supersetGroup: number | 
     if (!renumber.has(group)) renumber.set(group, renumber.size + 1);
   });
   for (const group of seen) {
-    const size = exercises.filter((e) => e.supersetGroup === group).length;
-    if (size < 2 || size > 4) throw invalid('superset-size', 'Um superset tem de 2 a 4 exercícios.', '/exercises');
+    const members = exercises.filter((e) => e.supersetGroup === group);
+    if (members.length < 2 || members.filter((e) => !e.replaced).length > 4) throw invalid('superset-size', 'Um superset tem de 2 a 4 exercícios.', '/exercises');
   }
   return exercises.map((e) => (e.supersetGroup === null ? e : { ...e, supersetGroup: renumber.get(e.supersetGroup) ?? null }));
 };
