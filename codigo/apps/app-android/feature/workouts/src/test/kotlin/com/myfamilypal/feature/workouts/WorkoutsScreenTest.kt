@@ -302,6 +302,13 @@ class WorkoutsScreenTest {
     }
 
     @Test
+    fun `(RF-SAU-TREINO-008) C01 Quem montou o plano por dia da semana na tela`() {
+        world.store.plans[MARINA] = plan(MARINA).copy(builtBy = "Equipe My Family Pal")
+        x.plan("Marina")
+        x.seesPart("Por dia da semana · 3 treinos · montado por Equipe My Family Pal · próximo: amanhã 18:00")
+    }
+
+    @Test
     fun `(RF-SAU-TREINO-008) C02 Membro adulto tambem e responsavel na tela`() {
         world.signInAs(MARINA)
         x.plan("Theo")
