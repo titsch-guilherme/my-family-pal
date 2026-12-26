@@ -84,7 +84,7 @@ class Component extends DCLogic {
       id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
     }));
     const keep = (href) => href + (href.indexOf('?') < 0 ? '?' : '&') + 'size=' + size + '&theme=' + theme;
-    const defs = [["preenchido", "Padrão · preenchido (→ código; igual se o e-mail já tiver conta, RN-IDF-SENHA-003)"], ["vazio", "Campos vazios"], ["semAceite", "Termos não aceitos (botão desabilitado)"], ["digitando", "Indicação de tamanho ao digitar (RF-IDF-SENHA-005)"], ["criando", "Criando conta"], ["emailInvalido", "E-mail inválido"], ["senhaCurta", "Senha fora do tamanho (RF-IDF-SENHA-005 C01)"], ["senhaIgualEmail", "Senha igual ao e-mail (C03)"], ["senhaComum", "Senha comum (C04)"], ["limite", "Limite de códigos (RN-IDF-SENHA-008)"], ["erroRede", "Falha de rede"], ["devRestrito", "Ambiente dev · e-mail não convidado (C09)"]];
+    const defs = [["preenchido", "Padrão · preenchido (→ código; igual se o e-mail já tiver conta, RN-IDF-SENHA-003)"], ["vazio", "Campos vazios ao tocar em \"Criar conta\""], ["semAceite", "Termos não aceitos (botão desabilitado)"], ["digitando", "Indicação de tamanho ao digitar (RF-IDF-SENHA-005)"], ["criando", "Criando conta"], ["emailInvalido", "E-mail inválido"], ["senhaCurta", "Senha fora do tamanho (RF-IDF-SENHA-005 C01)"], ["senhaIgualEmail", "Senha igual ao e-mail (C03)"], ["senhaComum", "Senha comum (C04)"], ["limite", "Limite de códigos (RN-IDF-SENHA-008)"], ["erroRede", "Falha de rede"], ["devRestrito", "Ambiente dev · e-mail não convidado (C09)"]];
     const s = st.state || q.get('state') || defs[0][0];
     const v = {
       nomeEmpty: s === 'vazio',
@@ -96,17 +96,17 @@ class Component extends DCLogic {
       emailClass: ((s === 'emailInvalido') || (s === 'vazio')) ? 'mfp-field--error' : '',
       emailInvalid: String((s === 'emailInvalido') || (s === 'vazio')),
       emailHelp: !((s === 'emailInvalido') || (s === 'vazio')),
-      pwLength: s === 'senhaCurta',
+      pwLength: s === 'senhaCurta' || s === 'vazio',
       pwEmail: s === 'senhaIgualEmail',
       pwCommon: s === 'senhaComum',
-      senhaClass: ((s === 'senhaCurta') || (s === 'senhaIgualEmail') || (s === 'senhaComum')) ? 'mfp-field--error' : '',
-      senhaInvalid: String((s === 'senhaCurta') || (s === 'senhaIgualEmail') || (s === 'senhaComum')),
-      senhaHelp: !((s === 'senhaCurta') || (s === 'senhaIgualEmail') || (s === 'senhaComum')),
+      senhaClass: ((s === 'senhaCurta') || (s === 'vazio') || (s === 'senhaIgualEmail') || (s === 'senhaComum')) ? 'mfp-field--error' : '',
+      senhaInvalid: String((s === 'senhaCurta') || (s === 'vazio') || (s === 'senhaIgualEmail') || (s === 'senhaComum')),
+      senhaHelp: !((s === 'senhaCurta') || (s === 'vazio') || (s === 'senhaIgualEmail') || (s === 'senhaComum')),
       tooMany: s === 'limite',
       netError: s === 'erroRede',
       devOnly: s === 'devRestrito',
-      accepted: s !== 'semAceite' && s !== 'vazio',
-      senhaHelpText: s === 'digitando' ? 'De 10 a 64 caracteres · faltam 3' : (s === 'preenchido' ? 'De 10 a 64 caracteres · tamanho certo' : 'De 10 a 64 caracteres. Uma frase fácil de lembrar funciona bem.'),
+      accepted: s !== 'semAceite',
+      senhaHelpText: s === 'digitando' ? 'De 10 a 64 caracteres · faltam 3' : 'De 10 a 64 caracteres · tamanho certo',
       nomeValue: s === 'vazio' ? '' : 'Ana Lima',
       emailValue: s === 'vazio' ? '' : (s === 'emailInvalido' ? 'ana.lima@exemplo' : 'ana.lima@exemplo.com'),
       senhaValue: s === 'vazio' ? '' : (['senhaCurta', 'digitando'].includes(s) ? '•••••••' : (s === 'senhaIgualEmail' ? 'ana.lima@exemplo.com' : '••••••••••••')),
@@ -114,8 +114,8 @@ class Component extends DCLogic {
       mainIdle: !(s === 'criando'),
       mainHref: keep('../CodigoEmail/CodigoEmail.dc.html'),
       signInHref: keep('../LoginComSenha/LoginComSenha.dc.html'),
-      noAccept: s === 'semAceite' || s === 'vazio',
-      hasAccept: !(s === 'semAceite' || s === 'vazio'),
+      noAccept: s === 'semAceite',
+      hasAccept: s !== 'semAceite',
     };
     return Object.assign({
       theme, themes, size, sizes, state: s,

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-SENHA-001
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-email-senha]
 afeta: [servico-identidade-familia, app-android, app-ios, web-app]
-atualizado: 2026-12-20
+atualizado: 2026-12-26
 ---
 
 # RF-IDF-SENHA-001 — Criar conta com e-mail e senha
@@ -20,7 +20,7 @@ Requisito: [RF-IDF-SENHA-001](../../../../01-requisitos-funcionais/01-identidade
 | `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | pronta |
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
-| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
+| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)
 
@@ -34,4 +34,4 @@ Requisito: [RF-IDF-SENHA-001](../../../../01-requisitos-funcionais/01-identidade
 
 ## Design
 
-[CriarConta](../../../../05-design/telas/3-aprovado/identidade-e-familia/CriarConta/README.md) · componentes do design system: Banner, Button, Checkbox, Field, IconButton
+[CriarConta](../../../../05-design/telas/3-aprovado/identidade-e-familia/CriarConta/README.md), [Login](../../../../05-design/telas/3-aprovado/identidade-e-familia/Login/README.md) · componentes do design system: Banner, Button, Checkbox, Field, IconButton

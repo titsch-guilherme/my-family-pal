@@ -5,6 +5,7 @@ import { Avatar, Banner, Button, Card, DangerZone, Dialog, EmptyState, ListItemC
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
 import { isHttpError, retryThrottled } from '@mfp/web-networking';
+import { useCanChangePassword } from '@mfp/web-runtime/react';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link, Navigate, useLocation } from 'react-router';
@@ -16,8 +17,11 @@ type Step = null | 'sign-out' | 'delete' | 'reauth';
 export function ProfilePage() {
   const useCases = useAccountUseCases();
   const session = useSessionProvider();
-  const email = useSession().session?.user.email;
+  const user = useSession().session?.user;
+  const email = user?.email;
+  const canChangePassword = useCanChangePassword() === true;
   const location = useLocation();
+  const passwordChanged = (location.state as { passwordChanged?: boolean } | null)?.passwordChanged === true;
   const context = useQuery({ queryKey: ['account', 'context'], queryFn: ({ signal }) => useCases.myContext({ signal }), retry: retryThrottled });
   const [step, setStep] = useState<Step>(null);
   const [busy, setBusy] = useState(false);
@@ -25,7 +29,7 @@ export function ProfilePage() {
 
   if (context.isPending) return <ProgressBar label={t.start.loading} />;
   if (context.data === null) return <Navigate to={routes.account.terms()} replace />;
-  if (context.data?.family) return <Navigate to={routes.family.member(context.data.family.memberId)} replace />;
+  if (context.data?.family) return <Navigate to={routes.family.member(context.data.family.memberId)} state={location.state} replace />;
   const name = context.data?.displayName ?? '';
 
   const remove = async () => {
@@ -104,7 +108,7 @@ export function ProfilePage() {
               {name} {t.profile.you}
             </span>
             <span className="mfp-text-body-sm mfp-text-secondary" style={{ display: 'block' }}>
-              {t.profile.googleAccount}
+              {user?.hasPassword ? t.profile.passwordAccount : t.profile.googleAccount}
             </span>
           </span>
         </div>
@@ -119,6 +123,7 @@ export function ProfilePage() {
           <dd>{t.profile.familyNone}</dd>
         </dl>
       </Card>
+      {passwordChanged ? <Banner tone="success">{t.password.changed}</Banner> : null}
       {failed ? (
         <Banner tone="danger" role="alert">
           {t.profile.error}
@@ -133,6 +138,11 @@ export function ProfilePage() {
       <Link to={routes.family.preferences()} className={listItemClass()}>
         <ListItemContent title={t.preferences.title} meta={t.preferences.entryMetaNoFamily} chevron />
       </Link>
+      {canChangePassword ? (
+        <Link to={routes.account.changePassword()} className={listItemClass()}>
+          <ListItemContent title={t.password.profileItem} chevron />
+        </Link>
+      ) : null}
       {/* Zona de perigo (RN-IDF-MEMBRO-014, RF-IDF-MEMBRO-008 C03): "Excluir conta" in the last section, with what it deletes */}
       <DangerZone
         title={t.adult.dangerZone}
