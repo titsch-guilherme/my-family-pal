@@ -461,7 +461,7 @@ struct EditEntryPage: View {
         }()
         let measureOptions = measures.map { (id: $0.measureId, name: DiaryFmt.measureOption($0, liquid: food?.liquid ?? false)) }
         let mealOptions = Meal.allCases.map { (id: $0.rawValue, name: DiaryFmt.mealName($0)) }
-        FoodsPage(title: T.diaryEditEntry, large: true, onBack: close) {
+        FoodsPage(title: T.diaryEditEntry, large: true, onBack: close, top: 7) {
             Panel {
                 // The prototype's `h2` and `.sx-note` keep 12 pt between them (`margin-block-end` of the heading).
                 VStack(alignment: .leading, spacing: MfpSpace.s3) {
