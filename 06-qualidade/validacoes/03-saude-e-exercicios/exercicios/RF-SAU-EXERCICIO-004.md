@@ -75,7 +75,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Exercício base não é editável | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E16 | passou |
 | C04 Excluir o único exercício de um treino | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E17 | passou |
 | C04 Excluir o único exercício de um treino | and | mockado | N/A — cenário novo da r40, o app ainda não usa o texto (DIV-2159); pendente | — | — | pendente |
-| C04 Excluir o único exercício de um treino | ios | mockado | N/A — cenário novo da r40, o app ainda não usa o texto (DIV-2159); pendente | — | — | pendente |
+| C04 Excluir o único exercício de um treino | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio004ScreenTests.swift` | Local (swift test, macOS) | E19 | passou |
 | C04 Excluir o único exercício de um treino | web | mockado | N/A — cenário novo da r40, o app ainda não usa o texto (DIV-2159); pendente | — | — | pendente |
 
 ## 2. Execuções
@@ -102,6 +102,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E16 | 2026-12-25 | `347e081e3` | Local Linux (nuvem): JVM, Gradle, com capturas Roborazzi | passou | PR titsch-guilherme/my-family-pal#776; sem a contagem de treinos, "Excluir" avisa do erro em vez de dizer que o exercício não está em nenhum treino (DIV-2019): treinos, metas e design system 821 |
 | E17 | 2026-12-26 | `66b043a24` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#868; o serviço recusa excluir o único exercício de um treino (C04, rodada r40): command-side 324 |
 | E18 | 2026-12-26 | `e9f555219` | Local (swift test, macOS) | passou | branch `claude/editar-exercicio-ios`; editar, duplicar pelo formulário e excluir na página do exercício (DIV-2158): app-ios workouts 311 testes; a jornada 09 ainda não rodou no iPhone |
+| E19 | 2026-12-26 | `5666e3508` | Local (swift test, macOS) | passou | branch `claude/editar-exercicio-ios`, com a main; o texto do C04 (DIV-2159) e o segundo toque em "Excluir" (DIV-2182): app-ios workouts 313 testes; a jornada 09 ainda não rodou no iPhone |
 
 ## 3. RNF verificados junto
 
