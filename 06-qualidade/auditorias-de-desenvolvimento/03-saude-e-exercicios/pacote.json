@@ -4,7 +4,7 @@
   "sha": "6eb8e8ead",
   "itens": {
     "TELA:AvaliacaoCorporal": "4d0d00242650475b",
-    "TELA:BibliotecaExercicios": "58de67c3d1be6f39",
+    "TELA:BibliotecaExercicios": "c8624991c57f8903",
     "TELA:ExecucaoTreino": "7b01c7a73dd195f0",
     "TELA:Objetivos": "e4afdde17756968e",
     "TELA:Progresso": "35fa431d143251b0",
@@ -6883,6 +6883,15 @@
       "sha": "a7fc5fe9c7",
       "de": "594fdb50193ddbe4",
       "para": "7b01c7a73dd195f0"
+    },
+    {
+      "item": "TELA:BibliotecaExercicios",
+      "classe": "mecanica",
+      "ref": "DIV-2070",
+      "em": "2026-12-26T03:45:38",
+      "sha": "6a9418bc95",
+      "de": "58de67c3d1be6f39",
+      "para": "c8624991c57f8903"
     }
   ]
 }

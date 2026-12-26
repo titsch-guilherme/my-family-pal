@@ -782,7 +782,7 @@
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "74642d7f8267e7ab",
+      "hash": "72a2dec65d1f4cec",
       "rfs_hash": {
         "RF-APP-NAV-007": null,
         "RF-SAU-EXECUCAO-013": "923683aba82a0e10",
@@ -983,6 +983,20 @@
           "hash": "74642d7f8267e7ab",
           "hash_anterior": "6ad25502223cb33e",
           "feedback": "correção mecânica (DEC-054: vale a decisão do responsável já registrada (DEC-1320 a DEC-1325)); DIV-1320"
+        },
+        {
+          "rodada": "2026-12-24-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o estado filtro da mesma tela, aprovado",
+          "divergencias": [
+            "DIV-2070"
+          ],
+          "hash": "72a2dec65d1f4cec",
+          "hash_anterior": "74642d7f8267e7ab",
+          "feedback": "correção mecânica (DEC-054: vale o estado filtro da mesma tela, aprovado); DIV-2070"
         }
       ]
     },
