@@ -11,4 +11,5 @@ atualizado: 2026-12-26
 - A conta é a mesma quando o `mfp:uid` ou o `sub` coincide, porque um token antigo pode não ter o `mfp:uid`.
 - Na renovação, só 400 e 401 são recusa. No `InitiateAuth`, o limite de pedidos também vem como 400, com `TooManyRequestsException`.
 - Não provado: a troca com duas contas Google reais, no aparelho.
+- Portão: só falta a jornada Maestro do 01 no Android, na rodada da MMB.
 - Pendente: a mesma troca de conta no iPhone (`Cognito.swift`, `authorize`).
