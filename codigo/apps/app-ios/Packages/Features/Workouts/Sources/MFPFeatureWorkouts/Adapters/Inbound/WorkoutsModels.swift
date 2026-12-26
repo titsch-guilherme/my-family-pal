@@ -230,19 +230,7 @@ public final class TrainingModel {
         do { try await block(); await refresh(); return true } catch { actionError = asWorkoutsError(error); return false }
     }
 
-    /// The change on its way, if any.
-    @ObservationIgnored private var updating: Task<Bool, Never>?
-
-    /// One change of the workout at a time, in the order they were made: one made while another is on its way waits for it
-    /// and starts from its result, instead of being lost or of undoing it (DIV-2105).
-    private func update(_ change: @escaping (inout Workout) -> Void) async -> Bool {
-        let previous = updating
-        let mine = Task { _ = await previous?.value; return await apply(change) }
-        updating = mine
-        return await mine.value
-    }
-
-    private func apply(_ change: (inout Workout) -> Void) async -> Bool {
+    private func update(_ change: (inout Workout) -> Void) async -> Bool {
         guard let d = data, var w = selectedDay?.workout else { return false }
         change(&w)
         let saved = w
@@ -283,9 +271,7 @@ public final class TrainingModel {
         guard items != w.items else { return }
         w.items = items
         state = .ready(d.replacing(w))
-        // Only the order: what another change did to the items stays.
-        let order = Dictionary(items.enumerated().map { ($1.id, $0) }, uniquingKeysWith: { a, _ in a })
-        if !(await update { w in w.items.sort { (order[$0.id] ?? items.count) < (order[$1.id] ?? items.count) } }) { await refresh() }
+        if !(await update { $0.items = items }) { await refresh() }
     }
 
     public func move(itemId: String, before targetId: String) async {
