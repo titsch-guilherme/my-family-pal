@@ -117,24 +117,22 @@ struct RootView: View {
                     }
                     // TabView só como contêiner que mantém cada destino montado e tira os outros do VoiceOver e do toque;
                     // a barra do sistema fica escondida e a navegação é a TabBar/rail próprios do protótipo.
-                    VStack(spacing: 0) {
-                        TabView(selection: $router.selectedTab) {
-                            ForEach(router.available, id: \.self) { d in
-                                destination(d)
-                                    // Toques no destino atual: a raiz rola ao topo e a seção volta à raiz (RF-APP-NAV-003).
-                                    .environment(\.mfpReselections, router.reselections(of: d))
-                                    .environment(\.mfpAboveNavigation, d == router.selectedTab ? above : nil)
-                                    .tag(d)
-                                    .toolbar(.hidden, for: .tabBar)
-                            }
+                    TabView(selection: $router.selectedTab) {
+                        ForEach(router.available, id: \.self) { d in
+                            destination(d)
+                                // Toques no destino atual: a raiz rola ao topo e a seção volta à raiz (RF-APP-NAV-003).
+                                .environment(\.mfpReselections, router.reselections(of: d))
+                                .tag(d)
+                                .toolbar(.hidden, for: .tabBar)
+                                .environment(\.mfpAboveNavigation, d == router.selectedTab ? above : nil)
                         }
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .environment(\.mfpDocks, docks)
-                        .mfpSnackbar(notices, above: docks)
-                        .environment(\.mfpLeadingNavigationWidth, form != .bar ? MfpNavRail.width(expanded: form == .drawer) : 0)
-                        // Beside the rail or the drawer, at the end of the content column; the screens with a dock draw it above it.
-                        if let above, !docks.carriesAboveNavigation { above }
                     }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .environment(\.mfpDocks, docks)
+                    .mfpSnackbar(notices, above: docks)
+                    .environment(\.mfpLeadingNavigationWidth, form != .bar ? MfpNavRail.width(expanded: form == .drawer) : 0)
+                    // Beside the rail or the drawer, at the end of the content column; the screens with a dock draw it above it.
+                    .modifier(BelowContent(bar: docks.carriesAboveNavigation ? nil : above))
                 }
                 // RN-APP-NAV-006: a barra só nas telas raiz e escondida com o teclado aberto. Fica abaixo do conteúdo (não
                 // por cima, como um safeAreaInset, que o TabView não repassa às telas: o botão do rodapé ficava sob a barra).
@@ -320,3 +318,15 @@ struct RootView: View {
 }
 
 private struct InviteItem: Identifiable { let token: String; var id: String { token } }
+
+/// What goes at the end of the content column, under every destination.
+private struct BelowContent: ViewModifier {
+    let bar: AnyView?
+
+    func body(content: Content) -> some View {
+        VStack(spacing: 0) {
+            content
+            if let bar { bar }
+        }
+    }
+}
