@@ -1,0 +1,35 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-26-r40",
+  "gerado_em": "2026-12-26T08:17:34",
+  "exportado_em": "2026-12-26T13:26:37Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado numa mensagem no projeto em 2026-12-26 13:26 UTC (\"R40 aprovado\").",
+  "itens": {
+    "RF:RF-SAU-EXERCICIO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1611cf3fa6848c78",
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-004",
+      "titulo": "Editar e excluir exercício personalizado"
+    },
+    "CAP:exercicios": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7b62b5d33568686e",
+      "tipo": "CAP",
+      "id": "CAP-SAU-EXERCICIO",
+      "titulo": "exercicios"
+    },
+    "CT:RF-SAU-EXERCICIO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "21b9be8577e42d00",
+      "tipo": "CT",
+      "id": "RF-SAU-EXERCICIO-004 · casos de teste",
+      "titulo": "Editar e excluir exercício personalizado"
+    }
+  }
+}

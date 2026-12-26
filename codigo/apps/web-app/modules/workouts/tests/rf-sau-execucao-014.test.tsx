@@ -20,6 +20,7 @@ async function runRest(edit?: Parameters<typeof open>[1]) {
   const endsAt = sessionOf(fake).rest!.endsAt;
   for (const left of [3, 2, 1]) {
     fake.state.household.now = endsAt - left * 1000;
+    await waitFor(() => expect(document.body.textContent).toContain(`0:0${left}`));
     if (fake.device.sound) await waitFor(() => expect(fake.device.pulses).toBe(4 - left));
   }
   fake.state.household.now = endsAt;
@@ -54,9 +55,10 @@ describe('RF-SAU-EXECUCAO-014 (mockado, execução)', () => {
     await waitFor(() => expect(fake.device.sounds.at(-1)).toBe('low:final'));
   });
 
-  it('[RF-SAU-EXECUCAO-014] C04 Som desligado na execução: com o Grave escolhido, nada toca', async () => {
+  it('[RF-SAU-EXECUCAO-014] C04 Som desligado na execução: com o Grave escolhido, nada toca, e o aparelho só vibra', async () => {
     await chooseSound('low');
     const fake = await runRest({ edit: (f) => (f.device.sound = false) });
     expect(fake.device.sounds).toEqual([]);
+    await waitFor(() => expect(fake.device.vibrations).toBe(1));
   });
 });

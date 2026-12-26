@@ -76,10 +76,10 @@ export function createFetchHttpClient(options: FetchHttpClientOptions): Streamin
    * A command the gateway refused for too many requests goes again, with the same `Idempotency-Key`, after each wait: the
    * service never saw it, and the limit is of everybody together (DIV-2125). Reads have the query's own rule.
    */
-  async function inTurn(request: HttpRequest) {
+  async function inTurn(request: HttpRequest, send: () => ReturnType<typeof open>) {
     for (let refusals = 0; ; refusals++) {
       try {
-        return await open(request, JSON_TYPES.join(', '), AbortSignal.timeout(timeoutMs));
+        return await send();
       } catch (error) {
         if (request.idempotencyKey === undefined || !gatewayRefused(error) || !(await waitForTurn(refusals, request.signal))) throw error;
       }
@@ -88,7 +88,7 @@ export function createFetchHttpClient(options: FetchHttpClientOptions): Streamin
 
   return {
     async request<T>(request: HttpRequest): Promise<HttpResponse<T>> {
-      const { response, correlationId } = await inTurn(request);
+      const { response, correlationId } = await inTurn(request, () => open(request, JSON_TYPES.join(', '), AbortSignal.timeout(timeoutMs)));
       const payload = await readBody(response, correlationId);
       return { status: response.status, headers: response.headers, data: payload as T, correlationId };
     },
@@ -101,9 +101,17 @@ export function createFetchHttpClient(options: FetchHttpClientOptions): Streamin
         clearTimeout(timer);
         timer = setTimeout(() => silence.abort(), timeoutMs);
       };
-      wait();
       try {
-        const { response, correlationId } = await open(request, ['text/event-stream', JSON_TYPES[1]].join(', '), silence.signal);
+        const { response, correlationId } = await inTurn(request, async () => {
+          wait();
+          try {
+            return await open(request, ['text/event-stream', JSON_TYPES[1]].join(', '), silence.signal);
+          } catch (error) {
+            // The wait for a new turn is not a silence of the answer.
+            clearTimeout(timer);
+            throw error;
+          }
+        });
         if (!response.body || !(response.headers.get('content-type') ?? '').includes('text/event-stream')) {
           throw new HttpError({ kind: 'invalid-response', status: response.status, correlationId });
         }

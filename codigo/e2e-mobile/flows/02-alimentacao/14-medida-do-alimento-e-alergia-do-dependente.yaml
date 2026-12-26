@@ -1,0 +1,189 @@
+appId: ${APP_ID}
+name: "[RF-ALI-DIARIO-003] 14 medida do alimento e alergia do dependente"
+tags:
+  - 02-alimentacao
+  - and
+  - ios
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 14 — Registrar pela medida do alimento e para quem tem alergia (módulo 02, Android e iPhone). Caixa preta contra
+# dev (ADR-0066): uma conta de teste vazia, com a dependente Lia. A Marina registra 2 bananas médias na refeição que o app
+# escolhe pelo horário, e vê as calorias mudarem com a quantidade. Depois marca a alergia da Lia a amendoim e registra
+# pasta de amendoim para ela: o app avisa e deixa registrar. Nada é simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-DIARIO-003 · C01 Registro com a medida do alimento; C06 Alimento com restrição do membro
+# O Gherkin fala de 8h e de fatias de pão; aqui vale a hora em que a jornada roda e a medida "medium" da banana.
+
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- runFlow: ../../subflows/abrir-familia.yaml
+- runFlow:
+    file: ../../subflows/adicionar-dependente.yaml
+    env:
+      NOME: "Lia"
+- runFlow: ../../subflows/voltar-para-familia.yaml
+- tapOn: "Alimentação"
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 30000
+
+# A refeição do horário vem marcada com "Agora" (as janelas são as do diário).
+- evalScript: "${var d = new Date(); var m = d.getHours() * 60 + d.getMinutes(); output.refeicao = m <= 240 ? 'Lanche da noite' : m <= 660 ? 'Café da manhã' : m <= 840 ? 'Almoço' : m <= 1020 ? 'Lanche da tarde' : m <= 1320 ? 'Jantar' : 'Lanche da noite'}"
+- runFlow: ../../subflows/tocar-no-adicionar-flutuante.yaml
+- extendedWaitUntil:
+    visible: "Adicionar em"
+    timeout: 15000
+- takeScreenshot: ${PLAT}-e2e-02-14-refeicao-do-horario
+- assertVisible:
+    text: "(.*, )?Agora"
+    rightOf: "${output.refeicao}.*"
+- tapOn:
+    text: "${output.refeicao}.*"
+    below: "Adicionar em"
+- extendedWaitUntil:
+    visible: "(Refeição: )?${output.refeicao}"
+    timeout: 15000
+
+# 1 e depois 2 bananas médias: as calorias acompanham a quantidade antes de registrar (DIARIO-003 C01).
+- tapOn: "Buscar alimento ou receita"
+- inputText: "banana"
+- extendedWaitUntil:
+    visible: "Bananas, cruas"
+    timeout: 20000
+- runFlow: ../../subflows/fechar-teclado.yaml
+- scrollUntilVisible:
+    element: "Bananas, cruas"
+    direction: DOWN
+- tapOn: "Bananas, cruas"
+- extendedWaitUntil:
+    visible: "Quanto\\?(, .+)?"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/trocar-quantidade.yaml
+    env:
+      CAMPO: "Quanto\\?"
+      VALOR: "1"
+- tapOn: "Medida.*"
+- extendedWaitUntil:
+    visible: "medium .*118 g.*"
+    timeout: 15000
+- tapOn: "medium .*118 g.*"
+- extendedWaitUntil:
+    visible: "105"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/trocar-quantidade.yaml
+    env:
+      CAMPO: "Quanto\\?"
+      VALOR: "2"
+- extendedWaitUntil:
+    visible: "210"
+    timeout: 10000
+- takeScreenshot: ${PLAT}-e2e-02-14-duas-medias
+- tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: "Bananas, cruas registrado n.*"
+    timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
+- extendedWaitUntil:
+    visible: "Consumido 210 kcal hoje"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: ${output.refeicao}
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: ${output.refeicao}
+      VALOR: "210"
+
+# A alergia da Lia.
+- scrollUntilVisible:
+    element: "Próximo dia"
+    direction: UP
+- scrollUntilVisible:
+    element: "Lia"
+    direction: UP
+- tapOn: "Lia"
+- extendedWaitUntil:
+    visible: "Diário d[ao] Lia.*"
+    timeout: 15000
+- tapOn: "Mais ações"
+- tapOn: "Dieta e alergias"
+- extendedWaitUntil:
+    visible: "Alterar: Alergias e intolerâncias"
+    timeout: 15000
+- tapOn: "Alterar: Alergias e intolerâncias"
+- extendedWaitUntil:
+    visible: "Amendoim"
+    timeout: 15000
+- tapOn: "Amendoim"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Alergia a amendoim"
+    timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000
+
+# A pasta de amendoim avisa, e o registro entra mesmo assim (DIARIO-003 C06).
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Almoço"
+- tapOn: "Buscar alimento ou receita"
+- inputText: "pasta de amendoim"
+- extendedWaitUntil:
+    visible: "Pasta de amendoim, .*"
+    timeout: 20000
+- runFlow: ../../subflows/fechar-teclado.yaml
+- tapOn: "Pasta de amendoim, .*"
+- extendedWaitUntil:
+    visible: "Quanto\\?(, .+)?"
+    timeout: 15000
+- assertVisible: "Contém amendoim(, que está nas alergias de|: atenção à alergia a amendoim de) Lia"
+- takeScreenshot: ${PLAT}-e2e-02-14-aviso-da-alergia
+- tapOn: "Registrar"
+# O app pergunta antes de registrar; o aviso não impede.
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      visible: ".*O aviso não impede.*"
+    commands:
+      - tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: "Pasta de amendoim, .* registrado no almoço\\."
+    timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- assertVisible:
+    text: "Pasta de amendoim, .*"
+    below: "Almoço"
+- takeScreenshot: ${PLAT}-e2e-02-14-registrado-para-a-lia

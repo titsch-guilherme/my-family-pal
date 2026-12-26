@@ -103,7 +103,7 @@ interface DeviceState {
   readonly timer?: ActiveSession['timer'];
   readonly swapped?: ReadonlyArray<SessionExercise['swappedFrom'] | null>;
   /** What changed in each exercise during the session, offered to the workout when saving (RN-SAU-EXECUCAO-006). */
-  readonly changed?: ReadonlyArray<Pick<SessionExercise, 'added' | 'setsChanged' | 'restChanged'>>;
+  readonly changed?: ReadonlyArray<Pick<SessionExercise, 'added' | 'setsChanged' | 'restChanged' | 'extraSet'>>;
   readonly regrouped?: boolean;
 }
 
@@ -310,7 +310,7 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
   const remember = (s: ActiveSession, extra: Partial<DeviceState> = {}) =>
     writeDevice(s.sessionId, {
       revision: s.revision, ...(s.current !== undefined ? { current: s.current } : {}), rest: s.rest ?? null, ...(s.timer ? { timer: s.timer } : {}), swapped: s.exercises.map((e) => e.swappedFrom ?? null),
-      changed: s.exercises.map((e) => ({ ...(e.added ? { added: true } : {}), ...(e.setsChanged ? { setsChanged: true } : {}), ...(e.restChanged ? { restChanged: true } : {}) })),
+      changed: s.exercises.map((e) => ({ ...(e.added ? { added: true } : {}), ...(e.setsChanged ? { setsChanged: true } : {}), ...(e.extraSet ? { extraSet: true } : {}), ...(e.restChanged ? { restChanged: true } : {}) })),
       ...(s.regrouped ? { regrouped: true } : {}),
       ...extra,
     });
