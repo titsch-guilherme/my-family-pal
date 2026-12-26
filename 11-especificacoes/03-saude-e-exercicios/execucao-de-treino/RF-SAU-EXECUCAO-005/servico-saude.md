@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-005-servico-saude
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-005
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 93b0003d0f953ba6
-atualizado: 2026-12-24
+base: b3db11e859722253
+atualizado: 2026-12-26
 ---
 
 # RF-SAU-EXECUCAO-005 · servico-saude — Navegar, trocar, adicionar e pular exercícios durante a sessão
@@ -24,10 +24,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-16-r23 (2026-12-16) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-26-r39 (2026-12-26) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-37 |
 
 **Pronta**, depois de tratar os avisos ⚠️ acima.
 
@@ -48,7 +49,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-EXECUCAO-006` | **Mudanças na hora** (trocar, adicionar, pular, reordenar exercício; adicionar ou remover série; mudar o descanso; criar ou desfazer superset) valem **na hora e só para a sessão**. Ao salvar, duas opções desmarcadas por padrão: "Atualizar o treino com essas mudanças" e "Usar as cargas de hoje como alvo". As duas só aparecem quando há o que levar; mudança de superset e de descanso entra na lista do que muda. Em treino livre, a opção é "Salvar como treino novo". |
+| `RN-SAU-EXECUCAO-006` | **Mudanças na hora** (trocar, adicionar, pular, reordenar exercício; adicionar ou remover série; mudar o descanso; criar ou desfazer superset) valem **na hora e só para a sessão**. Ao salvar, duas opções desmarcadas por padrão: "Atualizar o treino com essas mudanças" e "Usar as cargas de hoje como alvo". As duas só aparecem quando há o que levar; mudança de superset e de descanso entra na lista do que muda. Em treino livre, a opção é "Salvar como treino novo". **Trocar com séries já feitas** não apaga nem passa séries ao exercício novo, porque o histórico, a carga e os recordes são de cada exercício: o antigo fica na sessão só com as séries feitas, conta como feito, e o novo entra logo depois com as que faltam, com o valor da última sessão ou o padrão (12 repetições ou 60 s). Ao atualizar o treino, o novo toma o lugar do antigo, com o número de séries que o treino tinha. Sem série feita, o novo só toma o lugar do antigo (SAU-P-37). Se todas as séries estavam feitas, o novo entra com 1. Trocar de volta para o antigo, sem série feita no novo, junta os dois de novo. O antigo que ficou não aceita adicionar série, pular nem trocar, e sai do superset: não conta no limite de 4 nem na soma do descanso (`RN-SAU-TREINO-013`). **Pular vale só para o dia:** ao atualizar o treino, o exercício pulado continua nele (DEC-566). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/regras-de-negocio/README.md).
 
@@ -69,6 +70,10 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C06 Exercício com registro e não concluído | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-005.test.ts` |
 | C07 Mudar o superset na sessão | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-005.test.ts` |
 | C08 Ver o detalhe do exercício | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-005.test.ts` |
+| C09 Trocar com séries já feitas | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-005.test.ts` |
+| C10 Trocar com todas as séries feitas | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-005.test.ts` |
+| C11 Voltar ao exercício trocado | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-005.test.ts` |
+| C12 Exercício trocado que ficou na sessão | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-005.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-EXECUCAO-005] <título do cenário>`, para `grep -r RF-SAU-EXECUCAO-005 codigo/` achar todos.
 
@@ -88,13 +93,17 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Adicionar exercício na hora` | `c453e6a012e31502` |
 | Cenário | `Deslizar entre exercícios` | `75ae0813fde8a34b` |
 | Cenário | `Exercício com registro e não concluído` | `e41b8386af8a975a` |
+| Cenário | `Exercício trocado que ficou na sessão` | `5345fe234080fd41` |
 | Cenário | `Ir para outro exercício` | `502eb6abeab6167e` |
 | Cenário | `Mudar o superset na sessão` | `64668f9a523f4534` |
 | Cenário | `Pular exercício` | `a52fe29ab2332601` |
+| Cenário | `Trocar com séries já feitas` | `79a8dfec035c39d0` |
+| Cenário | `Trocar com todas as séries feitas` | `e445a7a0bcd1b9de` |
 | Cenário | `Trocar na hora` | `bf023e9f50a8b423` |
 | Cenário | `Ver o detalhe do exercício` | `ebe3a1b57aac84c5` |
-| RN | `RN-SAU-EXECUCAO-006` | `7d9bb3ead426ed4d` |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `dd2b310f53b78514` |
+| Cenário | `Voltar ao exercício trocado` | `8bd2b1172d123704` |
+| RN | `RN-SAU-EXECUCAO-006` | `39b6ba4396569e47` |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `7c1d716116f52b02` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -112,3 +121,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada; status implementada → a atualizar | Cenário `Deslizar entre exercícios` (novo); Cenário `Exercício com registro e não concluído` (novo); Cenário `Mudar o superset na sessão` (novo); Cenário `Pular exercício` (8e6bf54a→a52fe29a); Cenário `Ver o detalhe do exercício` (novo); RF `RF-SAU-EXECUCAO-005` (bba4fbf0→915f8b12); RN `RN-SAU-EXECUCAO-006` (2e982da6→7d9bb3ea) |
 | 2026-12-17 | base alterada | Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` (9cb2d868→fb45a089) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` (fb45a089→dd2b310f) |
+| 2026-12-26 | base alterada | Cenário `Exercício trocado que ficou na sessão` (novo); Cenário `Trocar com séries já feitas` (novo); Cenário `Trocar com todas as séries feitas` (novo); Cenário `Voltar ao exercício trocado` (novo); Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` (dd2b310f→7c1d7161); RN `RN-SAU-EXECUCAO-006` (7d9bb3ea→39b6ba43) |
+| 2026-12-26 | status a atualizar → implementada |  |

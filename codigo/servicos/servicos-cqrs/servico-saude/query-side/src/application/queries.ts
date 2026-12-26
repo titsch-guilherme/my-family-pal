@@ -109,6 +109,8 @@ const sessionExerciseView = (e: SessionExercise) => ({
   supersetGroup: e.supersetGroup,
   ...(e.note ? { note: e.note } : {}),
   ...(e.skipped ? { skipped: true } : {}),
+  ...(e.replacesExerciseId !== undefined ? { replacesExerciseId: e.replacesExerciseId } : {}),
+  ...(e.replaced ? { replaced: true } : {}),
 });
 
 /**

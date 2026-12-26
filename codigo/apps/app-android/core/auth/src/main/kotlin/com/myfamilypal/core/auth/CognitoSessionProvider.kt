@@ -78,8 +78,22 @@ class CognitoSessionProvider(
         val response = runCatching {
             endpoint.token(mapOf("grant_type" to "authorization_code", "code" to code, "redirect_uri" to config.redirectUri, "code_verifier" to verifier))
         }.getOrElse { return if (it is AccountBlockedException) refuseBlocked() else SignInOutcome.Failed } ?: return SignInOutcome.Failed
-        mutex.withLock { apply(response, previousRefresh = null) }
-        return SignInOutcome.Success
+        val accepted = mutex.withLock {
+            (!reauthenticate || isCurrentAccount(response.accessToken)).also { if (it) apply(response, previousRefresh = null) }
+        }
+        if (accepted) return SignInOutcome.Success
+        response.refreshToken?.let { endpoint.revoke(it) }
+        return SignInOutcome.Failed
+    }
+
+    /**
+     * DIV-2140: the reauthentication proves who is signed in, so the tokens of another account are refused. Taking them
+     * would switch the session under the open screen, and "Excluir conta" would delete the other account.
+     * `sub` also counts: an old token may not carry `mfp:uid` yet.
+     */
+    private fun isCurrentAccount(accessToken: String): Boolean {
+        val current = tokens?.accessToken ?: return true
+        return Claims.session(current).userId == Claims.session(accessToken).userId || Claims.subject(current) == Claims.subject(accessToken)
     }
 
     /** RF-IDF-TESTE-002: same session and claims as the Google sign-in; one outcome for every refusal. */
@@ -99,7 +113,7 @@ class CognitoSessionProvider(
             if (current.viaApi) (passwords ?: return@withLock clear()).refresh(refresh)
             else endpoint.token(mapOf("grant_type" to "refresh_token", "refresh_token" to refresh))
         }
-            // No network: keeps the session, the call fails and can be retried.
+            // No network or Cognito unavailable (DIV-2142): keeps the session, the call fails and can be retried.
             .getOrElse { return@withLock if (it is AccountBlockedException) clear(blocked = true) else null }
             ?: return@withLock clear() // refresh refused: session ended
         apply(response, previousRefresh = refresh, viaApi = current.viaApi).accessToken
