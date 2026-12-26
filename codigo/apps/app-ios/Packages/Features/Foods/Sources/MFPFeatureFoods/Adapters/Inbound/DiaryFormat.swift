@@ -83,35 +83,14 @@ enum DiaryFmt {
         return clock(hour: cal.component(.hour, from: date), minute: cal.component(.minute, from: date))
     }
 
-    /// Plural of a measure name in pt-BR or en-US ("fatia" → "fatias", "porção" → "porções"); compound names stay.
-    private static func plural(_ name: String) -> String {
-        if name.contains(" ") { return name }
-        if !Fmt.pt { return name.hasSuffix("s") ? name : name + "s" }
-        if name.hasSuffix("ão") { return String(name.dropLast(2)) + "ões" }
-        if name.hasSuffix("s") { return name }
-        if name.hasSuffix("r") || name.hasSuffix("z") { return name + "es" }
-        if name.hasSuffix("l") { return String(name.dropLast()) + "is" }
-        return name + "s"
-    }
-
-    /// The language decides where the plural starts: 2 in pt-BR ("1,5 porção", RF-ALI-DIARIO-005 C01; DIV-215), anything
-    /// but 1 in en-US ("1.5 servings"), as the CLDR rules the web reads with `Intl.PluralRules`.
-    static func isPlural(_ quantity: Double) -> Bool { Fmt.pt ? quantity >= 2 : quantity != 1 }
+    static func isPlural(_ quantity: Double) -> Bool { MeasureText.isPlural(quantity, pt: Fmt.pt) }
 
     /// Name of the measure of an entry: the custom name, a kind ("fatia") or a universal one ("g", "xícara").
     static func measureLabel(_ measureName: String?, _ quantity: Double?) -> String {
         guard let measureName, !measureName.isEmpty else { return "" }
-        let many = quantity.map(Self.isPlural) ?? false
-        if measureName == "serving" { return many ? Fmt.lower(T.nutritionServings) : T.nutritionServing }
-        if let kind = NutritionNames.measureKinds.first(where: { $0.id == measureName }) {
-            let name = Fmt.lower(kind.name(Fmt.pt))
-            return many ? plural(name) : name
-        }
-        if let u = NutritionNames.universalMeasures.first(where: { $0.id == measureName }) {
-            if let plain = FoodUnits.plainBase(u.id) { return FoodUnits.label(plain) }
-            return Fmt.lower(u.name(Fmt.pt))
-        }
-        return measureName
+        if measureName == "serving" { return quantity.map(isPlural) ?? false ? Fmt.lower(T.nutritionServings) : T.nutritionServing }
+        if let plain = FoodUnits.plainBase(measureName) { return FoodUnits.label(plain) }
+        return MeasureText.label(measureName, quantity: quantity ?? 1, pt: Fmt.pt)
     }
 
     /// "2 fatias · 100 g", "1 porção · do cardápio", "80 g"; nothing for quick calories.
@@ -155,10 +134,20 @@ enum DiaryFmt {
     }
 
     /// "1,25 porção" of the menu strip and the Snackbar.
-    static func plannedPortion(_ portion: Double) -> String { "\(Fmt.num(portion, 2)) \(measureLabel("serving", portion))" }
+    /// A food of the menu shows its servings in its default measure: "2 xícaras", "150 g" (RF-ALI-ALIMENTO-019).
+    static func plannedPortion(_ portion: Double, _ serving: FoodServing? = nil) -> String {
+        quantityText(FoodRules.round2(portion * (serving?.quantity ?? 1)), serving?.measureName ?? "serving")
+    }
+
+    /// The measure of a planned item: "porção", "xícara" or "porção (150 g)".
+    static func plannedUnit(_ serving: FoodServing?) -> String {
+        guard let serving else { return T.nutritionServing }
+        return serving.quantity == 1 && FoodUnits.plainBase(serving.measureName) == nil
+            ? measureLabel(serving.measureName, 1) : "\(T.nutritionServing) (\(plannedPortion(1, serving)))"
+    }
 
     /// "1,5 porções · Planejado" of a planned meal on a future day.
-    static func plannedMeta(_ portion: Double) -> String { "\(plannedPortion(portion)) · \(T.diaryPlanned)" }
+    static func plannedMeta(_ portion: Double, _ serving: FoodServing? = nil) -> String { "\(plannedPortion(portion, serving)) · \(T.diaryPlanned)" }
 
     struct SummaryNumbers: Equatable { let target: Double?, consumed: Double, remaining: Double?, over: Bool }
 

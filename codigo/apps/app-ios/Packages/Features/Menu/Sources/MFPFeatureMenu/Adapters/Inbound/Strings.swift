@@ -67,6 +67,8 @@ enum T {
     static var menuStatusDraft: String { pick("Rascunho", "Draft") }
     static var menuCoverageToday: String { pick("Cobertura das metas hoje", "Target coverage today") }
     static func menuCoveragePercent(_ percent: String) -> String { pick("\(percent)% da meta", "\(percent)% of target") }
+    static var menuTargetMet: String { pick("Meta atendida", "Target met") }
+    static var menuMacroMet: String { pick("Atendido", "Met") }
     static func menuMemberCoverage(_ name: String, _ percent: String) -> String { pick("\(name): \(percent)% da meta", "\(name): \(percent)% of target") }
     static var menuNoTarget: String { pick("sem meta", "no target") }
     static func menuNoTargetNote(_ name: String) -> String { pick("\(name): sem meta, sem cobertura. Cada adulto vê a cobertura de todos os membros.", "\(name): no target, no coverage. Every adult sees the coverage of all members.") }
@@ -112,6 +114,8 @@ enum T {
     static var menuRepeatThisWeek: String { pick("Repetir esta semana", "Repeat this week") }
     static var nutritionUnitOz: String { pick("oz", "oz") }
     static var nutritionUnitFlOz: String { pick("fl oz", "fl oz") }
+    static var nutritionOunces: String { pick("onças", "ounces") }
+    static var nutritionFluidOunces: String { pick("onças fluidas", "fluid ounces") }
     static var nutritionServing: String { pick("porção", "serving") }
     static var nutritionServings: String { pick("porções", "servings") }
     static func menuProteinCoverage(_ percent: String) -> String { pick("Prot. \(percent)%", "Prot. \(percent)%") }
@@ -191,12 +195,21 @@ enum T {
     static func menuMacroBarLabel(_ protein: String, _ carbs: String, _ fat: String) -> String { pick("Proteína \(protein)%, carboidrato \(carbs)%, gordura \(fat)%", "Protein \(protein)%, carbs \(carbs)%, fat \(fat)%") }
     static func menuDayIsToday(_ day: String) -> String { pick("\(day) · hoje", "\(day) · today") }
     static func menuWeekLine(_ range: String, _ status: String) -> String { pick("\(range) · \(status)", "\(range) · \(status)") }
+    static func menuFoodPerServing(_ portion: String, _ kcal: String) -> String { pick("\(portion) por porção · \(kcal) kcal", "\(portion) per serving · \(kcal) kcal") }
     static var menuCloseWarning: String { pick("Fechar aviso", "Close warning") }
     static func menuMoreWarnings(_ count: String) -> String { pick("Mais \(count) avisos", "\(count) more warnings") }
     static var menuOneMoreWarning: String { pick("Mais 1 aviso", "1 more warning") }
     static var menuFewerWarnings: String { pick("Mostrar menos", "Show less") }
     static func menuServingChip(_ name: String, _ count: String, _ unit: String) -> String { pick("\(name), \(count) \(unit)", "\(name), \(count) \(unit)") }
     static func menuWeekOf(_ range: String) -> String { pick("Semana de \(range)", "Week of \(range)") }
+    static var menuFlexibleIngredients: String { pick("Ingredientes flexíveis", "Flexible ingredients") }
+    static func menuFlexibleHint(_ unit: String) -> String { pick("Em \(unit), ajustados à meta de cada um. Mudar aqui recalcula a cobertura do dia.", "In \(unit), adjusted to each person's target. Changing them here recalculates the day's coverage.") }
+    static func menuFlexibleInRecipe(_ amount: String) -> String { pick("Na receita: \(amount) por porção", "In the recipe: \(amount) per serving") }
+    static func menuFlexibleTotal(_ amount: String) -> String { pick("Preparar \(amount) no total", "Prepare \(amount) in total") }
+    static func menuFlexibleFor(_ food: String, _ member: String, _ unit: String) -> String { pick("\(food) para \(member), em \(unit)", "\(food) for \(member), in \(unit)") }
+    static var menuFlexibleInvalid: String { pick("Informe uma quantidade, como 60.", "Enter an amount, such as 60.") }
+    static func menuOwnAmounts(_ amounts: String) -> String { pick("Para você: \(amounts)", "For you: \(amounts)") }
+    static func menuAmountOfFood(_ amount: String, _ food: String) -> String { pick("\(amount) de \(food)", "\(amount) of \(food)") }
     static var shoppingTitle: String { pick("Lista de compras", "Shopping list") }
     static var shoppingViewList: String { pick("Ver lista", "View list") }
     static var shoppingViewMenu: String { pick("Ver cardápio", "View menu") }

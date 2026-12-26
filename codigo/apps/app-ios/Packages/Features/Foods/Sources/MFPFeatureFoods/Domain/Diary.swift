@@ -136,11 +136,19 @@ public struct MealSummary: Equatable, Sendable {
     }
 }
 
+/// One serving of a food of the menu, in its default measure: 1 "cup", 100 "gram".
+public struct FoodServing: Equatable, Sendable, Codable {
+    public let quantity: Double, measureName: String
+    public init(_ quantity: Double, _ measureName: String) { self.quantity = quantity; self.measureName = measureName }
+}
+
 /// Meal of the approved menu, with the member's portion (not an entry).
 public struct PlannedMeal: Equatable, Sendable, Codable {
     public let meal: Meal, recipeId: String, recipeName: String, portion: Double, kcal: Double
-    public init(meal: Meal, recipeId: String, recipeName: String, portion: Double, kcal: Double) {
-        self.meal = meal; self.recipeId = recipeId; self.recipeName = recipeName; self.portion = portion; self.kcal = kcal
+    /// Only in a food (RF-ALI-ALIMENTO-019), whose id is in `recipeId`: what one serving is.
+    public let serving: FoodServing?
+    public init(meal: Meal, recipeId: String, recipeName: String, portion: Double, kcal: Double, serving: FoodServing? = nil) {
+        self.meal = meal; self.recipeId = recipeId; self.recipeName = recipeName; self.portion = portion; self.kcal = kcal; self.serving = serving
     }
 }
 
@@ -218,11 +226,25 @@ public struct MemberTargets: Equatable, Sendable {
     /// Weight used by the suggested target in force and the latest weight record (RF-ALI-MACRO-012), and the target of
     /// the active weight goal, for the note of a suggested target ("a partir do objetivo").
     public let suggestionWeightKg: Double?, currentWeightKg: Double?, weightGoalTargetKg: Double?
+    /// Eaten every day outside the menu's meals, which the menu takes off the target (RN-ALI-MACRO-017).
+    public let dailyFoods: [DailyFood]
     public init(targets: Targets?, staleSuggestion: Bool, history: [TargetsHistoryItem] = [], suggestionWeightKg: Double? = nil,
-                currentWeightKg: Double? = nil, weightGoalTargetKg: Double? = nil) {
+                currentWeightKg: Double? = nil, weightGoalTargetKg: Double? = nil, dailyFoods: [DailyFood] = []) {
+        self.dailyFoods = dailyFoods
         self.targets = targets; self.staleSuggestion = staleSuggestion; self.history = history
         self.suggestionWeightKg = suggestionWeightKg; self.currentWeightKg = currentWeightKg; self.weightGoalTargetKg = weightGoalTargetKg
     }
+}
+
+/// A food of the day to day of a member (RF-ALI-MACRO-013); each food appears once.
+public struct DailyFood: Equatable, Sendable, Identifiable {
+    public let food: FoodIngredient, composite: Bool
+    public var id: String { food.foodId }
+    public init(food: FoodIngredient, composite: Bool) { self.food = food; self.composite = composite }
+}
+
+extension [DailyFood] {
+    public var kcal: Double { reduce(0) { $0 + $1.food.values.kcal } }
 }
 
 // MARK: - Suggested target (RF-ALI-MACRO-010, DEC-744)

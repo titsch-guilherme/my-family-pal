@@ -36,6 +36,10 @@ public struct MenuUseCases: Sendable {
         try await gateway.dismissWarnings(familyId: ctx.familyId, menuId: menuId, codes: codes)
     }
     public func recipe(_ ctx: MenuContext, _ recipeId: String) async throws -> RecipeInfo { try await gateway.recipe(familyId: ctx.familyId, recipeId: recipeId) }
+    /// What the meal has: the recipe, or the food the family marked for it (RF-ALI-ALIMENTO-019).
+    public func dish(_ ctx: MenuContext, _ meal: MenuMeal) async throws -> RecipeInfo {
+        meal.serving == nil ? try await recipe(ctx, meal.recipeId) : try await gateway.food(familyId: ctx.familyId, foodId: meal.recipeId)
+    }
 
     /// Restrictions of every member; one that fails to load is left out (the warnings are a help, not a gate).
     public func restrictions(_ ctx: MenuContext) async -> [MemberRestrictions] {
@@ -46,22 +50,23 @@ public struct MenuUseCases: Sendable {
         return out
     }
 
-    /// Saves the recipe swap and the servings that changed; nothing to save is a success.
-    public func saveMeal(_ ctx: MenuContext, menuId: String, meal: MenuMeal, recipeId: String, servings: [String: Double]) async throws {
+    /// Saves the recipe swap, the servings and the amounts that changed; nothing to save is a success.
+    public func saveMeal(_ ctx: MenuContext, menuId: String, meal: MenuMeal, recipeId: String, servings: [String: Double],
+                         amounts: [IngredientAmount] = []) async throws {
         let changed = ctx.members.compactMap { m -> ServingChange? in
             guard let s = servings[m.memberId], s != MenuRules.servingOf(meal, m.memberId) else { return nil }
             return ServingChange(m.memberId, s)
         }
         let swap = recipeId != meal.recipeId ? recipeId : nil
-        if swap == nil && changed.isEmpty { return }
-        try await gateway.updateMeal(familyId: ctx.familyId, menuId: menuId, slot: Slot(meal.date, meal.meal), recipeId: swap, servings: changed)
+        if swap == nil && changed.isEmpty && amounts.isEmpty { return }
+        try await gateway.updateMeal(familyId: ctx.familyId, menuId: menuId, slot: Slot(meal.date, meal.meal), recipeId: swap, servings: changed, amounts: amounts)
     }
 
     public func clearMeal(_ ctx: MenuContext, menuId: String, meal: MenuMeal) async throws {
-        try await gateway.updateMeal(familyId: ctx.familyId, menuId: menuId, slot: Slot(meal.date, meal.meal), recipeId: nil, servings: [])
+        try await gateway.updateMeal(familyId: ctx.familyId, menuId: menuId, slot: Slot(meal.date, meal.meal), recipeId: nil, servings: [], amounts: [])
     }
 
-    public func repeatMeal(_ ctx: MenuContext, menuId: String, meal: MenuMeal, dates: [MenuDay]) async throws {
-        try await gateway.duplicateMeal(familyId: ctx.familyId, menuId: menuId, from: Slot(meal.date, meal.meal), to: dates.map { Slot($0, meal.meal) })
+    public func repeatMeal(_ ctx: MenuContext, menuId: String, meal: MenuMeal, into: Meal, dates: [MenuDay]) async throws {
+        try await gateway.duplicateMeal(familyId: ctx.familyId, menuId: menuId, from: Slot(meal.date, meal.meal), to: dates.map { Slot($0, into) })
     }
 }

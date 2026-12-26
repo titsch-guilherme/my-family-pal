@@ -121,6 +121,13 @@
     },
     {
       "componente": "app-ios",
+      "nome": "core-simulador",
+      "pasta": "codigo/apps/app-ios",
+      "requer": "xcrun",
+      "comando": "MFP_SNAPSHOT_PACKAGES=Core scripts/snapshots.sh {saida_dir} {saida}"
+    },
+    {
+      "componente": "app-ios",
       "nome": "family",
       "pasta": "codigo/apps/app-ios/Packages/Features/Family",
       "requer": "xcrun",

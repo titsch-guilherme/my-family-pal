@@ -578,7 +578,10 @@ public final class MemberModel: FamilyActionModel {
     public func leave() async -> Bool {
         guard let c = content else { return false }
         let ok = await act { try await useCases.leaveFamily(c.data.viewer.familyId) } != nil
-        if ok { flash.familyLeft(c.data.viewer.familyId, name: c.data.family.name); noFamily = true }
+        if ok {
+            await env?.cache.removeAll()  // what the device has is of the family just left, the shopping list too
+            flash.familyLeft(c.data.viewer.familyId, name: c.data.family.name); noFamily = true
+        }
         return ok
     }
 
@@ -848,12 +851,14 @@ public final class InviteModel: FamilyActionModel {
     private let session: any SessionProvider
     public private(set) var state: State = .loading
     public private(set) var accepted = false
+    private let cache: (any CacheStore)?
     private var mustSwitch = false
     private var autoAccept = false
 
-    init(token: String, useCases: FamilyUseCases, flash: FamilyFlash, session: any SessionProvider) {
+    init(token: String, useCases: FamilyUseCases, flash: FamilyFlash, session: any SessionProvider, cache: (any CacheStore)? = nil) {
         self.token = token
         self.session = session
+        self.cache = cache
         super.init(useCases: useCases, flash: flash)
     }
 
@@ -892,14 +897,18 @@ public final class InviteModel: FamilyActionModel {
     public func accept() async {
         var registered = true
         if case let .ready(_, r) = state { registered = r }
-        if await act({ try await useCases.acceptInvite(token: token, registerFirst: !registered) }, handle: handle) != nil { accepted = true }
+        if await act({ try await useCases.acceptInvite(token: token, registerFirst: !registered) }, handle: handle) != nil { await entered() }
     }
 
     public func switchAndAccept() async {
         guard case .otherFamily = state else { return }
-        if await act({ try await useCases.switchFamilyAndAccept(token: token) }, handle: handle) != nil {
-            accepted = true
-        }
+        if await act({ try await useCases.switchFamilyAndAccept(token: token) }, handle: handle) != nil { await entered() }
+    }
+
+    /// What the device has is of the family before this one, the shopping list too (also when someone else took the person out).
+    private func entered() async {
+        await cache?.removeAll()
+        accepted = true
     }
 
     private func handle(_ error: FamilyError) -> Bool {

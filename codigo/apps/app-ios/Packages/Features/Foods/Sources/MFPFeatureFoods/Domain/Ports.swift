@@ -33,6 +33,11 @@ public protocol FoodsGateway: Sendable {
     func deleteFood(familyId: String, foodId: String) async throws
     func addFoodMeasure(familyId: String, foodId: String, measure: NewMeasure) async throws
     func setFoodAllergens(familyId: String, foodId: String, allergens: [String], notForDiets: [String]) async throws
+    /// CMD-CreateCompositeFood, CMD-UpdateCompositeFood: a food made of others (RF-ALI-ALIMENTO-018).
+    func createCompositeFood(familyId: String, input: CompositeFoodInput) async throws -> String
+    func updateCompositeFood(familyId: String, foodId: String, input: CompositeFoodInput) async throws
+    /// CMD-SetFoodMenuMeals: a family or base food; the base one stays uncopied (RF-ALI-ALIMENTO-019).
+    func setFoodMenuMeals(familyId: String, foodId: String, meals: [Meal]) async throws
 
     // Diary, targets and restrictions of a member (RF-ALI-DIARIO-*, RF-ALI-MACRO-*, RF-ALI-RESTRICAO-*)
     func diary(familyId: String, memberId: String, date: DiaryDay) async throws -> FoodDiary
@@ -51,6 +56,8 @@ public protocol FoodsGateway: Sendable {
     func targets(familyId: String, memberId: String, includeHistory: Bool) async throws -> MemberTargets
     func setTargets(familyId: String, memberId: String, targets: TargetsInput) async throws
     func deleteTargets(familyId: String, memberId: String) async throws
+    /// RF-ALI-MACRO-013: how much of the food the member eats every day; nil takes it out of the list.
+    func setDailyFood(familyId: String, memberId: String, foodId: String, measureId: String, quantity: Double?) async throws
     /// QRY-CalculateSuggestedMacroTargets (RF-ALI-MACRO-010): an adult's suggestion; never a dependent's.
     func suggestTargets(familyId: String, memberId: String, params: SuggestionParams) async throws -> Suggestion
     /// The saved name of the active weight goal, from the health area's goal query (nil without one).

@@ -1,5 +1,6 @@
 import Foundation
 import MFPCommon
+import MFPNavigation
 
 // Words and numbers of the menu screens in the app language (RNF-I18N-001): meal and day names, the week range, servings,
 // the macro bar and the service's warning codes (DEC-104), as the web-app's menu `format.ts` and the Android `MenuFormat`.
@@ -83,6 +84,40 @@ enum MFmt {
         }
     }
 
+    /// Amount of a flexible ingredient without its unit, as its field shows it: "46", or "1,6" in oz. Without the thousands
+    /// separator, which the field would read back as a decimal ("1.250" as 1,25).
+    static func ingredientQuantity(_ value: Double, liquid: Bool, units: UnitChoice = UnitsInUse.shared.units) -> String {
+        let us = units.food == .us
+        let shown = us ? UnitConversion.shown(value, liquid ? .floz : .oz) : value.rounded()
+        return shown.formatted(.number.precision(.fractionLength(0...(us ? 1 : 0))).grouping(.never).locale(locale))
+    }
+
+    /// What was typed in the field, kept in g or mL.
+    static func storedIngredient(_ typed: Double, liquid: Bool, units: UnitChoice = UnitsInUse.shared.units) -> Double {
+        units.food == .us ? UnitConversion.toSi(typed, liquid ? .floz : .oz) : typed
+    }
+
+    /// "46 g", "1,6 oz".
+    static func ingredientAmount(_ value: Double, liquid: Bool, units: UnitChoice = UnitsInUse.shared.units) -> String {
+        let unit = units.food == .us ? (liquid ? T.nutritionUnitFlOz : T.nutritionUnitOz) : (liquid ? "mL" : "g")
+        return "\(ingredientQuantity(value, liquid: liquid, units: units)) \(unit)"
+    }
+
+    /// "gramas", "mililitros", "onças".
+    static func ingredientUnitName(liquid: Bool, units: UnitChoice = UnitsInUse.shared.units) -> String {
+        if units.food == .us { return liquid ? T.nutritionFluidOunces : T.nutritionOunces }
+        return lower(NutritionNames.universalMeasures.first { $0.id == (liquid ? "milliliter" : "gram") }?.name(pt) ?? (liquid ? "mL" : "g"))
+    }
+
+    /// RN-ALI-CARDAPIO-018: "Para você: 60 g de arroz branco cru", only what differs from the recipe; nil without any.
+    static func ownAmounts(_ ingredients: [FlexibleIngredient], _ memberId: String) -> String? {
+        let own = ingredients.compactMap { i -> String? in
+            guard let mine = i.members.first(where: { $0.memberId == memberId }), mine.adjusted else { return nil }
+            return T.menuAmountOfFood(ingredientAmount(mine.amount, liquid: i.liquid), i.name.prefix(1).lowercased(with: locale) + i.name.dropFirst())
+        }
+        return own.isEmpty ? nil : T.menuOwnAmounts(listText(own))
+    }
+
     static func servingText(_ servings: Double) -> String { num(servings) }
     /// Portuguese takes the plural from 2 on ("1,5 porção"); English, for anything but 1 (DIV-215, as the web-app).
     static func servingUnit(_ servings: Double) -> String { (pt ? servings < 2 : servings == 1) ? T.nutritionServing : T.nutritionServings }
@@ -105,6 +140,22 @@ enum MFmt {
         default: T.nutritionCalories
         }
         return lower(name)
+    }
+
+    /// "234 kcal por porção", or "1 xícara por porção · 90 kcal" of a food (RF-ALI-ALIMENTO-019).
+    static func perServing(_ meal: MenuMeal) -> String {
+        guard let s = meal.serving else { return T.nutritionKcalPerServing(kcal(meal.perServing.kcal)) }
+        return T.menuFoodPerServing(foodPortion(s), kcal(meal.perServing.kcal))
+    }
+
+    /// One serving of a food: "1 xícara", "2 fatias", "100 g", or "3,5 oz" in the units of the preferences.
+    static func foodPortion(_ s: FoodServing, units: UnitChoice = UnitsInUse.shared.units) -> String {
+        if s.measureName == "gram" || s.measureName == "milliliter" {
+            let liquid = s.measureName == "milliliter"
+            if units.food == .us { return "\(num(UnitConversion.shown(s.quantity, liquid ? .floz : .oz))) \(liquid ? T.nutritionUnitFlOz : T.nutritionUnitOz)" }
+            return "\(num(s.quantity)) \(liquid ? "mL" : "g")"
+        }
+        return "\(num(s.quantity)) \(MeasureText.label(s.measureName, quantity: s.quantity, pt: pt))"
     }
 
     static func allergenName(_ id: String) -> String { lower(NutritionNames.allergens.nameOf(id, pt)) }

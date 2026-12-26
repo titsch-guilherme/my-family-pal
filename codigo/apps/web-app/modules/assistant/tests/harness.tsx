@@ -85,10 +85,10 @@ export class FakeDevice implements WorkoutDevice {
   time = Date.parse('2026-12-08T12:31:20.000Z');
   awake = 0;
   pulses = 0;
-  vibrations = 0;
+  restEnds = 0;
   now = () => this.time;
   pulse = () => void (this.pulses += 1);
-  vibrate = () => void (this.vibrations += 1);
+  restComplete = () => void (this.restEnds += 1);
   keepAwake = () => {
     this.awake += 1;
     return () => void (this.awake -= 1);

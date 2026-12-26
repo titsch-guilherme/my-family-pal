@@ -69,12 +69,9 @@ struct UnbalancedSplit: View {
         func row(_ kind: MfpMacroBar.Kind, _ label: String, _ v: Int) -> MfpMacroSplitRow {
             MfpMacroSplitRow(kind, label: label, percent: Int((Double(v) * 100 / Double(sum)).rounded()), percentText: Fmt.percent(v), amount: "")
         }
-        return ZStack(alignment: .leading) {
-            MfpMacroSplit([row(.carbs, T.nutritionCarbs, split.carbs), row(.protein, T.nutritionProtein, split.protein), row(.fat, T.nutritionFat, split.fat)],
-                          label: "\(Fmt.percent(sum)). \(T.nutritionSplitLabel(String(split.carbs), String(split.protein), String(split.fat)))")
-            Text(Fmt.percent(sum)).font(MfpFont.sans(15, .headline, .bold)).foregroundStyle(MfpColor.textPrimary)
-                .frame(width: 96, height: 96).accessibilityHidden(true)
-        }
+        return MfpMacroSplit([row(.carbs, T.nutritionCarbs, split.carbs), row(.protein, T.nutritionProtein, split.protein), row(.fat, T.nutritionFat, split.fat)],
+                             label: "\(Fmt.percent(sum)). \(T.nutritionSplitLabel(String(split.carbs), String(split.protein), String(split.fat)))",
+                             center: Fmt.percent(sum))
     }
 }
 
@@ -110,6 +107,8 @@ struct TargetsView: View {
             }
         }
         .task { await model.load() }
+        // "Remover a meta?" of one member never goes on with another's (DIV-2148).
+        .onChange(of: model.current?.memberId) { old, _ in if old != nil { removeOpen = false } }
         .mfpDialog(isPresented: $removeOpen) {
             MfpDialog(T.targetsRemoveTitle, actions: [  // prototype MetaNutricional `remover`: no icon
                 MfpDialogAction(T.commonCancel) { removeOpen = false },
@@ -129,6 +128,11 @@ struct TargetsView: View {
     static func showsLastChange(isSelf: Bool, dependent: Bool) -> Bool { isSelf || dependent }
     /// "Calcular uma meta sugerida": never for a dependent, on the own target too (RN-ALI-MACRO-004, DIV-1955).
     static func offersSuggestion(dependent: Bool) -> Bool { !dependent }
+
+    /// RF-ALI-MACRO-013: only with a target (C03).
+    private func dailyRow(_ s: MemberData<MemberTargets>) -> some View {
+        TapRow(title: T.targetsDailyFoods, meta: dailyFoodsMeta(s.data.dailyFoods)) { onNavigate(.targetsDaily) }
+    }
 
     private func dailyPanel(_ s: MemberData<MemberTargets>, _ targets: Targets) -> some View {
         Panel {
@@ -176,6 +180,7 @@ struct TargetsView: View {
                             Note(T.targetsWhoSeesBody)
                         }
                         VStack(spacing: MfpSpace.s2) {
+                            dailyRow(s)
                             TapRow(title: T.targetsChange) { onNavigate(.targetsEdit) }
                             // RN-ALI-MACRO-004 (DIV-1955): never for a dependent, not even on the own target.
                             if TargetsView.offersSuggestion(dependent: s.dependent) { TapRow(title: T.targetsCalculateSuggested) { onNavigate(.targetsCalculate) } }
@@ -186,6 +191,7 @@ struct TargetsView: View {
                 }
             } else {
                 dailyPanel(s, targets)
+                dailyRow(s)
                 if s.dependent {
                     // RF-ALI-MACRO-005: the responsible adult also removes a dependent's target.
                     DangerRow(title: T.targetsRemove) { model.clearError(); removeOpen = true }

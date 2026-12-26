@@ -113,7 +113,8 @@ export function PlanPage() {
   const snackbar = useSnackbar();
   const onScreen = useOnScreen();
   const protoMember = proto === 'dependente' && hh ? hh.members.find((m) => m.kind === 'dependent') : undefined;
-  const member = useMember(hh, params.get('member') ? undefined : protoMember);
+  const [asked, familyRead] = useMember(household, 'viewer');
+  const member = (params.get('member') ? undefined : protoMember) ?? asked;
   const memberId = member?.memberId ?? '';
   const overview = useQuery({ retry: retryLateMember, queryKey: keys.plan(memberId), queryFn: ({ signal }) => uc.planOverview(memberId, { signal }), enabled: !!member });
   const askSession = !proto || proto === 'emAndamento' || proto === 'sessaoAberta';
@@ -130,6 +131,8 @@ export function PlanPage() {
   const archive = useCommand(uc.archivePlan);
   const logDone = useCommand(uc.logDone);
   const seeded = useRef(false);
+  // Who left the family with a sheet open gave place to the viewer: what the sheet saves would go to the wrong person (DIV-2144).
+  useEffect(() => setOverlay(null), [memberId]);
 
   const data = overview.data;
   const plan = data?.view.active ?? null;
@@ -238,7 +241,7 @@ export function PlanPage() {
     );
   }, [askNew, data, setParams]);
 
-  if (!hh || !member) return <LoadState of={[household]} />;
+  if (!hh || !member) return <LoadState of={[familyRead]} />;
   const keep = memberParam(hh, member);
   const here = (p: Record<string, string>) => withParams(ROOT, { ...keep, ...p });
   const libraryHref = (p: Record<string, string> = {}) => withParams(`${ROOT}/exercises`, { ...keep, ...p });
@@ -1179,6 +1182,8 @@ function CopyFromFamilySheet(props: { readonly open: boolean; readonly household
  */
 interface NewWorkoutDraft {
   readonly memberId: string;
+  /** As typed in the editor: the address keeps only the one the workout started with (RN-APP-NAV-004). */
+  name: string;
   exercises: ReadonlyArray<WorkoutExercise>;
   createdId?: string;
   planSaved?: boolean;
@@ -1210,7 +1215,7 @@ export function WorkoutEditPage() {
   const navigate = useNavigate();
   const household = useHousehold();
   const hh = household.data;
-  const member = useMember(hh);
+  const [member, familyRead] = useMember(household);
   const editing = useQuery({ queryKey: keys.workout(workoutId ?? ''), queryFn: ({ signal }) => uc.getWorkout(workoutId!, { signal }), enabled: !!workoutId });
   const chosenIds = useMemo(() => (params.get('ex') ?? '').split(',').filter(Boolean), [params]);
   const chosen = useQuery({ queryKey: keys.search({ ids: chosenIds }), queryFn: ({ signal }) => Promise.all(chosenIds.map((id) => uc.getExercise(id, { signal }))), enabled: !workoutId && chosenIds.length > 0 });
@@ -1248,7 +1253,9 @@ export function WorkoutEditPage() {
   useEffect(() => {
     if (!workoutId && exercises === null && member && (chosenIds.length === 0 || (chosen.data && defaults.data))) {
       // Coming back from the library: what was already set in the exercises of the workout being created stays.
-      const kept = newWorkoutDraft && member && newWorkoutDraft.memberId === member.memberId ? [...newWorkoutDraft.exercises] : [];
+      const own = newWorkoutDraft?.memberId === member.memberId ? newWorkoutDraft : null;
+      if (own) setName(own.name);
+      const kept = [...(own?.exercises ?? [])];
       const take = (id: string) => {
         const i = kept.findIndex((x) => x.exerciseId === id);
         return i < 0 ? undefined : kept.splice(i, 1)[0];
@@ -1258,9 +1265,9 @@ export function WorkoutEditPage() {
   }, [workoutId, chosen.data, defaults.data, chosenIds.length, exercises, member]);
   useEffect(() => {
     if (workoutId || exercises === null || !member) return;
-    if (newWorkoutDraft?.memberId === member.memberId) newWorkoutDraft.exercises = exercises;
-    else newWorkoutDraft = { memberId: member.memberId, exercises };
-  }, [workoutId, exercises, member]);
+    if (newWorkoutDraft?.memberId === member.memberId) Object.assign(newWorkoutDraft, { name, exercises });
+    else newWorkoutDraft = { memberId: member.memberId, name, exercises };
+  }, [workoutId, name, exercises, member]);
   // Another member in the same editor (the address changed): his workout is built again from the address.
   const draftOf = useRef(member?.memberId);
   useEffect(() => {
@@ -1269,7 +1276,7 @@ export function WorkoutEditPage() {
   }, [member, workoutId]);
 
   if (hh && member && !workoutId && !params.has('name') && chosenIds.length === 0) return <Navigate replace to={withParams(ROOT, { ...memberParam(hh, member), new: '1' })} />;
-  if (!hh || !member || exercises === null) return <LoadState of={[household, editing, chosen, defaults]} />;
+  if (!hh || !member || exercises === null) return <LoadState of={[familyRead, editing, chosen, defaults]} />;
   const keep = memberParam(hh, member);
   const list_ = exercises;
   const base: Workout = editing.data ?? { workoutId: '', memberId: member.memberId, name, estimatedMinutes: 0, estimatedMinutesSource: 'calculated', exercises: list_, updatedAt: '' };
@@ -1282,7 +1289,7 @@ export function WorkoutEditPage() {
       if (onScreen.current) navigate(withParams(ROOT, { ...keep, workout: editing.data.workoutId }));
     } else {
       // Kept also when the save comes before the effect that starts the draft: the next save must find what this one created.
-      if (newWorkoutDraft?.memberId !== member.memberId) newWorkoutDraft = { memberId: member.memberId, exercises: list_ };
+      if (newWorkoutDraft?.memberId !== member.memberId) newWorkoutDraft = { memberId: member.memberId, name, exercises: list_ };
       const draft = newWorkoutDraft as NewWorkoutDraft;
       const before = draft.saving;
       const now = (async () => {

@@ -7,7 +7,7 @@ rf: RF-SAU-EXECUCAO-004
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: 3274a617fd34e351
+base: f65eeeb6374a8769
 atualizado: 2026-12-24
 ---
 
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-16-r23 (2026-12-16) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r29 (2026-12-19) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | ExecucaoTreino |
 | Componentes do design system em `3-aprovado` | ✅ | 13 componentes |
@@ -221,7 +221,6 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1020** (2026-12-23): **O protótipo do resumo do treino e o do treino não iniciado seguem o que os apps já fazem, sem exceção de aderência.** (a) `ResumoTreino` em `semRecorde`: a barra de passos mostra os exercícios pendentes, porque nada foi feito. (b) `ResumoTreino` em `semRede`: as séries são texto, sem sublinhado e sem altura de toq…
 - **DEC-1200** (2026-12-24): (Faixa DEC-1200 a DEC-1219 da implementação do backoffice.) **O painel do backoffice em dev fica em `admin.dev.my-family-pal.com`, num app próprio do Amplify Hosting, até o CloudFront ser liberado.** É a mesma ponte da landing e do `web-app`, com a API de gestão na mesma origem (`/api`), CSP que só fala com o pool d…
 - **DEC-1258** (2026-12-24): **A suíte `web-app/calendar` fica N/A no portão das cinco PRs do web de tarefas (`DEC-1257`).** A pasta do calendário só tem o arquivo de textos gerado, sem pacote nem teste. A suíte volta a ser cobrada na primeira PR do calendário no web, que traz o pacote e os testes. Todas as outras suítes continuam valendo. Dona…
-- **DEC-1341** (2026-12-24): **O PR 484 recebe a `main` com o portão bloqueado só pela jornada web 07/02, e a revisão dele julga a falha como a da `DIV-379` (a revisar pelo Guilherme).** Em `4338e1da1` o portão deu BLOQUEADO (1): a jornada falhou duas vezes contra dev, publicado em `32d961040`, no passo do objetivo da Marina (esperava 60%, o In…
 - **DEC-1375** (2026-12-24): **O registro guarda só os módulos vistos, também quando a primeira apresentação é interrompida.** A `RN-ONB-REGISTRO-001` e a `RN-ONB-NOVIDADE-002` valem como aprovadas. O registro não distingue quem parou no meio de quem recebeu um módulo novo, então, ao reabrir, os módulos que faltaram aparecem com a etiqueta "Nov…
 - **DEC-1410** (2026-12-24): **Cada módulo decide sozinho se o dado sensível está revelado.** Alimentação e saúde guardam uma cópia da revelação, por membro e operador, que expira junto com os 30 minutos; sem ela, a consulta nem lê o dado. A tela só consulta a saúde depois da revelação e tenta de novo por até 15 segundos enquanto a cópia chega.… _(vigente, a revisar pelo responsável)_
 - **DEC-1464** (2026-12-24): **A aprovação de uma ação do MCP fica na própria confirmação da API de gestão, e exige passkey usada depois do pedido.** A prévia de uma ação que pede passkey guarda, por 5 minutos, o cliente, o alvo, o efeito e o motivo; `AdminApproveActionRequest` marca essa confirmação, e só ela, como aprovada. Um login anterior…
@@ -239,7 +238,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 | Regra | Texto |
 |---|---|
 | `RN-SAU-EXECUCAO-005` | **Descanso:** começa sozinho ao registrar uma série, com o descanso do exercício (`RN-SAU-TREINO-015`); num superset, só depois do último exercício do grupo, com a **soma** dos descansos dos exercícios do grupo (`RN-SAU-TREINO-013`; decidido em 2026-12-09, revisão r01 do módulo). Ajuste de ±15 s (entre 0 e 10 min), "Pular descanso" encerra, "Pausar" para a contagem (`RN-SAU-EXECUCAO-014`). Depois de um ajuste, o próprio contador oferece "Usar {tempo} sempre": ao aceitar, as próximas séries da sessão usam o novo descanso e ele conta como mudança para atualizar o treino (`RN-SAU-EXECUCAO-006`; DEC-528, FB-EXE-15); em superset a oferta não aparece, porque o tempo é a soma do grupo. O descanso não bloqueia: o usuário pode registrar a próxima série antes do fim. Nos últimos 3 s, o som de contagem (`RN-SAU-EXECUCAO-013`); ao terminar, **sempre vibra** nos apps mobile, com o app aberto ou fechado; com o app em segundo plano, aviso local, se houver permissão de notificação (pedida na primeira sessão guiada, nunca antes); sem permissão, só o aviso dentro do app. **Fora do app** (só nos apps mobile), a sessão e a contagem do descanso aparecem na Live Activity (iOS) e na notificação fixa (Android), com "Pular descanso" e "+15 s" (ADR-0039; decidido em 2026-12-10, revisão r02). No web-app, o aviso é só dentro do app, com a aba aberta. Respeita movimento reduzido e anuncia o fim ao leitor de tela. |
-| `RN-SAU-EXECUCAO-013` | **Som do fim do descanso:** três pulsos com 1 s de intervalo nos últimos 3 s do descanso (som próprio [`rest-countdown.wav`](../../../../../05-design/design-system/sons/README.md)), tocado num canal de áudio de aviso, **separado do canal de música**: a música da pessoa não para, no máximo abaixa durante o som. Com o app em segundo plano, o mesmo som vem na notificação local (se houver permissão). Usa o **volume de mídia** e toca também com o aparelho no modo silencioso, junto com a música (no iOS, com o app fechado ou em segundo plano, o som é o da notificação e o sistema o cala no modo silencioso: fica a vibração, `SAU-P-29`); a opção "Som do fim do descanso", no menu da execução, desliga o som e fica guardada no aparelho; a vibração continua (DEC-525, FB-PLT-03); "Pular descanso" e o ajuste do tempo reagendam ou cancelam o som. |
+| `RN-SAU-EXECUCAO-013` | **Som do fim do descanso:** dura 4 s: três pulsos curtos de aviso, quando faltam 3, 2 e 1 s, e um sinal mais longo quando o descanso termina (descanso completo). Há dois sons próprios, com a mesma forma: **Clássico**, o padrão, com o tom do som da r01 ([`rest-countdown.wav`](../../../../../05-design/design-system/sons/README.md)), e **Grave**, em tons mais baixos ([`rest-countdown-grave.wav`](../../../../../05-design/design-system/sons/README.md)). A pessoa escolhe em Preferências (`RF-SAU-EXECUCAO-014`); a escolha vai para a conta e vale em todos os aparelhos, tocado num canal de áudio de aviso, **separado do canal de música**: a música da pessoa não para, no máximo abaixa durante o som. Com o app em segundo plano, o mesmo som vem na notificação local (se houver permissão). Usa o **volume de mídia** e toca também com o aparelho no modo silencioso, junto com a música (no iOS, com o app fechado ou em segundo plano, o som é o da notificação e o sistema o cala no modo silencioso: fica a vibração, `SAU-P-29`); a opção "Som do fim do descanso", no menu da execução, desliga o som e fica guardada no aparelho; a vibração continua (DEC-525, FB-PLT-03); "Pular descanso" e o ajuste do tempo reagendam ou cancelam o som. |
 | `RN-SAU-EXECUCAO-014` | **Pausa:** a pessoa pausa e retoma o treino a qualquer momento, pelo relógio no topo. Pausar o treino para os dois relógios (treino e descanso); pausar só o descanso, no contador, não para o do treino. Em pausa não há som, vibração nem aviso de fim; a Live Activity e a notificação fixa mostram "Em pausa". Registrar uma série retoma o treino. O tempo em pausa não entra na duração. Uma pausa de 6 horas segue a regra da sessão esquecida (`RN-SAU-EXECUCAO-010`). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/regras-de-negocio/README.md).
@@ -289,12 +288,12 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Pausar o descanso` | `d9f3193d15e4c36c` |
 | Cenário | `Som com o aparelho no silencioso` | `24fcd4ebe5cf52f1` |
 | Cenário | `Som desligado` | `1c21b6e60f452903` |
-| Cenário | `Som nos últimos 3 segundos` | `0f32fd5d48eaeccd` |
+| Cenário | `Som nos últimos 3 segundos` | `37b608fc1ca09a5e` |
 | Cenário | `Superset` | `4281e618b46e6849` |
 | Cenário | `Treino visível fora do app (apps mobile)` | `c8d7e05ea2b6f749` |
 | Cenário | `Web sem segundo plano` | `b95d2a432de9d8ad` |
 | RN | `RN-SAU-EXECUCAO-005` | `c201ba7b9285ec37` |
-| RN | `RN-SAU-EXECUCAO-013` | `0ed508fbdbf2593e` |
+| RN | `RN-SAU-EXECUCAO-013` | `19e87315a39b2e01` |
 | RN | `RN-SAU-EXECUCAO-014` | `85164c36ce624b8d` |
 | Tela | `saude-e-exercicios/ExecucaoTreino` | `ba7ab227d7143ba1` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -338,3 +337,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-19 | base alterada | Componente `Chip` (e8dd6477→7b4bc821) |
 | 2026-12-24 | base alterada | Componente `SetTimer` (novo); Tela `saude-e-exercicios/ExecucaoTreino` (287139c1→ab4aadcd) |
 | 2026-12-24 | base alterada | Tela `saude-e-exercicios/ExecucaoTreino` (ab4aadcd→ba7ab227) |
+| 2026-12-24 | base alterada | Cenário `Som nos últimos 3 segundos` (0f32fd5d→37b608fc); RN `RN-SAU-EXECUCAO-013` (0ed508fb→19e87315) |

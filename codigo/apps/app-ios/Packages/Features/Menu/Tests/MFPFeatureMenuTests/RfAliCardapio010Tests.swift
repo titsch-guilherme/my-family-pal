@@ -30,6 +30,26 @@ import Testing
         #expect(source.servings == copy.servings)
     }
 
+    @Test("[RF-ALI-CARDAPIO-010] C01 o jantar de segunda vai para o almoço de terça, e o mesmo dia vale noutra refeição")
+    func anotherMeal() async throws {
+        let w = await MenuWorld().withDraft()
+        let m = await w.adjust(mon, .dinner)
+        m.openRepeat()
+        #expect(m.repeatInto == .dinner && !m.repeatOptions.contains(mon))
+        m.repeatInto = .lunch
+        #expect(m.repeatOptions.count == 7)
+        m.toggleRepeatDay(mon)
+        m.toggleRepeatDay(tue)
+        // Back to the same meal, the day of the meal itself no longer counts.
+        m.repeatInto = .dinner
+        #expect(m.pickedDays == [tue])
+        m.repeatInto = .lunch
+        m.toggleRepeatDay(mon)
+        #expect(await m.repeatMeal().map(noticeText) == "Refeição repetida em 1 dia.")
+        let source = try #require(await w.meal(mon, .dinner)), copy = try #require(await w.meal(tue, .lunch))
+        #expect(source.recipeId == copy.recipeId && source.servings == copy.servings)
+    }
+
     @Test("[RF-ALI-CARDAPIO-010] C02 Cópia independente - mudar a origem não muda a cópia")
     func rfAliCardapio010C02() async throws {
         let w = await MenuWorld().withDraft()

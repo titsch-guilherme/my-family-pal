@@ -1,5 +1,6 @@
 import MFPConfig
 import MFPNetworking
+import MFPStorage
 import Foundation
 import os
 import MFPTesting
@@ -280,6 +281,20 @@ struct World {
         let create = CreateFamilyModel(useCases: w.useCases, flash: w.flash, session: w.session)
         await create.refresh()
         #expect(create.leftFamily == "Família de Guilherme")
+    }
+
+    @Test("[RF-IDF-FAMILIA-008] C01 quem saiu deixa de ter no aparelho os dados da família")
+    func leavesNothingOnTheDevice() async {
+        let w = World("u-marina")
+        let cache = InMemoryCacheStore()
+        await cache.set(Data("list".utf8), forKey: "shopping.snapshot.v1")
+        let env = FamilyDataEnvironment(connectivity: FixedConnectivity(), cache: cache)
+        let model = MemberModel(memberId: "m-marina1", useCases: w.useCases, flash: w.flash, session: w.session, env: env)
+        await model.load()
+        #expect(await env.read() != nil)
+        #expect(await model.leave())
+        #expect(await env.read() == nil)
+        #expect(await cache.value(forKey: "shopping.snapshot.v1") == nil)
     }
 
     @Test("[RF-IDF-FAMILIA-008] C01 quem saiu vê \"Criar sua família\" mesmo com a leitura atrasada")
@@ -687,6 +702,20 @@ struct World {
         #expect(model.accepted)
         #expect(await w.gateway.familyId(ofUser: "u-casey") == "f-1")
         #expect(await w.gateway.families[created ?? ""] == nil)
+    }
+
+    @Test("[RF-IDF-CONVITE-013] C02 quem troca de família deixa de ter no aparelho os dados da anterior")
+    func switchLeavesNothingOnTheDevice() async throws {
+        let w = World("u-casey")
+        _ = try await w.useCases.createFamily(name: "Família de Casey")
+        let cache = InMemoryCacheStore()
+        await cache.set(Data("list".utf8), forKey: "shopping.snapshot.v1")
+        let model = InviteModel(token: FakeFamilyGateway.pedroToken, useCases: w.useCases, flash: w.flash, session: w.session, cache: cache)
+        await model.refresh()
+        #expect(await cache.value(forKey: "shopping.snapshot.v1") != nil)
+        await model.switchAndAccept()
+        #expect(model.accepted)
+        #expect(await cache.value(forKey: "shopping.snapshot.v1") == nil)
     }
 
     // cr01 IDF-006: leaving and accepting were two commands; the sole adult lost the family when the accept failed.

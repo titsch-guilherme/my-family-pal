@@ -19,5 +19,7 @@ export default defineConfig({
     video: 'retain-on-failure',
     trace: 'off',
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  // The full Chromium, not the reduced "headless shell": the shell has no on-device speech recognition and kills the tab
+  // when the Assistant asks for it.
+  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'], channel: 'chromium' } }],
 });

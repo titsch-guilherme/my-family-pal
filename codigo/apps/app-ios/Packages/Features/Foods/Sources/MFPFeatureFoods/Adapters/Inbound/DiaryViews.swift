@@ -56,6 +56,8 @@ struct DiaryDayView: View {
             if model.loadingDay { FoodsLoading(shape: .day, what: T.navDiary) }
         }
         .mfpSheet(item: openSheet) { kind in if let day { sheet(kind, day) } }
+        // A sheet opened for one member never goes on with another's data (DIV-2148).
+        .onChange(of: day?.memberId) { old, _ in if old != nil { closeSheets() } }
         .task { await model.load() }
     }
 
@@ -63,6 +65,10 @@ struct DiaryDayView: View {
         guard model.canChange() else { return }
         copyTo = meal
         Task { await model.loadCopySources(meal) }
+    }
+
+    private func closeSheets() {
+        pickDate = false; addOpen = false; moreOpen = false; itemOpen = nil; copyTo = nil; planned = nil
     }
 
     private var openSheet: Sheet? {
@@ -385,7 +391,7 @@ private struct MealBlock: View {
         // The situation shows once the meal has records (prototype Diario: the dinner still ahead has the range only).
         let status = entries.isEmpty ? nil : summary?.status.map { MfpMealStatus(statusText($0), within: $0 == .within) }
         let items: [MfpMealLogItem] = day.future
-            ? planned.map { MfpMealLogItem(id: $0.recipeId, name: $0.recipeName, kcal: "\(DiaryFmt.kcal($0.kcal)) kcal", meta: DiaryFmt.plannedMeta($0.portion)) }
+            ? planned.map { MfpMealLogItem(id: $0.recipeId, name: $0.recipeName, kcal: "\(DiaryFmt.kcal($0.kcal)) kcal", meta: DiaryFmt.plannedMeta($0.portion, $0.serving)) }
             : entries.map { e in
                 let meta = DiaryFmt.dayMeta(day, e)
                 return MfpMealLogItem(id: e.entryId, name: e.name, kcal: "\(DiaryFmt.kcal(e.values.kcal)) kcal", meta: meta.isEmpty ? nil : meta) { onOpen(e) }
@@ -411,7 +417,7 @@ private struct MealBlock: View {
         var name = AttributedString(p.recipeName)
         name.font = MfpFont.sans(14, .subheadline, .bold)
         text += name
-        text += AttributedString(" · \(DiaryFmt.plannedPortion(p.portion)) · \(DiaryFmt.kcal(p.kcal)) kcal")
+        text += AttributedString(" · \(DiaryFmt.plannedPortion(p.portion, p.serving)) · \(DiaryFmt.kcal(p.kcal)) kcal")
         return text
     }
 }
