@@ -185,6 +185,15 @@ class NavigationScreenshotTest(private val case: Case) {
             see("Idioma")
         }
 
+        /** Personalizar navegação → Atalhos no Início, back at the top as the prototype shows it. */
+        private fun App.chooseShortcuts(vararg names: String) {
+            preferences()
+            tap("Personalizar navegação")
+            see("Atalhos no Início")
+            names.forEach { onAllNodesWithText(it).onLast().performScrollTo().performClick() }
+            onAllNodesWithText("Início").onFirst().performScrollTo()
+        }
+
         private fun wide(id: String, size: Size) = Case(listOf("RF-APP-NAV-001", "RF-APP-NAV-002", "RF-APP-NAV-004"), id, size) { family() }
 
         @JvmStatic
@@ -202,6 +211,15 @@ class NavigationScreenshotTest(private val case: Case) {
             Case(listOf("RF-APP-NAV-010"), "nav-personalizar") {
                 preferences()
                 tap("Personalizar navegação")
+            },
+            // Roteiro of 07-inicio: the Home shortcuts on the same screen, and the way from the Home to the assistant.
+            Case(listOf("RF-INI-ATALHO-002"), "personalizar-atalhos") { chooseShortcuts("Receitas", "Medidas") },
+            Case(listOf("RF-INI-ATALHO-002"), "personalizar-atalhos-limite") { chooseShortcuts("Receitas", "Medidas", "Treinos", "Diário") },
+            Case(listOf("RF-INI-RESUMO-005"), "painel-abrir-assistente") {
+                see("Peça algo ao assistente…")
+                onAllNodesWithText("Peça algo ao assistente…").onFirst().performScrollTo().performClick()
+                // The arrival is still the placeholder of the assistant module.
+                waitUntilDoesNotExist(hasText("Peça algo ao assistente…"), WAIT)
             },
             Case(listOf("RF-APP-NAV-010"), "nav-mais-personalizar") { preferences() },
             Case(listOf("RF-APP-NAV-010", "RF-APP-DADOS-005"), "nav-ordem-salva") {

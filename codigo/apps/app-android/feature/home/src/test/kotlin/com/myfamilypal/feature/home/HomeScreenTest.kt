@@ -3,6 +3,7 @@ package com.myfamilypal.feature.home
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
@@ -292,6 +293,13 @@ class HomeScreenTest {
         show()
         compose.onNodeWithTag(PanelTags.ENERGY).performClick()
         assertEquals(listOf<MfpRoute>(MfpRoute.Diary("M-GUILHERME")), navigated)
+    }
+
+    @Test fun `RF-INI-PASSOS-001 RF-INI-PASSOS-002 RF-INI-RESUMO-004 RF-INI-RESUMO-008 o painel ficou no lugar dos cartões do Início antigo (DEC-319)`() {
+        show()
+        listOf("Próxima refeição", "Próximo treino", "Primeiros passos").forEach { compose.onAllNodesWithText(it, substring = true, useUnmergedTree = true).assertCountEquals(0) }
+        compose.onNodeWithTag(PanelTags.MENU_TODAY).assertExists()
+        compose.onNodeWithTag(PanelTags.WORKOUT_TODAY).assertExists()
     }
 
     @Test fun `RN-INI-PAINEL-002 energia, avisos, painel e assistente nesta ordem`() {
