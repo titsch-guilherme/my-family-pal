@@ -34,8 +34,8 @@ class HealthWorld(val store: FakeHealthStore = FakeHealthStore.prototype()) {
     var planUnread = false
     /** Nothing can be copied, as without a connection. */
     var copyUnavailable = false
-    /** Family exercises cannot be deleted: the service refuses the only one of a workout (409). */
-    var exerciseInUse = false
+    /** Family exercises cannot be deleted, and this is why. */
+    var exerciseDeletion: MfpError? = null
     /** Workouts cannot be deleted, as without a connection. */
     var deleteUnavailable = false
     /** Workouts cannot be saved, as without a connection. */
@@ -53,7 +53,7 @@ class HealthWorld(val store: FakeHealthStore = FakeHealthStore.prototype()) {
             override suspend fun workoutsUsing(exerciseId: String): MfpResult<Int> =
                 if (countUnavailable) MfpResult.Failure(MfpError.NotFound()) else store.exercises.workoutsUsing(exerciseId)
             override suspend fun deleteCustom(exerciseId: String): MfpResult<Unit> =
-                if (exerciseInUse) MfpResult.Failure(MfpError.Conflict()) else store.exercises.deleteCustom(exerciseId).orLost()
+                exerciseDeletion?.let { MfpResult.Failure(it) } ?: store.exercises.deleteCustom(exerciseId).orLost()
             override suspend fun createCustom(draft: ExerciseDraft): MfpResult<Exercise> =
                 if (createUnavailable) MfpResult.Failure(MfpError.Network()) else store.exercises.createCustom(draft)
         },

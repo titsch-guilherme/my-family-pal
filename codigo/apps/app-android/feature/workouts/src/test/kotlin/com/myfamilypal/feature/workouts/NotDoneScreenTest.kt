@@ -1,6 +1,7 @@
 package com.myfamilypal.feature.workouts
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.testing.MainDispatcherRule
 import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseDetailViewModel
@@ -41,17 +42,30 @@ class NotDoneScreenTest {
 
     @Test
     fun `DIV-2180 excluir um exercicio que o servico recusa fecha a confirmacao e avisa`() {
-        world.exerciseInUse = true
+        world.exerciseDeletion = MfpError.Network()
         x.detail(INVERTED_ROW, GUILHERME)
         x.tapLabel("Excluir")
         x.tap("Excluir")
         x.sees(NOT_DONE)
         x.doesNotSee("Excluir “")
         assertEquals(0, x.backs)
-        world.exerciseInUse = false
+        world.exerciseDeletion = null
         x.tapLabel("Excluir")
         x.tap("Excluir")
         assertEquals(1, x.backs)
+    }
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-004) C04 Excluir o unico exercicio de um treino`() {
+        world.exerciseDeletion = MfpError.Conflict("exercise-is-only-exercise-of-workout")
+        val name = world.exercise(INVERTED_ROW).name
+        x.detail(INVERTED_ROW, GUILHERME)
+        x.tapLabel("Excluir")
+        x.tap("Excluir")
+        x.sees("“$name” é o único exercício de um treino. Edite ou exclua esse treino antes.")
+        x.doesNotSee(NOT_DONE, "Excluir “")
+        assertEquals(0, x.backs)
+        assertEquals(name, world.exercise(INVERTED_ROW).name, "nothing was deleted")
     }
 
     @Test

@@ -34,6 +34,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -123,17 +124,20 @@ import kotlinx.coroutines.launch
 @Composable
 internal fun CollectHealthEffects(effects: Flow<HealthEffect>, snackbar: SnackbarHostState? = null) {
     val navigator = LocalMfpNavigator.current
-    val notSaved = stringResource(R.string.common_network)
+    val res = LocalContext.current.resources
     LaunchedEffect(effects) {
+        // Not waited for: the next effect (a retry that worked goes back) must not wait for the notice to leave.
+        fun say(text: String) {
+            val host = snackbar ?: return
+            host.currentSnackbarData?.dismiss()
+            launch { host.showSnackbar(MfpSnackbarVisuals(text)) }
+        }
         effects.collect { e ->
             when (e) {
                 is HealthEffect.Navigate -> navigator.navigate(e.route)
                 HealthEffect.Back -> navigator.back()
-                // Not waited for: the next effect (a retry that worked goes back) must not wait for the notice to leave.
-                HealthEffect.NotSaved -> snackbar?.let { host ->
-                    host.currentSnackbarData?.dismiss()
-                    launch { host.showSnackbar(MfpSnackbarVisuals(notSaved)) }
-                }
+                HealthEffect.NotSaved -> say(res.getString(R.string.common_network))
+                is HealthEffect.OnlyExercise -> say(res.getString(R.string.exercises_delete_only_exercise, e.name))
             }
         }
     }

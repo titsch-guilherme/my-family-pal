@@ -127,6 +127,8 @@ class ExerciseUseCases(private val exercises: ExerciseRepository, private val me
     companion object {
         const val FORBIDDEN = "HEALTH_FORBIDDEN"
         const val INVALID = "EXERCISE_INVALID"
+        /** The service refuses to delete the only exercise of a workout (RN-SAU-EXERCICIO-005). */
+        const val ONLY_EXERCISE_OF_WORKOUT = "exercise-is-only-exercise-of-workout"
         const val INVALID_VIDEO = "EXERCISE_VIDEO_INVALID"
         const val BASE_READ_ONLY = "EXERCISE_BASE_READ_ONLY"
     }

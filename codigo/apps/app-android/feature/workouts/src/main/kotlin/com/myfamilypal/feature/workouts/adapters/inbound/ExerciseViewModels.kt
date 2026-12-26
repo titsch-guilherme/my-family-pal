@@ -50,6 +50,8 @@ sealed interface HealthEffect {
     data object Back : HealthEffect
     /** The command failed and nothing changed: the screen says so and stays, to try again. */
     data object NotSaved : HealthEffect
+    /** The exercise was not deleted: it is the only one of a workout, which has to change first (RF-SAU-EXERCICIO-004 C04). */
+    data class OnlyExercise(val name: String) : HealthEffect
 }
 
 /** Group chips of the library (RF-SAU-EXERCICIO-001): "Todos" plus the prototype's groups. */
@@ -301,15 +303,21 @@ class ExerciseDetailViewModel @Inject constructor(private val exercises: Exercis
     private var deleteSent = false
 
     fun confirmDelete() {
-        val id = ready?.exercise?.id ?: return
+        val exercise = ready?.exercise ?: return
         if (deleteSent) return
         deleteSent = true
         viewModelScope.launch {
-            val deleted = exercises.delete(id) is MfpResult.Success
-            deleteSent = deleted
+            val r = exercises.delete(exercise.id)
+            deleteSent = r is MfpResult.Success
             // The notice sits under the confirmation: it closes either way, and the member asks again (DIV-2180).
             deleting.value = null
-            effects.send(if (deleted) HealthEffect.Back else HealthEffect.NotSaved)
+            effects.send(
+                when {
+                    r !is MfpResult.Failure -> HealthEffect.Back
+                    r.error.code == ExerciseUseCases.ONLY_EXERCISE_OF_WORKOUT -> HealthEffect.OnlyExercise(exercise.name)
+                    else -> HealthEffect.NotSaved
+                },
+            )
         }
     }
 
