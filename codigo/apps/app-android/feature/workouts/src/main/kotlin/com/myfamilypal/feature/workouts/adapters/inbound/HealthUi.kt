@@ -9,6 +9,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -415,7 +417,11 @@ internal fun HealthFrame(
         bottomBar = {
             // tp-snack--dock: centred, 164 above the bottom of the screen (16 above the dock).
             if (dock != null && snackbarAboveDock) Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                if (snackbar != null) MfpSnackbarHost(snackbar, Modifier.padding(bottom = 16.dp))
+                if (snackbar != null) {
+                    MfpSnackbarHost(snackbar)
+                    // Only with a notice: an empty host must not take 16 dp of the list above the dock.
+                    if (snackbar.currentSnackbarData != null) Spacer(Modifier.height(16.dp))
+                }
                 dock()
             } else if (dock != null) Box {
                 dock()

@@ -31,6 +31,7 @@ import com.myfamilypal.feature.workouts.domain.PlanSummary
 import com.myfamilypal.feature.workouts.domain.Plans
 import com.myfamilypal.feature.workouts.domain.QuickLog
 import com.myfamilypal.feature.workouts.domain.SetTarget
+import com.myfamilypal.feature.workouts.domain.TrainingDefaults
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.WorkoutPlan
@@ -67,6 +68,8 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
     val plans = linkedMapOf<String, WorkoutPlan>()
     /** The family's saved plans, with the day each one was saved. */
     val savedPlans = mutableListOf<Pair<WorkoutPlan, LocalDate>>()
+    /** By member; who has none gets the app's own (RF-SAU-TREINO-019 C03). */
+    val trainingDefaults = mutableMapOf<String, TrainingDefaults>()
     val history = mutableMapOf<Pair<String, String>, MutableList<ExerciseSession>>()
     val lastUsed = mutableMapOf<String, MutableMap<String, Instant>>()
     val activeSessions = mutableMapOf<String, ActiveSessionInfo>()
@@ -326,6 +329,7 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
             return MfpResult.Success(Unit)
         }
         override suspend fun activePlan(memberId: String) = MfpResult.Success(plans[memberId])
+        override suspend fun trainingDefaults(memberId: String): MfpResult<TrainingDefaults> = MfpResult.Success(this@FakeHealthStore.trainingDefaults[memberId] ?: TrainingDefaults.App)
         override suspend fun savePlan(plan: WorkoutPlan): MfpResult<WorkoutPlan> {
             plans[plan.memberId] = plan
             return MfpResult.Success(plan)

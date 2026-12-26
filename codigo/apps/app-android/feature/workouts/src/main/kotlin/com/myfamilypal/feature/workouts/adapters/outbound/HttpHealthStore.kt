@@ -37,6 +37,7 @@ import com.myfamilypal.feature.workouts.domain.PlanSummary
 import com.myfamilypal.feature.workouts.domain.QuickLog
 import com.myfamilypal.feature.workouts.domain.SetTarget
 import com.myfamilypal.feature.workouts.domain.TimerMode
+import com.myfamilypal.feature.workouts.domain.TrainingDefaults
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.WorkoutPlan
@@ -550,6 +551,11 @@ class HttpHealthStore(
             }
         }
 
+        override suspend fun trainingDefaults(memberId: String): MfpResult<TrainingDefaults> = withFamily { familyId ->
+            query<TrainingDefaultsDto>("GetTrainingDefaults", mapOf("familyId" to familyId, "memberId" to memberId))
+                .map { TrainingDefaults(it.sets, it.reps, it.durationSeconds, it.restSeconds) }
+        }
+
         override suspend fun logDone(log: QuickLog): MfpResult<Unit> = withFamily { familyId ->
             val body = buildJsonObject {
                 put("familyId", familyId)
@@ -710,6 +716,9 @@ internal data class ExerciseHistoryItemDto(
 
 @Serializable
 internal data class ExerciseHistoryResponse(override val items: List<ExerciseHistoryItemDto> = emptyList(), override val nextToken: String? = null) : Paged<ExerciseHistoryItemDto>
+
+@Serializable
+internal data class TrainingDefaultsDto(val sets: Int, val reps: Int, val durationSeconds: Int, val restSeconds: Int)
 
 @Serializable
 internal data class WorkoutListItemDto(val workoutId: String, val name: String, val lastSessionAt: String? = null)

@@ -195,8 +195,15 @@ object Workouts {
         return List(if (exercise.timer == TimerMode.Stopwatch) 1 else count) { target }
     }
 
-    /** A new exercise of the workout: three sets of 12 (or 60 s), or one of 20 min with a stopwatch, no load, the default rest (RF-SAU-TREINO-015). */
-    fun newExercise(id: String, exercise: Exercise): WorkoutExercise = WorkoutExercise(
+    /** An exercise that enters a workout, with the defaults of the member who owns it and no load (RF-SAU-TREINO-019). */
+    fun newExercise(id: String, exercise: Exercise, defaults: TrainingDefaults): WorkoutExercise =
+        newExercise(id, exercise, defaults.setsOf(exercise), defaults.restSeconds)
+
+    // Only for one added during the session, which does not follow the member's defaults.
+    /** A new exercise of the session: three sets of 12 (or 60 s), or one of 20 min with a stopwatch, no load, the default rest (RF-SAU-TREINO-015). */
+    fun newSessionExercise(id: String, exercise: Exercise): WorkoutExercise = newExercise(id, exercise, usualSets(exercise, 3), DEFAULT_REST_SECONDS)
+
+    private fun newExercise(id: String, exercise: Exercise, sets: List<SetTarget>, restSeconds: Int) = WorkoutExercise(
         id = id,
         exerciseId = exercise.id,
         name = exercise.name,
@@ -206,7 +213,8 @@ object Workouts {
         equipment = exercise.equipment,
         primaryMuscles = exercise.primaryMuscles,
         secondaryMuscles = exercise.secondaryMuscles,
-        sets = usualSets(exercise, 3),
+        sets = sets,
+        restSeconds = restSeconds,
     )
 
     /** Applies the load of [index] to the following sets ("Aplicar às séries seguintes"). */

@@ -24,6 +24,7 @@ import com.myfamilypal.feature.workouts.domain.PlanPlacement
 import com.myfamilypal.feature.workouts.domain.PlanSlot
 import com.myfamilypal.feature.workouts.domain.QuickLog
 import com.myfamilypal.feature.workouts.domain.SetTarget
+import com.myfamilypal.feature.workouts.domain.TrainingDefaults
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.WorkoutPlan
@@ -122,6 +123,7 @@ class HttpHealthStoreTest {
             name == "ListWorkoutPlans" -> respond("""{"active":null,"saved":[{"planId":"p-9","memberId":"m-gui","name":"Corpo todo","model":"weekly","days":7,"workouts":1,"rests":6,
                 "updatedAt":"2026-11-02T01:00:00Z","positions":[{"weekday":"mon","workoutId":"w-5","workoutName":"Corpo todo A","exerciseCount":6},{"weekday":"tue","workoutId":null}]}],
                 "freeWorkouts":[{"workoutId":"w-1","name":"Pull 1","exerciseCount":1,"estimatedMinutes":40,"lastSessionAt":null}]}""", HttpStatusCode.OK, json)
+            name == "GetTrainingDefaults" -> respond("""{"sets":4,"reps":10,"durationSeconds":45,"restSeconds":120,"updatedAt":null}""", HttpStatusCode.OK, json)
             name == "GetWorkoutPlan" -> respond(plan, HttpStatusCode.OK, json)
             name == "GetExerciseHistory" -> respond("""{"items":[{"sessionId":"s-1","performedAt":"2026-12-06T01:30:00Z","sets":[{"setIndex":1,"reps":6},{"setIndex":0,"reps":8}],"estimatedOneRepMaxKg":null,"volumeKg":0}],"nextToken":null}""", HttpStatusCode.OK, json)
             else -> respond("""{"title":"Not found","status":404}""", HttpStatusCode.NotFound, headersOf(HttpHeaders.ContentType, "application/problem+json"))
@@ -517,5 +519,13 @@ class HttpHealthStoreTest {
             val params = c.request.url.parameters.names().associateWith { c.request.url.parameters[it]!! }
             assertEquals(emptyList(), ContractSchemas.queryParamErrors("health", c.name, params), "${c.name} $params")
         }
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-019) C04 the defaults are asked for the owner of the workout, as GetTrainingDefaults v1 wants`() = runTest {
+        assertEquals(TrainingDefaults(sets = 4, reps = 10, durationSeconds = 45, restSeconds = 120), store.workoutRepository.trainingDefaults("m-mar").ok())
+        val params = calls.last { it.name == "GetTrainingDefaults" }.request.url.parameters.entries().associate { it.key to it.value.first() }
+        assertEquals("m-mar", params["memberId"])
+        assertTrue(ContractSchemas.queryParamErrors("health", "GetTrainingDefaults", params).isEmpty())
     }
 }

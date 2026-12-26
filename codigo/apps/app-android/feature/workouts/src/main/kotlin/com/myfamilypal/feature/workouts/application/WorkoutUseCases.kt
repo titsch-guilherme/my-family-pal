@@ -202,7 +202,10 @@ class WorkoutUseCases(
     /** Adds the chosen library exercises at the end of the workout, with the defaults (RF-SAU-TREINO-003/-015). */
     suspend fun addExercises(workoutId: String, exerciseIds: List<String>): MfpResult<Workout> {
         val chosen = exerciseIds.map { exercises.get(it).orFail { failure -> return failure } }
-        return edit(workoutId) { list -> list + chosen.map { Workouts.newExercise(ids.newId(), it) } }
+        // The owner's defaults, whoever builds the workout; without them nothing enters with another value (RF-SAU-TREINO-019 C04).
+        val owner = workouts.get(workoutId).orFail { return it }.memberId
+        val defaults = workouts.trainingDefaults(owner).orFail { return it }
+        return edit(workoutId) { list -> list + chosen.map { Workouts.newExercise(ids.newId(), it, defaults) } }
     }
 
     suspend fun copy(scope: CopyScope, sourceId: String, targetMemberId: String): MfpResult<CopyResult> {
@@ -270,7 +273,8 @@ class WorkoutUseCases(
      */
     suspend fun create(memberId: String, name: String, exerciseIds: List<String>, placement: PlanPlacement? = null, planName: String? = null): MfpResult<Workout> {
         val chosen = exerciseIds.map { exercises.get(it).orFail { failure -> return failure } }
-        val workout = Workout(ids.newId(), memberId, name.trim(), chosen.map { Workouts.newExercise(ids.newId(), it) })
+        val defaults = workouts.trainingDefaults(memberId).orFail { return it }
+        val workout = Workout(ids.newId(), memberId, name.trim(), chosen.map { Workouts.newExercise(ids.newId(), it, defaults) })
         checkSave(workout)?.let { return it }
         val saved = workouts.create(workout, placement.takeIf { planName == null }).orFail { return it }
         if (planName != null) {

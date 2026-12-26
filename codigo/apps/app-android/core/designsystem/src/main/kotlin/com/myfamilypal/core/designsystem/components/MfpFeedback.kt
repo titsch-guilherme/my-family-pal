@@ -532,6 +532,22 @@ fun MfpField(
     }
 }
 
+/**
+ * mfp-field-row: short fields side by side, two per line, 12 apart (`grid-template-columns: 1fr 1fr`, as the sheets of
+ * the prototypes draw it). Each field starts at the top of its line, so an error under one does not move the other.
+ */
+@Composable
+fun MfpFieldRow(fields: List<@Composable () -> Unit>, modifier: Modifier = Modifier) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        fields.chunked(2).forEach { line ->
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
+                line.forEach { field -> Box(Modifier.weight(1f)) { field() } }
+                if (line.size == 1) Box(Modifier.weight(1f))
+            }
+        }
+    }
+}
+
 // ---------------------------------------------------------------------------------------------- Dialog e Sheet
 
 /**

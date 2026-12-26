@@ -44,6 +44,8 @@ sealed interface Load<out T> {
 sealed interface HealthEffect {
     data class Navigate(val route: MfpRoute) : HealthEffect
     data object Back : HealthEffect
+    /** The command failed and nothing changed: the screen says so and stays, to try again. */
+    data object NotSaved : HealthEffect
 }
 
 /** Group chips of the library (RF-SAU-EXERCICIO-001): "Todos" plus the prototype's groups. */
@@ -322,7 +324,7 @@ class ExerciseDetailViewModel @Inject constructor(private val exercises: Exercis
         viewModelScope.launch {
             val overview = (workouts.overview(memberId) as? MfpResult.Success)?.value ?: return@launch
             val target = overview.nextDay?.workout ?: overview.workouts.firstOrNull() ?: return@launch
-            if (workouts.addExercises(target.id, listOf(exercise.id)) is MfpResult.Success) effects.send(HealthEffect.Back)
+            effects.send(if (workouts.addExercises(target.id, listOf(exercise.id)) is MfpResult.Success) HealthEffect.Back else HealthEffect.NotSaved)
         }
     }
 }
