@@ -23,11 +23,23 @@ describe('RF-ALI-RECEITA-003 Criar receita', () => {
       name: 'Panqueca de banana e aveia',
       servings: 3,
       meals: ['breakfast', 'afternoon_snack', 'late_snack'],
-      ingredients: [{ foodId: 'alimento-banana', measureId: 'gram', quantity: 240 }],
+      ingredients: [{ foodId: 'alimento-banana', measureId: 'gram', quantity: 240, flexible: false }],
       prepMinutes: 20,
     });
     await screen.findByRole('heading', { name: 'Panqueca de banana e aveia', level: 1 });
     expect(await screen.findByText('Receita salva.')).toBeTruthy();
+  });
+
+  it('[RF-ALI-DIARIO-003] C04 Cadastrar a partir da busca: a recipe started in the diary goes back to its search', async () => {
+    const h = await renderRecipes('/recipes/new?from=diary&member=lia&date=2026-12-07&meal=lunch');
+    await screen.findByRole('button', { name: 'Adicionar ingrediente' });
+    expect(screen.getByRole('link', { name: 'Voltar' }).getAttribute('href')).toBe('/diary/add?member=lia&date=2026-12-07&meal=lunch');
+    type('Nome', 'Vitamina');
+    type('Rende (porções)', '1');
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Lanches' }));
+    await addIngredient('banana', 'Banana', '100', 'gram');
+    await click('Salvar receita');
+    await waitFor(() => expect(h.location()).toMatch(/^\/diary\/add\?member=lia&date=2026-12-07&meal=lunch&createdRecipe=.+$/));
   });
 
   it('[RF-ALI-RECEITA-003] C02 Sem ingredientes: o app recusa e pede ao menos um ingrediente', async () => {
@@ -37,7 +49,8 @@ describe('RF-ALI-RECEITA-003 Criar receita', () => {
     fireEvent.click(screen.getByRole('checkbox', { name: 'Café da manhã' }));
     type('Rende (porções)', '2');
     await click('Salvar receita');
-    expect(await screen.findByText('Adicione ao menos um ingrediente.')).toBeTruthy();
+    // The design system hides `mfp-field__error` outside a field in error.
+    expect((await screen.findByText('Adicione ao menos um ingrediente.')).style.display).toBe('flex');
     expect(h.calls.createRecipe).not.toHaveBeenCalled();
   });
 
@@ -48,7 +61,8 @@ describe('RF-ALI-RECEITA-003 Criar receita', () => {
     type('Rende (porções)', '2');
     await addIngredient('ovo', 'Ovo', '2', 'medida-ovo');
     await click('Salvar receita');
-    expect(await screen.findByText('Marque ao menos uma refeição')).toBeTruthy();
+    // The design system hides `mfp-field__error` outside a field in error.
+    expect((await screen.findByText('Marque ao menos uma refeição')).style.display).toBe('flex');
     expect(h.calls.createRecipe).not.toHaveBeenCalled();
   });
 

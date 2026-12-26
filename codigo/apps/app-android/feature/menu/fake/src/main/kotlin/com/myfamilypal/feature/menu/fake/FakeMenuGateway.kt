@@ -2,7 +2,10 @@ package com.myfamilypal.feature.menu.fake
 
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.feature.menu.domain.AmountChange
 import com.myfamilypal.feature.menu.domain.Coverage
+import com.myfamilypal.feature.menu.domain.FlexibleAmount
+import com.myfamilypal.feature.menu.domain.FlexibleIngredient
 import com.myfamilypal.feature.menu.domain.Macros
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.Member
@@ -18,6 +21,11 @@ import com.myfamilypal.feature.menu.domain.MenuStatus
 import com.myfamilypal.feature.menu.domain.RecipeInfo
 import com.myfamilypal.feature.menu.domain.RecipeOption
 import com.myfamilypal.feature.menu.domain.ServingChange
+import com.myfamilypal.feature.menu.domain.ShoppingAmount
+import com.myfamilypal.feature.menu.domain.ShoppingChange
+import com.myfamilypal.feature.menu.domain.ShoppingItem
+import com.myfamilypal.feature.menu.domain.ShoppingList
+import com.myfamilypal.feature.menu.domain.ShoppingMeasure
 import com.myfamilypal.feature.menu.domain.Slot
 import com.myfamilypal.feature.menu.domain.WeeklyMenu
 import java.time.LocalDate
@@ -140,9 +148,63 @@ private fun planWeek(recipes: List<FakeMenuRecipe>, days: List<LocalDate>, lateS
     return meals to warnings.toList()
 }
 
+/** Flexible ingredients of [FakeMenuState.withFlexible], by recipe: id, name and grams per serving. */
+private val FLEXIBLE = mapOf(
+    "receita-pao-com-ovos-mexidos" to listOf(Triple("alimento-pao-frances", "Pão francês", 60.0)),
+    "receita-frango-ao-curry-com-arroz" to listOf(Triple("alimento-arroz-branco-cru", "Arroz branco cru", 46.25), Triple("alimento-peito-de-frango", "Peito de frango", 125.0)),
+)
+
+/** What the menu of Saturday changed to reach the targets (prototype Cardapio, `semanaFlexivel`). */
+private val ADJUSTED = listOf(
+    AmountChange("guilherme", "alimento-pao-frances", 150.0),
+    AmountChange("marina", "alimento-pao-frances", 75.0),
+    AmountChange("guilherme", "alimento-arroz-branco-cru", 60.0),
+    AmountChange("marina", "alimento-arroz-branco-cru", 60.0),
+)
+
+/** The meal with its flexible ingredients: [adjusted] by the menu and [byHand] by an adult, else the recipe's amount. */
+private fun flexible(meal: MenuMeal, adjusted: List<AmountChange>, byHand: List<AmountChange> = emptyList()): MenuMeal {
+    fun List<AmountChange>.of(foodId: String, memberId: String) = firstOrNull { it.foodId == foodId && it.memberId == memberId }?.amount
+    val ingredients = FLEXIBLE[meal.recipeId].orEmpty().map { (foodId, name, perServing) ->
+        val members = meal.servings.map { s ->
+            val manual = byHand.of(foodId, s.memberId)
+            val amount = manual ?: adjusted.of(foodId, s.memberId) ?: (perServing * s.servings)
+            FlexibleAmount(s.memberId, amount, adjusted = amount != perServing * s.servings, manual = manual != null)
+        }
+        FlexibleIngredient(foodId, name, liquid = false, perServing, members, members.sumOf { it.amount })
+    }
+    return meal.copy(flexibleIngredients = ingredients)
+}
+
 // The guide's example (prototype Cardapio, `guia`): Guilherme has a target and Marina not; 1 breakfast recipe, 3 for
 // lunch and dinner and none for a snack.
 val FAKE_FIRST_MENU_RECIPES = setOf("receita-pao-com-ovos-mexidos", "receita-frango-ao-curry-com-arroz", "receita-arroz-com-frango-grelhado", "receita-salada-de-grao-de-bico")
+
+private fun written(itemId: String, text: String, checkedAt: String? = null) = ShoppingItem.Written(itemId, text, checkedAt)
+private fun fromMenu(foodId: String, name: String, value: Double, liquid: Boolean = false, measure: ShoppingMeasure? = null) =
+    ShoppingItem.FromMenu(foodId, foodId, name, ShoppingAmount(value, liquid, measure))
+
+/** The family's list of the prototype ListaDeCompras: what the approved week needs, and two written items. */
+val FAKE_SHOPPING = ShoppingList(
+    ready = true,
+    toBuy = listOf(
+        written("parmesao", "Parmesão"),
+        written("papel-toalha", "Papel-toalha"),
+        fromMenu("cebola", "Cebola", 262.5, measure = ShoppingMeasure(1.75, "medida-grande", "large")),
+        fromMenu("arroz-branco-cru", "Arroz branco cru", 323.75),
+        fromMenu("creme-de-leite", "Creme de leite", 350.0),
+        fromMenu("peito-de-frango", "Peito de frango", 875.0),
+        fromMenu("azeite", "Azeite", 23.33),
+        fromMenu("curry-em-po", "Curry em pó", 14.0),
+        fromMenu("leite-de-coco", "Leite de coco", 350.0, liquid = true),
+    ),
+    checked = listOf(
+        written("ovos", "Ovos", "2026-12-12T15:00:00Z"),
+        written("limao", "Limão", "2026-12-12T14:00:00Z"),
+        written("extrato-de-baunilha", "Extrato de baunilha", "2026-12-12T13:00:00Z"),
+        written("tortilha", "Tortilha", "2026-12-12T12:00:00Z"),
+    ),
+)
 
 class FakeMenuState(val persona: FakeMenuPersona = FakeMenuPersona.Adult) {
     var recipes: List<FakeMenuRecipe> = when (persona) {
@@ -170,7 +232,38 @@ class FakeMenuState(val persona: FakeMenuPersona = FakeMenuPersona.Adult) {
             week(LocalDate.of(2026, 12, 7), "cardapio-2026-12-07"),
         ).associateBy { it.weekStart }
     }
+    /** Warnings each member dismissed, by week; any change to the menu forgets them (RN-ALI-CARDAPIO-015). */
+    var dismissedWarnings: Map<LocalDate, Map<String, Set<String>>> = emptyMap()
+    var shopping: ShoppingList = if (persona == FakeMenuPersona.EmptyFamily || persona == FakeMenuPersona.FirstMenu) ShoppingList() else FAKE_SHOPPING
+
+    /** The list before the last removal or clearing, which "Desfazer" brings back. */
+    var shoppingBefore: ShoppingList? = null
     var seq = 0
+
+    /** The bread, the rice and the chicken are flexible, as in the prototype's `semanaFlexivel` (RF-ALI-CARDAPIO-014). */
+    var flexible = false
+        private set
+
+    fun withFlexible() = apply {
+        flexible = true
+        val weekStart = MenuRules.mondayOf(FAKE_MENU_TODAY)
+        val menu = menus.getValue(weekStart)
+        val covered = mapOf("guilherme" to Coverage("guilherme", FAKE_MENU_TODAY, 104.0, 91.0, 90.0, 128.0), "marina" to Coverage("marina", FAKE_MENU_TODAY, 106.0, 97.0, 92.0, 128.0))
+        menus = menus + (
+            weekStart to menu.copy(
+                meals = menu.meals.map { flexible(it, if (it.date == FAKE_MENU_TODAY) ADJUSTED else emptyList()) },
+                coverage = menu.coverage.map { c -> covered[c.memberId].takeIf { c.date == FAKE_MENU_TODAY } ?: c },
+            )
+        )
+    }
+
+    /** The day Marina's target is met: the calories and every macro (prototype Cardapio, `semanaAtendida`). */
+    fun withTargetMet() = apply {
+        val weekStart = MenuRules.mondayOf(FAKE_MENU_TODAY)
+        val menu = menus.getValue(weekStart)
+        val met = Coverage("marina", FAKE_MENU_TODAY, 101.0, 95.0, 98.0, 104.0)
+        menus = menus + (weekStart to menu.copy(coverage = menu.coverage.map { if (it.memberId == met.memberId && it.date == met.date) met else it }))
+    }
 
     /** When set, every call fails with it (load error states). */
     var failWith: MfpError? = null
@@ -185,7 +278,7 @@ class FakeMenuGateway(val state: FakeMenuState = FakeMenuState()) : MenuGateway 
     private fun refuse(code: String): Nothing = throw Refused(
         when (code) {
             "adult-required" -> MfpError.Forbidden(code)
-            "menu-not-found", "meal-not-found", "recipe-not-found" -> MfpError.NotFound(code)
+            "menu-not-found", "meal-not-found", "recipe-not-found", "shopping-item-not-found" -> MfpError.NotFound(code)
             "menu-exists", "already-approved" -> MfpError.Conflict(code)
             else -> MfpError.Validation(code = code)
         },
@@ -200,6 +293,8 @@ class FakeMenuGateway(val state: FakeMenuState = FakeMenuState()) : MenuGateway 
         }
     }
 
+    private fun self() = if (state.persona == FakeMenuPersona.Dependent) "lia" else "guilherme"
+
     private fun adult() {
         if (state.persona == FakeMenuPersona.Dependent) refuse("adult-required")
     }
@@ -211,19 +306,21 @@ class FakeMenuGateway(val state: FakeMenuState = FakeMenuState()) : MenuGateway 
     }
 
     private fun save(menu: WeeklyMenu, meals: List<MenuMeal> = menu.meals) {
+        state.dismissedWarnings = state.dismissedWarnings - menu.weekStart
         state.menus = state.menus + (menu.weekStart to menu.copy(meals = meals.sortedWith(compareBy<MenuMeal> { it.date }.thenBy { it.meal.ordinal })))
     }
 
     private fun same(a: MenuMeal, b: Slot) = a.date == b.date && a.meal == b.meal
 
     override suspend fun getContext() = call<MenuContext?> {
-        val me = if (state.persona == FakeMenuPersona.Dependent) "lia" else "guilherme"
-        MenuContext(FAMILY, me, state.persona != FakeMenuPersona.Dependent, FAKE_MENU_MEMBERS)
+        MenuContext(FAMILY, self(), state.persona != FakeMenuPersona.Dependent, FAKE_MENU_MEMBERS)
     }
 
     override suspend fun getWeeklyMenu(familyId: String, weekStart: LocalDate) = call {
-        val menu = state.menus[MenuRules.mondayOf(weekStart)]
-        if (menu == null || state.persona != FakeMenuPersona.Dependent) menu else menu.copy(coverage = emptyList(), warnings = menu.warnings.filterNot { it.startsWith("coverage:") })
+        val monday = MenuRules.mondayOf(weekStart)
+        val dismissed = state.dismissedWarnings[monday]?.get(self()).orEmpty()
+        val menu = state.menus[monday]?.let { m -> m.copy(warnings = m.warnings - dismissed) }
+        if (menu == null || state.persona != FakeMenuPersona.Dependent) menu else menu.copy(coverage = emptyList(), warnings = menu.warnings.filterNot { it.startsWith("coverage:") || (it.startsWith("targets-changed:") && it != "targets-changed:lia") })
     }
 
     override suspend fun generateMenu(familyId: String, weekStart: LocalDate, replaceExisting: Boolean, includeLateSnack: Boolean) = call {
@@ -238,12 +335,12 @@ class FakeMenuGateway(val state: FakeMenuState = FakeMenuState()) : MenuGateway 
         menu.warnings
     }
 
-    override suspend fun updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String?, servings: List<ServingChange>) = call {
+    override suspend fun updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String?, servings: List<ServingChange>, amounts: List<AmountChange>) = call {
         adult()
         val menu = find(menuId)
         val current = menu.meals.firstOrNull { same(it, slot) }
         var meals = menu.meals.filter { it !== current }
-        if (recipeId != null || servings.isNotEmpty()) {
+        if (recipeId != null || servings.isNotEmpty() || amounts.isNotEmpty()) {
             if (recipeId != null && FAKE_MENU_RECIPES.none { it.recipeId == recipeId }) refuse("recipe-not-found")
             val base = if (recipeId != null) fakeMeal(slot.date, slot.meal, recipeId, listOf(1.0, 1.0, 1.0)) else current ?: refuse("recipe-required")
             val next = FAKE_MENU_MEMBERS.map { m ->
@@ -252,7 +349,10 @@ class FakeMenuGateway(val state: FakeMenuState = FakeMenuState()) : MenuGateway 
                 val auto = if (recipeId != null) base.servings.first { it.memberId == m.memberId } else current?.servings?.firstOrNull { it.memberId == m.memberId } ?: MenuServing(m.memberId, 1.0)
                 if (manual != null) MenuServing(m.memberId, manual.servings, manual = true) else kept ?: auto
             }
-            meals = meals + base.copy(servings = next)
+            fun kept(manual: Boolean) = (if (recipeId != null) emptyList() else current?.flexibleIngredients.orEmpty())
+                .flatMap { i -> i.members.filter { it.adjusted && it.manual == manual }.map { AmountChange(it.memberId, i.foodId, it.amount) } }
+            val saved = base.copy(servings = next)
+            meals = meals + if (state.flexible) flexible(saved, kept(manual = false), amounts + kept(manual = true)) else saved
         } else if (current == null) {
             refuse("meal-not-found")
         }
@@ -264,6 +364,12 @@ class FakeMenuGateway(val state: FakeMenuState = FakeMenuState()) : MenuGateway 
         val menu = find(menuId)
         if (menu.status == MenuStatus.Approved) refuse("already-approved")
         save(menu.copy(status = MenuStatus.Approved))
+    }
+
+    override suspend fun dismissWarnings(familyId: String, menuId: String, warnings: List<String>) = call {
+        val menu = find(menuId)
+        val ofWeek = state.dismissedWarnings[menu.weekStart].orEmpty()
+        state.dismissedWarnings = state.dismissedWarnings + (menu.weekStart to ofWeek + (self() to ofWeek[self()].orEmpty() + warnings))
     }
 
     override suspend fun duplicateMeal(familyId: String, menuId: String, from: Slot, to: List<Slot>) = call {
@@ -320,6 +426,53 @@ class FakeMenuGateway(val state: FakeMenuState = FakeMenuState()) : MenuGateway 
     override suspend fun dismissSetupGuide(familyId: String) = call {
         adult()
         state.guideDismissed = state.guideDismissed + "guilherme"
+    }
+
+    // The shopping list: any member with an account changes it (RN-ALI-COMPRAS-013).
+
+    private fun shoppingItem(itemId: String) {
+        if ((state.shopping.toBuy + state.shopping.checked).none { it.itemId == itemId }) refuse("shopping-item-not-found")
+    }
+
+    override suspend fun getShoppingList(familyId: String) = call { state.shopping }
+
+    override suspend fun prepareShoppingList(familyId: String) = call { state.shopping = state.shopping.copy(ready = true) }
+
+    override suspend fun addShoppingItems(familyId: String, texts: List<String>) = call {
+        if (state.shopping.toBuy.size + texts.size > ShoppingList.MAX_TO_BUY) refuse("shopping-list-full")
+        val items = texts.map { written("item-${++state.seq}", it) }
+        state.shopping = state.shopping.withAdded(items)
+        items.map { it.itemId }
+    }
+
+    override suspend fun updateShoppingItem(familyId: String, itemId: String, change: ShoppingChange) = call {
+        shoppingItem(itemId)
+        state.shopping = when (change) {
+            is ShoppingChange.Text -> state.shopping.withText(itemId, change.text)
+            is ShoppingChange.Place -> state.shopping.withMoved(itemId, change.beforeItemId)
+        }
+    }
+
+    override suspend fun setShoppingItemsChecked(familyId: String, itemIds: List<String>, checked: Boolean) = call {
+        itemIds.forEach(::shoppingItem)
+        itemIds.forEach { state.shopping = state.shopping.withChecked(it, checked, "${today}T16:10:00Z") }
+    }
+
+    override suspend fun removeShoppingItem(familyId: String, itemId: String) = call {
+        shoppingItem(itemId)
+        state.shoppingBefore = state.shopping
+        state.shopping = state.shopping.without(itemId)
+    }
+
+    override suspend fun clearCheckedShoppingItems(familyId: String) = call {
+        val cleared = state.shopping.checked.map { it.itemId }
+        state.shoppingBefore = state.shopping
+        state.shopping = state.shopping.copy(checked = emptyList())
+        cleared
+    }
+
+    override suspend fun restoreShoppingItems(familyId: String, itemIds: List<String>) = call {
+        state.shopping = state.shoppingBefore ?: state.shopping
     }
 }
 

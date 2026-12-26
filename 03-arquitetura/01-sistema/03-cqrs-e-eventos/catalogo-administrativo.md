@@ -119,7 +119,7 @@ Schemas: [`codigo/contratos/family/admin/`](../../../codigo/contratos/family/adm
 | `EVT-FamilyBlocked` | Família bloqueada por um operador. | `familyId` | servico-alimentacao, servico-saude, servico-tarefas-e-calendario | RF-BKO-ACAO-002 |
 | `EVT-FamilyUnblocked` | Família desbloqueada. | `familyId` | servico-alimentacao, servico-saude, servico-tarefas-e-calendario | RF-BKO-ACAO-002 |
 | `EVT-SensitiveDataRevealed` | Revelação de dados sensíveis de um membro para um operador, com a validade; os outros serviços guardam a cópia até vencer (ADR-0061 item 4). | `familyId`, `memberId`, `operatorId`, `revealedUntil` | servico-alimentacao, servico-saude | RF-BKO-VISAO-005 |
-| `EVT-UserDataExportRequested` | Exportação de dados pedida: cada serviço grava a sua parte no local da exportação. | `exportId`, `userId` | servico-alimentacao, servico-saude, api-agente | RF-BKO-ACAO-007 |
+| `EVT-UserDataExportRequested` | Exportação de dados pedida: cada serviço grava a sua parte no local da exportação. | `exportId`, `userId` | servico-alimentacao, servico-saude, servico-tarefas-e-calendario, api-agente | RF-BKO-ACAO-007 |
 
 ### `servico-alimentacao` (slug `nutrition`)
 
@@ -211,10 +211,10 @@ Schemas: [`codigo/contratos/agent/admin/`](../../../codigo/contratos/agent/admin
 | ID | Papéis | Entrada principal | Eventos | Confirmação | Ferramenta MCP | Requisitos |
 |---|---|---|---|---|---|---|
 | `CMD-AdminSetAssistantMonthlyCap` | Admin da plataforma | `monthlyCapUsd` | — | duas etapas + passkey | `set_assistant_monthly_cap` | RF-BKO-USOIA-002 |
-| `CMD-AdminSetFamilyAssistantCapException` | Admin da plataforma | `familyId`, `monthlyCapUsd`, `until` | — | duas etapas + passkey | `set_family_assistant_cap_exception` | RF-BKO-USOIA-003 |
+| `CMD-AdminSetFamilyAssistantCapException` | Admin da plataforma | `familyId`, `familyName`, `monthlyCapUsd`, `until` | — | duas etapas + passkey | `set_family_assistant_cap_exception` | RF-BKO-USOIA-003 |
 | `CMD-AdminRemoveFamilyAssistantCapException` | Admin da plataforma | `familyId` | — | duas etapas | `remove_family_assistant_cap_exception` | RF-BKO-USOIA-003 |
 | `CMD-AdminSetAssistantRequestLimits` | Admin da plataforma | `limits` | — | duas etapas + passkey | `set_assistant_request_limits` | RF-BKO-USOIA-004 |
-| `CMD-AdminSuspendAssistant` | Admin da plataforma | `scope`, `familyId`, `userId`, `until` | — | duas etapas + passkey | `suspend_assistant` | RF-BKO-USOIA-007 |
+| `CMD-AdminSuspendAssistant` | Admin da plataforma | `scope`, `familyId`, `familyName`, `userId`, `userName`, `until` | — | duas etapas + passkey | `suspend_assistant` | RF-BKO-USOIA-007 |
 | `CMD-AdminResumeAssistant` | Admin da plataforma | `scope`, `familyId`, `userId` | — | duas etapas + passkey | `resume_assistant` | RF-BKO-USOIA-007 |
 | `CMD-AdminSetToolConfirmationOverride` | Admin da plataforma | `tool`, `level`, `until` | — | duas etapas + passkey | `set_tool_confirmation_override` | RF-BKO-USOIA-008 |
 | `CMD-AdminRemoveToolConfirmationOverride` | Admin da plataforma | `tool` | — | duas etapas + passkey | `remove_tool_confirmation_override` | RF-BKO-USOIA-008 |
@@ -243,6 +243,7 @@ Schemas: [`codigo/contratos/backoffice/admin/`](../../../codigo/contratos/backof
 | `CMD-AdminSignOutEverywhere` | Admin da plataforma, Suporte, Curador, Leitura | — | — | duas etapas | `sign_out_everywhere` | RF-BKO-ACESSO-005 |
 | `CMD-AdminApproveActionRequest` | Admin da plataforma, Suporte, Curador, Leitura | `requestId` | — | nenhuma + passkey | — (só o painel) | RF-BKO-MCP-004, RF-BKO-ACESSO-004 |
 | `CMD-AdminRevokeConnectedClient` | Admin da plataforma, Suporte, Curador, Leitura | `connectionId` | — | duas etapas | `revoke_connected_client` | RF-BKO-MCP-007 |
+| `CMD-AdminRemoveMyPasskey` | Admin da plataforma, Suporte, Curador, Leitura | `passkeyId` | — | duas etapas + passkey | — (só o painel) | RF-BKO-ACESSO-008, RF-BKO-ACESSO-004 |
 | `CMD-AdminExportAuditLog` | Admin da plataforma | `filter` | — | duas etapas | `export_audit_log` | RF-BKO-AUDIT-002, RF-BKO-MCP-006 |
 
 #### Queries
@@ -253,6 +254,7 @@ Schemas: [`codigo/contratos/backoffice/admin/`](../../../codigo/contratos/backof
 | `QRY-AdminListOperators` | Admin da plataforma | `status`, `cursor` | não | não | `list_operators` | RF-BKO-ACESSO-006 |
 | `QRY-AdminGetActionRequest` | Admin da plataforma, Suporte, Curador, Leitura | `requestId` | não | não | — (só o painel) | RF-BKO-MCP-004, RF-BKO-ACESSO-004 |
 | `QRY-AdminListConnectedClients` | Admin da plataforma, Suporte, Curador, Leitura | `operatorId`, `cursor` | não | não | `list_connected_clients` | RF-BKO-MCP-007 |
+| `QRY-AdminListMyPasskeys` | Admin da plataforma, Suporte, Curador, Leitura | — | não | não | — (só o painel) | RF-BKO-ACESSO-008 |
 | `QRY-AdminSearchAuditLog` | Admin da plataforma, Suporte, Curador, Leitura | `operatorId`, `targetId`, `operation`, `channel`, `onlyActions`, `from`, `to`, `cursor` | não | não | `search_audit_log` | RF-BKO-AUDIT-002, RF-BKO-AUDIT-001 |
 
 <!-- admin-contracts:end -->

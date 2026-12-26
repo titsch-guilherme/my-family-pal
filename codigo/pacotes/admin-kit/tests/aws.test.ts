@@ -71,10 +71,16 @@ describe('tables of the management API', () => {
         const { constructor, input } = command as Command;
         if (constructor.name === 'GetCommand') return { Item: Object.keys(items).length > 0 ? { PK: (input.Key as Input).PK, ...items } : undefined };
         writes += 1;
-        const { '#connection': connection, '#revoked': revoked } = input.ExpressionAttributeNames as Record<string, string>;
         const values = input.ExpressionAttributeValues as Record<string, unknown>;
-        const using = input.ConditionExpression === 'attribute_not_exists(#revoked)';
-        if (using ? revoked! in items : !(connection! in items)) throw Object.assign(new Error('condition'), { name: 'ConditionalCheckFailedException' });
+        if (input.ReturnValues === 'ALL_OLD') {
+          const Attributes = { ...items };
+          Object.assign(items, { signedOutAt: values[':at'], expiresAt: values[':expiresAt'] });
+          return { Attributes };
+        }
+        const { '#connection': connection, '#revoked': revoked } = input.ExpressionAttributeNames as Record<string, string>;
+        const using = (input.ConditionExpression as string).startsWith('attribute_not_exists(#revoked) AND');
+        const signedOut = 'signedOutAt' in items && (items.signedOutAt as string) >= (values[':connectedAt'] as string);
+        if (using ? revoked! in items || signedOut : !(connection! in items)) throw Object.assign(new Error('condition'), { name: 'ConditionalCheckFailedException' });
         if (using) return void Object.assign(items, { [connection!]: values[':connection'], expiresAt: values[':expiresAt'] });
         delete items[connection!];
         items[revoked!] = values[':yes'];
@@ -91,6 +97,14 @@ describe('tables of the management API', () => {
     expect(await store.list('rafa', new Date(START.getTime() + 8 * 3600_000))).toEqual([]);
     expect(await store.revoke('rafa', 'j-1')).toBe(true);
     expect([await store.use(connection), await store.revoke('rafa', 'j-1'), await store.list('rafa', START)]).toEqual([false, false, []]);
+
+    const [open, unseen] = [{ ...connection, id: 'j-2' }, { ...connection, id: 'j-3' }];
+    await store.use(open);
+    expect(await store.revokeAll('rafa', open.lastUsedAt)).toBe(1);
+    expect(items.expiresAt).toBe(open.lastUsedAt.getTime() / 1000 + 8 * 3600);
+    expect([await store.use(open), await store.use(unseen), await store.list('rafa', START)]).toEqual([false, false, []]);
+    const next = { ...connection, id: 'j-4', connectedAt: new Date(open.lastUsedAt.getTime() + 1000) };
+    expect([await store.use(next), await store.list('rafa', START)]).toEqual([true, [next]]);
   });
 
   it('only adds to the trail, in the partition of the day, for two years', async () => {
@@ -114,7 +128,9 @@ describe('tables of the management API', () => {
     await writer.append({ ...record, id: 'r1', target: { type: 'member', id: 'm' }, familyId: 'fam' });
     await writer.append({ ...record, id: 'r2', target: { type: 'user', id: 'u' } });
     await writer.append({ ...record, id: 'r3', target: { type: 'operator', id: 'rafa' } });
-    expect(db.sent.map((input) => (input.Item as Input).about)).toEqual(['fam', 'u', undefined]);
+    // The history of an account stays with it after it leaves the family.
+    await writer.append({ ...record, id: 'r4', target: { type: 'user', id: 'u' }, familyId: 'fam' });
+    expect(db.sent.map((input) => (input.Item as Input).about)).toEqual(['fam', 'u', undefined, 'u']);
 
     const pages = [{ Items: [db.sent[0]?.Item], LastEvaluatedKey: { PK: 'next' } }, { Items: [] }];
     const asked: Input[] = [];

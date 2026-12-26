@@ -301,6 +301,12 @@ struct AboutWorld {
         }
     }
 
+    @Test("[RF-IDF-SOBRE-005] C06 Baixar a cópia aberta: only Open Food Facts, one public address")
+    func openCopyAddress() {
+        #expect(DataSource.allCases.compactMap(\.openCopy).map(\.absoluteString) == ["https://my-family-pal.com/api/nutrition/v1/open-data/open-food-facts"])
+        #expect(T.aboutOffOpenCopyBody.contains("aberta para baixar, sob a mesma licença"))
+    }
+
     // MARK: RF-IDF-SOBRE-006 Perguntas frequentes
 
     @Test("[RF-IDF-SOBRE-006] C01 Perguntas agrupadas por assunto")

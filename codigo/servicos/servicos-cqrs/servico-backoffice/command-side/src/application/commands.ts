@@ -2,7 +2,6 @@ import { isTestOperator, type Clock, type ConnectionStore, type Effect, type Ope
 import { ConflictError, NotFoundError } from '@mfp/service-kit/errors';
 import { assertAdminRemains, assertRoomForTestOperator, inviteExpiresAt } from '../domain/operator.ts';
 import type { ActivityStore, AdminLock, OperatorDirectory, OperatorReader } from '../ports/backoffice.ts';
-import { revokeAll } from './connected-clients.ts';
 import { assertSameGroup, teamOf } from './team.ts';
 
 export interface CommandDeps {
@@ -38,6 +37,9 @@ const notDeactivated = (operator: Operator): Operator => {
 };
 
 const alreadyOperator = (): ConflictError => new ConflictError('Este e-mail já é de um operador.', 'operator_already_exists');
+
+/** Cognito ends the renewal of the sessions, and this ends the tokens already issued (RN-BKO-MCP-007). */
+const cutClients = ({ connections, clock }: Pick<CommandDeps, 'connections' | 'clock'>, operatorId: string): Promise<number> => connections.revokeAll(operatorId, clock.now());
 
 export interface InviteOperator {
   readonly email: string;
@@ -129,11 +131,11 @@ export const deactivateOperator = ({ operators, adminLock, ...clients }: Command
   execute: ({ operatorId }, session) =>
     adminLock.run(async () => {
       await operators.deactivate(await leaving(teamOf(operators, session), operatorId));
-      return { result: { revokedClients: await revokeAll(clients, operatorId) } };
+      return { result: { revokedClients: await cutClients(clients, operatorId) } };
     }),
 });
 
-export const resetOperatorFactors = ({ operators, adminLock, activity }: CommandDeps): TwoStepCommand<OperatorTarget> => ({
+export const resetOperatorFactors = ({ operators, adminLock, activity, ...clients }: CommandDeps): TwoStepCommand<OperatorTarget> => ({
   async preview({ operatorId }, session) {
     const operator = notDeactivated(await leaving(teamOf(operators, session), operatorId));
     return { effect: `${operator.name} perde a passkey e o autenticador atuais e recebe um convite novo, válido por 72 horas.`, target: targetOf(operator) };
@@ -141,6 +143,7 @@ export const resetOperatorFactors = ({ operators, adminLock, activity }: Command
   execute: ({ operatorId }, session) =>
     adminLock.run(async () => {
       const operator = await operators.resetFactors(notDeactivated(await leaving(teamOf(operators, session), operatorId)));
+      await cutClients(clients, operatorId);
       // The new account can sign in with the password and the code: the old count would let its AI client in without a passkey (DEC-1210).
       await activity.forgetPasskeys(operatorId);
       return { result: { inviteExpiresAt: inviteExpiresAt(operator.invitedAt as Date).toISOString() } };
@@ -152,6 +155,6 @@ export const signOutEverywhere = ({ operators, ...clients }: CommandDeps): TwoSt
     Promise.resolve({ effect: 'Você sai de todos os aparelhos e clientes e precisa entrar de novo em cada um.', target: targetOf(operator) }),
   async execute(_body, { operator }) {
     await operators.signOutEverywhere(operator);
-    return { result: { revokedClients: await revokeAll(clients, operator.operatorId) } };
+    return { result: { revokedClients: await cutClients(clients, operator.operatorId) } };
   },
 });

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { DynamoCallCounter } from '../src/aws/index.ts';
 import { CALLS_PER_DAY, limitCalls } from '../src/core.ts';
 import { MemoryCallCounter } from '../src/local/index.ts';
-import { START, makeSide } from './helpers.ts';
+import { MINUTE, START, makeSide } from './helpers.ts';
 
 const clockAt = (iso: string) => ({ at: new Date(iso), now() { return this.at; } });
 
@@ -39,6 +39,17 @@ describe('limit of calls of an operator', () => {
     expect(answers.map((a) => a.statusCode).slice(19)).toEqual([200, 429, 429, 429]);
     expect(answers.at(-1)?.headers['retry-after']).toBe('1');
     expect(side.trail.records.filter(({ result }) => result === 'refused')).toMatchObject([{ operatorId: 'bia', code: 'rate_limited', operation: 'AdminRemoveMember' }]);
+  });
+
+  it('limits an operator whose session is over too, so a loop does not fill the trail', async () => {
+    const side = makeSide('command');
+    side.admin.command(AdminRemoveMember, { preview: async () => ({ effect: '', target: { type: 'family', id: 'f' } }), execute: async () => ({ result: {} }) });
+    side.clock.advance(9 * 60 * MINUTE);
+    const answers = [];
+    for (let i = 0; i < 25; i++) answers.push((await side.command('bia', 'AdminRemoveMember', { familyId: 'f', memberId: 'm' })).statusCode);
+    expect(answers).toEqual([...Array(20).fill(401), ...Array(5).fill(429)]);
+    expect(side.trail.records).toHaveLength(21);
+    expect(side.trail.records.at(-1)).toMatchObject({ code: 'rate_limited', result: 'refused' });
   });
 
   it('counts in the table of every service, by the second and by the day, and the table drops the counts', async () => {
