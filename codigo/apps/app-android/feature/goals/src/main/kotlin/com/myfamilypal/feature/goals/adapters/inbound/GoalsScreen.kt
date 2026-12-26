@@ -587,7 +587,7 @@ internal fun GoalDialogs(dialog: GoalDialog?, s: HealthSnapshot, vm: HealthViewM
             )
         }
         is GoalDialog.Delete -> s.goal(dialog.goalId)?.let { goal ->
-            val count = vm.deleteCount(goal)
+            val count = goal.entryCount
             if (GoalRules.deleteConfirmation(count) == GoalRules.DeleteConfirmation.Simple) {
                 MfpDialog(
                     title = stringResource(R.string.goals_delete_title, goal.title),

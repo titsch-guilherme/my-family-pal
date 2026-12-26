@@ -63,7 +63,7 @@ class HttpHealthGatewayTest {
     private val calls = mutableListOf<Call>()
     private var commandAnswer: () -> Pair<String, HttpStatusCode> = { """{"commandId":"c-1","status":"accepted","aggregateId":"agg-1"}""" to HttpStatusCode.OK }
 
-    private val context = """{"userId":"u-1","displayName":"Guilherme","family":{"familyId":"f-1","name":"Silva","memberId":"m-gui","kind":"adult","role":"member"},"guardianOf":[]}"""
+    private var context = """{"userId":"u-1","displayName":"Guilherme","family":{"familyId":"f-1","name":"Silva","memberId":"m-gui","kind":"adult","role":"member"},"guardianOf":[]}"""
     private val members = """{"items":[
         {"memberId":"m-gui","displayName":"Guilherme","kind":"adult","role":"member","status":"active"},
         {"memberId":"m-mar","displayName":"Marina","kind":"adult","role":"admin","status":"active"},
@@ -122,6 +122,15 @@ class HttpHealthGatewayTest {
     }
 
     private fun <T> MfpResult<T>.ok(): T = assertIs<MfpResult.Success<T>>(this).value
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-006) C02 Objetivo com histórico - the count of entries is the one the service gives, not the history of the measure (DIV-2093)`() = runTest {
+        olderEntries = """{"entryId":"e-0","measureId":"body-weight","performanceName":null,"value":88,"unit":"kg","date":"2026-08-01","source":"manual","assessmentId":null,"isGoalInitial":false,"createdBy":"m-gui","editedBy":null,"createdAt":"2026-08-01T11:00:00Z","editedAt":null},"""
+        val s = gateway().snapshot().ok()
+        val goal = s.goal("g-1")!!
+        assertEquals(3, s.history("m-gui", goal.metric).size)
+        assertEquals(2, goal.entryCount)
+    }
 
     @Test
     fun `B1 every goal and progress command body follows its contract`() = runTest {
@@ -255,6 +264,20 @@ class HttpHealthGatewayTest {
         assertEquals(LocalDate.of(2026, 10, 6), s.goal("g-1")!!.initialDate)
         assertEquals("e-0", s.goal("g-0")!!.initialEntryId)
         assertEquals(LocalDate.of(2026, 8, 1), s.goal("g-0")!!.initialDate)
+    }
+
+    @Test
+    fun `DIV-2090 depois de sair, o que e registrado vai para a familia de quem entrou`() = runTest {
+        val g = gateway()
+        val useCases = com.myfamilypal.feature.goals.application.HealthUseCases(g)
+        g.snapshot().ok()
+        useCases.recordAssessment(RecordAssessmentCommand("m-gui", null, LocalDate.of(2026, 12, 13), mapOf("body-weight" to 81.4))).ok()
+        assertEquals(1, useCases.savedAssessments("m-gui"))
+        useCases.forgetSaved()
+        assertEquals(0, useCases.savedAssessments("m-gui"))
+        context = context.replace("f-1", "f-2")
+        g.recordAssessment(RecordAssessmentCommand("m-gui", null, LocalDate.of(2026, 12, 13), mapOf("body-weight" to 81.4))).ok()
+        assertEquals("\"f-2\"", (command("RecordBodyAssessment").body as kotlinx.serialization.json.JsonObject)["familyId"].toString())
     }
 
     @Test
