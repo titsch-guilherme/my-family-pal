@@ -37,6 +37,8 @@ struct FoodsPage<Content: View, Dock: View>: View {
     var sectionNav: AnyView?
     var maxWidth: CGFloat = 720
     var spacing: CGFloat = MfpSpace.s4
+    /// Space above the content. 7 where the rounding of the lines above leaves the fields 1 pt lower than the prototype.
+    var top: CGFloat = MfpSpace.s2
     var fab: (label: String, action: () -> Void)?
     var snackbar: MfpSnackbarCenter?
     @ViewBuilder let content: () -> Content
@@ -66,7 +68,7 @@ struct FoodsPage<Content: View, Dock: View>: View {
                 }
                 .frame(maxWidth: maxWidth, alignment: .leading)
                 .padding(.horizontal, margin)
-                .padding(.top, MfpSpace.s2)
+                .padding(.top, top)
                 .padding(.bottom, fab == nil ? MfpSpace.s6 : 96)
                 .frame(maxWidth: .infinity)
             }
