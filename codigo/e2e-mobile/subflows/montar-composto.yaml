@@ -1,0 +1,46 @@
+appId: ${APP_ID}
+name: "montar a panela de carne moída"
+---
+# Da lista de Alimentos: abre o cadastro, escolhe "Pelos ingredientes", junta os dois ingredientes da panela (613 g e
+# 864 kcal) e dá nome à porção. Não mexe em "Rende (porções)", que abre com 1, e não salva.
+# env: NOME.
+- extendedWaitUntil:
+    visible: "Adicionar"
+    timeout: 20000
+- waitForAnimationToEnd
+- tapOn: "Adicionar"
+- extendedWaitUntil:
+    visible: "Cadastrar alimento"
+    timeout: 15000
+- runFlow:
+    file: tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
+- inputText: ${NOME}
+- runFlow: fechar-teclado-da-folha.yaml
+- scrollUntilVisible:
+    element: "Pelos ingredientes"
+    direction: DOWN
+- tapOn: "Pelos ingredientes"
+- runFlow:
+    file: ingrediente-do-composto.yaml
+    env:
+      ALIMENTO: "Carne da feira"
+      QUANTO: "454"
+      LINHA: "454 g · 799 kcal"
+- runFlow:
+    file: ingrediente-do-composto.yaml
+    env:
+      ALIMENTO: "Cebola da feira"
+      QUANTO: "159"
+      LINHA: "159 g · 65 kcal"
+- scrollUntilVisible:
+    element: "Nome da porção"
+    direction: DOWN
+    centerElement: true
+- runFlow:
+    file: tocar-campo.yaml
+    env:
+      CAMPO: "Nome da porção"
+- inputText: "1 porção"
+- runFlow: fechar-teclado-da-folha.yaml

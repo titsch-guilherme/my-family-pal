@@ -61,8 +61,15 @@ enum class MfpDestination {
         /** Tela raiz de um destino ou de uma das suas seções (a barra aparece; o voltar segue RN-APP-NAV-011). */
         fun isRoot(route: NavKey?): Boolean = entries.any { it.root == route || sectionOf(route) in it.sections }
 
-        /** The section a route opens: Receitas with a meal group (the menu guide's "Adicionar") is still the Receitas section. */
-        fun sectionOf(route: NavKey?): NavKey? = if (route is MfpRoute.Recipes) MfpRoute.Recipes() else route
+        /**
+         * The section a route opens: Receitas with a meal group (the menu guide's "Adicionar") is still the Receitas section,
+         * and the diary of another member or day ("Ver diário") is still the Diário section (DIV-1628).
+         */
+        fun sectionOf(route: NavKey?): NavKey? = when (route) {
+            is MfpRoute.Recipes -> MfpRoute.Recipes()
+            is MfpRoute.Diary -> MfpRoute.Diary()
+            else -> route
+        }
 
         /**
          * Ordem do membro, válida contra os destinos lançados: tira nomes desconhecidos ou repetidos, põe o Início em

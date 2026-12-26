@@ -100,6 +100,46 @@ describe('RF-SAU-EXECUCAO-007 Resumo do treino concluído', () => {
     expect(await heading('Barra fixa')).toBeTruthy();
   });
 
+  it('[RF-SAU-EXECUCAO-007] C05 Ir ao resumo e voltar: a nota escrita no resumo continua lá', async () => {
+    const fake = await open('/workouts/session/summary?state=resumo');
+    await heading('Treino concluído');
+    const note = () => screen.getByLabelText<HTMLInputElement>(/^Nota/);
+    const toSummary = async () => {
+      await click(/^Exercício 7 de 7/);
+      await click('Concluir treino');
+      await heading('Treino concluído');
+    };
+    fireEvent.change(note(), { target: { value: 'Ombro incomodou' } });
+    await click('Exercício 1 de 7: Barra fixa (feito)');
+    await heading('Barra fixa');
+    expect(sessionOf(fake).note).toBe('Ombro incomodou');
+    await toSummary();
+    expect(note().value).toBe('Ombro incomodou');
+    // Erased, it is gone from the session too; with nothing changed, leaving sends nothing.
+    fireEvent.change(note(), { target: { value: '' } });
+    await click('Voltar ao treino', 'link');
+    await waitFor(() => expect(sessionOf(fake).note).toBeUndefined());
+    await toSummary();
+    const drafts = fake.state.session.drafts.length;
+    await click('Voltar ao treino', 'link');
+    await waitFor(() => expect(screen.queryByRole('heading', { name: 'Treino concluído' })).toBeNull());
+    expect(fake.state.session.drafts).toHaveLength(drafts);
+  });
+
+  it('[RF-SAU-EXECUCAO-007] C05 A nota de um treino salvo ou descartado não volta como rascunho', async () => {
+    for (const end of ['Salvar treino', 'Descartar treino']) {
+      const fake = await open('/workouts/session/summary?state=resumo');
+      await heading('Treino concluído');
+      fireEvent.change(screen.getByLabelText(/^Nota/), { target: { value: 'Ombro incomodou' } });
+      const drafts = fake.state.session.drafts.length;
+      await click(end);
+      if (end === 'Descartar treino') await click('Descartar');
+      await waitFor(() => expect(screen.queryByRole('heading', { name: 'Treino concluído' })).toBeNull());
+      expect(fake.state.session.drafts).toHaveLength(drafts);
+      cleanup();
+    }
+  });
+
   it('[RF-SAU-EXECUCAO-007] C06 Corrigir uma série no resumo', async () => {
     const fake = await open('/workouts/session/summary?state=resumo');
     await heading('Treino concluído');

@@ -1,0 +1,154 @@
+appId: ${APP_ID}
+name: "[RF-ALI-MACRO-010][RF-ALI-MACRO-012] 08 meta sugerida"
+tags:
+  - 02-alimentacao
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 08 — A meta sugerida (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma conta de teste vazia cria a
+# família, calcula a meta a partir do gasto em repouso informado, usa a sugestão e a encontra ligada ao objetivo de peso.
+# Nada é simulado. Porte da jornada web 02/08.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-MACRO-010 · C02, C03, C04, C05, C06 e C08
+# Fora desta lista: a conta pelo perfil (C01 e C07), que pede a data de nascimento, e o aviso de peso novo (MACRO-012), que
+# espera um evento da saúde; a jornada web os confere no mesmo serviço. O dependente (C09) tem teste no app.
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Guilherme Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- tapOn: "Alimentação"
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Definir meta"
+    timeout: 30000
+- tapOn: "Definir meta"
+- extendedWaitUntil:
+    visible: "Você ainda não tem meta"
+    timeout: 20000
+- tapOn: "Calcular uma sugestão"
+- extendedWaitUntil:
+    visible: "Calcular meta"
+    timeout: 20000
+
+# Sem altura, sexo e nascimento, o app pede esses dados, diz para que servem e não calcula (C08).
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Peso atual \\(kg\\), kg"
+      VALOR: "80"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Peso alvo \\(kg\\), kg"
+      VALOR: "75"
+- scrollUntilVisible:
+    element: "Para a conta pelo perfil, o app precisa de altura, sexo e data de nascimento\\..*"
+    direction: DOWN
+    timeout: 40000
+- scrollUntilVisible:
+    element: "Sem esses dados, o cálculo não é feito\\. A meta manual continua disponível\\."
+    direction: DOWN
+    timeout: 40000
+
+# O ritmo recomendado é 0,5% do peso por semana, e o campo oferece os três (C05).
+- scrollUntilVisible:
+    element: "Ritmo por semana.*"
+    direction: UP
+    timeout: 40000
+- assertVisible: "0,5% do peso por semana é o ritmo recomendado\\."
+- tapOn: "Ritmo por semana.*"
+- extendedWaitUntil:
+    visible: "0,75% do peso · 0,6 kg"
+    timeout: 15000
+- assertVisible: "1% do peso · 0,8 kg"
+- tapOn:
+    text: "0,5% do peso · 0,4 kg"
+    index: -1
+- extendedWaitUntil:
+    visible: "Ritmo por semana.*"
+    timeout: 15000
+
+# Gasto em repouso informado: 1.750 kcal vezes o fator do nível, sem pedir o perfil (C04).
+- scrollUntilVisible:
+    element: "Informar meu gasto em repouso"
+    direction: DOWN
+    timeout: 40000
+- tapOn: "Informar meu gasto em repouso"
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Gasto em repouso \\(kcal por dia\\), kcal"
+      VALOR: "1750"
+- assertNotVisible: "Altura \\(cm\\).*"
+- scrollUntilVisible:
+    element: "Gasto estimado 2\\.710 kcal por dia \\(1\\.750 em repouso × 1,55, moderado\\), menos 440 kcal pelo ritmo \\(0,5% de 80 kg = 0,4 kg por semana\\)"
+    direction: DOWN
+    timeout: 40000
+- scrollUntilVisible:
+    element: "2\\.270.*"
+    direction: DOWN
+    timeout: 40000
+
+# Manter o peso: sem alvo nem ritmo, a sugestão é o gasto estimado (C06).
+- scrollUntilVisible:
+    element: "Manter peso"
+    direction: UP
+    timeout: 40000
+- tapOn: "Manter peso"
+- assertNotVisible: "Ritmo por semana.*"
+- scrollUntilVisible:
+    element: "Gasto estimado 2\\.710 kcal por dia \\(1\\.750 em repouso × 1,55, moderado\\)"
+    direction: DOWN
+    timeout: 40000
+
+# Usar a sugestão de perder peso: a meta passa a ser 2.270 kcal, e o objetivo de peso nasce com ela (C02).
+- scrollUntilVisible:
+    element: "Perder peso"
+    direction: UP
+    timeout: 40000
+- tapOn: "Perder peso"
+- scrollUntilVisible:
+    element: "2\\.270.*"
+    direction: DOWN
+    timeout: 40000
+- tapOn: "Usar esta meta"
+- extendedWaitUntil:
+    visible: "Meta diária"
+    timeout: 30000
+- assertVisible: "2\\.270.*"
+- scrollUntilVisible:
+    element: ".*Sugerida em .* a partir do objetivo “Chegar a 75 kg”\\."
+    direction: DOWN
+    timeout: 40000
+
+# Com o objetivo de peso, a conta já traz o alvo e não o pede de novo (C03).
+- scrollUntilVisible:
+    element: "Calcular uma meta sugerida"
+    direction: DOWN
+    timeout: 40000
+- tapOn: "Calcular uma meta sugerida"
+- extendedWaitUntil:
+    visible: "Seu objetivo de peso: “Chegar a 75 kg”\\."
+    timeout: 30000
+- assertNotVisible: "Peso alvo \\(kg\\).*"

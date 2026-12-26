@@ -134,7 +134,7 @@
         {
           "rodada": "2026-12-26-r36",
           "data": "2026-12-26",
-          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0e90a0cfbef9397e"
@@ -143,7 +143,7 @@
       "decisao": "aprovado",
       "rodada": "2026-12-26-r36",
       "data": "2026-12-26",
-      "revisor": "Coordenador do projeto, por delegação do Guilherme",
+      "revisor": "Guilherme",
       "feedback": "",
       "hash": "0e90a0cfbef9397e"
     },
@@ -8990,14 +8990,14 @@
       "rodada": "2026-12-26-r36",
       "gerada_em": "2026-12-26T05:22:12",
       "itens": 249,
-      "registrada_em": "2026-12-26T05:23:45",
-      "revisor": "Coordenador do projeto, por delegação do Guilherme",
+      "registrada_em": "2026-12-26T12:37:10",
+      "revisor": "Guilherme",
       "aprovados": 1,
       "rejeitados": 0,
       "pendentes": 0,
       "propagado": {
-        "em": "2026-12-26T05:23:45",
-        "confirmado_por": "Coordenador, por delegação do Guilherme (mensagem no chat do projeto, 2026-12-26 03:15 UTC); a revisar pelo Guilherme"
+        "em": "2026-12-26T12:37:10",
+        "confirmado_por": "Guilherme, chat do projeto, 2026-12-26 12:36 UTC"
       }
     }
   ],
