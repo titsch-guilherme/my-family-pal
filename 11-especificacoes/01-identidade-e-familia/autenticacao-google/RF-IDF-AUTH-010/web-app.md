@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IDF-AUTH-010-web-app
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-AUTH-010
@@ -279,3 +279,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-17 | base alterada | Componente `Card` (b0220584→45548f54); Componente `ListItem` (novo); Tela `identidade-e-familia/PerfilAdulto` (cef4b6dc→b56b3a43) |
 | 2026-12-26 | base alterada | Cenário `Conta com senha` (novo); Cenário `Conta com senha e com Google` (novo); Cenário `Google recusado ou de outra conta` (novo); Cenário `Senha atual errada na exclusão` (novo); RF `RF-IDF-AUTH-010` (8b25b258→2b793cb5); Tela `identidade-e-familia/PerfilAdulto` (b56b3a43→4274ed08) |
+| 2026-12-26 | status a atualizar → implementada |  |

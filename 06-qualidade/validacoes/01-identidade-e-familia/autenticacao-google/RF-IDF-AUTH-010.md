@@ -119,7 +119,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E10 | 2026-12-26 | `52c01b119` | Local Linux (nuvem): Vitest (serviço, web), suíte de teclado e capturas do web | passou | PR titsch-guilherme/my-family-pal#830 (branch `claude/reautenticar-a-mesma-conta`), DIV-2141 e DIV-2143; serviço 242 command-side e 162 query-side, web-auth 37, família 203, conta 24, shell 160 e teclado 16; os testes novos foram vistos falhar sem a correção |
 | E12 | 2026-12-26 | `cd8d0cea8` | Local Linux (nuvem): Gradle JVM e Roborazzi (Android) | passou | PR titsch-guilherme/my-family-pal#827; suíte JVM do app inteira, 2920 testes, nenhum falhou; capturas `login`, `perfil-proprio` e `excluir-conta` refeitas |
 | E13 | 2026-12-26 | `ee67a33826` | Local Linux (nuvem): Vitest (web-app) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#879; web: conta 40, família 223, shell 212, web-auth 63 |
-| E14 | 2026-12-26 | `834320b766` | Local Linux (nuvem): Vitest (serviço, web-app) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#884, DIV-2194; serviço 247 command-side e 163 query-side; web: conta 48, família 230, shell 215, web-auth 72 |
+| E14 | 2026-12-26 | `3737e3869e` | Local Linux (nuvem): Vitest (serviço, web-app) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#884, DIV-2194; serviço 247 command-side e 164 query-side; web: conta 48, família 230, shell 215, web-auth 72 |
 
 ## 3. RNF verificados junto
 

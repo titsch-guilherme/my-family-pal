@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IDF-AUTH-010-servico-identidade-familia
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-AUTH-010
@@ -118,3 +118,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status a fazer → implementada |  |
 | 2026-12-09 | status implementada → implementada |  |
 | 2026-12-26 | base alterada; status implementada → a atualizar | Cenário `Conta com senha` (novo); Cenário `Conta com senha e com Google` (novo); Cenário `Google recusado ou de outra conta` (novo); Cenário `Senha atual errada na exclusão` (novo); RF `RF-IDF-AUTH-010` (8b25b258→2b793cb5) |
+| 2026-12-26 | status a atualizar → implementada |  |
