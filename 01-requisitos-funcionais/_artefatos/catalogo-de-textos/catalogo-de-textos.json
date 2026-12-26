@@ -6248,7 +6248,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.quickCalories": {
@@ -6575,7 +6576,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.scanHint": {
@@ -6602,7 +6604,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.scannerLabel": {
@@ -6620,7 +6623,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.search": {
@@ -6630,6 +6634,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "web:recipes",
         "web:tasks",
         "web:calendar"
       ]
@@ -6643,7 +6648,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.codeNotFoundBody": {
@@ -6652,7 +6658,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.createWithCode": {
@@ -6661,7 +6668,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.searchByName": {
@@ -6670,7 +6678,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.productFound": {
@@ -9655,7 +9664,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ],
       "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
     },
@@ -15738,6 +15748,8 @@
       "destinos": [
         "android:menu",
         "web:menu",
+        "web:foods",
+        "web:recipes",
         "ios:menu"
       ]
     },
@@ -23458,6 +23470,20 @@
     "about.faqAccountAnswers": {
       "en-US": [
         "The adults in your family can see and edit each other's information. Dependents' data stays with their guardians. No one outside your family sees your data.",
+        "On your profile, in the Family screen, tap Delete account and confirm by signing in with Google again. Your account and your data in the family are deleted."
+      ],
+      "pt-BR": [
+        "Os adultos da sua família veem e editam as informações uns dos outros. Os dados dos dependentes ficam com os responsáveis. Ninguém fora da família vê os seus dados.",
+        "No seu perfil, na tela Família, toque em Excluir conta e confirme entrando de novo com Google. A conta e os seus dados na família são excluídos."
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family"
+      ]
+    },
+    "about.faqAccountAnswersWithPassword": {
+      "en-US": [
+        "The adults in your family can see and edit each other's information. Dependents' data stays with their guardians. No one outside your family sees your data.",
         "On your profile, in the Family screen, tap Delete account and confirm with your password or by signing in with Google again. Your account and your data in the family are deleted."
       ],
       "pt-BR": [
@@ -23465,10 +23491,9 @@
         "No seu perfil, na tela Família, toque em Excluir conta e confirme com a sua senha ou entrando de novo com Google. A conta e os seus dados na família são excluídos."
       ],
       "destinos": [
-        "android:family",
-        "ios:family",
         "web:family"
-      ]
+      ],
+      "nota": "O mesmo FAQ, para o app que já confirma \"Excluir conta\" com a senha atual (RF-IDF-AUTH-010, DIV-2194). Android e iPhone passam para este texto no PR que levar a senha a eles, e o último tira about.faqAccountAnswers (RN-IDF-SOBRE-007)."
     },
     "about.faqMore": {
       "en-US": "Didn't find what you were looking for?",

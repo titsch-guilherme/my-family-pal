@@ -136,11 +136,20 @@ export const PT_BR = {
     servings: 'porções',
   },
   addFood: {
+    barcode: 'Código de barras',
     newRecipe: 'Nova receita',
     nothingFound: (text: string) => `Nada encontrado para “${text}”`,
     nothingFoundBody: 'Cadastre o alimento ou crie a receita para a família usar sempre.',
     createRecipe: 'Criar receita',
     howMuch: 'Quanto?',
+    scanTitle: 'Ler código de barras',
+    typeCode: 'Digitar o código',
+    codeHint: 'Os números embaixo das barras, de 8 a 14 dígitos.',
+    search: 'Buscar',
+    codeNotFound: (code: string) => `Não encontramos o código ${code}`,
+    codeNotFoundBody: 'Cadastre o produto com os valores do rótulo. Da próxima vez, a família encontra pelo código.',
+    createWithCode: 'Cadastrar com este código',
+    searchByName: 'Buscar pelo nome',
     quantityInvalid: 'Informe uma quantidade maior que 0.',
   },
   foods: {
@@ -148,6 +157,7 @@ export const PT_BR = {
     verified: 'Verificado',
     searchPlaceholder: 'Buscar alimento',
     createFood: 'Cadastrar alimento',
+    errorBarcode: 'O código de barras tem de 8 a 14 números.',
     loadMore: 'Carregar mais',
     errorAdultRequired: 'Só um adulto da família pode mudar o catálogo.',
     errorGeneric: 'Não foi possível concluir. Tente de novo.',
@@ -163,6 +173,9 @@ export const PT_BR = {
     rangeTwoMonths: (start: string, startMonth: string, end: string, endMonth: string) => `${start} de ${startMonth} a ${end} de ${endMonth}`,
     rangeShortSameMonth: (start: string, end: string, month: string) => `${start} a ${end} ${month}`,
     rangeShortTwoMonths: (start: string, startMonth: string, end: string, endMonth: string) => `${start} ${startMonth} a ${end} ${endMonth}`,
+  },
+  shopping: {
+    title: 'Lista de compras',
   },
 };
 
@@ -303,11 +316,20 @@ export const EN_US: Texts = {
     servings: 'servings',
   },
   addFood: {
+    barcode: 'Barcode',
     newRecipe: 'New recipe',
     nothingFound: (text: string) => `Nothing found for “${text}”`,
     nothingFoundBody: 'Create the food or the recipe so the family can always use it.',
     createRecipe: 'Create recipe',
     howMuch: 'How much?',
+    scanTitle: 'Scan barcode',
+    typeCode: 'Type the code',
+    codeHint: 'The numbers under the bars, 8 to 14 digits.',
+    search: 'Search',
+    codeNotFound: (code: string) => `We couldn't find the code ${code}`,
+    codeNotFoundBody: 'Create the product with the values on the label. Next time, the family finds it by the code.',
+    createWithCode: 'Create with this code',
+    searchByName: 'Search by name',
     quantityInvalid: 'Enter a quantity greater than 0.',
   },
   foods: {
@@ -315,6 +337,7 @@ export const EN_US: Texts = {
     verified: 'Verified',
     searchPlaceholder: 'Search food',
     createFood: 'Create food',
+    errorBarcode: 'A barcode has 8 to 14 digits.',
     loadMore: 'Load more',
     errorAdultRequired: 'Only an adult in the family can change the catalog.',
     errorGeneric: "Couldn't finish. Try again.",
@@ -330,5 +353,8 @@ export const EN_US: Texts = {
     rangeTwoMonths: (start: string, startMonth: string, end: string, endMonth: string) => `${startMonth} ${start} to ${endMonth} ${end}`,
     rangeShortSameMonth: (start: string, end: string, month: string) => `${month} ${start} to ${end}`,
     rangeShortTwoMonths: (start: string, startMonth: string, end: string, endMonth: string) => `${startMonth} ${start} to ${endMonth} ${end}`,
+  },
+  shopping: {
+    title: 'Shopping list',
   },
 };
