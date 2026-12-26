@@ -286,4 +286,13 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-004][RF-SAU-EXE
     await expect(title(page, 'Treinos')).toBeVisible();
     await expect(page.getByText('Treino em andamento')).toHaveCount(0);
   });
+
+  await test.step('logo depois de salvar, a biblioteca do dependente mostra o exercício em "Usados recentemente", e o histórico tem a sessão (DIV-174)', async () => {
+    await page.getByRole('link', { name: 'Biblioteca de exercícios' }).click();
+    await expect(page.getByText('Usados recentemente', { exact: true })).toBeVisible();
+    await page.getByRole('main').getByRole('link', { name: /^Flexão de braços/ }).first().click();
+    await expect(title(page, 'Flexão de braços')).toBeVisible();
+    await page.getByRole('region', { name: 'Sua última vez' }).getByRole('link', { name: 'Ver histórico' }).click();
+    await expect(page.getByRole('list', { name: 'Sessões' }).getByRole('listitem')).toHaveCount(1);
+  });
 });
