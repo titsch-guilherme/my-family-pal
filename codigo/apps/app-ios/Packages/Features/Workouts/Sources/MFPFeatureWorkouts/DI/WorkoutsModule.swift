@@ -36,6 +36,10 @@ public final class WorkoutsModule: Sendable {
     /// A pessoa saiu da conta: as sessões em andamento saem do aparelho com ela.
     public func signedOut() async { await useCases.signedOut() }
 
+    /// The person left the family but not the account: who they are and what was read of that family are read again. The
+    /// sessions on the device stay, because they may still have sets to send.
+    public func leftFamily() async { await useCases.leftFamily() }
+
     /// Raiz de Saúde → Treinos; `sectionNav` é o seletor de seção do destino Saúde (o app o desenha) e `onDepthChange`
     /// avisa quando a tela sai da raiz (para esconder a TabBar no celular).
     @MainActor public func makeRootView(sectionNav: AnyView = AnyView(EmptyView()), onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {

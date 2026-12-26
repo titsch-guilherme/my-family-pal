@@ -58,6 +58,15 @@ import Testing
         #expect(try await gateway.viewer() == Viewer(familyId: "f-m-bruno", memberId: "m-bruno", kind: .adult, isAdmin: false))
     }
 
+    @Test("[RF-IDF-FAMILIA-008] C01 depois de sair da família, os treinos leem a família nova da pessoa (DIV-1998)")
+    func nextFamilyIsRead() async throws {
+        let (useCases, gateway, transport) = await world()
+        #expect(try await gateway.viewer().familyId == "f-m-ana")
+        await useCases.leftFamily()
+        transport.enter("m-ana-nova")
+        #expect(try await gateway.viewer().familyId == "f-m-ana-nova")
+    }
+
     @Test("(DIV-1617) A leitura que ainda estava a caminho ao sair não traz a conta anterior de volta")
     func lateAnswerIsNotKept() async throws {
         let (useCases, gateway, transport) = await world()

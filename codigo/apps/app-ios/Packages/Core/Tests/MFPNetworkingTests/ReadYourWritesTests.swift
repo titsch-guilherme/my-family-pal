@@ -25,6 +25,21 @@ import Testing
 
     private static func wrote(_ version: Int) -> [AggregateVersion] { [AggregateVersion(aggregateId: "f-1", version: version)] }
 
+    @Test("[RNF-CQRS-CONS-001] ADR-0078: a resposta pedida antes de outra leitura alcançar a versão pode ser antiga (DIV-1999)")
+    func answerOlderThanAWrite() async throws {
+        let written = ReadYourWrites(wait: { _ in })
+        let nothing = await written.mark()
+        #expect(await !written.mayBeOld("f-1", since: nothing), "nothing was written")
+        await written.record(Self.wrote(2))
+        #expect(await written.mayBeOld("f-1", since: nothing), "written after the read left")
+        let waiting = await written.mark()
+        _ = try await written.read("f-1") { _ in }
+        #expect(await written.minVersion("f-1") == nil)
+        #expect(await written.mayBeOld("f-1", since: waiting), "another read forgot it meanwhile")
+        let caughtUp = await written.mark()
+        #expect(await !written.mayBeOld("f-1", since: caughtUp), "the projection already had it")
+    }
+
     @Test("[RNF-CQRS-CONS-001] ADR-0078: um command enviado enquanto a leitura espera: a próxima pede a versão mais nova (DIV-552)")
     func commandWhileWaiting() async throws {
         let service = Service()
