@@ -47,13 +47,12 @@ test('[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-SENHA-003][RF-IDF-TESTE-004][R
     expect((await request.post(command('DeleteTestAccount'), { data: { email: 'alguem@example.com' }, headers: withKey })).status()).toBe(400);
   });
 
-  await test.step('introdução: Google, orientação de convite, aviso legal e o formulário de e-mail e senha', async () => {
+  await test.step('introdução: Google, orientação de convite, aviso legal e o formulário de teste', async () => {
     await openSignIn(page, env);
     await expect(page.getByText('Tem um convite? Abra o link recebido.')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Termos de Uso' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Política de Privacidade', exact: true })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Esqueci minha senha' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Criar conta com e-mail' })).toBeVisible();
+    await expect(page.getByText('Só para contas de teste neste ambiente.')).toBeVisible();
     // Empty fields: the button stays disabled.
     await expect(page.getByRole('button', { name: 'Entrar com e-mail' })).toBeDisabled();
   });
