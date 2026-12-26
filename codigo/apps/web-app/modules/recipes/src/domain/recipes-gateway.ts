@@ -20,6 +20,8 @@ export interface RecipesGateway {
   deleteRecipe(familyId: string, recipeId: string): Promise<void>;
   /** QRY-SearchFoods, for the ingredients. */
   searchFoods(familyId: string, text: string, call?: Call): Promise<{ readonly items: readonly FoodSummary[] }>;
+  /** QRY-LookupFoodByBarcode: the family's or the base's food with the code; `canCreate` when nobody has it (DEC-741). */
+  lookupFoodByBarcode(familyId: string, barcode: string, call?: Call): Promise<{ readonly foodId: string | null; readonly canCreate: boolean }>;
   getFood(familyId: string, foodId: string, call?: Call): Promise<FoodDetail>;
   /** The family's favorite recipes (QRY-ListRecentAndFavoriteItems, items of kind recipe). */
   listFavoriteRecipes(familyId: string, memberId: string, call?: Call): Promise<readonly string[]>;

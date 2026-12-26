@@ -384,6 +384,8 @@ export const PT_BR = {
     faqContact: 'Escreva para support@my-family-pal.com',
   },
   password: {
+    changed: 'Senha trocada. Saímos da sua conta nos outros aparelhos.',
+    profileItem: 'Trocar senha',
     inviteAccept: 'Entrar com e-mail e aceitar',
   },
 };
@@ -773,6 +775,8 @@ export const EN_US: Texts = {
     faqContact: 'Email support@my-family-pal.com',
   },
   password: {
+    changed: 'Password changed. We signed you out on your other devices.',
+    profileItem: 'Change password',
     inviteAccept: 'Sign in with e-mail and accept',
   },
 };

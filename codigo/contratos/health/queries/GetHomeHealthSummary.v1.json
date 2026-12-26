@@ -107,7 +107,7 @@
                       "null"
                     ],
                     "maxLength": 64,
-                    "description": "Treino do dia; null em `no_plan` e `rest`."
+                    "description": "Treino do dia. Em `rest` de um plano por estrutura, o próximo treino do ciclo, que pode ser adiantado (RN-SAU-TREINO-010); null em `no_plan` e na folga de um plano semanal."
                   },
                   "workoutName": {
                     "type": [

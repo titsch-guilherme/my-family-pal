@@ -75,6 +75,7 @@
       <header class="mfp-top-bar mfp-top-bar--large proto-center">
         <sc-if value="{{backHref}}"><a class="mfp-icon-button mfp-icon-button--outline" href="{{backHref}}" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a></sc-if>
         <div class="mfp-top-bar__titles"><p class="mfp-top-bar__overline">{{overline}}</p><h1 class="mfp-top-bar__title">{{title}}</h1></div>
+        <sc-if value="{{showSections}}"><a class="mfp-icon-button" href="{{listaHref}}" aria-label="Lista de compras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.3 11h10.2l2-8H6.2M9 20h.01M17 20h.01"></path></svg></a></sc-if>
         <sc-if value="{{moreHref}}"><a class="mfp-icon-button" href="{{moreHref}}" aria-label="Mais ações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></sc-if>
       </header>
       <main class="mfp-screen__body proto-shell__body proto-center" style="gap:var(--mfp-space-4)">
@@ -200,6 +201,7 @@ class Component extends DCLogic {
       onState: (e) => this.setState({ state: e.target.value }),
       title: S.title || CFG.title, overline: S.overline || CFG.overline,
       backHref: L(S.back), moreHref: L(S.more), fabHref: L(S.fab), fabOffset: S.tabs === false || size !== 'compact' ? '0px' : '64px',
+      listaHref: link('../ListaDeCompras/ListaDeCompras.dc.html', 'lista') + '&from=Diario',
       showSections: !!S.sections, showMembers: !!S.members, showTabs: S.tabs !== false,
       dockLabel: S.dock ? S.dock[0] : '', dockHref: S.dock ? L(S.dock[1]) : '',
       dock2Label: S.dock2 ? S.dock2[0] : '', dock2Href: S.dock2 ? L(S.dock2[1]) : '',
