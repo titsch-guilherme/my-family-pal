@@ -45,6 +45,7 @@ class RfAliReceita008Test : RecipesScreenTest() {
                 listOf("cup", "tablespoon", "fluid-ounce", "serving").map { RecipesFormat.measureLabel(it, 2.0) },
             )
             assertEquals("colher de sopa", RecipesFormat.measureLabel("tablespoon", 1.5))
+            assertEquals(listOf("un", "pote da vó", "colheres de chá"), listOf("un", "pote da vó", "colher de chá").map { RecipesFormat.measureLabel(it, 2.0) })
             Locale.setDefault(Locale.US)
             assertEquals(listOf("tablespoons", "fluid ounces", "medium"), listOf("tablespoon", "fluid-ounce", "medium").map { RecipesFormat.measureLabel(it, 2.0) })
             assertEquals("tablespoons", RecipesFormat.measureLabel("tablespoon", 1.5))
