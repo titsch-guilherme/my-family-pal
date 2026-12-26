@@ -28005,9 +28005,9 @@
       "tema": "claro",
       "descricao": "Criar plano: nome e modelo",
       "roteiro": "treinos-plano-criar-plano",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6710)",
-      "sha": "f47253bb49",
-      "capturado_em": "2026-12-26T02:18:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 55262)",
+      "sha": "7bbbcc0af",
+      "capturado_em": "2026-12-26T01:38:33",
       "origem": "playwright"
     },
     {

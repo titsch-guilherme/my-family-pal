@@ -17,42 +17,42 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-SAU-TREINO-010` | `3039c01115092cdc` | E3 | — |
-| Cenário | `Plano por estrutura com folgas` | `273bbd79b950c641` | E2 | — |
-| Cenário | `Exemplos de estrutura` | `f7bf94df235a0954` | E2 | — |
-| Cenário | `ciclo de <tamanho> dias` | `b8d3ee96e3a887c7` | E2 | — |
-| Cenário | `Próximo treino pula a folga` | `e7c41fff5b53a18e` | E2 | — |
-| Cenário | `Dias livres` | `17d110675b524806` | E2 | — |
-| Cenário | `Volta ao início` | `e511797cab4ee147` | E2 | — |
-| Cenário | `Reordenar o ciclo` | `5bc5fb5205676a7e` | E2 | — |
-| Cenário | `Trocar o modelo do plano` | `8114cf2d72fff74f` | E2 | — |
-| Cenário | `Criar plano de treino (pedido de 2026-12-15, TRE-08 e TRE-09)` | `9ba6596d0e845883` | E3 | — |
-| RN | `RN-SAU-TREINO-010` | `1642deefcbd2beff` | E3 | — |
-| Contrato | `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` | `0e14380ce99876bb` | E15 | web |
-| Contrato | `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` | `0c20c35c5508d8c7` | E2 | — |
-| Contrato | `codigo/contratos/health/events/WorkoutPlanSet.v1.json` | `6a494985392176fd` | E2 | — |
-| Tela | `saude-e-exercicios/TreinosPlano` | `ae9fbef8a43ad6fe` | E3 | — |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E3 | — |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
-| Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 | — |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E3 | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E2 | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E3 | — |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 | — |
-| Componente | `SetRow` | `7ca14cadeb36cf5c` | E3 | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | E3 | — |
-| Componente | `Snackbar` | `4043294fb5739ed8` | E15 | web |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E2 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
-| Fluxo | `saude-e-exercicios/01-montar-plano` | `4255142c4160cce7` | E2 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-SAU-TREINO-010` | `3039c01115092cdc` | E3 |
+| Cenário | `Plano por estrutura com folgas` | `273bbd79b950c641` | E2 |
+| Cenário | `Exemplos de estrutura` | `f7bf94df235a0954` | E2 |
+| Cenário | `ciclo de <tamanho> dias` | `b8d3ee96e3a887c7` | E2 |
+| Cenário | `Próximo treino pula a folga` | `e7c41fff5b53a18e` | E2 |
+| Cenário | `Dias livres` | `17d110675b524806` | E2 |
+| Cenário | `Volta ao início` | `e511797cab4ee147` | E2 |
+| Cenário | `Reordenar o ciclo` | `5bc5fb5205676a7e` | E2 |
+| Cenário | `Trocar o modelo do plano` | `8114cf2d72fff74f` | E2 |
+| Cenário | `Criar plano de treino (pedido de 2026-12-15, TRE-08 e TRE-09)` | `9ba6596d0e845883` | E3 |
+| RN | `RN-SAU-TREINO-010` | `1642deefcbd2beff` | E3 |
+| Contrato | `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` | `0e14380ce99876bb` | E14 |
+| Contrato | `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` | `0c20c35c5508d8c7` | E2 |
+| Contrato | `codigo/contratos/health/events/WorkoutPlanSet.v1.json` | `6a494985392176fd` | E2 |
+| Tela | `saude-e-exercicios/TreinosPlano` | `ae9fbef8a43ad6fe` | E3 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E3 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E2 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E3 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E3 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
+| Componente | `SetRow` | `7ca14cadeb36cf5c` | E3 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E3 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E14 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
+| Fluxo | `saude-e-exercicios/01-montar-plano` | `4255142c4160cce7` | E2 |
 
 ## 1. Critérios de aceite → testes
 
@@ -103,7 +103,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C09 Criar plano de treino (pedido de 2026-12-15, TRE-08 e TRE-09) | sau | N/A | N/A — sem camada do serviço na tabela de casos: é só da tela | — | — | — |
 | C09 Criar plano de treino (pedido de 2026-12-15, TRE-08 e TRE-09) | and | N/A | N/A — cenário novo da r31, ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
 | C09 Criar plano de treino (pedido de 2026-12-15, TRE-08 e TRE-09) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-010.test.tsx` | Local (Vitest) | E14 | passou |
-| C09 Criar plano de treino (pedido de 2026-12-15, TRE-08 e TRE-09) | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E11 | passou |
+| C09 Criar plano de treino (pedido de 2026-12-15, TRE-08 e TRE-09) | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E14 | passou |
 | C01 Plano por estrutura com folgas | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlanScreenTests.swift` | Local (swift test, macOS) | E12 | passou |
 | C02 Exemplos de estrutura | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlanScreenTests.swift` | Local (swift test, macOS) | E12 | passou |
 | C03 ciclo de <tamanho> dias | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlanScreenTests.swift` | Local (swift test, macOS) | E12 | passou |
@@ -133,7 +133,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E11 | 2026-12-23 | `4a103ffa3` | Local Linux (nuvem): Vitest (serviço: command-side 245, query-side 100; web-app: workouts 301, goals 116, ui-web 92), teclado e capturas no Chromium | passou | branch `claude/treinos-novo-treino` (TRE-06 a TRE-09 e TRE-12 no serviço e no web); PR a abrir |
 | E12 | 2026-12-26 | `59d4577ee` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | [PR 839
 | E13 | 2026-12-26 | `1b46050ab` | Local (Vitest) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); servico-saude command-side 304 e query-side 182; o serviço não muda no PR |
-| E14 | 2026-12-26 | `1b46050ab` | Local (Vitest) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); web-app workouts 418 e ui-web 135, sem refazer as capturas do Chromium; o web não muda no PR |
+| E14 | 2026-12-26 | `1b46050ab` | Local (Vitest; captura no Chromium) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); web-app workouts 418 e ui-web 135, captura do Criar plano refeita no Chromium, 99,7% do protótipo; o web não muda no PR |
 | E15 | 2026-12-26 | `1b46050ab` | Local (JVM, Gradle) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); app-android unit-jvm 825; o Android não muda no PR |
 839](https://github.com/titsch-guilherme/my-family-pal/pull/839
 839); app-ios workouts 318 testes e 240 capturas da tela de treinos |
@@ -163,6 +163,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V12 | 2026-12-26 | só ios: Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` 47967893→0e14380c; Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03, C04, C05, C06, C07, C08, C09 | — | E12 |
 | V13 | 2026-12-26 | só sau: Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` falta em and, sau, web; Componente `Snackbar` falta em and, web | C01, C02, C03, C04, C05, C06, C07, C08, C09 | — | E13 |
 | V14 | 2026-12-26 | só and: Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` falta em and, web; Componente `Snackbar` falta em and, web | C01, C02, C03, C04, C05, C06, C07, C08, C09 | — | E15 |
+| V15 | 2026-12-26 | só web: Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` falta em web; Componente `Snackbar` falta em web | C01, C02, C03, C04, C05, C06, C07, C08, C09 | — | E14 |
 
 ## 5. Critérios retirados
 

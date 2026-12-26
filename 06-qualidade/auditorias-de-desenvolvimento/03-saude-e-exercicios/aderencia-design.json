@@ -30313,15 +30313,15 @@
       "diff_img": "diff-web-treinos-plano-criar-plano-compact.png",
       "ssim": 0.9953,
       "layout": 1,
-      "cor": 0.9983,
-      "conteudo": 0.6508,
-      "aderencia": 0.9973,
+      "cor": 0.9985,
+      "conteudo": 0.6534,
+      "aderencia": 0.9974,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "f47253bb49",
-      "comparado_em": "2026-12-26T02:22:15"
+      "sha": "7bbbcc0af",
+      "comparado_em": "2026-12-26T06:38:35"
     },
     {
       "arquivo": "web-treinos-plano-dependente-compact-escuro.png",
