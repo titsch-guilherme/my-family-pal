@@ -221,6 +221,12 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         }
     }
 
+    /** "Tentar de novo", for the same person. */
+    fun retry() {
+        _state.leaveFailure()
+        load(memberId)
+    }
+
     private suspend fun refresh(keepView: Boolean = true) {
         val before = ui
         val v = vocabulary ?: (exercises.library(null) as? MfpResult.Success)?.value?.catalog?.vocabulary?.also { vocabulary = it }

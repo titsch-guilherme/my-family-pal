@@ -139,12 +139,22 @@ internal fun CollectHealthEffects(effects: Flow<HealthEffect>, snackbar: Snackba
     }
 }
 
+/** What could not be read: the person tries again from here, never a dead end (RN-APP-DADOS-007, DIV-2162). */
 @Composable
-private fun <T> LoadBody(state: Load<T>, content: @Composable (T) -> Unit) {
+internal fun LoadFailed(onRetry: () -> Unit) {
+    MfpEmptyState(
+        stringResource(R.string.workouts_error),
+        tone = MfpTone.Danger,
+        actions = { MfpButton(stringResource(R.string.common_retry), onRetry, modifier = Modifier.fillMaxWidth()) },
+    )
+}
+
+@Composable
+internal fun <T> LoadBody(state: Load<T>, onRetry: () -> Unit, content: @Composable (T) -> Unit) {
     when (state) {
         // First load: the skeleton of the list after 300 ms (RN-APP-DADOS-007).
         Load.Loading -> MfpFirstLoad(loading = true) { MfpSkeletonList(stringResource(R.string.common_loading)) }
-        is Load.Failed -> MfpEmptyState(stringResource(R.string.workouts_error), tone = MfpTone.Danger)
+        is Load.Failed -> LoadFailed(onRetry)
         is Load.Ready -> content(state.value)
     }
 }
@@ -186,7 +196,7 @@ fun ExerciseLibraryRoute(route: MfpRoute.ExerciseLibrary, viewModel: ExerciseLib
         ScrollToTopOnReselect { list.animateScrollToItem(0) }
         KeepPlaceOnPick(list, ui?.selected.orEmpty())
         LazyColumn(Modifier.fillMaxSize(), list, contentPadding = framePadding()) {
-            if (ui == null) item(key = "state") { LoadBody(state) {} } else libraryItems(ui, viewModel)
+            if (ui == null) item(key = "state") { LoadBody(state, { viewModel.load(route) }) {} } else libraryItems(ui, viewModel)
         }
     }
     if (ui?.filtersOpen == true) FiltersSheet(ui, viewModel)
@@ -450,7 +460,7 @@ fun ExerciseDetailRoute(route: MfpRoute.ExerciseDetail, viewModel: ExerciseDetai
         }) else null,
         dock = if (ready != null) ({ MfpActionDock { MfpButton(stringResource(R.string.exercises_add_to_workout), viewModel::addToWorkout, large = true) } }) else null,
     ) {
-        LoadBody(state) { o -> DetailBody(o, videoBusy, viewModel) }
+        LoadBody(state, { viewModel.load(route.exerciseId, route.memberId) }) { o -> DetailBody(o, videoBusy, viewModel) }
     }
     videoSheet?.let { ExerciseVideoSheet(it, videoBusy, viewModel::typeVideoLink, viewModel::saveVideo, viewModel::closeVideo) }
     val count = deleting
@@ -631,7 +641,7 @@ fun ExerciseHistoryRoute(route: MfpRoute.ExerciseHistory, viewModel: ExerciseHis
         overline = who?.let { stringResource(R.string.health_join_dot, stringResource(R.string.session_history), it) },
         snackbar = null,
     ) {
-        LoadBody(state) { p -> HistoryBody(p, metric, viewModel::select) }
+        LoadBody(state, { viewModel.load(route.exerciseId, route.memberId) }) { p -> HistoryBody(p, metric, viewModel::select) }
     }
 }
 
@@ -764,7 +774,10 @@ fun ExerciseCreateRoute(route: MfpRoute.ExerciseCreate, viewModel: ExerciseCreat
             }
         },
     ) {
-        if (v == null) return@HealthFrame
+        if (v == null) {
+            if (f.failed) LoadFailed { viewModel.load(route.name, route.copyOf, route.workoutId) }
+            return@HealthFrame
+        }
         MfpField(
             label = stringResource(R.string.common_name),
             value = f.name,

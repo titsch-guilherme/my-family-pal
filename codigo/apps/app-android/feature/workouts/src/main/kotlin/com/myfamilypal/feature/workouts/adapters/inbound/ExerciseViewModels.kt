@@ -41,6 +41,9 @@ sealed interface Load<out T> {
     data class Failed(val error: MfpError) : Load<Nothing>
 }
 
+/** A read that failed and is tried again shows the loading meanwhile, not the error. */
+internal fun <T> MutableStateFlow<Load<T>>.leaveFailure() = update { if (it is Load.Failed) Load.Loading else it }
+
 /** One-shot outcomes for the screen: go somewhere, go back, or show a snackbar. */
 sealed interface HealthEffect {
     data class Navigate(val route: MfpRoute) : HealthEffect
@@ -134,6 +137,7 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
     private var knownFamily: Set<String>? = null
 
     fun load(route: MfpRoute.ExerciseLibrary) {
+        _state.leaveFailure()
         viewModelScope.launch {
             val data = when (val r = exercises.library(route.memberId)) {
                 is MfpResult.Success -> r.value
@@ -254,6 +258,7 @@ class ExerciseDetailViewModel @Inject constructor(private val exercises: Exercis
     private var memberId: String? = null
 
     fun load(exerciseId: String, memberId: String?) {
+        _state.leaveFailure()
         this.memberId = memberId
         viewModelScope.launch {
             _state.value = when (val r = exercises.overview(exerciseId, memberId)) {
@@ -341,6 +346,7 @@ class ExerciseHistoryViewModel @Inject constructor(private val exercises: Exerci
     val metric = MutableStateFlow(HistoryMetric.OneRepMax)
 
     fun load(exerciseId: String, memberId: String?) {
+        _state.leaveFailure()
         viewModelScope.launch {
             _state.value = when (val r = exercises.progress(exerciseId, memberId)) {
                 is MfpResult.Success -> Load.Ready(r.value)
@@ -374,6 +380,8 @@ data class ExerciseForm(
     /** A save was tried: the fields that are missing are highlighted until they are filled in. */
     val checked: Boolean = false,
     val busy: Boolean = false,
+    /** The library could not be read, and there is no form without it. */
+    val failed: Boolean = false,
 ) {
     val nameInvalid: Boolean get() = checked && name.trim().length !in 1..ExerciseSearch.NAME_MAX
     val logTypeMissing: Boolean get() = checked && logType == null
@@ -387,8 +395,10 @@ class ExerciseCreateViewModel @Inject constructor(private val exercises: Exercis
     val effect = effects.receiveAsFlow()
 
     fun load(name: String?, copyOf: String?, workoutId: String? = null) {
+        _state.update { it.copy(failed = false) }
         viewModelScope.launch {
-            val data = (exercises.library(null) as? MfpResult.Success)?.value ?: return@launch
+            val data = (exercises.library(null) as? MfpResult.Success)?.value 
+                ?: return@launch _state.update { it.copy(failed = it.vocabulary == null) }
             val vocabulary = data.catalog.vocabulary
             val source = copyOf?.let { id -> data.catalog.exercises.firstOrNull { it.id == id } }
             // The four groups most used as primary in the library, then "Mais…" for the whole list.

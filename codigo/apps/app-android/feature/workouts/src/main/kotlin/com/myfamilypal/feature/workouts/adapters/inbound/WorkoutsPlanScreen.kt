@@ -179,7 +179,7 @@ fun WorkoutsRoute(viewModel: WorkoutsPlanViewModel = hiltViewModel()) {
         SectionNav()
         when (val s = state) {
             Load.Loading -> MfpFirstLoad(loading = true) { MfpSkeletonList(stringResource(R.string.common_loading)) }
-            is Load.Failed -> MfpEmptyState(stringResource(R.string.workouts_error), tone = MfpTone.Danger)
+            is Load.Failed -> LoadFailed(viewModel::retry)
             is Load.Ready -> PlanBody(s.value, viewModel, wide)
         }
     }
