@@ -138,7 +138,7 @@ describe('RF-IDF-AUTH-006 Sessão mantida entre aberturas (web, token handler)',
     expect(result.headers['cache-control']).toBe('no-store');
   });
 
-  it('[RF-IDF-SENHA-003] wrong password and unknown e-mail answer the same; the other refusals have stable codes', async () => {
+  it('[RF-IDF-SENHA-003] [RF-IDF-AUTH-010] C06 wrong password and unknown e-mail answer the same; the other refusals have stable codes, and none gives a session', async () => {
     const answer = async (email: string, password = 'cavalo bateria grampo') => {
       const result = await make()(event('password', { body: { email, password } }));
       return [result.statusCode, JSON.parse(result.body).error, result.cookies];

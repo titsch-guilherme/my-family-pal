@@ -9,4 +9,5 @@ resumo: "Excluir conta" pede a senha atual para conta com senha, no web (DIV-219
 - **Como o app sabe que há os dois meios:** pelo `identities` do ID token, junto do `cognito:username` sem o prefixo `Google_`.
 - **Conferir em dev:** se o Cognito manda o `identities` no login por senha de uma conta ligada ao Google. Os testes usam um token montado. Sem ele, a pessoa vê só a senha.
 - **Dados locais:** `?session=with-both`; no sessionStorage, `mfp.dev-fake.old-sign-in` (o serviço pede para entrar de novo) e `mfp.dev-session.other-account` (volta do Google com outra conta).
+- **Landing:** a página "Como excluir a conta" ainda fala só do Google (DIV-2195).
 - **Falta:** trazer a `main` depois do PR 879, refazer as capturas, revalidar os registros e rodar o portão. Android e iPhone vêm com as telas do login por senha deles.
