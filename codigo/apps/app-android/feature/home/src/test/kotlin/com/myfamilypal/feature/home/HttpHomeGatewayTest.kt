@@ -36,11 +36,20 @@ class HttpHomeGatewayTest {
     /** How many times GetMyContext says the projection is behind; a read without `minVersion` meanwhile has no family yet. */
     private var behind = 0
 
+    /** Another read of the account catches up, and forgets the version, while the first GetMyContext travels. */
+    private var familyReadsMeanwhile = false
+
     private fun engine() = MockEngine { request ->
         val path = request.url.encodedPath
         val q = request.url.parameters
         calls += path + "?" + q.names().sorted().joinToString("&") { "$it=${q[it]}" }
         if (q["familyId"] == "F-DOWN") return@MockEngine respond("""{"title":"Unavailable","status":503}""", HttpStatusCode.ServiceUnavailable, json)
+        if (path.endsWith("/GetMyContext") && familyReadsMeanwhile) {
+            familyReadsMeanwhile = false
+            // Família asked after this read left, waited for the version and forgot it; this answer is from before the family.
+            versions.read("u-1") { MfpResult.Success(Unit) }
+            return@MockEngine respond("""{"userId":"u-1","displayName":"Guilherme Titschkoski","family":null}""", HttpStatusCode.OK, json)
+        }
         if (path.endsWith("/GetMyContext") && behind > 0) {
             if (q["minVersion"] == null) return@MockEngine respond("""{"userId":"u-1","displayName":"Guilherme Titschkoski","family":null}""", HttpStatusCode.OK, json)
             behind--
@@ -81,6 +90,16 @@ class HttpHomeGatewayTest {
         assertEquals("F-1", context.familyId)
         assertEquals(true, context.isAdmin, "\"Adicionar membros\" is a step of the admin")
         assertEquals(listOf("", "minVersion=2", "minVersion=2"), calls.map { it.substringAfter("GetMyContext?") })
+    }
+
+    @Test fun `(RF-INI-PASSOS-004) C01 the Home does not keep an answer without the family when Família already waited for it (DIV-2051)`() = runTest {
+        familyReadsMeanwhile = true
+        versions.record(listOf(AggregateVersion("u-1", 2)))
+        val g = gateway()
+        assertEquals("F-1", g.myContext().ok().familyId)
+        assertEquals(2, calls.size)
+        g.myContext().ok()
+        assertEquals(3, calls.size, "the version already read is not asked for again")
     }
 
     @Test fun `RF-INI-RESUMO-009 cada cartão vem da consulta do serviço dono`() = runTest {

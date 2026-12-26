@@ -2,6 +2,7 @@ package com.myfamilypal.feature.home.adapters.outbound
 
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.map
+import com.myfamilypal.core.contracts.AggregateVersion
 import com.myfamilypal.core.contracts.ApiPaths
 import com.myfamilypal.core.contracts.FamilyContracts
 import com.myfamilypal.core.contracts.FamilyMemberDto
@@ -37,18 +38,24 @@ import javax.inject.Inject
 class HttpHomeGateway @Inject constructor(private val api: ApiClient, private val versions: ReadYourWrites) : HomeGateway {
     private val nutrition = NutritionApi(api, versions)
 
+    /** The version of the account the Home has already read. */
+    @Volatile private var accountRead: AggregateVersion? = null
+
     /**
      * The account waits for the version this run wrote (ADR-0078): right after "Criar família" the read could still come
      * without the family, and the Home took the admin for a member without one (DIV-1616). The first read says whose
-     * account it is.
+     * account it is; when another read (the badge of Família) waited for the version and forgot it meanwhile, that answer
+     * may be from before the write, so the account is read again once per version (DIV-2051).
      */
     override suspend fun myContext(): MfpResult<HomeContext> {
         val first = api.query<MyContextDto>(FamilyContracts.getMyContextPath)
         val me = (first as? MfpResult.Success)?.value?.userId
-        val read = if (versions.minVersion(me) == null) {
+        val written = me?.let { id -> versions.latestVersion(id)?.let { AggregateVersion(id, it) } }
+        val read = if (written == null || written == accountRead) {
             first
         } else {
             versions.read(me) { minVersion -> api.query<MyContextDto>(FamilyContracts.getMyContextPath, emptyMap<String, String>().withMinVersion(minVersion)) }
+                .also { if (it is MfpResult.Success) accountRead = written }
         }
         return read.map { c -> HomeContext(c.displayName, c.family?.familyId, c.family?.memberId, c.family?.role == "admin", c.family?.kind == "dependent") }
     }
