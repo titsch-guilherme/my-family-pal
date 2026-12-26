@@ -1,0 +1,230 @@
+appId: ${APP_ID}
+name: "[RF-IDF-MEMBRO-005][RF-IDF-MEMBRO-011] 07 o que o dependente com conta faz"
+tags:
+  - 01-identidade-e-familia
+  - and
+  - ios
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 07 — O que o dependente com conta pode fazer (módulo 01, Android e iPhone). Caixa preta contra dev (ADR-0066): duas
+# contas de teste num aparelho, uma por vez. A Lia vincula a conta, define a própria meta e registra o próprio almoço, sem
+# as ações de família e sem ver os dados da Ana; a Ana, responsável, vê quem mudou a meta e a muda de novo. No Android a
+# Lia também troca o idioma do app dela. Nada é simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-IDF-MEMBRO-005 · C02 O que o dependente faz; C03 Responsável e dependente alteram o mesmo dado; C04 Dependente não altera dados de outros membros
+# Só no Android (no iPhone o idioma é dos Ajustes):
+#   RF-IDF-MEMBRO-011 · C07 Dependente com conta vinculada escolhe o próprio idioma
+# No iPhone o link do convite abre no Safari (PQ-182): a pessoa aceita pelo web-app e segue no app.
+
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - stopApp: com.apple.mobilesafari
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Lia Teste"
+      CONTA: lia
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Ana Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- runFlow: ../../subflows/abrir-familia.yaml
+- runFlow:
+    file: ../../subflows/adicionar-dependente.yaml
+    env:
+      NOME: "Lia"
+- scrollUntilVisible:
+    element: "Compartilhar convite de vínculo"
+    direction: DOWN
+- tapOn: "Compartilhar convite de vínculo"
+- runFlow: ../../subflows/copiar-link-do-convite.yaml
+- evalScript: ${output.linkLia = output.link}
+- extendedWaitUntil:
+    visible: "Vínculo pendente"
+    timeout: 20000
+- runFlow: ../../subflows/voltar-para-familia.yaml
+- runFlow:
+    file: ../../subflows/entrar-pelo-convite.yaml
+    env:
+      DE: "Ana Teste"
+      EMAIL: ${output.lia.email}
+      SENHA: ${output.lia.senha}
+      LINK: ${output.linkLia}
+      BOTAO: "Vincular conta"
+      AREA: "Alimentação"
+
+# A Lia só vê os próprios dados (MEMBRO-005 C04).
+- tapOn: "Alimentação"
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Definir meta"
+    timeout: 30000
+- assertNotVisible: "Ana.*"
+- assertNotVisible: "Você"
+
+# Define a própria meta e registra o próprio almoço (MEMBRO-005 C02).
+- tapOn: "Definir meta"
+- extendedWaitUntil:
+    visible: "Definir em gramas"
+    timeout: 15000
+- tapOn: "Definir em gramas"
+- extendedWaitUntil:
+    visible: "Proteína, g"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "40"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: ".*Proteína 40 g.*"
+    timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Mais ações"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/registrar-calorias-no-almoco.yaml
+    env:
+      DESCRICAO: "Sanduíche da Lia"
+      KCAL: "280"
+- scrollUntilVisible:
+    element: "Próximo dia"
+    direction: UP
+- tapOn: "Saúde"
+- tapOn: "Objetivos"
+- extendedWaitUntil:
+    visible: "Nenhum objetivo ainda"
+    timeout: 30000
+- assertVisible: "Criar o primeiro objetivo"
+- assertNotVisible: "De quem são os dados"
+- assertNotVisible: "Ana.*"
+- tapOn: "Treinos"
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000
+- assertNotVisible: "De quem são os dados"
+- assertNotVisible: "Ana.*"
+
+# Na Família, nada de convidar, adicionar nem sair (MEMBRO-005 C02).
+- tapOn: "Família"
+- extendedWaitUntil:
+    visible: "Lia.* \\(você\\)"
+    timeout: 20000
+- assertNotVisible: "Adicionar membro"
+- assertNotVisible: ".*[Cc]onvi(te|dar).*"
+- takeScreenshot: ${PLAT}-e2e-01-07-familia-da-lia
+
+# O idioma do app dela, no Android (MEMBRO-011 C07).
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Preferências"
+          direction: DOWN
+      - tapOn: "Preferências"
+      - extendedWaitUntil:
+          visible: "Idioma"
+          timeout: 15000
+      - assertNotVisible: "Sair da família"
+      - assertNotVisible: "Adicionar membro"
+      - assertVisible: "Mudam só o que você vê\\. Os adultos da família continuam cuidando do seu perfil\\."
+      - tapOn: "Idioma"
+      - waitForAnimationToEnd
+      - tapOn: "English \\(US\\)"
+      - extendedWaitUntil:
+          visible: "System language"
+          timeout: 20000
+      - runFlow: ../../subflows/voltar.yaml
+      - extendedWaitUntil:
+          visible: "Preferences"
+          timeout: 10000
+      - takeScreenshot: ${PLAT}-e2e-01-07-lia-em-ingles
+      - tapOn: "Language"
+      - waitForAnimationToEnd
+      - tapOn: "System language"
+      - extendedWaitUntil:
+          visible: "Idioma do sistema"
+          timeout: 20000
+      - runFlow: ../../subflows/voltar.yaml
+      - extendedWaitUntil:
+          visible: "Preferências"
+          timeout: 10000
+      - runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Lia.* \\(você\\)"
+    timeout: 20000
+- tapOn: "Lia.* \\(você\\)"
+- extendedWaitUntil:
+    visible: "Sair da conta"
+    timeout: 15000
+- assertNotVisible: "Sair da família"
+- runFlow: ../../subflows/voltar.yaml
+
+# A Ana vê a meta da Lia, quem a mudou e quando, e a muda de novo (MEMBRO-005 C03).
+- runFlow:
+    file: ../../subflows/trocar-de-conta.yaml
+    env:
+      DE: "Lia.*"
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- tapOn: "Alimentação"
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 30000
+- extendedWaitUntil:
+    visible: "Lia"
+    timeout: 20000
+- tapOn: "Lia"
+- extendedWaitUntil:
+    visible: "Diário d[ao] Lia.*"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Ajustar meta"
+    direction: UP
+- tapOn: "Ajustar meta"
+- extendedWaitUntil:
+    visible: ".*Proteína 40 g.*"
+    timeout: 20000
+- assertVisible: "Última alteração: .*·.Lia.*"
+- takeScreenshot: ${PLAT}-e2e-01-07-quem-mudou-a-meta
+- scrollUntilVisible:
+    element: "Alterar a meta( da Lia)?"
+    direction: DOWN
+- tapOn: "Alterar a meta( da Lia)?"
+- extendedWaitUntil:
+    visible: "Proteína, g"
+    timeout: 15000
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: "45"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: ".*Proteína 45 g.*"
+    timeout: 20000
