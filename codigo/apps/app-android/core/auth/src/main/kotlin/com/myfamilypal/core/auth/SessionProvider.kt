@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.StateFlow
  * `displayName` and `email`: `name` and `email` claims of the Google ID token (greeting of the entry screens before the account
  * exists, and the e-mail of the profile without family).
  * `hasPassword`: the account has a password of its own, even when this session came from Google linked to it
- * (RF-IDF-SENHA-007). `hasGoogle`: an account with a password that also signs in with Google (RF-IDF-SENHA-008).
+ * (RN-IDF-SENHA-014). `hasGoogle`: an account with a password that also signs in with Google.
  */
 data class Session(
     val userId: String,

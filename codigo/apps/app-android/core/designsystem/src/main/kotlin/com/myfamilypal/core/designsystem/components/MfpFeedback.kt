@@ -412,7 +412,7 @@ fun MfpField(
     capitalization: KeyboardCapitalization? = null,
     /** Accessible name when the label alone does not say what the field is ("Marina" of "Arroz branco cru para Marina, em gramas"). */
     accessibleName: String? = null,
-    /** Accessible names of the eye of a password, "Mostrar senha" and "Ocultar senha" (RF-IDF-SENHA-003 C05); without them, no eye. */
+    /** Accessible names of the eye of a password, "Mostrar senha" and "Ocultar senha"; without them, no eye. */
     reveal: Pair<String, String>? = null,
 ) {
     val c = MfpTheme.colors

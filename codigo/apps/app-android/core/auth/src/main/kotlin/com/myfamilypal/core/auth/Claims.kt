@@ -27,7 +27,7 @@ internal object Claims {
         val userId = claims.text("mfp:uid") ?: claims.text("sub") ?: error("token without sub")
         val membership = claims.text("mfp:memberships")?.split(' ')?.firstOrNull { it.contains(':') }
         // Cognito names an account created by a Google sign-in `Google_<id>`. Any other name is an account with a password,
-        // which keeps its name when Google is linked to it (RF-IDF-SENHA-008).
+        // which keeps its name when Google is linked to it (RN-IDF-SENHA-014).
         val hasPassword = id?.text("cognito:username")?.startsWith("google_", ignoreCase = true) == false
         return Session(
             userId = userId,

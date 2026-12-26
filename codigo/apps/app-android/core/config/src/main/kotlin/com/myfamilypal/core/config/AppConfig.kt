@@ -25,7 +25,7 @@ data class AppConfig(
         require(!baseUrl.endsWith("/")) { "baseUrl must not end with '/': $baseUrl" }
     }
 
-    /** "Esqueci minha senha" of the web app of the same environment, while the app has no screen of its own (RF-IDF-SENHA-004). */
+    /** "Esqueci minha senha" of the web app of the same environment, while the app has no screen of its own (DIV-2194). */
     val forgotPasswordUrl: String get() = "$baseUrl/app/auth/forgot-password"
 
     /**
