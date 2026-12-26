@@ -77,9 +77,9 @@ public final class AccountStartModel {
         failed = false
         do {
             switch try await useCases.start() {
-            case .terms: await saved.forget(); next = .accountTerms
+            case .terms: await saved.remember(false); next = .accountTerms
             case .createFamily: await saved.forget(); next = .familyCreate
-            case .home: await saved.remember(); next = .home
+            case .home: await saved.remember(true); next = .home
             }
         } catch {
             // Without a connection the app opens with what the device keeps (FL-IDF-AUTH-02 E2, DIV-2210).
@@ -155,7 +155,11 @@ public final class ProfileModel {
         email = await session.currentSession()?.email
         do {
             guard let context = try await useCases.gateway.getMyContext() else { next = .accountTerms; return }
-            if let memberId = context.memberId { await saved.remember(); next = .familyMember(id: memberId); return }
+            if let memberId = context.memberId {
+                await saved.remember(AccountRules.startDestination(context) == .home)
+                next = .familyMember(id: memberId)
+                return
+            }
             await saved.forget()
             state = .ready(context)
         } catch {

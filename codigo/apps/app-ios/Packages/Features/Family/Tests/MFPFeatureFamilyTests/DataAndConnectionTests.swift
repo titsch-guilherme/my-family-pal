@@ -160,6 +160,14 @@ struct DataWorld {
         await module.refreshBadge()
         #expect(await module.hasSavedFamily())
         #expect(await module.savedOwnMember() == nil)
+        // New terms still to accept: the badge does not let the app open past them (RF-IDF-AUTH-011 C03).
+        let accepted = await d.w.gateway.acceptedTerms
+        await d.w.gateway.setAcceptedTerms("terms-0.0+privacy-0.0", at: accepted.at)
+        await module.refreshBadge()
+        #expect(!(await module.hasSavedFamily()))
+        await d.w.gateway.setAcceptedTerms(accepted.version, at: accepted.at)
+        await module.refreshBadge()
+        #expect(await module.hasSavedFamily())
         // The list keeps who the person is, but not their profile yet.
         await d.list().load()
         #expect(await module.hasSavedFamily())
