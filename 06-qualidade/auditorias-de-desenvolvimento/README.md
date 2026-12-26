@@ -100,7 +100,7 @@ Na raiz do repositório (Python 3.9+; no macOS, `python3.14 -I ...` também serv
 
    **Bloqueia sempre:** teste falhando, ou suíte cujo comando terminou com erro (saída diferente de zero, mesmo com todos os testes do resultado passando), num componente que o PR muda, em qualquer módulo; item do pacote ou `config.json` que o próprio PR muda. Suíte sem resultado ou velha: todas as dos componentes mudados nos módulos dos RFs tocados, menos a das jornadas no módulo que ainda não tem nenhuma (`DEC-662`); nos outros módulos, cada arquivo mudado precisa de um resultado atual de uma suíte que rode os testes da área dele, seja de que módulo for. A área vem do comando da suíte: no Android, as tarefas do Gradle (`:feature:foods:testDebugUnitTest`; sem módulo, roda tudo); nas capturas do iOS, `MFP_SNAPSHOT_PACKAGES`. Jornada mudada, do Maestro ou do Playwright, pede a suíte E2E daquele módulo. A do Playwright só é cobrada nesse caso: ela abre o web publicado em dev, que ainda não tem o PR.
 
-   **Avisa (`DEC-730`, `DEC-732`):** mais de cerca de 1.500 linhas de código de produto escrito à mão (sem testes nem gerados), a base trazida mais de uma vez e merge de branch que ainda não está na base (PR empilhado).
+   **Avisa (`DEC-732`, `DEC-2250`):** mais de cerca de 1.500 linhas de código de produto escrito à mão (sem testes nem gerados), a base trazida mais de uma vez e merge de branch que ainda não está na base (PR empilhado).
 
    **Capturas a refazer (`DEC-731`):** o `gate.json` traz `capturas_a_refazer` (`<modulo>/<plataforma>` → ids do roteiro) e a saída imprime o comando do web, `capturar-web.cjs <modulo> --so <ids>`. São só as que faltam ou que o PR envelheceu; o resto continua valendo.
 

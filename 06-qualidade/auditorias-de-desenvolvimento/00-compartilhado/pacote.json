@@ -73,12 +73,12 @@
     "TEXTO:password.email": "fd6a6276c0038f4f",
     "TEXTO:password.emailInvalid": "47b05576e445f005",
     "TEXTO:password.emailRequired": "9f6e7e8187e0bab1",
-    "TEXTO:password.forgot": "57b2ab95f67609ed",
+    "TEXTO:password.forgot": "66b15cca5c41702f",
     "TEXTO:password.forgotIntro": "3dd87fd281baa347",
     "TEXTO:password.forgotSent": "2ed6b8480dc069d2",
     "TEXTO:password.forgotTitle": "57b2ab95f67609ed",
     "TEXTO:password.haveAccount": "cf08338d7a0a09eb",
-    "TEXTO:password.hidePassword": "773dd71b28ac28d4",
+    "TEXTO:password.hidePassword": "bc6b18f6427a6e24",
     "TEXTO:password.inviteAccept": "5f5bbe6ce51a303c",
     "TEXTO:password.inviteSignIn": "dedfb4f2a74183d2",
     "TEXTO:password.lengthMissing": "5d5405b841d0f8c4",
@@ -104,11 +104,11 @@
     "TEXTO:password.sendCode": "afa845ed77ee577b",
     "TEXTO:password.sendFailed": "061665e75b6762cd",
     "TEXTO:password.sending": "548ed4102daead8b",
-    "TEXTO:password.showPassword": "934aa91874a62802",
+    "TEXTO:password.showPassword": "13082dc087f617bd",
     "TEXTO:password.signIn": "39ff9fe527a9fe3f",
     "TEXTO:password.signInWithEmail": "c36a012ac432ee8b",
     "TEXTO:password.signingIn": "15cecb5aee576b62",
-    "TEXTO:password.tooMany": "118ee6893760bd18",
+    "TEXTO:password.tooMany": "2fc201a335b8f341",
     "TEXTO:password.wrongCredentials": "865ff15fe85303b3",
     "TEXTO:sheet.discard": "d851b56cb7b3ce19",
     "TEXTO:sheet.discardTitle": "a81bca25eeb8202b",
@@ -650,6 +650,42 @@
       "sha": "ee67a33826",
       "de": "",
       "para": "814f96ff68acc643"
+    },
+    {
+      "item": "TEXTO:password.forgot",
+      "classe": "mecanica",
+      "ref": "DIV-2194",
+      "em": "2026-12-26T18:03:36",
+      "sha": "afc2d10e20",
+      "de": "57b2ab95f67609ed",
+      "para": "66b15cca5c41702f"
+    },
+    {
+      "item": "TEXTO:password.hidePassword",
+      "classe": "mecanica",
+      "ref": "DIV-2194",
+      "em": "2026-12-26T18:03:40",
+      "sha": "afc2d10e20",
+      "de": "773dd71b28ac28d4",
+      "para": "bc6b18f6427a6e24"
+    },
+    {
+      "item": "TEXTO:password.showPassword",
+      "classe": "mecanica",
+      "ref": "DIV-2194",
+      "em": "2026-12-26T18:03:44",
+      "sha": "afc2d10e20",
+      "de": "934aa91874a62802",
+      "para": "13082dc087f617bd"
+    },
+    {
+      "item": "TEXTO:password.tooMany",
+      "classe": "mecanica",
+      "ref": "DIV-2194",
+      "em": "2026-12-26T18:03:48",
+      "sha": "afc2d10e20",
+      "de": "118ee6893760bd18",
+      "para": "2fc201a335b8f341"
     }
   ]
 }

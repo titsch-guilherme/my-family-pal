@@ -491,6 +491,27 @@
       "jornada": "01-primeiro-acesso"
     },
     {
+      "rf": "RF-IDF-AUTH-010",
+      "cenario": "C05",
+      "titulo": "Conta com senha",
+      "plataforma": "and",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-AUTH-010",
+      "cenario": "C05",
+      "titulo": "Conta com senha",
+      "plataforma": "ios",
+      "situacao": "a-cobrir"
+    },
+    {
+      "rf": "RF-IDF-AUTH-010",
+      "cenario": "C05",
+      "titulo": "Conta com senha",
+      "plataforma": "web",
+      "situacao": "a-cobrir"
+    },
+    {
       "rf": "RF-IDF-AUTH-011",
       "cenario": "C01",
       "titulo": "Primeiro acesso",
