@@ -60,7 +60,6 @@ fun MfpPasswordDialog(
             { password = it; onEdit() },
             kind = MfpFieldKind.Password,
             error = error,
-            enabled = !busy,
             reveal = texts.show to texts.hide,
             onSubmit = submit,
         )
