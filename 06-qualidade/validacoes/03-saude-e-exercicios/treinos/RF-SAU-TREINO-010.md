@@ -138,7 +138,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E15 | 2026-12-26 | `538b50a1d` | Local (swift test, macOS) | passou | [PR 797](https://github.com/titsch-guilherme/my-family-pal/pull/797): pacote Workouts, 267 testes; depois dela, nos contratos deste RF só entrou o campo opcional do autor do plano (PR 801), que o app ainda não lê; o pacote não mudou |
 | E16 | 2026-12-26 | `0e22830d11` | Local (Vitest, nuvem) | passou | [PR 855](https://github.com/titsch-guilherme/my-family-pal/pull/855): Vitest do servico-saude, 324 e 183 testes, na revisão; C07 com a correção do treino que se repete no ciclo |
 | E17 | 2026-12-26 | `567e81c57` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); app-ios workouts 319 testes e 240 capturas da tela de treinos |
-| E18 | 2026-12-26 | `63f1a73cec` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | branch `claude/mudancas-do-plano-ios` (DIV-2151 e DIV-2105); app-ios workouts 324 testes e 240 capturas da tela de treinos, 1 aceita na exceção do PR 839 |
+| E18 | 2026-12-26 | `9e550c8cbe` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | branch `claude/mudancas-do-plano-ios` (DIV-2151, DIV-2105 e DIV-2155); app-ios workouts 334 testes e 240 capturas da tela de treinos, 1 aceita na exceção do PR 839 |
 
 ## 3. RNF verificados junto
 

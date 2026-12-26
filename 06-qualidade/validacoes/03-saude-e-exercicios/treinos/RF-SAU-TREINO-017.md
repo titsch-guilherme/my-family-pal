@@ -78,7 +78,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-20 | `5fea750a2` | Local (Vitest; capturas no Chromium) | passou | [PR 386](https://github.com/titsch-guilherme/my-family-pal/pull/386); web-app: workouts 259 testes, capturas dos estados r31 da tela de planos |
 | E3 | 2026-12-25 | `d26d20c15` | Local (Vitest; capturas no Chromium) | passou | [PR 690](https://github.com/titsch-guilherme/my-family-pal/pull/690); web-app: workouts 403, goals 119, ui-web 135, 47 capturas |
 | E4 | 2026-12-26 | `567e81c57` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); app-ios workouts 319 testes e 240 capturas da tela de treinos |
-| E5 | 2026-12-26 | `63f1a73cec` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | branch `claude/mudancas-do-plano-ios` (DIV-2151 e DIV-2105); app-ios workouts 324 testes e 240 capturas da tela de treinos, 1 aceita na exceção do PR 839 |
+| E5 | 2026-12-26 | `9e550c8cbe` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | branch `claude/mudancas-do-plano-ios` (DIV-2151, DIV-2105 e DIV-2155); app-ios workouts 334 testes e 240 capturas da tela de treinos, 1 aceita na exceção do PR 839 |
 
 ## 3. RNF verificados junto
 
