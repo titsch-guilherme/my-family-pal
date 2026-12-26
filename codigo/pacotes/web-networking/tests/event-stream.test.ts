@@ -101,4 +101,37 @@ describe('stream', () => {
     }
     expect(cancelled).toHaveBeenCalledOnce();
   });
+
+  describe('DIV-2125 Mensagem recusada pelo gateway por excesso de pedidos', () => {
+    const MESSAGE = { ...REQUEST, idempotencyKey: 'message-1' };
+    /** Refused `refusals` times by the gateway, before the answer; the client gives up on 1 s of silence. */
+    const after = (refusals: number, body: object = { message: 'Too Many Requests' }) => {
+      vi.useFakeTimers();
+      const { client, fetchMock } = answering(['data: {"n":1}\n\n', 'data: {"n":2}\n\n']);
+      for (let i = 0; i < refusals; i++) fetchMock.mockImplementationOnce(async () => new Response(JSON.stringify(body), { status: 429, headers: { 'content-type': 'application/problem+json' } }));
+      return { client, fetchMock };
+    };
+
+    it('goes again with the same Idempotency-Key, and gives the answer once', async () => {
+      const { client, fetchMock } = after(3);
+      const answer = collect(client.stream(MESSAGE));
+      await vi.advanceTimersByTimeAsync(3500);
+      expect(await answer).toEqual({ seen: [{ n: 1 }, { n: 2 }], error: undefined });
+      expect(fetchMock.mock.calls.map(([, init]) => new Headers(init!.headers).get('idempotency-key'))).toEqual(Array(4).fill('message-1'));
+    });
+
+    it('gives up after three more tries', async () => {
+      const { client, fetchMock } = after(5);
+      const answer = collect(client.stream(MESSAGE));
+      await vi.advanceTimersByTimeAsync(3500);
+      expect(await answer).toMatchObject({ seen: [], error: { kind: 'http', status: 429 } });
+      expect(fetchMock).toHaveBeenCalledTimes(4);
+    });
+
+    it('a 429 of the service does not go again', async () => {
+      const { client, fetchMock } = after(1, { type: 'x', title: 'Too many', status: 429, code: 'rate_limited' });
+      expect((await collect(client.stream(MESSAGE))).error).toMatchObject({ status: 429, problem: { code: 'rate_limited' } });
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+  });
 });
