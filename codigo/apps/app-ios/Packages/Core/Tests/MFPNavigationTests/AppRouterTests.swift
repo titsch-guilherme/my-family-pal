@@ -162,12 +162,16 @@ import Testing
     }
 
     @Test("(DIV-2101) Entrar em outra família por convite refaz a área principal e volta à própria pessoa")
-    func familyChanged() {
+    func familyChanged() async {
         let r = router()
         r.go(to: .familyMember(id: "m-old"))
         r.workoutsDeep = true
         DestinationMember.shared.memberId = "m-old"
-        r.familyChanged()
+        // The app erases what it kept before the main area is built again, or a screen would read the old cache.
+        var erasedAt: [Int] = []
+        r.onFamilyChange = { erasedAt.append(r.familyChanges) }
+        await r.familyChanged()
+        #expect(erasedAt == [0])
         r.go(to: .home)
         #expect(r.familyChanges == 1)
         #expect(r.familyPath.isEmpty && !r.workoutsDeep)

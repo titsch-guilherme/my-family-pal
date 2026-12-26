@@ -15,7 +15,9 @@ import MFPFeatureFamilyFakes
     private(set) var routes: [Route] = []
     private(set) var familyChanges = 0
     func go(to route: Route) { routes.append(route) }
-    func familyChanged() { familyChanges += 1 }
+    func familyChanged() async { familyChanges += 1 }
+    /// The app opens the Home after it erases the previous family.
+    func arrived() async { for _ in 0..<200 where routes.isEmpty { try? await Task.sleep(for: .milliseconds(5)) } }
 }
 
 @MainActor @Suite(.serialized) struct AccountLinkInviteScreenTests {
@@ -100,6 +102,7 @@ import MFPFeatureFamilyFakes
         try await wait(model)
         #expect(await w.gateway.member("m-pedro2")?.status == .active)
         try view.inspect().find(where: { (try? $0.callOnChange(oldValue: false, newValue: model.accepted)) != nil })
+        await navigation.arrived()
         #expect(navigation.routes == [.home])
         #expect(navigation.familyChanges == 1)
     }
@@ -134,6 +137,7 @@ import MFPFeatureFamilyFakes
         try await wait(model)
         #expect(await w.gateway.member("m-pedro2")?.status == .active)
         try view.inspect().find(where: { (try? $0.callOnChange(oldValue: false, newValue: model.accepted)) != nil })
+        await navigation.arrived()
         #expect(navigation.routes == [.home])
         #expect(navigation.familyChanges == 1)
     }
@@ -168,6 +172,7 @@ import MFPFeatureFamilyFakes
         await model.switchAndAccept()
         #expect(await w.gateway.familyId(ofUser: "u-casey") == "f-1")
         try view.inspect().find(where: { (try? $0.callOnChange(oldValue: false, newValue: model.accepted)) != nil })
+        await navigation.arrived()
         #expect(navigation.routes == [.home])
         #expect(navigation.familyChanges == 1)
     }

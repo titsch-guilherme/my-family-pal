@@ -149,6 +149,21 @@ private let config = CognitoConfig(domain: URL(string: "https://auth.example.com
         #expect(await session.currentSession() == nil)
     }
 
+    @Test("[RF-IDF-AUTH-006] (DIV-2100) only 400 and 401 are a refusal of the sign-in service; the rest may pass")
+    func onlyARefusalEndsTheSession() throws {
+        for status in [400, 401] { #expect(try TokenAnswer.read(status, nil) == nil) }
+        for status in [0, 200, 302, 403, 404, 408, 429, 500, 503] {
+            #expect(throws: TokenEndpointUnavailable.self) { try TokenAnswer.read(status, nil) }
+        }
+        // InitiateAuth: the limit of requests comes with 400, and a challenge with 200.
+        #expect(throws: TokenEndpointUnavailable.self) {
+            try HTTPPasswordAuthAPI.answer(400, Data(#"{"__type":"TooManyRequestsException"}"#.utf8))
+        }
+        #expect(try HTTPPasswordAuthAPI.answer(400, Data(#"{"__type":"NotAuthorizedException"}"#.utf8)) == nil)
+        #expect(try HTTPPasswordAuthAPI.answer(200, Data(#"{"ChallengeName":"NEW_PASSWORD_REQUIRED"}"#.utf8)) == nil)
+        #expect(throws: TokenEndpointUnavailable.self) { try HTTPPasswordAuthAPI.answer(500, Data()) }
+    }
+
     @Test func signOutRevokesTheRefreshToken() async {
         let endpoint = FakeEndpoint(nil)
         let tokens = Tokens(accessToken: jwt(#"{"sub":"u-1","exp":4102444800}"#), idToken: nil, refreshToken: "r-9", expiresAt: .distantFuture)

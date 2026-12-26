@@ -166,8 +166,10 @@ public final class AppRouter: Navigator {
     /// stays mounted with what it read of the previous family (DIV-2101).
     public private(set) var familyChanges = 0
 
-    public func familyChanged() {
-        familyChanges += 1
+    /// What the app erases and reads again when the family changes, given by the app: it runs before the main area is built again.
+    @ObservationIgnored public var onFamilyChange: (@MainActor () async -> Void)?
+
+    public func familyChanged() async {
         familyPath = []
         workoutsDeep = false
         goalsDeep = false
@@ -175,6 +177,8 @@ public final class AppRouter: Navigator {
         nutritionEntry = nil
         DestinationMember.shared.memberId = nil
         DestinationBadges.shared.clearAll()
+        await onFamilyChange?()
+        familyChanges += 1
     }
 
     /// Sessão encerrada (sair, excluir conta, renovação recusada): volta à introdução; um convite aberto continua na frente.

@@ -14,7 +14,7 @@ struct InviteView: View {
     var body: some View {
         content
             .task { await model.refresh() }
-            .onChange(of: model.accepted) { _, ok in if ok { navigator.familyChanged(); navigator.go(to: .home) } }
+            .onChange(of: model.accepted) { _, ok in if ok { Task { await navigator.familyChanged(); navigator.go(to: .home) } } }
             .confirmHost($confirm)
     }
 
