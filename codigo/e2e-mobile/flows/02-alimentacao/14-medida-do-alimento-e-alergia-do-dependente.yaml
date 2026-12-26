@@ -40,7 +40,9 @@ onFlowComplete:
     env:
       NOME: "Lia"
 - runFlow: ../../subflows/voltar-para-familia.yaml
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 - tapOn: "Diário"
 - extendedWaitUntil:
     visible: "Resumo do dia"

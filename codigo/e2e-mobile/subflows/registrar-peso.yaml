@@ -5,7 +5,9 @@ name: "registrar o próprio peso em Saúde > Medidas"
 # No Android a medida entra pela Nova avaliação, escolhendo só o peso; no iPhone "Registrar medida" abre o peso (como na
 # jornada 03/02, de onde vêm os toques pela posição).
 # env: KG (inteiro).
-- tapOn: "Saúde"
+- tapOn:
+    text: "Saúde"
+    index: -1
 - extendedWaitUntil:
     visible: "Medidas"
     timeout: 30000

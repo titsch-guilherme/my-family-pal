@@ -111,6 +111,9 @@ sealed interface MfpRoute : NavKey {
     @Serializable data object Workouts : MfpRoute
     @Serializable data object Goals : MfpRoute
 
+    /** Objetivos with the creation of a goal of whoever is using the app already open (RF-INI-PASSOS-004 C04). */
+    @Serializable data object GoalCreate : MfpRoute
+
     /** Medidas, seção de Saúde (Treinos · Objetivos · Medidas, RN-APP-NAV-008). */
     @Serializable data object Measurements : MfpRoute
 

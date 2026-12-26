@@ -566,7 +566,7 @@
     "TEXTO:workouts.newWorkout": "37b8e8d1af6cb392",
     "TEXTO:workouts.next": "d8d7ef6f32232653",
     "TEXTO:workouts.nextRef": "0ca968b1bb7565db",
-    "TEXTO:workouts.nextWorkout": "25680a7f520001d9",
+    "TEXTO:workouts.nextWorkout": "3facb7ea7eb919bc",
     "TEXTO:workouts.ongoingMeta": "28546c2c8f100c8d",
     "TEXTO:workouts.ongoingTitle": "384abd1405282b4e",
     "TEXTO:workouts.otherWorkouts": "417744fb92a9f713",
@@ -761,7 +761,8 @@
     "TEXTO:session.timeLeft": "4e3291f8212ef69d",
     "TEXTO:session.timeOfSet": "3282ca34ef11366b",
     "TEXTO:session.timeOfTarget": "3ccce3c8c26efde2",
-    "TEXTO:session.timePerSideColumn": "59f8b93ca48b0de0"
+    "TEXTO:session.timePerSideColumn": "59f8b93ca48b0de0",
+    "TEXTO:exercises.deleteOnlyExercise": "6eb6561895bbe1a7"
   },
   "mudancas": [
     {
@@ -6876,24 +6877,6 @@
       "para": "0d6d6e074332650d"
     },
     {
-      "item": "TELA:ExecucaoTreino",
-      "classe": "decisao",
-      "ref": "DEC-2071",
-      "em": "2026-12-26T03:18:16",
-      "sha": "a7fc5fe9c7",
-      "de": "594fdb50193ddbe4",
-      "para": "7b01c7a73dd195f0"
-    },
-    {
-      "item": "TELA:BibliotecaExercicios",
-      "classe": "mecanica",
-      "ref": "DIV-2070",
-      "em": "2026-12-26T03:45:38",
-      "sha": "6a9418bc95",
-      "de": "58de67c3d1be6f39",
-      "para": "c8624991c57f8903"
-    },
-    {
       "item": "ROTEIRO",
       "classe": "mecanica",
       "ref": "DIV-2130",
@@ -6991,6 +6974,42 @@
       "sha": "97f08e208",
       "de": "f908500913a62e93",
       "para": "7c93b7e68c007de9"
+    },
+    {
+      "item": "TEXTO:workouts.nextWorkout",
+      "classe": "mecanica",
+      "ref": "DIV-2050",
+      "em": "2026-12-26T02:15:00",
+      "sha": "db64c01122",
+      "de": "25680a7f520001d9",
+      "para": "3facb7ea7eb919bc"
+    },
+    {
+      "item": "TELA:ExecucaoTreino",
+      "classe": "decisao",
+      "ref": "DEC-2071",
+      "em": "2026-12-26T03:18:16",
+      "sha": "a7fc5fe9c7",
+      "de": "594fdb50193ddbe4",
+      "para": "7b01c7a73dd195f0"
+    },
+    {
+      "item": "TELA:BibliotecaExercicios",
+      "classe": "mecanica",
+      "ref": "DIV-2070",
+      "em": "2026-12-26T03:45:38",
+      "sha": "6a9418bc95",
+      "de": "58de67c3d1be6f39",
+      "para": "c8624991c57f8903"
+    },
+    {
+      "item": "TEXTO:exercises.deleteOnlyExercise",
+      "classe": "mecanica",
+      "ref": "DIV-2159",
+      "em": "2026-12-26T08:38:43",
+      "sha": "09ddb58ffd",
+      "de": "",
+      "para": "6eb6561895bbe1a7"
     }
   ]
 }

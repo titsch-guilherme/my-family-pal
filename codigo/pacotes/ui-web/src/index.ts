@@ -52,12 +52,14 @@ export {
   BannerStack,
   Checkbox,
   Field,
+  PasswordField,
   SelectField,
   type BannerProps,
   type BannerStackItem,
   type BannerStackProps,
   type BannerTone,
   type CheckboxProps,
+  type PasswordFieldProps,
   type FieldProps,
   type SelectFieldProps,
 } from './forms.tsx';
@@ -153,7 +155,7 @@ export {
   type SnackbarProps,
 } from './overlays.tsx';
 export { ModuleScene, type ModuleSceneName, type ModuleSceneProps } from './module-scene.tsx';
-export { BrandArt, BrandLogo, BrandSymbol, EntryScreen, type EntryScreenProps } from './brand.tsx';
+export { BrandArt, BrandLogo, BrandSymbol, EntryForm, EntryScreen, type EntryFormProps, type EntryScreenProps } from './brand.tsx';
 export {
   Chip,
   ChipGroup,

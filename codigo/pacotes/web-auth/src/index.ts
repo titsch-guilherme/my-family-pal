@@ -21,9 +21,11 @@ export {
   type AuthorizeUrlParams,
   type PkcePair,
 } from './pkce.ts';
+export { checkPassword, isEmail, PASSWORD_MAX, PASSWORD_MIN, passwordHint, type PasswordHintTexts, type PasswordRefusal } from './password-rules.ts';
 export {
   AuthError,
   createCognitoSessionProvider,
+  type AuthErrorCode,
   type CognitoSessionProviderOptions,
   type TransientStorage,
 } from './cognito-session-provider.ts';

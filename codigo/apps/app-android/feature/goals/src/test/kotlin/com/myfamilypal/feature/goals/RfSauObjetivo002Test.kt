@@ -43,6 +43,19 @@ class RfSauObjetivo002Test {
     }
 
     @Test
+    fun `(RF-INI-PASSOS-004) C04 o passo do Início abre a criação de um objetivo de quem está usando, uma vez`() = runTest(main.dispatcher) {
+        val vm = GoalsViewModel(World().useCases)
+        vm.start(null, create = true)
+        advanceUntilIdle()
+        assertEquals(1, vm.create.value?.step)
+        assertEquals("guilherme", vm.selectedMember(vm.snapshotNow()).id)
+        vm.back()
+        vm.start(null, create = true)
+        advanceUntilIdle()
+        assertNull(vm.create.value)
+    }
+
+    @Test
     fun `(RF-SAU-OBJETIVO-002) C02 Medida corporal`() = runTest(main.dispatcher) {
         val vm = GoalsViewModel(World { goals.removeAll { it.id == "g-waist" } }.useCases)
         vm.start(null)

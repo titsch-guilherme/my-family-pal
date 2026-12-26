@@ -3,7 +3,7 @@ id: HU-ALI-COMPRAS
 status: proposto
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/lista-de-compras]
 afeta: [app-android, app-ios, web-app, servico-alimentacao]
-atualizado: 2026-12-24
+atualizado: 2026-12-26
 ---
 
 # historias-de-usuario — lista-de-compras
@@ -310,3 +310,40 @@ Cenário: Comprado antigo some sozinho
 | C01 Limpar e desfazer | ali | — | and, ios, web | and, ios, web |
 | C02 Limpar não pede tudo de novo | ali | — | — | — |
 | C03 Comprado antigo some sozinho | ali | — | — | — |
+
+### RF-ALI-COMPRAS-008 — Abrir a lista de qualquer seção da Alimentação
+
+**Como** membro da família, **quero** ver o ícone da lista de compras nas quatro seções da Alimentação, **para** abrir a lista de onde eu estiver, sem passar pelo Cardápio.
+
+- Origem: pedido do responsável em 2026-12-26: "Vamos deixar o ícone de lista de compra visível em todas as telas de alimentação", completado por "As 4 principais". Amplia a entrada só pelo Cardápio (decidido em 2026-12-23, ALI-P-47) e completa o `RF-ALI-COMPRAS-001`. Regras: `RN-ALI-COMPRAS-017`, `-013`; `RN-APP-NAV-008`. Telas: `Diario`, `Cardapio`, `Receitas` e `Alimentos` (todos os estados com o seletor de seção) e `ListaDeCompras` (estado `lista`).
+
+```gherkin
+Cenário: Ícone nas quatro seções
+  Dado que "Marina" abriu a Alimentação
+  Quando passa por "Diário", "Cardápio", "Receitas" e "Alimentos"
+  Então vê o ícone "Lista de compras" no topo das quatro, no mesmo lugar
+
+Cenário: Abrir a lista pelo Diário
+  Dado que "Marina" está no Diário e a lista tem "Parmesão" a comprar
+  Quando toca no ícone "Lista de compras"
+  Então vê a lista da família, com "Parmesão"
+
+Cenário: Voltar para a seção de origem
+  Dado que "Marina" abriu a lista a partir de "Receitas"
+  Quando toca em "Voltar"
+  Então volta para "Receitas", e não para o Cardápio
+
+Cenário: Tela interna não mostra o ícone
+  Dado que "Marina" está em "Receitas"
+  Quando abre a receita "Frango ao curry com arroz"
+  Então o topo mostra "Voltar" e as ações da receita, sem o ícone "Lista de compras"
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Ícone nas quatro seções | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Abrir a lista pelo Diário | — | and, ios, web | — | and, ios, web |
+| C03 Voltar para a seção de origem | — | and, ios, web | — | and, ios, web |
+| C04 Tela interna não mostra o ícone | — | and, ios, web | — | — |
