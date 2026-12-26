@@ -7648,6 +7648,15 @@
       "sha": "a7fc5fe9c7",
       "de": "594fdb50193ddbe4",
       "para": "7b01c7a73dd195f0"
+    },
+    {
+      "item": "TEXTO:common.nameInvalid",
+      "classe": "mecanica",
+      "ref": "DIV-2091",
+      "em": "2026-12-26T08:25:44",
+      "sha": "1d54b10aee",
+      "de": "7ab8635c8f51ad6f",
+      "para": "a0a3af6f5369e27d"
     }
   ]
 }
