@@ -250,11 +250,14 @@ class AssessmentViewModel @Inject constructor(useCases: HealthUseCases) : Health
         act({ useCases.deleteAssessment(id) }, onSuccess = { emit(HealthEffect.Back) })
     }
 
-    /** "Ver medidas": Medidas of the person assessed, who becomes the member of the Saúde sections (RN-APP-NAV-008). */
+    /**
+     * "Ver medidas": Medidas of the person assessed, who becomes the member of the Saúde sections (RN-APP-NAV-008). The
+     * saved assessment leaves the stack: left there, the next "Registrar medida" would show it again (DIV-1627).
+     */
     fun viewMeasures() {
         val s = ready() ?: return
         MfpDestinationMember.select(member(s).id)
-        emit(HealthEffect.Navigate(MfpRoute.Measurements))
+        emit(HealthEffect.Replace(MfpRoute.Measurements))
     }
 
     companion object {
