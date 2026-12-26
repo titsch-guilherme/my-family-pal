@@ -224,5 +224,22 @@ class RfSauExecucao016ScreenTest {
         x.label("Prancha, Prepare-se, 5").assertExists()
     }
 
+    @Test
+    fun `(RF-SAU-EXECUCAO-016) C11 a serie concluida pela notificacao deixa na tela o alvo da proxima`() {
+        open(RUN)
+        x.tap("Iniciar cronômetro")
+        x.advance(60)
+        x.vm.visible(false)
+        // "Concluir série" of the notification, over the session kept on the device.
+        x.prepare { sessions.nextOfTimer(sessions.session(x.current.id)!!) }
+        x.vm.visible(true)
+        compose.waitForIdle()
+        assertEquals(PLANK, x.current.current)
+        assertEquals("30 s", x.vm.ui!!.reps, "not the 20:00 of the run")
+        x.tap("Pular descanso")
+        x.tap("Iniciar contagem")
+        assertEquals(30, x.current.timer!!.targetSeconds)
+    }
+
     private companion object { const val RUN = 0; const val PLANK = 1; const val SIDE = 2 }
 }
