@@ -722,7 +722,10 @@ private fun PlanOverlays(ui: PlanUi, vm: WorkoutsPlanViewModel) {
             confirmEnabled = o.name.isNotBlank(),
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                MfpField(label = stringResource(R.string.common_name), value = o.name, onValueChange = vm::setPlanName, kind = MfpFieldKind.Text)
+                MfpField(
+                    label = stringResource(R.string.common_name), value = o.name, onValueChange = vm::setPlanName, kind = MfpFieldKind.Text,
+                    error = if (o.name.trim().length > Plans.NAME_MAX) stringResource(R.string.common_name_invalid) else null,
+                )
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(stringResource(R.string.workouts_workout_plan_model), style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Bold), color = MfpTheme.colors.textPrimary)
                     MfpSegmented(

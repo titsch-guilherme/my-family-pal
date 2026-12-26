@@ -137,6 +137,20 @@ class NewWorkoutScreenTest {
     }
 
     @Test
+    fun `(RF-SAU-TREINO-010) C09 Nome do plano longo demais - diz o motivo e nao salva`() {
+        world.store.archive(GUILHERME)
+        x.plan()
+        x.tap("Criar plano de treino")
+        x.fill("Nome", "x".repeat(61))
+        x.tap("Salvar")
+        x.sees("Digite um nome de 1 a 60 caracteres.")
+        assertNull(world.store.plans[GUILHERME])
+        x.fill("Nome", "x".repeat(60))
+        x.tap("Salvar")
+        assertEquals("x".repeat(60), plan().name)
+    }
+
+    @Test
     fun `(RF-SAU-TREINO-003) Usar um treino que ja existe`() {
         x.plan()
         x.tap("Adicionar treino")
