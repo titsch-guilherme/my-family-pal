@@ -12,3 +12,4 @@ atualizado: 2026-12-26
 - A captura do relógio em segundo plano é só evidência, sem comparação com o protótipo (DIV-2092, precedente DEC-039): quem desenha a notificação é o sistema.
 - Compose guarda a altura inteira da fonte quando a linha é menor que ela; `Modifier.lineBox`, em `MfpHealth.kt`, dá aos relógios a altura do protótipo.
 - O PR 540 (padrões de série) mexe nos mesmos arquivos: quem entrar depois troca o `stopwatch` dele pelo `timerMode` daqui.
+- Da revisão do PR 816: a tela e o resumo releem a sessão do aparelho quando a notificação a muda, e a contagem que chega a zero com o resumo aberto entra no treino salvo. O relógio volta à notificação quando acaba o descanso de outro exercício.

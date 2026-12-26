@@ -115,6 +115,19 @@ class RestAlertsTest {
     }
 
     @Test
+    fun `(RF-SAU-EXECUCAO-016) C11 o relogio volta a notificacao quando acaba o descanso de outro exercicio`() {
+        val w = SessionWorld().apply { SessionSeed.timed(store) }
+        val s = runBlocking { w.sessions.log(w.sessions.goTo(w.sessions.startTimer(w.start(SessionSeed.CARDIO_CORE), 0, 1200), 1), 1, 0) }
+        val rest = assertNotNull(s.rest)
+        val o = AndroidRestAlerts.of(s, rest)
+        assertNull(o.timer, "the rest shows")
+        assertEquals("Corrida", o.clock!!.exerciseName, "with the clock counting behind it")
+        assertEquals(o, o.at(rest.endsAt.minusSeconds(1)))
+        assertEquals("Corrida", o.at(rest.endsAt).exerciseName)
+        assertNotNull(o.at(rest.endsAt).timer)
+    }
+
+    @Test
     fun `(RF-SAU-EXECUCAO-011) C03 Pausa fora do app`() {
         val paused = runBlocking {
             val w = SessionWorld()
