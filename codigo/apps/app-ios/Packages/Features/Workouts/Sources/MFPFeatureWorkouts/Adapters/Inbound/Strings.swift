@@ -135,6 +135,7 @@ enum T {
     static func exercisesDeleteBody(_ count: Int) -> String { pick("Ele sai de \(count) treinos. As sessões já registradas ficam.", "It will be removed from \(count) workouts. Logged sessions are kept.") }
     static func exercisesDeleteBodyOne(_ count: Int) -> String { pick("Ele sai de \(count) treino. As sessões já registradas ficam.", "It will be removed from \(count) workout. Logged sessions are kept.") }
     static var exercisesDeleteBodyUnused: String { pick("Ele não está em nenhum treino.", "It isn't in any workout.") }
+    static func exercisesDeleteOnlyExercise(_ name: String) -> String { pick("“\(name)” é o único exercício de um treino. Edite ou exclua esse treino antes.", "“\(name)” is the only exercise in a workout. Edit or delete that workout first.") }
     static var exercisesLogTypeCountdown: String { pick("Tempo com contagem regressiva", "Time, counting down") }
     static var exercisesLogTypeStopwatch: String { pick("Tempo com cronômetro", "Time, with a stopwatch") }
     static var exercisesLogTypeDistance: String { pick("Distância e tempo (cronômetro)", "Distance and time (stopwatch)") }
