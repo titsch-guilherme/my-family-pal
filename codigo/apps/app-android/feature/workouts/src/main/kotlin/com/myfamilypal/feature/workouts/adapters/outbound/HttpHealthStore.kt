@@ -78,7 +78,14 @@ class HttpHealthStore(
 
     private val mutex = Mutex()
     @Volatile private var context: Context? = null
-    private val base: ExerciseCatalog by lazy(baseCatalog)
+    @Volatile private var readBase: Pair<String, ExerciseCatalog>? = null
+
+    /** The base catalog in the app language: read again when the language changes with the app open (RF-SAU-EXERCICIO-001 C03, DIV-1622). */
+    private val base: ExerciseCatalog
+        get() {
+            val tag = locale
+            return readBase?.takeIf { it.first == tag }?.second ?: baseCatalog().also { readBase = tag to it }
+        }
     private val family = linkedMapOf<String, Exercise>()
 
     /** Workouts known to exist in the service (an id not here is a new workout made on the device). */
@@ -303,6 +310,21 @@ class HttpHealthStore(
 
     // ------------------------------------------------------------------------------------------- workouts and plans
 
+    /**
+     * The service does not name the exercises of a workout. The name comes from the exercise, not from its place: after a
+     * reorder the same name is still the same exercise, and the next action does not reach another one (DIV-1621).
+     */
+    private fun itemId(workoutId: String, exerciseIds: List<String>, i: Int): String {
+        val before = exerciseIds.take(i).count { it == exerciseIds[i] }
+        return "$workoutId-${exerciseIds[i]}" + if (before > 0) "-$before" else ""
+    }
+
+    /** The workout as the next read brings it: the exercises just added or swapped get the names of [itemId]. */
+    private fun Workout.named(id: String): Workout {
+        val ids = exercises.map { it.exerciseId }
+        return copy(id = id, exercises = exercises.mapIndexed { i, e -> e.copy(id = itemId(id, ids, i)) })
+    }
+
     private fun WorkoutDto.toDomain(): Workout {
         knownWorkouts += workoutId
         return Workout(
@@ -312,7 +334,7 @@ class HttpHealthStore(
             exercises = exercises.mapIndexed { i, x ->
                 val e = known(x.exerciseId)
                 WorkoutExercise(
-                    id = "$workoutId-$i",
+                    id = itemId(workoutId, exercises.map { it.exerciseId }, i),
                     exerciseId = x.exerciseId,
                     name = x.exerciseName,
                     logType = logTypeOf(x.logType),
@@ -378,7 +400,7 @@ class HttpHealthStore(
             if (exists) {
                 send("UpdateWorkout", buildJsonObject { put("familyId", familyId); put("workoutId", workout.id); workoutBody(workout) }).map {
                     lastSessions[workout.id] = workout.lastSessionOn
-                    workout
+                    workout.named(workout.id)
                 }
             } else {
                 // The device id only serves as the idempotency key; the workout keeps the service's id.
@@ -386,7 +408,7 @@ class HttpHealthStore(
                     val id = a.aggregateId ?: workout.id
                     knownWorkouts += id
                     lastSessions[id] = workout.lastSessionOn
-                    workout.copy(id = id)
+                    workout.named(id)
                 }
             }
         }
