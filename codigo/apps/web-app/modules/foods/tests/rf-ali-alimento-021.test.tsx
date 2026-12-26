@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
+import { measureLabel } from '../src/adapters/inbound/ui/diary/diary-format.ts';
 import { button, click, family, formReady, heading, renderFoods, type, words } from './harness.tsx';
 
 afterEach(cleanup);
@@ -102,5 +103,16 @@ describe('RF-ALI-ALIMENTO-021 Dividir o alimento composto em porções', () => {
       expect(screen.queryByText('Informe de 1 a 50 porções.')).toBeNull();
     }
     expect(h.calls.createCompositeFood).not.toHaveBeenCalled();
+  });
+
+  it('[RF-ALI-ALIMENTO-021] DIV-2032: a measure written as a known one takes the plural from 2 on', () => {
+    for (const name of ['colher de chá', 'teaspoon']) {
+      expect(measureLabel(name, 1.5)).toBe('colher de chá');
+      expect(measureLabel(name, 2)).toBe('colheres de chá');
+    }
+    expect(measureLabel('cup', 2)).toBe('xícaras');
+    // Grams and millilitres are symbols, and a name the family made up stays as written.
+    expect(measureLabel('gram', 200)).toBe('g');
+    expect(measureLabel('pote da vó', 2)).toBe('pote da vó');
   });
 });
