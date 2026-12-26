@@ -17,6 +17,7 @@ struct ExerciseVideoCard: View {
                 if let video = family.video {
                     Text(T.healthJoinDot(video.url.replacing("https://", with: ""), added(video)))
                         .font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
+                        .fixedSize(horizontal: false, vertical: true)
                 } else {
                     note(T.exercisesVideoIntro)
                 }
@@ -48,6 +49,7 @@ struct ExerciseVideoCard: View {
 
     private func note(_ text: String) -> some View {
         Text(text).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
+            .fixedSize(horizontal: false, vertical: true)
     }
 }
 
@@ -64,10 +66,9 @@ struct ExerciseVideoSheet: View {
                 MfpField(T.exercisesVideoLink, text: $model.videoLink, help: T.exercisesVideoLinkHelp,
                          error: model.videoInvalid ? T.exercisesVideoLinkInvalid : nil, placeholder: T.exercisesVideoLinkPlaceholder,
                          maxLength: VideoLink.maxLength, onSubmit: save)
+                MfpButton(T.commonSave, busy: model.videoBusy, large: true, action: save)
             }
-            .padding(.horizontal, MfpSpace.s5)
-        } actions: {
-            MfpButton(T.commonSave, busy: model.videoBusy, large: true, action: save)
+            .padding(.horizontal, MfpSpace.s5).padding(.vertical, MfpSpace.s2)
         }
     }
 
