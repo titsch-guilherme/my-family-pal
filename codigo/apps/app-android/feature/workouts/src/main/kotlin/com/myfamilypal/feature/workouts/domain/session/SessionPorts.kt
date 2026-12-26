@@ -63,6 +63,12 @@ interface RestAlerts {
     /** The rest was skipped, finished or the session ended: cancels the notification and the sound. */
     fun restCleared()
 
+    /**
+     * The clock of a set started, changed or ended (RF-SAU-EXECUCAO-016): the persistent notification shows its time, with
+     * the main action and "Pausar", and a countdown that gets to zero out of the app logs its set and says so.
+     */
+    fun timerChanged(session: WorkoutSession)
+
     /** The workout was paused or resumed: paused, the notification says "Em pausa" and nothing ends (RN-SAU-EXECUCAO-014). */
     fun paused(session: WorkoutSession)
 
@@ -72,10 +78,16 @@ interface RestAlerts {
     fun setSound(on: Boolean)
 
     /**
-     * 3 s before the end with the app open: `rest-countdown.wav` (three pulses 1 s apart) at the media volume, also with the
+     * 3 s before the end (of the rest, or of a countdown) with the app open: `rest-countdown.wav` (three pulses 1 s apart) at the media volume, also with the
      * device in silent mode, unless the person turned it off; the music keeps playing, at most ducked (RN-SAU-EXECUCAO-013). In the background the notification of the rest plays it.
      */
     fun countdown()
+
+    /**
+     * What the sound of the last 3 s announced will not end then: the rest was skipped, adjusted or paused, or the clock of
+     * the set was stopped (RN-SAU-EXECUCAO-013). The sound stops, and the notice of the end goes away.
+     */
+    fun silence()
 
     /** The rest reached zero with the app open: the device vibrates (RN-SAU-EXECUCAO-005). */
     fun restFinished()

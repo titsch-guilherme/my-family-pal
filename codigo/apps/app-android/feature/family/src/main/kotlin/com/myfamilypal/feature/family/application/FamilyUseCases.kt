@@ -7,6 +7,7 @@ import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.family.domain.FamilyRules
 import com.myfamilypal.feature.family.domain.InvitePreview
 import com.myfamilypal.feature.family.domain.MemberRole
+import com.myfamilypal.feature.family.domain.TrainingDefaults
 
 /** One use case per intent; names are normalized and validated before going to the service. */
 class FamilyUseCases(val gateway: FamilyGateway) {
@@ -74,6 +75,12 @@ class FamilyUseCases(val gateway: FamilyGateway) {
 
     /** RF-IDF-AUTH-010 (pede login recente: `reauthentication-required`). */
     suspend fun deleteAccount() = gateway.deleteUserAccount()
+
+    /** RF-SAU-TREINO-019 */
+    suspend fun trainingDefaults(familyId: String, memberId: String) = gateway.getTrainingDefaults(familyId, memberId)
+
+    /** RF-SAU-TREINO-019 C01/C05: the four values together. */
+    suspend fun setTrainingDefaults(familyId: String, memberId: String, defaults: TrainingDefaults) = gateway.setTrainingDefaults(familyId, memberId, defaults)
 
     companion object {
         const val INVALID_NAME = "invalid-name"

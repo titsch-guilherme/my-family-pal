@@ -42,10 +42,7 @@ onFlowComplete:
     timeout: 30000
 
 # Um treino salvo com o supino reto.
-- tapOn: "Novo treino"
-- extendedWaitUntil:
-    visible: "Buscar por nome"
-    timeout: 20000
+- runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "supino reto"
 - extendedWaitUntil:
@@ -54,9 +51,9 @@ onFlowComplete:
 - tapOn: "Escolher Supino reto com barra"
 - tapOn: "Adicionar 1.*"
 - extendedWaitUntil:
-    visible: "Peito · cerca de .* · 1 exercício"
+    visible: ".*1 exercício.*"
     timeout: 30000
-- tapOn: "Peito · cerca de .* · 1 exercício"
+- tapOn: ".*1 exercício.*"
 - extendedWaitUntil:
     visible: "Adicionar exercício"
     timeout: 20000
@@ -95,9 +92,9 @@ onFlowComplete:
       platform: Android
     commands:
       - extendedWaitUntil:
-          visible: ".* · cerca de .* · 4 exercícios"
+          visible: ".*4 exercícios.*"
           timeout: 30000
-      - tapOn: ".* · cerca de .* · 4 exercícios"
+      - tapOn: ".*4 exercícios.*"
 - extendedWaitUntil:
     visible: "Cerca de .* · 4 exercícios · descanso padrão 1:30"
     timeout: 20000

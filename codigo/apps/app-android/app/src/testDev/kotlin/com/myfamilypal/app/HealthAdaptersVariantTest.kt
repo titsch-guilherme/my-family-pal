@@ -46,6 +46,7 @@ class HealthAdaptersVariantTest {
             LiveModule.provideWorkoutRepository(store),
             LiveModule.provideHealthMembers(store),
             LiveModule.provideSessionArchive(store, cache, FakeSessionProvider()),
+            LiveModule.provideSavedSessions(store),
         )
         ports.forEach { assertFalse("the live wiring resolved ${it.javaClass.name}", isFake(it)) }
         assertTrue(ports[0] is HttpHealthGateway)
@@ -57,6 +58,7 @@ class HealthAdaptersVariantTest {
         val fakes = listOf(
             "com.myfamilypal.feature.goals.fake.FakeHealthGateway",
             "com.myfamilypal.feature.workouts.fake.FakeHealthStore",
+            "com.myfamilypal.feature.workouts.fake.FakeSavedSessions",
             "com.myfamilypal.feature.workouts.fake.FakeSessionArchive",
             "com.myfamilypal.feature.workouts.fake.SessionSeed",
         )

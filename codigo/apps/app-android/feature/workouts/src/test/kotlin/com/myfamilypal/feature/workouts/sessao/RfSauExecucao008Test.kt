@@ -3,10 +3,13 @@ package com.myfamilypal.feature.workouts.sessao
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.workouts.adapters.inbound.session.SummaryDialog
+import com.myfamilypal.feature.workouts.adapters.inbound.session.SummaryEffect
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
 import com.myfamilypal.feature.workouts.domain.session.SaveOptions
 import com.myfamilypal.feature.workouts.domain.session.SessionRules
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import java.time.LocalDate
 import kotlin.test.Test
@@ -72,6 +75,42 @@ class RfSauExecucao008Test {
         vm.discard()
         assertTrue(w.archive.saved.isEmpty(), "nothing is saved")
         assertEquals(before, w.store.plans.getValue(GUILHERME), "the plan does not move")
+        assertNull(w.drafts.get(GUILHERME))
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-008) C04 Descartar - enquanto o treino é salvo não dá para descartar (DIV-2161)`() = runTest {
+        val w = SessionWorld()
+        val s = w.logAll(w.start(PULL1), 0)
+        val vm = summaryVm(w)
+        vm.open(s)
+        val answer = CompletableDeferred<Unit>().also { w.service.gate = it }
+        vm.save()
+        assertTrue(vm.ui!!.busy)
+        vm.askDiscard()
+        assertNull(vm.ui!!.dialog, "nothing to confirm")
+        vm.discard()
+        assertEquals(s.id, w.drafts.get(GUILHERME)?.id, "still on the device")
+        answer.complete(Unit)
+        assertEquals(1, w.archive.saved.size)
+        assertIs<SummaryEffect.Saved>(vm.effects.first(), "the screen says it was saved, and did not leave before")
+        // Saved: there is nothing left to discard.
+        vm.askDiscard()
+        assertNull(vm.ui!!.dialog)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-008) C04 Descartar - se salvar falha, dá para descartar`() = runTest {
+        val w = SessionWorld()
+        val s = w.logAll(w.start(PULL1), 0)
+        val vm = summaryVm(w)
+        vm.open(s)
+        w.service.refusal = MfpError.Validation(code = "refused")
+        vm.save()
+        assertFalse(vm.ui!!.busy)
+        vm.askDiscard()
+        assertEquals(SummaryDialog.Discard, vm.ui!!.dialog)
+        vm.discard()
         assertNull(w.drafts.get(GUILHERME))
     }
 

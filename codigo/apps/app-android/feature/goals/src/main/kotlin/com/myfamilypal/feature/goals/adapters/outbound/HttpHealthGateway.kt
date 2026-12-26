@@ -71,7 +71,12 @@ class HttpHealthGateway(
 ) : HealthGateway {
     @Inject constructor(api: ApiClient, versions: ReadYourWrites) : this(api, Clock.systemDefaultZone(), versions = versions)
 
-    private var family: FamilyContext? = null
+    /** Who is looking and the family, for the account that is signed in: signing out puts an empty one in its place. */
+    @Volatile private var kept = Kept()
+
+    private class Kept { @Volatile var family: FamilyContext? = null }
+
+    override fun signedOut() { kept = Kept() }
 
     private data class FamilyContext(val familyId: String, val viewerId: String, val members: List<HealthMember>)
 
@@ -81,7 +86,8 @@ class HttpHealthGateway(
 
     private suspend fun context(refresh: Boolean = false): MfpResult<FamilyContext> {
         // Without `refresh` only the ids are used, and they do not change; the members are read on every snapshot.
-        if (!refresh) family?.let { return MfpResult.Success(it) }
+        val account = kept
+        if (!refresh) account.family?.let { return MfpResult.Success(it) }
         val me = when (val r = api.query<MyContextDto>(FamilyContracts.getMyContextPath)) {
             is MfpResult.Failure -> return r
             is MfpResult.Success -> r.value.family ?: return MfpResult.Failure(MfpError.NotFound("no-family"))
@@ -104,7 +110,7 @@ class HttpHealthGateway(
                 guardianIds = if (kind == MemberKind.Dependent) adults else emptySet(),
             )
         }.sortedBy { if (it.id == me.memberId) 0 else 1 }
-        return MfpResult.Success(FamilyContext(me.familyId, me.memberId, members).also { family = it })
+        return MfpResult.Success(FamilyContext(me.familyId, me.memberId, members).also { account.family = it })
     }
 
     private suspend fun familyMembers(familyId: String, minVersion: Int?): MfpResult<List<FamilyMemberDto>> {
@@ -167,6 +173,11 @@ class HttpHealthGateway(
                 assessments = data.flatMap { it.assessments },
             ),
         )
+    }
+
+    override suspend fun goalEntries(goal: Goal): MfpResult<Set<String>> = withFamily { ctx ->
+        query<ProgressHistoryResponse>("GetProgressHistory", mapOf("familyId" to ctx.familyId, "memberId" to goal.memberId, "goalId" to goal.id))
+            .map { r -> r.items.map { it.entryId }.toSet() }
     }
 
     private data class MemberData(val goals: List<Goal>, val entries: List<ProgressEntry>, val assessments: List<BodyAssessment>)
@@ -365,6 +376,7 @@ class HttpHealthGateway(
             statusChangedAt = if (goalStatus == GoalStatus.Active) null else statusChangedAt?.let(Instant::parse),
             closedValue = if (goalStatus == GoalStatus.Active) null else currentValue,
             createdAt = created,
+            entryCount = entryCount,
         )
     }
 
@@ -465,6 +477,7 @@ internal data class GoalDto(
     val status: String,
     val createdAt: String? = null,
     val statusChangedAt: String? = null,
+    val entryCount: Int = 1,
 )
 
 @Serializable

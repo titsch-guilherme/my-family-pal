@@ -1,16 +1,19 @@
 package com.myfamilypal.app.preferences
 
+import com.myfamilypal.core.contracts.MyPreferencesDto
 import com.myfamilypal.core.navigation.AppLanguage
 import com.myfamilypal.core.navigation.MemberPreferences
 import com.myfamilypal.core.navigation.MemberPreferencesStore
 import com.myfamilypal.core.navigation.PreferencesBackend
 import com.myfamilypal.core.navigation.PreferencesUpdate
+import com.myfamilypal.core.navigation.RestSound
 import com.myfamilypal.core.navigation.apply
 import com.myfamilypal.core.networking.FixedConnectivity
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.Json
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -63,5 +66,20 @@ class MemberPreferencesSyncTest {
 
         assertEquals(null, store.state.value.preferences.language?.value)
         assertEquals(2, backend.loads)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-014) C03 the sound chosen on another device is the one of this device`() = runTest {
+        val read = Json.decodeFromString<MyPreferencesDto>("""{"restSound":{"value":"low","updatedAt":"2026-12-26T12:00:00Z"}}""")
+        val backend = object : PreferencesBackend {
+            override suspend fun load() = read.toDomain()
+            override suspend fun save(update: PreferencesUpdate) = Unit
+        }
+        val store = MemberPreferencesStore()
+        val scope = TestScope(testScheduler)
+        MemberPreferencesSync(store, backend, FixedConnectivity(true), scope).onSession("u-guilherme")
+        scope.advanceUntilIdle()
+
+        assertEquals(RestSound.Low, store.state.value.preferences.restSound?.value)
     }
 }
