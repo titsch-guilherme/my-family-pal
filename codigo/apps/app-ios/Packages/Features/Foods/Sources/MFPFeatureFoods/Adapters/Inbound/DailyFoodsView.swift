@@ -35,7 +35,7 @@ struct DailyFoodsView: View {
     private var page: some View {
         let s = model.current
         return FoodsPage(title: T.targetsDailyFoods, overline: s.flatMap { $0.isSelf ? nil : "\(T.navNutrition) · \($0.memberName)" } ?? T.navNutrition,
-                         onBack: onBack, spacing: MfpSpace.s3) {
+                         large: true, onBack: onBack, spacing: MfpSpace.s3) {
             switch model.state {
             case .loading: FoodsLoading()
             case .failed: FoodsLoadError { Task { await model.retry() } }
@@ -60,10 +60,8 @@ struct DailyFoodsView: View {
         if !items.isEmpty {
             VStack(spacing: MfpSpace.s2) {
                 ForEach(items) { item in
-                    MfpListItem(item.food.name, meta: dailyFoodMeta(item)) {
-                        Button { Task { await model.removeDaily(item) } } label: { MfpStrokeIcon(FoodGlyph.trash, size: 20, lineWidth: 2) }
-                            .buttonStyle(.mfpIcon()).disabled(model.busy)
-                            .accessibilityLabel(T.foodsRemoveIngredient(item.food.name))
+                    MfpListItem(item.food.name, meta: dailyFoodMeta(item)) { EmptyView() } trailing: {
+                        RemoveRowButton(name: item.food.name) { Task { await model.removeDaily(item) } }.disabled(model.busy)
                     }
                 }
             }

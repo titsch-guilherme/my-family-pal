@@ -205,7 +205,7 @@ struct FoodDetailView: View {
         if !c.family {
             Panel {
                 PanelHeading(T.foodsMeasures)
-                VStack(spacing: 4) {
+                VStack(spacing: MfpSpace.s2) {
                     let unit = Fmt.unit(f.liquid)
                     ForEach(f.measures, id: \.measureId) { m in
                         TapRow(title: T.foodsMeasureLine("1", Fmt.measureName(m)), meta: Fmt.amount(m.baseAmount, unit),
@@ -421,8 +421,13 @@ struct FoodFormView: View {
             macros(errors)
             GroupHeading(T.foodsOtherNutrientsOptional)
             let extra = (Self.formNutrients + c.initial.nutrients.keys.sorted()).reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }
-            ForEach(Array(stride(from: 0, to: extra.count, by: 2)), id: \.self) { i in
-                pair { nutrient(extra[i]) } second: { if i + 1 < extra.count { nutrient(extra[i + 1]) } }
+            VStack(spacing: MfpSpace.s4) {
+                ForEach(Array(stride(from: 0, to: extra.count, by: 2)), id: \.self) { i in
+                    // The last of an odd number keeps to its column.
+                    if i + 1 < extra.count { pair { nutrient(extra[i]) } second: { nutrient(extra[i + 1]) } }
+                    else if sizeClass == .regular { pair { nutrient(extra[i]) } second: { Color.clear.frame(height: 0) } }
+                    else { nutrient(extra[i]) }
+                }
             }
             barcodeField(c, taken: barcodeTaken, errors: errors)
         }
@@ -439,15 +444,17 @@ struct FoodFormView: View {
     @ViewBuilder private func basis(_ c: FoodFormModel.Content) -> some View {
         if !c.editing {
             MfpSegmentedControl(T.foodsHowToEnter, options: [T.foodsPer100g, T.foodsPerLabelServing, T.foodsByIngredients],
-                                selected: FormBasis.allCases.firstIndex(of: c.form.basis) ?? 0) { i in
+                                selected: FormBasis.allCases.firstIndex(of: c.form.basis) ?? 0, wraps: true) { i in
                 model.edit { $0.basis = FormBasis.allCases[i] }
             }
         }
     }
 
     @ViewBuilder private func macros(_ errors: [FormField: FieldError]) -> some View {
-        pair { macro(T.nutritionCalories, "kcal", \.kcal, .kcal, errors) } second: { macro(T.nutritionCarbs, "g", \.carbsG, .carbsG, errors) }
-        pair { macro(T.nutritionProtein, "g", \.proteinG, .proteinG, errors) } second: { macro(T.nutritionFat, "g", \.fatG, .fatG, errors) }
+        VStack(spacing: MfpSpace.s4) {
+            pair { macro(T.nutritionCalories, "kcal", \.kcal, .kcal, errors) } second: { macro(T.nutritionCarbs, "g", \.carbsG, .carbsG, errors) }
+            pair { macro(T.nutritionProtein, "g", \.proteinG, .proteinG, errors) } second: { macro(T.nutritionFat, "g", \.fatG, .fatG, errors) }
+        }
     }
 
     private func macro(_ label: String, _ unit: String, _ key: WritableKeyPath<FoodForm, String>, _ field: FormField, _ errors: [FormField: FieldError]) -> some View {
@@ -460,16 +467,18 @@ struct FoodFormView: View {
     }
 
     /// Two fields side by side on regular widths, one under the other on the phone (prototype `.sx-fields`: 2 columns from
-    /// 600 pt, gap 12; 16 pt between rows).
+    /// 600 pt, 16 pt between columns and rows).
     @ViewBuilder private func pair<A: View, B: View>(@ViewBuilder _ first: () -> A, @ViewBuilder second: () -> B) -> some View {
         if sizeClass == .regular {
-            HStack(alignment: .top, spacing: MfpSpace.s3) {
+            HStack(alignment: .top, spacing: MfpSpace.s4) {
                 first().frame(maxWidth: .infinity)
                 second().frame(maxWidth: .infinity)
             }
         } else {
-            first()
-            second()
+            VStack(spacing: MfpSpace.s4) {
+                first()
+                second()
+            }
         }
     }
 
@@ -496,7 +505,7 @@ struct FoodMeasuresView: View {
     @State private var picking = false
 
     var body: some View {
-        FoodsPage(title: T.foodsMeasures, large: true, onBack: onBack, maxWidth: 560, spacing: MfpSpace.s3, snackbar: snackbar) {
+        FoodsPage(title: T.foodsMeasures, large: true, onBack: onBack, spacing: MfpSpace.s3, snackbar: snackbar) {
             switch model.state {
             case .loading: FoodsLoading(shape: .item)
             case .failed: FoodsLoadError()
@@ -553,7 +562,7 @@ struct FoodAllergensView: View {
     let onBack: () -> Void
 
     var body: some View {
-        FoodsPage(title: T.foodsAllergensAndDiets, large: true, onBack: onBack, maxWidth: 560) {
+        FoodsPage(title: T.foodsAllergensAndDiets, large: true, onBack: onBack) {
             switch model.state {
             case .loading: FoodsLoading(shape: .item)
             case .failed: FoodsLoadError()

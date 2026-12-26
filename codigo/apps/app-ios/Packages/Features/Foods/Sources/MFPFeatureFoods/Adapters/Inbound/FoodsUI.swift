@@ -15,6 +15,8 @@ enum FoodGlyph {
     static let flash = "M13 3L5 14h6l-1 7 8-11h-6z"
     static let keypad = "M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M7 14h10"
     static let trash = "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"
+    /// The trash of a row (prototypes Alimentos `criarComposto` and MetaNutricional `diaADia`), a little wider at the base.
+    static let trashInRow = "M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"
     static let heart = "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"
     static let search = "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"
     static let copy = "M9 9h11v11H9zM5 15H4V4h11v1"

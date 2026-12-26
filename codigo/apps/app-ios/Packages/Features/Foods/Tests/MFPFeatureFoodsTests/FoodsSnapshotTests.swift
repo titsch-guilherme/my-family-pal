@@ -422,7 +422,7 @@ import UIKit
     @Test("[RF-ALI-ALIMENTO-018] alimentos-criar-composto")
     func alimentosCriarComposto() async throws {
         let m = await FoodsWorld().form()
-        m.edit { $0.name = "Café com leite"; $0.basis = .ingredients; $0.servingName = "1 xícara"; $0.menuGroups = [.breakfast, .snacks] }
+        m.edit { $0.name = "Café com leite"; $0.category = "beverages"; $0.basis = .ingredients; $0.servingName = "1 xícara"; $0.menuGroups = [.breakfast, .snacks] }
         for (food, quantity) in [("Café coado", "150"), ("Leite integral", "50"), ("Açúcar", "10")] {
             m.pickIngredient()
             let p = try #require(m.picker)

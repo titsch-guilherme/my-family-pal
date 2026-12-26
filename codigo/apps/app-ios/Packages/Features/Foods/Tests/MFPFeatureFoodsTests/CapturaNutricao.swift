@@ -106,14 +106,19 @@ enum Captura {
                     .environment(\.mfpDialogHost, host)
                 let vc = UIHostingController(rootView: raiz)
                 let config = ViewImageConfig(safeArea: tamanho.safeArea, size: tamanho.tela, traits: traits)
-                // A primeira renderização mede a TopBar (a folha a deixa fora do véu): grava a segunda.
-                var imagem = UIImage()
-                for vez in 0..<2 {
-                    if vez == 1, let rolarAte { try rolar(vc.view, ate: rolarAte) }
+                // A primeira renderização mede a TopBar (a folha a deixa fora do véu): grava a segunda. Com `rolarAte`, repete
+                // até o rótulo parar no lugar.
+                var imagem = UIImage(), falta: CGFloat = 0
+                for vez in 0..<(rolarAte == nil ? 2 : 6) {
+                    if vez > 0, let rolarAte {
+                        falta = try rolar(vc.view, tela: tamanho.tela, ate: rolarAte)
+                        if vez > 1, abs(falta) < 1 { break }
+                    }
                     imagem = await withCheckedContinuation { (c: CheckedContinuation<UIImage, Never>) in
                         Snapshotting<UIViewController, UIImage>.image(on: config, traits: traits).snapshot(vc).run { c.resume(returning: $0) }
                     }
                 }
+                #expect(abs(falta) < 1, "\(id) \(tamanho.rawValue): the label stopped \(falta) pt off")
                 let nome = "ios-\(id)-\(tamanho.rawValue)" + (escuro ? "-escuro" : "") + ".png"
                 let png = try #require(imagem.pngData())
                 #expect(imagem.size.width > 0)
@@ -124,7 +129,9 @@ enum Captura {
 
     private static func campos(_ v: UIView) -> [UITextField] { (v as? UITextField).map { [$0] } ?? v.subviews.flatMap(campos) }
 
-    private static func rolar(_ raiz: UIView, ate escolhe: (UITextField) -> Bool) throws {
+    /// Scrolls the label of the field to the middle of `tela` and returns how far it was. The size comes from outside: after
+    /// each image the library gives the view back the frame it had before, so its bounds are not the ones of the image.
+    private static func rolar(_ raiz: UIView, tela: CGSize, ate escolhe: (UITextField) -> Bool) throws -> CGFloat {
         let achado = campos(raiz).first(where: escolhe)
         let campo = try #require(achado)
         var pai = campo.superview
@@ -133,7 +140,10 @@ enum Captura {
         // The label is above the 48 pt box, 6 pt apart, and is 18 pt high: its center is 39 pt above the center of the box.
         let rotulo = campo.convert(CGPoint(x: 0, y: campo.bounds.midY), to: raiz).y - 39
         let fim = max(0, rolagem.contentSize.height + rolagem.adjustedContentInset.bottom - rolagem.bounds.height)
-        rolagem.contentOffset.y = min(max(rolagem.contentOffset.y + rotulo - raiz.bounds.midY, -rolagem.adjustedContentInset.top), fim)
+        let antes = rolagem.contentOffset.y
+        rolagem.contentOffset.y = min(max(antes + rotulo - tela.height / 2, -rolagem.adjustedContentInset.top), fim)
+        // At either end of the content there is nothing more to scroll, as in the browser.
+        return rolagem.contentOffset.y - antes
     }
 }
 #endif
