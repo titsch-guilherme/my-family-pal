@@ -396,4 +396,6 @@
     <string name="password_profile_item">Change password</string>
 
     <string name="family_meta_adult_password">E-mail and password · %1$s</string>
+
+    <string name="password_invite_accept">Sign in with e-mail and accept</string>
 </resources>

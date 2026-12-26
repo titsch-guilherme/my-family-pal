@@ -112,9 +112,10 @@ private fun EntryColumn(center: Boolean = true, content: @Composable ColumnScope
 @Composable
 private fun Secondary(text: String) = Text(text, style = MaterialTheme.typography.bodySmall, color = MfpTheme.colors.textSecondary)
 
-/** Intro and Google login (TELA-IDF-LOGIN): illustration, logo and name on top; notice, button and notes at the bottom. */
+/** Intro and Google login (TELA-IDF-LOGIN): illustration, logo and name on top; notice, button and notes at the bottom.
+ * `inviter`: who invited the person that comes from an invite (RF-IDF-SENHA-003 C07). */
 @Composable
-fun IntroRoute(viewModel: IntroViewModel = hiltViewModel()) {
+fun IntroRoute(viewModel: IntroViewModel = hiltViewModel(), inviter: String? = null) {
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val outcome by viewModel.outcome.collectAsStateWithLifecycle()
     val withPassword by viewModel.passwordAvailable.collectAsStateWithLifecycle()
@@ -132,6 +133,7 @@ fun IntroRoute(viewModel: IntroViewModel = hiltViewModel()) {
             }
         },
         bottom = {
+            if (inviter != null) MfpBanner(stringResource(R.string.password_invite_sign_in, inviter), icon = MfpGlyphs.Mail)
             when (outcome) {
                 SignInOutcome.Failed -> MfpBanner(stringResource(R.string.intro_failed), tone = MfpTone.Danger)
                 SignInOutcome.Restricted -> MfpBanner(stringResource(R.string.intro_restricted_body), tone = MfpTone.Warning, title = stringResource(R.string.intro_restricted_title), icon = MfpGlyphs.Lock)
@@ -146,12 +148,14 @@ fun IntroRoute(viewModel: IntroViewModel = hiltViewModel()) {
                 large = true,
             )
             if (withPassword) PasswordSignInForm(viewModel)
-            Text(
-                stringResource(R.string.intro_invite_hint),
-                Modifier.fillMaxWidth(),
-                style = MaterialTheme.typography.bodyMedium.copy(textAlign = TextAlign.Center),
-                color = MfpTheme.colors.textSecondary,
-            )
+            if (inviter == null) {
+                Text(
+                    stringResource(R.string.intro_invite_hint),
+                    Modifier.fillMaxWidth(),
+                    style = MaterialTheme.typography.bodyMedium.copy(textAlign = TextAlign.Center),
+                    color = MfpTheme.colors.textSecondary,
+                )
+            }
             val uriHandler = LocalUriHandler.current
             MfpLinkedCaption(
                 stringResource(R.string.intro_legal),

@@ -396,4 +396,6 @@
     <string name="password_profile_item">Trocar senha</string>
 
     <string name="family_meta_adult_password">E-mail e senha · %1$s</string>
+
+    <string name="password_invite_accept">Entrar com e-mail e aceitar</string>
 </resources>

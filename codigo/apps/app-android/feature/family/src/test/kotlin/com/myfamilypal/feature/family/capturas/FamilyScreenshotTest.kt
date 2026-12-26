@@ -199,7 +199,7 @@ class FamilyScreenshotTest(private val v: Variante) {
         /** `logado = false`: who opens the link has no session yet (AceitarConvite · valido, "Entrar com Google e aceitar"). */
         private fun convite(token: String, logado: Boolean = true): (World) -> @Composable () -> Unit = { w ->
             val session = if (logado) w.session else com.myfamilypal.core.testing.FakeSessionProvider(session = null, token = null)
-            val tela: @Composable () -> Unit = { InviteRoute(token, InviteViewModel(w.useCases, session, testConfig)) }
+            val tela: @Composable () -> Unit = { InviteRoute(token, viewModel = InviteViewModel(w.useCases, session, testConfig)) }
             tela
         }
         private fun adicionar(w: World): @Composable () -> Unit = { AddMemberRoute(AddMemberViewModel(w.useCases, testConfig)) }

@@ -39,6 +39,7 @@ object AccountModule {
     @IntoSet
     fun provideNavEntries(): NavEntryInstaller = NavEntryInstaller { scope ->
         scope.entry<MfpRoute.Intro> { IntroRoute() }
+        scope.entry<MfpRoute.InviteSignIn> { IntroRoute(inviter = it.inviter) }
         scope.entry<MfpRoute.PasswordCreateAccount> { CreateAccountRoute() }
         scope.entry<MfpRoute.PasswordConfirmEmail> { ConfirmEmailRoute() }
         scope.entry<MfpRoute.PasswordForgot> { ForgotPasswordRoute() }

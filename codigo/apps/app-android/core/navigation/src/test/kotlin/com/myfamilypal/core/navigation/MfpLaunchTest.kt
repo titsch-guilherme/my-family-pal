@@ -22,6 +22,7 @@ class MfpLaunchTest {
         assertEquals(MfpRoute.Intro, MfpLaunch.afterSessionChange(signedIn = false, top = MfpRoute.Home))
         assertNull(MfpLaunch.afterSessionChange(signedIn = false, top = MfpRoute.Intro))
         assertNull(MfpLaunch.afterSessionChange(signedIn = false, top = MfpRoute.Invite("t")))
+        assertNull(MfpLaunch.afterSessionChange(signedIn = false, top = MfpRoute.InviteSignIn("t", "Guilherme")))
         assertNull(MfpLaunch.afterSessionChange(signedIn = true, top = MfpRoute.Home))
         assertEquals(MfpRoute.AccountStart, MfpLaunch.start(signedIn = true))
     }

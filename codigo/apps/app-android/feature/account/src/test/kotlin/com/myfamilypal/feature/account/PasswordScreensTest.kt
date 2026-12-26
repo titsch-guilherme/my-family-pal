@@ -255,4 +255,13 @@ class PasswordScreensTest {
         compose.waitForIdle()
         assertEquals(0, count("Trocar senha"))
     }
+
+    @Test
+    fun `(RF-IDF-SENHA-003) C07 the entry screen opened from an invite says whose it is`() {
+        val vm = PasswordWorld().intro()
+        show { IntroRoute(vm, inviter = "Guilherme") }
+        assertEquals(1, count("Entre para aceitar o convite de Guilherme."))
+        assertEquals(0, count("Tem um convite?"))
+        button("Entrar com e-mail").assertIsNotEnabled()
+    }
 }

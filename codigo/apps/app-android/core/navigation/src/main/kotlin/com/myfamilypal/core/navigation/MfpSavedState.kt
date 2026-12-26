@@ -82,6 +82,7 @@ val mfpNavKeys = SerializersModule {
         subclass(MfpRoute.NavigationSettings::class)
         subclass(MfpRoute.Assistant::class)
         subclass(MfpRoute.Invite::class)
+        subclass(MfpRoute.InviteSignIn::class)
     }
 }
 

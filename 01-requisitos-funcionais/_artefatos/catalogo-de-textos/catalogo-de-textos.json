@@ -24135,6 +24135,7 @@
       "pt-BR": "Entrar com e-mail e aceitar",
       "destinos": [
         "android:account",
+        "android:family",
         "ios:account",
         "web:shell",
         "web:family"

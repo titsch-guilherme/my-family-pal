@@ -346,14 +346,14 @@ class FamilyScreenContentTest {
         val renamed = runBlocking { w.useCases.rename("f-1", "m-pedro2", "Pedro H.") }
         assertIs<MfpResult.Success<Unit>>(renamed)
         w.state.currentUserId = "u-pedro"
-        show { InviteRoute(PEDRO_TOKEN, InviteViewModel(w.useCases, FakeSessionProvider(session = null), testConfig)) }
+        show { InviteRoute(PEDRO_TOKEN, viewModel = InviteViewModel(w.useCases, FakeSessionProvider(session = null), testConfig)) }
         exists("Você aparecerá como Pedro H.", substring = true)
     }
 
     @Test
     fun `(RF-IDF-CONVITE-009) C02 a tela de aceite não tem botão "Recusar"`() {
         val w = World("u-pedro")
-        show { InviteRoute(PEDRO_TOKEN, InviteViewModel(w.useCases, w.session, testConfig)) }
+        show { InviteRoute(PEDRO_TOKEN, viewModel = InviteViewModel(w.useCases, w.session, testConfig)) }
         exists("Aceitar convite")
         absent("Recusar", substring = true)
     }
@@ -377,7 +377,7 @@ class FamilyScreenContentTest {
         }
         compose.setContent {
             CompositionLocalProvider(LocalMfpNavigator provides recorded) {
-                MfpTheme { InviteRoute(PEDRO_TOKEN, InviteViewModel(w.useCases, FakeSessionProvider(session = null), testConfig)) }
+                MfpTheme { InviteRoute(PEDRO_TOKEN, viewModel = InviteViewModel(w.useCases, FakeSessionProvider(session = null), testConfig)) }
             }
         }
         compose.waitForIdle()
@@ -427,5 +427,25 @@ class FamilyScreenContentTest {
     fun `(RF-IDF-SENHA-007) C01 the profile of another member has no Trocar senha`() {
         withAccount("m-marina1")
         absent("Trocar senha")
+    }
+
+    // ---------------------------------------------------------------- Convite com e-mail e senha
+
+    private fun signedOutInvite(on: Boolean) {
+        val passwords = object : PasswordLogin { override val available = MutableStateFlow(on) }
+        show { InviteRoute(PEDRO_TOKEN, viewModel = InviteViewModel(World("u-pedro").useCases, FakeSessionProvider(session = null), testConfig, passwords)) }
+        exists("Entrar com Google e aceitar")
+    }
+
+    @Test
+    fun `(RF-IDF-SENHA-003) C07 o convite sem sessão oferece entrar com e-mail e aceitar`() {
+        signedOutInvite(on = true)
+        exists("Entrar com e-mail e aceitar")
+    }
+
+    @Test
+    fun `(RF-IDF-SENHA-003, RF-IDF-SENHA-009) C01 com o toggle desligado o convite só oferece o Google`() {
+        signedOutInvite(on = false)
+        absent("Entrar com e-mail e aceitar")
     }
 }

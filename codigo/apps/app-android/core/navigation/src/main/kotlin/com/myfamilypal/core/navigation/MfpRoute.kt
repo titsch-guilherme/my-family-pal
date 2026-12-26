@@ -169,7 +169,11 @@ sealed interface MfpRoute : NavKey {
     @Serializable data object Assistant : MfpRoute
 
     /** Aceitar convite (deep link `https://my-family-pal.com/invite/{token}`, ADR-0023). */
-    @Serializable data class Invite(val token: String) : MfpRoute
+    /** `accepts`: the person has just signed in from it, so it is accepted without a second tap (RF-IDF-CONVITE-010). */
+    @Serializable data class Invite(val token: String, val accepts: Boolean = false) : MfpRoute
+
+    /** The entry screen opened from an invite, over it, to sign in with e-mail and password (RF-IDF-SENHA-003 C07). */
+    @Serializable data class InviteSignIn(val token: String, val inviter: String) : MfpRoute
 
     companion object {
         /** Fluxos de entrada, sem a navegação do app (a pessoa ainda não tem família). */
@@ -177,6 +181,6 @@ sealed interface MfpRoute : NavKey {
 
         /** Screens of who has no session yet: signing out, or opening the app again, does not leave them. */
         val signedOut: Set<MfpRoute> get() = setOf(Intro, PasswordCreateAccount, PasswordConfirmEmail, PasswordForgot, PasswordNew)
-        fun isBare(route: Any?): Boolean = route in bare || route is Invite
+        fun isBare(route: Any?): Boolean = route in bare || route is Invite || route is InviteSignIn
     }
 }

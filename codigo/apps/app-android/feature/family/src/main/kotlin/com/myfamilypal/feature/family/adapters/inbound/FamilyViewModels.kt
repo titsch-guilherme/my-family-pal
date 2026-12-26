@@ -6,6 +6,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.auth.PasswordConfirmation
 import com.myfamilypal.core.auth.PasswordChange
+import com.myfamilypal.core.auth.NoPasswordLogin
+import com.myfamilypal.core.auth.PasswordLogin
 import com.myfamilypal.core.auth.PasswordPrompt
 import com.myfamilypal.core.auth.Reauthentication
 import com.myfamilypal.core.auth.SessionProvider
@@ -903,7 +905,15 @@ class CreateFamilyViewModel @Inject constructor(useCases: FamilyUseCases, privat
 
 /** Aceitar convite (RF-IDF-CONVITE-004 e -009 a -014). */
 @HiltViewModel
-class InviteViewModel @Inject constructor(useCases: FamilyUseCases, private val session: SessionProvider, config: AppConfig) : FamilyBaseViewModel(useCases) {
+class InviteViewModel @Inject constructor(
+    useCases: FamilyUseCases,
+    private val session: SessionProvider,
+    config: AppConfig,
+    passwords: PasswordLogin = NoPasswordLogin,
+) : FamilyBaseViewModel(useCases) {
+    /** "Entrar com e-mail e aceitar", while that sign-in is on (RF-IDF-SENHA-003 C07). */
+    val passwordAvailable: StateFlow<Boolean> = passwords.available
+
     /** Termos e política citados no aceite de quem ainda não tem conta (RF-LND-LEGAL-002). */
     val termsUrl: String = config.legalUrl(LegalPage.Terms)
     val policyUrl: String = config.legalUrl(LegalPage.Privacy)
@@ -929,9 +939,11 @@ class InviteViewModel @Inject constructor(useCases: FamilyUseCases, private val 
     private val _state = MutableStateFlow<State>(State.Loading)
     val state: StateFlow<State> = _state.asStateFlow()
 
-    fun load(token: String) {
+    /** `accepts`: the person has just signed in from this invite. */
+    fun load(token: String, accepts: Boolean = false) {
         if (this.token == token) return
         this.token = token
+        autoAccept = accepts
         refresh()
     }
 
