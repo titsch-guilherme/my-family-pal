@@ -17,30 +17,30 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-IDF-AUTH-010` | `8b25b258b07d4e0e` | E2 | — |
-| Cenário | `Itens no perfil` | `8f0c6b573cfbcd30` | E2 | — |
-| Cenário | `Excluir conta` | `cde7e3b8b57a7131` | E2 | — |
-| Cenário | `Único administrador ou único adulto ativo` | `02ac8a739b55ccd9` | E2 | — |
-| Cenário | `Dependente com conta vinculada` | `9e2d48df9a52baed` | E2 | — |
-| RN | `RN-IDF-AUTH-010` | `c631014375e4afce` | E2 | — |
-| Contrato | `codigo/contratos/family/commands/DeleteUserAccount.v1.json` | `86061ee1f7bd28de` | E2 | — |
-| Contrato | `codigo/contratos/family/events/FamilyDeleted.v1.json` | `25ebecdada9bf7da` | E2 | — |
-| Contrato | `codigo/contratos/family/events/MemberLeft.v1.json` | `1879332691fb9709` | E2 | — |
-| Contrato | `codigo/contratos/family/events/UserAccountDeleted.v1.json` | `851068bc53d56295` | E2 | — |
-| Tela | `identidade-e-familia/PerfilAdulto` | `9b3085dbc4bcba13` | E10 | ios, web |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
-| Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Card` | `45548f5420e11dbb` | E7 | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E7 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E7 | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | E7 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-IDF-AUTH-010` | `8b25b258b07d4e0e` | E2 |
+| Cenário | `Itens no perfil` | `8f0c6b573cfbcd30` | E2 |
+| Cenário | `Excluir conta` | `cde7e3b8b57a7131` | E2 |
+| Cenário | `Único administrador ou único adulto ativo` | `02ac8a739b55ccd9` | E2 |
+| Cenário | `Dependente com conta vinculada` | `9e2d48df9a52baed` | E2 |
+| RN | `RN-IDF-AUTH-010` | `c631014375e4afce` | E2 |
+| Contrato | `codigo/contratos/family/commands/DeleteUserAccount.v1.json` | `86061ee1f7bd28de` | E2 |
+| Contrato | `codigo/contratos/family/events/FamilyDeleted.v1.json` | `25ebecdada9bf7da` | E2 |
+| Contrato | `codigo/contratos/family/events/MemberLeft.v1.json` | `1879332691fb9709` | E2 |
+| Contrato | `codigo/contratos/family/events/UserAccountDeleted.v1.json` | `851068bc53d56295` | E2 |
+| Tela | `identidade-e-familia/PerfilAdulto` | `9b3085dbc4bcba13` | E8 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Card` | `45548f5420e11dbb` | E7 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E7 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E7 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E7 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
 
 ## 1. Critérios de aceite → testes
 
@@ -104,6 +104,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V4 | 2026-12-23 | só web: Tela `identidade-e-familia/PerfilAdulto` cef4b6dc→b56b3a43; Componente `Card` b0220584→45548f54; Componente `ListItem` novo; Componente `NavigationRail` falta em and; Componente `Sheet` falta em and | C01, C02, C03, C04 | — | E6 |
 | V5 | 2026-12-23 | só and, ios: Tela `identidade-e-familia/PerfilAdulto` falta em and, ios; Componente `Card` falta em and, ios; Componente `ListItem` falta em and, ios; Componente `NavigationRail` falta em and; Componente `Sheet` falta em and | C01, C02, C03, C04 | — | E7 |
 | V6 | 2026-12-26 | só and: Tela `identidade-e-familia/PerfilAdulto` b56b3a43→9b3085db | C01, C02, C03, C04 | — | E10 |
+| V7 | 2026-12-26 | só ios, web: Tela `identidade-e-familia/PerfilAdulto` falta em ios, web | — | C01: só mudou o README do PerfilAdulto (r34, DEC-1662, marcas de reaprovação retiradas), e o desenho da tela é o mesmo; C02: só mudou o README do PerfilAdulto (r34, DEC-1662, marcas de reaprovação retiradas), e o desenho da tela é o mesmo; C03: só mudou o README do PerfilAdulto (r34, DEC-1662, marcas de reaprovação retiradas), e o desenho da tela é o mesmo; C04: só mudou o README do PerfilAdulto (r34, DEC-1662, marcas de reaprovação retiradas), e o desenho da tela é o mesmo | E8 |
 
 ## 5. Critérios retirados
 
