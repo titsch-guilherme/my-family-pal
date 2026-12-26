@@ -8,7 +8,7 @@ import javax.inject.Inject
 class SnapshotStoredFamily @Inject constructor(private val snapshots: FamilySnapshots) : StoredFamily {
     override suspend fun exists(): Boolean = snapshots.hasFamily()
 
-    override suspend fun remember() = snapshots.markFamily()
+    override suspend fun remember(mayOpen: Boolean) = snapshots.markFamily(mayOpen)
 
     override suspend fun ownProfileId(): String? {
         val stored = snapshots.read() ?: return null

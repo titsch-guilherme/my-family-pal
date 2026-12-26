@@ -6,25 +6,28 @@ package com.myfamilypal.core.navigation
  * (RF-APP-DADOS-003, DIV-2166).
  */
 interface StoredFamily {
-    /** The last read of the account had a family. It does not mean its data, or the own profile, is stored. */
+    /**
+     * The last read of the account had a family and no new terms to accept. It does not mean its data, or the own
+     * profile, is stored.
+     */
     suspend fun exists(): Boolean
 
-    /** The service said the account is in a family and has no new terms to accept. */
-    suspend fun remember()
+    /**
+     * The service said the account is in a family. [mayOpen] is `false` with new terms to accept: the app does not open
+     * offline past them (RF-IDF-AUTH-011 C03), and what is stored of the family stays.
+     */
+    suspend fun remember(mayOpen: Boolean)
 
     /** The person's own member, or `null` when their profile never opened here. */
     suspend fun ownProfileId(): String?
 
-    /**
-     * The service said the account has no family, or has new terms to accept (RF-IDF-AUTH-011 C03): the app does not open
-     * offline with what was stored.
-     */
+    /** The service said the account has no family: what was stored of one leaves. */
     suspend fun forget()
 
     /** Nothing stored. */
     object None : StoredFamily {
         override suspend fun exists() = false
-        override suspend fun remember() = Unit
+        override suspend fun remember(mayOpen: Boolean) = Unit
         override suspend fun ownProfileId(): String? = null
         override suspend fun forget() = Unit
     }

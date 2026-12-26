@@ -130,8 +130,12 @@ class AccountStartViewModel @Inject constructor(
                 // FL-IDF-AUTH-02 E2: without a connection the app opens with what is stored (DIV-2210).
                 is MfpResult.Failure -> if (r.error is MfpError.Network && stored.exists()) go(MfpRoute.Home, reset = true) else _failed.value = true
                 is MfpResult.Success -> {
-                    // With new terms to accept, opening offline would skip them (RF-IDF-AUTH-011 C03).
-                    if (r.value == StartDestination.Home) stored.remember() else stored.forget()
+                    when (r.value) {
+                        // Opening offline would skip the new terms (RF-IDF-AUTH-011 C03).
+                        StartDestination.Terms -> stored.remember(mayOpen = false)
+                        StartDestination.CreateFamily -> stored.forget()
+                        StartDestination.Home -> stored.remember(mayOpen = true)
+                    }
                     go(
                         when (r.value) {
                             StartDestination.Terms -> MfpRoute.AccountTerms
@@ -231,10 +235,8 @@ class ProfileViewModel @Inject constructor(
                 }
                 is MfpResult.Success -> {
                     val context = r.value
-                    when {
-                        context?.memberId == null -> stored.forget()
-                        AccountRules.startDestination(context) == StartDestination.Home -> stored.remember()
-                    }
+                    if (context?.memberId == null) stored.forget()
+                    else stored.remember(mayOpen = AccountRules.startDestination(context) == StartDestination.Home)
                     when {
                         context == null -> go(MfpRoute.AccountTerms, reset = true)
                         context.memberId != null -> go(MfpRoute.FamilyMember(context.memberId), reset = false)

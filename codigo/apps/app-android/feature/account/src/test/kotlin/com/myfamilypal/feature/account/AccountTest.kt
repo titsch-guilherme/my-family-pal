@@ -188,8 +188,8 @@ class AccountTest {
 
     private class Stored(var member: String?, var family: Boolean = member != null) : StoredFamily {
         override suspend fun exists() = family
-        override suspend fun remember() {
-            family = true
+        override suspend fun remember(mayOpen: Boolean) {
+            family = mayOpen
         }
         override suspend fun ownProfileId(): String? = member
         override suspend fun forget() {
@@ -389,6 +389,11 @@ class AccountTest {
         val outdated = AccountContext("u-guilherme", "Guilherme Silva", "Família de Guilherme", "m-guilherme", termsAcceptedVersion = CURRENT_TERMS_VERSION, currentTermsVersion = "terms-0.2+privacy-0.2")
         val gateway = FakeAccountGateway(outdated)
         AccountStartViewModel(AccountUseCases(gateway), stored)
+        advanceUntilIdle()
+        assertFalse(stored.exists())
+        // Only the mark leaves, and the account screen, which reads the same account, does not put it back.
+        assertEquals("m-guilherme", stored.ownProfileId())
+        ProfileViewModel(AccountUseCases(gateway), FakeSessionProvider(), stored)
         advanceUntilIdle()
         assertFalse(stored.exists())
         gateway.failNext = MfpError.Network()

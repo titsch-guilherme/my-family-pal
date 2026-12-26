@@ -413,10 +413,20 @@ class DataAndConnectionTest {
         assertNull(store.read())
         assertFalse(store.hasFamily())
         // The mark alone is not a profile to open.
-        store.markFamily()
+        store.markFamily(mayOpen = true)
         assertTrue(store.hasFamily())
         assertNull(SnapshotStoredFamily(store).ownProfileId())
         store.clear()
+        assertFalse(store.hasFamily())
+        // With new terms to accept only the mark leaves (DIV-2210).
+        val read = assertNotNull(w.snapshots.value)
+        store.write(read)
+        assertTrue(store.hasFamily())
+        store.markFamily(mayOpen = false)
+        assertFalse(store.hasFamily())
+        assertNotNull(store.read())
+        store.markFamily(mayOpen = true)
+        store.write(read.copy(context = read.context.copy(termsAcceptedVersion = "terms-0.1+privacy-0.1", currentTermsVersion = "terms-0.2+privacy-0.2")))
         assertFalse(store.hasFamily())
     }
 

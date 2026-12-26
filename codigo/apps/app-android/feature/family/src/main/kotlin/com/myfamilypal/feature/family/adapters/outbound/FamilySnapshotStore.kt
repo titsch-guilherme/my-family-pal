@@ -2,6 +2,7 @@ package com.myfamilypal.feature.family.adapters.outbound
 
 import com.myfamilypal.core.storage.LocalCache
 import com.myfamilypal.feature.family.domain.ContextFamily
+import com.myfamilypal.feature.family.domain.FamilyRules
 import com.myfamilypal.feature.family.domain.FamilySnapshot
 import com.myfamilypal.feature.family.domain.FamilySnapshots
 import com.myfamilypal.feature.family.domain.FamilySummary
@@ -31,11 +32,12 @@ class FamilySnapshotStore @Inject constructor(private val cache: LocalCache) : F
 
     override suspend fun write(snapshot: FamilySnapshot) {
         cache.put(KEY, json.encodeToString(Stored.serializer(), Stored.of(snapshot)))
+        markFamily(mayOpen = !FamilyRules.hasNewTerms(snapshot.context))
     }
 
-    override suspend fun markFamily() = cache.put(MARK_KEY, MARKED)
+    override suspend fun markFamily(mayOpen: Boolean) = cache.put(MARK_KEY, if (mayOpen) MARKED else "")
 
-    override suspend fun hasFamily(): Boolean = cache.get(MARK_KEY) == MARKED || read()?.context?.family != null
+    override suspend fun hasFamily(): Boolean = cache.get(MARK_KEY) == MARKED
 
     /** The cache deletes only everything at once: empty entries, taken as nothing stored. */
     override suspend fun clear() {

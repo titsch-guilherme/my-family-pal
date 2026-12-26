@@ -38,7 +38,7 @@ class FamilyBadgePublisher(
         job = scope.launch {
             val read = gateway.getMyContext() as? MfpResult.Success ?: return@launch
             val me = read.value
-            if (me?.family == null || FamilyRules.hasNewTerms(me)) snapshots.clear() else snapshots.markFamily()
+            if (me?.family == null) snapshots.clear() else snapshots.markFamily(mayOpen = !FamilyRules.hasNewTerms(me))
             if (me == null) return@launch
             val viewer = FamilyRules.viewerOf(me) ?: return@launch
             val count = if (!viewer.isAdmin) {

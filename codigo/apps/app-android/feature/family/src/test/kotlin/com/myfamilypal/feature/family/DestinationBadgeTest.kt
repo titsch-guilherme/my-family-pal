@@ -14,6 +14,8 @@ import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.family.adapters.inbound.FamilyBadgePublisher
 import com.myfamilypal.feature.family.adapters.inbound.FamilyRoute
 import com.myfamilypal.feature.family.adapters.inbound.FamilyViewModel
+import com.myfamilypal.feature.family.adapters.inbound.loadFamily
+import com.myfamilypal.feature.family.adapters.inbound.toSnapshot
 import com.myfamilypal.feature.family.application.FamilyUseCases
 import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.family.domain.FamilyRules
@@ -87,9 +89,12 @@ class DestinationBadgeTest {
             val gateway = object : FamilyGateway by w.gateway {
                 override suspend fun getMyContext() = MfpResult.Success(context)
             }
-            val snapshots = MemorySnapshots().apply { marked = !kept }
+            val family = runBlocking { (w.useCases.loadFamily() as MfpResult.Success).value }.toSnapshot(emptyMap(), World.NOW.toEpochMilli())
+            val snapshots = MemorySnapshots(family).apply { marked = !kept }
             FamilyBadgePublisher(gateway, RuntimeEnvironment.getApplication(), snapshots, scope).onSession(signedIn = true)
             assertEquals(kept, snapshots.marked, "$context")
+            // New terms take only the mark: the family stays stored, as on the iPhone.
+            assertEquals(context?.family != null, snapshots.value != null, "$context")
         }
         // Without an answer, what was known stays.
         val offline = object : FamilyGateway by w.gateway {
