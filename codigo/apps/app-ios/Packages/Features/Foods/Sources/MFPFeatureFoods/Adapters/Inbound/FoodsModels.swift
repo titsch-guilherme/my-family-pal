@@ -93,7 +93,16 @@ public final class FoodsChanges {
     public var date: DiaryDay?
     /// "Ajustar" of a suggested target: "Alterar meta" opens with it instead of the target in force (RF-ALI-MACRO-010).
     public var draftTargets: Targets?
+    /// How many times the member on screen turned out to have left the family (DIV-2148).
+    public private(set) var departures = 0
     nonisolated public init() {}
+
+    /// The member on screen left the family: the diary goes back to the user, and nothing made for that member stays.
+    func memberLeft(own: String) {
+        memberId = own
+        draftTargets = nil
+        departures += 1
+    }
 
     public func changed(_ notice: FoodsNotice? = nil) {
         version += 1
@@ -119,6 +128,11 @@ public final class FoodsFlow {
     public func pop(_ s: FoodsScreen) { if stack.last == s { pop() } }
     /// Swaps the screen on top (the reader gives way to the food found or the form with the code).
     public func replace(_ s: FoodsScreen) { pop(); push(s) }
+    /// Back to the screen under this one that says, and lets choose, whose data it is: Meta, Dieta e alergias, or the diary.
+    public func popToMemberChoice() {
+        guard let i = stack.lastIndex(where: { $0 == .targets || $0 == .restrictions }) else { return stack = [] }
+        stack = Array(stack[...i])
+    }
 }
 
 /// The second read after a change, once the projection had time to catch up (eventual consistency, as on Android).

@@ -56,12 +56,12 @@ import Testing
         #expect(HTTPMenuGateway.menu(dto)?.meals.map(\.serving) == [FoodServing(1, "cup"), nil])
     }
 
-    @Test("[RF-ALI-ALIMENTO-019] C03 a medida da porção vai para o plural, e a inventada pela família fica (DIV-2034)")
+    @Test("[RF-ALI-ALIMENTO-019] C03 a medida da porção vai para o plural, também a inventada pela família quando é uma palavra (DIV-2034, DIV-2035)")
     func portionsInThePlural() {
         T.portuguese = true
         let text = { (m: String) in MFmt.foodPortion(FoodServing(2, m)) }
-        #expect(["slice", "tablespoon", "fluid-ounce", "serving", "colher de chá", "pote da vó"].map(text)
-            == ["2 fatias", "2 colheres de sopa", "2 onças fluidas", "2 porções padrão", "2 colheres de chá", "2 pote da vó"])
+        #expect(["slice", "tablespoon", "fluid-ounce", "serving", "colher de chá", "pote da vó", "escumadeira"].map(text)
+            == ["2 fatias", "2 colheres de sopa", "2 onças fluidas", "2 porções padrão", "2 colheres de chá", "2 pote da vó", "2 escumadeiras"])
         T.portuguese = false
         defer { T.portuguese = true }
         #expect(["slice", "fluid-ounce", "large"].map(text) == ["2 slices", "2 fluid ounces", "2 large"])

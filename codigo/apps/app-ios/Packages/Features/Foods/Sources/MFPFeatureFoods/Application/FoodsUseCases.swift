@@ -89,8 +89,16 @@ public final class FoodsUseCases: Sendable {
     /// in place of that member's (DIV-2123).
     public func member(_ c: FoodsContext, asked: String?) throws -> String {
         guard let asked, asked != c.memberId else { return c.memberId }
+        if c.members.contains(where: { $0.memberId == asked }) { return asked }
         guard c.membersKnown else { throw FoodsError(.network, "members-unavailable") }
-        return c.members.contains { $0.memberId == asked } ? asked : c.memberId
+        return c.memberId
+    }
+
+    /// An adult asked for someone who is not in the family anymore. A screen that does not say whose data it changes closes
+    /// then, instead of going on with the user's own (DIV-2148). A dependent only ever opens their own.
+    public func isGone(_ c: FoodsContext, asked: String?) -> Bool {
+        guard let asked, asked != c.memberId, c.canEdit, c.membersKnown else { return false }
+        return !c.members.contains { $0.memberId == asked }
     }
 
     /// Records go up to today (the service refuses later days, `future-date`).
