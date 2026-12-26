@@ -4,20 +4,20 @@ status: gerado
 rf: RF-ALI-RESTRICAO-006
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-25
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-RESTRICAO-006 — Marcar alérgenos e dietas de um alimento da família
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-ALI-RESTRICAO-006](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario/README.md#rf-ali-restricao-006--marcar-alérgenos-e-dietas-de-um-alimento-da-família) · capacidade `preferencias-e-restricoes` · revisão: aprovado em 2026-12-12-r02 · registro de validação: `06-qualidade/validacoes/02-alimentacao/preferencias-e-restricoes/RF-ALI-RESTRICAO-006.md`
+Requisito: [RF-ALI-RESTRICAO-006](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario/README.md#rf-ali-restricao-006--marcar-alérgenos-e-dietas-de-um-alimento-da-família) · capacidade `preferencias-e-restricoes` · revisão: aprovado em 2026-12-25-r27 · registro de validação: `06-qualidade/validacoes/02-alimentacao/preferencias-e-restricoes/RF-ALI-RESTRICAO-006.md`
 
 ## Specs por componente
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | implementada | pronta |
+| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a atualizar | pronta |
 | `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
 | `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |

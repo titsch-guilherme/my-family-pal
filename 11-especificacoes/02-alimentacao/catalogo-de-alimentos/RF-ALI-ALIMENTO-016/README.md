@@ -4,20 +4,20 @@ status: gerado
 rf: RF-ALI-ALIMENTO-016
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-25
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-ALIMENTO-016 — Cadastrar alimento com os valores de uma porção do rótulo
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-ALI-ALIMENTO-016](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario/README.md#rf-ali-alimento-016--cadastrar-alimento-com-os-valores-de-uma-porção-do-rótulo) · capacidade `catalogo-de-alimentos` · revisão: aprovado em 2026-12-12-r02 · registro de validação: `06-qualidade/validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-016.md`
+Requisito: [RF-ALI-ALIMENTO-016](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario/README.md#rf-ali-alimento-016--cadastrar-alimento-com-os-valores-de-uma-porção-do-rótulo) · capacidade `catalogo-de-alimentos` · revisão: aprovado em 2026-12-25-r27 · registro de validação: `06-qualidade/validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-016.md`
 
 ## Specs por componente
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | implementada | pronta |
+| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a atualizar | pronta |
 | `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
 | `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |

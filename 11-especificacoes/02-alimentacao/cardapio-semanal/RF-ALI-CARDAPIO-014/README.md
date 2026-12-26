@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-CARDAPIO-014
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-25
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-CARDAPIO-014 — Ajustar os ingredientes flexíveis à meta de cada membro
@@ -17,10 +17,10 @@ Requisito: [RF-ALI-CARDAPIO-014](../../../../01-requisitos-funcionais/02-aliment
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | implementada | pronta |
+| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a atualizar | pronta |
 | `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
-| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

@@ -4,14 +4,14 @@ status: gerado
 rf: RF-ALI-DIARIO-015
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-25
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-DIARIO-015 — Adicionar pelo botão principal, escolhendo a refeição
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-ALI-DIARIO-015](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario/README.md#rf-ali-diario-015--adicionar-pelo-botão-principal-escolhendo-a-refeição) · capacidade `diario-alimentar` · revisão: aprovado em 2026-12-12-r02 · registro de validação: `06-qualidade/validacoes/02-alimentacao/diario-alimentar/RF-ALI-DIARIO-015.md`
+Requisito: [RF-ALI-DIARIO-015](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario/README.md#rf-ali-diario-015--adicionar-pelo-botão-principal-escolhendo-a-refeição) · capacidade `diario-alimentar` · revisão: aprovado em 2026-12-25-r27 · registro de validação: `06-qualidade/validacoes/02-alimentacao/diario-alimentar/RF-ALI-DIARIO-015.md`
 
 ## Specs por componente
 

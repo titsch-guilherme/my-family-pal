@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-MACRO-007
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro]
 afeta: [servico-alimentacao]
-atualizado: 2026-12-25
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-MACRO-007 — Visibilidade da meta entre membros
@@ -17,7 +17,7 @@ Requisito: [RF-ALI-MACRO-007](../../../../01-requisitos-funcionais/02-alimentaca
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | implementada | pronta |
+| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 
