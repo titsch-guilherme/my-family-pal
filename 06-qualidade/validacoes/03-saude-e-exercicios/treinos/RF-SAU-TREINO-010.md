@@ -131,12 +131,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E9 | 2026-12-17 | `ece153794` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E10 | 2026-12-17 | `b78968cee` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E11 | 2026-12-23 | `4a103ffa3` | Local Linux (nuvem): Vitest (serviço: command-side 245, query-side 100; web-app: workouts 301, goals 116, ui-web 92), teclado e capturas no Chromium | passou | branch `claude/treinos-novo-treino` (TRE-06 a TRE-09 e TRE-12 no serviço e no web); PR a abrir |
-| E12 | 2026-12-26 | `59d4577ee` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | [PR 839
+| E12 | 2026-12-26 | `68a6e3811` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); app-ios workouts 318 testes e 240 capturas da tela de treinos |
 | E13 | 2026-12-26 | `1b46050ab` | Local (Vitest) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); servico-saude command-side 304 e query-side 182; o serviço não muda no PR |
 | E14 | 2026-12-26 | `1b46050ab` | Local (Vitest; captura no Chromium) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); web-app workouts 418 e ui-web 135, captura do Criar plano refeita no Chromium, 99,7% do protótipo; o web não muda no PR |
 | E15 | 2026-12-26 | `1b46050ab` | Local (JVM, Gradle) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); app-android unit-jvm 825; o Android não muda no PR |
-839](https://github.com/titsch-guilherme/my-family-pal/pull/839
-839); app-ios workouts 318 testes e 240 capturas da tela de treinos |
 
 ## 3. RNF verificados junto
 

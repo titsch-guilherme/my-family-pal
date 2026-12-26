@@ -89,12 +89,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E9 | 2026-12-17 | `b78968cee` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#282 |
 | E10 | 2026-12-24 | `9877de249` | CI deploy-dev (ci-servicos e ci-web-app, na `main`) | passou | [run 51648765866](https://github.com/titsch-guilherme/my-family-pal/actions/runs/51648765866): os jobs de testes do servico-saude e do web-app/workouts passaram |
 | E11 | 2026-12-24 | `d4966e8d1` | CI ci-app-android (JVM, na `main`) | passou | [run 51657425640](https://github.com/titsch-guilherme/my-family-pal/actions/runs/51657425640), inclui `:feature:workouts:testDebugUnitTest` |
-| E12 | 2026-12-26 | `59d4577ee` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | [PR 839
+| E12 | 2026-12-26 | `68a6e3811` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); app-ios workouts 318 testes e 240 capturas da tela de treinos |
 | E13 | 2026-12-26 | `1b46050ab` | Local (Vitest) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); servico-saude command-side 304 e query-side 182; o serviço não muda no PR |
 | E14 | 2026-12-26 | `1b46050ab` | Local (Vitest) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); web-app workouts 418 e ui-web 135, sem refazer as capturas do Chromium; o web não muda no PR |
 | E15 | 2026-12-26 | `1b46050ab` | Local (JVM, Gradle) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); app-android unit-jvm 825; o Android não muda no PR |
-839](https://github.com/titsch-guilherme/my-family-pal/pull/839
-839); app-ios workouts 318 testes e 240 capturas da tela de treinos |
 
 ## 3. RNF verificados junto
 

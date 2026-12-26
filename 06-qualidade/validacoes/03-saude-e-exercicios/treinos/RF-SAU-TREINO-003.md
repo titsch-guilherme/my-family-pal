@@ -136,9 +136,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E15 | 2026-12-25 | `fb57dec31` | Local Linux (nuvem): Vitest (serviço: command-side 295, query-side 173; web-app: workouts 388, goals 119, ui-web 133), teclado 16 e capturas no Chromium | passou | [PR 658](https://github.com/titsch-guilherme/my-family-pal/pull/658) |
 | E16 | 2026-12-25 | `41ff5dcc4` | CI ci-app-android (JVM, na `main`) | passou | [run 51693362647](https://github.com/titsch-guilherme/my-family-pal/actions/runs/51693362647); anterior ao PR 516, que só mudou o teto da duração no contrato (7200 para 21600 s); o app ainda limita a 7200 s até receber os exercícios por tempo |
 | E17 | 2026-12-24 | `dbccb5e13` | Local (swift test, macOS) | passou | [PR 598](https://github.com/titsch-guilherme/my-family-pal/pull/598); Workouts 262; anterior ao PR 516, que só mudou o teto da duração no contrato (7200 para 21600 s); o app não limita a duração |
-| E18 | 2026-12-26 | `59d4577ee` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | [PR 839
-839](https://github.com/titsch-guilherme/my-family-pal/pull/839
-839); app-ios workouts 318 testes e 240 capturas da tela de treinos |
+| E18 | 2026-12-26 | `68a6e3811` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); app-ios workouts 318 testes e 240 capturas da tela de treinos |
 
 ## 3. RNF verificados junto
 
