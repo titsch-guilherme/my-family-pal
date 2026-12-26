@@ -19,3 +19,10 @@ resumo: "Cópia aberta do Open Food Facts (RF-IDF-SOBRE-005, r35 do 01): arquivo
 - Carga `2026-12-25.2` publicada com o ok do Guilherme em `platform` (run 51846012944, 23:00 UTC): 722.090 produtos, com a cópia aberta. O manifesto e o relatório vêm do log dessa execução.
 - **DEC-1715 (a revisar, decisão do coordenador):** alarme de mais de 100 GB baixados num dia, só com e-mail. Ele só existe depois do `deploy-platform` com `target: shared`, e o e-mail precisa ter a inscrição no tópico confirmada.
 - Falta conferir em `dev`, depois do merge: o download (302 e a licença na primeira linha), a carga nova, e as jornadas web 01/04 e 02/19.
+
+## Terceiro PR: os alarmes não podiam publicar no tópico
+
+- Achado da revisão do PR 790: o `enforceSSL` do tópico escreve uma política que troca a padrão, e a nova só tinha `Deny`. O CloudWatch ficava sem permissão de publicar em `mfp-dev-alarms` e `mfp-prod-alarms`, sem erro na pilha.
+- Na caixa do Guilherme não há nenhum e-mail com assunto de alarme do CloudWatch. Os avisos que chegam têm o assunto padrão do SNS, o do tópico de segurança, que recebe do EventBridge e tem permissão própria.
+- Correção: `allowAlarmsToPublish` em `lib/observability/alarms.ts`, usado pelo tópico do ambiente e pelo da `mfp-shared`, com teste para `dev` e `prod`. O tópico de bounces do SES já recebia a permissão do CDK.
+- Em `dev` o tópico não tem e-mail inscrito (`MFP_ALARM_EMAIL_DEV` vazio), então a chegada de um alarme só se prova em `prod`.

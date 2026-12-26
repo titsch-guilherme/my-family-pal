@@ -1718,6 +1718,7 @@
    "id": "alimentos-criar-composto-porcoes",
    "tela": "Alimentos",
    "estado": "criarCompostoPorcoes",
+   "rolar_ate": "Rende (porções)",
    "rfs": [
     "RF-ALI-ALIMENTO-021"
    ],
@@ -1863,6 +1864,9 @@
       }
      },
      {
+      "marcar": "Almoço e jantar"
+     },
+     {
       "preencher": {
        "campo": "Rende (porções)",
        "valor": "5"
@@ -1894,6 +1898,7 @@
    "id": "alimentos-criar-composto-erro",
    "tela": "Alimentos",
    "estado": "criarCompostoErro",
+   "rolar_ate": "Rende (porções)",
    "rfs": [
     "RF-ALI-ALIMENTO-021"
    ],
@@ -2037,6 +2042,9 @@
        "texto": "Adicionar",
        "exato": true
       }
+     },
+     {
+      "marcar": "Almoço e jantar"
      },
      {
       "preencher": {

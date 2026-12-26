@@ -10,6 +10,7 @@ import * as sns from 'aws-cdk-lib/aws-sns';
 import type { Construct } from 'constructs';
 import type { OrgConfig } from '../../envs/_org-schema.ts';
 import { GITHUB_OIDC_HOST } from '../baseline/ci-access.ts';
+import { allowAlarmsToPublish } from '../observability/alarms.ts';
 import { loadBucketName } from './names.ts';
 
 /** ~2,000 downloads of the open copy, about US$ 9 of data transfer (DEC-1715). */
@@ -42,16 +43,7 @@ export class SharedLoadStack extends Stack {
     // Anyone may download the open copy (RN-IDF-SOBRE-009), and the limit of its route does not count bytes: an e-mail
     // says when much more than usual left the bucket. It does not stop the downloads.
     const alarms = new sns.Topic(this, 'Alarms', { topicName: 'mfp-shared-alarms', displayName: 'My Family Pal shared alarms', enforceSSL: true });
-    // `enforceSSL` writes a topic policy, which replaces the default one: without this, CloudWatch cannot publish.
-    alarms.addToResourcePolicy(
-      new iam.PolicyStatement({
-        sid: 'AlarmsPublish',
-        principals: [new iam.ServicePrincipal('cloudwatch.amazonaws.com')],
-        actions: ['sns:Publish'],
-        resources: [alarms.topicArn],
-        conditions: { StringEquals: { 'aws:SourceAccount': this.account } },
-      }),
-    );
+    allowAlarmsToPublish(alarms);
     // Not `EmailSubscription`: it puts the address in the logical id, which the diff comment of the pull request shows.
     new sns.Subscription(this, 'AlarmsEmail', { topic: alarms, protocol: sns.SubscriptionProtocol.EMAIL, endpoint: config.billing.alertEmail });
     new cloudwatch.Alarm(this, 'DownloadVolume', {

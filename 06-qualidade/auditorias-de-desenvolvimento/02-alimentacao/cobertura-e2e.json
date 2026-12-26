@@ -2107,7 +2107,8 @@
       "cenario": "C01",
       "titulo": "Panela dividida em porções",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "25-porcoes-do-alimento-composto"
     },
     {
       "rf": "RF-ALI-ALIMENTO-021",
@@ -2128,7 +2129,8 @@
       "cenario": "C02",
       "titulo": "Registrar uma porção no diário",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "25-porcoes-do-alimento-composto"
     },
     {
       "rf": "RF-ALI-ALIMENTO-021",
@@ -2149,7 +2151,8 @@
       "cenario": "C04",
       "titulo": "Mudar as porções de um alimento que já existe",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "25-porcoes-do-alimento-composto"
     },
     {
       "rf": "RF-ALI-ALIMENTO-021",
@@ -2170,7 +2173,8 @@
       "cenario": "C05",
       "titulo": "Número de porções inválido",
       "plataforma": "web",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "25-porcoes-do-alimento-composto"
     },
     {
       "rf": "RF-ALI-RECEITA-001",
