@@ -10,4 +10,4 @@ atualizado: 2026-12-26
 - A regra é a do web (PR 851): só gravação, só o 429 sem `code`, até três vezes, com a mesma `Idempotency-Key`, em no máximo 3,5 s de espera.
 - Fica em `core/networking` (`ThrottledCommands`), então vale para todas as telas.
 - As leituras seguem como estavam.
-- A `DIV-2125` está no PR 851. Quando ele entrar, este PR atualiza a linha dela para o Android.
+- Na `DIV-2125` falta só o iPhone.
