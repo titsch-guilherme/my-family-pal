@@ -359,7 +359,7 @@ object SessionRules {
             setsChanged = old.setsChanged, restChanged = old.restChanged,
         )
         val list = s.exercises.toMutableList().also { it[exercise] = swapped }
-        return markRecords(s.copy(exercises = list, lastActivityAt = now), exercise, history, now)
+        return markRecords(s.copy(exercises = list, lastActivityAt = now), exercise, history, now).restToPending(exercise)
     }
 
     /** A set of an exercise with no target in its measure: the last session's value, or the usual one (never empty). */
