@@ -527,7 +527,8 @@ class HttpHealthStore(
                 if (plan.model == PlanModel.Weekly) put("weekday", weekday(DayOfWeek.entries[position])) else put("position", position)
             }
             // After a lost answer the read may still bring the plan of before: over the same days it is the same removal (DIV-2174).
-            val removal = JsonObject(body + ("cycle" to JsonArray(plan.cycle.map(::JsonPrimitive))))
+            val week = JsonObject(plan.weekly.entries.associate { (day, workout) -> weekday(day) to JsonPrimitive(workout) })
+            val removal = JsonObject(body + ("cycle" to JsonArray(plan.cycle.map(::JsonPrimitive))) + ("week" to week))
             creations.creating("RemoveWorkoutFromPlan", removal) { key -> send("RemoveWorkoutFromPlan", body, key) }.map { activePlans.clear() }
         }
 

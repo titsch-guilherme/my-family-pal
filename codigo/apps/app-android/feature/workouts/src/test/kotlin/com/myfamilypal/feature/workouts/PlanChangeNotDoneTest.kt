@@ -12,6 +12,7 @@ import com.myfamilypal.feature.workouts.adapters.inbound.PlanOverlay
 import com.myfamilypal.feature.workouts.adapters.inbound.PlanUi
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutsPlanViewModel
 import com.myfamilypal.feature.workouts.domain.ActiveSessionInfo
+import com.myfamilypal.feature.workouts.domain.PlanModel
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.LEGS1
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
@@ -112,6 +113,19 @@ class PlanChangeNotDoneTest {
         world.planFailure = MfpError.Network()
         fails(vm, vm::addRest)
         fails(vm) { vm.openPlanMenu(); vm.useStructure() }
+    }
+
+    @Test
+    fun `DIV-2173 tocar duas vezes em voltar para a estrutura muda o plano e nao diz que falhou`() = runTest(main.dispatcher) {
+        val plan = world.store.plans.getValue(GUILHERME)
+        world.store.plans[GUILHERME] = plan.copy(model = PlanModel.Weekly, cycle = emptyList(), weekly = mapOf(DayOfWeek.MONDAY to PULL1, DayOfWeek.THURSDAY to LEGS1))
+        val vm = day()
+        vm.openPlanMenu()
+        vm.useStructure()
+        vm.useStructure()
+        advanceUntilIdle()
+        assertEquals(listOf(PULL1, null, null, LEGS1, null, null, null), world.store.plans.getValue(GUILHERME).cycle)
+        vm.nothingElseSaid()
     }
 
     @Test

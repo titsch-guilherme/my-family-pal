@@ -255,6 +255,8 @@ class WorkoutUseCases(
     /** "Por estrutura": the week becomes a cycle of seven positions, Monday first. */
     suspend fun planByStructure(memberId: String): MfpResult<WorkoutPlan> {
         val plan = workouts.activePlan(memberId).orFail { return it } ?: return MfpResult.Failure(MfpError.NotFound())
+        // Another touch, or again after a lost answer: it is done. There is no week left to turn into days (DIV-2173).
+        if (plan.model == PlanModel.Cycle) return MfpResult.Success(plan)
         return workouts.savePlan(plan.copy(model = PlanModel.Cycle, cycle = DayOfWeek.entries.map { plan.weekly[it] }, weekly = emptyMap(), times = emptyMap()))
     }
 

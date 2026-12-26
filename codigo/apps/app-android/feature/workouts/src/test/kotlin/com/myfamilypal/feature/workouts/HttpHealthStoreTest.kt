@@ -266,6 +266,13 @@ class HttpHealthStoreTest {
         assertEquals(first, again, "the same day of the same plan")
         assertNotEquals(first, nextDay, "the plan without it: another day")
 
+        val week = WorkoutPlan("p-3", "m-mar", "Semana", PlanModel.Weekly, weekly = mapOf(DayOfWeek.MONDAY to "w-1", DayOfWeek.TUESDAY to "w-2"))
+        repeat(2) { assertIs<MfpResult.Failure>(r.removeFromPlan(week, 0)) }
+        assertIs<MfpResult.Failure>(r.removeFromPlan(week.copy(weekly = week.weekly + (DayOfWeek.MONDAY to "w-3")), 0))
+        val (monday, mondayAgain, newMonday) = keys("RemoveWorkoutFromPlan").drop(3)
+        assertEquals(monday, mondayAgain, "the same day of the same week")
+        assertNotEquals(monday, newMonday, "another workout was put on that day meanwhile")
+
         assertIs<MfpResult.Failure>(r.choosePlan("m-mar", "p-2"))
         answersLost = false
         r.choosePlan("m-mar", "p-2").ok()
