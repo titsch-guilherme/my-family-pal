@@ -10,6 +10,7 @@ import type { LibraryGateway } from '../../domain/library-gateway.ts';
 import { visibleMembers } from '../../domain/members.ts';
 import type { Exercise, ExerciseHistoryItem, ExerciseSummary, PersonalRecord, PlanView, PlansView, Workout, WorkoutSummary } from '../../domain/workouts.ts';
 import type { TrainingDefaults } from '../../domain/training-defaults.ts';
+import { createCreationKeys, type Creation } from './creation-keys.ts';
 import { createHealthCalls } from './health-calls.ts';
 import type { HttpHousehold } from './http-household.ts';
 
@@ -30,7 +31,14 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
   // waits for the versions this page wrote of what it reads (ADR-0078, DEC-900).
   const calls = createHealthCalls(client, household);
   const get = <T>(name: string, p: Record<string, unknown>, call?: Call) => calls.get<T>(name, params(p), call);
-  const send = (name: string, body: Record<string, unknown>) => calls.send(name, body);
+  const keys = createCreationKeys();
+  const send = async (name: string, body: Record<string, unknown>) => {
+    const accepted = await calls.send(name, body);
+    keys.answered(name);
+    return accepted;
+  };
+  /** A command that creates something: trying again after a lost answer does not make a second one (DIV-2084). */
+  const create = (name: Creation, body: Record<string, unknown>) => keys.creating(name, body, (key) => calls.send(name, body, key));
   /** Every page of a paged query. */
   const pages = async <T>(name: string, p: Record<string, unknown>, call?: Call): Promise<T[]> => {
     const items: T[] = [];
@@ -72,7 +80,7 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
     },
     getExercise: (exerciseId, call) => get<Exercise>('GetExercise', { exerciseId, locale: uiLocale() }, call),
     createCustomExercise: async (exercise) => {
-      const { aggregateId } = await send('CreateCustomExercise', { ...exercise });
+      const { aggregateId } = await create('CreateCustomExercise', { ...exercise });
       libraryChanged();
       return { exerciseId: aggregateId ?? '' };
     },
@@ -109,7 +117,7 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
     listWorkouts: (memberId, call) => pages<WorkoutSummary>('ListWorkouts', { memberId }, call),
     getWorkout: (workoutId, call) => get<Workout>('GetWorkout', { workoutId }, call),
     getTrainingDefaults: (memberId, call) => get<TrainingDefaults>('GetTrainingDefaults', { memberId }, call),
-    createWorkout: async (memberId, workout, placement) => ({ workoutId: (await send('CreateWorkout', { memberId, ...workout, ...(placement ? { placement } : {}) })).aggregateId ?? '' }),
+    createWorkout: async (memberId, workout, placement) => ({ workoutId: (await create('CreateWorkout', { memberId, ...workout, ...(placement ? { placement } : {}) })).aggregateId ?? '' }),
     updateWorkout: async (workoutId, workout) => {
       await send('UpdateWorkout', { workoutId, ...workout });
     },
@@ -117,7 +125,7 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
       await send('DeleteWorkout', { workoutId });
     },
     copyWorkout: async (scope, sourceId, targetMemberId) => {
-      const r = await send('CopyWorkout', { scope, sourceId, targetMemberId });
+      const r = await create('CopyWorkout', { scope, sourceId, targetMemberId });
       const result = (r.result ?? {}) as { workoutIds?: string[]; planId?: string | null };
       return { workoutIds: result.workoutIds ?? [], planId: result.planId ?? null };
     },
@@ -131,7 +139,8 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
       // its id and other fields, and the service refuses any property it does not know (400 on dev, 2026-12-14).
       const days = plan.days?.map((d) => ({ weekday: d.weekday, workoutId: d.workoutId, ...(d.time !== undefined ? { time: d.time } : {}) }));
       const cycle = plan.cycle?.map((c) => ({ workoutId: c.workoutId }));
-      await send('SetWorkoutPlan', { memberId, ...(planId ? { planId } : {}), plan: { name: plan.name, model: plan.model, ...(plan.model === 'weekly' ? { days } : { cycle }) } });
+      const body = { memberId, ...(planId ? { planId } : {}), plan: { name: plan.name, model: plan.model, ...(plan.model === 'weekly' ? { days } : { cycle }) } };
+      await (planId ? send('SetWorkoutPlan', body) : create('SetWorkoutPlan', body));
     },
     listWorkoutPlans: (memberId, call) => get<PlansView>('ListWorkoutPlans', { memberId }, call),
     removeWorkoutFromPlan: async (planId, at) => {
