@@ -44236,6 +44236,90 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-alimentos-escolher-ingrediente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "escolherIngrediente",
+      "rfs": [
+        "RF-ALI-ALIMENTO-022"
+      ],
+      "criterios": [
+        "C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Escolher o ingrediente pelo nome ou pelo código de barras",
+      "roteiro": "alimentos-escolher-ingrediente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:19:40",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-escolher-ingrediente-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "escolherIngrediente",
+      "rfs": [
+        "RF-ALI-ALIMENTO-022"
+      ],
+      "criterios": [
+        "C04"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Escolher o ingrediente pelo nome ou pelo código de barras",
+      "roteiro": "alimentos-escolher-ingrediente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:19:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-escolher-ingrediente-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "escolherIngrediente",
+      "rfs": [
+        "RF-ALI-ALIMENTO-022"
+      ],
+      "criterios": [
+        "C04"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Escolher o ingrediente pelo nome ou pelo código de barras",
+      "roteiro": "alimentos-escolher-ingrediente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:19:54",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-escolher-ingrediente-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "escolherIngrediente",
+      "rfs": [
+        "RF-ALI-ALIMENTO-022"
+      ],
+      "criterios": [
+        "C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Escolher o ingrediente pelo nome ou pelo código de barras",
+      "roteiro": "alimentos-escolher-ingrediente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:19:45",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-alimentos-excluir-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -44401,6 +44485,258 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
       "sha": "faab9d0da",
       "capturado_em": "2026-12-26T06:44:03",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-ingrediente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "ingrediente",
+      "rfs": [
+        "RF-ALI-ALIMENTO-022"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Quantidade do ingrediente do alimento composto",
+      "roteiro": "alimentos-ingrediente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:20:43",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-ingrediente-digitar-codigo-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "digitarCodigoIngrediente",
+      "rfs": [
+        "RF-ALI-ALIMENTO-022"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Digitar o código do ingrediente",
+      "roteiro": "alimentos-ingrediente-digitar-codigo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:19:59",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-ingrediente-digitar-codigo-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "digitarCodigoIngrediente",
+      "rfs": [
+        "RF-ALI-ALIMENTO-022"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Digitar o código do ingrediente",
+      "roteiro": "alimentos-ingrediente-digitar-codigo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:20:10",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-ingrediente-digitar-codigo-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "digitarCodigoIngrediente",
+      "rfs": [
+        "RF-ALI-ALIMENTO-022"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Digitar o código do ingrediente",
+      "roteiro": "alimentos-ingrediente-digitar-codigo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:20:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-ingrediente-digitar-codigo-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "digitarCodigoIngrediente",
+      "rfs": [
+        "RF-ALI-ALIMENTO-022"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Digitar o código do ingrediente",
+      "roteiro": "alimentos-ingrediente-digitar-codigo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:20:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-ingrediente-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "ingrediente",
+      "rfs": [
+        "RF-ALI-ALIMENTO-022"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Quantidade do ingrediente do alimento composto",
+      "roteiro": "alimentos-ingrediente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:20:56",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-ingrediente-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "ingrediente",
+      "rfs": [
+        "RF-ALI-ALIMENTO-022"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Quantidade do ingrediente do alimento composto",
+      "roteiro": "alimentos-ingrediente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:21:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-ingrediente-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "ingrediente",
+      "rfs": [
+        "RF-ALI-ALIMENTO-022"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Quantidade do ingrediente do alimento composto",
+      "roteiro": "alimentos-ingrediente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:20:49",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-ingrediente-nao-encontrado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "naoEncontradoIngrediente",
+      "rfs": [
+        "RF-ALI-ALIMENTO-022"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Código do ingrediente não encontrado",
+      "roteiro": "alimentos-ingrediente-nao-encontrado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:20:20",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-ingrediente-nao-encontrado-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "naoEncontradoIngrediente",
+      "rfs": [
+        "RF-ALI-ALIMENTO-022"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Código do ingrediente não encontrado",
+      "roteiro": "alimentos-ingrediente-nao-encontrado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:20:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-ingrediente-nao-encontrado-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "naoEncontradoIngrediente",
+      "rfs": [
+        "RF-ALI-ALIMENTO-022"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Código do ingrediente não encontrado",
+      "roteiro": "alimentos-ingrediente-nao-encontrado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:20:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-alimentos-ingrediente-nao-encontrado-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Alimentos",
+      "estado": "naoEncontradoIngrediente",
+      "rfs": [
+        "RF-ALI-ALIMENTO-022"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Código do ingrediente não encontrado",
+      "roteiro": "alimentos-ingrediente-nao-encontrado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:20:25",
       "origem": "playwright"
     },
     {
@@ -53736,6 +54072,90 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-receitas-escolher-ingrediente-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "escolherIngrediente",
+      "rfs": [
+        "RF-ALI-RECEITA-013"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Escolher o ingrediente pelo nome ou pelo código de barras",
+      "roteiro": "receitas-escolher-ingrediente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:21:06",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-escolher-ingrediente-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "escolherIngrediente",
+      "rfs": [
+        "RF-ALI-RECEITA-013"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Escolher o ingrediente pelo nome ou pelo código de barras",
+      "roteiro": "receitas-escolher-ingrediente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:21:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-escolher-ingrediente-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "escolherIngrediente",
+      "rfs": [
+        "RF-ALI-RECEITA-013"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Escolher o ingrediente pelo nome ou pelo código de barras",
+      "roteiro": "receitas-escolher-ingrediente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:21:17",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-escolher-ingrediente-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "escolherIngrediente",
+      "rfs": [
+        "RF-ALI-RECEITA-013"
+      ],
+      "criterios": [
+        "C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Escolher o ingrediente pelo nome ou pelo código de barras",
+      "roteiro": "receitas-escolher-ingrediente",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:21:10",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-receitas-excluida-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -53924,6 +54344,90 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
       "sha": "faab9d0da",
       "capturado_em": "2026-12-26T06:55:50",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-ingrediente-digitar-codigo-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "digitarCodigoIngrediente",
+      "rfs": [
+        "RF-ALI-RECEITA-013"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Digitar o código do ingrediente",
+      "roteiro": "receitas-ingrediente-digitar-codigo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:21:22",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-ingrediente-digitar-codigo-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "digitarCodigoIngrediente",
+      "rfs": [
+        "RF-ALI-RECEITA-013"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Digitar o código do ingrediente",
+      "roteiro": "receitas-ingrediente-digitar-codigo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:21:31",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-ingrediente-digitar-codigo-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "digitarCodigoIngrediente",
+      "rfs": [
+        "RF-ALI-RECEITA-013"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Digitar o código do ingrediente",
+      "roteiro": "receitas-ingrediente-digitar-codigo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:21:36",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-ingrediente-digitar-codigo-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "digitarCodigoIngrediente",
+      "rfs": [
+        "RF-ALI-RECEITA-013"
+      ],
+      "criterios": [
+        "C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Digitar o código do ingrediente",
+      "roteiro": "receitas-ingrediente-digitar-codigo",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:21:27",
       "origem": "playwright"
     },
     {
@@ -54161,6 +54665,90 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
       "sha": "faab9d0da",
       "capturado_em": "2026-12-26T06:55:55",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-ingrediente-nao-encontrado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "naoEncontradoIngrediente",
+      "rfs": [
+        "RF-ALI-RECEITA-013"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Código do ingrediente não encontrado",
+      "roteiro": "receitas-ingrediente-nao-encontrado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:21:41",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-ingrediente-nao-encontrado-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "naoEncontradoIngrediente",
+      "rfs": [
+        "RF-ALI-RECEITA-013"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Código do ingrediente não encontrado",
+      "roteiro": "receitas-ingrediente-nao-encontrado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:21:50",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-ingrediente-nao-encontrado-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "naoEncontradoIngrediente",
+      "rfs": [
+        "RF-ALI-RECEITA-013"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Código do ingrediente não encontrado",
+      "roteiro": "receitas-ingrediente-nao-encontrado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:21:55",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-receitas-ingrediente-nao-encontrado-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Receitas",
+      "estado": "naoEncontradoIngrediente",
+      "rfs": [
+        "RF-ALI-RECEITA-013"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Código do ingrediente não encontrado",
+      "roteiro": "receitas-ingrediente-nao-encontrado",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "c952c8bd5",
+      "capturado_em": "2026-12-26T17:21:45",
       "origem": "playwright"
     },
     {
