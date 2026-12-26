@@ -64,6 +64,7 @@ import com.myfamilypal.core.designsystem.components.MfpMuscleLegend
 import com.myfamilypal.core.designsystem.components.MfpMuscleMap
 import com.myfamilypal.core.designsystem.components.MfpRecordPill
 import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
+import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import com.myfamilypal.core.designsystem.components.MfpStat
 import com.myfamilypal.core.designsystem.components.MfpStatGroup
 import com.myfamilypal.core.designsystem.components.MfpTone
@@ -101,7 +102,7 @@ fun WorkoutSummaryScreen(vm: WorkoutSummaryViewModel, snackbar: SnackbarHostStat
             when (e) {
                 is SummaryEffect.Replace -> navigator.replace(e.route)
                 SummaryEffect.Back -> navigator.back()
-                SummaryEffect.NotSaved -> snackbar.showSnackbar(res.getString(R.string.workouts_error))
+                SummaryEffect.NotSaved -> snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.workouts_error), error = true))
                 // Saved without network: the "Não sincronizada" banner on the summary says it (ResumoTreino · semRede).
                 is SummaryEffect.Saved -> if (e.outcome.synced) {
                     val next = e.outcome.nextDay?.let { d -> e.outcome.nextWorkout?.let { res.getString(R.string.workouts_day_with_name, d.toString(), it) } ?: res.getString(R.string.workouts_day_n, d.toString()) }

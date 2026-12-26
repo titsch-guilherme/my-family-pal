@@ -31,6 +31,7 @@ import com.myfamilypal.core.designsystem.components.MfpCardTitle
 import com.myfamilypal.core.designsystem.components.MfpCheckbox
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
+import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
@@ -51,15 +52,14 @@ fun SavedSummaryScreen(vm: SavedSummaryViewModel, snackbar: SnackbarHostState = 
     val res = LocalContext.current.resources
     LaunchedEffect(vm) {
         vm.news.collect { news ->
-            snackbar.showSnackbar(
-                res.getString(
-                    when (news) {
-                        SavedSummaryNews.Updated -> R.string.summary_workout_updated
-                        SavedSummaryNews.WorkoutChanged -> R.string.summary_workout_changed
-                        SavedSummaryNews.Failed -> R.string.workouts_error
-                    },
-                ),
+            val text = res.getString(
+                when (news) {
+                    SavedSummaryNews.Updated -> R.string.summary_workout_updated
+                    SavedSummaryNews.WorkoutChanged -> R.string.summary_workout_changed
+                    SavedSummaryNews.Failed -> R.string.workouts_error
+                },
             )
+            snackbar.showSnackbar(MfpSnackbarVisuals(text, error = news != SavedSummaryNews.Updated))
         }
     }
     SessionBox {
