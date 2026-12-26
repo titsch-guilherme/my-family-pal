@@ -195,7 +195,10 @@ class RfSauExecucao016ScreenTest {
     @Test
     fun `(RF-SAU-EXECUCAO-016) C02 Contagem chega ao fim com o resumo aberto, e a serie entra no treino salvo`() {
         summaryWithClock()
-        x.w.clock.advance(35)
+        x.w.clock.advance(36)
+        x.follow()
+        assertEquals(PLANK, x.prepare { reload(x.summary.ui!!.session) }.timer?.exercise, "first the notification: it logs the set and says so")
+        x.w.clock.advance(2)
         x.follow()
         assertEquals(listOf(30, null, null), x.summary.ui!!.session.exercises[PLANK].sets.map { if (it.done) it.durationSeconds else null })
         assertEquals(1, x.summary.ui!!.summary.doneSets, "the numbers follow")
@@ -214,8 +217,17 @@ class RfSauExecucao016ScreenTest {
         assertEquals(1, saved().exercises.sumOf { it.doneSets })
     }
 
+    @Test
+    fun `(RF-SAU-EXECUCAO-016) C02 Salvar logo depois do zero leva a serie que acabou de terminar`() {
+        summaryWithClock { logAll(it, RUN) }
+        x.w.clock.advance(35)
+        x.summary.save()
+        assertEquals(2, saved().exercises.sumOf { it.doneSets })
+    }
+
     /** The summary opened with the first set of the plank counting. */
-    private fun summaryWithClock(): WorkoutSession = x.prepare { sessions.reachSummary(sessions.startTimer(start(SessionSeed.CARDIO_CORE), PLANK, 30)) }.also(x::summary)
+    private fun summaryWithClock(before: suspend SessionWorld.(WorkoutSession) -> WorkoutSession = { it }): WorkoutSession =
+        x.prepare { sessions.reachSummary(sessions.startTimer(before(start(SessionSeed.CARDIO_CORE)), PLANK, 30)) }.also(x::summary)
 
     private fun saved() = x.w.service.saved.last()
 
@@ -279,6 +291,38 @@ class RfSauExecucao016ScreenTest {
         assertEquals(listOf(60), logged(RUN))
         x.tap("Pular descanso")
         assertEquals(listOf(60), logged(RUN), "the next change is over what the notification logged")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-016) C11 o descanso que acaba fora do app nao desfaz a serie concluida pela notificacao`() {
+        open(RUN)
+        x.tap("Iniciar cronômetro")
+        x.advance(60)
+        x.tapLabel("Próximo exercício")
+        x.tapLabel("Registrar série 1")
+        val rest = x.current.rest!!
+        x.vm.visible(false)
+        // "Pular descanso" and then "Concluir série" of the notification, with the screen open behind.
+        x.prepare { sessions.nextOfTimer(sessions.skipRest(reload(x.current))) }
+        x.advance(rest.totalSeconds + 1L)
+        val kept = x.prepare { reload(x.current) }
+        assertNull(kept.timer, "the clock does not come back")
+        assertEquals(60, kept.exercises[RUN].sets.single().durationSeconds)
+        assertEquals(true, kept.exercises[RUN].sets.single().done)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-016) C11 fora do app, com o descanso de outro exercicio, quem registra em zero e o aviso`() {
+        running()
+        x.tapLabel("Exercício anterior")
+        x.tapLabel("Registrar série 1")
+        x.current.rest!!
+        x.vm.visible(false)
+        x.advance(19)
+        assertEquals(PLANK, x.prepare { reload(x.current) }.timer?.exercise, "left to the notification, which says it was logged")
+        x.vm.visible(true)
+        compose.waitForIdle()
+        assertEquals(listOf(30, null, null), logged(PLANK))
     }
 
     private companion object { const val RUN = 0; const val PLANK = 1; const val SIDE = 2 }

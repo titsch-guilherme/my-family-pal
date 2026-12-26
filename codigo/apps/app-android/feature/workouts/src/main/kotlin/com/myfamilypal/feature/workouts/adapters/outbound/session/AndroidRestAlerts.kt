@@ -113,7 +113,8 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
 
     override fun paused(session: WorkoutSession) {
         val rest = session.rest
-        if (session.timer != null) timerChanged(session)
+        // Paused, the clock shows, with its "Retomar"; back to work, the rest of another exercise shows in front of it.
+        if (session.timer != null && (session.paused || rest == null)) timerChanged(session)
         else if (rest == null) ongoing.value = ongoing.value?.copy(paused = session.paused)
         else if (session.paused) ongoing.value = of(session, rest) else restStarted(session, rest)
     }

@@ -128,6 +128,19 @@ class RestAlertsTest {
     }
 
     @Test
+    fun `(RF-SAU-EXECUCAO-016) C11 retomar o treino devolve o descanso a notificacao, com o relogio por tras`() {
+        val w = SessionWorld().apply { SessionSeed.timed(store) }
+        val s = runBlocking { w.sessions.log(w.sessions.goTo(w.sessions.startTimer(w.start(SessionSeed.CARDIO_CORE), 0, 1200), 1), 1, 0) }
+        val paused = SessionPause.pause(s, w.clock.instant())
+        // The notification is set before the work is enqueued, and there is no WorkManager here.
+        runCatching { alerts.paused(paused) }
+        assertNotNull(AndroidRestAlerts.ongoing.value!!.timer, "paused, the clock shows with \"Retomar\"")
+        runCatching { alerts.paused(SessionPause.resume(paused, w.clock.instant())) }
+        assertNotNull(AndroidRestAlerts.ongoing.value!!.restEndsAt, "the end of the rest is said out of the app")
+        assertEquals("Corrida", AndroidRestAlerts.ongoing.value!!.behind!!.exerciseName)
+    }
+
+    @Test
     fun `(RF-SAU-EXECUCAO-011) C03 Pausa fora do app`() {
         val paused = runBlocking {
             val w = SessionWorld()
