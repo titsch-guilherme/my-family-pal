@@ -8945,8 +8945,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "54d5dedb8a",
-      "comparado_em": "2026-12-26T03:53:24"
+      "sha": "6666326765",
+      "comparado_em": "2026-12-26T05:20:48"
     },
     {
       "arquivo": "web-familia-admin-compact-escuro.png",
@@ -9543,8 +9543,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "54d5dedb8a",
-      "comparado_em": "2026-12-26T03:53:14"
+      "sha": "6666326765",
+      "comparado_em": "2026-12-26T05:20:45"
     },
     {
       "arquivo": "web-login-large-escuro.png",
@@ -9589,8 +9589,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "54d5dedb8a",
-      "comparado_em": "2026-12-26T03:53:16"
+      "sha": "6666326765",
+      "comparado_em": "2026-12-26T05:20:47"
     },
     {
       "arquivo": "web-membro-adulto-compact-escuro.png",
@@ -10026,8 +10026,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "54d5dedb8a",
-      "comparado_em": "2026-12-26T03:53:28"
+      "sha": "6666326765",
+      "comparado_em": "2026-12-26T05:20:50"
     },
     {
       "arquivo": "web-perfil-proprio-large-escuro.png",
@@ -10072,8 +10072,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "54d5dedb8a",
-      "comparado_em": "2026-12-26T03:53:29"
+      "sha": "6666326765",
+      "comparado_em": "2026-12-26T05:20:51"
     },
     {
       "arquivo": "web-preferencias-compact.png",
@@ -10166,6 +10166,29 @@
       "status": "ok",
       "sha": "49639eb33",
       "comparado_em": "2026-12-24T21:34:31"
+    },
+    {
+      "arquivo": "web-preferencias-som-descanso-compact.png",
+      "plataforma": "web",
+      "roteiro": "preferencias-som-descanso",
+      "tela": "Preferencias",
+      "estado": "somDescanso",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Preferencias/Preferencias.dc.html",
+      "prototipo_img": "proto-Preferencias-somDescanso-compact-light-web.png",
+      "diff_img": "diff-web-preferencias-som-descanso-compact.png",
+      "ssim": 0.9997,
+      "layout": 1,
+      "cor": 0.9996,
+      "conteudo": 0.5998,
+      "aderencia": 0.9998,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "1b9fa150bf",
+      "comparado_em": "2026-12-26T05:27:23"
     },
     {
       "arquivo": "web-preferencias-treinos-compact.png",
