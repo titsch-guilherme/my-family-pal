@@ -46,7 +46,7 @@ export function PlansPage() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const snackbar = useSnackbar();
-  const member = useMember(hh);
+  const [member, familyRead] = useMember(household);
   const memberId = member?.memberId ?? '';
   const plans = useQuery({ retry: retryLateMember, queryKey: keys.plans(memberId), queryFn: ({ signal }) => uc.plans(memberId, { signal }), enabled: !!member });
   const [overlay, setOverlay] = useState<Overlay>(null);
@@ -63,7 +63,7 @@ export function PlansPage() {
     setOverlay({ kind: open.overlay, planId: open.plan });
   }, [proto, data]);
 
-  if (!hh || !member) return <LoadState of={[household]} />;
+  if (!hh || !member) return <LoadState of={[familyRead]} />;
   const keep = memberParam(hh, member);
   const back = withParams(ROOT, keep);
   const today = uc.today();

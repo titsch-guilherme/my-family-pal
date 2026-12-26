@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   HttpError,
   TRACEPARENT_PATTERN,
@@ -136,6 +136,73 @@ describe('command() e query()', () => {
     expect(init.method).toBe('GET');
     expect(url).toBe('https://dev.my-family-pal.com/api/family/v1/queries/ListFamilyMembers?status=active&page=2&tag=a&tag=b');
     expect(headers.has('idempotency-key')).toBe(false);
+  });
+});
+
+describe('DIV-2125 Command recusado pelo gateway por excesso de pedidos', () => {
+  beforeEach(() => void vi.useFakeTimers());
+  afterEach(() => void vi.useRealTimers());
+
+  const throttled = () => jsonResponse({ message: 'Too Many Requests' }, 429);
+  const accepted = () => jsonResponse({ commandId: 'c1', status: 'accepted' }, 202);
+  /** Answers `refusals` times with `refusal`, then accepts. */
+  const after = (refusals: number, refusal = throttled) => {
+    let calls = 0;
+    return setup(async () => (++calls <= refusals ? refusal() : accepted()));
+  };
+  const create = (client: Parameters<typeof command>[0], signal?: AbortSignal) =>
+    command(client, { service: 'nutrition', name: 'CreateRecipe', body: { name: 'Bolo' }, ...(signal ? { signal } : {}) }).catch((e: unknown) => e);
+
+  it('goes again with the same Idempotency-Key and body until accepted', async () => {
+    const { client, fetchMock } = after(3);
+    const result = create(client);
+    await vi.runAllTimersAsync();
+    expect(await result).toMatchObject({ status: 'accepted' });
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+    const sent = fetchMock.mock.calls.map(([, init]) => [new Headers(init!.headers).get('idempotency-key'), init!.body]);
+    expect(sent[0]![0]).toMatch(/^[0-9a-f-]{36}$/);
+    expect(new Set(sent.map(String)).size).toBe(1);
+  });
+
+  it('waits at least 250 ms before going again, and gives up after three more tries, within 3.5 s', async () => {
+    const { client, fetchMock } = after(Infinity);
+    const result = create(client);
+    await vi.advanceTimersByTimeAsync(249);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(3251);
+    expect(await result).toMatchObject({ kind: 'http', status: 429 });
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+  });
+
+  it('a 429 of the service is an answer: it does not go again', async () => {
+    const { client, fetchMock } = after(1, () => jsonResponse({ type: 'x', title: 'Too many', status: 429, code: 'too-many-attempts' }, 429, 'application/problem+json'));
+    expect(await create(client)).toMatchObject({ status: 429, problem: { code: 'too-many-attempts' } });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('a query leaves it to the rule of whoever reads', async () => {
+    const { client, fetchMock } = after(1);
+    expect(await query(client, { service: 'nutrition', name: 'GetRecipe' }).catch((e: unknown) => e)).toMatchObject({ status: 429 });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('other failures of a command do not go again: the service may have seen it', async () => {
+    const { client, fetchMock } = after(1, () => jsonResponse({}, 503));
+    expect(await create(client)).toMatchObject({ status: 503 });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('who gives up during the wait gets a cancelled request at once', async () => {
+    const controller = new AbortController();
+    const { client, fetchMock } = after(1);
+    fetchMock.mockImplementation(async (_, init) => {
+      init!.signal!.throwIfAborted();
+      return throttled();
+    });
+    const result = create(client, controller.signal);
+    await vi.advanceTimersByTimeAsync(100);
+    controller.abort();
+    expect(await result).toMatchObject({ kind: 'aborted' });
   });
 });
 

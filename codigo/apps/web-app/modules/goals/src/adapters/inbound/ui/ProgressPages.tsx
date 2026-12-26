@@ -529,12 +529,12 @@ export function MeasurePage() {
   useFormsOver();
   const { measureId } = useParams();
   const household = useHousehold();
-  const [member] = useMemberParam(household.data);
+  const [member, familyRead] = useMemberParam(household);
   const history = useHistory(member && measureId ? { memberId: member.memberId, measureId } : null);
   const overview = useMeasuresOverview(member?.memberId);
   const [dismissed, setDismissed] = useState(false);
   const hh = household.data;
-  if (!hh || !member || !history.data || !measureId) return <LoadState of={[household, history]} />;
+  if (!hh || !member || !history.data || !measureId) return <LoadState of={[familyRead, history]} />;
   const forMember = memberQuery(hh, member);
   const goal = overview.data?.find((s) => s.latest.measureId === measureId)?.goal ?? null;
   const title = measureName(measureId);
@@ -566,7 +566,7 @@ export function MeasurementsPage() {
   useUnitsChoice();
   useFormsOver();
   const household = useHousehold();
-  const [member] = useMemberParam(household.data);
+  const [member, familyRead] = useMemberParam(household, 'viewer');
   const overview = useMeasuresOverview(member?.memberId);
   const history = useHistory(member ? { memberId: member.memberId } : null);
   const uc = useGoalsUseCases();
@@ -574,9 +574,11 @@ export function MeasurementsPage() {
   const record = useCommand(uc.recordProgress);
   const [recording, setRecording] = useState(false);
   const [measureId, setMeasureId] = useState(BODY_WEIGHT);
+  // Who left the family with a sheet open gave place to the viewer: what the sheet saves would go to the wrong person (DIV-2144).
+  useEffect(() => setRecording(false), [member?.memberId]);
   const assessments = useAssessments(member?.memberId);
   const lastAssessment = assessments.data?.[0];
-  if (!household.data || !member) return <LoadState of={[household]} />;
+  if (!household.data || !member) return <LoadState of={[familyRead]} />;
   const hh = household.data;
   const forMember = memberQuery(hh, member);
   const items = overview.data ?? [];
