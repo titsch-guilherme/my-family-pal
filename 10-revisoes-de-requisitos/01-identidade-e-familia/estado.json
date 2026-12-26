@@ -4737,6 +4737,20 @@
           "hash": "3091bac726e4f446",
           "hash_anterior": "1667ebd07f365214",
           "feedback": "correção mecânica (DEC-054: vale a tela Preferencias aprovada na r31 do 01); DIV-524"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale a tela Preferencias aprovada na r31 do 01",
+          "divergencias": [
+            "DIV-524"
+          ],
+          "hash": "6e0969ef3a1ca9c4",
+          "hash_anterior": "3091bac726e4f446",
+          "feedback": "correção mecânica (DEC-054: vale a tela Preferencias aprovada na r31 do 01); DIV-524"
         }
       ],
       "decisao": "aprovado",
@@ -4744,7 +4758,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "3091bac726e4f446"
+      "hash": "6e0969ef3a1ca9c4"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
