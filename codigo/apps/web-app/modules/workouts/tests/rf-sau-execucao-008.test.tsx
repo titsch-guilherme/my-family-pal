@@ -102,6 +102,29 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar a sessão e atualizar o treino
     expect(fake.state.session.sessions.has(GUILHERME)).toBe(false);
   });
 
+  it('[RF-SAU-EXECUCAO-008] C04 Descartar: não dá enquanto o treino é salvo, e volta a dar se salvar falhar (DIV-2082)', async () => {
+    let fail = () => undefined as void;
+    await open('/workouts/session/summary?state=resumo', { edit: (f) => ((f.session as { finishSession: unknown }).finishSession = () => new Promise((_resolve, reject) => (fail = () => reject(new Error('down'))))) });
+    await heading('Treino concluído');
+    const trash = () => screen.getByRole('button', { name: 'Descartar treino' }) as HTMLButtonElement;
+    expect(trash().disabled).toBe(false);
+    await click('Salvar treino');
+    await waitFor(() => expect(trash().disabled).toBe(true));
+    fail();
+    await waitFor(() => expect(trash().disabled).toBe(false));
+  });
+
+  it('[RF-SAU-EXECUCAO-008] C04 Descartar: dois toques descartam uma vez só', async () => {
+    let calls = 0;
+    await open('/workouts/session/summary?state=resumo', { edit: (f) => ((f.session as { discardSession: unknown }).discardSession = () => new Promise(() => (calls += 1))) });
+    await heading('Treino concluído');
+    await click('Descartar treino');
+    const dialog = await screen.findByRole('alertdialog', { name: 'Descartar este treino?' });
+    fireDiscard(dialog);
+    fireDiscard(dialog);
+    await waitFor(() => expect(calls).toBe(1));
+  });
+
   it('[RF-SAU-EXECUCAO-008] C05 Sem séries', async () => {
     await open('/workouts/session/summary?state=semRecorde');
     expect(await heading('Nenhuma série registrada')).toBeTruthy();

@@ -105,6 +105,78 @@ describe('RF-SAU-TREINO-010', () => {
     expect(fake.state.library.sessions.length).toBeGreaterThan(0);
   });
 
+  const cycleOf = (fake: Awaited<ReturnType<typeof renderWorkouts>>) => fake.state.library.plans.find((p) => p.planId === 'p-ppl')!.cycle!.map((c) => c.workoutId);
+  const drag = async (from: number, to: number) => {
+    const items = (await days()).getAllByRole('listitem');
+    fireEvent.dragStart(items[from]!);
+    fireEvent.dragOver(items[to]!);
+    fireEvent.drop(items[to]!);
+  };
+  /** The service answers each new order when the test says so. */
+  const slowPlan = () => {
+    const calls: Array<{ readonly ids: Array<string | null>; readonly answer: (ok: boolean) => void }> = [];
+    const edit: NonNullable<Parameters<typeof renderWorkouts>[1]>['edit'] = (f) => {
+      const real = f.library.setWorkoutPlan.bind(f.library);
+      f.library.setWorkoutPlan = async (memberId, plan, planId) => {
+        await new Promise<void>((resolve, reject) => calls.push({ ids: plan.cycle!.map((c) => c.workoutId), answer: (ok) => (ok ? resolve() : reject(new Error('down'))) }));
+        return real(memberId, plan, planId);
+      };
+    };
+    return { calls, edit };
+  };
+
+  it('[RF-SAU-TREINO-010] C07 Reordenar o ciclo: duas mudanças rápidas saem uma de cada vez, e a segunda parte da primeira (DIV-2083)', async () => {
+    const { calls, edit } = slowPlan();
+    const fake = await renderWorkouts('/workouts', { edit });
+    await waitFor(async () => expect((await days()).getAllByRole('listitem')).toHaveLength(8));
+    await drag(3, 1);
+    await drag(0, 2);
+    const first = ['w-push-1', null, 'w-pull-1', 'w-legs-1', 'w-push-2', 'w-pull-2', 'w-legs-2', null];
+    const second = [null, 'w-pull-1', 'w-push-1', 'w-legs-1', 'w-push-2', 'w-pull-2', 'w-legs-2', null];
+    await waitFor(() => expect(calls).toHaveLength(1));
+    // No day is marked while the service has not said which one is next.
+    expect((await days()).queryByText('Próximo')).toBeNull();
+    calls[0]!.answer(true);
+    await waitFor(() => expect(calls).toHaveLength(2));
+    expect(calls.map(({ ids }) => ids)).toEqual([first, second]);
+    // The read after the first one does not bring its order back to the screen.
+    expect((await days()).getAllByRole('listitem')[0]!.textContent).toContain('Folga');
+    calls[1]!.answer(true);
+    await waitFor(() => expect(cycleOf(fake)).toEqual(second));
+    await waitFor(async () => expect((await days()).getByText('Próximo')).toBeTruthy());
+    expect((await days()).getAllByRole('listitem')[0]!.textContent).toContain('Folga');
+  });
+
+  it('[RF-SAU-TREINO-010] C07 Reordenar o ciclo: a ordem que não foi salva sai da tela, com aviso', async () => {
+    const { calls, edit } = slowPlan();
+    const fake = await renderWorkouts('/workouts', { edit });
+    await waitFor(async () => expect((await days()).getAllByRole('listitem')).toHaveLength(8));
+    const before = cycleOf(fake);
+    await drag(3, 0);
+    expect((await days()).getAllByRole('listitem')[0]!.textContent).toContain('Folga');
+    await waitFor(() => expect(calls).toHaveLength(1));
+    calls[0]!.answer(false);
+    expect(await screen.findByText('Não foi possível carregar')).toBeTruthy();
+    await waitFor(async () => expect((await days()).getAllByRole('listitem')[0]!.textContent).toContain('Empurrar 1'));
+    expect(cycleOf(fake)).toEqual(before);
+  });
+
+  it('[RF-SAU-TREINO-010] C07 Reordenar o ciclo: tirar um dia espera a ordem que está a caminho, e ele não volta à tela', async () => {
+    const { calls, edit } = slowPlan();
+    const fake = await renderWorkouts('/workouts', { edit, protoStates: false });
+    await waitFor(async () => expect((await days()).getAllByRole('listitem')).toHaveLength(8));
+    await drag(0, 1);
+    await waitFor(() => expect(calls).toHaveLength(1));
+    fireEvent.click((await days()).getByRole('link', { name: /Pernas 1/ }));
+    fireEvent.click(await button('Ações do treino'));
+    fireEvent.click(await button(/^Tirar do plano/));
+    fireEvent.click(within(await screen.findByRole('alertdialog', { name: 'Tirar “Pernas 1” do plano?' })).getByRole('button', { name: 'Tirar do plano' }));
+    expect(cycleOf(fake)).toHaveLength(8);
+    calls[0]!.answer(true);
+    await waitFor(() => expect(cycleOf(fake)).toEqual(['w-pull-1', 'w-push-1', null, 'w-push-2', 'w-pull-2', 'w-legs-2', null]));
+    await waitFor(async () => expect((await days()).getAllByRole('listitem')).toHaveLength(7));
+  });
+
   it('[RF-SAU-TREINO-010] C08 Trocar o modelo do plano', async () => {
     const fake = await renderWorkouts('/workouts');
     fireEvent.click(await button('Ações do plano de treino'));

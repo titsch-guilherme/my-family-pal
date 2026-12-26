@@ -91,6 +91,8 @@ export function weeklyWhen(n: NonNullable<ReturnType<typeof nextInWeek>>): strin
  * of the app do iOS). The read that confirms it ends the window at once.
  */
 const DRAFT_HOLD_MS = 30_000;
+type Cycle = NonNullable<Plan['cycle']>;
+const sameCycle = (a: Cycle, b: Cycle): boolean => a.length === b.length && a.every((day, i) => day.workoutId === b[i]?.workoutId);
 const sameExercises = (a: ReadonlyArray<WorkoutExercise>, b: ReadonlyArray<WorkoutExercise>): boolean => {
   const key = (list: ReadonlyArray<WorkoutExercise>) => JSON.stringify(list.map((e) => [e.exerciseId, e.sets.map((x) => [x.reps ?? null, x.durationSeconds ?? null, x.loadKg ?? null]), e.restSeconds, e.supersetGroup ?? null]));
   return key(a) === key(b);
@@ -124,6 +126,12 @@ export function PlanPage() {
   const [drag, setDrag] = useState<number | null>(null);
   const save = useCommand(uc.saveExercises);
   const sending = useRef<Promise<unknown>>(Promise.resolve());
+  /** The order the last changes of the cycle left, until a read shows it; `sent` once the service answered the last one. */
+  const [cycleDraft, setCycleDraft] = useState<{ readonly planId: string; readonly cycle: Cycle; readonly sent: boolean } | null>(null);
+  /** A day is being taken out: the order of the others waits for it, because the days change places. */
+  const [takingOut, setTakingOut] = useState(false);
+  /** Changes of the cycle that were not saved, to tell a later command that the days are not where the screen showed. */
+  const refused = useRef(0);
   const setPlan = useCommand(uc.setPlan);
   const copy = useCommand(uc.copy);
   const remove = useCommand(uc.deleteWorkout);
@@ -135,11 +143,14 @@ export function PlanPage() {
   useEffect(() => setOverlay(null), [memberId]);
 
   const data = overview.data;
-  const plan = data?.view.active ?? null;
+  const readPlan = data?.view.active ?? null;
+  const drafted = cycleDraft && readPlan?.cycle && readPlan.planId === cycleDraft.planId ? cycleDraft : null;
+  const plan = readPlan && drafted ? { ...readPlan, cycle: drafted.cycle } : readPlan;
   const today = uc.today();
   const nowDate = new Date(uc.now());
   const weeklyNext = plan?.model === 'weekly' && plan.days ? nextInWeek(plan.days, today, nowDate.getHours() * 60 + nowDate.getMinutes()) : null;
-  const nextPosition = data?.view.next?.position ?? null;
+  // The service says which day is the next one: while the new order is on its way, none is marked.
+  const nextPosition = drafted ? null : (data?.view.next?.position ?? null);
   const dayParam = params.get('day');
   const workoutParam = params.get('workout');
   const dayLike = !!dayParam || !!workoutParam || DAY_STATES.includes(proto ?? '');
@@ -187,6 +198,23 @@ export function PlanPage() {
       setDraft((shown) => (shown && shown.exercises === next ? null : shown));
     }
   };
+  // The order stays as the person left it while it is on its way, and until a read shows the same (DIV-2083).
+  useEffect(() => {
+    if (!cycleDraft?.sent) return undefined;
+    if (!readPlan || readPlan.planId !== cycleDraft.planId || !readPlan.cycle || sameCycle(readPlan.cycle, cycleDraft.cycle)) {
+      setCycleDraft(null);
+      return undefined;
+    }
+    const timer = setTimeout(() => setCycleDraft(null), DRAFT_HOLD_MS);
+    return () => clearTimeout(timer);
+  }, [readPlan, cycleDraft]);
+  /** One command of the plan at a time, in the order the person made them. */
+  const inOrder = <T,>(command: () => Promise<T>): Promise<T> => {
+    const sent = sending.current.then(command);
+    sending.current = sent.catch(() => undefined);
+    return sent;
+  };
+
   const removeAt = async (index: number, keepShown = false) => {
     if (!workout) return;
     const before = exercises;
@@ -256,12 +284,24 @@ export function PlanPage() {
   const takeOutOfPlan = async () => {
     if (!plan || !workout || !inPlanAt) return;
     close();
+    setTakingOut(true);
     try {
-      await takeOut.mutateAsync([plan.planId, inPlanAt]);
+      const before = refused.current;
+      const taken = await inOrder(async () => {
+        // The day goes by its position: after an order that was not saved, it would be another one.
+        if (refused.current !== before) return false;
+        await takeOut.mutateAsync([plan.planId, inPlanAt]);
+        return true;
+      });
+      if (!taken) return;
+      // An order still on screen loses the day too, instead of holding it there against the next read.
+      setCycleDraft((shown) => (shown && cycleAt >= 0 ? { ...shown, cycle: shown.cycle.filter((_, i) => i !== cycleAt) } : shown));
     } catch (e) {
       // The plan keeps at least one workout: the way to stop following it is to archive it (RF-SAU-TREINO-017 C03).
       if (problemCode(e) === 'plan-needs-a-workout') return setOverlay({ kind: 'needsWorkout' });
       throw e;
+    } finally {
+      setTakingOut(false);
     }
     snackbar({ text: t.workouts.removedFromPlan(workout.name) });
     if (onScreen.current) setParams(keep);
@@ -284,7 +324,7 @@ export function PlanPage() {
   const archivePlan = async () => {
     if (!plan) return;
     close();
-    await archive.mutateAsync([plan.planId]);
+    await inOrder(() => archive.mutateAsync([plan.planId]));
     snackbar({ text: t.workouts.archived(plan.name) });
     if (onScreen.current) setParams(keep);
   };
@@ -298,10 +338,26 @@ export function PlanPage() {
     if (!w || !data) return '';
     return t.workouts.dayMeta(workoutGroups(w.exercises, data.library), duration(w.estimatedMinutes), exercisesText(w.exercises.length));
   };
-  const savePlan = (next: Omit<Plan, 'planId'>) => setPlan.mutateAsync([member.memberId, next, plan?.planId ?? undefined] as [string, Omit<Plan, 'planId'>, string | undefined]);
+  const savePlan = (next: Omit<Plan, 'planId'>) => inOrder(() => setPlan.mutateAsync([member.memberId, next, plan?.planId ?? undefined] as [string, Omit<Plan, 'planId'>, string | undefined]));
+  /**
+   * A new order of the cycle shows at once, and the next change starts from it. Each one carries the whole cycle, so a
+   * later change that is saved also brings one that failed; when the last one fails, the screen goes back to what is saved.
+   */
+  const saveCycle = async (cycle: Cycle) => {
+    if (!plan || takingOut) return;
+    setCycleDraft({ planId: plan.planId, cycle, sent: false });
+    try {
+      await savePlan({ ...plan, cycle });
+      setCycleDraft((shown) => (shown?.cycle === cycle ? { ...shown, sent: true } : shown));
+    } catch {
+      refused.current += 1;
+      setCycleDraft((shown) => (shown?.cycle === cycle ? null : shown));
+      snackbar({ text: t.common.loadError, tone: 'error' });
+    }
+  };
   const reorder = (from: number, to: number) => {
     if (!plan?.cycle || from === to) return;
-    void savePlan({ ...plan, cycle: moveCyclePosition(plan.cycle, from, to) });
+    void saveCycle(moveCyclePosition(plan.cycle, from, to));
   };
   const dropOn = (to: number) => (e: DragEvent) => {
     e.preventDefault();
@@ -427,7 +483,7 @@ export function PlanPage() {
                   </p>
                   <ol className="tp-days" aria-label={t.workouts.workoutPlanDays}>
                     {days.map((d, i) => {
-                      const drop = { draggable: true, onDragStart: () => setDrag(i), onDragOver: (e: DragEvent) => e.preventDefault(), onDrop: dropOn(i) };
+                      const drop = { draggable: !takingOut, onDragStart: () => setDrag(i), onDragOver: (e: DragEvent) => e.preventDefault(), onDrop: dropOn(i) };
                       if (!d.workoutId) {
                         return (
                           <li key={i} {...drop} data-position={i + 1}>
@@ -467,7 +523,7 @@ export function PlanPage() {
                       <PlusIcon />
                       {t.workouts.addWorkout}
                     </button>
-                    <button type="button" className="mfp-button mfp-button--text" onClick={() => void savePlan({ ...plan, cycle: [...days, { workoutId: null }] })}>
+                    <button type="button" className="mfp-button mfp-button--text" disabled={takingOut} onClick={() => void saveCycle([...days, { workoutId: null }])}>
                       {t.workouts.addRest}
                     </button>
                   </div>
@@ -837,7 +893,7 @@ export function PlanPage() {
                     className={listItemClass(false, 'mfp-list-item--interactive')}
                     onClick={() => {
                       close();
-                      if (plan?.cycle) void savePlan({ ...plan, cycle: [...plan.cycle, { workoutId: s.workoutId }] });
+                      if (plan?.cycle) void saveCycle([...plan.cycle, { workoutId: s.workoutId }]);
                     }}
                   >
                     <ListItemContent title={s.name} meta={workoutMeta(s.workoutId)} />
