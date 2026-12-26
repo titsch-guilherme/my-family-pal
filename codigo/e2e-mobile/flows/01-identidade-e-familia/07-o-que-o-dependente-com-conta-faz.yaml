@@ -120,7 +120,7 @@ onFlowComplete:
     visible: "Nenhum objetivo ainda"
     timeout: 30000
 - assertVisible: "Criar o primeiro objetivo"
-- assertNotVisible: "De quem são os dados"
+# Em Objetivos a fileira aparece só com o próprio dependente, como no protótipo (DIV-2185); o que não pode é outro membro.
 - assertNotVisible: "Ana.*"
 - tapOn: "Treinos"
 - extendedWaitUntil:
