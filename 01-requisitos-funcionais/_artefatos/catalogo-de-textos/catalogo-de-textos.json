@@ -903,6 +903,7 @@
         "android:menu",
         "ios:foods",
         "ios:menu",
+        "android:goals",
         "android:workouts",
         "ios:workouts",
         "web:tasks",

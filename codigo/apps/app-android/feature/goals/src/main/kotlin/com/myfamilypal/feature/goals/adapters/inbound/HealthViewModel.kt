@@ -146,6 +146,13 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
         }
     }
 
+    /** "Tentar de novo" on a screen that could not be read: it shows the loading meanwhile, not the error (DIV-2098). */
+    fun retry() {
+        if (_snapshot.value !is Load.Failed) return
+        _snapshot.value = Load.Loading
+        refresh()
+    }
+
     protected open suspend fun read(): MfpResult<HealthSnapshot> = useCases.snapshot()
 
     /** The member chosen just now, here or in another section: a family read before they joined is read again first. */

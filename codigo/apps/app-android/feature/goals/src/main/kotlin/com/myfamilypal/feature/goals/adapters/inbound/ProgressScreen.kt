@@ -25,6 +25,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpButton
+import com.myfamilypal.core.designsystem.components.MfpFirstLoad
+import com.myfamilypal.core.designsystem.components.MfpSkeletonList
 import com.myfamilypal.core.designsystem.components.MfpButtonSize
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpCard
@@ -86,9 +88,12 @@ private fun ProgressContent(vm: ProgressViewModel) {
     when (val s = snapshot) {
         is Load.Ready -> ProgressScreen(vm, s.value, snackbar)
         is Load.Failed -> HealthFrame(stringResource(R.string.goals_title), snackbar, onBack = LocalMfpNavigator.current::back) {
-            MfpBanner(stringResource(R.string.goals_error), tone = MfpTone.Danger)
+            LoadFailed(vm::retry)
         }
-        Load.Loading -> HealthFrame("", snackbar) {}
+        // First load with nothing stored: the skeleton after 300 ms (RN-APP-DADOS-007).
+        Load.Loading -> HealthFrame("", snackbar, onBack = LocalMfpNavigator.current::back) {
+            MfpFirstLoad(loading = true) { MfpSkeletonList(stringResource(R.string.common_loading)) }
+        }
     }
 }
 
@@ -528,7 +533,8 @@ fun MeasurementsRoute(memberId: String?, viewModel: MeasurementsViewModel = hilt
     if (s == null) {
         HealthFrame(stringResource(R.string.nav_measurements), snackbar, overline = stringResource(R.string.nav_health)) {
             SectionTabs(HealthSection.Measures, null, null)
-            if (snapshot is Load.Failed) MfpBanner(stringResource(R.string.goals_error), tone = MfpTone.Danger)
+            if (snapshot is Load.Failed) LoadFailed(viewModel::retry)
+            else MfpFirstLoad(loading = true) { MfpSkeletonList(stringResource(R.string.common_loading)) }
         }
         return
     }

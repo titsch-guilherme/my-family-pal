@@ -66,7 +66,7 @@ fun AssessmentRoute(memberId: String?, viewModel: AssessmentViewModel = hiltView
     val s = (snapshot as? Load.Ready)?.value
     if (s == null) {
         HealthFrame(stringResource(R.string.assessment_new), snackbar, overline = stringResource(R.string.health_overline_measurements), onBack = viewModel::back) {
-            if (snapshot is Load.Failed) MfpBanner(stringResource(R.string.goals_error), tone = MfpTone.Danger)
+            if (snapshot is Load.Failed) LoadFailed(viewModel::retry)
         }
         return
     }
