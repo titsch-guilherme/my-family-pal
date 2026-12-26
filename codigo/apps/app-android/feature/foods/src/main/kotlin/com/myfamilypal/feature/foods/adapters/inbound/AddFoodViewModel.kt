@@ -6,6 +6,7 @@ import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
 import com.myfamilypal.feature.foods.domain.BarcodeFormat
+import com.myfamilypal.feature.foods.domain.BarcodeLookup
 import com.myfamilypal.feature.foods.domain.Barcodes
 import com.myfamilypal.feature.foods.domain.FoodDetail
 import com.myfamilypal.feature.foods.domain.FoodDiary
@@ -263,21 +264,14 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
         val s = current() ?: return
         val asked = step
         // "Voltar" before the answer: the step it belongs to is gone, even if the same one was opened again.
-        run({ diary.gateway.lookupFoodByBarcode(s.context.familyId, code) }, handled = { step != asked }) { r ->
+        // The product is read in the same run, so the camera does not search the code again meanwhile.
+        run({ lookupWithFood(s.context, code) }, handled = { step != asked }) { (r, food) ->
             if (step != asked) return@run
-            val foodId = r.foodId
             when {
-                foodId != null -> viewModelScope.launch {
-                    val f = useCases.food(s.context, foodId)
-                    if (step != asked) return@launch
-                    when (f) {
-                        is MfpResult.Failure -> fail(f.error.toAction())
-                        is MfpResult.Success -> {
-                            _detailFood.value = f.value
-                            update { it.copy(scan = null, found = foodId to code) }
-                            _opening.value = Chosen.per100(f.value)
-                        }
-                    }
+                food != null -> {
+                    _detailFood.value = food
+                    update { it.copy(scan = null, found = food.foodId to code) }
+                    _opening.value = Chosen.per100(food)
                 }
                 // The new food may take a moment to reach the query side (eventual consistency).
                 retries > 0 -> viewModelScope.launch {
@@ -288,6 +282,20 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
             }
         }
     }
+
+    /** The answer for a code and, when there is a product, its detail for "Quanto?". */
+    private suspend fun lookupWithFood(context: FoodsContext, code: String): MfpResult<Pair<BarcodeLookup, FoodDetail?>> {
+        val r = when (val answer = diary.gateway.lookupFoodByBarcode(context.familyId, code)) {
+            is MfpResult.Failure -> return answer
+            is MfpResult.Success -> answer.value
+        }
+        val foodId = r.foodId ?: return MfpResult.Success(r to null)
+        return when (val food = useCases.food(context, foodId)) {
+            is MfpResult.Failure -> food
+            is MfpResult.Success -> MfpResult.Success(r to food.value)
+        }
+    }
+
     private var searchJob: Job? = null
 
     fun load(memberId: String, date: String, meal: String) {

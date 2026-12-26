@@ -4,6 +4,7 @@ import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.foods.adapters.inbound.CameraAccess
 import com.myfamilypal.feature.foods.domain.BarcodeLookup
+import com.myfamilypal.feature.foods.domain.FoodDetail
 import com.myfamilypal.feature.foods.domain.FoodsGateway
 import kotlinx.coroutines.delay
 import kotlin.test.Test
@@ -93,5 +94,35 @@ class RfAliAlimento002Test : FoodsScreenTest() {
             slow.absent("Quanto?")
             slow.tap("Voltar")
         }
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-002) C01 Produto encontrado pela câmera - o código lido de novo não reabre Quanto (DIV-2222)`() {
+        var lookups = 0
+        val slow = FoodsScreens(compose, FoodsWorld { service ->
+            object : FoodsGateway by service {
+                override suspend fun lookupFoodByBarcode(familyId: String, barcode: String): MfpResult<BarcodeLookup> {
+                    lookups++
+                    delay(1_000)
+                    return service.lookupFoodByBarcode(familyId, barcode)
+                }
+
+                override suspend fun getFood(familyId: String, foodId: String): MfpResult<FoodDetail> {
+                    delay(500)
+                    return service.getFood(familyId, foodId)
+                }
+            }
+        })
+        slow.openReader()
+        slow.world.reader.read(YOGURT_CODE)
+        // The code is found and its product is still being read: the camera keeps seeing the package.
+        slow.idle(1_100)
+        slow.world.reader.read(YOGURT_CODE)
+        slow.idle(500)
+        slow.exists("Produto encontrado · código $YOGURT_CODE")
+        slow.tap("Voltar")
+        slow.idle(2_000)
+        slow.absent("Quanto?")
+        assertEquals(1, lookups)
     }
 }
