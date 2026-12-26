@@ -9,6 +9,7 @@ import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.MfpHttpClient
 import com.myfamilypal.core.testing.ContractSchemas
 import com.myfamilypal.core.testing.FakeSessionProvider
+import com.myfamilypal.feature.goals.application.HealthUseCases
 import com.myfamilypal.feature.goals.adapters.outbound.HttpHealthGateway
 import com.myfamilypal.feature.goals.domain.CatalogMetric
 import com.myfamilypal.feature.goals.domain.CreateGoalCommand
@@ -63,7 +64,7 @@ class HttpHealthGatewayTest {
     private val calls = mutableListOf<Call>()
     private var commandAnswer: () -> Pair<String, HttpStatusCode> = { """{"commandId":"c-1","status":"accepted","aggregateId":"agg-1"}""" to HttpStatusCode.OK }
 
-    private val context = """{"userId":"u-1","displayName":"Guilherme","family":{"familyId":"f-1","name":"Silva","memberId":"m-gui","kind":"adult","role":"member"},"guardianOf":[]}"""
+    private var context = """{"userId":"u-1","displayName":"Guilherme","family":{"familyId":"f-1","name":"Silva","memberId":"m-gui","kind":"adult","role":"member"},"guardianOf":[]}"""
     private val members = """{"items":[
         {"memberId":"m-gui","displayName":"Guilherme","kind":"adult","role":"member","status":"active"},
         {"memberId":"m-mar","displayName":"Marina","kind":"adult","role":"admin","status":"active"},
@@ -86,6 +87,9 @@ class HttpHealthGatewayTest {
     private val assessments = """{"items":[{"assessmentId":"a-1","date":"2026-12-08","protocolId":"jackson-pollock-3-male","measureCount":3,"estimatedBodyFatPercent":14.9}]}"""
     private val profile = """{"memberId":"m-gui","sex":"male","birthDate":"1996-03-14","heightCm":null,"activityLevel":null,"restingEnergyKcal":null,"updatedAt":"2026-11-03T10:00:00Z"}"""
 
+    /** The family list is not read, although the context of whoever uses the app is. */
+    private var familyRefused = false
+
     private fun engine() = MockEngine { request ->
         val path = request.url.encodedPath
         val name = path.substringAfterLast('/')
@@ -94,12 +98,14 @@ class HttpHealthGatewayTest {
         val q = request.url.parameters
         when {
             name == "GetMyContext" -> respond(context, HttpStatusCode.OK, json)
+            name == "ListFamilyMembers" && familyRefused -> respond("""{"title":"Too many requests","status":429}""", HttpStatusCode.TooManyRequests, problem)
             name == "ListFamilyMembers" -> respond(members, HttpStatusCode.OK, json)
             request.method == HttpMethod.Post -> commandAnswer().let { (text, status) -> respond(text, status, if (status.value >= 400) problem else json) }
             name == "ListGoals" -> respond(if (q["memberId"] == "m-gui") goals.replace("[", "[$olderGoals") else """{"items":[]}""", HttpStatusCode.OK, json)
             name == "ListBodyAssessments" -> respond(if (q["memberId"] == "m-gui") assessments else """{"items":[]}""", HttpStatusCode.OK, json)
             name == "GetProgressHistory" && q.names() == setOf("familyId", "memberId") && q["memberId"] == "m-gui" -> respond(memberHistory.replace("[", "[$olderEntries"), HttpStatusCode.OK, json)
             name == "GetProgressHistory" && q.names() == setOf("familyId", "memberId") -> respond("""{"items":[],"targetValue":null}""", HttpStatusCode.OK, json)
+            name == "GetProgressHistory" && q["goalId"] == "g-1" -> respond(goalHistory, HttpStatusCode.OK, json)
             name == "GetHealthProfile" -> respond(profile, HttpStatusCode.OK, json)
             else -> respond("""{"title":"Not found","status":404}""", HttpStatusCode.NotFound, problem)
         }
@@ -122,6 +128,15 @@ class HttpHealthGatewayTest {
     }
 
     private fun <T> MfpResult<T>.ok(): T = assertIs<MfpResult.Success<T>>(this).value
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-006) C02 Objetivo com histórico - the count of entries is the one the service gives, not the history of the measure (DIV-2093)`() = runTest {
+        olderEntries = """{"entryId":"e-0","measureId":"body-weight","performanceName":null,"value":88,"unit":"kg","date":"2026-08-01","source":"manual","assessmentId":null,"isGoalInitial":false,"createdBy":"m-gui","editedBy":null,"createdAt":"2026-08-01T11:00:00Z","editedAt":null},"""
+        val s = gateway().snapshot().ok()
+        val goal = s.goal("g-1")!!
+        assertEquals(3, s.history("m-gui", goal.metric).size)
+        assertEquals(2, goal.entryCount)
+    }
 
     @Test
     fun `B1 every goal and progress command body follows its contract`() = runTest {
@@ -233,6 +248,13 @@ class HttpHealthGatewayTest {
     }
 
     @Test
+    fun `DIV-2095 without the family list there is no snapshot, instead of one with only whoever uses the app`() = runTest {
+        familyRefused = true
+        assertIs<MfpResult.Failure>(gateway().snapshot())
+        assertTrue(calls.isEmpty(), "no health data is asked for")
+    }
+
+    @Test
     fun `DEC-485 the snapshot asks three health queries per visible member, never one per measure or goal`() = runTest {
         gateway().snapshot().ok()
         val reads = calls.filter { it.request.method == HttpMethod.Get && it.name != "GetMyContext" && it.name != "ListFamilyMembers" }
@@ -240,6 +262,17 @@ class HttpHealthGatewayTest {
         assertEquals(9, reads.size, reads.map { it.name to it.request.url.parameters.names() }.toString())
         assertEquals(3, reads.count { it.name == "GetProgressHistory" })
         assertTrue(reads.filter { it.name == "GetProgressHistory" }.all { it.request.url.parameters.names() == setOf("familyId", "memberId") })
+    }
+
+    @Test
+    fun `(RF-SAU-PROGRESSO-005) C02 the history of the goal leaves out the entry it started from, which the service repeats (DIV-175)`() = runTest {
+        // Recorded before the goal, on the day it started: the service answers it for the measure, not for the goal.
+        olderEntries = """{"entryId":"e-0","measureId":"body-weight","performanceName":null,"value":86,"unit":"kg","date":"2026-10-06","source":"manual","assessmentId":null,"isGoalInitial":false,"createdBy":"m-gui","editedBy":null,"createdAt":"2026-10-06T10:00:00Z","editedAt":null},"""
+        val s = HealthUseCases(gateway()).snapshot("g-1").ok()
+        assertEquals(listOf("e-2", "e-1"), s.history(s.goal("g-1")!!).map { it.id })
+        assertEquals(3, s.history("m-gui", CatalogMetric("body-weight")).size, "Medidas keeps every entry")
+        val asked = calls.single { it.name == "GetProgressHistory" && it.request.url.parameters["goalId"] != null }.request.url.parameters
+        assertEquals(emptyList(), ContractSchemas.queryParamErrors("health", "GetProgressHistory", asked.names().associateWith { asked[it]!! }))
     }
 
     @Test
@@ -255,6 +288,20 @@ class HttpHealthGatewayTest {
         assertEquals(LocalDate.of(2026, 10, 6), s.goal("g-1")!!.initialDate)
         assertEquals("e-0", s.goal("g-0")!!.initialEntryId)
         assertEquals(LocalDate.of(2026, 8, 1), s.goal("g-0")!!.initialDate)
+    }
+
+    @Test
+    fun `DIV-2090 depois de sair, o que e registrado vai para a familia de quem entrou`() = runTest {
+        val g = gateway()
+        val useCases = com.myfamilypal.feature.goals.application.HealthUseCases(g)
+        g.snapshot().ok()
+        useCases.recordAssessment(RecordAssessmentCommand("m-gui", null, LocalDate.of(2026, 12, 13), mapOf("body-weight" to 81.4))).ok()
+        assertEquals(1, useCases.savedAssessments("m-gui"))
+        useCases.forgetSaved()
+        assertEquals(0, useCases.savedAssessments("m-gui"))
+        context = context.replace("f-1", "f-2")
+        g.recordAssessment(RecordAssessmentCommand("m-gui", null, LocalDate.of(2026, 12, 13), mapOf("body-weight" to 81.4))).ok()
+        assertEquals("\"f-2\"", (command("RecordBodyAssessment").body as kotlinx.serialization.json.JsonObject)["familyId"].toString())
     }
 
     @Test

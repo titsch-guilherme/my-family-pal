@@ -39,8 +39,10 @@ import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpDividedList
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpFieldKind
+import com.myfamilypal.core.designsystem.components.MfpFirstLoad
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpSegmented
+import com.myfamilypal.core.designsystem.components.MfpSkeletonList
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.designsystem.theme.mfpLineHeight
@@ -66,7 +68,8 @@ fun AssessmentRoute(memberId: String?, viewModel: AssessmentViewModel = hiltView
     val s = (snapshot as? Load.Ready)?.value
     if (s == null) {
         HealthFrame(stringResource(R.string.assessment_new), snackbar, overline = stringResource(R.string.health_overline_measurements), onBack = viewModel::back) {
-            if (snapshot is Load.Failed) MfpBanner(stringResource(R.string.goals_error), tone = MfpTone.Danger)
+            if (snapshot is Load.Failed) LoadFailed(viewModel::retry)
+            else MfpFirstLoad(loading = true) { MfpSkeletonList(stringResource(R.string.common_loading)) }
         }
         return
     }
