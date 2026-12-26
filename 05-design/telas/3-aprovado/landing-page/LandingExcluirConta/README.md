@@ -28,7 +28,7 @@ Visão do módulo, rastreabilidade e pontos a confirmar: [`landing-page.md`](../
 
 Página **informativa** exigida pelas lojas (PQ-180): não tem formulário e não exclui nada (RN-LND-LEGAL-005).
 
-1. Passos no app ou no navegador: Perfil → Excluir conta → entrar de novo com o Google e confirmar (reautenticação e confirmação reforçada de `RF-IDF-AUTH-010`; tela `PerfilAdulto` estado `confirmarExcluirConta`).
+1. Passos no app ou no navegador: Perfil → Excluir conta → ler o que será excluído e confirmar que é a pessoa, com o Google ou com a senha atual (reautenticação e confirmação reforçada de `RF-IDF-AUTH-010`; tela `PerfilAdulto` estado `confirmarExcluirConta`).
 2. "Abrir no navegador" (primária) leva a `/app` (com o idioma da página). Fica no [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md) (regra 11): fixo no rodapé da página, largura total no `compact`, alinhado ao fim da coluna a partir do `medium`.
 3. "Não consegue entrar?": e-mail de suporte `support@my-family-pal.com`, o contato público único (decisão do responsável na rodada r01 da landing).
 4. Aviso para o único administrador (Banner `--warning`, latão só aqui como atenção). A regra ainda está em aberto (pergunta 0 de `fluxos/README.md`).

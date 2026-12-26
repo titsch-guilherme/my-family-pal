@@ -127,11 +127,14 @@ export type AuthErrorCode =
 
 export class AuthError extends Error {
   readonly code: AuthErrorCode;
+  /** Only in the callback of a refused reauthentication, which keeps the session: the screen that asked for it. */
+  readonly returnTo: string | undefined;
 
-  constructor(code: AuthErrorCode, message: string) {
+  constructor(code: AuthErrorCode, message: string, returnTo?: string) {
     super(message);
     this.name = 'AuthError';
     this.code = code;
+    this.returnTo = returnTo;
   }
 }
 
@@ -141,11 +144,11 @@ export class AuthError extends Error {
  */
 const saysBlocked = (message: unknown): boolean => typeof message === 'string' && /account is blocked/i.test(message);
 const blockedError = () => new AuthError('account-blocked', 'The account is blocked.');
-const isBlockedError = (error: unknown): boolean => error instanceof AuthError && error.code === 'account-blocked';
+const isBlockedError = (error: unknown): error is AuthError => error instanceof AuthError && error.code === 'account-blocked';
 
 /** The reauthentication came back from another account (DIV-2141). */
 const otherAccountError = () => new AuthError('other-account', 'The reauthentication was made with another account.');
-const isOtherAccountError = (error: unknown): boolean => error instanceof AuthError && error.code === 'other-account';
+const isOtherAccountError = (error: unknown): error is AuthError => error instanceof AuthError && error.code === 'other-account';
 
 /** Text of an error answer of Cognito, whatever its shape; empty when it cannot be read. */
 const errorText = (response: Response): Promise<string> => response.text().catch(() => '');
@@ -337,10 +340,10 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
    * The reauthentication failed: who was signed in goes on, and nothing of theirs leaves the browser (DIV-2141, DIV-2143).
    * If it is the current account that is blocked, its own refresh is refused and ends the session there.
    */
-  const keepSession = async (error: Error): Promise<never> => {
+  const keepSession = async (error: AuthError, returnTo: string): Promise<never> => {
     renewInMemory = false;
     await refresh();
-    throw error;
+    throw new AuthError(error.code, error.message, returnTo);
   };
 
   const signIn = async (signInOptions?: SignInOptions): Promise<void> => {
@@ -405,11 +408,16 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       // link with the message in its address must not be enough.
       const ours = pending !== null && (params.get('state') ?? pending.state) === pending.state;
       if (params.get('error') && ours && saysBlocked(params.get('error_description'))) {
-        if (pending.account) return keepSession(blockedError());
+        if (pending.account) return keepSession(blockedError(), pending.returnTo);
         endBlocked();
         throw blockedError();
       }
-      if (params.get('error')) throw new AuthError('idp-error', `Login recusado: ${params.get('error')}`);
+      if (params.get('error')) {
+        const refused = new AuthError('idp-error', `Login recusado: ${params.get('error')}`);
+        // Cancelled at Google, for example: who was reauthenticating is still signed in.
+        if (ours && pending.account) return keepSession(refused, pending.returnTo);
+        throw refused;
+      }
       // Who already had a session at Cognito registers the passkey and comes back without a code. Without the cookie of
       // the handler the tokens were lost on the way: the live session at Cognito gives new ones, with nothing to type.
       if (pending?.addPasskey && !params.has('code')) {
@@ -427,7 +435,7 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
         tokenRequest({ grant_type: 'authorization_code', code, redirect_uri: options.redirectUri, code_verifier: pending.verifier });
       const { account } = pending;
       const orRefused = <T>(exchange: () => Promise<T>): Promise<T> =>
-        account ? exchange().catch((error: Error) => (isBlockedError(error) || isOtherAccountError(error) ? keepSession(error) : Promise.reject(error))) : orBlocked(exchange);
+        account ? exchange().catch((error: unknown) => (isBlockedError(error) || isOtherAccountError(error) ? keepSession(error, pending.returnTo) : Promise.reject(error))) : orBlocked(exchange);
       let tokens: TokenResponse | null;
       if (handlerUrl) {
         try {
@@ -449,7 +457,7 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       if (!tokens) throw new AuthError('token-exchange-failed', 'the token handler refused the code');
       if (account && !sameAccount(account, accountOf(tokens.access_token))) {
         // Exchanged here, without the handler: these tokens are dropped, and its cookie, if any, is still the old one.
-        return keepSession(otherAccountError());
+        return keepSession(otherAccountError(), pending.returnTo);
       }
       refreshThroughApi = false;
       applyTokens(tokens, null);
@@ -458,9 +466,11 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
 
     ...(handlerUrl || region
       ? {
-          async signInWithPassword(email: string, password: string) {
+          async signInWithPassword(email: string, password: string, signInOptions?: { readonly reauthenticate?: boolean }) {
             const username = usernameOf(email);
-            const tokens = await orBlocked(() => (handlerUrl ? passwordThroughHandler(username, password) : initiateAuth('USER_PASSWORD_AUTH', { USERNAME: username, PASSWORD: password })));
+            const ask = () => (handlerUrl ? passwordThroughHandler(username, password) : initiateAuth('USER_PASSWORD_AUTH', { USERNAME: username, PASSWORD: password }));
+            // Refused as blocked while reauthenticating, the session goes on until a service refuses it (RN-IDF-AUTH-013).
+            const tokens = await (signInOptions?.reauthenticate ? ask() : orBlocked(ask));
             // Without the handler (local environment), this session renews with its refresh token in memory.
             refreshThroughApi = !handlerUrl;
             renewInMemory = false;
@@ -512,13 +522,25 @@ function userFromIdToken(idToken: string) {
   // which keeps its name when Google is linked to it (RF-IDF-SENHA-008).
   const username = str('cognito:username');
   const hasPassword = username !== undefined && !/^google_/i.test(username);
+  const hasGoogle = hasPassword && linkedToGoogle(claims.identities);
   return {
     subject: str('sub') ?? 'unknown',
     ...(name ? { name } : {}),
     ...(email ? { email } : {}),
     ...(pictureUrl ? { pictureUrl } : {}),
     ...(hasPassword ? { hasPassword } : {}),
+    ...(hasGoogle ? { hasGoogle } : {}),
   };
+}
+
+/** `identities` of the ID token: the external accounts linked to this one, as a list or as its JSON text. */
+function linkedToGoogle(identities: unknown): boolean {
+  try {
+    const list: unknown = typeof identities === 'string' ? JSON.parse(identities) : identities;
+    return Array.isArray(list) && list.some((identity: { providerName?: unknown } | null) => identity?.providerName === 'Google');
+  } catch {
+    return false;
+  }
 }
 
 function accountOf(accessToken: string): Account {
