@@ -7,7 +7,7 @@ rf: RF-SAU-EXECUCAO-014
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: cf8345c801a773ef
+base: 553d90cdf6acad9d
 atualizado: 2026-12-26
 ---
 
@@ -118,6 +118,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - **DEC-1151** (2026-12-23): **O responsável muda os padrões do dependente no perfil dele**, no item "Padrões de treino", logo abaixo de "Treinos", com a mesma folha das Preferências. Não há tela Preferências para dependente sem conta
 - **DEC-1520** (2026-12-24): **Foto HEIC é convertida para JPEG no aparelho.** O modelo no Bedrock lê JPEG e PNG, e não HEIC (pergunta em aberto do ADR-0055). O app já redesenha toda foto para reduzi-la a 2.048 px e tirar os metadados, e grava o resultado em JPEG. O contrato continua listando `image/heic`, mas o serviço recusa o pedido de envio…
 - **DEC-1550** (2026-12-24): **O app diz de que plataforma é o pedido ao assistente, num cabeçalho.** `X-Client-Platform` com `web`, `android` ou `ios`, no mesmo formato do `X-Time-Zone` (DEC-120); sem ele vale `web`, e outro valor é 400. O serviço usa para duas regras já aprovadas: o botão "Abrir leitor" só sai no Android e no iOS, porque o we…
+- **DEC-2047** (2026-12-26): **O PR 812 entra sem o resultado da suíte `app-ios/e2e` e sem a captura iOS `meta-nutricional-dia-a-dia` no portão.** A correção do achado 1 da revisão muda o `UnbalancedSplit` em `MemberSettingsViews.swift`, e por isso o portão passa a contar RF-ALI-MACRO-009 como tocado e a cobrar a capacidade 02/macros-por-membro… _(vigente, a revisar pelo Guilherme)_
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -163,9 +164,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Som desligado na execução` | `697cea35d9e037ed` |
 | Cenário | `Som padrão` | `8cfd49cbbf351b63` |
 | RN | `RN-SAU-EXECUCAO-013` | `19e87315a39b2e01` |
-| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `8979ca1e48523433` |
+| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `329a359eae524fbb` |
 | Contrato | `codigo/contratos/family/events/UserPreferencesUpdated.v1.json` | `3206e6978be7787a` |
-| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `e530b3b11ebce126` |
+| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `722503cfd1825a56` |
 | Tela | `identidade-e-familia/Preferencias` | `6bdab0738a8efbc5` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
@@ -190,3 +191,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-19 | criada | gerada a partir do RF aprovado |
 | 2026-12-26 | base alterada | Componente `Button` (novo); Componente `Checkbox` (novo); Componente `Field` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `SegmentedControl` (novo); Componente `Sheet` (novo); Componente `TopBar` (novo); Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (8430c174→8979ca1e); Contrato `codigo/contratos/family/events/UserPreferencesUpdated.v1.json` (novo); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (e95ad027→e530b3b1); Tela `identidade-e-familia/Preferencias` (novo) |
+| 2026-12-26 | base alterada | Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (8979ca1e→329a359e); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (e530b3b1→722503cf) |

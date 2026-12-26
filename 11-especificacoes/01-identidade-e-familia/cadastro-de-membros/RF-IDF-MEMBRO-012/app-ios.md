@@ -7,8 +7,8 @@ rf: RF-IDF-MEMBRO-012
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: a64842c3bdf3569f
-atualizado: 2026-12-26
+base: 6dfefe5e017c9e9b
+atualizado: 2026-12-24
 ---
 
 # RF-IDF-MEMBRO-012 · app-ios — Unidades de medida do usuário (modos simples e granular)
@@ -68,6 +68,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Preferencias | medium | NavigationRail | 1 | — | — | o próprio |
 | Preferencias | expanded | NavigationRail | 1 | — | — | o próprio |
 | Preferencias | large | rail expandido (gaveta) | 1 | — | — | o próprio |
+
+- Preferencias: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -202,8 +204,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-MEMBRO-017` | `dfe5db9bc64db617` |
 | RN | `RN-IDF-MEMBRO-018` | `73b1eb3e62d71374` |
 | RN | `RN-IDF-MEMBRO-019` | `6c0915f9aadde042` |
-| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `8979ca1e48523433` |
-| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `e530b3b11ebce126` |
+| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `329a359eae524fbb` |
+| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `722503cfd1825a56` |
 | Tela | `identidade-e-familia/PerfilAdulto` | `9b3085dbc4bcba13` |
 | Tela | `identidade-e-familia/Preferencias` | `6bdab0738a8efbc5` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -238,4 +240,3 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | base alterada | Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (0064ea24→8430c174); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (63000250→f599c32f) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (8430c174→329a359e); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (f599c32f→722503cf); Tela `identidade-e-familia/Preferencias` (f2c2e9c7→6bdab073) |
 | 2026-12-24 | base alterada | Tela `identidade-e-familia/PerfilAdulto` (b56b3a43→9b3085db) |
-| 2026-12-26 | base alterada | Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (329a359e→8979ca1e); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (722503cf→e530b3b1) |

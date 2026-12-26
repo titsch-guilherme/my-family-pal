@@ -7,7 +7,7 @@ rf: RF-SAU-EXECUCAO-014
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-identidade-familia]
-base: be124e420e065e81
+base: bcf8cb8de2773778
 atualizado: 2026-12-26
 ---
 
@@ -87,9 +87,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Som desligado na execução` | `697cea35d9e037ed` |
 | Cenário | `Som padrão` | `8cfd49cbbf351b63` |
 | RN | `RN-SAU-EXECUCAO-013` | `19e87315a39b2e01` |
-| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `8979ca1e48523433` |
+| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `329a359eae524fbb` |
 | Contrato | `codigo/contratos/family/events/UserPreferencesUpdated.v1.json` | `3206e6978be7787a` |
-| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `e530b3b11ebce126` |
+| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `722503cfd1825a56` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -105,3 +105,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-19 | criada | gerada a partir do RF aprovado |
 | 2026-12-26 | base alterada | Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (8430c174→8979ca1e); Contrato `codigo/contratos/family/events/UserPreferencesUpdated.v1.json` (novo); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (e95ad027→e530b3b1) |
 | 2026-12-26 | status a fazer → implementada |  |
+| 2026-12-26 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (8979ca1e→329a359e); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (e530b3b1→722503cf) |
+| 2026-12-26 | status a atualizar → implementada |  |
