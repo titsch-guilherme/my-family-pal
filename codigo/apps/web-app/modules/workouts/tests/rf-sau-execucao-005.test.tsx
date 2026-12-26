@@ -62,6 +62,60 @@ describe('RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios dur
     expect(reto?.textContent).toContain('Peito · tríceps, ombros · barra');
   });
 
+  const swapTo = async (name: string) => {
+    await click('Mais ações do exercício');
+    await click(/Trocar só hoje/);
+    await click('Buscar outro exercício');
+    type('Buscar exercício', name);
+    const title = await waitFor(() => [...document.querySelectorAll('.mfp-list-item__title')].find((x) => x.textContent === name) ?? Promise.reject(new Error(`no ${name}`)));
+    fireEvent.click(title);
+  };
+
+  it('[RF-SAU-EXECUCAO-005] C09 Trocar com séries já feitas', async () => {
+    const fake = await open('/workouts/session?state=descanso', {
+      edit: (f) => {
+        const gateway = f.session as { exerciseChoices: typeof f.session.exerciseChoices; exerciseHistory: typeof f.session.exerciseHistory };
+        const { exerciseChoices, exerciseHistory } = f.session;
+        gateway.exerciseChoices = async (...args) => (await exerciseChoices(...args)).map(({ exercise }) => ({ exercise }));
+        gateway.exerciseHistory = async (memberId, exerciseId, call) =>
+          exerciseId === 'incline-dumbbell-press' ? [{ sessionId: 'old', performedAt: '2026-12-01T10:00:00.000Z', sets: [{ setIndex: 0, reps: 9, loadKg: 22 }] }] as never : exerciseHistory(memberId, exerciseId, call);
+      },
+    });
+    await heading('Pullover com halter');
+    const before = sessionOf(fake).exercises[3]!;
+    const done = before.sets.filter((x) => x.completedAt);
+    expect([done.length, before.sets.length]).toEqual([1, 3]);
+    await swapTo('Supino inclinado com halteres');
+    expect(await heading('Supino inclinado com halteres')).toBeTruthy();
+    // The one swapped stays with the set done; the new one comes right after, with the two left and the values of its last session.
+    expect(screen.getByRole('button', { name: 'Exercício 4 de 8: Pullover com halter (feito)' })).toBeTruthy();
+    await waitFor(() => expect(sessionOf(fake).exercises[4]).toMatchObject({ exerciseName: 'Supino inclinado com halteres', sets: [{ reps: 9, loadKg: 22 }, { reps: 9, loadKg: 22 }], swappedFrom: { exerciseName: 'Pullover com halter' } }));
+    expect(sessionOf(fake).exercises[3]).toMatchObject({ exerciseName: 'Pullover com halter', sets: done, replaced: true });
+    // Back to the first one: its sets are together again.
+    await click(/^Exercício 5 de 8: Supino inclinado com halteres/);
+    await heading('Supino inclinado com halteres');
+    await swapTo('Pullover com halter');
+    expect(await heading('Pullover com halter')).toBeTruthy();
+    await waitFor(() => expect(sessionOf(fake).exercises).toHaveLength(7));
+    expect(sessionOf(fake).exercises[3]!.sets).toHaveLength(3);
+  });
+
+  it('[RF-SAU-EXECUCAO-005] C12 Exercício trocado que ficou na sessão', async () => {
+    await open('/workouts/session?state=descanso');
+    await heading('Pullover com halter');
+    await swapTo('Supino inclinado com halteres');
+    await heading('Supino inclinado com halteres');
+    // On the exercise swapped there is nothing left to add, skip or swap.
+    await click('Exercício 4 de 8: Pullover com halter (feito)');
+    expect(await heading('Pullover com halter')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Adicionar série' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Pular exercício' })).toBeNull();
+    await click('Mais ações do exercício');
+    expect(await screen.findByRole('button', { name: /Adicionar exercício depois deste/ })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Trocar só hoje/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /superset/i })).toBeNull();
+  });
+
   it('[RF-SAU-EXECUCAO-005] C03 Adicionar exercício na hora', async () => {
     const fake = await open('/workouts/session?state=serie');
     await heading('Pullover com halter');
