@@ -17,36 +17,36 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-SAU-EXERCICIO-007` | `684dd675e3cb594a` | E1 | — |
-| Cenário | `Adicionar o vídeo` | `716d502dfde5ab36` | E1 | — |
-| Cenário | `Só a família vê` | `8671eae7709faed8` | E1 | — |
-| Cenário | `Link que não é do YouTube` | `b9a683db9a58cda1` | E1 | — |
-| Cenário | `Abrir o vídeo` | `3b052c88d368df90` | E1 | — |
-| Cenário | `Trocar ou tirar o vídeo` | `162b7eb08a2ef015` | E1 | — |
-| Cenário | `Na execução` | `cf2808fed919a093` | E1 | — |
-| RN | `RN-SAU-EXERCICIO-009` | `5558b2a077f233a0` | E1 | — |
-| Contrato | `codigo/contratos/health/events/ExerciseVideoSet.v1.json` | `d2bd049d7b64ffc8` | E1 | — |
-| Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `2a82bee5fd2ea246` | E6 | ios |
-| Contrato | `codigo/contratos/health/commands/SetExerciseVideo.v1.json` | `53b7ce2c6af98d08` | E1 | — |
-| Tela | `saude-e-exercicios/BibliotecaExercicios` | `74642d7f8267e7ab` | E2 | — |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E1 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E1 | — |
-| Componente | `Button` | `14619664fcc3d575` | E1 | — |
-| Componente | `Card` | `45548f5420e11dbb` | E1 | — |
-| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 | — |
-| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | E1 | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | E1 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E1 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E1 | — |
-| Componente | `MuscleMap` | `e811b723aa42df93` | E1 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 | — |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | E1 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 | — |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-SAU-EXERCICIO-007` | `684dd675e3cb594a` | E1 |
+| Cenário | `Adicionar o vídeo` | `716d502dfde5ab36` | E1 |
+| Cenário | `Só a família vê` | `8671eae7709faed8` | E1 |
+| Cenário | `Link que não é do YouTube` | `b9a683db9a58cda1` | E1 |
+| Cenário | `Abrir o vídeo` | `3b052c88d368df90` | E1 |
+| Cenário | `Trocar ou tirar o vídeo` | `162b7eb08a2ef015` | E1 |
+| Cenário | `Na execução` | `cf2808fed919a093` | E1 |
+| RN | `RN-SAU-EXERCICIO-009` | `5558b2a077f233a0` | E1 |
+| Contrato | `codigo/contratos/health/events/ExerciseVideoSet.v1.json` | `d2bd049d7b64ffc8` | E1 |
+| Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `2a82bee5fd2ea246` | E7 |
+| Contrato | `codigo/contratos/health/commands/SetExerciseVideo.v1.json` | `53b7ce2c6af98d08` | E1 |
+| Tela | `saude-e-exercicios/BibliotecaExercicios` | `74642d7f8267e7ab` | E2 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Card` | `45548f5420e11dbb` | E1 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `MuscleMap` | `e811b723aa42df93` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
 
 ## 1. Critérios de aceite → testes
 
@@ -96,6 +96,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-26 | `7a02a887c` | Local Linux (nuvem): JVM (Gradle, Roborazzi) e Vitest | passou | [PR 811](https://github.com/titsch-guilherme/my-family-pal/pull/811); app-android unit-jvm 850; serviço de saúde 302 e 179, web-app workouts 411 |
 | E5 | 2026-12-25 | `325a22391` | Local Linux (nuvem): capturas no Chromium | passou | [PR 774](https://github.com/titsch-guilherme/my-family-pal/pull/774), depois do contrato `GetExercise` atual |
 | E6 | 2026-12-26 | `7a02a887c` | Local Linux (nuvem): Vitest (api-agente) | passou | [PR 811](https://github.com/titsch-guilherme/my-family-pal/pull/811), `tests/conversations/workouts.test.ts` |
+| E7 | 2026-12-26 | `e2c1df03e` | Local (swift test, macOS) | passou | [PR 802](https://github.com/titsch-guilherme/my-family-pal/pull/802), `main` em `e2c1df03e`: Workouts 267, Goals 105; o iPhone ainda não tem o vídeo do exercício |
 
 ## 3. RNF verificados junto
 
@@ -112,6 +113,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V2 | 2026-12-24 | Tela `saude-e-exercicios/BibliotecaExercicios` 4daa60d8→74642d7f | C01, C02, C03, C04, C05, C06 | — | E2 |
 | V3 | 2026-12-26 | só and, sau, web: Contrato `codigo/contratos/health/queries/GetExercise.v1.json` 198b3c57→2a82bee5 | C01, C02, C03, C04, C05, C06 | — | E4 |
 | V4 | 2026-12-26 | só agente: Contrato `codigo/contratos/health/queries/GetExercise.v1.json` falta em agente, ios | C01 | — | E6 |
+| V5 | 2026-12-26 | só ios: Contrato `codigo/contratos/health/queries/GetExercise.v1.json` falta em ios | — | C01: sem código no iPhone; C02: sem código no iPhone; C03: sem código no iPhone; C04: sem código no iPhone; C05: sem código no iPhone; C06: sem código no iPhone | E7 |
 
 ## 5. Critérios retirados
 
