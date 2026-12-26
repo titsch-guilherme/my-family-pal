@@ -84,7 +84,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E6 | 2026-12-23 | `8878fcf22` | Local Linux (nuvem): Vitest, suíte de teclado e capturas do web | passou | PR da DIV-553 (branch `claude/excluir-conta-sai-na-hora`); família 185, conta 20, web-auth 20, shell 135, ui-web 92 e teclado 16; capturas `perfil-proprio` e `excluir-conta` de 99,8% a 100% |
 | E7 | 2026-12-23 | `9c833efb1` | Local macOS: Gradle JVM e Roborazzi (Android), swift test e capturas no simulador iPhone 18 Pro Max (iOS) | passou | [PR 451](https://github.com/titsch-guilherme/my-family-pal/pull/451) (branch `claude/excluir-conta-sai-na-hora`), sem mudança no código dos apps; Android: família 356 e conta 39; iOS: família 232 e conta 30; capturas `perfil-proprio` e `excluir-conta`: Android de 96,5% a 98,7%, iPhone de 96,4% a 98,8% |
 | E8 | 2026-12-23 | `5fe1f2a23` | Local macOS: Gradle JVM (Android), swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#485 (branch `claude/project-thread-qw2pdi`); DIV-1180: o iPhone sai na hora depois de excluir a conta, sem reler a família; Android família 357 e conta 39; iOS família 234 e conta 30 |
-| E9 | 2026-12-26 | `65975755e` | Local Linux (nuvem): Gradle JVM (Android) | passou | branch `claude/reautenticar-conta-atual-android`, DIV-2140 e DIV-2142; Android: core/auth 25, família 369 e conta 61; os testes novos foram vistos falhar sem a correção |
+| E9 | 2026-12-26 | `65975755e` | Local Linux (nuvem): Gradle JVM (Android) | passou | PR titsch-guilherme/my-family-pal#827 (branch `claude/reautenticar-conta-atual-android`), DIV-2140 e DIV-2142; Android: core/auth 25, família 369 e conta 61; os testes novos foram vistos falhar sem a correção |
 
 ## 3. RNF verificados junto
 
