@@ -1822,30 +1822,6 @@
       "renovada": "2026-12-25: o PR 777 mudou o protótipo Alimentos só no alimento composto; a diferença deste estado continua a mesma"
     },
     {
-      "arquivo": "ios-diario-comi-planejado-compact-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "comiPlanejado",
-      "tamanho": "compact",
-      "tema": "escuro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9391,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-diario-comi-planejado-compact-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "Diario",
-      "estado": "comiPlanejado",
-      "tamanho": "compact",
-      "tema": "claro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9384,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
       "arquivo": "ios-diario-futuro-expanded-nativo.png",
       "decisao": "DEC-1981",
       "tela": "Diario",
@@ -2134,18 +2110,6 @@
       "dono": "frente 6 (RFs novos da alimentação no iPhone)"
     },
     {
-      "arquivo": "ios-meta-nutricional-remover-large-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "MetaNutricional",
-      "estado": "remover",
-      "tamanho": "large",
-      "tema": "claro",
-      "prototipo_hash": "1ec1fd1f9300bb04",
-      "aderencia": 0.9381,
-      "regioes": [],
-      "dono": "frente 6 (RFs novos da alimentação no iPhone)"
-    },
-    {
       "arquivo": "ios-meta-nutricional-remover-medium-nativo.png",
       "decisao": "DEC-1981",
       "tela": "MetaNutricional",
@@ -2311,42 +2275,6 @@
       "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
     },
     {
-      "arquivo": "ios-adicionar-alimento-registrado-compact-escuro-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "AdicionarAlimento",
-      "estado": "registrado",
-      "tamanho": "compact",
-      "tema": "escuro",
-      "prototipo_hash": "ebcc17faa91ec410",
-      "aderencia": 0.9319,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-adicionar-alimento-registrado-compact-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "AdicionarAlimento",
-      "estado": "registrado",
-      "tamanho": "compact",
-      "tema": "claro",
-      "prototipo_hash": "ebcc17faa91ec410",
-      "aderencia": 0.9328,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
-      "arquivo": "ios-adicionar-alimento-registrado-medium-nativo.png",
-      "decisao": "DEC-1981",
-      "tela": "AdicionarAlimento",
-      "estado": "registrado",
-      "tamanho": "medium",
-      "tema": "claro",
-      "prototipo_hash": "ebcc17faa91ec410",
-      "aderencia": 0.9475,
-      "regioes": [],
-      "dono": "frente 5 (visual do 02 no iPhone, PRs por tela)"
-    },
-    {
       "arquivo": "ios-meta-nutricional-sugerida-large-nativo.png",
       "decisao": "DEC-1984",
       "tela": "MetaNutricional",
@@ -2468,78 +2396,6 @@
       "aderencia": 0.9471,
       "regioes": [],
       "dono": "thread \"Levar os RFs novos da alimentação ao iPhone\" (linha Alimentos do dia a dia, RF-ALI-MACRO-013); legenda do MfpMacroSplit no PR de Core do iPhone"
-    },
-    {
-      "arquivo": "ios-diario-copiado-compact-escuro-nativo.png",
-      "decisao": "DEC-1986",
-      "tela": "Diario",
-      "estado": "copiado",
-      "tamanho": "compact",
-      "tema": "escuro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9388,
-      "regioes": [],
-      "dono": "PR 768 (Core do iPhone): rótulo inteiro da aba Alimentação e posição do snackbar"
-    },
-    {
-      "arquivo": "ios-diario-copiado-compact-nativo.png",
-      "decisao": "DEC-1986",
-      "tela": "Diario",
-      "estado": "copiado",
-      "tamanho": "compact",
-      "tema": "claro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9375,
-      "regioes": [],
-      "dono": "PR 768 (Core do iPhone): rótulo inteiro da aba Alimentação e posição do snackbar"
-    },
-    {
-      "arquivo": "ios-diario-copiado-expanded-escuro-nativo.png",
-      "decisao": "DEC-1986",
-      "tela": "Diario",
-      "estado": "copiado",
-      "tamanho": "expanded",
-      "tema": "escuro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.95,
-      "regioes": [],
-      "dono": "PR 768 (Core do iPhone): rótulo inteiro da aba Alimentação e posição do snackbar"
-    },
-    {
-      "arquivo": "ios-diario-copiado-expanded-nativo.png",
-      "decisao": "DEC-1986",
-      "tela": "Diario",
-      "estado": "copiado",
-      "tamanho": "expanded",
-      "tema": "claro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9419,
-      "regioes": [],
-      "dono": "PR 768 (Core do iPhone): rótulo inteiro da aba Alimentação e posição do snackbar"
-    },
-    {
-      "arquivo": "ios-diario-copiado-large-escuro-nativo.png",
-      "decisao": "DEC-1986",
-      "tela": "Diario",
-      "estado": "copiado",
-      "tamanho": "large",
-      "tema": "escuro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9469,
-      "regioes": [],
-      "dono": "PR 768 (Core do iPhone): rótulo inteiro da aba Alimentação e posição do snackbar"
-    },
-    {
-      "arquivo": "ios-diario-copiado-large-nativo.png",
-      "decisao": "DEC-1986",
-      "tela": "Diario",
-      "estado": "copiado",
-      "tamanho": "large",
-      "tema": "claro",
-      "prototipo_hash": "04b9e991ec94c159",
-      "aderencia": 0.9398,
-      "regioes": [],
-      "dono": "PR 768 (Core do iPhone): rótulo inteiro da aba Alimentação e posição do snackbar"
     },
     {
       "arquivo": "ios-restricoes-alergias-large-escuro-nativo.png",
