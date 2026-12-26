@@ -67,17 +67,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Fonte do produto no detalhe | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E10 | passou |
 | C01 Fonte do produto no detalhe | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E7 | passou |
 | C01 Fonte do produto no detalhe | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E7 | passou |
-| C01 Fonte do produto no detalhe | ios |  |  |  |  | pendente |
 | C02 A cópia da família mantém a fonte | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E10 | passou |
 | C02 A cópia da família mantém a fonte | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E10 | passou |
 | C02 A cópia da família mantém a fonte | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E7 | passou |
 | C02 A cópia da família mantém a fonte | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E7 | passou |
-| C02 A cópia da família mantém a fonte | ios |  |  |  |  | pendente |
 | C03 Alérgenos que a fonte não informa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E10 | passou |
 | C03 Alérgenos que a fonte não informa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E10 | passou |
 | C03 Alérgenos que a fonte não informa | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-020.test.tsx` | Local (Vitest) | E7 | passou |
 | C03 Alérgenos que a fonte não informa | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E7 | passou |
-| C03 Alérgenos que a fonte não informa | ios |  |  |  |  | pendente |
 | C04 Alimento genérico antes do produto de marca | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-020.test.ts` | Local (Vitest) | E10 | passou |
 | C04 Alimento genérico antes do produto de marca | web | E2E | `codigo/e2e-web/journeys/02-alimentacao/19-produto-de-marca.spec.mjs` | dev (Playwright) | E7 | passou |
 | C04 Alimento genérico antes do produto de marca | and | N/A | N/A — a ordem da busca é do serviço; a tela mostra a ordem que recebe | — | — | — |
@@ -98,6 +95,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Fonte do produto no detalhe | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento020Test.kt` | Local (JVM, Gradle) | E9 | passou |
 | C02 A cópia da família mantém a fonte | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento020Test.kt` | Local (JVM, Gradle) | E9 | passou |
 | C03 Alérgenos que a fonte não informa | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento020Test.kt` | Local (JVM, Gradle) | E9 | passou |
+| C01 Fonte do produto no detalhe | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento020Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C02 A cópia da família mantém a fonte | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento020Tests.swift` | Local (swift test, macOS) | E11 | passou |
+| C03 Alérgenos que a fonte não informa | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento020Tests.swift` | Local (swift test, macOS) | E11 | passou |
 
 ## 2. Execuções
 
@@ -115,6 +115,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E8 | 2026-12-25 | `6c9cb8670` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#744, rodada r27 (DEC-1953): testes deste RF no `servico-alimentacao` (13 no command-side e 14 no query-side) e no módulo `foods` do web-app (7). O código não mudou: o dígito verificador e a falta do selo de dieta já eram assim |
 | E9 | 2026-12-25 | `4471873b2` | Local (JVM, Gradle) | passou | branch `claude/project-thread-qha5fg` (PR dos produtos de marca no Android); suíte `app-android/unit-jvm` do 02 e capturas do roteiro; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 | E10 | 2026-12-25 | `3ce1a9a66` | Local (Vitest) | passou | branch `claude/project-thread-u0ky2k` (PR das porções do composto no serviço, RF-ALI-ALIMENTO-021): os contratos do composto ganharam o campo opcional `servings`; command-side (430) e query-side (346) do `servico-alimentacao` |
+| E11 | 2026-12-25 | `f153428ee` | Local (swift test, macOS) | passou | PR dos alimentos no iPhone (branch `claude/project-thread-ys3azg`); pacotes `Foods` 227 de 227 do app-ios |
 
 ## 3. RNF verificados junto
 
