@@ -1,3 +1,4 @@
+import Accessibility
 import Foundation
 import MFPNavigation
 import Observation
@@ -811,8 +812,104 @@ public final class SessionModel {
     public func logCurrentSet(_ value: LoggedSet? = nil) {
         let t = now
         mutate { SessionRules.logCurrentSet(&$0, value: value, at: t) }
-        // A última série do treino leva à última página, o resumo (RF-SAU-EXECUCAO-007 C01).
+        finishIfComplete()
+    }
+
+    /// A última série do treino leva à última página, o resumo (RF-SAU-EXECUCAO-007 C01).
+    private func finishIfComplete() {
         if let s = session, !s.exercises.isEmpty, s.exercises.allSatisfy({ $0.skipped || $0.isComplete }) { finish() }
+    }
+
+    // MARK: Relógio da série (RF-SAU-EXECUCAO-016, RN-SAU-EXECUCAO-017)
+
+    public enum ClockStart: Equatable, Sendable {
+        case started, invalidTime
+        /// Another exercise is being timed: only one clock runs at a time.
+        case otherRunning(name: String, exercise: Int)
+    }
+
+    /// What the signals and the screen reader get; the tests listen here.
+    var signal: @MainActor (SetTimerCue) -> Void = { RestSound.signal($0) }
+    var announce: @MainActor (String) -> Void = { AccessibilityNotification.Announcement($0).post() }
+    private var sounded: SetTimerCue?
+    private var said: String?
+
+    /// The clock at this moment, when it is the one of the exercise on screen.
+    public var clock: SetTimerReading? {
+        guard let s = session, let t = s.timer, t.exercise == s.currentIndex else { return nil }
+        return SetTimerRules.read(t, at: now)
+    }
+
+    /// "Iniciar contagem" and "Iniciar cronômetro". A time typed and not logged is the target the person wants now.
+    @discardableResult
+    public func startClock() -> ClockStart {
+        guard let s = session, let e = s.current else { return .invalidTime }
+        if let t = s.timer, t.exercise != s.currentIndex, s.exercises.indices.contains(t.exercise) {
+            return .otherRunning(name: s.exercises[t.exercise].exercise.name(flow.language), exercise: t.exercise)
+        }
+        let target = typedValue?.durationSeconds
+        // A stopwatch may start without a target, never with one that cannot be read.
+        if target == nil, !e.exercise.usesStopwatch || typed { return .invalidTime }
+        let t = now, sides = BaseExerciseCatalog.perSide.contains(e.exercise.id)
+        mutate { SetTimerRules.start(&$0, targetSeconds: target, perSide: sides, at: t) }
+        fieldsOf = nil
+        syncFields()
+        tick()
+        return .started
+    }
+
+    /// The main button while the clock runs: starts now, changes sides, or stops and logs.
+    public func nextOfClock() {
+        guard let r = clockReading else { return }
+        let t = now
+        if r.timer.phase != .run {
+            mutate { SetTimerRules.skipPrepare(&$0, at: t) }
+        } else if r.timer.onFirstSide {
+            mutate { SetTimerRules.endFirstSide(&$0, at: t) }
+        } else {
+            mutate { SetTimerRules.log(&$0, seconds: r.secondsToLog, at: t) }
+            logged()
+            return
+        }
+        tick()
+    }
+
+    /// The action of the Live Activity. It says what the clock was doing when it was last drawn, so with the side changed
+    /// since then, or still taking position, it does nothing.
+    public func nextOfClockOutside() {
+        guard let shown = session?.timer, let r = clockReading, r.timer.phase == .run, r.timer.firstSide == shown.firstSide else { tick(); return }
+        nextOfClock()
+    }
+
+    public func toggleClock() { let t = now; mutate { SetTimerRules.toggle(&$0, at: t) }; tick() }
+    /// "Cancelar": nothing is logged and the set goes back to its target.
+    public func cancelClock() { mutate { $0.timer = nil }; said = nil; sounded = nil }
+
+    private var clockReading: SetTimerReading? { session?.timer.map { SetTimerRules.read($0, at: now) } }
+
+    private func logged() {
+        said = nil; sounded = nil
+        Task { await askPermissionIfNeeded() }
+        finishIfComplete()
+    }
+
+    /// Follows the clock while the session is on screen: sounds each signal once, says the news and logs the set of a
+    /// countdown that got to zero, also when that was with the app closed.
+    public func tick() {
+        guard let s = session, let t = s.timer, s.exercises.indices.contains(t.exercise), !closed else { return }
+        let time = now, r = SetTimerRules.read(t, at: time), cue = SetTimerRules.cue(t, at: time)
+        if let cue, cue != sounded { signal(cue) }
+        sounded = cue
+        if let f = r.finished {
+            announce(T.sessionSetTimeUpNotification(t.set + 1, s.exercises[t.exercise].exercise.name(flow.language)))
+            mutate(activity: false) { SetTimerRules.log(&$0, seconds: f.seconds, at: f.at) }
+            logged()
+            return
+        }
+        // The new phase is kept, so the store and the Live Activity follow it.
+        if r.timer != t { mutate(activity: false) { $0.timer = r.timer } }
+        let news = SetClockText.announcement(r)
+        if news != said { said = news; announce(news) }
     }
 
     // MARK: Campos da série atual (RF-SAU-EXECUCAO-002, RN-SAU-EXECUCAO-004)
@@ -835,7 +932,8 @@ public final class SessionModel {
         // Trocar o exercício mantém o id dele na sessão, então a chave leva também o exercício da biblioteca.
         let key = "\(e.id)#\(e.exercise.id)#\(i)"
         let v = e.sets[i].value
-        let load = v.loadKg.map(Fmt.loadField) ?? "", reps = v.reps.map(String.init) ?? ""
+        let load = v.loadKg.map(Fmt.loadField) ?? ""
+        let reps = e.exercise.logType.hasDuration ? v.durationSeconds.map(Fmt.setTime) ?? "" : v.reps.map(String.init) ?? ""
         let same = key == fieldsOf
         fieldsOf = key
         if !same || loadText == shown.0 { loadText = load; shown.0 = load }
@@ -857,7 +955,11 @@ public final class SessionModel {
     public var typedValue: LoggedSet? {
         guard let e = session?.current, let i = e.currentSetIndex else { return nil }
         var v = e.sets[i].value
-        if e.exercise.logType.hasDuration { return v }
+        if e.exercise.logType.hasDuration {
+            guard let time = Fmt.parseSetTime(repsText) else { return nil }
+            v.durationSeconds = time
+            return v
+        }
         if e.exercise.logType.hasLoad {
             // Sem digitar, fica a carga guardada: em lb, reler o texto mudaria 14 kg para 14,02 e daria um recorde falso.
             if v.loadKg == nil || loadText != shown.0 {

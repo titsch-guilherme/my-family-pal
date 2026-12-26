@@ -67,6 +67,28 @@ struct World {
         return await withHistories(try await uc.start(workout: w, member: target, viewer: viewer(), freeName: "Treino livre", replacing: replacing))
     }
 
+    /// "Cardio e core" of the prototype: Corrida (1 × 20:00), Prancha (3 × 30 s) and Prancha lateral (2 × 30 s, one side at a
+    /// time), with `current` on screen and the exercises before it done.
+    func cardio(current: Int, elapsed: TimeInterval = 0) async throws -> WorkoutSession {
+        func item(_ id: String, _ sets: Int, _ seconds: Int) -> WorkoutItem {
+            WorkoutItem(id: "cc-\(id)", exercise: ex(id), sets: Array(repeating: SetTarget(durationSeconds: seconds), count: sets), restSeconds: 60)
+        }
+        let workout = Workout(id: "w-cardio-core", memberId: World.g, name: "Cardio e core", manualMinutes: 30,
+                              items: [item("running", 1, 1200), item("plank", 3, 30), item("side-bridge", 2, 30)])
+        clock.advance(-elapsed)
+        var s = try await uc.start(workout: workout, member: member(World.g), viewer: viewer(), freeName: "Treino livre", replacing: false)
+        clock.advance(elapsed)
+        for (e, last) in [[1270], [30, 28, 25], [25, 20]].enumerated() {
+            s.exercises[e].history = [ExerciseHistoryEntry(sessionId: "h-0", date: at(12, 2), workoutName: workout.name, sets: last.map { LoggedSet(durationSeconds: $0) })]
+            s.exercises[e].historyRead = true
+            for i in s.exercises[e].sets.indices where e < current { SessionRules.logSet(&s, exercise: e, set: i, at: clock.now) }
+        }
+        s.rest = nil
+        s.currentIndex = current
+        await store.save(s)
+        return s
+    }
+
     /// A sessão como a tela a deixa quando os históricos chegam.
     func withHistories(_ started: WorkoutSession) async -> WorkoutSession {
         var s = started

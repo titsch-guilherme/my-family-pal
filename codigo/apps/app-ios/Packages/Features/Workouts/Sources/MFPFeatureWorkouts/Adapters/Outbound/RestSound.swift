@@ -17,6 +17,15 @@ import AVFoundation
         #endif
     }
 
+    /// The signals of the clock of a set are the ones of the rest (RN-SAU-EXECUCAO-017).
+    static func signal(_ cue: SetTimerCue) {
+        switch cue {
+        case .lastSeconds: play()
+        case .switchSides, .end: vibrate()
+        case .target: play(); vibrate()
+        }
+    }
+
     static func play(bundle: Bundle = .main) {
         #if os(iOS)
         guard let url = bundle.url(forResource: "rest-countdown", withExtension: "wav") else { return }

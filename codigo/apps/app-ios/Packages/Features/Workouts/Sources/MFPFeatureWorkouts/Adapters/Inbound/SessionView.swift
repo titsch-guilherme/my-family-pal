@@ -41,6 +41,13 @@ public struct SessionView: View {
             #endif
             await model.loadMembers()
         }
+        // Four times a second, for the signals and the end of the clock of the set not to be late.
+        .task(id: model.session?.timer != nil) {
+            while model.session?.timer != nil, !Task.isCancelled {
+                model.tick()
+                try? await Task.sleep(for: .milliseconds(250))
+            }
+        }
         .onChange(of: scenePhase) { _, phase in if phase == .active { Task { await model.becameActive() } } }
         .onChange(of: model.session, initial: true) { _, _ in model.syncFields() }
         // Fechar o teclado com a série atual preenchida registra a série (RN-SAU-EXECUCAO-004).
@@ -257,9 +264,16 @@ public struct SessionView: View {
         return a
     }
 
+    private static func perSide(_ e: SessionExercise) -> Bool { BaseExerciseCatalog.perSide.contains(e.exercise.id) }
+
     private func meta(_ e: SessionExercise) -> String {
         let x = e.exercise
         let muscles = Fmt.capitalizedFirst((x.primary + x.secondary).prefix(2).map { MuscleNames.name($0).lowercased(with: Fmt.locale) }.joined(separator: ", "))
+        if x.logType.hasDuration {
+            let last = e.history.max { $0.date < $1.date }?.sets.compactMap(\.durationSeconds).max()
+            return [muscles, MuscleNames.name(x.equipment).lowercased(with: Fmt.locale), Self.perSide(e) ? T.healthPerSide : "",
+                    last.map { T.sessionLastTime(Fmt.setTime($0)) } ?? ""].filter { !$0.isEmpty }.joined(separator: " · ")
+        }
         let orm: String = x.logType.hasLoad
             ? (e.history.max { $0.date < $1.date }?.bestOneRepMax).map { T.sessionLastEstimated1rm(Fmt.kg($0)) } ?? ""
             : T.sessionOneRmNotApplicable
@@ -278,32 +292,35 @@ public struct SessionView: View {
     }
 
     private func table(_ e: SessionExercise, index: Int) -> some View {
-        let load = e.exercise.logType.hasLoad
+        let load = e.exercise.logType.hasLoad, timed = e.exercise.logType.hasDuration
         let current = e.currentSetIndex
+        // The set whose clock runs shows its target and takes no typing: "Cancelar" gives the field back.
+        let clock = model.session?.timer.flatMap { $0.exercise == index ? $0 : nil }
         return VStack(spacing: 0) {
             HStack(spacing: 8) {
                 Text(T.healthColSet).frame(width: 44, alignment: .leading)
                 if load { Text(Fmt.loadUnit).frame(maxWidth: .infinity, alignment: .leading) }
-                Text(e.exercise.logType.hasDuration ? T.summaryDuration : T.healthColReps).frame(maxWidth: .infinity, alignment: .leading)
+                Text(!timed ? T.healthColReps : Self.perSide(e) ? T.sessionTimePerSideColumn : T.sessionTimeColumn).frame(maxWidth: .infinity, alignment: .leading)
                 Color.clear.frame(width: 48, height: 1)
             }
             .font(MfpFont.sans(12, .caption, .medium)).tracking(0.24).foregroundStyle(MfpColor.textSecondary)
             .padding(.horizontal, MfpSpace.s4).frame(minHeight: 32)
             ForEach(Array(e.sets.enumerated()), id: \.offset) { i, set in
                 let state: MfpSetRow.State = set.done ? .done : i == current ? .current : .pending
-                let v = set.value
+                let v = set.value, counting = clock?.set == i
+                let seconds = counting ? clock?.targetSeconds : v.durationSeconds
                 MfpSetRow(index: i + 1, state: state,
                          load: load ? v.loadKg.map(Fmt.load) ?? "" : nil,
-                         reps: v.durationSeconds.map { Fmt.clock($0) } ?? v.reps.map(String.init) ?? "",
+                         reps: seconds.map(Fmt.setTime) ?? v.reps.map(String.init) ?? "",
                          hint: state == .current && load && e.exercise.equipment == .dumbbellPair ? T.healthPerDumbbell : nil,
                          recordLabel: set.record ? T.healthRecordBadge : nil,
-                         checkLabel: state == .done ? T.sessionColDone : state == .current ? T.sessionLogSetN(i + 1) : T.healthSetN(i + 1),
-                         loadLabel: T.healthWeightOfSet(i + 1), repsLabel: T.healthRepsOfSet(i + 1),
-                         editor: state == .current && !e.exercise.logType.hasDuration && index == model.session?.currentIndex
-                            ? .init(load: load ? $model.loadText : nil, reps: $model.repsText, focus: $field,
+                         checkLabel: state == .done ? T.sessionColDone : state == .current && !counting ? T.sessionLogSetN(i + 1) : T.healthSetN(i + 1),
+                         loadLabel: T.healthWeightOfSet(i + 1), repsLabel: timed ? T.sessionTimeOfSet(i + 1) : T.healthRepsOfSet(i + 1),
+                         editor: state == .current && !counting && index == model.session?.currentIndex
+                            ? .init(load: load ? $model.loadText : nil, reps: $model.repsText, focus: $field, time: timed,
                                     submitLabel: T.sessionLogSet, onSubmit: logTyped)
                             : nil,
-                         onCheck: { if state == .current && index == model.session?.currentIndex { logTyped() } else { logged(index, i) } })
+                         onCheck: counting ? nil : { if state == .current && index == model.session?.currentIndex { logTyped() } else { logged(index, i) } })
             }
             // "Adicionar série" e, ao lado, "Remover série" quando há uma série por fazer que pode sair (RF-SAU-EXECUCAO-003).
             HStack(spacing: 0) {
@@ -328,6 +345,9 @@ public struct SessionView: View {
             // Já registrada: fechar o teclado agora não registra de novo.
             field = nil
             Task { await model.askPermissionIfNeeded() }
+        } else if model.session?.current?.exercise.logType.hasDuration == true {
+            field = .reps
+            snackbar.show(MfpSnackbarMessage(T.sessionTimeInvalid, error: true))
         } else if wasFocused || model.loadText.isEmpty || model.repsText.isEmpty {
             field = model.session?.current?.exercise.logType.hasLoad == true && MfpSetFieldText.empty(model.loadText) ? .load : .reps
         }
@@ -366,7 +386,32 @@ public struct SessionView: View {
         .accessibilityLabel(T.sessionExercises)
     }
 
-    // MARK: Descanso e dock
+    // MARK: Descanso, relógio da série e dock
+
+    private func startClock() {
+        switch model.startClock() {
+        case .started: snackbar.dismiss()
+        case .invalidTime: snackbar.show(MfpSnackbarMessage(T.sessionTimeInvalid, error: true))
+        case .otherRunning(let name, let exercise):
+            snackbar.show(MfpSnackbarMessage(T.sessionOtherTimerRunning(name), actionLabel: T.sessionGoToExercise(name))) { model.go(to: exercise) }
+        }
+    }
+
+    /// The panel reads the time by itself: the digits change with the clock, not with the second of the screen.
+    private func clockPanel(_ e: SessionExercise) -> some View {
+        TimelineView(.periodic(from: .now, by: 0.25)) { _ in
+            if let r = model.clock {
+                let text = SetClockText(r, exercise: e.exercise.name(Fmt.language), sets: e.sets.count)
+                let paused = r.timer.isPaused, counting = r.timer.phase == .run
+                MfpSetTimer(title: text.title, time: text.time, meta: text.meta, progress: r.fraction, preparing: !counting, paused: paused,
+                            targetReached: r.targetReached && !paused, accessibilityText: text.spoken,
+                            // Taking position is too short to pause; the pause of the workout may still catch it there.
+                            pause: paused ? .init(text: T.sessionResume, label: T.sessionResume, icon: HealthGlyph.play) { model.toggleClock() }
+                                : counting ? .init(text: T.sessionPause, label: T.sessionPause, icon: HealthGlyph.pause) { model.toggleClock() } : nil,
+                            cancel: .init(text: T.commonCancel, label: T.commonCancel, icon: HealthGlyph.close) { model.cancelClock() })
+            }
+        }
+    }
 
     /// "Pausar" ou "Retomar" o descanso e, depois de ajustar, "Usar {tempo} sempre" (RF-SAU-EXECUCAO-004 e -011).
     private func restActions(_ held: Bool) -> [MfpRestTimer.Adjust] {
@@ -384,7 +429,9 @@ public struct SessionView: View {
     @ViewBuilder private func bottom(_ s: WorkoutSession, regular: Bool) -> some View {
         let resting = s.rest.map { $0.remaining(at: model.now) > 0 } ?? false
         VStack(spacing: 0) {
-            if let r = s.rest, let e = s.current, let i = e.currentSetIndex {
+            if model.clock != nil, let e = s.current {
+                clockPanel(e)
+            } else if let r = s.rest, let e = s.current, let i = e.currentSetIndex {
                 let target = setTarget(e.sets[i].value, e)
                 let remaining = r.remaining(at: model.now)
                 let held = r.isPaused && remaining > 0
@@ -408,31 +455,28 @@ public struct SessionView: View {
                     .frame(width: 56, height: 56)
                     .accessibilityLabel(T.exercisesSwapTitle)
                 Group {
-                    if resting {
+                    if let r = model.clock {
+                        MfpButton(SetClockText.action(r), large: true) { model.nextOfClock() }
+                    } else if resting {
                         MfpButton(T.sessionSkipRest, variant: .secondary, large: true) { model.skipRest() }
                     } else if s.current == nil {
                         MfpButton(T.workoutsAddExercise, large: true) { onLibrary(.addToSession) }
+                    } else if let e = s.current, e.exercise.logType.hasDuration, e.currentSetIndex != nil, field == nil {
+                        MfpButton(e.exercise.usesStopwatch ? T.sessionStartStopwatch : T.sessionStartCountdown, large: true) { startClock() }
                     } else {
-                        MfpButton(T.sessionLogSet, large: true) {
-                            if s.current?.exercise.logType.hasDuration == true {
-                                model.logCurrentSet()
-                                Task { await model.askPermissionIfNeeded() }
-                            } else {
-                                logTyped()
-                            }
-                        }
+                        MfpButton(T.sessionLogSet, large: true) { logTyped() }
                     }
                 }
                 .frame(minWidth: regular ? 280 : nil, maxWidth: regular ? 280 : .infinity)
             }
             .padding(.horizontal, MfpSpace.s4).padding(.top, 12).padding(.bottom, 16)
             .background(MfpColor.bgApp)
-            .overlay(alignment: .top) { if s.rest == nil { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) } }
+            .overlay(alignment: .top) { if s.rest == nil, model.clock == nil { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) } }
         }
     }
 
     private func setTarget(_ v: LoggedSet, _ e: SessionExercise) -> String {
-        if let d = v.durationSeconds { return Fmt.clock(d) }
+        if let d = v.durationSeconds { return Fmt.setTime(d) }
         let reps = v.reps.map(String.init) ?? "–"
         guard e.exercise.logType.hasLoad, let l = v.loadKg else { return reps }
         return T.healthSetWeightReps(Fmt.kg(l), reps)
