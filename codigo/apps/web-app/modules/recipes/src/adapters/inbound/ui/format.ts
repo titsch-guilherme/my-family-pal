@@ -3,6 +3,7 @@
 import { uiLocale } from '@mfp/web-navigation';
 import { groupsOfMeals, type MealGroup, type Meal, type Measure, type RecipeIngredient } from '../../../domain/recipe.ts';
 import { ALLERGENS, MEASURE_KINDS, NUTRIENTS, RESTRICTIONS, UNIVERSAL_MEASURES } from '../../../domain/reference-names.generated.ts';
+import { pluralOf, takesPlural } from './measure-plural.ts';
 import { t } from './texts.ts';
 import { foodSystem, foodUnitLabel, plainMeasureBase, plainMeasureName, shownAmount } from './food-units.ts';
 
@@ -38,25 +39,6 @@ export function prepText(minutes: number): string {
   return m === 0 ? t.recipes.hours(String(h)) : t.recipes.hoursMinutes(String(h), String(m));
 }
 
-/** Plural of a measure in the UI language ("fatia" → "fatias", "porção" → "porções"), as in the diary and the menu (DIV-2034). */
-function plural(name: string): string {
-  const [first = '', ...rest] = name.split(' ');
-  if (lang() === 'en-US') return /^(small|medium|large|custom)$|s$/.test(name) || (rest.length > 0 && !/^(fluid ounce|standard serving)$/.test(name)) ? name : `${name}s`;
-  // "colheres de sopa", "porções padrão": the first word takes the plural; in "onças fluidas" the adjective agrees.
-  if (rest[0] === 'de' || rest[0] === 'padrão') return [plural(first), ...rest].join(' ');
-  if (rest[0] === 'fluida') return `${plural(first)} fluidas`;
-  if (rest.length > 0 || /s$/.test(name)) return name;
-  if (/ão$/.test(name)) return name.replace(/ão$/, 'ões');
-  if (/[rz]$/.test(name)) return `${name}es`;
-  return /l$/.test(name) ? name.replace(/l$/, 'is') : `${name}s`;
-}
-
-/**
- * A name the family made up takes the plural when it is a whole word ("3 escumadeiras", RF-ALI-DIARIO-006 C05); an
- * abbreviation ("un") or a phrase ("pote da vó") stays as written (DIV-2035).
- */
-const wholeWord = (name: string) => (lang() === 'en-US' ? /^\p{L}{4,}$/u : /^\p{L}{3,}[aeiouáéíóúrzl]$/iu).test(name);
-
 /** Name of a measure in a line: "g", "mL", "xícara", "colheres de sopa"; universal ones by their catalog name. */
 export function measureLabel(measureName: string | undefined, quantity: number): string {
   if (!measureName) return '';
@@ -68,7 +50,7 @@ export function measureLabel(measureName: string | undefined, quantity: number):
   const kind = MEASURE_KINDS.find((k) => k.id === measureName);
   const name = universal ? lower(universal[lang()]) : kind ? lower(kind[lang()]) : measureName;
   const known = [...UNIVERSAL_MEASURES, ...MEASURE_KINDS].some((m) => lower(m[lang()]) === lower(name));
-  return many && (known || wholeWord(name)) ? plural(name) : name;
+  return many && (known || takesPlural(name, lang())) ? pluralOf(name, lang()) : name;
 }
 
 /** A food amount kept in g or mL, in the unit of the preferences: "185 g", or "6,5 oz" in US (RN-ALI-ALIMENTO-011). */
