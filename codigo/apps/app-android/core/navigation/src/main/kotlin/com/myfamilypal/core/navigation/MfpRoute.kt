@@ -146,7 +146,11 @@ sealed interface MfpRoute : NavKey {
     @Serializable data class MemberGoals(val memberId: String) : MfpRoute
     @Serializable data class GoalDetail(val goalId: String, val memberId: String? = null) : MfpRoute
     @Serializable data class MeasureDetail(val measureId: String, val memberId: String? = null) : MfpRoute
-    @Serializable data class BodyAssessment(val memberId: String? = null) : MfpRoute
+    /**
+     * `attempt`: how many assessments of the member were saved before this one. A saved assessment still open in the
+     * stack is then another screen, and "Registrar medida" does not bring it back (DIV-1974).
+     */
+    @Serializable data class BodyAssessment(val memberId: String? = null, val attempt: Int = 0) : MfpRoute
 
     /** Personalizar navegação (RF-APP-NAV-010), em Família junto das preferências do perfil. */
     @Serializable data object NavigationSettings : MfpRoute
