@@ -109,4 +109,17 @@ import Testing
         #expect(DiaryFmt.quantityText(1.5, "cup") == "1,5 xícara")
         #expect(DiaryFmt.quantityText(2, "pote da vó") == "2 pote da vó")
     }
+
+    @Test("[RF-ALI-ALIMENTO-010] o plural das medidas do Diário nos dois idiomas (DIV-2033)")
+    func measuresInBothLanguages() {
+        T.portuguese = true
+        #expect(DiaryFmt.quantityText(2, "fluid-ounce") == "2 onças fluidas")
+        #expect(DiaryFmt.quantityText(2, "slice") == "2 fatias")
+        #expect(DiaryFmt.quantityText(2, "un") == "2 un")
+        T.portuguese = false
+        defer { T.portuguese = true }
+        #expect(DiaryFmt.quantityText(2, "fluid-ounce") == "2 fluid ounces")
+        #expect(DiaryFmt.quantityText(2, "large") == "2 large")
+        #expect(DiaryFmt.quantityText(1.5, "tablespoon") == "1.5 tablespoons")
+    }
 }

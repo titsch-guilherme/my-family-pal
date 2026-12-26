@@ -64,28 +64,12 @@ enum RFmt {
         return m == 0 ? T.recipesHours(String(h)) : T.recipesHoursMinutes(String(h), String(m))
     }
 
-    private static func plural(_ name: String) -> String {
-        guard pt else { return name.hasSuffix("s") ? name : name + "s" }
-        if let last = name.lowercased().last {
-            if "aeiouáéíóú".contains(last) { return name + "s" }
-            if "rsz".contains(last) { return name + "es" }
-        }
-        return name
-    }
-
     /// Name of a measure in a line: "g", "mL", "xícara", "colheres de sopa"; universal ones by their catalog name.
     static func measureLabel(_ measureName: String?, quantity: Double) -> String {
         guard let measureName, !measureName.isEmpty else { return "" }
-        let universal = NutritionNames.universalMeasures.first { $0.id == measureName }
-        if universal?.id == "gram" { return "g" }
-        if universal?.id == "milliliter" { return "mL" }
-        let kind = NutritionNames.measureKinds.first { $0.id == measureName }
-        let name = universal.map { lower($0.name(pt)) } ?? kind.map { lower($0.name(pt)) } ?? measureName
-        if quantity < 2 { return name }
-        // "colher de sopa" -> "colheres de sopa": the first word takes the plural.
-        var words = name.split(separator: " ").map(String.init)
-        words[0] = plural(words[0])
-        return words.joined(separator: " ")
+        if measureName == "gram" { return "g" }
+        if measureName == "milliliter" { return "mL" }
+        return MeasureText.label(measureName, quantity: quantity, pt: pt)
     }
 
     /// "500 g", "1 xícara · 185 g".

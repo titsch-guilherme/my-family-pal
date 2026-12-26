@@ -45,4 +45,14 @@ import Testing
         #expect(opened.quantity == 1500)
         #expect(opened.ingredient == ingredient)
     }
+
+    @Test("[RF-ALI-RECEITA-008] a medida do ingrediente vai para o plural, e a inventada pela família fica (DIV-2034)")
+    func measuresInThePlural() {
+        T.portuguese = true
+        let label = { (m: String) in RFmt.measureLabel(m, quantity: 2) }
+        #expect(["cup", "tablespoon", "fluid-ounce", "serving", "un"].map(label) == ["xícaras", "colheres de sopa", "onças fluidas", "porções padrão", "un"])
+        T.portuguese = false
+        defer { T.portuguese = true }
+        #expect(["tablespoon", "fluid-ounce", "large"].map(label) == ["tablespoons", "fluid ounces", "large"])
+    }
 }

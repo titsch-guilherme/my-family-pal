@@ -37,7 +37,7 @@ import Testing
         (ShoppingAmount(100, measure: ShoppingMeasure(1, "m", "large")), "1 grande"),
         (ShoppingAmount(100, measure: ShoppingMeasure(2.1, "m", "unit")), "3 unidades"),
         (ShoppingAmount(100, measure: ShoppingMeasure(1.2, "m", "caixinha")), "2 caixinhas"),
-        (ShoppingAmount(100, measure: ShoppingMeasure(2, "m", "serving")), "2 porção padrão"),
+        (ShoppingAmount(100, measure: ShoppingMeasure(2, "m", "serving")), "2 porções padrão"),
     ])
     func roundsUp(_ amount: ShoppingAmount, _ text: String) {
         T.portuguese = true
