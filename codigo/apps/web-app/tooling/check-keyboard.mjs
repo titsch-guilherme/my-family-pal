@@ -1,5 +1,5 @@
 // Real-browser check of the on-screen keyboard, of the sheets (RF-APP-TELA-001, RF-APP-TELA-002) and of the navigation
-// with a larger font (RF-APP-NAV-004), and of the macro legend in narrow columns: layout and touch gestures, which jsdom does not have. Chromium cannot open a phone's keyboard, so `visualViewport` is replaced by one
+// with a larger font (RF-APP-NAV-004): layout and touch gestures, which jsdom does not have. Chromium cannot open a phone's keyboard, so `visualViewport` is replaced by one
 // that shrinks as a phone's does; the touches are real (DevTools protocol).
 //
 //   pnpm --filter "./apps/web-app/**" --parallel dev          (in another terminal)
