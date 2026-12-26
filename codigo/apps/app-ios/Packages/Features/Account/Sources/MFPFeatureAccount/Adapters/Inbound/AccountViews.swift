@@ -94,26 +94,26 @@ struct TermsView: View {
                 } bottom: {
                     MfpButton(A.termsBackToStart, large: true) { Task { await model.backToStart() } }
                 }
-            } else {
+            } else if let changed = model.newVersion {
                 MfpEntryScreen {
                     MfpBrandLogo(A.brand)
                     VStack(alignment: .leading, spacing: 0) {
                         if let name = model.firstName {
-                            Text(A.termsHello(name)).font(MfpFont.label).foregroundStyle(MfpColor.textSecondary)
+                            Text(changed ? A.termsNewHello(name) : A.termsHello(name)).font(MfpFont.label).foregroundStyle(MfpColor.textSecondary)
                         }
                         // mfp-text-h1 28/1.15 (6 pt below the overline) and mfp-text-body 16/1.5 (10 pt below).
-                        Text(A.termsTitle).font(MfpFont.h1).foregroundStyle(MfpColor.textPrimary)
+                        Text(changed ? A.termsNewTitle : A.termsTitle).font(MfpFont.h1).foregroundStyle(MfpColor.textPrimary)
                             .mfpLineHeight(1.15, size: 28, serif: true).padding(.top, 6)
                             .accessibilityAddTraits(.isHeader)
-                        MfpParagraph(A.termsLead, size: 16, lineHeight: 1.5, color: MfpColor.textSecondary).padding(.top, 10)
+                        MfpParagraph(changed ? A.termsNewLead : A.termsLead, size: 16, lineHeight: 1.5, color: MfpColor.textSecondary).padding(.top, 10)
                     }
                     VStack(spacing: 0) {
                         Link(destination: legal.terms) {
-                            MfpListItem(A.termsTerms, meta: A.termsVersion, divided: true, chevron: true) { MfpListItemIcon(path: MfpGlyph.document) }
+                            MfpListItem(A.termsTerms, meta: changed ? A.termsNewVersion : A.termsVersion, divided: true, chevron: true) { MfpListItemIcon(path: MfpGlyph.document) }
                         }
                         MfpListDivider()
                         Link(destination: legal.privacy) {
-                            MfpListItem(A.termsPolicy, meta: A.termsVersion, divided: true, chevron: true) { MfpListItemIcon(path: MfpGlyph.document) }
+                            MfpListItem(A.termsPolicy, meta: changed ? A.termsNewVersion : A.termsVersion, divided: true, chevron: true) { MfpListItemIcon(path: MfpGlyph.document) }
                         }
                     }
                     .mfpDividedList()
@@ -125,10 +125,16 @@ struct TermsView: View {
                         .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderControl, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3])) }
                         .padding(.vertical, 14)
                 } bottom: {
-                    if model.error { MfpBanner(A.termsError, tone: .danger) }
-                    MfpButton(model.busy ? A.termsAccepting : A.termsAccept, busy: model.busy, large: true) { Task { await model.accept() } }
-                    MfpButton(A.termsRefuse, variant: .text) { model.refused = true }
+                    if model.error { MfpBanner(changed ? A.profileError : A.termsError, tone: .danger) }
+                    MfpButton(changed ? A.termsNewAccept : model.busy ? A.termsAccepting : A.termsAccept, busy: model.busy, large: true) { Task { await model.accept() } }
+                    MfpButton(changed ? A.termsNewRefuse : A.termsRefuse, variant: .text) { Task { await model.refuse() } }
+                        .disabled(model.busy)
                 }
+            } else {
+                MfpEntryScreen {
+                    MfpBrandLogo(A.brand)
+                    ProgressView(A.startLoading).frame(maxWidth: .infinity)
+                } bottom: {}
             }
         }
         .task { await model.load() }

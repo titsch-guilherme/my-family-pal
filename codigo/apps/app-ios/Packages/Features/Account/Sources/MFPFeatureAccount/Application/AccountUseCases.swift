@@ -25,15 +25,19 @@ public struct AccountUseCases: Sendable {
     public func start() async throws -> StartDestination { AccountRules.startDestination(try await gateway.getMyContext()) }
     /// RF-IDF-AUTH-011: cria a conta com a versão aceita. The command answers before GetMyContext sees the account,
     /// and "Criar sua família" sent the person back to the terms (manual test of 2026-12-13, B8): wait until the read
-    /// model has the account, then go on anyway, leaving word that the account exists (`NewAccount`).
-    public func acceptTerms() async throws {
-        let accepted = AccountRules.termsInForce((try? await gateway.getMyContext()) ?? nil)
+    /// model has the account, then go on anyway, leaving word that the account exists (`NewAccount`). Answers where the person
+    /// goes next: who already had a family and accepted a new version goes to the home (C03).
+    @discardableResult
+    public func acceptTerms() async throws -> StartDestination {
+        let before = (try? await gateway.getMyContext()) ?? nil
+        let accepted = AccountRules.termsInForce(before)
         try await gateway.registerUserAccount(termsVersion: accepted)
         awaitingRead(true)
         for pause in Self.settleDelays {
-            if let now = try? await gateway.getMyContext(), (now.termsAcceptedVersion ?? accepted) == accepted { awaitingRead(false); return }
+            if let now = try? await gateway.getMyContext(), (now.termsAcceptedVersion ?? accepted) == accepted { awaitingRead(false); break }
             await wait(pause)
         }
+        return AccountRules.afterTerms(before)
     }
     /// RF-IDF-AUTH-010 (pede login recente; o serviço responde `reauthentication-required`).
     public func deleteAccount() async throws { try await gateway.deleteUserAccount() }

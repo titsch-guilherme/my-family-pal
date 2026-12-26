@@ -32,6 +32,24 @@ import MFPFeatureAccountFakes
         await model.load()   // greeting with the first name, as the screen's .task does
         try await Captura.gravar("termos") { TermsView(model: model, legal: legal, navigator: SemNavegacao()) }
     }
+
+    /// Account that accepted an older version (Termos `novaVersao`).
+    @Test("[RF-IDF-AUTH-011] termos-nova-versao")
+    func termosNovaVersao() async throws {
+        let old = AccountContext(userId: "u-guilherme", displayName: "Guilherme Silva", familyName: "Família de Guilherme", memberId: "m-guilherme", termsAcceptedVersion: "terms-0.0+privacy-0.0")
+        let model = TermsModel(useCases: AccountUseCases(gateway: FakeAccountGateway(context: old)), session: FakeSessionProvider())
+        await model.load()
+        try await Captura.gravar("termos-nova-versao") { TermsView(model: model, legal: legal, navigator: SemNavegacao()) }
+    }
+
+    /// "Não aceito" on first access (Termos `recusou`).
+    @Test("[RF-IDF-AUTH-011] termos-recusou")
+    func termosRecusou() async throws {
+        let model = TermsModel(useCases: AccountUseCases(gateway: FakeAccountGateway(context: nil)), session: FakeSessionProvider())
+        await model.load()
+        await model.refuse()
+        try await Captura.gravar("termos-recusou") { TermsView(model: model, legal: legal, navigator: SemNavegacao()) }
+    }
 }
 
 private struct SemNavegacao: Navigator {

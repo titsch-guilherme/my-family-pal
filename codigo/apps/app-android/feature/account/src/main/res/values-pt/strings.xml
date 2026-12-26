@@ -47,6 +47,12 @@
     <string name="terms_refused_body">Sem aceitar os termos, não dá para usar o app. Você pode entrar de novo quando quiser.</string>
     <string name="terms_back_to_start">Voltar ao início</string>
     <string name="terms_error">Não foi possível criar a conta. Verifique a conexão e tente de novo.</string>
+    <string name="terms_new_hello">Olá de novo, %1$s</string>
+    <string name="terms_new_title">Os termos mudaram</string>
+    <string name="terms_new_lead">Atualizamos os Termos de Uso e a Política de Privacidade. Para continuar usando o app, aceite a nova versão.</string>
+    <string name="terms_new_version">Versão 2 · o que mudou está no início</string>
+    <string name="terms_new_accept">Aceitar e continuar</string>
+    <string name="terms_new_refuse">Agora não (sair da conta)</string>
 
     <string name="profile_title">Seu perfil</string>
     <string name="profile_google_account">Conta Google</string>

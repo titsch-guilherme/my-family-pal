@@ -35,10 +35,17 @@ object AccountRules {
     fun startDestination(context: AccountContext?): StartDestination = when {
         context == null -> StartDestination.Terms
         // RN-IDF-AUTH-011: a new version of the terms asks for a new acceptance before continuing.
-        context.termsAcceptedVersion != null && context.termsAcceptedVersion != termsInForce(context) -> StartDestination.Terms
-        context.familyName == null -> StartDestination.CreateFamily
-        else -> StartDestination.Home
+        needsNewAcceptance(context) -> StartDestination.Terms
+        else -> afterTerms(context)
     }
+
+    /** A newer version of the terms is in force than the one the account accepted (RF-IDF-AUTH-011 C03). */
+    fun needsNewAcceptance(context: AccountContext): Boolean =
+        context.termsAcceptedVersion != null && context.termsAcceptedVersion != termsInForce(context)
+
+    /** Where the person goes once the terms in force are accepted. */
+    fun afterTerms(context: AccountContext?): StartDestination =
+        if (context?.familyName == null) StartDestination.CreateFamily else StartDestination.Home
 
     fun firstName(name: String): String = name.trim().split(Regex("\\s+")).firstOrNull().orEmpty()
 }

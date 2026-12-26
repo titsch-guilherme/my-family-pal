@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
@@ -55,7 +56,7 @@ enum class Tamanho(val qualifiers: String) {
 }
 
 /** Um estado de tela do `roteiro-de-captura.json` do módulo 01 (ADR-0044); `toString` cita os RFs. */
-class Caso(val rfs: List<String>, val id: String, val detalhe: Boolean = false, val tocar: String? = null, val montar: () -> @Composable () -> Unit) {
+class Caso(val rfs: List<String>, val id: String, val detalhe: Boolean = false, val tocar: String? = null, val tocarTexto: String? = null, val montar: () -> @Composable () -> Unit) {
     override fun toString() = rfs.joinToString("") { "[$it]" } + " " + id
 }
 
@@ -118,6 +119,10 @@ class AccountScreenshotTest(private val v: Variante) {
             compose.onNodeWithContentDescription(it).performScrollTo().performClick()
             compose.waitForIdle()
         }
+        v.caso.tocarTexto?.let {
+            compose.onNodeWithText(it).performScrollTo().performClick()
+            compose.waitForIdle()
+        }
         captureScreenRoboImage("build/outputs/roborazzi/${v.arquivo}.png")
     }
 
@@ -130,6 +135,15 @@ class AccountScreenshotTest(private val v: Variante) {
             MfpNavGlyphs.destination("saude", "Saúde", MfpNavGlyphs.HEALTH, MfpModule.Saude),
             MfpNavGlyphs.destination("assistente", "Assistente", MfpNavGlyphs.ASSISTANT, MfpModule.Assistente),
             MfpNavGlyphs.destination("familia", "Família", MfpNavGlyphs.FAMILY),
+        )
+
+        /** Account that accepted an older version of the terms (Termos · novaVersao). */
+        private val antiga = AccountContext("u-guilherme", "Guilherme Silva", "Família de Guilherme", "m-guilherme", termsAcceptedVersion = "terms-0.0+privacy-0.0")
+
+        private fun termos(conta: AccountContext?) = TermsViewModel(
+            AccountUseCases(FakeAccountGateway(context = conta)),
+            FakeSessionProvider(Session(userId = "u-guilherme", familyId = null, role = null, displayName = "Guilherme Silva")),
+            config,
         )
 
         private fun contaBloqueada() = BlockedAccountViewModel(FakeSessionProvider(session = null, token = null))
@@ -145,6 +159,8 @@ class AccountScreenshotTest(private val v: Variante) {
             Caso(listOf("RF-IDF-AUTH-011"), "termos") {
                 { TermsRoute(TermsViewModel(AccountUseCases(FakeAccountGateway(context = null)), FakeSessionProvider(Session(userId = "u-nova", familyId = null, role = null, displayName = "Guilherme Silva")), config)) }
             },
+            Caso(listOf("RF-IDF-AUTH-011"), "termos-nova-versao") { { TermsRoute(remember { termos(antiga) }) } },
+            Caso(listOf("RF-IDF-AUTH-011"), "termos-recusou", tocarTexto = "Não aceito") { { TermsRoute(remember { termos(null) }) } },
         )
 
         @JvmStatic

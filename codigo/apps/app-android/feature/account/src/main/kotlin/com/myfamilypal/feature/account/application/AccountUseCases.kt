@@ -24,9 +24,10 @@ class AccountUseCases(
     /**
      * RF-IDF-AUTH-011: cria a conta com a versão aceita. The command answers before GetMyContext sees the account, and
      * "Criar sua família" sent the person back to the terms (manual test of 2026-12-13, B8): wait until the read model
-     * has the account, then go on anyway, leaving word that the account exists ([NewAccount]).
+     * has the account, then go on anyway, leaving word that the account exists ([NewAccount]). Answers where the person goes
+     * next: who already had a family and accepted a new version goes to the home (C03).
      */
-    suspend fun acceptTerms(): MfpResult<Unit> {
+    suspend fun acceptTerms(): MfpResult<StartDestination> {
         val before = (gateway.getMyContext() as? MfpResult.Success)?.value
         val accepted = AccountRules.termsInForce(before)
         val r = gateway.registerUserAccount(accepted)
@@ -41,7 +42,7 @@ class AccountUseCases(
             }
             wait(pause)
         }
-        return r
+        return MfpResult.Success(AccountRules.afterTerms(before))
     }
 
     /** RF-IDF-AUTH-010 (pede login recente; o serviço responde `reauthentication-required`). */

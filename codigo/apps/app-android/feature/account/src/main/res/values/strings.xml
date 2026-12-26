@@ -47,6 +47,12 @@
     <string name="terms_refused_body">You can\'t use the app without accepting the terms. You can sign in again whenever you want.</string>
     <string name="terms_back_to_start">Back to start</string>
     <string name="terms_error">Couldn\'t create the account. Check your connection and try again.</string>
+    <string name="terms_new_hello">Hi again, %1$s</string>
+    <string name="terms_new_title">The terms have changed</string>
+    <string name="terms_new_lead">We updated the Terms of Use and the Privacy Policy. To keep using the app, accept the new version.</string>
+    <string name="terms_new_version">Version 2 · what changed is at the top</string>
+    <string name="terms_new_accept">Accept and continue</string>
+    <string name="terms_new_refuse">Not now (sign out)</string>
 
     <string name="profile_title">Your profile</string>
     <string name="profile_google_account">Google account</string>

@@ -48,6 +48,12 @@ enum A {
     static var termsRefusedBody: String { pick("Sem aceitar os termos, não dá para usar o app. Você pode entrar de novo quando quiser.", "You can't use the app without accepting the terms. You can sign in again whenever you want.") }
     static var termsBackToStart: String { pick("Voltar ao início", "Back to start") }
     static var termsError: String { pick("Não foi possível criar a conta. Verifique a conexão e tente de novo.", "Couldn't create the account. Check your connection and try again.") }
+    static func termsNewHello(_ name: String) -> String { pick("Olá de novo, \(name)", "Hi again, \(name)") }
+    static var termsNewTitle: String { pick("Os termos mudaram", "The terms have changed") }
+    static var termsNewLead: String { pick("Atualizamos os Termos de Uso e a Política de Privacidade. Para continuar usando o app, aceite a nova versão.", "We updated the Terms of Use and the Privacy Policy. To keep using the app, accept the new version.") }
+    static var termsNewVersion: String { pick("Versão 2 · o que mudou está no início", "Version 2 · what changed is at the top") }
+    static var termsNewAccept: String { pick("Aceitar e continuar", "Accept and continue") }
+    static var termsNewRefuse: String { pick("Agora não (sair da conta)", "Not now (sign out)") }
     static var profileTitle: String { pick("Seu perfil", "Your profile") }
     static var profileFamilyNone: String { pick("nenhuma ainda", "none yet") }
     static var profileNoFamily: String { pick("Sem família", "No family") }
