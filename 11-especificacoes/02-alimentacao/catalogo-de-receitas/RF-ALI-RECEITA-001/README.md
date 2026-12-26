@@ -4,14 +4,14 @@ status: gerado
 rf: RF-ALI-RECEITA-001
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-25
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-RECEITA-001 — Listar e buscar receitas da família
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-ALI-RECEITA-001](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario/README.md#rf-ali-receita-001--listar-e-buscar-receitas-da-família) · capacidade `catalogo-de-receitas` · revisão: aprovado em 2026-12-12-r03 · registro de validação: `06-qualidade/validacoes/02-alimentacao/catalogo-de-receitas/RF-ALI-RECEITA-001.md`
+Requisito: [RF-ALI-RECEITA-001](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario/README.md#rf-ali-receita-001--listar-e-buscar-receitas-da-família) · capacidade `catalogo-de-receitas` · revisão: aprovado em 2026-12-25-r27 · registro de validação: `06-qualidade/validacoes/02-alimentacao/catalogo-de-receitas/RF-ALI-RECEITA-001.md`
 
 ## Specs por componente
 

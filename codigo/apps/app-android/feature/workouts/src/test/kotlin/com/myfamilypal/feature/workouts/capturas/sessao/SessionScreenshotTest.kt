@@ -2,6 +2,7 @@ package com.myfamilypal.feature.workouts.capturas.sessao
 
 import android.app.Notification
 import android.content.Context
+import android.os.SystemClock
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.LinearLayout
@@ -333,6 +334,8 @@ class SessionScreenshotTest(private val v: SessionVariant) {
         private fun timerNotification(w: SessionWorld): SessionScreen {
             val ctx = RuntimeEnvironment.getApplication() as Context
             val o = run { AndroidRestAlerts.of(w.timed(0, 12 * 60 + 54L, clock = 12 * 60 + 46L), null) }
+            // The chronometer of the notification reads the clock of the device.
+            SystemClock.setCurrentTimeMillis(w.clock.instant().toEpochMilli())
             AndroidRestAlerts.channels(ctx)
             return shade(ctx, listOf(AndroidRestAlerts.ongoingNotification(ctx, o, w.clock.instant()) to 0xFFF4F2EC.toInt()))
         }
