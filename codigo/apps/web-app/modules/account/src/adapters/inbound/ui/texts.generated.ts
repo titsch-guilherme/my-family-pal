@@ -19,6 +19,12 @@ export const PT_BR = {
     refusedBody: 'Sem aceitar os termos, não dá para usar o app. Você pode entrar de novo quando quiser.',
     backToStart: 'Voltar ao início',
     error: 'Não foi possível criar a conta. Verifique a conexão e tente de novo.',
+    newHello: (name: string) => `Olá de novo, ${name}`,
+    newTitle: 'Os termos mudaram',
+    newLead: 'Atualizamos os Termos de Uso e a Política de Privacidade. Para continuar usando o app, aceite a nova versão.',
+    newVersion: 'Versão 2 · o que mudou está no início',
+    newAccept: 'Aceitar e continuar',
+    newRefuse: 'Agora não (sair da conta)',
   },
   profile: {
     cancel: 'Cancelar',
@@ -42,6 +48,7 @@ export const PT_BR = {
     email: 'E-mail',
     family: 'Família',
     googleAccount: 'Conta Google',
+    passwordAccount: 'E-mail e senha',
   },
   start: {
     retry: 'Tentar de novo',
@@ -76,6 +83,8 @@ export const PT_BR = {
     saving: 'Salvando…',
     changed: 'Senha trocada. Saímos da sua conta nos outros aparelhos.',
     profileItem: 'Trocar senha',
+    lengthOk: 'De 10 a 64 caracteres · tamanho certo',
+    lengthMissing: (count: string) => `De 10 a 64 caracteres · faltam ${count}`,
   },
 };
 
@@ -99,6 +108,12 @@ export const EN_US: Texts = {
     refusedBody: "You can't use the app without accepting the terms. You can sign in again whenever you want.",
     backToStart: 'Back to start',
     error: "Couldn't create the account. Check your connection and try again.",
+    newHello: (name: string) => `Hi again, ${name}`,
+    newTitle: 'The terms have changed',
+    newLead: 'We updated the Terms of Use and the Privacy Policy. To keep using the app, accept the new version.',
+    newVersion: 'Version 2 · what changed is at the top',
+    newAccept: 'Accept and continue',
+    newRefuse: 'Not now (sign out)',
   },
   profile: {
     cancel: 'Cancel',
@@ -122,6 +137,7 @@ export const EN_US: Texts = {
     email: 'Email',
     family: 'Family',
     googleAccount: 'Google account',
+    passwordAccount: 'E-mail and password',
   },
   start: {
     retry: 'Try again',
@@ -156,5 +172,7 @@ export const EN_US: Texts = {
     saving: 'Saving…',
     changed: 'Password changed. We signed you out on your other devices.',
     profileItem: 'Change password',
+    lengthOk: '10 to 64 characters · right length',
+    lengthMissing: (count: string) => `10 to 64 characters · ${count} to go`,
   },
 };

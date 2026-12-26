@@ -281,6 +281,35 @@ class CognitoSessionProviderTest {
     }
 
     @Test
+    fun `(RF-IDF-AUTH-012) a reauthentication refused by the block keeps the session, for the account may be another one (DIV-2143)`() = runTest {
+        var opened = ""
+        val byRedirectStore = MemoryStore(live)
+        val byRedirect = CognitoSessionProvider(config, FakeEndpoint(null), byRedirectStore, { opened = it })
+        val first = async { byRedirect.reauthenticate() }
+        yield()
+        AuthRedirects.deliver("x:/oauth2redirect?error=invalid_request&error_description=${blockedText.replace(' ', '+')}&state=${stateOf(opened)}")
+        assertEquals(SignInOutcome.Failed, first.await())
+
+        val byTokenStore = MemoryStore(live)
+        val byToken = CognitoSessionProvider(config, BlockedEndpoint(), byTokenStore, { opened = it })
+        val second = async { byToken.reauthenticate() }
+        yield()
+        AuthRedirects.deliver("x:/oauth2redirect?code=abc&state=${stateOf(opened)}")
+        assertEquals(SignInOutcome.Failed, second.await())
+
+        for ((provider, store) in listOf(byRedirect to byRedirectStore, byToken to byTokenStore)) {
+            assertTrue(!provider.blocked.value)
+            assertEquals("u-1", provider.session.value?.userId)
+            assertEquals(live, store.value)
+        }
+
+        // The current account is the blocked one: the next service request says so.
+        byRedirect.block()
+        assertTrue(byRedirect.blocked.value)
+        assertNull(byRedirect.session.value)
+    }
+
+    @Test
     fun `(RF-IDF-AUTH-012) C02 a redirect the app did not ask for cannot end the session`() = runTest {
         val provider = CognitoSessionProvider(config, FakeEndpoint(null), MemoryStore(live), {})
         val outcome = async { provider.reauthenticate() }

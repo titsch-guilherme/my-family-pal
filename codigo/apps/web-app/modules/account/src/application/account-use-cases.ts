@@ -32,6 +32,8 @@ export function createAccountUseCases(gateway: AccountGateway, wait: (ms: number
     },
     /** RF-IDF-AUTH-010 (needs a recent sign-in; the service answers `reauthentication-required`). */
     deleteAccount: () => gateway.deleteUserAccount(),
+    /** RF-IDF-SENHA-007 */
+    changePassword: (currentPassword: string, newPassword: string) => gateway.changePassword(currentPassword, newPassword),
   };
 }
 

@@ -1,0 +1,712 @@
+{
+ "formato": "mfp-revisao/1",
+ "modulo": "decisoes",
+ "rodada": "2026-12-26-decisoes-pendentes",
+ "gerado_em": "2026-12-26",
+ "itens": [
+  {
+   "chave": "DEC:DEC-1521",
+   "id": "DEC-1521",
+   "tipo": "decisao",
+   "titulo": "Só adultos mandam foto ao assistente",
+   "hash": "5e7ac66cd3872b6e",
+   "grupo": "O que muda no app"
+  },
+  {
+   "chave": "DEC:DEC-1563",
+   "id": "DEC-1563",
+   "tipo": "decisao",
+   "titulo": "Favoritos da família: os detalhes",
+   "hash": "b9eb950f68137443",
+   "grupo": "O que muda no app"
+  },
+  {
+   "chave": "DEC:DEC-1539",
+   "id": "DEC-1539",
+   "tipo": "decisao",
+   "titulo": "No Android e no iPhone, quem começa o treino pedido na conversa é o app",
+   "hash": "19f37264c77671c9",
+   "grupo": "O que muda no app"
+  },
+  {
+   "chave": "DEC:DEC-1551",
+   "id": "DEC-1551",
+   "tipo": "decisao",
+   "titulo": "O assistente só muda idioma e unidades nas preferências",
+   "hash": "47f070209f523f81",
+   "grupo": "O que muda no app"
+  },
+  {
+   "chave": "DEC:DEC-1530",
+   "id": "DEC-1530",
+   "tipo": "decisao",
+   "titulo": "Desfazer uma série registrada pelo assistente",
+   "hash": "1f5a38dda9f41cec",
+   "grupo": "O que muda no app"
+  },
+  {
+   "chave": "DEC:DEC-1531",
+   "id": "DEC-1531",
+   "tipo": "decisao",
+   "titulo": "Cada pedido ao assistente registra no máximo uma série",
+   "hash": "6333cace3f8dee0b",
+   "grupo": "O que muda no app"
+  },
+  {
+   "chave": "DEC:DEC-1540",
+   "id": "DEC-1540",
+   "tipo": "decisao",
+   "titulo": "Quando a resposta do assistente traz cartão",
+   "hash": "04e3cd8874e7d2bb",
+   "grupo": "O que muda no app"
+  },
+  {
+   "chave": "DEC:DEC-1552",
+   "id": "DEC-1552",
+   "tipo": "decisao",
+   "titulo": "O assistente não troca um convite que ainda vale",
+   "hash": "57e0f111054055c6",
+   "grupo": "O que muda no app"
+  },
+  {
+   "chave": "DEC:DEC-1520",
+   "id": "DEC-1520",
+   "tipo": "decisao",
+   "titulo": "Foto HEIC vira JPEG no aparelho",
+   "hash": "2433f8a68eefb37f",
+   "grupo": "O que muda no app"
+  },
+  {
+   "chave": "DEC:DEC-1522",
+   "id": "DEC-1522",
+   "tipo": "decisao",
+   "titulo": "No computador, o botão de foto abre direto a escolha de arquivo",
+   "hash": "c0f84c198f766c89",
+   "grupo": "O que muda no app"
+  },
+  {
+   "chave": "DEC:DEC-1532",
+   "id": "DEC-1532",
+   "tipo": "decisao",
+   "titulo": "O web lê o treino em andamento direto do serviço de saúde",
+   "hash": "581daac358ed908f",
+   "grupo": "O que muda no app"
+  },
+  {
+   "chave": "DEC:DEC-1550",
+   "id": "DEC-1550",
+   "tipo": "decisao",
+   "titulo": "O app informa de que plataforma vem o pedido ao assistente",
+   "hash": "1ef81dc3edaaf739",
+   "grupo": "O que muda no app"
+  },
+  {
+   "chave": "DEC:DEC-1950",
+   "id": "DEC-1950",
+   "tipo": "decisao",
+   "titulo": "Mudar a meta de um membro atualiza os rascunhos de cardápio",
+   "hash": "6c21884d0bc3d72d",
+   "grupo": "O que muda no app"
+  },
+  {
+   "chave": "DEC:DEC-1951",
+   "id": "DEC-1951",
+   "tipo": "decisao",
+   "titulo": "Meta sugerida aceita gasto em repouso de 500 a 10.000 kcal",
+   "hash": "28bbe8765fe1053a",
+   "grupo": "O que muda no app"
+  },
+  {
+   "chave": "DEC:DEC-1565",
+   "id": "DEC-1565",
+   "tipo": "decisao",
+   "titulo": "O cardápio gerado usa o nome do alimento no idioma do app",
+   "hash": "a98dcb8c2c0b2a11",
+   "grupo": "O que muda no app"
+  },
+  {
+   "chave": "DEC:DEC-1676",
+   "id": "DEC-1676",
+   "tipo": "decisao",
+   "titulo": "Receitas do app: sete escolhas de tela",
+   "hash": "e1945448dbd246c5",
+   "grupo": "O que muda no app"
+  },
+  {
+   "chave": "DEC:DEC-1711",
+   "id": "DEC-1711",
+   "tipo": "decisao",
+   "titulo": "Produtos de marca: como a carga é feita",
+   "hash": "01adc424c066a9e6",
+   "grupo": "O que muda no app"
+  },
+  {
+   "chave": "DEC:DEC-1325",
+   "id": "DEC-1325",
+   "tipo": "decisao",
+   "titulo": "Limite de duração da série sobe junto com o modo de tempo",
+   "hash": "ecebaf4fcddce045",
+   "grupo": "O que muda no app"
+  },
+  {
+   "chave": "DEC:DEC-1490",
+   "id": "DEC-1490",
+   "tipo": "decisao",
+   "titulo": "Exportação dos dados de uma pessoa, montada em partes",
+   "hash": "3bfda43ce99e51cd",
+   "grupo": "Backoffice"
+  },
+  {
+   "chave": "DEC:DEC-1491",
+   "id": "DEC-1491",
+   "tipo": "decisao",
+   "titulo": "O arquivo exportado vale 7 dias, e cada link, 5 minutos",
+   "hash": "84ff5af7387bb613",
+   "grupo": "Backoffice"
+  },
+  {
+   "chave": "DEC:DEC-1482",
+   "id": "DEC-1482",
+   "tipo": "decisao",
+   "titulo": "Quem está bloqueado não exclui a conta nem sai da família pelo app",
+   "hash": "a164bd439fafdb92",
+   "grupo": "Backoffice"
+  },
+  {
+   "chave": "DEC:DEC-1410",
+   "id": "DEC-1410",
+   "tipo": "decisao",
+   "titulo": "Cada módulo decide se o dado sensível está revelado",
+   "hash": "d47d02673349aeec",
+   "grupo": "Backoffice"
+  },
+  {
+   "chave": "DEC:DEC-1412",
+   "id": "DEC-1412",
+   "tipo": "decisao",
+   "titulo": "Excluir uma família ou conta deixa uma marca por 30 dias",
+   "hash": "4077e6e199e96aa2",
+   "grupo": "Backoffice"
+  },
+  {
+   "chave": "DEC:DEC-1413",
+   "id": "DEC-1413",
+   "tipo": "decisao",
+   "titulo": "A linha do tempo confere a marca de exclusão ao gravar",
+   "hash": "3f41e37adbaa2e94",
+   "grupo": "Backoffice"
+  },
+  {
+   "chave": "DEC:DEC-1404",
+   "id": "DEC-1404",
+   "tipo": "decisao",
+   "titulo": "A linha do tempo guarda só o fato",
+   "hash": "1f9d8a5a2751d3ec",
+   "grupo": "Backoffice"
+  },
+  {
+   "chave": "DEC:DEC-1405",
+   "id": "DEC-1405",
+   "tipo": "decisao",
+   "titulo": "Os eventos dizem qual conta agiu",
+   "hash": "3366ef230c554440",
+   "grupo": "Backoffice"
+  },
+  {
+   "chave": "DEC:DEC-1406",
+   "id": "DEC-1406",
+   "tipo": "decisao",
+   "titulo": "As ações da equipe aparecem na linha do tempo",
+   "hash": "f49619b0347f30f2",
+   "grupo": "Backoffice"
+  },
+  {
+   "chave": "DEC:DEC-1407",
+   "id": "DEC-1407",
+   "tipo": "decisao",
+   "titulo": "O login entra na linha do tempo",
+   "hash": "70c43152ca35d5d4",
+   "grupo": "Backoffice"
+  },
+  {
+   "chave": "DEC:DEC-1411",
+   "id": "DEC-1411",
+   "tipo": "decisao",
+   "titulo": "A ficha diz se a conta entra com Google, senha ou os dois",
+   "hash": "50c2a14e175a3186",
+   "grupo": "Backoffice"
+  },
+  {
+   "chave": "DEC:DEC-1446",
+   "id": "DEC-1446",
+   "tipo": "decisao",
+   "titulo": "Fim por data de uma pausa do assistente fica na trilha",
+   "hash": "ad4ef65f48caadf6",
+   "grupo": "Backoffice"
+  },
+  {
+   "chave": "DEC:DEC-1480",
+   "id": "DEC-1480",
+   "tipo": "decisao",
+   "titulo": "Conta bloqueada recebe uma resposta só",
+   "hash": "c465791768accc63",
+   "grupo": "Backoffice"
+  },
+  {
+   "chave": "DEC:DEC-1481",
+   "id": "DEC-1481",
+   "tipo": "decisao",
+   "titulo": "As sessões são encerradas antes de gravar o bloqueio",
+   "hash": "0f23b772dfc5e57d",
+   "grupo": "Backoffice"
+  },
+  {
+   "chave": "DEC:DEC-1483",
+   "id": "DEC-1483",
+   "tipo": "decisao",
+   "titulo": "Administrador bloqueado não conta como administrador ativo",
+   "hash": "d8767eb767fb6a18",
+   "grupo": "Backoffice"
+  },
+  {
+   "chave": "DEC:DEC-1484",
+   "id": "DEC-1484",
+   "tipo": "decisao",
+   "titulo": "Alimentação, saúde e tarefas também recusam quem está bloqueado",
+   "hash": "b749d4bd8afb41b8",
+   "grupo": "Backoffice"
+  },
+  {
+   "chave": "DEC:DEC-1492",
+   "id": "DEC-1492",
+   "tipo": "decisao",
+   "titulo": "O pedido do titular aparece na ficha enquanto o arquivo existe",
+   "hash": "8547aa12bfaadec4",
+   "grupo": "Backoffice"
+  },
+  {
+   "chave": "DEC:DEC-1503",
+   "id": "DEC-1503",
+   "tipo": "decisao",
+   "titulo": "Equipe mexendo no cardápio: aviso sem expor a pessoa",
+   "hash": "febe3cdb7d326f78",
+   "grupo": "Backoffice"
+  },
+  {
+   "chave": "DEC:DEC-1504",
+   "id": "DEC-1504",
+   "tipo": "decisao",
+   "titulo": "Metas e restrições: a trilha diz o campo, nunca o valor",
+   "hash": "039ceadddc187554",
+   "grupo": "Backoffice"
+  },
+  {
+   "chave": "DEC:DEC-1505",
+   "id": "DEC-1505",
+   "tipo": "decisao",
+   "titulo": "O mesmo vale para treinos, plano e objetivos",
+   "hash": "3e1cf5e4d0695b04",
+   "grupo": "Backoffice"
+  },
+  {
+   "chave": "DEC:DEC-1506",
+   "id": "DEC-1506",
+   "tipo": "decisao",
+   "titulo": "Limite de uso por operador",
+   "hash": "0e20391b61c201e0",
+   "grupo": "Backoffice"
+  },
+  {
+   "chave": "DEC:DEC-2042",
+   "id": "DEC-2042",
+   "tipo": "decisao",
+   "titulo": "Resumo do treino pelo assistente, sem jornada no Android e no iPhone",
+   "hash": "6336b68247899e5e",
+   "grupo": "Exceções que ainda estão valendo"
+  },
+  {
+   "chave": "DEC:DEC-2041",
+   "id": "DEC-2041",
+   "tipo": "decisao",
+   "titulo": "PR 729 da alimentação sem repetir todas as jornadas",
+   "hash": "a3d1ec17a8078c6b",
+   "grupo": "Exceções que ainda estão valendo"
+  },
+  {
+   "chave": "DEC:DEC-2048",
+   "id": "DEC-2048",
+   "tipo": "decisao",
+   "titulo": "Uma rodada só no iPhone para os PRs da Saúde",
+   "hash": "aa76ff23719d849a",
+   "grupo": "Exceções que ainda estão valendo"
+  },
+  {
+   "chave": "DEC:DEC-2164",
+   "id": "DEC-2164",
+   "tipo": "decisao",
+   "titulo": "PR 840 entra sem as linhas do Android",
+   "hash": "22be105dc705940d",
+   "grupo": "Exceções que ainda estão valendo"
+  },
+  {
+   "chave": "DEC:DEC-2049",
+   "id": "DEC-2049",
+   "tipo": "decisao",
+   "titulo": "PR 805 entra com seis pendências antigas do iPhone",
+   "hash": "9443225b1d6c5a38",
+   "grupo": "Exceções que ainda estão valendo"
+  },
+  {
+   "chave": "DEC:DEC-2051",
+   "id": "DEC-2051",
+   "tipo": "decisao",
+   "titulo": "PR 804, Início no Android, sem parte das suítes",
+   "hash": "6ccca88d72dc4822",
+   "grupo": "Exceções que ainda estão valendo"
+  },
+  {
+   "chave": "DEC:DEC-2145",
+   "id": "DEC-2145",
+   "tipo": "decisao",
+   "titulo": "PR 837 entra só com o som do descanso",
+   "hash": "c221508600381ead",
+   "grupo": "Exceções que ainda estão valendo"
+  },
+  {
+   "chave": "DEC:DEC-2044",
+   "id": "DEC-2044",
+   "tipo": "decisao",
+   "titulo": "Biblioteca de exercícios no iPhone sem o \"Vídeo da família\"",
+   "hash": "0e24314e7ef2c8b7",
+   "grupo": "Exceções que ainda estão valendo"
+  },
+  {
+   "chave": "DEC:DEC-2111",
+   "id": "DEC-2111",
+   "tipo": "decisao",
+   "titulo": "Nove capturas do iPhone abaixo do exigido no PR 839",
+   "hash": "31a7244a47b097eb",
+   "grupo": "Exceções que ainda estão valendo"
+  },
+  {
+   "chave": "DEC:DEC-2112",
+   "id": "DEC-2112",
+   "tipo": "decisao",
+   "titulo": "Três capturas do \"Registrar treino feito\" no iPhone",
+   "hash": "b779482f8719dfaa",
+   "grupo": "Exceções que ainda estão valendo"
+  },
+  {
+   "chave": "DEC:DEC-2110",
+   "id": "DEC-2110",
+   "tipo": "decisao",
+   "titulo": "Uma captura escura da avaliação corporal no iPhone, com 94,7%",
+   "hash": "e20ef0ab784553ea",
+   "grupo": "Exceções que ainda estão valendo"
+  },
+  {
+   "chave": "DEC:DEC-1988",
+   "id": "DEC-1988",
+   "tipo": "decisao",
+   "titulo": "Uma captura da meta nutricional no iPhone, com 94,7%",
+   "hash": "4c9c12483d200c96",
+   "grupo": "Exceções que ainda estão valendo"
+  },
+  {
+   "chave": "DEC:DEC-1712",
+   "id": "DEC-1712",
+   "tipo": "decisao",
+   "titulo": "Fonte dos produtos de marca adiada no iPhone",
+   "hash": "925ee99a0ad1c74b",
+   "grupo": "Exceções que ainda estão valendo"
+  },
+  {
+   "chave": "DEC:DEC-1257",
+   "id": "DEC-1257",
+   "tipo": "decisao",
+   "titulo": "Tarefas no web em cinco PRs, com as capturas no último",
+   "hash": "14efb7cc78a66df8",
+   "grupo": "Exceções que ainda estão valendo"
+  },
+  {
+   "chave": "DEC:DEC-1258",
+   "id": "DEC-1258",
+   "tipo": "decisao",
+   "titulo": "Testes do calendário não são cobrados nos cinco PRs de Tarefas",
+   "hash": "f9e3246ad75e4c29",
+   "grupo": "Exceções que ainda estão valendo"
+  },
+  {
+   "chave": "DEC:DEC-1698",
+   "id": "DEC-1698",
+   "tipo": "decisao",
+   "titulo": "\"Início sem atalhos\" sem captura nos PRs de Tarefas",
+   "hash": "3d13b06966592c99",
+   "grupo": "Exceções que ainda estão valendo"
+  },
+  {
+   "chave": "DEC:DEC-1661",
+   "id": "DEC-1661",
+   "tipo": "decisao",
+   "titulo": "81 estados do módulo 01 sem captura",
+   "hash": "48491e968f1549f6",
+   "grupo": "Exceções que ainda estão valendo"
+  },
+  {
+   "chave": "DEC:DEC-1662",
+   "id": "DEC-1662",
+   "tipo": "decisao",
+   "titulo": "Nove requisitos do módulo 01 com captura numa tela só",
+   "hash": "9f53f265ff90a584",
+   "grupo": "Exceções que ainda estão valendo"
+  },
+  {
+   "chave": "DEC:DEC-1553",
+   "id": "DEC-1553",
+   "tipo": "decisao",
+   "titulo": "\"Abrir leitor\" sai das capturas do assistente no web",
+   "hash": "ca0e97ef144b67c2",
+   "grupo": "Exceções que ainda estão valendo"
+  },
+  {
+   "chave": "DEC:DEC-1180",
+   "id": "DEC-1180",
+   "tipo": "decisao",
+   "titulo": "PR 485: 17 resultados antigos no portão",
+   "hash": "aa9f8f0e9bb4a481",
+   "grupo": "PRs que já entraram com exceção"
+  },
+  {
+   "chave": "DEC:DEC-1901",
+   "id": "DEC-1901",
+   "tipo": "decisao",
+   "titulo": "PR 671: portão rodado antes da última junção",
+   "hash": "21ff43715f8f0a12",
+   "grupo": "PRs que já entraram com exceção"
+  },
+  {
+   "chave": "DEC:DEC-1730",
+   "id": "DEC-1730",
+   "tipo": "decisao",
+   "titulo": "PR 598: quatro suítes de aparelho por repetir",
+   "hash": "aadcada69509801f",
+   "grupo": "PRs que já entraram com exceção"
+  },
+  {
+   "chave": "DEC:DEC-1713",
+   "id": "DEC-1713",
+   "tipo": "decisao",
+   "titulo": "PR 665: sete suítes nativas sem resultado",
+   "hash": "b89f7cd667b709ef",
+   "grupo": "PRs que já entraram com exceção"
+  },
+  {
+   "chave": "DEC:DEC-1566",
+   "id": "DEC-1566",
+   "tipo": "decisao",
+   "titulo": "PR 638: 27 itens visuais e de Maestro no Android",
+   "hash": "c4e94cf81219393e",
+   "grupo": "PRs que já entraram com exceção"
+  },
+  {
+   "chave": "DEC:DEC-1663",
+   "id": "DEC-1663",
+   "tipo": "decisao",
+   "titulo": "PR 662: conta bloqueada no Android sem o Maestro",
+   "hash": "9ec5865860bfff2f",
+   "grupo": "PRs que já entraram com exceção"
+  },
+  {
+   "chave": "DEC:DEC-1645",
+   "id": "DEC-1645",
+   "tipo": "decisao",
+   "titulo": "PR 542: dois casos de tarefas esperando a edição",
+   "hash": "6499808803256f11",
+   "grupo": "PRs que já entraram com exceção"
+  },
+  {
+   "chave": "DEC:DEC-1327",
+   "id": "DEC-1327",
+   "tipo": "decisao",
+   "titulo": "PR 656: validação do resumo do treino pendente no iPhone",
+   "hash": "d0e0e30782d437e3",
+   "grupo": "PRs que já entraram com exceção"
+  },
+  {
+   "chave": "DEC:DEC-2043",
+   "id": "DEC-2043",
+   "tipo": "decisao",
+   "titulo": "PR 808: o mesmo caso do resumo, ainda sem prova no iPhone",
+   "hash": "c6959b86fd78acb4",
+   "grupo": "PRs que já entraram com exceção"
+  },
+  {
+   "chave": "DEC:DEC-2047",
+   "id": "DEC-2047",
+   "tipo": "decisao",
+   "titulo": "PR 812: meta nutricional do iPhone sem jornada e sem uma captura",
+   "hash": "ca0c5f7f9c3c82f8",
+   "grupo": "PRs que já entraram com exceção"
+  },
+  {
+   "chave": "DEC:DEC-1695",
+   "id": "DEC-1695",
+   "tipo": "decisao",
+   "titulo": "PR 588: suítes de Tarefas e Calendário não se aplicavam",
+   "hash": "11ca435f20cfe6a9",
+   "grupo": "PRs que já entraram com exceção"
+  },
+  {
+   "chave": "DEC:DEC-1697",
+   "id": "DEC-1697",
+   "tipo": "decisao",
+   "titulo": "PR 572: entrou sem esperar outra CI",
+   "hash": "378e0bbaee06f2f3",
+   "grupo": "PRs que já entraram com exceção"
+  },
+  {
+   "chave": "DEC:DEC-1699",
+   "id": "DEC-1699",
+   "tipo": "decisao",
+   "titulo": "PR 624: entrou sem esperar outra CI, com dois conflitos à mão",
+   "hash": "c45873fd006b37da",
+   "grupo": "PRs que já entraram com exceção"
+  },
+  {
+   "chave": "DEC:DEC-1702",
+   "id": "DEC-1702",
+   "tipo": "decisao",
+   "titulo": "PR 632: entrou sem esperar outra CI, com conflito em relatório gerado",
+   "hash": "877191fda42b703e",
+   "grupo": "PRs que já entraram com exceção"
+  },
+  {
+   "chave": "DEC:DEC-2046",
+   "id": "DEC-2046",
+   "tipo": "decisao",
+   "titulo": "Uma rodada de aparelho vale para vários PRs",
+   "hash": "c0054b72405f508d",
+   "grupo": "Regras de CI e de portão"
+  },
+  {
+   "chave": "DEC:DEC-1691",
+   "id": "DEC-1691",
+   "tipo": "decisao",
+   "titulo": "Web e serviços rodam num job só da CI",
+   "hash": "85685405ac7707ad",
+   "grupo": "Regras de CI e de portão"
+  },
+  {
+   "chave": "DEC:DEC-1692",
+   "id": "DEC-1692",
+   "tipo": "decisao",
+   "titulo": "Mais seis suítes também num job só",
+   "hash": "3dc6060bc601a8c0",
+   "grupo": "Regras de CI e de portão"
+  },
+  {
+   "chave": "DEC:DEC-1693",
+   "id": "DEC-1693",
+   "tipo": "decisao",
+   "titulo": "Um merge novo não cancela a CI da main",
+   "hash": "bc2c66909f1e8421",
+   "grupo": "Regras de CI e de portão"
+  },
+  {
+   "chave": "DEC:DEC-1209",
+   "id": "DEC-1209",
+   "tipo": "decisao",
+   "titulo": "Exceção do PR 529 (trilha do backoffice)",
+   "hash": "d20d3834d7003a41",
+   "grupo": "Já encerradas, só para ciência"
+  },
+  {
+   "chave": "DEC:DEC-1341",
+   "id": "DEC-1341",
+   "tipo": "decisao",
+   "titulo": "Exceção do PR 484 (painel do Início)",
+   "hash": "092119f669e3e820",
+   "grupo": "Já encerradas, só para ciência"
+  },
+  {
+   "chave": "DEC:DEC-1701",
+   "id": "DEC-1701",
+   "tipo": "decisao",
+   "titulo": "Receita do app sem ingrediente flexível, esperando as receitas do app",
+   "hash": "3fc4564e0f363c8a",
+   "grupo": "Já encerradas, só para ciência"
+  },
+  {
+   "chave": "DEC:DEC-1720",
+   "id": "DEC-1720",
+   "tipo": "decisao",
+   "titulo": "Exceção visual do PR 620 (alimento composto no Android)",
+   "hash": "8864a02062c678f2",
+   "grupo": "Já encerradas, só para ciência"
+  },
+  {
+   "chave": "DEC:DEC-1961",
+   "id": "DEC-1961",
+   "tipo": "decisao",
+   "titulo": "Exceção visual do PR 708 (diário e alimentos no Android)",
+   "hash": "7d2eb1abbbf4f42c",
+   "grupo": "Já encerradas, só para ciência"
+  },
+  {
+   "chave": "DEC:DEC-2045",
+   "id": "DEC-2045",
+   "tipo": "decisao",
+   "titulo": "Exceção dos filtros da biblioteca no iPhone",
+   "hash": "bd16e3cc16941f40",
+   "grupo": "Já encerradas, só para ciência"
+  },
+  {
+   "chave": "DEC:DEC-2094",
+   "id": "DEC-2094",
+   "tipo": "decisao",
+   "titulo": "Troca com séries já feitas adiada no Android",
+   "hash": "46343a2181bcf8f5",
+   "grupo": "Já encerradas, só para ciência"
+  },
+  {
+   "chave": "DEC:DEC-473",
+   "id": "DEC-473",
+   "tipo": "decisao",
+   "titulo": "Convite recém-criado: o app tenta de novo antes de dizer que não existe",
+   "hash": "635503454c01e89f",
+   "grupo": "Mais antigas, sem a sua confirmação"
+  },
+  {
+   "chave": "DEC:DEC-261",
+   "id": "DEC-261",
+   "tipo": "decisao",
+   "titulo": "Quatro camadas de teste",
+   "hash": "822bc80c9700170a",
+   "grupo": "Mais antigas, sem a sua confirmação"
+  },
+  {
+   "chave": "DEC:DEC-263",
+   "id": "DEC-263",
+   "tipo": "decisao",
+   "titulo": "Cada caso precisa de teste na camada que declara",
+   "hash": "2b7fbc5a01988840",
+   "grupo": "Mais antigas, sem a sua confirmação"
+  },
+  {
+   "chave": "DEC:DEC-930",
+   "id": "DEC-930",
+   "tipo": "decisao",
+   "titulo": "Títulos dos casos de teste iguais aos cenários (rodada r32 da Saúde)",
+   "hash": "229994c8b0f5d928",
+   "grupo": "Mais antigas, sem a sua confirmação"
+  },
+  {
+   "chave": "DEC:DEC-931",
+   "id": "DEC-931",
+   "tipo": "decisao",
+   "titulo": "PR 392 entrou com a suíte E2E da Saúde bloqueada no web",
+   "hash": "477252ba7091623e",
+   "grupo": "Mais antigas, sem a sua confirmação"
+  }
+ ]
+}

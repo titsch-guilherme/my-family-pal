@@ -1481,8 +1481,7 @@
       "pt-BR": "E-mail",
       "destinos": [
         "android:account",
-        "ios:account",
-        "web:shell"
+        "ios:account"
       ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
     },
@@ -1491,8 +1490,7 @@
       "pt-BR": "Senha",
       "destinos": [
         "android:account",
-        "ios:account",
-        "web:shell"
+        "ios:account"
       ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
     },
@@ -1501,8 +1499,7 @@
       "pt-BR": "Entrar com e-mail",
       "destinos": [
         "android:account",
-        "ios:account",
-        "web:shell"
+        "ios:account"
       ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
     },
@@ -1511,8 +1508,7 @@
       "pt-BR": "E-mail ou senha incorretos.",
       "destinos": [
         "android:account",
-        "ios:account",
-        "web:shell"
+        "ios:account"
       ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
     },
@@ -1521,8 +1517,7 @@
       "pt-BR": "Só para contas de teste neste ambiente.",
       "destinos": [
         "android:account",
-        "ios:account",
-        "web:shell"
+        "ios:account"
       ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
     },
@@ -1760,6 +1755,52 @@
       "destinos": [
         "android:account",
         "ios:account",
+        "web:account"
+      ]
+    },
+    "terms.newHello": {
+      "en-US": "Hi again, {name}",
+      "pt-BR": "Olá de novo, {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:account"
+      ]
+    },
+    "terms.newTitle": {
+      "en-US": "The terms have changed",
+      "pt-BR": "Os termos mudaram",
+      "destinos": [
+        "web:account"
+      ]
+    },
+    "terms.newLead": {
+      "en-US": "We updated the Terms of Use and the Privacy Policy. To keep using the app, accept the new version.",
+      "pt-BR": "Atualizamos os Termos de Uso e a Política de Privacidade. Para continuar usando o app, aceite a nova versão.",
+      "destinos": [
+        "web:account"
+      ]
+    },
+    "terms.newVersion": {
+      "en-US": "Version 2 · what changed is at the top",
+      "pt-BR": "Versão 2 · o que mudou está no início",
+      "destinos": [
+        "web:account"
+      ],
+      "nota": "Muda junto com terms.version a cada versão nova publicada dos documentos."
+    },
+    "terms.newAccept": {
+      "en-US": "Accept and continue",
+      "pt-BR": "Aceitar e continuar",
+      "destinos": [
+        "web:account"
+      ]
+    },
+    "terms.newRefuse": {
+      "en-US": "Not now (sign out)",
+      "pt-BR": "Agora não (sair da conta)",
+      "destinos": [
         "web:account"
       ]
     },
@@ -5621,6 +5662,7 @@
         "ios:recipes",
         "web:recipes",
         "android:menu",
+        "android:home",
         "ios:menu",
         "web:menu",
         "web:home"
@@ -5637,6 +5679,7 @@
         "ios:recipes",
         "web:recipes",
         "android:menu",
+        "android:home",
         "ios:menu",
         "web:menu",
         "web:home"
@@ -5653,6 +5696,7 @@
         "ios:recipes",
         "web:recipes",
         "android:menu",
+        "android:home",
         "ios:menu",
         "web:menu",
         "web:home"
@@ -6060,7 +6104,6 @@
         "android:menu",
         "ios:menu",
         "web:menu",
-        "android:home",
         "ios:home",
         "web:home"
       ]
@@ -6141,7 +6184,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.quickCalories": {
@@ -6468,7 +6512,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.scanHint": {
@@ -6495,7 +6540,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.scannerLabel": {
@@ -6513,7 +6559,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.search": {
@@ -6523,6 +6570,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "web:recipes",
         "web:tasks",
         "web:calendar"
       ]
@@ -6536,7 +6584,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.codeNotFoundBody": {
@@ -6545,7 +6594,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.createWithCode": {
@@ -6554,7 +6604,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.searchByName": {
@@ -6563,7 +6614,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.productFound": {
@@ -7174,6 +7226,7 @@
       "pt-BR": "Resumo do dia",
       "destinos": [
         "android:foods",
+        "android:home",
         "ios:foods",
         "web:foods",
         "web:home"
@@ -9560,7 +9613,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ],
       "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
     },
@@ -10347,6 +10401,7 @@
       ],
       "destinos": [
         "android:foods",
+        "android:home",
         "ios:foods",
         "web:foods",
         "web:home"
@@ -13208,7 +13263,6 @@
       "en-US": "Add your first recipe",
       "pt-BR": "Cadastrar a primeira receita",
       "destinos": [
-        "android:home",
         "ios:home"
       ]
     },
@@ -13333,7 +13387,6 @@
       ],
       "nota": "{meal} é o nome da refeição (nutrition.*), sem horário.",
       "destinos": [
-        "android:home",
         "ios:home"
       ]
     },
@@ -13350,7 +13403,6 @@
       "en-US": "Couldn't load the workout",
       "pt-BR": "Não foi possível carregar o treino",
       "destinos": [
-        "android:home",
         "ios:home"
       ]
     },
@@ -13367,7 +13419,6 @@
       "en-US": "Couldn't load the getting started steps",
       "pt-BR": "Não foi possível carregar os primeiros passos",
       "destinos": [
-        "android:home",
         "ios:home"
       ]
     },
@@ -15162,6 +15213,7 @@
       "pt-BR": "Feito. ",
       "destinos": [
         "android:menu",
+        "android:home",
         "ios:menu",
         "web:menu",
         "web:home"
@@ -15668,6 +15720,8 @@
       "destinos": [
         "android:menu",
         "web:menu",
+        "web:foods",
+        "web:recipes",
         "ios:menu"
       ]
     },
@@ -17488,6 +17542,19 @@
         "web:workouts"
       ]
     },
+    "exercises.deleteOnlyExercise": {
+      "en-US": "“{name}” is the only exercise in a workout. Edit or delete that workout first.",
+      "pt-BR": "“{name}” é o único exercício de um treino. Edite ou exclua esse treino antes.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Recusa do serviço (409) ao excluir um exercício da família (RF-SAU-EXERCICIO-004 C04)."
+    },
     "exercises.nameInvalid": {
       "en-US": "Enter a name with 1 to 80 characters.",
       "pt-BR": "Digite um nome de 1 a 80 caracteres.",
@@ -18348,7 +18415,6 @@
         "android:workouts",
         "ios:workouts",
         "web:workouts",
-        "android:home",
         "ios:home",
         "web:home"
       ],
@@ -23906,7 +23972,8 @@
       "destinos": [
         "android:account",
         "ios:account",
-        "web:account"
+        "web:account",
+        "web:shell"
       ]
     },
     "password.changed": {
@@ -23915,7 +23982,8 @@
       "destinos": [
         "android:account",
         "ios:account",
-        "web:account"
+        "web:account",
+        "web:family"
       ]
     },
     "password.profileItem": {
@@ -23924,7 +23992,8 @@
       "destinos": [
         "android:account",
         "ios:account",
-        "web:account"
+        "web:account",
+        "web:family"
       ]
     },
     "password.nameRequired": {
@@ -23959,6 +24028,7 @@
       "pt-BR": "E-mail e senha",
       "destinos": [
         "android:account",
+        "web:account",
         "web:admin-users-families"
       ],
       "nota": "Conta com senha no lugar de \"Conta Google\" (ADR-0071)."
@@ -24004,6 +24074,7 @@
       "destinos": [
         "android:account",
         "ios:account",
+        "web:account",
         "web:shell"
       ]
     },
@@ -24016,6 +24087,7 @@
       "destinos": [
         "android:account",
         "ios:account",
+        "web:account",
         "web:shell"
       ]
     },

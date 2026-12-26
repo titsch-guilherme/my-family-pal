@@ -65,7 +65,9 @@ onFlowComplete:
     visible: "Vínculo pendente"
     timeout: 20000
 - runFlow: ../../subflows/voltar-para-familia.yaml
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 - tapOn: "Receitas"
 - runFlow:
     file: ../../subflows/nova-receita.yaml
@@ -157,7 +159,9 @@ onFlowComplete:
       LINK: ${output.linkLia}
       BOTAO: "Vincular conta"
       AREA: "Alimentação"
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 - tapOn: "Cardápio"
 - extendedWaitUntil:
     visible: "Lista de compras"
@@ -203,7 +207,9 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Alimentação"
     timeout: 30000
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 - tapOn: "Cardápio"
 - extendedWaitUntil:
     visible: "Lista de compras"
@@ -685,7 +691,9 @@ onFlowComplete:
     when:
       visible: "Sair da conta"
     file: ../../subflows/voltar-para-familia.yaml
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 - tapOn: "Cardápio"
 - extendedWaitUntil:
     visible: "Lista de compras"
@@ -712,7 +720,9 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Alimentação"
     timeout: 30000
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 - tapOn: "Cardápio"
 - extendedWaitUntil:
     visible: "Lista de compras"
@@ -738,7 +748,9 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Alimentação"
     timeout: 30000
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 - tapOn: "Cardápio"
 - extendedWaitUntil:
     visible: "Lista de compras"
@@ -772,7 +784,9 @@ onFlowComplete:
     when:
       visible: "Sair da conta"
     file: ../../subflows/voltar-para-familia.yaml
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 - tapOn: "Cardápio"
 - extendedWaitUntil:
     visible: "Lista de compras"

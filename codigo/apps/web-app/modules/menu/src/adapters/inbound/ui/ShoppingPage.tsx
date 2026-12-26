@@ -4,6 +4,7 @@
 
 import { Banner, BannerIcon, Button, EmptyState, IconButton, ListItem, PullToRefresh, Screen, Sheet, Skeleton, SkeletonShape, formatDataTime, isWaitingForNetwork, useDelayedFlag, useOnlineStatus, useSnackbar } from '@mfp/ui';
 import { routes, subscribeMemberPreferences } from '@mfp/web-navigation';
+import { useShoppingListBack } from '@mfp/web-navigation/react';
 import { useRef, useState, useSyncExternalStore, type FocusEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useMenuGateway, useNow } from '../../../di/menu-dependencies.tsx';
@@ -25,6 +26,7 @@ export function ShoppingPage() {
   useSyncExternalStore(subscribeMemberPreferences, unitsChoice, unitsChoice);
   const gateway = useMenuGateway();
   const now = useNow();
+  const back = useShoppingListBack();
   const online = useOnlineStatus();
   const snackbar = useSnackbar();
   const context = useMenuContext();
@@ -75,7 +77,7 @@ export function ShoppingPage() {
   const drag = useListDrag(toBuy.map((i) => i.itemId), move);
 
   const screen = (body: ReactNode) => (
-    <Screen centered gap={4} className="mfp-pane--floating mfp-shopping-page" topBar={<MenuBar title={t.shopping.title} back={routes.menu.root()} />}>
+    <Screen centered gap={4} className="mfp-pane--floating mfp-shopping-page" topBar={<MenuBar title={t.shopping.title} back={back} />}>
       {body}
     </Screen>
   );

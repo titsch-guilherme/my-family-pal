@@ -15,6 +15,8 @@ export interface Config {
   readonly sharedTableName: string | undefined;
   /** Bucket of the photos waiting to be read. `undefined`: no photos in this environment. */
   readonly photoBucket: string | undefined;
+  /** Dependents with an account also send photos. Off unless the environment says so (RN-IA-CONVERSA-024). */
+  readonly dependentPhotos: boolean;
   readonly port: number;
   /** Origin of the CQRS services (`https://<api of the environment>`): the only host the agent calls with the token. */
   readonly apiBaseUrl: string;
@@ -90,6 +92,7 @@ export const loadConfig = (vars: Vars): Config => {
     tableName: vars.TABLE_NAME,
     sharedTableName: vars.SHARED_TABLE_NAME,
     photoBucket: vars.PHOTO_BUCKET || undefined,
+    dependentPhotos: vars.DEPENDENT_PHOTOS === 'true',
     port: Number(vars.PORT ?? 8080),
     apiBaseUrl,
     cognito,

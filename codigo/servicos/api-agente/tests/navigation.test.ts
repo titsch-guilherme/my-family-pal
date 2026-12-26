@@ -1,0 +1,32 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { DESTINATIONS as OF_THE_APP } from '../../../pacotes/web-navigation/src/destinations.ts';
+import { shortcutOptions } from '../../../pacotes/web-navigation/src/shortcuts.ts';
+import { DESTINATIONS, SHORTCUTS, orderAfter, shortcutsAfter, shownOrder, shownShortcuts } from '../src/domain/navigation.ts';
+
+const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
+
+describe('order of the navigation and shortcuts of the Home (UA-APP-NAV, UA-INI-ATALHO)', () => {
+  it('knows the destinations and the shortcuts that dev shows, by the same ids', () => {
+    const hidden = [...(/hiddenModules: \[([^\]]*)\]/.exec(read('../../../infra/envs/dev.ts'))?.[1] ?? '').matchAll(/'([^']+)'/g)].map(([, id]) => id);
+    const shown = OF_THE_APP.filter(({ mounts }) => !mounts.some((mount) => hidden.includes(mount)));
+    expect(Object.keys(DESTINATIONS)).toEqual(shown.map(({ id }) => id));
+    expect(SHORTCUTS).toEqual(shortcutOptions(shown).map(({ id }) => id));
+  });
+
+  it('keeps an id this version does not know, and does not show it', () => {
+    const order = orderAfter(['tasks', 'family'], ['health']);
+    expect(order).toEqual(['health', 'tasks', 'family', 'nutrition', 'assistant']);
+    expect(shownOrder(order)).toEqual(['home', 'health', 'family', 'nutrition', 'assistant']);
+  });
+
+  it('has no default shortcuts with five destinations (RN-INI-ATALHO-003)', () => {
+    expect(shownShortcuts(undefined, orderAfter(null))).toEqual([]);
+    expect(shownShortcuts(['health/goals', 'gone', 'nutrition/menu'], [])).toEqual(['health/goals', 'nutrition/menu']);
+  });
+
+  it('a new shortcut goes last, unless the person says the position', () => {
+    expect(shortcutsAfter(['health/goals'], { add: ['family'] })).toEqual(['health/goals', 'family']);
+    expect(shortcutsAfter(['health/goals'], { add: ['family'], first: ['family', 'assistant'] })).toEqual(['family', 'health/goals']);
+  });
+});
