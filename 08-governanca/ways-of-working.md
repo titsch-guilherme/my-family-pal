@@ -1,9 +1,9 @@
 ---
 id: GOV-WAYS-OF-WORKING
 status: aprovado
-deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-663, DEC-670, DEC-671, DEC-672, DEC-673, DEC-730, DEC-731, DEC-732, DEC-780, DEC-791, DEC-792, DEC-1655, DEC-1696]
+deriva_de: [AGENTS.md, 08-governanca/decisoes-vigentes.md, ADR-0066, ADR-0067, ADR-0077, ADR-0081, DEC-663, DEC-670, DEC-671, DEC-672, DEC-673, DEC-731, DEC-732, DEC-780, DEC-791, DEC-792, DEC-1655, DEC-1696, DEC-2250, DEC-2251, DEC-2252]
 afeta: [AGENTS.md, .claude/skills, todas as pastas]
-atualizado: 2026-12-24
+atualizado: 2026-12-26
 aprovado_em: 2026-12-17   # regras confirmadas pelo responsável (DEC-672)
 ---
 
@@ -18,7 +18,7 @@ Este documento dá a visão do processo. A regra completa de cada passo fica no 
 | Papel | Faz | Não faz |
 |---|---|---|
 | **Responsável** (Guilherme) | Define prioridade, aprova requisito, protótipo e ADR, libera exceção de portão e deploy em `prod` | — |
-| **Coordenador** (Claude, no chat do projeto) | Recebe os pedidos, abre as threads na nuvem ou no Mac (`DEC-792`), reparte as faixas de numeração e a vez nos recursos do Mac (`DEC-672`), mantém a fila de entrada na `main` (`DEC-730`), avisa uma thread do que outra mudou | Não aprova nada no lugar do responsável |
+| **Coordenador** (Claude, no chat do projeto) | Recebe os pedidos, abre as threads na nuvem ou no Mac (`DEC-792`), reparte as faixas de numeração e a vez nos recursos do Mac (`DEC-672`), mantém as filas de entrada na `main`, uma por área (`DEC-2250`), avisa uma thread do que outra mudou | Não aprova nada no lugar do responsável |
 | **Thread de módulo** | Cuida de um módulo: requisitos, protótipos, código, **a jornada E2E do que implementa** (`DEC-673`) e a dívida que o portão cobra nos PRs dela | Não mexe em arquivo de outra thread sem combinar pelo coordenador (`DEC-672`) |
 | **Thread de E2E** | Cuida do passivo: escreve e roda as jornadas que faltam do que foi implementado antes da `DEC-673`, fora da rodada de feedbacks, e mergeia os próprios PRs depois de aprovados | Não escreve a jornada de implementação nova (`DEC-673`); não usa mock |
 | **Thread de revisão** | Revisa um PR que não escreveu, na nuvem, uma thread por PR (`DEC-792`), grava o log e mergeia o que aprovou | Não revisa o próprio trabalho nem libera exceção |
@@ -50,22 +50,28 @@ O ok vem só do responsável, numa mensagem dele. Recado de outro agente, inclus
 | 1. Requisito e protótipo | Módulo | `/auditar-requisito` e rodada de `/revisar-requisito` | Responsável |
 | 2. Começar o código | Módulo | `auditoria_dev.py pre-voo` e `pronto`, com o pacote carimbado (regras 19 e 20) | O comando |
 | 3. Portão de código (G0) | PR, nos RFs que ele toca | `auditoria_dev.py gate --base origin/main`, uma vez por PR. A jornada E2E do que é novo pode vir depois do merge (`DEC-673`): aqui o caso sem jornada só gera aviso (`DEC-663`) | O comando |
-| 4. Revisão e merge | PR | `/revisar-pr` numa thread nova, na nuvem, com o log dentro do PR (`DEC-600`, `DEC-792`). Entra na vez da fila, com a `main` trazida uma vez (`DEC-730`) | Thread de revisão, sem pedir ok ao responsável (`DEC-601`, `DEC-791`); a ordem é do coordenador |
+| 4. Revisão e merge | PR | `/revisar-pr` numa thread nova, na nuvem, com o log dentro do PR (`DEC-600`, `DEC-792`). Entra na vez da fila da área dele, com a `main` trazida uma vez (`DEC-2250`) | Thread de revisão, sem pedir ok ao responsável (`DEC-601`, `DEC-791`); a ordem é do coordenador |
 | 5. Dev e E2E | Merge na `main` | `deploy-dev` automático, quando muda o que vai para a AWS; depois, a jornada E2E do que entrou, escrita por quem implementou e rodada contra dev (Maestro no Mac; Playwright onde a thread roda, desde que o ambiente tenha a `MFP_E2E_TEST_KEY`). **Só então a feature conta como implementada** (`DEC-673`) | A CI, no deploy; a thread que implementou, na jornada |
 | 6. Portão de qualidade | Capacidade, em todas as plataformas | `auditoria_dev.py gate <modulo>/<capacidade> --fechamento`. Exige a jornada de cada caso E2E rodada e passando contra dev (`DEC-663`) | O comando |
 | 7. Prod | SHA aprovado em dev | `deploy-prod`, manual | **Só o responsável**, com um "sim" para aquele deploy |
 
 Os dois portões estão nos [ADR-0077](../03-arquitetura/01-sistema/02-decisoes-adr/0077-portao-de-desenvolvimento-e-portao-de-qualidade.md) e [ADR-0081](../03-arquitetura/01-sistema/02-decisoes-adr/0081-portoes-por-capacidade.md). O módulo fecha quando todas as capacidades passam no portão de qualidade. PR só de documentos não passa pelo portão de código.
 
-### Do código ao merge (`DEC-730` a `DEC-732`)
-
-Valem para os PRs abertos a partir de 2026-12-18; os que já estavam abertos seguem como estão.
+### Do código ao merge (`DEC-731`, `DEC-732`, `DEC-2250` e `DEC-2252`)
 
 1. **PR pequeno (`DEC-732`).** Um PR por RF, ou por capacidade e plataforma, com cerca de 1.500 linhas de código de produto escrito à mão no máximo. Testes, arquivos gerados, capturas, registros e documentos não contam. Se passar disso, divida o PR ou explique na descrição por que não dá. O portão avisa.
-2. **Nada empilhado (`DEC-730`).** Cada PR parte da `main` e leva só o seu trabalho. O Android não parte da branch do web, nem o web da do serviço. O PR que depende de outro começa depois que esse outro entrou. Até lá, a thread adianta o que não depende dele.
+2. **Nada empilhado (`DEC-2250`).** Cada PR parte da `main` e leva só o seu trabalho. O Android não parte da branch do web, nem o web da do serviço. O PR que depende de outro começa depois que esse outro entrou. Até lá, a thread adianta o que não depende dele.
 3. **Capturas só no fim (`DEC-731`).** Durante o código, a thread compara só as telas que está mudando. Com o código pronto e os testes passando, ela faz uma rodada de capturas, só das telas que o PR tocou, e roda o portão. O portão lista as capturas que faltam ou que o próprio PR envelheceu, com o comando do web (`capturar-web.cjs --so`). Trazer a `main` não envelhece captura no portão de código.
-4. **Fila de entrada (`DEC-730`).** Com o PR aprovado ou na passada final, o coordenador põe ele na fila e avisa a vez. Só então a thread traz a `main`, **uma vez**, roda os testes das áreas tocadas e o portão de novo, sem recapturar, e a revisão mergeia com a CI do head verde. Se a CI já estava toda verde e o único conflito novo foi em arquivo gerado (inclusive histórico de aprovações, carimbo do catálogo de textos e specs), a revisão pode mergear sem CI nova, nas condições da `DEC-1655` e da `DEC-1696` (skill `/revisar-pr`, seção 7). Trazer a `main` antes disso, só com conflito que impeça a revisão ou com algo dela de que o PR precise, dito no PR.
+4. **Uma fila de entrada por área (`DEC-2250`).** São três: web e serviço, Android e iPhone. PRs de áreas diferentes podem entrar em paralelo. Eles esperam um pelo outro só quando mexem nos mesmos arquivos, no catálogo de textos ou em registros de requisitos e `estado.json` em comum. PR que toca mais de uma área espera a vez em cada uma; o só de documentos ou de ferramenta entra na fila que o coordenador indicar. Com o PR aprovado ou na passada final, o coordenador põe ele na fila e avisa a vez. Só então a thread traz a `main`, **uma vez**, roda os testes das áreas tocadas e o portão de novo, sem recapturar, e a revisão mergeia com a CI do head verde. Se a CI já estava toda verde e o único conflito novo foi em arquivo gerado (inclusive histórico de aprovações, carimbo do catálogo de textos e specs), a revisão pode mergear sem CI nova, nas condições da `DEC-1655` e da `DEC-1696` (skill `/revisar-pr`, seção 7). Trazer a `main` antes disso, só com conflito que impeça a revisão ou com algo dela de que o PR precise, dito no PR.
 5. **Correção pedida pela revisão** recaptura só as telas que a correção tocou.
+6. **Jornada em aparelho não se repete só porque a `main` mudou (`DEC-2252`).** A evidência vale enquanto o código do app no PR for igual ao do SHA em que a jornada rodou. Confira com o SHA da rodada (sem diferença, o comando não imprime nada) e anote no PR esse SHA e o head:
+   ```sh
+   # Android
+   git diff --stat <sha-da-rodada> HEAD -- ':(glob)codigo/apps/app-android/**/src/main/**' codigo/e2e-mobile
+   # iPhone
+   git diff --stat <sha-da-rodada> HEAD -- codigo/apps/app-ios codigo/e2e-mobile ':(exclude,glob)codigo/apps/app-ios/**/*Tests/**'
+   ```
+   Com diferença, a jornada roda de novo, salvo se o PR só acrescenta ramos fora das jornadas. O portão de código só olha `codigo/e2e-mobile`, então portão verde não dispensa esta conferência.
 
 **Exceção de portão** é só do responsável, vale para um PR e vira `DEC` (`DEC-523`, `DEC-612`). A thread primeiro resolve a dívida dos RFs que toca (`DEC-662`). Se não conseguir, o PR espera e ela manda a lista do que falta.
 
@@ -94,7 +100,7 @@ As threads de mobile rodam principalmente no MacBook Air (`DEC-792`). São duas 
 | MacBook Air M5 | `/Users/jessicatitschkoski/projects/my-family-pal` | `emulator-5554` | UDID `06B3C5C0-A415-4D71-A870-5671E622A809` |
 
 1. **Um build do Android (Gradle) ou do iOS (Xcode) por vez em cada máquina.** Os testes que compilam o app contam como build. Peça a vez ao coordenador e devolva quando terminar. O resto, como web, serviços e documentos, pode rodar junto.
-2. **Aparelhos por revezamento, em cada máquina.** Cada uma tem dois, os da tabela acima: o `emulator-5554` (Android) e o simulador iPhone 18 Pro Max (iOS). O coordenador dá a vez em cada máquina, e o E2E tem prioridade (dito pelo responsável à thread de E2E em 2026-12-13). Com mais de um simulador ligado, passe o UDID da máquina em `MFP_IOS_DEVICE`.
+2. **Aparelhos por revezamento, em cada máquina.** Cada uma tem dois, os da tabela acima: o `emulator-5554` (Android) e o simulador iPhone 18 Pro Max (iOS). O coordenador dá a vez em cada máquina, e o E2E tem prioridade (dito pelo responsável à thread de E2E em 2026-12-13). Com mais de um simulador ligado, passe o UDID da máquina em `MFP_IOS_DEVICE`. As jornadas do Android também podem rodar no MacBook Air, nos intervalos da fila dele (`DEC-2251`), com as mesmas regras: um só emulador e um build pesado por máquina.
 3. **Nunca abra um emulador extra.** Nem por pouco tempo. O Gradle Managed Devices também abre um emulador: ele só roda na vez dada pelo coordenador e com o `emulator-5554` desligado.
 4. **Limpe ao terminar qualquer atividade Android (`DEC-671`).** Em `codigo/apps/app-android`, veja primeiro se há daemon em uso:
    ```sh
