@@ -43,6 +43,17 @@ describe('RF-BKO-CATBASE-005: corrigir um item', () => {
     expect((await api.confirm('caio', NAME, update({ values: LESS_FAT }, { expectedVersion: 3, labelChecked: true }))).body.result).toEqual({ version: 4, verified: true });
   });
 
+  it('o nome anterior volta com a tradução, mesmo com mais de 80 caracteres; um nome novo desse tamanho é recusado', async () => {
+    const api = makeManagement();
+    const long: BaseItem = { ...yogurt, name: `Yogurt, plain, ${'whole milk, '.repeat(8)}`.trim(), names: { 'pt-BR': 'Iogurte natural' }, translation: 'machine' };
+    api.catalog.items.set(YOGURT, { version: 1, item: long });
+    await api.confirm('caio', NAME, update({ name: 'Iogurte' }));
+    expect(api.catalog.items.get(YOGURT)?.item).not.toHaveProperty('names');
+    expect((await api.command('caio', NAME, update({ name: `${long.name} x` }, { expectedVersion: 2, dryRun: true }))).body.code).toBe('invalid-food-name');
+    expect((await api.confirm('caio', NAME, update({ name: long.name }, { expectedVersion: 2 }))).body.result).toMatchObject({ version: 3 });
+    expect(api.catalog.items.get(YOGURT)?.item).toEqual(long);
+  });
+
   it('um valor devolvido como foi mostrado não é mudança: a carga guarda mais casas do que o operador vê', () => {
     const stored = { ...yogurt, per100: { kcal: 61.34, proteinG: 3.52, carbsG: 4.68, fatG: 2.91 } };
     const asShown = { kcal: 61.3, proteinG: 3.5, carbsG: 4.7, fatG: 2.9 };

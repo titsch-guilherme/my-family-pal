@@ -74,6 +74,17 @@ describe('management of the weekly menu of a family', () => {
     expect((await useCases(h)(swap)).effect).not.toMatch(/não combina|não é indicada/);
   });
 
+  it('[RF-BKO-API-003] C02 Trocar uma refeição: warns when a food of the menu goes to a meal it is not marked for', async () => {
+    const { h, swap } = await withMenu();
+    const { foodId } = await h.ok<{ foodId: string }>(PEOPLE.marina, 'CreateFood', { familyId: FAMILY, name: 'Pão de queijo', state: 'solid', basis: { kind: 'per100' }, values: { kcal: 300, proteinG: 6, carbsG: 35, fatG: 15 } });
+    await h.ok(PEOPLE.marina, 'SetFoodMenuMeals', { familyId: FAMILY, foodId, meals: ['afternoon_snack'] });
+    await generate(h, WEEK, { replaceExisting: true });
+    const place = { familyId: FAMILY, menuId: menuOf(h)!.menuId, date: WEDNESDAY, recipeId: foodId };
+    expect(menuOf(h)!.meals.some((m: { recipe: { recipeId: string } }) => m.recipe.recipeId === foodId)).toBe(true);
+    expect((await useCases(h)({ ...place, meal: swap.meal })).effect).toContain('entra "Pão de queijo". O alimento não está marcado para jantar.');
+    expect((await useCases(h)({ ...place, meal: 'afternoon_snack' })).effect).not.toContain('não está marcado');
+  });
+
   it('[RF-BKO-API-003] C03 Gerar de novo: a draft, as if the family had asked', async () => {
     const { h } = await withMenu();
     const { status, body, effect } = await h.confirm('bia', 'AdminGenerateWeeklyMenu', { familyId: FAMILY, weekStart: NEXT_WEEK });
@@ -87,6 +98,19 @@ describe('management of the weekly menu of a family', () => {
     const again = await h.confirm('bia', 'AdminGenerateWeeklyMenu', { familyId: FAMILY, weekStart: NEXT_WEEK, replaceExisting: true });
     expect(again.effect).toContain('que está aprovado, é substituído por um rascunho');
     expect(h.trail.records.at(-1)?.changes).toEqual([{ field: 'week', after: NEXT_WEEK }, { field: 'status', before: 'aprovado', after: 'rascunho' }]);
+  });
+
+  it('[RF-BKO-API-003] C03 Gerar de novo: a food of the base catalog enters with its name in the language asked, as in the app', async () => {
+    const base = { ...seedBaseFoods()[0]!, foodId: 'food-usda-1', name: 'Bananas, raw', names: { 'pt-BR': 'Bananas, cruas' }, allergens: [], notForDiets: [] };
+    const h = await makeAdminHarness([base]);
+    await h.ok(PEOPLE.marina, 'SetFoodMenuMeals', { familyId: FAMILY, foodId: base.foodId, meals: ['afternoon_snack'] });
+    const names = async (body: object) => {
+      const { status, body: answer } = await h.confirm('bia', 'AdminGenerateWeeklyMenu', { familyId: FAMILY, weekStart: WEEK, ...body });
+      expect(status, JSON.stringify(answer)).toBe(200);
+      return [...new Set(menuOf(h)!.meals.map((meal: { recipe: { name: string } }) => meal.recipe.name))];
+    };
+    expect(await names({ locale: 'pt-BR' })).toEqual(['Bananas, cruas']);
+    expect(await names({ replaceExisting: true })).toEqual(['Bananas, raw']);
   });
 
   it('[RF-BKO-API-003] C04 Regra do domínio recusa: 422 with the reason of the app', async () => {

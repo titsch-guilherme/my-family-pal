@@ -1,6 +1,7 @@
 #if canImport(UIKit)
 import Foundation
 import MFPDesignSystem
+import MFPNavigation
 import MFPNetworking
 import SnapshotTesting
 import SwiftUI
@@ -17,27 +18,28 @@ import UIKit
 @MainActor @Suite(.serialized) struct FoodsSnapshotTests {
     private let snackbar = MfpSnackbarCenter()
 
-    private func aviso(_ notice: FoodsNotice?) -> () -> Void {
-        { if let notice { snackbar.show(MfpSnackbarMessage(noticeText(notice))) } }
+    /// The notice as the app shows it: with "Desfazer" when the change can be undone (DiaryRootView).
+    private func aviso(_ notice: FoodsNotice?, undo: Bool = false) -> () -> Void {
+        { if let notice { snackbar.show(MfpSnackbarMessage(noticeText(notice), actionLabel: undo ? T.nutritionUndo : nil)) {} } }
     }
 
     // MARK: Montagem
 
-    private func dia(_ id: String, _ m: DiaryModel, sheet: DiaryDayView.Sheet? = nil, notice: FoodsNotice? = nil) async throws {
-        let mostrar = aviso(notice)
-        try await Captura.gravar(id, moldura: .destino, secao: 1) {
+    private func dia(_ id: String, _ m: DiaryModel, sheet: DiaryDayView.Sheet? = nil, notice: FoodsNotice? = nil, undo: Bool = false) async throws {
+        let mostrar = aviso(notice, undo: undo)
+        try await Captura.gravar(id, moldura: .destino, secao: 0) {
             let _ = mostrar()
-            DiaryDayView(model: m, sectionNav: Captura.abas(1), snackbar: snackbar, navigator: nil, onNavigate: { _ in }, sheet: sheet)
+            DiaryDayView(model: m, sectionNav: Captura.abas(0), snackbar: snackbar, navigator: nil, onNavigate: { _ in }, sheet: sheet)
         }
     }
 
     private func adicionar(_ id: String, _ m: AddFoodModel, sheet: AddFoodView.Sheet? = nil) async throws {
-        try await Captura.gravar(id, secao: 1) {
+        try await Captura.gravar(id, secao: 0) {
             AddFoodView(model: m, snackbar: snackbar, navigator: nil, onBack: {}, onNavigate: { _ in }, sheet: sheet)
         }
     }
 
-    private func gravar<V: View>(_ id: String, secao: Int = 1, notice: FoodsNotice? = nil, @ViewBuilder _ tela: () -> V) async throws {
+    private func gravar<V: View>(_ id: String, secao: Int = 0, notice: FoodsNotice? = nil, @ViewBuilder _ tela: () -> V) async throws {
         let mostrar = aviso(notice)
         try await Captura.gravar(id, secao: secao) {
             let _ = mostrar()
@@ -86,16 +88,19 @@ import UIKit
     @Test("[RF-ALI-DIARIO-008] diario-editar")
     func diarioEditar() async throws {
         let m = await FoodsWorld().diary()
-        let e = try requeijao(m)
+        var e = try requeijao(m)
         await m.startEdit(e)
-        try await dia("diario-editar", m, sheet: .edit(e))
+        // Two spoons, as the prototype `editar` shows it.
+        e.values = e.values * (2 / (e.quantity ?? 1)); e.quantity = 2
+        let day = try #require(m.day)
+        try await gravar("diario-editar") { EditEntryPage(model: m, entry: e, who: DiaryFmt.who(day, e), close: {}) }
     }
 
     @Test("[RF-ALI-DIARIO-008] diario-removido")
     func diarioRemovido() async throws {
         let m = await FoodsWorld().diary()
         await m.remove(try requeijao(m))
-        try await dia("diario-removido", m, notice: .itemRemoved)
+        try await dia("diario-removido", m, notice: .itemRemoved, undo: true)
     }
 
     @Test("[RF-ALI-DIARIO-006] diario-comi-planejado")
@@ -103,7 +108,25 @@ import UIKit
         let m = await FoodsWorld().diary()
         let plan = try #require(m.d.plannedMeals.first)
         await m.atePlanned(plan)
-        try await dia("diario-comi-planejado", m, notice: .plannedLogged(meal: plan.meal, recipe: plan.recipeName, portion: plan.portion))
+        try await dia("diario-comi-planejado", m, notice: .plannedLogged(meal: plan.meal, recipe: plan.recipeName, amount: DiaryFmt.plannedPortion(plan.portion)), undo: true)
+    }
+
+    @Test("[RF-ALI-DIARIO-006] diario-registrar-planejado")
+    func diarioRegistrarPlanejado() async throws {
+        let m = await FoodsWorld().diary()
+        let plan = try #require(m.d.plannedMeals.first)
+        try await dia("diario-registrar-planejado", m, sheet: .planned(PlannedLog(diary: m, meal: plan.meal, plans: m.d.plannedMeals.filter { $0.meal == plan.meal })))
+    }
+
+    @Test("[RF-ALI-DIARIO-006] diario-trocar-item")
+    func diarioTrocarItem() async throws {
+        let m = await FoodsWorld().diary()
+        let plan = try #require(m.d.plannedMeals.first)
+        let log = PlannedLog(diary: m, meal: plan.meal, plans: m.d.plannedMeals.filter { $0.meal == plan.meal })
+        let ctx = try #require(m.day).context
+        let rice = try #require(try await m.useCases.search(ctx, text: "arroz branco", category: nil).items.first)
+        await log.pickFood(0, rice)
+        try await dia("diario-trocar-item", m, sheet: .planned(log))
     }
 
     @Test("[RF-ALI-DIARIO-010] diario-copiar-refeicao")
@@ -117,9 +140,11 @@ import UIKit
     @Test("[RF-ALI-DIARIO-010] diario-copiado")
     func diarioCopiado() async throws {
         let m = await FoodsWorld().diary()
-        _ = await m.copy(from: today.adding(days: -1), fromMeal: .breakfast, toMeal: .breakfast)
-        let count = m.d.entries(of: .breakfast).count
-        try await dia("diario-copiado", m, notice: .copied(count: count, meal: .breakfast))
+        // Prototype Diario `copiado`: yesterday's afternoon snack, "2 itens copiados para o Lanche da tarde".
+        let before = m.d.entries(of: .afternoonSnack).count
+        _ = await m.copy(from: today.adding(days: -1), fromMeal: .afternoonSnack, toMeal: .afternoonSnack)
+        let count = m.d.entries(of: .afternoonSnack).count - before
+        try await dia("diario-copiado", m, notice: .copied(count: count, meal: .afternoonSnack), undo: true)
     }
 
     @Test("[RF-ALI-DIARIO-002] diario-ontem")
@@ -127,6 +152,12 @@ import UIKit
 
     @Test("[RF-ALI-DIARIO-002] diario-futuro")
     func diarioFuturo() async throws { try await dia("diario-futuro", await FoodsWorld().diary(date: today.adding(days: 1))) }
+
+    @Test("[RF-ALI-DIARIO-002] diario-calendario")
+    func diarioCalendario() async throws { try await dia("diario-calendario", await FoodsWorld().diary(), sheet: .date) }
+
+    @Test("[RF-ALI-DIARIO-002] diario-futuro-sem-cardapio")
+    func diarioFuturoSemCardapio() async throws { try await dia("diario-futuro-sem-cardapio", await FoodsWorld().diary(date: DiaryDay(2026, 12, 14))) }
 
     @Test("[RF-ALI-DIARIO-014] diario-acima")
     func diarioAcima() async throws { try await dia("diario-acima", await FoodsWorld(edit: { $0.aboveTarget() }).diary(member: "marina")) }
@@ -149,18 +180,28 @@ import UIKit
     // MARK: Adicionar alimento
 
     @Test("[RF-ALI-DIARIO-003] adicionar-alimento-busca")
-    func adicionarBusca() async throws { try await adicionar("adicionar-alimento-busca", await FoodsWorld().add(meal: .breakfast)) }
+    func adicionarBusca() async throws { try await adicionar("adicionar-alimento-busca", await FoodsWorld().add(meal: .afternoonSnack)) }
 
     @Test("[RF-ALI-ALIMENTO-001] adicionar-alimento-resultados")
     func adicionarResultados() async throws {
-        let m = await FoodsWorld().add(meal: .breakfast)
+        let m = await FoodsWorld().add(meal: .afternoonSnack)
         _ = await search(m, "iogurte")
         try await adicionar("adicionar-alimento-resultados", m)
     }
 
+    @Test("[RF-ALI-ALIMENTO-011] adicionar-alimento-liquido-imperial")
+    func adicionarLiquidoImperial() async throws {
+        // US units (RN-IDF-MEMBRO-018): the orange juice's measure and amount in fl oz.
+        try await UnitsInUse.$override.withValue(.imperial) {
+            let m = await FoodsWorld().add(meal: .afternoonSnack)
+            let c = try await open(m, "suco", "Suco de laranja")
+            try await adicionar("adicionar-alimento-liquido-imperial", m, sheet: .detail(c, confirm: false))
+        }
+    }
+
     @Test("[RF-ALI-DIARIO-009] adicionar-alimento-favoritos")
     func adicionarFavoritos() async throws {
-        let m = await FoodsWorld().add(meal: .breakfast)
+        let m = await FoodsWorld().add(meal: .afternoonSnack)
         m.setTab(.favorites)
         try await adicionar("adicionar-alimento-favoritos", m)
     }
@@ -174,7 +215,7 @@ import UIKit
 
     @Test("[RF-ALI-DIARIO-017] adicionar-alimento-escolhidos")
     func adicionarEscolhidos() async throws {
-        let m = await FoodsWorld().add(meal: .breakfast)
+        let m = await FoodsWorld().add(meal: .afternoonSnack)
         for n in ["Iogurte natural integral", "Granola"] { m.toggle(try quick(m, n)) }
         m.setTab(.chosen)
         try await adicionar("adicionar-alimento-escolhidos", m)
@@ -182,29 +223,35 @@ import UIKit
 
     @Test("[RF-ALI-DIARIO-017] adicionar-alimento-descartar")
     func adicionarDescartar() async throws {
-        let m = await FoodsWorld().add(meal: .breakfast)
+        let m = await FoodsWorld().add(meal: .afternoonSnack)
         for n in ["Iogurte natural integral", "Granola"] { m.toggle(try quick(m, n)) }
+        // The dialog opens over the Escolhidos tab, as in the prototype AdicionarAlimento `descartar`.
+        m.setTab(.chosen)
         try await adicionar("adicionar-alimento-descartar", m, sheet: .discard)
     }
 
     @Test("[RF-ALI-DIARIO-017] adicionar-alimento-registrado")
     func adicionarRegistrado() async throws {
         let w = FoodsWorld()
-        let m = await w.add(meal: .breakfast)
-        await m.log([try quick(m, "Maçã")])
-        let notice = w.changes.take()
-        try await dia("adicionar-alimento-registrado", await w.diary(), notice: notice)
+        let m = await w.add(meal: .afternoonSnack)
+        await m.log([try quick(m, "Iogurte natural integral"), try quick(m, "Granola")])
+        // Stays on Adicionar alimento with "2 itens registrados no Lanche da tarde." and "Ver diário".
+        let notice = try #require(w.changes.take())
+        try await Captura.gravar("adicionar-alimento-registrado", secao: 0) {
+            let _ = snackbar.show(MfpSnackbarMessage(noticeText(notice), actionLabel: T.addFoodViewDiary))
+            AddFoodView(model: m, snackbar: snackbar, navigator: nil, onBack: {}, onNavigate: { _ in })
+        }
     }
 
     @Test("[RF-ALI-DIARIO-003] adicionar-alimento-cadastrar")
     func adicionarCadastrar() async throws {
-        try await adicionar("adicionar-alimento-cadastrar", await FoodsWorld().add(meal: .breakfast), sheet: .create)
+        try await adicionar("adicionar-alimento-cadastrar", await FoodsWorld().add(meal: .afternoonSnack), sheet: .create)
     }
 
     @Test("[RF-ALI-ALIMENTO-001] adicionar-alimento-sem-resultado")
     func adicionarSemResultado() async throws {
-        let m = await FoodsWorld().add(meal: .breakfast)
-        _ = await search(m, "xyzw")
+        let m = await FoodsWorld().add(meal: .afternoonSnack)
+        _ = await search(m, "bolo de fubá da tia")
         try await adicionar("adicionar-alimento-sem-resultado", m)
     }
 
@@ -218,7 +265,9 @@ import UIKit
     @Test("[RF-ALI-ALIMENTO-011] adicionar-alimento-liquido")
     func adicionarLiquido() async throws {
         let m = await FoodsWorld().add(meal: .afternoonSnack)
-        let c = try await open(m, "suco", "Suco de laranja")
+        var c = try await open(m, "suco", "Suco de laranja")
+        // Prototype AdicionarAlimento `liquido`: 250 in millilitres, the unit inside the field.
+        c.measureId = "milliliter"; c.measureName = nil; c.quantity = 250
         try await adicionar("adicionar-alimento-liquido", m, sheet: .detail(c, confirm: false))
     }
 
@@ -232,37 +281,49 @@ import UIKit
 
     @Test("[RF-ALI-RESTRICAO-005] adicionar-alimento-aviso")
     func adicionarAviso() async throws {
-        let m = await FoodsWorld().add(meal: .breakfast)
+        let m = await FoodsWorld().add(meal: .afternoonSnack)
         let c = try await open(m, "iogurte", "Iogurte natural integral")
         try await adicionar("adicionar-alimento-aviso", m, sheet: .detail(c, confirm: true))
     }
 
     @Test("[RF-ALI-DIARIO-004] adicionar-alimento-leitor")
     func adicionarLeitor() async throws {
-        let m = await FoodsWorld().add(meal: .breakfast)
+        let m = await FoodsWorld().add(meal: .afternoonSnack)
         m.openScanner()
         try await adicionar("adicionar-alimento-leitor", m)
     }
 
     @Test("[RF-ALI-DIARIO-004] adicionar-alimento-digitar-codigo")
     func adicionarDigitarCodigo() async throws {
-        let m = await FoodsWorld().add(meal: .breakfast)
+        let m = await FoodsWorld().add(meal: .afternoonSnack)
         m.typeCode()
-        m.setCode(yogurtCode)
+        m.setCode(unknownCode)
         try await adicionar("adicionar-alimento-digitar-codigo", m)
+    }
+
+    @Test("[RF-ALI-ALIMENTO-002] adicionar-alimento-codigo-invalido")
+    func adicionarCodigoInvalido() async throws {
+        let m = await FoodsWorld().add(meal: .afternoonSnack)
+        m.typeCode()
+        m.setCode("123")
+        await m.searchTyped()
+        try await adicionar("adicionar-alimento-codigo-invalido", m)
     }
 
     @Test("[RF-ALI-ALIMENTO-008] adicionar-alimento-nao-encontrado")
     func adicionarNaoEncontrado() async throws {
-        let m = await FoodsWorld().add(meal: .breakfast)
+        let m = await FoodsWorld().add(meal: .afternoonSnack)
         m.openScanner()
         await m.scanned(unknownCode, format: .ean13)
         try await adicionar("adicionar-alimento-nao-encontrado", m)
     }
 
+    /// "300 kcal, Festa na escola", as in the prototype.
+    private var festa: QuickCalories { var q = QuickCalories(); q.kcal = "300"; q.name = "Festa na escola"; return q }
+
     @Test("[RF-ALI-DIARIO-007] adicionar-alimento-calorias-rapidas")
     func adicionarCaloriasRapidas() async throws {
-        try await adicionar("adicionar-alimento-calorias-rapidas", await FoodsWorld().add(meal: .breakfast), sheet: .quick)
+        try await adicionar("adicionar-alimento-calorias-rapidas", await FoodsWorld().add(meal: .afternoonSnack), sheet: .quick(festa))
     }
 
     // MARK: Meta nutricional
@@ -281,7 +342,10 @@ import UIKit
     @Test("[RF-ALI-MACRO-004] meta-nutricional-gramas")
     func metaGramas() async throws {
         let m = await FoodsWorld().targets()
-        try await gravar("meta-nutricional-gramas") { TargetsEditView(model: m, onBack: {}) }
+        // Prototype MetaNutricional `gramas`: 250, 140 and 70 g typed by grams.
+        var f = TargetsForm(nil)
+        f.carbs = "250"; f.protein = "140"; f.fat = "70"
+        try await gravar("meta-nutricional-gramas") { TargetsEditView(model: m, onBack: {}, form: f) }
     }
 
     @Test("[RF-ALI-MACRO-009] meta-nutricional-percentual")
@@ -290,15 +354,46 @@ import UIKit
         try await gravar("meta-nutricional-percentual") { TargetsEditView(model: m, onBack: {}, percent: true) }
     }
 
-    /// RF-ALI-MACRO-010 e -012 adiados (DEC-070): a tela da meta, como no web.
-    @Test("[RF-ALI-MACRO-003] meta-nutricional-sugerida")
-    func metaSugerida() async throws { try await metas("meta-nutricional-sugerida", FoodsWorld()) }
+    /// RF-ALI-MACRO-009 C02 (DIV-200): 50%, 25% and 30% add up to 105%; the ring shows the sum and the screen asks to adjust.
+    @Test("[RF-ALI-MACRO-009] C02 meta-nutricional-soma")
+    func metaSoma() async throws {
+        let m = await FoodsWorld().targets()
+        var f = TargetsForm(nil)
+        f.percentMode = true; f.kcal = "2200"
+        f.pctCarbs = "50"; f.pctProtein = "25"; f.pctFat = "30"
+        try await gravar("meta-nutricional-soma") { TargetsEditView(model: m, onBack: {}, form: f) }
+    }
 
-    @Test("[RF-ALI-MACRO-003] meta-nutricional-antiga")
-    func metaAntiga() async throws { try await metas("meta-nutricional-antiga", FoodsWorld()) }
+    /// Calcular meta (DEC-748): o objetivo de peso da área de saúde, o ritmo recomendado e o perfil.
+    @Test("[RF-ALI-MACRO-010] meta-nutricional-sugerida")
+    func metaSugerida() async throws {
+        let m = await FoodsWorld().suggest()
+        try await gravar("meta-nutricional-sugerida") { TargetsSuggestView(model: m, onBack: {}, onNavigate: { _ in }) }
+    }
+
+    /// O peso mudou 2,6 kg desde a sugestão (RF-ALI-MACRO-012 C01).
+    @Test("[RF-ALI-MACRO-012] meta-nutricional-antiga")
+    func metaAntiga() async throws {
+        try await metas("meta-nutricional-antiga", FoodsWorld(edit: { $0.health["guilherme"]?.weights = FakeFoodsData.staleWeights }))
+    }
 
     @Test("[RF-ALI-MACRO-002] meta-nutricional-dependente")
-    func metaDependente() async throws { try await metas("meta-nutricional-dependente", FoodsWorld(), member: "lia") }
+    func metaDependente() async throws {
+        // Prototype MetaNutricional `dependente`: "Alterar a meta da Lia", without a suggestion (RN-ALI-MACRO-004).
+        let m = await FoodsWorld().targets(member: "lia")
+        var f = TargetsForm(nil)
+        f.protein = "30"
+        try await gravar("meta-nutricional-dependente") { TargetsEditView(model: m, onBack: {}, form: f) }
+    }
+
+    @Test("[RF-ALI-MACRO-002] meta-nutricional-dependente-propria")
+    func metaDependentePropria() async throws {
+        // A dependent with a linked account changes their own target (RF-ALI-MACRO-002 C03).
+        let m = await FoodsWorld(persona: .dependent).targets()
+        var f = TargetsForm(nil)
+        f.carbs = "250"
+        try await gravar("meta-nutricional-dependente-propria") { TargetsEditView(model: m, onBack: {}, form: f) }
+    }
 
     @Test("[RF-ALI-MACRO-003] meta-nutricional-outro-adulto")
     func metaOutroAdulto() async throws { try await metas("meta-nutricional-outro-adulto", FoodsWorld(), member: "marina") }
@@ -314,9 +409,12 @@ import UIKit
 
     // MARK: Restrições
 
-    private func restricoes(_ id: String, member: String? = nil, notice: FoodsNotice? = nil) async throws {
-        let m = await FoodsWorld().restrictions(member: member)
-        try await gravar(id, notice: notice) { RestrictionsView(model: m, snackbar: snackbar, onBack: {}, onNavigate: { _ in }) }
+    private func restricoes(_ id: String, member: String? = nil, notice: FoodsNotice? = nil, world: FoodsWorld = FoodsWorld()) async throws {
+        let m = await world.restrictions(member: member)
+        // Prototype Restricoes: the health notice of the first opening, not after saving.
+        try await gravar(id, notice: notice) {
+            RestrictionsView(model: m, snackbar: snackbar, onBack: {}, onNavigate: { _ in }, healthNotice: notice == nil)
+        }
     }
 
     @Test("[RF-ALI-RESTRICAO-001] restricoes-ver")
@@ -325,7 +423,7 @@ import UIKit
     @Test("[RF-ALI-RESTRICAO-001] restricoes-dieta")
     func restricoesDieta() async throws {
         let m = await FoodsWorld().restrictions()
-        try await gravar("restricoes-dieta") { DietView(model: m, onBack: {}) }
+        try await gravar("restricoes-dieta") { DietView(model: m, onBack: {}, choice: .some("vegetarian")) }
     }
 
     @Test("[RF-ALI-RESTRICAO-002] restricoes-alergias")
@@ -335,7 +433,11 @@ import UIKit
     }
 
     @Test("[RF-ALI-RESTRICAO-002] restricoes-salvo")
-    func restricoesSalvo() async throws { try await restricoes("restricoes-salvo", notice: .restrictionsSaved) }
+    func restricoesSalvo() async throws { try await restricoes("restricoes-salvo", notice: .restrictionsSaved,
+                                                                                   world: FoodsWorld(edit: { s in
+            let r = s.restrictions["guilherme"] ?? .none
+            s.restrictions["guilherme"] = DietaryRestrictions(diet: "vegetarian", restrictions: r.restrictions, excludedAllergens: r.excludedAllergens)
+        })) }
 
     @Test("[RF-ALI-RESTRICAO-003] restricoes-dependente")
     func restricoesDependente() async throws { try await restricoes("restricoes-dependente", member: "lia") }
@@ -345,9 +447,11 @@ import UIKit
     private let arroz = "alimento-arroz-branco-cozido"
     private let paoDeQueijo = "alimento-pao-de-queijo-da-vo"
 
-    private func lista(_ id: String, _ w: FoodsWorld) async throws {
+    private func lista(_ id: String, _ w: FoodsWorld, notice: FoodsNotice? = nil) async throws {
         let m = await w.list()
+        let mostrar = aviso(notice)
         try await Captura.gravar(id, moldura: .destino, secao: 3) {
+            let _ = mostrar()
             FoodsListView(model: m, sectionNav: Captura.abas(3), snackbar: snackbar, onOpen: { _ in }, onCreate: {})
         }
     }
@@ -369,8 +473,9 @@ import UIKit
     func alimentosAdicionado() async throws {
         let w = FoodsWorld()
         let m = await w.detail(arroz)
-        _ = await m.addToFamily()
-        try await detalhe("alimentos-adicionado", m, notice: w.changes.take())
+        // "Adicionar ao catálogo da família" goes back to the list, where the food now shows (prototype `adicionado`).
+        #expect(await m.addToFamily())
+        try await lista("alimentos-adicionado", w, notice: w.changes.take())
     }
 
     /// RF-ALI-ALIMENTO-004 C02: the family already copied the item; the add is refused and the action goes away.
@@ -400,6 +505,17 @@ import UIKit
     @Test("[RF-ALI-ALIMENTO-003] alimentos-detalhe-familia")
     func alimentosDetalheFamilia() async throws { try await detalhe("alimentos-detalhe-familia", await FoodsWorld().detail(paoDeQueijo)) }
 
+    @Test("[RF-ALI-RESTRICAO-005] C03 alimentos-detalhe-sem-alergenos")
+    func alimentosDetalheSemAlergenos() async throws {
+        // Prototype Alimentos `detalheSemAlergenos`: "Bolo de fubá da tia" registered without allergens, then opened.
+        let w = FoodsWorld()
+        let f = await w.form()
+        f.edit { $0.name = "Bolo de fubá da tia"; $0.kcal = "340"; $0.carbsG = "52"; $0.proteinG = "5"; $0.fatG = "12" }
+        #expect(await f.save() == nil)
+        let id = try #require(await w.state().family.first { $0.name == "Bolo de fubá da tia" }?.foodId)
+        try await detalhe("alimentos-detalhe-sem-alergenos", await w.detail(id))
+    }
+
     @Test("[RF-ALI-ALIMENTO-006] alimentos-acoes")
     func alimentosAcoes() async throws {
         let m = await FoodsWorld().detail(paoDeQueijo)
@@ -411,9 +527,18 @@ import UIKit
     func alimentosCriar() async throws {
         let m = await FoodsWorld().form()
         m.edit {
-            $0.name = "Bolo de fubá da tia"; $0.kcal = "340"; $0.carbsG = "52"; $0.proteinG = "5"; $0.fatG = "12"
+            $0.name = "Bolo de fubá da tia"; $0.category = "bread-and-bakery"; $0.kcal = "340"; $0.carbsG = "52"; $0.proteinG = "5"; $0.fatG = "12"
         }
         try await gravar("alimentos-criar", secao: 3) { FoodFormView(model: m, onBack: {}) }
+    }
+
+    @Test("[RF-ALI-ALIMENTO-005] alimentos-criar-erro")
+    func alimentosCriarErro() async throws {
+        let m = await FoodsWorld().form()
+        // Prototype Alimentos `criarErro`: the protein left blank.
+        m.edit { $0.name = "Bolo de fubá da tia"; $0.category = "bread-and-bakery"; $0.kcal = "340"; $0.carbsG = "52"; $0.fatG = "12" }
+        _ = await m.save()
+        try await gravar("alimentos-criar-erro", secao: 3) { FoodFormView(model: m, onBack: {}) }
     }
 
     @Test("[RF-ALI-ALIMENTO-016] alimentos-criar-porcao")
@@ -429,7 +554,7 @@ import UIKit
     @Test("[RF-ALI-ALIMENTO-010] alimentos-medidas")
     func alimentosMedidas() async throws {
         let m = await FoodsWorld().family(paoDeQueijo)
-        m.kind = "custom"
+        m.kind = "serving"
         m.equals = "120"
         m.name = "1 porção da festa"
         try await gravar("alimentos-medidas", secao: 3) { FoodMeasuresView(model: m, snackbar: snackbar, onBack: {}) }

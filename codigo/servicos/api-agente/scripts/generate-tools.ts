@@ -145,10 +145,9 @@ const HIDDEN_PARAMS = new Set(['replacement', 'estimateInputs', 'leftoverOf', 'r
 
 /**
  * Hidden only of one command: a workout done is logged without its sets, as on the screen; and the measures of a food are
- * replaced as a whole, which would lose the ones that recipes use (`AddFoodMeasure` adds one). The card of a changed meal
- * has no approved text for the amounts of the flexible ingredients (RF-ALI-CARDAPIO-014).
+ * replaced as a whole, which would lose the ones that recipes use (`AddFoodMeasure` adds one).
  */
-const HIDDEN_OF: Readonly<Record<string, readonly string[]>> = { LogWorkoutSession: ['exercises'], UpdateFood: ['measures'], UpdateMenuMeal: ['ingredientAmounts'] };
+const HIDDEN_OF: Readonly<Record<string, readonly string[]>> = { LogWorkoutSession: ['exercises'], UpdateFood: ['measures'] };
 
 /** Of the ones that only find what the command is about. */
 const REQUIRED_LOOKUPS = ['date', 'entryDate', 'sourceMemberId', 'weekStart'];
@@ -179,14 +178,9 @@ const NARROWED: Readonly<Record<string, object>> = {
     description: FOOD_VALUES,
   },
 };
-/**
- * Hidden inside of a list. `flexible`: the card of a changed recipe has no approved text to say it (RF-ALI-RECEITA-012).
- * The service keeps the mark of an ingredient sent without it (DEC-1700).
- */
-const HIDDEN_INSIDE = new Set(['flexible']);
 /** A category inside of an option: the contract only mentions the catalog. */
 const withinLists = (schema: object): object =>
-  JSON.parse(JSON.stringify(schema), (key, value) => (HIDDEN_INSIDE.has(key) ? undefined : key === 'categoryId' ? { enum: idsOf(categories) } : value)) as object;
+  JSON.parse(JSON.stringify(schema), (key, value) => (key === 'categoryId' ? { enum: idsOf(categories) } : value)) as object;
 const NARROWED_OF: Readonly<Record<string, Readonly<Record<string, object>>>> = {
   CreateFood: { values: { description: `Calories and macros, in the basis given. ${FOOD_VALUES}` } },
   GenerateWeeklyMenu: { options: { description: 'constraints: what the person asked for this week, for this time only. They leave out a category or a food, fix a recipe in a meal, or limit the preparation time. Anything else (lighter, cheaper, seasonal) cannot be applied: say so, and offer these.' } },

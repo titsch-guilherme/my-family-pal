@@ -1,7 +1,10 @@
 package com.myfamilypal.feature.menu
 
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.menu.adapters.inbound.MenuRoute
+import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.fake.FakeMenuPersona
+import com.myfamilypal.feature.menu.fake.FakeMenuState
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -37,10 +40,30 @@ class RfAliCardapio013Test : MenuScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-CARDAPIO-013) C03 Passo feito fica marcado - ao voltar ao Cardápio, o guia conta de novo`() {
+        val s = screens(MenuWorld(FakeMenuPersona.FirstMenu))
+        val vm = s.week()
+        s.show {}
+        val snack = FakeMenuState().recipes.first { Meal.AfternoonSnack in it.meals }
+        s.world.state.recipes = s.world.state.recipes + snack.copy(recipeId = "lanche-1") + snack.copy(recipeId = "lanche-2")
+        s.show { MenuRoute(vm) }
+        assertTrue(s.hasLabel("2 de 4 passos feitos", substring = true))
+        assertTrue(s.hasLabel("Feito. 2 de 2 receitas", substring = true))
+    }
+
+    @Test
     fun `(RF-ALI-CARDAPIO-013) C04 Gerar sem terminar o guia - Gerar cardápio abre a folha`() {
         val s = guide()
         s.click("Gerar cardápio")
         s.exists("Incluir o lanche da noite")
+    }
+
+    @Test
+    fun `(RF-ALI-CARDAPIO-013) C05 O guia some com o primeiro cardápio - outra semana sem cardápio fica sem o guia`() {
+        val s = screens(MenuWorld(FakeMenuPersona.FirstMenu).withDraft())
+        s.week()
+        s.exists("Ainda não há cardápio para esta semana")
+        s.absent("Prepare o primeiro cardápio")
     }
 
     @Test

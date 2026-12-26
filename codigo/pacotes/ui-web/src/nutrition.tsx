@@ -449,13 +449,15 @@ export interface MealCardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'
   readonly legend?: boolean;
   /** Servings of each member (family menu variant). */
   readonly servings?: ReadonlyArray<MealCardServing>;
+  /** Line under the servings, e.g. what the reader eats differently from the recipe ("Para você: 60 g de arroz"). */
+  readonly note?: ReactNode;
   /** Swap/adjust button (`mfp-meal-card__action`); absent when the menu is read-only. */
   readonly action?: ReactNode;
   readonly nameAs?: 'h2' | 'h3' | 'h4';
 }
 
 /** MealCard (DS-COMP-MEALCARD): a meal of the weekly menu, `.mfp-card.mfp-meal-card`. */
-export function MealCard({ time, name, kcal, macros, macrosLabel, legend = false, servings, action, nameAs: Name = 'h3', className, ...rest }: MealCardProps) {
+export function MealCard({ time, name, kcal, macros, macrosLabel, legend = false, servings, note, action, nameAs: Name = 'h3', className, ...rest }: MealCardProps) {
   return (
     <article className={cx('mfp-card', 'mfp-meal-card', className)} {...rest}>
       <div>
@@ -493,6 +495,7 @@ export function MealCard({ time, name, kcal, macros, macrosLabel, legend = false
           ))}
         </div>
       ) : null}
+      {note ? <p className="mfp-nutri-note mfp-meal-card__note">{note}</p> : null}
     </article>
   );
 }

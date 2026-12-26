@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+import MFPDesignSystem
 @testable import MFPFeatureMenu
 @testable import MFPFeatureMenuFakes
 
@@ -14,6 +15,19 @@ import Testing
         #expect(m.title == "Próxima semana")
         #expect(m.line == "14 a 20 de dezembro")
         #expect(T.menuNextWeek == "Próxima semana")
+    }
+
+    @Test("[RF-ALI-CARDAPIO-008] C03 Deslizar para mudar a semana")
+    func rfAliCardapio008C03() async {
+        let m = await MenuWorld().week()
+        // Right to left is the next week, left to right the previous one; a vertical drag stays a scroll.
+        #expect(MfpSwipe.page(CGSize(width: -120, height: 0)) == .next)
+        #expect(MfpSwipe.page(CGSize(width: 120, height: 0)) == .previous)
+        #expect(MfpSwipe.page(CGSize(width: 50, height: 200)) == nil)
+        await m.goWeek(nextWeek)
+        #expect(m.title == "Próxima semana")
+        await m.goWeek(week)
+        #expect(m.title == "Esta semana")
     }
 
     @Test("[RF-ALI-CARDAPIO-008] C02 Semana passada - somente leitura")

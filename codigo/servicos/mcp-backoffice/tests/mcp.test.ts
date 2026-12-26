@@ -21,6 +21,17 @@ describe.each<Mode>(['legacy', 'modern'])('tools with the official client (%s pr
   });
 });
 
+describe('what the API needs for the trail', () => {
+  it('[RF-BKO-AUDIT-001] C02 Leitura pelo MCP: sends the reason and the token of the operator, from which the API reads the channel and the client', async () => {
+    const api = fakeApi({ AdminGetFamily: () => ({ body: { family: { name: 'Família de Guilherme' } } }) });
+    await call(await connect(testApp({ api: api.client }), { operator: 'bia' }), 'get_family', { familyId: 'f1', reason: REASON });
+    const read = api.received.find(({ operation }) => operation === 'AdminGetFamily');
+    expect(read?.headerParams).toEqual({ reason: REASON });
+    expect(read?.headers.get('authorization')).toMatch(/^Bearer ./);
+    expect(read?.url.search).not.toContain('reason');
+  });
+});
+
 describe('roles', () => {
   it('[RF-BKO-MCP-003] C02 sends a tool of another role to the API, which refuses it', async () => {
     const api = fakeApi({ AdminBlockUser: () => problem(403, 'role_not_allowed', 'Seu papel não permite.') });
@@ -37,6 +48,20 @@ describe('roles', () => {
     expect(await names()).toContain('submit_catalog_batch');
     roles = ['support'];
     expect(await names()).not.toContain('submit_catalog_batch');
+  });
+});
+
+describe('passkeys of the operator', () => {
+  it('[RF-BKO-ACESSO-008] C01 Trocar a passkey: only the dashboard lists and removes them, even for a platform administrator', async () => {
+    const api = fakeApi({});
+    const client = await connect(testApp({ api: api.client }), { operator: 'rafa' });
+    const names = (await client.listTools()).tools.map(({ name }) => name);
+    expect(names).toContain('invite_operator');
+    expect(names.filter((name) => name.includes('passkey'))).toEqual([]);
+    const before = api.received.length;
+    const answer = await call(client, 'remove_my_passkey', { passkeyId: 'pk_1' }).then((result) => result.isError, () => true);
+    expect(answer).toBe(true);
+    expect(api.received).toHaveLength(before);
   });
 });
 

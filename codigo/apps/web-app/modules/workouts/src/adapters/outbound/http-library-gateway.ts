@@ -7,6 +7,7 @@ import { uiLocale } from '@mfp/web-navigation';
 import type { HttpClient } from '@mfp/web-networking';
 import type { Call } from '../../domain/household-gateway.ts';
 import type { LibraryGateway } from '../../domain/library-gateway.ts';
+import { visibleMembers } from '../../domain/members.ts';
 import type { Exercise, ExerciseHistoryItem, ExerciseSummary, PersonalRecord, PlanView, PlansView, Workout, WorkoutSummary } from '../../domain/workouts.ts';
 import type { TrainingDefaults } from '../../domain/training-defaults.ts';
 import { createHealthCalls } from './health-calls.ts';
@@ -88,12 +89,13 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
     setExerciseVideo: async (exerciseId, url) => {
       await send('SetExerciseVideo', { exerciseId, url });
     },
-    // The delete dialog counts the family's workouts that use the exercise (no query of its own in v1).
+    // The delete dialog counts the family's workouts that use the exercise (no query of its own in v1): those of the
+    // members the viewer sees, as on Android. A list that cannot be read fails the count, never makes it smaller (DIV-2018).
     countWorkoutsUsing: async (exerciseId, call) => {
       const hh = await household.getHousehold(call);
       let count = 0;
-      for (const m of hh.members) {
-        const list = await pages<WorkoutSummary>('ListWorkouts', { memberId: m.memberId }, call).catch(() => []);
+      for (const m of visibleMembers(hh)) {
+        const list = await pages<WorkoutSummary>('ListWorkouts', { memberId: m.memberId }, call);
         for (const w of list) {
           const workout = await get<Workout>('GetWorkout', { workoutId: w.workoutId }, call);
           if (workout.exercises.some((e) => e.exerciseId === exerciseId)) count++;

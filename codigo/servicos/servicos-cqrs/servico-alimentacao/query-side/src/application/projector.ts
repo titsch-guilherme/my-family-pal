@@ -30,8 +30,9 @@ const touched = (name: string, data: Data): Array<readonly [MirroredKind, string
     }
     case 'MacroTargetsSet':
     case 'MacroTargetsDeleted':
-      // The history first: `versions` answers only the target, so once it is here its history is too (DEC-317).
-      return memberId ? [['targetsversion', `${memberId}#`], ['targets', memberId]] : [];
+      // The history first: `versions` answers only the target, so once it is here its history is too (DEC-317). The drafts
+      // got the coverage of the new target in the same transaction (RN-ALI-MACRO-009).
+      return memberId ? [['targetsversion', `${memberId}#`], ['menu', ''], ['targets', memberId]] : [];
     case 'DietaryRestrictionsSet':
       return memberId ? [['restrictions', memberId]] : [];
     case 'DailyFoodSet':

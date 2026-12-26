@@ -28,6 +28,12 @@ describe('RF-ALI-ALIMENTO-004 Adicionar alimento do catálogo base ao catálogo 
     expect(h.store.records.size).toBe(0);
     const ok = await h.ok<{ foodId: string }>(PEOPLE.marina, 'AddFoodToFamilyCatalog', { familyId: FAMILY, baseFoodId: IOGURTE, defaultMeasure: { kind: 'serving', baseAmount: 200 } });
     expect(h.food(ok.foodId)).toMatchObject({ measures: [{ kind: 'serving', baseAmount: 200 }, {}, {}, {}] });
+    // The apps type an amount only when a measure is added to the food of the family (DEC-1955).
+    for (const baseAmount of [0, -5]) {
+      const refused = await h.send(PEOPLE.marina, 'AddFoodMeasure', { familyId: FAMILY, foodId: ok.foodId, measure: { kind: 'slice', baseAmount } });
+      expect([400, 422]).toContain(refused.status);
+    }
+    expect(h.food(ok.foodId)?.measures).toHaveLength(4);
   });
 
   it('[RF-ALI-ALIMENTO-004] nome do catálogo base acima de 80 caracteres: a cópia perde as partes do meio e pode ser salva', async () => {

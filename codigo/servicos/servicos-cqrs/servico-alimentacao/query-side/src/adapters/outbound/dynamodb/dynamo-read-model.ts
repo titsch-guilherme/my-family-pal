@@ -1,10 +1,13 @@
 import { DeleteCommand, GetCommand, PutCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
-import { BRANDED_PREFIX, type BaseFoodView, type FamilyFoodView } from '../../../domain/food-view.ts';
+import type { BaseRecipeView } from '../../../domain/base-recipe-view.ts';
+import { BRANDED_PREFIX, brandedIdOf, type BaseFoodView, type FamilyFoodView } from '../../../domain/food-view.ts';
+import type { BrandedProducts } from '../../../ports/branded-products.ts';
 import type { FamilyDirectory } from '../../../domain/members.ts';
 import {
   DirectoryConflictError,
   REMOVED_FOR_GOOD,
   type BaseCatalogSource,
+  type BaseRecipeSource,
   type BaseSearch,
   type DocProgress,
   type MirroredKind,
@@ -281,6 +284,21 @@ const FOLLOW_EVERY_MS = 60_000;
 /** The branded products of Open Food Facts live in a table of their own, spread by the last two digits of the id. */
 const brandedKey = (foodId: string) => ({ PK: `CATALOG#open-food-facts#${foodId.slice(-2)}`, SK: `FOOD#${foodId}` });
 
+export class DynamoBrandedProducts implements BrandedProducts {
+  readonly #client: DocumentClientLike;
+  readonly #table: string;
+
+  constructor(client: DocumentClientLike, brandedTable: string) {
+    this.#client = client;
+    this.#table = brandedTable;
+  }
+
+  async existing(foodIds: ReadonlyArray<string>): Promise<ReadonlySet<string>> {
+    const products = await readBaseItems(this.#client, this.#table, foodIds, false, brandedKey);
+    return new Set([...products.values()].flatMap(({ data: { foodId, active } }) => (active === false ? [] : [foodId])));
+  }
+}
+
 /**
  * Base catalog of the write table (`CATALOG#base`, ADR-0046 and ADR-0074) and, where the environment has it, of the
  * branded table: the search pages through the name indexes and reads only the page from DynamoDB (BatchGet); a barcode is
@@ -310,19 +328,19 @@ export class DynamoBaseCatalog implements BaseCatalogSource {
   async search(q: BaseSearch) {
     await this.#follow();
     const { ids, total } = await this.#index.search(q);
-    const items = await this.#many(ids);
+    const items = await this.getMany(ids);
     // An item deactivated since the last look at the changes drops out of the page (RN-ALI-ALIMENTO-001).
     return { items: ids.flatMap((id) => { const i = items.get(id); return i && i.active ? [i] : []; }), total };
   }
 
   async get(foodId: string) {
-    return (await this.#many([foodId])).get(foodId);
+    return (await this.getMany([foodId])).get(foodId);
   }
 
   async byBarcode(barcode: string) {
     const out = (await this.#client.send(new GetCommand({ TableName: this.#table, Key: { PK: BASE_PK, SK: `GTIN#${barcode}` } }))) as { Item?: { foodId: string } } | undefined;
     // The USDA item first when both sources have the code (RN-ALI-ALIMENTO-022 b).
-    for (const id of [out?.Item?.foodId, ...(this.#brandedTable ? [`${BRANDED_PREFIX}${barcode.padStart(14, '0')}`] : [])]) {
+    for (const id of [out?.Item?.foodId, ...(this.#brandedTable ? [brandedIdOf(barcode)] : [])]) {
       const item = id === undefined ? undefined : await this.get(id);
       if (item?.active) return item;
     }
@@ -334,12 +352,12 @@ export class DynamoBaseCatalog implements BaseCatalogSource {
     if (Date.now() - this.#followedAt < FOLLOW_EVERY_MS) return;
     await this.#changes.follow(async (ids) => {
       for (const id of ids) this.#cache.delete(id);
-      this.#index.update([...(await this.#many(ids, true)).values()]);
+      this.#index.update([...(await this.getMany(ids, true)).values()]);
     });
     this.#followedAt = Date.now();
   }
 
-  async #many(ids: ReadonlyArray<string>, consistent = false): Promise<Map<string, BaseFoodView>> {
+  async getMany(ids: ReadonlyArray<string>, consistent = false): Promise<Map<string, BaseFoodView>> {
     const now = Date.now();
     const found = new Map<string, BaseFoodView>();
     const missing: string[] = [];
@@ -358,5 +376,28 @@ export class DynamoBaseCatalog implements BaseCatalogSource {
       if (item) found.set(id, item);
     }
     return found;
+  }
+}
+
+/** The recipes of the app, in the partition of the write table the deploy load writes (ADR-0074 item 8), cached for a few minutes. */
+export class DynamoBaseRecipes implements BaseRecipeSource {
+  readonly #client: DocumentClientLike;
+  readonly #table: string;
+  readonly #ttlMs: number;
+  #cache: { readonly at: number; readonly items: ReadonlyArray<BaseRecipeView> } | undefined;
+
+  constructor(client: DocumentClientLike, writeTableName: string, ttlMs = 5 * 60_000) {
+    this.#client = client;
+    this.#table = writeTableName;
+    this.#ttlMs = ttlMs;
+  }
+
+  async list() {
+    const now = Date.now();
+    if (!this.#cache || now - this.#cache.at >= this.#ttlMs) {
+      const items = await queryAll<{ data: BaseRecipeView }>(this.#client, this.#table, 'CATALOG#recipes-base', 'RECIPE#', false);
+      this.#cache = { at: now, items: items.map((i) => i.data) };
+    }
+    return this.#cache.items;
   }
 }

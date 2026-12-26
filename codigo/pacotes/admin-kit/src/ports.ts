@@ -134,5 +134,5 @@ export interface AuditReader {
   about(id: string, before?: string): AsyncIterable<AuditRecord>;
 }
 
-/** The family a record is about, or the account when it has none. */
-export const aboutOf = ({ familyId, target }: AuditRecord): string | undefined => familyId ?? (target?.type === 'family' || target?.type === 'user' ? target.id : undefined);
+/** The account a record is about, also after it leaves the family; otherwise the family. */
+export const aboutOf = ({ familyId, target }: AuditRecord): string | undefined => (target?.type === 'user' ? target.id : (familyId ?? (target?.type === 'family' ? target.id : undefined)));

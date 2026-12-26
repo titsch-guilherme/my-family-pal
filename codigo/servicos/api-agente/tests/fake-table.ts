@@ -1,4 +1,4 @@
-import { BatchWriteCommand, GetCommand, QueryCommand, TransactWriteCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
+import { BatchWriteCommand, GetCommand, PutCommand, QueryCommand, TransactWriteCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb';
 import { expect } from 'vitest';
 
 export type Item = Record<string, unknown> & { PK: string; SK: string };
@@ -111,6 +111,7 @@ export class FakeTable {
       for (const { DeleteRequest: { Key } } of requests) this.items = this.items.filter((item) => item.PK !== Key.PK || item.SK !== Key.SK);
       return { UnprocessedItems: refused.length > 0 ? { [tableName]: refused } : {} };
     }
+    if (command instanceof PutCommand) return this.#write([{ Put: command.input as unknown as NonNullable<Write['Put']> }], 'ConditionalCheckFailedException');
     if (command instanceof UpdateCommand) return this.#write([{ Update: command.input as unknown as Update }], 'ConditionalCheckFailedException');
     if (command instanceof TransactWriteCommand) return this.#write(command.input.TransactItems as unknown as Write[], 'TransactionCanceledException');
     throw new Error('unexpected command');
@@ -165,7 +166,7 @@ export class FakeTable {
     const field = byDate ? 'updatedAt' : 'SK';
     const found = this.items
       .filter((item) => item.PK === values[':pk'])
-      .filter((item) => (byDate ? item.updatedAt !== undefined && String(item.updatedAt) > (values[':after'] as string) : item.SK.startsWith(values[':prefix'] ?? '') && (values[':before'] === undefined || item.SK < values[':before']) && item.SK >= (values[':day'] ?? '')))
+      .filter((item) => (byDate ? item.updatedAt !== undefined && String(item.updatedAt) > (values[':after'] as string) : item.SK.startsWith(values[':prefix'] ?? '') && (values[':before'] === undefined || item.SK < values[':before']) && item.SK >= (values[':from'] ?? '')))
       .sort((a, b) => (String(a[field]) < String(b[field]) ? -1 : 1) * (input.ScanIndexForward === false ? -1 : 1));
     const start = input.ExclusiveStartKey ? found.findIndex((item) => item.SK === input.ExclusiveStartKey?.SK) + 1 : 0;
     const end = start + (input.Limit ?? this.pageSize);

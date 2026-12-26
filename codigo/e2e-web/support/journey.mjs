@@ -28,6 +28,12 @@ export const openSignIn = async (page, env) => {
   await expect(page.getByRole('button', { name: 'Continuar com Google' })).toBeVisible();
 };
 
+/**
+ * Taps the button of something that came up over the journey. It may close by itself first (the tour leaves with the
+ * Home): then there is nothing to tap, and Playwright still waits until it is gone.
+ */
+const dismiss = (control) => control.click({ timeout: 5_000 }).catch(() => {});
+
 const skipping = new WeakSet();
 
 /**
@@ -38,7 +44,21 @@ export const skipModuleTour = async (page) => {
   if (skipping.has(page)) return;
   skipping.add(page);
   const tour = page.getByRole('dialog', { name: /^(Conheça o app|Get to know the app)$/ });
-  await page.addLocatorHandler(tour, () => tour.getByRole('button', { name: /^(Pular|Skip|Entendi|Got it)$/ }).click());
+  await page.addLocatorHandler(tour, () => dismiss(tour.getByRole('button', { name: /^(Pular|Skip|Entendi|Got it)$/ })));
+};
+
+const decliningNotice = new WeakSet();
+
+/**
+ * The first set of a workout asks, once per device, whether to warn when the rest ends (SAU-P-20), and only
+ * then logs the set. Chrome asks it; the headless shell, which has notifications already denied, does not. The journeys
+ * answer "Agora não" when it comes up, so that they run in both.
+ */
+const declineRestNotice = async (page) => {
+  if (decliningNotice.has(page)) return;
+  decliningNotice.add(page);
+  const notice = page.getByRole('dialog', { name: /^(Quer um aviso quando o descanso acabar\?|Get notified when your rest is over\?)$/ });
+  await page.addLocatorHandler(notice, () => dismiss(notice.getByRole('button', { name: /^(Agora não|Not now)$/ })));
 };
 
 /**
@@ -47,6 +67,7 @@ export const skipModuleTour = async (page) => {
  */
 export const signInWithPassword = async (page, account, password = account.password, { keepTour = false } = {}) => {
   if (!keepTour) await skipModuleTour(page);
+  await declineRestNotice(page);
   await page.getByLabel('E-mail', { exact: true }).fill(account.email);
   await page.getByLabel('Senha', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Entrar com e-mail' }).click();
