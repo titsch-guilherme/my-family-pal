@@ -6865,6 +6865,174 @@
       "origem": "swift-snapshot-testing"
     },
     {
+      "arquivo": "ios-biblioteca-exercicios-criar-tempo-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "BibliotecaExercicios",
+      "estado": "criarTempo",
+      "rfs": [
+        "RF-SAU-EXERCICIO-003"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-003:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Criar exercício por tempo",
+      "roteiro": "biblioteca-exercicios-criar-tempo",
+      "dados": "app com adaptadores simulados",
+      "sha": "fc7ffb407c",
+      "capturado_em": "2026-12-26T03:55:18",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-criar-tempo-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "BibliotecaExercicios",
+      "estado": "criarTempo",
+      "rfs": [
+        "RF-SAU-EXERCICIO-003"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-003:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Criar exercício por tempo",
+      "roteiro": "biblioteca-exercicios-criar-tempo",
+      "dados": "app com adaptadores simulados",
+      "sha": "fc7ffb407c",
+      "capturado_em": "2026-12-26T03:55:18",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-criar-tempo-expanded-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "BibliotecaExercicios",
+      "estado": "criarTempo",
+      "rfs": [
+        "RF-SAU-EXERCICIO-003"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-003:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "descricao": "Criar exercício por tempo",
+      "roteiro": "biblioteca-exercicios-criar-tempo",
+      "dados": "app com adaptadores simulados",
+      "sha": "fc7ffb407c",
+      "capturado_em": "2026-12-26T03:55:19",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-criar-tempo-expanded-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "BibliotecaExercicios",
+      "estado": "criarTempo",
+      "rfs": [
+        "RF-SAU-EXERCICIO-003"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-003:C05"
+      ],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Criar exercício por tempo",
+      "roteiro": "biblioteca-exercicios-criar-tempo",
+      "dados": "app com adaptadores simulados",
+      "sha": "fc7ffb407c",
+      "capturado_em": "2026-12-26T03:55:19",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-criar-tempo-large-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "BibliotecaExercicios",
+      "estado": "criarTempo",
+      "rfs": [
+        "RF-SAU-EXERCICIO-003"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-003:C05"
+      ],
+      "tamanho": "large",
+      "tema": "escuro",
+      "descricao": "Criar exercício por tempo",
+      "roteiro": "biblioteca-exercicios-criar-tempo",
+      "dados": "app com adaptadores simulados",
+      "sha": "fc7ffb407c",
+      "capturado_em": "2026-12-26T03:55:19",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-criar-tempo-large-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "BibliotecaExercicios",
+      "estado": "criarTempo",
+      "rfs": [
+        "RF-SAU-EXERCICIO-003"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-003:C05"
+      ],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Criar exercício por tempo",
+      "roteiro": "biblioteca-exercicios-criar-tempo",
+      "dados": "app com adaptadores simulados",
+      "sha": "fc7ffb407c",
+      "capturado_em": "2026-12-26T03:55:19",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-criar-tempo-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "BibliotecaExercicios",
+      "estado": "criarTempo",
+      "rfs": [
+        "RF-SAU-EXERCICIO-003"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-003:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Criar exercício por tempo",
+      "roteiro": "biblioteca-exercicios-criar-tempo",
+      "dados": "app com adaptadores simulados",
+      "sha": "fc7ffb407c",
+      "capturado_em": "2026-12-26T03:55:19",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-criar-tempo-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "BibliotecaExercicios",
+      "estado": "criarTempo",
+      "rfs": [
+        "RF-SAU-EXERCICIO-003"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-003:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Criar exercício por tempo",
+      "roteiro": "biblioteca-exercicios-criar-tempo",
+      "dados": "app com adaptadores simulados",
+      "sha": "fc7ffb407c",
+      "capturado_em": "2026-12-26T03:55:19",
+      "origem": "swift-snapshot-testing"
+    },
+    {
       "arquivo": "ios-biblioteca-exercicios-detalhe-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "ios",
@@ -7230,6 +7398,48 @@
       "dados": "app com adaptadores simulados",
       "sha": "865d20b63a",
       "capturado_em": "2026-12-26T05:52:54",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-filtros-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "BibliotecaExercicios",
+      "estado": "filtros",
+      "rfs": [
+        "RF-SAU-EXERCICIO-001"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-001:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Filtros abertos: grupos musculares e equipamentos",
+      "roteiro": "biblioteca-exercicios-filtros",
+      "dados": "app com adaptadores simulados",
+      "sha": "fc7ffb407c",
+      "capturado_em": "2026-12-26T03:55:19",
+      "origem": "swift-snapshot-testing"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-filtros-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "BibliotecaExercicios",
+      "estado": "filtros",
+      "rfs": [
+        "RF-SAU-EXERCICIO-001"
+      ],
+      "criterios": [
+        "RF-SAU-EXERCICIO-001:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Filtros abertos: grupos musculares e equipamentos",
+      "roteiro": "biblioteca-exercicios-filtros",
+      "dados": "app com adaptadores simulados",
+      "sha": "fc7ffb407c",
+      "capturado_em": "2026-12-26T03:55:19",
       "origem": "swift-snapshot-testing"
     },
     {

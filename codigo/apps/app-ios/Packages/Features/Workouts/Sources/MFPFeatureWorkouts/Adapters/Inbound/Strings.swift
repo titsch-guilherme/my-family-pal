@@ -82,6 +82,16 @@ enum T {
     static var exercisesFilterLegs: String { pick("Pernas", "Legs") }
     static var exercisesFilterArms: String { pick("Braços", "Arms") }
     static var exercisesFilterDumbbells: String { pick("Halteres", "Dumbbells") }
+    static var exercisesFilters: String { pick("Filtros", "Filters") }
+    static func exercisesFiltersActiveOne(_ count: Int) -> String { pick("Filtros, \(count) ativo", "Filters, \(count) active") }
+    static func exercisesFiltersActive(_ count: Int) -> String { pick("Filtros, \(count) ativos", "Filters, \(count) active") }
+    static var exercisesActiveFilters: String { pick("Filtros ativos", "Active filters") }
+    static func exercisesRemoveFilter(_ filter: String) -> String { pick("Tirar o filtro \(filter)", "Remove the filter \(filter)") }
+    static var exercisesFilterMuscle: String { pick("Grupo muscular", "Muscle group") }
+    static func exercisesShowCountOne(_ count: Int) -> String { pick("Ver \(count) exercício", "See \(count) exercise") }
+    static func exercisesShowCount(_ count: Int) -> String { pick("Ver \(count) exercícios", "See \(count) exercises") }
+    static var exercisesClearFilters: String { pick("Limpar", "Clear") }
+    static var exercisesCreateHint: String { pick("Não achou? Crie um exercício da família.", "Can't find it? Create a family exercise.") }
     static func exercisesSameMuscles(_ muscles: String) -> String { pick("Mesmos músculos · \(muscles)", "Same muscles · \(muscles)") }
     static var exercisesRecent: String { pick("Usados recentemente", "Recently used") }
     static func exercisesSelect(_ name: String) -> String { pick("Escolher \(name)", "Select \(name)") }
@@ -135,6 +145,8 @@ enum T {
     static func exercisesDeleteBody(_ count: Int) -> String { pick("Ele sai de \(count) treinos. As sessões já registradas ficam.", "It will be removed from \(count) workouts. Logged sessions are kept.") }
     static func exercisesDeleteBodyOne(_ count: Int) -> String { pick("Ele sai de \(count) treino. As sessões já registradas ficam.", "It will be removed from \(count) workout. Logged sessions are kept.") }
     static var exercisesDeleteBodyUnused: String { pick("Ele não está em nenhum treino.", "It isn't in any workout.") }
+    static var exercisesNameInvalid: String { pick("Digite um nome de 1 a 80 caracteres.", "Enter a name with 1 to 80 characters.") }
+    static var exercisesLogTypeRequired: String { pick("Escolha como registrar.", "Choose how to log it.") }
     static var exercisesLogTypeCountdown: String { pick("Tempo com contagem regressiva", "Time, counting down") }
     static var exercisesLogTypeStopwatch: String { pick("Tempo com cronômetro", "Time, with a stopwatch") }
     static var exercisesLogTypeDistance: String { pick("Distância e tempo (cronômetro)", "Distance and time (stopwatch)") }
