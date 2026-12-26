@@ -524,13 +524,15 @@ public final class RecipeFormModel: RecipesCommandModel {
 
     public let recipeId: String?
     public private(set) var state: Load<State> = .loading
-    public private(set) var step: Step = .form
+    public private(set) var step: Step = .form { didSet { choosingMeasure = false } }
     public private(set) var showErrors = false
     public private(set) var searchText = ""
     public private(set) var foods: Load<[FoodSummary]>?
     public private(set) var food: Load<FoodDetail>?
     /// The quantity being typed for the chosen food (state `ingrediente`).
     public var quantity: IngredientQuantity?
+    /// The list of measures of that food is open.
+    public var choosingMeasure = false
     var searchTask: Task<Void, Never>?
     var debounce: Duration = .milliseconds(300)
     var createdDelays = RecipesChanges.createdDelays
@@ -707,12 +709,12 @@ public struct IngredientQuantity: Equatable, Sendable {
         self.measures = measures
         let preferred = editing?.measureId ?? food.defaultMeasureId ?? (food.liquid ? "milliliter" : "gram")
         measureId = measures.contains { $0.measureId == preferred } ? preferred : measures[0].measureId
-        text = editing.map { RFmt.num($0.quantity, 2) } ?? ""
+        text = editing.map { RFmt.typed($0.quantity) } ?? ""
         flexible = editing?.flexible ?? false
     }
 
     public var measure: Measure { measures.first { $0.measureId == measureId } ?? measures[0] }
-    public var quantity: Double? { RecipeRules.parseQuantity(text) }
+    public var quantity: Double? { RecipeRules.parseQuantity(text, portuguese: RFmt.pt) }
     /// Grams (or mL) and values of the typed quantity.
     public var computed: (base: Double, values: Macros)? { quantity.map { RecipeRules.ingredientValues(food, measure, quantity: $0) } }
     public var invalid: Bool { tried && quantity == nil }

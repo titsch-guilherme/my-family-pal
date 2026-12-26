@@ -23,6 +23,8 @@ public struct FakeFoodsState: Sendable {
     public var nextId = 1
     /// How long the diary read waits, for the tests of what the screen does while the day is read again.
     public var diaryDelay: Duration = .zero
+    /// Time the favorites take to answer.
+    public var favoritesDelay: Duration = .zero
 
     // Diary, targets, restrictions and the approved menu of the example family.
     public var today: DiaryDay = FakeFoodsData.today
@@ -120,6 +122,8 @@ public actor FakeFoodsGateway: FoodsGateway {
     public func update(_ change: @Sendable (inout FakeFoodsState) -> Void) { change(&state) }
     public func fail(with error: FoodsError?) { failure = error }
     /// The searches never answer, until the task that asked is cancelled.
+    /// Reads of the diary that reached the service, answered or not.
+    public private(set) var diaryReads = 0
     private var searchHangs = false
     public func setSearchHangs(_ value: Bool) { searchHangs = value; searchWaiting = false }
     /// A search is waiting for the answer that does not come.
@@ -312,6 +316,8 @@ public actor FakeFoodsGateway: FoodsGateway {
 
     public func diary(familyId: String, memberId: String, date: DiaryDay) async throws -> FoodDiary {
         try access(memberId)
+        let state = self.state   // a slow answer brings the day as it was when it was read
+        diaryReads += 1
         if state.diaryDelay > .zero { try await Task.sleep(for: state.diaryDelay) }
         let targets = state.targets[memberId]?.targets
         let target = targets?.effectiveKcal
@@ -351,6 +357,7 @@ public actor FakeFoodsGateway: FoodsGateway {
 
     public func recentAndFavorites(familyId: String, memberId: String) async throws -> RecentAndFavorites {
         try access(memberId)
+        if state.favoritesDelay > .zero { try await Task.sleep(for: state.favoritesDelay) }
         let since = state.today.adding(days: -31)
         var seen = Set<String>()
         var recent: [QuickItem] = []
