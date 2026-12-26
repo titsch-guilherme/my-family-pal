@@ -1,5 +1,12 @@
 package com.myfamilypal.feature.workouts.sessao
 
+import com.myfamilypal.feature.workouts.fake.SessionSeed
+import com.myfamilypal.feature.workouts.adapters.outbound.session.HttpSessionArchive
+import com.myfamilypal.feature.workouts.domain.session.SaveOptions
+import com.myfamilypal.feature.workouts.domain.session.SessionRules
+import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
 import android.app.Notification
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -16,6 +23,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.time.Instant
+import java.time.LocalDate
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -39,6 +47,21 @@ class RfSauExecucao004Test {
         assertEquals(60, rest.remainingSeconds(w.clock.instant()))
         w.clock.advance(2)
         assertEquals(58, rest.remainingSeconds(w.clock.instant()), "counting down")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-004) C10 o novo descanso vai com o treino salvo (DIV-230)`() = runTest {
+        val w = SessionWorld()
+        val first = w.sessions.log(w.start(PULL1), 0, 0)
+        val before = first.exercises[0].item.restSeconds
+        val kept = w.sessions.keepRest(w.sessions.adjustRest(first, 15))
+        val body = HttpSessionArchive.body(SessionRules.complete(kept, LocalDate.of(2026, 12, 10), w.clock.instant(), SaveOptions(updateWorkout = true))!!)
+        assertEquals("true", body["updateWorkout"].toString())
+        assertEquals("${before + 15}", body["exercises"]!!.jsonArray[0].jsonObject["restSeconds"].toString())
+        assertEquals("${kept.exercises[1].item.restSeconds}", body["exercises"]!!.jsonArray[1].jsonObject["restSeconds"].toString(), "the others keep theirs")
+
+        w.sessions.save(kept, SaveOptions(updateWorkout = true)).ok()
+        assertEquals(before + 15, w.store.workouts.getValue(PULL1).exercises[0].restSeconds)
     }
 
     @Test
@@ -118,6 +141,59 @@ class RfSauExecucao004Test {
         h.vm.tick()
         h.vm.tick()
         assertEquals(1, w.alerts.countdowns, "3 s left: rest-countdown.wav once (three pulses 1 s apart), on the alert channel")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-004) C07 o som para quando o descanso é pulado, ajustado ou pausado nos últimos 3 segundos`() = runTest {
+        val changes: List<Pair<String, suspend SessionWorld.(WorkoutSession) -> WorkoutSession>> = listOf(
+            "Pular descanso" to { sessions.skipRest(it) },
+            "+15 s" to { sessions.adjustRest(it, 15) },
+            "-15 s" to { sessions.adjustRest(it, -15) },
+            "Pausar o descanso" to { sessions.toggleRest(it) },
+            "Pausar o treino" to { sessions.toggleWorkout(it) },
+            "a série seguinte" to { sessions.log(it, pullover, 1) },
+        )
+        changes.forEach { (name, change) ->
+            val w = SessionWorld()
+            val s = w.sessions.log(w.sessions.goTo(w.start(PULL1), pullover), pullover, 0)
+            w.clock.advance(58)
+            w.change(s)
+            assertEquals(1, w.alerts.silenced, name)
+        }
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-004) C07 o som vai até o fim quando o descanso acaba, e nada para antes dos 3 segundos`() = runTest {
+        val w = SessionWorld()
+        val s = w.sessions.log(w.sessions.goTo(w.start(PULL1), pullover), pullover, 0)
+        w.clock.advance(50)
+        val adjusted = w.sessions.adjustRest(w.sessions.adjustRest(s, 15), -15)
+        w.clock.advance(8)
+        val noted = w.sessions.exerciseNote(adjusted, pullover, "Banco 2")
+        w.clock.advance(2)
+        w.sessions.skipRest(w.sessions.tick(noted))
+        assertEquals(0, w.alerts.silenced)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-016) o som para quando a contagem da série é pausada, cancelada ou concluída nos últimos 3 segundos`() = runTest {
+        val changes: List<Pair<String, suspend SessionWorld.(WorkoutSession) -> WorkoutSession>> = listOf(
+            "Pausar" to { sessions.toggleTimer(it) },
+            "Cancelar" to { sessions.cancelTimer(it) },
+            "Parar e registrar" to { sessions.nextOfTimer(it) },
+        )
+        changes.forEach { (name, change) ->
+            val w = SessionWorld().apply { SessionSeed.timed(store) }
+            val s = w.sessions.nextOfTimer(w.sessions.startTimer(w.sessions.goTo(w.start(SessionSeed.CARDIO_CORE), 1), 1, 30))
+            w.clock.advance(28)
+            w.change(s)
+            assertEquals(1, w.alerts.silenced, name)
+        }
+        val w = SessionWorld().apply { SessionSeed.timed(store) }
+        val s = w.sessions.nextOfTimer(w.sessions.startTimer(w.sessions.goTo(w.start(SessionSeed.CARDIO_CORE), 1), 1, 30))
+        w.clock.advance(30)
+        w.sessions.tick(s)
+        assertEquals(0, w.alerts.silenced, "zero: the sound goes to the end")
     }
 
     @Test

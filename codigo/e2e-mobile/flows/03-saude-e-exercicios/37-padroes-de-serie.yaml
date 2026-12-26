@@ -1,0 +1,332 @@
+appId: ${APP_ID}
+name: "[RF-SAU-TREINO-019] 37 padrões de série"
+tags:
+  - 03-saude-e-exercicios
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 37 — Padrões de série (módulo 03, Android). Caixa preta contra dev (ADR-0066): uma conta de teste vazia monta um
+# treino sem ter mudado os padrões, muda os padrões em Preferências, adiciona mais exercícios ao mesmo treino e muda os
+# padrões de um dependente.
+#
+# Cobre (requisito · caso):
+#   RF-SAU-TREINO-019 · C01 Mudar os padrões, C02 Exercício por tempo, C03 Sem preferência,
+#                       C05 Responsável define os do dependente, C06 Valor fora do limite, C08 Exercício com cronômetro
+# Fora desta lista: C04 Padrões de quem monta para outro e C07 Outro adulto não muda os padrões, que pedem um segundo
+# adulto na família e ficam nos testes de tela por enquanto.
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Lia Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Saúde"
+    timeout: 30000
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000
+
+# Sem preferência: 3 × 12, 3 × 60 s por tempo e descanso de 1:30 (C03).
+- tapOn: "Novo treino"
+- extendedWaitUntil:
+    visible: "Buscar por nome"
+    timeout: 30000
+- tapOn: "Buscar por nome"
+- inputText: "remada curvada"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Escolher Remada curvada com barra"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "Escolher Remada curvada com barra"
+- tapOn: "remada curvada"
+- eraseText: 30
+- inputText: "prancha lateral"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Escolher Prancha lateral"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "Escolher Prancha lateral"
+- tapOn: "Adicionar 2"
+- extendedWaitUntil:
+    visible: ".*2 exercícios.*"
+    timeout: 30000
+# O toque com a lista ainda se acomodando pode se perder: toca de novo enquanto a lista estiver na tela.
+- waitForAnimationToEnd
+- repeat:
+    times: 3
+    while:
+      visible: "Adicionar treino"
+    commands:
+      - tapOn: ".*2 exercícios.*"
+      - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Cerca de .* · 2 exercícios · descanso padrão 1:30"
+    timeout: 30000
+- assertVisible:
+    text: "3 × 12.*"
+    below: "Remada curvada com barra"
+- assertVisible:
+    text: "3 × 60 s.*"
+    below: "Prancha lateral"
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Adicionar treino"
+    timeout: 20000
+
+# Preferências mostra os valores do app; 25 séries é recusado ao salvar e nada muda (C06).
+- runFlow:
+    file: ../../subflows/abrir-proprio-perfil.yaml
+    env:
+      NOME: "Lia Teste"
+- scrollUntilVisible:
+    element: "Preferências"
+    direction: DOWN
+- tapOn: "Preferências"
+- extendedWaitUntil:
+    visible: "3 × 12 · 3 × 60 s por tempo · descanso 1:30"
+    timeout: 20000
+- tapOn: "Padrões de treino"
+- extendedWaitUntil:
+    visible: "Valem para os exercícios que entrarem nos seus treinos daqui em diante\\..*"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/preencher.yaml
+    env:
+      CAMPO: "Séries"
+      TEXTO: "25"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Use de 1 a 20 séries\\."
+    timeout: 10000
+- takeScreenshot: ${PLAT}-e2e-03-37-fora-do-limite
+
+# 4 séries, 10 repetições, 45 s por tempo e 2:00 de descanso (C01 e C02).
+- runFlow:
+    file: ../../subflows/preencher.yaml
+    env:
+      CAMPO: "Séries"
+      TEXTO: "4"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- runFlow:
+    file: ../../subflows/preencher.yaml
+    env:
+      CAMPO: "Repetições"
+      TEXTO: "10"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Tempo por série, s"
+      VALOR: "45"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Descanso entre séries, min"
+      VALOR: "2:00"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "4 × 10 · 4 × 45 s por tempo · descanso 2:00"
+    timeout: 20000
+- takeScreenshot: ${PLAT}-e2e-03-37-padroes
+- runFlow: ../../subflows/voltar.yaml
+- runFlow: ../../subflows/voltar-para-familia.yaml
+
+# No mesmo treino, os novos entram com os padrões, a corrida com 1 × 20:00 (C08), e os que já estavam não mudam (C01).
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible: ".*2 exercícios.*"
+    timeout: 30000
+# O toque com a lista ainda se acomodando pode se perder: toca de novo enquanto a lista estiver na tela.
+- waitForAnimationToEnd
+- repeat:
+    times: 3
+    while:
+      visible: "Adicionar treino"
+    commands:
+      - tapOn: ".*2 exercícios.*"
+      - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Adicionar exercício"
+    timeout: 20000
+- tapOn: "Adicionar exercício"
+- extendedWaitUntil:
+    visible: "Buscar por nome"
+    timeout: 30000
+- tapOn: "Buscar por nome"
+- inputText: "agachamento livre"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Escolher Agachamento livre"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "Escolher Agachamento livre"
+- tapOn: "agachamento livre"
+- eraseText: 30
+- inputText: "prancha"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Escolher Prancha"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "Escolher Prancha"
+- tapOn: "prancha"
+- eraseText: 30
+- inputText: "corrida"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Escolher Corrida"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "Escolher Corrida"
+- tapOn: "Adicionar 3.*"
+- extendedWaitUntil:
+    visible: ".*5 exercícios.*"
+    timeout: 30000
+# O toque com a lista ainda se acomodando pode se perder: toca de novo enquanto a lista estiver na tela.
+- waitForAnimationToEnd
+- repeat:
+    times: 3
+    while:
+      visible: "Adicionar treino"
+    commands:
+      - tapOn: ".*5 exercícios.*"
+      - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Cerca de .* · 5 exercícios · .*"
+    timeout: 20000
+- assertVisible:
+    text: "3 × 12.*"
+    below: "Remada curvada com barra"
+- assertVisible:
+    text: "3 × 60 s.*"
+    below: "Prancha lateral"
+- scrollUntilVisible:
+    element: "Agachamento livre"
+    direction: DOWN
+    centerElement: true
+- assertVisible:
+    text: "4 × 10.*"
+    below: "Agachamento livre"
+- scrollUntilVisible:
+    element: "Prancha"
+    direction: DOWN
+    centerElement: true
+- assertVisible:
+    text: "4 × 45 s.*"
+    below: "Prancha"
+- scrollUntilVisible:
+    element: "Corrida"
+    direction: DOWN
+    centerElement: true
+- assertVisible:
+    text: "1 × 20:00.*"
+    below: "Corrida"
+- takeScreenshot: ${PLAT}-e2e-03-37-exercicios-novos
+- tapOn: "Ações de Corrida"
+- extendedWaitUntil:
+    visible: "1 × 20:00 · 2:00"
+    timeout: 10000
+- runFlow: ../../subflows/voltar.yaml
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Adicionar treino"
+    timeout: 20000
+
+# O responsável muda os do dependente no perfil dele, e os próprios não mudam (C05).
+- runFlow: ../../subflows/abrir-familia.yaml
+- runFlow:
+    file: ../../subflows/adicionar-dependente.yaml
+    env:
+      NOME: "Theo"
+- scrollUntilVisible:
+    element: "Padrões de treino"
+    direction: DOWN
+- tapOn: "Padrões de treino"
+- extendedWaitUntil:
+    visible: "Valem para os exercícios que entrarem nos treinos de Theo daqui em diante\\..*"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/preencher.yaml
+    env:
+      CAMPO: "Séries"
+      TEXTO: "2"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    notVisible: "Repetições"
+    timeout: 20000
+- runFlow: ../../subflows/voltar-para-familia.yaml
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible: "Theo"
+    timeout: 30000
+- tapOn: "Theo"
+- extendedWaitUntil:
+    visible: "Treinos do Theo.*"
+    timeout: 30000
+- tapOn: "Novo treino"
+- extendedWaitUntil:
+    visible: "Buscar por nome"
+    timeout: 30000
+- tapOn: "Buscar por nome"
+- inputText: "remada curvada"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Escolher Remada curvada com barra"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "Escolher Remada curvada com barra"
+- tapOn: "Adicionar 1.*"
+- extendedWaitUntil:
+    visible: ".* · 1 exercício"
+    timeout: 30000
+# O toque com a lista ainda se acomodando pode se perder: toca de novo enquanto a lista estiver na tela.
+- waitForAnimationToEnd
+- repeat:
+    times: 3
+    while:
+      visible: "Adicionar treino"
+    commands:
+      - tapOn: ".* · 1 exercício"
+      - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Cerca de .* · 1 exercício.*"
+    timeout: 20000
+- assertVisible:
+    text: "2 × 12.*"
+    below: "Remada curvada com barra"
+- takeScreenshot: ${PLAT}-e2e-03-37-dependente
+- runFlow: ../../subflows/voltar.yaml
+- runFlow:
+    file: ../../subflows/abrir-proprio-perfil.yaml
+    env:
+      NOME: "Lia Teste"
+- scrollUntilVisible:
+    element: "Preferências"
+    direction: DOWN
+- tapOn: "Preferências"
+- extendedWaitUntil:
+    visible: "4 × 10 · 4 × 45 s por tempo · descanso 2:00"
+    timeout: 20000

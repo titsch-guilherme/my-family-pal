@@ -82,6 +82,23 @@ object Plans {
         return plan.copy(cycle = list, lastDonePosition = last)
     }
 
+    /**
+     * The plan without the workout of a day (RN-SAU-TREINO-018): in a cycle the position goes away and the last done one
+     * follows its workout (the one before, when it was the removed one); in a week the day becomes a rest. Null when it is
+     * the last workout: the plan keeps at least one.
+     */
+    fun removeDay(plan: WorkoutPlan, position: Int): WorkoutPlan? {
+        val next = if (plan.model == PlanModel.Weekly) {
+            val day = DayOfWeek.entries[position]
+            plan.copy(weekly = plan.weekly + (day to null), times = plan.times - day)
+        } else {
+            val cycle = plan.cycle.filterIndexed { i, _ -> i != position }
+            val last = plan.lastDonePosition?.let { p -> if (p > position) p - 1 else if (p < position) p else if (position == 0) cycle.lastIndex else position - 1 }
+            plan.copy(cycle = cycle, lastDonePosition = last)
+        }
+        return next.takeIf(::validate)
+    }
+
     /** The structure seen by weekday (RF-SAU-TREINO-010 C08): its first seven positions from Monday on; the member adjusts them. */
     fun weekOf(plan: WorkoutPlan): Map<DayOfWeek, String?> =
         DayOfWeek.entries.associateWith { if (plan.model == PlanModel.Weekly) plan.weekly[it] else plan.cycle.getOrNull(it.ordinal) }

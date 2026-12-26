@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicio
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-EXERCICIO-003
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-26
 ---
 
 # Validação — RF-SAU-EXERCICIO-003 Criar exercício personalizado da família
@@ -55,34 +55,36 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Criar | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E13 | passou |
-| C01 Criar | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio003Test.kt` | Local (JVM, Gradle) | E12 | passou |
-| C01 Criar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-003.test.tsx` | Local (Vitest) | E13 | passou |
-| C02 Campos mínimos | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E13 | passou |
-| C02 Campos mínimos | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio003Test.kt` | Local (JVM, Gradle) | E12 | passou |
-| C02 Campos mínimos | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-003.test.tsx` | Local (Vitest) | E13 | passou |
-| C03 Sem grupo muscular | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E13 | passou |
-| C03 Sem grupo muscular | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio003Test.kt` | Local (JVM, Gradle) | E12 | passou |
-| C03 Sem grupo muscular | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-003.test.tsx` | Local (Vitest) | E13 | passou |
-| C01 Criar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C02 Campos mínimos | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C03 Sem grupo muscular | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003Tests.swift` | Local (swift test, macOS) | E3 | passou |
-| C01 Criar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E12 | passou |
-| C02 Campos mínimos | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E12 | passou |
-| C03 Sem grupo muscular | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E12 | passou |
+| C01 Criar | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E15 | passou |
+| C01 Criar | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio003Test.kt` | Local (JVM, Gradle) | E15 | passou |
+| C01 Criar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-003.test.tsx` | Local (Vitest) | E15 | passou |
+| C02 Campos mínimos | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E15 | passou |
+| C02 Campos mínimos | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio003Test.kt` | Local (JVM, Gradle) | E15 | passou |
+| C02 Campos mínimos | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-003.test.tsx` | Local (Vitest) | E15 | passou |
+| C03 Sem grupo muscular | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E15 | passou |
+| C03 Sem grupo muscular | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio003Test.kt` | Local (JVM, Gradle) | E15 | passou |
+| C03 Sem grupo muscular | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-003.test.tsx` | Local (Vitest) | E15 | passou |
+| C01 Criar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003Tests.swift` | Local (swift test, macOS) | E14 | passou |
+| C02 Campos mínimos | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003Tests.swift` | Local (swift test, macOS) | E14 | passou |
+| C03 Sem grupo muscular | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio003Tests.swift` | Local (swift test, macOS) | E14 | passou |
+| C01 Criar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
+| C02 Campos mínimos | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
+| C03 Sem grupo muscular | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
 | C04 Atalho na busca (pedido de 2026-12-15, EXR-02) | sau | N/A | N/A — sem camada do serviço na tabela de casos: é só da tela | — | — | — |
-| C04 Atalho na busca (pedido de 2026-12-15, EXR-02) | and | mockado (Compose + Robolectric, dados em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001ScreenTest.kt` | Local (JVM, Gradle) | E12 | passou |
-| C04 Atalho na busca (pedido de 2026-12-15, EXR-02) | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Roborazzi) | E12 | passou |
-| C04 Atalho na busca (pedido de 2026-12-15, EXR-02) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-003.test.tsx` | Local (Vitest) | E13 | passou |
+| C04 Atalho na busca (pedido de 2026-12-15, EXR-02) | and | mockado (Compose + Robolectric, dados em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio001ScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
+| C04 Atalho na busca (pedido de 2026-12-15, EXR-02) | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Roborazzi) | E15 | passou |
+| C04 Atalho na busca (pedido de 2026-12-15, EXR-02) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-003.test.tsx` | Local (Vitest) | E15 | passou |
 | C04 Atalho na busca (pedido de 2026-12-15, EXR-02) | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E13 | passou |
 | C04 Atalho na busca (pedido de 2026-12-15, EXR-02) | ios | N/A | N/A — cenário novo da r31, ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
-| C05 Exercício por tempo (proposta, 2026-12-24) | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E13 | passou |
-| C05 Exercício por tempo (proposta, 2026-12-24) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-003.test.tsx` | Local (Vitest) | E13 | passou |
-| C05 Exercício por tempo (proposta, 2026-12-24) | and | N/A | N/A — cenário novo da r35, ainda sem código (DEC-1326): o teste entra no PR da plataforma que implementar | — | — | — |
+| C05 Exercício por tempo (proposta, 2026-12-24) | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E15 | passou |
+| C05 Exercício por tempo (proposta, 2026-12-24) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-003.test.tsx` | Local (Vitest) | E15 | passou |
 | C05 Exercício por tempo (proposta, 2026-12-24) | ios | N/A | N/A — cenário novo da r35, ainda sem código (DEC-1326): o teste entra no PR da plataforma que implementar | — | — | — |
 | C01 Criar | agente | unidade | `codigo/servicos/api-agente/tests/conversations/workouts.test.ts` | Local (Vitest) | E13 | passou |
 | C05 Exercício por tempo (proposta, 2026-12-24) | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E13 | passou |
 | C05 Exercício por tempo (proposta, 2026-12-24) | agente | unidade | `codigo/servicos/api-agente/tests/conversations/workouts.test.ts` | Local (Vitest) | E13 | passou |
+| C05 Exercício por tempo (proposta, 2026-12-24) | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio003Test.kt` | Local (JVM, Gradle) | E15 | passou |
+| C05 Exercício por tempo (proposta, 2026-12-24) | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
+| C05 Exercício por tempo (proposta, 2026-12-24) | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E15 | passou |
 
 ## 2. Execuções
 
@@ -103,6 +105,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E11 | 2026-12-23 | `67d4207ed` | Local Linux (nuvem): Vitest (serviço: command-side 241, query-side 100; web-app: workouts 285, goals 115, ui-web 92), teclado e capturas no Chromium | passou | branch `claude/biblioteca-de-exercicios` (EXR-01 e EXR-02 no web); PR a abrir |
 | E12 | 2026-12-24 | `bceb79991` | Local (JVM, Gradle; Roborazzi) | passou | [PR 547](https://github.com/titsch-guilherme/my-family-pal/pull/547); unit-jvm do 03: 791; telas da busca, dos filtros, da troca e da busca vazia de 96,7% a 99,3% do protótipo |
 | E13 | 2026-12-24 | `e78e94d5b` | Local Linux (nuvem): Vitest (serviço: command-side 279, query-side 148; web-app: workouts 380, goals 119, ui-web 133; api-agente 606), teclado e 73 capturas no Chromium (as capturas em `f4604019a`, sem mudança no web depois) | passou | PR my-family-pal#516 |
+| E14 | 2026-12-26 | `e2c1df03e` | Local (swift test, macOS) | passou | [PR 802](https://github.com/titsch-guilherme/my-family-pal/pull/802), `main` em `e2c1df03e`: Workouts 267, Goals 105 |
+| E15 | 2026-12-26 | `6dec92556` | Local Linux (nuvem): JVM (Gradle, Roborazzi) e Vitest | passou | [PR 816](https://github.com/titsch-guilherme/my-family-pal/pull/816); app-android unit-jvm 882; servico-saude 302+179, web-app workouts 411, goals 128 |
 
 ## 3. RNF verificados junto
 

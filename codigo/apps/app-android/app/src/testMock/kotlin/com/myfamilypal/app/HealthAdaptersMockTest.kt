@@ -2,6 +2,7 @@ package com.myfamilypal.app
 
 import com.myfamilypal.app.di.MockModule
 import com.myfamilypal.feature.goals.fake.FakeHealthGateway
+import com.myfamilypal.feature.workouts.fake.FakeSavedSessions
 import com.myfamilypal.feature.workouts.fake.FakeSessionArchive
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
@@ -17,5 +18,6 @@ class HealthAdaptersMockTest {
         assertSame(store.workoutRepository, MockModule.provideWorkoutRepository(store))
         assertSame(store.healthMembers, MockModule.provideHealthMembers(store))
         assertTrue(MockModule.provideSessionArchive(store) is FakeSessionArchive)
+        assertTrue(MockModule.provideSavedSessions(store) is FakeSavedSessions)
     }
 }
