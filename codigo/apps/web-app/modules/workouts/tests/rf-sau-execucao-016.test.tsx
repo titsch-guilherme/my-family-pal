@@ -49,7 +49,8 @@ describe('RF-SAU-EXECUCAO-016 Marcar a série por tempo com cronômetro ou conta
     const rest = await timer('Descanso: faltam 60 segundos');
     expect(rest.textContent).toContain('Depois: série 2 · 30 s');
     await waitFor(() => expect(logged(fake, PLANK)).toEqual([30, null, null]));
-    expect(fake.device.pulses).toBe(2);
+    // The sound of the rest end, with its long tone at zero (RN-SAU-EXECUCAO-013).
+    expect(fake.device.sounds).toEqual(['classic:pulse', 'classic:final']);
     expect(fake.device.notices).toEqual(['Tempo! Série 1 de Prancha registrada.']);
     expect(screen.queryByRole('timer', { name: /^Prancha/ })).toBeNull();
   });

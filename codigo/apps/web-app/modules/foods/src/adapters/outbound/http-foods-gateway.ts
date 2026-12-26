@@ -58,6 +58,7 @@ export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
       const me = await get<MyContext>('family', 'GetMyContext', {}, call);
       if (!me.family) return null;
       const { familyId, memberId, kind, role } = me.family;
+      let failed = false;
       try {
         const page = await versions.read(
           familyId,
@@ -73,9 +74,10 @@ export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
       } catch {
         // The last list read stands. Without one, `members` stays out: the person's own screens work without it, and the
         // ones of another member wait for it (`useDiaryParams`, DIV-2123).
+        failed = true;
       }
       const list = lastList?.of === `${familyId}|${memberId}` ? lastList : undefined;
-      const context: FoodsContext = { familyId, memberId, canEdit: kind !== 'dependent' && role !== null, memberNames: list?.memberNames ?? {}, ...(list ? { members: list.members } : {}) };
+      const context: FoodsContext = { familyId, memberId, canEdit: kind !== 'dependent' && role !== null, memberNames: list?.memberNames ?? {}, ...(list ? { members: list.members, ...(failed ? { membersStale: true as const } : {}) } : {}) };
       return context;
     },
     // The names of base items come in the app language (ADR-0075 option D), as the exercises do.
