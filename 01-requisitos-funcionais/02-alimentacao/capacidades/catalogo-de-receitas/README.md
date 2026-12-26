@@ -3,7 +3,7 @@ id: CAP-ALI-RECEITA
 status: aprovado   # aprovado na r03 (2026-12-13)
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao]
-atualizado: 2026-12-22
+atualizado: 2026-12-26
 ---
 
 # catalogo-de-receitas
@@ -31,6 +31,7 @@ Administrador e membro adulto (criam, editam, excluem), dependente com conta vin
 | RF-ALI-RECEITA-010 | Ver as receitas do app e adicionar à família | feedback CAR-04 (`BL-ALI-CARGA-02`, DEC-521) | aprovado |
 | RF-ALI-RECEITA-011 | Gerar o catálogo base de receitas e aplicá-lo no deploy | feedback CAR-04 (`BL-ALI-CARGA-02`, DEC-521, ADR-0074) | aprovado |
 | RF-ALI-RECEITA-012 | Marcar um ingrediente como flexível | feedback ALI-09 (pedido do responsável em 2026-12-22) | aprovado |
+| RF-ALI-RECEITA-013 | Escolher o ingrediente pelo código de barras | pedido do responsável em 2026-12-26 | proposto |
 
 ## Backlog
 
