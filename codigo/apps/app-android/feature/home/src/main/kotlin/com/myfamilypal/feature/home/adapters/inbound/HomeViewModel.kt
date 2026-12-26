@@ -292,7 +292,7 @@ class HomeViewModel @Inject constructor(
 
     /**
      * The sessions open on this device, whatever the services answer: one's own and the ones run here for another member,
-     * such as a dependent (RF-SAU-EXECUCAO-015).
+     * such as a dependent (RN-INI-PAINEL-005).
      */
     private suspend fun readOpenWorkouts(health: HomeHealthSummary? = data.value.health.value()) {
         val me = data.value.context.value()?.memberId ?: return
