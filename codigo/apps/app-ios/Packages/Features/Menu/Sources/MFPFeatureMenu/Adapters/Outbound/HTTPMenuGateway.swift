@@ -131,6 +131,11 @@ public actor HTTPMenuGateway: MenuGateway {
                           allergenSources: sources)
     }
 
+    public func food(familyId: String, foodId: String) async throws -> RecipeInfo {
+        let f: FoodDetailDTO = try await query(NutritionContracts.getFood, ["familyId": familyId, "foodId": foodId])
+        return RecipeInfo(recipeId: f.foodId, name: f.name, meals: Self.meals(f.menuMeals), allergens: f.allergens ?? [], notForDiets: f.notForDiets ?? [], allergenSources: [:])
+    }
+
     public func restrictions(familyId: String, memberId: String) async throws -> MemberRestrictions? {
         let r: DietaryRestrictionsDTO = try await query(NutritionContracts.getDietaryRestrictions, ["familyId": familyId, "memberId": memberId])
         return MemberRestrictions(memberId, diet: r.diet, restrictions: r.restrictions ?? [], excludedAllergens: r.excludedAllergens ?? [])
@@ -164,7 +169,8 @@ public actor HTTPMenuGateway: MenuGateway {
                 guard let date = MenuDay(iso: x.date), let meal = Meal(rawValue: x.meal) else { return nil }
                 return MenuMeal(date: date, meal: meal, recipeId: x.recipeId, recipeName: x.recipeName,
                                 servings: (x.servings ?? []).map { MenuServing($0.memberId, $0.servings, manual: $0.manual == true) },
-                                perServing: Macros(x.perServing.kcal, x.perServing.proteinG, x.perServing.carbsG, x.perServing.fatG))
+                                perServing: Macros(x.perServing.kcal, x.perServing.proteinG, x.perServing.carbsG, x.perServing.fatG),
+                                serving: x.itemKind == "food" ? x.serving.map { FoodServing($0.quantity, $0.measureName) } : nil)
             },
             coverage: (m.coverage ?? []).compactMap { c in
                 MenuDay(iso: c.date).map { Coverage(c.memberId, $0, kcal: c.percent.kcal ?? 0, protein: c.percent.protein, carbs: c.percent.carbs, fat: c.percent.fat) }

@@ -15451,9 +15451,10 @@
       ],
       "destinos": [
         "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Alimento no cardápio: uma porção é a medida padrão dele (\"1 xícara por porção · 90 kcal\"; RF-ALI-ALIMENTO-019 C03). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Alimento no cardápio: uma porção é a medida padrão dele (\"1 xícara por porção · 90 kcal\"; RF-ALI-ALIMENTO-019 C03)."
     },
     "menu.closeWarning": {
       "en-US": "Close warning",

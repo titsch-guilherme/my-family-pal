@@ -73,6 +73,24 @@ import Testing
         #expect(await w.state().menuMeals[food.foodId] == [.breakfast, .afternoonSnack, .lateSnack])
     }
 
+    @Test("[RF-ALI-ALIMENTO-018] C04 Entra no cardápio como alimento do dia a dia - marcado na meta com 1 xícara")
+    func c04() async throws {
+        let w = FoodsWorld { $0.dailyFoods = [:] }
+        let id = try await createLatte(w)
+        let m = await w.targets()
+        m.pickDailyFood()
+        let p = try #require(m.picker)
+        p.debounce = .zero
+        p.setText("Café com leite")
+        await p.task?.value
+        await p.choose(id)
+        p.quantity = "1"
+        await m.setDaily(try #require(p.ingredient))
+        let items = try #require(m.current?.data.dailyFoods)
+        #expect(items.map(\.food.foodId) == [id])
+        #expect(items.map(dailyFoodMeta) == ["1 xícara (210 g) · 73 kcal · alimento composto"])
+    }
+
     @Test("[RF-ALI-ALIMENTO-018] C06 Sem ingredientes - Salvar fica desativado")
     func c06() async throws {
         let w = FoodsWorld()

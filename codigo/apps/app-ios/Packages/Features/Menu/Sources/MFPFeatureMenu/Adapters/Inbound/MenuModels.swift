@@ -385,7 +385,7 @@ public final class MenuMealModel: MenuCommandModel {
                   !MenuRules.isPastWeek(menu.weekStart, today: today) else { state = .ready(nil); return }
             let texts = Dictionary(uniqueKeysWithValues: ctx.members.map { ($0.memberId, MFmt.servingText(MenuRules.servingOf(meal, $0.memberId))) })
             state = .ready(State(context: ctx, today: today, menuId: menu.menuId, meal: meal, recipeId: meal.recipeId, shown: meal, texts: texts))
-            let info = try? await useCases.recipe(ctx, meal.recipeId)
+            let info = try? await useCases.dish(ctx, meal)
             let restrictions = await useCases.restrictions(ctx)
             update { s in
                 if info?.recipeId == s.recipeId { s.info = info }
@@ -450,6 +450,7 @@ public final class MenuMealModel: MenuCommandModel {
                 shown.recipeId = recipe.recipeId
                 shown.recipeName = recipe.name
                 shown.perServing.kcal = recipe.kcal
+                shown.serving = nil  // the options are recipes
                 s.shown = shown
             }
             s.recipeId = recipe.recipeId

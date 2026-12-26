@@ -169,7 +169,7 @@ public final class DiaryModel: FoodsCommandModel {
 
     /// RF-ALI-DIARIO-006: "Comi o planejado" logs the menu's recipe with the member's portion; the Snackbar undoes it.
     public func atePlanned(_ plan: PlannedMeal) async {
-        await logPlanned(plan.meal, [PlannedPick(name: plan.recipeName, amount: DiaryFmt.plannedPortion(plan.portion))])
+        await logPlanned(plan.meal, [PlannedPick(name: plan.recipeName, amount: DiaryFmt.plannedPortion(plan.portion, plan.serving))])
     }
 
     /// RF-ALI-DIARIO-006, RN-ALI-DIARIO-020: "Registrar tudo" logs one entry per checked item; "Desfazer" removes them all.

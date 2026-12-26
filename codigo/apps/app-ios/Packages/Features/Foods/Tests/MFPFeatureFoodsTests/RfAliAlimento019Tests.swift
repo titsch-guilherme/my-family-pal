@@ -46,6 +46,19 @@ import Testing
         #expect(await w.detail(rice).content?.family == false)
     }
 
+    @Test("[RF-ALI-ALIMENTO-019] C03 O cardápio usa o alimento nas refeições marcadas - o diário mostra a medida padrão dele")
+    func c03() {
+        T.portuguese = true
+        let cup = FoodServing(1, "cup"), grams = FoodServing(100, "gram")
+        #expect(DiaryFmt.plannedPortion(1, cup) == "1 xícara")
+        #expect(DiaryFmt.plannedPortion(2, cup) == "2 xícaras")
+        #expect(DiaryFmt.plannedMeta(1.5, grams) == "150 g · Planejado")
+        #expect(DiaryFmt.plannedPortion(1.25) == "1,25 porção")
+        #expect(DiaryFmt.plannedUnit(cup) == "xícara")
+        #expect(DiaryFmt.plannedUnit(grams) == "porção (100 g)")
+        #expect(DiaryFmt.plannedUnit(nil) == "porção")
+    }
+
     @Test("[RF-ALI-ALIMENTO-019] RN-ALI-ALIMENTO-021 item base já copiado é marcado na cópia da família")
     func copied() async throws {
         let rice = rice

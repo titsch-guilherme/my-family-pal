@@ -351,7 +351,8 @@ public actor HTTPFoodsGateway: FoodsGateway {
             },
             nutrients: d.nutrients ?? [:], partialNutrients: d.partialNutrients ?? [], estimated: d.estimated == true,
             plannedMeals: (d.plannedMeals ?? []).compactMap { p in
-                Meal(rawValue: p.meal).map { PlannedMeal(meal: $0, recipeId: p.recipeId, recipeName: p.recipeName, portion: p.portion, kcal: p.kcal) }
+                Meal(rawValue: p.meal).map { PlannedMeal(meal: $0, recipeId: p.recipeId, recipeName: p.recipeName, portion: p.portion, kcal: p.kcal,
+                                                                serving: p.itemKind == "food" ? p.serving.map { FoodServing($0.quantity, $0.measureName) } : nil) }
             })
     }
 

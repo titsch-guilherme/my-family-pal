@@ -65,9 +65,18 @@ public struct MenuServing: Equatable, Sendable {
     public init(_ memberId: String, _ servings: Double, manual: Bool = false) { self.memberId = memberId; self.servings = servings; self.manual = manual }
 }
 
+/// One serving of a food of the menu, in its default measure: 1 "cup", 100 "gram".
+public struct FoodServing: Equatable, Sendable {
+    public let quantity: Double, measureName: String
+    public init(_ quantity: Double, _ measureName: String) { self.quantity = quantity; self.measureName = measureName }
+}
+
 public struct MenuMeal: Equatable, Sendable {
     public var date: MenuDay, meal: Meal, recipeId: String, recipeName: String, servings: [MenuServing], perServing: Macros
-    public init(date: MenuDay, meal: Meal, recipeId: String, recipeName: String, servings: [MenuServing], perServing: Macros) {
+    /// Only in a food (RF-ALI-ALIMENTO-019), whose id is in `recipeId`: what one serving is.
+    public var serving: FoodServing?
+    public init(date: MenuDay, meal: Meal, recipeId: String, recipeName: String, servings: [MenuServing], perServing: Macros, serving: FoodServing? = nil) {
+        self.serving = serving
         self.date = date; self.meal = meal; self.recipeId = recipeId; self.recipeName = recipeName; self.servings = servings; self.perServing = perServing
     }
 }

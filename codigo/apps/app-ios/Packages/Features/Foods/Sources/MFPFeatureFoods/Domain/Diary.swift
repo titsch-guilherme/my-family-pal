@@ -136,11 +136,19 @@ public struct MealSummary: Equatable, Sendable {
     }
 }
 
+/// One serving of a food of the menu, in its default measure: 1 "cup", 100 "gram".
+public struct FoodServing: Equatable, Sendable, Codable {
+    public let quantity: Double, measureName: String
+    public init(_ quantity: Double, _ measureName: String) { self.quantity = quantity; self.measureName = measureName }
+}
+
 /// Meal of the approved menu, with the member's portion (not an entry).
 public struct PlannedMeal: Equatable, Sendable, Codable {
     public let meal: Meal, recipeId: String, recipeName: String, portion: Double, kcal: Double
-    public init(meal: Meal, recipeId: String, recipeName: String, portion: Double, kcal: Double) {
-        self.meal = meal; self.recipeId = recipeId; self.recipeName = recipeName; self.portion = portion; self.kcal = kcal
+    /// Only in a food (RF-ALI-ALIMENTO-019), whose id is in `recipeId`: what one serving is.
+    public let serving: FoodServing?
+    public init(meal: Meal, recipeId: String, recipeName: String, portion: Double, kcal: Double, serving: FoodServing? = nil) {
+        self.meal = meal; self.recipeId = recipeId; self.recipeName = recipeName; self.portion = portion; self.kcal = kcal; self.serving = serving
     }
 }
 
