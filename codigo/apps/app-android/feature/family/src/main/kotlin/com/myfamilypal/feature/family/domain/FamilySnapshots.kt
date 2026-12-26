@@ -15,4 +15,7 @@ data class FamilySnapshot(
 interface FamilySnapshots {
     suspend fun read(): FamilySnapshot?
     suspend fun write(snapshot: FamilySnapshot)
+
+    /** The person has no family any more: nothing of the old one opens here again. */
+    suspend fun clear()
 }

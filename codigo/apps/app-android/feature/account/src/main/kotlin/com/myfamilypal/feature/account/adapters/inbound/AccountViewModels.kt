@@ -8,10 +8,12 @@ import com.myfamilypal.core.auth.SessionProvider
 import com.myfamilypal.core.auth.NoTestSignIn
 import com.myfamilypal.core.auth.SignInOutcome
 import com.myfamilypal.core.auth.TestSignIn
+import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.NewAccount
 import com.myfamilypal.core.common.code
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.navigation.StoredOwnProfile
 import com.myfamilypal.feature.account.application.AccountUseCases
 import com.myfamilypal.feature.account.domain.AccountContext
 import com.myfamilypal.feature.account.domain.StartDestination
@@ -183,7 +185,11 @@ class TermsViewModel @Inject constructor(
 
 /** Account profile (RF-IDF-AUTH-008 and -010). With a family, the profile is the member one (family module). */
 @HiltViewModel
-class ProfileViewModel @Inject constructor(private val useCases: AccountUseCases, private val session: SessionProvider) : AccountBaseViewModel() {
+class ProfileViewModel @Inject constructor(
+    private val useCases: AccountUseCases,
+    private val session: SessionProvider,
+    private val storedProfile: StoredOwnProfile = StoredOwnProfile.None,
+) : AccountBaseViewModel() {
     /** E-mail of the Google account (ID token), shown on the profile without family. */
     val email: String? get() = session.session.value?.email
 
@@ -209,9 +215,14 @@ class ProfileViewModel @Inject constructor(private val useCases: AccountUseCases
     fun refresh() {
         viewModelScope.launch {
             when (val r = useCases.gateway.getMyContext()) {
-                is MfpResult.Failure -> _state.value = State.Failed
+                is MfpResult.Failure -> {
+                    // RF-APP-DADOS-003: without a connection, the stored profile opens with the time of its data (DIV-2166).
+                    val stored = if (r.error is MfpError.Network) storedProfile.memberId() else null
+                    if (stored != null) go(MfpRoute.FamilyMember(stored), reset = false) else _state.value = State.Failed
+                }
                 is MfpResult.Success -> {
                     val context = r.value
+                    if (context?.memberId == null) storedProfile.forget()
                     when {
                         context == null -> go(MfpRoute.AccountTerms, reset = true)
                         context.memberId != null -> go(MfpRoute.FamilyMember(context.memberId), reset = false)

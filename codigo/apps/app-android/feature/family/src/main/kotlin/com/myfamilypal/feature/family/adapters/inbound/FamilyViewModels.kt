@@ -401,6 +401,7 @@ class FamilyViewModel @Inject constructor(useCases: FamilyUseCases, env: FamilyD
                 return true
             }
             is MfpResult.Failure -> if (r.error === NoFamily) {
+                env?.snapshots?.clear()
                 emit(FamilyEffect.Navigate(MfpRoute.FamilyCreate, replace = true))
             } else if (_state.value !is Load.Ready) {
                 _state.value = Load.Failed(r.error)
@@ -491,7 +492,10 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
         val keep = _state.value is Load.Ready
         val data = when (val r = useCases.loadFamily()) {
             is MfpResult.Failure -> {
-                if (r.error === NoFamily) emit(FamilyEffect.Navigate(MfpRoute.FamilyCreate, replace = true)) else if (!keep || r.error !is MfpError.Network) _state.value = Load.Failed(r.error)
+                if (r.error === NoFamily) {
+                    env?.snapshots?.clear()
+                    emit(FamilyEffect.Navigate(MfpRoute.FamilyCreate, replace = true))
+                } else if (!keep || r.error !is MfpError.Network) _state.value = Load.Failed(r.error)
                 return false
             }
             is MfpResult.Success -> r.value
@@ -580,7 +584,7 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
     /** RF-IDF-FAMILIA-008: depois de sair, "Criar sua família" mostra de qual família saiu. */
     fun leave() {
         val c = content ?: return
-        act({ useCases.leaveFamily(c.data.viewer.familyId) }, leavesScreen = true) {
+        act({ useCases.leaveFamily(c.data.viewer.familyId).also { if (it is MfpResult.Success) env?.snapshots?.clear() } }, leavesScreen = true) {
             LeftFamily.name = c.data.family.name
             LeftFamily.familyId = c.data.family.familyId
             emit(FamilyEffect.Navigate(MfpRoute.FamilyCreate, replace = true))

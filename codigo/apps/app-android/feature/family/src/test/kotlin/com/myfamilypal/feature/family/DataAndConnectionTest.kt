@@ -4,6 +4,10 @@ import android.provider.Settings
 import androidx.compose.runtime.Composable
 import androidx.test.core.app.ApplicationProvider
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -24,11 +28,14 @@ import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.storage.LocalCache
 import com.myfamilypal.feature.family.adapters.inbound.DATA_PROGRESS_TAG
 import com.myfamilypal.feature.family.adapters.inbound.FamilyRoute
 import com.myfamilypal.feature.family.adapters.inbound.FamilyViewModel
 import com.myfamilypal.feature.family.adapters.inbound.MemberRoute
 import com.myfamilypal.feature.family.adapters.inbound.MemberViewModel
+import com.myfamilypal.feature.family.adapters.outbound.FamilySnapshotStore
+import com.myfamilypal.feature.family.adapters.outbound.SnapshotOwnProfile
 import com.myfamilypal.feature.family.application.FamilyUseCases
 import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.family.domain.MemberItem
@@ -41,6 +48,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
@@ -342,6 +350,64 @@ class DataAndConnectionTest {
         family(World())
         assertTrue(!bannerShown())
         assertEquals(0, count("Sem conexão"))
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-003) the own profile opened before is offered and opens offline, with sign out (DIV-2166)`() {
+        val w = World()
+        val own = SnapshotOwnProfile(w.snapshots)
+        fun stored() = runBlocking { own.memberId() }
+        assertNull(stored())
+        var shown by mutableStateOf("m-lia1" to MemberViewModel(w.useCases, w.session, w.data))
+        show { key(shown.second) { MemberRoute(shown.first, shown.second) } }
+        assertNull(stored(), "someone else's profile is not the own one")
+        shown = "m-guilherme" to MemberViewModel(w.useCases, w.session, w.data)
+        compose.waitForIdle()
+        assertEquals("m-guilherme", stored())
+
+        w.connectivity.set(false)
+        val offline = FamilyUseCases(object : FamilyGateway by w.gateway {
+            override suspend fun getMyContext() = MfpResult.Failure(MfpError.Network())
+        })
+        shown = "m-guilherme" to MemberViewModel(offline, w.session, w.data)
+        compose.waitForIdle()
+        assertTrue(bannerShown())
+        assertEquals(1, count("Sair da conta"))
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-003) who left the family or was removed has nothing of it stored (DIV-2166)`() {
+        for (leave in listOf(true, false)) {
+            val w = World("u-marina")
+            val vm = MemberViewModel(w.useCases, w.session, w.data)
+            vm.load("m-marina1")
+            compose.waitForIdle()
+            assertEquals("m-marina1", runBlocking { SnapshotOwnProfile(w.snapshots).memberId() })
+            if (leave) vm.leave() else {
+                runBlocking { w.gateway.leaveFamily("f-1") }
+                FamilyViewModel(w.useCases, w.data)
+            }
+            compose.waitForIdle()
+            assertNull(w.snapshots.value, "leave=$leave")
+        }
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-003) the cleared store reads as nothing stored (DIV-2166)`() = runBlocking {
+        val entries = mutableMapOf<String, String>()
+        val store = FamilySnapshotStore(object : LocalCache {
+            override suspend fun get(key: String) = entries[key]
+            override suspend fun put(key: String, json: String) { entries[key] = json }
+            override suspend fun clear() = entries.clear()
+            override suspend fun clearExcept(keep: Set<String>) { entries.keys.retainAll(keep) }
+        })
+        val w = World()
+        MemberViewModel(w.useCases, w.session, w.data).load("m-guilherme")
+        compose.waitForIdle()
+        store.write(assertNotNull(w.snapshots.value))
+        assertEquals("m-guilherme", SnapshotOwnProfile(store).memberId())
+        store.clear()
+        assertNull(store.read())
     }
 
     @Test

@@ -3,6 +3,7 @@ package com.myfamilypal.feature.family.di
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
 import com.myfamilypal.core.navigation.SessionObserver
+import com.myfamilypal.core.navigation.StoredOwnProfile
 import com.myfamilypal.feature.family.adapters.inbound.AboutFaqRoute
 import com.myfamilypal.feature.family.adapters.inbound.AboutLicenseRoute
 import com.myfamilypal.feature.family.adapters.inbound.AboutLicensesRoute
@@ -16,6 +17,7 @@ import com.myfamilypal.feature.family.adapters.inbound.MemberRoute
 import com.myfamilypal.feature.family.adapters.inbound.PreferencesRoute
 import com.myfamilypal.feature.family.adapters.outbound.AboutLibrariesLicenseSource
 import com.myfamilypal.feature.family.adapters.outbound.FamilySnapshotStore
+import com.myfamilypal.feature.family.adapters.outbound.SnapshotOwnProfile
 import com.myfamilypal.feature.family.application.FamilyUseCases
 import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.family.domain.FamilySnapshots
@@ -41,6 +43,9 @@ object FamilyModule {
     @Provides
     @Singleton
     fun provideFamilySnapshots(store: FamilySnapshotStore): FamilySnapshots = store
+
+    @Provides
+    fun provideStoredOwnProfile(profile: SnapshotOwnProfile): StoredOwnProfile = profile
 
     @Provides
     fun provideFamilyUseCases(gateway: FamilyGateway) = FamilyUseCases(gateway)

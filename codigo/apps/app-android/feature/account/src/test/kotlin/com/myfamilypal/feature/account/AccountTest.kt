@@ -9,6 +9,7 @@ import com.myfamilypal.core.config.LegalPage
 import com.myfamilypal.core.auth.SignInOutcome
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.navigation.StoredOwnProfile
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.core.testing.MainDispatcherRule
 import com.myfamilypal.feature.account.adapters.inbound.AccountBaseViewModel
@@ -182,6 +183,47 @@ class AccountTest {
         val navs = navs(vm)
         advanceUntilIdle()
         assertEquals(AccountNav(MfpRoute.FamilyMember("m-guilherme")), navs.single())
+    }
+
+    private class Stored(var member: String?) : StoredOwnProfile {
+        override suspend fun memberId(): String? = member
+        override suspend fun forget() {
+            member = null
+        }
+    }
+
+    private fun TestScope.offlineProfile(error: MfpError, stored: String?): Pair<ProfileViewModel, List<AccountNav>> {
+        val gateway = FakeAccountGateway().apply { failNext = error }
+        val vm = ProfileViewModel(AccountUseCases(gateway), FakeSessionProvider(), Stored(stored))
+        val navs = navs(vm)
+        advanceUntilIdle()
+        return vm to navs
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-003) sem conexão, abre o perfil guardado do membro (DIV-2166)`() = runTest(main.dispatcher) {
+        val (vm, navs) = offlineProfile(MfpError.Network(), stored = "m-guilherme")
+        assertEquals(AccountNav(MfpRoute.FamilyMember("m-guilherme")), navs.single())
+        assertEquals(ProfileViewModel.State.Loading, vm.state.value)
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-003) sem perfil guardado, ou se o serviço falhou, mostra o erro (DIV-2166)`() = runTest(main.dispatcher) {
+        for ((error, stored) in listOf(MfpError.Network() to null, MfpError.Unknown() to "m-guilherme")) {
+            val (vm, navs) = offlineProfile(error, stored)
+            assertEquals(ProfileViewModel.State.Failed, vm.state.value)
+            assertEquals(emptyList(), navs)
+        }
+    }
+
+    @Test
+    fun `(RF-APP-DADOS-003) a leitura da conta sem família apaga o perfil guardado (DIV-2166)`() = runTest(main.dispatcher) {
+        for ((context, kept) in listOf(noFamily to null, null to null, noFamily.copy(memberId = "m-1") to "m-1")) {
+            val stored = Stored("m-1")
+            ProfileViewModel(AccountUseCases(FakeAccountGateway(context)), FakeSessionProvider(), stored)
+            advanceUntilIdle()
+            assertEquals(kept, stored.member)
+        }
     }
 
     @Test

@@ -33,6 +33,9 @@ class FamilySnapshotStore @Inject constructor(private val cache: LocalCache) : F
         cache.put(KEY, json.encodeToString(Stored.serializer(), Stored.of(snapshot)))
     }
 
+    /** The cache deletes only everything at once: an empty entry, which [read] takes as nothing stored. */
+    override suspend fun clear() = cache.put(KEY, "")
+
     @Serializable
     private data class Stored(
         val context: StoredContext,

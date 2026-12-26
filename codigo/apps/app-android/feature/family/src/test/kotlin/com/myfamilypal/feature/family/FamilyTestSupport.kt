@@ -61,4 +61,7 @@ class MemorySnapshots(var value: FamilySnapshot? = null) : FamilySnapshots {
     override suspend fun write(snapshot: FamilySnapshot) {
         value = snapshot
     }
+    override suspend fun clear() {
+        value = null
+    }
 }
