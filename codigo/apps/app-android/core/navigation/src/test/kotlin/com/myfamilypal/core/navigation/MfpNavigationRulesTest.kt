@@ -141,4 +141,42 @@ class MfpNavigationRulesTest {
         nav.navigate(MfpRoute.Recipes())
         assertEquals(listOf(MfpRoute.Diary(), MfpRoute.Menu, MfpRoute.Recipes()), nav.stackOf(Nutrition))
     }
+
+    /** DIV-1628: "Ver diário" opens the diary of whom the food was logged for, on that day, in the place of "Adicionar". */
+    @Test
+    fun `RF-APP-NAV-007 C05 the diary of another member or day is still the Diario section`() {
+        val nav = app()
+        val theo = MfpRoute.Diary("m-theo", "2026-12-24")
+        nav.select(Nutrition)
+        nav.navigate(MfpRoute.DiaryAdd("m-theo", "2026-12-24", "lunch"))
+        nav.replace(theo)
+        assertTrue(nav.showsTabBar(imeVisible = false))
+        assertEquals(listOf<Any>(theo), nav.stackOf(Nutrition))
+        // An inner screen hides the bar, and going back brings it again.
+        nav.navigate(MfpRoute.MacroTargets("m-theo"))
+        assertFalse(nav.showsTabBar(imeVisible = false))
+        assertTrue(nav.back())
+        assertEquals(theo, nav.top)
+        assertTrue(nav.showsTabBar(imeVisible = false))
+        // It took the place of the diary that was open: back goes to the Home (RN-APP-NAV-011).
+        assertTrue(nav.back())
+        assertEquals(Home, nav.current)
+        // The Diário tab goes back to the user's own day.
+        nav.select(Nutrition)
+        nav.navigate(MfpRoute.Diary())
+        assertEquals(listOf<Any>(MfpRoute.Diary()), nav.stackOf(Nutrition))
+    }
+
+    @Test
+    fun `RF-APP-NAV-009 C04 back after Ver diario from a recipe returns to the recipe`() {
+        val nav = app()
+        nav.select(Nutrition)
+        nav.navigate(MfpRoute.Recipes())
+        nav.navigate(MfpRoute.RecipeDetail("r-1"))
+        nav.navigate(MfpRoute.DiaryAdd("m-theo", "2026-12-25", "lunch", recipeId = "r-1"))
+        nav.replace(MfpRoute.Diary("m-theo"))
+        assertEquals(listOf(MfpRoute.Recipes(), MfpRoute.RecipeDetail("r-1"), MfpRoute.Diary("m-theo")), nav.stackOf(Nutrition))
+        assertTrue(nav.back())
+        assertEquals(MfpRoute.RecipeDetail("r-1"), nav.top)
+    }
 }
