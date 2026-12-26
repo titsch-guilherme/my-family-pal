@@ -16,6 +16,7 @@ import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.StoredFamily
 import com.myfamilypal.feature.account.application.AccountUseCases
 import com.myfamilypal.feature.account.domain.AccountContext
+import com.myfamilypal.feature.account.domain.AccountRules
 import com.myfamilypal.feature.account.domain.StartDestination
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
@@ -128,14 +129,18 @@ class AccountStartViewModel @Inject constructor(
             when (val r = useCases.start()) {
                 // FL-IDF-AUTH-02 E2: without a connection the app opens with what is stored (DIV-2210).
                 is MfpResult.Failure -> if (r.error is MfpError.Network && stored.exists()) go(MfpRoute.Home, reset = true) else _failed.value = true
-                is MfpResult.Success -> go(
-                    when (r.value) {
-                        StartDestination.Terms -> MfpRoute.AccountTerms
-                        StartDestination.CreateFamily -> MfpRoute.FamilyCreate.also { stored.forget() }
-                        StartDestination.Home -> MfpRoute.Home
-                    },
-                    reset = true,
-                )
+                is MfpResult.Success -> {
+                    // With new terms to accept, opening offline would skip them (RF-IDF-AUTH-011 C03).
+                    if (r.value == StartDestination.Home) stored.remember() else stored.forget()
+                    go(
+                        when (r.value) {
+                            StartDestination.Terms -> MfpRoute.AccountTerms
+                            StartDestination.CreateFamily -> MfpRoute.FamilyCreate
+                            StartDestination.Home -> MfpRoute.Home
+                        },
+                        reset = true,
+                    )
+                }
             }
         }
     }
@@ -226,7 +231,10 @@ class ProfileViewModel @Inject constructor(
                 }
                 is MfpResult.Success -> {
                     val context = r.value
-                    if (context?.memberId == null) stored.forget()
+                    when {
+                        context?.memberId == null -> stored.forget()
+                        AccountRules.startDestination(context) == StartDestination.Home -> stored.remember()
+                    }
                     when {
                         context == null -> go(MfpRoute.AccountTerms, reset = true)
                         context.memberId != null -> go(MfpRoute.FamilyMember(context.memberId), reset = false)

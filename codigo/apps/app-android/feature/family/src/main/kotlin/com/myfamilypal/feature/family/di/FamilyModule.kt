@@ -59,8 +59,8 @@ object FamilyModule {
     @Provides
     @Singleton
     @IntoSet
-    fun provideBadgePublisher(gateway: FamilyGateway, @ApplicationContext context: Context): SessionObserver =
-        FamilyBadgePublisher(gateway, context, CoroutineScope(SupervisorJob() + Dispatchers.Default))
+    fun provideBadgePublisher(gateway: FamilyGateway, @ApplicationContext context: Context, snapshots: FamilySnapshots): SessionObserver =
+        FamilyBadgePublisher(gateway, context, snapshots, CoroutineScope(SupervisorJob() + Dispatchers.Default))
 
     /** Registra as telas deste módulo na navegação do app (multibinding). */
     @Provides

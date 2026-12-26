@@ -205,4 +205,5 @@ internal fun MyContextDto.toDomain() = MyContext(
     termsAcceptedVersion = termsAcceptedVersion,
     termsAcceptedAt = termsAcceptedAt,
     removedFromFamilyName = removedFromFamilyName,
+    currentTermsVersion = currentTermsVersion,
 )

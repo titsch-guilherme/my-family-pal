@@ -33,8 +33,15 @@ class FamilySnapshotStore @Inject constructor(private val cache: LocalCache) : F
         cache.put(KEY, json.encodeToString(Stored.serializer(), Stored.of(snapshot)))
     }
 
-    /** The cache deletes only everything at once: an empty entry, which [read] takes as nothing stored. */
-    override suspend fun clear() = cache.put(KEY, "")
+    override suspend fun markFamily() = cache.put(MARK_KEY, MARKED)
+
+    override suspend fun hasFamily(): Boolean = cache.get(MARK_KEY) == MARKED || read()?.context?.family != null
+
+    /** The cache deletes only everything at once: empty entries, taken as nothing stored. */
+    override suspend fun clear() {
+        cache.put(MARK_KEY, "")
+        cache.put(KEY, "")
+    }
 
     @Serializable
     private data class Stored(
@@ -120,6 +127,8 @@ class FamilySnapshotStore @Inject constructor(private val cache: LocalCache) : F
 
     private companion object {
         const val KEY = "family.snapshot.v1"
+        private const val MARK_KEY = "family.member.v1"
+        private const val MARKED = "true"
         val json = Json { ignoreUnknownKeys = true }
     }
 }

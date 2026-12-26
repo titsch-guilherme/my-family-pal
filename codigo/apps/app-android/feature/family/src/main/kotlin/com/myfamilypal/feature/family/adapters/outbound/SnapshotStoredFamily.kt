@@ -6,7 +6,9 @@ import javax.inject.Inject
 
 /** The family of the last read stored on the device (RF-APP-DADOS-001). */
 class SnapshotStoredFamily @Inject constructor(private val snapshots: FamilySnapshots) : StoredFamily {
-    override suspend fun exists(): Boolean = snapshots.read()?.context?.family != null
+    override suspend fun exists(): Boolean = snapshots.hasFamily()
+
+    override suspend fun remember() = snapshots.markFamily()
 
     override suspend fun ownProfileId(): String? {
         val stored = snapshots.read() ?: return null

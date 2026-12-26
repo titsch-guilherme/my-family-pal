@@ -411,6 +411,13 @@ class DataAndConnectionTest {
         assertEquals("m-guilherme", SnapshotStoredFamily(store).ownProfileId())
         store.clear()
         assertNull(store.read())
+        assertFalse(store.hasFamily())
+        // The mark alone is not a profile to open.
+        store.markFamily()
+        assertTrue(store.hasFamily())
+        assertNull(SnapshotStoredFamily(store).ownProfileId())
+        store.clear()
+        assertFalse(store.hasFamily())
     }
 
     @Test

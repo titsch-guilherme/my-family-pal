@@ -61,7 +61,13 @@ class MemorySnapshots(var value: FamilySnapshot? = null) : FamilySnapshots {
     override suspend fun write(snapshot: FamilySnapshot) {
         value = snapshot
     }
+    var marked = false
+    override suspend fun markFamily() {
+        marked = true
+    }
+    override suspend fun hasFamily() = marked || value?.context?.family != null
     override suspend fun clear() {
+        marked = false
         value = null
     }
 }

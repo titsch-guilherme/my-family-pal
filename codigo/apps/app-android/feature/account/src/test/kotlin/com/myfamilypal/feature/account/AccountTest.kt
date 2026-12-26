@@ -188,6 +188,9 @@ class AccountTest {
 
     private class Stored(var member: String?, var family: Boolean = member != null) : StoredFamily {
         override suspend fun exists() = family
+        override suspend fun remember() {
+            family = true
+        }
         override suspend fun ownProfileId(): String? = member
         override suspend fun forget() {
             family = false
@@ -366,6 +369,34 @@ class AccountTest {
         advanceUntilIdle()
         assertEquals(AccountNav(MfpRoute.FamilyCreate, reset = true), navs.single())
         assertFalse(stored.exists())
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-006) a leitura da conta com família fica marcada, na abertura e na tela da conta (DIV-2210)`() = runTest(main.dispatcher) {
+        val opened = Stored(member = null)
+        AccountStartViewModel(AccountUseCases(FakeAccountGateway()), opened)
+        val profile = Stored(member = null)
+        ProfileViewModel(AccountUseCases(FakeAccountGateway()), FakeSessionProvider(), profile)
+        advanceUntilIdle()
+        assertTrue(opened.exists())
+        assertTrue(profile.exists())
+        assertNull(opened.ownProfileId())
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-011) C03 com termos novos por aceitar, abrir sem conexão não pula o aceite (DIV-2210)`() = runTest(main.dispatcher) {
+        val stored = Stored("m-guilherme")
+        val outdated = AccountContext("u-guilherme", "Guilherme Silva", "Família de Guilherme", "m-guilherme", termsAcceptedVersion = CURRENT_TERMS_VERSION, currentTermsVersion = "terms-0.2+privacy-0.2")
+        val gateway = FakeAccountGateway(outdated)
+        AccountStartViewModel(AccountUseCases(gateway), stored)
+        advanceUntilIdle()
+        assertFalse(stored.exists())
+        gateway.failNext = MfpError.Network()
+        val offline = AccountStartViewModel(AccountUseCases(gateway), stored)
+        val navs = navs(offline)
+        advanceUntilIdle()
+        assertTrue(offline.failed.value)
+        assertEquals(emptyList(), navs)
     }
 
     @Test
