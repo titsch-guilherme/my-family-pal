@@ -27,5 +27,7 @@ internal object Claims {
         return Session(userId = userId, familyId = membership?.substringBefore(':'), role = membership?.substringAfter(':'), displayName = name, email = email)
     }
 
+    fun subject(accessToken: String): String? = of(accessToken).text("sub")
+
     fun expiresAtMillis(accessToken: String): Long = ((of(accessToken)["exp"] as? JsonPrimitive)?.longOrNull ?: 0L) * 1000
 }

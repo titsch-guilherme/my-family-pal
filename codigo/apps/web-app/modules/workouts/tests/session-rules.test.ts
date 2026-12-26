@@ -81,6 +81,12 @@ describe('Regras da execução do treino', () => {
     expect(swapped.exercises[3]).toMatchObject({ exerciseId: pullover.exerciseId, sets: done, replaced: true });
     expect(swapped.exercises[4]).toMatchObject({ exerciseId: 'plank', sets: [{ durationSeconds: 60 }] });
     expect(swapped.exercises[4]!.sets).toHaveLength(1);
+    // Back to it (C11), also after a second swap: the three sets done, without the one the new exercise got.
+    expect(swapExercise(swapped, 4, pullover).exercises[3]!.sets).toEqual(done);
+    const twice = swapExercise(swapped, 4, { ...pullover, exerciseId: 'row', exerciseName: 'Remada' });
+    expect(swapExercise(twice, 4, pullover).exercises[3]!.sets).toEqual(done);
+    // A set the person added to the new one is to do in the old one.
+    expect(swapExercise(addSet(swapped, 4), 4, pullover).exercises[3]!.sets).toHaveLength(5);
   });
 
   it('[RF-SAU-EXECUCAO-005] C11 Voltar ao exercício trocado (regra)', () => {

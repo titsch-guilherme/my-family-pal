@@ -42,16 +42,15 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Saúde"
     timeout: 30000
-- tapOn: "Saúde"
+- tapOn:
+    text: "Saúde"
+    index: -1
 - extendedWaitUntil:
     visible: "Nenhum treino ainda"
     timeout: 30000
 
 # A busca sem resultado leva ao exercício da família, com o nome já preenchido; ele volta marcado "Da família".
-- tapOn: "Novo treino"
-- extendedWaitUntil:
-    visible: "Buscar por nome"
-    timeout: 30000
+- runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "Subida no caixote"
 - hideKeyboard
@@ -64,6 +63,13 @@ onFlowComplete:
     timeout: 10000
 - assertVisible: "Subida no caixote"
 - tapOn: "Quadríceps"
+# Nada vem escolhido em "Como registrar" (EXERCICIO-003 C02).
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: "Como registrar"
+      - tapOn: "Carga e repetições"
 - tapOn: "Salvar e adicionar"
 - extendedWaitUntil:
     visible: "Adicionar 1"
@@ -221,9 +227,17 @@ onFlowComplete:
     visible: ".*4 exercícios.*"
     timeout: 30000
 # A folha da troca ainda fecha quando o card aparece: o toque antes do fim da animação se perde e a tela fica na visão
-# geral. Espera a animação e toca no nome do treino.
+# geral. Espera a animação e toca no treino, de novo se ele não abriu.
 - waitForAnimationToEnd
-- tapOn: "Novo treino"
+- repeat:
+    times: 3
+    while:
+      notVisible: "Remada unilateral com halter"
+    commands:
+      - tapOn:
+          text: ".*4 exercícios.*"
+          optional: true
+      - waitForAnimationToEnd
 - extendedWaitUntil:
     visible: "Remada unilateral com halter"
     timeout: 20000

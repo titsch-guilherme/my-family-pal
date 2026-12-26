@@ -71,6 +71,7 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -86,6 +87,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.theme.MfpTheme
@@ -355,6 +357,8 @@ data class MfpSetCell(
     /** Editable input (the current set of a session): the typed text, numeric keyboard and the keyboard send key. */
     val onValueChange: ((String) -> Unit)? = null,
     val decimal: Boolean = false,
+    /** A time ("1:30"): the digits and the colon need the text keyboard. */
+    val time: Boolean = false,
     val label: String? = null,
     val onSubmit: (() -> Unit)? = null,
     /** The keyboard was closed with the field in focus, without its send key. */
@@ -488,7 +492,7 @@ private fun SetInput(cell: MfpSetCell) {
         interactionSource = interaction,
         textStyle = style,
         cursorBrush = SolidColor(c.textPrimary),
-        keyboardOptions = KeyboardOptions(keyboardType = if (cell.decimal) KeyboardType.Decimal else KeyboardType.Number, imeAction = ImeAction.Done),
+        keyboardOptions = KeyboardOptions(keyboardType = if (cell.time) KeyboardType.Text else if (cell.decimal) KeyboardType.Decimal else KeyboardType.Number, imeAction = ImeAction.Done),
         keyboardActions = KeyboardActions(onDone = { cell.onSubmit?.invoke() }),
         modifier = box.then(focus).semantics { if (cell.label != null) contentDescription = cell.label },
         decorationBox = { inner -> Box(Modifier.padding(horizontal = 9.5.dp), contentAlignment = Alignment.CenterStart) { inner() } },
@@ -639,8 +643,8 @@ fun MfpRestTimer(
             if (done) Spacer(Modifier.width(64.dp)) else RestAdjust(minusText, minusLabel, fg, onMinus)
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(label.uppercase(), color = fg.copy(alpha = 0.85f), textAlign = TextAlign.Center, style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.96.sp))
-                Text(time, color = if (paused) fg.copy(alpha = 0.7f) else fg, textAlign = TextAlign.Center, style = MaterialTheme.typography.displayLarge.copy(fontSize = 48.sp, lineHeight = if (done) 50.4.sp else 45.sp, fontFeatureSettings = "tnum"))
-                if (next != null) Text(next, color = fg.copy(alpha = 0.9f), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 16.9.sp, fontWeight = FontWeight.Normal), modifier = Modifier.padding(top = if (done) 2.dp else 0.dp))
+                Text(time, color = if (paused) fg.copy(alpha = 0.7f) else fg, textAlign = TextAlign.Center, modifier = if (done) Modifier else Modifier.lineBox(50.4.sp), style = MaterialTheme.typography.displayLarge.copy(fontSize = 48.sp, lineHeight = 50.4.sp, fontFeatureSettings = "tnum"))
+                if (next != null) Text(next, color = fg.copy(alpha = 0.9f), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 16.9.sp, fontWeight = FontWeight.Normal), modifier = Modifier.padding(top = 2.dp))
             }
             if (done) Spacer(Modifier.width(64.dp)) else RestAdjust(plusText, plusLabel, fg, onPlus)
         }
@@ -675,6 +679,90 @@ private fun RestAdjust(text: String, label: String, color: Color, onClick: () ->
             .clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = label }.padding(horizontal = 12.dp),
         contentAlignment = Alignment.Center,
     ) { Text(text, color = color, style = MaterialTheme.typography.labelLarge.copy(fontSize = 15.sp, lineHeight = 15.sp, fontWeight = FontWeight.Bold), modifier = Modifier.clearAndSetSemantics {}) }
+}
+
+// ---------------------------------------------------------------------------------------------- SetTimer
+
+/** What a [MfpSetTimer] shows besides counting: taking position or changing sides, standing still, or past its target. */
+enum class MfpSetTimerState { Running, Prepare, Paused, TargetReached }
+
+/**
+ * SetTimer: the clock of a set done by time, in the place of the RestTimer (never both). `bg-surface` with the 72 sp
+ * Fraunces digits in `action-primary-bg`, to be read from the floor, dimmed while preparing or paused; the 8 dp track has
+ * what is left of a countdown or what is done of a stopwatch's target. It does not announce each second: the screen has a
+ * region of its own for that. [pauseText] null: nothing to pause (taking position).
+ */
+@Composable
+fun MfpSetTimer(
+    label: String,
+    time: String,
+    fraction: Float,
+    description: String,
+    cancelText: String,
+    onCancel: () -> Unit,
+    modifier: Modifier = Modifier,
+    meta: String? = null,
+    state: MfpSetTimerState = MfpSetTimerState.Running,
+    pauseText: String? = null,
+    onTogglePause: () -> Unit = {},
+) {
+    val c = MfpTheme.colors
+    val shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)
+    val digits = if (state == MfpSetTimerState.Prepare || state == MfpSetTimerState.Paused) c.textSecondary else c.actionPrimaryBg
+    Column(
+        modifier.fillMaxWidth()
+            .shadow(12.dp, shape, ambientColor = Color(0x1F201F18), spotColor = Color(0x1F201F18))
+            .background(c.bgSurface, shape)
+            .border(1.dp, c.borderDefault, shape)
+            .padding(start = 17.dp, end = 17.dp, top = 17.dp, bottom = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Column(
+            Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = description },
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(label.uppercase(), color = c.textSecondary, textAlign = TextAlign.Center, style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.96.sp))
+            Text(time, color = digits, textAlign = TextAlign.Center, maxLines = 1, modifier = Modifier.lineBox(72.sp), style = MaterialTheme.typography.displayLarge.copy(fontSize = 72.sp, lineHeight = 72.sp, fontFeatureSettings = "tnum"))
+            if (meta != null) {
+                val reached = state == MfpSetTimerState.TargetReached
+                Text(
+                    meta,
+                    color = if (reached) c.successFg else c.textSecondary,
+                    textAlign = TextAlign.Center,
+                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 18.9.sp, fontWeight = if (reached) FontWeight.Bold else FontWeight.Medium),
+                    modifier = if (reached) Modifier.background(c.successBg, CircleShape).padding(horizontal = 12.dp, vertical = 4.dp) else Modifier,
+                )
+            }
+        }
+        Box(Modifier.padding(top = 4.dp).fillMaxWidth().height(8.dp).clip(CircleShape).background(c.bgSubtle)) {
+            Box(Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).height(8.dp).background(c.actionPrimaryBg, CircleShape))
+        }
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (pauseText != null) SetTimerAction(pauseText, if (state == MfpSetTimerState.Paused) MfpHealthGlyphs.Play else MfpHealthGlyphs.Pause, c.actionSecondaryFg, c.actionSecondaryBg, onTogglePause)
+            SetTimerAction(cancelText, MfpGlyphs.Close, c.textSecondary, Color.Transparent, onCancel)
+        }
+    }
+}
+
+/** A line of text in a box of [height], as in CSS: Compose keeps the whole height of the font when the line is shorter. */
+private fun Modifier.lineBox(height: TextUnit) = layout { measurable, constraints ->
+    val text = measurable.measure(constraints)
+    val h = height.roundToPx()
+    layout(text.width, h) { text.place(0, (h - text.height) / 2) }
+}
+
+@Composable
+private fun SetTimerAction(text: String, icon: ImageVector, color: Color, background: Color, onClick: () -> Unit) {
+    Row(
+        Modifier.heightIn(min = 48.dp).clip(CircleShape).background(background).clickable(role = Role.Button, onClick = onClick).padding(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(18.dp))
+        Text(text, color = color, style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp, lineHeight = 16.8.sp, fontWeight = FontWeight.Bold))
+    }
 }
 
 // ---------------------------------------------------------------------------------------------- MuscleMap

@@ -4,10 +4,12 @@ import { SessionContextProvider, useSession, useSessionProvider } from '@mfp/web
 import { useTelemetry } from '@mfp/web-telemetry/react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router';
+import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router';
 import { BlockedAccountPage } from '../auth/BlockedAccountPage.tsx';
 import { forgettingOnSignOut } from '../auth/device-data.ts';
 import { AuthCallbackPage, RequireSession, SignInPage } from '../auth/auth-pages.tsx';
+import { PasswordFlowProvider } from '../auth/password-flow.tsx';
+import { ConfirmEmailPage, CreateAccountPage, ForgotPasswordPage, NewPasswordPage, PasswordRoute } from '../auth/password-pages.tsx';
 import { AppLayout } from '../layout/AppLayout.tsx';
 import { RemoteRegistryProvider } from '../remotes/remote-context.tsx';
 import type { RemoteRegistry } from '../remotes/remote-registry.ts';
@@ -30,7 +32,13 @@ export function AppRoutes() {
     <SnackbarProvider>
       <Routes>
         <Route path="auth/callback" element={<AuthCallbackPage />} />
-        <Route path="auth/sign-in" element={<SignInPage />} />
+        <Route element={<PasswordFlowProvider><Outlet /></PasswordFlowProvider>}>
+          <Route path="auth/sign-in" element={<SignInPage />} />
+          <Route path="auth/create-account" element={<PasswordRoute><CreateAccountPage /></PasswordRoute>} />
+          <Route path="auth/confirm-email" element={<PasswordRoute><ConfirmEmailPage /></PasswordRoute>} />
+          <Route path="auth/forgot-password" element={<PasswordRoute><ForgotPasswordPage /></PasswordRoute>} />
+          <Route path="auth/new-password" element={<PasswordRoute><NewPasswordPage /></PasswordRoute>} />
+        </Route>
         <Route element={<AppLayout />}>
           {/* RF-IDF-AUTH-005: the entry goes through `/account/start`, which routes by the person's context. */}
           <Route index element={<Navigate to={routes.account.start()} replace />} />

@@ -19,6 +19,9 @@ import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.myfamilypal.core.designsystem.components.MfpModule
@@ -49,6 +52,7 @@ import com.myfamilypal.feature.family.adapters.inbound.MemberRoute
 import com.myfamilypal.feature.family.adapters.inbound.MemberViewModel
 import com.myfamilypal.feature.family.adapters.inbound.PreferencesContent
 import com.myfamilypal.feature.family.adapters.inbound.PreferencesSheet
+import com.myfamilypal.feature.family.adapters.inbound.TrainingUi
 import com.myfamilypal.core.navigation.AppLanguage
 import com.myfamilypal.core.navigation.UnitChoice
 import com.myfamilypal.feature.family.fake.FakeFamilyGateway
@@ -65,6 +69,7 @@ import com.myfamilypal.feature.family.application.FamilyUseCases
 import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.family.domain.MemberItem
 import com.myfamilypal.feature.family.domain.MyContext
+import com.myfamilypal.feature.family.domain.TrainingDefaults
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
@@ -205,11 +210,11 @@ class FamilyScreenshotTest(private val v: Variante) {
          * Preferências (Preferencias): the screen with the account's choices fixed, the system in Português (Brasil). `dependente`:
          * the linked dependent's family (Lia), with the note.
          */
-        private fun preferencias(folha: PreferencesSheet? = null, granular: Boolean = false, unidades: UnitChoice? = null, dependente: Boolean = false): (World) -> @Composable () -> Unit = { w ->
+        private fun preferencias(folha: PreferencesSheet? = null, granular: Boolean = false, unidades: UnitChoice? = null, dependente: Boolean = false, treinos: TrainingDefaults = TrainingDefaults(3, 12, 60, 90)): (World) -> @Composable () -> Unit = { w ->
             if (dependente) w.state.signInAsLinkedDependent()
             val familia = runBlocking { (w.useCases.loadFamily() as MfpResult.Success).value }
             val tela: @Composable () -> Unit = {
-                PreferencesContent(null, unidades, familia, system = AppLanguage.Portuguese, initialSheet = folha, initialGranular = granular, onLanguage = {}, onUnits = {})
+                PreferencesContent(null, unidades, familia, system = AppLanguage.Portuguese, initialSheet = folha, initialGranular = granular, onLanguage = {}, onUnits = {}, training = TrainingUi(saved = treinos))
             }
             tela
         }
@@ -272,6 +277,7 @@ class FamilyScreenshotTest(private val v: Variante) {
         val casos = listOf(
             Caso(listOf("RF-IDF-FAMILIA-002", "RF-IDF-CONVITE-003", "RF-IDF-CONVITE-005"), "familia-admin", ::familia, destino = true),
             Caso(listOf("RF-IDF-SOBRE-001"), "familia-carregando", ::familiaCarregando, atualizar, destino = true, preparar = guardarLista, tamanhos = semListaDetalhe),
+            Caso(listOf("RF-APP-DADOS-003"), "dados-atualizando", ::familiaCarregando, atualizar, destino = true, preparar = guardarLista, tamanhos = listOf(Tamanho.compact)),
             Caso(listOf("RF-APP-DADOS-001"), "dados-primeira-vez", ::primeiraVez, destino = true, preparar = semAnimacoes, tamanhos = listOf(Tamanho.compact)),
             Caso(listOf("RF-IDF-FAMILIA-003"), "familia-renomear", ::familia, { onNodeWithContentDescription("Renomear a família").performClick() }, destino = true, tamanhos = semListaDetalhe),
             Caso(listOf("RF-IDF-CONVITE-001"), "adicionar-membro", ::adicionar, detalhe = true),
@@ -314,7 +320,16 @@ class FamilyScreenshotTest(private val v: Variante) {
             Caso(listOf("RF-IDF-MEMBRO-011"), "preferencias-idioma", preferencias(PreferencesSheet.Language), detalhe = true, tamanhos = semListaDetalhe),
             Caso(listOf("RF-IDF-MEMBRO-012"), "preferencias-unidades", preferencias(PreferencesSheet.Units), detalhe = true, tamanhos = semListaDetalhe),
             Caso(listOf("RF-IDF-MEMBRO-012"), "preferencias-unidades-granular", preferencias(PreferencesSheet.Units, granular = true, unidades = UnitChoice.International.copy(trainingLoad = UnitChoice.Mass.Lb)), detalhe = true, tamanhos = semListaDetalhe),
+            Caso(listOf("RF-SAU-EXECUCAO-014"), "preferencias-som-descanso", preferencias(PreferencesSheet.RestSound), detalhe = true, tamanhos = semListaDetalhe),
             Caso(listOf("RF-IDF-MEMBRO-011", "RF-IDF-MEMBRO-012"), "preferencias-dependente", preferencias(dependente = true), detalhe = true, tamanhos = semListaDetalhe),
+            Caso(listOf("RF-SAU-TREINO-019"), "preferencias-treinos", preferencias(PreferencesSheet.Training, treinos = TrainingDefaults(4, 10, 45, 120)), detalhe = true, tamanhos = listOf(Tamanho.compact)),
+            // 25 series and "Salvar": the field says the limit.
+            Caso(listOf("RF-SAU-TREINO-019"), "preferencias-treinos-erro", preferencias(PreferencesSheet.Training, treinos = TrainingDefaults(4, 10, 45, 120)), {
+                onNode(hasSetTextAction() and hasContentDescription("Séries", substring = true)).performTextReplacement("25")
+                mainClock.advanceTimeByFrame()
+                onNodeWithText("Salvar").performClick()
+            }, detalhe = true, tamanhos = listOf(Tamanho.compact), soltarFoco = true),
+            Caso(listOf("RF-SAU-TREINO-019"), "dependente-padroes-treino", membro("m-lia1"), toque("Padrões de treino"), detalhe = true, tamanhos = listOf(Tamanho.compact)),
             // Persona "nova": Guilherme ainda sem família; o nome sugerido vem do primeiro nome.
             Caso(listOf("RF-IDF-FAMILIA-001", "RF-IDF-AUTH-005"), "criar-familia", { w -> { CreateFamilyRoute(CreateFamilyViewModel(w.useCases, w.session)) } }, usuario = "u-nova"),
         )

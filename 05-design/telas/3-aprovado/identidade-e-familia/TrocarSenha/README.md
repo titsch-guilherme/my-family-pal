@@ -17,7 +17,7 @@ Aberta pelo item "Trocar senha" do perfil (tela 7 `proprioAdmin`/`proprioMembro`
 
 | | |
 |---|---|
-| Estados (`?state=`) | `preenchido`, `salvando`, `atualErrada`, `senhaCurta`, `senhaComum`, `limite`, `trocada` |
+| Estados (`?state=`) | `preenchido`, `salvando`, `atualErrada`, `senhaCurta`, `senhaComum`, `limite` |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` (`?size=`): mesmo layout de entrada da tela 1 (`proto-entry`), com a arte da capa ao lado a partir do foldable |
 | Requisitos | RF-IDF-SENHA-007, -005; RN-IDF-SENHA-013 |
 | Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md) |

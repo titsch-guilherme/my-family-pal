@@ -326,11 +326,10 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 click("Adicionar ao catálogo da família")
                 list()
             },
-            // RF-ALI-ALIMENTO-004 C02: the family already copied the item; the add is refused, the action goes away.
+            // RF-ALI-ALIMENTO-004 C02: the family already copied the item; the detail opens without the action.
             alimentos("RF-ALI-ALIMENTO-004", "alimentos-ja-na-familia") {
                 world.state.family = world.state.family + world.state.base.first { it.foodId == ARROZ }.copy(foodId = "copia-arroz", fromBaseFoodId = ARROZ)
                 detail(ARROZ)
-                click("Adicionar ao catálogo da família")
                 exists("Já está no catálogo da família")
                 absent("Adicionar ao catálogo da família")
             },
@@ -405,16 +404,18 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 form()
                 pot()
                 pick("Categoria", "Carne bovina")
+                click("Almoço e jantar")
                 type("Rende (porções)", "5")
-                scrollToTop()
+                scrollToMiddle("Rende (porções)")
             },
             alimentos("RF-ALI-ALIMENTO-021", "alimentos-criar-composto-erro") {
                 form()
                 pot()
                 pick("Categoria", "Carne bovina")
+                click("Almoço e jantar")
                 type("Rende (porções)", "0")
                 click("Salvar")
-                scrollToTop()
+                scrollToMiddle("Rende (porções)")
             },
             alimentos("RF-ALI-ALIMENTO-010", "alimentos-medidas") {
                 measures(PAO_DE_QUEIJO)

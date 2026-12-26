@@ -1,0 +1,100 @@
+appId: ${APP_ID}
+name: "[RF-SAU-EXECUCAO-014] 38 som do fim do descanso"
+tags:
+  - 03-saude-e-exercicios
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 38 — Som do fim do descanso (módulo 03, Android). Caixa preta contra dev (ADR-0066): uma conta de teste vazia vê
+# o som padrão, escolhe o Grave e entra de novo com o app apagado, como num aparelho novo. A escolha vem da conta.
+#
+# Cobre (requisito · caso):
+#   RF-SAU-EXECUCAO-014 · C03 A escolha vale em todos os aparelhos
+# Fora desta lista: C01, C02 e C04, que ficam nos testes de unidade e de tela. O som em si não se confere em E2E.
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Lia Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+
+# Sem escolha, vale o Clássico.
+- runFlow:
+    file: ../../subflows/abrir-proprio-perfil.yaml
+    env:
+      NOME: "Lia Teste"
+- scrollUntilVisible:
+    element: "Preferências"
+    direction: DOWN
+- tapOn: "Preferências"
+- extendedWaitUntil:
+    visible: "Som do fim do descanso"
+    timeout: 15000
+- assertVisible:
+    text: "Clássico"
+    below: "Som do fim do descanso"
+
+# Escolhe o Grave; não há botão de salvar.
+- tapOn: "Som do fim do descanso"
+- extendedWaitUntil:
+    visible: "Toca nos últimos 3 segundos do descanso.*"
+    timeout: 10000
+# A folha sobe animada: o toque no meio da subida cai fora da opção.
+- waitForAnimationToEnd
+- tapOn: "Grave"
+- takeScreenshot: ${PLAT}-e2e-38-som-do-descanso
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Grave"
+    timeout: 10000
+# De Preferências ao perfil e do perfil à lista da família, onde a barra de navegação aparece.
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Seu perfil"
+    timeout: 10000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Adicionar membro"
+    timeout: 10000
+- runFlow:
+    file: ../../subflows/sair-da-conta.yaml
+    env:
+      NOME: "Lia Teste"
+
+# App apagado, como num aparelho novo: nada local, só a conta.
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- runFlow:
+    file: ../../subflows/abrir-proprio-perfil.yaml
+    env:
+      NOME: "Lia Teste"
+- scrollUntilVisible:
+    element: "Preferências"
+    direction: DOWN
+- tapOn: "Preferências"
+- extendedWaitUntil:
+    visible: "Grave"
+    timeout: 20000
+- assertVisible:
+    text: "Grave"
+    below: "Som do fim do descanso"
+- takeScreenshot: ${PLAT}-e2e-38-som-em-outro-aparelho

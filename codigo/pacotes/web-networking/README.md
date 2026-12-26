@@ -27,7 +27,7 @@ Cliente HTTP dos frontends web. Porta `HttpClient` + adaptador `fetch` que injet
 
 Cabeçalhos enviados em toda requisição: `Authorization: Bearer` (se houver sessão e `authenticated !== false`), `X-Correlation-Id` (UUID por requisição), `traceparent` (W3C, novo trace por requisição), `Accept: application/json, application/problem+json`. `Idempotency-Key` só em commands: **gere uma chave por tentativa de ação do usuário** (clique) e repasse-a nas retentativas da mesma ação; `command()` gera uma se não receber.
 
-Um command recusado pelo próprio gateway com 429 (sem `code` no corpo) é enviado de novo até três vezes, com a mesma `Idempotency-Key`, depois de até 0,5, 1 e 2 segundos (DIV-2125): ele não chegou ao serviço. O 429 com `code` (`too-many-attempts`, por exemplo) é resposta do serviço e não se repete.
+Um command recusado pelo próprio gateway com 429 (sem `code` no corpo), também o que responde por `stream`, é enviado de novo até três vezes, com a mesma `Idempotency-Key`, depois de até 0,5, 1 e 2 segundos (DIV-2125): ele não chegou ao serviço. O 429 com `code` (`too-many-attempts`, por exemplo) é resposta do serviço e não se repete.
 
 Respostas não-2xx viram `HttpError` com `problem` (o corpo RFC 9457, ou um sintetizado `{ type: 'about:blank', title, status }`). A mensagem do erro nunca inclui `detail` (pode ter dado pessoal).
 
