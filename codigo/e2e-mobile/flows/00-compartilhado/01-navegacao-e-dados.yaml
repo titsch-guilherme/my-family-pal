@@ -90,7 +90,9 @@ onFlowComplete:
 - takeScreenshot: ${PLAT}-e2e-00-raiz
 
 # Saúde: seletor Treinos · Objetivos · Medidas, abre em Treinos.
-- tapOn: "Saúde"
+- tapOn:
+    text: "Saúde"
+    index: -1
 - extendedWaitUntil:
     visible: "Nenhum treino ainda"
     timeout: 30000
@@ -144,7 +146,9 @@ onFlowComplete:
           timeout: 30000
       # Trocar de seção pelo seletor também empilha: de Treinos a Objetivos e de volta a Treinos pelo seletor; o
       # voltar mostra Objetivos.
-      - tapOn: "Saúde"
+      - tapOn:
+          text: "Saúde"
+          index: -1
       - extendedWaitUntil:
           visible: "Nenhum treino ainda"
           timeout: 30000
@@ -166,7 +170,9 @@ onFlowComplete:
     when:
       notVisible: "Medidas"
     commands:
-      - tapOn: "Saúde"
+      - tapOn:
+          text: "Saúde"
+          index: -1
       - extendedWaitUntil:
           visible: "Medidas"
           timeout: 20000
@@ -178,7 +184,9 @@ onFlowComplete:
 - extendedWaitUntil:
     notVisible: "Registrar medida"
     timeout: 15000
-- tapOn: "Saúde"
+- tapOn:
+    text: "Saúde"
+    index: -1
 - extendedWaitUntil:
     visible: "Registrar medida"
     timeout: 15000
@@ -232,7 +240,9 @@ onFlowComplete:
 - takeScreenshot: ${PLAT}-e2e-00-familia-atualizada
 
 # O membro escolhido acompanha a troca de seção: com o dependente escolhido em Treinos, Objetivos e Medidas abrem nele.
-- tapOn: "Saúde"
+- tapOn:
+    text: "Saúde"
+    index: -1
 - extendedWaitUntil:
     visible: "Medidas"
     timeout: 20000
@@ -399,7 +409,9 @@ onFlowComplete:
 - assertVisible: "Saúde.· Leo"
 
 # Abrir Família de novo: a lista guardada aparece na hora.
-- tapOn: "Família"
+- tapOn:
+    text: "Família"
+    index: -1
 - assertVisible: "Leo"
 - assertVisible: "Ana Teste \\(você\\)"
 
@@ -549,7 +561,9 @@ onFlowComplete:
 - assertVisible: "Alimentação"
 - takeScreenshot: ${PLAT}-e2e-00-dependente-raiz
 # O conteúdo segue as permissões: em Família, só os nomes; nada de administrar.
-- tapOn: "Família"
+- tapOn:
+    text: "Família"
+    index: -1
 - extendedWaitUntil:
     visible: "Leo \\(você\\)"
     timeout: 30000
