@@ -265,7 +265,8 @@ private struct DiaryDayContent: View {
                 VStack(alignment: .leading, spacing: MfpSpace.s4) {
                     DaySummary(diary: d, day: day) { onNavigate(.targets) }
                 }
-                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                // `.sx-stack`: 12 between the meals.
+                VStack(alignment: .leading, spacing: MfpSpace.s3) {
                     // A planned day says so above the meals, with "Ver o cardápio" (prototype Diario `futuro`).
                     if day.future && !d.plannedMeals.isEmpty {
                         MfpBanner(T.diaryPlannedBanner, glyph: FoodGlyph.calendar, onDismiss: nil) {

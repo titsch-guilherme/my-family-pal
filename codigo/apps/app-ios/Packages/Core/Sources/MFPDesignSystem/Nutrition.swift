@@ -585,14 +585,16 @@ public struct MfpMealLog<PlannedAction: View, Actions: View>: View {
     /// The total spans the name and range rows only (`grid-row: 1 / span 2`); the status goes below, under the name.
     private var head: some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: MfpSpace.s3) {
+            // Without a range the browser splits the spare height of the total between the two rows: the name stays 3 pt from the top.
+            HStack(alignment: range == nil ? .top : .center, spacing: MfpSpace.s3) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(name).font(sans(17, .bold)).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
                     if let range { Text(range).font(sans(13)).foregroundStyle(MfpColor.textSecondary) }
                 }
+                .padding(.top, range == nil ? 3 : 0)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 VStack(alignment: .trailing, spacing: 0) {
-                    Text(total).font(sans(17, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                    Text(total).font(sans(17, .semibold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary).mfpLineHeight(1.2, size: 17)
                     Text(unit).font(sans(12)).foregroundStyle(MfpColor.textSecondary)
                 }
             }
