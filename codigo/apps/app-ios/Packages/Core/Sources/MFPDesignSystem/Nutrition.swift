@@ -139,8 +139,11 @@ public struct MfpMacroSplit: View {
         // most a small shrink; with a large font the legend goes below the donut and, if it still does not fit, the
         // numbers go below the name. No name is cut or breaks in the middle of the word.
         ViewThatFits(in: .horizontal) {
-            HStack(spacing: MfpSpace.s4) { donut; legend(shrinks: true) }
-            VStack(alignment: .leading, spacing: MfpSpace.s3) { donut; legend(shrinks: false) }
+            // Beside the donut, the name in 14 pt or, in a narrow column, a little smaller (down to 9 pt, as the prototype
+            // squeezes "Carboidrato" in the recipe detail). Discrete sizes keep the ideal width exact, so the full size wins
+            // whenever it fits.
+            ForEach(Self.nameSizes, id: \.self) { size in HStack(spacing: MfpSpace.s4) { donut; legend(nameSize: size) } }
+            VStack(alignment: .leading, spacing: MfpSpace.s3) { donut; legend(nameSize: 14) }
             VStack(alignment: .leading, spacing: MfpSpace.s3) { donut; legendInTwoLines }
         }
     }
@@ -167,20 +170,11 @@ public struct MfpMacroSplit: View {
         .accessibilityAddTraits(.isImage)
     }
 
-    /// Dot and name. `shrinks`: the name may shrink to 65% to stay on one line (the prototype squeezes "Carboidrato" beside the donut in the narrow column of the recipe detail); its ideal width is the shrunk one, so the
-    /// layout beside the donut is chosen only while that is enough.
-    @ViewBuilder private func name(_ r: MfpMacroSplitRow, shrinks: Bool) -> some View {
+    /// Dot and name, on one line at `size`.
+    private func name(_ r: MfpMacroSplitRow, size: CGFloat) -> some View {
         HStack(spacing: MfpSpace.s2) {
             Circle().fill(r.kind.tint).frame(width: 10, height: 10)
-            if shrinks {
-                Text(r.label).font(sans(14 * Self.minScale, .medium)).lineLimit(1).hidden()
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .overlay(alignment: .leading) {
-                        Text(r.label).font(sans(14, .medium)).foregroundStyle(MfpColor.textPrimary).lineLimit(1).minimumScaleFactor(Self.minScale)
-                    }
-            } else {
-                Text(r.label).font(sans(14, .medium)).foregroundStyle(MfpColor.textPrimary).fixedSize()
-            }
+            Text(r.label).font(sans(size, .medium)).foregroundStyle(MfpColor.textPrimary).fixedSize()
         }
     }
 
@@ -192,11 +186,11 @@ public struct MfpMacroSplit: View {
         .fixedSize()
     }
 
-    private func legend(shrinks: Bool) -> some View {
+    private func legend(nameSize: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             ForEach(rows, id: \.self) { r in
                 HStack(spacing: MfpSpace.s3) {
-                    name(r, shrinks: shrinks).frame(maxWidth: .infinity, alignment: .leading)
+                    name(r, size: nameSize).frame(maxWidth: .infinity, alignment: .leading)
                     numbers(r)
                 }
             }
@@ -208,7 +202,7 @@ public struct MfpMacroSplit: View {
         VStack(alignment: .leading, spacing: 6) {
             ForEach(rows, id: \.self) { r in
                 VStack(alignment: .leading, spacing: 2) {
-                    name(r, shrinks: false)
+                    name(r, size: 14)
                     numbers(r).padding(.leading, 10 + MfpSpace.s2)
                 }
             }
@@ -216,7 +210,7 @@ public struct MfpMacroSplit: View {
         .accessibilityHidden(true)
     }
 
-    static let minScale: CGFloat = 0.65
+    static let nameSizes: [CGFloat] = [14, 13, 12, 11, 10, 9]
 
     private func percent(_ kind: MfpMacroBar.Kind) -> Double { Double(rows.first { $0.kind == kind }?.percent ?? 0) }
 }
