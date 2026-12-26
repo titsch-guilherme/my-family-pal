@@ -52,18 +52,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Registro só no histórico | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E16 | passou |
+| C01 Registro só no histórico | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E15 | passou |
 | C01 Registro só no histórico | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso005Test.kt` | Local (JVM, Gradle) | E18 | passou |
-| C01 Registro só no histórico | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-005.test.tsx` | Local (Vitest) | E16 | passou |
-| C02 Objetivo criado depois | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E16 | passou |
+| C01 Registro só no histórico | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-005.test.tsx` | Local (Vitest) | E15 | passou |
+| C02 Objetivo criado depois | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E15 | passou |
 | C02 Objetivo criado depois | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso005Test.kt` | Local (JVM, Gradle) | E18 | passou |
-| C02 Objetivo criado depois | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-005.test.tsx` | Local (Vitest) | E16 | passou |
-| C03 Com objetivo ativo da mesma medida | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E16 | passou |
+| C02 Objetivo criado depois | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-005.test.tsx` | Local (Vitest) | E15 | passou |
+| C03 Com objetivo ativo da mesma medida | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E15 | passou |
 | C03 Com objetivo ativo da mesma medida | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso005Test.kt` | Local (JVM, Gradle) | E18 | passou |
 | C01 Registro só no histórico | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso005ScreenTest.kt` | Local (JVM, Gradle) | E18 | passou |
 | C02 Objetivo criado depois | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso005ScreenTest.kt` | Local (JVM, Gradle) | E18 | passou |
 | C03 Com objetivo ativo da mesma medida | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso005ScreenTest.kt` | Local (JVM, Gradle) | E18 | passou |
-| C03 Com objetivo ativo da mesma medida | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-005.test.tsx` | Local (Vitest) | E16 | passou |
+| C03 Com objetivo ativo da mesma medida | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-005.test.tsx` | Local (Vitest) | E15 | passou |
 | C01 Registro só no histórico | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso005Tests.swift` | Local (swift test, macOS) | E17 | passou |
 | C02 Objetivo criado depois | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso005Tests.swift` | Local (swift test, macOS) | E17 | passou |
 | C03 Com objetivo ativo da mesma medida | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso005Tests.swift` | Local (swift test, macOS) | E17 | passou |
@@ -88,10 +88,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E12 | 2026-12-17 | `ee0a1db28` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#317 (testes de tela de Objetivos e Medidas) |
 | E13 | 2026-12-18 | `d47c12ac3` | Local macOS: JVM (Gradle) e Vitest/Chromium | passou | PR titsch-guilherme/my-family-pal#317: app-android unit-jvm 743, web-app goals 104, workouts 248, ui-web 88 |
 | E14 | 2026-12-18 | `7f6c61bf0` | Local macOS: JVM (Gradle) e Vitest | passou | PR titsch-guilherme/my-family-pal#317: depois da main com o Card novo; app-android unit-jvm 743, web-app goals 104, ui-web 88 |
-| E15 | 2026-12-26 | `0a349a9f32` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | PR titsch-guilherme/my-family-pal#829: app-android unit-jvm 832 (03); a tela não mostra nem grava os dados de quem usa o app no lugar da pessoa pedida (DIV-2095, `MembroPedidoTest`) |
-| E16 | 2026-12-26 | `0a349a9f32` | Local Linux (nuvem): Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#829: serviço de saúde 304 (comandos) e 182 (consultas), web-app goals 132; as telas do web recapturadas e comparadas com o protótipo atual (82 imagens) |
-| E17 | 2026-12-26 | `d42ec084b` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#794: pacote Goals do iPhone, 105 testes; desde esse commit não mudaram o requisito, os contratos, a tela, os componentes nem o pacote Goals; as capturas do iPhone são do PR 821 |
-| E18 | 2026-12-26 | `9ad8b0d25a` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | PR titsch-guilherme/my-family-pal#829: app-android unit-jvm 835 (03) e 1344 (00), com a correção da revisão: a criação de um objetivo fecha quando a pessoa saiu da família (DIV-2095, `MembroPedidoTest`) |
+| E15 | 2026-12-26 | `ccfc001d75` | Local Linux (nuvem): Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#838: serviço de saúde 304 (comandos) e 182 (consultas), web-app goals 152; as telas do web recapturadas e comparadas com o protótipo atual; a pessoa pedida nunca vira quem usa o app (DIV-2144, `membro-do-endereco.test.tsx`) |
+| E16 | 2026-12-26 | `ccfc001d75` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | PR titsch-guilherme/my-family-pal#838: `:feature:goals` 253 testes, 0 falhas, sem mudança no app Android; a DIV-2095 (pessoa pedida, no Android) é do PR 829 |
+| E17 | 2026-12-26 | `d42ec084b` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#794: pacote Goals do iPhone, 105 testes; desde esse commit não mudaram o requisito, os contratos, a tela, os componentes usados nem o pacote Goals; as capturas do iPhone são do PR 821 |
+| E18 | 2026-12-26 | `9ad8b0d25a` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | PR titsch-guilherme/my-family-pal#829: app-android unit-jvm 835 (03) e 1344 (00); a tela não mostra nem grava os dados de quem usa o app no lugar da pessoa pedida, e a criação de um objetivo fecha quando ela saiu da família (DIV-2095, `MembroPedidoTest`) |
 
 ## 3. RNF verificados junto
 
@@ -109,8 +109,9 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V3 | 2026-12-17 | só web: Componente `NavigationRail` 4feab192→6018bfc4 | C01, C02, C03 | — | E4 |
 | V4 | 2026-12-17 | só and: Componente `NavigationRail` falta em and, ios | C01, C02, C03 | — | E5 |
 | V5 | 2026-12-18 | só and, web: Componente `Card` b0220584→45548f54; Componente `NavigationRail` falta em ios | C01, C02, C03 | — | E14 |
-| V6 | 2026-12-26 | só and, sau, web: Contrato `codigo/contratos/health/events/ProgressRecorded.v1.json` 3d9d807a→568a86a8; Tela `saude-e-exercicios/Progresso` 6f0f86d0→9f43ec4e; Componente `Card` falta em ios; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em ios; Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03 | — | E15 |
-| V7 | 2026-12-26 | só ios: Contrato `codigo/contratos/health/events/ProgressRecorded.v1.json` falta em ios; Tela `saude-e-exercicios/Progresso` falta em ios; Componente `Card` falta em ios; Componente `Chip` falta em ios; Componente `NavigationRail` falta em ios; Componente `Snackbar` falta em ios | C01, C02, C03 | — | E17 |
+| V6 | 2026-12-26 | só sau, web: Contrato `codigo/contratos/health/events/ProgressRecorded.v1.json` 3d9d807a→568a86a8; Tela `saude-e-exercicios/Progresso` 6f0f86d0→9f43ec4e; Componente `Card` falta em ios; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em ios; Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03 | — | E15 |
+| V7 | 2026-12-26 | só and: Contrato `codigo/contratos/health/events/ProgressRecorded.v1.json` falta em and, ios; Tela `saude-e-exercicios/Progresso` falta em and, ios; Componente `Card` falta em ios; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em ios; Componente `Snackbar` falta em and, ios | C01, C02, C03 | — | E16 |
+| V8 | 2026-12-26 | só ios: Contrato `codigo/contratos/health/events/ProgressRecorded.v1.json` falta em ios; Tela `saude-e-exercicios/Progresso` falta em ios; Componente `Card` falta em ios; Componente `Chip` falta em ios; Componente `NavigationRail` falta em ios; Componente `Snackbar` falta em ios | C01, C02, C03 | — | E17 |
 
 ## 5. Critérios retirados
 

@@ -41,6 +41,8 @@ export interface Household {
   readonly viewerMemberId: string;
   readonly viewerKind: MemberKind;
   readonly members: ReadonlyArray<Member>;
+  /** The service could not answer now, and this is an earlier read: who has just joined the family may be missing. */
+  readonly stale?: true;
 }
 
 /** Members whose workouts the viewer may see and manage: self, other adults (read), dependents under guard (RF-SAU-TREINO-008). */
