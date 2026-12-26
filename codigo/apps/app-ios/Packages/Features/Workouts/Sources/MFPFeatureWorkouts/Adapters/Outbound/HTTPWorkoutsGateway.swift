@@ -10,6 +10,8 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     private let locale: String
     private let encoder = JSONEncoder()
     private var context: Viewer?
+    /// Goes up when a person leaves the account: an answer asked before that is not kept for the next one (DIV-1617).
+    private var account = 0
     private var exerciseCache: [String: Exercise] = [:]
     private struct LibraryDownload { let id: UUID, at: Date, task: Task<[ExerciseListItemDTO], any Error> }
     private var libraryCache: [String: LibraryDownload] = [:]
@@ -138,11 +140,20 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
 
     public func viewer() async throws -> Viewer {
         if let context { return context }
+        let asked = account
         let d: MyContextDTO = try await query(FamilyContracts.getMyContextPath, [:])
         guard let f = d.family else { throw WorkoutsError(.forbidden) }
         let v = Viewer(familyId: f.familyId, memberId: f.memberId, kind: f.kind == "dependent" ? .dependent : .adult, isAdmin: f.role == "admin")
-        context = v
+        if asked == account { context = v }
         return v
+    }
+
+    public func signedOut() {
+        account += 1
+        context = nil
+        exerciseCache = [:]
+        libraryCache = [:]
+        written = [:]
     }
 
     public func members() async throws -> [HealthMember] {
@@ -166,7 +177,9 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     // MARK: Biblioteca
 
     public func exercises() async throws -> [Exercise] {
+        let asked = account
         var out = try await library(memberId: nil).map(exercise)
+        guard asked == account else { return out }
         written = written.filter { Date.now.timeIntervalSince($0.value.at) < Self.writtenTTL }
         if !written.isEmpty {
             let read = Set(out.map(\.id))
@@ -215,6 +228,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     }
 
     public func createCustomExercise(_ e: Exercise) async throws -> Exercise {
+        let asked = account
         let fid = try await familyId()
         let data = try await command(HealthWorkoutsContracts.createCustomExercisePath, CreateCustomExerciseRequest(
             familyId: fid, name: e.names.pt, primaryMuscles: e.primary.map(\.rawValue), secondaryMuscles: e.secondary.map(\.rawValue),
@@ -224,26 +238,32 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         var created = e
         created = Exercise(id: id, names: e.names, primary: e.primary, secondary: e.secondary, equipment: e.equipment, logType: e.logType,
                            origin: .family, steps: e.steps, createdBy: e.createdBy, stopwatch: e.stopwatch)
-        exerciseCache[id] = created
-        written[id] = (created, .now)
+        if asked == account {
+            exerciseCache[id] = created
+            written[id] = (created, .now)
+        }
         libraryCache = [:]
         return created
     }
 
     public func updateCustomExercise(_ e: Exercise) async throws {
+        let asked = account
         let fid = try await familyId()
         try await command(HealthWorkoutsContracts.updateCustomExercisePath, UpdateCustomExerciseRequest(
             familyId: fid, exerciseId: e.id, name: e.names.pt, primaryMuscles: e.primary.map(\.rawValue),
             secondaryMuscles: e.secondary.map(\.rawValue), equipment: e.equipment.rawValue, logType: e.logType.rawValue,
             timerMode: Self.timerMode(e)))
+        guard asked == account else { return }
         exerciseCache[e.id] = e
         written[e.id] = (e, .now)
         libraryCache = [:]
     }
 
     public func deleteCustomExercise(id: String) async throws {
+        let asked = account
         let fid = try await familyId()
         try await command(HealthWorkoutsContracts.deleteCustomExercisePath, ["familyId": fid, "exerciseId": id])
+        guard asked == account else { return }
         exerciseCache[id] = nil
         written[id] = (nil, .now)
         libraryCache = [:]
