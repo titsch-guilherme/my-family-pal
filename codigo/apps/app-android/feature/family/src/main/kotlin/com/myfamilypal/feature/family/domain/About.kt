@@ -17,9 +17,16 @@ fun interface LicenseSource {
 /** Versions of each legal text inside the accepted version (`terms-0.1+privacy-0.1`). */
 data class LegalVersions(val terms: String, val privacy: String)
 
-/** External data sources of the base food catalog (RN-IDF-SOBRE-006); the names do not translate. */
-enum class DataSource(val source: String, val license: String) {
-    OpenFoodFacts("https://world.openfoodfacts.org/", "https://opendatacommons.org/licenses/odbl/1-0/"),
+/**
+ * External data sources of the base food catalog (RN-IDF-SOBRE-006); the names do not translate. `openCopy`: the adapted
+ * data anyone can download, one address for every environment (RN-IDF-SOBRE-009).
+ */
+enum class DataSource(val source: String, val license: String, val openCopy: String? = null) {
+    OpenFoodFacts(
+        "https://world.openfoodfacts.org/",
+        "https://opendatacommons.org/licenses/odbl/1-0/",
+        openCopy = "https://my-family-pal.com/api/nutrition/v1/open-data/open-food-facts",
+    ),
     Usda("https://fdc.nal.usda.gov/", "https://creativecommons.org/publicdomain/zero/1.0/"),
 }
 

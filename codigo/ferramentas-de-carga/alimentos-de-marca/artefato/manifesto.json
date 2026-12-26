@@ -1,0 +1,69 @@
+{
+  "catalogo": "alimentos-de-marca",
+  "servico": "servico-alimentacao",
+  "particao": "open-food-facts",
+  "versao": "2026-12-25.2",
+  "fontes": [
+    {
+      "id": "open-food-facts",
+      "arquivo": "openfoodfacts-products.jsonl.gz",
+      "sha256": "036cf2acba48eb9c4bb61278fd4235fed3a8d6e8498eed76e85c757de37adfc8",
+      "licenca": "ODbL 1.0 (Open Food Facts), conteúdo sob a DbCL 1.0",
+      "url": "https://static.openfoodfacts.org/data/openfoodfacts-products.jsonl.gz"
+    }
+  ],
+  "extrato": {
+    "nome": "produtos-eua.jsonl.gz",
+    "sha256": "b09ccd66a4f0e97c2a29baf3f160116f5a8d9febcbb24a8f75f9cd54b64fce18",
+    "produtos": 1017941,
+    "ilegiveis": 0
+  },
+  "arquivos": [
+    {
+      "nome": "produtos-de-marca.jsonl.gz",
+      "chave": "alimentos-de-marca/2026-12-25.2/produtos-de-marca.jsonl.gz",
+      "sha256": "930fe08ec35d60d4720279ee4968f86a29eeb40230bacbf7df2942881f1d5c4c",
+      "bytes": 46336655,
+      "itens": 722090
+    },
+    {
+      "nome": "produtos-de-marca.index.bin.gz",
+      "chave": "alimentos-de-marca/2026-12-25.2/produtos-de-marca.index.bin.gz",
+      "sha256": "cbfe778f7f04eba3ffa33b7e9def078e9408909b627320837fa0ee3111dcc263",
+      "bytes": 10543318,
+      "itens": 722090
+    }
+  ],
+  "copiaAberta": {
+    "nome": "produtos-de-marca.jsonl.gz",
+    "chave": "alimentos-de-marca/2026-12-25.2/produtos-de-marca.jsonl.gz",
+    "licenca": "ODbL 1.0"
+  },
+  "contagem": {
+    "itens": 722090,
+    "descartados": 295851,
+    "porCategoria": {
+      "beef": 516,
+      "beverages": 39187,
+      "bread-and-bakery": 10359,
+      "dairy": 21926,
+      "eggs": 2169,
+      "fats-and-oils": 6831,
+      "fish-and-seafood": 6896,
+      "fruits": 5794,
+      "grains-and-cereals": 11587,
+      "legumes": 2061,
+      "nuts-and-seeds": 6147,
+      "other": 381163,
+      "pasta": 6932,
+      "plant-protein": 1988,
+      "pork": 9403,
+      "poultry": 2353,
+      "prepared-meals": 22116,
+      "sauces-and-condiments": 39661,
+      "snacks": 46918,
+      "sweets-and-desserts": 86667,
+      "vegetables": 11416
+    }
+  }
+}

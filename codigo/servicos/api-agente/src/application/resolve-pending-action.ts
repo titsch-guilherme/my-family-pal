@@ -3,11 +3,13 @@ import { MAX_PARTS, type Conversation, type Message, type MessagePart } from '..
 import { NOTICES, notSaved, type NoticePart } from '../domain/notices.ts';
 import { currentCards, executingUntil, filled, isExpired, withCard, type ActionStep, type PendingAction, type PendingCommand, type ProposalContent, type ProposalLink, type SavedLink } from '../domain/pending-action.ts';
 import { actionIdOf, entryOf, type ActionEntry } from '../domain/action-record.ts';
+import { pauseInForce } from '../domain/team-controls.ts';
 import type { ActionLog } from '../ports/action-log.ts';
 import type { Alert } from '../ports/alert.ts';
 import type { Caller } from '../ports/caller.ts';
 import type { Clock, ConversationRepository } from '../ports/conversation-repository.ts';
 import type { MemberContext, MemberContextReader } from '../ports/member-context.ts';
+import type { TeamControlsReader } from '../ports/team-controls.ts';
 import type { CommandSender, ToolOutcome } from '../ports/tools.ts';
 import { recordedOutcome, recorderFor } from './action-recorder.ts';
 
@@ -17,6 +19,8 @@ export interface ResolvePendingActionDeps {
   readonly commands: CommandSender;
   readonly clock: Clock;
   readonly actions: ActionLog;
+  /** Pauses of the team (RF-BKO-USOIA-007). */
+  readonly controls: TeamControlsReader;
 }
 
 export interface Resolution {
@@ -73,7 +77,7 @@ const retried = (message: Message, { pendingActionId, steps }: PendingAction): M
 };
 
 /** CMD-ResolvePendingAction: a touch on the card, the only way an action is confirmed (RF-IA-LIMITES-005). */
-export const resolvePendingActionHandler = ({ members, conversations, commands, clock, actions }: ResolvePendingActionDeps) => {
+export const resolvePendingActionHandler = ({ members, conversations, commands, clock, actions, controls }: ResolvePendingActionDeps) => {
   const recorder = recorderFor({ actions, clock });
 
   interface Shown extends Pick<Conversation, 'updatedAt'> {
@@ -86,10 +90,12 @@ export const resolvePendingActionHandler = ({ members, conversations, commands, 
     return found && message ? { message, updatedAt: found.updatedAt } : undefined;
   };
 
-  /** Whoever left that family meanwhile confirms nothing in it. */
+  /** Whoever left that family meanwhile confirms nothing in it, nor does who the team paused: the card waits (RF-IA-CONVERSA-018 C04). */
   const memberOf = async (caller: Caller, action: PendingAction): Promise<MemberContext> => {
     const member = await members.read(caller);
     if (member?.familyId !== action.familyId) throw new ForbiddenError('The assistant needs a family.', 'not-a-family-member');
+    const { pauses } = await controls.controlsOf(member.familyId, caller.userId);
+    if (pauseInForce(pauses, clock.now())) throw new ForbiddenError('The assistant is paused.', 'assistant-paused');
     return member;
   };
 

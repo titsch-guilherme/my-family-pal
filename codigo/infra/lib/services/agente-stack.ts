@@ -21,7 +21,7 @@ import { retainInProd } from '../removal.ts';
 import { BY_MONTH, BY_UPDATED_AT, SERVICE } from './agente-data-stack.ts';
 import { assistantDashboard } from './assistant-dashboard.ts';
 import { assistantModel } from './assistant-model.ts';
-import { accountErasure, pseudonymSecretAccess, serviceFunctions } from './cqrs-service.ts';
+import { accountErasure, dataExport, pseudonymSecretAccess, serviceFunctions } from './cqrs-service.ts';
 import { grantManagement, managementRoutes, managementVariables, type ManagementAccess } from './management-access.ts';
 
 export interface AgenteStackProps extends StackProps {
@@ -35,6 +35,8 @@ export interface AgenteStackProps extends StackProps {
   readonly apiBaseUrl: string;
   readonly bus: events.IEventBus;
   readonly alarms: AlarmTarget;
+  /** Where the copies of the data of a person go; an environment without the backoffice makes none. */
+  readonly exports?: s3.IBucket | undefined;
   readonly version: string;
   readonly settings: NonNullable<EnvConfig['assistant']>;
   /** `undefined`: an environment without the backoffice. */
@@ -159,14 +161,19 @@ export class AgenteStack extends Stack {
         const target = fn(name, agentDist(side === 'command' ? 'admin-commands' : 'admin-queries'), 'index.handler', variables);
         target.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:Query'], resources: [`${table.tableArn}/index/${BY_MONTH}`] }));
         target.addToRolePolicy(
-          new iam.PolicyStatement({ actions: ['dynamodb:GetItem', 'dynamodb:Query'], resources: [table.tableArn], conditions: reading(['SETTINGS*', 'USAGE#CUTS', ...(side === 'command' ? ['IDEMPOTENCY#*'] : [])]) }),
+          new iam.PolicyStatement({ actions: ['dynamodb:GetItem', 'dynamodb:Query'], resources: [table.tableArn], conditions: reading(['SETTINGS*', 'USAGE#CUTS', 'USAGE#SIGNALS', ...(side === 'command' ? ['IDEMPOTENCY#*'] : [])]) }),
         );
-        if (side === 'command') target.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:PutItem'], resources: [table.tableArn], conditions: reading(['SETTINGS*', 'IDEMPOTENCY#*']) }));
+        if (side === 'command') target.addToRolePolicy(new iam.PolicyStatement({ actions: ['dynamodb:PutItem', 'dynamodb:DeleteItem'], resources: [table.tableArn], conditions: reading(['SETTINGS*', 'IDEMPOTENCY#*']) }));
         grantManagement(target, side, management);
         pseudonym.grantRead(target);
         return target;
       };
       managementRoutes(management, 'agent', { command: admin('command', 'AdminCommand'), query: admin('query', 'AdminQuery') });
+    }
+
+    if (props.exports) {
+      const personalData = fn('DataExport', agentDist('data-export'), 'index.handler', { TABLE_NAME: props.table.tableName, SHARED_TABLE_NAME: props.sharedTable.tableName, ...pseudonym.variables }, 60);
+      dataExport(this, prefix, personalData, { bus: props.bus, alarms: props.alarms, service: SERVICE, exports: props.exports, key: props.key, tables: [props.table.tableArn, `${props.table.tableArn}/index/${BY_UPDATED_AT}`], pseudonym });
     }
 
     const accessLogs = new logs.LogGroup(this, 'AccessLogs', {

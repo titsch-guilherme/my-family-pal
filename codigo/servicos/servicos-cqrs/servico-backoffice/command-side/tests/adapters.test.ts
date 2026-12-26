@@ -3,7 +3,7 @@ import type { AuditRecord, Session } from '@mfp/admin-kit/core';
 import { MemoryConnectionStore } from '@mfp/admin-kit/local';
 import { describe, expect, it } from 'vitest';
 import { CognitoOperatorDirectory } from '../src/adapters/outbound/cognito/cognito-operator-directory.ts';
-import { CognitoPasskeyCounter } from '../src/adapters/outbound/cognito/cognito-passkey-counter.ts';
+import { CognitoOwnPasskeys } from '../src/adapters/outbound/cognito/cognito-own-passkeys.ts';
 import { DynamoAuditTrail } from '../src/adapters/outbound/dynamodb/dynamo-audit-trail.ts';
 import { createDynamoControlStores } from '../src/adapters/outbound/dynamodb/dynamo-control-stores.ts';
 import { S3ExportStore } from '../src/adapters/outbound/s3/s3-export-store.ts';
@@ -21,6 +21,10 @@ interface User { attributes: Record<string, string>; groups: string[]; enabled: 
 /** The part of the Cognito API the directory uses, with its rules (user name = `sub`, unique e-mail, two users per page). */
 const fakeCognito = (failOn?: string) => {
   const users = new Map<string, User>();
+  const passkeys = [
+    { CredentialId: 'old', FriendlyCredentialName: 'n'.repeat(200), CreatedAt: START },
+    { CredentialId: 'new', FriendlyCredentialName: '', CreatedAt: new Date(START.getTime() + 1000) },
+  ];
   const calls: { name: string; input: Input }[] = [];
   let seq = 0;
   const attributesOf = (user: User) => Object.entries(user.attributes).map(([Name, Value]) => ({ Name, Value }));
@@ -58,7 +62,18 @@ const fakeCognito = (failOn?: string) => {
       const all = [...users].map(([Username, user]) => ({ Username, Attributes: attributesOf(user) }));
       return { Users: all.slice(from, from + 2), PaginationToken: from + 2 < all.length ? String(from + 2) : undefined };
     },
-    ListWebAuthnCredentialsCommand: ({ AccessToken }) => ({ Credentials: AccessToken === 'token-of-bia' ? [{}, {}] : [] }),
+    // One passkey per page.
+    ListWebAuthnCredentialsCommand: ({ AccessToken, NextToken }) => {
+      const own = AccessToken === 'token-of-bia' ? passkeys : [];
+      const from = Number(NextToken ?? 0);
+      return { Credentials: own.slice(from, from + 1), NextToken: from + 1 < own.length ? String(from + 1) : undefined };
+    },
+    DeleteWebAuthnCredentialCommand: ({ CredentialId }) => {
+      const at = passkeys.findIndex((p) => p.CredentialId === CredentialId);
+      if (at < 0) throw named('ResourceNotFoundException');
+      passkeys.splice(at, 1);
+      return {};
+    },
   };
   const client = {
     async send(command: unknown) {
@@ -181,8 +196,8 @@ describe('operators in Cognito', () => {
     const admin = { email: 'rafa@my-family-pal.com', name: 'Rafa', roles: ['platform-admin'] as const };
     await operators.resetFactors(await operators.invite(admin));
     (users.get('sub-2') as User).status = 'CONFIRMED';
-    const { adminLock } = createDynamoControlStores(fakeDynamo().client, 'control');
-    const command = deactivateOperator({ operators, adminLock, connections: new MemoryConnectionStore(), clock: { now: () => START } });
+    const { adminLock, activity } = createDynamoControlStores(fakeDynamo().client, 'control');
+    const command = deactivateOperator({ operators, adminLock, activity, connections: new MemoryConnectionStore(), clock: { now: () => START } });
     const execute = (body: { operatorId: string }) => command.execute(body, { operator: admin } as unknown as Session, {} as never);
     await expect(execute({ operatorId: 'sub-1' })).rejects.toMatchObject({ code: 'last_platform_admin' });
     for (const operatorId of ['sub-2', admin.email]) await expect(execute({ operatorId })).rejects.toMatchObject({ code: 'operator_not_found' });
@@ -191,11 +206,19 @@ describe('operators in Cognito', () => {
 
   it('asks for a new sign-in when Cognito no longer takes the token', async () => {
     const revoked = { send: () => Promise.reject(named('NotAuthorizedException')) };
-    await expect(new CognitoPasskeyCounter(revoked).count('token')).rejects.toMatchObject({ status: 401 });
+    await expect(new CognitoOwnPasskeys(revoked).list('token')).rejects.toMatchObject({ status: 401 });
+    await expect(new CognitoOwnPasskeys(revoked).remove('token', 'old')).rejects.toMatchObject({ status: 401 });
   });
 
-  it('counts the passkeys of the holder of the token', async () => {
-    expect(await new CognitoPasskeyCounter(fakeCognito().client).count('token-of-bia')).toBe(2);
+  it('[RF-BKO-ACESSO-008] C01 lists every page of the passkeys of the holder of the token, newest first, and removes one', async () => {
+    const { client, calls } = fakeCognito();
+    const passkeys = new CognitoOwnPasskeys(client);
+    const listed = await passkeys.list('token-of-bia');
+    expect(listed.map(({ id, name }) => [id, name.length > 100 ? name.length : name])).toEqual([['new', 'Passkey'], ['old', 120]]);
+    expect(await passkeys.remove('token-of-bia', 'old')).toBe(true);
+    expect(calls.at(-1)?.input).toEqual({ AccessToken: 'token-of-bia', CredentialId: 'old' });
+    expect(await passkeys.remove('token-of-bia', 'old')).toBe(false);
+    expect(await passkeys.list('token-of-bia')).toHaveLength(1);
   });
 });
 
@@ -216,6 +239,12 @@ const fakeDynamo = () => {
         if (constructor.name === 'PutCommand') {
           if (input.ConditionExpression === 'attribute_not_exists(PK) OR expiresAt < :now' && saved && !((saved.expiresAt as number) < values[':now']!)) throw failed();
           items.set(pk, item);
+          return {};
+        }
+        if (constructor.name === 'UpdateCommand') {
+          if (input.ConditionExpression === 'attribute_exists(PK)' && !saved) throw failed();
+          const changes = String(input.UpdateExpression).replace('SET ', '').split(', ').map((change) => change.split(' = ') as [string, string]);
+          items.set(pk, { ...item, ...saved, ...Object.fromEntries(changes.map(([name, value]) => [name, values[value]])) });
           return {};
         }
         if (constructor.name === 'DeleteCommand') {
@@ -250,8 +279,13 @@ describe('control table', () => {
   it('keeps the activity and forgets an idempotency record after its time', async () => {
     let at = START;
     const { activity, idempotency } = createDynamoControlStores(fakeDynamo().client, 'control', () => at);
-    await activity.put('bia', { lastAccessAt: START, passkeys: 2 });
-    expect(await activity.get('bia')).toEqual({ lastAccessAt: START, passkeys: 2 });
+    await activity.note('bia', { lastAccessAt: START });
+    expect(await activity.get('bia')).toEqual({ lastAccessAt: START, passkeys: 0 });
+    await activity.note('bia', { lastAccessAt: START, passkeys: 2 });
+    await activity.note('bia', { lastAccessAt: later(1000) });
+    expect(await activity.get('bia')).toEqual({ lastAccessAt: later(1000), passkeys: 2 });
+    for (const operatorId of ['bia', 'caio']) await activity.forgetPasskeys(operatorId);
+    expect(await activity.get('bia')).toEqual({ lastAccessAt: later(1000), passkeys: 0 });
     expect(await activity.get('caio')).toBeUndefined();
     const record = { scope: 'bia', key: 'k', operation: 'X', fingerprint: 'f', status: 200, body: {}, createdAt: START.toISOString(), expiresAt: START.getTime() / 1000 + 60 };
     await idempotency.save(record);

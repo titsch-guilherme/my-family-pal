@@ -371,13 +371,16 @@ public struct MfpCheckboxStyle: ToggleStyle {
 /// Checkbox em cartão: uma decisão que muda o resto do formulário ("É dependente"); cartão de 64 pt, borda
 /// `action-primary-bg` quando marcado.
 public struct MfpCheckboxCardStyle: ToggleStyle {
+    /// One choice of several (`type="radio"` in the web): a round mark, and choosing it again keeps it chosen.
+    var radio = false
     @Environment(\.isEnabled) private var enabled
-    public init() {}
+    public init(radio: Bool = false) { self.radio = radio }
 
     public func makeBody(configuration: Configuration) -> some View {
-        Button { configuration.isOn.toggle() } label: {
+        Button { if radio { configuration.isOn = true } else { configuration.isOn.toggle() } } label: {
             HStack(spacing: MfpSpace.s3) {
-                MfpCheckboxBox(on: configuration.isOn, error: false, enabled: enabled)
+                if radio { MfpRadioMark(on: configuration.isOn, enabled: enabled) }
+                else { MfpCheckboxBox(on: configuration.isOn, error: false, enabled: enabled) }
                 configuration.label.frame(maxWidth: .infinity, alignment: .leading)
             }
             // mfp-checkbox--card: 10/16 de respiro dentro da borda de 1.5 (box-sizing: border-box).
@@ -392,6 +395,20 @@ public struct MfpCheckboxCardStyle: ToggleStyle {
         }
         .buttonStyle(.plain)
         .accessibilityRepresentation { Toggle(isOn: configuration.$isOn) { configuration.label } }
+    }
+}
+
+/// The mark of a radio card: a 24 pt ring in `border-control`, filled in `action-primary-bg` when chosen.
+struct MfpRadioMark: View {
+    let on: Bool
+    let enabled: Bool
+    var body: some View {
+        ZStack {
+            if on { Circle().fill(enabled ? MfpColor.actionPrimaryBg : MfpColor.textDisabled) }
+            else { Circle().strokeBorder(enabled ? MfpColor.borderControl : MfpColor.borderStrong, lineWidth: 2) }
+        }
+        .frame(width: 24, height: 24)
+        .accessibilityHidden(true)
     }
 }
 
@@ -427,11 +444,13 @@ public struct MfpCheckbox: View {
     let description: String?
     let error: String?
     let card: Bool
+    let radio: Bool
     @Binding var isOn: Bool
     @Environment(\.isEnabled) private var enabled
 
-    public init(_ title: String, isOn: Binding<Bool>, description: String? = nil, error: String? = nil, card: Bool = false) {
-        self.title = title; self._isOn = isOn; self.description = description; self.error = error; self.card = card
+    /// `radio`: one card of a group of choices (a round mark; it is chosen, never unchosen, by a tap).
+    public init(_ title: String, isOn: Binding<Bool>, description: String? = nil, error: String? = nil, card: Bool = false, radio: Bool = false) {
+        self.title = title; self._isOn = isOn; self.description = description; self.error = error; self.card = card || radio; self.radio = radio
     }
 
     public var body: some View {
@@ -446,7 +465,7 @@ public struct MfpCheckbox: View {
                                  color: enabled ? MfpColor.textSecondary : MfpColor.textDisabled)
                 }
             }
-            if card { Toggle(isOn: $isOn) { label }.toggleStyle(.mfpCheckboxCard) }
+            if card { Toggle(isOn: $isOn) { label }.toggleStyle(MfpCheckboxCardStyle(radio: radio)).accessibilityAddTraits(radio && isOn ? .isSelected : []) }
             else { Toggle(isOn: $isOn) { label }.toggleStyle(MfpCheckboxStyle(error: error != nil)) }
             if let error { MfpFieldMessage(error, error: true).padding(.leading, 36) }
         }

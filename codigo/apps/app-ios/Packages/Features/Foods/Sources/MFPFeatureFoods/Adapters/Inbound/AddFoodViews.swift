@@ -1,3 +1,4 @@
+import MFPCommon
 import MFPDesignSystem
 import MFPNavigation
 import SwiftUI
@@ -15,12 +16,13 @@ struct AddFoodView: View {
     @State private var detail: Chosen?
     @State private var createOpen = false
     @State private var quickOpen = false
+    private var quickForm = QuickCalories()
     @State private var discardOpen = false
     private let confirmFirst: Bool
 
     /// What is open from the start (the capture tests of the roteiro show each one); `confirm`: the restriction
     /// confirmation of "Quanto?".
-    enum Sheet { case detail(Chosen, confirm: Bool), create, quick, discard }
+    enum Sheet { case detail(Chosen, confirm: Bool), create, quick(QuickCalories = QuickCalories()), discard }
 
     init(model: AddFoodModel, snackbar: MfpSnackbarCenter, navigator: (any Navigator)?, onBack: @escaping () -> Void,
          onNavigate: @escaping (FoodsScreen) -> Void, sheet: Sheet? = nil) {
@@ -29,7 +31,7 @@ struct AddFoodView: View {
         switch sheet {
         case .detail(let c, let first): _detail = State(initialValue: c); confirm = first
         case .create: _createOpen = State(initialValue: true)
-        case .quick: _quickOpen = State(initialValue: true)
+        case .quick(let form): _quickOpen = State(initialValue: true); quickForm = form
         case .discard: _discardOpen = State(initialValue: true)
         case nil: break
         }
@@ -44,26 +46,39 @@ struct AddFoodView: View {
             if let item = detail, let s, s.scan == nil {
                 HowMuchPage(model: model, s: s, item: s.current(item), confirm: confirmFirst, snackbar: snackbar,
                             close: { detail = nil; model.clearError() })
+            } else if quickOpen, let s, s.scan == nil {
+                // "Calorias rápidas" is a page too (prototype AdicionarAlimento `caloriasRapidas`).
+                QuickCaloriesPage(model: model, meal: s.meal, form: quickForm, snackbar: snackbar, close: { quickOpen = false; model.clearError() })
             } else {
                 listPage(s, chosenCount)
             }
         }
         .mfpDialog(isPresented: $discardOpen) {
-            MfpDialog(T.addFoodDiscardTitle(String(chosenCount)), danger: true, actions: [
+            // A plain question with "Descartar" filled (prototype AdicionarAlimento `descartar`).
+            MfpDialog(T.addFoodDiscardTitle(String(chosenCount)), actions: [
                 MfpDialogAction(T.addFoodKeepChoosing) { discardOpen = false },
-                MfpDialogAction(T.addFoodDiscard, variant: .danger) { discardOpen = false; onBack() },
+                MfpDialogAction(T.addFoodDiscard, variant: .primary) { discardOpen = false; onBack() },
             ], onDismiss: { discardOpen = false }) {
                 MfpDialogBody(T.addFoodDiscardBody(Fmt.joinNames(s?.chosen.map(\.name) ?? [])))
             }
         }
         .task { await model.load() }
-        .onChange(of: model.done) { _, done in if done { onBack() } }
+        .onChange(of: model.logs) { _, _ in
+            // Logged: back to the list to add more; the snackbar says what was logged, with "Ver diário".
+            detail = nil; quickOpen = false
+            if let notice = model.changes.take() {
+                snackbar.show(MfpSnackbarMessage(noticeText(notice), actionLabel: T.addFoodViewDiary), action: onBack)
+            }
+        }
         .onChange(of: model.opening) { _, c in if let c { model.opening = nil; detail = c } }
     }
 
     private func listPage(_ s: AddFoodModel.State?, _ chosenCount: Int) -> some View {
         let scan = s?.scan
-        return FoodsPage(title: title(scan), onBack: { back(scan, chosenCount) }, maxWidth: 720, snackbar: snackbar) {
+        // "Diário · Lanche da tarde" (prototype AdicionarAlimento; web mfp-top-bar__overline).
+        // The reader keeps the meal above its title (prototype `leitor`, `digitarCodigo`).
+        let overline = s.map { scan == nil ? T.addFoodOverline(DiaryFmt.mealName($0.meal)) : DiaryFmt.mealName($0.meal) }
+        return FoodsPage(title: title(scan), overline: overline, large: true, onBack: { back(scan, chosenCount) }, maxWidth: 720, snackbar: snackbar) {
             switch model.state {
             case .loading: FoodsLoading()
             case .failed: FoodsLoadError { Task { await model.retry() } }
@@ -72,7 +87,8 @@ struct AddFoodView: View {
                     ScanContent(model: model, scan: scan, showError: detail == nil) { onNavigate(.create(barcode: $0)) }
                 } else {
                     AddFoodContent(model: model, s: s, showError: detail == nil && !quickOpen, onDetail: open, onQuick: { quickOpen = true },
-                                   onCreate: { createOpen = true })
+                                   onCreate: { createOpen = true }, onNewFood: { onNavigate(.create(barcode: nil)) },
+                                   onNewRecipe: navigator?.allows(.recipes) != false ? { navigator?.go(to: .recipes) } : nil)
                 }
             }
         } dock: {
@@ -82,7 +98,7 @@ struct AddFoodView: View {
                 FoodsDock(title: T.addFoodLogCount(String(chosenCount)), busy: model.busy) { Task { await model.log(s.chosen) } }
             }
         }
-        .mfpSheet(item: s == nil ? nil : createOpen ? Sheet.create : quickOpen ? Sheet.quick : nil) { sheet($0) }
+        .mfpSheet(item: s == nil ? nil : createOpen ? Sheet.create : nil) { sheet($0) }
     }
 
     private func title(_ scan: Scan?) -> String {
@@ -112,23 +128,26 @@ struct AddFoodView: View {
     @ViewBuilder private func sheet(_ kind: Sheet) -> some View {
         if case .create = kind {
             MfpContainedSheet(T.addFoodCreateWhat, closeLabel: T.commonClose, onDismiss: { createOpen = false }) {
-                VStack(spacing: 4) {
+                VStack(spacing: MfpSpace.s2) {
                     TapRow(title: T.addFoodNewFood, meta: T.addFoodNewFoodHint) { createOpen = false; onNavigate(.create(barcode: nil)) }
                     if navigator?.allows(.recipes) != false {
                         TapRow(title: T.addFoodNewRecipe, meta: T.addFoodNewRecipeHint) { createOpen = false; navigator?.go(to: .recipes) }
                     }
                 }
-                .padding(.horizontal, MfpSpace.s4)
+                .padding(.horizontal, MfpSpace.s5)  // mfp-list in the sheet: 20 pt from the edges, 8 apart (as Alimentos `acoes`)
             }
-        } else if case .quick = kind {
-            QuickCaloriesSheet(model: model, close: { quickOpen = false; model.clearError() })
         }
     }
 }
 
-private func macrosOf(_ m: Macros) -> [MfpFoodMacro] {
-    [MfpFoodMacro(T.foodsCarbsShort(Fmt.num(m.carbsG, 0)), kind: .carbs), MfpFoodMacro(T.foodsProteinShort(Fmt.num(m.proteinG, 0)), kind: .protein),
-     MfpFoodMacro(T.foodsFatShort(Fmt.num(m.fatG, 0)), kind: .fat)]
+/// The member's restriction that excludes the allergen ("intolerância à lactose" for milk).
+func restrictionOf(_ allergen: String, _ restrictions: [String]) -> String? {
+    restrictions.first { id in NutritionNames.restrictions.first { $0.id == id }?.allergens.contains(allergen) == true }
+}
+
+private func macrosOf(_ m: Macros, nutrients: [String: Double] = [:]) -> [MfpFoodMacro] {
+    // Fiber when the food has it, as the prototype and the food list draw it.
+    foodMacros(m, nutrients: nutrients)
 }
 
 private struct AddFoodContent: View {
@@ -138,21 +157,24 @@ private struct AddFoodContent: View {
     let onDetail: (Chosen) -> Void
     let onQuick: () -> Void
     let onCreate: () -> Void
+    let onNewFood: () -> Void
+    let onNewRecipe: (() -> Void)?
     @State private var pickingMeal = false
 
     var body: some View {
         CompactSummary(s: s)
-        PickerField(label: T.nutritionMeal, value: s.meal.rawValue, options: Meal.allCases.map { (id: $0.rawValue, name: DiaryFmt.mealName($0)) }) { pickingMeal = true }
+        // A choice drawn as the editable field (select.mfp-field__input in the prototype), without the chevron.
+        PickerField(label: T.nutritionMeal, value: s.meal.rawValue, options: Meal.allCases.map { (id: $0.rawValue, name: DiaryFmt.mealName($0)) }, chevron: false) { pickingMeal = true }
         MfpSearchField(T.addFoodSearchPlaceholder, text: Binding(get: { s.text }, set: { model.setText($0) }), placeholder: T.addFoodSearchPlaceholder)
         MfpCluster(spacing: MfpSpace.s2) {
             // RF-ALI-DIARIO-004: the reader is the app's (the web only types the code, ADR-0048).
             MfpChip(T.addFoodBarcode, action: { model.openScanner() }) { MfpStrokeIcon(FoodGlyph.barcode, size: 18, lineWidth: 2) }
-            MfpChip(T.addFoodQuickCalories, action: onQuick)
-            if s.context.canEdit { MfpChip(T.addFoodCreate, action: onCreate) }
+            MfpChip(T.addFoodQuickCalories, action: onQuick) { MfpStrokeIcon(FoodGlyph.flash, size: 18, lineWidth: 2) }
+            if s.context.canEdit { MfpChip(T.addFoodCreate, action: onCreate) { MfpStrokeIcon(MfpGlyph.add, size: 18, lineWidth: 2) } }
         }
         if showError, let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
         let tabs = [T.addFoodTabRecent, T.addFoodTabFavorites, s.chosen.isEmpty ? T.addFoodTabChosen : T.addFoodTabChosenCount(String(s.chosen.count))]
-        MfpSegmentedControl(T.addFoodTitle, options: tabs, selected: s.searching ? -1 : s.tab.rawValue) { i in
+        MfpTabs(T.addFoodTitle, options: tabs, selected: s.tab.rawValue) { i in
             if let tab = AddFoodModel.Tab(rawValue: i) { model.setTab(tab) }
         }
         list
@@ -162,41 +184,75 @@ private struct AddFoodContent: View {
             }
     }
 
+    private func foodRow(_ f: FoodSummary) -> some View {
+        let c = s.current(.of(f))
+        var badges: [(MfpFoodBadgeKind, String)] = f.verified ? [(.verified, T.foodsVerified)] : []
+        if s.isFavorite(c.id) { badges.append((.favorite, T.nutritionFavorite)) }
+        return MfpFoodItem(f.name, meta: foodMeta(f), macros: foodMacros(f.perDefault, nutrients: f.nutrients), badges: badges,
+                           selected: s.isChosen(c.id), action: { onDetail(c) }) { ChooseButton(model: model, s: s, c: c) }
+    }
+
+    /// The food items 12 pt apart (sx-stack); the group title keeps the page's 16 pt above the first item.
     @ViewBuilder private var list: some View {
-        VStack(alignment: .leading, spacing: MfpSpace.s2) {
+        VStack(alignment: .leading, spacing: MfpSpace.s3) {
             if s.searching {
                 switch s.search {
                 case nil, .loading?: FoodsLoading()
                 case .failed?: FoodsLoadError()
                 case .ready(let r)?:
                     if r.foods.isEmpty && r.recipes.isEmpty {
+                        // "Cadastrar alimento" and "Criar receita" (prototype AdicionarAlimento `semResultado`, as on the web).
                         MfpEmptyState(T.addFoodNothingFound(s.text.trimmingCharacters(in: .whitespaces)), message: T.addFoodNothingFoundBody, glyph: FoodGlyph.search) {
-                            MfpButton(T.addFoodCreate, fullWidth: false, action: onCreate)
+                            if s.context.canEdit {
+                                VStack(spacing: MfpSpace.s3) {
+                                    MfpButton(T.foodsCreateFood, action: onNewFood)
+                                    if let onNewRecipe { MfpButton(T.addFoodCreateRecipe, variant: .outline, action: onNewRecipe) }
+                                }
+                            }
                         }
                     } else {
-                        ForEach(r.recipes) { item in
-                            let c = s.current(.of(item))
-                            MfpFoodItem(item.name, meta: "\(Fmt.num(1)) \(T.nutritionServing) · \(DiaryFmt.kcal(item.perServing.kcal)) kcal",
-                                        macros: macrosOf(item.perServing), badges: [(.recipe, T.nutritionRecipe)], selected: s.isChosen(c.id),
-                                        action: { onDetail(c) }) { ChooseButton(model: model, s: s, c: c) }
+                        // The family's foods and recipes first, then the base catalog, each under its title (prototype
+                        // AdicionarAlimento `resultados`).
+                        // DEC-742: in each group, the member's favorites come first, then the order of the search (by name).
+                        let foods = s.favoritesFirst(r.foods)
+                        let family = foods.filter { $0.source != .base }, base = foods.filter { $0.source == .base }
+                        if !family.isEmpty || !r.recipes.isEmpty {
+                            GroupHeading(T.foodsFromFamily).padding(.bottom, MfpSpace.s1)
+                            ForEach(s.favoritesFirst(r.recipes)) { item in
+                                let c = s.current(.of(item))
+                                MfpFoodItem(item.name, meta: "\(Fmt.num(1)) \(T.nutritionServing) · \(DiaryFmt.kcal(item.perServing.kcal)) kcal",
+                                            macros: macrosOf(item.perServing), badges: [(.recipe, T.nutritionRecipe)], selected: s.isChosen(c.id),
+                                            action: { onDetail(c) }) { ChooseButton(model: model, s: s, c: c) }
+                            }
+                            ForEach(family) { f in foodRow(f) }
                         }
-                        ForEach(r.foods) { f in
-                            let c = s.current(.of(f))
-                            MfpFoodItem(f.name, meta: foodMeta(f), macros: foodMacros(f.perDefault, nutrients: f.nutrients),
-                                        badges: f.verified ? [(.verified, T.foodsVerified)] : [], selected: s.isChosen(c.id),
-                                        action: { onDetail(c) }) { ChooseButton(model: model, s: s, c: c) }
+                        if !base.isEmpty {
+                            GroupHeading(T.foodsBaseCatalog).padding(.top, family.isEmpty && r.recipes.isEmpty ? 0 : MfpSpace.s2).padding(.bottom, MfpSpace.s1)
+                            ForEach(base) { f in foodRow(f) }
                         }
                     }
                 }
             } else if s.tab == .chosen {
-                Note(T.addFoodChosenSummary(String(s.chosen.count), DiaryFmt.kcal(s.chosen.reduce(0) { $0 + $1.values.kcal })))
                 ForEach(s.chosen) { c in
-                    MfpFoodItem(c.name, meta: "\(Fmt.num(c.quantity, 2)) \(DiaryFmt.measureLabel(c.measureName, c.quantity)) · \(DiaryFmt.kcal(c.values.kcal)) kcal",
-                                macros: macrosOf(c.values), selected: true, action: { onDetail(c) }) { ChooseButton(model: model, s: s, c: c) }
+                    // As chosen from Recentes or Favoritos, untouched: the same row there, with the grams, "Verificado" and the
+                    // fiber (prototype AdicionarAlimento `escolhidos`).
+                    // The copy that knows the fiber wins: a food can be in both lists, one of them without nutrients.
+                    let copies = (s.quick.recent + s.quick.favorites).filter { Chosen.of($0) == c }
+                    if let item = copies.first(where: { !$0.nutrients.isEmpty }) ?? copies.first {
+                        QuickRow(model: model, s: s, item: item, onDetail: onDetail)
+                    } else {
+                        MfpFoodItem(c.name, meta: "\(DiaryFmt.quantityText(c.quantity, c.measureName)) · \(DiaryFmt.kcal(c.values.kcal)) kcal",
+                                    macros: macrosOf(c.values), badges: s.isFavorite(c.id) ? [(.favorite, T.nutritionFavorite)] : [], selected: true,
+                                    action: { onDetail(c) }) { ChooseButton(model: model, s: s, c: c) }
+                    }
                 }
+                // The summary under the list, 4 pt further than the rows' gap (prototype AdicionarAlimento `escolhidos`).
+                Note(T.addFoodChosenSummary(String(s.chosen.count), DiaryFmt.kcal(s.chosen.reduce(0) { $0 + $1.values.kcal })))
+                    .padding(.top, MfpSpace.s1)
             } else {
                 let recent = s.tab == .recent
-                GroupHeading(recent ? T.addFoodTabRecent : T.addFoodTabFavorites)
+                // Prototype: the group title only on Recentes; Favoritos goes straight to the list.
+                if recent { GroupHeading(T.addFoodTabRecent).padding(.bottom, MfpSpace.s1) }
                 ForEach(recent ? s.quick.recent : s.quick.favorites) { item in QuickRow(model: model, s: s, item: item, onDetail: onDetail) }
             }
         }
@@ -218,7 +274,7 @@ private struct QuickRow: View {
         if item.verified { badges.append((.verified, T.foodsVerified)) }
         if item.itemKind == .recipe { badges.append((.recipe, T.nutritionRecipe)) }
         if s.isFavorite(c.id) { badges.append((.favorite, T.nutritionFavorite)) }
-        return MfpFoodItem(item.name, meta: meta, macros: macrosOf(item.values), badges: badges, selected: s.isChosen(c.id), action: { onDetail(c) }) {
+        return MfpFoodItem(item.name, meta: meta, macros: macrosOf(item.values, nutrients: item.nutrients), badges: badges, selected: s.isChosen(c.id), action: { onDetail(c) }) {
             ChooseButton(model: model, s: s, c: c)
         }
     }
@@ -231,7 +287,7 @@ private struct ChooseButton: View {
     let c: Chosen
     var body: some View {
         let on = s.isChosen(c.id)
-        MfpIconButton(on ? T.addFoodUnchoose(c.name) : T.addFoodChoose(c.name), glyph: on ? MfpGlyph.check : MfpGlyph.add, variant: on ? .filled : .outline) {
+        MfpIconButton(on ? T.addFoodUnchoose(c.name) : T.addFoodChoose(c.name), glyph: on ? MfpGlyph.check : MfpGlyph.add, variant: on ? .filled : .tonal) {
             model.toggle(c)
         }
         .accessibilityAddTraits(on ? .isSelected : [])
@@ -279,10 +335,11 @@ private struct HowMuchPage: View {
     @State private var quantity: String
     @State private var confirm = false
     @State private var picking = false
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     init(model: AddFoodModel, s: AddFoodModel.State, item: Chosen, confirm: Bool = false, snackbar: MfpSnackbarCenter, close: @escaping () -> Void) {
         self.model = model; self.s = s; self.item = item; self.snackbar = snackbar; self.close = close
-        _quantity = State(initialValue: Fmt.num(item.quantity, 2))
+        _quantity = State(initialValue: HowMuch.typedText(item))
         _confirm = State(initialValue: confirm)
     }
 
@@ -295,19 +352,36 @@ private struct HowMuchPage: View {
         let foundCode = s.found.flatMap { $0.foodId == item.itemId && item.kind == .food ? $0.code : nil }
         let liquid = food?.liquid ?? false
         let options = measures.map { (id: $0.measureId, name: DiaryFmt.measureOption($0, liquid: liquid)) }
-        let note = food.map { f in [f.category.map { Fmt.categoryName($0) }, f.liquid ? T.foodsLiquidHint : nil].compactMap { $0 }.joined(separator: " · ") } ?? ""
+        // One warning per allergen with the member's restriction (DEC-740): the banner and the confirmation title.
+        let warnings = conflicts.map { a in
+            let name = Fmt.lower(Fmt.allergenName(a))
+            let r = restrictionOf(a, s.restrictions)
+            return T.nutritionRestrictionWarning(name, r.map { Fmt.lower(Fmt.restrictionName($0)) } ?? name, s.memberName)
+        }
+        // A family recipe says the restriction in its line, as the prototype (receita); a food warns in a banner.
+        let recipeConflict = item.kind == .recipe && item.servings != nil ? conflicts.first : nil
+        let note: String = {
+            if item.kind == .recipe {
+                guard let a = recipeConflict, let n = item.servings else { return "" }
+                let name = Fmt.lower(Fmt.allergenName(a))
+                return T.addFoodRecipeSubtitle(String(n), name, restrictionOf(a, s.restrictions).map { Fmt.lower(Fmt.restrictionName($0)) } ?? name, s.memberName)
+            }
+            return food.map { f in [f.category.map { Fmt.categoryName($0) }, f.liquid ? T.foodsLiquidHint : nil].compactMap { $0 }.joined(separator: " · ") } ?? ""
+        }()
         func next() -> Chosen { h.chosen }
-        return FoodsPage(title: item.name, overline: DiaryFmt.mealName(s.meal), onBack: close, snackbar: snackbar) {
+        return FoodsPage(title: item.name, overline: DiaryFmt.mealName(s.meal), large: true, onBack: close, maxWidth: 720, spacing: MfpSpace.s3, snackbar: snackbar) {
             HStack(spacing: 6) {
                 Text(note + (food?.verified == true && !note.isEmpty ? " ·" : "")).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
                 if food?.verified == true { MfpFoodBadge(.verified, T.foodsVerified) }
                 Spacer(minLength: MfpSpace.s2)
                 Button { Task { await model.setFavorite(item, !favorite) } } label: {
+                    // Marked: the filled heart in a tonal circle (prototype AdicionarAlimento `detalhe`).
                     ZStack {
+                        if favorite { Circle().fill(MfpColor.actionSecondaryBg).frame(width: 52, height: 52) }
                         if favorite { SVGPathShape(FoodGlyph.heart).fill().frame(width: 24, height: 24) }
                         MfpStrokeIcon(FoodGlyph.heart, size: 24, lineWidth: 2)
                     }
-                    .foregroundStyle(favorite ? MfpColor.dangerFg : MfpColor.textPrimary)
+                    .foregroundStyle(favorite ? MfpColor.actionSecondaryFg : MfpColor.textPrimary)
                 }
                 .buttonStyle(.mfpIcon())
                 .accessibilityLabel(favorite ? T.nutritionUnmarkFavorite : T.nutritionMarkFavorite)
@@ -319,23 +393,27 @@ private struct HowMuchPage: View {
                     .font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
                     .onAppear { AccessibilityNotification.Announcement(T.addFoodProductFoundAt(item.name)).post() }
             }
-            if !conflicts.isEmpty { MfpBanner(T.diaryAllergyWarning(conflictNames, s.memberName), tone: .warning) }
+            if recipeConflict == nil { ForEach(warnings, id: \.self) { MfpBanner($0, tone: .warning, glyph: MfpGlyph.warning) } }
             HStack(alignment: .top, spacing: MfpSpace.s3) {
-                MfpField(T.addFoodHowMuch, text: $quantity, error: q == nil ? T.addFoodQuantityInvalid : nil, kind: .decimal)
+                // Grams or millilitres as the measure: the unit inside the field (prototype AdicionarAlimento `liquido`, "250 mL").
+                MfpField(T.addFoodHowMuch, text: $quantity, error: q == nil ? T.addFoodQuantityInvalid : nil, kind: .decimal,
+                         unit: FoodUnits.plainBase(chosenMeasureId))
                     .frame(width: 120)
                 if !measures.isEmpty {
-                    PickerField(label: T.nutritionMeasure, value: chosenMeasureId, options: options) { picking = true }
+                    PickerField(label: T.nutritionMeasure, value: chosenMeasureId, options: options, chevron: false) { picking = true }
                 } else {
-                    PickerField(label: T.nutritionMeasure, value: "one", options: [(id: "one", name: DiaryFmt.measureLabel(item.measureName, 1))]) {}
+                    PickerField(label: T.nutritionMeasure, value: "one", options: [(id: "one", name: DiaryFmt.measureLabel(item.measureName, 1))], chevron: false) {}
                 }
             }
             HowMuchCalories(values: values, split: food.map(\.split).flatMap { $0.any ? $0 : nil } ?? FoodRules.calorieSplit(values),
                             line: measures.first { $0.measureId == chosenMeasureId }.map { m in
+                                // The measure is the unit itself: only the amount, "250 mL" (no "250 mililitros · 250 mL").
+                                FoodUnits.plainBase(m.measureId) != nil ? Fmt.amount(m.baseAmount * (q ?? 0), Fmt.unit(liquid)) :
                                 T.foodsMeasureWithAmount(T.foodsMeasureLine(Fmt.num(q ?? 0, 2), Fmt.measureName(m)), Fmt.amount(m.baseAmount * (q ?? 0), Fmt.unit(liquid)))
-                            } ?? T.foodsMeasureLine(Fmt.num(q ?? item.quantity, 2), DiaryFmt.measureLabel(item.measureName, q ?? item.quantity)))
+                            } ?? T.foodsMeasureLine(Fmt.num(FoodUnits.typedQuantity(q ?? item.quantity, item.measureName), 2), DiaryFmt.measureLabel(item.measureName, q ?? item.quantity)))
             if let f = food {
                 Panel {
-                    PanelHeading(T.nutritionFactsPer(Fmt.amount(100, Fmt.unit(f.liquid))))
+                    PanelHeading(T.nutritionFactsPer(Fmt.basis(Fmt.unit(f.liquid))))
                     MfpNutritionFacts(factsRows(f), note: f.source == .base ? (f.verified ? T.foodsSourceBaseVerified : T.foodsSourceBase) : nil)
                 }
             }
@@ -349,6 +427,7 @@ private struct HowMuchPage: View {
                         if conflicts.isEmpty { Task { await model.log([next()]) } } else { confirm = true }
                     }
                     .disabled(q == nil)
+                    .frame(minWidth: sizeClass == .regular ? 280 : nil)
                 }
             }
         }
@@ -356,10 +435,11 @@ private struct HowMuchPage: View {
             PickerSheet(label: T.nutritionMeasure, value: chosenMeasureId, options: options, pick: { measureId = $0 }, close: { picking = false })
         }
         .mfpDialog(isPresented: $confirm) {
-            MfpDialog(T.addFoodRestrictionConfirm(item.name, conflictNames), actions: [
+            // The warning as the title, the question below, "Registrar" filled (prototype AdicionarAlimento `aviso`).
+            MfpDialog(warnings.joined(separator: " "), actions: [
                 MfpDialogAction(T.commonCancel) { confirm = false },
-                MfpDialogAction(T.nutritionLog) { confirm = false; Task { await model.log([next()]) } },
-            ], onDismiss: { confirm = false }) { EmptyView() }
+                MfpDialogAction(T.nutritionLog, variant: .primary) { confirm = false; Task { await model.log([next()]) } },
+            ], onDismiss: { confirm = false }) { MfpDialogBody(T.addFoodRestrictionConfirm(item.name, conflictNames)) }
         }
     }
 }
@@ -373,7 +453,7 @@ private struct HowMuchCalories: View {
         Panel {
             HStack(alignment: .lastTextBaseline) {
                 HStack(alignment: .lastTextBaseline, spacing: 4) {
-                    Text(DiaryFmt.kcal(values.kcal)).font(MfpFont.sans(34, .largeTitle, .bold)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                    Text(DiaryFmt.kcal(values.kcal)).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
                     Text("kcal").font(MfpFont.sans(14, .subheadline, .semibold)).foregroundStyle(MfpColor.textSecondary)
                 }
                 Spacer(minLength: MfpSpace.s2)
@@ -392,33 +472,55 @@ private struct HowMuchCalories: View {
     }
 }
 
-/// RF-ALI-DIARIO-007: quick calories, with the macros if known.
-private struct QuickCaloriesSheet: View {
+/// RF-ALI-DIARIO-007: quick calories, with the macros if known (prototype AdicionarAlimento `caloriasRapidas`: a page,
+/// the meal above the title, calories first, "Registrar" in the dock).
+private struct QuickCaloriesPage: View {
     let model: AddFoodModel
+    let meal: Meal
+    let snackbar: MfpSnackbarCenter
     let close: () -> Void
-    @State private var form = QuickCalories()
+    @State private var form: QuickCalories
     @State private var tried = false
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    init(model: AddFoodModel, meal: Meal, form: QuickCalories, snackbar: MfpSnackbarCenter, close: @escaping () -> Void) {
+        self.model = model; self.meal = meal; self.snackbar = snackbar; self.close = close
+        _form = State(initialValue: form)
+    }
 
     var body: some View {
         let kcalOk = form.kcalOk
-        MfpContainedSheet(T.addFoodQuickCalories, closeLabel: T.commonClose, busy: model.busy, onDismiss: close) {
-            VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                Note(T.addFoodQuickHint)
-                MfpField(T.addFoodDescription, text: $form.name, help: T.addFoodDescriptionHint, optionalLabel: T.nutritionOptional, maxLength: 60)
-                MfpField(T.nutritionCalories, text: $form.kcal, error: tried && !kcalOk ? T.addFoodQuickLimit : nil, kind: .integer, unit: "kcal")
-                macro(T.nutritionCarbs, $form.carbs)
-                macro(T.nutritionProtein, $form.protein)
-                macro(T.nutritionFat, $form.fat)
-                if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
+        FoodsPage(title: T.addFoodQuickCalories, overline: DiaryFmt.mealName(meal), large: true, onBack: close, maxWidth: 720,
+                  spacing: MfpSpace.s3, snackbar: snackbar) {
+            Note(T.addFoodQuickHint)
+            MfpField(T.nutritionCalories, text: $form.kcal, error: tried && !kcalOk ? T.addFoodQuickLimit : nil, kind: .integer, unit: "kcal")
+            MfpField(T.addFoodDescription, text: $form.name, help: T.addFoodDescriptionHint, optionalLabel: T.nutritionOptional, maxLength: 60)
+            // The macros two by two on regular widths (prototype `.sx-fields`), one under the other on the phone.
+            if sizeClass == .regular {
+                HStack(alignment: .top, spacing: MfpSpace.s3) {
+                    macro(T.nutritionCarbs, $form.carbs).frame(maxWidth: .infinity)
+                    macro(T.nutritionProtein, $form.protein).frame(maxWidth: .infinity)
+                }
+                HStack(alignment: .top, spacing: MfpSpace.s3) {
+                    macro(T.nutritionFat, $form.fat).frame(maxWidth: .infinity)
+                    Color.clear.frame(maxWidth: .infinity, maxHeight: 0)
+                }
+            } else {
+                // `.sx-fields` keeps 16 pt between the macros, more than the page's 12.
+                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                    macro(T.nutritionCarbs, $form.carbs)
+                    macro(T.nutritionProtein, $form.protein)
+                    macro(T.nutritionFat, $form.fat)
+                }
+                .padding(.top, 2)
             }
-            .padding(.horizontal, MfpSpace.s4)
-        } actions: {
-            MfpButton(T.nutritionLog, busy: model.busy) {
+            if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
+        } dock: {
+            FoodsDock(title: T.nutritionLog, busy: model.busy) {
                 tried = true
                 guard let q = form.input() else { return }
                 Task { await model.logQuick(q.values, name: q.name, defaultName: T.addFoodQuickCalories) }
             }
-            .padding(.horizontal, MfpSpace.s4).padding(.top, MfpSpace.s4)
         }
     }
 
@@ -427,9 +529,10 @@ private struct QuickCaloriesSheet: View {
     }
 }
 
-/// The barcode reader (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002, -008): camera, typed code and code not found.
-private struct ScanContent: View {
-    let model: AddFoodModel
+/// The barcode reader (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002, -008): camera, typed code and code not found. Shared by
+/// Adicionar alimento and "Ler código de barras" of the food list.
+struct ScanContent<Model: BarcodeScanning>: View {
+    let model: Model
     let scan: Scan
     let showError: Bool
     let onCreateWithCode: (String) -> Void
@@ -456,8 +559,8 @@ private struct ScanContent: View {
 }
 
 /// The camera with the frame, or why it is not there: the explanation before the system asks, or access denied.
-private struct CameraReader: View {
-    let model: AddFoodModel
+private struct CameraReader<Model: BarcodeScanning>: View {
+    let model: Model
     @Environment(\.barcodeReader) private var reader
     @State private var access: CameraAccess?
     @State private var torch = false

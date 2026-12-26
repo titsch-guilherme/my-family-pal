@@ -173,12 +173,12 @@ export interface Message {
   readonly rating?: Rating;
   /** The photo of this request, while this screen is open: what is shown, and what is sent again. */
   readonly photo?: Blob;
+  /** Said, and written by the device: sent again, it still was. */
+  readonly dictated?: boolean;
   /** This request was a touch on a button: sent again, it still is. */
   readonly choice?: Choice;
   /** The request this notice refused. The service keeps neither of them, so sending again replaces both. */
   readonly refuses?: string;
-  /** The request was dictated on the phone. */
-  readonly dictated?: boolean;
   /** Only on this screen: the service has no such message. */
   readonly local?: boolean;
 }
@@ -315,9 +315,9 @@ const withoutFailedAttempt = (messages: readonly Message[], text: string): reado
 };
 
 /** The request shows right away, before the service answers. Sending again puts it at the end instead of repeating it. */
-export function asked(conversation: Conversation, { clientMessageId, text, choice, photo }: { readonly clientMessageId: string; readonly text: string; readonly choice?: Choice; readonly photo?: Blob }): Conversation {
+export function asked(conversation: Conversation, { clientMessageId, text, choice, photo, dictated }: { readonly clientMessageId: string; readonly text: string } & Pick<Message, 'choice' | 'photo' | 'dictated'>): Conversation {
   const parts: MessagePart[] = [...(photo ? [PHOTO] : []), ...(text ? [{ type: 'text' as const, text }] : [])];
-  const message: Message = { messageId: clientMessageId, role: 'user', state: 'complete', parts, ...(choice ? { choice } : {}), ...(photo ? { photo } : {}) };
+  const message: Message = { messageId: clientMessageId, role: 'user', state: 'complete', parts, ...(choice ? { choice } : {}), ...(photo ? { photo } : {}), ...(dictated ? { dictated } : {}) };
   // Another request takes the place of a change still to be confirmed.
   const others = withCards(choice ? chosen(conversation, choice) : conversation, 'superseded').messages.filter((other) => other.messageId !== clientMessageId && other.refuses !== clientMessageId);
   return { ...conversation, messages: [...(photo ? others : withoutFailedAttempt(others, text)), message], activity: THINKING };

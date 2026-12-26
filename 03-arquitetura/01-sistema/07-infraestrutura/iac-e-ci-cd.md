@@ -94,7 +94,7 @@ flowchart TB
   end
 
   subgraph SE["mfp-security"]
-    P1["mfp-security-audit<br/>log archive com KMS (1 ano), GuardDuty da org,<br/>Access Analyzer da org, barramento mfp-security-alerts e e-mail"]
+    P1["mfp-security-audit<br/>log archive com KMS (1 ano), cópia da trilha do backoffice, GuardDuty da org,<br/>Access Analyzer da org, barramento mfp-security-alerts e e-mail"]
   end
 
   subgraph SH["mfp-shared"]

@@ -189,7 +189,8 @@ struct FamilySnapshot: Codable, Sendable {
 @MainActor
 public final class FamilyDataEnvironment {
     let connectivity: any ConnectivityMonitor
-    let cache: any CacheStore
+    /// Public: the app hands the same store, erased on sign-out, to the other modules (the menu keeps the shopping list there).
+    public let cache: any CacheStore
     let now: () -> Date
     private static let key = "family.snapshot.v1"
 

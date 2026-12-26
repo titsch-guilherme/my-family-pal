@@ -167,8 +167,9 @@ Cenário: Alimento sem informação
 - Origem: derivado. Regras: `RN-ALI-RESTRICAO-003`, `-006`; `RN-ALI-ALIMENTO-005`.
 
 ```gherkin
-Cenário: Marcar ao cadastrar
-  Quando "Marina" cadastra "Pão da padaria" e marca "Trigo" e "Ovo"
+Cenário: Marcar depois de cadastrar
+  Dado que "Marina" cadastrou "Pão da padaria"
+  Quando abre "Alérgenos e dietas" do alimento e marca "Trigo" e "Ovo"
   Então o alimento guarda os dois alérgenos
 
 Cenário: Alimento do catálogo base
@@ -180,6 +181,6 @@ Cenário: Alimento do catálogo base
 
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
-| C01 Marcar ao cadastrar | — | — | — | and, ios, web |
+| C01 Marcar depois de cadastrar | — | — | — | and, ios, web |
 | C02 Alimento do catálogo base | ali | — | — | and, ios, web |
 

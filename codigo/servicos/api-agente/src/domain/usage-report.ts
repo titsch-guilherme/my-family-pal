@@ -52,20 +52,24 @@ export const addCuts = (counts: readonly CutCounts[]): CutCounts => {
 };
 
 /** The families of a month, the closest to the cap first. */
-export const rankingOf = (families: readonly FamilyMonth[], month: string, capUsd: number): readonly FamilyUsageRow[] => {
+export const rankingOf = (families: readonly FamilyMonth[], month: string, defaultCapUsd: number, exceptions: ReadonlyMap<string, number> = new Map()): readonly FamilyUsageRow[] => {
   const resetsOn = nextMonthStart(new Date(`${month}-01T00:00:00Z`));
   return families
-    .map(({ familyId, familyName = familyId, microUsd, cuts }) => ({
-      familyId,
-      familyName,
-      costUsd: usd(microUsd),
-      capUsd,
-      capSource: 'default' as const,
-      percentOfCap: (usd(microUsd) / capUsd) * 100,
-      available: !isOver(microUsd, capUsd),
-      resetsOn,
-      limitedRequests: cuts,
-    }))
+    .map(({ familyId, familyName = familyId, microUsd, cuts }): FamilyUsageRow => {
+      const own = exceptions.get(familyId);
+      const capUsd = own ?? defaultCapUsd;
+      return {
+        familyId,
+        familyName,
+        costUsd: usd(microUsd),
+        capUsd,
+        capSource: own === undefined ? 'default' : 'exception',
+        percentOfCap: (usd(microUsd) / capUsd) * 100,
+        available: !isOver(microUsd, capUsd),
+        resetsOn,
+        limitedRequests: cuts,
+      };
+    })
     .toSorted((a, b) => b.percentOfCap - a.percentOfCap || (a.familyId < b.familyId ? -1 : 1));
 };
 

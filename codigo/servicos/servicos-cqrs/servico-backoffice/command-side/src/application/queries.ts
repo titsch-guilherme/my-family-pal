@@ -1,12 +1,15 @@
-import type { Clock, Operator, OperatorStatus, Session } from '@mfp/admin-kit/core';
+import type { AuditWriter, Clock, IdGenerator, Operator, OperatorStatus, Session } from '@mfp/admin-kit/core';
 import { inviteExpiresAt } from '../domain/operator.ts';
-import type { ActivityStore, OperatorActivity, OperatorReader, PasskeyCounter } from '../ports/backoffice.ts';
+import type { ActivityStore, OperatorActivity, OperatorReader, OwnPasskeys } from '../ports/backoffice.ts';
+import { noteAccess } from './passkeys.ts';
 import { teamOf } from './team.ts';
 
 export interface QueryDeps {
   readonly operators: OperatorReader;
-  readonly passkeys: PasskeyCounter;
+  readonly passkeys: OwnPasskeys;
   readonly activity: ActivityStore;
+  readonly trail: AuditWriter;
+  readonly ids: IdGenerator;
   readonly clock: Clock;
 }
 
@@ -28,14 +31,20 @@ const view = (operator: Operator, activity: OperatorActivity | undefined) => ({
 
 /** The operator of the token. Every client calls it when a session opens, so it also notes the access and the passkeys. */
 export const getMyOperator =
-  ({ passkeys, activity, clock }: QueryDeps) =>
-  async (session: Session, accessToken: string) => {
+  (deps: QueryDeps) =>
+  async (session: Session, { accessToken, correlationId }: { readonly accessToken: string; readonly correlationId: string }) => {
+    const { passkeys, activity, clock } = deps;
     const now = clock.now();
     const { operatorId } = session.operator;
     // Only the token of the web may ask Cognito for the passkeys: the one of an AI client has no access to the account.
-    const counted = session.channel === 'web' ? await passkeys.count(accessToken) : (await activity.get(operatorId))?.passkeys;
-    const current = { lastAccessAt: now, passkeys: counted ?? 0 };
-    await activity.put(operatorId, current);
+    // It writes only the access: the zero it read could erase what the dashboard counts meanwhile, and lock the client out.
+    let counted: number;
+    if (session.channel === 'web') {
+      const own = await passkeys.list(accessToken);
+      counted = own.length;
+      await noteAccess(deps, session, own, now, correlationId);
+    } else counted = await activity.note(operatorId, { lastAccessAt: now });
+    const current = { lastAccessAt: now, passkeys: counted };
     return {
       operator: view(session.operator, current),
       channel: session.channel,

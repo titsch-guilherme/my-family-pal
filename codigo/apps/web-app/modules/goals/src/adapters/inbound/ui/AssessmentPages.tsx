@@ -10,7 +10,7 @@ import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.
 import { ADULT_AGE, ageOn, entryKey, latestAdultBirthDate, parseDecimal, type AssessmentProtocolId, type HealthProfileChanges, type Household, type Sex } from '../../../domain/health.ts';
 import { BODY_FAT, CATALOG, activeMeasures, isSkinfoldProtocol, measureById, protocolById, rangeOf } from '../../../domain/measures.ts';
 import { GoalsDateField, HealthTopBar, LoadState, TrashIcon, memberQuery, useMemberParam } from './common.tsx';
-import { formatDate, formatValue, howToOf, inputNumber, lowerFirst, measureName, shownSymbol, skinfoldTitle, toStored, useUnitsChoice } from './format.ts';
+import { formatDate, formatValue, howToOf, inputNumber, lowerFirst, measureName, shownSymbol, skinfoldTitle, toStored, useUnitsChange, useUnitsChoice } from './format.ts';
 import { useCommand, useGoals, useHealthProfile, useHistory, useHousehold } from './state.ts';
 import { t } from './texts.ts';
 
@@ -76,7 +76,6 @@ function protoSetup(proto: string | null) {
 
 /** /measurements/assessment — a new body assessment. */
 export function AssessmentPage() {
-  useUnitsChoice();
   const household = useHousehold();
   const [paramMember] = useMemberParam(household.data);
   const proto = useProtoState();
@@ -99,6 +98,13 @@ export function AssessmentPage() {
   const [moreLimbs, setMoreLimbs] = useState(false);
   const [allMeasures, setAllMeasures] = useState(false);
   const [tried, setTried] = useState(false);
+  useUnitsChange((changed) => {
+    const typed = Object.keys(values).filter((id) => values[id] && changed(measureById(id)?.unit ?? ''));
+    if (typed.length === 0) return;
+    // The measures chosen stay chosen, empty; the confirmation listed the numbers that are gone.
+    setValues((v) => ({ ...v, ...Object.fromEntries(typed.map((id) => [id, ''])) }));
+    setConfirm(false);
+  });
   // Skinfolds of an adult: the health profile fills the step before the estimate (RF-SAU-PROGRESSO-008 C02, C03).
   const wantsProfile = !!member && member.kind === 'adult' && (choice === 'skinfold3' || choice === 'skinfold7');
   const profile = useHealthProfile(wantsProfile ? member?.memberId : undefined);
