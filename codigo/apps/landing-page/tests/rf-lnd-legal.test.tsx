@@ -89,10 +89,15 @@ describe('RF-LND-LEGAL-004 account deletion', () => {
   it('[RF-LND-LEGAL-004] Excluir pelo navegador', async () => {
     await renderSite('/pt-br/delete-account/');
     expect(screen.getByRole('link', { name: 'Excluir pelo navegador' }).getAttribute('href')).toBe('/app/?lang=pt-BR');
-    expect(document.querySelector('main form')).toBeNull();
     // The steps are the same in the app and in the browser: an account with a password confirms with it, not with Google.
     const steps = screen.getByRole('heading', { name: 'Pelo app ou pelo navegador' }).closest('section')!;
     expect(steps.textContent).toContain('entre de novo com o Google ou, se você entra com e-mail e senha, digite a sua senha atual');
+  });
+
+  it('[RF-LND-LEGAL-004] A página não exclui nada', async () => {
+    await renderSite('/pt-br/delete-account/');
+    expect(document.querySelector('main form')).toBeNull();
+    expect(within(screen.getByRole('main')).queryByRole('textbox')).toBeNull();
   });
 
   it('[RF-LND-LEGAL-004] Perfil de dependente', async () => {
