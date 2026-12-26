@@ -1,6 +1,8 @@
 package com.myfamilypal.feature.workouts
 
-import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -39,6 +41,8 @@ class ExerciseScreenTest {
     private val world = HealthWorld()
     private val x by lazy { LibraryScreens(compose, world) }
     private val name = "Pullover com halter"
+    private val nameInvalid = "Digite um nome de 1 a 80 caracteres."
+    private val logRequired = "Escolha como registrar."
 
     @Test
     fun `(RF-SAU-EXERCICIO-002) C01 Detalhe de um exercicio base na tela`() {
@@ -61,6 +65,7 @@ class ExerciseScreenTest {
         x.open(MfpRoute.ExerciseCreate(name = "Subida no degrau com mochila"))
         x.tap("Mais…")
         x.tap("Quadríceps")
+        x.choose("Como registrar", "Carga e repetições")
         x.sees("Outro", "Carga e repetições")
         x.tap("Salvar e adicionar")
         val made = world.store.family.single { it.name == "Subida no degrau com mochila" }
@@ -76,17 +81,43 @@ class ExerciseScreenTest {
     fun `(RF-SAU-EXERCICIO-003) C02 Campos minimos na tela`() {
         val before = world.store.family.toList()
         x.open(MfpRoute.ExerciseCreate())
-        // Without a name there is nothing to save; "Como registrar" always has a value on this screen.
-        compose.onNode(hasText("Salvar e adicionar") and hasClickAction()).assertIsNotEnabled()
+        // Nothing is highlighted before the first try, and nothing comes chosen in "Como registrar" (DIV-2149).
+        x.doesNotSee(nameInvalid, logRequired, "Carga e repetições")
+        x.tap("Salvar e adicionar")
+        x.sees(nameInvalid, logRequired)
+        x.select("Como registrar").assert(SemanticsMatcher.expectValue(SemanticsProperties.Error, logRequired))
+        // Each notice leaves when its field is filled in, and the other one still holds the save.
+        x.fill("Nome", "Subida no degrau")
+        x.doesNotSee(nameInvalid)
+        x.tap("Salvar e adicionar")
+        x.sees(logRequired)
+        assertEquals(before to 0, world.store.family.toList() to x.backs)
+        x.choose("Como registrar", "Só repetições")
+        x.doesNotSee(logRequired)
         x.fill("Nome", "   ")
-        compose.onNode(hasText("Salvar e adicionar") and hasClickAction()).assertIsNotEnabled()
-        assertEquals(before, world.store.family.toList())
+        x.tap("Salvar e adicionar")
+        x.sees(nameInvalid)
+        assertEquals(before to 0, world.store.family.toList() to x.backs)
+    }
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-003) C01 Criar - sem conexao avisa, guarda o que foi preenchido e salva na segunda vez`() {
+        world.createUnavailable = true
+        x.open(MfpRoute.ExerciseCreate(name = "Subida no degrau"))
+        x.choose("Como registrar", "Só repetições")
+        x.tap("Salvar e adicionar")
+        x.sees("Não foi possível concluir. Verifique a conexão e tente de novo.", "Só repetições")
+        assertEquals(0, x.backs)
+        world.createUnavailable = false
+        x.tap("Salvar e adicionar")
+        assertEquals(1 to LogType.Reps, x.backs to world.store.family.single { it.name == "Subida no degrau" }.logType)
     }
 
     @Test
     fun `(RF-SAU-EXERCICIO-003) C03 Sem grupo muscular na tela`() {
         x.open(MfpRoute.ExerciseCreate())
         x.fill("Nome", "Alongamento livre")
+        x.choose("Como registrar", "Só repetições")
         x.tap("Salvar e adicionar")
         val made = world.store.family.single { it.name == "Alongamento livre" }
         assertTrue(made.primaryMuscles.isEmpty())
@@ -98,8 +129,7 @@ class ExerciseScreenTest {
     @Test
     fun `(RF-SAU-EXERCICIO-003) C05 Exercicio por tempo na tela`() {
         x.open(MfpRoute.ExerciseCreate(name = "Cadeirinha na parede"))
-        x.tapLabel("Como registrar")
-        x.tap("Tempo com contagem regressiva")
+        x.choose("Como registrar", "Tempo com contagem regressiva")
         x.sees("O tempo é a meta: conta para baixo e avisa no fim, como a prancha.")
         x.tap("Salvar e adicionar")
         val made = world.store.family.single { it.name == "Cadeirinha na parede" }

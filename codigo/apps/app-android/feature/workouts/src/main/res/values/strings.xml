@@ -143,6 +143,8 @@
     <string name="exercises_delete_body">It will be removed from %1$s workouts. Logged sessions are kept.</string>
     <string name="exercises_delete_body_one">It will be removed from %1$s workout. Logged sessions are kept.</string>
     <string name="exercises_delete_body_unused">It isn\'t in any workout.</string>
+    <string name="exercises_name_invalid">Enter a name with 1 to 80 characters.</string>
+    <string name="exercises_log_type_required">Choose how to log it.</string>
     <string name="exercises_family_video">Family video</string>
     <string name="exercises_video_intro">Save the link to a YouTube video that shows how to do it. Only your family sees it.</string>
     <string name="exercises_add_video">Add video</string>

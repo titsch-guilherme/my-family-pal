@@ -143,6 +143,8 @@
     <string name="exercises_delete_body">Ele sai de %1$s treinos. As sessões já registradas ficam.</string>
     <string name="exercises_delete_body_one">Ele sai de %1$s treino. As sessões já registradas ficam.</string>
     <string name="exercises_delete_body_unused">Ele não está em nenhum treino.</string>
+    <string name="exercises_name_invalid">Digite um nome de 1 a 80 caracteres.</string>
+    <string name="exercises_log_type_required">Escolha como registrar.</string>
     <string name="exercises_family_video">Vídeo da família</string>
     <string name="exercises_video_intro">Guarde o link de um vídeo do YouTube que mostra a execução. Só a sua família vê.</string>
     <string name="exercises_add_video">Adicionar vídeo</string>

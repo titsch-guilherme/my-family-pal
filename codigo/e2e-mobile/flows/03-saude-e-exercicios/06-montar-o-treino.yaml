@@ -61,6 +61,13 @@ onFlowComplete:
     timeout: 10000
 - assertVisible: "Subida no caixote"
 - tapOn: "Quadríceps"
+# Nada vem escolhido em "Como registrar" (EXERCICIO-003 C02).
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: "Como registrar"
+      - tapOn: "Carga e repetições"
 - tapOn: "Salvar e adicionar"
 - extendedWaitUntil:
     visible: "Adicionar 1"

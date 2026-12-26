@@ -133,13 +133,13 @@
     "TEXTO:exercises.lastTime": "9b0945d76e486475",
     "TEXTO:exercises.logType": "3988b12252dcf438",
     "TEXTO:exercises.logTypeLabel": "692ee4cbc0bc2316",
-    "TEXTO:exercises.logTypeRequired": "e834b800df2250e7",
+    "TEXTO:exercises.logTypeRequired": "5ae122aa6a364ae8",
     "TEXTO:exercises.metric1rm": "289a0c26839c0828",
     "TEXTO:exercises.metricHeaviest": "d9a1ddb8dc4df942",
     "TEXTO:exercises.metricVolume": "8fe15fb29450962c",
     "TEXTO:exercises.moreMuscles": "b5c57cf83b1b3eab",
     "TEXTO:exercises.muscles": "eef65b57aff1c383",
-    "TEXTO:exercises.nameInvalid": "ad8144e84907008e",
+    "TEXTO:exercises.nameInvalid": "f40f62868b8c2600",
     "TEXTO:exercises.origin": "8c7492cbf705eedb",
     "TEXTO:exercises.originFamily": "dd06b8b4a1dc697d",
     "TEXTO:exercises.originLibrary": "08b464410a469a99",
@@ -7657,6 +7657,24 @@
       "sha": "1d54b10aee",
       "de": "7ab8635c8f51ad6f",
       "para": "a0a3af6f5369e27d"
+    },
+    {
+      "item": "TEXTO:exercises.nameInvalid",
+      "classe": "mecanica",
+      "ref": "DIV-2149",
+      "em": "2026-12-26T08:53:23",
+      "sha": "14ee9866f7",
+      "de": "ad8144e84907008e",
+      "para": "f40f62868b8c2600"
+    },
+    {
+      "item": "TEXTO:exercises.logTypeRequired",
+      "classe": "mecanica",
+      "ref": "DIV-2149",
+      "em": "2026-12-26T08:53:25",
+      "sha": "14ee9866f7",
+      "de": "e834b800df2250e7",
+      "para": "5ae122aa6a364ae8"
     }
   ]
 }

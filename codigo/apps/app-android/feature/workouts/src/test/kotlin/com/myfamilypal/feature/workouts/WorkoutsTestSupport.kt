@@ -7,6 +7,7 @@ import com.myfamilypal.feature.workouts.fake.FakeHealthStore
 import com.myfamilypal.feature.workouts.application.ExerciseUseCases
 import com.myfamilypal.feature.workouts.application.WorkoutUseCases
 import com.myfamilypal.feature.workouts.domain.Exercise
+import com.myfamilypal.feature.workouts.domain.ExerciseDraft
 import com.myfamilypal.feature.workouts.domain.ExerciseRepository
 import com.myfamilypal.feature.workouts.domain.Workout
 import kotlin.test.assertIs
@@ -16,10 +17,14 @@ class HealthWorld(val store: FakeHealthStore = FakeHealthStore.prototype()) {
     private var seq = 0
     /** The count of workouts that use an exercise cannot be read, as without a connection. */
     var countUnavailable = false
+    /** Family exercises cannot be created, as without a connection. */
+    var createUnavailable = false
     val exercises = ExerciseUseCases(
         object : ExerciseRepository by store.exercises {
             override suspend fun workoutsUsing(exerciseId: String): MfpResult<Int> =
                 if (countUnavailable) MfpResult.Failure(MfpError.NotFound()) else store.exercises.workoutsUsing(exerciseId)
+            override suspend fun createCustom(draft: ExerciseDraft): MfpResult<Exercise> =
+                if (createUnavailable) MfpResult.Failure(MfpError.Network()) else store.exercises.createCustom(draft)
         },
         store.healthMembers,
     )

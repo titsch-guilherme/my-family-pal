@@ -30,6 +30,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -358,7 +359,8 @@ data class ExerciseForm(
     /** Primary groups, up to [ExerciseSearch.PRIMARY_MAX] (r11 `criar`: Glúteos and Quadríceps). */
     val primaries: List<String> = emptyList(),
     val equipment: String = Equipment.OTHER,
-    val logType: LogType = LogType.WeightReps,
+    /** Null until the person picks one: nothing comes chosen (RF-SAU-EXERCICIO-003 C02, as the web and the iPhone). */
+    val logType: LogType? = null,
     /** How the time counts; only for [LogType.Duration]. */
     val timerMode: TimerMode? = null,
     val secondary: List<String> = emptyList(),
@@ -369,9 +371,13 @@ data class ExerciseForm(
     val muscleOrder: List<String> = emptyList(),
     val equipmentOrder: List<String> = emptyList(),
     val vocabulary: com.myfamilypal.feature.workouts.domain.ExerciseVocabulary? = null,
-    val invalid: Boolean = false,
+    /** A save was tried: the fields that are missing are highlighted until they are filled in. */
+    val checked: Boolean = false,
     val busy: Boolean = false,
-)
+) {
+    val nameInvalid: Boolean get() = checked && name.trim().length !in 1..ExerciseSearch.NAME_MAX
+    val logTypeMissing: Boolean get() = checked && logType == null
+}
 
 @HiltViewModel
 class ExerciseCreateViewModel @Inject constructor(private val exercises: ExerciseUseCases, private val workouts: WorkoutUseCases) : ViewModel() {
@@ -418,7 +424,7 @@ class ExerciseCreateViewModel @Inject constructor(private val exercises: Exercis
         }
     }
 
-    fun setName(v: String) = _state.update { it.copy(name = v.take(ExerciseSearch.NAME_MAX), invalid = false) }
+    fun setName(v: String) = _state.update { it.copy(name = v.take(ExerciseSearch.NAME_MAX)) }
     /** Toggles a primary group; a fourth one is ignored (ExerciseSearch.PRIMARY_MAX). */
     fun selectMuscle(id: String) = _state.update {
         when {
@@ -434,13 +440,16 @@ class ExerciseCreateViewModel @Inject constructor(private val exercises: Exercis
 
     /** "Salvar e adicionar": creates (or saves) the family exercise; the library that opened the form picks it. */
     fun save() {
-        val f = _state.value
-        val draft = ExerciseDraft(f.name, f.primaries, f.secondary.filter { it !in f.primaries }, f.equipment, f.logType, f.duplicatedFrom, f.timerMode)
-        if (!ExerciseSearch.validate(draft)) { _state.update { it.copy(invalid = true) }; return }
+        val f = _state.updateAndGet { it.copy(checked = true) }
+        val logType = f.logType
+        if (f.busy || f.nameInvalid || logType == null) return
+        val draft = ExerciseDraft(f.name, f.primaries, f.secondary.filter { it !in f.primaries }, f.equipment, logType, f.duplicatedFrom, f.timerMode)
         viewModelScope.launch {
             _state.update { it.copy(busy = true) }
             val r = if (f.editingId != null) exercises.update(f.editingId, draft) else exercises.create(draft)
-            if (r is MfpResult.Success) effects.send(HealthEffect.Back) else _state.update { it.copy(busy = false, invalid = true) }
+            if (r is MfpResult.Success) return@launch effects.send(HealthEffect.Back)
+            _state.update { it.copy(busy = false) }
+            effects.send(HealthEffect.NotSaved)
         }
     }
 

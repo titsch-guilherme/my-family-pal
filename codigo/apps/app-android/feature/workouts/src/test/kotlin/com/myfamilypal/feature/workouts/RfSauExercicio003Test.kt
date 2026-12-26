@@ -35,7 +35,7 @@ class RfSauExercicio003Test {
         val error = world.exercises.create(ExerciseDraft("  ", listOf(Muscles.BACK))).failed()
         assertEquals(ExerciseUseCases.INVALID, assertIs<MfpError.Validation>(error).code)
         assertEquals(before, world.store.family.size, "nothing is saved")
-        // The log type always has a value on Android (segmented control, "Carga e repetições" first), so it cannot be missing.
+        // A missing log type is held by the form, before the command (ExerciseScreenTest, C02).
     }
 
     @Test

@@ -118,6 +118,12 @@ class LibraryScreens(private val compose: ComposeContentTestRule, val world: Hea
         }
     }
     fun tapLabel(l: String) { label(l).performClick(); compose.waitForIdle() }
+    /** The select itself: the field drawn under it carries the same label. */
+    fun select(label: String): SemanticsNodeInteraction = compose.onNode(
+        androidx.compose.ui.test.hasContentDescription(label, substring = true) and
+            androidx.compose.ui.test.SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.Role, androidx.compose.ui.semantics.Role.DropdownList),
+        useUnmergedTree = true,
+    )
     /** Marks an exercise of the library, wherever it is in the list. */
     fun pick(name: String) {
         // The list composes only the rows on screen.
@@ -135,7 +141,7 @@ class LibraryScreens(private val compose: ComposeContentTestRule, val world: Hea
 
     /** Opens a choice field and picks an option. */
     fun choose(field: String, option: String) {
-        compose.onNode(androidx.compose.ui.test.hasContentDescription("$field:", substring = true)).performClick()
+        select(field).performClick()
         compose.waitForIdle()
         compose.onNode(androidx.compose.ui.test.hasText(option) and androidx.compose.ui.test.hasClickAction() and androidx.compose.ui.test.hasAnyAncestor(androidx.compose.ui.test.isPopup())).performClick()
         compose.waitForIdle()

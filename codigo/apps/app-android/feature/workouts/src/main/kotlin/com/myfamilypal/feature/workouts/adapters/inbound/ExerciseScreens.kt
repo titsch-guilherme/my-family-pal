@@ -59,6 +59,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -747,17 +748,19 @@ private fun LineChart(values: List<Double>, modifier: Modifier) {
 @Composable
 fun ExerciseCreateRoute(route: MfpRoute.ExerciseCreate, viewModel: ExerciseCreateViewModel = hiltViewModel()) {
     val f by viewModel.state.collectAsStateWithLifecycle()
-    CollectHealthEffects(viewModel.effect)
+    val snackbar = remember { SnackbarHostState() }
+    CollectHealthEffects(viewModel.effect, snackbar)
     LaunchedEffect(route) { viewModel.load(route.name, route.copyOf, route.workoutId) }
     val v = f.vocabulary
     HealthFrame(
         title = stringResource(if (f.editingId != null) R.string.exercises_edit_title else R.string.exercises_create_title),
         overline = stringResource(R.string.health_overline_workouts),
-        snackbar = null,
+        snackbar = snackbar,
+        snackbarAboveDock = true,
         maxWidth = 560.dp,
         dock = {
             MfpActionDock {
-                MfpButton(stringResource(if (f.editingId != null) R.string.common_save else R.string.exercises_save_and_add), viewModel::save, large = true, busy = f.busy, enabled = f.name.isNotBlank())
+                MfpButton(stringResource(if (f.editingId != null) R.string.common_save else R.string.exercises_save_and_add), viewModel::save, large = true, busy = f.busy, enabled = v != null)
             }
         },
     ) {
@@ -766,6 +769,7 @@ fun ExerciseCreateRoute(route: MfpRoute.ExerciseCreate, viewModel: ExerciseCreat
             label = stringResource(R.string.common_name),
             value = f.name,
             onValueChange = viewModel::setName,
+            error = if (f.nameInvalid) stringResource(R.string.exercises_name_invalid) else null,
         )
         Column {
             FieldLabel(stringResource(R.string.exercises_primary_muscle))
@@ -781,9 +785,10 @@ fun ExerciseCreateRoute(route: MfpRoute.ExerciseCreate, viewModel: ExerciseCreat
         Column {
             ChoiceSelect(
                 label = stringResource(R.string.exercises_how_to_log),
-                value = logTypeText(f.logType, f.timerMode, v),
+                value = f.logType?.let { logTypeText(it, f.timerMode, v) }.orEmpty(),
                 options = LOG_CHOICES.map { it to logTypeText(it.first, it.second, v) },
                 onSelect = { (type, mode) -> viewModel.setLogType(type, mode) },
+                error = if (f.logTypeMissing) stringResource(R.string.exercises_log_type_required) else null,
             )
             if (f.logType == LogType.Duration) {
                 val hint = if (f.timerMode == TimerMode.Stopwatch) R.string.exercises_log_type_stopwatch_hint else R.string.exercises_log_type_countdown_hint
@@ -817,18 +822,21 @@ private fun FieldLabel(text: String) {
 @Composable
 private fun EquipmentSelect(value: String, options: List<String>, v: ExerciseVocabulary, onSelect: (String) -> Unit) {
     val ids = listOf(Equipment.OTHER) + options.filterNot { it == Equipment.OTHER }
-    ChoiceSelect(stringResource(R.string.exercises_equipment), v.equipment(value), ids.map { it to v.equipment(it) }, onSelect)
+    ChoiceSelect(stringResource(R.string.exercises_equipment), v.equipment(value), ids.map { it to v.equipment(it) }, onSelect = onSelect)
 }
 
 /** A select (`<select class="mfp-field__input">`): the field as drawn by the prototype, opening the options on touch. */
 @Composable
-internal fun <T> ChoiceSelect(label: String, value: String, options: List<Pair<T, String>>, onSelect: (T) -> Unit) {
+internal fun <T> ChoiceSelect(label: String, value: String, options: List<Pair<T, String>>, error: String? = null, onSelect: (T) -> Unit) {
     var open by remember { mutableStateOf(false) }
     Box {
-        MfpField(label = label, value = value, onValueChange = {})
+        MfpField(label = label, value = value, onValueChange = {}, error = error)
         Box(
             Modifier.matchParentSize().clickable(role = Role.DropdownList, onClickLabel = label) { open = true }
-                .semantics { contentDescription = "$label: $value" },
+                .semantics {
+                    contentDescription = if (value.isEmpty()) label else "$label: $value"
+                    if (error != null) error(error)
+                },
         )
         DropdownMenu(open, onDismissRequest = { open = false }) {
             options.forEach { (id, text) -> DropdownMenuItem(text = { Text(text) }, onClick = { onSelect(id); open = false }) }
