@@ -8,6 +8,8 @@ import { createContext, StrictMode, useContext, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createWebRuntime, type CreateWebRuntimeOptions, type WebRuntime } from '../runtime.ts';
 
+export { usePasswordSignInEnabled } from './password-sign-in.ts';
+
 const WebRuntimeContext = createContext<WebRuntime | null>(null);
 
 /** Config + session + HTTP clients + telemetry + QueryClient, in the order they depend on each other. */
