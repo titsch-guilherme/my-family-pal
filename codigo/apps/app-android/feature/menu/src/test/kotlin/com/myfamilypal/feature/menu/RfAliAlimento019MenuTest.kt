@@ -1,9 +1,13 @@
 package com.myfamilypal.feature.menu
 
+import androidx.test.core.app.ApplicationProvider
+import com.myfamilypal.feature.menu.adapters.inbound.MenuFormat
 import com.myfamilypal.feature.menu.domain.FoodServing
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.fake.FAKE_MENU_FOOD
+import java.util.Locale
 import kotlin.test.Test
+import kotlin.test.assertEquals
 
 /** RF-ALI-ALIMENTO-019 C03: a food the family marked for a meal shows in the menu with its default measure as a serving. */
 class RfAliAlimento019MenuTest : MenuScreenTest() {
@@ -45,5 +49,24 @@ class RfAliAlimento019MenuTest : MenuScreenTest() {
         val s = screens(withFoodBreakfast())
         s.meal(DAY, Meal.Breakfast)
         s.exists("leite: atenção à intolerância à lactose de Guilherme", substring = true)
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-019) DIV-2034 a medida da porção vai para o plural do idioma`() {
+        val res = ApplicationProvider.getApplicationContext<android.content.Context>().resources
+        fun portion(measure: String, quantity: Double = 2.0) = MenuFormat.foodPortion(res, FoodServing(quantity, measure, measure, 100.0, liquid = false))
+        val saved = Locale.getDefault()
+        try {
+            Locale.setDefault(Locale.forLanguageTag("pt-BR"))
+            assertEquals(
+                listOf("2 fatias", "2 colheres de sopa", "2 onças fluidas", "2 porções padrão", "2 colheres de chá", "2 pote da vó"),
+                listOf("slice", "tablespoon", "fluid-ounce", "serving", "colher de chá", "pote da vó").map { portion(it) },
+            )
+            assertEquals("1,5 fatia", portion("slice", 1.5))
+            Locale.setDefault(Locale.US)
+            assertEquals(listOf("2 slices", "2 fluid ounces", "2 large"), listOf("slice", "fluid-ounce", "large").map { portion(it) })
+        } finally {
+            Locale.setDefault(saved)
+        }
     }
 }

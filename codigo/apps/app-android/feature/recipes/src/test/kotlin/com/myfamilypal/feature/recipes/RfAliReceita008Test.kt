@@ -1,7 +1,9 @@
 package com.myfamilypal.feature.recipes
 
 import com.myfamilypal.feature.recipes.adapters.inbound.RecipesFormat
+import java.util.Locale
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 
 /** RF-ALI-RECEITA-008: an ingredient in a measure of the food (prototype Receitas, state `ingrediente`). */
@@ -31,5 +33,23 @@ class RfAliReceita008Test : RecipesScreenTest() {
         s.click("Medida")
         s.exists("onça (28,35 g)")
         s.absent("colher de sopa", substring = true)
+    }
+
+    @Test
+    fun `(RF-ALI-RECEITA-008) DIV-2034 a medida do ingrediente vai para o plural do idioma`() {
+        val saved = Locale.getDefault()
+        try {
+            Locale.setDefault(Locale.forLanguageTag("pt-BR"))
+            assertEquals(
+                listOf("xícaras", "colheres de sopa", "onças fluidas", "porções padrão"),
+                listOf("cup", "tablespoon", "fluid-ounce", "serving").map { RecipesFormat.measureLabel(it, 2.0) },
+            )
+            assertEquals("colher de sopa", RecipesFormat.measureLabel("tablespoon", 1.5))
+            Locale.setDefault(Locale.US)
+            assertEquals(listOf("tablespoons", "fluid ounces", "medium"), listOf("tablespoon", "fluid-ounce", "medium").map { RecipesFormat.measureLabel(it, 2.0) })
+            assertEquals("tablespoons", RecipesFormat.measureLabel("tablespoon", 1.5))
+        } finally {
+            Locale.setDefault(saved)
+        }
     }
 }

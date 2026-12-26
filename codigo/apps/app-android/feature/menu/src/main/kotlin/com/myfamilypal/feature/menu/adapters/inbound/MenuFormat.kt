@@ -115,19 +115,31 @@ internal object MenuFormat {
         }
         val q = num(s.quantity)
         // A measure of the food has its own name; a kind or a universal one comes as an id, in the language of the app.
-        val known = NutritionNames.measureKinds.firstOrNull { it.id == s.measureName }?.name(locale())
-            ?: NutritionNames.universalMeasures.firstOrNull { it.id == s.measureName }?.name(locale())
-        return "$q ${known?.let { lower(it) } ?: s.measureName}"
+        val known = NutritionNames.measureKinds.associate { it.id to lower(it.name(locale())) } + NutritionNames.universalMeasures.associate { it.id to lower(it.name(locale())) }
+        val name = known[s.measureName] ?: s.measureName
+        // A name the family made up stays as written; the rest takes the plural, as in the diary (DIV-2034).
+        val one = if (locale().language == "pt") s.quantity < 2 else s.quantity == 1.0
+        return "$q ${if (one || lower(name) !in known.values) name else plural(name)}"
     }
 
     /** Plural of a measure in the UI language ("grande" → "grandes", "porção" → "porções"); sizes and compound names stay as they are in en-US. */
-    private fun plural(name: String): String = when {
-        ' ' in name || name.endsWith("s") -> name
-        locale().language == "en" -> if (name in setOf("small", "medium", "large", "custom")) name else "${name}s"
-        name.endsWith("ão") -> name.dropLast(2) + "ões"
-        name.endsWith("r") || name.endsWith("z") -> "${name}es"
-        name.endsWith("l") -> name.dropLast(1) + "is"
-        else -> "${name}s"
+    private fun plural(name: String): String {
+        val words = name.split(' ')
+        val first = words.first()
+        val second = words.getOrNull(1)
+        return when {
+            name.endsWith("s") -> name
+            // Sizes and compound names stay as they are in English, but for the ones of the catalog.
+            locale().language != "pt" -> if (name in setOf("small", "medium", "large", "custom") || (second != null && name !in setOf("fluid ounce", "standard serving"))) name else "${name}s"
+            // "colheres de sopa", "porções padrão": the first word takes the plural; in "onças fluidas" the adjective agrees.
+            second == "de" || second == "padrão" -> (listOf(plural(first)) + words.drop(1)).joinToString(" ")
+            second == "fluida" -> plural(first) + " fluidas"
+            second != null -> name
+            name.endsWith("ão") -> name.dropLast(2) + "ões"
+            name.endsWith("r") || name.endsWith("z") -> "${name}es"
+            name.endsWith("l") -> name.dropLast(1) + "is"
+            else -> "${name}s"
+        }
     }
 
     /** Rounded up to a multiple of [step]; the noise of adding decimals does not count as more. */
