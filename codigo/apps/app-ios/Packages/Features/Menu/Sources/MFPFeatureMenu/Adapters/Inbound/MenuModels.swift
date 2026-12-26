@@ -261,7 +261,7 @@ public final class MenuWeekModel: MenuCommandModel {
         return ok ? .generated(s.weekStart) : nil
     }
 
-    /// "Dispensar" (RF-ALI-CARDAPIO-013 C05): the guide leaves for this member; the empty week stays.
+    /// "Dispensar" (RF-ALI-CARDAPIO-013 C06): the guide leaves for this member; the empty week stays.
     public func dismissGuide() async {
         guard let s = current else { return }
         if await run({ try await useCases.dismissGuide(s.context) }) { update { $0.guide = nil } }

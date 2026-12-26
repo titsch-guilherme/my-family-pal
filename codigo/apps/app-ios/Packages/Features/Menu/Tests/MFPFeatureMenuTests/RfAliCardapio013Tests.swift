@@ -34,6 +34,20 @@ import Testing
         #expect(links == [.targets(memberId: "marina"), .recipesOfGroup("snacks"), .recipesOfGroup("breakfast")])
     }
 
+    @Test("[RF-ALI-CARDAPIO-013] C03 Passo feito fica marcado - com 2 receitas de lanche, ao voltar o guia conta 2 de 4")
+    func rfAliCardapio013C03() async throws {
+        let world = MenuWorld(.firstMenu)
+        let m = await world.week()
+        await world.edit { s in
+            for name in ["Iogurte com granola", "Fruta com castanhas"] { s.recipes.append(FakeMenuRecipe(name, name, [.afternoonSnack], 200, 8, 25, 7)) }
+        }
+        await m.load()
+        let s = try #require(m.s)
+        let steps = guideSteps(s, try #require(s.guide), onLink: nil)
+        #expect(steps[3].done && steps[3].meta == "2 de 2 receitas")
+        #expect(guideProgress(steps.filter(\.done).count, steps.count) == "2 de 4 passos feitos")
+    }
+
     @Test("[RF-ALI-CARDAPIO-013] C04 Gerar sem terminar o guia - Gerar cardápio abre a folha")
     func rfAliCardapio013C04() async throws {
         let m = await MenuWorld(.firstMenu).week()
@@ -41,6 +55,22 @@ import Testing
         m.sheet = .generate  // the guide's footer button (MenuViews.setupGuide)
         #expect(await m.generate(replaceExisting: false, includeLateSnack: false) == .generated(fakeMenuToday.adding(days: -5)))
         #expect(m.menu != nil)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-013] C05 O guia some com o primeiro cardápio - outra semana sem cardápio mostra só o vazio")
+    func rfAliCardapio013C05() async throws {
+        let world = MenuWorld(.firstMenu)
+        let m = await world.week()
+        #expect(m.s?.guide?.visible == true)
+        #expect(await m.generate(replaceExisting: false, includeLateSnack: false) == .generated(fakeMenuToday.adding(days: -5)))
+        #expect(m.s?.guide == nil)
+        await m.goWeek(nextWeek)
+        #expect(m.s?.menu == .ready(nil))
+        #expect(m.s?.guide?.visible != true)
+        #expect(T.menuEmptyTitle == "Ainda não há cardápio para esta semana")
+        // Whoever opens the menu afterwards, on that week, does not see the guide either.
+        let again = await world.week(nextWeek)
+        #expect(again.s?.menu == .ready(nil) && again.s?.guide?.visible != true)
     }
 
     @Test("[RF-ALI-CARDAPIO-013] C06 Dispensar o guia - volta a semana vazia e não aparece mais para o membro")
