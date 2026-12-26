@@ -191,20 +191,24 @@ public struct MfpMacroSplit: View {
         }
     }
 
-    private func numbers(_ r: MfpMacroSplitRow, size: CGFloat = 14, gap: CGFloat = MfpSpace.s3) -> some View {
-        HStack(spacing: gap) {
-            Text(r.percentText).font(sans(size, .medium)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-            Text(r.amount).font(sans(size, .medium)).monospacedDigit().foregroundStyle(MfpColor.textSecondary)
+    private func numbers(_ r: MfpMacroSplitRow) -> some View {
+        HStack(spacing: MfpSpace.s3) {
+            Text(r.percentText).font(sans(14, .medium)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+            Text(r.amount).font(sans(14, .medium)).monospacedDigit().foregroundStyle(MfpColor.textSecondary)
         }
         .fixedSize()
     }
 
     private func legend(nameSize: CGFloat, numberSize: CGFloat = 14, gap: CGFloat = MfpSpace.s3) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
+        // Percentages and amounts in columns, right-aligned (`mfp-macro-split__legend`).
+        Grid(alignment: .leading, horizontalSpacing: gap, verticalSpacing: 6) {
             ForEach(rows, id: \.self) { r in
-                HStack(spacing: gap) {
+                GridRow {
                     name(r, size: nameSize).frame(maxWidth: .infinity, alignment: .leading)
-                    numbers(r, size: numberSize, gap: gap)
+                    Text(r.percentText).font(sans(numberSize, .medium)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                        .fixedSize().gridColumnAlignment(.trailing)
+                    Text(r.amount).font(sans(numberSize, .medium)).monospacedDigit().foregroundStyle(MfpColor.textSecondary)
+                        .fixedSize().gridColumnAlignment(.trailing)
                 }
             }
         }
@@ -747,24 +751,30 @@ public extension MfpMealCard where Trailing == EmptyView {
 // MARK: - SegmentedControl (filter)
 
 /// SegmentedControl, filter variant (mfp-segmented): mutually exclusive options on a `bg-subtle` pill; `inline` keeps the
-/// natural width instead of filling the row. The navigation variant is `MfpSectionNav`.
+/// natural width instead of filling the row; `wraps` breaks a long option in lines instead of cutting it and, with a large
+/// font, puts one option under the other. The navigation variant is `MfpSectionNav`.
 public struct MfpSegmentedControl: View {
     let label: String
     let options: [String]
     let selected: Int
     let inline: Bool
+    let wraps: Bool
     let onSelect: (Int) -> Void
-    public init(_ label: String, options: [String], selected: Int, inline: Bool = false, onSelect: @escaping (Int) -> Void) {
-        self.label = label; self.options = options; self.selected = selected; self.inline = inline; self.onSelect = onSelect
+    @Environment(\.dynamicTypeSize) private var typeSize
+    public init(_ label: String, options: [String], selected: Int, inline: Bool = false, wraps: Bool = false, onSelect: @escaping (Int) -> Void) {
+        self.label = label; self.options = options; self.selected = selected; self.inline = inline; self.wraps = wraps; self.onSelect = onSelect
     }
     public var body: some View {
-        HStack(spacing: 4) {
+        // Three options side by side on a phone fit their longest word up to this size.
+        let stacked = wraps && typeSize > .xLarge
+        let layout = stacked ? AnyLayout(VStackLayout(spacing: 4)) : AnyLayout(HStackLayout(spacing: 4))
+        layout {
             ForEach(Array(options.enumerated()), id: \.offset) { i, text in
                 let on = i == selected
                 Button { onSelect(i) } label: {
-                    Text(text).font(sans(14, on ? .bold : .medium)).lineLimit(1)
+                    Text(text).font(sans(14, on ? .bold : .medium)).lineLimit(wraps ? nil : 1).multilineTextAlignment(.center)
                         .foregroundStyle(on ? MfpColor.actionSecondaryFg : MfpColor.textSecondary)
-                        .padding(.horizontal, MfpSpace.s4)
+                        .padding(.horizontal, wraps ? MfpSpace.s1 : MfpSpace.s4)
                         .frame(maxWidth: inline ? nil : .infinity, minHeight: 40)
                         .background(on ? MfpColor.actionSecondaryBg : .clear, in: .capsule)
                         .contentShape(.capsule)
@@ -775,7 +785,7 @@ public struct MfpSegmentedControl: View {
         }
         .padding(4)
         .frame(maxWidth: inline ? nil : .infinity)
-        .background(MfpColor.bgSubtle, in: .capsule)
+        .background(MfpColor.bgSubtle, in: .rect(cornerRadius: stacked ? 24 : 1000))
         .accessibilityElement(children: .contain)
         .accessibilityLabel(label)
     }

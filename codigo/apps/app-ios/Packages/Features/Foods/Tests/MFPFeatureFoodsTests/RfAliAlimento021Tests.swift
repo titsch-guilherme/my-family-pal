@@ -6,7 +6,7 @@ import Testing
 
 /// Carne moída refogada: five ingredients of 613.19 g and 865 kcal, without the number of servings.
 @MainActor func fillPot(_ m: FoodFormModel) async throws {
-    m.edit { $0.name = "Carne moída refogada"; $0.basis = .ingredients; $0.servingName = "1 porção"; $0.menuGroups = [.lunchAndDinner] }
+    m.edit { $0.name = "Carne moída refogada"; $0.category = "beef"; $0.basis = .ingredients; $0.servingName = "1 porção"; $0.menuGroups = [.lunchAndDinner] }
     for (food, quantity) in [("Carne moída", "1"), ("Cebola", "1"), ("Sal", "2"), ("Pimenta-do-reino", "1"), ("Páprica", "1")] {
         m.pickIngredient()
         let p = try #require(m.picker)
