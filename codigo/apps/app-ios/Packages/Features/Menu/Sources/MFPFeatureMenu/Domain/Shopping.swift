@@ -102,6 +102,7 @@ public struct ShoppingSnapshot: Equatable, Sendable {
 public protocol ShoppingSnapshots: Sendable {
     func read() async -> ShoppingSnapshot?
     func write(_ snapshot: ShoppingSnapshot) async
+    func forget() async
 }
 
 /// Outbound port of the shopping list. Any member with an account changes it (RN-ALI-COMPRAS-013). A refused command throws

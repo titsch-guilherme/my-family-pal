@@ -16,6 +16,9 @@ public struct ShoppingUseCases: Sendable {
     /// What the device has of the last read (RF-ALI-COMPRAS-001 C05).
     public func stored() async -> ShoppingSnapshot? { await snapshots.read() }
 
+    /// Without a family, the copy on the device is of one the person has left: it must not open again without a connection.
+    public func forget() async { await snapshots.forget() }
+
     /// Reads the list of the member's family; one that does not exist yet is prepared first (RN-ALI-COMPRAS-003).
     public func read() async throws -> ShoppingSnapshot {
         guard let context = try await gateway.context() else { throw MenuError.noFamily }

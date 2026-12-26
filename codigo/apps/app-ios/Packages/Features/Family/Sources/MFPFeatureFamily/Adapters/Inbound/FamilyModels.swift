@@ -578,7 +578,10 @@ public final class MemberModel: FamilyActionModel {
     public func leave() async -> Bool {
         guard let c = content else { return false }
         let ok = await act { try await useCases.leaveFamily(c.data.viewer.familyId) } != nil
-        if ok { flash.familyLeft(c.data.viewer.familyId, name: c.data.family.name); noFamily = true }
+        if ok {
+            await env?.cache.removeAll()  // what the device has is of the family just left, the shopping list too
+            flash.familyLeft(c.data.viewer.familyId, name: c.data.family.name); noFamily = true
+        }
         return ok
     }
 

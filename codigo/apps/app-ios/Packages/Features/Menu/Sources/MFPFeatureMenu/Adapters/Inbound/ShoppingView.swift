@@ -13,6 +13,8 @@ struct ShoppingView: View {
     /// False only in the captures, which have no key window to hold the focus: there the field would close at once.
     var leavesWithFocus = true
     @State private var drag = ListDrag()
+    /// Goes back to false also when the system takes the gesture (a call), which tells no `onEnded`.
+    @GestureState private var dragging = false
     @FocusState private var focus: ShoppingModel.Field?
     @Environment(\.scenePhase) private var scenePhase
 
@@ -29,6 +31,10 @@ struct ShoppingView: View {
         .onAppear {
             model.onNotice = notices(of: model, in: snackbar)
             model.open()
+        }
+        .onChange(of: dragging) { _, on in
+            // After the release, which reads the new place: here only a drag that did not end puts the row back.
+            if !on { Task { withAnimation(.easeOut(duration: 0.15)) { drag.cancel() } } }
         }
         .onChange(of: scenePhase) { _, phase in if phase == .active { model.open() } }
         // The field opens with the keyboard, and leaving it saves (RN-ALI-COMPRAS-002).
@@ -97,6 +103,7 @@ struct ShoppingView: View {
         .accessibilityLabel(T.shoppingMove(item.name))
         .highPriorityGesture(
             DragGesture(minimumDistance: 4, coordinateSpace: .global)
+                .updating($dragging) { _, on, _ in on = true }
                 .onChanged { g in withAnimation(.easeOut(duration: 0.15)) { drag.move(row, by: g.translation.height, rows: rows) } }
                 .onEnded { _ in
                     guard let place = drag.end(), let itemId = model.itemId(ofRow: place.id) else { return }

@@ -1,5 +1,6 @@
 import MFPConfig
 import MFPNetworking
+import MFPStorage
 import Foundation
 import os
 import MFPTesting
@@ -280,6 +281,20 @@ struct World {
         let create = CreateFamilyModel(useCases: w.useCases, flash: w.flash, session: w.session)
         await create.refresh()
         #expect(create.leftFamily == "Família de Guilherme")
+    }
+
+    @Test("[RF-IDF-FAMILIA-008] C01 quem saiu deixa de ter no aparelho os dados da família")
+    func leavesNothingOnTheDevice() async {
+        let w = World("u-marina")
+        let cache = InMemoryCacheStore()
+        await cache.set(Data("list".utf8), forKey: "shopping.snapshot.v1")
+        let env = FamilyDataEnvironment(connectivity: FixedConnectivity(), cache: cache)
+        let model = MemberModel(memberId: "m-marina1", useCases: w.useCases, flash: w.flash, session: w.session, env: env)
+        await model.load()
+        #expect(await env.read() != nil)
+        #expect(await model.leave())
+        #expect(await env.read() == nil)
+        #expect(await cache.value(forKey: "shopping.snapshot.v1") == nil)
     }
 
     @Test("[RF-IDF-FAMILIA-008] C01 quem saiu vê \"Criar sua família\" mesmo com a leitura atrasada")
