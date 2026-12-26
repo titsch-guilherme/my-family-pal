@@ -59,7 +59,7 @@ RESULTADOS_OK = ("passou",)
 ONDE_VALIDOS = ("CI", "Local", "dev", "prod")
 # Abreviações da matriz de rastreabilidade ("Como ler e manter") -> nome do componente
 COMPONENTES = {"and": "app-android", "ios": "app-ios", "web": "web-app", "admin": "web-admin-app",
-               "land": "landing-page", "agente": "api-agente", "id-fam": "servico-identidade-familia",
+               "land": "landing-page", "agente": "api-agente", "mcp": "mcp-backoffice", "id-fam": "servico-identidade-familia",
                "ali": "servico-alimentacao", "sau": "servico-saude", "bko": "servico-backoffice",
                "tar": "servico-tarefas-e-calendario", "notif": "servico-notificacoes"}
 COMPONENTES_UI = {"and", "ios", "web", "admin", "land", "apps"}
@@ -296,6 +296,15 @@ def ler_registro(p: str) -> dict:
                     revs.append(c[0])
     return {"caminho": p, "txt": txt, "fm": fm, "criterios": crit, "execucoes": execs, "base": base,
             "revalidacoes": revs}
+
+
+def nao_se_aplica(linha: dict) -> bool:
+    """`N/A — motivo` dispensa o teste, menos quando o resultado é `pendente`: aí o teste ainda falta."""
+    return linha["teste"].strip("` ").upper().startswith("N/A") and not linha["resultado"].strip().lower().startswith("pendente")
+
+
+def criterio_coberto(linha: dict) -> bool:
+    return bool(linha["teste"].strip("` ")) and (linha["resultado"].lower().startswith(RESULTADOS_OK) or nao_se_aplica(linha))
 
 
 def separar_componentes(txt: str) -> set[str]:
@@ -738,7 +747,7 @@ def checar_registro(p: str, estrito: bool = False) -> tuple[list[str], list[str]
         if t.upper().startswith("N/A"):
             if re.match(r"^N/A\s*(?:[—-]\s*)?$", t, re.I):
                 erros.append(f"{rot}: N/A sem motivo (use 'N/A — motivo')")
-            else:
+            elif nao_se_aplica(c):
                 cobertos += 1
             continue
         if not camada_do_nivel(c["nivel"]):

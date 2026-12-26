@@ -1,8 +1,12 @@
-import type { Session } from '@mfp/admin-kit/core';
+import { S3Client } from '@aws-sdk/client-s3';
+import type { AuditRecord, Session } from '@mfp/admin-kit/core';
+import { MemoryConnectionStore } from '@mfp/admin-kit/local';
 import { describe, expect, it } from 'vitest';
 import { CognitoOperatorDirectory } from '../src/adapters/outbound/cognito/cognito-operator-directory.ts';
-import { CognitoPasskeyCounter } from '../src/adapters/outbound/cognito/cognito-passkey-counter.ts';
+import { CognitoOwnPasskeys } from '../src/adapters/outbound/cognito/cognito-own-passkeys.ts';
+import { DynamoAuditTrail } from '../src/adapters/outbound/dynamodb/dynamo-audit-trail.ts';
 import { createDynamoControlStores } from '../src/adapters/outbound/dynamodb/dynamo-control-stores.ts';
+import { S3ExportStore } from '../src/adapters/outbound/s3/s3-export-store.ts';
 import { deactivateOperator } from '../src/application/commands.ts';
 import { loadConfig } from '../src/main/config.ts';
 import { createContainer } from '../src/main/container.ts';
@@ -17,6 +21,10 @@ interface User { attributes: Record<string, string>; groups: string[]; enabled: 
 /** The part of the Cognito API the directory uses, with its rules (user name = `sub`, unique e-mail, two users per page). */
 const fakeCognito = (failOn?: string) => {
   const users = new Map<string, User>();
+  const passkeys = [
+    { CredentialId: 'old', FriendlyCredentialName: 'n'.repeat(200), CreatedAt: START },
+    { CredentialId: 'new', FriendlyCredentialName: '', CreatedAt: new Date(START.getTime() + 1000) },
+  ];
   const calls: { name: string; input: Input }[] = [];
   let seq = 0;
   const attributesOf = (user: User) => Object.entries(user.attributes).map(([Name, Value]) => ({ Name, Value }));
@@ -54,7 +62,18 @@ const fakeCognito = (failOn?: string) => {
       const all = [...users].map(([Username, user]) => ({ Username, Attributes: attributesOf(user) }));
       return { Users: all.slice(from, from + 2), PaginationToken: from + 2 < all.length ? String(from + 2) : undefined };
     },
-    ListWebAuthnCredentialsCommand: ({ AccessToken }) => ({ Credentials: AccessToken === 'token-of-bia' ? [{}, {}] : [] }),
+    // One passkey per page.
+    ListWebAuthnCredentialsCommand: ({ AccessToken, NextToken }) => {
+      const own = AccessToken === 'token-of-bia' ? passkeys : [];
+      const from = Number(NextToken ?? 0);
+      return { Credentials: own.slice(from, from + 1), NextToken: from + 1 < own.length ? String(from + 1) : undefined };
+    },
+    DeleteWebAuthnCredentialCommand: ({ CredentialId }) => {
+      const at = passkeys.findIndex((p) => p.CredentialId === CredentialId);
+      if (at < 0) throw named('ResourceNotFoundException');
+      passkeys.splice(at, 1);
+      return {};
+    },
   };
   const client = {
     async send(command: unknown) {
@@ -177,8 +196,8 @@ describe('operators in Cognito', () => {
     const admin = { email: 'rafa@my-family-pal.com', name: 'Rafa', roles: ['platform-admin'] as const };
     await operators.resetFactors(await operators.invite(admin));
     (users.get('sub-2') as User).status = 'CONFIRMED';
-    const { adminLock } = createDynamoControlStores(fakeDynamo().client, 'control');
-    const command = deactivateOperator({ operators, adminLock });
+    const { adminLock, activity } = createDynamoControlStores(fakeDynamo().client, 'control');
+    const command = deactivateOperator({ operators, adminLock, activity, connections: new MemoryConnectionStore(), clock: { now: () => START } });
     const execute = (body: { operatorId: string }) => command.execute(body, { operator: admin } as unknown as Session, {} as never);
     await expect(execute({ operatorId: 'sub-1' })).rejects.toMatchObject({ code: 'last_platform_admin' });
     for (const operatorId of ['sub-2', admin.email]) await expect(execute({ operatorId })).rejects.toMatchObject({ code: 'operator_not_found' });
@@ -187,11 +206,19 @@ describe('operators in Cognito', () => {
 
   it('asks for a new sign-in when Cognito no longer takes the token', async () => {
     const revoked = { send: () => Promise.reject(named('NotAuthorizedException')) };
-    await expect(new CognitoPasskeyCounter(revoked).count('token')).rejects.toMatchObject({ status: 401 });
+    await expect(new CognitoOwnPasskeys(revoked).list('token')).rejects.toMatchObject({ status: 401 });
+    await expect(new CognitoOwnPasskeys(revoked).remove('token', 'old')).rejects.toMatchObject({ status: 401 });
   });
 
-  it('counts the passkeys of the holder of the token', async () => {
-    expect(await new CognitoPasskeyCounter(fakeCognito().client).count('token-of-bia')).toBe(2);
+  it('[RF-BKO-ACESSO-008] C01 lists every page of the passkeys of the holder of the token, newest first, and removes one', async () => {
+    const { client, calls } = fakeCognito();
+    const passkeys = new CognitoOwnPasskeys(client);
+    const listed = await passkeys.list('token-of-bia');
+    expect(listed.map(({ id, name }) => [id, name.length > 100 ? name.length : name])).toEqual([['new', 'Passkey'], ['old', 120]]);
+    expect(await passkeys.remove('token-of-bia', 'old')).toBe(true);
+    expect(calls.at(-1)?.input).toEqual({ AccessToken: 'token-of-bia', CredentialId: 'old' });
+    expect(await passkeys.remove('token-of-bia', 'old')).toBe(false);
+    expect(await passkeys.list('token-of-bia')).toHaveLength(1);
   });
 });
 
@@ -212,6 +239,12 @@ const fakeDynamo = () => {
         if (constructor.name === 'PutCommand') {
           if (input.ConditionExpression === 'attribute_not_exists(PK) OR expiresAt < :now' && saved && !((saved.expiresAt as number) < values[':now']!)) throw failed();
           items.set(pk, item);
+          return {};
+        }
+        if (constructor.name === 'UpdateCommand') {
+          if (input.ConditionExpression === 'attribute_exists(PK)' && !saved) throw failed();
+          const changes = String(input.UpdateExpression).replace('SET ', '').split(', ').map((change) => change.split(' = ') as [string, string]);
+          items.set(pk, { ...item, ...saved, ...Object.fromEntries(changes.map(([name, value]) => [name, values[value]])) });
           return {};
         }
         if (constructor.name === 'DeleteCommand') {
@@ -246,8 +279,13 @@ describe('control table', () => {
   it('keeps the activity and forgets an idempotency record after its time', async () => {
     let at = START;
     const { activity, idempotency } = createDynamoControlStores(fakeDynamo().client, 'control', () => at);
-    await activity.put('bia', { lastAccessAt: START, passkeys: 2 });
-    expect(await activity.get('bia')).toEqual({ lastAccessAt: START, passkeys: 2 });
+    await activity.note('bia', { lastAccessAt: START });
+    expect(await activity.get('bia')).toEqual({ lastAccessAt: START, passkeys: 0 });
+    await activity.note('bia', { lastAccessAt: START, passkeys: 2 });
+    await activity.note('bia', { lastAccessAt: later(1000) });
+    expect(await activity.get('bia')).toEqual({ lastAccessAt: later(1000), passkeys: 2 });
+    for (const operatorId of ['bia', 'caio']) await activity.forgetPasskeys(operatorId);
+    expect(await activity.get('bia')).toEqual({ lastAccessAt: later(1000), passkeys: 0 });
     expect(await activity.get('caio')).toBeUndefined();
     const record = { scope: 'bia', key: 'k', operation: 'X', fingerprint: 'f', status: 200, body: {}, createdAt: START.toISOString(), expiresAt: START.getTime() / 1000 + 60 };
     await idempotency.save(record);
@@ -257,15 +295,95 @@ describe('control table', () => {
   });
 });
 
+describe('trail in DynamoDB', () => {
+  const DAY = 24 * 60 * 60_000;
+  type Item = Record<string, unknown> & { PK: string; SK: string };
+
+  /** Key condition, order and pages (two items each) of the `Query`, and the `Put` of the writer. */
+  const fakeTable = () => {
+    const items: Item[] = [];
+    const queries: Input[] = [];
+    const client = {
+      async send(command: unknown) {
+        const { constructor, input } = command as Command;
+        if (constructor.name === 'PutCommand') return void items.push(input.Item as Item);
+        expect(constructor.name).toBe('QueryCommand');
+        queries.push(input);
+        const { ':day': day, ':from': from, ':to': to } = input.ExpressionAttributeValues as Record<string, string>;
+        // As DynamoDB does.
+        if ((from as string) > (to as string)) throw new Error('ValidationException: The BETWEEN operator requires upper bound to be greater than or equal to lower bound');
+        const after = (input.ExclusiveStartKey as Item | undefined)?.SK;
+        const found = items
+          .filter((i) => i.PK === day && i.SK >= (from as string) && i.SK <= (to as string) && (!after || i.SK < after))
+          .sort((a, b) => (a.SK < b.SK ? 1 : -1));
+        const page = found.slice(0, 2);
+        return { Items: page, ...(found.length > 2 ? { LastEvaluatedKey: { PK: day, SK: page[1]?.SK } } : {}) };
+      },
+    };
+    return { client, items, queries };
+  };
+  const record = (id: string, msAgo: number): AuditRecord => ({
+    id, at: new Date(START.getTime() - msAgo), operatorId: 'bia', roles: ['support'], channel: 'web', clientId: 'c', operation: 'AdminGetUser', familyId: 'fam', result: 'done', correlationId: id,
+  });
+
+  it('RF-BKO-AUDIT-002 C01: reads what was written, newest first, across days and pages, both ends included', async () => {
+    const { client, queries } = fakeTable();
+    const trail = new DynamoAuditTrail(client, 'audit');
+    const written = [record('now', 0), record('b', 1000), record('a', 1000), record('e', 2000), record('old', 3 * DAY), record('older', 20 * DAY)];
+    for (const r of [...written].reverse()) await trail.append(r);
+    await trail.append(record('outside', 20 * DAY + 1));
+    const read: AuditRecord[] = [];
+    for await (const r of trail.read({ from: new Date(START.getTime() - 20 * DAY), to: START })) read.push(r);
+    expect(read).toEqual(written);
+    // One partition for each of the 21 days, and the second page of today.
+    expect(queries).toHaveLength(22);
+    expect(queries.every((q) => q.ScanIndexForward === false && q.TableName === 'audit')).toBe(true);
+  });
+
+  it('finds nothing in a period that ends before it starts, also within the same day', async () => {
+    const { client, queries } = fakeTable();
+    const read: AuditRecord[] = [];
+    for await (const r of new DynamoAuditTrail(client, 'audit').read({ from: START, to: new Date(START.getTime() - 60_000) })) read.push(r);
+    expect(read).toEqual([]);
+    expect(queries).toEqual([]);
+  });
+
+  it('stops reading when the caller has enough', async () => {
+    const { client, queries } = fakeTable();
+    const trail = new DynamoAuditTrail(client, 'audit');
+    await trail.append(record('now', 0));
+    for await (const r of trail.read({ from: new Date(START.getTime() - 700 * DAY), to: START })) {
+      expect(r.id).toBe('now');
+      break;
+    }
+    expect(queries.length).toBeLessThanOrEqual(8);
+  });
+});
+
+describe('exported files in S3', () => {
+  it('RF-BKO-AUDIT-002 C03: keeps the file under audit/ and signs a link of five minutes', async () => {
+    const sent: Input[] = [];
+    const client = new S3Client({ region: 'us-east-1', credentials: { accessKeyId: 'test', secretAccessKey: 'test' } });
+    client.send = (async (command: unknown) => void sent.push((command as Command).input)) as unknown as typeof client.send;
+    const { url, expiresAt } = await new S3ExportStore('exports', { now: () => START }, client).put('trilha.csv', 'a,b');
+    expect(sent).toEqual([{ Bucket: 'exports', Key: expect.stringMatching(/^audit\/[0-9a-f-]{36}\/trilha\.csv$/), Body: 'a,b', ContentType: 'text/csv; charset=utf-8', ContentDisposition: 'attachment; filename="trilha.csv"' }]);
+    const link = new URL(url);
+    expect([link.protocol, link.pathname.endsWith(sent[0]?.Key as string), link.searchParams.get('X-Amz-Expires')]).toEqual(['https:', true, '300']);
+    expect(expiresAt).toEqual(new Date(START.getTime() + 5 * 60_000));
+  });
+});
+
 describe('configuration', () => {
   it('refuses memory outside local and an incomplete AWS environment', async () => {
     expect(() => loadConfig({ SERVICE_ENV: 'dev', STORE: 'memory' })).toThrow('only allowed in local/test');
     expect(() => loadConfig({ SERVICE_ENV: 'dev', OPERATOR_POOL_ID: 'p' })).toThrow('OPERATOR_CLIENTS, BACKOFFICE_CONTROL_TABLE, BACKOFFICE_AUDIT_TABLE');
+    const complete = { OPERATOR_POOL_ID: 'p', BACKOFFICE_CONTROL_TABLE: 'c', BACKOFFICE_AUDIT_TABLE: 'a', OPERATOR_CLIENTS: '{}' };
+    expect(() => loadConfig({ SERVICE_ENV: 'dev', ...complete })).toThrow('EXPORT_BUCKET');
     await expect(createContainer(testConfig)).rejects.toThrow('ADR-0067');
   });
 
   it('reads the channel of each client', () => {
-    const vars = { SERVICE_ENV: 'dev', OPERATOR_POOL_ID: 'p', BACKOFFICE_CONTROL_TABLE: 'c', BACKOFFICE_AUDIT_TABLE: 'a', OPERATOR_CLIENTS: '{"abc":"web"}' };
+    const vars = { SERVICE_ENV: 'dev', OPERATOR_POOL_ID: 'p', BACKOFFICE_CONTROL_TABLE: 'c', BACKOFFICE_AUDIT_TABLE: 'a', EXPORT_BUCKET: 'e', OPERATOR_CLIENTS: '{"abc":"web"}' };
     expect(loadConfig(vars)).toMatchObject({ store: 'dynamodb', operators: { userPoolId: 'p', channels: { abc: 'web' } } });
   });
 });

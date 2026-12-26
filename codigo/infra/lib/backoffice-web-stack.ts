@@ -14,6 +14,7 @@ import { amplifyCustomHeaders, cognitoLoginOrigin, NO_INDEX_ROBOTS } from './web
 /** Written by the stacks that own the resources and read at deploy, so nothing here depends on their exports. */
 export const backofficeApiParameter = (env: string): string => `/mfp/${env}/backoffice/api-id`;
 export const backofficeClientParameter = (env: string): string => `/mfp/${env}/backoffice/web-client-id`;
+export const catalogFilesParameter = (env: string): string => `/mfp/${env}/backoffice/catalog-files-bucket`;
 
 const BRANCH = 'main';
 
@@ -29,14 +30,18 @@ export class BackofficeWebStack extends Stack {
     const parameter = (name: string) => ssm.StringParameter.valueForStringParameter(this, name);
     const apiDomain = `${parameter(backofficeApiParameter(config.name))}.execute-api.${this.region}.amazonaws.com`;
 
+    // The files of the catalog batches (RF-BKO-CATBASE-002) go from the page straight to their bucket.
+    const catalogFiles = `https://${parameter(catalogFilesParameter(config.name))}.s3.${this.region}.amazonaws.com`;
+
     const app = new amplify.CfnApp(this, 'App', {
       name: `mfp-${config.name}-backoffice`,
       description: `My Family Pal ${config.name}: stopgap origin of the backoffice until CloudFront is available`,
       platform: 'WEB',
-      customHeaders: amplifyCustomHeaders(config, { cognitoPrefix: backoffice.cognitoPrefix, noIndex: true }),
-      // First match wins: the API, then the routes of the app. A missing file (with an extension) stays a 404.
+      customHeaders: amplifyCustomHeaders(config, { cognitoPrefix: backoffice.cognitoPrefix, uploadOrigins: [catalogFiles], noIndex: true }),
+      // First match wins: the API, the MCP server with the document that says where to sign in, then the routes of the app. A missing file (with an extension) stays a 404.
       customRules: [
         { source: '/api/<*>', target: `https://${apiDomain}/api/<*>`, status: '200' },
+        ...['/mcp', '/.well-known/oauth-protected-resource/mcp'].map((path) => ({ source: path, target: `https://${apiDomain}${path}`, status: '200' })),
         { source: '</^\\/[^.]*$/>', target: '/index.html', status: '200' },
       ],
     });

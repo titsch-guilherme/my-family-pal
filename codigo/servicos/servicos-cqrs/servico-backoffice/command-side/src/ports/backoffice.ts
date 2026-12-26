@@ -1,4 +1,4 @@
-import type { ConfirmationStore, Operator, OperatorAccounts, OperatorRole } from '@mfp/admin-kit/core';
+import type { AuditRecord, AuditWriter, CallCounter, ConfirmationStore, ConnectionStore, Operator, OperatorAccounts, OperatorRole } from '@mfp/admin-kit/core';
 import type { IdempotencyStore } from '@mfp/service-kit';
 
 /** What only reads the operators' pool. */
@@ -46,9 +46,26 @@ export interface TestOperatorDirectory {
   deleteTest(email: string): Promise<boolean>;
 }
 
+/** An MCP client registered in the operators' pool. */
+export interface RegisteredClient {
+  readonly name: string;
+  /** Where the sign-in returns to. */
+  readonly redirect: string;
+}
+
+export interface Passkey {
+  readonly id: string;
+  /** Given by Cognito when it was registered. */
+  readonly name: string;
+  readonly createdAt: Date;
+}
+
 /** Passkeys of the holder of an access token: Cognito only tells them to the operator, not to an administrator. */
-export interface PasskeyCounter {
-  count(accessToken: string): Promise<number>;
+export interface OwnPasskeys {
+  /** Newest first. */
+  list(accessToken: string): Promise<ReadonlyArray<Passkey>>;
+  /** `false` when it is no longer there. */
+  remove(accessToken: string, id: string): Promise<boolean>;
 }
 
 /** What the pool does not keep about an operator, noted each time the operator opens a session. */
@@ -59,17 +76,33 @@ export interface OperatorActivity {
 
 export interface ActivityStore {
   get(operatorId: string): Promise<OperatorActivity | undefined>;
-  put(operatorId: string, activity: OperatorActivity): Promise<void>;
+  /** Without `passkeys`, what was counted before stays. Answers how many were counted before. */
+  note(operatorId: string, activity: { readonly lastAccessAt: Date; readonly passkeys?: number }): Promise<number>;
+  /** The account was created again, without the passkeys counted before. The last access stays. */
+  forgetPasskeys(operatorId: string): Promise<void>;
 }
 
-/** Serializes the commands that could, together, remove the last platform administrator. */
+/** Serializes the commands that could, together, remove the last of something: a platform administrator, or a passkey of an operator. */
 export interface AdminLock {
   run<T>(work: () => Promise<T>): Promise<T>;
 }
 
+/** Append-only: a record is added and read, never changed. */
+export interface AuditTrail extends AuditWriter {
+  /** Newest first, both ends included. */
+  read(range: { readonly from: Date; readonly to: Date }): AsyncIterable<AuditRecord>;
+}
+
+/** Keeps a file for a short while and gives a link to download it. */
+export interface ExportStore {
+  put(fileName: string, content: string): Promise<{ readonly url: string; readonly expiresAt: Date }>;
+}
+
 export interface ControlStores {
   readonly activity: ActivityStore;
+  readonly calls: CallCounter;
   readonly confirmations: ConfirmationStore;
+  readonly connections: ConnectionStore;
   readonly adminLock: AdminLock;
   readonly idempotency: IdempotencyStore;
 }

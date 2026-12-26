@@ -64,12 +64,15 @@ class RfAppTela002Test : FoodsScreenTest() {
         s.type("Calorias", "250")
         s.clickLast("Registrar")
         s.clickLast("Registrar")
-        assertHeld("Descrição")
+        // "Calorias rápidas" is a screen: going back while it is sent keeps it (prototype `caloriasRapidas`).
+        s.tap("Voltar")
+        s.exists("Descrição")
         assertEquals(0, s.world.navigator.backs)
-        // Logged: the app goes back to the diary, and the sheet goes with the screen.
+        // Logged: the sheet closes and the person stays in "Adicionar alimento" (prototype `registrado`).
         slow.answer.complete(Unit)
         s.idle()
-        assertEquals(1, s.world.navigator.backs)
+        s.absent("Descrição")
+        assertEquals(0, s.world.navigator.backs)
         assertEquals(1, slow.sent)
         assertEquals(250.0, s.logged().last().values.kcal)
     }
@@ -79,11 +82,18 @@ class RfAppTela002Test : FoodsScreenTest() {
         s.diary()
         s.click("Pão italiano")
         s.click("Alterar quantidade, medida ou refeição")
+        s.edit()
         s.type("Quantidade", "1")
         s.click("Salvar")
         s.click("Salvar")
-        assertHeld("Salvar")
-        answered("Salvar")
+        // "Alterar registro" is a screen: going back while it is sent keeps it (prototype Diario `editar`).
+        s.tap("Voltar")
+        s.exists("Alterar registro")
+        assertEquals(0, s.world.navigator.backs)
+        slow.answer.complete(Unit)
+        s.idle()
+        assertEquals(1, slow.sent)
+        assertEquals(1, s.world.navigator.backs)
         assertEquals(1.0, s.logged().first { it.name == "Pão italiano" }.quantity)
     }
 

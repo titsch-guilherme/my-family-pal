@@ -55,6 +55,23 @@ describe('observability stack', () => {
     });
   });
 
+  it('lets CloudWatch publish to the alarm topic, whose TLS policy replaces the default one', () => {
+    for (const name of ['dev', 'prod'] as const) {
+      observability(name).template.hasResourceProperties('AWS::SNS::TopicPolicy', {
+        PolicyDocument: {
+          Statement: Match.arrayWith([
+            Match.objectLike({
+              Effect: 'Allow',
+              Action: 'sns:Publish',
+              Principal: { Service: 'cloudwatch.amazonaws.com' },
+              Condition: { StringEquals: { 'aws:SourceAccount': ACCOUNT } },
+            }),
+          ]),
+        },
+      });
+    }
+  });
+
   it('has the data protection policy only where the config asks for it (prod)', () => {
     observability('prod').template.hasResourceProperties('AWS::Logs::AccountPolicy', {
       PolicyType: 'DATA_PROTECTION_POLICY',
@@ -123,7 +140,11 @@ describe('monitoring stack', () => {
     template.resourceCountIs('AWS::CloudWatch::Alarm', 2);
     // Every CQRS service on the dashboards, not only identity (TRV-018).
     const dashboards = JSON.stringify(template.findResources('AWS::CloudWatch::Dashboard'));
-    for (const service of ['servico-identidade-familia', 'servico-saude', 'servico-alimentacao', 'servico-lista-de-espera']) expect(dashboards).toContain(`MyFamilyPal/${service}`);
+    for (const service of ['servico-identidade-familia', 'servico-saude', 'servico-alimentacao', 'servico-tarefas-e-calendario', 'servico-lista-de-espera']) expect(dashboards).toContain(`MyFamilyPal/${service}`);
+    // CloudWatch refuses a dashboard whose widgets have a fractional place or width, and only at deploy time.
+    const places = [...dashboards.matchAll(/\\"(?:x|y|width|height)\\":([\d.]+)/g)].map((m) => Number(m[1]));
+    expect(places.length).toBeGreaterThan(0);
+    expect(places.filter((n) => !Number.isInteger(n))).toEqual([]);
     template.hasResourceProperties('AWS::CloudWatch::Dashboard', { DashboardName: 'mfp-dev-visao-geral' });
     template.hasResourceProperties('AWS::CloudWatch::Dashboard', { DashboardName: 'mfp-dev-mensageria-e-dados' });
   });

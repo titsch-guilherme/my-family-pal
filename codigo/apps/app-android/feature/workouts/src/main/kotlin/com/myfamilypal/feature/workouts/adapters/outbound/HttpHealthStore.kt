@@ -5,12 +5,14 @@ import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.map
 import com.myfamilypal.core.contracts.ApiPaths
 import com.myfamilypal.core.contracts.FamilyContracts
+import com.myfamilypal.core.contracts.FamilyMemberDto
 import com.myfamilypal.core.contracts.ListFamilyMembersResponse
 import com.myfamilypal.core.contracts.MyContextDto
 import com.myfamilypal.core.contracts.ServiceSlug
 import com.myfamilypal.core.contracts.AggregateVersion
 import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.ReadYourWrites
+import com.myfamilypal.core.networking.ReadYourWrites.Companion.withMinVersion
 import com.myfamilypal.feature.workouts.domain.CopyResult
 import com.myfamilypal.feature.workouts.domain.CopyScope
 import com.myfamilypal.feature.workouts.domain.Exercise
@@ -26,6 +28,7 @@ import com.myfamilypal.feature.workouts.domain.HealthViewer
 import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.LoggedSet
 import com.myfamilypal.feature.workouts.domain.PlanModel
+import com.myfamilypal.feature.workouts.domain.QuickLog
 import com.myfamilypal.feature.workouts.domain.SetTarget
 import com.myfamilypal.feature.workouts.domain.TrainingDefaults
 import com.myfamilypal.feature.workouts.domain.Workout
@@ -75,7 +78,7 @@ class HttpHealthStore(
     @Inject constructor(api: ApiClient, versions: ReadYourWrites) : this(api, Clock.systemDefaultZone(), versions, { ExerciseCatalogSource.load() })
 
     private val mutex = Mutex()
-    private var context: Context? = null
+    @Volatile private var context: Context? = null
     private val base: ExerciseCatalog by lazy(baseCatalog)
     private val family = linkedMapOf<String, Exercise>()
 
@@ -86,40 +89,57 @@ class HttpHealthStore(
     /** The member's active plan as last read, so saving it unchanged (the session moved it on) sends nothing. */
     private val activePlans = mutableMapOf<String, WorkoutPlan?>()
 
-    internal data class Context(val familyId: String, val viewer: HealthViewer)
+    /** [version]: the newest version of the family this run had written when it was read (ADR-0078). */
+    internal data class Context(val familyId: String, val viewer: HealthViewer, val version: Int?)
 
     private val locale: String get() = ExerciseCatalogSource.localeTag()
 
     // ------------------------------------------------------------------------------------------- family
 
     internal suspend fun viewerContext(refresh: Boolean = false): MfpResult<Context> = mutex.withLock {
-        if (!refresh) context?.let { return@withLock MfpResult.Success(it) }
+        val kept = context?.takeUnless { refresh }
+        if (kept != null && kept.version == versions.latestVersion(kept.familyId)) return@withLock MfpResult.Success(kept)
+        // A command of Família made the copy in memory old (DIV-373); without connection it still serves.
+        readContext().let { if (it is MfpResult.Failure && kept != null) MfpResult.Success(kept) else it }
+    }
+
+    private suspend fun readContext(): MfpResult<Context> {
         val me = when (val r = api.query<MyContextDto>(FamilyContracts.getMyContextPath)) {
-            is MfpResult.Failure -> return@withLock r
-            is MfpResult.Success -> r.value.family ?: return@withLock MfpResult.Failure(MfpError.NotFound("no-family"))
+            is MfpResult.Failure -> return r
+            is MfpResult.Success -> r.value.family ?: return MfpResult.Failure(MfpError.NotFound("no-family"))
         }
         val viewerAdult = me.kind != "dependent"
-        val members = mutableListOf<HealthMember>()
+        val version = versions.latestVersion(me.familyId)
+        val members = when (val r = versions.read(me.familyId) { minVersion -> familyMembers(me.familyId, minVersion) }) {
+            is MfpResult.Failure -> return r
+            is MfpResult.Success -> r.value.filter { it.status == "active" }.mapIndexed { i, it ->
+                val dependent = it.kind == "dependent"
+                // DIV-015: every active adult is a guardian of every dependent.
+                HealthMember(it.memberId, it.displayName, tone = i % 4 + 1, dependent = dependent, guardedByViewer = dependent && viewerAdult)
+            }
+        }
+        val viewer = HealthViewer(me.memberId, members.sortedBy { if (it.id == me.memberId) 0 else 1 })
+        return MfpResult.Success(Context(me.familyId, viewer, version).also { context = it })
+    }
+
+    private suspend fun familyMembers(familyId: String, minVersion: Int?): MfpResult<List<FamilyMemberDto>> {
+        val members = mutableListOf<FamilyMemberDto>()
         var next: String? = null
         do {
-            val params = buildMap { put("familyId", me.familyId); put("limit", "100"); next?.let { put("nextToken", it) } }
+            val params = buildMap { put("familyId", familyId); put("limit", "100"); next?.let { put("nextToken", it) } }.withMinVersion(minVersion)
             when (val page = api.query<ListFamilyMembersResponse>(FamilyContracts.listFamilyMembersPath, params)) {
-                is MfpResult.Failure -> return@withLock page
+                is MfpResult.Failure -> return page
                 is MfpResult.Success -> {
-                    page.value.items.filter { it.status == "active" }.forEach {
-                        val dependent = it.kind == "dependent"
-                        // DIV-015: every active adult is a guardian of every dependent.
-                        members += HealthMember(it.memberId, it.displayName, tone = members.size % 4 + 1, dependent = dependent, guardedByViewer = dependent && viewerAdult)
-                    }
+                    members += page.value.items
                     next = page.value.nextToken
                 }
             }
         } while (next != null)
-        val viewer = HealthViewer(me.memberId, members.sortedBy { if (it.id == me.memberId) 0 else 1 })
-        MfpResult.Success(Context(me.familyId, viewer).also { context = it })
+        return MfpResult.Success(members)
     }
 
-    internal suspend fun familyId(): MfpResult<String> = viewerContext().map { it.familyId }
+    /** The id does not change with the members: it never waits for the family's projection. */
+    internal suspend fun familyId(): MfpResult<String> = context?.let { MfpResult.Success(it.familyId) } ?: viewerContext().map { it.familyId }
 
     private suspend inline fun <T> withFamily(block: (String) -> MfpResult<T>): MfpResult<T> = when (val f = familyId()) {
         is MfpResult.Failure -> f
@@ -444,6 +464,20 @@ class HttpHealthStore(
         override suspend fun trainingDefaults(memberId: String): MfpResult<TrainingDefaults> = withFamily { familyId ->
             query<TrainingDefaultsDto>("GetTrainingDefaults", mapOf("familyId" to familyId, "memberId" to memberId))
                 .map { TrainingDefaults(it.sets, it.reps, it.durationSeconds, it.restSeconds) }
+        }
+
+        override suspend fun logDone(log: QuickLog): MfpResult<Unit> = withFamily { familyId ->
+            val body = buildJsonObject {
+                put("familyId", familyId)
+                put("memberId", log.memberId)
+                put("sessionId", log.sessionId)
+                put("workoutId", log.workoutId)
+                put("performedAt", log.performedAt.toString())
+                log.durationMinutes?.let { put("durationMinutes", it) }
+            }
+            // The service knows the session by its id and answers a repeated one with the saved session. The id is not the
+            // idempotency key: sent again with another duration after a lost answer, the key would be refused (409) for good.
+            send("LogWorkoutSession", body).map { }
         }
     }
 

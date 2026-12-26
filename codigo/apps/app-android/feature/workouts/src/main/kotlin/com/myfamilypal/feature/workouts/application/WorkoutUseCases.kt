@@ -16,6 +16,8 @@ import com.myfamilypal.feature.workouts.domain.HealthMembers
 import com.myfamilypal.feature.workouts.domain.HealthViewer
 import com.myfamilypal.feature.workouts.domain.PlanModel
 import com.myfamilypal.feature.workouts.domain.Plans
+import com.myfamilypal.feature.workouts.domain.QuickLog
+import com.myfamilypal.feature.workouts.domain.QuickLogs
 import com.myfamilypal.feature.workouts.domain.SetTarget
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
@@ -26,7 +28,9 @@ import kotlinx.coroutines.delay
 import java.time.Clock
 import java.time.DayOfWeek
 import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.LocalTime
+import java.time.temporal.ChronoUnit
 
 /**
  * One position of the plan as the overview shows it: a day of the cycle (RF-SAU-TREINO-010) or, in a weekly plan, a
@@ -229,6 +233,23 @@ class WorkoutUseCases(
     suspend fun planByStructure(memberId: String): MfpResult<WorkoutPlan> {
         val plan = workouts.activePlan(memberId).orFail { return it } ?: return MfpResult.Failure(MfpError.NotFound())
         return workouts.savePlan(plan.copy(model = PlanModel.Cycle, cycle = DayOfWeek.entries.map { plan.weekly[it] }, weekly = emptyMap(), times = emptyMap()))
+    }
+
+    /** Now on this device's clock, to the minute: what "Registrar treino feito" starts with. */
+    fun now(): LocalDateTime = LocalDateTime.now(clock).truncatedTo(ChronoUnit.MINUTES)
+
+    fun newSessionId(): String = ids.newId()
+
+    /**
+     * "Registrar como feito" (RF-SAU-TREINO-007 C04, C05): the session without sets, up to now and at most 30 days back.
+     * Dates and times are the ones of this device.
+     */
+    suspend fun logDone(workout: Workout, sessionId: String, at: LocalDateTime, minutes: Int?): MfpResult<Unit> {
+        val viewer = members.viewer().orFail { return it }
+        // Theo logs his own workouts, too (C03).
+        if (viewer.memberId != workout.memberId && !HealthAccess.canManage(viewer, workout.memberId)) return MfpResult.Failure(MfpError.Forbidden(ExerciseUseCases.FORBIDDEN))
+        if (!QuickLogs.validDate(at.toLocalDate(), today()) || at > now() || (minutes != null && minutes !in 1..QuickLogs.MAX_MINUTES)) return MfpResult.Failure(MfpError.Validation(code = INVALID))
+        return workouts.logDone(QuickLog(sessionId, workout.memberId, workout.id, at.atZone(clock.zone).toInstant(), minutes))
     }
 
     /** Before starting: an open session must be continued or discarded first (RN-SAU-EXECUCAO-001). */

@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-BKO-AUDIT-001-servico-saude
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-AUDIT-001
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/trilha-de-auditoria/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [servico-saude]
-base: 0670fbef4d9ff85a
-atualizado: 2026-12-23
+base: 0af8105862f9f42d
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-AUDIT-001 · servico-saude — Registrar leituras e ações de todos os canais
@@ -27,6 +27,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r01 (2026-12-13) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: BKO-P-26 |
 
 **Pronta.**
 
@@ -50,7 +51,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Regra | Texto |
 |---|---|
 | `RN-BKO-AUDIT-001` | **O que é registrado:** login e gestão de operadores (`RN-BKO-ACESSO-009`), busca, abertura de ficha, leitura de dados de membro, revelação de dado sensível, toda ação e todo comando de alteração, envio, aplicação e desfazer de lote, exportação de dados e consulta à própria trilha. Inclusive as tentativas recusadas. |
-| `RN-BKO-AUDIT-002` | **Campos:** operador, papel, canal (`web`, `api`, `mcp`), cliente (frontend, script, cliente MCP), operação, alvo (usuário, família, membro, item, lote), motivo, resultado (feito, recusado e o código), data e hora, id de correlação. **Nunca** os valores de dados de saúde ou de dependentes nem o termo de busca completo fora da trilha. |
+| `RN-BKO-AUDIT-002` | **Campos:** operador, papel, canal (`web`, `api`, `mcp`), cliente (frontend, script, cliente MCP), operação, alvo (usuário, família, membro, item, lote), motivo, resultado (feito, recusado ou não concluído, com o código), data e hora, id de correlação. **Nunca** os valores de dados de saúde ou de dependentes nem o termo de busca completo fora da trilha. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/05-backoffice/capacidades/trilha-de-auditoria/regras-de-negocio/README.md).
 
@@ -73,7 +74,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade (domínio e handlers) e integração (Fastify `inject`, adaptadores) em `tests/` de cada lado; contrato (payload validado pelo JSON Schema). Onde roda: CI ci-servicos-cqrs ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm typecheck && pnpm test && pnpm build` em `command-side` e `query-side` ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/05-backoffice/trilha-de-auditoria/RF-BKO-AUDIT-001.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-AUDIT-001 --componentes id-fam,ali,sau,admin`. Cada componente preenche as próprias linhas (`Componente` = `sau`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
+- **Registro de validação:** [RF-BKO-AUDIT-001.md](../../../../06-qualidade/validacoes/05-backoffice/trilha-de-auditoria/RF-BKO-AUDIT-001.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-BKO-AUDIT-001 --componentes id-fam,ali,sau,admin`. Cada componente preenche as próprias linhas (`Componente` = `sau`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 7. Base desta spec
@@ -88,10 +89,10 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Leitura pelo MCP` | `d80b0e76e57c161c` |
 | Cenário | `Revelação` | `5cbaa50f87dedebf` |
 | RN | `RN-BKO-AUDIT-001` | `b0d42645eef87fa0` |
-| RN | `RN-BKO-AUDIT-002` | `e7cc9364a024117e` |
-| Contrato | `codigo/contratos/backoffice/admin/queries/AdminSearchAuditLog.v1.json` | `40ec360770ef958c` |
+| RN | `RN-BKO-AUDIT-002` | `84207ca86d10c70f` |
+| Contrato | `codigo/contratos/backoffice/admin/queries/AdminSearchAuditLog.v1.json` | `70962c862bb78e81` |
 | Contrato | `codigo/contratos/family/admin/commands/AdminBlockUser.v1.json` | `38f7f1ff500aaa9f` |
-| Contrato | `codigo/contratos/family/admin/queries/AdminGetFamily.v1.json` | `57b3849641f9b124` |
+| Contrato | `codigo/contratos/family/admin/queries/AdminGetFamily.v1.json` | `ff9af9b99ce8adbe` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -105,3 +106,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/family/admin/queries/AdminGetFamily.v1.json` (57b38496→ff9af9b9) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/backoffice/admin/queries/AdminSearchAuditLog.v1.json` (40ec3607→70962c86); RN `RN-BKO-AUDIT-002` (e7cc9364→84207ca8) |
+| 2026-12-25 | status a fazer → implementada |  |

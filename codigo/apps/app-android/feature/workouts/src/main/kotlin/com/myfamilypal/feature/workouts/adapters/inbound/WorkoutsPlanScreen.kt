@@ -62,6 +62,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
@@ -80,6 +82,7 @@ import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonSize
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpCheckbox
+import com.myfamilypal.core.designsystem.components.MfpDateField
 import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpDividedList
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
@@ -106,6 +109,8 @@ import com.myfamilypal.feature.workouts.R
 import com.myfamilypal.feature.workouts.application.PlanDay
 import com.myfamilypal.feature.workouts.application.WorkoutsOverview
 import com.myfamilypal.feature.workouts.domain.PlanModel
+import com.myfamilypal.feature.workouts.domain.Plans
+import com.myfamilypal.feature.workouts.domain.QuickLogs
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.Workouts
@@ -122,11 +127,21 @@ fun WorkoutsRoute(viewModel: WorkoutsPlanViewModel = hiltViewModel()) {
         viewModel.notice.collect { n ->
             when (n) {
                 is PlanNotice.Removed -> {
-                    val where = n.dayNumber?.let { res.getString(R.string.workouts_day_n, it) } ?: n.workoutName
+                    val where = n.dayNumber?.let { res.getString(R.string.workouts_day_n, it.toString()) } ?: n.workoutName
                     val r = snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.workouts_removed, n.name, where), actionLabel = res.getString(R.string.common_undo)))
                     if (r == SnackbarResult.ActionPerformed) viewModel.undoRemove()
                 }
                 PlanNotice.NotSaved -> snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.common_network)))
+                is PlanNotice.Logged -> {
+                    val days = java.time.temporal.ChronoUnit.DAYS.between(n.date, n.today).toInt()
+                    val at = when {
+                        days <= 0 -> res.getString(R.string.workouts_last_done_today)
+                        days == 1 -> res.getString(R.string.workouts_last_done_yesterday)
+                        else -> res.getString(R.string.workouts_last_done_days_ago, days.toString())
+                    }
+                    val text = if (n.nextDay != null) res.getString(R.string.workouts_logged_next, n.name, at, res.getString(R.string.workouts_day_n, n.nextDay.toString())) else res.getString(R.string.workouts_logged, n.name, at)
+                    snackbar.showSnackbar(MfpSnackbarVisuals(text))
+                }
                 is PlanNotice.Copied -> snackbar.showSnackbar(MfpSnackbarVisuals(res.getString(R.string.workouts_copied, n.targetName)))
             }
         }
@@ -143,7 +158,7 @@ fun WorkoutsRoute(viewModel: WorkoutsPlanViewModel = hiltViewModel()) {
         back = false,
         snackbar = snackbar,
         snackbarAboveDock = true,
-        scrim = ui?.overlay.let { it is PlanOverlay.Actions || it is PlanOverlay.Sets || it is PlanOverlay.Swap || it is PlanOverlay.PlanMenu || it is PlanOverlay.Weekly || it is PlanOverlay.WorkoutActions || it is PlanOverlay.CopyFrom },
+        scrim = ui?.overlay.let { it is PlanOverlay.Actions || it is PlanOverlay.Sets || it is PlanOverlay.Swap || it is PlanOverlay.PlanMenu || it is PlanOverlay.Weekly || it is PlanOverlay.WorkoutActions || it is PlanOverlay.LogDone || it is PlanOverlay.CopyFrom },
         actions = { MfpIconButton(MfpHealthGlyphs.Search, stringResource(R.string.workouts_library_label), viewModel::library) },
         dock = if (ui != null && o != null && !o.empty && o.activeSession == null && ui.overlay == null && (o.nextDay?.workout != null || (ui.workoutId != null && ui.day != null))) ({
             val text = when {
@@ -154,6 +169,8 @@ fun WorkoutsRoute(viewModel: WorkoutsPlanViewModel = hiltViewModel()) {
             MfpActionDock(withTabBar = true) {
                 MfpButton(text, { if (ui.workoutId != null || (ui.dayTab && !wide)) viewModel.start() else viewModel.start(o.nextDay?.workout?.id) }, large = true)
             }
+        }) else if (ui != null && ui.ongoingHere && ui.dayTab && ui.overlay == null) ({
+            MfpActionDock(withTabBar = true) { MfpButton(stringResource(R.string.workouts_continue_workout), viewModel::continueSession, large = true) }
         }) else null,
     ) {
         SectionNav()
@@ -660,11 +677,13 @@ private fun PlanOverlays(ui: PlanUi, vm: WorkoutsPlanViewModel) {
         is PlanOverlay.Copy -> CopyDialog(o, ui, vm)
         is PlanOverlay.WorkoutActions -> PlanSheet(vm::close, ui.overview.workouts.firstOrNull { it.id == o.workoutId }?.name.orEmpty()) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (ui.overview.activeSession?.workoutId != o.workoutId) ActionRow(WorkoutGlyphs.Done, stringResource(R.string.workouts_log_done), stringResource(R.string.workouts_log_done_meta), onClick = vm::openLogDone)
                 ActionRow(WorkoutGlyphs.EditSets, stringResource(R.string.workouts_edit_workout), null, onClick = vm::editWorkout)
                 ActionRow(WorkoutGlyphs.Copy, stringResource(R.string.workouts_copy_to), null, onClick = vm::copyWorkout)
                 ActionRow(WorkoutGlyphs.Trash, stringResource(R.string.workouts_delete_workout), null, danger = true, onClick = vm::askDeleteWorkout)
             }
         }
+        is PlanOverlay.LogDone -> LogDoneSheet(o, ui, vm)
         is PlanOverlay.DeleteWorkout -> MfpDialog(
             title = stringResource(R.string.workouts_delete_title, ui.overview.workouts.firstOrNull { it.id == o.workoutId }?.name.orEmpty()),
             body = stringResource(R.string.workouts_delete_workout_body),
@@ -918,6 +937,59 @@ private fun WeeklySheet(o: PlanOverlay.Weekly, ui: PlanUi, vm: WorkoutsPlanViewM
                     MfpField(label = stringResource(R.string.workouts_time_of, day), value = o.times[d].orEmpty(), onValueChange = { vm.setWeekdayTime(d, it) }, maxLength = 5, enabled = workoutId != null)
                 }
             }
+        }
+    }
+}
+
+/** TreinosPlano · registrarFeito: date and time of now and the estimate, to change (RF-SAU-TREINO-007 C04, C05). */
+@Composable
+private fun LogDoneSheet(o: PlanOverlay.LogDone, ui: PlanUi, vm: WorkoutsPlanViewModel) {
+    val c = MfpTheme.colors
+    val workout = ui.overview.workouts.firstOrNull { it.id == o.workoutId } ?: return
+    val plan = ui.overview.plan
+    val done = Plans.positionDone(plan, workout.id)
+    val next = done?.let { Plans.nextPosition(plan!!.cycle, it) }
+    val today = o.now.toLocalDate()
+    PlanSheet(vm::close, stringResource(R.string.workouts_log_done_title), unsaved = o.changed, busy = o.saving) {
+        Column(Modifier.padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Text(
+                if (done != null && next != null) stringResource(R.string.workouts_log_done_body_cycle, workout.name, stringResource(R.string.workouts_day_n, done + 1), stringResource(R.string.workouts_day_n, next + 1))
+                else stringResource(R.string.workouts_log_done_body, workout.name),
+                style = bodySm(), color = c.textSecondary,
+            )
+            val dateField: @Composable (Modifier) -> Unit = { m ->
+                MfpDateField(
+                    stringResource(R.string.workouts_log_done_date), o.date, vm::setLogDate, m,
+                    error = if (o.dateOk) null else stringResource(R.string.workouts_log_done_date_invalid),
+                    dismissLabel = stringResource(R.string.common_cancel),
+                    today = today, todayLabel = stringResource(R.string.goals_date_today), yesterdayLabel = stringResource(R.string.goals_date_yesterday),
+                    min = QuickLogs.oldest(today), max = today,
+                )
+            }
+            val timeField: @Composable (Modifier) -> Unit = { m ->
+                MfpField(
+                    stringResource(R.string.workouts_log_done_time), o.time, vm::setLogTime, m, maxLength = 5,
+                    error = if (o.tried && !o.timeOk) stringResource(R.string.workouts_log_done_time_invalid) else null,
+                )
+            }
+            // tp-when: side by side 3:2; one above the other on a screen narrower than 380 dp.
+            if (LocalConfiguration.current.screenWidthDp < 380) {
+                dateField(Modifier)
+                timeField(Modifier)
+            } else {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    dateField(Modifier.weight(3f))
+                    timeField(Modifier.weight(2f))
+                }
+            }
+            MfpField(
+                stringResource(R.string.summary_duration), o.minutes, vm::setLogMinutes, kind = MfpFieldKind.Integer, unit = stringResource(R.string.health_unit_minutes), maxLength = 3,
+                help = stringResource(R.string.workouts_log_done_duration_help),
+                error = if (o.tried && !o.minutesOk) stringResource(R.string.workouts_log_done_duration_invalid, QuickLogs.MAX_MINUTES) else null,
+            )
+            // The snackbar of the screen stays behind the sheet, which is still open.
+            if (o.failed) Text(stringResource(R.string.workouts_log_done_failed), style = bodySm(), color = c.dangerFg, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+            MfpButton(stringResource(R.string.workouts_log_done_action), vm::logDone, modifier = Modifier.fillMaxWidth(), large = true, busy = o.saving)
         }
     }
 }

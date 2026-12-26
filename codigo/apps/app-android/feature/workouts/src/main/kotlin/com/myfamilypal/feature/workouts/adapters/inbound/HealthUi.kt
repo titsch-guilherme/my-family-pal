@@ -247,6 +247,7 @@ internal fun exerciseGlyph(equipment: String, logType: LogType? = null): ImageVe
 /** Glyphs of the TreinosPlano prototype that the design system does not have. */
 internal object WorkoutGlyphs {
     val Machine: ImageVector by lazy { mfpStrokeIcon("Machine", "M5 21V4M19 21V4M5 8h14M9 8v7h6V8M9 15v6") }
+    val Filters: ImageVector by lazy { mfpStrokeIcon("Filters", "M4 6h16M7 12h10M10 18h4") }
     val Handle: ImageVector by lazy { mfpStrokeIcon("Handle", "M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01") }
     val MoreHorizontal: ImageVector by lazy { mfpStrokeIcon("MoreHorizontal", "M5 12h.01M12 12h.01M19 12h.01") }
     val Body: ImageVector by lazy { mfpStrokeIcon("Body", "M12 3a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 12 3M8 9h8l-1 6h-6zM9 15l-1 6M15 15l1 6M8 9l-3 5M16 9l3 5") }
@@ -258,6 +259,7 @@ internal object WorkoutGlyphs {
     val Trash: ImageVector by lazy { mfpStrokeIcon("Trash", "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3") }
     val Copy: ImageVector by lazy { mfpStrokeIcon("Copy", "M8 8h11v11H8zM5 16V5h11") }
     val Clock: ImageVector by lazy { mfpStrokeIcon("Clock", "M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0") }
+    val Done: ImageVector by lazy { mfpStrokeIcon("Done", "M8 12.5l3 3 5-6M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0") }
     val Info: ImageVector by lazy { mfpStrokeIcon("InfoCircle", "M12 11v5M12 8v.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0") }
 }
 

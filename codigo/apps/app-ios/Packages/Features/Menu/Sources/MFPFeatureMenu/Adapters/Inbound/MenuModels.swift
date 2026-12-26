@@ -35,6 +35,8 @@ public enum MenuScreen: Hashable, Sendable {
     case meal(MenuDay, Meal)
     /// Today's and tomorrow's meals (prototype Cardapio, `hoje`).
     case today
+    /// The family's shopping list (prototype ListaDeCompras).
+    case shopping
 }
 
 /// Navigation inside Cardápio.
@@ -127,7 +129,12 @@ public final class MenuWeekModel: MenuCommandModel {
     public private(set) var replace: MenuDay?
     public var sheet: Sheet?
     public var approveOpen = false
+    /// The warning stack opens unfolded (the screen opens folded; previews and captures of the state `avisos` open it).
+    public var warningsOpen = false
     private var seenVersion: Int
+    /// The week is read from a view that lags a moment behind the command: read again after it, as the web-app (DIV-1176).
+    @ObservationIgnored var rereadDelays: [Duration] = [.milliseconds(1500), .milliseconds(2500)]
+    @ObservationIgnored private(set) var rereadTask: Task<Void, Never>?
 
     override init(useCases: MenuUseCases, changes: MenuChanges) {
         seenVersion = changes.version
@@ -136,6 +143,11 @@ public final class MenuWeekModel: MenuCommandModel {
 
     var current: State? { state.value }
     public var menu: WeeklyMenu? { current?.menu.value ?? nil }
+    /// The family or its week is being read, with nothing of it on screen yet.
+    var loadingWeek: Bool {
+        guard let s = current else { return state == .loading }
+        return s.menu == .loading && !s.generating
+    }
 
     func update(_ change: (inout State) -> Void) {
         guard var s = current else { return }
@@ -143,14 +155,15 @@ public final class MenuWeekModel: MenuCommandModel {
         state = .ready(s)
     }
 
-    /// On appearing: the first load, or a refresh when something changed under another screen.
+    /// On appearing: the first load, or the week again, because what it shows also changes elsewhere: a member's target
+    /// recalculates the coverage of the draft (RF-ALI-MACRO-004 C01). A second read follows a change made in this section.
     public func load() async {
         guard current != nil else { return await loadAll() }
-        guard changes.version != seenVersion else { return }
+        let changedHere = changes.version != seenVersion
         seenVersion = changes.version
         await reloadWeek()
-        try? await Task.sleep(for: .seconds(1))
-        await reloadWeek()
+        guard changedHere else { return }
+        rereadSoon() // the view may lag more than a second behind the meal just saved (DIV-1310)
     }
 
     public func retry() async { await loadAll() }
@@ -167,20 +180,34 @@ public final class MenuWeekModel: MenuCommandModel {
         }
     }
 
-    private func fetch(_ weekStart: MenuDay) async {
+    /// `week`: nil for the week on screen.
+    private func fetch(_ week: MenuDay?) async {
         guard let s = current else { return }
+        let weekStart = week ?? s.weekStart
         let result: Load<WeeklyMenu?>
         do { result = .ready(try await useCases.week(s.context, weekStart)) } catch { result = .failed(asMenuError(error)) }
         // The guide only shows in place of the empty week; a guide that fails to load leaves the empty state.
         var guide: MenuGuide?
         if case .ready(nil) = result, s.context.canEdit { guide = try? await useCases.guide(s.context) }
-        guard current?.weekStart == weekStart else { return }
+        guard let now = current, now.weekStart == weekStart else { return }
+        if case .failed = result, case .ready = now.menu { return } // a failed second read keeps the week on screen
         update { $0.menu = result; $0.guide = guide }
     }
 
     func reloadWeek() async {
-        guard let s = current else { return }
-        await fetch(s.weekStart)
+        await fetch(nil)
+    }
+
+    private func rereadSoon() {
+        rereadTask?.cancel()
+        let delays = rereadDelays
+        rereadTask = Task { [weak self] in
+            for delay in delays {
+                try? await Task.sleep(for: delay)
+                if Task.isCancelled { return }
+                await self?.reloadWeek()
+            }
+        }
     }
 
     public func retryWeek() async {
@@ -230,6 +257,7 @@ public final class MenuWeekModel: MenuCommandModel {
         await extrasLoaded
         if ok { await fetch(s.weekStart) }
         update { $0.generating = false }
+        if ok { rereadSoon() }
         return ok ? .generated(s.weekStart) : nil
     }
 
@@ -239,6 +267,17 @@ public final class MenuWeekModel: MenuCommandModel {
         if await run({ try await useCases.dismissGuide(s.context) }) { update { $0.guide = nil } }
     }
 
+    /// "Fechar aviso" (RF-ALI-CARDAPIO-009 C05): the banner leaves at once, only for this member; it comes back if the
+    /// service refuses, or when the menu changes and the warning still holds (the service's part).
+    public func dismissWarning(codes: [String]) async {
+        guard let s = current, let menu, !codes.isEmpty else { return }
+        let before = menu.warnings
+        update { if case .ready(var m?) = $0.menu { m.warnings.removeAll { codes.contains($0) }; $0.menu = .ready(m) } }
+        if !(await run({ try await useCases.dismissWarnings(s.context, menuId: menu.menuId, codes: codes) })) {
+            update { if case .ready(var m?) = $0.menu { m.warnings = before; $0.menu = .ready(m) } }
+        }
+    }
+
     @discardableResult
     public func approve() async -> MenuNotice? {
         guard let s = current, let menu else { return nil }
@@ -246,6 +285,7 @@ public final class MenuWeekModel: MenuCommandModel {
         approveOpen = false
         guard ok else { return nil }
         await reloadWeek()
+        rereadSoon()
         return .approved(s.weekStart)
     }
 
@@ -262,6 +302,7 @@ public final class MenuWeekModel: MenuCommandModel {
         replace = nil
         await goWeek(target)
         await reloadWeek()
+        rereadSoon()
         return .weekRepeated(target)
     }
 

@@ -1,5 +1,5 @@
 export { MODULE_IDS, MODULE_MOUNTS, ON_DEMAND_MODULES, PUBLIC_MOUNTS, isModuleId, ownerOf, type ModuleId } from './modules.ts';
-export { routes, ROUTE_TEMPLATES, toRouteTemplate } from './routes.ts';
+export { routes, ROUTE_TEMPLATES, TO_ASSISTANT_FIELD, toRouteTemplate } from './routes.ts';
 export {
   DEFAULT_BASE_PATH,
   normalizeBasePath,
@@ -74,3 +74,4 @@ export {
   tr,
   localized,
 } from './site-locale.ts';
+export { withoutThousands } from './typed-number.ts';

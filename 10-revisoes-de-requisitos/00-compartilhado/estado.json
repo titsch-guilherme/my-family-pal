@@ -671,14 +671,30 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c0bdc6babc2d1ad5"
+        },
+        {
+          "rodada": "2026-12-24-r19",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ccf4a25ce65a0d46"
+        },
+        {
+          "rodada": "2026-12-25-r20",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "db3b8d34f4d70137"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-16-r13",
-      "data": "2026-12-17",
+      "rodada": "2026-12-25-r20",
+      "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c0bdc6babc2d1ad5"
+      "hash": "db3b8d34f4d70137"
     },
     "RF:RF-APP-DADOS-001": {
       "tipo": "RF",
@@ -2493,6 +2509,26 @@
         "em": "2026-12-23T18:24:00",
         "confirmado_por": "Guilherme, cartão \"Aprovar a r18 do 00 e a r05 do 06, com todos os itens?\" na thread \"Fechar as sobras da base e do design system\", 2026-12-23 18:23 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-24-r19",
+      "gerada_em": "2026-12-24T18:14:22",
+      "itens": 93,
+      "registrada_em": "2026-12-24T18:14:24",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-25-r20",
+      "gerada_em": "2026-12-25T09:16:34",
+      "itens": 93,
+      "registrada_em": "2026-12-25T09:16:37",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0
     }
   ],
   "auditorias": [

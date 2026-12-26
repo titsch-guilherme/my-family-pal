@@ -11,6 +11,7 @@ import com.myfamilypal.feature.foods.domain.FoodsContext
 import com.myfamilypal.feature.foods.domain.FoodsGateway
 import com.myfamilypal.feature.foods.domain.MenuMealGroup
 import com.myfamilypal.feature.foods.domain.NewMeasure
+import com.myfamilypal.feature.foods.domain.compositeInput
 import com.myfamilypal.feature.foods.domain.validate
 
 /**
@@ -40,10 +41,21 @@ class FoodsUseCases(val gateway: FoodsGateway) {
 
     /** RF-ALI-ALIMENTO-005, -006: creates (returns the new id) or updates (returns [foodId]) from a valid form. */
     suspend fun save(context: FoodsContext, form: FoodForm, foodId: String?): MfpResult<String> {
+        if (form.composite) return saveComposite(context, form, foodId)
         val input = form.validate().input ?: return MfpResult.Failure(MfpError.Validation(code = "invalid-form"))
         if (foodId == null) return gateway.createFood(context.familyId, input)
         val changes = FoodChanges(name = input.name, category = input.category, values = input.values, nutrients = input.nutrients)
         return when (val r = gateway.updateFood(context.familyId, foodId, changes)) {
+            is MfpResult.Failure -> r
+            is MfpResult.Success -> MfpResult.Success(foodId)
+        }
+    }
+
+    /** RF-ALI-ALIMENTO-018: the values come from the ingredients; the menu meals only go when creating. */
+    private suspend fun saveComposite(context: FoodsContext, form: FoodForm, foodId: String?): MfpResult<String> {
+        val input = form.compositeInput() ?: return MfpResult.Failure(MfpError.Validation(code = "invalid-form"))
+        if (foodId == null) return gateway.createCompositeFood(context.familyId, input)
+        return when (val r = gateway.updateCompositeFood(context.familyId, foodId, input)) {
             is MfpResult.Failure -> r
             is MfpResult.Success -> MfpResult.Success(foodId)
         }

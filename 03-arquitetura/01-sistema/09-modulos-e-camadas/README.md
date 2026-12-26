@@ -47,7 +47,7 @@ Back-end: o equivalente técnico é o `@mfp/service-kit` (`codigo/pacotes/servic
 | `menu` | Cardápio semanal | `:feature:menu` | `MFPFeatureMenu` | `modules/menu` (`@mfp/web-app-menu`) |
 | `workouts` | Exercícios / treinos | `:feature:workouts` | `MFPFeatureWorkouts` | `modules/workouts` (`@mfp/web-app-workouts`) |
 | `goals` | Objetivos e progresso | `:feature:goals` | `MFPFeatureGoals` | `modules/goals` (`@mfp/web-app-goals`) |
-| `tasks` | Tarefas: quadro, rotinas, tarefas domésticas, caixa, hábitos, cronômetro, estrelas e recompensas | `:feature:tasks` (a fazer) | `MFPFeatureTasks` (a fazer) | `modules/tasks` (`@mfp/web-app-tasks`) (a fazer) |
+| `tasks` | Tarefas: quadro, rotinas, tarefas domésticas, caixa, hábitos, cronômetro, estrelas e recompensas | `:feature:tasks` (a fazer) | `MFPFeatureTasks` (a fazer) | `modules/tasks` (`@mfp/web-app-tasks`) |
 | `calendar` | Calendário da família, agendas conectadas e lembretes | `:feature:calendar` (a fazer) | `MFPFeatureCalendar` (a fazer) | `modules/calendar` (`@mfp/web-app-calendar`) (a fazer) |
 | `assistant` | Assistente (chat, confirmações) | `:feature:assistant` | `MFPFeatureAssistant` | `modules/assistant` (`@mfp/web-app-assistant`) |
 | `onboarding` | Apresentação dos módulos, por cima do Início | `:feature:onboarding` (a fazer) | `MFPFeatureOnboarding` (a fazer) | `modules/onboarding` (`@mfp/web-app-onboarding`), com as regras em `@mfp/web-onboarding` |
@@ -219,7 +219,7 @@ Versões exatas em uso na fundação (2026-12-07; política de atualização em 
 | `css-loader` / `style-loader` / `html-webpack-plugin` (`web-app`) | 7.1.5 / 4.0.0 / 5.6.8 | idem |
 | Vite / `@vitejs/plugin-react` (`web-admin-app`, `landing-page`) | 8.4.1 / 6.3.1 | idem |
 
-### 7.4 Serviços CQRS e `api-agente`
+### 7.4 Serviços CQRS, `api-agente` e `mcp-backoffice`
 
 | Item | Versão | Onde fica fixada |
 |---|---|---|
@@ -228,7 +228,8 @@ Versões exatas em uso na fundação (2026-12-07; política de atualização em 
 | `@fastify/aws-lambda` | 6.4.2 | idem |
 | AWS SDK v3 (`client-dynamodb`, `lib-dynamodb`; `client-bedrock-runtime`, `client-s3` e `s3-request-presigner` só no `api-agente`) | 3.1185.0 | idem |
 | esbuild (bundle por função) | 0.28.2 | idem |
-| `aws-jwt-verify` (só `api-agente`: validação do token do Cognito) | 5.2.1 | idem |
+| `aws-jwt-verify` (`api-agente` e `mcp-backoffice`: validação do token do Cognito) | 5.2.1 | idem |
+| `@modelcontextprotocol/server` (`mcp-backoffice`; `client`, na mesma versão, só nos testes) | 2.6.0 | idem |
 | `ajv` / `ajv-formats` (só `api-agente`: argumentos das ferramentas contra os contratos) | 8.20.0 / 3.0.1 | idem |
 | `@types/aws-lambda` | 8.10.164 | idem |
 | Powertools for TypeScript (Metrics, Tracer) | 2.37.0 (planejado; ainda não é dependência) | — |
@@ -247,6 +248,7 @@ Versões exatas em uso na fundação (2026-12-07; política de atualização em 
 | Config de build do `web-app` | `codigo/apps/web-app/tooling` (não é pacote: config única de webpack/MF e checagem de arquitetura) | [`02-por-componente/web-app`](../../02-por-componente/web-app/README.md) |
 | Serviços | `codigo/servicos/servicos-cqrs/<servico>/{command-side,query-side}`, `codigo/pacotes/service-kit` | [`02-por-componente/servicos-cqrs`](../../02-por-componente/servicos-cqrs/README.md) |
 | `api-agente` | `codigo/servicos/api-agente` | [`02-por-componente/api-agente`](../../02-por-componente/api-agente/README.md) |
+| `mcp-backoffice` | `codigo/servicos/mcp-backoffice` | [`02-por-componente/mcp-backoffice`](../../02-por-componente/mcp-backoffice/README.md) |
 | Contratos | `codigo/contratos` (`@mfp/contracts`) | [`03-cqrs-e-eventos`](../03-cqrs-e-eventos/README.md) |
 
 ## Perguntas em aberto

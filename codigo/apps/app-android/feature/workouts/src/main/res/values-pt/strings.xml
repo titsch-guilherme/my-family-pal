@@ -79,6 +79,16 @@
     <string name="exercises_filter_legs">Pernas</string>
     <string name="exercises_filter_arms">Braços</string>
     <string name="exercises_filter_dumbbells">Halteres</string>
+    <string name="exercises_filters">Filtros</string>
+    <string name="exercises_filters_active_one">Filtros, %1$s ativo</string>
+    <string name="exercises_filters_active">Filtros, %1$s ativos</string>
+    <string name="exercises_active_filters">Filtros ativos</string>
+    <string name="exercises_remove_filter">Tirar o filtro %1$s</string>
+    <string name="exercises_filter_muscle">Grupo muscular</string>
+    <string name="exercises_show_count_one">Ver %1$s exercício</string>
+    <string name="exercises_show_count">Ver %1$s exercícios</string>
+    <string name="exercises_clear_filters">Limpar</string>
+    <string name="exercises_create_hint">Não achou? Crie um exercício da família.</string>
     <string name="exercises_same_muscles">Mesmos músculos · %1$s</string>
     <string name="exercises_recent">Usados recentemente</string>
     <string name="exercises_select">Escolher %1$s</string>
@@ -243,6 +253,22 @@
     <string name="workouts_delete_workout">Excluir treino</string>
     <string name="workouts_delete_title">Excluir “%1$s”?</string>
     <string name="workouts_delete_workout_body">Ele sai do plano. As sessões já registradas ficam.</string>
+    <string name="workouts_log_done">Registrar como feito</string>
+    <string name="workouts_log_done_meta">Sem passar pela execução</string>
+    <string name="workouts_log_done_title">Registrar treino feito</string>
+    <string name="workouts_log_done_body">%1$s · sem as séries.</string>
+    <string name="workouts_log_done_body_cycle">%1$s · sem as séries. O %2$s conta como feito, e o próximo passa a ser o %3$s.</string>
+    <string name="workouts_log_done_date">Data</string>
+    <string name="workouts_log_done_time">Hora</string>
+    <string name="workouts_log_done_date_invalid">Informe uma data dos últimos 30 dias.</string>
+    <string name="workouts_log_done_time_invalid">Informe uma hora até agora.</string>
+    <string name="workouts_log_done_duration_help">A estimada do treino. Ajuste se foi diferente.</string>
+    <string name="workouts_log_done_duration_invalid">Informe de 1 a %1$s minutos.</string>
+    <string name="workouts_log_done_action">Registrar</string>
+    <string name="workouts_log_done_failed">Não foi possível registrar o treino. Tente de novo.</string>
+    <string name="workouts_logged">%1$s registrado %2$s.</string>
+    <string name="workouts_logged_next">%1$s registrado %2$s. O próximo é o %3$s.</string>
+    <string name="workouts_continue_workout">Continuar treino</string>
     <string name="workouts_workout_actions">Ações do treino</string>
 
     <string name="session_member_workout">Treino do %1$s</string>
@@ -350,6 +376,10 @@
 
     <string name="session_channel_ongoing">Treino em andamento</string>
     <string name="session_channel_rest">Descanso do treino</string>
+
+    <string name="goals_date_today">Hoje</string>
+    <string name="goals_date_yesterday">Ontem</string>
+
     <string name="session_pause">Pausar</string>
     <string name="session_resume">Retomar</string>
     <string name="session_pause_workout">Pausar o treino</string>

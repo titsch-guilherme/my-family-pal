@@ -49,6 +49,9 @@ interface WorkoutRepository {
 
     /** What an exercise that enters a workout of the member starts with; the app's own when never changed (RF-SAU-TREINO-019). */
     suspend fun trainingDefaults(memberId: String): MfpResult<TrainingDefaults>
+
+    /** A workout done without the guided session (RF-SAU-TREINO-007 C04); the plan moves on by itself. */
+    suspend fun logDone(log: QuickLog): MfpResult<Unit>
 }
 
 enum class CopyScope { Workout, Plan }
@@ -69,6 +72,8 @@ data class ActiveSessionInfo(
     val doneExercises: Int,
     val totalExercises: Int,
     val startedAt: LocalTime,
+    /** Null in a free workout. */
+    val workoutId: String? = null,
 )
 
 /** Asks the session side whether the member has a session open, and discards it (implemented next to the workout session). */

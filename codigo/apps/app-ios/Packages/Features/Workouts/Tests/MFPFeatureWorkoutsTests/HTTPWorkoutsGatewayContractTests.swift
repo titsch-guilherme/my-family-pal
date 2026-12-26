@@ -32,6 +32,7 @@ import Testing
             "/GetMyContext": #"{"userId":"u-1","displayName":"G","family":{"familyId":"f-1","name":"F","memberId":"m-guilherme","kind":"adult","role":"member"},"guardianOf":[]}"#,
             "/ListFamilyMembers": #"{"items":[{"memberId":"m-guilherme","displayName":"G","kind":"adult","status":"active"}],"nextToken":null}"#,
             "/SearchExercises": #"{"items":[],"nextToken":null}"#,
+            "/GetTrainingDefaults": #"{"sets":4,"reps":10,"durationSeconds":45,"restSeconds":120,"updatedAt":null}"#,
             "/GetWorkoutPlan": #"{"active":null,"next":null,"inactivePlans":[]}"#,
             "/ListWorkouts": list,
             "/GetWorkout": #"{"workoutId":"\#(existingWorkout ?? "w-x")","memberId":"m-guilherme","name":"A","estimatedMinutes":10,"estimatedMinutesSource":"calculated","exercises":[],"copiedFrom":null,"updatedAt":"2026-12-08T10:00:00Z"}"#,
@@ -118,6 +119,16 @@ import Testing
         #expect(health.count >= 12)
         #expect(health.allSatisfy { $0.value(forHTTPHeaderField: "X-Time-Zone") == "Asia/Tokyo" })
         #expect(t.requests.filter { $0.url!.path.hasPrefix("/api/family/") }.allSatisfy { $0.value(forHTTPHeaderField: "X-Time-Zone") == nil })
+    }
+
+    @Test("[RF-SAU-TREINO-019] C04 the defaults are asked for the owner of the workout (GetTrainingDefaults v1)")
+    func trainingDefaults() async throws {
+        let (gw, t) = gateway(Self.routes())
+        #expect(try await gw.trainingDefaults(memberId: World.m) == TrainingDefaults(sets: 4, reps: 10, durationSeconds: 45, restSeconds: 120))
+        let url = try #require(t.requests.last?.url)
+        #expect(url.path.hasSuffix("/api/health/v1/queries/GetTrainingDefaults"))
+        let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+        #expect(items.map { "\($0.name)=\($0.value ?? "")" } == ["familyId=f-1", "memberId=\(World.m)"])
     }
 
     @Test("B4 by default the header is TimeZone.current")

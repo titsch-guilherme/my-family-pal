@@ -17,7 +17,7 @@
 <style>
 .ini-grid { display: grid; gap: var(--mfp-space-4); grid-template-columns: minmax(0, 1fr); }
 @container proto (min-width: 840px) { .ini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.ini-macros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.ini-macros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
 .ini-macro { border: 1px solid var(--mfp-border-default); border-radius: var(--mfp-radius-md); padding: 10px; }
 .ini-macro strong { display: block; font: 600 18px/1.2 var(--mfp-font-sans); color: var(--mfp-text-primary); }
 .ini-macro span { font: 400 12px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
@@ -58,31 +58,85 @@
       </header>
 
       <main class="mfp-screen__body proto-shell__body proto-center" style="gap:var(--mfp-space-4)">
+        <!-- Rodada IDF-P-33 a P-36: "Ajustar metas" abre a Meta nutricional (módulo 02); cada cartão carrega, falha e fica vazio por si -->
         <sc-if value="{{isInicio}}">
           <div class="ini-grid">
             <section class="mfp-card">
               <h2 class="mfp-card__title mfp-card__title--display">Minhas metas de hoje</h2>
               <div class="ini-macros">
                 <div class="ini-macro"><strong>1.900</strong><span>kcal</span></div>
-                <div class="ini-macro"><strong>95 g</strong><span>proteína</span></div>
-                <div class="ini-macro"><strong>240 g</strong><span>carboidrato</span></div>
+                <div class="ini-macro"><strong>240 g</strong><span>Carboidrato</span></div>
+                <div class="ini-macro"><strong>95 g</strong><span>Proteína</span></div>
+                <div class="ini-macro"><strong>62 g</strong><span>Gordura</span></div>
               </div>
-              <p class="mfp-text-caption mfp-text-secondary" style="margin-top:10px">Última alteração: Guilherme, 5 de dezembro</p>
-              <a class="mfp-button mfp-button--outline mfp-button--sm" style="margin-top:12px" href="{{editHref}}">Ajustar metas</a>
+              <p class="mfp-text-caption mfp-text-secondary" style="margin-top:10px">Última alteração: 5 de dezembro · Guilherme</p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><a class="mfp-button mfp-button--outline mfp-button--sm" href="{{stayHref}}">Ajustar metas</a></div>
             </section>
             <section class="mfp-card">
               <h2 class="mfp-card__title mfp-card__title--display">Cardápio de hoje</h2>
-              <ul class="mfp-list mfp-list--divided" style="margin-top:8px">
-                <li><div class="mfp-list-item mfp-list-item--compact"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Almoço</span><span class="mfp-list-item__meta">Arroz, feijão, frango grelhado e salada</span></span></div></li>
-                <li><div class="mfp-list-item mfp-list-item--compact"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Jantar</span><span class="mfp-list-item__meta">Omelete de legumes</span></span></div></li>
-              </ul>
+              <ul class="mfp-list mfp-list--divided" style="margin-top:8px"><li><div class="mfp-list-item mfp-list-item--compact"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Almoço</span><span class="mfp-list-item__meta">Arroz, feijão, frango grelhado e salada</span></span></div></li><li><div class="mfp-list-item mfp-list-item--compact"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Jantar</span><span class="mfp-list-item__meta">Omelete de legumes</span></span></div></li></ul>
             </section>
             <section class="mfp-card">
               <h2 class="mfp-card__title mfp-card__title--display">Meus objetivos e treinos</h2>
-              <ul class="mfp-list mfp-list--divided" style="margin-top:8px">
-                <li><a class="mfp-list-item mfp-list-item--compact" href="{{editHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Objetivo: ganhar resistência</span><span class="mfp-list-item__meta">Você pode ajustar</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li>
-                <li><a class="mfp-list-item mfp-list-item--compact" href="{{editHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Treino: natação, 3× por semana</span><span class="mfp-list-item__meta">Você pode ajustar</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li>
-              </ul>
+              <ul class="mfp-list mfp-list--divided" style="margin-top:8px"><li><a class="mfp-list-item mfp-list-item--compact" href="{{stayHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Objetivo: ganhar resistência</span><span class="mfp-list-item__meta">Você pode ajustar</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li><li><a class="mfp-list-item mfp-list-item--compact" href="{{stayHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Treinos: Natação</span><span class="mfp-list-item__meta">Próximo treino · Amanhã</span></span><span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li></ul>
+            </section>
+          </div>
+        </sc-if>
+        <sc-if value="{{isVazio}}">
+          <div class="ini-grid">
+            <section class="mfp-card">
+              <h2 class="mfp-card__title mfp-card__title--display">Minhas metas de hoje</h2>
+              <p class="mfp-text-body-sm mfp-text-secondary" style="margin-top:8px">Você ainda não tem meta</p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><a class="mfp-button mfp-button--outline mfp-button--sm" href="{{stayHref}}">Definir metas</a></div>
+            </section>
+            <section class="mfp-card">
+              <h2 class="mfp-card__title mfp-card__title--display">Cardápio de hoje</h2>
+              <p class="mfp-text-body-sm mfp-text-secondary" style="margin-top:8px">Sem cardápio esta semana</p>
+            </section>
+            <section class="mfp-card">
+              <h2 class="mfp-card__title mfp-card__title--display">Meus objetivos e treinos</h2>
+              <p class="mfp-text-body-sm mfp-text-secondary" style="margin-top:8px">Nenhum objetivo</p>
+              <p class="mfp-text-body-sm mfp-text-secondary" style="margin-top:8px">Nenhum plano de treino</p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><a class="mfp-button mfp-button--outline mfp-button--sm" href="{{stayHref}}">Criar objetivo</a><a class="mfp-button mfp-button--outline mfp-button--sm" href="{{stayHref}}">Criar plano</a></div>
+            </section>
+          </div>
+        </sc-if>
+        <sc-if value="{{isCarregando}}">
+          <div class="ini-grid" role="status" aria-label="Carregando o Início">
+            <section class="mfp-card">
+              <h2 class="mfp-card__title mfp-card__title--display">Minhas metas de hoje</h2>
+              <div class="mfp-skeleton" aria-hidden="true" style="margin-top:8px"><div class="mfp-skeleton__row"><div class="mfp-skeleton__lines"><span class="mfp-skeleton__shape mfp-skeleton__shape--text"></span><span class="mfp-skeleton__shape mfp-skeleton__shape--text"></span></div></div><div class="mfp-skeleton__row"><div class="mfp-skeleton__lines"><span class="mfp-skeleton__shape mfp-skeleton__shape--text"></span><span class="mfp-skeleton__shape mfp-skeleton__shape--text"></span></div></div></div>
+            </section>
+            <section class="mfp-card">
+              <h2 class="mfp-card__title mfp-card__title--display">Cardápio de hoje</h2>
+              <div class="mfp-skeleton" aria-hidden="true" style="margin-top:8px"><div class="mfp-skeleton__row"><div class="mfp-skeleton__lines"><span class="mfp-skeleton__shape mfp-skeleton__shape--text"></span><span class="mfp-skeleton__shape mfp-skeleton__shape--text"></span></div></div><div class="mfp-skeleton__row"><div class="mfp-skeleton__lines"><span class="mfp-skeleton__shape mfp-skeleton__shape--text"></span><span class="mfp-skeleton__shape mfp-skeleton__shape--text"></span></div></div></div>
+            </section>
+            <section class="mfp-card">
+              <h2 class="mfp-card__title mfp-card__title--display">Meus objetivos e treinos</h2>
+              <div class="mfp-skeleton" aria-hidden="true" style="margin-top:8px"><div class="mfp-skeleton__row"><div class="mfp-skeleton__lines"><span class="mfp-skeleton__shape mfp-skeleton__shape--text"></span><span class="mfp-skeleton__shape mfp-skeleton__shape--text"></span></div></div><div class="mfp-skeleton__row"><div class="mfp-skeleton__lines"><span class="mfp-skeleton__shape mfp-skeleton__shape--text"></span><span class="mfp-skeleton__shape mfp-skeleton__shape--text"></span></div></div></div>
+            </section>
+          </div>
+        </sc-if>
+        <sc-if value="{{isErro}}">
+          <div class="ini-grid">
+            <section class="mfp-card">
+              <h2 class="mfp-card__title mfp-card__title--display">Minhas metas de hoje</h2>
+              <div class="ini-macros">
+                <div class="ini-macro"><strong>1.900</strong><span>kcal</span></div>
+                <div class="ini-macro"><strong>240 g</strong><span>Carboidrato</span></div>
+                <div class="ini-macro"><strong>95 g</strong><span>Proteína</span></div>
+                <div class="ini-macro"><strong>62 g</strong><span>Gordura</span></div>
+              </div>
+              <p class="mfp-text-caption mfp-text-secondary" style="margin-top:10px">Última alteração: 5 de dezembro · Guilherme</p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><a class="mfp-button mfp-button--outline mfp-button--sm" href="{{stayHref}}">Ajustar metas</a></div>
+            </section>
+            <section class="mfp-card">
+              <h2 class="mfp-card__title mfp-card__title--display">Cardápio de hoje</h2>
+              <ul class="mfp-list mfp-list--divided" style="margin-top:8px"><li><div class="mfp-list-item mfp-list-item--compact"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Almoço</span><span class="mfp-list-item__meta">Arroz, feijão, frango grelhado e salada</span></span></div></li><li><div class="mfp-list-item mfp-list-item--compact"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Jantar</span><span class="mfp-list-item__meta">Omelete de legumes</span></span></div></li></ul>
+            </section>
+            <section class="mfp-card">
+              <h2 class="mfp-card__title mfp-card__title--display">Meus objetivos e treinos</h2>
+              <div role="alert"><p class="mfp-text-body-sm mfp-text-secondary" style="margin-top:8px">Não foi possível carregar os objetivos</p><button type="button" class="mfp-button mfp-button--text mfp-button--sm">Tentar de novo</button></div>
             </section>
           </div>
         </sc-if>
@@ -107,27 +161,6 @@
           </a>
         </sc-if>
 
-        <sc-if value="{{isEdit}}">
-          <div class="proto-form-col" style="display:flex;flex-direction:column;gap:var(--mfp-space-4)">
-            <div class="mfp-banner mfp-banner--info">
-              <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8v.5"></path></svg>
-              <div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Guilherme também pode alterar suas metas. Vale a última alteração, e o histórico mostra quem mudou.</p></div>
-            </div>
-            <div class="mfp-field mfp-field--unit">
-              <label class="mfp-field__label" for="kcal">Calorias por dia</label>
-              <div class="mfp-field__control"><input class="mfp-field__input" id="kcal" type="text" inputmode="numeric" value="1.900"><span class="mfp-field__unit">kcal</span></div>
-            </div>
-            <div class="mfp-field mfp-field--unit">
-              <label class="mfp-field__label" for="prot">Proteína por dia</label>
-              <div class="mfp-field__control"><input class="mfp-field__input" id="prot" type="text" inputmode="decimal" value="95"><span class="mfp-field__unit">g</span></div>
-            </div>
-            <div class="mfp-field mfp-field--unit">
-              <label class="mfp-field__label" for="carb">Carboidrato por dia</label>
-              <div class="mfp-field__control"><input class="mfp-field__input" id="carb" type="text" inputmode="decimal" value="240"><span class="mfp-field__unit">g</span></div>
-            </div>
-          </div>
-        </sc-if>
-
         <sc-if value="{{isDenied}}">
           <section class="mfp-empty-state" aria-labelledby="es-t">
             <div class="mfp-empty-state__illustration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></div>
@@ -137,11 +170,6 @@
         </sc-if>
       </main>
 
-      <sc-if value="{{isEdit}}">
-        <div class="mfp-action-dock" role="group" aria-label="Ação principal">
-          <a class="mfp-button mfp-button--primary mfp-button--lg" href="{{saveHref}}">Salvar metas</a>
-        </div>
-      </sc-if>
       <sc-if value="{{showTabs}}">
       <nav class="mfp-tab-bar" aria-label="Navegação principal">
         <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
@@ -154,9 +182,6 @@
       </sc-if>
     </div>
    </div>
-    <sc-if value="{{isSaved}}">
-      <div class="proto-snackbar"><div class="mfp-snackbar" role="status"><p class="mfp-snackbar__text">Metas salvas. Guilherme vê a alteração no seu perfil.</p></div></div>
-    </sc-if>
   </div>
   <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
     <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo</p><sc-if value="{{tbc}}"><span class="proto-tbc">A confirmar: {{tbc}}</span></sc-if></div>
@@ -198,9 +223,10 @@ class Component extends DCLogic {
     const state = st.state || q.get('state') || 'inicio';
     const defs = [
       ['inicio', 'Início da Lia (dependente com conta vinculada)'],
-      ['salvo', 'Depois de salvar as metas (Snackbar)'],
+      ['vazio', 'Sem metas, cardápio, objetivo nem plano'],
+      ['carregando', 'Carregando'],
+      ['erro', 'Um cartão não carregou'],
       ['familia', 'Aba Família: só leitura, sem ações de família'],
-      ['editarMeta', 'Ajustar as próprias metas (RF-IDF-MEMBRO-005)'],
       ['semPermissao', 'Tentou abrir o perfil de outro membro']
     ];
     const self = (s) => keep('InicioDependente.dc.html?state=' + s);
@@ -213,25 +239,24 @@ class Component extends DCLogic {
       { id: 'ai', label: 'Assistente', href: base + 'Assistente.dc.html', module: 'assistente', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' },
       { id: 'family', label: 'Família', href: self('familia'), module: '', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
     ].map((t) => ({ ...t, current: t.id === (isFam ? 'family' : 'home') ? 'page' : 'false' }));
-    const edit = state === 'editarMeta';
     return {
       theme, themes, size, sizes, state, tabs,
       states: defs.map(([id, label]) => ({ id, label })),
       onState: (e) => this.setState({ state: e.target.value }),
       tbc: '',
-      isInicio: state === 'inicio' || state === 'salvo',
-      isSaved: state === 'salvo',
+      isInicio: state === 'inicio',
+      isVazio: state === 'vazio',
+      isCarregando: state === 'carregando',
+      isErro: state === 'erro',
       isFamilia: state === 'familia',
       preferencesHref: '../Preferencias/Preferencias.dc.html?state=dependente',
-      isEdit: edit,
       isDenied: state === 'semPermissao',
-      showTabs: !edit,
-      hasBack: edit || state === 'semPermissao',
-      backHref: edit ? self('inicio') : self('familia'),
-      overline: isFam ? 'Família de Guilherme' : (edit ? 'Lia' : 'Olá, Lia'),
-      title: edit ? 'Minhas metas' : (isFam ? (state === 'semPermissao' ? 'Marina' : 'Família') : 'Início'),
-      editHref: self('editarMeta'),
-      saveHref: self('salvo'),
+      showTabs: true,
+      hasBack: state === 'semPermissao',
+      backHref: self('familia'),
+      overline: isFam ? 'Família de Guilherme' : 'Olá, Lia',
+      title: isFam ? (state === 'semPermissao' ? 'Marina' : 'Família') : 'Início',
+      stayHref: self(state),
       otherHref: self('semPermissao'),
       aboutHref: '../SobreApp/SobreApp.dc.html'
     };

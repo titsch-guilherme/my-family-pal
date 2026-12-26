@@ -59,7 +59,12 @@ sealed interface FamilyEffect {
 }
 
 /** Texto montado na UI a partir de um recurso (a camada de estado não conhece Context). */
-enum class Message { AfterShare, DependentCreated, DependentRemoved, InviteCancelled, OfflineAction, AboutOffline }
+enum class Message(
+    /** The screen that sends it leaves right after: the screen that comes next shows it. */
+    val leavesScreen: Boolean = false,
+) {
+    AfterShare(true), DependentCreated(true), DependentRemoved(true), InviteCancelled(true), OfflineAction, AboutOffline
+}
 
 /** Tudo o que as telas da família leem de uma vez. */
 data class FamilyData(
@@ -69,6 +74,9 @@ data class FamilyData(
     val members: List<MemberItem>,
     val invites: List<PendingInvite>,
 )
+
+/** The family and who is looking, known before the members arrive (DadosEConexao · primeiraVez). */
+data class FamilyOpening(val viewer: Viewer, val family: FamilySummary)
 
 sealed interface Load<out T> {
     data object Loading : Load<Nothing>
@@ -82,7 +90,8 @@ internal val NoFamily: MfpError = MfpError.NotFound("no-family")
 /** What the service answers to who is no longer in the family. */
 internal val NotAMember: MfpError = MfpError.Forbidden("not-a-family-member")
 
-internal suspend fun FamilyUseCases.loadFamily(): MfpResult<FamilyData> {
+/** [opening] gets the family and who is looking as soon as they are known, while the members are still on the way. */
+internal suspend fun FamilyUseCases.loadFamily(opening: (FamilyOpening) -> Unit = {}): MfpResult<FamilyData> {
     val context = when (val r = gateway.getMyContext()) {
         is MfpResult.Failure -> return r
         is MfpResult.Success -> r.value ?: return MfpResult.Failure(MfpError.NotFound("account-not-registered"))
@@ -92,6 +101,7 @@ internal suspend fun FamilyUseCases.loadFamily(): MfpResult<FamilyData> {
         is MfpResult.Failure -> return r
         is MfpResult.Success -> r.value
     }
+    opening(FamilyOpening(viewer, family))
     val members = when (val r = gateway.listMembers(viewer.familyId)) {
         is MfpResult.Failure -> return r
         is MfpResult.Success -> FamilyRules.ordered(r.value, viewer)
@@ -363,6 +373,10 @@ class FamilyViewModel @Inject constructor(useCases: FamilyUseCases, env: FamilyD
     private val _state = MutableStateFlow<Load<FamilyData>>(Load.Loading)
     val state: StateFlow<Load<FamilyData>> = _state.asStateFlow()
 
+    /** The header and the action of the first load, known before the members. */
+    private val _opening = MutableStateFlow<FamilyOpening?>(null)
+    val opening: StateFlow<FamilyOpening?> = _opening.asStateFlow()
+
     init {
         // RF-APP-DADOS-001: abre com o que está guardado e atualiza em segundo plano.
         viewModelScope.launch {
@@ -374,7 +388,7 @@ class FamilyViewModel @Inject constructor(useCases: FamilyUseCases, env: FamilyD
     }
 
     override suspend fun reload(): Boolean {
-        when (val r = useCases.loadFamily()) {
+        when (val r = useCases.loadFamily(opening = { _opening.value = it })) {
             is MfpResult.Success -> {
                 // What the person just added shows even while the read is behind (RN-APP-DADOS-008); the device keeps
                 // only what the service read.
@@ -430,7 +444,8 @@ class FamilyViewModel @Inject constructor(useCases: FamilyUseCases, env: FamilyD
     override fun shown(): Any? = (_state.value as? Load.Ready)?.value
 
     fun rename(name: String, onDone: () -> Unit) {
-        val familyId = (state.value as? Load.Ready)?.value?.viewer?.familyId ?: return
+        // Before the members arrive, from the header: the pencil is there too (DadosEConexao · primeiraVez).
+        val familyId = ((state.value as? Load.Ready)?.value?.viewer ?: opening.value?.viewer)?.familyId ?: return
         val renamed = FamilyRules.normalizeName(name)
         act({ useCases.renameFamily(familyId, name) }, confirmed = { (it as? FamilyData)?.family?.name == renamed }) { onDone() }
     }
@@ -858,7 +873,7 @@ class InviteViewModel @Inject constructor(useCases: FamilyUseCases, private val 
     override fun refresh() {
         val t = token ?: return
         viewModelScope.launch {
-            val preview = when (val r = useCases.gateway.getInvitePreview(t)) {
+            val preview = when (val r = useCases.invitePreview(t)) {
                 is MfpResult.Failure -> return@launch run { _state.value = State.NetworkError }
                 is MfpResult.Success -> r.value
             }

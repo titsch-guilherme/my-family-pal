@@ -3,8 +3,8 @@ id: ESP-RF-BKO-MCP-006
 status: gerado
 rf: RF-BKO-MCP-006
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp]
-afeta: [web-admin-app]
-atualizado: 2026-12-23
+afeta: [mcp-backoffice]
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-MCP-006 — Lotes e resultados longos pelo MCP
@@ -17,7 +17,7 @@ Requisito: [RF-BKO-MCP-006](../../../../01-requisitos-funcionais/05-backoffice/c
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | pronta |
+| `mcp-backoffice` | [mcp-backoffice.md](mcp-backoffice.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 
@@ -26,7 +26,7 @@ Requisito: [RF-BKO-MCP-006](../../../../01-requisitos-funcionais/05-backoffice/c
 ## Ordem e paralelismo
 
 1. **Contrato** publicado em `codigo/contratos` (já é a costura entre os componentes).
-2. **Em paralelo:** `web-admin-app`. Clientes e assistente usam o fake do contrato; o serviço implementa o handler.
+2. **Em paralelo:** `mcp-backoffice`. Clientes e assistente usam o fake do contrato; o serviço implementa o handler.
 
 ## Design
 

@@ -46,12 +46,32 @@ describe('projector: a member\'s data mirrors the write table', () => {
     expect(await views.listRecords(FAMILY, 'entry', `${MEMBERS.marina}#`)).toHaveLength(1);
   });
 
+  it('favorites: copies the family record and the ones each member had before it (DEC-1563)', async () => {
+    const { views, source, project } = setup();
+    const data = { memberId: MEMBERS.marina, itemKind: 'food', itemId: 'F1', favorite: true, at: '2026-12-08T10:00:00.000Z' };
+    source.putRecord({ familyId: FAMILY, kind: 'favorite', id: `${MEMBERS.marina}#food#F1`, version: 1, data });
+    source.putRecord({ familyId: FAMILY, kind: 'favorite', id: 'family#food#F1', version: 1, data: { ...data, scope: 'family' } });
+    const set = event('mfp.nutrition.FavoriteItemSet.v1', { memberId: MEMBERS.marina, itemKind: 'food', itemId: 'F1', favorite: true });
+    expect(await project(set)).toBe('applied');
+    expect(await views.listRecords(FAMILY, 'favorite', '')).toHaveLength(2);
+    expect(await project(set)).toBe('skipped');
+  });
+
   it('targets: a newer version wins and an old copy never regresses it', async () => {
     const { views, source, project } = setup();
     source.putRecord({ familyId: FAMILY, kind: 'targets', id: MEMBERS.marina, version: 2, data: { memberId: MEMBERS.marina, targets: null } });
     await project(event('mfp.nutrition.MacroTargetsDeleted.v1', { memberId: MEMBERS.marina }));
     expect(await views.putRecordIfNewer({ familyId: FAMILY, kind: 'targets', id: MEMBERS.marina, version: 1, data: { targets: { proteinG: 1 } } })).toBe('skipped');
     expect(await views.getRecord(FAMILY, 'targets', MEMBERS.marina)).toEqual({ memberId: MEMBERS.marina, targets: null });
+  });
+
+  it('[RF-ALI-MACRO-004] targets: the drafts recalculated with them come along', async () => {
+    const { views, source, project } = setup();
+    source.putRecord({ familyId: FAMILY, kind: 'targets', id: MEMBERS.marina, version: 2, data: { memberId: MEMBERS.marina, targets: null } });
+    source.putRecord({ familyId: FAMILY, kind: 'menu', id: '2026-12-07', version: 2, data: { status: 'draft', coverage: [] } });
+    await views.putRecordIfNewer({ familyId: FAMILY, kind: 'menu', id: '2026-12-07', version: 1, data: { status: 'draft', coverage: ['old'] } });
+    await project(event('mfp.nutrition.MacroTargetsSet.v1', { memberId: MEMBERS.marina }));
+    expect(await views.getRecord(FAMILY, 'menu', '2026-12-07')).toEqual({ status: 'draft', coverage: [] });
   });
 
   it('ignores events of other services and nutrition events without a member', async () => {
