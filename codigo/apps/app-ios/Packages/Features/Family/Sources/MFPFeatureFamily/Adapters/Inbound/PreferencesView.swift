@@ -10,8 +10,7 @@ import UIKit
 // dependent with a linked account, from the Family tab. Prototype 05-design/telas/3-aprovado/identidade-e-familia/Preferencias,
 // state `iphone`: Language shows the language in use and opens the app's page in the system Settings, the only place
 // where iOS lets an app's language change (RN-IDF-MEMBRO-016). Units are saved as they are picked, with no save button
-// (ADR-0042 preference pattern, through the member preferences of MFPNavigation; ADR-0070, ADR-0082), and so is the rest
-// end sound (RF-SAU-EXECUCAO-014, r31): picking one plays it once.
+// (ADR-0042 preference pattern, through the member preferences of MFPNavigation; ADR-0070, ADR-0082).
 
 /// Who sees Preferências: the adult, the dependent with a linked account (a note, no family action) or someone without
 /// a family (no "Personalizar navegação", which depends on the family's tabs).
@@ -70,15 +69,6 @@ enum PreferencesText {
         case nil: T.preferencesUnitsCustomSummary
         }
     }
-
-    static func soundName(_ sound: RestSound) -> String {
-        sound == .low ? T.preferencesRestSoundLow : T.preferencesRestSoundClassic
-    }
-}
-
-/// Line between two rows, drawn over the next one: in the CSS the 1 px border is part of the row's 64 px.
-private struct PreferencesDivider: View {
-    var body: some View { MfpListDivider().padding(.bottom, -1).zIndex(1) }
 }
 
 /// Link-out icon of the Language row on the iPhone (prototype Preferencias, `iphone`).
@@ -94,18 +84,12 @@ struct PreferencesView: View {
     var onBack: (() -> Void)? = nil
     /// Units sheet open (capture tests can open it already open).
     @State var unitsOpen = false
-    /// Rest end sound sheet open (capture tests can open it already open).
-    @State var soundOpen = false
-    /// Plays the sound just picked (RF-SAU-EXECUCAO-014 C02); tests record it instead.
-    var playRestSound: @MainActor (RestSound) -> Void = { MfpRestSoundPlayer.play(fileName: $0.fileName) }
     @State var trainingOpen = false
     @Environment(\.openURL) private var openURL
 
     private var units: UnitChoice {
         UnitChoice.effective(preferences.preferences.units?.value ?? nil, language: systemLanguage)
     }
-
-    private var restSound: RestSound { preferences.preferences.restSound?.value ?? nil ?? .classic }
 
     var body: some View {
         // mfp-screen__body with gap 16 in the centered 720 pt column: subtitle, the divided list and the dependent's note.
@@ -122,18 +106,13 @@ struct PreferencesView: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(.isLink)
-                PreferencesDivider()
+                MfpListDivider()
                 Button { unitsOpen = true } label: {
                     MfpListItem(T.preferencesUnits, meta: PreferencesText.unitsMeta(units), divided: true, chevron: true)
                 }
                 .buttonStyle(.plain)
-                PreferencesDivider()
-                Button { soundOpen = true } label: {
-                    MfpListItem(T.preferencesRestSound, meta: PreferencesText.soundName(restSound), divided: true, chevron: true)
-                }
-                .buttonStyle(.plain)
                 if model.hasFamily {
-                    PreferencesDivider()
+                    MfpListDivider()
                     Button { navigator.go(to: .navigationSettings) } label: {
                         MfpListItem(T.navigationCustomize, meta: T.preferencesNavigationMeta, divided: true, chevron: true)
                     }
@@ -160,18 +139,9 @@ struct PreferencesView: View {
         .mfpSheet(isPresented: unitsOpen) {
             UnitsSheet(units: units, onPick: { preferences.update(units: .set($0)) }, onClose: { unitsOpen = false })
         }
-        .mfpSheet(isPresented: soundOpen) {
-            RestSoundSheet(sound: restSound, onPick: pickRestSound, onClose: { soundOpen = false })
-        }
         .mfpSheet(item: trainingOpen ? model.training : nil) { training in
             TrainingDefaultsSheet(model: training, onClose: { trainingOpen = false })
         }
-    }
-
-    /// RF-SAU-EXECUCAO-014 C02: the sound picked plays once and goes to the account at once.
-    func pickRestSound(_ sound: RestSound) {
-        playRestSound(sound)
-        preferences.update(restSound: .set(sound))
     }
 
     /// RF-IDF-MEMBRO-011 C03: the app's page in the system Settings, where its language is chosen.
@@ -260,31 +230,6 @@ struct UnitsSheet: View {
         VStack(alignment: .leading, spacing: 6) {
             Text(label).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary).mfpLineHeight(1.3, size: 13)  // .mfp-field__label
             MfpSegmentedControl(label, options: options, selected: selected, onSelect: pick)
-        }
-    }
-}
-
-/// Rest end sound (RF-SAU-EXECUCAO-014 C01, C02): Clássico (the default) or Grave. Each pick plays once and is saved at once.
-struct RestSoundSheet: View {
-    let sound: RestSound
-    let onPick: (RestSound) -> Void
-    let onClose: () -> Void
-
-    var body: some View {
-        MfpContainedSheet(T.preferencesRestSound, closeLabel: T.commonClose, onDismiss: onClose) {
-            VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                // .mfp-sheet__body: 15/1.5.
-                Text(T.preferencesRestSoundBody).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.5, size: 15)
-                VStack(spacing: MfpSpace.s2) {
-                    ForEach([(RestSound.classic, T.preferencesRestSoundClassicDetail), (.low, T.preferencesRestSoundLowDetail)], id: \.0) { item in
-                        MfpCheckbox(PreferencesText.soundName(item.0), isOn: Binding(get: { sound == item.0 }, set: { if $0 { onPick(item.0) } }),
-                                    description: item.1, card: true)
-                            .accessibilityAddTraits(sound == item.0 ? .isSelected : [])
-                    }
-                }
-            }
-            .padding(.horizontal, MfpSpace.s5)
-            .padding(.top, MfpSpace.s2)  // the sheet adds its own 24 pt below the content
         }
     }
 }

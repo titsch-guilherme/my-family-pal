@@ -17,8 +17,7 @@
       "RF-INI-ATALHO-002",
       "RF-INI-ATALHO-003",
       "RF-INI-PAINEL-008",
-      "RF-APP-NAV-010",
-      "RF-SAU-EXECUCAO-014"
+      "RF-APP-NAV-010"
     ]
   },
   "type": "object",
@@ -43,8 +42,7 @@
           "dismissedNotices",
           "language",
           "units",
-          "homeBestStreak",
-          "restSound"
+          "homeBestStreak"
         ]
       }
     }

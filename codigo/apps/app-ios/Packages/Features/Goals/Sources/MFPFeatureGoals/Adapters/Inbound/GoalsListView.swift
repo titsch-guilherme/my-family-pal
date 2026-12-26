@@ -64,7 +64,7 @@ public struct GoalsListView: View {
         .onChange(of: model.session.flash) { _, f in show(f) }
         .onAppear { show(model.session.flash) }
         .mfpDialog(item: $model.reachedPrompt) { g in reachedDialog(g) }
-        .mfpDialog(item: $model.deleting) { g in deleteDialog(g) }
+        .mfpDialog(item: $model.deleting) { g in goalDeleteDialog(g, model: model) }
         .mfpDialog(isPresented: $model.healthNotice) { healthNoticeDialog }
     }
 
@@ -122,7 +122,7 @@ public struct GoalsListView: View {
         }
     }
 
-    private func reachedDialog(_ g: Goal) -> some View {
+    func reachedDialog(_ g: Goal) -> some View {
         MfpDialog(T.goalsReachedTitle(GFmt.plain(g.targetValue, g.unit, g.measure)), actions: [
             MfpDialogAction(T.commonNotNow) { model.skipReachedPrompt() },
             MfpDialogAction(T.goalsCompleteGoal, variant: .primary) { Task { _ = await model.complete(g) } },
@@ -131,31 +131,33 @@ public struct GoalsListView: View {
         }
     }
 
-    @ViewBuilder private func deleteDialog(_ g: Goal) -> some View {
-        if GoalRules.needsReinforcedDeleteConfirmation(g) {
-            MfpDialog(T.goalsDeleteTitle(g.title), actions: [
-                MfpDialogAction(T.goalsArchive) { model.deleting = nil; Task { _ = await model.archive(g) } },
-                MfpDialogAction(T.commonDelete, variant: .danger, disabled: !model.deleteAck) { model.deleting = nil; Task { _ = await model.delete(g) } },
-            ], onDismiss: nil) {
-                MfpDialogBody(T.goalsDeleteBody(g.entryCount, GFmt.typeLabel(g).lowercased(with: GFmt.locale)))
-                MfpCheckbox(T.goalsDeleteConfirm(g.entryCount), isOn: $model.deleteAck)
-            }
-        } else {
-            MfpDialog(T.goalsDeleteTitle(g.title), actions: [
-                MfpDialogAction(T.commonCancel) { model.deleting = nil },
-                MfpDialogAction(T.commonDelete, variant: .danger) { model.deleting = nil; Task { _ = await model.delete(g) } },
-            ], onDismiss: { model.deleting = nil }) {
-                MfpDialogBody(T.goalsDeleteSimpleBody)
-            }
-        }
-    }
-
-    private var healthNoticeDialog: some View {
+    var healthNoticeDialog: some View {
         MfpDialog(T.goalsDependentWarningTitle(data?.member.displayName ?? ""), actions: [
             MfpDialogAction(T.commonCancel) { model.healthNotice = false },
             MfpDialogAction(T.commonGotIt, variant: .primary) { model.healthNotice = false; onCreate() },
         ], onDismiss: { model.healthNotice = false }) {
             MfpDialogBody(T.goalsDependentWarningBody)
+        }
+    }
+}
+
+/// "Excluir objetivo?": over Objetivos and over a goal opened from Medidas. `onDone` runs after the goal is deleted or
+/// archived, for the screen underneath to read again.
+@MainActor @ViewBuilder func goalDeleteDialog(_ g: Goal, model: GoalsListModel, onDone: @escaping () -> Void = {}) -> some View {
+    if GoalRules.needsReinforcedDeleteConfirmation(g) {
+        MfpDialog(T.goalsDeleteTitle(g.title), actions: [
+            MfpDialogAction(T.goalsArchive) { model.deleting = nil; Task { if await model.archive(g) { onDone() } } },
+            MfpDialogAction(T.commonDelete, variant: .danger, disabled: !model.deleteAck) { model.deleting = nil; Task { if await model.delete(g) { onDone() } } },
+        ], onDismiss: nil) {
+            MfpDialogBody(T.goalsDeleteBody(g.entryCount, GFmt.typeLabel(g).lowercased(with: GFmt.locale)))
+            MfpCheckbox(T.goalsDeleteConfirm(g.entryCount), isOn: Bindable(model).deleteAck)
+        }
+    } else {
+        MfpDialog(T.goalsDeleteTitle(g.title), actions: [
+            MfpDialogAction(T.commonCancel) { model.deleting = nil },
+            MfpDialogAction(T.commonDelete, variant: .danger) { model.deleting = nil; Task { if await model.delete(g) { onDone() } } },
+        ], onDismiss: { model.deleting = nil }) {
+            MfpDialogBody(T.goalsDeleteSimpleBody)
         }
     }
 }

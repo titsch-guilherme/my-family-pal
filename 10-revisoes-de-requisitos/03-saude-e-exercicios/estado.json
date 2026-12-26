@@ -1793,14 +1793,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "902334a24b6b22d3"
+        },
+        {
+          "rodada": "2026-12-26-r39",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c2710143176826b4"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-26-r38",
+      "rodada": "2026-12-26-r39",
       "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "902334a24b6b22d3"
+      "hash": "c2710143176826b4"
     },
     "RF:RF-SAU-EXECUCAO-006": {
       "tipo": "RF",
@@ -2007,14 +2015,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7faded819dd74436"
+        },
+        {
+          "rodada": "2026-12-26-r39",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f4c2ae21efeb15eb"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-26-r38",
+      "rodada": "2026-12-26-r39",
       "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "7faded819dd74436"
+      "hash": "f4c2ae21efeb15eb"
     },
     "RF:RF-SAU-EXERCICIO-001": {
       "tipo": "RF",
@@ -4895,14 +4911,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e52bb0259f76288e"
+        },
+        {
+          "rodada": "2026-12-26-r39",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4ca73d4d8c68e890"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-26-r38",
+      "rodada": "2026-12-26-r39",
       "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e52bb0259f76288e"
+      "hash": "4ca73d4d8c68e890"
     },
     "CT:RF-SAU-EXECUCAO-006": {
       "tipo": "CT",
@@ -7372,6 +7396,20 @@
       "propagado": {
         "em": "2026-12-26T02:33:38",
         "confirmado_por": "Guilherme, thread \"Finalizar os RFs da Saúde com o gate passando\", 2026-12-26 02:32 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-26-r39",
+      "gerada_em": "2026-12-26T03:03:55",
+      "itens": 214,
+      "registrada_em": "2026-12-26T03:12:50",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-26T03:12:50",
+        "confirmado_por": "Guilherme, thread \"Finalizar os RFs da Saúde com o gate passando\", 2026-12-26 03:12 UTC"
       }
     }
   ],

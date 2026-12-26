@@ -1600,22 +1600,14 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6893cb69092701f7"
-        },
-        {
-          "rodada": "2026-12-26-r21",
-          "data": "2026-12-26",
-          "revisor": "Guilherme",
-          "decisao": "aprovado",
-          "feedback": "",
-          "hash": "c32491fe157453ec"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-26-r21",
-      "data": "2026-12-26",
+      "rodada": "2026-12-25-r20",
+      "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c32491fe157453ec"
+      "hash": "6893cb69092701f7"
     },
     "RF:RF-IA-LIMITES-001": {
       "tipo": "RF",
@@ -5102,20 +5094,6 @@
       "aprovados": 1,
       "rejeitados": 0,
       "pendentes": 0
-    },
-    {
-      "rodada": "2026-12-26-r21",
-      "gerada_em": "2026-12-26T02:01:25",
-      "itens": 224,
-      "registrada_em": "2026-12-26T02:33:35",
-      "revisor": "Guilherme",
-      "aprovados": 1,
-      "rejeitados": 0,
-      "pendentes": 0,
-      "propagado": {
-        "em": "2026-12-26T02:33:35",
-        "confirmado_por": "Guilherme, thread \"Finalizar os RFs da Saúde com o gate passando\", 2026-12-26 02:33 UTC"
-      }
     }
   ],
   "auditorias": [

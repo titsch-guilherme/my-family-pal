@@ -1,6 +1,5 @@
 import Foundation
 import Testing
-import MFPNavigation
 import MFPNotifications
 @testable import MFPFeatureWorkouts
 import MFPFeatureWorkoutsFakes
@@ -8,8 +7,7 @@ import MFPTesting
 
 // Avisos fora do app (ADR-0039, RN-SAU-EXECUCAO-005): Live Activity com a série e o descanso, aviso local 3 s antes do
 // fim do descanso com o som de contagem, cancelado quando o descanso acaba ou a sessão termina.
-// Serializado: o som da conta (RestSoundInUse) é do app inteiro e o teste do RF-SAU-EXECUCAO-014 o troca.
-@Suite(.serialized) struct LiveActivityRestAlertsTests {
+@Suite struct LiveActivityRestAlertsTests {
     func resting() async throws -> (World, WorkoutSession) {
         let w = await World()
         var s = try await w.start("w-pull1")
@@ -39,39 +37,6 @@ import MFPTesting
         #expect(alert.title == s.workoutName)
         #expect(alert.body == "Descanso acabou: série 2 de \(glance.exerciseName)")
         #expect(abs(alert.fireAt.timeIntervalSince(ends) + LiveActivityRestAlerts.lead) < 0.01)
-    }
-
-    @Test("[RF-SAU-EXECUCAO-014] C01 Som padrão: o aviso toca o Clássico; com o Grave escolhido, o Grave")
-    func accountSound() async throws {
-        let (w, s) = try await resting()
-        let clock = w.clock
-        defer { RestSoundInUse.shared.set(.classic) }
-        for (sound, file) in [(MFPNavigation.RestSound.classic, "rest-countdown.wav"), (.low, "rest-countdown-grave.wav")] {
-            RestSoundInUse.shared.set(sound)
-            let notifier = RecordingNotifier()
-            await LiveActivityRestAlerts(notifier: notifier, presenter: RecordingActivityPresenter(), now: { clock.now }).sessionChanged(s, language: .ptBR)
-            let alert = try #require(await notifier.scheduled.first { $0.id == LiveActivityRestAlerts.restAlertId })
-            #expect(alert.sound == file)
-        }
-    }
-
-    @Test("[RF-SAU-EXECUCAO-014] C04 Som desligado na execução: com o Grave escolhido, o aviso fica mudo e vibra")
-    func soundOff() async throws {
-        let (w, s) = try await resting()
-        let clock = w.clock, key = "test.rest-sound.\(UUID().uuidString)"
-        defer { RestSoundInUse.shared.set(.classic); UserDefaults.standard.removeObject(forKey: key) }
-        RestSoundInUse.shared.set(.low)
-        let notifier = RecordingNotifier()
-        let alerts = LiveActivityRestAlerts(notifier: notifier, presenter: RecordingActivityPresenter(), now: { clock.now }, soundOffKey: key)
-        #expect(await alerts.soundOn())
-        await alerts.setSound(false)
-        await alerts.sessionChanged(s, language: .ptBR)
-        // Um arquivo mudo, e não "sem som": sem som o iOS não vibra.
-        #expect(await notifier.scheduled.last?.sound == LiveActivityRestAlerts.silent)
-        #expect(!RestCues.plays(remaining: 3, soundOn: await alerts.soundOn()))
-        await alerts.setSound(true)
-        await alerts.sessionChanged(s, language: .ptBR)
-        #expect(await notifier.scheduled.last?.sound == "rest-countdown-grave.wav")
     }
 
     @Test("[RF-SAU-EXECUCAO-004] C02 Pular o descanso cancela o aviso")

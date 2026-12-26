@@ -299,6 +299,22 @@ Cenário: Trocar com séries já feitas
   E a "Prancha" entra logo depois, com as 2 séries que faltam e o alvo em segundos
   E vale o mesmo quando os dois exercícios são por repetições, ou os dois por tempo
   E, sem nenhuma série feita, a "Prancha" só toma o lugar do "Abdominal supra"
+
+Cenário: Trocar com todas as séries feitas
+  Dado que o usuário fez as 3 séries do "Abdominal supra"
+  Quando troca por "Prancha"
+  Então o "Abdominal supra" fica na sessão com as 3 séries feitas
+  E a "Prancha" entra logo depois, com 1 série por fazer
+
+Cenário: Voltar ao exercício trocado
+  Dado que o usuário fez 1 de 3 séries do "Abdominal supra" e trocou por "Prancha"
+  Quando, sem nenhuma série feita na "Prancha", troca de volta por "Abdominal supra"
+  Então a sessão mostra um só "Abdominal supra", com a série feita e as 2 que faltam
+
+Cenário: Exercício trocado que ficou na sessão
+  Dado que o "Abdominal supra" ficou na sessão com a série feita, num superset, e a "Prancha" entrou no lugar dele
+  Então ele não oferece "Adicionar série", "Pular exercício" nem "Trocar"
+  E quem faz parte do superset é a "Prancha": o "Abdominal supra" não conta no limite de 4 exercícios nem na soma do descanso
 ```
 
 **Casos de teste**
@@ -314,6 +330,9 @@ Cenário: Trocar com séries já feitas
 | C07 Mudar o superset na sessão | and, ios, web | and, ios, web | and, ios, web | and, ios, web |
 | C08 Ver o detalhe do exercício | — | and, ios, web | — | and, ios, web |
 | C09 Trocar com séries já feitas | and, ios, web | and, ios, web | — | and, ios, web |
+| C10 Trocar com todas as séries feitas | and, ios, web | — | — | — |
+| C11 Voltar ao exercício trocado | and, ios, web | — | — | and, ios, web |
+| C12 Exercício trocado que ficou na sessão | and, ios, web | and, ios, web | — | — |
 
 ### RF-SAU-EXECUCAO-006 — Anotações da sessão
 

@@ -540,10 +540,13 @@ struct DateFieldRow: View {
             }
             .contentShape(.rect)
             .onTapGesture { picking.toggle() }
-            .accessibilityElement(children: .combine)
+            // Its own element, never combined from the children: an empty field without the glyph has nothing to combine and
+            // would vanish from VoiceOver (DIV-253).
+            .accessibilityElement(children: .ignore)
             .accessibilityLabel(label)
             .accessibilityValue(String(value.characters))
             .accessibilityAddTraits(.isButton)
+            .accessibilityAction { picking.toggle() }
             if picking {
                 DatePicker("", selection: Binding(get: { (day ?? initial ?? today ?? Day(Date())).date }, set: { day = Day($0, timeZone: TimeZone(identifier: "UTC")!) }),
                            in: Date.distantPast...(latest?.date ?? Date.distantFuture), displayedComponents: .date)

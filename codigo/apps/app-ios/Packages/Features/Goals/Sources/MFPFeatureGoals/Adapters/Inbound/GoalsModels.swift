@@ -157,8 +157,13 @@ public final class GoalsListModel: GoalsActionModel {
 
     public var goals: [Goal] { data?.goals(status) ?? [] }
 
+    /// Medidas never shows the list, so it never loads it: the actions of a goal opened from there run on what that screen
+    /// has read, and "Você atingiu o alvo" stays for Objetivos to offer (DIV-2110).
+    func act(on data: MemberHealth) { offScreen = true; state = .ready(data) }
+    @ObservationIgnored private var offScreen = false
+
     override func didLoad(_ data: MemberHealth) {
-        if reachedPrompt == nil, let g = data.goals(.active).first(where: { $0.targetReached && !session.promptedGoals.contains($0.goalId) }) {
+        if !offScreen, reachedPrompt == nil, let g = data.goals(.active).first(where: { $0.targetReached && !session.promptedGoals.contains($0.goalId) }) {
             session.promptedGoals.insert(g.goalId)
             reachedPrompt = g
         }
@@ -211,8 +216,11 @@ public final class GoalFormModel: GoalsActionModel {
     public var performanceUnit = ""
     public var measureQuery = ""
     public var showAllMeasures = false
-    public var initialText = ""
-    public var targetText = ""
+    public var initialText = "" { didSet { if initialText != oldValue { targetRefused = false } } }
+    public var targetText = "" { didSet { if targetText != oldValue { targetRefused = false } } }
+    /// The target was refused for being equal to the starting value: the field says why until one of them changes
+    /// (RF-SAU-OBJETIVO-002 C04).
+    public private(set) var targetRefused = false
     public var deadline: Day?
     public var title = ""
     /// A pessoa mexeu no nome: o app para de sugerir.
@@ -279,22 +287,44 @@ public final class GoalFormModel: GoalsActionModel {
         switch step {
         case .type: type != nil
         case .measure: measure != nil && (type != .performance || !unit.isEmpty)
-        case .values: valuesValid
+        // A target equal to the start keeps the button on: tapping it says why it is refused.
+        case .values: valuesValid || (targetEqualsInitial && othersValid)
         }
     }
 
     public var targetEqualsInitial: Bool { initialValue != nil && initialValue == targetValue }
 
-    public var valuesValid: Bool {
-        GoalRules.isValidValue(initialValue) && GoalRules.isValidValue(targetValue) && !targetEqualsInitial
+    /// The deadline has to be after today: the field says so as soon as it is chosen.
+    public var deadlinePast: Bool { deadline.map { d in data.map { d <= $0.today } ?? false } ?? false }
+
+    public var valuesValid: Bool { othersValid && !targetEqualsInitial }
+
+    private var othersValid: Bool {
+        GoalRules.isValidValue(initialValue) && GoalRules.isValidValue(targetValue)
             && !GoalRules.normalize(title).isEmpty && GoalRules.normalize(title).count <= GoalRules.titleMaxLength
-            && (deadline.map { d in data.map { d > $0.today } ?? true } ?? true)
+            && !deadlinePast
     }
 
     public func next() {
         guard canContinue, let s = Step(rawValue: step.rawValue + 1) else { return }
-        if s == .values, editing == nil, initialText.isEmpty, let m = measure, let l = latest(m) { initialText = GoalsFormat.number(GoalsFormat.shown(l.value, l.unit, m), minDecimals: m.measureId == nil ? 0 : 1) }
         step = s
+        if s == .values { suggestInitial() }
+    }
+
+    /// "Criar objetivo de peso" opens straight on the values, before the entries are read: the suggestion comes with the
+    /// first read (RF-SAU-PROGRESSO-005 C02), and only then, so it never comes back over what the person cleared.
+    @ObservationIgnored private var suggestedOnLoad = false
+
+    override func didLoad(_ data: MemberHealth) {
+        guard !suggestedOnLoad else { return }
+        suggestedOnLoad = true
+        if step == .values { suggestInitial() }
+    }
+
+    /// The starting value suggested: the latest entry of the measure (RN-SAU-PROGRESSO-008).
+    private func suggestInitial() {
+        guard editing == nil, initialText.isEmpty, let m = measure, let l = latest(m) else { return }
+        initialText = GoalsFormat.number(GoalsFormat.shown(l.value, l.unit, m), minDecimals: m.measureId == nil ? 0 : 1)
     }
 
     public func back() -> Bool {
@@ -307,6 +337,7 @@ public final class GoalFormModel: GoalsActionModel {
     public var needsHealthNotice: Bool { data?.member.kind == .dependent && !healthNoticeAccepted }
 
     public func save() async -> Bool {
+        if targetEqualsInitial { targetRefused = true; return false }
         if let g = editing {
             let change = GoalChange(targetValue: targetValue != g.targetValue ? targetValue : nil,
                                     deadline: deadline != g.deadline ? .some(deadline) : nil,
@@ -382,6 +413,9 @@ public final class ProgressModel: GoalsActionModel {
     }
     public var unit: String { goal?.unit ?? history.first?.unit ?? measure?.measureId.flatMap { useCases.catalog.measure($0)?.unit } ?? "" }
 
+    /// A measure page before the first entry.
+    public var emptyMeasure: Bool { if case .measure = subject { history.isEmpty } else { false } }
+
     public var history: [ProgressEntry] {
         guard let d = data else { return [] }
         if let g = goal { return d.history(of: g) }
@@ -392,8 +426,8 @@ public final class ProgressModel: GoalsActionModel {
     public var chartPoints: [ProgressEntry] { data.map { ProgressRules.chartPoints(history, period: period, today: $0.today) } ?? [] }
     public var current: ProgressEntry? { ProgressRules.current(history) }
     public var initialEntry: ProgressEntry? { history.first { $0.isGoalInitial } }
-    /// Sem objetivo ativo da medida: sugere criar.
-    public var suggestsGoal: Bool { goal == nil && !suggestionDismissed && (measure.map { data?.activeGoals(for: $0).isEmpty ?? false } ?? false) }
+    /// Medida com registro e sem objetivo ativo: sugere criar (RF-SAU-PROGRESSO-005 C01).
+    public var suggestsGoal: Bool { goal == nil && !history.isEmpty && !suggestionDismissed && (measure.map { data?.activeGoals(for: $0).isEmpty ?? false } ?? false) }
 
     public func openNew() {
         guard let d = data else { return }
@@ -456,10 +490,13 @@ public final class AssessmentModel: GoalsActionModel {
 
     public var step: Step = .chooseProtocol
     /// Id do protocolo do catálogo ou `free`.
-    public var choice: String?
+    public var choice: String? { didSet { if choice != oldValue { required = [] } } }
     /// Medidas escolhidas na avaliação livre.
     public var freeMeasures: [String] = []
-    public var texts: [String: String] = [:]
+    public var texts: [String: String] = [:] { didSet { if texts != oldValue { required = [] } } }
+    /// Measures of the protocol found blank when saving: marked as required, with "Salvar como avaliação livre" offered,
+    /// until something changes (RF-SAU-PROGRESSO-007 C04).
+    public private(set) var required: Set<String> = []
     public var date: Day = Day(2000, 1, 1)
     /// "Before calculating" step: sex and date of birth, filled from the health profile (C03) or entered (C02).
     public var sex: Sex?
@@ -480,7 +517,7 @@ public final class AssessmentModel: GoalsActionModel {
     public var catalog: MeasureCatalog { useCases.catalog }
 
     /// Protocolos oferecidos: 3 dobras do sexo do perfil (ou o masculino), 7 dobras e circunferências; dependente
-    /// não tem as de dobras com estimativa, mas pode registrar as medidas.
+    /// registra as mesmas medidas, sem a estimativa (RF-SAU-PROGRESSO-008 C04).
     public var protocolId: String? {
         guard let c = choice, c != Self.free else { return nil }
         if c == MeasureCatalog.jp3Male || c == MeasureCatalog.jp3Female {
@@ -556,6 +593,14 @@ public final class AssessmentModel: GoalsActionModel {
     public func saveAsFree() {
         freeMeasures = measureIds.filter { values[$0] != nil }
         choice = Self.free
+    }
+
+    /// "Salvar avaliação": marks the blank measures of the protocol, or goes on. True when it is time to confirm.
+    public func requestSave() -> Bool {
+        guard onlyMissing else { return proceed() }
+        required = Set(issues.compactMap { if case .missing(let id) = $0 { id } else { nil } })
+        showMore = true  // a required measure never stays behind "Mais N medidas"
+        return false
     }
 
     /// Salvar a partir das medidas: pede sexo e idade antes, se faltar.

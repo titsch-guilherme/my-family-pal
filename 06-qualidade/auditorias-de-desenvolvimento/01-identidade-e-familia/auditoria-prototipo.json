@@ -1,7 +1,7 @@
 {
   "modulo": "01-identidade-e-familia",
-  "sha": "7f29a5b15",
-  "gerado_em": "2026-12-26T02:47:42",
+  "sha": "c1bf943f3",
+  "gerado_em": "2026-12-25T06:35:03",
   "tamanhos": [
     "compact",
     "medium",
@@ -448,7 +448,7 @@
     "Preferencias": {
       "prototipo": "05-design/telas/3-aprovado/identidade-e-familia/Preferencias/Preferencias.dc.html",
       "etapa": "3-aprovado",
-      "hash": "aba89e33aac1370d",
+      "hash": "418663da94a411b4",
       "estados": [
         "adulto",
         "iphone",
@@ -456,16 +456,15 @@
         "idioma",
         "unidades",
         "unidadesGranular",
-        "somDescanso",
         "treinos",
         "treinosErro"
       ],
-      "renderizacoes": 36,
+      "renderizacoes": 32,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 59,
+        "catalogo": 53,
         "dado": 0,
         "fora": 0
       },
@@ -541,8 +540,8 @@
   },
   "resumo": {
     "telas": 21,
-    "estados": 162,
-    "renderizacoes": 648,
+    "estados": 161,
+    "renderizacoes": 644,
     "bloqueios": 0,
     "aceitos": 1,
     "por_checagem": {
@@ -553,7 +552,7 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 778,
+      "catalogo": 772,
       "dado": 39,
       "fora": 0
     }

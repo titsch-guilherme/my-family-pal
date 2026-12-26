@@ -341,15 +341,6 @@
       "para": "594410d15a44acd5"
     },
     {
-      "item": "TELA:NavegacaoPrincipal",
-      "classe": "decisao",
-      "ref": "DEC-1021",
-      "em": "2026-12-24T16:14:18",
-      "sha": "e0f470816",
-      "de": "ac513d4c61af2479",
-      "para": "0c1053d92ff36da2"
-    },
-    {
       "item": "TEXTO:shell.loadingModule",
       "classe": "mecanica",
       "ref": "DIV-1602",
@@ -582,6 +573,15 @@
       "sha": "8c463ea81",
       "de": "071e0c60b326f382",
       "para": "5cfd9c4817bc2e73"
+    },
+    {
+      "item": "TELA:NavegacaoPrincipal",
+      "classe": "mecanica",
+      "ref": "DIV-524",
+      "em": "2026-12-26T03:18:10",
+      "sha": "a7fc5fe9c7",
+      "de": "ac513d4c61af2479",
+      "para": "0c1053d92ff36da2"
     }
   ]
 }

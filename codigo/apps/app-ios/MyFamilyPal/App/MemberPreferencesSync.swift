@@ -24,11 +24,10 @@ struct HTTPPreferencesBackend: PreferencesBackend {
         let firstStepsDismissed: Timed<Bool>?
         let language: Timed<AppLanguage?>?
         let units: Timed<UnitChoice?>?
-        let restSound: Timed<RestSound?>?
         let notices: [NoticeChange]?
         init(_ u: PreferencesUpdate) {
             navigationOrder = u.navigationOrder; homeShortcuts = u.homeShortcuts
-            firstStepsDismissed = u.firstStepsDismissed; language = u.language; units = u.units; restSound = u.restSound
+            firstStepsDismissed = u.firstStepsDismissed; language = u.language; units = u.units
             notices = u.notices.isEmpty ? nil : u.notices
         }
     }

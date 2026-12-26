@@ -1671,7 +1671,7 @@ MODULOS_PLAT = {"web": "codigo/apps/web-app/modules/{m}", "and": "codigo/apps/ap
 
 
 def git(*args: str) -> str:
-    return subprocess.run(["git", *args], cwd=R, capture_output=True, encoding="utf-8", errors="replace").stdout
+    return subprocess.run(["git", *args], cwd=R, capture_output=True, text=True).stdout
 
 
 def pastas_comp(cfg: dict) -> dict[str, set[str]]:
@@ -1970,7 +1970,8 @@ def areas_da_suite(s: dict) -> set[str] | None:
     """Pastas do repositório que a suíte testa, lidas do comando dela; None quando ela roda a pasta inteira.
 
     Gradle: `:feature:foods:testDebugUnitTest` testa `feature/foods`; tarefa sem módulo (`testDebugUnitTest`) roda todos.
-    `snapshots.sh` do iOS: os pacotes de `MFP_SNAPSHOT_PACKAGES` ou, sem a variável, os do padrão do script.
+    `snapshots.sh` do iOS: os pacotes de `MFP_SNAPSHOT_PACKAGES` ou, sem a variável, os do padrão do script. `Core` é
+    `Packages/Core`, cujos testes com UIKit só rodam no simulador.
     """
     cmd, raiz = s.get("comando", ""), s["pasta"].rstrip("/")
     if "gradlew" in cmd:
@@ -1984,7 +1985,8 @@ def areas_da_suite(s: dict) -> set[str] | None:
             or re.search(padrao, rr.ler(f"{raiz}/scripts/snapshots.sh"))
         if m:
             return {f"{raiz}/{x}" for pac in m.group(1).split()
-                    for x in (("MyFamilyPal", "MyFamilyPalMock", "MyFamilyPalMockTests") if pac == "App" else (f"Packages/Features/{pac}",))}
+                    for x in (("MyFamilyPal", "MyFamilyPalMock", "MyFamilyPalMockTests") if pac == "App"
+                              else ("Packages/Core",) if pac == "Core" else (f"Packages/Features/{pac}",))}
     return None
 
 
@@ -2479,10 +2481,9 @@ def pre_voo(mod: str, ctx: dict) -> tuple[dict, dict]:
                     grupos["roteiro"].append(f"{rid}: sem item no roteiro para a tela {t} em {ROTULO_PLAT[p]} "
                                              f"(acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)")
 
-        # 2. O RF cita uma tela que não cita o RF de volta? (Tela de outro módulo que lista o RF conta: `telas_externas`.)
-        externas = {x["nome"] for x in ctx["inv"].get("telas_externas", {}).get(rid, [])}
+        # 2. O RF cita uma tela que não cita o RF de volta?
         for t in sorted(todas_telas):
-            if t not in telas and t not in externas and re.search(r"`" + re.escape(t) + r"`", hist):
+            if t not in telas and re.search(r"`" + re.escape(t) + r"`", hist):
                 grupos["tela_nao_cita"].append(f"{rid}: a história cita a tela `{t}`, mas o README da tela não lista o RF em \"Requisitos\"")
 
         # 3. Textos citados nos cenários: estão no catálogo? aparecem no protótipo das telas do RF?

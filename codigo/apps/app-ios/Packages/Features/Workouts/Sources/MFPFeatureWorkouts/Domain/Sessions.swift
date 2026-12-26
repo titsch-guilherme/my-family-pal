@@ -121,7 +121,8 @@ public struct WorkoutSession: Sendable, Equatable, Identifiable, Codable {
     public var isFree: Bool { workoutId == nil }
     public var current: SessionExercise? { exercises.indices.contains(currentIndex) ? exercises[currentIndex] : nil }
     public var doneSets: Int { exercises.reduce(0) { $0 + $1.doneCount } }
-    public var totalSets: Int { exercises.filter { !$0.skipped }.reduce(0) { $0 + $1.sets.count } }
+    /// De um exercício pulado contam só as séries feitas: o total nunca fica abaixo das feitas.
+    public var totalSets: Int { exercises.reduce(0) { $0 + ($1.skipped ? $1.doneCount : $1.sets.count) } }
     public var canSave: Bool { doneSets > 0 }
     public var recordCount: Int { exercises.reduce(0) { $0 + $1.sets.filter(\.record).count } }
 }
@@ -188,6 +189,8 @@ public enum SessionRules {
             }
         }
         s.exercises[e].sets[i].done = true
+        // Fazer uma série de um exercício pulado o traz de volta.
+        s.exercises[e].skipped = false
         s.exercises[e].sets[i].completedAt = s.exercises[e].sets[i].completedAt ?? now
         recomputeRecords(&s, exercise: e)
         s.lastActivityAt = now
@@ -332,9 +335,10 @@ public enum SessionRules {
         s.exercises[e].sets.insert(removed, at: min(i, s.exercises[e].sets.count))
     }
 
-    /// Ir para outro exercício pelo segmento da barra (o que estava em andamento fica guardado).
+    /// Ir para outro exercício pelo segmento da barra (o que estava em andamento fica guardado). Passar por um pulado não
+    /// tira a marca dele (RF-SAU-EXECUCAO-005 C04).
     public static func go(_ s: inout WorkoutSession, to index: Int) {
-        if s.exercises.indices.contains(index) { s.currentIndex = index; s.exercises[index].skipped = false }
+        if s.exercises.indices.contains(index) { s.currentIndex = index }
     }
 
     /// O exercício tem um seguinte, e o superset dos dois fica com no máximo 4 (RN-SAU-TREINO-013).
@@ -378,18 +382,39 @@ public enum SessionRules {
         s.rest = nil
     }
 
-    /// Trocar só hoje (RN-SAU-EXECUCAO-006): a sessão segue com o equivalente, o treino não muda.
+    /// Trocar só hoje (RN-SAU-EXECUCAO-006): a sessão segue com o equivalente, o treino não muda, e as séries já feitas ficam.
+    /// Entre repetição e tempo, nada passa para o novo: o serviço recusa o treino inteiro com uma série feita sem o valor que
+    /// o tipo de registro pede. As séries recomeçam por fazer, com o valor da última sessão ou o padrão (DIV-1584).
     public static func swap(_ s: inout WorkoutSession, to exercise: Exercise, history: [ExerciseHistoryEntry]?) {
         guard var ex = s.current else { return }
         let original = ex.swappedFrom ?? ex.exercise
-        let item = WorkoutRules.swap(WorkoutItem(id: ex.id, exercise: ex.exercise, sets: ex.sets.map(\.target), restSeconds: ex.restSeconds,
+        let sameKind = ex.exercise.logType.hasDuration == exercise.logType.hasDuration
+        var item = WorkoutRules.swap(WorkoutItem(id: ex.id, exercise: ex.exercise, sets: ex.sets.map(\.target), restSeconds: ex.restSeconds,
                                                  supersetId: ex.supersetId), to: exercise)
+        if !sameKind, let target = WorkoutRules.newSessionItem(id: ex.id, exercise: exercise).sets.first {
+            let last = history?.max { $0.date < $1.date }?.sets
+            item.sets = ex.sets.indices.map { i in
+                let known = last.flatMap { $0.indices.contains(i) ? $0[i] : $0.last }
+                return exercise.logType.hasDuration ? SetTarget(durationSeconds: known?.durationSeconds ?? target.durationSeconds)
+                    : SetTarget(reps: known?.reps ?? target.reps)
+            }
+        }
         var swapped = sessionExercise(id: ex.id, item: item, history: history ?? [])
         if history == nil { swapped.historyRead = false }
-        swapped.swappedFrom = original.id == exercise.id ? nil : original
+        // O que entrou hoje continua "adicionado hoje": não havia outro no treino para dizer de onde veio.
+        swapped.addedToday = ex.addedToday
+        swapped.swappedFrom = ex.addedToday || original.id == exercise.id ? nil : original
         swapped.note = ex.note
+        swapped.restChanged = ex.restChanged
+        // Do que foi feito vai só o registro: o alvo é o do novo, e o recorde sai do histórico dele.
+        for i in ex.sets.indices where sameKind && ex.sets[i].done && swapped.sets.indices.contains(i) {
+            swapped.sets[i].value = ex.sets[i].value
+            swapped.sets[i].done = true
+            swapped.sets[i].completedAt = ex.sets[i].completedAt
+        }
         ex = swapped
         s.exercises[s.currentIndex] = ex
+        recomputeRecords(&s, exercise: s.currentIndex)
     }
 
     /// Adicionar exercício na hora: entra depois do atual, com 3 séries (RF-SAU-EXECUCAO-005 C03).
@@ -538,8 +563,6 @@ public struct SessionGlance: Sendable, Equatable, Codable {
 public enum RestCues {
     /// Três pulsos nos últimos 3 segundos (RN-SAU-EXECUCAO-005), com 1 s de intervalo.
     public static func pulse(remaining: Int) -> Bool { (1...3).contains(remaining) }
-    /// O som de 4 s começa a 3 s do fim; desligado no menu da execução, nada toca (a vibração do fim continua).
-    public static func plays(remaining: Int, soundOn: Bool) -> Bool { soundOn && remaining == 3 }
     /// O descanso acabou agora, com a contagem na tela (não quando a pessoa volta ao app com ele já acabado).
     public static func finished(from old: Int, to new: Int) -> Bool { new == 0 && pulse(remaining: old) }
 }

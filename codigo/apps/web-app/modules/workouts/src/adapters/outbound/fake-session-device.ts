@@ -1,12 +1,10 @@
-// In-memory SessionDevice for the fake mode and the tests: records notices, sound pulses and final tones.
+// In-memory SessionDevice for the fake mode and the tests: records notices and sound pulses.
 
-import type { NoticePermission, RestSoundKind, SessionDevice } from '../../domain/session-device.ts';
+import type { NoticePermission, SessionDevice } from '../../domain/session-device.ts';
 
 export interface FakeSessionDevice extends SessionDevice {
   readonly notices: string[];
   pulses: number;
-  /** The sound of each pulse and final tone, in order (`classic:pulse`, `low:final`). */
-  readonly sounds: string[];
   permission: NoticePermission;
   asked: boolean;
   reducedMotion: boolean;
@@ -17,7 +15,6 @@ export function createFakeSessionDevice(permission: NoticePermission = 'default'
   const device: FakeSessionDevice = {
     notices: [],
     pulses: 0,
-    sounds: [],
     permission,
     asked: false,
     reducedMotion: false,
@@ -32,13 +29,8 @@ export function createFakeSessionDevice(permission: NoticePermission = 'default'
     notify(text) {
       if (device.permission === 'granted') device.notices.push(text);
     },
-    pulse(sound: RestSoundKind) {
-      if (!device.sound) return;
-      device.pulses++;
-      device.sounds.push(`${sound}:pulse`);
-    },
-    restComplete(sound: RestSoundKind) {
-      if (device.sound) device.sounds.push(`${sound}:final`);
+    pulse() {
+      if (device.sound) device.pulses++;
     },
     soundOn: () => device.sound,
     setSound(on) {

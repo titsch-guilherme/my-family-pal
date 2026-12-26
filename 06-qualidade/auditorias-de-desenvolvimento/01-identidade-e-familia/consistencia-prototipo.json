@@ -1,8 +1,8 @@
 {
   "modulo": "01-identidade-e-familia",
-  "sha": "7f29a5b15",
-  "base": "38cbd33448f321c0fe9652d9dbe150687254b837",
-  "gerado_em": "2026-12-25T21:47:30",
+  "sha": "a7fc5fe9c7",
+  "base": "e2c1df03e2efff6695a8c9a63d5d1246b3c3b71c",
+  "gerado_em": "2026-12-26T03:22:17",
   "telas": {
     "AceitarConvite": {
       "hash": "2afdb0cd774a4d9c",
@@ -624,22 +624,22 @@
       },
       "mudou": {
         "adulto": [
-          "large",
           "compact",
+          "large",
           "medium",
           "expanded"
         ],
         "iphone": [
-          "compact",
           "medium",
-          "large",
-          "expanded"
+          "compact",
+          "expanded",
+          "large"
         ],
         "dependente": [
-          "large",
-          "compact",
           "medium",
-          "expanded"
+          "compact",
+          "expanded",
+          "large"
         ],
         "idioma": [
           "compact",
@@ -654,9 +654,9 @@
           "large"
         ],
         "unidadesGranular": [
+          "compact",
           "medium",
           "expanded",
-          "compact",
           "large"
         ],
         "treinos": [

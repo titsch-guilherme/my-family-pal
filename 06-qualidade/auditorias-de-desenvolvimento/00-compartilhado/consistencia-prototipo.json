@@ -1,8 +1,8 @@
 {
   "modulo": "00-compartilhado",
-  "sha": "0def37dc3",
-  "base": "origin/main",
-  "gerado_em": "2026-12-24T22:34:08",
+  "sha": "a7fc5fe9c7",
+  "base": "e2c1df03e2efff6695a8c9a63d5d1246b3c3b71c",
+  "gerado_em": "2026-12-26T03:21:34",
   "telas": {
     "DadosEConexao": {
       "hash": "025b2951c1eb445e",
@@ -74,8 +74,8 @@
         "perfilPreferencias": [
           "compact",
           "medium",
-          "large",
-          "expanded"
+          "expanded",
+          "large"
         ]
       }
     },

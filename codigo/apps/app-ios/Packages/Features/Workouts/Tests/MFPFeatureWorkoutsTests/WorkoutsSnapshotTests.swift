@@ -1,5 +1,4 @@
 #if canImport(UIKit)
-import AVFAudio
 import Foundation
 import MFPDesignSystem
 import SnapshotTesting
@@ -20,18 +19,6 @@ import UIKit
     init() {
         T.portuguese = true
         Fmt.timeZone = FakeWorkoutsGateway.calendar.timeZone
-    }
-
-    /// Não é captura: está aqui porque a sessão de áudio só existe no iOS, e esta é a suíte que roda no simulador.
-    @Test("[RF-SAU-EXECUCAO-004] C11 Som com o aparelho no silencioso: toca no volume de mídia, por cima da música")
-    func somNoSilencioso() throws {
-        let raiz = (1...9).reduce(URL(filePath: #filePath)) { u, _ in u.deletingLastPathComponent() }
-        let sons = try #require(Bundle(url: raiz.appending(path: "05-design/design-system/sons")))
-        #expect(MfpRestSoundPlayer.play(fileName: "rest-countdown.wav", bundle: sons))
-        // `.playback` ignora a chave de silencioso; `.mixWithOthers` deixa a música de outro app tocando.
-        let audio = AVAudioSession.sharedInstance()
-        #expect(audio.category == .playback)
-        #expect(audio.categoryOptions.contains([.mixWithOthers, .duckOthers]))
     }
 
     // MARK: Montagem
@@ -642,6 +629,37 @@ import UIKit
         // O estado mostra o momento depois de marcar "Salvar como treino novo" (padrão desmarcado).
         m.updateWorkout = true
         try await gravarResumo("resumo-treino-livre", m)
+    }
+
+    /// Not a capture: the clock is read again every second on the real screen, which the model tests do not see (DIV-527).
+    @Test("[RF-SAU-EXECUCAO-004] C09 Pausar o descanso, o relógio do treino segue na tela")
+    func clockKeepsMovingOnScreen() async throws {
+        let w = await World()
+        var s = try await w.start("w-pull1")
+        _ = SessionRules.logSet(&s, exercise: 0, set: 0, value: nil, at: w.clock.now)
+        let f = flow(w)
+        f.session = s; f.stack = [.session]
+        let m = SessionModel(useCases: w.uc, flow: f)
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+        window.rootViewController = UIHostingController(rootView: SessionView(model: m, onExit: {}, onLibrary: { _ in }, onHistory: { _ in }, onDiscarded: {}))
+        window.isHidden = false
+        defer { window.isHidden = true }
+        // The top bar only: the workout name and its clock.
+        func topBar() -> Data? {
+            UIGraphicsImageRenderer(size: CGSize(width: 390, height: 120)).image { window.layer.render(in: $0.cgContext) }.pngData()
+        }
+        try await Task.sleep(for: .seconds(1.5))
+        m.toggleRest()
+        #expect(m.session?.rest?.isPaused == true)
+        try await Task.sleep(for: .seconds(1.5))
+        var last = topBar()
+        for second in 1...4 {
+            w.clock.advance(1)
+            try await Task.sleep(for: .seconds(1.5))
+            let now = topBar()
+            #expect(now != last, "o relógio parou na tela na leitura \(second)")
+            last = now
+        }
     }
 
     @Test("[RF-SAU-EXECUCAO-007][RF-SAU-EXECUCAO-008] resumo-treino-sem-recorde")

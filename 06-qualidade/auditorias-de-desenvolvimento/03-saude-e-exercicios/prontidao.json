@@ -1,42 +1,33 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "sha": "7f29a5b15",
-  "data": "2026-12-25T21:45:49",
+  "sha": "d377295c",
+  "data": "2026-12-24T11:33:39",
   "pronto": false,
-  "bloqueios": 20,
+  "bloqueios": 18,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
       "bloqueios": [
-        "1 RF(s) não prontos: RF-SAU-EXECUCAO-014",
-        "6 tela(s) ou fluxo(s) aprovados antes de uma mudança do RF (/sincronizar-prototipo), ex.: saude-e-exercicios/01-montar-plano × RF-SAU-EXERCICIO-001; saude-e-exercicios/01-montar-plano × RF-SAU-EXERCICIO-002; saude-e-exercicios/01-montar-plano × RF-SAU-EXERCICIO-003"
+        "4 RF(s) não prontos: RF-SAU-EXERCICIO-007, RF-SAU-EXECUCAO-013, RF-SAU-EXECUCAO-015, RF-SAU-PROGRESSO-009",
+        "6 tela(s) ou fluxo(s) aprovados antes de uma mudança do RF (/sincronizar-prototipo), ex.: saude-e-exercicios/ResumoTreino × RF-SAU-TREINO-007; saude-e-exercicios/01-montar-plano × RF-SAU-EXERCICIO-001; saude-e-exercicios/01-montar-plano × RF-SAU-EXERCICIO-002"
       ],
       "avisos": [],
-      "resumo": "58 de 59 RFs prontos"
+      "resumo": "53 de 57 RFs prontos"
     },
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
-      "bloqueios": [
-        "a auditoria do protótipo é anterior ao protótipo atual de: ExecucaoTreino, Objetivos, ResumoTreino (rode de novo)"
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": "528 renderizações em 7 telas"
     },
     {
       "chave": "consistencia",
       "titulo": "Protótipos: consistência entre tamanhos, estados e telas da capacidade",
-      "bloqueios": [
-        "a consistência dos protótipos é anterior ao protótipo atual de: ExecucaoTreino (rode de novo)"
-      ],
-      "avisos": [
-        "ExecucaoTreino [parcial] `mfp-icon-button` \"Trocar exercício\": largura/posição/fonte (1, 13, 16) → (1, 13, 13) (vigésimos da tela, px) em ExecucaoTreino: naoIniciado@expanded; continua como era em ExecucaoTreino: adicionarNaHora@expanded, contagem@expanded, contagemCorrendo@expanded, contagemFim@expanded, contagemLado@expanded, contagemPausada@expanded (+25)",
-        "ExecucaoTreino [parcial] `mfp-icon-button` \"Trocar exercício\": largura/posição/fonte (1, 15, 16) → (1, 15, 13) (vigésimos da tela, px) em ExecucaoTreino: naoIniciado@large; continua como era em ExecucaoTreino: adicionarNaHora@large, contagem@large, contagemCorrendo@large, contagemFim@large, contagemLado@large, contagemPausada@large (+25)",
-        "ExecucaoTreino [parcial] `mfp-icon-button` \"Trocar exercício\": largura/posição/fonte (1, 9, 16) → (1, 9, 13) (vigésimos da tela, px) em ExecucaoTreino: naoIniciado@medium; continua como era em ExecucaoTreino: adicionarNaHora@medium, contagem@medium, contagemCorrendo@medium, contagemFim@medium, contagemLado@medium, contagemPausada@medium (+25)",
-        "ExecucaoTreino [parcial] `mfp-icon-button` \"Trocar exercício\": largura/posição/fonte (2, 1, 16) → (2, 1, 13) (vigésimos da tela, px) em ExecucaoTreino: naoIniciado@compact; continua como era em ExecucaoTreino: adicionarNaHora@compact, contagem@compact, contagemCorrendo@compact, contagemFim@compact, contagemLado@compact, contagemPausada@compact (+25)"
-      ],
-      "resumo": "544 células em 7 telas"
+      "bloqueios": [],
+      "avisos": [],
+      "resumo": "528 células em 7 telas"
     },
     {
       "chave": "textos",
@@ -58,27 +49,27 @@
       "chave": "matriz",
       "titulo": "Matriz cenário → estado → item do roteiro",
       "bloqueios": [
-        "24 de 261 cenários sem estado declarado no roteiro (`criterios`) nem em `cenarios_sem_estado`, ex.: RF-SAU-EXERCICIO-007 C02 \"Só a família vê\"; RF-SAU-EXERCICIO-007 C06 \"Na execução\"; RF-SAU-TREINO-003 C06 \"Entra no plano por padrão (decidido em 2026-12-15, TRE-06)\"",
-        "2 estado(s) de protótipo sem item no roteiro nem em `estados_sem_captura`, ex.: Objetivos `treinoPausado`, Objetivos `treinoDoTheo`",
-        "RF-SAU-EXERCICIO-007: sem item no roteiro para a tela BibliotecaExercicios em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-SAU-EXERCICIO-007: sem item no roteiro para a tela BibliotecaExercicios em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
+        "13 de 228 cenários sem estado declarado no roteiro (`criterios`) nem em `cenarios_sem_estado`, ex.: RF-SAU-TREINO-003 C06 \"Entra no plano por padrão (decidido em 2026-12-15, TRE-06)\"; RF-SAU-TREINO-003 C08 \"Treino livre\"; RF-SAU-TREINO-017 C02 \"Tirar do plano semanal\"",
+        "7 estado(s) de protótipo sem item no roteiro nem em `estados_sem_captura`, ex.: BibliotecaExercicios `detalheVideo`, BibliotecaExercicios `adicionarVideo`, BibliotecaExercicios `videoInvalido`, Objetivos `treinoEmAndamento`, Objetivos `treinoDescanso`, Objetivos `treinoPausado`",
+        "RF-SAU-TREINO-007: sem item no roteiro para a tela TreinosPlano em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
         "RF-SAU-TREINO-007: sem item no roteiro para a tela TreinosPlano em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
         "RF-SAU-TREINO-017: sem item no roteiro para a tela TreinosPlano em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
         "RF-SAU-TREINO-017: sem item no roteiro para a tela TreinosPlano em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
         "RF-SAU-TREINO-018: sem item no roteiro para a tela TreinosPlano em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
         "RF-SAU-TREINO-018: sem item no roteiro para a tela TreinosPlano em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
         "RF-SAU-TREINO-019: sem item no roteiro para a tela Dependente em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "… e mais 7 tela(s) × plataforma sem item no roteiro"
+        "RF-SAU-TREINO-019: sem item no roteiro para a tela Dependente em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
+        "… e mais 4 tela(s) × plataforma sem item no roteiro"
       ],
       "avisos": [
         "RF-SAU-TREINO-008: cita regras ou requisitos de IDF (telas: TreinosPlano); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-SAU-EXECUCAO-010: cita regras ou requisitos de IDF (telas: ExecucaoTreino); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-SAU-EXECUCAO-013: cita regras ou requisitos de IDF (telas: BibliotecaExercicios, ExecucaoTreino, ResumoTreino, TreinosPlano); se a tela só fecha com esse módulo, registre um adiamento",
-        "RF-SAU-EXECUCAO-014: cita regras ou requisitos de IDF (telas: Preferencias); se a tela só fecha com esse módulo, registre um adiamento",
-        "RF-SAU-EXECUCAO-017: cita regras ou requisitos de IA (telas: ResumoTreino); se a tela só fecha com esse módulo, registre um adiamento",
-        "RF-SAU-OBJETIVO-007: cita regras ou requisitos de IDF (telas: Objetivos, Progresso); se a tela só fecha com esse módulo, registre um adiamento"
+        "RF-SAU-OBJETIVO-007: cita regras ou requisitos de IDF (telas: Objetivos, Progresso); se a tela só fecha com esse módulo, registre um adiamento",
+        "RF-SAU-PROGRESSO-006: cita regras ou requisitos de IDF (telas: Progresso); se a tela só fecha com esse módulo, registre um adiamento",
+        "RF-SAU-PROGRESSO-009: cita regras ou requisitos de IDF (telas: AvaliacaoCorporal, Objetivos, Progresso); se a tela só fecha com esse módulo, registre um adiamento"
       ],
-      "resumo": "237 de 261 cenários ligados a um estado"
+      "resumo": "215 de 228 cenários ligados a um estado"
     },
     {
       "chave": "dados",
@@ -109,7 +100,7 @@
       "titulo": "Nenhuma divergência aberta",
       "bloqueios": [
         "divergência DIV-211 (aberta): `RF-SAU-TREINO-003` C01 e `RF-SAU-EXERCICIO-001` C05: em \"Novo treino\" a pessoa marca os e",
-        "divergência DIV-1584 (aberta): `RF-SAU-EXECUCAO-005` C02 e `RN-SAU-EXECUCAO-006`: a troca na hora vale para a sessão, e o"
+        "divergência DIV-1322 (aberta): `ExecucaoTreino` (estados `contagem*` e `cronometro*`): desenho do exercício por tempo com"
       ],
       "avisos": [],
       "resumo": ""
