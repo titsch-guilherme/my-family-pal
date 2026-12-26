@@ -11069,9 +11069,9 @@
       "tema": "claro",
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17050)",
-      "sha": "54d5dedb8a",
-      "capturado_em": "2026-12-26T03:52:30",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 2632)",
+      "sha": "6666326765",
+      "capturado_em": "2026-12-26T05:20:33",
       "origem": "playwright"
     },
     {
@@ -11129,9 +11129,9 @@
       "tema": "claro",
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17050)",
-      "sha": "54d5dedb8a",
-      "capturado_em": "2026-12-26T03:52:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 2632)",
+      "sha": "6666326765",
+      "capturado_em": "2026-12-26T05:20:43",
       "origem": "playwright"
     },
     {
@@ -11431,9 +11431,9 @@
       "tema": "claro",
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17050)",
-      "sha": "54d5dedb8a",
-      "capturado_em": "2026-12-26T03:52:14",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 2632)",
+      "sha": "6666326765",
+      "capturado_em": "2026-12-26T05:20:24",
       "origem": "playwright"
     },
     {
@@ -11619,9 +11619,9 @@
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17050)",
-      "sha": "54d5dedb8a",
-      "capturado_em": "2026-12-26T03:52:03",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 2632)",
+      "sha": "6666326765",
+      "capturado_em": "2026-12-26T05:20:12",
       "origem": "playwright"
     },
     {
@@ -11672,9 +11672,9 @@
       "tema": "claro",
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 17050)",
-      "sha": "54d5dedb8a",
-      "capturado_em": "2026-12-26T03:52:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 2632)",
+      "sha": "6666326765",
+      "capturado_em": "2026-12-26T05:20:16",
       "origem": "playwright"
     },
     {
@@ -11936,6 +11936,28 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 14693)",
       "sha": "49639eb33",
       "capturado_em": "2026-12-24T21:33:42",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-preferencias-som-descanso-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Preferencias",
+      "estado": "somDescanso",
+      "rfs": [
+        "RF-SAU-EXECUCAO-014"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-014:C01",
+        "RF-SAU-EXECUCAO-014:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
+      "roteiro": "preferencias-som-descanso",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6523)",
+      "sha": "1b9fa150bf",
+      "capturado_em": "2026-12-26T05:27:21",
       "origem": "playwright"
     },
     {

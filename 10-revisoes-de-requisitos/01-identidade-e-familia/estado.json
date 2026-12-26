@@ -130,14 +130,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "51481e50791820ec"
+        },
+        {
+          "rodada": "2026-12-26-r36",
+          "data": "2026-12-26",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0e90a0cfbef9397e"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r33",
-      "data": "2026-12-24",
-      "revisor": "Guilherme",
+      "rodada": "2026-12-26-r36",
+      "data": "2026-12-26",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "51481e50791820ec"
+      "hash": "0e90a0cfbef9397e"
     },
     "RF:RF-IDF-AUTH-001": {
       "tipo": "RF",
@@ -4722,6 +4730,20 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: vale a tela Preferencias aprovada na r31 do 01",
+          "divergencias": [
+            "DIV-524"
+          ],
+          "hash": "3091bac726e4f446",
+          "hash_anterior": "1667ebd07f365214",
+          "feedback": "correção mecânica (DEC-054: vale a tela Preferencias aprovada na r31 do 01); DIV-524"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: destino de texto já aprovado",
           "divergencias": [
             "DIV-2091"
@@ -4764,7 +4786,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f1caacf491c21b5c"
+      "hash": "3091bac726e4f446"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
@@ -8906,6 +8928,20 @@
       "propagado": {
         "em": "2026-12-25T19:00:35",
         "confirmado_por": "Guilherme, thread Levar os produtos de marca a prod, 2026-12-25 18:53 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-26-r36",
+      "gerada_em": "2026-12-26T05:22:12",
+      "itens": 249,
+      "registrada_em": "2026-12-26T05:23:45",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-26T05:23:45",
+        "confirmado_por": "Coordenador, por delegação do Guilherme (mensagem no chat do projeto, 2026-12-26 03:15 UTC); a revisar pelo Guilherme"
       }
     }
   ],
