@@ -8,6 +8,8 @@ const REQUEST = { method: 'POST', path: '/agent/v1/commands/SendMessage', body: 
 function answering(chunks: ReadonlyArray<string | Uint8Array>, after: 'close' | 'error' | 'silence' = 'close', contentType = 'text/event-stream; charset=utf-8') {
   const cancelled = vi.fn();
   const fetchMock = vi.fn<typeof fetch>(async (_url, init) => {
+    // As the real `fetch`: a request whose time is already over is not sent.
+    init?.signal?.throwIfAborted();
     const body = new ReadableStream<Uint8Array>({
       start(controller) {
         for (const chunk of chunks) controller.enqueue(typeof chunk === 'string' ? encoder.encode(chunk) : chunk);
