@@ -251,6 +251,7 @@ public struct SummaryView: View {
                     .buttonStyle(.mfpIcon(.outline))
                     .frame(width: 56, height: 56)
                     .accessibilityLabel(T.summaryDiscardWorkout)
+                    .disabled(!model.canDiscard)
                 MfpButton(T.summarySave, busy: model.busy, large: true) {
                     Task { if await model.requestSave() { onSaved() } }
                 }
@@ -279,7 +280,7 @@ public struct SummaryView: View {
         case .discard?:
             MfpDialog(T.summaryDiscardTitle, actions: [
                 MfpDialogAction(T.commonCancel) { model.dialog = nil },
-                MfpDialogAction(T.commonDiscard, variant: .danger) { Task { await model.discard(); onDiscarded() } },
+                MfpDialogAction(T.commonDiscard, variant: .danger) { Task { if await model.discard() { onDiscarded() } } },
             ], onDismiss: { model.dialog = nil }) {
                 MfpDialogBody(T.summaryDiscardBody(T.workoutsDayN(model.discardDay ?? 1)))
             }

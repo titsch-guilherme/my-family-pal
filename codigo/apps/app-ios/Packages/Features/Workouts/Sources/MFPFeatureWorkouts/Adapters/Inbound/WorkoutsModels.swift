@@ -1019,7 +1019,7 @@ public final class SummaryModel {
     /// "Salvar treino" com séries faltando pergunta antes: "Concluir com 18 de 24 séries?" (RF-SAU-EXECUCAO-007 C03). Devolve
     /// true quando salvou; com a pergunta na tela, false.
     public func requestSave() async -> Bool {
-        if !savedOffline, let s = flow.session, s.canSave, let p = SessionRules.needsCompletionConfirmation(s) {
+        if !busy, !discarding, !savedOffline, let s = flow.session, s.canSave, let p = SessionRules.needsCompletionConfirmation(s) {
             dialog = .incomplete(done: p.done, total: p.total)
             return false
         }
@@ -1038,8 +1038,8 @@ public final class SummaryModel {
     }
 
     public func save() async -> Bool {
-        guard var s = flow.session, !busy else { return false }
-        busy = true; actionError = nil
+        guard var s = flow.session, !busy, !discarding else { return false }
+        busy = true; actionError = nil; dialog = nil
         defer { busy = false }
         SessionRules.setSessionNote(&s, note)
         let options = SaveOptions(updateWorkout: updateWorkout, useTodayLoads: useTodayLoads,
@@ -1073,12 +1073,20 @@ public final class SummaryModel {
         flow.reset()
     }
 
-    public func discard() async {
-        guard let s = flow.session else { return }
-        dialog = nil
+    private var discarding = false
+
+    /// Enquanto o treino é salvo, e depois de salvo (também no aparelho), ele já não pode ser descartado (DIV-2106).
+    public var canDiscard: Bool { flow.session != nil && !busy && !savedOffline && !discarding }
+
+    /// Devolve true quando descartou: um segundo toque não faz a tela sair de novo.
+    public func discard() async -> Bool {
+        guard canDiscard, let s = flow.session else { return false }
+        discarding = true; dialog = nil
+        defer { discarding = false }
         _ = try? await flow.close { await useCases.discard(s) }
         flow.session = nil
         flow.sessionWorkout = nil
         flow.reset()
+        return true
     }
 }
