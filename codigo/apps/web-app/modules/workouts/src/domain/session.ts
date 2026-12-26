@@ -36,6 +36,8 @@ export interface SessionExercise {
   readonly swappedFrom?: { readonly exerciseId: string; readonly exerciseName: string } | null;
   /** Added during the session (RF-SAU-EXECUCAO-005). */
   readonly added?: boolean;
+  /** Swapped after some of its sets: it stays with those alone, right before the one that took its place (C09). */
+  readonly replaced?: boolean;
   /** Sets added or removed during the session (RF-SAU-EXECUCAO-003). */
   readonly setsChanged?: boolean;
   /** Rest changed for the next sets of the session (RF-SAU-EXECUCAO-004). */
@@ -223,27 +225,82 @@ export const applyLoad = (s: ActiveSession, exercise: number, loadKg: number): A
 
 export const skipExercise = (s: ActiveSession, exercise: number): ActiveSession => replaceExercise(withoutTimerOf(s, exercise), exercise, (ex) => ({ ...ex, skipped: true }));
 
+/** Sets still to do of an exercise that starts today: the values of its last session, or the app's own target. */
+const freshSets = (by: Pick<SessionExercise, 'logType' | 'timerMode'>, count: number, last: SessionSet): SessionSet[] =>
+  setsInPlace(by, Array.from({ length: count }, () => ({}))).map((x) =>
+    byDuration(by.logType)
+      ? { durationSeconds: last.durationSeconds ?? x.durationSeconds! }
+      : { reps: last.reps ?? x.reps!, ...(weighted(by) && last.loadKg !== undefined ? { loadKg: last.loadKg } : {}) },
+  );
+
+/** Puts exercises in the place of the ones from `from` on (`taken` of them); what points to a later one follows it, and the rest goes to `current`. */
+function putInPlace(s: ActiveSession, from: number, taken: number, exercises: ReadonlyArray<SessionExercise>, current: number): ActiveSession {
+  const moved = (i: number) => (i < from ? i : i < from + taken ? current : i + exercises.length - taken);
+  return {
+    ...s,
+    current,
+    exercises: [...s.exercises.slice(0, from), ...exercises, ...s.exercises.slice(from + taken)],
+    ...(s.timer ? { timer: { ...s.timer, exercise: moved(s.timer.exercise) } } : {}),
+    ...(s.rest?.exercise !== undefined ? { rest: { ...s.rest, exercise: moved(s.rest.exercise) } } : {}),
+  };
+}
+
 /**
- * Swaps for today only: sets and reps stay, the load is cleared when the equipment changes (RF-SAU-EXECUCAO-005). From
- * repetitions to time, or back, nothing logged fits the new exercise and the service would refuse the whole session: its
- * sets start again, to do, from the last session or the app's own target (DIV-1584). What was added today stays added.
+ * Swaps for today only (RF-SAU-EXECUCAO-005). Without a set done, the new exercise takes the place of the other: its sets
+ * and repetitions stay when both are done the same way, and the load is cleared when the equipment changes. With sets
+ * done, those belong to the exercise that did them: it stays with them alone, and the new one comes right after with the
+ * ones left (C09, RN-SAU-EXECUCAO-006). Swapping back to the one just left puts them together again. What was added today
+ * stays added.
  */
-export function swapExercise(s: ActiveSession, exercise: number, by: Omit<SessionExercise, 'sets' | 'restSeconds'>, last: SessionSet = {}): ActiveSession {
-  return replaceExercise(withoutTimerOf(s, exercise), exercise, (ex) => ({
+export function swapExercise(session: ActiveSession, exercise: number, by: Omit<SessionExercise, 'sets' | 'restSeconds'>, last: SessionSet = {}): ActiveSession {
+  const ex = session.exercises[exercise];
+  if (!ex) return session;
+  const s = withoutTimerOf(session, exercise);
+  const done = ex.sets.filter(isDone);
+  const pending = ex.sets.filter((x) => !isDone(x));
+  const left = s.exercises[exercise - 1];
+  if (left?.replaced && left.exerciseId === by.exerciseId && done.length === 0) {
+    const { replaced: _replaced, ...back } = left;
+    const values = setValues(left.sets[left.sets.length - 1] ?? {});
+    return putInPlace(s, exercise - 1, 2, [{ ...back, sets: [...left.sets, ...pending.map(() => values)] }], exercise - 1);
+  }
+  const from = ex.swappedFrom ?? { exerciseId: ex.exerciseId, exerciseName: ex.exerciseName };
+  const taker = {
     ...by,
-    sets:
-      byDuration(ex.logType) === byDuration(by.logType)
-        ? [
-            ...ex.sets.filter(isDone),
-            ...setsInPlace(by, ex.sets.filter((x) => !isDone(x))).map((x) => setValues({ reps: x.reps, durationSeconds: x.durationSeconds, loadKg: by.equipment === ex.equipment ? x.loadKg : undefined })),
-          ]
-        : setsInPlace(by, ex.sets.map(() => ({}))).map((x) => (byDuration(by.logType) ? { durationSeconds: last.durationSeconds ?? x.durationSeconds! } : { reps: last.reps ?? x.reps! })),
     restSeconds: ex.restSeconds,
     supersetGroup: ex.supersetGroup ?? null,
-    ...(ex.setsChanged ? { setsChanged: true } : {}),
     ...(ex.restChanged ? { restChanged: true } : {}),
-    ...(ex.added ? { added: true } : { swappedFrom: ex.swappedFrom ?? { exerciseId: ex.exerciseId, exerciseName: ex.exerciseName } }),
-  }));
+    ...(ex.added ? { added: true } : from.exerciseId === by.exerciseId ? {} : { swappedFrom: from }),
+  };
+  if (done.length > 0) {
+    const { setsChanged: _changed, skipped: _skipped, ...kept } = ex;
+    return putInPlace(s, exercise, 1, [{ ...kept, sets: done, replaced: true }, { ...taker, sets: freshSets(by, Math.max(1, pending.length), last) }], exercise + 1);
+  }
+  const sets =
+    byDuration(ex.logType) === byDuration(by.logType)
+      ? setsInPlace(by, pending).map((x) => setValues({ reps: x.reps, durationSeconds: x.durationSeconds, loadKg: by.equipment === ex.equipment ? x.loadKg : undefined }))
+      : freshSets(by, pending.length, last);
+  return replaceExercise(s, exercise, () => ({ ...taker, sets, ...(ex.setsChanged ? { setsChanged: true } : {}) }));
+}
+
+/** Whether a swap leaves the new exercise with values of its own, not the ones of the exercise it took the place of. */
+export const swapStartsOver = (s: ActiveSession, exercise: number, by: Pick<SessionExercise, 'logType'>): boolean => {
+  const ex = s.exercises[exercise];
+  return !!ex && (doneSets(ex) > 0 || byDuration(ex.logType) !== byDuration(by.logType));
+};
+
+/**
+ * The values of the last session, read after the swap, in the sets that still have the app's own target. What the person
+ * did or changed meanwhile stays, and so does a set whose clock is running.
+ */
+export function withLastValues(s: ActiveSession, exerciseId: string, last: SessionSet): ActiveSession {
+  const at = s.exercises.findIndex((e) => e.exerciseId === exerciseId && !e.replaced);
+  const ex = s.exercises[at];
+  if (!ex || s.timer?.exercise === at) return s;
+  const own = freshSets(ex, 1, {})[0]!;
+  const value = freshSets(ex, 1, last)[0]!;
+  const untouched = (x: SessionSet) => !isDone(x) && x.reps === own.reps && x.durationSeconds === own.durationSeconds && x.loadKg === undefined;
+  return ex.sets.some(untouched) ? replaceExercise(s, at, () => ({ ...ex, sets: ex.sets.map((x) => (untouched(x) ? value : x)) })) : s;
 }
 
 /** Adds an exercise right after the current one, with sets from its last values: 3, or 1 with a stopwatch (RF-SAU-EXECUCAO-005). */
@@ -306,21 +363,35 @@ export function withWorkoutSupersets(s: ActiveSession, workout: ReadonlyArray<{ 
   const left = [...workout];
   const groups: Array<number | null> = [];
   for (const e of s.exercises) {
+    if (e.replaced) {
+      groups.push(null);
+      continue;
+    }
     const i = e.added ? -1 : left.findIndex((w) => w.exerciseId === (e.swappedFrom?.exerciseId ?? e.exerciseId));
     if (i < 0 && !e.added) return s;
     groups.push(i < 0 ? null : (left.splice(i, 1)[0]!.supersetGroup ?? null));
   }
   if (left.length > 0) return s;
+  // It shares the place of the one that took it.
+  for (let i = groups.length - 2; i >= 0; i--) if (s.exercises[i]!.replaced) groups[i] = groups[i + 1]!;
   const next = superRuns(groups);
   if (next.every((g, i) => g === (s.exercises[i]!.supersetGroup ?? null))) return s;
   return { ...s, exercises: s.exercises.map((e, i) => ({ ...e, supersetGroup: next[i]! })) };
 }
 
+/** The superset without the exercises swapped after some sets: they are done, and share the place of the one that took it. */
+export const supersetNow = (s: ActiveSession, index: number): number[] => supersetOf(s, index).filter((i) => i === index || !s.exercises[i]!.replaced);
+
 /** The exercises that would be together if this one were linked with the next: both groups, in order. */
-const joinedWithNext = (s: ActiveSession, index: number): Set<number> => new Set([...supersetOf(s, index), ...supersetOf(s, index + 1)]);
+const joinedWithNext = (s: ActiveSession, index: number): Set<number> => {
+  const joined = new Set(supersetOf(s, index));
+  let next = index + 1;
+  for (; s.exercises[next]?.replaced; next++) joined.add(next);
+  return new Set([...joined, ...(s.exercises[next] ? supersetOf(s, next) : [])]);
+};
 
 /** There is a next exercise, and the superset of both has at most 4 (RN-SAU-TREINO-013): the service refuses a larger one. */
-export const canLinkSuperset = (s: ActiveSession, index: number): boolean => Boolean(s.exercises[index + 1]) && joinedWithNext(s, index).size <= SUPERSET_MAX;
+export const canLinkSuperset = (s: ActiveSession, index: number): boolean => Boolean(s.exercises[index + 1]) && [...joinedWithNext(s, index)].filter((i) => !s.exercises[i]!.replaced).length <= SUPERSET_MAX;
 
 /** Links an exercise with the next one in a superset, for this session (RF-SAU-EXECUCAO-005); groups already made join. */
 export function linkSuperset(s: ActiveSession, index: number): ActiveSession {
@@ -351,7 +422,7 @@ export function afterLog(s: ActiveSession, index: number): AfterLog {
   const group = supersetOf(s, index);
   const at = group.indexOf(index);
   if (group.length > 1) {
-    const restSum = group.reduce((n, i) => n + (s.exercises[i]?.restSeconds ?? 0), 0);
+    const restSum = groupRest(s, index);
     const nextInGroup = group.slice(at + 1).find((i) => !isFinished(s.exercises[i]!));
     if (nextInGroup !== undefined) return { exercise: nextInGroup, restSeconds: 0 };
     const first = group.find((i) => !isFinished(s.exercises[i]!));
@@ -373,7 +444,7 @@ export function nextExercise(s: ActiveSession, index: number): number {
 }
 
 /** Rest of the superset that holds `index` (sum of the group), for the "Descanso" chip and the banner. */
-export const groupRest = (s: ActiveSession, index: number): number => supersetOf(s, index).reduce((n, i) => n + (s.exercises[i]?.restSeconds ?? 0), 0);
+export const groupRest = (s: ActiveSession, index: number): number => supersetOf(s, index).reduce((n, i) => n + (s.exercises[i]?.replaced ? 0 : (s.exercises[i]?.restSeconds ?? 0)), 0);
 
 /* ------------------------------------------------------------------------------------ volume, records */
 
@@ -484,9 +555,13 @@ export const missingExercises = (s: ActiveSession): ReadonlyArray<string> =>
 
 /**
  * The exercise the workout has in this place after saving with the changes: skipping is only for today (DEC-566), so one
- * added today and skipped does not enter (null), and one swapped today and skipped gives the place back.
+ * added today and skipped does not enter (null), nor does one swapped after some sets, whose place is of the one that came
+ * after it; and one swapped today and skipped gives the place back.
  */
-const nameInWorkout = (e: SessionExercise): string | null => (!e.skipped ? e.exerciseName : e.added ? null : (e.swappedFrom?.exerciseName ?? e.exerciseName));
+const nameInWorkout = (e: SessionExercise): string | null => (e.replaced ? null : !e.skipped ? e.exerciseName : e.added ? null : (e.swappedFrom?.exerciseName ?? e.exerciseName));
+
+/** The exercise of the workout this one stands for: itself, or the one it was swapped for. */
+const placeOf = (e: SessionExercise): string => e.swappedFrom?.exerciseId ?? e.exerciseId;
 
 /** What a session changed of its workout, as the summary lists it. */
 export interface SessionChanges {
@@ -511,7 +586,8 @@ export const sessionChanges = (s: ActiveSession): SessionChanges => {
           return names.length > 1 ? [names] : [];
         })
       : [],
-    other: enters.some((e) => e.added || e.setsChanged),
+    // One that took the place of another halfway goes with the number of sets the workout had.
+    other: enters.some((e) => e.added || (e.setsChanged && !s.exercises.some((x) => x.replaced && placeOf(x) === placeOf(e)))),
   };
 };
 
