@@ -166,7 +166,8 @@ class AccountScreenshotTest(private val v: Variante) {
         }
 
         private fun confirmar(recusa: PasswordRefusal? = null, reenviado: Boolean = false, preparar: ConfirmEmailViewModel.() -> Unit): @Composable () -> Unit {
-            val vm = PasswordWorld().apply { confirming = recusa }.confirm(resent = reenviado)
+            // The prototype shows "Reenviar código" when the code is typed, and the wait only right after another one.
+            val vm = PasswordWorld().apply { confirming = recusa }.run { if (reenviado) confirm(resent = true) else confirm(sentSecondsAgo = 60) }
             vm.preparar()
             return { ConfirmEmailRoute(vm) }
         }

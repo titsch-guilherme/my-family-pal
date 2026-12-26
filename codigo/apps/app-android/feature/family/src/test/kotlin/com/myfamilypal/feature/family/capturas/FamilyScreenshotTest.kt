@@ -248,7 +248,7 @@ class FamilyScreenshotTest(private val v: Variante) {
                 override val available = MutableStateFlow(true)
                 override suspend fun confirmPassword(password: String) = resposta ?: awaitCancellation()
             }
-            val vm = MemberViewModel(w.useCases, conta, w.data, Reauthentication(conta, senhas))
+            val vm = MemberViewModel(w.useCases, conta, w.data, Reauthentication(conta, senhas), PasswordChange(conta, senhas))
             val tela: @Composable () -> Unit = { MemberRoute("m-guilherme", vm) }
             tela
         }
