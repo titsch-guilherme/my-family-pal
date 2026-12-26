@@ -121,4 +121,49 @@ class MembroPedidoTest {
         advanceUntilIdle()
         assertEquals("theo", vm.selectedMember(vm.snapshotNow()).id)
     }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-001) o objetivo que estava sendo criado para quem saiu da familia nao vira o de quem usa o app`() = runTest(main.dispatcher) {
+        val vm = GoalsViewModel(world.useCases)
+        vm.start("theo")
+        advanceUntilIdle()
+        vm.startCreate()
+        vm.acceptWarning()
+        vm.next()
+        vm.updateCreate { it.copy(initial = "30", target = "28") }
+        leave("theo")
+        val before = world.state.goals.size
+        vm.start(null)
+        advanceUntilIdle()
+        vm.submitCreate("Peso do Theo")
+        advanceUntilIdle()
+        assertEquals(before, world.state.goals.size)
+        assertNull(vm.create.value)
+    }
+
+    @Test
+    fun `(RF-SAU-OBJETIVO-001) o aviso aberto para quem saiu da familia nao abre a criacao para quem usa o app`() = runTest(main.dispatcher) {
+        val vm = GoalsViewModel(world.useCases)
+        vm.start("theo")
+        advanceUntilIdle()
+        vm.startCreate()
+        leave("theo")
+        vm.start(null)
+        advanceUntilIdle()
+        vm.acceptWarning()
+        assertNull(vm.create.value)
+    }
+
+    @Test
+    fun `(RF-SAU-PROGRESSO-005) criar objetivo da medida de quem saiu da familia nao abre a criacao para quem usa o app`() = runTest(main.dispatcher) {
+        val progress = ProgressViewModel(world.useCases)
+        progress.startMeasure("body-weight", "theo")
+        advanceUntilIdle()
+        progress.createGoalFromMeasure()
+        leave("theo")
+        val goals = GoalsViewModel(world.useCases)
+        goals.start("theo")
+        advanceUntilIdle()
+        assertNull(goals.create.value)
+    }
 }
