@@ -11,7 +11,7 @@
 import { ActionDock, Banner, BannerIcon, Button, Card, Checkbox, Dialog, Field, Screen, StepProgress, TopBar, iconButtonClass, useSnackbar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { useQueryClient } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
 import { useProtoState, useSessionUseCases } from '../../../di/workouts-dependencies.tsx';
 import { hasChanges, missingExercises, sessionChanges, summarize, totalSetCount, type ActiveSession, type SessionSet } from '../../../domain/session.ts';
@@ -62,6 +62,15 @@ function Summary({ household, member, session, setSession }: { readonly househol
   const [saving, setSaving] = useState(false);
   const { run, sending } = useSessionChanges(member.memberId, session, setSession);
   const [offline, setOffline] = useState(!!session.unsynced);
+  // Leaving the summary by any way (an exercise, a swipe, the browser's back) keeps the note in the session (C05), and
+  // the next screen reads the session after this change. A workout saved or discarded has nothing to keep.
+  const leaving = useRef(() => undefined as void);
+  leaving.current = () => {
+    const typed = note.trim();
+    if (offline || saving || uc.hasEnded(session) || typed === (session.note ?? '')) return;
+    void run(({ note: _before, ...s }) => (typed ? { ...s, note: typed } : s), uc.change);
+  };
+  useEffect(() => () => leaving.current(), []);
   const missing = missingExercises(session);
   const total = totalSetCount(session);
   const summary = summarize(session, uc.now());

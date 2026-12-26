@@ -200,6 +200,13 @@ export const goalKey = (g: Pick<Goal, 'measureId' | 'performanceName'>): string 
 export const memberOf = (household: Household, memberId: string | null | undefined): Member | undefined =>
   household.members.find((m) => m.memberId === memberId);
 
+/** The author the service gives, by name instead of a member id, for what the team recorded (RN-BKO-API-004). */
+const TEAM_AUTHOR = 'Equipe My Family Pal';
+
+/** The name of who recorded something; undefined for someone who is no longer in the family, known only by the id. */
+export const authorName = (household: Household, createdBy: string): string | undefined =>
+  createdBy === TEAM_AUTHOR ? TEAM_AUTHOR : memberOf(household, createdBy)?.displayName;
+
 /**
  * Members whose health data the viewer opens (RN-SAU-OBJETIVO-008): an adult sees every active member, since every
  * active adult is a guardian of the dependents (RN-IDF-MEMBRO-004, DIV-015); a dependent only himself.

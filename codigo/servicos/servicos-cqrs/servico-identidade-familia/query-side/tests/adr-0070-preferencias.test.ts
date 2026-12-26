@@ -48,4 +48,13 @@ describe('ADR-0070 Preferências do membro (leitura)', () => {
     });
     expect(await h.read(PEOPLE.marina, 'GetMyPreferences')).toEqual({ dismissedNotices: [] });
   });
+
+  it('[RF-SAU-EXECUCAO-014] C03 devolve o som do fim do descanso escolhido, só a quem é dono da conta', async () => {
+    const h = await makeHarness();
+    await h.commands.familyWithMembers();
+    await h.commands.ok(PEOPLE.guilherme, 'UpdateMyPreferences', { restSound: { value: 'low', updatedAt: '2026-12-08T11:00:00.000Z' } });
+    await h.sync();
+    expect(await h.read(PEOPLE.guilherme, 'GetMyPreferences')).toEqual({ restSound: { value: 'low', updatedAt: '2026-12-08T11:00:00.000Z' }, dismissedNotices: [] });
+    expect(await h.read(PEOPLE.marina, 'GetMyPreferences')).toEqual({ dismissedNotices: [] });
+  });
 });

@@ -268,6 +268,12 @@ describe('a workout told by the person, with the real services', () => {
     expect(await refused(world, 'create_workout', { name: 'C', exercises: [PRESS], placement: { cycle: 'end' } })).toContain('no active workout plan');
   });
 
+  it('says how many sets there are, also when they differ', async () => {
+    const world = await setup();
+    const exercise = { ...PRESS, sets: [13, 9, 11, 11].map((reps) => ({ reps, loadKg: 40 })) };
+    expect(await ask(world, 'create_workout', { name: 'Treino B', exercises: [exercise] }, true)).toMatchObject({ meta: 'Supino reto com barra · 4 × 13, 9, 11, 11 · 40 kg · 90 s' });
+  });
+
   it('shows the load in the unit of the person, and keeps it in kg', async () => {
     const world = await setup();
     await world.onScreen(PEOPLE.guilherme, 'family', 'UpdateMyPreferences', { familyId: undefined, units: { value: { bodyWeight: 'lb', bodyMeasures: 'in', trainingLoad: 'lb', food: 'us' }, updatedAt: '2026-12-08T12:00:00.000Z' } });

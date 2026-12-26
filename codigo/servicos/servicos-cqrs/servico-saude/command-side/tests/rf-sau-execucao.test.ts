@@ -38,6 +38,7 @@ const asInput = (session: Session) =>
     supersetGroup: e.supersetGroup,
     ...(e.note ? { note: e.note } : {}),
     ...(e.skipped ? { skipped: true } : {}),
+    ...(e.replaced ? { replaced: true } : {}),
   }));
 
 const finishStored = (h: Harness, sessionId = 'S-1', extra: object = {}, memberId = 'guilherme', who: Persona = PEOPLE.guilherme) => {
@@ -310,6 +311,54 @@ describe('RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios', (
     expect(h.doc<Workout>('WORKOUT', workoutId)).toEqual(before);
   });
 
+  describe('[RF-SAU-EXECUCAO-005] C09 Trocar com séries já feitas', () => {
+    /** "Puxar 1" with one set of the row done, saved with the session the edit returns; what the session and the workout have after it. */
+    const swapped = async (edit: (own: ReturnType<typeof asInput>) => object[], extra: object = { updateWorkout: true }) => {
+      const h = await makeHarness();
+      const a = await pull1(h);
+      const before = (h.doc<Workout>('WORKOUT', a) as Workout).exercises;
+      await start(h, a);
+      await logSet(h, { exerciseIndex: 1, setIndex: 0, reps: 10, loadKg: 40 });
+      await draft(h, edit(asInput(h.doc<Session>('SESSION', 'S-1') as Session)));
+      await finishStored(h, 'S-1', extra);
+      return { before, session: h.doc<Session>('SESSION', 'S-1') as Session, exercises: (h.doc<Workout>('WORKOUT', a) as Workout).exercises };
+    };
+    const at = START.toISOString();
+    const left = (row: ReturnType<typeof asInput>[number]) => ({ ...row, sets: row.sets.slice(0, 1), replaced: true });
+    const taker = (row: object, sets: object[], more: object = {}) => ({ ...row, exerciseId: EX.oneArmRow, sets, replacesExerciseId: EX.row, ...more });
+
+    it('as séries feitas ficam no antigo, e o novo toma o lugar dele no treino, com o número de séries que tinha', async () => {
+      const { before, session, exercises } = await swapped(([a, b, c]) => [a!, left(b!), taker(b!, [{ setIndex: 0, reps: 8, loadKg: 20, completedAt: at }]), c!]);
+      expect(session.exercises.map((e) => [e.exerciseId, e.sets.length, e.replaced ?? false])).toEqual([[EX.pullover, 3, false], [EX.row, 1, true], [EX.oneArmRow, 1, false], [EX.pullUp, 2, false]]);
+      expect(session.exercises[1]!.sets[0]).toMatchObject({ reps: 10, loadKg: 40 });
+      expect(exercises.map((e) => e.exerciseId)).toEqual([EX.pullover, EX.oneArmRow, EX.pullUp]);
+      expect(exercises[1]!.sets).toEqual(before[1]!.sets.map(() => ({ reps: 8, loadKg: 20 })));
+      expect([exercises[0], exercises[2]]).toEqual([before[0], before[2]]);
+    });
+
+    it('com um exercício adicionado entre os dois, ou outra troca depois, só o último toma o lugar', async () => {
+      const one = [{ setIndex: 0, reps: 8, completedAt: at }];
+      const added = { exerciseId: EX.squat, sets: one, replacesExerciseId: null };
+      expect((await swapped(([a, b, c]) => [a!, left(b!), added, taker(b!, one), c!])).exercises.map((e) => e.exerciseId)).toEqual([EX.pullover, EX.squat, EX.oneArmRow, EX.pullUp]);
+      const twice = await swapped(([a, b, c]) => [a!, left(b!), taker(b!, one, { replaced: true }), taker(b!, one, { exerciseId: EX.squat }), c!]);
+      expect(twice.exercises.map((e) => [e.exerciseId, e.sets.length])).toEqual([[EX.pullover, 3], [EX.squat, twice.before[1]!.sets.length], [EX.pullUp, 2]]);
+    });
+
+    it('o novo pulado devolve o lugar ao antigo, e sem quem entre no lugar o treino não perde o exercício', async () => {
+      const skipped = await swapped(([a, b, c]) => [a!, left(b!), taker(b!, [{ setIndex: 0, reps: 8 }], { skipped: true }), c!]);
+      expect(skipped.exercises).toEqual(skipped.before);
+      expect((await swapped(([a, b, c]) => [a!, left(b!), c!])).exercises.map((e) => e.exerciseId)).toEqual([EX.pullover, EX.row, EX.pullUp]);
+    });
+
+    it('num superset de 4, o antigo não conta para o limite nem para o descanso', async () => {
+      const h = await makeHarness();
+      await start(h, null);
+      const one = (exerciseId: string, more: object = {}) => ({ exerciseId, sets: [{ setIndex: 0, reps: 10 }], restSeconds: 30, supersetGroup: 1, ...more });
+      await draft(h, [one(EX.row, { sets: [{ setIndex: 0, reps: 10, completedAt: at }], replaced: true, replacesExerciseId: null }), one(EX.oneArmRow, { replacesExerciseId: null }), one(EX.squat), one(EX.curl), one(EX.pushdown)]);
+      expect((await logSet(h, { exerciseIndex: 4, setIndex: 0, reps: 10 })).restSeconds).toBe(120);
+    });
+  });
+
   it('[RF-SAU-EXECUCAO-005] C03 Adicionar exercício na hora', async () => {
     const h = await makeHarness();
     const workoutId = await pull1(h);
@@ -526,6 +575,19 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar', () => {
     it('[RF-SAU-EXECUCAO-008] C02 um trocado e pulado, com um adicionado ao lado: o treino não perde o exercício', async () => {
       const { ids } = await after(([a, b, c]) => [a!, { ...b!, exerciseId: EX.oneArmRow, sets, skipped: true }, { exerciseId: EX.squat, sets }, c!]);
       expect(ids).toEqual([EX.pullover, EX.row, EX.squat, EX.pullUp]);
+    });
+
+    it('[RF-SAU-EXECUCAO-008] C02 um trocado e feito, com um adicionado e pulado ao lado: o app diz quem trocou quem (DIV-166)', async () => {
+      const swapped = (b: object) => ({ ...b, exerciseId: EX.oneArmRow, sets, replacesExerciseId: EX.row });
+      const added = { exerciseId: EX.squat, sets, skipped: true, replacesExerciseId: null };
+      expect((await after(([a, b, c]) => [a!, swapped(b!), added, c!])).ids).toEqual([EX.pullover, EX.oneArmRow, EX.pullUp]);
+      expect((await after(([a, b, c]) => [a!, added, swapped(b!), c!])).ids).toEqual([EX.pullover, EX.oneArmRow, EX.pullUp]);
+    });
+
+    it('[RF-SAU-EXECUCAO-008] C02 um trocado e pulado com o que o app diz: volta o exercício do treino', async () => {
+      const { before, exercises } = await after(([a, b, c]) => [a!, { ...b!, exerciseId: EX.oneArmRow, sets, skipped: true, replacesExerciseId: EX.row }, c!]);
+      expect(exercises[1]).toEqual(before[1]);
+      expect(exercises).toHaveLength(3);
     });
   });
 

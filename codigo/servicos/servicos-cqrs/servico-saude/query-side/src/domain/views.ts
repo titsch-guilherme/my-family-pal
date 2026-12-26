@@ -243,11 +243,27 @@ export const recordEvents = (sessions: ReadonlyArray<Session>): PersonalRecord[]
   return events;
 };
 
-/** Current records: the last record event of each exercise and kind. */
+/**
+ * Current records: the best mark of each exercise and kind, with the session where it was first reached, from the second
+ * session of the exercise on (RN-SAU-EXERCICIO-007). A mark of the first session that no other beat is the record too,
+ * although it was no record event (DIV-220).
+ */
 export const currentRecords = (sessions: ReadonlyArray<Session>): PersonalRecord[] => {
   const current = new Map<string, PersonalRecord>();
-  for (const r of recordEvents(sessions)) current.set(`${r.exerciseId}|${r.kind}`, r);
-  return [...current.values()];
+  const seen = new Map<string, number>();
+  for (const session of chronological(sessions)) {
+    for (const e of session.exercises) {
+      if (!e.sets.some(done)) continue;
+      seen.set(e.exerciseId, (seen.get(e.exerciseId) ?? 0) + 1);
+      for (const [kind, value] of Object.entries(bestOf(e)) as [RecordKind, number][]) {
+        const key = `${e.exerciseId}|${kind}`;
+        if (value > (current.get(key)?.value ?? 0)) {
+          current.set(key, { exerciseId: e.exerciseId, kind, value, unit: kind === 'max_reps' ? 'reps' : 'kg', sessionId: session.id, achievedAt: session.performedAt });
+        }
+      }
+    }
+  }
+  return [...current.values()].filter((r) => (seen.get(r.exerciseId) ?? 0) > 1);
 };
 
 export interface GoalProgress {
@@ -256,6 +272,10 @@ export interface GoalProgress {
   readonly percentComplete: number;
   readonly remaining: number;
   readonly targetReached: boolean;
+  /**
+   * How many entries deleting the goal deletes (`deleteGoal` in the command-side, DEC-121): the ones of a body assessment
+   * or that count for another goal stay, so the clients neither announce them nor ask for the reinforced confirmation.
+   */
   readonly entryCount: number;
 }
 
@@ -274,7 +294,7 @@ export const goalProgress = (goal: Goal, entries: ReadonlyArray<ProgressEntry>):
     percentComplete: Math.min(100, Math.max(0, Math.round(ratio * 100))),
     remaining: targetReached ? 0 : Math.round(Math.abs(currentValue - goal.targetValue) * 100) / 100,
     targetReached,
-    entryCount: Math.max(1, own.length),
+    entryCount: Math.max(1, own.filter((e) => e.assessmentId === null && e.goalIds.length === 1).length),
   };
 };
 

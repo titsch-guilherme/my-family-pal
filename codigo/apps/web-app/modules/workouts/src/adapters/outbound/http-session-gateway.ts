@@ -29,6 +29,8 @@ interface WireExercise {
   readonly supersetGroup?: number | null;
   readonly note?: string;
   readonly skipped?: boolean;
+  readonly replacesExerciseId?: string | null;
+  readonly replaced?: boolean;
 }
 interface WireSession {
   readonly sessionId: string;
@@ -101,7 +103,7 @@ interface DeviceState {
   readonly timer?: ActiveSession['timer'];
   readonly swapped?: ReadonlyArray<SessionExercise['swappedFrom'] | null>;
   /** What changed in each exercise during the session, offered to the workout when saving (RN-SAU-EXECUCAO-006). */
-  readonly changed?: ReadonlyArray<Pick<SessionExercise, 'added' | 'setsChanged' | 'restChanged'>>;
+  readonly changed?: ReadonlyArray<Pick<SessionExercise, 'added' | 'setsChanged' | 'restChanged' | 'extraSet'>>;
   readonly regrouped?: boolean;
 }
 
@@ -140,6 +142,9 @@ const wireExercises = (s: ActiveSession) =>
     supersetGroup: e.supersetGroup ?? null,
     ...(e.note ? { note: e.note } : {}),
     ...(e.skipped ? { skipped: true } : {}),
+    // What the service cannot tell from the order when a swap is next to an addition (DIV-166).
+    ...(e.swappedFrom?.exerciseId ? { replacesExerciseId: e.swappedFrom.exerciseId } : e.added ? { replacesExerciseId: null } : {}),
+    ...(e.replaced ? { replaced: true } : {}),
   }));
 
 const isStale = (e: unknown): boolean =>
@@ -256,7 +261,16 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
       supersetGroup: e.supersetGroup ?? null,
       ...(e.note ? { note: e.note } : {}),
       ...(e.skipped ? { skipped: true } : {}),
+      ...(e.replaced ? { replaced: true } : {}),
     };
+  }
+
+  /** What the exercise replaced or that it was added, as the service has it when the device does not know (another browser). */
+  async function placeOf(e: WireExercise, swapped: SessionExercise['swappedFrom'], call?: Call): Promise<Pick<SessionExercise, 'added' | 'swappedFrom'>> {
+    if (e.replacesExerciseId === null) return { added: true };
+    if (swapped || !e.replacesExerciseId) return swapped ? { swappedFrom: swapped } : {};
+    const from = await detail(e.replacesExerciseId, call);
+    return { swappedFrom: { exerciseId: e.replacesExerciseId, exerciseName: from?.name ?? e.replacesExerciseId } };
   }
 
   async function toSession(w: WireSession, call?: Call): Promise<ActiveSession> {
@@ -265,10 +279,9 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
     const exercises = await Promise.all(
       w.exercises.map(async (e, i): Promise<SessionExercise> => {
         const b = best.get(e.exerciseId);
-        const swapped = device.swapped?.[i];
         const exercise: SessionExercise = {
           ...(await described(e, call)),
-          ...(swapped ? { swappedFrom: swapped } : {}),
+          ...(await placeOf(e, device.swapped?.[i], call)),
           ...device.changed?.[i],
           ...(b ? { best: b } : {}),
           ...(b?.oneRmKg ? { oneRm: { kg: b.oneRmKg, fromLastSession: true } } : {}),
@@ -297,7 +310,7 @@ export function createHttpSessionGateway(client: HttpClient, household: HttpHous
   const remember = (s: ActiveSession, extra: Partial<DeviceState> = {}) =>
     writeDevice(s.sessionId, {
       revision: s.revision, ...(s.current !== undefined ? { current: s.current } : {}), rest: s.rest ?? null, ...(s.timer ? { timer: s.timer } : {}), swapped: s.exercises.map((e) => e.swappedFrom ?? null),
-      changed: s.exercises.map((e) => ({ ...(e.added ? { added: true } : {}), ...(e.setsChanged ? { setsChanged: true } : {}), ...(e.restChanged ? { restChanged: true } : {}) })),
+      changed: s.exercises.map((e) => ({ ...(e.added ? { added: true } : {}), ...(e.setsChanged ? { setsChanged: true } : {}), ...(e.extraSet ? { extraSet: true } : {}), ...(e.restChanged ? { restChanged: true } : {}) })),
       ...(s.regrouped ? { regrouped: true } : {}),
       ...extra,
     });

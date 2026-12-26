@@ -19,3 +19,29 @@ export const retryThrottled = (failures: number, error: Error): boolean => isHtt
  */
 export const retryLateMember = (failures: number, error: Error): boolean =>
   isHttpError(error) && error.problem?.code === 'not-a-family-member' ? failures < 3 : retryRead(failures, error);
+
+/** The gateway's own 429 has no `code`; the ones of a service do (`too-many-attempts`), and are an answer, not a wait. */
+export const gatewayRefused = (error: unknown): boolean => isHttpError(error) && error.status === 429 && error.problem?.code === undefined;
+
+/** Before each new try of a command the gateway refused; the limit frees up within a second or two. */
+const TURN_WAITS_MS: readonly number[] = [500, 1000, 2000];
+
+/**
+ * Waits before the next try, from half to the whole time, so that who was refused together does not come back together.
+ * `false`: no more tries. When the caller gives up, the wait ends and the next try fails as cancelled.
+ */
+export const waitForTurn = async (refusals: number, signal?: AbortSignal): Promise<boolean> => {
+  const longest = TURN_WAITS_MS[refusals];
+  if (longest === undefined) return false;
+  if (signal?.aborted) return true;
+  await new Promise<void>((resolve) => {
+    const done = () => {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort', done);
+      resolve();
+    };
+    const timer = setTimeout(done, longest * (0.5 + Math.random() / 2));
+    signal?.addEventListener('abort', done);
+  });
+  return true;
+};

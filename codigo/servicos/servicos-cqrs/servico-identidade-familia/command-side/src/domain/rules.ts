@@ -689,6 +689,7 @@ const clamped = (update: PreferencesUpdate, now: Date): PreferencesUpdate => {
     firstStepsDismissed: timed(update.firstStepsDismissed),
     language: timed(update.language),
     units: timed(update.units),
+    restSound: timed(update.restSound),
     homeBestStreak: timed(update.homeBestStreak),
     notices: update.notices?.map((n) => ({ ...n, updatedAt: clampTime(n.updatedAt, now) })),
   };

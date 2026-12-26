@@ -2,6 +2,7 @@
 // reader say at each moment. The rules are in domain/session-timer.ts.
 
 import { SetTimer } from '@mfp/ui';
+import { restSoundChoice } from '@mfp/web-navigation';
 import { useEffect, useRef, useState } from 'react';
 import type { SessionDevice } from '../../../domain/session-device.ts';
 import type { ActiveSession, SessionExercise } from '../../../domain/session.ts';
@@ -35,7 +36,9 @@ export function useSetClock({ session, started, now, device, onFinished }: SetCl
 
   useEffect(() => {
     if (cue && cue !== sounded.current) {
-      device.pulse();
+      // The rest end sound of the account (RF-SAU-EXECUCAO-014): its long tone when a count reaches zero.
+      if (cue === 'end' || cue === 'side') device.restComplete(restSoundChoice());
+      else device.pulse(restSoundChoice());
       if (cue === 'target' && exercise) device.notify(t.health.joinDot(exercise.exerciseName, t.session.setTargetReached(setTime(timer!.targetSeconds!))));
     }
     sounded.current = cue;
