@@ -848,6 +848,7 @@
       "en-US": "Back",
       "pt-BR": "Voltar",
       "destinos": [
+        "android:account",
         "android:family",
         "ios:family",
         "web:family",
@@ -1480,7 +1481,6 @@
       "en-US": "E-mail",
       "pt-BR": "E-mail",
       "destinos": [
-        "android:account",
         "ios:account"
       ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
@@ -1489,7 +1489,6 @@
       "en-US": "Password",
       "pt-BR": "Senha",
       "destinos": [
-        "android:account",
         "ios:account"
       ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
@@ -1498,7 +1497,6 @@
       "en-US": "Sign in with e-mail",
       "pt-BR": "Entrar com e-mail",
       "destinos": [
-        "android:account",
         "ios:account"
       ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
@@ -1507,7 +1505,6 @@
       "en-US": "Incorrect e-mail or password.",
       "pt-BR": "E-mail ou senha incorretos.",
       "destinos": [
-        "android:account",
         "ios:account"
       ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
@@ -1516,7 +1513,6 @@
       "en-US": "Test accounts only in this environment.",
       "pt-BR": "Só para contas de teste neste ambiente.",
       "destinos": [
-        "android:account",
         "ios:account"
       ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."

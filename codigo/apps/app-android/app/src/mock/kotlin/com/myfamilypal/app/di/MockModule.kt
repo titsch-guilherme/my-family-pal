@@ -1,11 +1,13 @@
 package com.myfamilypal.app.di
 
-import com.myfamilypal.core.auth.NoTestSignIn
+import com.myfamilypal.core.auth.NoPasswordLogin
+import com.myfamilypal.core.auth.PasswordLogin
 import com.myfamilypal.core.auth.SessionProvider
-import com.myfamilypal.core.auth.TestSignIn
 import com.myfamilypal.core.auth.fake.InMemorySessionProvider
 import com.myfamilypal.core.navigation.AvailableDestinations
 import com.myfamilypal.feature.account.domain.AccountGateway
+import com.myfamilypal.feature.account.domain.NoPasswordGateway
+import com.myfamilypal.feature.account.domain.PasswordGateway
 import com.myfamilypal.feature.account.fake.FakeAccountGateway
 import com.myfamilypal.feature.assistant.domain.AssistantGateway
 import com.myfamilypal.feature.assistant.fake.FakeAssistantGateway
@@ -59,9 +61,12 @@ object MockModule {
     @Singleton
     fun provideSessionProvider(session: InMemorySessionProvider): SessionProvider = session
 
-    /** O simulado não tem login por senha (ADR-0066): o formulário de conta de teste é só da variante dev. */
+    /** O simulado não tem login por senha: os toggles ficam desligados (RF-IDF-SENHA-009 C01). */
     @Provides
-    fun provideTestSignIn(): TestSignIn = NoTestSignIn
+    fun providePasswordLogin(): PasswordLogin = NoPasswordLogin
+
+    @Provides
+    fun providePasswordGateway(): PasswordGateway = NoPasswordGateway
 
     @Provides
     @Singleton

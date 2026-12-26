@@ -37,9 +37,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.saveable.rememberSaveable
-import com.myfamilypal.core.designsystem.components.MfpField
-import com.myfamilypal.core.designsystem.components.MfpFieldKind
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
@@ -68,6 +65,7 @@ import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.account.R
+import com.myfamilypal.feature.account.application.PasswordNotice
 import com.myfamilypal.feature.account.domain.AccountRules
 import kotlinx.coroutines.flow.Flow
 
@@ -75,7 +73,14 @@ import kotlinx.coroutines.flow.Flow
 internal fun CollectNavigation(flow: Flow<AccountNav>) {
     val navigator = LocalMfpNavigator.current
     LaunchedEffect(flow) {
-        flow.collect { if (it.reset) navigator.reset(it.route) else navigator.replace(it.route) }
+        flow.collect {
+            it.over?.let(navigator::reset)
+            when {
+                it.reset -> navigator.reset(it.route)
+                it.push -> navigator.navigate(it.route)
+                else -> navigator.replace(it.route)
+            }
+        }
     }
 }
 
@@ -112,6 +117,9 @@ private fun Secondary(text: String) = Text(text, style = MaterialTheme.typograph
 fun IntroRoute(viewModel: IntroViewModel = hiltViewModel()) {
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val outcome by viewModel.outcome.collectAsStateWithLifecycle()
+    val withPassword by viewModel.passwordAvailable.collectAsStateWithLifecycle()
+    val refusal by viewModel.passwordRefusal.collectAsStateWithLifecycle()
+    val typed by viewModel.flow.state.collectAsStateWithLifecycle()
     CollectNavigation(viewModel.navigation)
     MfpEntryScreen(
         inlineArt = true,
@@ -127,7 +135,7 @@ fun IntroRoute(viewModel: IntroViewModel = hiltViewModel()) {
             when (outcome) {
                 SignInOutcome.Failed -> MfpBanner(stringResource(R.string.intro_failed), tone = MfpTone.Danger)
                 SignInOutcome.Restricted -> MfpBanner(stringResource(R.string.intro_restricted_body), tone = MfpTone.Warning, title = stringResource(R.string.intro_restricted_title), icon = MfpGlyphs.Lock)
-                else -> Unit
+                else -> if (withPassword) PasswordSignInNotice(refusal, typed.notice == PasswordNotice.PasswordCreated)
             }
             MfpButton(
                 stringResource(if (busy) R.string.intro_signing_in else R.string.intro_continue),
@@ -137,8 +145,7 @@ fun IntroRoute(viewModel: IntroViewModel = hiltViewModel()) {
                 busy = busy,
                 large = true,
             )
-            val testSignIn by viewModel.testSignInAvailable.collectAsStateWithLifecycle()
-            if (testSignIn) TestSignInForm(viewModel)
+            if (withPassword) PasswordSignInForm(viewModel)
             Text(
                 stringResource(R.string.intro_invite_hint),
                 Modifier.fillMaxWidth(),
@@ -155,30 +162,6 @@ fun IntroRoute(viewModel: IntroViewModel = hiltViewModel()) {
             )
         },
     )
-}
-
-/** E-mail and password of an E2E test account (RF-IDF-TESTE-002): dev build only, behind the Remote Config toggle. */
-@Composable
-private fun TestSignInForm(viewModel: IntroViewModel) {
-    val busy by viewModel.testBusy.collectAsStateWithLifecycle()
-    val failed by viewModel.testFailed.collectAsStateWithLifecycle()
-    var email by rememberSaveable { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(stringResource(R.string.intro_test_only), style = MaterialTheme.typography.bodySmall, color = MfpTheme.colors.textSecondary)
-        if (failed) MfpBanner(stringResource(R.string.intro_test_sign_in_failed), tone = MfpTone.Danger)
-        MfpField(stringResource(R.string.intro_test_email), email, { email = it }, kind = MfpFieldKind.Email)
-        MfpField(stringResource(R.string.intro_test_password), password, { password = it }, kind = MfpFieldKind.Password)
-        MfpButton(
-            stringResource(if (busy) R.string.intro_signing_in else R.string.intro_test_sign_in),
-            { viewModel.signInWithPassword(email, password) },
-            Modifier.fillMaxWidth(),
-            MfpButtonStyle.Secondary,
-            enabled = email.isNotBlank() && password.isNotEmpty(),
-            busy = busy,
-            large = true,
-        )
-    }
 }
 
 /** No screen of its own: decides the destination after login (RF-IDF-AUTH-005). */

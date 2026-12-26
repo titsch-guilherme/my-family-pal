@@ -8,9 +8,11 @@ import com.myfamilypal.core.auth.PasswordConfirmation
 import com.myfamilypal.core.auth.PasswordPrompt
 import com.myfamilypal.core.auth.Reauthentication
 import com.myfamilypal.core.auth.SessionProvider
-import com.myfamilypal.core.auth.NoTestSignIn
+import com.myfamilypal.core.auth.NoPasswordLogin
+import com.myfamilypal.core.auth.PasswordLogin
+import com.myfamilypal.core.auth.PasswordOutcome
+import com.myfamilypal.core.auth.PasswordRefusal
 import com.myfamilypal.core.auth.SignInOutcome
-import com.myfamilypal.core.auth.TestSignIn
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.NewAccount
@@ -18,8 +20,13 @@ import com.myfamilypal.core.common.code
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.StoredFamily
 import com.myfamilypal.feature.account.application.AccountUseCases
+import com.myfamilypal.feature.account.application.CodeFor
+import com.myfamilypal.feature.account.application.PasswordFlow
 import com.myfamilypal.feature.account.domain.AccountContext
 import com.myfamilypal.feature.account.domain.AccountRules
+import com.myfamilypal.feature.account.domain.NoPasswordGateway
+import com.myfamilypal.feature.account.domain.PasswordGateway
+import com.myfamilypal.feature.account.domain.PasswordProblem
 import com.myfamilypal.feature.account.domain.StartDestination
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
@@ -31,14 +38,20 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/** Navigation requested by the ViewModel: replaces the current screen, or starts the stack over with `reset`. */
-data class AccountNav(val route: MfpRoute, val reset: Boolean = false)
+/**
+ * Navigation requested by the ViewModel: replaces the current screen, starts the stack over with `reset`, or opens on top of it
+ * with `push`; `over` starts the stack over on another screen first, the one "back" returns to.
+ */
+data class AccountNav(val route: MfpRoute, val reset: Boolean = false, val push: Boolean = false, val over: MfpRoute? = null)
 
 abstract class AccountBaseViewModel : ViewModel() {
     private val navs = Channel<AccountNav>(Channel.BUFFERED)
     val navigation = navs.receiveAsFlow()
     protected fun go(route: MfpRoute, reset: Boolean = false) {
         navs.trySend(AccountNav(route, reset))
+    }
+    protected fun push(route: MfpRoute, over: MfpRoute? = null) {
+        navs.trySend(AccountNav(route, push = true, over = over))
     }
 }
 
@@ -47,9 +60,10 @@ abstract class AccountBaseViewModel : ViewModel() {
 class IntroViewModel @Inject constructor(
     private val session: SessionProvider,
     config: AppConfig,
-    private val testSignIn: TestSignIn,
+    private val passwords: PasswordLogin = NoPasswordLogin,
+    private val gateway: PasswordGateway = NoPasswordGateway,
+    val flow: PasswordFlow = PasswordFlow(),
 ) : AccountBaseViewModel() {
-    constructor(session: SessionProvider, config: AppConfig) : this(session, config, NoTestSignIn)
 
     /** Links of the legal note: public pages of the same environment (RF-LND-LEGAL-002). */
     val termsUrl: String = config.legalUrl(LegalPage.Terms)
@@ -62,15 +76,18 @@ class IntroViewModel @Inject constructor(
     val outcome: StateFlow<SignInOutcome?> = _outcome.asStateFlow()
 
     fun signIn() {
-        if (_busy.value) return
+        if (_busy.value || _passwordBusy.value) return
         viewModelScope.launch {
             _busy.value = true
             _outcome.value = null
-            _testFailed.value = false
+            _passwordRefusal.value = null
             val result = session.signIn()
             _busy.value = false
             when (result) {
-                SignInOutcome.Success -> go(MfpRoute.AccountStart, reset = true)
+                SignInOutcome.Success -> {
+                    flow.clear()
+                    go(MfpRoute.AccountStart, reset = true)
+                }
                 // Blocked: the shell shows the blocked screen in place of the app (RF-IDF-AUTH-012).
                 SignInOutcome.Cancelled, SignInOutcome.Blocked -> Unit
                 SignInOutcome.Failed, SignInOutcome.Restricted -> _outcome.value = result
@@ -80,28 +97,74 @@ class IntroViewModel @Inject constructor(
         }
     }
 
-    /** E-mail and password form of E2E test accounts (RF-IDF-TESTE-002): only in the dev build with the toggle on. */
-    val testSignInAvailable: StateFlow<Boolean> = testSignIn.available
-    private val _testBusy = MutableStateFlow(false)
-    val testBusy: StateFlow<Boolean> = _testBusy.asStateFlow()
-    private val _testFailed = MutableStateFlow(false)
-    /** One notice for every refusal, without saying which part was wrong (RN-IDF-TESTE-007). */
-    val testFailed: StateFlow<Boolean> = _testFailed.asStateFlow()
+    /** The e-mail and password form, shown only while the toggle is on (RF-IDF-SENHA-009 C01). */
+    val passwordAvailable: StateFlow<Boolean> = passwords.available
+    private val _password = MutableStateFlow("")
+    val password: StateFlow<String> = _password.asStateFlow()
+    private val _passwordBusy = MutableStateFlow(false)
+    val passwordBusy: StateFlow<Boolean> = _passwordBusy.asStateFlow()
+    private val _passwordRefusal = MutableStateFlow<PasswordRefusal?>(null)
+    /** Wrong e-mail or password, or too many attempts; the other refusals are those of the Google sign-in ([outcome]). */
+    val passwordRefusal: StateFlow<PasswordRefusal?> = _passwordRefusal.asStateFlow()
 
-    fun signInWithPassword(email: String, password: String) {
-        if (_busy.value || _testBusy.value || email.isBlank() || password.isEmpty()) return
+    fun setEmail(value: String) = flow.update { it.copy(email = value) }
+
+    fun setPassword(value: String) {
+        _password.value = value
+    }
+
+    /** To "Criar conta" or "Esqueci minha senha": the e-mail goes along, and what was said here is over. */
+    fun leaveForm() {
+        flow.update { it.copy(notice = null) }
+        _passwordRefusal.value = null
+        _outcome.value = null
+    }
+
+    fun signInWithPassword() {
+        val email = flow.state.value.email
+        val typed = _password.value
+        if (_busy.value || _passwordBusy.value || email.isBlank() || typed.isEmpty()) return
         viewModelScope.launch {
-            _testBusy.value = true
+            _passwordBusy.value = true
             _outcome.value = null
-            _testFailed.value = false
-            val result = testSignIn.signIn(email.trim(), password)
-            _testBusy.value = false
-            when (result) {
-                SignInOutcome.Success -> go(MfpRoute.AccountStart, reset = true)
-                SignInOutcome.Blocked -> Unit
-                else -> _testFailed.value = true
+            _passwordRefusal.value = null
+            when (val result = passwords.signInWithPassword(email, typed)) {
+                PasswordOutcome.Success -> {
+                    flow.clear()
+                    go(MfpRoute.AccountStart, reset = true)
+                }
+                PasswordOutcome.Blocked -> Unit
+                is PasswordOutcome.Refused -> when (result.reason) {
+                    PasswordRefusal.WrongCredentials, PasswordRefusal.TooManyAttempts -> _passwordRefusal.value = result.reason
+                    PasswordRefusal.NotInvited -> _outcome.value = SignInOutcome.Restricted
+                    PasswordRefusal.NotConfirmed -> askForCode(email, typed)
+                    else -> _outcome.value = SignInOutcome.Failed
+                }
             }
+            _passwordBusy.value = false
         }
+    }
+
+    /** The right password of an account that never confirmed its e-mail: a new code and its screen (RF-IDF-SENHA-002 C05). */
+    private suspend fun askForCode(email: String, password: String) {
+        val refused = gateway.resendSignUpCode(email)
+        // Over the limit of codes, the last one sent still works.
+        if (refused != null && refused != PasswordProblem.TooManyAttempts) {
+            _outcome.value = SignInOutcome.Failed
+            return
+        }
+        flow.update {
+            it.copy(
+                email = email.trim(),
+                password = password,
+                termsAccepted = false,
+                codeFor = CodeFor.SignUp,
+                codeSentAt = if (refused == null) flow.now() else 0,
+                codeResent = refused == null,
+                notice = null,
+            )
+        }
+        push(MfpRoute.PasswordConfirmEmail)
     }
 }
 
@@ -121,6 +184,8 @@ class BlockedAccountViewModel @Inject constructor(private val session: SessionPr
 class AccountStartViewModel @Inject constructor(
     private val useCases: AccountUseCases,
     private val stored: StoredFamily = StoredFamily.None,
+    private val flow: PasswordFlow = PasswordFlow(),
+    private val session: SessionProvider? = null,
 ) : AccountBaseViewModel() {
     private val _failed = MutableStateFlow(false)
     val failed: StateFlow<Boolean> = _failed.asStateFlow()
@@ -135,7 +200,8 @@ class AccountStartViewModel @Inject constructor(
             when (val r = useCases.start()) {
                 // FL-IDF-AUTH-02 E2: without a connection the app opens with what is stored (DIV-2210).
                 is MfpResult.Failure -> if (r.error is MfpError.Network && stored.exists()) go(MfpRoute.Home, reset = true) else _failed.value = true
-                is MfpResult.Success -> {
+                is MfpResult.Success -> if (r.value == StartDestination.Terms && flow.registersAccount) registerNewAccount() else {
+                    flow.clear()
                     when (r.value) {
                         // Opening offline would skip the new terms (RF-IDF-AUTH-011 C03).
                         StartDestination.Terms -> stored.remember(mayOpen = false)
@@ -152,6 +218,17 @@ class AccountStartViewModel @Inject constructor(
                     )
                 }
             }
+        }
+    }
+
+    /** The terms were accepted in "Criar conta": registered here, without asking again (RF-IDF-AUTH-011, RF-IDF-SENHA-002 C01). */
+    private suspend fun registerNewAccount() {
+        NewAccount.userId = session?.session?.value?.userId
+        if (useCases.acceptTerms() is MfpResult.Success) {
+            flow.clear()
+            go(MfpRoute.FamilyCreate, reset = true)
+        } else {
+            _failed.value = true
         }
     }
 }

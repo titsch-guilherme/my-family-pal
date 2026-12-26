@@ -27,6 +27,15 @@ class MfpLaunchTest {
     }
 
     @Test
+    fun `(RF-IDF-SENHA-001, RF-IDF-SENHA-004) the screens of a new account and of a new password stay open without a session`() {
+        for (route in listOf(MfpRoute.PasswordCreateAccount, MfpRoute.PasswordConfirmEmail, MfpRoute.PasswordForgot, MfpRoute.PasswordNew)) {
+            assertNull(MfpLaunch.afterSessionChange(signedIn = false, top = route))
+            assertEquals(MfpRoute.AccountBlocked, MfpLaunch.afterSessionChange(signedIn = false, top = route, blocked = true))
+            assertTrue(MfpRoute.isBare(route), "no app navigation")
+        }
+    }
+
+    @Test
     fun `(RF-IDF-CONVITE-009) opened from an invite link starts on the invite screen`() {
         assertEquals(MfpRoute.Invite("t"), MfpLaunch.start(signedIn = false, deepLink = MfpRoute.Invite("t")))
         assertEquals(MfpRoute.Invite("t"), MfpLaunch.start(signedIn = true, deepLink = MfpRoute.Invite("t")))

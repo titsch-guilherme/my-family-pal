@@ -67,6 +67,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
@@ -88,6 +89,7 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.contentType
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
@@ -199,6 +201,8 @@ fun MfpCheckbox(
     description: String? = null,
     error: String? = null,
     enabled: Boolean = true,
+    /** Parts of the label that open something, as in "Li e aceito os Termos de Uso": they do not change the checkbox. */
+    links: List<Pair<String, () -> Unit>> = emptyList(),
 ) {
     // Como no web: marcar a caixa tira o foco do campo de texto (o clique foca o checkbox).
     val focus = LocalFocusManager.current
@@ -214,7 +218,7 @@ fun MfpCheckbox(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             MfpCheckboxBox(checked, enabled, error = error != null)
-            CheckboxText(label, description, enabled, bold = false)
+            CheckboxText(label, description, enabled, bold = false, links = links)
         }
         if (error != null) FieldError(error, Modifier.padding(start = 36.dp))
     }
@@ -299,10 +303,10 @@ private fun MfpCheckboxBox(checked: Boolean, enabled: Boolean, error: Boolean = 
 
 /** mfp-checkbox__label 16/1.35 (700 in the card, 500 inline) and description 13/1.4 secondary. */
 @Composable
-private fun RowScope.CheckboxText(label: String, description: String?, enabled: Boolean, bold: Boolean) {
+private fun RowScope.CheckboxText(label: String, description: String?, enabled: Boolean, bold: Boolean, links: List<Pair<String, () -> Unit>> = emptyList()) {
     val c = MfpTheme.colors
     Column(Modifier.weight(1f)) {
-        Text(label, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = if (bold) FontWeight.Bold else FontWeight.Medium, lineHeight = mfpLineHeight(21.6f)), color = if (enabled) c.textPrimary else c.textDisabled)
+        Text(mfpLinkedText(label, links), style = MaterialTheme.typography.bodyLarge.copy(fontWeight = if (bold) FontWeight.Bold else FontWeight.Medium, lineHeight = mfpLineHeight(21.6f)), color = if (enabled) c.textPrimary else c.textDisabled)
         if (description != null) Text(description, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = mfpLineHeight(18.2f), fontWeight = FontWeight.Normal), color = if (enabled) c.textSecondary else c.textDisabled)
     }
 }
@@ -414,6 +418,8 @@ fun MfpField(
     accessibleName: String? = null,
     /** Accessible names of the eye of a password, "Mostrar senha" and "Ocultar senha" (RF-IDF-SENHA-003 C05); without them, no eye. */
     reveal: Pair<String, String>? = null,
+    /** What the field is for the system's autofill and password manager (`ContentType.Username`, `ContentType.NewPassword`). */
+    autofill: ContentType? = null,
 ) {
     val c = MfpTheme.colors
     val dimmed = readOnly && !select
@@ -450,6 +456,7 @@ fun MfpField(
                 // The label sits above the field, so the field carries it (and the unit) as its accessible name.
                 contentDescription = accessibleName ?: if (unit != null) "$label, $unit" else label
                 if (error != null) error(error)
+                if (autofill != null) contentType = autofill
             },
             enabled = enabled,
             readOnly = readOnly,

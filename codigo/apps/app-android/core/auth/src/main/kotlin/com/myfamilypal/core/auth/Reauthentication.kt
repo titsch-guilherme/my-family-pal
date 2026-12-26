@@ -23,7 +23,7 @@ data class PasswordPrompt(val withGoogleToo: Boolean, val problem: PasswordConfi
  */
 class Reauthentication(
     private val session: SessionProvider,
-    private val passwords: TestSignIn = NoTestSignIn,
+    private val passwords: PasswordLogin = NoPasswordLogin,
     /** Where "Esqueci minha senha" goes: the page of the web app, while this app has no screen for it (RF-IDF-SENHA-004). */
     val forgotPasswordUrl: String = "",
 ) {
@@ -33,7 +33,7 @@ class Reauthentication(
         return if (account.hasPassword && passwords.available.value) PasswordPrompt(withGoogleToo = account.hasGoogle) else null
     }
 
-    suspend fun confirm(password: String): PasswordConfirmation = passwords.confirm(password)
+    suspend fun confirm(password: String): PasswordConfirmation = passwords.confirmPassword(password)
 
     suspend fun withGoogle(): SignInOutcome = session.reauthenticate()
 }

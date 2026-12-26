@@ -12,10 +12,10 @@ object MfpLaunch {
     fun start(signedIn: Boolean, deepLink: MfpRoute? = null, blocked: Boolean = false): MfpRoute =
         if (blocked) MfpRoute.AccountBlocked else deepLink as? MfpRoute.Invite ?: if (signedIn) MfpRoute.AccountStart else MfpRoute.Intro
 
-    /** Session ended (sign out, delete account, expired or revoked session): back to the intro, except on the invite screen. */
+    /** Session ended (sign out, delete account, expired or revoked session): back to the intro, except on the invite screen and on those of a new account or password. */
     fun afterSessionChange(signedIn: Boolean, top: Any?, blocked: Boolean = false): MfpRoute? = when {
         blocked -> MfpRoute.AccountBlocked.takeIf { top != it }
-        !signedIn && top !is MfpRoute.Invite && top != MfpRoute.Intro -> MfpRoute.Intro
+        !signedIn && top !is MfpRoute.Invite && top !in MfpRoute.signedOut -> MfpRoute.Intro
         else -> null
     }
 }

@@ -17,7 +17,8 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import com.myfamilypal.core.auth.Session
 import com.myfamilypal.core.auth.SignInOutcome
-import com.myfamilypal.core.auth.TestSignIn
+import com.myfamilypal.core.auth.PasswordLogin
+import com.myfamilypal.core.auth.PasswordOutcome
 import com.myfamilypal.core.config.AppConfig
 import com.myfamilypal.core.config.Environment
 import com.myfamilypal.core.designsystem.theme.MfpTheme
@@ -111,16 +112,19 @@ class RfIdfAuth012Test {
 
     @Test
     fun `(RF-IDF-AUTH-012) C02 the right e-mail and password of a blocked account do not say the login failed`() {
-        val passwords = object : TestSignIn {
+        val passwords = object : PasswordLogin {
             override val available = MutableStateFlow(true)
-            override suspend fun signIn(email: String, password: String) = SignInOutcome.Blocked
+            override suspend fun signInWithPassword(email: String, password: String) = PasswordOutcome.Blocked
         }
         val vm = IntroViewModel(FakeSessionProvider(session = null, token = null), config, passwords)
         showIntro(vm)
-        vm.signInWithPassword("a@example.test", "secret")
+        vm.setEmail("a@example.test")
+        vm.setPassword("secret")
+        vm.signInWithPassword()
         compose.waitForIdle()
-        assertFalse(vm.testFailed.value)
-        assertFalse(vm.testBusy.value)
+        assertNull(vm.passwordRefusal.value)
+        assertNull(vm.outcome.value)
+        assertFalse(vm.passwordBusy.value)
         assertEquals(emptyList(), resets)
     }
 

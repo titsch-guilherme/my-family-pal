@@ -62,7 +62,7 @@ import com.myfamilypal.core.common.MfpResult
 import kotlinx.coroutines.flow.MutableStateFlow
 import com.myfamilypal.feature.family.domain.MemberRole
 import com.myfamilypal.core.testing.FakeSessionProvider
-import com.myfamilypal.core.auth.TestSignIn
+import com.myfamilypal.core.auth.PasswordLogin
 import com.myfamilypal.core.auth.SignInOutcome
 import com.myfamilypal.core.auth.Session
 import com.myfamilypal.core.auth.Reauthentication
@@ -243,10 +243,9 @@ class FamilyScreenshotTest(private val v: Variante) {
         private fun reautenticar(resposta: PasswordConfirmation? = PasswordConfirmation.Confirmed, comSenha: Boolean = true, comGoogle: Boolean = false): (World) -> @Composable () -> Unit = { w ->
             val conta = FakeSessionProvider(Session("u-guilherme", null, null, email = "guilherme@example.test", hasPassword = comSenha, hasGoogle = comGoogle))
             conta.nextSignIn = w.session.nextSignIn
-            val senhas = object : TestSignIn {
+            val senhas = object : PasswordLogin {
                 override val available = MutableStateFlow(true)
-                override suspend fun signIn(email: String, password: String) = SignInOutcome.Failed
-                override suspend fun confirm(password: String) = resposta ?: awaitCancellation()
+                override suspend fun confirmPassword(password: String) = resposta ?: awaitCancellation()
             }
             val vm = MemberViewModel(w.useCases, conta, w.data, Reauthentication(conta, senhas))
             val tela: @Composable () -> Unit = { MemberRoute("m-guilherme", vm) }

@@ -7,7 +7,7 @@ import com.myfamilypal.core.auth.SignInOutcome
 import com.myfamilypal.core.testing.FakeSessionProvider
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.flow.MutableStateFlow
-import com.myfamilypal.core.auth.TestSignIn
+import com.myfamilypal.core.auth.PasswordLogin
 import com.myfamilypal.feature.family.adapters.inbound.ReauthenticationRefused
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
@@ -678,10 +678,9 @@ class FamilyAndMembersTest {
         assertEquals(0, w.session.signOuts)
     }
 
-    private fun passwords(w: World, answer: PasswordConfirmation) = object : TestSignIn {
+    private fun passwords(w: World, answer: PasswordConfirmation) = object : PasswordLogin {
         override val available = MutableStateFlow(true)
-        override suspend fun signIn(email: String, password: String) = SignInOutcome.Failed
-        override suspend fun confirm(password: String): PasswordConfirmation {
+        override suspend fun confirmPassword(password: String): PasswordConfirmation {
             if (answer == PasswordConfirmation.Confirmed) w.state.recentSignIn = true
             return answer
         }
