@@ -189,17 +189,20 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     // Body weight: the sets have repetitions only.
     await expect(page.getByRole('textbox', { name: 'Carga da série 2' })).toHaveCount(0);
     await expect(page.getByRole('textbox', { name: 'Repetições da série 2' })).toHaveValue('12');
+    // The set already done stays in the exercise that did it, and the new one has the two left (RF-SAU-EXECUCAO-005 C09).
+    await expect(page.getByRole('button', { name: 'Exercício 2 de 3: Remada curvada com barra (feito)' })).toBeVisible();
+    await expect(page.getByRole('textbox', { name: 'Repetições da série 3' })).toHaveCount(0);
     await more(page).click();
     await dialog(page).getByRole('button', { name: 'Adicionar exercício depois deste' }).click();
     await expect(dialog(page).getByText(/^Entra depois de Barra fixa, com 3 séries\./)).toBeVisible();
     await dialog(page).getByRole('searchbox', { name: 'Buscar exercício' }).fill('flexão');
     await dialog(page).getByRole('button', { name: /^Flexão de braços Peito ·/ }).click();
-    await expect(page.getByRole('button', { name: /^Exercício 3 de 3: Flexão de braços/ })).toBeVisible();
-    await page.getByRole('button', { name: /^Exercício 3 de 3/ }).click();
+    await expect(page.getByRole('button', { name: /^Exercício 4 de 4: Flexão de braços/ })).toBeVisible();
+    await page.getByRole('button', { name: /^Exercício 4 de 4/ }).click();
     await expect(title(page, 'Flexão de braços')).toBeVisible();
     await page.getByRole('button', { name: 'Pular exercício', exact: true }).click();
-    await expect(page.getByRole('button', { name: 'Exercício 3 de 3: Flexão de braços (pulado)' })).toBeVisible();
-    await expect(progress(page).nth(2)).toHaveText(/Flexão de braços\s*pulado/);
+    await expect(page.getByRole('button', { name: 'Exercício 4 de 4: Flexão de braços (pulado)' })).toBeVisible();
+    await expect(progress(page).nth(3)).toHaveText(/Flexão de braços\s*pulado/);
   });
 
   await test.step('concluir com séries por fazer: o aviso diz quantas, e o resumo traz duração, volume, séries e a troca', async () => {
@@ -208,13 +211,14 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     const summary = page.getByRole('region', { name: 'Resumo do treino' });
     await expect(summary.getByText('Falta Barra fixa. Volte para terminar ou salve assim.')).toBeVisible();
     await expect(summary.getByText('4 de 6 séries feitas')).toBeVisible();
-    // 65 × 12 + 62,5 × 10 + 62,5 × 12 (the load of the set before) + 40 × 12 (the swapped exercise keeps the set done before the swap).
+    // 65 × 12 + 62,5 × 10 + 62,5 × 12 (the load of the set before) + 40 × 12 (the set done before the swap is of the row).
     await expect(summary.locator('dl')).toContainText(/Volume\s*2\.635 kg/);
     await expect(summary.locator('dl')).toContainText(/Séries\s*4/);
     await expect(summary.getByRole('heading', { name: 'Supino reto com barra 3 séries' })).toBeVisible();
     await expect(summary.getByRole('row', { name: /65 kg × 12/ })).toBeVisible();
     await expect(summary.getByRole('row', { name: /62,5 kg × 10/ })).toBeVisible();
-    await expect(summary.getByText('Troca só de hoje: no treino é “Remada curvada com barra”')).toBeVisible();
+    await expect(summary.getByRole('heading', { name: 'Remada curvada com barra 1 série' })).toBeVisible();
+    await expect(summary.getByRole('row', { name: /40 kg × 12/ })).toBeVisible();
     await expect(summary.getByText('Flexão de braços')).toHaveCount(0);
   });
 

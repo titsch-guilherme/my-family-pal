@@ -195,6 +195,7 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-004][RF-SAU-EXE
     await dialog(page).getByRole('searchbox', { name: 'Buscar exercício' }).fill('barra fixa');
     await dialog(page).getByRole('button', { name: /^Barra fixa Costas ·/ }).click();
     await expect(title(page, 'Barra fixa')).toBeVisible();
+    await expect(button(page, 'Exercício 3 de 4: Remada curvada com barra (feito)')).toBeVisible();
     await expect(page.getByRole('textbox', { name: /^Carga da série/ })).toHaveCount(0);
     await expect(page.getByRole('textbox', { name: 'Repetições da série 2' })).toBeVisible();
     await button(page, 'Adicionar série').click();
@@ -206,7 +207,7 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-004][RF-SAU-EXE
     await swipe(page, 'right');
     await expect(title(page, 'Barra fixa')).toBeVisible();
     await openSummary(page);
-    // 23,75 × 12 × 2 halteres × 2 séries + 40 × 12 + 30 × 12 (the swapped exercise keeps the set done before).
+    // 23,75 × 12 × 2 halteres × 2 séries + 40 × 12 + 30 × 12 (the set done before the swap is of the row).
     await expect(summaryOf(page).locator('dl')).toContainText(/Volume\s*1\.980 kg/);
     await expect(summaryOf(page).getByRole('button', { name: 'Corrigir a série 1: 23,75 kg × 12' })).toBeVisible();
   });
@@ -231,7 +232,7 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-004][RF-SAU-EXE
     await expect(page.getByText('Treino em andamento')).toHaveCount(0);
     await expect(workouts(page).filter({ hasText: 'Treino B' })).toContainText('hoje', { timeout: 20_000 });
     await workouts(page).filter({ hasText: 'Treino B' }).click();
-    await expect(dayExercises(page).filter({ hasText: 'Barra fixa', hasNot: page.getByRole('listitem') })).toContainText('4 × 12', { timeout: 20_000 });
+    await expect(dayExercises(page).filter({ hasText: 'Barra fixa', hasNot: page.getByRole('listitem') })).toContainText('3 × 12', { timeout: 20_000 });
     await expect(dayExercises(page).filter({ hasText: 'Pullover com halter' })).toContainText('kg');
     await expect(page.getByRole('list', { name: 'Superset' })).toBeVisible();
   });
