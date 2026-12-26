@@ -29,8 +29,11 @@ import com.myfamilypal.feature.workouts.domain.session.SessionPause
 import com.myfamilypal.feature.workouts.domain.session.SessionRest
 import com.myfamilypal.feature.workouts.domain.session.SessionRules
 import com.myfamilypal.feature.workouts.domain.session.SessionSet
+import com.myfamilypal.feature.workouts.domain.session.SetTimers
+import com.myfamilypal.feature.workouts.domain.session.TimerPhase
 import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
 import java.time.Clock
+import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
@@ -38,6 +41,9 @@ import java.time.ZoneId
 import java.time.temporal.ChronoUnit
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.withContext
 
 /** Starting a session: it began, or the member already has one open (RN-SAU-EXECUCAO-001: one at a time). */
@@ -74,6 +80,19 @@ class SessionUseCases(
 
     /** Sessions saved or discarded here: nothing puts them back. */
     private val ended: MutableSet<String> = ConcurrentHashMap.newKeySet()
+
+    /** The session ended or another account signed in: nothing read for the previous one stays in memory (DIV-2090). */
+    fun signedOut() {
+        histories.clear()
+        members.signedOut()
+    }
+
+    /**
+     * The sessions changed on the device, by id: an action of the notification with the app in front changes the session
+     * under the screen, which reads it again. Only the id: the session is of whoever is signed in.
+     */
+    val kept: SharedFlow<String> get() = _kept
+    private val _kept = MutableSharedFlow<String>(extraBufferCapacity = 16, onBufferOverflow = BufferOverflow.DROP_OLDEST)
 
     private fun now() = clock.instant()
     private fun today() = LocalDate.now(clock)
@@ -172,9 +191,11 @@ class SessionUseCases(
         // A tick or a notification action that arrives after the session was saved or discarded does not reopen it.
         if (session.id in ended) return next
         drafts.put(next)
+        _kept.tryEmit(next.id)
         when {
+            next.timer != session.timer && next.rest == null -> alerts.timerChanged(next)
             next.paused != session.paused -> alerts.paused(next)
-            next.rest != null && next.rest != session.rest -> alerts.restStarted(next, next.rest)
+            next.rest != null && (next.rest != session.rest || next.timer != session.timer) -> alerts.restStarted(next, next.rest)
             next.rest == null && session.rest != null -> alerts.restCleared()
         }
         return next
@@ -266,7 +287,47 @@ class SessionUseCases(
     }
     suspend fun reachSummary(s: WorkoutSession) = update(s) { SessionRules.reachSummary(it, now()) }
     suspend fun skipRest(s: WorkoutSession) = update(s) { SessionRules.skipRest(it, now()) }
-    suspend fun tick(s: WorkoutSession) = update(s) { SessionRules.tick(it, now()) }
+    /** What ended by itself: a countdown that got to zero logs its set, from the moment it did, and a rest gives way to its end. */
+    suspend fun tick(s: WorkoutSession) = update(s) {
+        val end = it.timer?.let { timer -> SetTimers.read(timer, now()).finished }
+        SessionRules.tick(if (end == null) it else logTimer(it, end.seconds, end.at), now())
+    }
+
+    /**
+     * The session as the device keeps it, for the summary opened with the clock of a set running: the notification may
+     * have logged the set, and a countdown that got to zero logs it here. No rest starts, and the workout lasts until
+     * the end of that set. The set that ended less than [grace] ago is left to the notification, which logs it and says so.
+     */
+    suspend fun followInSummary(s: WorkoutSession, grace: Duration = Duration.ZERO): WorkoutSession {
+        val kept = drafts.byId(s.id) ?: return s
+        val end = kept.timer?.let { SetTimers.read(it, now()).finished }?.takeIf { !it.at.plus(grace).isAfter(now()) }
+        if (end == null && kept.rest == null && kept.restDone == null) return kept
+        return update(kept) {
+            val logged = if (end == null) it else logTimer(it, end.seconds, end.at).copy(lastActivityAt = maxOf(it.lastActivityAt, end.at))
+            logged.copy(rest = null, restDone = null)
+        }
+    }
+
+    private fun logTimer(s: WorkoutSession, seconds: Int, at: Instant): WorkoutSession =
+        s.timer?.let { SessionRules.logTimer(s, seconds, now(), knownHistory(s, it.exercise), at) } ?: s
+
+    /** Starts the clock of the set to do of the exercise (RF-SAU-EXECUCAO-016), with the target typed or the set's. */
+    suspend fun startTimer(s: WorkoutSession, exercise: Int, targetSeconds: Int?) = update(s) { SetTimers.start(it, exercise, targetSeconds, now()) }
+
+    /** The main action while the clock runs: "Começar agora", "Trocar agora", "Parar e registrar" or "Concluir série". */
+    suspend fun nextOfTimer(s: WorkoutSession) = update(s) {
+        val reading = SetTimers.read(it.timer ?: return@update it, now())
+        when {
+            reading.finished != null -> logTimer(it, reading.finished.seconds, reading.finished.at)
+            reading.phase != TimerPhase.Run -> SetTimers.skipPrepare(it, now())
+            reading.onFirstSide -> SetTimers.endFirstSide(it, now())
+            else -> logTimer(it, reading.secondsToLog, now())
+        }
+    }
+
+    /** "Pausar" and "Retomar" of the clock of the set: the workout's goes on (C07). */
+    suspend fun toggleTimer(s: WorkoutSession) = update(s) { SetTimers.toggle(it, now()) }
+    suspend fun cancelTimer(s: WorkoutSession) = update(s) { SetTimers.cancel(it, now()) }
     suspend fun goTo(s: WorkoutSession, exercise: Int) = update(s) { SessionRules.goTo(it, exercise, now()) }
     suspend fun skip(s: WorkoutSession, exercise: Int) = update(s) { SessionRules.skip(it, exercise, now()) }
     suspend fun exerciseNote(s: WorkoutSession, exercise: Int, note: String) = update(s) { SessionRules.exerciseNote(it, exercise, note, now()) }
@@ -281,7 +342,7 @@ class SessionUseCases(
 
     /** "Adicionar exercício" (after the current one; the first one of a free workout), with 3 sets. */
     suspend fun addAfter(s: WorkoutSession, exercise: Int, added: Exercise): WorkoutExercise {
-        val item = Workouts.newExercise(ids.newId(), added)
+        val item = Workouts.newSessionExercise(ids.newId(), added)
         update(s) { SessionRules.addAfter(it, exercise, item, histories[s.id to added.id].orEmpty(), now()) }
         return item
     }

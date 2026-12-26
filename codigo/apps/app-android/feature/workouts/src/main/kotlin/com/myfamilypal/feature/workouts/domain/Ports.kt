@@ -47,6 +47,9 @@ interface WorkoutRepository {
     /** Independent copy of a workout or of the whole plan for another member (RN-SAU-TREINO-016). */
     suspend fun copy(scope: CopyScope, sourceId: String, targetMemberId: String): MfpResult<CopyResult>
 
+    /** What an exercise that enters a workout of the member starts with; the app's own when never changed (RF-SAU-TREINO-019). */
+    suspend fun trainingDefaults(memberId: String): MfpResult<TrainingDefaults>
+
     /** A workout done without the guided session (RF-SAU-TREINO-007 C04); the plan moves on by itself. */
     suspend fun logDone(log: QuickLog): MfpResult<Unit>
 }
@@ -55,6 +58,9 @@ enum class CopyScope { Workout, Plan }
 
 /** Who is looking and their family (outbound port, from the identity service). */
 fun interface HealthMembers {
+    /** The session ended: what is kept in memory for the account goes with it (ADR-0038, DIV-2090). */
+    fun signedOut() = Unit
+
     /** `refresh`: reads the family again instead of answering with what was read before (a member added since then shows). */
     suspend fun viewer(refresh: Boolean): MfpResult<HealthViewer>
 

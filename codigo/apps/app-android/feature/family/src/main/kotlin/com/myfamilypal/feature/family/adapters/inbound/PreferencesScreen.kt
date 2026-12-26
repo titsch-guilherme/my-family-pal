@@ -37,6 +37,7 @@ import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.UnitChoice
 import com.myfamilypal.feature.family.R
 import com.myfamilypal.feature.family.application.FamilyUseCases
+import com.myfamilypal.feature.family.domain.TrainingDefaults
 import com.myfamilypal.core.common.MfpResult
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -64,6 +65,9 @@ class PreferencesViewModel @Inject constructor(
     private val _hasFamily = MutableStateFlow(true)
     val hasFamily: StateFlow<Boolean> = _hasFamily.asStateFlow()
 
+    /** The adult's own training defaults (RF-SAU-TREINO-019); the dependent's are the guardian's to change. */
+    val training = TrainingDefaultsEditor(useCases, viewModelScope)
+
     init {
         viewModelScope.launch {
             env.snapshots.read()?.toData()?.let { _family.value = it }
@@ -73,7 +77,10 @@ class PreferencesViewModel @Inject constructor(
 
     override suspend fun reload(): Boolean {
         val r = useCases.loadFamily()
-        if (r is MfpResult.Success) _family.value = r.value
+        if (r is MfpResult.Success) {
+            _family.value = r.value
+            r.value.viewer.let { if (!it.isDependent) training.load(it.familyId, it.memberId) }
+        }
         // Without a family (the service says the person has none): only Idioma and Unidades.
         if (r is MfpResult.Failure && r.error is com.myfamilypal.core.common.MfpError.NotFound) _hasFamily.value = false
         return r is MfpResult.Success
@@ -83,7 +90,7 @@ class PreferencesViewModel @Inject constructor(
     fun pickUnits(units: UnitChoice) = viewModelScope.launch { preferences.update(units = Change.Set(units)) }
 }
 
-internal enum class PreferencesSheet { Language, Units }
+internal enum class PreferencesSheet { Language, Units, Training }
 
 /** Name of a language in its own language (the catalog keeps them so). */
 @Composable
@@ -98,6 +105,7 @@ fun PreferencesRoute(vm: PreferencesViewModel = hiltViewModel()) {
     val state by vm.preferences.state.collectAsStateWithLifecycle()
     val family by vm.family.collectAsStateWithLifecycle()
     val hasFamily by vm.hasFamily.collectAsStateWithLifecycle()
+    val training by vm.training.state.collectAsStateWithLifecycle()
     PreferencesContent(
         language = state.preferences.language?.value,
         units = state.preferences.units?.value,
@@ -105,6 +113,10 @@ fun PreferencesRoute(vm: PreferencesViewModel = hiltViewModel()) {
         hasFamily = hasFamily,
         onLanguage = { vm.pickLanguage(it) },
         onUnits = { vm.pickUnits(it) },
+        training = training,
+        onTrainingOpen = vm.training::clearError,
+        onTrainingSave = vm.training::save,
+        onTrainingRetry = vm.training::read,
     )
 }
 
@@ -120,6 +132,10 @@ internal fun PreferencesContent(
     initialGranular: Boolean = false,
     onLanguage: (AppLanguage?) -> Unit,
     onUnits: (UnitChoice) -> Unit,
+    training: TrainingUi = TrainingUi(),
+    onTrainingOpen: () -> Unit = {},
+    onTrainingSave: (TrainingDefaults, onSaved: () -> Unit) -> Unit = { _, _ -> },
+    onTrainingRetry: () -> Unit = {},
 ) {
     val navigator = LocalMfpNavigator.current
     val snackbar = remember { SnackbarHostState() }
@@ -159,11 +175,18 @@ internal fun PreferencesContent(
                 if (hasFamily) add {
                     MfpListItem(stringResource(R.string.navigation_customize), meta = stringResource(R.string.preferences_navigation_meta), chevron = true, divided = true, onClick = { navigator.navigate(MfpRoute.NavigationSettings) })
                 }
+                // Only the adult: a dependent's defaults are changed by the guardian, in the dependent's profile (C07).
+                if (hasFamily && family != null && !dependent) add {
+                    MfpListItem(stringResource(R.string.preferences_training), meta = trainingMeta(training.saved), chevron = true, divided = true, onClick = {
+                        onTrainingOpen()
+                        sheet = PreferencesSheet.Training
+                    })
+                }
             },
         )
         if (dependent) Text(stringResource(R.string.preferences_dependent_note), style = MaterialTheme.typography.bodySmall.copy(lineHeight = 1.5.em), color = MfpTheme.colors.textSecondary)
     }
-    // Each pick is saved at once (no Salvar): closing never asks to discard (RN-APP-TELA-006 does not apply).
+    // Language and units: each pick is saved at once (no Salvar), so closing never asks to discard (RN-APP-TELA-006 does not apply).
     when (sheet) {
         PreferencesSheet.Language -> MfpSheet(onDismiss = { sheet = null }, title = stringResource(R.string.preferences_language), closeLabel = stringResource(R.string.common_close), unsaved = false) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -194,6 +217,8 @@ internal fun PreferencesContent(
                 Text(stringResource(R.string.preferences_units_fixed_note), style = MaterialTheme.typography.bodySmall.copy(lineHeight = 1.5.em), color = MfpTheme.colors.textSecondary)
             }
         }
+        // The four values are saved together, with Salvar.
+        PreferencesSheet.Training -> TrainingDefaultsSheet(training, dependentName = null, onSave = { onTrainingSave(it) { sheet = null } }, onRetry = onTrainingRetry, onDismiss = { sheet = null })
         null -> Unit
     }
 }

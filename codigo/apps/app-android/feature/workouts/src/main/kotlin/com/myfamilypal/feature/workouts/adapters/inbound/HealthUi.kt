@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.workouts.adapters.inbound
 
+import com.myfamilypal.feature.workouts.adapters.setTime
 import android.icu.text.DateFormat
 import android.icu.text.ListFormatter
 import android.icu.text.NumberFormat
@@ -7,6 +8,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -54,6 +58,7 @@ import com.myfamilypal.feature.workouts.domain.ExerciseVocabulary
 import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.Muscles
 import com.myfamilypal.feature.workouts.domain.TargetSummary
+import com.myfamilypal.feature.workouts.domain.TimerMode
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.Workouts
@@ -188,13 +193,18 @@ private const val MUSCLE_SCORE = 4
 /** Most groups a workout summary names. */
 private const val MUSCLE_NAMES = 3
 
-/** Target of an exercise (RN-SAU-TREINO-011): "3 × 12 · 150 kg", "4 × 10, 8, 8, 6 · 60 a 80 kg", "3 × 15". */
+/** The time of a set (RN-SAU-EXECUCAO-017): "45 s", "1:30" or "1:05:00". */
+@Composable
+internal fun setTime(seconds: Int): String = setTime(LocalResources.current, seconds)
+
+/** Target of an exercise (RN-SAU-TREINO-011): "3 × 12 · 150 kg", "4 × 10, 8, 8, 6 · 60 a 80 kg", "3 × 15", "3 × 60 s"; with a stopwatch, "1 × 20:00" (RF-SAU-TREINO-019 C03, C08). */
 @Composable
 internal fun targetText(exercise: WorkoutExercise): String {
     val s = Workouts.summary(exercise)
+    val time: @Composable (Int) -> String = { if (exercise.timer == TimerMode.Stopwatch) setTime(it) else stringResource(R.string.session_seconds, it.toString()) }
     val reps = when (s) {
-        is TargetSummary.Uniform -> (s.reps ?: s.durationSeconds?.let { "${it}s" }) ?: ""
-        is TargetSummary.PerSet -> s.values.joinToString(", ") { it?.toString() ?: "–" }
+        is TargetSummary.Uniform -> (s.reps ?: s.durationSeconds?.let { time(it) }) ?: ""
+        is TargetSummary.PerSet -> s.values.map { v -> if (v == null) "–" else if (s.byDuration) time(v) else v.toString() }.joinToString(", ")
     }
     val min = s.minLoadKg
     val max = s.maxLoadKg
@@ -354,7 +364,11 @@ internal fun HealthFrame(
         bottomBar = {
             // tp-snack--dock: centred, 164 above the bottom of the screen (16 above the dock).
             if (dock != null && snackbarAboveDock) Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                if (snackbar != null) MfpSnackbarHost(snackbar, Modifier.padding(bottom = 16.dp))
+                if (snackbar != null) {
+                    MfpSnackbarHost(snackbar)
+                    // Only with a notice: an empty host must not take 16 dp of the list above the dock.
+                    if (snackbar.currentSnackbarData != null) Spacer(Modifier.height(16.dp))
+                }
                 dock()
             } else if (dock != null) Box {
                 dock()

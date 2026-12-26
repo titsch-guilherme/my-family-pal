@@ -300,6 +300,20 @@ class SuitesDoPrTest(unittest.TestCase):
         self.assertEqual(self.suites(e, alterados=["codigo/e2e-mobile/flows/01-b/x.yaml"], afetados=[]), ["01 maestro velha"])
         self.assertEqual(self.suites(e, alterados=["codigo/e2e-mobile/flows/b/x.yaml"], afetados=[]), ["01 maestro velha"])
 
+    def test_a_journey_of_one_platform_does_not_owe_the_suite_of_the_other(self):
+        fluxo = f"{self.E2E}/flows/01-b/x.yaml"
+        e = {("01-b", "maestro"): (["01 maestro velha"], False)}   # the suite of iOS
+
+        def run(etiquetas, antes=""):
+            with tempfile.TemporaryDirectory() as pasta, mock.patch.object(ad, "R", pasta), mock.patch.object(ad.rr, "R", pasta), \
+                    mock.patch.object(ad, "BASE_DO_PR", "base"), mock.patch.object(ad, "git", lambda *a: antes):
+                Path(pasta, fluxo).parent.mkdir(parents=True)
+                Path(pasta, fluxo).write_text(f"tags:\n  - 01-b\n{etiquetas}---\n- launchApp\n", encoding="utf-8")
+                return self.suites(e, alterados=[fluxo], afetados=[])
+        self.assertEqual(run("  - and\n"), [])
+        for etiquetas, antes in (("  - ios\n", ""), ("  - and\n  - ios\n", ""), ("", ""), ("  - and\n", "tags:\n  - ios\n---\n")):
+            self.assertEqual(run(etiquetas, antes), ["01 maestro velha"], (etiquetas, antes))
+
     def test_the_web_journeys_wait_for_the_merge(self):
         """DEC-663: they open the published app, which does not have the PR yet; only a changed journey owes its run."""
         s = {"componente": "web-app", "nome": "e2e", "pasta": "codigo/e2e-web"}

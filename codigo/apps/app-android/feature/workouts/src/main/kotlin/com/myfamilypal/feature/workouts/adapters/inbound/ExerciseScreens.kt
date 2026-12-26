@@ -62,6 +62,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.designsystem.components.MfpSkeletonList
+import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import com.myfamilypal.core.designsystem.components.MfpFirstLoad
 import com.myfamilypal.core.designsystem.components.MfpActionDock
 import com.myfamilypal.core.designsystem.components.MfpBadge
@@ -89,7 +90,6 @@ import com.myfamilypal.core.designsystem.components.MfpMuscleMap
 import com.myfamilypal.core.designsystem.components.MfpRemovableChip
 import com.myfamilypal.core.designsystem.components.MfpSegmented
 import com.myfamilypal.core.designsystem.components.MfpSheet
-import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
@@ -103,20 +103,28 @@ import com.myfamilypal.feature.workouts.domain.ExerciseOrigin
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
 import com.myfamilypal.feature.workouts.domain.ExerciseVocabulary
 import com.myfamilypal.feature.workouts.domain.LogType
+import com.myfamilypal.feature.workouts.domain.TimerMode
 import com.myfamilypal.feature.workouts.domain.Muscles
 import com.myfamilypal.feature.workouts.domain.RecordKind
 import com.myfamilypal.feature.workouts.domain.Strength
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
 
 /** Navigation effects of a workouts screen. */
 @Composable
-internal fun CollectHealthEffects(effects: Flow<HealthEffect>) {
+internal fun CollectHealthEffects(effects: Flow<HealthEffect>, snackbar: SnackbarHostState? = null) {
     val navigator = LocalMfpNavigator.current
+    val notSaved = stringResource(R.string.common_network)
     LaunchedEffect(effects) {
         effects.collect { e ->
             when (e) {
                 is HealthEffect.Navigate -> navigator.navigate(e.route)
                 HealthEffect.Back -> navigator.back()
+                // Not waited for: the next effect (a retry that worked goes back) must not wait for the notice to leave.
+                HealthEffect.NotSaved -> snackbar?.let { host ->
+                    host.currentSnackbarData?.dismiss()
+                    launch { host.showSnackbar(MfpSnackbarVisuals(notSaved)) }
+                }
             }
         }
     }
@@ -138,7 +146,8 @@ private fun <T> LoadBody(state: Load<T>, content: @Composable (T) -> Unit) {
 @Composable
 fun ExerciseLibraryRoute(route: MfpRoute.ExerciseLibrary, viewModel: ExerciseLibraryViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    CollectHealthEffects(viewModel.effect)
+    val snackbar = remember { SnackbarHostState() }
+    CollectHealthEffects(viewModel.effect, snackbar)
     LaunchedEffect(route) { viewModel.load(route) }
     val ui = (state as? Load.Ready)?.value
     val swap = ui?.mode == LibraryMode.Swap
@@ -147,7 +156,8 @@ fun ExerciseLibraryRoute(route: MfpRoute.ExerciseLibrary, viewModel: ExerciseLib
     HealthFrame(
         title = title,
         overline = overline,
-        snackbar = null,
+        snackbar = snackbar,
+        snackbarAboveDock = true,
         scrim = ui?.filtersOpen == true,
         dock = if (ui != null && ui.mode == LibraryMode.Pick && ui.selected.isNotEmpty()) ({
             val count = ui.selected.size
@@ -368,9 +378,9 @@ internal fun SearchField(value: String, onChange: (String) -> Unit, label: Strin
 fun ExerciseDetailRoute(route: MfpRoute.ExerciseDetail, viewModel: ExerciseDetailViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val deleting by viewModel.deleting.collectAsStateWithLifecycle()
-    CollectHealthEffects(viewModel.effect)
-    LaunchedEffect(route) { viewModel.load(route.exerciseId, route.memberId) }
     val snackbar = remember { SnackbarHostState() }
+    CollectHealthEffects(viewModel.effect, snackbar)
+    LaunchedEffect(route) { viewModel.load(route.exerciseId, route.memberId) }
     val countFailed = stringResource(R.string.workouts_error)
     LaunchedEffect(viewModel, countFailed) { viewModel.countFailed.collect { snackbar.showSnackbar(MfpSnackbarVisuals(countFailed)) } }
     val ready = (state as? Load.Ready)?.value
@@ -378,6 +388,7 @@ fun ExerciseDetailRoute(route: MfpRoute.ExerciseDetail, viewModel: ExerciseDetai
         title = ready?.exercise?.name.orEmpty(),
         overline = stringResource(R.string.health_overline_workouts),
         snackbar = snackbar,
+        snackbarAboveDock = true,
         actions = if (ready?.canEdit == true) ({
             MfpIconButton(MfpGlyphs.Edit, stringResource(R.string.common_edit), viewModel::duplicateOrEdit)
             MfpIconButton(WorkoutGlyphs.Trash, stringResource(R.string.common_delete), viewModel::askDelete)
@@ -419,7 +430,7 @@ private fun DetailBody(o: ExerciseOverview, vm: ExerciseDetailViewModel) {
             }
             Facts(listOf(
                 stringResource(R.string.exercises_equipment) to (if (e.perDumbbell) stringResource(R.string.exercises_equipment_per_dumbbell, v.equipment(e.equipment)) else v.equipment(e.equipment)),
-                stringResource(R.string.exercises_log_type) to v.logType(e.logType),
+                stringResource(R.string.exercises_log_type) to logTypeText(e.logType, e.timer, v),
                 stringResource(R.string.exercises_origin) to stringResource(if (e.origin == ExerciseOrigin.Base) R.string.exercises_origin_library else R.string.exercises_origin_family),
             ))
             if (e.origin == ExerciseOrigin.Base) {
@@ -496,6 +507,8 @@ private fun Facts(rows: List<Pair<String, String>>) {
 /** "14 kg × 12, 12, 12 e 10" (same load) or "13 × 12 · 14 × 10" (different loads); "por halter" for a pair. */
 @Composable
 internal fun setsLine(session: ExerciseSession, perDumbbell: Boolean): String {
+    // What was logged says how the set reads: a time, or repetitions.
+    if (session.sets.any { it.durationSeconds != null && it.reps == null }) return session.sets.map { s -> s.durationSeconds?.let { setTime(it) } ?: "${s.reps ?: 0}" }.joinToString(DOT)
     val loads = session.sets.map { it.loadKg }.distinct()
     val text = if (loads.size == 1 && loads[0] != null) {
         stringResource(R.string.health_set_weight_reps, kg(loads[0]!!), joinedList(session.sets.map { (it.reps ?: 0).toString() }))
@@ -708,15 +721,35 @@ fun ExerciseCreateRoute(route: MfpRoute.ExerciseCreate, viewModel: ExerciseCreat
             }
         }
         EquipmentSelect(f.equipment, f.equipmentOrder, v, viewModel::setEquipment)
-        // "Como registrar" is a select, as Equipamento (r11): the four ways of logging.
-        ChoiceSelect(
-            label = stringResource(R.string.exercises_how_to_log),
-            value = v.logType(f.logType),
-            options = LogType.entries.map { it to v.logType(it) },
-            onSelect = viewModel::setLogType,
-        )
+        // "Como registrar" is a select, as Equipamento (r11): the ways of logging, with the time that counts down apart from the one that counts up.
+        Column {
+            ChoiceSelect(
+                label = stringResource(R.string.exercises_how_to_log),
+                value = logTypeText(f.logType, f.timerMode, v),
+                options = LOG_CHOICES.map { it to logTypeText(it.first, it.second, v) },
+                onSelect = { (type, mode) -> viewModel.setLogType(type, mode) },
+            )
+            if (f.logType == LogType.Duration) {
+                val hint = if (f.timerMode == TimerMode.Stopwatch) R.string.exercises_log_type_stopwatch_hint else R.string.exercises_log_type_countdown_hint
+                Text(stringResource(hint), Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 17.4.sp, fontWeight = FontWeight.Medium), color = MfpTheme.colors.textSecondary)
+            }
+        }
         Text(stringResource(R.string.exercises_create_help), style = bodySm(), color = MfpTheme.colors.textSecondary)
     }
+}
+
+/** The options of "Como registrar" (RN-SAU-EXERCICIO-010). */
+private val LOG_CHOICES = listOf(
+    LogType.WeightReps to null, LogType.Reps to null, LogType.Duration to TimerMode.Countdown,
+    LogType.Duration to TimerMode.Stopwatch, LogType.DistanceDuration to TimerMode.Stopwatch,
+)
+
+/** How an exercise is logged; the ones done by time say how it is counted. */
+@Composable
+private fun logTypeText(type: LogType, mode: TimerMode?, v: ExerciseVocabulary): String = when (type) {
+    LogType.DistanceDuration -> stringResource(R.string.exercises_log_type_distance)
+    LogType.Duration -> stringResource(if (mode == TimerMode.Stopwatch) R.string.exercises_log_type_stopwatch else R.string.exercises_log_type_countdown)
+    else -> v.logType(type)
 }
 
 @Composable

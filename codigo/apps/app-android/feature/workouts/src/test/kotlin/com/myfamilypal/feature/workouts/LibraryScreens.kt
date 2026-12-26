@@ -39,6 +39,7 @@ import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutEditRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutEditViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutsPlanViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutsRoute
+import com.myfamilypal.feature.workouts.application.WorkoutUseCases
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore
 import java.util.Locale
 
@@ -46,7 +47,7 @@ import java.util.Locale
  * Treinos and the exercise library drawn over the in-memory store, read and tapped as a person does (mocked layer,
  * DEC-261). The test moves to the screen a tap leads to with [follow], as the app's navigation would.
  */
-class LibraryScreens(private val compose: ComposeContentTestRule, val world: HealthWorld = HealthWorld()) {
+class LibraryScreens(private val compose: ComposeContentTestRule, val world: HealthWorld = HealthWorld(), private val workouts: WorkoutUseCases = world.workouts) {
     val store: FakeHealthStore get() = world.store
     val navigated = mutableListOf<MfpRoute>()
     var backs = 0
@@ -82,7 +83,7 @@ class LibraryScreens(private val compose: ComposeContentTestRule, val world: Hea
     fun follow() = open(navigated.last())
 
     fun open(route: MfpRoute) = when (route) {
-        is MfpRoute.ExerciseLibrary -> ExerciseLibraryViewModel(world.exercises, world.workouts).let { vm -> show { ExerciseLibraryRoute(route, vm) } }
+        is MfpRoute.ExerciseLibrary -> ExerciseLibraryViewModel(world.exercises, workouts).let { vm -> show { ExerciseLibraryRoute(route, vm) } }
         is MfpRoute.ExerciseDetail -> ExerciseDetailViewModel(world.exercises, world.workouts).let { vm -> show { ExerciseDetailRoute(route, vm) } }
         is MfpRoute.ExerciseHistory -> ExerciseHistoryViewModel(world.exercises).let { vm -> show { ExerciseHistoryRoute(route, vm) } }
         is MfpRoute.ExerciseCreate -> ExerciseCreateViewModel(world.exercises, world.workouts).let { vm -> show { ExerciseCreateRoute(route, vm) } }
