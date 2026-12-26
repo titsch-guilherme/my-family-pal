@@ -99,6 +99,31 @@ class NewWorkoutScreenTest {
     }
 
     @Test
+    @Config(sdk = [36], qualifiers = "pt-rBR-w390dp-h4000dp")
+    fun `(RF-SAU-TREINO-010) DIV-2176 Ciclo cheio - so oferece o que cabe`() {
+        fun cycleOf(days: Int) { world.store.plans[GUILHERME] = plan().copy(cycle = List(days) { "w-push1" }, lastDonePosition = null) }
+        cycleOf(27)
+        x.plan()
+        x.sees("Adicionar folga")
+        x.tap("Adicionar treino")
+        x.sees("Usar um treino que já existe")
+        x.tap("Usar um treino que já existe")
+        x.tap("Pernas 1")
+        assertEquals(28, plan().cycle.size)
+        x.doesNotSee("Adicionar folga")
+        x.tap("Adicionar treino")
+        x.sees("O plano de treino já tem 28 dias. Este fica em Treinos livres.")
+        x.doesNotSee("Usar um treino que já existe")
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-006) DIV-2176 No plano semanal nao ha folga a adicionar`() {
+        x.plan("Marina")
+        x.sees("Adicionar treino")
+        x.doesNotSee("Adicionar folga")
+    }
+
+    @Test
     fun `(RF-SAU-TREINO-003) C09 Sem plano de treino`() {
         world.store.archive(GUILHERME)
         x.plan()

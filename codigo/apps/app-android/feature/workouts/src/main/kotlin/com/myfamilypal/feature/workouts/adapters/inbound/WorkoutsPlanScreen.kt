@@ -418,7 +418,8 @@ private fun Overview(o: WorkoutsOverview, ui: PlanUi, vm: WorkoutsPlanViewModel)
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         MfpButton(stringResource(R.string.workouts_add_workout), { vm.openNewWorkout(word) }, style = MfpButtonStyle.Outline, icon = MfpGlyphs.Add)
-        MfpButton(stringResource(R.string.workouts_add_rest), vm::addRest, style = MfpButtonStyle.Text)
+        // In a week, a day without a workout already is the rest; a full cycle takes no more days (DIV-2176).
+        if (o.plan.model == PlanModel.Cycle && count < Plans.CYCLE_MAX) MfpButton(stringResource(R.string.workouts_add_rest), vm::addRest, style = MfpButtonStyle.Text)
     }
 }
 
