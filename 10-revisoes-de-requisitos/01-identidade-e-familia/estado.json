@@ -130,14 +130,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "51481e50791820ec"
+        },
+        {
+          "rodada": "2026-12-26-r36",
+          "data": "2026-12-26",
+          "revisor": "Coordenador do projeto, por delegação do Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0e90a0cfbef9397e"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r33",
-      "data": "2026-12-24",
-      "revisor": "Guilherme",
+      "rodada": "2026-12-26-r36",
+      "data": "2026-12-26",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
       "feedback": "",
-      "hash": "51481e50791820ec"
+      "hash": "0e90a0cfbef9397e"
     },
     "RF:RF-IDF-AUTH-001": {
       "tipo": "RF",
@@ -4722,6 +4730,20 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-054: vale a tela Preferencias aprovada na r31 do 01",
+          "divergencias": [
+            "DIV-524"
+          ],
+          "hash": "3091bac726e4f446",
+          "hash_anterior": "1667ebd07f365214",
+          "feedback": "correção mecânica (DEC-054: vale a tela Preferencias aprovada na r31 do 01); DIV-524"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela",
           "divergencias": [
             "DIV-2050"
@@ -4729,6 +4751,20 @@
           "hash": "265ae1c28a3fc836",
           "hash_anterior": "1667ebd07f365214",
           "feedback": "correção mecânica (DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela); DIV-2050"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só os destinos mudam; nenhum texto novo nem alterado",
+          "divergencias": [
+            "DIV-2050"
+          ],
+          "hash": "3c31562e71bbe46a",
+          "hash_anterior": "3091bac726e4f446",
+          "feedback": "correção mecânica (DEC-054: só os destinos mudam; nenhum texto novo nem alterado); DIV-2050"
         }
       ],
       "decisao": "aprovado",
@@ -4736,7 +4772,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "265ae1c28a3fc836"
+      "hash": "3c31562e71bbe46a"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
@@ -8189,12 +8225,34 @@
           "hash": "13acab7c0159a51c"
         },
         {
+          "rodada": "2026-12-19-r31",
+          "data": "2026-12-19",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f2c2e9c74bdcf09c"
+        },
+        {
           "rodada": "2026-12-23-r32",
           "data": "2026-12-23",
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6c7f89bbcd96bd05"
+        },
+        {
+          "rodada": "2026-12-23-r32",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-1021: cinco itens, na ordem aprovada pelo Guilherme",
+          "divergencias": [
+            "DIV-526"
+          ],
+          "hash": "6bdab0738a8efbc5",
+          "hash_anterior": "6c7f89bbcd96bd05",
+          "feedback": "correção mecânica (DEC-1021: cinco itens, na ordem aprovada pelo Guilherme); DIV-526"
         }
       ],
       "decisao": "aprovado",
@@ -8202,10 +8260,13 @@
       "data": "2026-12-23",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6c7f89bbcd96bd05",
+      "hash": "6bdab0738a8efbc5",
       "rfs_hash": {
+        "RF-APP-NAV-010": null,
         "RF-IDF-MEMBRO-011": "ae7d8fdff7de9219",
-        "RF-IDF-MEMBRO-012": "c01cb4a24f9ea60d"
+        "RF-IDF-MEMBRO-012": "c01cb4a24f9ea60d",
+        "RF-SAU-EXECUCAO-014": null,
+        "RF-SAU-TREINO-019": null
       }
     },
     "RF:RF-IDF-AUTH-012": {
@@ -8772,6 +8833,20 @@
       }
     },
     {
+      "rodada": "2026-12-19-r31",
+      "gerada_em": "2026-12-19T11:01:42",
+      "itens": 237,
+      "registrada_em": "2026-12-19T11:18:35",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-19T11:18:35",
+        "confirmado_por": "Guilherme, thread do módulo 03 (cmsg_01BhvHafZXCXoX3zaoHyXggy8GbHgfuMhXd4rXyv2igiyX), 2026-12-19 16:18 UTC: \"Ambos aprovados\""
+      }
+    },
+    {
       "rodada": "2026-12-23-r31",
       "gerada_em": "2026-12-23T21:43:13",
       "itens": 242,
@@ -8839,6 +8914,20 @@
       "propagado": {
         "em": "2026-12-25T19:00:35",
         "confirmado_por": "Guilherme, thread Levar os produtos de marca a prod, 2026-12-25 18:53 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-26-r36",
+      "gerada_em": "2026-12-26T05:22:12",
+      "itens": 249,
+      "registrada_em": "2026-12-26T05:23:45",
+      "revisor": "Coordenador do projeto, por delegação do Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-26T05:23:45",
+        "confirmado_por": "Coordenador, por delegação do Guilherme (mensagem no chat do projeto, 2026-12-26 03:15 UTC); a revisar pelo Guilherme"
       }
     }
   ],

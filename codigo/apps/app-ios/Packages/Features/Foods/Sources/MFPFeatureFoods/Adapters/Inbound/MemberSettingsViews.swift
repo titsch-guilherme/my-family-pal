@@ -69,12 +69,9 @@ struct UnbalancedSplit: View {
         func row(_ kind: MfpMacroBar.Kind, _ label: String, _ v: Int) -> MfpMacroSplitRow {
             MfpMacroSplitRow(kind, label: label, percent: Int((Double(v) * 100 / Double(sum)).rounded()), percentText: Fmt.percent(v), amount: "")
         }
-        return ZStack(alignment: .leading) {
-            MfpMacroSplit([row(.carbs, T.nutritionCarbs, split.carbs), row(.protein, T.nutritionProtein, split.protein), row(.fat, T.nutritionFat, split.fat)],
-                          label: "\(Fmt.percent(sum)). \(T.nutritionSplitLabel(String(split.carbs), String(split.protein), String(split.fat)))")
-            Text(Fmt.percent(sum)).font(MfpFont.sans(15, .headline, .bold)).foregroundStyle(MfpColor.textPrimary)
-                .frame(width: 96, height: 96).accessibilityHidden(true)
-        }
+        return MfpMacroSplit([row(.carbs, T.nutritionCarbs, split.carbs), row(.protein, T.nutritionProtein, split.protein), row(.fat, T.nutritionFat, split.fat)],
+                             label: "\(Fmt.percent(sum)). \(T.nutritionSplitLabel(String(split.carbs), String(split.protein), String(split.fat)))",
+                             center: Fmt.percent(sum))
     }
 }
 

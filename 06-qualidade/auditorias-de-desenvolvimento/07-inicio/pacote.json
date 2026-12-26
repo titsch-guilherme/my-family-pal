@@ -957,6 +957,15 @@
     {
       "item": "ROTEIRO",
       "classe": "mecanica",
+      "ref": "DIV-1997",
+      "em": "2026-12-25T22:25:12",
+      "sha": "f440ffcb4",
+      "de": "9c4ace332f2cae37",
+      "para": "9af1cbb29af0ee83"
+    },
+    {
+      "item": "ROTEIRO",
+      "classe": "mecanica",
       "ref": "DIV-2050",
       "em": "2026-12-26T02:15:06",
       "sha": "db64c01122",

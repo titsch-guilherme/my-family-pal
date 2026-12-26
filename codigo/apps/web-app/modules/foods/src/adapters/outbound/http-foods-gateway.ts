@@ -50,28 +50,34 @@ export function createHttpFoodsGateway(client: HttpClient): FoodsGateway {
     }
   };
 
+  /** The member list as last read, for the person in the family it was read for. */
+  let lastList: { readonly of: string; readonly memberNames: FoodsContext['memberNames']; readonly members: NonNullable<FoodsContext['members']> } | undefined;
+
   return {
     async getContext(call) {
       const me = await get<MyContext>('family', 'GetMyContext', {}, call);
       if (!me.family) return null;
       const { familyId, memberId, kind, role } = me.family;
-      let memberNames: Record<string, string> = {};
-      let members: FoodsContext['members'] = [];
+      let failed = false;
       try {
         const page = await versions.read(
           familyId,
           (minVersion) => get<{ items: MemberItem[] }>('family', 'ListFamilyMembers', { familyId, limit: '100', ...(minVersion === undefined ? {} : { minVersion: String(minVersion) }) }, call),
           call?.signal,
         );
-        memberNames = Object.fromEntries(page.items.flatMap((m) => [[m.memberId, m.displayName], ...(m.userId ? [[m.userId, m.displayName]] : [])]));
+        const memberNames = Object.fromEntries(page.items.flatMap((m) => [[m.memberId, m.displayName], ...(m.userId ? [[m.userId, m.displayName]] : [])]));
         // A dependent opens only their own diary (DEC-101); an adult, every active member.
-        members = page.items
+        const members = page.items
           .filter((m) => (m.status ?? 'active') === 'active' && (kind !== 'dependent' || m.memberId === memberId))
           .map((m) => ({ memberId: m.memberId, displayName: m.displayName, kind: m.kind }));
+        lastList = { of: `${familyId}|${memberId}`, memberNames, members };
       } catch {
-        // Names only decorate "cadastrado por" and the member chips; the screens work without them.
+        // The last list read stands. Without one, `members` stays out: the person's own screens work without it, and the
+        // ones of another member wait for it (`useDiaryParams`, DIV-2123).
+        failed = true;
       }
-      const context: FoodsContext = { familyId, memberId, canEdit: kind !== 'dependent' && role !== null, memberNames, members };
+      const list = lastList?.of === `${familyId}|${memberId}` ? lastList : undefined;
+      const context: FoodsContext = { familyId, memberId, canEdit: kind !== 'dependent' && role !== null, memberNames: list?.memberNames ?? {}, ...(list ? { members: list.members, ...(failed ? { membersStale: true as const } : {}) } : {}) };
       return context;
     },
     // The names of base items come in the app language (ADR-0075 option D), as the exercises do.

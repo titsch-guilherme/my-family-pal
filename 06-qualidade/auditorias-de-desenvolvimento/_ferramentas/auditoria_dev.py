@@ -1970,7 +1970,8 @@ def areas_da_suite(s: dict) -> set[str] | None:
     """Pastas do repositório que a suíte testa, lidas do comando dela; None quando ela roda a pasta inteira.
 
     Gradle: `:feature:foods:testDebugUnitTest` testa `feature/foods`; tarefa sem módulo (`testDebugUnitTest`) roda todos.
-    `snapshots.sh` do iOS: os pacotes de `MFP_SNAPSHOT_PACKAGES` ou, sem a variável, os do padrão do script.
+    `snapshots.sh` do iOS: os pacotes de `MFP_SNAPSHOT_PACKAGES` ou, sem a variável, os do padrão do script. `Core` é
+    `Packages/Core`, cujos testes com UIKit só rodam no simulador.
     """
     cmd, raiz = s.get("comando", ""), s["pasta"].rstrip("/")
     if "gradlew" in cmd:
@@ -1984,7 +1985,8 @@ def areas_da_suite(s: dict) -> set[str] | None:
             or re.search(padrao, rr.ler(f"{raiz}/scripts/snapshots.sh"))
         if m:
             return {f"{raiz}/{x}" for pac in m.group(1).split()
-                    for x in (("MyFamilyPal", "MyFamilyPalMock", "MyFamilyPalMockTests") if pac == "App" else (f"Packages/Features/{pac}",))}
+                    for x in (("MyFamilyPal", "MyFamilyPalMock", "MyFamilyPalMockTests") if pac == "App"
+                              else ("Packages/Core",) if pac == "Core" else (f"Packages/Features/{pac}",))}
     return None
 
 

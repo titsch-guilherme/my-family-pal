@@ -357,6 +357,8 @@ class AreasDaSuiteTest(unittest.TestCase):
         self.assertEqual(self.areas(self.IOS, 'MFP_SNAPSHOT_PACKAGES="${MFP_SNAPSHOT_PACKAGES:-Foods Menu}"' + fim), foods)
         self.assertEqual(self.areas(self.IOS, "MFP_SNAPSHOT_PACKAGES=Home" + fim), {f"{self.IOS}/Packages/Features/Home"})
         self.assertIn(f"{self.IOS}/MyFamilyPalMockTests", self.areas(self.IOS, "MFP_SNAPSHOT_PACKAGES=App" + fim))
+        # Core: the design system tests that need UIKit, on the simulator.
+        self.assertEqual(self.areas(self.IOS, "MFP_SNAPSHOT_PACKAGES=Core" + fim), {f"{self.IOS}/Packages/Core"})
         self.assertIn(f"{self.IOS}/Packages/Features/Family", self.areas(self.IOS, fim.strip()))
 
     def test_no_declared_suite_lives_in_a_folder_that_holds_another_component(self):

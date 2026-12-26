@@ -6,6 +6,7 @@ import { effectiveUnits, fromSi, getMemberPreferences, shownFood, storedFood, ui
 import { addDays, AMOUNT_MAX, daysBetween, parseAmount, parseWarning, type FlexibleIngredient, type FoodServing, type Macros, type Meal, type MenuWarning, type Member } from '../../../domain/menu.ts';
 import { ALLERGENS, DIETS, MEASURE_KINDS, RESTRICTIONS, UNIVERSAL_MEASURES } from '../../../domain/reference-names.generated.ts';
 import type { ShoppingAmount } from '../../../domain/shopping.ts';
+import { pluralOf, takesPlural } from './measure-plural.ts';
 import { t } from './texts.ts';
 
 const lang = () => uiLocale();
@@ -57,6 +58,15 @@ export const servingText = (servings: number) => num(servings);
 // The language decides where the plural starts: 2 in pt-BR ("1,5 porção"; DIV-215), anything but 1 in en-US.
 export const servingUnit = (servings: number) => (new Intl.PluralRules(uiLocale()).select(servings) === 'one' ? t.nutrition.serving : t.nutrition.servings);
 
+/** "2 fatias", "3 escumadeiras", "2 un": a kind or a universal measure comes as an id, in the language of the app; a measure of the food has its own name. */
+function measureText(quantity: number, measureName: string): string {
+  const measures = [...MEASURE_KINDS, ...UNIVERSAL_MEASURES].map((m) => ({ id: m.id as string, name: m[lang()].toLocaleLowerCase(lang()) }));
+  const name = measures.find((m) => m.id === measureName)?.name ?? measureName;
+  const known = measures.some((m) => m.name === name.toLocaleLowerCase(lang()));
+  const many = new Intl.PluralRules(lang()).select(quantity) !== 'one';
+  return `${num(quantity)} ${many && (known || takesPlural(name, lang())) ? pluralOf(name, lang()) : name}`;
+}
+
 /** One serving of a food of the menu: "1 xícara", "2 fatias", or "100 g" ("3,5 oz") in the units of the preferences. */
 export function foodPortion({ quantity, measureName }: FoodServing): string {
   const base = measureName === 'gram' ? 'g' : measureName === 'milliliter' ? 'mL' : null;
@@ -65,12 +75,7 @@ export function foodPortion({ quantity, measureName }: FoodServing): string {
     const unit = food === 'us' ? (base === 'mL' ? t.nutrition.unitFlOz : t.nutrition.unitOz) : base;
     return `${num(shownFood(quantity, food, base), food === 'us' ? 1 : 2)} ${unit}`;
   }
-  // A measure of the food has its own name; a kind or a universal one comes as an id, in the language of the app.
-  // A name the family made up stays as written; the rest takes the plural, as in the diary (DIV-2034).
-  const measures = [...MEASURE_KINDS, ...UNIVERSAL_MEASURES].map((m) => ({ id: m.id as string, name: m[lang()].toLocaleLowerCase(lang()) }));
-  const name = measures.find((m) => m.id === measureName)?.name ?? measureName;
-  const many = new Intl.PluralRules(lang()).select(quantity) !== 'one' && measures.some((m) => m.name === name.toLocaleLowerCase(lang()));
-  return `${num(quantity)} ${many ? plural(name) : name}`;
+  return measureText(quantity, measureName);
 }
 
 const foodSystem = () => effectiveUnits(getMemberPreferences().preferences.units?.value ?? null, lang()).food;
@@ -101,19 +106,6 @@ export function ownAmounts(ingredients: ReadonlyArray<FlexibleIngredient>, membe
   return own.length > 0 ? t.menu.ownAmounts(listText(own)) : null;
 }
 
-/** Plural of a measure in the UI language ("grande" → "grandes", "porção" → "porções"); sizes and compound names stay as they are in en-US. */
-function plural(name: string): string {
-  const [first = '', ...rest] = name.split(' ');
-  if (lang() === 'en-US') return /^(small|medium|large|custom)$|s$/.test(name) || (rest.length > 0 && !/^(fluid ounce|standard serving)$/.test(name)) ? name : `${name}s`;
-  // "colheres de sopa", "porções padrão": the first word takes the plural; in "onças fluidas" the adjective agrees.
-  if (rest[0] === 'de' || rest[0] === 'padrão') return [plural(first), ...rest].join(' ');
-  if (rest[0] === 'fluida') return `${plural(first)} fluidas`;
-  if (rest.length > 0 || /s$/.test(name)) return name;
-  if (/ão$/.test(name)) return name.replace(/ão$/, 'ões');
-  if (/[rz]$/.test(name)) return `${name}es`;
-  return /l$/.test(name) ? name.replace(/l$/, 'is') : `${name}s`;
-}
-
 /** Rounded up to a multiple of `step`; the noise of adding decimals does not count as more. */
 const upTo = (value: number, step: number) => Math.ceil(value / step - 1e-6) * step;
 
@@ -122,12 +114,7 @@ const upTo = (value: number, step: number) => Math.ceil(value / step - 1e-6) * s
  * units of the preferences.
  */
 export function shoppingAmount({ value, unit, measure }: ShoppingAmount): string {
-  if (measure) {
-    const quantity = upTo(measure.quantity, 1);
-    const kind = MEASURE_KINDS.some((m) => m.id === measure.measureName);
-    const name = kind ? nameIn(MEASURE_KINDS, measure.measureName).toLocaleLowerCase(lang()) : measure.measureName;
-    return `${num(quantity)} ${quantity === 1 ? name : plural(name)}`;
-  }
+  if (measure) return measureText(upTo(measure.quantity, 1), measure.measureName);
   const { food } = effectiveUnits(getMemberPreferences().preferences.units?.value ?? null, lang());
   if (food === 'us') return `${num(upTo(fromSi(value, unit === 'mL' ? 'fl oz' : 'oz'), 0.1), 1)} ${unit === 'mL' ? t.nutrition.unitFlOz : t.nutrition.unitOz}`;
   const rounded = upTo(value, 5);
@@ -188,8 +175,12 @@ export const tableRestrictionsText = (
 };
 export const restrictionName = (id: string) => nameIn(RESTRICTIONS, id).toLocaleLowerCase(lang());
 
-export const memberName = (members: ReadonlyArray<Member>, memberId: string, me: string) =>
-  memberId === me ? t.nutrition.you : (members.find((m) => m.memberId === memberId)?.displayName ?? memberId);
+export const nameOf = (member: Member, me: string) => (member.memberId === me ? t.nutrition.you : member.displayName);
+/** Null for who left the family: only the id is known, and it is not shown (DIV-2121). */
+export const memberName = (members: ReadonlyArray<Member>, memberId: string, me: string): string | null => {
+  const member = members.find((m) => m.memberId === memberId);
+  return member ? nameOf(member, me) : null;
+};
 
 /** One banner per kind of warning, the coverage ones grouped by member and macro (prototype Cardapio, `avisos`). */
 export interface WarningView {
@@ -206,7 +197,8 @@ export interface WarningView {
 
 /**
  * The banners in the order of RN-ALI-CARDAPIO-015: nobody has a target, target changed after the draft, empty meal, target not met (by day and member),
- * few recipes for the restrictions, few recipes to vary. Codes the app does not know are left out.
+ * few recipes for the restrictions, few recipes to vary. Codes the app does not know are left out, and so are the
+ * ones about someone who left the family (DIV-2121).
  */
 export function warningViews(codes: ReadonlyArray<string>, members: ReadonlyArray<Member>, me: string): WarningView[] {
   const all = codes.flatMap((code) => {
@@ -218,7 +210,10 @@ export function warningViews(codes: ReadonlyArray<string>, members: ReadonlyArra
   const out: WarningView[] = [];
   const noTargets = of('no-targets');
   if (noTargets.length > 0) out.push({ key: 'no-targets', title: t.menu.noTargetsTitle, body: t.menu.noTargetsBody, codes: noTargets.map((w) => w.code) });
-  for (const w of of('targets-changed')) out.push({ key: w.code, title: t.menu.targetChangedTitle(memberName(members, w.memberId, '')), body: t.menu.targetChangedBody, generate: true, codes: [w.code] });
+  for (const w of of('targets-changed')) {
+    const name = memberName(members, w.memberId, '');
+    if (name !== null) out.push({ key: w.code, title: t.menu.targetChangedTitle(name), body: t.menu.targetChangedBody, generate: true, codes: [w.code] });
+  }
   for (const w of of('no-recipes')) out.push({ key: `no-recipes:${w.meal}`, title: t.menu.fewCompatibleRecipes, body: t.menu.noRecipesForMeal(mealInText(w.meal)), recipes: true, codes: [w.code] });
 
   const position = (memberId: string) => members.findIndex((m) => m.memberId === memberId);
@@ -230,6 +225,7 @@ export function warningViews(codes: ReadonlyArray<string>, members: ReadonlyArra
   for (const [key, list] of coverage) {
     const first = list[0]!;
     const name = memberName(members, first.memberId, '');
+    if (name === null) continue;
     out.push({
       key: `coverage:${key}`,
       title: t.menu.targetNotMetTitle(macroName(first.macro), name),

@@ -76,6 +76,40 @@ describe('cr01 SAU-008 the draft revision comes from the service', () => {
   });
 });
 
+describe('DIV-166 the session says what was swapped and what was added today', () => {
+  it('[RF-SAU-EXECUCAO-008] C02 a swap names the exercise it took the place of, an addition says none', async () => {
+    const { http, calls } = fakeHttp({ ...context, UpdateWorkoutSessionDraft: { status: 'completed', aggregateId: 's-1' } });
+    const gateway = createHttpSessionGateway(http, createHttpHousehold(http));
+    const [own] = session.exercises;
+    const swapped = { ...own!, exerciseId: 'one-arm-dumbbell-row', swappedFrom: { exerciseId: 'barbell-bent-over-row', exerciseName: 'Remada curvada' } };
+    await gateway.saveDraft({ ...session, exercises: [own!, swapped, { ...own!, exerciseId: 'back-squat', added: true }] });
+    const sent = (calls.at(-1)!.body as { exercises: Array<{ replacesExerciseId?: string | null }> }).exercises;
+    expect(sent[0]).not.toHaveProperty('replacesExerciseId');
+    expect(sent.slice(1).map((e) => e.replacesExerciseId)).toEqual(['barbell-bent-over-row', null]);
+  });
+
+  it('[RF-SAU-EXECUCAO-005] C09 a swap after some sets goes to the service, and another browser reads it back', async () => {
+    const { http, calls } = fakeHttp({ ...context, UpdateWorkoutSessionDraft: { status: 'completed', aggregateId: 's-1' } });
+    const gateway = createHttpSessionGateway(http, createHttpHousehold(http));
+    const [own] = session.exercises;
+    const taker = { ...own!, exerciseId: 'one-arm-dumbbell-row', swappedFrom: { exerciseId: own!.exerciseId, exerciseName: own!.exerciseName } };
+    const saved = { ...session, exercises: [{ ...own!, replaced: true }, taker] };
+    await gateway.saveDraft(saved);
+    const { exercises } = calls.at(-1)!.body as { exercises: ReadonlyArray<object> };
+    expect(exercises).toMatchObject([{ replaced: true }, { replacesExerciseId: own!.exerciseId }]);
+    localStorage.clear();
+    const { http: other } = fakeHttp({
+      ...context,
+      ListPersonalRecords: { items: [] },
+      GetExerciseHistory: { items: [] },
+      GetExercise: () => { throw new TypeError('not read'); },
+      GetActiveWorkoutSession: { session: { ...session, exercises } },
+    });
+    const read = await createHttpSessionGateway(other, createHttpHousehold(other)).getActiveSession(session.memberId);
+    expect(read!.exercises.map((e) => [e.replaced ?? false, e.swappedFrom?.exerciseId])).toEqual([[true, undefined], [false, own!.exerciseId]]);
+  });
+});
+
 describe('cr01 SAU-007 nothing of the workout is kept in the browser', () => {
   it('[RF-SAU-EXECUCAO-009] C02 a save without connection keeps no set, load or note, and is sent when the connection returns', async () => {
     let online = false;

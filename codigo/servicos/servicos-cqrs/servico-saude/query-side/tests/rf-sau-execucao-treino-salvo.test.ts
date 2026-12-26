@@ -32,6 +32,22 @@ describe('RF-SAU-EXECUCAO-017 Atualizar o treino pelo resumo de um treino já sa
     expect(changes).toMatchObject({ rests: [], supersets: [], other: false });
   });
 
+  it('[RF-SAU-EXECUCAO-017] C02 Levar as mudanças para o treino: a troca que o app disse, com um acréscimo pulado ao lado (DIV-166)', async () => {
+    const swapped = { ...sessionExercise(ONE_ARM, done(40)), replacesExerciseId: ROW };
+    const added = { ...sessionExercise(PULL_UP, []), skipped: true, replacesExerciseId: null };
+    for (const today of [[swapped, added], [added, swapped]]) {
+      expect((await changesOf([SAME[0]!, ...today]))?.swaps).toEqual([{ from: 'Remada curvada com barra', to: expect.any(String) }]);
+    }
+  });
+
+  it('[RF-SAU-EXECUCAO-005] C09 Trocar com séries já feitas: o resumo diz uma troca, sem outra mudança', async () => {
+    const left = { ...sessionExercise(ROW, done(40).slice(0, 1)), replaced: true };
+    const taker = { ...sessionExercise(ONE_ARM, done(20).slice(0, 1)), replacesExerciseId: ROW };
+    expect(await changesOf([SAME[0]!, left, taker])).toMatchObject({ swaps: [{ from: 'Remada curvada com barra', to: expect.any(String) }], supersets: [], other: false });
+    // Back to the exercise of the workout, after sets of the other: nothing to take.
+    expect(await changesOf([SAME[0]!, { ...taker, replaced: true }, sessionExercise(ROW, done(40).slice(0, 1))])).toMatchObject({ swaps: [], other: false });
+  });
+
   it('[RF-SAU-EXECUCAO-017] C02 Levar as mudanças para o treino: descanso e supersérie', async () => {
     expect(await changesOf([{ ...SAME[0]!, restSeconds: 60 }, SAME[1]!])).toEqual({ ...NOTHING, rests: [{ exerciseName: 'Pullover com halter', restSeconds: 60 }] });
     const grouped = SAME.map((e) => ({ ...e, supersetGroup: 1 }));

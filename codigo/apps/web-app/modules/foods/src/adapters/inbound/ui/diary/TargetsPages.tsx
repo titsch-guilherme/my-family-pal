@@ -5,11 +5,11 @@
 
 import { ActionDock, Banner, Button, Dialog, EmptyState, Field, ListItem, ListItemContent, MacroSplit, Screen, SegmentedControl, listItemClass, useSnackbar } from '@mfp/ui';
 import { routes, withoutThousands } from '@mfp/web-navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
 import { effectiveKcal, gramsFromPercent, type Targets, type TargetsInput } from '../../../../domain/diary.ts';
-import { calorieSplit } from '../../../../domain/food.ts';
+import { authorName, calorieSplit } from '../../../../domain/food.ts';
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
 import { num, percent, shortDate } from '../format.ts';
@@ -83,6 +83,8 @@ export function TargetsPage() {
   const action = useFoodAction();
   const remember = useRememberSavedTargets();
   const [removeOpen, setRemoveOpen] = useState(false);
+  // Who left the family with it open gave place to the user: it would change the wrong person's data (DIV-2148).
+  useEffect(() => setRemoveOpen(false), [params.gone]);
   const [kept, setKept] = useState(() => new Set(KEPT_STALE));
   const keep = (key: string) => {
     KEPT_STALE.add(key);
@@ -216,7 +218,7 @@ export function TargetsPage() {
           <TargetsSplit targets={targets} />
           {targets.origin === 'suggested' && last && query.data.weightGoalTargetKg != null ? (
             <p className="mfp-nutri-note">{t.targets.definedByPercentSuggested(shortDate(last.changedAt), t.goals.defaultNameReach(`${num(shownWeight(query.data.weightGoalTargetKg), 1)} ${weightUnitLabel()}`))}</p>
-          ) : (params.self || params.member?.kind === 'dependent') && last ? <p className="mfp-nutri-note">{t.targets.lastChange(shortDate(last.changedAt), last.changedBy === params.context.memberId ? t.diary.youLower : (params.context.memberNames[last.changedBy] ?? last.changedBy))}</p> : null}
+          ) : (params.self || params.member?.kind === 'dependent') && last ? <p className="mfp-nutri-note">{lastChangeText(shortDate(last.changedAt), last.changedBy === params.context.memberId ? t.diary.youLower : authorName(params.context, last.changedBy))}</p> : null}
         </section>
         {params.self ? (
           <div className="mfp-nutri-stack">
@@ -429,12 +431,15 @@ export function TargetsEditPage() {
   );
 }
 
+/** "Última alteração: 8 dez · Marina", or only the date when who changed it left the family. */
+const lastChangeText = (date: string, author: string | undefined) => t.targets.lastChange(date, author ?? '').replace(/ · $/, '');
+
 export function TargetsHistoryPage() {
   const { params, query, viewLink } = useTargetsScreen(true);
   const topBar = <FoodBar title={t.targets.historyTitle} back={viewLink} />;
   if (!query.data || !params.context) return <Screen centered gap={4} topBar={topBar}>{query.isError ? <EmptyState role="alert" tone="danger" title={t.common.loadError} /> : <Loading what={t.targets.title} />}</Screen>;
   const items = query.data.history ?? [];
-  const who = (id: string) => (id === params.context!.memberId ? t.diary.youLower : (params.context!.memberNames[id] ?? id));
+  const who = (id: string) => (id === params.context!.memberId ? t.diary.youLower : authorName(params.context!, id));
   return (
     <Screen centered gap={4} topBar={topBar}>
       <ul className="mfp-list">
