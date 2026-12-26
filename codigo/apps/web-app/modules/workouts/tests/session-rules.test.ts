@@ -95,6 +95,12 @@ describe('Regras da execução do treino', () => {
     expect(back.exercises[3]).toMatchObject({ exerciseId: pullover.exerciseId, sets: [{ reps: 10, loadKg: 16, completedAt: at }, { reps: 10, loadKg: 16 }, { reps: 10, loadKg: 16 }] });
     expect(back.exercises[3]!.replaced).toBeUndefined();
     expect(sessionChanges(back)).toMatchObject({ swaps: [], other: false });
+    // The superset and the rest changed while the other had the place stay: the service refuses a group of one.
+    const linked = linkSuperset(swapExercise(started, 3, row), 4);
+    const rested: ActiveSession = { ...linked, exercises: linked.exercises.map((e, i) => (i === 4 ? { ...e, restSeconds: 75, restChanged: true } : e)) };
+    const joined = swapExercise(rested, 4, pullover);
+    expect(supersetOf(joined, 3).slice(0, 2)).toEqual([3, 4]);
+    expect(joined.exercises[3]).toMatchObject({ restSeconds: 75, restChanged: true });
   });
 
   it('[RF-SAU-EXECUCAO-005] C12 Exercício trocado que ficou na sessão: o resumo diz uma troca, e o superset e o descanso contam só o novo (regra)', () => {
@@ -112,6 +118,7 @@ describe('Regras da execução do treino', () => {
     expect(sessionChanges(swapped)).toMatchObject({ swaps: [{ from: 'Rosca direta', to: 'Rosca martelo' }], supersets: [], other: false });
     expect(sessionChanges(addSet(swapped, curl + 1)).other).toBe(false);
     expect(supersetNow(swapped, curl + 1)).toEqual([curl + 1, curl + 2]);
+    expect(supersetNow(swapped, curl)).toEqual([curl]);
     expect(groupRest(swapped, curl + 1)).toBe(before);
     expect(swapped.rest?.exercise).toBe(curl + 1);
     // The supersets of the workout still match the session.

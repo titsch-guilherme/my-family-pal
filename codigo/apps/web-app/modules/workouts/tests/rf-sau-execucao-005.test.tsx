@@ -113,6 +113,7 @@ describe('RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios dur
     await click('Mais ações do exercício');
     expect(await screen.findByRole('button', { name: /Adicionar exercício depois deste/ })).toBeTruthy();
     expect(screen.queryByRole('button', { name: /Trocar só hoje/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /superset/i })).toBeNull();
   });
 
   it('[RF-SAU-EXECUCAO-005] C03 Adicionar exercício na hora', async () => {

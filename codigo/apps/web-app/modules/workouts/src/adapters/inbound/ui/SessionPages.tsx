@@ -816,7 +816,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
                 <li>
                   <ListItem as="button" leading={<ListItemIcon><Icon d={ICON.plus} /></ListItemIcon>} title={t.session.addAfter} onClick={() => setOverlay({ kind: 'add' })} />
                 </li>
-                {group.length > 1 || canLinkSuperset(session, index) ? (
+                {!ex.replaced && (group.length > 1 || canLinkSuperset(session, index)) ? (
                   <li>
                     <ListItem
                       as="button"

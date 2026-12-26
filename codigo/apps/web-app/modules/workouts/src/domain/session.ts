@@ -260,9 +260,11 @@ export function swapExercise(session: ActiveSession, exercise: number, by: Omit<
   const pending = ex.sets.filter((x) => !isDone(x));
   const left = s.exercises[exercise - 1];
   if (left?.replaced && left.exerciseId === by.exerciseId && done.length === 0) {
+    // The rest and the superset are of the place: what changed while the other had it stays.
     const { replaced: _replaced, ...back } = left;
     const values = setValues(left.sets[left.sets.length - 1] ?? {});
-    return putInPlace(s, exercise - 1, 2, [{ ...back, sets: [...left.sets, ...pending.map(() => values)] }], exercise - 1);
+    const joined = { ...back, sets: [...left.sets, ...pending.map(() => values)], restSeconds: ex.restSeconds, supersetGroup: ex.supersetGroup ?? null, ...(ex.restChanged ? { restChanged: true } : {}) };
+    return putInPlace(s, exercise - 1, 2, [joined], exercise - 1);
   }
   const from = ex.swappedFrom ?? { exerciseId: ex.exerciseId, exerciseName: ex.exerciseName };
   const taker = {
@@ -379,8 +381,8 @@ export function withWorkoutSupersets(s: ActiveSession, workout: ReadonlyArray<{ 
   return { ...s, exercises: s.exercises.map((e, i) => ({ ...e, supersetGroup: next[i]! })) };
 }
 
-/** The superset without the exercises swapped after some sets: they are done, and share the place of the one that took it. */
-export const supersetNow = (s: ActiveSession, index: number): number[] => supersetOf(s, index).filter((i) => i === index || !s.exercises[i]!.replaced);
+/** The superset without the exercises swapped after some sets: those are out of it, alone (C12). */
+export const supersetNow = (s: ActiveSession, index: number): number[] => (s.exercises[index]?.replaced ? [index] : supersetOf(s, index).filter((i) => !s.exercises[i]!.replaced));
 
 /** The exercises that would be together if this one were linked with the next: both groups, in order. */
 const joinedWithNext = (s: ActiveSession, index: number): Set<number> => {
