@@ -74,4 +74,13 @@ class InviteLinkTest {
         // Distinct application ids: both can be installed, each with its own verified link.
         assertTrue(gradle.contains("applicationIdSuffix = \".dev\""))
     }
+
+    @Test
+    fun `(RF-IDF-CONVITE-004) C01 the link already opened is not opened again when the activity is recreated`() {
+        val link = "https://my-family-pal.com/invite/abc12345"
+        assertTrue(linkIsNew(link, opened = null))
+        assertEquals(false, linkIsNew(link, opened = link))
+        assertTrue(linkIsNew("https://my-family-pal.com/invite/other678", opened = link))
+        assertEquals(false, linkIsNew(null, opened = null))
+    }
 }

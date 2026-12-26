@@ -32,7 +32,9 @@ class AppLanguageSync(private val context: Context, private val store: MemberPre
 
     init {
         scope.launch {
-            store.state.filter { it.loaded }.map { it.preferences.language?.value?.tag ?: SYSTEM }.distinctUntilChanged().collect(::onAccount)
+            // A choice made before the service answered (offline, a read that failed) also applies at once; without one,
+            // the device's language is left alone until the account's is known (DIV-1619).
+            store.state.filter { it.loaded || it.preferences.language != null }.map { it.preferences.language?.value?.tag ?: SYSTEM }.distinctUntilChanged().collect(::onAccount)
         }
     }
 
