@@ -25,7 +25,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 
 - **Processo (`08-governanca/ways-of-working.md`, aprovado em 17/12):** papéis do responsável, do coordenador e das threads, e o caminho do pedido ao `prod` (DEC-670 a DEC-673).
   - Revisão de PR numa thread nova com `/revisar-pr`, com o log dentro do PR (DEC-600). A revisão mergeia o que aprova sem pedir ok (DEC-601, DEC-791).
-  - Fila de entrada na `main`, capturas só no fim e PR de até ~1.500 linhas de código de produto (DEC-730 a DEC-732, PR 299). Limpeza de worktrees (DEC-780).
+  - Fila de entrada na `main`, capturas só no fim e PR de até ~1.500 linhas de código de produto (DEC-730 a DEC-732, PR 299). Desde 26/12, a fila é uma por área (DEC-2250, no lugar da DEC-730). Limpeza de worktrees (DEC-780).
   - Faixa de números (DEC, ADR, PQ, DIV, rodada) pedida ao coordenador por thread (DEC-672).
   - Decisões perenes e temporárias, com arquivo morto e o índice gerado [`08-governanca/decisoes-vigentes.md`](../08-governanca/decisoes-vigentes.md) (PR 239). Hoje são 241 perenes, 54 temporárias abertas e 78 ADRs.
 - **Portões:** ADR-0077 (dois portões, PRs 249 e 261) e ADR-0081 (por capacidade, PR 272). O G0 roda uma vez por PR (`gate --base origin/main`) e cobra os RFs que o PR toca. O portão de qualidade roda por capacidade com `--fechamento` e exige as jornadas E2E passando contra dev (DEC-660 a DEC-663, PRs 289 a 292).
