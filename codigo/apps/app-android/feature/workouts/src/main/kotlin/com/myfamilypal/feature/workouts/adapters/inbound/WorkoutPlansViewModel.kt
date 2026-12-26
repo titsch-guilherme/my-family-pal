@@ -3,6 +3,7 @@ package com.myfamilypal.feature.workouts.adapters.inbound
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.workouts.application.PlanReturn
 import com.myfamilypal.feature.workouts.application.WorkoutUseCases
 import com.myfamilypal.feature.workouts.application.orFail
@@ -78,6 +79,8 @@ class WorkoutPlansViewModel @Inject constructor(private val workouts: WorkoutUse
     fun delete() = command { s, plan ->
         workouts.deletePlan(plan.id).also { if (it is MfpResult.Success) _state.value = read(s.memberId) }
     }
+
+    fun library() { ui?.let { effects.trySend(HealthEffect.Navigate(MfpRoute.ExerciseLibrary(memberId = it.memberId))) } }
 
     fun openWorkout(workoutId: String) { ui?.let { back(PlanReturn.Open(it.memberId, workoutId)) } }
 

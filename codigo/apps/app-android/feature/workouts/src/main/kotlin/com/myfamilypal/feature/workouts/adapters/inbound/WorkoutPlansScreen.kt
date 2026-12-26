@@ -33,6 +33,7 @@ import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpFirstLoad
 import com.myfamilypal.core.designsystem.components.MfpHealthGlyphs
+import com.myfamilypal.core.designsystem.components.MfpIconButton
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpListItemIcon
 import com.myfamilypal.core.designsystem.components.MfpSkeletonList
@@ -60,6 +61,7 @@ fun WorkoutPlansRoute(route: MfpRoute.WorkoutPlans, viewModel: WorkoutPlansViewM
         title = stringResource(R.string.workouts_plans),
         overline = stringResource(R.string.health_overline_workouts),
         snackbar = snackbar,
+        actions = { MfpIconButton(MfpHealthGlyphs.Search, stringResource(R.string.workouts_library_label), viewModel::library) },
         scrim = ui?.overlay is PlansOverlay.Choose,
     ) {
         when (val s = state) {
