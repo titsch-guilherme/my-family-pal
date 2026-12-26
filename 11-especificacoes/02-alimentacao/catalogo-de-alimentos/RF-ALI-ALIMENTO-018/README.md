@@ -3,8 +3,8 @@ id: ESP-RF-ALI-ALIMENTO-018
 status: gerado
 rf: RF-ALI-ALIMENTO-018
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos]
-afeta: []
-atualizado: 2026-12-22
+afeta: [servico-alimentacao, app-android, app-ios, web-app]
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-ALIMENTO-018 — Cadastrar alimento composto
@@ -17,14 +17,20 @@ Requisito: [RF-ALI-ALIMENTO-018](../../../../01-requisitos-funcionais/02-aliment
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
+| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | implementada | pronta |
+| `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
+| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)
 
-—
+`CMD-CreateCompositeFood` ([CreateCompositeFood.v1.json](../../../../codigo/contratos/nutrition/commands/CreateCompositeFood.v1.json)), `CMD-UpdateCompositeFood` ([UpdateCompositeFood.v1.json](../../../../codigo/contratos/nutrition/commands/UpdateCompositeFood.v1.json)), `QRY-GetFood` ([GetFood.v1.json](../../../../codigo/contratos/nutrition/queries/GetFood.v1.json))
 
 ## Ordem e paralelismo
 
-Sem contrato: os componentes () são independentes entre si.
+1. **Contrato** publicado em `codigo/contratos` (já é a costura entre os componentes).
+2. **Em paralelo:** `servico-alimentacao`, `app-android`, `app-ios`, `web-app`. Clientes e assistente usam o fake do contrato; o serviço implementa o handler.
+3. **Integração:** quando `servico-alimentacao` estiver `implementada`, o teste E2E ou de integração do fluxo troca o fake pelo serviço real (ambiente local, ADR-0035).
 
 ## Design
 

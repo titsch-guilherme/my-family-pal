@@ -107,6 +107,23 @@ public enum PlanRules {
         return c
     }
 
+    /// The plan with a day of the cycle in another position (RF-SAU-TREINO-010 C07): the last done one follows its workout.
+    public static func movingDay(_ from: Int, to: Int, in plan: WorkoutPlan) -> WorkoutPlan {
+        guard from != to, plan.cycle.indices.contains(from), plan.cycle.indices.contains(to) else { return plan }
+        var p = plan
+        p.model = .cycle(move(plan.cycle, from: from, to: to))
+        p.lastDonePosition = plan.lastDonePosition.map { position($0, movingDay: from, to: to) }
+        return p
+    }
+
+    /// Where the day at `position` ends up when the day `from` goes to `to`.
+    public static func position(_ position: Int, movingDay from: Int, to: Int) -> Int {
+        if position == from { return to }
+        if from < position, to >= position { return position - 1 }
+        if from > position, to <= position { return position + 1 }
+        return position
+    }
+
     /// Plano semanal a partir de atribuições; dias sem treino são folga (RF-SAU-TREINO-006 C01/C03).
     public static func weekly(_ assignments: [Weekday: String], times: [Weekday: String] = [:]) -> [Weekday: WeeklySlot] {
         Dictionary(uniqueKeysWithValues: Weekday.allCases.map { ($0, WeeklySlot(workoutId: assignments[$0], time: times[$0])) })

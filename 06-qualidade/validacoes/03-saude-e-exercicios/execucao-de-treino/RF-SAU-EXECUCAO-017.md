@@ -1,0 +1,118 @@
+---
+id: VAL-RF-SAU-EXECUCAO-017
+status: rascunho
+deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario]
+afeta: [servico-saude, web-app]
+rf: RF-SAU-EXECUCAO-017
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-26
+---
+
+# Validação — RF-SAU-EXECUCAO-017 Atualizar o treino pelo resumo de um treino já salvo
+
+Requisito: [RF-SAU-EXECUCAO-017](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario/README.md#rf-sau-execucao-017--atualizar-o-treino-pelo-resumo-de-um-treino-já-salvo) · capacidade `execucao-de-treino` · matriz: [RF-SAU-EXECUCAO-017](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-SAU-EXECUCAO-017` | `f11bbb988b44ba98` | E1 |
+| Cenário | `Abrir o resumo do treino salvo` | `9b1787e0291b8250` | E1 |
+| Cenário | `Levar as mudanças para o treino` | `9ad528f3b7644db3` | E1 |
+| Cenário | `Usar as cargas de hoje` | `d4669b856235f2c7` | E1 |
+| Cenário | `Nenhuma opção marcada` | `3efb002a1fc53dfe` | E1 |
+| Cenário | `Nada a levar` | `4aafb0bddb2ec49c` | E1 |
+| Cenário | `O treino mudou depois` | `d270f4264ccd41d0` | E1 |
+| Cenário | `Treino livre` | `3facaa3715135349` | E1 |
+| Cenário | `Resumo de um dependente` | `3de4b68fff92e3fb` | E1 |
+| RN | `RN-SAU-EXECUCAO-018` | `c8e2ee0645a14fe1` | E1 |
+| Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `4bb5e4704b427a84` | E2 |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkoutFromSession.v1.json` | `ff07e1232034e948` | E1 |
+| Contrato | `codigo/contratos/health/events/WorkoutCreated.v1.json` | `0bbd9f08658010e3` | E1 |
+| Contrato | `codigo/contratos/health/events/WorkoutUpdated.v1.json` | `9b541b3c6ea7d0a9` | E1 |
+| Tela | `saude-e-exercicios/ResumoTreino` | `3cdc9d509be9fcc2` | E2 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Card` | `45548f5420e11dbb` | E1 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `MuscleMap` | `e811b723aa42df93` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E1 |
+| Componente | `StatGroup` | `cc5cce7564c42049` | E1 |
+| Componente | `StepProgress` | `31f512198ce7e7a4` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-SAU-EXECUCAO-017` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C02 Levar as mudanças para o treino | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E3 | passou |
+| C03 Usar as cargas de hoje | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E3 | passou |
+| C06 O treino mudou depois | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E3 | passou |
+| C07 Treino livre | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E3 | passou |
+| C08 Resumo de um dependente | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E3 | passou |
+| C02 Levar as mudanças para o treino | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E3 | passou |
+| C03 Usar as cargas de hoje | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E3 | passou |
+| C05 Nada a levar | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E3 | passou |
+| C06 O treino mudou depois | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E3 | passou |
+| C07 Treino livre | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E3 | passou |
+| C08 Resumo de um dependente | sau | unitário | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) | E3 | passou |
+| C01 Abrir o resumo do treino salvo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E4 | passou |
+| C02 Levar as mudanças para o treino | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E4 | passou |
+| C03 Usar as cargas de hoje | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E4 | passou |
+| C04 Nenhuma opção marcada | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E4 | passou |
+| C05 Nada a levar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E4 | passou |
+| C06 O treino mudou depois | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E4 | passou |
+| C07 Treino livre | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E4 | passou |
+| C08 Resumo de um dependente | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-017.test.tsx` | Local (Vitest) | E4 | passou |
+| C01 Abrir o resumo do treino salvo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C02 Levar as mudanças para o treino | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C04 Nenhuma opção marcada | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C07 Treino livre | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C01 Abrir o resumo do treino salvo | sau |  | N/A — o serviço só responde o resumo; abrir e mostrar é do app |  |  |  |
+| C04 Nenhuma opção marcada | sau |  | N/A — sem opção marcada o app não chama o serviço |  |  |  |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+| E1 | 2026-12-24 | `aba48879f` | Local (Vitest; capturas no Chromium) | passou | [PR 558](https://github.com/titsch-guilherme/my-family-pal/pull/558); command-side 268, query-side 131, workouts 330; capturas do resumo já salvo de 99.7% a 100.0% |
+| E2 | 2026-12-24 | `11e227fe9` | Local (Vitest; capturas no Chromium) | passou | [PR 516](https://github.com/titsch-guilherme/my-family-pal/pull/516), já na main; command-side 295, query-side 173, workouts 386; capturas do resumo já salvo refeitas no PR 516 (`00dcfc118`) |
+| E3 | 2026-12-26 | `fa9f48b1ea` | Local (Vitest) | passou | [PR 808](https://github.com/titsch-guilherme/my-family-pal/pull/808); web-app: workouts 418, goals 132, ui-web 135, shell 157; servico-saude: command-side 304, query-side 181; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
+| E4 | 2026-12-26 | `fa9f48b1ea` | Local (Vitest) | passou | [PR 808](https://github.com/titsch-guilherme/my-family-pal/pull/808); web-app: workouts 418, goals 132, ui-web 135, shell 157; servico-saude: command-side 304, query-side 181; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+| V1 | 2026-12-24 | validação inicial | C01, C02, C03, C04, C05, C06, C07, C08 | — | E1 |
+| V2 | 2026-12-25 | só sau, web: Contrato `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` 14b4cd5d→4bb5e470; Tela `saude-e-exercicios/ResumoTreino` 17ff394d→3cdc9d50 | C01, C02, C03, C04, C05, C06, C07, C08 | — | E2 |
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Android e iOS ainda não têm o resumo do treino já salvo (`DIV-1536`): os critérios deles entram com o PR de cada app.

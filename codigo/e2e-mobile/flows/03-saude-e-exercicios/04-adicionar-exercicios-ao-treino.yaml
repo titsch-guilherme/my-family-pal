@@ -3,6 +3,7 @@ name: "[RF-SAU-EXERCICIO-001] 04 adicionar exercícios ao treino"
 tags:
   - 03-saude-e-exercicios
   - and
+  - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
@@ -11,11 +12,7 @@ onFlowComplete:
 # na biblioteca de uma vez. Nada é simulado.
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
-#   RF-SAU-EXERCICIO-001 · C05 Escolher vários para o treino (Android)
-#
-# Só Android: no iPhone os três entram no fim com 3 séries, mas o descanso de cada um fica numa folha que a
-# acessibilidade não lê (DIV-218), e numa de três rodadas os três não apareceram no treino (DIV-219). Os passos do iPhone
-# ficam prontos para quando a etiqueta `ios` voltar.
+#   RF-SAU-EXERCICIO-001 · C05 Escolher vários para o treino
 
 # Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
 - runScript:
@@ -45,10 +42,7 @@ onFlowComplete:
     timeout: 30000
 
 # Um treino salvo com o supino reto.
-- tapOn: "Novo treino"
-- extendedWaitUntil:
-    visible: "Buscar por nome"
-    timeout: 20000
+- runFlow: ../../subflows/abrir-novo-treino.yaml
 - tapOn: "Buscar por nome"
 - inputText: "supino reto"
 - extendedWaitUntil:
@@ -57,9 +51,9 @@ onFlowComplete:
 - tapOn: "Escolher Supino reto com barra"
 - tapOn: "Adicionar 1.*"
 - extendedWaitUntil:
-    visible: "Peito · cerca de .* · 1 exercício"
+    visible: ".*1 exercício.*"
     timeout: 30000
-- tapOn: "Peito · cerca de .* · 1 exercício"
+- tapOn: ".*1 exercício.*"
 - extendedWaitUntil:
     visible: "Adicionar exercício"
     timeout: 20000
@@ -98,9 +92,9 @@ onFlowComplete:
       platform: Android
     commands:
       - extendedWaitUntil:
-          visible: ".* · cerca de .* · 4 exercícios"
+          visible: ".*4 exercícios.*"
           timeout: 30000
-      - tapOn: ".* · cerca de .* · 4 exercícios"
+      - tapOn: ".*4 exercícios.*"
 - extendedWaitUntil:
     visible: "Cerca de .* · 4 exercícios · descanso padrão 1:30"
     timeout: 20000
@@ -126,19 +120,14 @@ onFlowComplete:
     text: "3 × .*"
     below: "Agachamento livre"
 - takeScreenshot: ${PLAT}-e2e-03-04-exercicios-adicionados
-# O descanso de cada exercício está na folha "Editar séries e descanso". No iPhone a folha não expõe o conteúdo à
-# acessibilidade (DIV-218), então a conferência é só no Android.
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - tapOn: "Ações de Agachamento livre"
-      - tapOn: "Editar séries e descanso.*"
-      - extendedWaitUntil:
-          visible: "Agachamento livre · séries"
-          timeout: 10000
-      - assertVisible: "Repetições da série 3"
-      - assertNotVisible: "Repetições da série 4"
-      - assertVisible:
-          text: "1:30"
-          below: "Descanso entre séries"
+# O descanso de cada exercício está na folha "Editar séries e descanso".
+- tapOn: "Ações de Agachamento livre"
+- tapOn: "Editar séries e descanso.*"
+- extendedWaitUntil:
+    visible: "Agachamento livre · séries"
+    timeout: 10000
+- assertVisible: "Repetições da série 3"
+- assertNotVisible: "Repetições da série 4"
+- assertVisible:
+    text: "1:30"
+    below: "Descanso entre séries"

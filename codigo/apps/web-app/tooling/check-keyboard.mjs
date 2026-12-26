@@ -157,8 +157,9 @@ for (const [width, height, keyboard] of [[360, 640, 300], [320, 568, 260], [375,
 }
 {
   // On the web the larger font is the browser's zoom (RNF-USAB-005): 200% on a 640 px window leaves 320 px for the page.
+  // With more than five destinations, "Mais" (a button) is the fifth item of the bar.
   const page = await open('family', { width: 640 / 2, height: 1136 / 2, scale: 2 });
-  const labels = await page.locator('.mfp-tab-bar a').evaluateAll((links) =>
+  const labels = await page.locator('.mfp-tab-bar a, .mfp-tab-bar button').evaluateAll((links) =>
     links.map((a) => {
       const walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT);
       let node = walker.nextNode();
@@ -173,6 +174,29 @@ for (const [width, height, keyboard] of [[360, 640, 300], [320, 568, 260], [375,
   );
   check(`[RF-APP-NAV-004] C04 Fonte grande: the bar labels stay whole, on one line, at 12 px or more, with 200% zoom on a 640 px window`, labels.length === 5 && labels.every((l) => l.size >= 12 && l.lines === 1 && !l.cut), labels);
   await picture(page, 'tab-bar-200');
+}
+
+// --- Design system in narrow columns (DIV-2124)
+for (const [route, width] of [['diary/targets', 1280], ['diary/targets', 360], ['diary/targets', 320], ['diary/meal/lunch', 840]]) {
+  const page = await open(route, { width, height: 720 });
+  const legend = page.locator('.mfp-macro-split__legend').first();
+  await legend.waitFor();
+  const ran = await legend.evaluate((el) =>
+    [...el.children].flatMap(({ children: [name, percent] }) => {
+      const text = document.createRange();
+      text.selectNodeContents(name);
+      const over = text.getBoundingClientRect().right - percent.getBoundingClientRect().left;
+      return over > 0 ? [`${name.textContent} +${Math.round(over)}px`] : [];
+    }),
+  );
+  check(`MacroSplit at ${width}px (${route}): no name runs over its percentage`, ran.length === 0, ran);
+  if (width === 360) {
+    // The legend shrinks before it goes under the donut.
+    const donut = await box(page.locator('.mfp-macro-split__donut').first());
+    const beside = await box(legend);
+    check('MacroSplit at 360px (diary/targets): the legend stays beside the donut', beside.top < donut.bottom, { donut, legend: beside });
+  }
+  await page.context().close();
 }
 
 await browser.close();

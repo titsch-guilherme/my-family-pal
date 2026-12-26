@@ -6,7 +6,7 @@ import { click, family, formReady, heading, renderFoods } from './harness.tsx';
 afterEach(cleanup);
 
 describe('RF-ALI-RESTRICAO-006 Marcar alérgenos e dietas de um alimento da família', () => {
-  it('[RF-ALI-RESTRICAO-006] C01 Marcar ao cadastrar', async () => {
+  it('[RF-ALI-RESTRICAO-006] C01 Marcar depois de cadastrar', async () => {
     const h = await renderFoods('/foods/alimento-iogurte-de-morango-da-lia');
     await heading('Iogurte de morango da Lia');
     await click('Mais ações');

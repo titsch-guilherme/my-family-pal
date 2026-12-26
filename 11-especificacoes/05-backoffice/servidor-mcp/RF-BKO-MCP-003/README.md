@@ -3,21 +3,21 @@ id: ESP-RF-BKO-MCP-003
 status: gerado
 rf: RF-BKO-MCP-003
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp]
-afeta: [web-admin-app]
-atualizado: 2026-12-23
+afeta: [mcp-backoffice]
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-MCP-003 — Ferramentas conforme o papel
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-BKO-MCP-003](../../../../01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/historias-de-usuario/README.md#rf-bko-mcp-003--ferramentas-conforme-o-papel) · capacidade `servidor-mcp` · revisão: aprovado em 2026-12-13-r01 · registro de validação: `06-qualidade/validacoes/05-backoffice/servidor-mcp/RF-BKO-MCP-003.md`
+Requisito: [RF-BKO-MCP-003](../../../../01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/historias-de-usuario/README.md#rf-bko-mcp-003--ferramentas-conforme-o-papel) · capacidade `servidor-mcp` · revisão: aprovado em 2026-12-25-r52 · registro de validação: `06-qualidade/validacoes/05-backoffice/servidor-mcp/RF-BKO-MCP-003.md`
 
 ## Specs por componente
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | pronta |
+| `mcp-backoffice` | [mcp-backoffice.md](mcp-backoffice.md) | em implementação | pronta |
 
 ## Contratos (costura entre componentes)
 
@@ -26,7 +26,7 @@ Requisito: [RF-BKO-MCP-003](../../../../01-requisitos-funcionais/05-backoffice/c
 ## Ordem e paralelismo
 
 1. **Contrato** publicado em `codigo/contratos` (já é a costura entre os componentes).
-2. **Em paralelo:** `web-admin-app`. Clientes e assistente usam o fake do contrato; o serviço implementa o handler.
+2. **Em paralelo:** `mcp-backoffice`. Clientes e assistente usam o fake do contrato; o serviço implementa o handler.
 
 ## Design
 

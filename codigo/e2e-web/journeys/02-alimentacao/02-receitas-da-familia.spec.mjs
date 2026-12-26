@@ -1,19 +1,18 @@
 // Journey 02 — The family recipes (module 02, nutrition). Black box against the real dev environment (ADR-0066): an
 // empty test account creates its family, sees the empty recipe catalog, creates recipes with ingredients from the base
-// catalog (USDA, in English), registers a missing ingredient without losing the recipe and uses it there, reads the
+// catalog (USDA, names in pt-BR), registers a missing ingredient without losing the recipe and uses it there, reads the
 // detail and the values per serving, filters and searches the list, changes an ingredient and deletes a recipe. Nothing is mocked.
 //
 // Covers (requirement · case), as the coverage matrix of the module records:
-//   RF-ALI-RECEITA-001 · C01 Lista com filtro; C02 Busca por nome
+//   RF-ALI-RECEITA-001 · C01 Lista com filtro; C02 Busca por nome; C03 Catálogo vazio (DEC-1952)
 //   RF-ALI-RECEITA-002 · C01 Detalhe
 //   RF-ALI-RECEITA-003 · C01 Receita válida; C05 Ingrediente inexistente
 //   RF-ALI-RECEITA-004 · C01 Alterar ingrediente
 //   RF-ALI-RECEITA-005 · C01 Exclusão confirmada
 //   RF-ALI-RECEITA-008 · C02 Medida que o alimento não tem
-//   RF-ALI-RECEITA-009 · C02 Nutrientes por porção
-// What the published app does not do as the scenario says stays out of this list (the empty catalog button, the
-// messages when saving without ingredients or meals, the tablespoon in mL, the fibers per ingredient; DIV-193 to
-// DIV-196 and DIV-198).
+//   RF-ALI-RECEITA-009 · C01 Conteúdo por porção; C02 Nutrientes por porção
+// What the published app does not do as the scenario says stays out of this list (the
+// messages when saving without ingredients or meals, the tablespoon in mL; DIV-194 to DIV-196).
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 
 const nav = (page) => page.getByRole('navigation', { name: 'Navegação principal' });
@@ -24,7 +23,7 @@ const addIngredient = async (page, query, food, amount, unit = 'gramas') => {
   await page.getByRole('button', { name: 'Adicionar ingrediente' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Escolha o ingrediente' })).toBeVisible();
   await page.getByRole('searchbox', { name: 'Buscar alimento' }).fill(query);
-  await page.getByRole('button', { name: new RegExp(`^${food} `) }).first().click();
+  await page.getByRole('button', { name: new RegExp(`^${food.replace(/[()]/g, '\\$&')} `) }).first().click();
   await page.getByLabel('Quanto?').fill(String(amount));
   await page.getByRole('combobox', { name: 'Medida' }).selectOption({ label: unit });
   await page.getByRole('button', { name: 'Adicionar', exact: true }).click();
@@ -65,27 +64,29 @@ test('[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEIT
     await nav(page).getByRole('link', { name: 'Receitas' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Receitas' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Nenhuma receita ainda' })).toBeVisible();
+    await list(page).getByRole('button', { name: 'Criar receita' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Nova receita' })).toBeVisible();
   });
 
   await test.step('receita com ingredientes do catálogo base: calorias por porção calculadas enquanto edita; salvar abre a receita criada (RECEITA-003 C01)', async () => {
     await newRecipe(page);
     await fillRecipe(page, { name: 'Panqueca de banana e aveia', servings: 4, minutes: 20, meals: ['Café da manhã', 'Lanches'] });
-    await addIngredient(page, 'banana', 'Bananas, raw', 240);
-    await addIngredient(page, 'oats', 'Oats, whole grain, steel cut', 80);
+    await addIngredient(page, 'banana', 'Bananas, cruas', 240);
+    await addIngredient(page, 'aveia', 'Aveia, grão integral, cortada em pedaços (steel cut)', 80);
     const items = list(page).getByRole('listitem');
-    await expect(items.nth(0)).toHaveText(/Bananas, raw\s*240 g\s*214 kcal/);
-    await expect(items.nth(1)).toHaveText(/Oats, whole grain, steel cut\s*80 g\s*303 kcal/);
+    await expect(items.nth(0)).toHaveText(/Bananas, cruas\s*240 g\s*214 kcal/);
+    await expect(items.nth(1)).toHaveText(/Aveia, grão integral, cortada em pedaços \(steel cut\)\s*80 g\s*303 kcal/);
     await expect(page.getByRole('region', { name: 'Calorias' })).toContainText('129kcal por porção');
     await page.getByLabel('Modo de preparo (opcional)').fill('Amasse a banana, misture com a aveia e doure.');
     await page.getByRole('button', { name: 'Salvar receita' }).click();
     await savedDetail(page, 'Panqueca de banana e aveia');
   });
 
-  await test.step('detalhe: refeições, tempo, porções, ingredientes, preparo e nutrientes por porção, parciais marcados (RECEITA-002 C01, RECEITA-009 C02)', async () => {
+  await test.step('detalhe: refeições, tempo, porções, ingredientes, preparo e nutrientes por porção, parciais marcados; cada ingrediente com a sua parte (RECEITA-002 C01, RECEITA-009 C01 e C02)', async () => {
     await expect(page.getByText('4 porções · 20 min · Para Café da manhã e Lanches')).toBeVisible();
     await expect(page.getByRole('img', { name: 'Carboidrato 82%, proteína 9%, gordura 9% das calorias' })).toBeVisible();
-    await expect(list(page).getByRole('button', { name: 'Bananas, raw 240 g 214 kcal' })).toBeVisible();
-    await expect(list(page).getByRole('button', { name: 'Oats, whole grain, steel cut 80 g 303 kcal' })).toBeVisible();
+    await expect(list(page).getByRole('button', { name: 'Bananas, cruas 240 g 214 kcal' })).toBeVisible();
+    await expect(list(page).getByRole('button', { name: 'Aveia, grão integral, cortada em pedaços (steel cut) 80 g 303 kcal' })).toBeVisible();
     await expect(page.getByText('Amasse a banana, misture com a aveia e doure.')).toBeVisible();
     await expect(page.getByRole('heading', { level: 2, name: 'Nutrientes por porção' })).toBeVisible();
     const per = (term) => list(page).getByRole('term').filter({ hasText: new RegExp(`^${term}$`) }).locator('xpath=following-sibling::*[1]').last();
@@ -95,8 +96,11 @@ test('[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEIT
     await expect(per('Gordura')).toHaveText('1,3 g');
     await expect(per('Fibras \\*')).toHaveText('1,6 g');
     await expect(page.getByText('* Parcial: algum ingrediente não informa este dado.')).toBeVisible();
-    await list(page).getByRole('button', { name: 'Bananas, raw 240 g 214 kcal' }).click();
-    await expect(page.getByRole('dialog', { name: 'Bananas, raw' })).toContainText('Por porção: 60 g · 53 kcal · C 13,7 g · P 0,7 g · G 0,2 g');
+    await list(page).getByRole('button', { name: 'Bananas, cruas 240 g 214 kcal' }).click();
+    await expect(page.getByRole('dialog', { name: 'Bananas, cruas' })).toContainText('Por porção: 60 g · 53 kcal · C 13,7 g · P 0,7 g · G 0,2 g');
+    await page.getByRole('dialog').getByRole('button', { name: 'Fechar' }).click();
+    await list(page).getByRole('button', { name: /^Aveia, grão integral/ }).click();
+    await expect(page.getByRole('dialog', { name: /^Aveia, grão integral/ })).toContainText(/Por porção: 20 g · 76 kcal · C [\d,]+ g · P [\d,]+ g · G [\d,]+ g/);
     await page.getByRole('dialog').getByRole('button', { name: 'Fechar' }).click();
   });
 
@@ -122,7 +126,7 @@ test('[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEIT
     await expect(page.getByLabel('Rende (porções)')).toHaveValue('2');
     await expect(page.getByRole('checkbox', { name: 'Almoço e jantar' })).toBeChecked();
     await expect(list(page).getByRole('listitem').filter({ hasText: flour })).toHaveText(new RegExp(`${flour}\\s*50 g\\s*180 kcal`));
-    await addIngredient(page, 'chicken breast', 'Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw', 300);
+    await addIngredient(page, 'peito de frango cru', 'Frango, peito, sem pele, sem osso, só a carne, cru', 300);
     await page.getByRole('button', { name: 'Salvar receita' }).click();
     await savedDetail(page, 'Frango grelhado com fubá');
   });
@@ -146,19 +150,28 @@ test('[RF-ALI-RECEITA-001][RF-ALI-RECEITA-002][RF-ALI-RECEITA-003][RF-ALI-RECEIT
     await card(page, 'Panqueca de banana e aveia').click();
     await page.getByRole('button', { name: 'Mais ações' }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Editar' }).click();
-    await list(page).getByRole('button', { name: /^Bananas, raw/ }).click();
-    await expect(page.getByRole('heading', { level: 1, name: 'Bananas, raw' })).toBeVisible();
+    await list(page).getByRole('button', { name: /^Bananas, cruas/ }).click();
+    // The food is the title of the screen, or its first line since the flexible ingredient (PR 699).
+    await expect(page.getByLabel('Quanto?')).toHaveValue('240');
+    await expect(list(page)).toContainText('Bananas, cruas');
     const units = page.getByRole('combobox', { name: 'Medida' }).getByRole('option');
     await expect(units.filter({ hasText: 'gramas' })).toHaveCount(1);
     await expect(units.filter({ hasText: /colher de sopa|tbsp/i })).toHaveCount(0);
   });
 
   await test.step('alterar a quantidade de um ingrediente recalcula a porção (RECEITA-004 C01)', async () => {
+    // The point before three digits is a thousand: 1.500 g, not 1,5 g (DEC-2011).
+    await page.getByLabel('Quanto?').fill('1.500');
+    await expect(page.getByText('1.500 g = 1.335 kcal')).toBeVisible();
+    await page.getByRole('button', { name: 'Salvar', exact: true }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Editar receita' })).toBeVisible();
+    await list(page).getByRole('button', { name: /^Bananas, cruas/ }).click();
+    await expect(page.getByLabel('Quanto?')).toHaveValue('1500');
     await page.getByLabel('Quanto?').fill('120');
     await expect(page.getByText('120 g = 107 kcal')).toBeVisible();
     await page.getByRole('button', { name: 'Salvar', exact: true }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Editar receita' })).toBeVisible();
-    await expect(list(page).getByRole('listitem').filter({ hasText: 'Bananas, raw' })).toHaveText(/120 g\s*107 kcal/);
+    await expect(list(page).getByRole('listitem').filter({ hasText: 'Bananas, cruas' })).toHaveText(/120 g\s*107 kcal/);
     await expect(page.getByRole('region', { name: 'Calorias' })).toContainText('103kcal por porção');
     await page.getByRole('button', { name: 'Salvar', exact: true }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Panqueca de banana e aveia' })).toBeVisible();

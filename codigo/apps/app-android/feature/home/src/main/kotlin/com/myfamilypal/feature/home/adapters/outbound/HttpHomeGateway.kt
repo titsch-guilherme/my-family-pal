@@ -11,6 +11,9 @@ import com.myfamilypal.core.contracts.NutritionContracts
 import com.myfamilypal.core.contracts.ServiceSlug
 import com.myfamilypal.core.contracts.WeeklyMenuResponse
 import com.myfamilypal.core.networking.ApiClient
+import com.myfamilypal.core.networking.NutritionApi
+import com.myfamilypal.core.networking.ReadYourWrites
+import com.myfamilypal.core.networking.ReadYourWrites.Companion.withMinVersion
 import com.myfamilypal.feature.home.domain.FailedInvite
 import com.myfamilypal.feature.home.domain.HomeContext
 import com.myfamilypal.feature.home.domain.HomeGateway
@@ -25,8 +28,12 @@ import javax.inject.Inject
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
 
-/** The Home over HTTP: each owning service's own query (RN-INI-RESUMO-009), the same calls as the web-app. */
-class HttpHomeGateway @Inject constructor(private val api: ApiClient) : HomeGateway {
+/**
+ * The Home over HTTP: each owning service's own query (RN-INI-RESUMO-009), the same calls as the web-app. The members
+ * wait for the version of the family this run wrote (ADR-0078).
+ */
+class HttpHomeGateway @Inject constructor(private val api: ApiClient, private val versions: ReadYourWrites) : HomeGateway {
+    private val nutrition = NutritionApi(api, versions)
 
     override suspend fun myContext(): MfpResult<HomeContext> =
         api.query<MyContextDto>(FamilyContracts.getMyContextPath).map { c ->
@@ -34,7 +41,7 @@ class HttpHomeGateway @Inject constructor(private val api: ApiClient) : HomeGate
         }
 
     override suspend fun weekMenu(familyId: String, weekStart: LocalDate): MfpResult<WeekMenu?> =
-        api.query<WeeklyMenuResponse>(NutritionContracts.getWeeklyMenu, mapOf("familyId" to familyId, "weekStart" to weekStart.toString())).map { r ->
+        nutrition.query<WeeklyMenuResponse>(NutritionContracts.getWeeklyMenu, mapOf("familyId" to familyId, "weekStart" to weekStart.toString())).map { r ->
             r.menu?.let { m ->
                 WeekMenu(
                     menuId = m.menuId,
@@ -62,12 +69,14 @@ class HttpHomeGateway @Inject constructor(private val api: ApiClient) : HomeGate
         }
 
     override suspend fun otherMembers(familyId: String, memberId: String): MfpResult<Int> =
-        api.query<ListFamilyMembersResponse>(FamilyContracts.listFamilyMembersPath, mapOf("familyId" to familyId, "limit" to "10")).map { page ->
+        versions.read(familyId) { minVersion ->
+            api.query<ListFamilyMembersResponse>(FamilyContracts.listFamilyMembersPath, mapOf("familyId" to familyId, "limit" to "10").withMinVersion(minVersion))
+        }.map { page ->
             page.items.count { it.memberId != memberId && it.status != "removed" }
         }
 
     override suspend fun recipes(familyId: String): MfpResult<Int> =
-        api.query<Page>(NutritionContracts.searchRecipes, mapOf("familyId" to familyId)).map { it.items.size }
+        nutrition.query<Page>(NutritionContracts.searchRecipes, mapOf("familyId" to familyId)).map { it.items.size }
 
     override suspend fun ownWorkouts(familyId: String, memberId: String): MfpResult<Int> =
         api.query<Page>(ApiPaths.query(ServiceSlug.Health, 1, "ListWorkouts"), mapOf("familyId" to familyId, "memberId" to memberId, "limit" to "1")).map { it.items.size }

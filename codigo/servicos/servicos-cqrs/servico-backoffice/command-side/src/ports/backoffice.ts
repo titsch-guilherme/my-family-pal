@@ -1,18 +1,8 @@
+import type { AuditRecord, AuditWriter, CallCounter, ConfirmationStore, ConnectionStore, Operator, OperatorAccounts, OperatorRole } from '@mfp/admin-kit/core';
 import type { IdempotencyStore } from '@mfp/service-kit';
-import type { Operator, OperatorRole } from '../domain/operator.ts';
-
-export interface Clock {
-  now(): Date;
-}
-
-export interface IdGenerator {
-  next(): string;
-}
 
 /** What only reads the operators' pool. */
-export interface OperatorReader {
-  /** The operator of the account a token was issued to (`sub`). An account replaced by a reset of the factors is not one. */
-  ofAccount(subject: string): Promise<Operator | undefined>;
+export interface OperatorReader extends OperatorAccounts {
   find(operatorId: string): Promise<Operator | undefined>;
   list(): Promise<ReadonlyArray<Operator>>;
 }
@@ -56,9 +46,26 @@ export interface TestOperatorDirectory {
   deleteTest(email: string): Promise<boolean>;
 }
 
+/** An MCP client registered in the operators' pool. */
+export interface RegisteredClient {
+  readonly name: string;
+  /** Where the sign-in returns to. */
+  readonly redirect: string;
+}
+
+export interface Passkey {
+  readonly id: string;
+  /** Given by Cognito when it was registered. */
+  readonly name: string;
+  readonly createdAt: Date;
+}
+
 /** Passkeys of the holder of an access token: Cognito only tells them to the operator, not to an administrator. */
-export interface PasskeyCounter {
-  count(accessToken: string): Promise<number>;
+export interface OwnPasskeys {
+  /** Newest first. */
+  list(accessToken: string): Promise<ReadonlyArray<Passkey>>;
+  /** `false` when it is no longer there. */
+  remove(accessToken: string, id: string): Promise<boolean>;
 }
 
 /** What the pool does not keep about an operator, noted each time the operator opens a session. */
@@ -69,55 +76,33 @@ export interface OperatorActivity {
 
 export interface ActivityStore {
   get(operatorId: string): Promise<OperatorActivity | undefined>;
-  put(operatorId: string, activity: OperatorActivity): Promise<void>;
+  /** Without `passkeys`, what was counted before stays. Answers how many were counted before. */
+  note(operatorId: string, activity: { readonly lastAccessAt: Date; readonly passkeys?: number }): Promise<number>;
+  /** The account was created again, without the passkeys counted before. The last access stays. */
+  forgetPasskeys(operatorId: string): Promise<void>;
 }
 
-export interface Confirmation {
-  readonly id: string;
-  readonly operatorId: string;
-  /** Hash of the operation and its parameters. */
-  readonly fingerprint: string;
-  readonly expiresAt: Date;
-}
-
-export interface ConfirmationStore {
-  save(confirmation: Confirmation): Promise<void>;
-  /** Spends the confirmation; `false` when it is unknown, expired, already used or of another operator or parameters. */
-  consume(id: string, operatorId: string, fingerprint: string, now: Date): Promise<boolean>;
-}
-
-/** Serializes the commands that could, together, remove the last platform administrator. */
+/** Serializes the commands that could, together, remove the last of something: a platform administrator, or a passkey of an operator. */
 export interface AdminLock {
   run<T>(work: () => Promise<T>): Promise<T>;
 }
 
-export type Channel = 'web' | 'api' | 'mcp';
-
-/** Fields of RN-BKO-AUDIT-002. Never the values of health data. */
-export interface AuditRecord {
-  readonly id: string;
-  readonly at: Date;
-  readonly operatorId: string;
-  readonly roles: ReadonlyArray<OperatorRole>;
-  readonly channel: Channel | undefined;
-  readonly clientId: string;
-  readonly operation: string;
-  readonly target?: { readonly type: 'operator'; readonly id: string };
-  readonly reason?: { readonly category: string; readonly text: string };
-  /** `requested` is written before a command takes effect, so nothing changes without a record. */
-  readonly result: 'requested' | 'done' | 'refused' | 'failed';
-  readonly code?: string;
-  readonly correlationId: string;
+/** Append-only: a record is added and read, never changed. */
+export interface AuditTrail extends AuditWriter {
+  /** Newest first, both ends included. */
+  read(range: { readonly from: Date; readonly to: Date }): AsyncIterable<AuditRecord>;
 }
 
-/** Append-only. */
-export interface AuditTrail {
-  append(record: AuditRecord): Promise<void>;
+/** Keeps a file for a short while and gives a link to download it. */
+export interface ExportStore {
+  put(fileName: string, content: string): Promise<{ readonly url: string; readonly expiresAt: Date }>;
 }
 
 export interface ControlStores {
   readonly activity: ActivityStore;
+  readonly calls: CallCounter;
   readonly confirmations: ConfirmationStore;
+  readonly connections: ConnectionStore;
   readonly adminLock: AdminLock;
   readonly idempotency: IdempotencyStore;
 }

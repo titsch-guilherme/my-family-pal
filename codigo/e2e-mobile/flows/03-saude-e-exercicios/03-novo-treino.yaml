@@ -42,12 +42,12 @@ onFlowComplete:
     timeout: 30000
 - tapOn: "Criar família"
 
-# Treinos sem nenhum treino: Novo treino abre a biblioteca para escolher.
+# Treinos sem nenhum treino: Novo treino pede o nome e abre a biblioteca para escolher.
 - tapOn: "Saúde"
 - extendedWaitUntil:
     visible: "Nenhum treino ainda"
     timeout: 30000
-- tapOn: "Novo treino"
+- runFlow: ../../subflows/abrir-novo-treino.yaml
 - extendedWaitUntil:
     visible: "Escolher .*"
     timeout: 30000

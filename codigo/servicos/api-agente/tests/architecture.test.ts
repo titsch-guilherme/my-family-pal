@@ -50,16 +50,16 @@ describe('dependency rules (hexagonal, RNF-AGENTE-MANUT-001)', () => {
     }
   });
 
-  it('only adapters/outbound/dynamodb and adapters/outbound/llm import the AWS SDK', () => {
+  it('only the DynamoDB, model and S3 adapters import the AWS SDK', () => {
     for (const file of files(SRC)) {
-      expect(imports(file).some((s) => s.includes('@aws-sdk/')), file).toBe(/adapters\/outbound\/(dynamodb|llm)\//.test(file));
+      expect(imports(file).some((s) => s.includes('@aws-sdk/')), file).toBe(/adapters\/outbound\/(dynamodb|llm|s3)\//.test(file));
     }
   });
 
   it('declares and imports no CQRS service (invariant 4)', () => {
     const manifest = JSON.parse(readFileSync(join(SRC, '../package.json'), 'utf8')) as { dependencies: Record<string, string> };
     const own = Object.keys(manifest.dependencies).filter((name) => name.startsWith('@mfp/'));
-    expect(own.toSorted()).toEqual(['@mfp/contracts', '@mfp/service-kit']);
+    expect(own.toSorted()).toEqual(['@mfp/admin-kit', '@mfp/contracts', '@mfp/service-kit']);
     for (const file of files(SRC)) expect(imports(file).some((s) => s.includes('servicos-cqrs')), file).toBe(false);
   });
 });

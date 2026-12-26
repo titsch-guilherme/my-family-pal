@@ -15,6 +15,7 @@ public struct WorkoutsRootView: View {
     @State private var library: LibraryModel?
     @State private var exercise: ExerciseModel?
     @State private var summary: SummaryModel?
+    @State private var plans: PlansModel?
 
     public init(useCases: WorkoutsUseCases, flow: WorkoutsFlow = WorkoutsFlow(), sectionNav: AnyView, onDepthChange: @escaping (Bool) -> Void = { _ in }) {
         self.useCases = useCases; self.sectionNav = sectionNav; self.onDepthChange = onDepthChange
@@ -26,7 +27,9 @@ public struct WorkoutsRootView: View {
     }
 
     public var body: some View {
-        screen
+        // The container is always there: on an empty view (the model of the screen comes in `prepare`) `onAppear` is lost when
+        // the section opens straight on an inner screen, and the screen stays blank (DIV-1300).
+        ZStack { screen }
             .onChange(of: flow.stack) { _, stack in onDepthChange(!stack.isEmpty); prepare() }
             .onChange(of: reselections) { _, _ in if !flow.stack.isEmpty { flow.reset() } }
             .onAppear { prepare(); onDepthChange(!flow.stack.isEmpty) }
@@ -38,7 +41,12 @@ public struct WorkoutsRootView: View {
         case .library(let p): if library?.purpose != p { library = LibraryModel(purpose: p, useCases: useCases, flow: flow) }
         case .exercise(let id), .history(let id): if exercise?.exerciseId != id { exercise = ExerciseModel(exerciseId: id, useCases: useCases, flow: flow) }
         case .summary: if summary == nil { summary = SummaryModel(useCases: useCases, flow: flow) }
-        case .plan: summary = nil; Task { await training.refresh() }
+        case .plan:
+            summary = nil; plans = nil
+            // Each "Novo treino" starts without anything chosen.
+            if case .newWorkout? = library?.purpose { library = nil }
+            Task { await training.refresh() }
+        case .plans: if plans == nil { plans = PlansModel(training: training) }
         case .session: summary = nil
         case .editWorkout: break
         }
@@ -61,20 +69,24 @@ public struct WorkoutsRootView: View {
                         flow.pop()
                     }
                 }
+                .id(ObjectIdentifier(library)) // a new model is a new screen, which loads it (DIV-1304)
             }
         case .exercise:
             if let exercise {
                 ExerciseView(model: exercise, history: false, addLabel: addLabel, onBack: { flow.pop() },
                              onHistory: { flow.push(.history(exercise.exerciseId)) }, onAdd: { addFromDetail(exercise.exerciseId) })
+                    .id(ObjectIdentifier(exercise))
             }
         case .history:
-            if let exercise { ExerciseView(model: exercise, history: true, onBack: { flow.pop() }) }
+            if let exercise { ExerciseView(model: exercise, history: true, onBack: { flow.pop() }).id(ObjectIdentifier(exercise)) }
         case .session:
             SessionView(model: session, onExit: { flow.reset() }, onLibrary: { flow.push(.library($0)) },
                         onHistory: { flow.push(.history($0)) }, onDiscarded: { flow.reset() },
                         onDetail: { flow.push(.exercise($0)) })
         case .summary:
             if let summary { SummaryView(model: summary, onSaved: {}, onDiscarded: {}) }
+        case .plans:
+            if let plans { PlansView(model: plans, onBack: { flow.pop() }) }
         case .editWorkout(let id):
             TrainingView(model: training, sectionNav: sectionNav, editing: id, onBack: { flow.pop() }, onOpenLibrary: { flow.push(.library($0)) })
         }

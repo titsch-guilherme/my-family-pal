@@ -1,8 +1,9 @@
 import { randomUUID } from 'node:crypto';
+import { isTestOperator, type AuditRecord, type Clock, type Operator, type OperatorRole } from '@mfp/admin-kit/core';
+import { MemoryAuditWriter, MemoryCallCounter, MemoryConfirmationStore, MemoryConnectionStore } from '@mfp/admin-kit/local';
 import { ConflictError } from '@mfp/service-kit/errors';
 import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
-import { isTestOperator, type Operator, type OperatorRole } from '../../../domain/operator.ts';
-import type { AuditRecord, AuditTrail, Clock, Confirmation, ControlStores, Invitation, OperatorActivity, NewTestOperator, OperatorDirectory, TestOperatorDirectory, TestOperatorEntry } from '../../../ports/backoffice.ts';
+import type { AuditTrail, ControlStores, ExportStore, Invitation, OperatorActivity, NewTestOperator, OperatorDirectory, OwnPasskeys, Passkey, TestOperatorDirectory, TestOperatorEntry } from '../../../ports/backoffice.ts';
 
 /** Operators in memory (local runs and tests). */
 export class MemoryOperatorDirectory implements OperatorDirectory, TestOperatorDirectory {
@@ -79,32 +80,65 @@ export class MemoryOperatorDirectory implements OperatorDirectory, TestOperatorD
   }
 }
 
-export class MemoryAuditTrail implements AuditTrail {
-  readonly records: AuditRecord[] = [];
+export class MemoryAuditTrail extends MemoryAuditWriter implements AuditTrail {
+  async *read({ from, to }: { readonly from: Date; readonly to: Date }): AsyncGenerator<AuditRecord> {
+    const key = ({ at, id }: AuditRecord) => `${at.toISOString()}#${id}`;
+    yield* this.records.filter(({ at }) => at >= from && at <= to).sort((a, b) => (key(a) < key(b) ? 1 : -1));
+  }
+}
 
-  append(record: AuditRecord): Promise<void> {
-    this.records.push(record);
-    return Promise.resolve();
+export class MemoryExportStore implements ExportStore {
+  readonly files: { readonly fileName: string; readonly content: string }[] = [];
+  readonly #clock: Clock;
+
+  constructor(clock: Clock) {
+    this.#clock = clock;
+  }
+
+  put(fileName: string, content: string): Promise<{ url: string; expiresAt: Date }> {
+    this.files.push({ fileName, content });
+    return Promise.resolve({ url: `data:text/csv;charset=utf-8,${encodeURIComponent(content)}`, expiresAt: new Date(this.#clock.now().getTime() + 5 * 60_000) });
+  }
+}
+
+/** The same passkeys for whoever asks: the token says nothing here. */
+export class MemoryOwnPasskeys implements OwnPasskeys {
+  passkeys: Passkey[];
+
+  constructor(passkeys: ReadonlyArray<Passkey> = [{ id: 'pk-1', name: 'Chaves do iCloud', createdAt: new Date('2026-12-01T12:00:00.000Z') }]) {
+    this.passkeys = [...passkeys];
+  }
+
+  list(): Promise<ReadonlyArray<Passkey>> {
+    return Promise.resolve([...this.passkeys]);
+  }
+
+  remove(_accessToken: string, id: string): Promise<boolean> {
+    const known = this.passkeys.some((p) => p.id === id);
+    this.passkeys = this.passkeys.filter((p) => p.id !== id);
+    return Promise.resolve(known);
   }
 }
 
 export const createMemoryControlStores = (): ControlStores => {
   const activity = new Map<string, OperatorActivity>();
-  const confirmations = new Map<string, Confirmation>();
   let queue: Promise<unknown> = Promise.resolve();
   return {
     activity: {
       get: (operatorId) => Promise.resolve(activity.get(operatorId)),
-      put: async (operatorId, value) => void activity.set(operatorId, value),
-    },
-    confirmations: {
-      save: async (confirmation) => void confirmations.set(confirmation.id, confirmation),
-      async consume(id, operatorId, fingerprint, now) {
-        const saved = confirmations.get(id);
-        const valid = saved?.operatorId === operatorId && saved.fingerprint === fingerprint && saved.expiresAt > now;
-        return valid && confirmations.delete(id);
+      async note(operatorId, value) {
+        const before = activity.get(operatorId);
+        activity.set(operatorId, { passkeys: 0, ...before, ...value });
+        return before?.passkeys ?? 0;
+      },
+      async forgetPasskeys(operatorId) {
+        const noted = activity.get(operatorId);
+        if (noted) activity.set(operatorId, { ...noted, passkeys: 0 });
       },
     },
+    calls: new MemoryCallCounter(),
+    confirmations: new MemoryConfirmationStore(),
+    connections: new MemoryConnectionStore(),
     adminLock: {
       run(work) {
         const result = queue.then(work);

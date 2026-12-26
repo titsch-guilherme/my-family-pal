@@ -6,6 +6,7 @@ data: 2026-12-13
 executado_por: agente (Claude Code, Mac do responsável, worktree sleepy-euler-3b254f)
 pedido: thread "Fechar o pacote do módulo 02" ([prompt](../../98-prompt/2026-12-12-004-fechar-o-pacote-do-modulo-02.md))
 atualizado: 2026-12-13
+resumo: "Pacote de implementação do módulo 02: specs, dados de exemplo no formato do contrato, 9 schemas completados, 7 protótipos corrigidos como mecânica, 322 textos no catálogo, roteiro e configuração da auditoria; `pronto` passa em 6 de 8 seções; `DEC-057` a `DEC-059`; faltam DIV-081 e as regras do 00, 01 e 03"
 ---
 
 # Iteração 38 — Pacote de implementação do módulo 02

@@ -2,7 +2,7 @@
 // (invalidates the module's cache now and once more shortly after, because the read side is eventually consistent).
 
 import { isHttpError } from '@mfp/web-networking';
-import { keepPreviousData, useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
+import { hashKey, keepPreviousData, type QueryKey, useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useState } from 'react';
 import { useFoodsGateway } from '../../../di/foods-dependencies.tsx';
 import type { FoodsContext } from '../../../domain/food.ts';
@@ -27,6 +27,9 @@ export const errorCode = (error: unknown): string | undefined => {
 /** Waits between reads of a context that has no family yet (the projection catching up with CMD-CreateFamily). */
 export const NO_FAMILY_WAITS_MS: readonly number[] = [400, 800, 1_600, 3_200];
 
+const NO_MEMBERS_RETRY_MS = 3_000;
+const membersRead = (context: FoodsContext | null | undefined) => !!context?.members && !context.membersStale;
+
 /** Reads the context again while it has no family, up to `waits.length` times; then the last answer stands. */
 export async function untilFamily<T>(read: () => Promise<T | null>, signal?: AbortSignal, waits: readonly number[] = NO_FAMILY_WAITS_MS): Promise<T | null> {
   let context = await read();
@@ -50,7 +53,9 @@ export function useFoodsContext() {
   const context = useQuery({
     queryKey: foodsKeys.context,
     queryFn: ({ signal }) => untilFamily(() => gateway.getContext({ signal }), signal),
-    staleTime: (query) => (query.state.data ? 60_000 : 0),
+    staleTime: (query) => (membersRead(query.state.data) ? 60_000 : 0),
+    // The member list could not be read (a 429, for example): asked again until it comes (DIV-2123).
+    refetchInterval: (query) => (query.state.data && !membersRead(query.state.data) ? NO_MEMBERS_RETRY_MS : false),
     // `meta.household`: the context holds the members, so the family module reads it again after a change in the family
     // (its `settle`); a dependent created in Família shows here without waiting for the 60 s (review of PR 427).
     meta: { household: true },
@@ -102,13 +107,16 @@ export function useFoodAction() {
   const [error, setError] = useState<string | undefined>();
   const [details, setDetails] = useState<readonly string[]>([]);
   const run = useCallback(
-    async <T>(action: () => Promise<T>): Promise<T | undefined> => {
+    async <T>(action: () => Promise<T>, gone?: QueryKey): Promise<T | undefined> => {
       setBusy(true);
       setError(undefined);
       setDetails([]);
       try {
         const result = await action();
-        await client.invalidateQueries({ queryKey: foodsKeys.all });
+        // What was just deleted is only marked stale: read again with its version (ADR-0078), the service answers "not
+        // found", and the screen, still open, would show it or keep retrying before it leaves.
+        if (gone) await client.invalidateQueries({ queryKey: gone, exact: true, refetchType: 'none' });
+        await client.invalidateQueries({ queryKey: foodsKeys.all, ...(gone ? { predicate: (q) => hashKey(q.queryKey) !== hashKey(gone) } : {}) });
         setTimeout(() => void client.invalidateQueries({ queryKey: foodsKeys.all }), 1500);
         return result;
       } catch (e) {

@@ -1,5 +1,5 @@
 export { MODULE_IDS, MODULE_MOUNTS, ON_DEMAND_MODULES, PUBLIC_MOUNTS, isModuleId, ownerOf, type ModuleId } from './modules.ts';
-export { routes, ROUTE_TEMPLATES, toRouteTemplate } from './routes.ts';
+export { routes, ROUTE_TEMPLATES, TO_ASSISTANT_FIELD, toRouteTemplate } from './routes.ts';
 export {
   DEFAULT_BASE_PATH,
   normalizeBasePath,
@@ -44,11 +44,13 @@ export {
   updateMemberPreferences,
   type AppLanguage,
   type MemberPreferences,
+  type RestSound,
   type UnitChoice,
   type PreferencesBackend,
   type PreferencesState,
   type PreferencesUpdate,
 } from './member-preferences.ts';
+export { REST_SOUNDS, playRestSound, restSoundChoice, type RestSoundShape } from './rest-sound.ts';
 export { IMPERIAL_UNITS, INTERNATIONAL_UNITS, UNIT_GROUPS, UNIT_OPTIONS, effectiveUnits, foodUnit, fromSi, shownFood, shownFromSi, storedFood, toSi, unitSystem, type FoodBase, type ShownUnit, type UnitGroup } from './units.ts';
 export { MAX_HOME_SHORTCUTS, resolveShortcuts, shortcutOptions, toggleShortcut, type ShortcutOption } from './shortcuts.ts';
 export { getWorkoutInProgress, publishWorkoutInProgress, subscribeWorkoutInProgress } from './workout-in-progress.ts';
@@ -74,3 +76,4 @@ export {
   tr,
   localized,
 } from './site-locale.ts';
+export { withoutThousands } from './typed-number.ts';

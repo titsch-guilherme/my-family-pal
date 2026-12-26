@@ -56,6 +56,40 @@ export interface FoodPage {
   readonly nextCursor: string | null;
 }
 
+/** Ingredient of a composite food: a food in one of its measures, with its values. */
+/** A food with an amount: an ingredient of a composite food, or a daily food. */
+export interface FoodIngredient {
+  readonly foodId: string;
+  readonly measureId: string;
+  readonly name: string;
+  readonly measureName: string;
+  readonly quantity: number;
+  readonly values: Macros;
+  readonly baseAmount: number;
+  readonly baseUnit: 'g' | 'mL';
+}
+
+/** What a composite food is made of (RN-ALI-ALIMENTO-020). */
+export interface Composition {
+  readonly servingName: string;
+  /** How many servings the ingredients make (RN-ALI-ALIMENTO-023). */
+  readonly servings: number;
+  /** Amount of one serving. */
+  readonly servingAmount: number;
+  readonly ingredients: readonly FoodIngredient[];
+  readonly partialNutrients: readonly string[];
+}
+
+/** Body of CMD-CreateCompositeFood; an edit does not send `menuMeals`, which have their own screen. */
+export interface CompositeFoodInput {
+  readonly name: string;
+  readonly category?: string;
+  readonly servingName: string;
+  readonly servings: number;
+  readonly ingredients: ReadonlyArray<Pick<FoodIngredient, 'foodId' | 'measureId' | 'quantity'>>;
+  readonly menuMeals?: readonly MenuMealId[];
+}
+
 /** Result of QRY-GetFood. */
 export interface FoodDetail {
   readonly foodId: string;
@@ -74,10 +108,16 @@ export interface FoodDetail {
   readonly notForDiets?: readonly string[];
   readonly verified: boolean;
   readonly barcode?: string | null;
+  /** Where the data came from; a family copy keeps it, and a food the family registered has none (RN-ALI-ALIMENTO-022 f). */
+  readonly dataSource?: 'usda' | 'open-food-facts';
   /** Meals the family marked for the generated menu, on a base item too; none is "Não usado" (RN-ALI-ALIMENTO-021). */
   readonly menuMeals?: readonly MenuMealId[];
+  /** Only on a base item: the family already has a copy of it (RF-ALI-ALIMENTO-004 C02). */
+  readonly inFamily?: boolean;
   readonly createdBy?: string;
   readonly createdAt?: string;
+  /** Only in a composite food (RF-ALI-ALIMENTO-018). */
+  readonly composition?: Composition;
 }
 
 /** Who is using the catalog (from the identity service): adults edit, dependents only read (RF-ALI-ALIMENTO-003 C02). */
@@ -87,9 +127,14 @@ export interface FoodsContext {
   readonly canEdit: boolean;
   /** Display names of the family's members, for "cadastrado por Marina". */
   readonly memberNames: Readonly<Record<string, string>>;
-  /** Active members whose diary the user may open (all for an adult, only self for a dependent; DEC-101). */
+  /** Active members whose diary the user may open (all for an adult, only self for a dependent; DEC-101). Out while the list could not be read. */
   readonly members?: ReadonlyArray<FamilyMember>;
+  /** The last read of `members` failed: they are of an earlier one, and who has just joined the family may be missing. */
+  readonly membersStale?: true;
 }
+
+/** Name of who recorded something; none once they left the family, when only their id is known (DIV-2121). */
+export const authorName = (context: Pick<FoodsContext, 'memberNames'>, id: string): string | undefined => context.memberNames[id] || undefined;
 
 export interface FamilyMember {
   readonly memberId: string;
@@ -149,10 +194,31 @@ export const scaleMacros = (per100: Macros, amount: number): Macros => ({
 /** RN-ALI-ALIMENTO-018: values of a label serving become values per 100. */
 export const servingToPer100 = (values: Macros, serving: number): Macros => scaleMacros(values, (100 * 100) / serving);
 
+/** RN-ALI-ALIMENTO-023: the servings typed in "Rende (porções)", a whole number from 1 to 50; undefined when it is not one. */
+export function servingsFrom(text: string): number | undefined {
+  const servings = /^\d+$/.test(text.trim()) ? Number(text.trim()) : 0;
+  return servings >= 1 && servings <= 50 ? servings : undefined;
+}
+
+/**
+ * RN-ALI-ALIMENTO-020 and -023: the serving of a composite food is the sum of its ingredients, milliliters as grams,
+ * divided by the servings they make.
+ */
+export function servingOf(ingredients: ReadonlyArray<Pick<FoodIngredient, 'values' | 'baseAmount'>>, servings = 1): { readonly amount: number; readonly values: Macros } {
+  const sum = (of: (i: Pick<FoodIngredient, 'values' | 'baseAmount'>) => number) => ingredients.reduce((total, i) => total + of(i), 0) / servings;
+  return {
+    amount: round2(sum((i) => i.baseAmount)),
+    values: { kcal: round1(sum((i) => i.values.kcal)), proteinG: round1(sum((i) => i.values.proteinG)), carbsG: round1(sum((i) => i.values.carbsG)), fatG: round1(sum((i) => i.values.fatG)) },
+  };
+}
+
 export const defaultMeasureOf = (food: Pick<FoodDetail, 'measures' | 'defaultMeasureId'>): Measure | undefined =>
   (food.defaultMeasureId ? food.measures.find((m) => m.measureId === food.defaultMeasureId) : undefined) ?? food.measures[0];
 
 /* ------------------------------------------------------------------------------------------ form rules */
+
+/** A name as the service keeps it: no spaces around, one between words. */
+export const cleanName = (text: string) => text.trim().replace(/\s+/g, ' ');
 
 export type FieldError = 'required' | 'name' | 'positive' | 'macrosOver100' | 'barcode';
 export type FormErrors = Partial<Record<'name' | 'kcal' | 'proteinG' | 'carbsG' | 'fatG' | 'servingAmount' | 'barcode', FieldError>>;
@@ -210,7 +276,7 @@ export function macrosPer100Over100(macros: readonly number[], amount: number): 
 /** Validates the form (RF-ALI-ALIMENTO-005 C02/C03, -016) and builds the CMD-CreateFood body when valid. */
 export function validateFoodForm(form: FoodForm): { errors: FormErrors; input?: FoodInput } {
   const errors: FormErrors = {};
-  const name = form.name.trim().replace(/\s+/g, ' ');
+  const name = cleanName(form.name);
   if (name.length === 0 || name.length > 80) errors.name = 'name';
   const macro = (key: 'carbsG' | 'proteinG' | 'fatG') => {
     const v = parseDecimal(form[key]);
@@ -257,8 +323,9 @@ export function validateFoodForm(form: FoodForm): { errors: FormErrors; input?: 
 }
 
 /** Form filled from a family food (edit, RF-ALI-ALIMENTO-006): always per 100. */
-export const formFromFood = (food: FoodDetail): FoodForm => {
-  const text = (n: number) => String(n).replace('.', ',');
+export const formFromFood = (food: FoodDetail, decimal: ',' | '.'): FoodForm => {
+  // The decimal mark of the language: "1,125" would be read as a thousand in English (DEC-2011).
+  const text = (n: number) => String(n).replace('.', decimal);
   return {
     ...emptyForm(food.barcode ?? ''),
     name: food.name,

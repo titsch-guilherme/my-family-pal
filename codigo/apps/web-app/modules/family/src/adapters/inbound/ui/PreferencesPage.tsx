@@ -2,7 +2,9 @@
 // that uses the app, valid on all its devices and for everything it sees. The adult opens it from the own profile; the
 // dependent with a linked account, from the Family tab. Prototype 05-design/telas/3-aprovado/identidade-e-familia/Preferencias.
 // Language (RF-IDF-MEMBRO-011) and units (RF-IDF-MEMBRO-012) are saved as they are picked, with no save button
-// (ADR-0042 preference pattern, through the member preferences of @mfp/web-navigation, ADR-0070 and ADR-0082).
+// (ADR-0042 preference pattern, through the member preferences of @mfp/web-navigation, ADR-0070 and ADR-0082), and so is
+// the rest end sound (RF-SAU-EXECUCAO-014, r31): picking one plays it once.
+// The training defaults (RF-SAU-TREINO-019) are the member's, not the account's: the adult's are here, with a save button.
 
 import { Checkbox, ListItemContent, ProgressBar, Screen, SegmentedControl, Sheet, TopBar, iconButtonClass, listItemClass } from '@mfp/ui';
 import {
@@ -12,6 +14,7 @@ import {
   INTERNATIONAL_UNITS,
   effectiveUnits,
   getMemberPreferences,
+  playRestSound,
   preferredLocale,
   routes,
   subscribeMemberPreferences,
@@ -19,6 +22,7 @@ import {
   unitSystem,
   updateMemberPreferences,
   type AppLanguage,
+  type RestSound,
   type SiteLocale,
   type UnitChoice,
   type UnitGroup,
@@ -26,10 +30,17 @@ import {
 import { useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router';
 import { BackIcon } from './icons.tsx';
-import { useMyContext } from './state.ts';
+import { restClock } from '../../../domain/training-defaults.ts';
+import { useMyContext, useTrainingDefaults } from './state.ts';
 import { t } from './texts.ts';
+import { TrainingDefaultsSheet } from './TrainingDefaultsSheet.tsx';
 
-type SheetId = null | 'language' | 'units';
+type SheetId = null | 'language' | 'units' | 'restSound' | 'training';
+
+const REST_SOUNDS: readonly { readonly id: RestSound; readonly label: () => string; readonly detail: () => string }[] = [
+  { id: 'classic', label: () => t.preferences.restSoundClassic, detail: () => t.preferences.restSoundClassicDetail },
+  { id: 'low', label: () => t.preferences.restSoundLow, detail: () => t.preferences.restSoundLowDetail },
+];
 
 const LANGUAGE_NAME: Readonly<Record<SiteLocale, () => string>> = {
   'en-US': () => t.preferences.languageEnglish,
@@ -61,6 +72,9 @@ export function PreferencesPage() {
   const prefs = useSyncExternalStore(subscribeMemberPreferences, preferences, preferences);
   const [sheet, setSheet] = useState<SheetId>(null);
   const [granular, setGranular] = useState(false);
+  const own = context.data?.family;
+  // The dependent does not see them: the guardian changes them, in the dependent's profile.
+  const training = useTrainingDefaults(own?.familyId, own?.memberId, own?.kind === 'adult');
   if (context.isPending) return <ProgressBar label={t.common.loading} />;
   const family = context.data?.family ?? null;
   const dependent = family?.kind === 'dependent';
@@ -72,8 +86,16 @@ export function PreferencesPage() {
   const system = unitSystem(units);
   const unitsMeta =
     system === 'international' ? t.preferences.unitsInternationalSummary : system === 'imperial' ? t.preferences.unitsImperialSummary : t.preferences.unitsCustomSummary;
+  const d = training.data;
+  const trainingMeta = d && t.preferences.trainingMeta(d.sets, d.reps, d.durationSeconds, restClock(d.restSeconds));
   const showGranular = granular || system === null;
 
+  const restSound: RestSound = prefs.restSound?.value ?? 'classic';
+  const restSoundMeta = REST_SOUNDS.find((x) => x.id === restSound)!.label();
+  const pickRestSound = (value: RestSound) => {
+    playRestSound(value, 'preview');
+    updateMemberPreferences({ restSound: value });
+  };
   const pickLanguage = (value: AppLanguage | null) => updateMemberPreferences({ language: value });
   const pickUnits = (value: UnitChoice) => updateMemberPreferences({ units: value });
   const openUnits = () => {
@@ -86,11 +108,11 @@ export function PreferencesPage() {
       <path d="M9 6l6 6-6 6" />
     </svg>
   );
-  const row = (title: string, meta: string, onClick: () => void) => (
+  const row = (title: string, meta: string | undefined, onClick: () => void) => (
     <button type="button" className={listItemClass()} onClick={onClick}>
       <span className="mfp-list-item__content">
         <span className="mfp-list-item__title">{title}</span>
-        <span className="mfp-list-item__meta">{meta}</span>
+        {meta === undefined ? null : <span className="mfp-list-item__meta">{meta}</span>}
       </span>
       <span className="mfp-list-item__trailing">{chevron}</span>
     </button>
@@ -187,6 +209,24 @@ export function PreferencesPage() {
               </div>
             ) : null}
           </Sheet>
+          <Sheet open={sheet === 'restSound'} title={t.preferences.restSound} onClose={() => setSheet(null)} unsaved={false} closeLabel={t.common.close}>
+            <p className="mfp-sheet__body">{t.preferences.restSoundBody}</p>
+            <div className="mfp-stack" role="radiogroup" aria-label={t.preferences.restSound} style={{ gap: 'var(--mfp-space-2)' }}>
+              {REST_SOUNDS.map((x) => (
+                <Checkbox
+                  key={x.id}
+                  type="radio"
+                  card
+                  name="restSound"
+                  label={x.label()}
+                  description={x.detail()}
+                  checked={restSound === x.id}
+                  onChange={() => pickRestSound(x.id)}
+                />
+              ))}
+            </div>
+          </Sheet>
+          {sheet === 'training' && family ? <TrainingDefaultsSheet familyId={family.familyId} memberId={family.memberId} onClose={() => setSheet(null)} /> : null}
         </>
       }
     >
@@ -196,6 +236,7 @@ export function PreferencesPage() {
       <ul className="mfp-list mfp-list--divided" aria-label={t.preferences.title}>
         <li>{row(t.preferences.language, languageMeta, () => setSheet('language'))}</li>
         <li>{row(t.preferences.units, unitsMeta, openUnits)}</li>
+        <li>{row(t.preferences.restSound, restSoundMeta, () => setSheet('restSound'))}</li>
         {family ? (
           <li>
             <Link to={routes.navigation.customize()} className={listItemClass()}>
@@ -203,6 +244,7 @@ export function PreferencesPage() {
             </Link>
           </li>
         ) : null}
+        {family && !dependent ? <li>{row(t.preferences.training, trainingMeta, () => setSheet('training'))}</li> : null}
       </ul>
       {dependent ? (
         <p className="mfp-text-caption mfp-text-secondary" style={{ margin: 0, lineHeight: 1.5 }}>

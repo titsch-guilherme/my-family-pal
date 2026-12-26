@@ -1,5 +1,6 @@
 import MFPDesignSystem
 import MFPNavigation
+import MFPNetworking
 import SwiftUI
 
 /// Root of Food → Diário: the day with the section selector, and the meal detail, nutrients, add food, targets,
@@ -18,20 +19,25 @@ public struct DiaryRootView: View {
     @State private var add: AddFoodModel?
     @State private var targets: TargetsModel?
     @State private var targetsEdit: TargetsModel?
+    @State private var targetsSuggest: TargetsSuggestModel?
     @State private var restrictions: RestrictionsModel?
     @State private var restrictionsEdit: RestrictionsModel?
     @State private var snackbar = MfpSnackbarCenter()
 
     public init(useCases: FoodsUseCases, changes: FoodsChanges, flow: FoodsFlow = FoodsFlow(), sectionNav: AnyView? = nil,
-                navigator: (any Navigator)? = nil, onDepthChange: @escaping (Bool) -> Void = { _ in }) {
+                navigator: (any Navigator)? = nil, connectivity: (any ConnectivityMonitor)? = nil, onDepthChange: @escaping (Bool) -> Void = { _ in }) {
         self.useCases = useCases; self.changes = changes; self.sectionNav = sectionNav; self.navigator = navigator
         self.onDepthChange = onDepthChange
         _flow = State(initialValue: flow)
-        _model = State(initialValue: DiaryModel(useCases: useCases, changes: changes))
+        let model = DiaryModel(useCases: useCases, changes: changes)
+        model.connectivity = connectivity
+        _model = State(initialValue: model)
     }
 
     public var body: some View {
-        screen
+        // The container is always there: on an empty view (the model of the screen comes in `prepare`) `onAppear` is lost when
+        // the section opens straight on an inner screen, and the screen stays blank (DIV-1300).
+        ZStack { screen }
             .onChange(of: flow.stack) { _, stack in onDepthChange(!stack.isEmpty); prepare() }
             .onChange(of: reselections) { _, _ in if !flow.stack.isEmpty { flow.stack = [] } }
             .onAppear {
@@ -57,6 +63,7 @@ public struct DiaryRootView: View {
         let stack = flow.stack
         if stack.contains(.targets) || stack.contains(.targetsHistory) { if targets == nil { targets = TargetsModel(useCases: useCases, changes: changes) } } else { targets = nil }
         if flow.screen == .targetsEdit { if targetsEdit == nil { targetsEdit = TargetsModel(useCases: useCases, changes: changes) } } else { targetsEdit = nil }
+        if stack.contains(.targetsCalculate) { if targetsSuggest == nil { targetsSuggest = TargetsSuggestModel(useCases: useCases, changes: changes) } } else { targetsSuggest = nil }
         if stack.contains(.restrictions) { if restrictions == nil { restrictions = RestrictionsModel(useCases: useCases, changes: changes) } } else { restrictions = nil }
         if flow.screen == .restrictionsDiet || flow.screen == .restrictionsAllergies {
             if restrictionsEdit == nil { restrictionsEdit = RestrictionsModel(useCases: useCases, changes: changes) }
@@ -80,6 +87,8 @@ public struct DiaryRootView: View {
             if let targets { TargetsView(model: targets, snackbar: snackbar, onBack: { flow.pop() }, onNavigate: { flow.push($0) }) }
         case .targetsEdit:
             if let targetsEdit { TargetsEditView(model: targetsEdit, onBack: { flow.pop() }) }
+        case .targetsCalculate:
+            if let targetsSuggest { TargetsSuggestView(model: targetsSuggest, onBack: { flow.pop() }, onNavigate: { flow.push($0) }) }
         case .targetsHistory:
             if let targets { TargetsHistoryView(model: targets, onBack: { flow.pop() }) }
         case .restrictions:
@@ -90,10 +99,19 @@ public struct DiaryRootView: View {
             if let restrictionsEdit { AllergiesView(model: restrictionsEdit, onBack: { flow.pop() }) }
         case .nutrients:
             NutrientsView(model: model, onBack: { flow.pop() })
+        case .editEntry(let id):
+            if let day = model.day, let entry = day.diary.value?.entries.first(where: { $0.entryId == id }) {
+                EditEntryPage(model: model, entry: entry, who: DiaryFmt.who(day, entry), close: { flow.pop(.editEntry(id)); model.clearError() })
+            } else if model.day?.diary.value != nil {
+                // The entry left the day while "Alterar registro" was open (someone else removed it): back to the diary.
+                Color.clear.onAppear { flow.pop(); model.clearError() }
+            } else {
+                FoodsPage(title: T.diaryEditEntry, onBack: { flow.pop() }) { FoodsLoading(shape: .item, what: T.diaryEditEntry) }
+            }
         case .detail, .create, .edit, .measures, .allergens:
             FoodsCatalogScreen(screen: flow.screen!, models: models, snackbar: snackbar, flow: flow)
         default:
-            FoodsPage(title: T.navDiary, onBack: { flow.pop() }) { FoodsLoading() }
+            FoodsPage(title: T.navDiary, onBack: { flow.pop() }) { FoodsLoading(shape: .item, what: T.navDiary) }
         }
     }
 }

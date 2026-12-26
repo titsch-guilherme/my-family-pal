@@ -80,7 +80,7 @@
                 "durationSeconds": {
                   "type": "integer",
                   "minimum": 1,
-                  "maximum": 7200,
+                  "maximum": 21600,
                   "description": "Duração em segundos."
                 },
                 "distanceMeters": {
@@ -130,6 +130,14 @@
           },
           "skipped": {
             "type": "boolean"
+          },
+          "replacesExerciseId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64,
+            "description": "Exercício do treino que este substituiu só na sessão (RN-SAU-EXECUCAO-006); null quando foi acrescentado hoje. Sem o campo, o serviço deduz pela ordem dos exercícios."
           }
         },
         "required": [

@@ -1,5 +1,6 @@
 import Foundation
 import MFPCommon
+import MFPNetworking
 import Observation
 
 // Screen state of the diary (prototype Diario): one member and one day, the item actions and copying a meal, as the
@@ -44,6 +45,22 @@ public final class DiaryModel: FoodsCommandModel {
     public var onNotice: (FoodsNotice, (() -> Void)?) -> Void = { _, _ in }
     private var seenVersion: Int
     private var asked: (String?, DiaryDay?)?
+    /// Reads of the day in the order they were asked, and the newest one whose diary and favorites are on screen.
+    @ObservationIgnored private var reads = 0
+    @ObservationIgnored private var lastRead = 0
+    @ObservationIgnored private var lastFavorites = 0
+
+    /// The connection (ADR-0042): offline the diary is read only (RN-ALI-DIARIO-019). Without one, always online.
+    @ObservationIgnored public var connectivity: (any ConnectivityMonitor)?
+    public var isOnline: Bool { connectivity?.isOnline ?? true }
+
+    /// RN-ALI-DIARIO-019: logging, changing, removing, "Comi o planejado" and copying need the connection; offline they
+    /// say so and nothing is queued. True when the change may go on.
+    @discardableResult public func canChange() -> Bool {
+        if isOnline { return true }
+        onNotice(.offline, nil)
+        return false
+    }
 
     public static let lookbackDays = 7
     public static let maxSources = 3
@@ -54,11 +71,17 @@ public final class DiaryModel: FoodsCommandModel {
     }
 
     public var day: Day? { state.value }
+    /// The family or its day is being read, with nothing of it on screen yet.
+    var loadingDay: Bool { if let day { day.diary == .loading } else { state == .loading } }
 
-    /// Opens the diary of `memberId` (or the user) on `date` (or today); a later call only reloads after a change.
+    /// Opens the diary of `memberId` (or the user) on `date` (or today). A later call, back on the diary, rereads the day: the menu
+    /// or another member may have changed it meanwhile (as the web); after a change made here it rereads twice.
     public func load(memberId: String? = nil, date: DiaryDay? = nil) async {
         if let day {
-            if changes.version != seenVersion { seenVersion = changes.version; await fetch(day) }
+            let changed = changes.version != seenVersion
+            seenVersion = changes.version
+            await fetch(day)
+            if changed { rereadSoon() }
             return
         }
         asked = (memberId, date)
@@ -97,43 +120,83 @@ public final class DiaryModel: FoodsCommandModel {
 
     func refresh() async { if let d = day { await fetch(d) } }
 
+    private func rereadSoon() {
+        rereadTask?.cancel()
+        rereadTask = rereadLater(after: rereadDelay) { [weak self] in await self?.refresh() }
+    }
+
+    /// The day shows as soon as it answers, without waiting for the favorites, and an answer older than the one on screen is
+    /// dropped: after logging, the total never goes back (RF-ALI-DIARIO-003).
     private func fetch(_ d: Day) async {
+        reads += 1
+        let read = reads
         let result: Result<FoodDiary, Error>
         do { result = .success(try await useCases.day(d.context, member: d.memberId, date: d.date)) } catch { result = .failure(error) }
-        let favorites = (try? await useCases.favorites(d.context, member: d.memberId))?.favorites ?? []
-        guard var now = day, now.memberId == d.memberId, now.date == d.date else { return }
-        switch result {
-        case .success(let diary): now.diary = .ready(diary)
-        case .failure(let e): if now.diary.value == nil { now.diary = .failed(asFoodsError(e)) }
+        if var now = shown(d), read > lastRead {
+            switch result {
+            case .success(let diary): now.diary = .ready(diary); lastRead = read
+            case .failure(let e): if now.diary.value == nil { now.diary = .failed(asFoodsError(e)) }
+            }
+            state = .ready(now)
         }
+        guard shown(d) != nil else { return }
+        let favorites = (try? await useCases.favorites(d.context, member: d.memberId))?.favorites ?? []
+        guard var now = shown(d), read >= lastFavorites else { return }
+        lastFavorites = read
         now.favorites = Set(favorites.map(\.id))
         state = .ready(now)
     }
+
+    /// What is on screen, when it is still the member and the date of `d`.
+    private func shown(_ d: Day) -> Day? { day.flatMap { $0.memberId == d.memberId && $0.date == d.date ? $0 : nil } }
 
     private func changed() async {
         changes.changed()
         seenVersion = changes.version
         await refresh()
+        rereadSoon()
+    }
+
+    /// One checked line of "Registrar <refeição>": `servings` of the planned recipe or the `replacement` eaten in its place.
+    public struct PlannedPick: Equatable, Sendable {
+        public let servings: Double?, replacement: PlannedReplacement?
+        /// What the Snackbar names: the item and its amount ("Omelete de legumes", "1,25 porção").
+        public let name: String, amount: String
+        public init(servings: Double? = nil, replacement: PlannedReplacement? = nil, name: String, amount: String) {
+            self.servings = servings; self.replacement = replacement; self.name = name; self.amount = amount
+        }
     }
 
     /// RF-ALI-DIARIO-006: "Comi o planejado" logs the menu's recipe with the member's portion; the Snackbar undoes it.
     public func atePlanned(_ plan: PlannedMeal) async {
-        guard let d = day else { return }
-        var result: LogResult?
-        guard await run({ result = try await useCases.logPlanned(d.context, member: d.memberId, date: d.date, meal: plan.meal) }) else { return }
+        await logPlanned(plan.meal, [PlannedPick(name: plan.recipeName, amount: DiaryFmt.plannedPortion(plan.portion))])
+    }
+
+    /// RF-ALI-DIARIO-006, RN-ALI-DIARIO-020: "Registrar tudo" logs one entry per checked item; "Desfazer" removes them all.
+    @discardableResult
+    public func logPlanned(_ meal: Meal, _ picks: [PlannedPick]) async -> Bool {
+        guard let d = day, !picks.isEmpty, canChange() else { return false }
+        var ids: [String] = []
+        guard await run({
+            for p in picks {
+                ids += try await useCases.logPlanned(d.context, member: d.memberId, date: d.date, meal: meal, servings: p.servings, replacement: p.replacement).entryIds
+            }
+        }) else {
+            if !ids.isEmpty { await changed() }
+            return false
+        }
         await changed()
-        let entryId = result?.entryIds.first
-        onNotice(.plannedLogged(meal: plan.meal, recipe: plan.recipeName, portion: plan.portion), entryId.map { id in
-            { [weak self] in Task { @MainActor in
-                guard let self else { return }
-                if await self.run({ try await self.useCases.remove(d.context, entryId: id) }) { await self.changed() }
-            } }
-        })
+        let notice: FoodsNotice = picks.count == 1 ? .plannedLogged(meal: meal, recipe: picks[0].name, amount: picks[0].amount) : .logged(count: picks.count, name: nil, meal: meal)
+        onNotice(notice, ids.isEmpty ? nil : { [weak self, ids] in Task { @MainActor in
+            guard let self else { return }
+            if await self.run({ for id in ids { try await self.useCases.remove(d.context, entryId: id) } }) { await self.changed() }
+        } })
+        return true
     }
 
     /// RF-ALI-DIARIO-008 C03: removes the entry; "Desfazer" logs it again from its source.
     public func remove(_ entry: DiaryEntry) async {
-        guard let d = day else { return }
+        guard let d = day, canChange() else { return }
         guard await run({ try await useCases.remove(d.context, entryId: entry.entryId) }) else { return }
         await changed()
         let again = FoodsUseCases.relogItem(entry)
@@ -150,7 +213,7 @@ public final class DiaryModel: FoodsCommandModel {
 
     /// RF-ALI-DIARIO-009 C01 from an entry of the day.
     public func setFavorite(_ entry: DiaryEntry, _ favorite: Bool) async {
-        guard let d = day, entry.sourceId != nil else { return }
+        guard let d = day, entry.sourceId != nil, canChange() else { return }
         if await run({ try await useCases.setFavorite(d.context, member: d.memberId, entry: entry, favorite: favorite) }) { await changed() }
     }
 
@@ -164,7 +227,7 @@ public final class DiaryModel: FoodsCommandModel {
 
     /// RF-ALI-DIARIO-008 C01, C02: quantity, measure and meal; nothing changed closes without a command. Returns true to close.
     public func saveEdit(_ entry: DiaryEntry, meal: Meal, measureId: String?, quantity: Double?) async -> Bool {
-        guard let d = day else { return false }
+        guard let d = day, canChange() else { return false }
         let newMeal = meal != entry.meal ? meal : nil
         let newQuantity = entry.kind != .quick && quantity != entry.quantity ? quantity : nil
         let newMeasure = measureId.flatMap { $0.isEmpty || $0 == entry.measureId ? nil : $0 }
@@ -193,7 +256,7 @@ public final class DiaryModel: FoodsCommandModel {
 
     /// CMD-CopyDiaryMeal: the copied items add to the ones already there. Returns true to close.
     public func copy(from: DiaryDay, fromMeal: Meal, toMeal: Meal) async -> Bool {
-        guard let d = day else { return false }
+        guard let d = day, canChange() else { return false }
         var result: LogResult?
         guard await run({ result = try await useCases.copy(d.context, member: d.memberId, from: from, fromMeal: fromMeal, to: d.date, toMeal: toMeal) }) else { return false }
         await changed()

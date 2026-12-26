@@ -2,7 +2,7 @@
 // (invalidates the module's cache now and once more shortly after, because the read side is eventually consistent).
 
 import { isHttpError } from '@mfp/web-networking';
-import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
+import { hashKey, keepPreviousData, type QueryKey, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useState } from 'react';
 import { useRecipesGateway } from '../../../di/recipes-dependencies.tsx';
 import type { Meal, RecipesContext } from '../../../domain/recipe.ts';
@@ -13,6 +13,8 @@ export const recipesKeys = {
   context: ['recipes', 'context'] as const,
   search: (familyId: string, text: string, meal: string) => ['recipes', familyId, 'search', text, meal] as const,
   recipe: (familyId: string, recipeId: string) => ['recipes', familyId, 'recipe', recipeId] as const,
+  appSearch: (familyId: string, text: string) => ['recipes', familyId, 'app-search', text] as const,
+  appRecipe: (familyId: string, baseRecipeId: string) => ['recipes', familyId, 'app-recipe', baseRecipeId] as const,
   favorites: (familyId: string, memberId: string) => ['recipes', familyId, 'favorites', memberId] as const,
   restrictions: (familyId: string, memberId: string) => ['recipes', familyId, 'restrictions', memberId] as const,
   foods: (familyId: string, text: string) => ['recipes', familyId, 'foods', text] as const,
@@ -96,6 +98,31 @@ export function useRecipe(context: RecipesContext | null | undefined, recipeId: 
   });
 }
 
+/** RF-ALI-RECEITA-010: the recipes of the app, asked only while the filter "Do app" is on. */
+export function useAppRecipes(context: RecipesContext | null | undefined, text: string, enabled: boolean) {
+  const gateway = useRecipesGateway();
+  const familyId = context?.familyId ?? '';
+  const q = searchText(text);
+  return useQuery({
+    queryKey: recipesKeys.appSearch(familyId, q),
+    queryFn: ({ signal }) => gateway.searchAppRecipes(familyId, q ? { text: q } : {}, { signal }),
+    enabled: enabled && !!familyId,
+    placeholderData: keepPreviousData,
+  });
+}
+
+export function useAppRecipe(context: RecipesContext | null | undefined, baseRecipeId: string) {
+  const gateway = useRecipesGateway();
+  const familyId = context?.familyId ?? '';
+  return useQuery({
+    queryKey: recipesKeys.appRecipe(familyId, baseRecipeId),
+    queryFn: ({ signal }) => gateway.getAppRecipe(familyId, baseRecipeId, { signal }),
+    enabled: !!familyId && !!baseRecipeId,
+    retry: freshRetry('base-recipe-not-found', false),
+    retryDelay: freshDelay,
+  });
+}
+
 export function useFavoriteRecipes(context: RecipesContext | null | undefined) {
   const gateway = useRecipesGateway();
   const familyId = context?.familyId ?? '';
@@ -151,12 +178,15 @@ export function useRecipeAction() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | undefined>();
   const run = useCallback(
-    async <T>(action: () => Promise<T>): Promise<{ ok: true; value: T } | { ok: false }> => {
+    async <T>(action: () => Promise<T>, gone?: QueryKey): Promise<{ ok: true; value: T } | { ok: false }> => {
       setBusy(true);
       setError(undefined);
       try {
         const value = await action();
-        await client.invalidateQueries({ queryKey: recipesKeys.all });
+        // What was just deleted is only marked stale: read again with its version (ADR-0078), the service answers "not
+        // found", and the screen, still open, would show it or keep retrying before it leaves.
+        if (gone) await client.invalidateQueries({ queryKey: gone, exact: true, refetchType: 'none' });
+        await client.invalidateQueries({ queryKey: recipesKeys.all, ...(gone ? { predicate: (q) => hashKey(q.queryKey) !== hashKey(gone) } : {}) });
         setTimeout(() => void client.invalidateQueries({ queryKey: recipesKeys.all }), 1500);
         return { ok: true, value };
       } catch (e) {

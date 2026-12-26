@@ -22,6 +22,7 @@ import com.myfamilypal.feature.workouts.domain.LoggedSet
 import com.myfamilypal.feature.workouts.domain.Muscles
 import com.myfamilypal.feature.workouts.domain.PlanModel
 import com.myfamilypal.feature.workouts.domain.Plans
+import com.myfamilypal.feature.workouts.domain.QuickLog
 import com.myfamilypal.feature.workouts.domain.SetTarget
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
@@ -163,7 +164,7 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
 
     /** Guilherme in the middle of Puxar 1 (TreinosPlano · emAndamento and sessaoAberta). */
     fun openSession() = apply {
-        activeSessions[GUILHERME] = ActiveSessionInfo("s-open", GUILHERME, "Puxar 1", 3, 7, LocalTime.of(7, 42))
+        activeSessions[GUILHERME] = ActiveSessionInfo("s-open", GUILHERME, "Puxar 1", 3, 7, LocalTime.of(7, 42), PULL1)
     }
 
     // ------------------------------------------------------------------------------------------- ports
@@ -202,6 +203,9 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
      */
     var laggingReads = 0
     private val published = mutableMapOf<String, List<Workout>>()
+
+    /** Workouts logged without the guided session, by session id (RF-SAU-TREINO-007 C04). */
+    val quickLogs = linkedMapOf<String, QuickLog>()
 
     val workoutRepository: WorkoutRepository = object : WorkoutRepository {
         override suspend fun list(memberId: String): MfpResult<List<Workout>> {
@@ -247,6 +251,16 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
                     MfpResult.Success(CopyResult(copy.id, ids.values.toList(), copy.id))
                 }
             }
+        }
+
+        override suspend fun logDone(log: QuickLog): MfpResult<Unit> {
+            val w = workouts[log.workoutId] ?: return MfpResult.Failure(MfpError.NotFound())
+            if (quickLogs.put(log.sessionId, log) != null) return MfpResult.Success(Unit)
+            val date = log.performedAt.atZone(clock.zone).toLocalDate()
+            workouts[w.id] = w.copy(lastSessionOn = listOfNotNull(w.lastSessionOn, date).max())
+            val plan = plans[log.memberId]
+            Plans.positionDone(plan, w.id)?.let { plans[log.memberId] = plan!!.copy(lastDonePosition = it) }
+            return MfpResult.Success(Unit)
         }
     }
 

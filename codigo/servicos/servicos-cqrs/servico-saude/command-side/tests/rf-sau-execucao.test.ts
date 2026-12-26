@@ -135,6 +135,16 @@ describe('RF-SAU-EXECUCAO-002 Registrar séries', () => {
     expect(session.exercises[1]?.sets[0]).toEqual({ setIndex: 0, reps: 10, loadKg: 40 });
   });
 
+  it('[RF-SAU-EXECUCAO-002] C01 Valores sugeridos: a última sessão é a última no tempo, mesmo com outro fuso', async () => {
+    const h = await makeHarness();
+    const workoutId = await pull1(h);
+    // 22:00 in Sao Paulo is 01:00 of the next day in UTC: after the one of 23:00Z.
+    for (const [sessionId, performedAt, loadKg] of [['S-LAST', '2026-12-04T22:00:00-03:00', 16], ['S-FIRST', '2026-12-04T23:00:00Z', 14]] as const) {
+      await h.ok(PEOPLE.guilherme, 'LogWorkoutSession', { memberId: 'guilherme', sessionId, workoutId, performedAt, exercises: [{ exerciseId: EX.pullover, sets: [{ setIndex: 0, reps: 12, loadKg }] }] });
+    }
+    expect((await start(h, workoutId)).exercises[0]?.sets[0]).toMatchObject({ loadKg: 16 });
+  });
+
   it('[RF-SAU-EXECUCAO-002] C02 Registrar com um toque', async () => {
     const h = await makeHarness();
     await withHistory(h);
@@ -378,6 +388,17 @@ describe('RF-SAU-EXECUCAO-007 Resumo da sessão', () => {
     expect(h.doc<Session>('SESSION', 'S-1')?.exercises[1]?.sets[0]).toMatchObject({ loadKg: 45, reps: 10 });
   });
 
+  it('[RF-SAU-EXECUCAO-007] C02 Recordes em destaque: a sessão anterior veio com outro fuso', async () => {
+    const h = await makeHarness();
+    const workoutId = await pull1(h);
+    // Text order would put this one after the session of today (10:00Z): 11:30 at +03:00 is 08:30Z.
+    const performedAt = new Date(h.clock.current.getTime() - minutes(90) + minutes(180)).toISOString().replace('Z', '+03:00');
+    await h.ok(PEOPLE.guilherme, 'LogWorkoutSession', { memberId: 'guilherme', sessionId: 'S-PREV', workoutId, performedAt, exercises: [{ exerciseId: EX.row, sets: [{ setIndex: 0, reps: 10, loadKg: 40 }] }] });
+    await start(h, workoutId);
+    await logSet(h, { exerciseIndex: 1, setIndex: 0, reps: 10, loadKg: 45 });
+    expect((await finishStored(h)).records).toEqual(expect.arrayContaining([expect.objectContaining({ kind: 'max_load', value: 45, sessionId: 'S-1' })]));
+  });
+
   it('[RF-SAU-EXECUCAO-007] C03 Séries não feitas', async () => {
     const h = await makeHarness();
     const workoutId = await pull1(h);
@@ -505,6 +526,19 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar', () => {
     it('[RF-SAU-EXECUCAO-008] C02 um trocado e pulado, com um adicionado ao lado: o treino não perde o exercício', async () => {
       const { ids } = await after(([a, b, c]) => [a!, { ...b!, exerciseId: EX.oneArmRow, sets, skipped: true }, { exerciseId: EX.squat, sets }, c!]);
       expect(ids).toEqual([EX.pullover, EX.row, EX.squat, EX.pullUp]);
+    });
+
+    it('[RF-SAU-EXECUCAO-008] C02 um trocado e feito, com um adicionado e pulado ao lado: o app diz quem trocou quem (DIV-166)', async () => {
+      const swapped = (b: object) => ({ ...b, exerciseId: EX.oneArmRow, sets, replacesExerciseId: EX.row });
+      const added = { exerciseId: EX.squat, sets, skipped: true, replacesExerciseId: null };
+      expect((await after(([a, b, c]) => [a!, swapped(b!), added, c!])).ids).toEqual([EX.pullover, EX.oneArmRow, EX.pullUp]);
+      expect((await after(([a, b, c]) => [a!, added, swapped(b!), c!])).ids).toEqual([EX.pullover, EX.oneArmRow, EX.pullUp]);
+    });
+
+    it('[RF-SAU-EXECUCAO-008] C02 um trocado e pulado com o que o app diz: volta o exercício do treino', async () => {
+      const { before, exercises } = await after(([a, b, c]) => [a!, { ...b!, exerciseId: EX.oneArmRow, sets, skipped: true, replacesExerciseId: EX.row }, c!]);
+      expect(exercises[1]).toEqual(before[1]);
+      expect(exercises).toHaveLength(3);
     });
   });
 

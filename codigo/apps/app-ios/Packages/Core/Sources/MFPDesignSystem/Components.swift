@@ -7,7 +7,7 @@ import SwiftUI
 
 /// Variantes do botão de conteúdo.
 /// `onBrandSecondary` and `onBrandText`: on a brand card (`mfp-card--brand`), as the Início notice draws them.
-public enum MfpButtonVariant: Sendable { case primary, secondary, outline, text, danger, google, onBrandSecondary, onBrandText }
+public enum MfpButtonVariant: Sendable { case primary, secondary, outline, text, danger, dangerText, google, onBrandSecondary, onBrandText }
 
 /// Tamanhos: pequeno 40 pt (alvo de 44 pt), médio 48 pt e grande 54 pt.
 public enum MfpButtonSize: Sendable {
@@ -49,10 +49,14 @@ public struct MfpButtonStyle: ButtonStyle {
         case .google: (MfpColor.bgSurface, MfpColor.textPrimary, MfpColor.textPrimary)
         case .text: (.clear, MfpColor.actionSecondaryFg, nil)
         case .danger: (MfpColor.dangerBg, MfpColor.dangerFg, MfpColor.dangerFg)
+        case .dangerText: (.clear, MfpColor.dangerFg, nil)
         case .onBrandSecondary: (MfpColor.bgSurface, MfpColor.textPrimary, nil)
         case .onBrandText: (.clear, MfpColor.textOnBrand, nil)
         }
     }
+
+    /// Only the label: no fill and no border, even when disabled.
+    private var textOnly: Bool { variant == .text || variant == .dangerText || variant == .onBrandText }
 
     public func makeBody(configuration: Configuration) -> some View {
         let c = colors
@@ -60,12 +64,12 @@ public struct MfpButtonStyle: ButtonStyle {
             .multilineTextAlignment(.center)
             .font(size == .large ? MfpFont.buttonLarge : size == .small ? MfpFont.sans(14, .body, .bold) : MfpFont.button)
             .foregroundStyle(c.fg)
-            .padding(.horizontal, variant == .text || variant == .onBrandText ? MfpSpace.s4 : size.paddingX)
+            .padding(.horizontal, textOnly ? MfpSpace.s4 : size.paddingX)
             // mfp-button--block vale também para o botão de texto (Sair da conta, Não aceito: centralizados na coluna).
             .frame(maxWidth: fullWidth ? .infinity : nil, minHeight: size.height)
             .background(c.bg, in: .capsule)
             .overlay {
-                if !enabled && variant != .text && variant != .onBrandText {
+                if !enabled && !textOnly {
                     // `border-style: dashed` de 1,5 no Chrome: traço de 3 (2 × a largura) e vão de 2, período de 5.
                     RoundedRectangle(cornerRadius: 999, style: .circular).strokeBorder(MfpColor.borderStrong, style: StrokeStyle(lineWidth: 1.5, dash: [3, 2]))
                 } else if let border = c.border {
@@ -139,7 +143,7 @@ public struct MfpButton: View {
     }
 
     public var body: some View {
-        Button(role: variant == .danger ? .destructive : nil) { if !busy { action() } } label: {
+        Button(role: variant == .danger || variant == .dangerText ? .destructive : nil) { if !busy { action() } } label: {
             HStack(spacing: variant == .google ? MfpSpace.s3 : MfpSpace.s2) {
                 if busy { ProgressView().controlSize(.small).tint(variant == .primary ? MfpColor.actionPrimaryFg : MfpColor.textPrimary) }
                 else if variant == .google { GoogleMark() }
@@ -371,13 +375,16 @@ public struct MfpCheckboxStyle: ToggleStyle {
 /// Checkbox em cartão: uma decisão que muda o resto do formulário ("É dependente"); cartão de 64 pt, borda
 /// `action-primary-bg` quando marcado.
 public struct MfpCheckboxCardStyle: ToggleStyle {
+    /// One choice of several (`type="radio"` in the web): a round mark, and choosing it again keeps it chosen.
+    var radio = false
     @Environment(\.isEnabled) private var enabled
-    public init() {}
+    public init(radio: Bool = false) { self.radio = radio }
 
     public func makeBody(configuration: Configuration) -> some View {
-        Button { configuration.isOn.toggle() } label: {
+        Button { if radio { configuration.isOn = true } else { configuration.isOn.toggle() } } label: {
             HStack(spacing: MfpSpace.s3) {
-                MfpCheckboxBox(on: configuration.isOn, error: false, enabled: enabled)
+                if radio { MfpRadioMark(on: configuration.isOn, enabled: enabled) }
+                else { MfpCheckboxBox(on: configuration.isOn, error: false, enabled: enabled) }
                 configuration.label.frame(maxWidth: .infinity, alignment: .leading)
             }
             // mfp-checkbox--card: 10/16 de respiro dentro da borda de 1.5 (box-sizing: border-box).
@@ -392,6 +399,20 @@ public struct MfpCheckboxCardStyle: ToggleStyle {
         }
         .buttonStyle(.plain)
         .accessibilityRepresentation { Toggle(isOn: configuration.$isOn) { configuration.label } }
+    }
+}
+
+/// The mark of a radio card: a 24 pt ring in `border-control`, filled in `action-primary-bg` when chosen.
+struct MfpRadioMark: View {
+    let on: Bool
+    let enabled: Bool
+    var body: some View {
+        ZStack {
+            if on { Circle().fill(enabled ? MfpColor.actionPrimaryBg : MfpColor.textDisabled) }
+            else { Circle().strokeBorder(enabled ? MfpColor.borderControl : MfpColor.borderStrong, lineWidth: 2) }
+        }
+        .frame(width: 24, height: 24)
+        .accessibilityHidden(true)
     }
 }
 
@@ -427,11 +448,13 @@ public struct MfpCheckbox: View {
     let description: String?
     let error: String?
     let card: Bool
+    let radio: Bool
     @Binding var isOn: Bool
     @Environment(\.isEnabled) private var enabled
 
-    public init(_ title: String, isOn: Binding<Bool>, description: String? = nil, error: String? = nil, card: Bool = false) {
-        self.title = title; self._isOn = isOn; self.description = description; self.error = error; self.card = card
+    /// `radio`: one card of a group of choices (a round mark; it is chosen, never unchosen, by a tap).
+    public init(_ title: String, isOn: Binding<Bool>, description: String? = nil, error: String? = nil, card: Bool = false, radio: Bool = false) {
+        self.title = title; self._isOn = isOn; self.description = description; self.error = error; self.card = card || radio; self.radio = radio
     }
 
     public var body: some View {
@@ -446,7 +469,7 @@ public struct MfpCheckbox: View {
                                  color: enabled ? MfpColor.textSecondary : MfpColor.textDisabled)
                 }
             }
-            if card { Toggle(isOn: $isOn) { label }.toggleStyle(.mfpCheckboxCard) }
+            if card { Toggle(isOn: $isOn) { label }.toggleStyle(MfpCheckboxCardStyle(radio: radio)).accessibilityAddTraits(radio && isOn ? .isSelected : []) }
             else { Toggle(isOn: $isOn) { label }.toggleStyle(MfpCheckboxStyle(error: error != nil)) }
             if let error { MfpFieldMessage(error, error: true).padding(.leading, 36) }
         }

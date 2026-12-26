@@ -195,6 +195,72 @@ import UIKit
         try await gravarPlano("treinos-plano-registrado", await plano(w, tab: .day(2)) { $0.openLogDone(); await $0.saveLogDone() })
     }
 
+    @Test("[RF-SAU-TREINO-003] C05 treinos-plano-novo-treino")
+    func planoNovoTreino() async throws {
+        // The prototype suggests "Treino D", as if A, B and C were there.
+        try await gravarPlano("treinos-plano-novo-treino", await plano(await World()) { $0.openNewWorkout(); $0.newWorkout?.name = "Treino D" })
+    }
+
+    @Test("[RF-SAU-TREINO-003] C07 treinos-plano-novo-treino-semanal")
+    func planoNovoTreinoSemanal() async throws {
+        try await gravarPlano("treinos-plano-novo-treino-semanal", await plano(await World(), member: World.m) { $0.openNewWorkout() })
+    }
+
+    @Test("[RF-SAU-TREINO-003] C09 treinos-plano-novo-treino-sem-plano")
+    func planoNovoTreinoSemPlano() async throws {
+        try await gravarPlano("treinos-plano-novo-treino-sem-plano", await plano(await World(seed: .empty)) { $0.openNewWorkout() })
+    }
+
+    @Test("[RF-SAU-TREINO-017] C01 treinos-plano-tirar-do-plano")
+    func planoTirarDoPlano() async throws {
+        try await gravarPlano("treinos-plano-tirar-do-plano", await plano(await World(), tab: .day(2)) { $0.askRemoveFromPlan() })
+    }
+
+    @Test("[RF-SAU-TREINO-018][RF-SAU-TREINO-016] treinos-plano-acoes-plano")
+    func planoAcoesPlano() async throws {
+        try await gravarPlano("treinos-plano-acoes-plano", await plano(await World()) { $0.sheet = .planActions })
+    }
+
+    @Test("[RF-SAU-TREINO-018] C02 treinos-plano-sem-plano")
+    func planoSemPlano() async throws {
+        try await gravarPlano("treinos-plano-sem-plano", await plano(await World()) { await $0.archivePlan() })
+    }
+
+    /// "Planos de treino" of Guilherme, with what is open over it.
+    private func gravarPlanos(_ id: String, _ open: (PlansModel) -> Void = { _ in }) async throws {
+        let w = await World()
+        await w.gateway.seedSavedPlans()
+        let m = PlansModel(training: await plano(w))
+        await m.refresh()
+        open(m)
+        try await Captura.gravar(id) { PlansView(model: m, onBack: {}) }
+    }
+
+    private func guardado(_ m: PlansModel, _ id: String) -> PlanSummary { m.state.value!.saved.first { $0.id == id }! }
+
+    @Test("[RF-SAU-TREINO-018] C01 treinos-plano-planos")
+    func planos() async throws { try await gravarPlanos("treinos-plano-planos") }
+
+    @Test("[RF-SAU-TREINO-018] C02 treinos-plano-arquivar-plano")
+    func planosArquivar() async throws {
+        try await gravarPlanos("treinos-plano-arquivar-plano") { $0.sheet = .archive($0.state.value!.active!) }
+    }
+
+    @Test("[RF-SAU-TREINO-018] C03 treinos-plano-escolher-plano")
+    func planosEscolher() async throws {
+        try await gravarPlanos("treinos-plano-escolher-plano") { $0.sheet = .choose(guardado($0, FakeWorkoutsGateway.strengthPlan)) }
+    }
+
+    @Test("[RF-SAU-TREINO-018] C04 treinos-plano-escolher-plano-outro")
+    func planosEscolherOutro() async throws {
+        try await gravarPlanos("treinos-plano-escolher-plano-outro") { $0.sheet = .choose(guardado($0, FakeWorkoutsGateway.wholeBodyPlan)) }
+    }
+
+    @Test("[RF-SAU-TREINO-018] C05 treinos-plano-excluir-plano")
+    func planosExcluir() async throws {
+        try await gravarPlanos("treinos-plano-excluir-plano") { $0.sheet = .delete(guardado($0, FakeWorkoutsGateway.strengthPlan)) }
+    }
+
     private func gravarEdicao(_ id: String, _ m: TrainingModel) async throws {
         try await Captura.gravar(id) { TrainingView(model: m, sectionNav: secoes(), editing: "w-legs1") }
     }

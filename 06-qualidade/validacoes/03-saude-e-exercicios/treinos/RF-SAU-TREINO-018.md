@@ -2,10 +2,10 @@
 id: VAL-RF-SAU-TREINO-018
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario]
-afeta: [servico-saude, web-app]
+afeta: [servico-saude, app-ios, web-app]
 rf: RF-SAU-TREINO-018
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-19
+atualizado: 2026-12-24
 ---
 
 # Validação — RF-SAU-TREINO-018 Planos de treino da família: arquivar, escolher e excluir
@@ -30,11 +30,11 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/health/commands/ArchiveWorkoutPlan.v1.json` | `4f03f13eda96eca8` | E1 |
 | Contrato | `codigo/contratos/health/commands/ChooseWorkoutPlan.v1.json` | `b1d2f48fa646f5b6` | E1 |
 | Contrato | `codigo/contratos/health/commands/DeleteWorkoutPlan.v1.json` | `64bcbf40c85b6e11` | E1 |
-| Contrato | `codigo/contratos/health/queries/ListWorkoutPlans.v1.json` | `0aea6c6518a9b802` | E3 |
+| Contrato | `codigo/contratos/health/queries/ListWorkoutPlans.v1.json` | `58d43fd5c1c0c76d` | E5 |
 | Contrato | `codigo/contratos/health/events/WorkoutCopied.v1.json` | `1ff08d31e3a23e48` | E1 |
 | Contrato | `codigo/contratos/health/events/WorkoutPlanArchived.v1.json` | `c27eca5592d65440` | E1 |
 | Contrato | `codigo/contratos/health/events/WorkoutPlanDeleted.v1.json` | `6f30c6e755e49657` | E1 |
-| Tela | `saude-e-exercicios/TreinosPlano` | `b08667f02291c72e` | E1 |
+| Tela | `saude-e-exercicios/TreinosPlano` | `ae9fbef8a43ad6fe` | E4 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
@@ -50,7 +50,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
 | Componente | `SetRow` | `7ca14cadeb36cf5c` | E1 |
 | Componente | `Sheet` | `3bc0c698c67722db` | E1 |
-| Componente | `Snackbar` | `40edabe787a2d1cc` | E1 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E4 |
 | Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
 
@@ -60,25 +60,31 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Tela de planos de treino | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-treinos-execucao.test.ts` | Local (Vitest) | E3 | passou |
-| C02 Arquivar o plano ativo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Arquivar o plano ativo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-treinos-execucao.test.ts` | Local (Vitest) | E3 | passou |
-| C03 Escolher um plano guardado próprio | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E1 | passou |
-| C04 Escolher o plano guardado de outra pessoa | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E1 | passou |
-| C05 Excluir um plano guardado | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E1 | passou |
-| C06 Dependente | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E1 | passou |
-| C06 Dependente | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-treinos-execucao.test.ts` | Local (Vitest) | E3 | passou |
-| C01 Tela de planos de treino | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-018.test.tsx` | Local (Vitest) | E2 | passou |
-| C02 Arquivar o plano ativo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-018.test.tsx` | Local (Vitest) | E2 | passou |
-| C03 Escolher um plano guardado próprio | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-018.test.tsx` | Local (Vitest) | E2 | passou |
-| C04 Escolher o plano guardado de outra pessoa | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-018.test.tsx` | Local (Vitest) | E2 | passou |
-| C05 Excluir um plano guardado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-018.test.tsx` | Local (Vitest) | E2 | passou |
-| C06 Dependente | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-018.test.tsx` | Local (Vitest) | E2 | passou |
-| C01 Tela de planos de treino | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
-| C02 Arquivar o plano ativo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
-| C03 Escolher um plano guardado próprio | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
-| C04 Escolher o plano guardado de outra pessoa | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
-| C05 Excluir um plano guardado | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C01 Tela de planos de treino | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-treinos-execucao.test.ts` | Local (Vitest) | E5 | passou |
+| C02 Arquivar o plano ativo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E5 | passou |
+| C02 Arquivar o plano ativo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-treinos-execucao.test.ts` | Local (Vitest) | E5 | passou |
+| C03 Escolher um plano guardado próprio | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E5 | passou |
+| C04 Escolher o plano guardado de outra pessoa | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E5 | passou |
+| C05 Excluir um plano guardado | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E5 | passou |
+| C06 Dependente | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E5 | passou |
+| C06 Dependente | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-treinos-execucao.test.ts` | Local (Vitest) | E5 | passou |
+| C01 Tela de planos de treino | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-018.test.tsx` | Local (Vitest) | E4 | passou |
+| C02 Arquivar o plano ativo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-018.test.tsx` | Local (Vitest) | E4 | passou |
+| C03 Escolher um plano guardado próprio | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-018.test.tsx` | Local (Vitest) | E4 | passou |
+| C04 Escolher o plano guardado de outra pessoa | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-018.test.tsx` | Local (Vitest) | E4 | passou |
+| C05 Excluir um plano guardado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-018.test.tsx` | Local (Vitest) | E4 | passou |
+| C06 Dependente | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-018.test.tsx` | Local (Vitest) | E4 | passou |
+| C01 Tela de planos de treino | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E4 | passou |
+| C02 Arquivar o plano ativo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E4 | passou |
+| C03 Escolher um plano guardado próprio | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E4 | passou |
+| C04 Escolher o plano guardado de outra pessoa | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E4 | passou |
+| C05 Excluir um plano guardado | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E4 | passou |
+| C01 Tela de planos de treino | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E6 | passou |
+| C02 Arquivar o plano ativo | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E6 | passou |
+| C03 Escolher um plano guardado próprio | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E6 | passou |
+| C04 Escolher o plano guardado de outra pessoa | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E6 | passou |
+| C05 Excluir um plano guardado | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E6 | passou |
+| C06 Dependente | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E6 | passou |
 
 ## 2. Execuções
 
@@ -89,6 +95,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-19 | `957dba227` | Local (Vitest) | passou | [PR 386](https://github.com/titsch-guilherme/my-family-pal/pull/386); suítes do serviço: command-side 236 e query-side 93, todas passaram |
 | E2 | 2026-12-20 | `5fea750a2` | Local (Vitest; capturas no Chromium) | passou | [PR 386](https://github.com/titsch-guilherme/my-family-pal/pull/386); web-app: workouts 259 testes, capturas dos estados r31 da tela de planos |
 | E3 | 2026-12-19 | `4c6e14b5e` | Local (Vitest) | passou | [PR 386](https://github.com/titsch-guilherme/my-family-pal/pull/386); query-side 93 testes, depois de ListWorkoutPlans ganhar as posições e os dados dos treinos livres |
+| E4 | 2026-12-24 | `610cd16ab` | Local (Vitest; capturas no Chromium) | passou | PR das sessões ordenadas por instante no web; workouts 353 testes e as capturas do Chromium das telas do RF, todas acima de 98% |
+| E5 | 2026-12-24 | `ced580eaf` | Local (Vitest) | passou | PR das sessões ordenadas por instante no web; suítes do servico-saude |
+| E6 | 2026-12-26 | `567e81c57` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | [PR 839](https://github.com/titsch-guilherme/my-family-pal/pull/839); app-ios workouts 319 testes e 240 capturas da tela de treinos |
 
 ## 3. RNF verificados junto
 
@@ -104,6 +113,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V1 | 2026-12-19 | validação inicial | C01, C02, C03, C04, C05, C06 | — | E1 |
 | V2 | 2026-12-19 | só web: Contrato `codigo/contratos/health/queries/ListWorkoutPlans.v1.json` 4e6fcb3e→0aea6c65 | C01, C02, C03, C04, C05, C06 | — | E2 |
 | V3 | 2026-12-19 | só sau: Contrato `codigo/contratos/health/queries/ListWorkoutPlans.v1.json` falta em sau | C01 | C02: os comandos não mudaram e o teste da leitura foi reexecutado em E3; C03: o contrato só ganhou campos de leitura da tela de planos e os comandos não mudaram; C04: o contrato só ganhou campos de leitura da tela de planos e os comandos não mudaram; C05: o contrato só ganhou campos de leitura da tela de planos e os comandos não mudaram; C06: os comandos não mudaram e o teste da leitura foi reexecutado em E3 | E3 |
+| V4 | 2026-12-24 | só web: Contrato `codigo/contratos/health/queries/ListWorkoutPlans.v1.json` 0aea6c65→58d43fd5; Tela `saude-e-exercicios/TreinosPlano` b08667f0→ae9fbef8; Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03, C04, C05, C06 | — | E4 |
+| V5 | 2026-12-24 | só sau: Contrato `codigo/contratos/health/queries/ListWorkoutPlans.v1.json` falta em sau | C01, C02, C03, C04, C05, C06 | — | E5 |
 
 ## 5. Critérios retirados
 

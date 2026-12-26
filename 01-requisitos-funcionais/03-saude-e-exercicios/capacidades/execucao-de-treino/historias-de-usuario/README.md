@@ -203,7 +203,8 @@ Cenário: Superset
 Cenário: Som nos últimos 3 segundos
   Dado que a pessoa ouve música em outro app
   Quando faltam 3 segundos para o fim do descanso
-  Então o app toca três pulsos com 1 segundo de intervalo
+  Então o app toca três pulsos curtos de aviso com 1 segundo de intervalo
+  E, quando o descanso termina, toca um sinal mais longo de descanso completo
   E a música continua tocando
 
 Cenário: Movimento reduzido
@@ -290,6 +291,30 @@ Cenário: Mudar o superset na sessão
 Cenário: Ver o detalhe do exercício
   Quando o usuário toca no nome do exercício
   Então vê o detalhe com músculos e passos, os relógios continuam e "voltar" cai na mesma série
+
+Cenário: Trocar com séries já feitas
+  Dado que o usuário fez 1 de 3 séries do "Abdominal supra", que é por repetições
+  Quando escolhe "Trocar" e escolhe "Prancha", que é por tempo
+  Então o "Abdominal supra" fica na sessão com a série feita
+  E a "Prancha" entra logo depois, com as 2 séries que faltam e o alvo em segundos
+  E vale o mesmo quando os dois exercícios são por repetições, ou os dois por tempo
+  E, sem nenhuma série feita, a "Prancha" só toma o lugar do "Abdominal supra"
+
+Cenário: Trocar com todas as séries feitas
+  Dado que o usuário fez as 3 séries do "Abdominal supra"
+  Quando troca por "Prancha"
+  Então o "Abdominal supra" fica na sessão com as 3 séries feitas
+  E a "Prancha" entra logo depois, com 1 série por fazer
+
+Cenário: Voltar ao exercício trocado
+  Dado que o usuário fez 1 de 3 séries do "Abdominal supra" e trocou por "Prancha"
+  Quando, sem nenhuma série feita na "Prancha", troca de volta por "Abdominal supra"
+  Então a sessão mostra um só "Abdominal supra", com a série feita e as 2 que faltam
+
+Cenário: Exercício trocado que ficou na sessão
+  Dado que o "Abdominal supra" ficou na sessão com a série feita, num superset, e a "Prancha" entrou no lugar dele
+  Então ele não oferece "Adicionar série", "Pular exercício" nem "Trocar"
+  E quem faz parte do superset é a "Prancha": o "Abdominal supra" não conta no limite de 4 exercícios nem na soma do descanso
 ```
 
 **Casos de teste**
@@ -304,6 +329,10 @@ Cenário: Ver o detalhe do exercício
 | C06 Exercício com registro e não concluído | and, ios, web | and, ios, web | and, ios, web | and, ios, web |
 | C07 Mudar o superset na sessão | and, ios, web | and, ios, web | and, ios, web | and, ios, web |
 | C08 Ver o detalhe do exercício | — | and, ios, web | — | and, ios, web |
+| C09 Trocar com séries já feitas | and, ios, web | and, ios, web | — | and, ios, web |
+| C10 Trocar com todas as séries feitas | and, ios, web | — | — | — |
+| C11 Voltar ao exercício trocado | and, ios, web | — | — | and, ios, web |
+| C12 Exercício trocado que ficou na sessão | and, ios, web | and, ios, web | — | — |
 
 ### RF-SAU-EXECUCAO-006 — Anotações da sessão
 
@@ -605,6 +634,45 @@ Cenário: Treino de outro membro na unidade de quem vê
 | C05 Volume e recordes em libras | and, ios, web | and, ios, web | — | — | — |
 | C06 Treino de outro membro na unidade de quem vê | — | and, ios, web | — | — | — |
 
+### RF-SAU-EXECUCAO-014 — Escolher o som do fim do descanso
+
+**Como** membro que treina, **quero** escolher entre dois sons para o fim do descanso, **para** usar o que ouço melhor e acho mais agradável.
+
+- Origem: pedido do Guilherme em 2026-12-19 (revisão r29): manter o som atual como padrão e oferecer um mais grave, os dois com 4 s e um sinal final. Telas: protótipo `Preferencias` (módulo 01), estado `somDescanso`. Regras: `RN-SAU-EXECUCAO-013`; `RN-IDF-MEMBRO-015` (preferências na conta).
+
+```gherkin
+Cenário: Som padrão
+  Dado que o usuário nunca escolheu o som do fim do descanso
+  Então Preferências mostra "Som do fim do descanso" com "Clássico"
+  E o descanso termina com o som Clássico
+
+Cenário: Escolher o som grave
+  Quando o usuário toca em "Som do fim do descanso" e escolhe "Grave"
+  Então o app toca o som Grave uma vez, para ele ouvir
+  E Preferências mostra "Grave"
+  E os próximos descansos terminam com o som Grave
+
+Cenário: A escolha vale em todos os aparelhos
+  Dado que o usuário escolheu "Grave" no celular
+  Quando ele treina pelo web
+  Então o descanso termina com o som Grave
+
+Cenário: Som desligado na execução
+  Dado que o usuário escolheu "Grave"
+  E que desligou "Som do fim do descanso" no menu da execução
+  Quando o descanso termina
+  Então o aparelho só vibra
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Som padrão | and, ios, web | and, ios, web | — | — | — |
+| C02 Escolher o som grave | — | and, ios, web | and, ios, web | — | som fora do E2E; a captura é a folha aberta |
+| C03 A escolha vale em todos os aparelhos | — | — | — | and, ios, web | a jornada escolhe no app e confere em Preferências no outro |
+| C04 Som desligado na execução | and, ios, web | — | — | — | — |
+
 ### RF-SAU-EXECUCAO-015 — Treino em andamento à vista nas telas principais
 
 **Como** membro, **quero** ver o treino em andamento em qualquer tela principal do app, **para** voltar a ele com um toque depois de olhar outra coisa.
@@ -747,3 +815,62 @@ Cenário: Leitor de tela
 | C11 Fora do app | — | and, ios | and, ios | — |
 | C12 App fechado durante a contagem | and, ios, web | and, ios, web | — | and, ios, web |
 | C13 Leitor de tela | — | and, ios, web | — | — |
+
+### RF-SAU-EXECUCAO-017 — Atualizar o treino pelo resumo de um treino já salvo
+
+**Como** membro, **quero** abrir o resumo do treino que concluí pelo assistente e levar as mudanças do dia para o treino, **para** não perder o que ajustei só porque o treino já foi salvo.
+
+- Origem: derivado (`RF-IA-TREINO-007` C06: "Abrir resumo" traz as opções de atualizar o treino); decidido em 2026-12-24 (PQ-1532). Regras: `RN-SAU-EXECUCAO-018`, `-006`, `-011`. Tela: `ResumoTreino`.
+
+```gherkin
+Cenário: Abrir o resumo do treino salvo
+  Dado que o usuário concluiu o "Puxar 1" pelo assistente
+  Quando toca em "Abrir resumo"
+  Então vê a duração, o volume, as séries, os recordes, o mapa muscular e os exercícios do treino salvo
+  E não vê "Salvar treino" nem "Descartar", e as séries não podem ser corrigidas ali
+
+Cenário: Levar as mudanças para o treino
+  Dado que na sessão salva o usuário trocou um exercício
+  Quando marca "Atualizar o treino com essas mudanças" e toca em "Atualizar treino"
+  Então o treino passa a ter o exercício trocado
+  E o app mostra "Treino atualizado." e as opções somem do resumo
+
+Cenário: Usar as cargas de hoje
+  Quando marca "Usar as cargas de hoje como alvo" e toca em "Atualizar treino"
+  Então as cargas alvo do treino passam a ser as da sessão salva
+
+Cenário: Nenhuma opção marcada
+  Então as duas opções aparecem desmarcadas e "Atualizar treino" fica desligado
+
+Cenário: Nada a levar
+  Dado que a sessão foi igual ao treino
+  Então o resumo não mostra as opções nem "Atualizar treino"
+
+Cenário: O treino mudou depois
+  Dado que alguém editou o "Puxar 1" depois da sessão
+  Então o resumo não mostra as opções
+  E, se a edição chegar com o resumo já aberto, "Atualizar treino" não muda nada e o app mostra "O treino mudou depois desta sessão. Nada foi atualizado."
+
+Cenário: Treino livre
+  Dado que a sessão salva era um treino livre
+  Quando o usuário marca "Salvar como treino novo", confere o nome e toca em "Salvar treino novo"
+  Então o treino novo entra na lista uma vez só, mesmo que o pedido se repita
+
+Cenário: Resumo de um dependente
+  Dado que o responsável concluiu o treino da Lia pelo assistente
+  Quando toca em "Abrir resumo"
+  Então vê o resumo da Lia, e as opções mudam o treino da Lia
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E |
+|---|---|---|---|---|
+| C01 Abrir o resumo do treino salvo | — | and, ios, web | and, ios, web | and, ios, web |
+| C02 Levar as mudanças para o treino | sau | and, ios, web | and, ios, web | and, ios, web |
+| C03 Usar as cargas de hoje | sau | and, ios, web | — | and, ios, web |
+| C04 Nenhuma opção marcada | — | and, ios, web | and, ios, web | — |
+| C05 Nada a levar | sau | and, ios, web | — | — |
+| C06 O treino mudou depois | sau | and, ios, web | — | — |
+| C07 Treino livre | sau | and, ios, web | and, ios, web | — |
+| C08 Resumo de um dependente | sau | and, ios, web | — | and, ios, web |

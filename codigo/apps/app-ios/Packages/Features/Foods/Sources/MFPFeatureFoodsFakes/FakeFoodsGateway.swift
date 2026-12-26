@@ -21,12 +21,18 @@ public struct FakeFoodsState: Sendable {
     /// Family recipes that use a food, by food id: a food in use cannot be deleted (RF-ALI-ALIMENTO-007 C02).
     public var recipesUsing: [String: [String]] = ["alimento-pao-de-queijo-da-vo": ["Café colonial de domingo"]]
     public var nextId = 1
+    /// How long the diary read waits, for the tests of what the screen does while the day is read again.
+    public var diaryDelay: Duration = .zero
+    /// Time the favorites take to answer.
+    public var favoritesDelay: Duration = .zero
 
     // Diary, targets, restrictions and the approved menu of the example family.
     public var today: DiaryDay = FakeFoodsData.today
     public var entries: [FakeEntry] = FakeFoodsData.entries
     public var targets: [String: FakeTargets] = FakeFoodsData.targets
     public var restrictions: [String: DietaryRestrictions] = FakeFoodsData.restrictions
+    /// What the health area knows of each member (weights, weight goal, profile), for the suggested target.
+    public var health: [String: FakeHealth] = FakeFoodsData.health
     public var favorites: [String: [QuickItem]] = FakeFoodsData.favorites
     /// Approved menu per member and date (future days show it as planned).
     public var planned: [String: [DiaryDay: [PlannedMeal]]] = [
@@ -115,6 +121,13 @@ public actor FakeFoodsGateway: FoodsGateway {
 
     public func update(_ change: @Sendable (inout FakeFoodsState) -> Void) { change(&state) }
     public func fail(with error: FoodsError?) { failure = error }
+    /// The searches never answer, until the task that asked is cancelled.
+    /// Reads of the diary that reached the service, answered or not.
+    public private(set) var diaryReads = 0
+    private var searchHangs = false
+    public func setSearchHangs(_ value: Bool) { searchHangs = value; searchWaiting = false }
+    /// A search is waiting for the answer that does not come.
+    public private(set) var searchWaiting = false
 
     private func check() throws { if let failure { throw failure } }
     private func newId(_ prefix: String) -> String { defer { state.nextId += 1 }; return "fake-\(prefix)-\(state.nextId)" }
@@ -134,6 +147,7 @@ public actor FakeFoodsGateway: FoodsGateway {
     public func context() async throws -> FoodsContext? { try check(); return state.context }
 
     public func searchFoods(familyId: String, text: String?, category: String?, cursor: String?) async throws -> FoodPage {
+        if searchHangs { searchWaiting = true; try await Task.sleep(for: .seconds(3600)) }
         try check()
         let needle = text.map(normalize) ?? ""
         if let text, !text.isEmpty, needle.count < 2 { throw refused("search-too-short") }
@@ -297,8 +311,14 @@ public actor FakeFoodsGateway: FoodsGateway {
         return FakeEntry(memberId: member, date: date, entry: e)
     }
 
+    /// Planned totals of 13 December (`PLANNED_TOMORROW_TOTALS` of the web fake).
+    static let plannedTomorrowTotals = Macros(2165, 136, 244, 68)
+
     public func diary(familyId: String, memberId: String, date: DiaryDay) async throws -> FoodDiary {
         try access(memberId)
+        let state = self.state   // a slow answer brings the day as it was when it was read
+        diaryReads += 1
+        if state.diaryDelay > .zero { try await Task.sleep(for: state.diaryDelay) }
         let targets = state.targets[memberId]?.targets
         let target = targets?.effectiveKcal
         let planned = state.planned[memberId]?[date] ?? []
@@ -306,7 +326,11 @@ public actor FakeFoodsGateway: FoodsGateway {
             let kcal = planned.reduce(0) { $0 + $1.kcal }
             var byMeal: [Meal: Double] = [:]
             for p in planned { byMeal[p.meal, default: 0] += p.kcal }
-            return FoodDiary(date: date, entries: [], totals: Macros(kcal, 0, 0, 0), targets: targets, remainingKcal: target.map { ($0 - kcal).rounded() },
+            // The estimate's macros, as the web fake: those of the planned 13 December, scaled to the day's calories.
+            let k = Self.plannedTomorrowTotals.kcal > 0 ? kcal / Self.plannedTomorrowTotals.kcal : 0
+            let estimate = Macros(kcal, round1(Self.plannedTomorrowTotals.proteinG * k), round1(Self.plannedTomorrowTotals.carbsG * k),
+                                  round1(Self.plannedTomorrowTotals.fatG * k))
+            return FoodDiary(date: date, entries: [], totals: kcal > 0 ? estimate : Macros(kcal, 0, 0, 0), targets: targets, remainingKcal: target.map { ($0 - kcal).rounded() },
                              meals: mealSummaries(byMeal, target: target, estimated: true), estimated: true, plannedMeals: planned)
         }
         let day = state.entries.filter { $0.memberId == memberId && $0.date == date }
@@ -325,8 +349,15 @@ public actor FakeFoodsGateway: FoodsGateway {
                          plannedMeals: planned)
     }
 
+    /// Favorites belong to the family (RN-ALI-DIARIO-009, DEC-1563); the data keeps who marked each one.
+    private func familyFavorites() -> [QuickItem] {
+        var seen = Set<String>()
+        return state.favorites.sorted { $0.key < $1.key }.flatMap(\.value).filter { seen.insert("\($0.itemKind.rawValue)#\($0.itemId)").inserted }
+    }
+
     public func recentAndFavorites(familyId: String, memberId: String) async throws -> RecentAndFavorites {
         try access(memberId)
+        if state.favoritesDelay > .zero { try await Task.sleep(for: state.favoritesDelay) }
         let since = state.today.adding(days: -31)
         var seen = Set<String>()
         var recent: [QuickItem] = []
@@ -342,7 +373,7 @@ public actor FakeFoodsGateway: FoodsGateway {
                                     lastQuantity: e.quantity, lastMeasureId: e.measureId, measureName: e.measureName, baseAmount: e.baseAmount,
                                     liquid: e.liquid, nutrients: e.nutrients))
         }
-        return RecentAndFavorites(recent: recent, favorites: state.favorites[memberId] ?? [])
+        return RecentAndFavorites(recent: recent, favorites: familyFavorites())
     }
 
     public func logFood(familyId: String, memberId: String, date: DiaryDay, meal: Meal, items: [LogItem]) async throws -> LogResult {
@@ -358,13 +389,28 @@ public actor FakeFoodsGateway: FoodsGateway {
         return LogResult(entryIds: created.map(\.entry.entryId), warnings: w)
     }
 
-    public func logPlannedMeal(familyId: String, memberId: String, date: DiaryDay, meal: Meal) async throws -> LogResult {
+    public func logPlannedMeal(familyId: String, memberId: String, date: DiaryDay, meal: Meal, servings: Double?, replacement: PlannedReplacement?) async throws -> LogResult {
         let me = try access(memberId)
         try assertNotFuture(date)
         guard let plan = state.planned[memberId]?[date]?.first(where: { $0.meal == meal }) else { throw refused("planned-meal-not-found") }
+        if answersAfter > .zero { try await Task.sleep(for: answersAfter) }
+        // "Trocar" (RN-ALI-DIARIO-020): the food or recipe eaten in its place, still from the menu.
+        if let replacement {
+            let item: LogItem = switch replacement {
+            case .food(let foodId, let measureId, let quantity): .food(foodId: foodId, measureId: measureId, quantity: quantity)
+            case .recipe(let recipeId, let servings): .recipe(recipeId: recipeId, quantity: servings)
+            }
+            var swapped = try entry(item, member: memberId, date: date, meal: meal, by: me.memberId)
+            if swapped.entry.kind == .recipe { swapped.entry.kind = .planned }
+            swapped.entry.fromMenu = true
+            state.entries.append(swapped)
+            return LogResult(entryIds: [swapped.entry.entryId])
+        }
+        if let servings, !PlannedSwap.validServings(servings) { throw refused("invalid-servings") }
+        let quantity = servings ?? plan.portion
         let per = state.recipes.first { $0.recipeId == plan.recipeId }?.perServing ?? Macros(plan.kcal / plan.portion, 0, 0, 0)
-        let e = DiaryEntry(entryId: newId("entry"), meal: meal, kind: .planned, name: plan.recipeName, values: scale(per, plan.portion), recordedBy: me.memberId,
-                           recordedAt: recordedAt, sourceId: plan.recipeId, quantity: plan.portion, measureName: "serving")
+        let e = DiaryEntry(entryId: newId("entry"), meal: meal, kind: .planned, name: plan.recipeName, values: scale(per, quantity), recordedBy: me.memberId,
+                           recordedAt: recordedAt, sourceId: plan.recipeId, quantity: quantity, measureName: "serving")
         state.entries.append(FakeEntry(memberId: memberId, date: date, entry: e))
         return LogResult(entryIds: [e.entryId])
     }
@@ -422,10 +468,11 @@ public actor FakeFoodsGateway: FoodsGateway {
 
     public func setFavorite(familyId: String, memberId: String, itemKind: ItemKind, itemId: String, favorite: Bool) async throws {
         try access(memberId)
-        let list = state.favorites[memberId] ?? []
-        let without = list.filter { !($0.itemKind == itemKind && $0.itemId == itemId) }
-        if !favorite { state.favorites[memberId] = without; return }
-        guard without.count == list.count else { return }
+        if !favorite {
+            state.favorites = state.favorites.mapValues { items in items.filter { !($0.itemKind == itemKind && $0.itemId == itemId) } }
+            return
+        }
+        guard !familyFavorites().contains(where: { $0.itemKind == itemKind && $0.itemId == itemId }) else { return }
         let item: QuickItem
         if itemKind == .food {
             guard let f = foods.first(where: { $0.foodId == itemId }) else { throw refused("food-not-found") }
@@ -437,13 +484,93 @@ public actor FakeFoodsGateway: FoodsGateway {
             guard let r = state.recipes.first(where: { $0.recipeId == itemId }) else { throw refused("recipe-not-found") }
             item = QuickItem(itemKind: .recipe, itemId: itemId, name: r.name, values: r.perServing, lastQuantity: 1, measureName: "serving")
         }
-        state.favorites[memberId] = [item] + list
+        state.favorites[memberId] = [item] + (state.favorites[memberId] ?? [])
     }
 
     public func targets(familyId: String, memberId: String, includeHistory: Bool) async throws -> MemberTargets {
         try access(memberId)
         let t = state.targets[memberId] ?? FakeTargets(targets: nil, history: [])
-        return MemberTargets(targets: t.targets, staleSuggestion: false, history: includeHistory ? t.history : [])
+        // RN-ALI-MACRO-016: the weight in force when the suggested target was saved against the latest record.
+        let h = state.health[memberId]
+        let savedAt = t.history.first?.changedAt
+        let suggested = t.targets?.origin == .suggested && savedAt != nil
+        var before = h; before?.weights = h?.weights.filter { $0.createdAt <= savedAt ?? "" } ?? []
+        let used = suggested ? before?.latest?.kg : nil
+        let now = suggested ? h?.latest?.kg : nil
+        let stale = used.flatMap { u in now.map { abs($0 - u) >= 2 } } ?? false
+        return MemberTargets(targets: t.targets, staleSuggestion: stale, history: includeHistory ? t.history : [], suggestionWeightKg: used,
+                             currentWeightKg: now, weightGoalTargetKg: suggested ? h?.goalTargetKg : nil)
+    }
+
+    public func suggestTargets(familyId: String, memberId: String, params: SuggestionParams) async throws -> Suggestion {
+        let me = try access(memberId, adultOnly: true)
+        if me.members.first(where: { $0.memberId == memberId })?.dependent == true { throw refused("no-suggestion-for-dependents") }
+        let h = state.health[memberId]
+        let current = h?.latest?.kg
+        let weight = params.weightKg ?? current
+        let target = h?.goalTargetKg ?? params.targetWeightKg
+        let prefill = SuggestionPrefill(
+            goal: h?.goalTargetKg.flatMap { g in weight.map { g < $0 ? .lose : g > $0 ? .gain : .maintain } },
+            currentWeightKg: current, targetWeightKg: h?.goalTargetKg, hasWeightGoal: h?.goalTargetKg != nil,
+            activityLevel: h?.profile.activityLevel.flatMap { ActivityLevel(rawValue: $0.replacingOccurrences(of: "-", with: "_")) },
+            restingKcal: h?.profile.restingKcal)
+        func only(_ problem: Suggestion.Problem?) -> Suggestion { Suggestion(suggested: nil, explanation: nil, missingProfile: [], prefill: prefill, problem: problem) }
+        guard let goal = params.goal, let level = params.activityLevel else { return only(nil) }
+        if let weight, let target, goal == .lose, !(target < weight) { return only(.targetNotBelow) }
+        if let weight, let target, goal == .gain, !(target > weight) { return only(.targetNotAbove) }
+        return Self.suggestion(params, goal: goal, level: level, weight: weight, health: h, today: state.today.iso, prefill: prefill)
+    }
+
+    /// The account of RN-ALI-MACRO-013, as the service and the web fake do it, over the catalog's factors and splits.
+    private static func suggestion(_ p: SuggestionParams, goal: WeightGoal, level: ActivityLevel, weight: Double?, health h: FakeHealth?,
+                                   today: String, prefill: SuggestionPrefill) -> Suggestion {
+        let factor = NutritionNames.activityLevels.first { $0.id == level.catalogId }?.factor ?? 1
+        let sex = p.sex ?? h?.profile.sex, birth = p.birthDate ?? h?.profile.birthDate, height = p.heightCm ?? h?.profile.heightCm
+        var missing: [ProfileField] = []
+        if weight == nil && (p.restingKcal == nil || goal != .maintain) { missing.append(.weight) }
+        if p.restingKcal == nil {
+            if height == nil { missing.append(.height) }
+            if sex == nil { missing.append(.sex) }
+            if birth == nil { missing.append(.birthDate) }
+        }
+        if !missing.isEmpty { return Suggestion(suggested: nil, explanation: nil, missingProfile: missing, prefill: prefill, problem: nil) }
+        var age = 0
+        if let birth, let y = Int(today.prefix(4)), let by = Int(birth.prefix(4)) { age = y - by - (today.dropFirst(5) < birth.dropFirst(5) ? 1 : 0) }
+        let bmr = p.restingKcal ?? (10 * (weight ?? 0) + 6.25 * (height ?? 0) - 5 * Double(age) + (sex == "male" ? 5 : -161))
+        func round10(_ n: Double) -> Double { (n / 10).rounded() * 10 }
+        let direction: Double = goal == .lose ? -1 : goal == .gain ? 1 : 0
+        let adjustment = direction == 0 ? 0 : (direction * ((p.pacePercentPerWeek ?? 0) / 100) * (weight ?? 0) * 7700 / 7).rounded()
+        let floor: Double = sex == "female" ? 1200 : 1500
+        let raw = round10(bmr * factor + adjustment)
+        let kcal = max(raw, floor)
+        let s = NutritionNames.goals.first { $0.id == goal.catalogId }?.split ?? [50, 20, 30]
+        let split = PercentSplit(carbs: s[0], protein: s[1], fat: s[2])
+        let targets = Targets(kcal: kcal, proteinG: (kcal * Double(split.protein) / 400).rounded(), carbsG: (kcal * Double(split.carbs) / 400).rounded(),
+                              fatG: (kcal * Double(split.fat) / 900).rounded(), percentMode: true, percent: split, origin: .suggested)
+        return Suggestion(suggested: targets, explanation: SuggestionExplanation(bmrKcal: bmr.rounded(), factor: factor, adjustmentKcal: adjustment,
+                                                                                 floorApplied: raw < floor, maintenanceKcal: round10(bmr * factor)),
+                          missingProfile: [], prefill: prefill, problem: nil)
+    }
+
+    public func activeWeightGoalTitle(familyId: String, memberId: String) async throws -> String? {
+        try access(memberId, adultOnly: true)
+        let h = state.health[memberId]
+        return h?.goalTargetKg != nil ? h?.goalTitle : nil
+    }
+
+    public func writeSuggestionHealth(familyId: String, memberId: String, writes w: SuggestionHealthWrites, today: String) async throws {
+        try access(memberId, adultOnly: true)
+        var h = state.health[memberId] ?? FakeHealth(profile: .init(), weights: [], goalTargetKg: nil, goalTitle: nil)
+        if let p = w.profile {
+            if let v = p.sex { h.profile.sex = v }
+            if let v = p.birthDate { h.profile.birthDate = v }
+            if let v = p.heightCm { h.profile.heightCm = v }
+            if let v = p.activityLevel { h.profile.activityLevel = v.catalogId }
+            if let v = p.restingEnergyKcal { h.profile.restingKcal = v }
+        }
+        if let kg = w.weightGoal?.initialKg ?? w.weightKg { h.weights.append(.init(date: today, createdAt: "\(today)T16:09:00-03:00", kg: kg)) }
+        if let g = w.weightGoal { h.goalTargetKg = g.targetKg; h.goalTitle = g.title }
+        state.health[memberId] = h
     }
 
     public func setTargets(familyId: String, memberId: String, targets t: TargetsInput) async throws {

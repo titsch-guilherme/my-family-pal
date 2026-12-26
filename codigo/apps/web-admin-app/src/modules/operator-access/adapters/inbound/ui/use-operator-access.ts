@@ -1,16 +1,45 @@
 import { useSession } from '@mfp/web-auth/react';
-import { useQuery } from '@tanstack/react-query';
+import { HttpError } from '@mfp/web-networking';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef } from 'react';
 import { createSessionWatch } from '../../../application/watch-session.ts';
 import { useOperatorAccessDependencies } from '../../../di/operator-access-dependencies.tsx';
 import type { SessionEnd } from '../../../domain/session-policy.ts';
 
-/** The signed-in operator. Refetched on window focus, so a change of role or a deactivation shows without a new sign-in. */
+const ACCESS_KEY = 'operator-access';
+
+/** The session ended, or the operator was deactivated or invited again. Any other 403 is about the action asked for. */
+const isAccessOver = (error: unknown): boolean => {
+  if (error instanceof HttpError) return error.status === 401 || (error.status === 403 && error.problem?.code === 'operator_inactive');
+  // The modules turn the answer of a command into a refusal of their own, and keep the answer as its cause.
+  return error instanceof Error && error.cause !== undefined && isAccessOver(error.cause);
+};
+
+/**
+ * The signed-in operator. Refetched on window focus, so a change of role or a deactivation shows without a new sign-in, and
+ * when the API refuses another read or a command because the access is over: it may have been ended elsewhere (RN-BKO-MCP-007).
+ */
 export function useOperatorAccess() {
   const { directory } = useOperatorAccessDependencies();
   const { session } = useSession();
+  const queries = useQueryClient();
+  useEffect(() => {
+    const onError = (error: unknown) => {
+      if (isAccessOver(error)) void queries.invalidateQueries({ queryKey: [ACCESS_KEY] });
+    };
+    const stopReads = queries.getQueryCache().subscribe((event) => {
+      if (event.type === 'updated' && event.action.type === 'error') onError(event.action.error);
+    });
+    const stopCommands = queries.getMutationCache().subscribe((event) => {
+      if (event.type === 'updated' && event.action.type === 'error') onError(event.action.error);
+    });
+    return () => {
+      stopReads();
+      stopCommands();
+    };
+  }, [queries]);
   return useQuery({
-    queryKey: ['operator-access', session?.user.subject],
+    queryKey: [ACCESS_KEY, session?.user.subject],
     queryFn: ({ signal }) => directory.current({ signal }),
     enabled: session !== null,
   });

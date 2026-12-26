@@ -148,6 +148,17 @@ describe('DateField', () => {
     expect(spy).toHaveBeenLastCalledWith('2027-03-08');
   });
 
+  it('campo opcional: um atalho tira a data, só quando há uma', () => {
+    const spy = vi.fn();
+    render(<Harness presentation="sheet" clearLabel="Sem data" initial="2026-12-09" spy={spy} />);
+    fireEvent.click(field());
+    fireEvent.click(screen.getByRole('button', { name: 'Sem data' }));
+    expect(spy).toHaveBeenLastCalledWith('');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    fireEvent.click(field());
+    expect(screen.queryByRole('button', { name: 'Sem data' })).toBeNull();
+  });
+
   it('mês e ano: o título troca a grade pelos meses', () => {
     render(<Harness presentation="popover" initial="2026-12-08" />);
     fireEvent.click(field());

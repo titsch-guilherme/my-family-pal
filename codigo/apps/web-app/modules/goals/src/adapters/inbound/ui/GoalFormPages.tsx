@@ -10,8 +10,9 @@ import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.
 import { entryKey, goalFromCreation, parseDecimal, type GoalType, type NewGoal, type Household, type Member, type ProgressEntry } from '../../../domain/health.ts';
 import { BODY_FAT, BODY_WEIGHT, CATALOG, activeMeasures, groupName, measureById, type MeasureDef } from '../../../domain/measures.ts';
 import { GoalsDateField, HealthHeader, HealthTopBar, LoadState, SearchIcon, memberQuery, overlineFor, useMemberParam } from './common.tsx';
-import { formatDate, formatNumber, formatValue, lowerFirst, measureName, measureSubject, shownSymbol, skinfoldTitle, toStored, useUnitsChoice } from './format.ts';
-import { goalReadBack, rememberCreatedGoal, useCommand, useGoal, useHistory, useHousehold } from './state.ts';
+import { useFormDraft } from './form-draft.ts';
+import { formatDate, formatNumber, formatValue, lowerFirst, measureName, measureSubject, shownSymbol, skinfoldTitle, toStored, useUnitsChange } from './format.ts';
+import { goalReadBack, rememberCreatedGoal, useCommand, useGoal, useHistory, useHousehold, useUpdateGoal } from './state.ts';
 import { t } from './texts.ts';
 
 const STEP_OF: Record<string, number> = { criarTipo: 1, criarMedida: 2, criarValores: 3 };
@@ -37,7 +38,6 @@ function MeasureOption(props: { readonly measure: MeasureDef; readonly latest: P
 }
 
 export function GoalCreatePage() {
-  useUnitsChoice();
   const household = useHousehold();
   const [member] = useMemberParam(household.data);
   const proto = useProtoState();
@@ -74,6 +74,18 @@ export function GoalCreatePage() {
     unit: '',
   });
   const [tried, setTried] = useState(false);
+  useUnitsChange((changed) => {
+    const typedIn = type === 'performance' ? values.unit.trim() : (measureById(type === 'body_weight' ? BODY_WEIGHT : measureId)?.unit ?? '');
+    if (changed(typedIn)) setValues((v) => ({ ...v, start: null, target: null }));
+  });
+  const draftKey = household.data && member && !proto ? [household.data.viewerMemberId, member.memberId, askedMeasure].join('|') : null;
+  const forgetDraft = useFormDraft('new-goal', draftKey, { type, measureId, step, values }, (kept, changed) => {
+    const typedIn = kept.type === 'performance' ? kept.values.unit.trim() : (measureById(kept.type === 'body_weight' ? BODY_WEIGHT : kept.measureId)?.unit ?? '');
+    setType(kept.type);
+    setMeasureId(kept.measureId);
+    setStep(kept.step);
+    setValues(changed(typedIn) ? { ...kept.values, start: null, target: null } : kept.values);
+  });
 
   const entries = history.data?.items ?? [];
   const latestByKey = useMemo(() => {
@@ -131,6 +143,7 @@ export function GoalCreatePage() {
         ...(values.deadline ? { deadline: values.deadline } : {}),
       },
     ]);
+    forgetDraft();
     snackbar({ text: t.goals.created(title.trim()) });
     navigate(back);
   };
@@ -246,15 +259,19 @@ export function GoalCreatePage() {
 }
 
 export function GoalEditPage() {
-  useUnitsChoice();
   const { goalId } = useParams();
   const household = useHousehold();
   const goal = useGoal(goalId);
   const uc = useGoalsUseCases();
   const navigate = useNavigate();
-  const update = useCommand(uc.updateGoal);
+  const update = useUpdateGoal();
   const [edits, setEdits] = useState<{ target?: string; deadline?: string; title?: string }>({});
   const [tried, setTried] = useState(false);
+  useUnitsChange((changed) => {
+    if (goal.data && changed(goal.data.unit)) setEdits(({ target: _, ...others }) => others);
+  });
+  const draftKey = household.data && goal.data ? [household.data.viewerMemberId, goal.data.goalId].join('|') : null;
+  const forgetDraft = useFormDraft('edit-goal', draftKey, edits, ({ target, ...others }, changed) => setEdits(target === undefined || changed(goal.data!.unit) ? others : { ...others, target }));
   const hh: Household | undefined = household.data;
   const member: Member | undefined = hh?.members.find((m) => m.memberId === goal.data?.memberId);
   if (!hh || !goal.data || !member) return <LoadState of={[household, goal]} />;
@@ -273,6 +290,7 @@ export function GoalEditPage() {
     setTried(true);
     if (!valid || targetValue === null) return;
     await update.mutateAsync([g.goalId, { title: title.trim(), targetValue, deadline: deadline || null }]);
+    forgetDraft();
     navigate(back);
   };
   return (

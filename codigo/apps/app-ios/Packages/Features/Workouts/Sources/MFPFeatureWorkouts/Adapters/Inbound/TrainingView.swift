@@ -15,8 +15,12 @@ public struct TrainingView: View {
     @State private var editName: String
     @State private var planName: String
     @State private var planWeekly = false
+    /// "Salvar" of the plan was tapped with a name that is not valid.
+    @State private var planTried = false
     /// Arrastar os exercícios do dia (RF-SAU-TREINO-012 C01).
     @State private var order = DragOrder()
+    /// The days of the cycle being dragged (RF-SAU-TREINO-010 C07).
+    @State private var dayOrder = DragOrder()
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     public init(model: TrainingModel, sectionNav: AnyView, editing: String? = nil, draftPlanName: String = "", onBack: @escaping () -> Void = {},
@@ -46,10 +50,18 @@ public struct TrainingView: View {
         page
             .mfpDialog(isPresented: deleteBinding) { deleteDialog }
             .mfpDialog(isPresented: createPlanBinding) { createPlanDialog }
+            .mfpDialog(isPresented: planDialogBinding) { planDialog }
     }
 
     @ViewBuilder private var page: some View {
         if let editing { editPage(editing) } else { planPage }
+    }
+
+    /// Without a plan there is no action bar, so the notice goes down to just over the TabBar, 76 pt from the edge of the
+    /// screen (`.tp-snack--tabbar`). The snackbar adds 12 pt of its own.
+    private func snackbarBottom(wide: Bool) -> CGFloat {
+        if let data, data.plan == nil { return sizeClass == .regular ? (wide ? 12 : 64) : 0 }
+        return sizeClass == .regular ? 92 : 88
     }
 
     private var planPage: some View {
@@ -85,7 +97,7 @@ public struct TrainingView: View {
             // `.tp-snack--dock`: acima da barra de ação (164 pt da borda no celular, contando a TabBar; 104 pt nos demais).
             // Centrada na janela, não na área de conteúdo: o protótipo a põe no meio da tela (rail e gaveta incluídos).
             .overlay {
-                Color.clear.mfpSnackbar(snackbar).padding(.bottom, sizeClass == .regular ? 92 : 88)
+                Color.clear.mfpSnackbar(snackbar).padding(.bottom, snackbarBottom(wide: wide))
                     .offset(x: sizeClass == .regular ? -leadingInset / 2 : 0)
             }
         }
@@ -165,37 +177,49 @@ public struct TrainingView: View {
         Binding(get: { model.sheet == .createPlan }, set: { if !$0 { model.sheet = nil } })
     }
 
-    private var createPlanDialog: some View {
-        MfpDialog(T.workoutsCreatePlan, actions: [
+    var createPlanDialog: some View {
+        MfpDialog(T.workoutsCreateWorkoutPlan, actions: [
             MfpDialogAction(T.commonCancel) { model.sheet = nil },
-            MfpDialogAction(T.commonSave, variant: .primary) { Task { await model.createPlan(name: planName, weekly: planWeekly) } },
+            MfpDialogAction(T.commonSave, variant: .primary) {
+                planTried = !NewWorkouts.validName(planName)
+                Task { await model.createPlan(name: planName, weekly: planWeekly) }
+            },
         ], onDismiss: { model.sheet = nil }) {
             VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                MfpField(T.commonName, text: $planName, kind: .name)
+                MfpField(T.commonName, text: $planName, error: planTried && !NewWorkouts.validName(planName) ? T.commonNameInvalid : nil)
                 VStack(alignment: .leading, spacing: MfpSpace.s2) {
-                    Text(T.workoutsPlanModel).font(MfpFont.sans(14, .subheadline, .medium)).foregroundStyle(MfpColor.textPrimary)
-                    HStack(spacing: 2) {
-                        ForEach([false, true], id: \.self) { w in
-                            let on = planWeekly == w
-                            Button { planWeekly = w } label: {
-                                Text(w ? T.workoutsPlanByWeekday : T.workoutsPlanByStructure)
-                                    .font(MfpFont.sans(14, .subheadline, on ? .bold : .medium))
-                                    .foregroundStyle(on ? MfpColor.actionSecondaryFg : MfpColor.textSecondary)
-                                    .lineLimit(1).minimumScaleFactor(0.8)
-                                    .frame(maxWidth: .infinity, minHeight: 40)
-                                    .background(on ? MfpColor.actionSecondaryBg : .clear, in: .capsule)
-                                    .contentShape(.capsule)
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityAddTraits(on ? [.isSelected, .isButton] : .isButton)
-                        }
-                    }
-                    .padding(4)
-                    .background(MfpColor.bgSubtle, in: .capsule)
-                    .accessibilityElement(children: .contain)
-                    .accessibilityLabel(T.workoutsPlanModel)
+                    Text(T.workoutsWorkoutPlanModel).font(MfpFont.sans(14, .subheadline, .medium)).foregroundStyle(MfpColor.textPrimary)
+                    PlanModelChoice(weekly: $planWeekly)
                 }
             }
+        }
+    }
+
+    // MARK: Tirar do plano e arquivar
+
+    private var planDialogBinding: Binding<Bool> {
+        Binding(get: {
+            switch model.sheet { case .removeFromPlan?, .planNeedsWorkout?, .archivePlan?: true; default: false }
+        }, set: { if !$0 { model.sheet = nil } })
+    }
+
+    @ViewBuilder var planDialog: some View {
+        let cancel = MfpDialogAction(T.commonCancel) { model.sheet = nil }
+        switch model.sheet {
+        case .removeFromPlan(let position)?:
+            MfpDialog(T.workoutsRemoveFromPlanTitle(data?.day(at: position)?.workout?.name ?? ""), actions: [
+                cancel, MfpDialogAction(T.workoutsRemoveFromPlan, variant: .primary) { Task { await model.removeFromPlan(position: position) } },
+            ], onDismiss: { model.sheet = nil }) {
+                MfpDialogBody(weekly ? T.workoutsRemoveFromPlanWeeklyBody : T.workoutsRemoveFromPlanCycleBody((data?.days.count ?? 1) - 1))
+            }
+        case .planNeedsWorkout?:
+            MfpDialog(T.workoutsPlanNeedsWorkoutTitle, actions: [
+                cancel, MfpDialogAction(T.workoutsArchivePlan, variant: .primary) { model.sheet = .archivePlan },
+            ], onDismiss: { model.sheet = nil }) { MfpDialogBody(T.workoutsPlanNeedsWorkoutBody) }
+        case .archivePlan?:
+            ArchivePlanDialog(name: data?.plan?.name ?? "", workouts: data?.days.filter { $0.workout != nil }.count ?? 0,
+                              onCancel: { model.sheet = nil }, onConfirm: { Task { await model.archivePlan() } })
+        default: EmptyView()
         }
     }
 
@@ -228,15 +252,17 @@ public struct TrainingView: View {
             if d.isEmpty {
                 empty
             } else {
-                // Treinos sem plano (DEC-192): sem o cartão do plano; a visão geral oferece "Criar plano" e lista os treinos.
+                // Without a plan (RF-SAU-TREINO-018 C02): no plan card; the overview offers a plan and lists the free workouts,
+                // and the tabs only come with a workout open, to go back.
+                let tabs = d.plan != nil || model.selectedDay != nil
                 if let plan = d.plan { planCard(plan, d) }
-                if !wide {
-                    MfpSectionNav(label: T.workoutsPlanView, sections: [
+                if !wide && tabs {
+                    MfpSectionNav(label: T.workoutsWorkoutPlanView, sections: [
                         (T.workoutsTabOverview, model.tab == .overview),
                         (dayTabLabel, model.tab != .overview),
                     ]) { i in model.tab = i == 0 ? .overview : .day(model.selectedDay?.position ?? 0) }
                 }
-                if wide {
+                if wide && tabs {
                     // `.tp-split`: colunas 1.2fr e 1fr com 24 de vão.
                     RatioColumns(ratio: 1.2, spacing: MfpSpace.s6) {
                         overview(d)
@@ -287,9 +313,9 @@ public struct TrainingView: View {
     }
 
     private var empty: some View {
-        HealthEmptyState(T.workoutsEmptyTitle, message: T.workoutsEmptyBody, glyph: HealthGlyph.dumbbell) {
-            MfpButton(T.workoutsNewWorkout) { onOpenLibrary(.newWorkout) }
-            MfpButton(T.workoutsCreatePlan, variant: .outline) { model.sheet = .createPlan }
+        HealthEmptyState(T.workoutsEmptyTitle, message: T.workoutsEmptyBodyPlan, glyph: HealthGlyph.dumbbell) {
+            MfpButton(T.workoutsNewWorkout) { model.openNewWorkout() }
+            MfpButton(T.workoutsCreateWorkoutPlan, variant: .outline) { model.sheet = .createPlan }
             MfpButton(T.workoutsCopyFromFamily, variant: .text) { Task { await model.openCopyFrom() } }
             MfpButton(T.workoutsFreeWorkout, variant: .text) { Task { _ = await model.startFree() } }
         }
@@ -312,7 +338,7 @@ public struct TrainingView: View {
             return parts.joined(separator: " · ")
         }
         let c = PlanRules.counts(plan.cycle)
-        var parts = [T.workoutsPlanByStructure]
+        var parts = [T.workoutsWorkoutPlanByStructure]
         if own {
             parts.append(T.workoutsCycleSummary(c.days, Fmt.workouts(c.workouts), Fmt.rests(c.rests)))
             if let next = d.next, let w = next.workout { parts.append(T.workoutsNextRef(T.workoutsDayWithName(next.position + 1, w.name))) }
@@ -327,60 +353,38 @@ public struct TrainingView: View {
     }
 
     private func planCard(_ plan: WorkoutPlan, _ d: TrainingOverview) -> some View {
-        HStack(spacing: MfpSpace.s3) {
-            MfpStrokeIcon(HealthGlyph.barbell, size: 26)
-                .foregroundStyle(MfpColor.moduleSaudeFg)
-                .frame(width: 48, height: 48)
-                .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
-            VStack(alignment: .leading, spacing: 2) {
-                // Quebra como o navegador ("Empurrar, puxar e / pernas").
-                MfpParagraph(plan.name, .serif, size: 20, style: .title3, lineHeight: 1.2)
-                Text(planMeta(plan, d)).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
-                    .mfpLineHeight(1.35, size: 13)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            Button { model.sheet = .copy } label: { MfpStrokeIcon(HealthGlyph.more) }
+        PlanCard(name: plan.name, meta: planMeta(plan, d)) {
+            Button { model.sheet = .planActions } label: { MfpStrokeIcon(HealthGlyph.more) }
                 .buttonStyle(.mfpIcon(.outline))
-                .accessibilityLabel(T.workoutsPlanActions)
+                .accessibilityLabel(T.workoutsWorkoutPlanActions)
         }
-        .padding(MfpSpace.s4)
-        .background(MfpColor.moduleSaudeBg, in: .rect(cornerRadius: 20))
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel(T.workoutsActivePlan)
     }
 
     // MARK: Visão geral
 
     @ViewBuilder private func overview(_ d: TrainingOverview) -> some View {
         if d.plan == nil {
-            // Treinos, mas nenhum plano (como no web): "Criar plano", a lista "Treinos" e "Adicionar treino".
-            VStack(alignment: .leading, spacing: MfpSpace.s3) {
-                MfpButton(T.workoutsCreatePlan, variant: .outline) { model.sheet = .createPlan }
-                looseList(T.navWorkoutsSection, d)
-                addWorkoutButton
+            // TreinosPlano · semPlano.
+            VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                HealthEmptyState(T.workoutsNoPlanTitle, message: T.workoutsNoPlanBody, glyph: HealthGlyph.barbell) {
+                    MfpButton(T.workoutsCreateWorkoutPlan) { model.sheet = .createPlan }
+                    MfpButton(T.workoutsChoosePlan, variant: .outline) { model.flow.push(.plans) }
+                }
+                FreeWorkoutsBlock(workouts: d.others.map(FreeWorkout.init), now: model.useCases.now, onOpen: { model.open(workoutId: $0) }) {
+                    addButton(T.workoutsNewWorkout)
+                }
             }
         } else {
             planOverview(d)
         }
     }
 
-    private var addWorkoutButton: some View {
-        Button { onOpenLibrary(.browse) } label: {
-            HStack(spacing: MfpSpace.s2) { MfpStrokeIcon(HealthGlyph.plus, size: 20); Text(T.workoutsAddWorkout) }
+    /// "Adicionar treino" and "Novo treino": the name and the place come first (RF-SAU-TREINO-003 C05).
+    private func addButton(_ title: String) -> some View {
+        Button { model.openNewWorkout() } label: {
+            HStack(spacing: MfpSpace.s2) { MfpStrokeIcon(HealthGlyph.plus, size: 20); Text(title) }
         }
         .buttonStyle(.mfp(.outline, fullWidth: false))
-    }
-
-    /// Treinos fora do plano: "Treinos" sem plano, "Outros treinos" com plano (DEC-192).
-    private func looseList(_ title: String, _ d: TrainingOverview) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(title).font(MfpFont.sans(16, .headline, .bold)).foregroundStyle(MfpColor.textPrimary)
-                .accessibilityAddTraits(.isHeader)
-                .padding(.top, MfpSpace.s2)
-            ForEach(d.looseDays) { day in dayRow(day, d) }
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel(title)
     }
 
     private func planOverview(_ d: TrainingOverview) -> some View {
@@ -395,17 +399,20 @@ public struct TrainingView: View {
                 Text(T.workoutsPlanHint).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
                     .mfpLineHeight(1.45, size: 14)
             }
-            VStack(spacing: 10) { ForEach(d.days) { day in dayRow(day, d) } }
+            dayList(d)
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel(T.workoutsPlanDays)
             HStack(spacing: MfpSpace.s2) {
-                Button { onOpenLibrary(.browse) } label: {
-                    HStack(spacing: MfpSpace.s2) { MfpStrokeIcon(HealthGlyph.plus, size: 20); Text(T.workoutsAddWorkout) }
+                addButton(T.workoutsAddWorkout)
+                if !weekly {
+                    Button(T.workoutsAddRest) { Task { await model.addRest() } }.buttonStyle(.mfp(.text, fullWidth: false))
+                        .disabled(d.days.count >= PlanRules.maxPositions)
                 }
-                .buttonStyle(.mfp(.outline, fullWidth: false))
-                if !weekly { Button(T.workoutsAddRest) {}.buttonStyle(.mfp(.text, fullWidth: false)) }
             }
-            if !d.others.isEmpty { looseList(T.workoutsOtherWorkouts, d) }
+            if !d.others.isEmpty {
+                FreeWorkoutsBlock(workouts: d.others.map(FreeWorkout.init), now: model.useCases.now, onOpen: { model.open(workoutId: $0) }) { EmptyView() }
+                    .padding(.top, MfpSpace.s1)
+            }
         }
     }
 
@@ -437,10 +444,7 @@ public struct TrainingView: View {
 
     private func dayNumber(_ day: PlanDay, rest: Bool = false) -> some View {
         VStack(spacing: 4) {
-            if day.loose {
-                // Treino fora do plano: só o número na lista (`.tp-num` do web).
-                Text("\(day.position - (data?.days.count ?? 0) + 1)").font(MfpFont.serif(24, .title))
-            } else if let wd = day.weekday {
+            if let wd = day.weekday {
                 // Semanal: o dia da semana e o horário (`<small>Seg</small><strong style="font-size:15px">18:00`).
                 Text(Fmt.weekdayShort(wd).uppercased(with: Fmt.locale)).font(MfpFont.sans(10, .caption2, .semibold)).tracking(0.8)
                 if let t = day.time, !rest { Text(t).font(MfpFont.serif(15, .subheadline)) }
@@ -455,13 +459,49 @@ public struct TrainingView: View {
         .accessibilityHidden(true)
     }
 
-    private func dayRow(_ day: PlanDay, _ d: TrainingOverview) -> some View {
+    /// The days of the plan. "Arraste para mudar a ordem" (RF-SAU-TREINO-010 C07): by the handle, by touch and hold, or by the
+    /// accessibility actions; a week keeps its weekdays.
+    private func dayList(_ d: TrainingOverview) -> some View {
+        let count = d.days.count
+        let movable = d.plan?.isCycle == true && count > 1
+        let move: (Int, Int) -> Void = { from, to in Task { await model.moveDay(from: from, to: to) } }
+        return VStack(spacing: 10) {
+            ForEach(dayOrder.preview(count), id: \.self) { i in
+                let lifted = dayOrder.isDragging(i)
+                ZStack {
+                    dayRow(d.days[i], d).opacity(lifted ? 0 : 1)
+                    if lifted {
+                        // The day is a card already: it only takes the green border and the shadow, over the dashed place.
+                        Color.clear.dropSlot().overlay {
+                            dayRow(d.days[i], d, lifted: true).compositingGroup()
+                                .shadow(color: .black.opacity(0.12), radius: 6, y: 4).offset(x: 6, y: 6)
+                        }
+                        .allowsHitTesting(false)
+                    }
+                }
+                .zIndex(lifted ? 1 : 0)
+                .modifier(DragItemModifier(order: dayOrder, index: i, count: count, enabled: movable, onMove: move))
+                .overlay(alignment: .leading) {
+                    // Outside the row, so the gesture goes on when the row is lifted.
+                    if movable { Color.clear.frame(width: 36).contentShape(.rect).dragHandle(dayOrder, index: i, count: count, onMove: move).accessibilityHidden(true) }
+                }
+                .accessibilityActions {
+                    if movable, i > 0 { Button(T.workoutsMoveUp) { move(i, i - 1) } }
+                    if movable, i < count - 1 { Button(T.workoutsMoveDown) { move(i, i + 1) } }
+                }
+            }
+        }
+        .coordinateSpace(.named(DragOrder.space))
+        .animation(.easeOut(duration: 0.15), value: dayOrder.preview(count))
+    }
+
+    private func dayRow(_ day: PlanDay, _ d: TrainingOverview, lifted: Bool = false) -> some View {
         let selected = day.isNext
         return Button {
             if !day.isRest { model.tab = .day(day.position) }
         } label: {
             HStack(spacing: 10) {
-                if !day.loose { MfpStrokeIcon(HealthGlyph.handle, size: 20).foregroundStyle(MfpColor.textDisabled) }
+                MfpStrokeIcon(HealthGlyph.handle, size: 20).foregroundStyle(MfpColor.textDisabled)
                 dayNumber(day, rest: day.isRest)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(day.workout?.name ?? T.workoutsRest).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary)
@@ -480,11 +520,11 @@ public struct TrainingView: View {
             }
             // A borda de 1,5 do protótipo fica fora do padding (box-sizing content); o strokeBorder desenha por dentro.
             .padding(.vertical, 12 + 1.5).padding(.leading, 6 + 1.5).padding(.trailing, 12 + 1.5)
-            .background(day.isRest ? Color.clear : MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
+            .background(day.isRest && !lifted ? Color.clear : MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
             .overlay {
                 RoundedRectangle(cornerRadius: MfpRadius.lg)
-                    .strokeBorder(selected ? MfpColor.actionPrimaryBg : MfpColor.borderDefault,
-                                  style: StrokeStyle(lineWidth: selected ? 2.5 : 1.5, dash: day.isRest ? [6, 4] : []))
+                    .strokeBorder(selected || lifted ? MfpColor.actionPrimaryBg : MfpColor.borderDefault,
+                                  style: StrokeStyle(lineWidth: selected ? 2.5 : 1.5, dash: day.isRest && !lifted ? [6, 4] : []))
             }
             .contentShape(.rect)
         }
@@ -505,7 +545,8 @@ public struct TrainingView: View {
         if let day = model.selectedDay, let w = day.workout {
             VStack(alignment: .leading, spacing: MfpSpace.s3) {
                 HStack(alignment: .top, spacing: MfpSpace.s3) {
-                    dayNumber(day)
+                    // A free workout has no day in the plan, so no tile.
+                    if !day.loose { dayNumber(day) }
                     VStack(alignment: .leading, spacing: 2) {
                         MfpParagraph(w.name, .serif, size: 22, style: .title2, lineHeight: 1.2)
                         Text(T.workoutsDayDetailMeta(Fmt.duration(minutes: w.estimatedMinutes), Fmt.exercises(w.exerciseCount),
@@ -571,6 +612,7 @@ public struct TrainingView: View {
                 let icon = MfpStrokeIcon(HealthGlyph.handle, size: 20)
                     .foregroundStyle(lifted ? MfpColor.actionPrimaryBg : MfpColor.textDisabled)
                     .frame(width: 28, height: 44).contentShape(Rectangle())
+                    .padding(.horizontal, -4)  // .tp-ex__item: a 20 pt column; the touch area keeps the 28
                 if let drag {
                     icon.dragHandle(order, index: drag.0, count: drag.1, onMove: drag.2)
                         .accessibilityHidden(true)
@@ -582,7 +624,7 @@ public struct TrainingView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.exercise.name(Fmt.language)).font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary)
                     .mfpLineHeight(1.3, size: 15)
-                Text(Fmt.target(item.sets)).font(MfpFont.sans(14, .subheadline)).monospacedDigit().foregroundStyle(MfpColor.textSecondary)
+                Text(Fmt.target(item.sets, stopwatch: item.exercise.usesStopwatch)).font(MfpFont.sans(14, .subheadline)).monospacedDigit().foregroundStyle(MfpColor.textSecondary)
                     .mfpLineHeight(1.35, size: 14)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -638,7 +680,7 @@ public struct TrainingView: View {
     /// Só as folhas (ações, séries, trocar); conflito e cópia são diálogos próprios.
     private var openSheet: TrainingModel.Sheet? {
         switch model.sheet {
-        case .actions?, .sets?, .swap?, .workoutActions?, .logDone?, .copyFrom?: model.sheet
+        case .actions?, .sets?, .swap?, .workoutActions?, .logDone?, .copyFrom?, .newWorkout?, .addToPlan?, .planActions?, .week?: model.sheet
         default: nil
         }
     }
@@ -651,6 +693,10 @@ public struct TrainingView: View {
         case .workoutActions: if let w = model.selectedDay?.workout { workoutActionsSheet(w) }
         case .logDone: LogDoneSheet(model: model)
         case .copyFrom(let sources): copyFromSheet(sources)
+        case .newWorkout: NewWorkoutSheet(model: model) { onOpenLibrary(.newWorkout($0)) }
+        case .week: WeekSheet(model: model)
+        case .planActions: if let plan = data?.plan { planActionsSheet(plan) }
+        case .addToPlan: addToPlanSheet
         default: EmptyView()
         }
     }
@@ -660,7 +706,7 @@ public struct TrainingView: View {
         return MfpContainedSheet(name, closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
             VStack(spacing: MfpSpace.s2) {
                 HealthActionRow(glyph: HealthGlyph.edit, title: T.workoutsActionEditSets,
-                           meta: T.healthJoinDot(Fmt.target(item.sets), Fmt.clock(item.restSeconds))) { model.sheet = .sets(itemId: item.id) }
+                           meta: T.healthJoinDot(Fmt.target(item.sets, stopwatch: item.exercise.usesStopwatch), Fmt.clock(item.restSeconds))) { model.sheet = .sets(itemId: item.id) }
                 HealthActionRow(glyph: HealthGlyph.swap, title: T.workoutsActionSwap, meta: T.workoutsActionSwapHelp) { Task { await model.openSwap(itemId: item.id) } }
                 HealthActionRow(glyph: HealthGlyph.link, title: T.workoutsActionSuperset, meta: T.workoutsActionSupersetHelp) { Task { await model.superset(itemId: item.id) } }
                 HealthActionRow(glyph: HealthGlyph.up, title: T.workoutsMoveUp) { Task { await model.move(itemId: item.id, by: -1) } }
@@ -668,6 +714,39 @@ public struct TrainingView: View {
                 HealthActionRow(glyph: HealthGlyph.trash, title: T.workoutsRemoveFromDay, danger: true) { Task { await model.remove(itemId: item.id) } }
             }
             .padding(.horizontal, MfpSpace.s5).padding(.top, 6)  // .tp-sheet-list alinhada ao cabeçalho, gap 16 da folha
+        }
+    }
+
+    /// TreinosPlano · acoesPlano.
+    private func planActionsSheet(_ plan: WorkoutPlan) -> some View {
+        MfpContainedSheet(plan.name, closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
+            VStack(spacing: MfpSpace.s2) {
+                HealthActionRow(glyph: HealthGlyph.list, title: T.workoutsPlans, meta: T.workoutsPlansMeta) { model.sheet = nil; model.flow.push(.plans) }
+                HealthActionRow(glyph: HealthGlyph.copy, title: T.workoutsCopyTo) { model.sheet = .copy }
+                if weekly {
+                    HealthActionRow(glyph: HealthGlyph.barbell, title: T.workoutsWorkoutPlanByStructure) { Task { await model.useStructure() } }
+                } else {
+                    HealthActionRow(glyph: HealthGlyph.barbell, title: T.workoutsPlanByWeekday) { model.openWeek() }
+                }
+                HealthActionRow(glyph: HealthGlyph.archive, title: T.workoutsArchivePlan, meta: T.workoutsArchivePlanMeta) { model.sheet = .archivePlan }
+            }
+            .padding(.horizontal, MfpSpace.s5).padding(.top, 6)
+        }
+    }
+
+    /// "Usar um treino que já existe": o escolhido entra no fim do ciclo.
+    private var addToPlanSheet: some View {
+        MfpContainedSheet(T.workoutsAddWorkout, closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
+            VStack(spacing: MfpSpace.s2) {
+                ForEach(data?.workouts ?? []) { w in
+                    Button { Task { await model.addToPlan(w.id) } } label: {
+                        MfpListItem(w.name, meta: T.workoutsDayMeta(Fmt.focus(w.items), Fmt.duration(minutes: w.estimatedMinutes), Fmt.exercises(w.exerciseCount)),
+                                    showsTrailing: false)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding(.horizontal, MfpSpace.s5).padding(.top, 6)
         }
     }
 
@@ -680,6 +759,9 @@ public struct TrainingView: View {
                 // O protótipo (r09) desenha estas três linhas sem ícone.
                 HealthActionRow(glyph: HealthGlyph.edit, title: T.workoutsEditWorkout) { model.sheet = nil; model.flow.push(.editWorkout(w.id)) }
                 HealthActionRow(glyph: HealthGlyph.copy, title: T.workoutsCopyTo) { model.sheet = .copyWorkout }
+                if model.selectedDay?.loose == false {
+                    HealthActionRow(glyph: HealthGlyph.minusCircle, title: T.workoutsRemoveFromPlan, meta: T.workoutsRemoveFromPlanMeta) { model.askRemoveFromPlan() }
+                }
                 HealthActionRow(glyph: HealthGlyph.trash, title: T.workoutsDeleteWorkout, danger: true) { model.sheet = .deleteWorkout }
             }
             .padding(.horizontal, MfpSpace.s5).padding(.top, 6)  // .tp-sheet-list alinhada ao cabeçalho, gap 16 da folha
@@ -774,7 +856,7 @@ public struct TrainingView: View {
 
     @State private var copyTarget: String?
 
-    private var copyDialog: some View {
+    var copyDialog: some View {
         let targets = model.copyTargets
         let workout = model.sheet == .copyWorkout ? model.selectedDay?.workout : nil
         return MfpDialog(T.workoutsCopyTitle(workout?.name ?? model.data?.plan?.name ?? ""), actions: [
@@ -814,13 +896,16 @@ public struct TrainingView: View {
             snackbar.show(MfpSnackbarMessage(T.workoutsRemoved(name, T.workoutsDayN(day)), actionLabel: T.commonUndo)) {
                 Task { await model.undoRemove() }
             }
-        case .copied(let member): snackbar.show(MfpSnackbarMessage(T.workoutsCopied(member)))
+        case .copied(let member): snackbar.show(MfpSnackbarMessage(T.workoutsWorkoutPlanCopied(member)))
         case .saved(let n, let name):
             if let n, let name { snackbar.show(MfpSnackbarMessage(T.summarySaved(T.workoutsDayWithName(n, name)))) }
         case .logged(let name, let at, let next):
             let when = Fmt.lastDone(at, now: model.useCases.now) ?? ""
             snackbar.show(MfpSnackbarMessage(next.map { T.workoutsLoggedNext(name, when, T.workoutsDayN($0)) } ?? T.workoutsLogged(name, when)))
         case .setRemoved: return
+        case .removedFromPlan(let name): snackbar.show(MfpSnackbarMessage(T.workoutsRemovedFromPlan(name)))
+        case .archived(let name): snackbar.show(MfpSnackbarMessage(T.workoutsArchived(name)))
+        case .notSaved: snackbar.show(MfpSnackbarMessage(T.workoutsSaveFailed, error: true))
         }
     }
 }
@@ -1020,6 +1105,37 @@ private struct SetTargetField: View {
             .accessibilityLabel(label)
             .mfpKeptInView(focused)
             .mfpAdvances($focused, numeric: true)
+    }
+}
+
+/// "Por estrutura" or "Por dia da semana", and the line that explains the chosen one (RF-SAU-TREINO-010 C09).
+struct PlanModelChoice: View {
+    @Binding var weekly: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: MfpSpace.s2) {
+            HStack(spacing: 2) {
+                ForEach([false, true], id: \.self) { w in
+                    let on = weekly == w
+                    Button { weekly = w } label: {
+                        Text(w ? T.workoutsPlanByWeekday : T.workoutsWorkoutPlanByStructure)
+                            .font(MfpFont.sans(14, .subheadline, on ? .bold : .medium))
+                            .foregroundStyle(on ? MfpColor.actionSecondaryFg : MfpColor.textSecondary)
+                            .lineLimit(1).minimumScaleFactor(0.8)
+                            .frame(maxWidth: .infinity, minHeight: 40)
+                            .background(on ? MfpColor.actionSecondaryBg : .clear, in: .capsule)
+                            .contentShape(.capsule)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(on ? [.isSelected, .isButton] : .isButton)
+                }
+            }
+            .padding(4)
+            .background(MfpColor.bgSubtle, in: .capsule)
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel(T.workoutsWorkoutPlanModel)
+            HealthHint(weekly ? T.workoutsModelWeeklyHelp : T.workoutsModelCycleHelp)
+        }
     }
 }
 

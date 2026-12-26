@@ -63,10 +63,16 @@ const requireGuardian = (acting: Acting, target: Member): void => {
   }
 };
 
-const memberOf = (family: Family, memberId: string): Member => {
+export const memberOf = (family: Family, memberId: string): Member => {
   const member = family.members.find((m) => m.memberId === memberId);
   if (!member) throw new NotFoundError('Member not found.', 'member-not-found');
   return member;
+};
+
+export const inviteOf = (family: Family, inviteId: string): Invite => {
+  const invite = family.invites.find((i) => i.inviteId === inviteId);
+  if (!invite) throw new NotFoundError('Invite not found.', 'invite-not-found');
+  return invite;
 };
 
 const expiresAt = (d: Draft): string =>
@@ -165,6 +171,12 @@ export const deleteUserAccount = (d: Draft, userId: string, authTime: number | u
   if (authTime === undefined || nowSeconds - authTime > REAUTHENTICATION_WINDOW_SECONDS) {
     throw new ForbiddenError('Sign in with Google again to delete the account.', 'reauthentication-required');
   }
+  return eraseAccount(d, user);
+};
+
+/** The rule itself, whoever asks for it: the person in the app or an operator on their behalf (RF-BKO-ACAO-008). */
+export const eraseAccount = (d: Draft, user: UserAccount): { familyDeleted: boolean } => {
+  const { userId } = user;
   let familyDeleted = false;
   if (user.familyId) {
     const acting = actingIn(d, userId, user.familyId);
@@ -241,12 +253,17 @@ export const changeMemberRole = (
 ): { role: MemberRole } => {
   const acting = actingIn(d, userId, familyId);
   requireAdmin(acting);
-  const target = memberOf(acting.family, memberId);
+  return setRole(d, acting.family, memberId, role);
+};
+
+/** The rule itself, whoever the author is: an admin of the family or an operator (RN-BKO-ACAO-004). */
+export const setRole = (d: Draft, family: Family, memberId: string, role: MemberRole): { role: MemberRole } => {
+  const target = memberOf(family, memberId);
   if (!isActiveAdult(target)) {
     throw new DomainError('invalid-role-target', 'Only an active adult with a Google account can have the role changed.');
   }
   if (target.role === role) return { role };
-  if (role === 'member' && admins(acting.family).length === 1) {
+  if (role === 'member' && admins(family).length === 1) {
     throw new ConflictError('The family needs at least one admin.', 'last-admin');
   }
   d.updateMember(memberId, (member) => ({ ...member, role }));
@@ -281,9 +298,14 @@ export const removeMember = (d: Draft, userId: string, familyId: string, memberI
   }
   if (target.kind === 'dependent') requireGuardian(acting, target);
   else requireAdmin(acting);
+  return takeOut(d, acting.family, memberId);
+};
 
+/** The rule itself, whoever the author is: someone of the family or an operator (RN-BKO-ACAO-004). */
+export const takeOut = (d: Draft, before: Family, memberId: string): { kind: MemberKind } => {
+  const target = memberOf(before, memberId);
   if (target.status === 'pending') {
-    const invite = latestInviteOf(acting.family, memberId);
+    const invite = latestInviteOf(before, memberId);
     if (invite && (invite.status === 'open' || invite.status === 'expired')) {
       revokeInviteIn(d, invite);
     } else {
@@ -292,7 +314,7 @@ export const removeMember = (d: Draft, userId: string, familyId: string, memberI
     }
     return { kind: target.kind };
   }
-  if (isAdmin(target) && admins(acting.family).length === 1) {
+  if (isAdmin(target) && admins(before).length === 1) {
     throw new ConflictError('The family needs at least one admin.', 'last-admin');
   }
   d.updateFamily((family) => ({
@@ -302,7 +324,7 @@ export const removeMember = (d: Draft, userId: string, familyId: string, memberI
       i.targetMemberId === memberId && i.status === 'open' ? { ...i, status: 'revoked' } : i,
     ),
   }));
-  d.detachUser(target.userId, acting.family.name);
+  d.detachUser(target.userId, before.name);
   d.emitFamily('MemberRemoved', { memberId, kind: target.kind });
   return { kind: target.kind };
 };
@@ -538,7 +560,7 @@ export const acceptInvite = (d: Draft, userId: string, inviteId: string | undefi
   const user = d.requireUser(userId);
   const family = d.family;
   const invite = family?.invites.find((i) => i.inviteId === inviteId);
-  if (!family || !invite) throw unavailable();
+  if (!family || !invite || family.block) throw unavailable();
   const target = family.members.find((m) => m.memberId === invite.targetMemberId);
 
   if (invite.status === 'accepted') {
@@ -615,11 +637,15 @@ export const switchFamilyAndAcceptInvite = (
  */
 export const revokeInvite = (d: Draft, userId: string, familyId: string, inviteId: string): void => {
   const acting = actingIn(d, userId, familyId);
-  const invite = acting.family.invites.find((i) => i.inviteId === inviteId);
-  if (!invite) throw new NotFoundError('Invite not found.', 'invite-not-found');
+  const invite = inviteOf(acting.family, inviteId);
   if (invite.type === 'join') requireAdmin(acting);
   else requireGuardian(acting, memberOf(acting.family, invite.targetMemberId));
-  const superseded = latestInviteOf(acting.family, invite.targetMemberId)?.inviteId !== invite.inviteId;
+  cancelInvite(d, acting.family, invite);
+};
+
+/** The rule itself, whoever the author is: someone of the family or an operator (RN-BKO-ACAO-004). */
+export const cancelInvite = (d: Draft, family: Family, invite: Invite): void => {
+  const superseded = latestInviteOf(family, invite.targetMemberId)?.inviteId !== invite.inviteId;
   if (superseded || (invite.status !== 'open' && invite.status !== 'expired')) {
     throw new ConflictError('This invite can no longer be cancelled.', 'invite-not-revocable');
   }
@@ -663,6 +689,7 @@ const clamped = (update: PreferencesUpdate, now: Date): PreferencesUpdate => {
     firstStepsDismissed: timed(update.firstStepsDismissed),
     language: timed(update.language),
     units: timed(update.units),
+    restSound: timed(update.restSound),
     homeBestStreak: timed(update.homeBestStreak),
     notices: update.notices?.map((n) => ({ ...n, updatedAt: clampTime(n.updatedAt, now) })),
   };

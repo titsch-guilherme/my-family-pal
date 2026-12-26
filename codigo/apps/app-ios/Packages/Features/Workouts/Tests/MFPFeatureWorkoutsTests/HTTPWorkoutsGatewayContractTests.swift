@@ -32,6 +32,7 @@ import Testing
             "/GetMyContext": #"{"userId":"u-1","displayName":"G","family":{"familyId":"f-1","name":"F","memberId":"m-guilherme","kind":"adult","role":"member"},"guardianOf":[]}"#,
             "/ListFamilyMembers": #"{"items":[{"memberId":"m-guilherme","displayName":"G","kind":"adult","status":"active"}],"nextToken":null}"#,
             "/SearchExercises": #"{"items":[],"nextToken":null}"#,
+            "/GetTrainingDefaults": #"{"sets":4,"reps":10,"durationSeconds":45,"restSeconds":120,"updatedAt":null}"#,
             "/GetWorkoutPlan": #"{"active":null,"next":null,"inactivePlans":[]}"#,
             "/ListWorkouts": list,
             "/GetWorkout": #"{"workoutId":"\#(existingWorkout ?? "w-x")","memberId":"m-guilherme","name":"A","estimatedMinutes":10,"estimatedMinutesSource":"calculated","exercises":[],"copiedFrom":null,"updatedAt":"2026-12-08T10:00:00Z"}"#,
@@ -42,6 +43,11 @@ import Testing
             "/UpdateWorkout": #"{"commandId":"c","status":"completed","aggregateId":"w-1"}"#,
             "/DeleteWorkout": #"{"commandId":"c","status":"completed"}"#,
             "/SetWorkoutPlan": #"{"commandId":"c","status":"completed","aggregateId":"p-1"}"#,
+            "/ListWorkoutPlans": #"{"active":null,"saved":[],"freeWorkouts":[]}"#,
+            "/RemoveWorkoutFromPlan": #"{"commandId":"c","status":"completed"}"#,
+            "/ArchiveWorkoutPlan": #"{"commandId":"c","status":"completed"}"#,
+            "/ChooseWorkoutPlan": #"{"commandId":"c","status":"completed","aggregateId":"p-1"}"#,
+            "/DeleteWorkoutPlan": #"{"commandId":"c","status":"completed"}"#,
             "/CopyWorkout": #"{"commandId":"c","status":"completed","aggregateId":"w-2","result":{"workoutIds":["w-2"],"planId":null}}"#,
             "/FinishWorkoutSession": #"{"commandId":"c","status":"completed","aggregateId":"s-1","result":{"nextWorkoutId":null,"createdWorkoutId":null}}"#,
             "/DiscardWorkoutSession": #"{"commandId":"c","status":"completed"}"#,
@@ -70,6 +76,14 @@ import Testing
         _ = try await gw.savePlan(cycle)
         _ = try await gw.savePlan(WorkoutPlan(id: "p-2", memberId: World.g, name: "Semana",
                                               model: .weekly(PlanRules.weekly([.mon: workout.id], times: [.mon: "18:00"]))))
+        _ = try await gw.createPlan(cycle)
+        _ = try await gw.createWorkout(workout, placement: .cycleEnd)
+        _ = try await gw.createWorkout(workout, placement: .weekday(.tue))
+        try await gw.removeFromPlan(cycle, position: 2)
+        try await gw.removeFromPlan(WorkoutPlan(id: "p-2", memberId: World.g, name: "Semana", model: .weekly([:])), position: 0)
+        try await gw.archivePlan(id: cycle.id)
+        try await gw.choosePlan(id: cycle.id, memberId: World.g)
+        try await gw.deletePlan(id: cycle.id)
         _ = try await gw.copyPlan(cycle.id, to: World.m)
         _ = try await gw.copyWorkout(workout.id, to: World.m)
         var session = try await w.start(workout.id)
@@ -110,7 +124,7 @@ import Testing
         }
         #expect(checked == ["CreateCustomExercise", "UpdateCustomExercise", "DeleteCustomExercise", "CreateWorkout", "UpdateWorkout",
                             "DeleteWorkout", "SetWorkoutPlan", "CopyWorkout", "FinishWorkoutSession", "DiscardWorkoutSession",
-                            "LogWorkoutSession"])
+                            "LogWorkoutSession", "RemoveWorkoutFromPlan", "ArchiveWorkoutPlan", "ChooseWorkoutPlan", "DeleteWorkoutPlan"])
     }
 
     @Test("[RF-SAU-TREINO-007] C04 the quick log sent again does not reuse the session id as the idempotency key")
@@ -127,6 +141,19 @@ import Testing
         #expect(keys.count == 2 && Set(keys).count == 2 && !keys.contains("s-quick"))
     }
 
+    @Test("[RF-SAU-TREINO-018] C01 ListWorkoutPlans: active, saved and free workouts")
+    func plansAreRead() async throws {
+        var routes = Self.routes()
+        let week = #"{"planId":"p-2","memberId":"m-marina1","name":"Corpo todo","model":"weekly","days":7,"workouts":1,"rests":6,"updatedAt":"2026-09-20T12:00:00Z","positions":[{"weekday":"mon","workoutId":"w-1","workoutName":"A","exerciseCount":6},{"weekday":"tue","workoutId":null}]}"#
+        routes["/ListWorkoutPlans"] = #"{"active":null,"saved":[\#(week)],"freeWorkouts":[{"workoutId":"w-2","name":"B","exerciseCount":5,"estimatedMinutes":20,"lastSessionAt":null}]}"#
+        let (gw, _) = gateway(routes)
+        let shelf = try await gw.plans(memberId: World.g)
+        #expect(shelf.active == nil)
+        #expect(shelf.saved.first?.weekly == true && shelf.saved.first?.memberId == "m-marina1")
+        #expect(shelf.saved.first?.slots == [PlanSlot(weekday: .mon, workoutName: "A", exerciseCount: 6), PlanSlot(weekday: .tue, workoutName: nil)])
+        #expect(shelf.free == [FreeWorkout(id: "w-2", name: "B", exerciseCount: 5, minutes: 20, lastSessionAt: nil)])
+    }
+
     @Test("B3 B4 every health call of the workouts gateway carries X-Time-Zone; family calls don't")
     func timeZoneHeader() async throws {
         let (gw, t) = gateway(Self.routes(), timeZone: "Asia/Tokyo")
@@ -138,6 +165,16 @@ import Testing
         #expect(health.count >= 12)
         #expect(health.allSatisfy { $0.value(forHTTPHeaderField: "X-Time-Zone") == "Asia/Tokyo" })
         #expect(t.requests.filter { $0.url!.path.hasPrefix("/api/family/") }.allSatisfy { $0.value(forHTTPHeaderField: "X-Time-Zone") == nil })
+    }
+
+    @Test("[RF-SAU-TREINO-019] C04 the defaults are asked for the owner of the workout (GetTrainingDefaults v1)")
+    func trainingDefaults() async throws {
+        let (gw, t) = gateway(Self.routes())
+        #expect(try await gw.trainingDefaults(memberId: World.m) == TrainingDefaults(sets: 4, reps: 10, durationSeconds: 45, restSeconds: 120))
+        let url = try #require(t.requests.last?.url)
+        #expect(url.path.hasSuffix("/api/health/v1/queries/GetTrainingDefaults"))
+        let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+        #expect(items.map { "\($0.name)=\($0.value ?? "")" } == ["familyId=f-1", "memberId=\(World.m)"])
     }
 
     @Test("B4 by default the header is TimeZone.current")

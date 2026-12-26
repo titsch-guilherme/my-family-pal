@@ -79,8 +79,11 @@ export function RestrictionBadges({ food }: { readonly food: FoodDetail }) {
   const allergens = food.allergens ?? [];
   const marked = allergens.length > 0 || (food.notForDiets ?? []).length > 0;
   if (!marked) return null;
-  const fits = fitsDiets(food);
+  // A diet that nothing excludes is not one the package confirms: Open Food Facts often does not say.
+  const fits = isBranded(food) ? [] : fitsDiets(food);
   const diet = fits.includes('vegan') ? t.foods.dietBadgeVegan : fits.includes('vegetarian') ? t.foods.dietBadgeVegetarian : null;
+  // Known to suit no diet and nothing else to say: an empty row would only leave a gap.
+  if (allergens.length === 0 && !diet) return null;
   return (
     <div className="mfp-nutri-chips">
       {allergens.map((id) => (
@@ -97,6 +100,15 @@ export function RestrictionBadges({ food }: { readonly food: FoodDetail }) {
 export const restrictionOf = (allergen: string, restrictions: readonly string[]) =>
   restrictions.find((id) => (RESTRICTIONS.find((r) => r.id === id)?.allergens as readonly string[] | undefined)?.includes(allergen));
 
+export const isBranded = (food: FoodDetail): boolean => food.dataSource === 'open-food-facts';
+
+/** The source line of the facts: the license of Open Food Facts asks for it, on the family's copy too (RN-ALI-ALIMENTO-022 f). */
+export function sourceLine(food: FoodDetail): string | undefined {
+  if (isBranded(food)) return food.verified ? t.foods.sourceOffVerified : t.foods.sourceOff;
+  if (food.source === 'family') return undefined;
+  return food.verified ? t.foods.sourceBaseVerified : t.foods.sourceBase;
+}
+
 /**
  * The warnings of the user's own restrictions on a food (RF-ALI-RESTRICAO-005 C01): "Contém leite: atenção à intolerância
  * à lactose de Guilherme". A family food with nothing marked says "Alérgenos não informados" and warns nothing (C03, DEC-115).
@@ -109,7 +121,9 @@ export function RestrictionNotes(props: {
 }) {
   const { food } = props;
   const allergens = food.allergens ?? [];
-  if (food.source === 'family' && allergens.length === 0 && (food.notForDiets ?? []).length === 0) {
+  // The source of a branded product may know the diet and say nothing of the allergens (RF-ALI-ALIMENTO-020 C03).
+  const missing = isBranded(food) || (food.source === 'family' && (food.notForDiets ?? []).length === 0);
+  if (missing && allergens.length === 0) {
     return <p className="mfp-nutri-note">{t.nutrition.allergensMissing}</p>;
   }
   const conflicts = allergens.filter((a) => props.excluded.includes(a));

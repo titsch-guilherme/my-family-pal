@@ -14,9 +14,10 @@ const outdirs: string[] = [];
 afterAll(() => outdirs.forEach((dir) => rmSync(dir, { recursive: true, force: true })));
 
 // Module 02 (foods, recipes, menu) is shown in dev (DEC-336) and in prod (DEC-344), the three together.
-// The Assistant stays out until the api-agente is deployed, as in the Android and iOS apps (cr01, AST-002).
-const HIDDEN_IN_PROD = ['assistant'];
-const HIDDEN_IN_DEV = ['assistant'];
+// The Assistant is shown in dev (DEC-1651) and stays out of prod until the api-agente is deployed there (cr01, AST-002).
+// Tasks (module 08) is hidden in both until all its screens and its service are there.
+const HIDDEN_IN_PROD = ['assistant', 'tasks'];
+const HIDDEN_IN_DEV = ['tasks'];
 const shownInDev = () => WEB_APP_MODULES.filter((id) => !HIDDEN_IN_DEV.includes(id));
 
 const synthPreview = (env: 'dev' | 'prod'): string => {
@@ -78,11 +79,10 @@ describe('web-app modules per environment', () => {
     expect(ids).toEqual([...WEB_APP_MODULES]);
   });
 
-  it('hides only the Assistant, in dev and in prod', () => {
+  it('hides the Assistant in prod, and module 08 in both', () => {
     expect(launchedWebAppModules(prod).filter((id) => HIDDEN_IN_PROD.includes(id))).toEqual([]);
     expect(launchedWebAppModules(prod)).toEqual(['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'onboarding']);
     expect(launchedWebAppModules(dev)).toEqual(shownInDev());
-    expect(launchedWebAppModules(dev)).not.toContain('assistant');
   });
 
   it('refuses unknown ids and hiding the modules the shell needs', () => {
@@ -126,7 +126,7 @@ describe('web-app modules per environment', () => {
     }
   });
 
-  it('publishes in dev every module but the Assistant', () => {
+  it('publishes in dev the Assistant (DEC-1651) and every module whose service is there', () => {
     const outdir = synthPreview('dev');
     expect(publishedRemotes(previewTemplate(outdir, 'dev'))).toEqual(shownInDev());
     expect(webAppConfigRemotes(outdir)).toEqual(shownInDev());

@@ -116,15 +116,21 @@ public enum WorkoutRules {
     /// Descanso de um superset: a soma dos descansos do grupo (RN-SAU-TREINO-013).
     public static func supersetRest(_ group: [WorkoutItem]) -> Int { group.map(\.restSeconds).reduce(0, +) }
 
-    /// Novo exercício no treino: 3 séries de 12 repetições (ou 60 s) e descanso padrão (RN-SAU-TREINO-015, DEC-645).
-    public static func newItem(id: String, exercise: Exercise, sets: Int = defaultNewSets) -> WorkoutItem {
+    /// Novo exercício no treino, com os padrões de série do dono do treino (RN-SAU-TREINO-019); quem não escolheu tem os do
+    /// app: 3 séries de 12 repetições (ou 60 s) e 1:30 de descanso (RN-SAU-TREINO-015, DEC-645).
+    public static func newItem(id: String, exercise: Exercise, defaults: TrainingDefaults = .app) -> WorkoutItem {
+        WorkoutItem(id: id, exercise: exercise, sets: defaults.sets(of: exercise), restSeconds: defaults.restSeconds)
+    }
+
+    /// Exercício adicionado durante a execução: sempre 3 séries e o descanso do app (RF-SAU-EXECUCAO-005 C03).
+    public static func newSessionItem(id: String, exercise: Exercise) -> WorkoutItem {
         let target = exercise.logType.hasDuration ? SetTarget(durationSeconds: 60) : SetTarget(reps: 12)
-        return WorkoutItem(id: id, exercise: exercise, sets: Array(repeating: target, count: sets))
+        return WorkoutItem(id: id, exercise: exercise, sets: Array(repeating: target, count: defaultNewSets))
     }
 
     /// "Adicionar N" da biblioteca: entram no fim do treino.
-    public static func append(_ exercises: [Exercise], to items: [WorkoutItem], ids: (Int) -> String) -> [WorkoutItem] {
-        items + exercises.enumerated().map { newItem(id: ids($0.offset), exercise: $0.element) }
+    public static func append(_ exercises: [Exercise], to items: [WorkoutItem], defaults: TrainingDefaults = .app, ids: (Int) -> String) -> [WorkoutItem] {
+        items + exercises.enumerated().map { newItem(id: ids($0.offset), exercise: $0.element, defaults: defaults) }
     }
 
     /// Mover para cima/baixo (por menu ou arrastando, RN-SAU-TREINO-012); um superset se move como bloco.

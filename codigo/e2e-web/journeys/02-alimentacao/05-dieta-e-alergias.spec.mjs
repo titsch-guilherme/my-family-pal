@@ -7,8 +7,7 @@
 //   RF-ALI-RESTRICAO-001 · C01 Escolher uma dieta; C02 Uma dieta por vez; C03 Sem dieta
 //   RF-ALI-RESTRICAO-002 · C01 Marcar alergias; C02 Salvar só quando muda; C03 Aviso de saúde
 //   RF-ALI-RESTRICAO-005 · C01 Detalhe do alimento; C02 Receita; C03 Alimento sem informação
-//   RF-ALI-RESTRICAO-006 · C02 Alimento do catálogo base
-// Out of this list: marking allergens while registering a food (the registration has no such field; DIV-203).
+//   RF-ALI-RESTRICAO-006 · C01 Marcar depois de cadastrar; C02 Alimento do catálogo base
 import { expect, openSignIn, signInWithPassword, test } from '../../support/journey.mjs';
 
 const NAME = 'Marina Teste';
@@ -85,13 +84,13 @@ test('[RF-ALI-RESTRICAO-001][RF-ALI-RESTRICAO-002][RF-ALI-RESTRICAO-005][RF-ALI-
 
   await test.step('o item do catálogo base com leite avisa da intolerância; a cópia da família leva os alérgenos (RESTRICAO-005 C01, RESTRICAO-006 C02)', async () => {
     await openFoods(page);
-    await page.getByRole('searchbox', { name: 'Buscar alimento' }).fill('yogurt');
+    await page.getByRole('searchbox', { name: 'Buscar alimento' }).fill('iogurte natural desnatado');
     await main(page).locator('a[href$="/foods/usda-2647437"]').click();
-    await expect(page.getByRole('heading', { level: 1, name: 'Yogurt, plain, nonfat' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Iogurte, natural, desnatado' })).toBeVisible();
     await expect(main(page)).toContainText(MILK_WARNING);
     await page.getByRole('button', { name: 'Adicionar ao catálogo da família' }).click();
     await expect(page.getByText('Da família (1)')).toBeVisible();
-    await main(page).getByRole('link', { name: /^Yogurt, plain, nonfat / }).first().click();
+    await main(page).getByRole('link', { name: /^Iogurte, natural, desnatado / }).first().click();
     await expect(main(page)).toContainText(`cadastrado por ${NAME}`);
     await expect(main(page)).toContainText('Contém leite');
     await expect(main(page)).toContainText(/Calorias\s*50 kcal/);
@@ -109,6 +108,25 @@ test('[RF-ALI-RESTRICAO-001][RF-ALI-RESTRICAO-002][RF-ALI-RESTRICAO-005][RF-ALI-
     await expect(main(page)).not.toContainText('atenção à');
   });
 
+  await test.step('marcar Trigo e Ovo depois de cadastrar: o alimento guarda os dois (RESTRICAO-006 C01)', async () => {
+    const openAllergens = async () => {
+      await page.getByRole('button', { name: 'Mais ações' }).click();
+      await page.getByRole('dialog').getByRole('button', { name: 'Alérgenos e dietas' }).click();
+      await expect(page.getByRole('heading', { level: 1, name: 'Alérgenos e dietas' })).toBeVisible();
+    };
+    await openAllergens();
+    for (const name of ['Trigo', 'Ovo']) await page.getByRole('checkbox', { name, exact: true }).check();
+    await page.getByRole('button', { name: 'Salvar' }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Alérgenos e dietas salvos.' })).toBeVisible();
+    await expect(main(page)).not.toContainText('Alérgenos não informados');
+    for (const text of [/Contém trigo/i, /Contém ovo/i]) await expect(main(page)).toContainText(text);
+    // Read again from the service, not from what the screen kept.
+    await page.reload();
+    await openAllergens();
+    for (const name of ['Trigo', 'Ovo']) await expect(page.getByRole('checkbox', { name, exact: true })).toBeChecked();
+    await expect(page.getByRole('checkbox', { name: 'Leite', exact: true })).not.toBeChecked();
+  });
+
   await test.step('receita com o iogurte avisa com o ingrediente e o membro (RESTRICAO-005 C02)', async () => {
     await nav(page).getByRole('link', { name: 'Receitas' }).click();
     await main(page).getByRole('button', { name: /^(Adicionar|Criar receita)$/ }).click();
@@ -116,8 +134,8 @@ test('[RF-ALI-RESTRICAO-001][RF-ALI-RESTRICAO-002][RF-ALI-RESTRICAO-005][RF-ALI-
     await page.getByRole('checkbox', { name: 'Lanches' }).check();
     await page.getByLabel('Rende (porções)').fill('2');
     await page.getByRole('button', { name: 'Adicionar ingrediente' }).click();
-    await page.getByRole('searchbox', { name: 'Buscar alimento' }).fill('yogurt');
-    await page.getByRole('button', { name: /^Yogurt, plain, nonfat Da família/ }).first().click();
+    await page.getByRole('searchbox', { name: 'Buscar alimento' }).fill('iogurte natural desnatado');
+    await page.getByRole('button', { name: /^Iogurte, natural, desnatado Da família/ }).first().click();
     await page.getByLabel('Quanto?').fill('200');
     await page.getByRole('button', { name: 'Adicionar', exact: true }).click();
     await page.getByRole('button', { name: 'Salvar receita' }).click();
@@ -125,6 +143,6 @@ test('[RF-ALI-RESTRICAO-001][RF-ALI-RESTRICAO-002][RF-ALI-RESTRICAO-005][RF-ALI-
     await nav(page).getByRole('link', { name: 'Receitas' }).click();
     await main(page).getByRole('link', { name: /^Vitamina de iogurte / }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Vitamina de iogurte' })).toBeVisible();
-    await expect(main(page)).toContainText(`Contém leite (yogurt, plain, nonfat): atenção à intolerância à lactose de ${NAME}.`);
+    await expect(main(page)).toContainText(`Contém leite (iogurte, natural, desnatado): atenção à intolerância à lactose de ${NAME}.`);
   });
 });

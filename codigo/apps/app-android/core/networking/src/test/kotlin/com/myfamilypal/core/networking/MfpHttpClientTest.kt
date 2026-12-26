@@ -186,4 +186,28 @@ class MfpHttpClientTest {
 
         assertEquals(MfpResult.Failure(MfpError.Server(status = 500)), result)
     }
+
+    private suspend fun refusedWith(status: HttpStatusCode, code: String): Pair<FakeSessionProvider, MfpError> {
+        val session = FakeSessionProvider()
+        val api = ApiClient(MfpHttpClient.create(config, session, MockEngine { respond("""{"title":"Refused","code":"$code"}""", status, problemJson) }))
+        val result = api.query<ListFamilyMembersResponse>(FamilyContracts.listFamilyMembersPath)
+        return session to assertIs<MfpResult.Failure>(result).error
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-012) C01-C03 the blocked refusal of any service, for the account or the family, ends the session as blocked`() = runTest {
+        val (session, error) = refusedWith(HttpStatusCode.Forbidden, "account-blocked")
+        assertTrue(session.blocked.value)
+        assertNull(session.session.value)
+        assertEquals(MfpError.Forbidden("account-blocked"), error)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-012) C07 any other refusal keeps the session and reaches the screen`() = runTest {
+        for ((status, code) in listOf(HttpStatusCode.Forbidden to "not-family-admin", HttpStatusCode.Conflict to "account-blocked", HttpStatusCode.NotFound to "not-found")) {
+            val (session, _) = refusedWith(status, code)
+            assertEquals(false, session.blocked.value, "$status $code")
+            assertNotNull(session.session.value, "$status $code")
+        }
+    }
 }

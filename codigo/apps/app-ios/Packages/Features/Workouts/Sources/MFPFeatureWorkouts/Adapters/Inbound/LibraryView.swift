@@ -12,6 +12,7 @@ public struct LibraryView: View {
     @State private var draft = Draft()
     /// Na troca (r09): a escolha marcada no rádio; sem toque, a primeira sugestão. "Trocar" no dock confirma.
     @State private var swapChoice: String?
+    @State private var snackbar = MfpSnackbarCenter()
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     /// Rascunho do personalizado: até 3 músculos principais (RF-SAU-EXERCICIO-003); começa com Glúteos e Quadríceps, como
@@ -38,6 +39,7 @@ public struct LibraryView: View {
         if let item = swapItem, let s = swapping, let w = training?.data?.day(at: s.position)?.workout {
             return T.healthJoinDot(item.exercise.name(Fmt.language), w.name)
         }
+        if case .newWorkout(let draft) = model.purpose { return draft.name }
         return T.healthOverlineWorkouts
     }
 
@@ -64,6 +66,7 @@ public struct LibraryView: View {
             .safeAreaInset(edge: .bottom, spacing: 0) { dock }
         }
         .background(MfpColor.bgApp)
+        .overlay(alignment: .bottom) { Color.clear.mfpSnackbar(snackbar).padding(.bottom, 88).allowsHitTesting(snackbar.current != nil) }
         .task { await model.refresh() }
     }
 
@@ -290,6 +293,12 @@ public struct LibraryView: View {
 
     // MARK: Dock
 
+    /// Adiciona os escolhidos e sai; quando falha, nada entrou no treino e a escolha fica para tentar de novo.
+    private func adding(_ add: @escaping (TrainingModel) async -> Bool) {
+        guard let training else { return }
+        Task { if await add(training) { onDone() } else { snackbar.show(MfpSnackbarMessage(T.commonNetwork, error: true)) } }
+    }
+
     @ViewBuilder private var dock: some View {
         if model.creating {
             MfpActionDock {
@@ -303,7 +312,7 @@ public struct LibraryView: View {
         } else if case .addToDay(let position) = model.purpose, !model.selected.isEmpty {
             MfpActionDock {
                 MfpButton(T.exercisesAddCountToDay(model.selected.count, T.workoutsDayN(position + 1)), large: true) {
-                    Task { if let training, await model.addSelected(to: training) { onDone() } }
+                    adding { await model.addSelected(to: $0) }
                 }
             }
         } else if let s = swapping, let training, let id = currentSwapChoice, let e = rows.first(where: { $0.id == id }) {
@@ -312,8 +321,13 @@ public struct LibraryView: View {
             }
         } else if case .newWorkout = model.purpose, !model.selected.isEmpty {
             MfpActionDock {
-                MfpButton(T.exercisesAddCount(model.selected.count), large: true) {
-                    Task { if let training, await model.createWorkout(in: training) { onDone() } }
+                VStack(alignment: .leading, spacing: MfpSpace.s2) {
+                    if let failure = model.createFailure {
+                        MfpFieldMessage(failure == .placeRefused ? T.workoutsPlaceRefused : T.workoutsSaveFailed, error: true)
+                    }
+                    MfpButton(T.exercisesAddCount(model.selected.count), busy: model.savingWorkout, large: true) {
+                        Task { if let training, await model.createWorkout(in: training) { onDone() } }
+                    }
                 }
             }
         } else if case .addToSession = model.purpose, !model.selected.isEmpty {
