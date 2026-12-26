@@ -291,6 +291,14 @@ Cenário: Mudar o superset na sessão
 Cenário: Ver o detalhe do exercício
   Quando o usuário toca no nome do exercício
   Então vê o detalhe com músculos e passos, os relógios continuam e "voltar" cai na mesma série
+
+Cenário: Trocar com séries já feitas
+  Dado que o usuário fez 1 de 3 séries do "Abdominal supra", que é por repetições
+  Quando escolhe "Trocar" e escolhe "Prancha", que é por tempo
+  Então o "Abdominal supra" fica na sessão com a série feita
+  E a "Prancha" entra logo depois, com as 2 séries que faltam e o alvo em segundos
+  E vale o mesmo quando os dois exercícios são por repetições, ou os dois por tempo
+  E, sem nenhuma série feita, a "Prancha" só toma o lugar do "Abdominal supra"
 ```
 
 **Casos de teste**
@@ -305,6 +313,7 @@ Cenário: Ver o detalhe do exercício
 | C06 Exercício com registro e não concluído | and, ios, web | and, ios, web | and, ios, web | and, ios, web |
 | C07 Mudar o superset na sessão | and, ios, web | and, ios, web | and, ios, web | and, ios, web |
 | C08 Ver o detalhe do exercício | — | and, ios, web | — | and, ios, web |
+| C09 Trocar com séries já feitas | and, ios, web | and, ios, web | — | and, ios, web |
 
 ### RF-SAU-EXECUCAO-006 — Anotações da sessão
 
