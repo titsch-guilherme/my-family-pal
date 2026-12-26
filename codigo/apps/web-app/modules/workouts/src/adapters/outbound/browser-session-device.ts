@@ -57,6 +57,8 @@ export function createBrowserSessionDevice(): SessionDevice {
     },
     restComplete(kind) {
       if (sound) playRestSound(kind, 'final');
+      // With the sound off, the phone only vibrates (RF-SAU-EXECUCAO-014 C04). Browsers without vibration ignore it.
+      globalThis.navigator?.vibrate?.(300);
     },
     prefersReducedMotion: () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches,
   };

@@ -7,6 +7,7 @@ export interface FakeSessionDevice extends SessionDevice {
   pulses: number;
   /** The sound of each pulse and final tone, in order (`classic:pulse`, `low:final`). */
   readonly sounds: string[];
+  vibrations: number;
   permission: NoticePermission;
   asked: boolean;
   reducedMotion: boolean;
@@ -18,6 +19,7 @@ export function createFakeSessionDevice(permission: NoticePermission = 'default'
     notices: [],
     pulses: 0,
     sounds: [],
+    vibrations: 0,
     permission,
     asked: false,
     reducedMotion: false,
@@ -38,6 +40,7 @@ export function createFakeSessionDevice(permission: NoticePermission = 'default'
       device.sounds.push(`${sound}:pulse`);
     },
     restComplete(sound: RestSoundKind) {
+      device.vibrations++;
       if (device.sound) device.sounds.push(`${sound}:final`);
     },
     soundOn: () => device.sound,

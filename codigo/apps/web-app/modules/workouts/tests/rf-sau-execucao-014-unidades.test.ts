@@ -25,8 +25,10 @@ describe('RF-SAU-EXECUCAO-014 (unitário)', () => {
     expect(device.soundOn()).toBe(false);
   });
 
-  it('[RF-SAU-EXECUCAO-014] C04 Som desligado na execução: no navegador, ligado toca o som pedido e desligado nada toca', () => {
+  it('[RF-SAU-EXECUCAO-014] C04 Som desligado na execução: no navegador, ligado toca o som pedido, desligado nada toca, e o fim vibra nos dois', () => {
     const tones: number[] = [];
+    const vibrate = vi.fn();
+    vi.stubGlobal('navigator', { vibrate });
     const param = () => ({ value: 0, setValueAtTime: () => undefined, exponentialRampToValueAtTime: () => undefined });
     vi.stubGlobal('AudioContext', class {
       currentTime = 0;
@@ -47,6 +49,7 @@ describe('RF-SAU-EXECUCAO-014 (unitário)', () => {
       device.pulse('low');
       device.restComplete('low');
       expect(tones).toHaveLength(2);
+      expect(vibrate).toHaveBeenCalledTimes(2);
     } finally {
       vi.unstubAllGlobals();
     }

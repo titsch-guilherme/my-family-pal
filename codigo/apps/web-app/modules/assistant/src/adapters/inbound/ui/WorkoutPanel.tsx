@@ -76,7 +76,7 @@ function OpenPanel({ coach, workout, values, ending, online, typing, onExpand, o
   useEffect(() => {
     if (!rest || rest.pausedLeftMs !== undefined) return;
     if (left === 0) {
-      device.vibrate();
+      device.restComplete();
       coach.endRest();
     } else if (left <= PULSES && pulsed.current !== left) {
       device.pulse();

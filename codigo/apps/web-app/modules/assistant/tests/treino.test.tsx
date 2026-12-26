@@ -252,7 +252,7 @@ describe('the rest', () => {
     const { device } = await train();
     await touch('Registrar série');
     await wait(device, 90);
-    expect([device.pulses, device.vibrations]).toEqual([3, 1]);
+    expect([device.pulses, device.restEnds]).toEqual([3, 1]);
     expect(button('Registrar série')).toBeTruthy();
   });
 });
