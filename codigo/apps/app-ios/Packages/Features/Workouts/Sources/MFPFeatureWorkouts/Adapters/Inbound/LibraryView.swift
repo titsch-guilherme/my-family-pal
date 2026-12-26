@@ -168,6 +168,7 @@ public struct LibraryView: View {
             }
             .padding(.top, MfpSpace.s4)
             .padding(.horizontal, MfpSpace.s5)
+            .padding(.bottom, MfpSpace.s2)
         }
     }
 
@@ -175,6 +176,8 @@ public struct LibraryView: View {
         VStack(alignment: .leading, spacing: MfpSpace.s2) {
             Text(title).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
             ChipFlow(spacing: MfpSpace.s2) { chips() }.padding(.bottom, 2)
+                // The 1.5 border makes each chip up to 1 pt wider than in the prototype: four of them would not fit in a row.
+                .padding(.trailing, -MfpSpace.s1)
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel(label)
         }
