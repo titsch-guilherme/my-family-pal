@@ -362,7 +362,7 @@ public struct ProgressDetailView: View {
         }
     }
 
-    private func entryMeta(_ e: ProgressEntry, _ d: MemberHealth) -> String {
+    func entryMeta(_ e: ProgressEntry, _ d: MemberHealth) -> String {
         var parts = [e.date == d.today ? T.progressToday(GFmt.day(e.date)) : GFmt.day(e.date)]
         if e.isGoalInitial {
             parts.append(model.history.count > 1 ? T.progressGoalStart : T.progressStartValueLower)

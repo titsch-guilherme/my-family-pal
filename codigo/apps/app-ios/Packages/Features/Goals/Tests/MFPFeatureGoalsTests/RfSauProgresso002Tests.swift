@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 import Testing
 @testable import MFPFeatureGoals
 @testable import MFPFeatureGoalsFakes
@@ -33,6 +34,27 @@ private func weight(_ value: Double?, _ date: Day = World.today, note: String = 
         #expect(listed[1].createdBy == g.marina)
         #expect(listed[3].note == "depois do feriado")
         #expect(listed.last?.isGoalInitial == true)
+    }
+
+    @Test("[RF-SAU-PROGRESSO-002] C02 quem registrou: a equipe pelo nome, e nada de quem saiu da família") @MainActor
+    func whoRecorded() async throws {
+        T.portuguese = true
+        let w = World()
+        let data = try await w.load()
+        let goal = try #require(data.goal(g.weightGoal))
+        let base = try #require(data.history(of: goal).first { !$0.isGoalInitial })
+        let view = ProgressDetailView(model: ProgressModel(useCases: w.useCases, session: GoalsSession(), subject: .goal(g.weightGoal)),
+                                      sectionNav: AnyView(EmptyView()))
+        func meta(_ author: String) -> String {
+            view.entryMeta(ProgressEntry(entryId: "e", memberId: base.memberId, measure: base.measure, value: base.value, unit: base.unit,
+                                         date: base.date, note: nil, source: base.source, assessmentId: nil, initialOfGoalId: nil,
+                                         createdBy: author, createdAt: base.createdAt), data)
+        }
+        #expect(meta(g.marina).hasSuffix("registrado por Marina"))
+        #expect(meta(MemberHealth.teamAuthor).hasSuffix("registrado por Equipe My Family Pal"))
+        // Before, this line ended in "registrado por " with no name.
+        #expect(!meta("m-saiu").contains("registrado por") && !meta("m-saiu").contains("m-saiu"))
+        #expect(!meta(g.guilherme).contains("registrado por"))
     }
 
     @Test("[RF-SAU-PROGRESSO-002] C03 Poucos dados") func fewData() async throws {
