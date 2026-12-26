@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-PROGRESSO-008
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-17
+atualizado: 2026-12-25
 ---
 
 # Validação — RF-SAU-PROGRESSO-008 Gordura corporal estimada pelas dobras
@@ -28,9 +28,9 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-SAU-PROGRESSO-010` | `8c4410a91105cbbf` | E3 | — |
 | RN | `RN-SAU-PROGRESSO-011` | `8c0ea96abfe8a4c8` | E3 | — |
 | Contrato | `codigo/contratos/health/events/BodyAssessmentRecorded.v1.json` | `39a1a95a1525c1fc` | E2 | — |
-| Contrato | `codigo/contratos/health/queries/ListBodyAssessments.v1.json` | `2f1e69fa93017c72` | E2 | — |
+| Contrato | `codigo/contratos/health/queries/ListBodyAssessments.v1.json` | `cdef55538c246456` | E16 | and, sau, web |
 | Contrato | `codigo/contratos/health/commands/RecordBodyAssessment.v1.json` | `5cb28cdfcd3a8242` | E3 | — |
-| Tela | `saude-e-exercicios/AvaliacaoCorporal` | `87f0e6b7ee8e94ba` | E3 | — |
+| Tela | `saude-e-exercicios/AvaliacaoCorporal` | `4de3104e8222ea8f` | E16 | and, web |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E4 | — |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
 | Componente | `Button` | `14619664fcc3d575` | E2 | — |
@@ -38,7 +38,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
 | Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
 | Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E6 | ios |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E16 | — |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 | — |
 | Componente | `TabBar` | `09a5d97222cbf08e` | E2 | — |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
@@ -58,12 +58,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Sempre estimado | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E4 | passou |
 | C04 Sempre estimado | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso008Test.kt` | Local (JVM, Gradle) | E15 | passou |
 | C04 Sempre estimado | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-008.test.tsx` | Local (Vitest) | E15 | passou |
-| C01 Estimativa a partir de 3 dobras | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso008Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C03 Dependente | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso008Tests.swift` | Local (swift test, macOS) | E4 | passou |
-| C04 Sempre estimado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso008Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C01 Estimativa a partir de 3 dobras | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso008Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C03 Dependente | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso008Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C04 Sempre estimado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso008Tests.swift` | Local (swift test, macOS) | E16 | passou |
 | C02 Falta sexo ou data de nascimento | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E4 | passou |
 | C02 Falta sexo ou data de nascimento | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso008Test.kt` | Local (JVM, Gradle) | E15 | passou |
-| C02 Falta sexo ou data de nascimento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso008Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C02 Falta sexo ou data de nascimento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso008Tests.swift` | Local (swift test, macOS) | E16 | passou |
 | C02 Falta sexo ou data de nascimento | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-008.test.tsx` | Local (Vitest) | E15 | passou |
 | C03 Perfil de saúde já preenchido | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/health-profile.test.ts` | Local (Vitest) | E4 | passou |
 | C03 Perfil de saúde já preenchido | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso008Test.kt` | Local (JVM, Gradle) | E15 | passou |
@@ -72,8 +72,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Sempre estimado | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso008ScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
 | C02 Falta sexo ou data de nascimento | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso008ScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
 | C03 Perfil de saúde já preenchido | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso008ScreenTest.kt` | Local (JVM, Gradle) | E15 | passou |
-| C03 Perfil de saúde já preenchido | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso008Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C03 Perfil de saúde já preenchido | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso008Tests.swift` | Local (swift test, macOS) | E16 | passou |
 | C03 Perfil de saúde já preenchido | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-008.test.tsx` | Local (Vitest) | E15 | passou |
+| C01 Estimativa a partir de 3 dobras | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso007ScreenTests.swift` | Local (swift test, macOS) | E16 | passou |
+| C02 Falta sexo ou data de nascimento | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso007ScreenTests.swift` | Local (swift test, macOS) | E16 | passou |
+| C03 Perfil de saúde já preenchido | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso007ScreenTests.swift` | Local (swift test, macOS) | E16 | passou |
+| C03 Dependente | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso007ScreenTests.swift` | Local (swift test, macOS) | E16 | passou |
+| C04 Sempre estimado | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso007ScreenTests.swift` | Local (swift test, macOS) | E16 | passou |
 
 ## 2. Execuções
 
@@ -96,6 +101,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E13 | 2026-12-17 | `ee0a1db28` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#317 (testes de tela de Objetivos e Medidas) |
 | E14 | 2026-12-18 | `d47c12ac3` | Local macOS: JVM (Gradle) e Vitest/Chromium | passou | PR titsch-guilherme/my-family-pal#317: app-android unit-jvm 743, web-app goals 104, workouts 248, ui-web 88 |
 | E15 | 2026-12-18 | `7f6c61bf0` | Local macOS: JVM (Gradle) e Vitest | passou | PR titsch-guilherme/my-family-pal#317: depois da main com o Card novo; app-android unit-jvm 743, web-app goals 104, ui-web 88 |
+| E16 | 2026-12-25 | `63de1dbab` | Local macOS: swift test e xcodebuild (simulador) | passou | PR titsch-guilherme/my-family-pal#821: app-ios goals 164, core 134, snapshots 92; 312 capturas da tela refeitas e comparadas com o protótipo |
 
 ## 3. RNF verificados junto
 
@@ -113,6 +119,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V3 | 2026-12-16 | Componente `ActionDock` 8b6041c4→d67f7589 | C01, C02, C03, C04 | — | E4 |
 | V4 | 2026-12-17 | só web: Componente `NavigationRail` 4feab192→6018bfc4 | C01, C02, C03, C04 | — | E5 |
 | V5 | 2026-12-17 | só and: Componente `NavigationRail` falta em and, ios | C01, C02, C03, C04 | — | E6 |
+| V6 | 2026-12-25 | só ios: Contrato `codigo/contratos/health/queries/ListBodyAssessments.v1.json` 2f1e69fa→cdef5553; Tela `saude-e-exercicios/AvaliacaoCorporal` 87f0e6b7→4de3104e; Componente `NavigationRail` falta em ios | C01, C02, C03, C04 | — | E16 |
 
 ## 5. Critérios retirados
 

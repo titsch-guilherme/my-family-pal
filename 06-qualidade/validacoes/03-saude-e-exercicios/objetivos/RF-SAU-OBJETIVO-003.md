@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-OBJETIVO-003
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-18
+atualizado: 2026-12-25
 ---
 
 # Validação — RF-SAU-OBJETIVO-003 Ver andamento do objetivo
@@ -17,35 +17,35 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por |
-|---|---|---|---|
-| RF | `RF-SAU-OBJETIVO-003` | `9836837c14833f03` | E2 |
-| Cenário | `Andamento` | `fad28ff826bf5a76` | E2 |
-| Cenário | `Alvo ultrapassado` | `7ee2773531c256a8` | E2 |
-| Cenário | `Prazo` | `873627fa728f4b2b` | E2 |
-| RN | `RN-SAU-OBJETIVO-003` | `554f7e1a8721ad61` | E2 |
-| RN | `RN-SAU-OBJETIVO-004` | `ad619b8a4951cfff` | E2 |
-| Contrato | `codigo/contratos/health/queries/GetGoal.v1.json` | `1e0768c38eb09c6e` | E2 |
-| Contrato | `codigo/contratos/health/queries/ListGoals.v1.json` | `b97dc54f31f3ebf6` | E2 |
-| Tela | `saude-e-exercicios/Progresso` | `6f0f86d0aa9e5b2d` | E2 |
-| Componente | `ActionDock` | `d67f7589857e9fd0` | E3 |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
-| Componente | `Button` | `14619664fcc3d575` | E2 |
-| Componente | `Card` | `45548f5420e11dbb` | E15 |
-| Componente | `Chip` | `e8dd6477845bc4e8` | E2 |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E15 |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 |
-| Componente | `ProgressChart` | `ef28c8f9dbbe13b6` | E2 |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
-| Componente | `Sheet` | `3bc0c698c67722db` | E3 |
-| Componente | `Snackbar` | `40edabe787a2d1cc` | E2 |
-| Componente | `StatGroup` | `cc5cce7564c42049` | E2 |
-| Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
+| Tipo | Artefato | Hash | Validado por | Falta revalidar |
+|---|---|---|---|---|
+| RF | `RF-SAU-OBJETIVO-003` | `9836837c14833f03` | E2 | — |
+| Cenário | `Andamento` | `fad28ff826bf5a76` | E2 | — |
+| Cenário | `Alvo ultrapassado` | `7ee2773531c256a8` | E2 | — |
+| Cenário | `Prazo` | `873627fa728f4b2b` | E2 | — |
+| RN | `RN-SAU-OBJETIVO-003` | `554f7e1a8721ad61` | E2 | — |
+| RN | `RN-SAU-OBJETIVO-004` | `ad619b8a4951cfff` | E2 | — |
+| Contrato | `codigo/contratos/health/queries/GetGoal.v1.json` | `e1bc598566c60c7a` | E16 | and, sau, web |
+| Contrato | `codigo/contratos/health/queries/ListGoals.v1.json` | `7c6b4a384870e2a9` | E16 | and, sau, web |
+| Tela | `saude-e-exercicios/Progresso` | `9f43ec4e93a66890` | E16 | and, web |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E3 | — |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
+| Componente | `Button` | `14619664fcc3d575` | E2 | — |
+| Componente | `Card` | `45548f5420e11dbb` | E15 | — |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E16 | and, web |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E15 | — |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 | — |
+| Componente | `ProgressChart` | `ef28c8f9dbbe13b6` | E2 | — |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 | — |
+| Componente | `Sheet` | `3bc0c698c67722db` | E3 | — |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E16 | and, web |
+| Componente | `StatGroup` | `cc5cce7564c42049` | E2 | — |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E2 | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
 
 ## 1. Critérios de aceite → testes
 
@@ -65,12 +65,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Alvo ultrapassado | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo003ScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
 | C03 Prazo | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo003ScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
 | C03 Prazo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-003.test.tsx` | Local (Vitest) | E14 | passou |
-| C01 Andamento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo003Tests.swift` | Local (swift test, macOS) | E15 | passou |
-| C01 Andamento | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsModelsTests.swift` | Local (xcodebuild, simulador) | E15 | passou |
-| C02 Alvo ultrapassado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo003Tests.swift` | Local (swift test, macOS) | E15 | passou |
-| C02 Alvo ultrapassado | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsModelsTests.swift` | Local (xcodebuild, simulador) | E15 | passou |
-| C03 Prazo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo003Tests.swift` | Local (swift test, macOS) | E15 | passou |
-| C03 Prazo | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsModelsTests.swift` | Local (xcodebuild, simulador) | E15 | passou |
+| C01 Andamento | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo003Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C01 Andamento | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsModelsTests.swift` | Local (swift test, macOS) | E16 | passou |
+| C02 Alvo ultrapassado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo003Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C02 Alvo ultrapassado | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsModelsTests.swift` | Local (swift test, macOS) | E16 | passou |
+| C03 Prazo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo003Tests.swift` | Local (swift test, macOS) | E16 | passou |
+| C03 Prazo | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsModelsTests.swift` | Local (swift test, macOS) | E16 | passou |
+| C01 Andamento | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E16 | passou |
+| C02 Alvo ultrapassado | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E16 | passou |
+| C03 Prazo | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E16 | passou |
 
 ## 2. Execuções
 
@@ -93,6 +96,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E13 | 2026-12-18 | `d47c12ac3` | Local macOS: JVM (Gradle) e Vitest/Chromium | passou | PR titsch-guilherme/my-family-pal#317: app-android unit-jvm 743, web-app goals 104, workouts 248, ui-web 88 |
 | E14 | 2026-12-18 | `7f6c61bf0` | Local macOS: JVM (Gradle) e Vitest | passou | PR titsch-guilherme/my-family-pal#317: depois da main com o Card novo; app-android unit-jvm 743, web-app goals 104, ui-web 88 |
 | E15 | 2026-12-18 | `c4272c198` | Local macOS: swift test e xcodebuild (simulador), Maestro contra dev | passou | PR titsch-guilherme/my-family-pal#322: app-ios goals 99, snapshots 86, maestro 3; jornadas 03 do iPhone 3/3 contra dev (valor atual do objetivo lido do último registro) |
+| E16 | 2026-12-25 | `63de1dbab` | Local macOS: swift test e xcodebuild (simulador) | passou | PR titsch-guilherme/my-family-pal#821: app-ios goals 164, core 134, snapshots 92; 312 capturas da tela refeitas e comparadas com o protótipo |
 
 ## 3. RNF verificados junto
 
@@ -111,6 +115,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V4 | 2026-12-17 | só and: Componente `NavigationRail` falta em and, ios | C01, C02, C03 | — | E5 |
 | V5 | 2026-12-18 | só and, web: Componente `Card` b0220584→45548f54; Componente `NavigationRail` falta em ios | C01, C02, C03 | — | E14 |
 | V6 | 2026-12-18 | só ios: Componente `Card` falta em ios; Componente `NavigationRail` falta em ios | C01, C02, C03 | — | E15 |
+| V7 | 2026-12-25 | só ios: Contrato `codigo/contratos/health/queries/GetGoal.v1.json` 1e0768c3→e1bc5985; Contrato `codigo/contratos/health/queries/ListGoals.v1.json` b97dc54f→7c6b4a38; Tela `saude-e-exercicios/Progresso` 6f0f86d0→9f43ec4e; Componente `Chip` e8dd6477→7b4bc821; Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03 | — | E16 |
 
 ## 5. Critérios retirados
 
