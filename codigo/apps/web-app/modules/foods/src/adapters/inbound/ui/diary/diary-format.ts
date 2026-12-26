@@ -45,8 +45,12 @@ function plural(name: string): string {
   // "colher de sopa" → "colheres de sopa" (prototype AdicionarAlimento: "3 colheres de sopa · 30 g").
   const [first, ...rest] = name.split(' ');
   if (first && rest[0] === 'de' && lang() === 'pt-BR') return [plural(first), ...rest].join(' ');
+  // The fluid ounce is the compound measure of the catalog without "de": "2 onças fluidas", "2 fluid ounces" (DIV-2033).
+  if (first && rest[0] === 'fluida') return `${plural(first)} fluidas`;
+  if (first && rest[0] === 'ounce') return `${first} ounces`;
   if (rest.length > 0) return name;
-  if (lang() === 'en-US') return /s$/.test(name) ? name : `${name}s`;
+  // A size is an adjective in English: "2 large", as in the shopping list.
+  if (lang() === 'en-US') return /s$|^(small|medium|large|custom)$/.test(name) ? name : `${name}s`;
   if (/ão$/.test(name)) return name.replace(/ão$/, 'ões');
   if (/[rzs]$/.test(name)) return /s$/.test(name) ? name : `${name}es`;
   if (/l$/.test(name)) return name.replace(/l$/, 'is');

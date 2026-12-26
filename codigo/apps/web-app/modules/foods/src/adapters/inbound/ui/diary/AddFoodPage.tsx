@@ -35,7 +35,7 @@ import { FactsPanel, isBranded, restrictionOf, sourceLine } from '../food-view.t
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
 import { foodMacros, foodMeta } from '../FoodsListPage.tsx';
-import { allergenName, amount, restrictionName, categoryName, grams, joinNames, lower, measureName, nutrientName, nutrientUnit, fieldQuantity, num, percent } from '../format.ts';
+import { allergenName, amount, restrictionName, categoryName, grams, joinNames, lower, nutrientName, nutrientUnit, fieldQuantity, num, percent } from '../format.ts';
 import { BarcodeIcon, barcodeLink } from '../BarcodePage.tsx';
 import { BoltIcon, PlusIcon as ChipPlusIcon, SearchIcon, WARNING_PATH } from '../icons.tsx';
 import { t } from '../texts.ts';
@@ -629,7 +629,7 @@ function HowMuchScreen(props: {
   const amountLine = plain
     ? amount(q ?? 0, plain)
     : measure
-      ? t.foods.measureWithAmount(t.foods.measureLine(num(q ?? 0, 2), measureName(measure)), amount(measure.baseAmount * (q ?? 0), unit))
+      ? t.foods.measureWithAmount(t.foods.measureLine(num(q ?? 0, 2), measureLabel(measure.name ?? measure.kind, q ?? 0)), amount(measure.baseAmount * (q ?? 0), unit))
       : t.foods.measureLine(num(q ?? item.quantity, 2), measureLabel(item.measureName, q ?? item.quantity));
   const split = food.data && hasSplit(food.data.split) ? food.data.split : calorieSplit(values);
   // A family recipe with a restriction of the member says it in its line, as the prototype (receita); a food warns in a banner.

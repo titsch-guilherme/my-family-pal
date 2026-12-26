@@ -66,8 +66,11 @@ export function foodPortion({ quantity, measureName }: FoodServing): string {
     return `${num(shownFood(quantity, food, base), food === 'us' ? 1 : 2)} ${unit}`;
   }
   // A measure of the food has its own name; a kind or a universal one comes as an id, in the language of the app.
-  const known = [...MEASURE_KINDS, ...UNIVERSAL_MEASURES].some((m) => m.id === measureName);
-  return `${num(quantity)} ${known ? nameIn([...MEASURE_KINDS, ...UNIVERSAL_MEASURES], measureName).toLocaleLowerCase(lang()) : measureName}`;
+  // A name the family made up stays as written; the rest takes the plural, as in the diary (DIV-2034).
+  const measures = [...MEASURE_KINDS, ...UNIVERSAL_MEASURES].map((m) => ({ id: m.id as string, name: m[lang()].toLocaleLowerCase(lang()) }));
+  const name = measures.find((m) => m.id === measureName)?.name ?? measureName;
+  const many = new Intl.PluralRules(lang()).select(quantity) !== 'one' && measures.some((m) => m.name === name.toLocaleLowerCase(lang()));
+  return `${num(quantity)} ${many ? plural(name) : name}`;
 }
 
 const foodSystem = () => effectiveUnits(getMemberPreferences().preferences.units?.value ?? null, lang()).food;
@@ -100,8 +103,12 @@ export function ownAmounts(ingredients: ReadonlyArray<FlexibleIngredient>, membe
 
 /** Plural of a measure in the UI language ("grande" → "grandes", "porção" → "porções"); sizes and compound names stay as they are in en-US. */
 function plural(name: string): string {
-  if (name.includes(' ') || /s$/.test(name)) return name;
-  if (lang() === 'en-US') return /^(small|medium|large|custom)$/.test(name) ? name : `${name}s`;
+  const [first = '', ...rest] = name.split(' ');
+  if (lang() === 'en-US') return /^(small|medium|large|custom)$|s$/.test(name) || (rest.length > 0 && !/^(fluid ounce|standard serving)$/.test(name)) ? name : `${name}s`;
+  // "colheres de sopa", "porções padrão": the first word takes the plural; in "onças fluidas" the adjective agrees.
+  if (rest[0] === 'de' || rest[0] === 'padrão') return [plural(first), ...rest].join(' ');
+  if (rest[0] === 'fluida') return `${plural(first)} fluidas`;
+  if (rest.length > 0 || /s$/.test(name)) return name;
   if (/ão$/.test(name)) return name.replace(/ão$/, 'ões');
   if (/[rz]$/.test(name)) return `${name}es`;
   return /l$/.test(name) ? name.replace(/l$/, 'is') : `${name}s`;
