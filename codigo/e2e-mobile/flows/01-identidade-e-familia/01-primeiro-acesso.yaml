@@ -33,15 +33,15 @@ onFlowComplete:
     env:
       NOME: "Lia Teste"
 
-# Introdução: Google, orientação de convite, aviso legal e o formulário de teste.
+# Introdução: Google, orientação de convite, aviso legal e o formulário de e-mail e senha do produto.
 - runFlow: ../../subflows/abrir-app.yaml
 - assertVisible: "Tem um convite\\? Abra o link recebido."
 - assertVisible: ".*Termos de Uso.*"
-- assertVisible: "Só para contas de teste neste ambiente."
+- assertVisible: "Entrar com e-mail"
 # Campos vazios: o botão não faz nada (a árvore de acessibilidade não expõe o estado desabilitado no texto do botão).
 - tapOn: "Entrar com e-mail"
 - assertNotVisible: "E-mail ou senha incorretos."
-- assertVisible: "Só para contas de teste neste ambiente."
+- assertVisible: "Entrar com e-mail"
 - takeScreenshot: ${PLAT}-e2e-01-entrada
 
 # Senha errada: uma mensagem só, e o app continua na entrada.

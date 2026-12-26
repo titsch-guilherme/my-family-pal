@@ -64,7 +64,14 @@ name: entrar com a conta de teste
       platform: iOS
     commands:
       - pressKey: Enter
-- tapOn: "Entrar com e-mail"
+# No iOS a tecla de retorno na senha já envia o formulário: o botão só é tocado se ainda estiver à espera.
+- runFlow:
+    when:
+      visible: "Entrar com e-mail"
+    commands:
+      - tapOn:
+          text: "Entrar com e-mail"
+          optional: true
 # iOS: depois de um login aceito o sistema oferece guardar a senha; a oferta cobre a tela seguinte e,
 # com a máquina ocupada, demora mais de 10 s para aparecer.
 - runFlow:
