@@ -178,6 +178,50 @@ enum Fmt {
     }
 }
 
+/// "Como registrar": the type of record and, by time, how it is counted (RN-SAU-EXERCICIO-010).
+public enum LogChoice: CaseIterable, Hashable, Sendable {
+    case weightReps, reps, countdown, stopwatch, distance
+
+    init(_ e: Exercise) {
+        self = switch e.logType {
+        case .weightReps: .weightReps
+        case .reps: .reps
+        case .duration: e.usesStopwatch ? .stopwatch : .countdown
+        case .distanceDuration: .distance
+        }
+    }
+
+    var logType: LogType {
+        switch self {
+        case .weightReps: .weightReps
+        case .reps: .reps
+        case .countdown, .stopwatch: .duration
+        case .distance: .distanceDuration
+        }
+    }
+
+    /// nil outside time.
+    var usesStopwatch: Bool? { logType.hasDuration ? self != .countdown : nil }
+
+    var name: String {
+        switch self {
+        case .weightReps, .reps: MuscleNames.name(logType)
+        case .countdown: T.exercisesLogTypeCountdown
+        case .stopwatch: T.exercisesLogTypeStopwatch
+        case .distance: T.exercisesLogTypeDistance
+        }
+    }
+
+    /// What the choice means, under the field (the times only).
+    var hint: String? {
+        switch self {
+        case .countdown: T.exercisesLogTypeCountdownHint
+        case .stopwatch: T.exercisesLogTypeStopwatchHint
+        default: nil
+        }
+    }
+}
+
 /// Nomes dos grupos musculares, equipamentos e tipos de registro (ART-EXERCICIOS, gerado em BaseExerciseCatalog).
 enum MuscleNames {
     static func name(_ g: MuscleGroup) -> String { BaseExerciseCatalog.muscleNames[g]?(Fmt.language) ?? g.rawValue }

@@ -334,8 +334,9 @@ import UIKit
         return (m, training)
     }
 
-    private func gravarBiblioteca(_ id: String, _ m: LibraryModel, _ t: TrainingModel, swapChoice: String? = nil) async throws {
-        try await Captura.gravar(id) { LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {}, swapChoice: swapChoice) }
+    private func gravarBiblioteca(_ id: String, _ m: LibraryModel, _ t: TrainingModel, swapChoice: String? = nil,
+                                  tamanhos: [Captura.Tamanho] = Captura.Tamanho.allCases) async throws {
+        try await Captura.gravar(id, tamanhos: tamanhos) { LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {}, swapChoice: swapChoice) }
     }
 
     @Test("[RF-SAU-EXERCICIO-001][RF-SAU-TREINO-003] biblioteca-exercicios-lista")
@@ -374,6 +375,19 @@ import UIKit
         try await gravarBiblioteca("biblioteca-exercicios-filtro", m, t)
     }
 
+    @Test("[RF-SAU-EXERCICIO-001] C07 biblioteca-exercicios-filtros")
+    func bibliotecaFiltros() async throws {
+        let w = await World()
+        let (m, t) = await biblioteca(w, .addToDay(position: 2)) { m in
+            m.toggle("one-arm-dumbbell-row"); m.toggle("dumbbell-pullover")
+            await m.toggle(region: .back)
+            await m.toggle(equipment: .dumbbellPair)
+            m.filtersOpen = true
+        }
+        // Compact only, as on the web and Android: the list behind the sheet is empty in the prototype (DIV-2117).
+        try await gravarBiblioteca("biblioteca-exercicios-filtros", m, t, tamanhos: [.compact])
+    }
+
     @Test("[RF-SAU-TREINO-014] biblioteca-exercicios-trocar")
     func bibliotecaTrocar() async throws {
         let w = await World()
@@ -393,9 +407,24 @@ import UIKit
     @Test("[RF-SAU-EXERCICIO-003] biblioteca-exercicios-criar")
     func bibliotecaCriar() async throws {
         let w = await World()
-        let (m, t) = await biblioteca(w, .addToDay(position: 2), query: "Subida no caixote com mochila") { $0.creating = true }
+        let (m, t) = await biblioteca(w, .addToDay(position: 2), query: "Subida no caixote com mochila") {
+            $0.creating = true
+            $0.draft = .init(name: "Subida no caixote com mochila", primary: [.glutes, .quadriceps], log: .weightReps)
+        }
         try await Captura.gravar("biblioteca-exercicios-criar") {
-            LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {}, draftName: "Subida no caixote com mochila")
+            LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {})
+        }
+    }
+
+    @Test("[RF-SAU-EXERCICIO-003] biblioteca-exercicios-criar-tempo")
+    func bibliotecaCriarTempo() async throws {
+        let w = await World()
+        let (m, t) = await biblioteca(w, .addToDay(position: 2), query: "Cadeirinha na parede") {
+            $0.creating = true
+            $0.draft = .init(name: "Cadeirinha na parede", primary: [.glutes, .quadriceps], log: .countdown)
+        }
+        try await Captura.gravar("biblioteca-exercicios-criar-tempo") {
+            LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {})
         }
     }
 

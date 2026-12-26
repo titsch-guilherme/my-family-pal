@@ -7105,8 +7105,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:06"
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:00"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-criar-compact-nativo.png",
@@ -7128,8 +7128,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:07"
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:01"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-criar-expanded-escuro-nativo.png",
@@ -7151,8 +7151,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:08"
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:02"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-criar-expanded-nativo.png",
@@ -7174,8 +7174,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:09"
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:04"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-criar-large-escuro-nativo.png",
@@ -7197,8 +7197,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:11"
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:05"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-criar-large-nativo.png",
@@ -7220,8 +7220,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:12"
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:06"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-criar-medium-escuro-nativo.png",
@@ -7243,8 +7243,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:13"
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:07"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-criar-medium-nativo.png",
@@ -7266,8 +7266,192 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:15"
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:09"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-criar-tempo-compact-escuro-nativo.png",
+      "plataforma": "ios",
+      "roteiro": "biblioteca-exercicios-criar-tempo",
+      "tela": "BibliotecaExercicios",
+      "estado": "criarTempo",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
+      "prototipo_img": "proto-BibliotecaExercicios-criarTempo-compact-dark-ios.png",
+      "diff_img": "diff-ios-biblioteca-exercicios-criar-tempo-compact-escuro-nativo.png",
+      "ssim": 0.9777,
+      "layout": 1,
+      "cor": 0.9868,
+      "conteudo": 0.5724,
+      "aderencia": 0.9862,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:10"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-criar-tempo-compact-nativo.png",
+      "plataforma": "ios",
+      "roteiro": "biblioteca-exercicios-criar-tempo",
+      "tela": "BibliotecaExercicios",
+      "estado": "criarTempo",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
+      "prototipo_img": "proto-BibliotecaExercicios-criarTempo-compact-light-ios.png",
+      "diff_img": "diff-ios-biblioteca-exercicios-criar-tempo-compact-nativo.png",
+      "ssim": 0.9777,
+      "layout": 1,
+      "cor": 0.9948,
+      "conteudo": 0.5616,
+      "aderencia": 0.9878,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:11"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-criar-tempo-expanded-escuro-nativo.png",
+      "plataforma": "ios",
+      "roteiro": "biblioteca-exercicios-criar-tempo",
+      "tela": "BibliotecaExercicios",
+      "estado": "criarTempo",
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
+      "prototipo_img": "proto-BibliotecaExercicios-criarTempo-expanded-dark-ios.png",
+      "diff_img": "diff-ios-biblioteca-exercicios-criar-tempo-expanded-escuro-nativo.png",
+      "ssim": 0.9779,
+      "layout": 1,
+      "cor": 0.9932,
+      "conteudo": 0.3523,
+      "aderencia": 0.9876,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:12"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-criar-tempo-expanded-nativo.png",
+      "plataforma": "ios",
+      "roteiro": "biblioteca-exercicios-criar-tempo",
+      "tela": "BibliotecaExercicios",
+      "estado": "criarTempo",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
+      "prototipo_img": "proto-BibliotecaExercicios-criarTempo-expanded-light-ios.png",
+      "diff_img": "diff-ios-biblioteca-exercicios-criar-tempo-expanded-nativo.png",
+      "ssim": 0.9738,
+      "layout": 1,
+      "cor": 0.997,
+      "conteudo": 0.3213,
+      "aderencia": 0.9863,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:13"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-criar-tempo-large-escuro-nativo.png",
+      "plataforma": "ios",
+      "roteiro": "biblioteca-exercicios-criar-tempo",
+      "tela": "BibliotecaExercicios",
+      "estado": "criarTempo",
+      "tamanho": "large",
+      "tema": "escuro",
+      "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
+      "prototipo_img": "proto-BibliotecaExercicios-criarTempo-large-dark-ios.png",
+      "diff_img": "diff-ios-biblioteca-exercicios-criar-tempo-large-escuro-nativo.png",
+      "ssim": 0.9828,
+      "layout": 1,
+      "cor": 0.993,
+      "conteudo": 0.2511,
+      "aderencia": 0.99,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:15"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-criar-tempo-large-nativo.png",
+      "plataforma": "ios",
+      "roteiro": "biblioteca-exercicios-criar-tempo",
+      "tela": "BibliotecaExercicios",
+      "estado": "criarTempo",
+      "tamanho": "large",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
+      "prototipo_img": "proto-BibliotecaExercicios-criarTempo-large-light-ios.png",
+      "diff_img": "diff-ios-biblioteca-exercicios-criar-tempo-large-nativo.png",
+      "ssim": 0.9799,
+      "layout": 1,
+      "cor": 0.9975,
+      "conteudo": 0.2308,
+      "aderencia": 0.9895,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:16"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-criar-tempo-medium-escuro-nativo.png",
+      "plataforma": "ios",
+      "roteiro": "biblioteca-exercicios-criar-tempo",
+      "tela": "BibliotecaExercicios",
+      "estado": "criarTempo",
+      "tamanho": "medium",
+      "tema": "escuro",
+      "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
+      "prototipo_img": "proto-BibliotecaExercicios-criarTempo-medium-dark-ios.png",
+      "diff_img": "diff-ios-biblioteca-exercicios-criar-tempo-medium-escuro-nativo.png",
+      "ssim": 0.94,
+      "layout": 0.9989,
+      "cor": 0.9912,
+      "conteudo": 0.5129,
+      "aderencia": 0.9679,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:17"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-criar-tempo-medium-nativo.png",
+      "plataforma": "ios",
+      "roteiro": "biblioteca-exercicios-criar-tempo",
+      "tela": "BibliotecaExercicios",
+      "estado": "criarTempo",
+      "tamanho": "medium",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
+      "prototipo_img": "proto-BibliotecaExercicios-criarTempo-medium-light-ios.png",
+      "diff_img": "diff-ios-biblioteca-exercicios-criar-tempo-medium-nativo.png",
+      "ssim": 0.9265,
+      "layout": 1,
+      "cor": 0.9973,
+      "conteudo": 0.4422,
+      "aderencia": 0.9627,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:18"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-detalhe-compact-escuro-nativo.png",
@@ -7289,8 +7473,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:16"
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:20"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-detalhe-compact-nativo.png",
@@ -7321,8 +7505,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:17"
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:21"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-detalhe-expanded-escuro-nativo.png",
@@ -7344,8 +7528,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:19"
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:22"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-detalhe-expanded-nativo.png",
@@ -7367,8 +7551,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:20"
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:24"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-detalhe-large-escuro-nativo.png",
@@ -7399,8 +7583,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:21"
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:25"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-detalhe-large-nativo.png",
@@ -7431,8 +7615,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:23"
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:27"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-detalhe-medium-escuro-nativo.png",
@@ -7479,8 +7663,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:24"
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:28"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-detalhe-medium-nativo.png",
@@ -7519,8 +7703,8 @@
       ],
       "limiar": 0.95,
       "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:25"
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:29"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-filtro-compact-escuro-nativo.png",
@@ -7533,26 +7717,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-filtro-compact-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-filtro-compact-escuro-nativo.png",
-      "ssim": 0.4943,
-      "layout": 0.9747,
-      "cor": 0.9564,
-      "conteudo": 0.8816,
-      "aderencia": 0.7308,
-      "deslocamento": 8,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0432,
-          "x": 0.41,
-          "y": 0.18,
-          "w": 0.533,
-          "h": 0.19
-        }
-      ],
+      "ssim": 0.9624,
+      "layout": 1,
+      "cor": 0.9884,
+      "conteudo": 0.7658,
+      "aderencia": 0.9789,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:27"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:31"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-filtro-compact-nativo.png",
@@ -7565,26 +7740,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-filtro-compact-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-filtro-compact-nativo.png",
-      "ssim": 0.509,
-      "layout": 0.9672,
-      "cor": 0.9912,
-      "conteudo": 0.8626,
-      "aderencia": 0.7429,
-      "deslocamento": 8,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0235,
-          "x": 0.615,
-          "y": 0.275,
-          "w": 0.369,
-          "h": 0.123
-        }
-      ],
+      "ssim": 0.962,
+      "layout": 0.9996,
+      "cor": 0.9957,
+      "conteudo": 0.7402,
+      "aderencia": 0.98,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:28"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:32"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-filtro-expanded-escuro-nativo.png",
@@ -7597,17 +7763,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-filtro-expanded-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-filtro-expanded-escuro-nativo.png",
-      "ssim": 0.6067,
-      "layout": 0.9462,
-      "cor": 0.9753,
-      "conteudo": 0.5745,
-      "aderencia": 0.7823,
-      "deslocamento": 28,
+      "ssim": 0.9427,
+      "layout": 0.9945,
+      "cor": 0.994,
+      "conteudo": 0.5041,
+      "aderencia": 0.9685,
+      "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:29"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:33"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-filtro-expanded-nativo.png",
@@ -7620,17 +7786,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-filtro-expanded-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-filtro-expanded-nativo.png",
-      "ssim": 0.624,
-      "layout": 0.9679,
-      "cor": 0.9874,
-      "conteudo": 0.5015,
-      "aderencia": 0.7999,
-      "deslocamento": 28,
+      "ssim": 0.9392,
+      "layout": 0.9893,
+      "cor": 0.9967,
+      "conteudo": 0.4606,
+      "aderencia": 0.9657,
+      "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:31"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:35"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-filtro-large-escuro-nativo.png",
@@ -7643,17 +7809,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-filtro-large-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-filtro-large-escuro-nativo.png",
-      "ssim": 0.5662,
-      "layout": 0.9437,
-      "cor": 0.9824,
-      "conteudo": 0.4529,
-      "aderencia": 0.7627,
-      "deslocamento": 24,
+      "ssim": 0.9256,
+      "layout": 0.9988,
+      "cor": 0.9929,
+      "conteudo": 0.3969,
+      "aderencia": 0.961,
+      "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:32"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:36"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-filtro-large-nativo.png",
@@ -7666,17 +7832,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-filtro-large-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-filtro-large-nativo.png",
-      "ssim": 0.5743,
-      "layout": 0.9644,
-      "cor": 0.9928,
-      "conteudo": 0.424,
-      "aderencia": 0.775,
-      "deslocamento": 24,
+      "ssim": 0.9195,
+      "layout": 0.9974,
+      "cor": 0.9977,
+      "conteudo": 0.3636,
+      "aderencia": 0.9585,
+      "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:33"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:37"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-filtro-medium-escuro-nativo.png",
@@ -7689,17 +7855,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-filtro-medium-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-filtro-medium-escuro-nativo.png",
-      "ssim": 0.6373,
-      "layout": 0.9711,
-      "cor": 0.9724,
-      "conteudo": 0.7667,
-      "aderencia": 0.8045,
-      "deslocamento": 28,
+      "ssim": 0.9417,
+      "layout": 1,
+      "cor": 0.9911,
+      "conteudo": 0.6942,
+      "aderencia": 0.9691,
+      "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:35"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:39"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-filtro-medium-nativo.png",
@@ -7712,17 +7878,63 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-filtro-medium-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-filtro-medium-nativo.png",
-      "ssim": 0.6428,
-      "layout": 0.9753,
-      "cor": 0.9857,
-      "conteudo": 0.6898,
-      "aderencia": 0.8112,
-      "deslocamento": 28,
+      "ssim": 0.9387,
+      "layout": 1,
+      "cor": 0.9965,
+      "conteudo": 0.6354,
+      "aderencia": 0.9686,
+      "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:36"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:40"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-filtros-compact-escuro-nativo.png",
+      "plataforma": "ios",
+      "roteiro": "biblioteca-exercicios-filtros",
+      "tela": "BibliotecaExercicios",
+      "estado": "filtros",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
+      "prototipo_img": "proto-BibliotecaExercicios-filtros-compact-dark-ios.png",
+      "diff_img": "diff-ios-biblioteca-exercicios-filtros-compact-escuro-nativo.png",
+      "ssim": 0.961,
+      "layout": 0.9998,
+      "cor": 0.9422,
+      "conteudo": 0.5489,
+      "aderencia": 0.9689,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:41"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-filtros-compact-nativo.png",
+      "plataforma": "ios",
+      "roteiro": "biblioteca-exercicios-filtros",
+      "tela": "BibliotecaExercicios",
+      "estado": "filtros",
+      "tamanho": "compact",
+      "tema": "claro",
+      "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
+      "prototipo_img": "proto-BibliotecaExercicios-filtros-compact-light-ios.png",
+      "diff_img": "diff-ios-biblioteca-exercicios-filtros-compact-nativo.png",
+      "ssim": 0.96,
+      "layout": 1,
+      "cor": 0.9785,
+      "conteudo": 0.5964,
+      "aderencia": 0.9757,
+      "deslocamento": 0,
+      "regioes": [],
+      "limiar": 0.95,
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:42"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-historico-compact-escuro-nativo.png",
@@ -7744,8 +7956,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:37"
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:43"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-historico-compact-nativo.png",
@@ -7767,8 +7979,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:38"
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:45"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-historico-expanded-escuro-nativo.png",
@@ -7790,8 +8002,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:40"
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:46"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-historico-expanded-nativo.png",
@@ -7813,8 +8025,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:41"
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:47"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-historico-large-escuro-nativo.png",
@@ -7836,8 +8048,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:42"
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:48"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-historico-large-nativo.png",
@@ -7859,8 +8071,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:44"
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:50"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-historico-medium-escuro-nativo.png",
@@ -7882,8 +8094,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:45"
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:51"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-historico-medium-nativo.png",
@@ -7905,8 +8117,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:46"
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:52"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-ingles-compact-escuro-nativo.png",
@@ -7919,17 +8131,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-ingles-compact-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-ingles-compact-escuro-nativo.png",
-      "ssim": 0.6461,
-      "layout": 0.9871,
-      "cor": 0.942,
-      "conteudo": 0.8528,
-      "aderencia": 0.8076,
-      "deslocamento": 36,
+      "ssim": 0.9655,
+      "layout": 1,
+      "cor": 0.9907,
+      "conteudo": 0.7774,
+      "aderencia": 0.9809,
+      "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:47"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:53"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-ingles-compact-nativo.png",
@@ -7942,17 +8154,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-ingles-compact-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-ingles-compact-nativo.png",
-      "ssim": 0.6288,
-      "layout": 0.9925,
-      "cor": 0.9634,
-      "conteudo": 0.8202,
-      "aderencia": 0.8048,
-      "deslocamento": 36,
+      "ssim": 0.9658,
+      "layout": 1,
+      "cor": 0.9956,
+      "conteudo": 0.7692,
+      "aderencia": 0.982,
+      "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:49"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:54"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-ingles-expanded-escuro-nativo.png",
@@ -7965,26 +8177,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-ingles-expanded-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-ingles-expanded-escuro-nativo.png",
-      "ssim": 0.6226,
-      "layout": 0.9409,
-      "cor": 0.9747,
-      "conteudo": 0.5449,
-      "aderencia": 0.7885,
-      "deslocamento": 36,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.0235,
-          "x": 0.281,
-          "y": 0.042,
-          "w": 0.625,
-          "h": 0.052
-        }
-      ],
+      "ssim": 0.9518,
+      "layout": 0.9999,
+      "cor": 0.9953,
+      "conteudo": 0.4436,
+      "aderencia": 0.9749,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:50"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:56"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-ingles-expanded-nativo.png",
@@ -7997,26 +8200,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-ingles-expanded-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-ingles-expanded-nativo.png",
-      "ssim": 0.6085,
-      "layout": 0.9373,
-      "cor": 0.9822,
-      "conteudo": 0.4685,
-      "aderencia": 0.7819,
-      "deslocamento": 36,
-      "regioes": [
-        {
-          "tipo": "faltando",
-          "area": 0.0227,
-          "x": 0.18,
-          "y": 0.865,
-          "w": 0.57,
-          "h": 0.063
-        }
-      ],
+      "ssim": 0.9431,
+      "layout": 1,
+      "cor": 0.998,
+      "conteudo": 0.4002,
+      "aderencia": 0.9712,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:51"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:57"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-ingles-large-escuro-nativo.png",
@@ -8029,17 +8223,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-ingles-large-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-ingles-large-escuro-nativo.png",
-      "ssim": 0.5794,
-      "layout": 0.9204,
-      "cor": 0.9762,
-      "conteudo": 0.4363,
-      "aderencia": 0.7611,
-      "deslocamento": 36,
+      "ssim": 0.9315,
+      "layout": 0.9999,
+      "cor": 0.9898,
+      "conteudo": 0.3475,
+      "aderencia": 0.9637,
+      "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:52"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:58"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-ingles-large-nativo.png",
@@ -8052,17 +8246,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-ingles-large-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-ingles-large-nativo.png",
-      "ssim": 0.566,
-      "layout": 0.9277,
-      "cor": 0.99,
-      "conteudo": 0.385,
-      "aderencia": 0.7593,
-      "deslocamento": 36,
+      "ssim": 0.9271,
+      "layout": 0.9997,
+      "cor": 0.9985,
+      "conteudo": 0.3158,
+      "aderencia": 0.9631,
+      "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:54"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:35:59"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-ingles-medium-escuro-nativo.png",
@@ -8075,26 +8269,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-ingles-medium-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-ingles-medium-escuro-nativo.png",
-      "ssim": 0.5022,
-      "layout": 0.9453,
-      "cor": 0.989,
-      "conteudo": 0.7318,
-      "aderencia": 0.7325,
+      "ssim": 0.9269,
+      "layout": 0.9909,
+      "cor": 0.9925,
+      "conteudo": 0.6247,
+      "aderencia": 0.9592,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.0262,
-          "x": 0.32,
-          "y": 0.276,
-          "w": 0.641,
-          "h": 0.133
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:55"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:36:01"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-ingles-medium-nativo.png",
@@ -8107,26 +8292,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-ingles-medium-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-ingles-medium-nativo.png",
-      "ssim": 0.5012,
-      "layout": 0.9338,
-      "cor": 0.994,
-      "conteudo": 0.6656,
-      "aderencia": 0.7295,
-      "deslocamento": 16,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.0241,
-          "x": 0.344,
-          "y": 0.285,
-          "w": 0.629,
-          "h": 0.086
-        }
-      ],
+      "ssim": 0.9206,
+      "layout": 1,
+      "cor": 0.9975,
+      "conteudo": 0.5612,
+      "aderencia": 0.9598,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:56"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:36:02"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-lista-compact-escuro-nativo.png",
@@ -8139,17 +8315,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-lista-compact-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-lista-compact-escuro-nativo.png",
-      "ssim": 0.6292,
-      "layout": 0.9895,
-      "cor": 0.9413,
-      "conteudo": 0.8764,
-      "aderencia": 0.7997,
-      "deslocamento": 36,
+      "ssim": 0.9282,
+      "layout": 1,
+      "cor": 0.9883,
+      "conteudo": 0.8005,
+      "aderencia": 0.9618,
+      "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:57"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:36:03"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-lista-compact-nativo.png",
@@ -8162,17 +8338,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-lista-compact-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-lista-compact-nativo.png",
-      "ssim": 0.6163,
-      "layout": 0.9946,
-      "cor": 0.9633,
-      "conteudo": 0.8468,
-      "aderencia": 0.7992,
-      "deslocamento": 36,
+      "ssim": 0.9348,
+      "layout": 1,
+      "cor": 0.9963,
+      "conteudo": 0.7926,
+      "aderencia": 0.9667,
+      "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:08:59"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:36:04"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-lista-expanded-escuro-nativo.png",
@@ -8185,26 +8361,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-lista-expanded-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-lista-expanded-escuro-nativo.png",
-      "ssim": 0.5243,
-      "layout": 0.9401,
-      "cor": 0.9922,
-      "conteudo": 0.5697,
-      "aderencia": 0.7426,
+      "ssim": 0.9498,
+      "layout": 0.9999,
+      "cor": 0.9945,
+      "conteudo": 0.4689,
+      "aderencia": 0.9738,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.0469,
-          "x": 0.359,
-          "y": 0.302,
-          "w": 0.547,
-          "h": 0.146
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:09:00"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:36:06"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-lista-expanded-nativo.png",
@@ -8217,26 +8384,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-lista-expanded-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-lista-expanded-nativo.png",
-      "ssim": 0.5046,
-      "layout": 0.9179,
-      "cor": 0.9943,
-      "conteudo": 0.526,
-      "aderencia": 0.7265,
-      "deslocamento": 16,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.0315,
-          "x": 0.375,
-          "y": 0.313,
-          "w": 0.523,
-          "h": 0.094
-        }
-      ],
+      "ssim": 0.9398,
+      "layout": 1,
+      "cor": 0.9973,
+      "conteudo": 0.4233,
+      "aderencia": 0.9693,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:09:01"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:36:07"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-lista-large-escuro-nativo.png",
@@ -8249,26 +8407,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-lista-large-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-lista-large-escuro-nativo.png",
-      "ssim": 0.5564,
-      "layout": 0.9443,
-      "cor": 0.9869,
-      "conteudo": 0.4274,
-      "aderencia": 0.7589,
+      "ssim": 0.933,
+      "layout": 0.9999,
+      "cor": 0.9892,
+      "conteudo": 0.3593,
+      "aderencia": 0.9643,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.0285,
-          "x": 0.483,
-          "y": 0.258,
-          "w": 0.389,
-          "h": 0.124
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:09:02"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:36:08"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-lista-large-nativo.png",
@@ -8281,26 +8430,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-lista-large-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-lista-large-nativo.png",
-      "ssim": 0.5305,
-      "layout": 0.9233,
-      "cor": 0.9974,
-      "conteudo": 0.4011,
-      "aderencia": 0.7417,
-      "deslocamento": 4,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.0201,
-          "x": 0.494,
-          "y": 0.267,
-          "w": 0.372,
-          "h": 0.089
-        }
-      ],
+      "ssim": 0.9292,
+      "layout": 0.9998,
+      "cor": 0.9978,
+      "conteudo": 0.3262,
+      "aderencia": 0.9641,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:09:04"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:36:09"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-lista-medium-escuro-nativo.png",
@@ -8313,17 +8453,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-lista-medium-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-lista-medium-escuro-nativo.png",
-      "ssim": 0.5014,
-      "layout": 0.9494,
-      "cor": 0.982,
-      "conteudo": 0.7516,
-      "aderencia": 0.7319,
-      "deslocamento": 16,
+      "ssim": 0.9291,
+      "layout": 0.9935,
+      "cor": 0.9946,
+      "conteudo": 0.6527,
+      "aderencia": 0.9615,
+      "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:09:05"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:36:11"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-lista-medium-nativo.png",
@@ -8336,26 +8476,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-lista-medium-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-lista-medium-nativo.png",
-      "ssim": 0.513,
-      "layout": 0.9527,
-      "cor": 0.9929,
-      "conteudo": 0.6917,
-      "aderencia": 0.7409,
-      "deslocamento": 16,
-      "regioes": [
-        {
-          "tipo": "tom diferente",
-          "area": 0.0227,
-          "x": 0.439,
-          "y": 0.285,
-          "w": 0.534,
-          "h": 0.086
-        }
-      ],
+      "ssim": 0.9204,
+      "layout": 1,
+      "cor": 0.9969,
+      "conteudo": 0.5922,
+      "aderencia": 0.9596,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:09:06"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:36:12"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-compact-escuro-nativo.png",
@@ -8368,26 +8499,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-trocar-compact-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-trocar-compact-escuro-nativo.png",
-      "ssim": 0.8357,
-      "layout": 0.9644,
-      "cor": 0.9789,
-      "conteudo": 0.7529,
-      "aderencia": 0.903,
+      "ssim": 0.9674,
+      "layout": 0.9997,
+      "cor": 0.993,
+      "conteudo": 0.6641,
+      "aderencia": 0.9822,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0526,
-          "x": 0.369,
-          "y": 0.18,
-          "w": 0.554,
-          "h": 0.123
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:09:07"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:36:13"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-compact-nativo.png",
@@ -8400,26 +8522,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-trocar-compact-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-trocar-compact-nativo.png",
-      "ssim": 0.8383,
-      "layout": 0.9671,
-      "cor": 0.9954,
-      "conteudo": 0.7093,
-      "aderencia": 0.9083,
+      "ssim": 0.9628,
+      "layout": 0.9997,
+      "cor": 0.9951,
+      "conteudo": 0.6453,
+      "aderencia": 0.9803,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0286,
-          "x": 0.369,
-          "y": 0.161,
-          "w": 0.369,
-          "h": 0.123
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:09:09"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:36:14"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-expanded-escuro-nativo.png",
@@ -8432,34 +8545,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-trocar-expanded-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-trocar-expanded-escuro-nativo.png",
-      "ssim": 0.6203,
-      "layout": 0.9326,
-      "cor": 0.9665,
-      "conteudo": 0.5231,
-      "aderencia": 0.7832,
-      "deslocamento": 48,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0295,
-          "x": 0.313,
-          "y": 0.229,
-          "w": 0.359,
-          "h": 0.104
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.0201,
-          "x": 0.375,
-          "y": 0.031,
-          "w": 0.531,
-          "h": 0.052
-        }
-      ],
+      "ssim": 0.9743,
+      "layout": 0.9996,
+      "cor": 0.9951,
+      "conteudo": 0.4077,
+      "aderencia": 0.9861,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:09:10"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:36:16"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-expanded-nativo.png",
@@ -8472,17 +8568,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-trocar-expanded-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-trocar-expanded-nativo.png",
-      "ssim": 0.6018,
-      "layout": 0.9444,
-      "cor": 0.9806,
-      "conteudo": 0.4555,
-      "aderencia": 0.7803,
-      "deslocamento": 48,
+      "ssim": 0.9673,
+      "layout": 0.9998,
+      "cor": 0.9977,
+      "conteudo": 0.3607,
+      "aderencia": 0.9831,
+      "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:09:11"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:36:17"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-large-escuro-nativo.png",
@@ -8495,17 +8591,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-trocar-large-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-trocar-large-escuro-nativo.png",
-      "ssim": 0.6067,
-      "layout": 0.911,
-      "cor": 0.9796,
-      "conteudo": 0.3738,
-      "aderencia": 0.7726,
-      "deslocamento": 48,
+      "ssim": 0.979,
+      "layout": 0.9996,
+      "cor": 0.9957,
+      "conteudo": 0.2848,
+      "aderencia": 0.9885,
+      "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:09:13"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:36:18"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-large-nativo.png",
@@ -8518,34 +8614,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-trocar-large-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-trocar-large-nativo.png",
-      "ssim": 0.5919,
-      "layout": 0.9114,
-      "cor": 0.9984,
-      "conteudo": 0.3333,
-      "aderencia": 0.769,
+      "ssim": 0.9737,
+      "layout": 0.9998,
+      "cor": 0.9981,
+      "conteudo": 0.2547,
+      "aderencia": 0.9864,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0244,
-          "x": 0.361,
-          "y": 0.684,
-          "w": 0.506,
-          "h": 0.08
-        },
-        {
-          "tipo": "tom diferente",
-          "area": 0.021,
-          "x": 0.517,
-          "y": 0.302,
-          "w": 0.35,
-          "h": 0.089
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:09:14"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:36:19"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-medium-escuro-nativo.png",
@@ -8558,26 +8637,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-trocar-medium-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-trocar-medium-escuro-nativo.png",
-      "ssim": 0.6322,
-      "layout": 0.9427,
-      "cor": 0.9572,
-      "conteudo": 0.6538,
-      "aderencia": 0.7904,
-      "deslocamento": 48,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0434,
-          "x": 0.344,
-          "y": 0.181,
-          "w": 0.546,
-          "h": 0.124
-        }
-      ],
+      "ssim": 0.9683,
+      "layout": 1,
+      "cor": 0.9951,
+      "conteudo": 0.5266,
+      "aderencia": 0.9832,
+      "deslocamento": 0,
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:09:15"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:36:20"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-trocar-medium-nativo.png",
@@ -8590,17 +8660,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-trocar-medium-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-trocar-medium-nativo.png",
-      "ssim": 0.5908,
-      "layout": 0.9529,
-      "cor": 0.9765,
-      "conteudo": 0.5714,
-      "aderencia": 0.7766,
-      "deslocamento": 48,
+      "ssim": 0.9625,
+      "layout": 0.9999,
+      "cor": 0.9975,
+      "conteudo": 0.4707,
+      "aderencia": 0.9807,
+      "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:09:16"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:36:22"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-vazio-compact-escuro-nativo.png",
@@ -8613,34 +8683,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-vazio-compact-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-vazio-compact-escuro-nativo.png",
-      "ssim": 0.4041,
-      "layout": 0.8895,
-      "cor": 0.9533,
-      "conteudo": 0.6438,
-      "aderencia": 0.6595,
+      "ssim": 0.9816,
+      "layout": 1,
+      "cor": 0.9892,
+      "conteudo": 0.4718,
+      "aderencia": 0.9886,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0606,
-          "x": 0.082,
-          "y": 0.18,
-          "w": 0.841,
-          "h": 0.123
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0417,
-          "x": 0.082,
-          "y": 0.692,
-          "w": 0.841,
-          "h": 0.066
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:09:17"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:36:23"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-vazio-compact-nativo.png",
@@ -8653,26 +8706,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-vazio-compact-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-vazio-compact-nativo.png",
-      "ssim": 0.3628,
-      "layout": 0.8347,
-      "cor": 0.9881,
-      "conteudo": 0.5331,
-      "aderencia": 0.6294,
+      "ssim": 0.9753,
+      "layout": 1,
+      "cor": 0.9903,
+      "conteudo": 0.3836,
+      "aderencia": 0.9857,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0495,
-          "x": 0.062,
-          "y": 0.701,
-          "w": 0.882,
-          "h": 0.066
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:09:19"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:36:24"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-vazio-expanded-escuro-nativo.png",
@@ -8685,42 +8729,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-vazio-expanded-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-vazio-expanded-escuro-nativo.png",
-      "ssim": 0.5392,
-      "layout": 0.8209,
-      "cor": 0.9541,
-      "conteudo": 0.4079,
-      "aderencia": 0.7067,
+      "ssim": 0.9839,
+      "layout": 0.9996,
+      "cor": 0.9937,
+      "conteudo": 0.2813,
+      "aderencia": 0.9906,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0409,
-          "x": 0.359,
-          "y": 0.708,
-          "w": 0.359,
-          "h": 0.135
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0288,
-          "x": 0.172,
-          "y": 0.24,
-          "w": 0.297,
-          "h": 0.156
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0238,
-          "x": 0.297,
-          "y": 0.198,
-          "w": 0.539,
-          "h": 0.063
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:09:20"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:36:25"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-vazio-expanded-nativo.png",
@@ -8733,26 +8752,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-vazio-expanded-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-vazio-expanded-nativo.png",
-      "ssim": 0.5202,
-      "layout": 0.7805,
-      "cor": 0.9962,
-      "conteudo": 0.3266,
-      "aderencia": 0.6935,
+      "ssim": 0.9777,
+      "layout": 1,
+      "cor": 0.9987,
+      "conteudo": 0.2277,
+      "aderencia": 0.9886,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0413,
-          "x": 0.359,
-          "y": 0.708,
-          "w": 0.359,
-          "h": 0.135
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:09:21"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:36:26"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-vazio-large-escuro-nativo.png",
@@ -8765,26 +8775,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-vazio-large-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-vazio-large-escuro-nativo.png",
-      "ssim": 0.5994,
-      "layout": 0.8479,
-      "cor": 0.9605,
-      "conteudo": 0.284,
-      "aderencia": 0.7462,
+      "ssim": 0.9886,
+      "layout": 0.9996,
+      "cor": 0.9962,
+      "conteudo": 0.2071,
+      "aderencia": 0.9934,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0249,
-          "x": 0.483,
-          "y": 0.604,
-          "w": 0.256,
-          "h": 0.116
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:09:22"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:36:28"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-vazio-large-nativo.png",
@@ -8797,26 +8798,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-vazio-large-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-vazio-large-nativo.png",
-      "ssim": 0.5932,
-      "layout": 0.8205,
-      "cor": 0.9968,
-      "conteudo": 0.2327,
-      "aderencia": 0.7421,
+      "ssim": 0.9849,
+      "layout": 1,
+      "cor": 0.9989,
+      "conteudo": 0.1727,
+      "aderencia": 0.9922,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0251,
-          "x": 0.483,
-          "y": 0.604,
-          "w": 0.256,
-          "h": 0.116
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:09:24"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:36:29"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-vazio-medium-escuro-nativo.png",
@@ -8829,34 +8821,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-vazio-medium-dark-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-vazio-medium-escuro-nativo.png",
-      "ssim": 0.5166,
-      "layout": 0.8127,
-      "cor": 0.9498,
-      "conteudo": 0.5462,
-      "aderencia": 0.692,
+      "ssim": 0.9786,
+      "layout": 1,
+      "cor": 0.9953,
+      "conteudo": 0.3699,
+      "aderencia": 0.9884,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.0608,
-          "x": 0.154,
-          "y": 0.181,
-          "w": 0.795,
-          "h": 0.181
-        },
-        {
-          "tipo": "a mais",
-          "area": 0.0572,
-          "x": 0.285,
-          "y": 0.646,
-          "w": 0.546,
-          "h": 0.124
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:09:25"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:36:30"
     },
     {
       "arquivo": "ios-biblioteca-exercicios-vazio-medium-nativo.png",
@@ -8869,42 +8844,17 @@
       "prototipo": "05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html",
       "prototipo_img": "proto-BibliotecaExercicios-vazio-medium-light-ios.png",
       "diff_img": "diff-ios-biblioteca-exercicios-vazio-medium-nativo.png",
-      "ssim": 0.4804,
-      "layout": 0.7717,
-      "cor": 0.994,
-      "conteudo": 0.4282,
-      "aderencia": 0.6705,
+      "ssim": 0.9684,
+      "layout": 1,
+      "cor": 0.9976,
+      "conteudo": 0.2948,
+      "aderencia": 0.9837,
       "deslocamento": 0,
-      "regioes": [
-        {
-          "tipo": "a mais",
-          "area": 0.058,
-          "x": 0.285,
-          "y": 0.646,
-          "w": 0.546,
-          "h": 0.124
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0239,
-          "x": 0.582,
-          "y": 0.39,
-          "w": 0.249,
-          "h": 0.124
-        },
-        {
-          "tipo": "faltando",
-          "area": 0.0227,
-          "x": 0.285,
-          "y": 0.39,
-          "w": 0.237,
-          "h": 0.124
-        }
-      ],
+      "regioes": [],
       "limiar": 0.95,
-      "status": "abaixo",
-      "sha": "7d518844d",
-      "comparado_em": "2026-12-26T03:09:26"
+      "status": "ok",
+      "sha": "22949f707",
+      "comparado_em": "2026-12-26T08:36:31"
     },
     {
       "arquivo": "ios-execucao-treino-adicionar-na-hora-compact-escuro-nativo.png",

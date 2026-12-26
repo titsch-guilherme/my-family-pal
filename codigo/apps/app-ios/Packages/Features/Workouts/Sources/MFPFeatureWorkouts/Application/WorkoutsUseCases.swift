@@ -120,11 +120,12 @@ public struct WorkoutsUseCases: Sendable {
 
     /// Cria o personalizado da família (RF-SAU-EXERCICIO-003); nada é salvo sem nome ou tipo de registro.
     public func createCustomExercise(name: String, primary: [MuscleGroup], secondary: [MuscleGroup] = [], equipment: Equipment,
-                                     logType: LogType?, createdBy: String) async throws -> Exercise {
+                                     logType: LogType?, stopwatch: Bool? = nil, createdBy: String) async throws -> Exercise {
         let errors = ExerciseRules.validate(name: name, logType: logType, primary: primary, secondary: secondary)
         guard errors.isEmpty, let logType else { throw WorkoutsError(.validation, errors.first.map { "\($0)" }) }
         let e = Exercise(id: ids.uuid(), names: .init(name.trimmingCharacters(in: .whitespacesAndNewlines)), primary: primary,
-                         secondary: secondary, equipment: equipment, logType: logType, origin: .family, createdBy: createdBy)
+                         secondary: secondary, equipment: equipment, logType: logType, origin: .family, createdBy: createdBy,
+                         stopwatch: stopwatch)
         return try await gateway.createCustomExercise(e)
     }
 
@@ -132,7 +133,8 @@ public struct WorkoutsUseCases: Sendable {
     public func duplicateAsFamily(_ base: Exercise, language: AppLanguage, createdBy: String) async throws -> Exercise {
         var e = base
         e = Exercise(id: ids.uuid(), names: .init(base.name(language)), primary: e.primary, secondary: e.secondary, equipment: e.equipment,
-                     logType: e.logType, origin: .family, steps: .init(base.steps(language)), createdBy: createdBy)
+                     logType: e.logType, origin: .family, steps: .init(base.steps(language)), createdBy: createdBy,
+                     stopwatch: e.stopwatch)
         return try await gateway.createCustomExercise(e)
     }
 

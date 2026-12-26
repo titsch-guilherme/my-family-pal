@@ -768,6 +768,9 @@ public final class LibraryModel {
     /// Escolhidos (na ordem do toque).
     public var selected: [String] = []
     public var creating = false
+    /// The "Filtros" sheet is open; each choice in it applies at once (RF-SAU-EXERCICIO-001 C07).
+    public var filtersOpen = false
+    public var activeFilters: Int { regions.count + equipment.count }
     public var actionError: WorkoutsError?
     /// Why the new workout was not created.
     public enum CreateFailure: Equatable, Sendable {
@@ -847,6 +850,12 @@ public final class LibraryModel {
         await refresh()
     }
 
+    /// "Limpar": takes every filter off and keeps the sheet open.
+    public func clearFilters() async {
+        regions = []; equipment = []
+        await refresh()
+    }
+
     /// Escolhidos que continuam na lista (busca nova não os tira da seleção).
     public var selectedExercises: [Exercise] {
         get async {
@@ -904,10 +913,44 @@ public final class LibraryModel {
         }
     }
 
-    public func create(name: String, primary: [MuscleGroup], equipment: Equipment, logType: LogType?) async -> Exercise? {
+    /// The family exercise being created (RF-SAU-EXERCICIO-003): up to 3 main muscles. Nothing comes chosen, as on the web:
+    /// what the prototype shows filled in is its example.
+    struct Draft {
+        var name = ""
+        var primary: [MuscleGroup] = []
+        var equipment: Equipment = .other
+        var log: LogChoice?
+        /// "Mais…" was tapped: every muscle instead of the first four.
+        var allMuscles = false
+        /// "Salvar" was tapped with something missing: the fields say what (C02).
+        var checked = false
+
+        var nameError: String? { checked && !(1...ExerciseRules.nameMax).contains(trimmed.count) ? T.exercisesNameInvalid : nil }
+        var logError: String? { checked && log == nil ? T.exercisesLogTypeRequired : nil }
+        private var trimmed: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
+    }
+
+    var draft = Draft()
+    private var saving = false
+    enum SaveResult: Equatable { case saved, incomplete, busy, failed }
+
+    /// "Salvar e adicionar": with something missing the fields say so (C02), and a failure keeps what was typed.
+    func saveDraft() async -> SaveResult {
+        draft.checked = true
+        guard draft.nameError == nil, let log = draft.log else { return .incomplete }
+        guard !saving else { return .busy }
+        saving = true
+        defer { saving = false }
+        let created = await create(name: draft.name, primary: draft.primary, equipment: draft.equipment,
+                                   logType: log.logType, stopwatch: log.usesStopwatch)
+        return created == nil ? .failed : .saved
+    }
+
+    public func create(name: String, primary: [MuscleGroup], equipment: Equipment, logType: LogType?, stopwatch: Bool? = nil) async -> Exercise? {
         do {
             let viewer = try await useCases.gateway.viewer()
-            let e = try await useCases.createCustomExercise(name: name, primary: primary, equipment: equipment, logType: logType, createdBy: viewer.memberId)
+            let e = try await useCases.createCustomExercise(name: name, primary: primary, equipment: equipment, logType: logType,
+                                                               stopwatch: stopwatch, createdBy: viewer.memberId)
             selected.append(e.id)
             creating = false
             await refresh()
