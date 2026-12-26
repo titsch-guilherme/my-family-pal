@@ -569,12 +569,13 @@ public struct SessionView: View {
     /// Uma busca com muitos resultados rola dentro da folha: o título e o campo de busca ficam sempre à vista. Poucos
     /// resultados ocupam só a altura deles, a não ser que não caibam (teclado aberto).
     @ViewBuilder private func exerciseList(_ list: [Exercise], pick: @escaping (Exercise) -> Void) -> some View {
-        if list.count > 6 {
-            ScrollView { LazyVStack(spacing: 0) { exerciseRows(list, pick: pick) }.mfpDividedList() }
+        // The box is of the visible area, closed at the bottom while the rows roll inside it. Over 20 rows never fit a sheet.
+        if list.count > 20 {
+            ScrollView { LazyVStack(spacing: 0) { exerciseRows(list, pick: pick) } }.mfpDividedList()
         } else if !list.isEmpty {
             ViewThatFits(in: .vertical) {
                 VStack(spacing: 0) { exerciseRows(list, pick: pick) }.mfpDividedList()
-                ScrollView { VStack(spacing: 0) { exerciseRows(list, pick: pick) }.mfpDividedList() }
+                ScrollView { VStack(spacing: 0) { exerciseRows(list, pick: pick) } }.mfpDividedList()
             }
         }
     }
@@ -589,6 +590,8 @@ public struct SessionView: View {
                 } trailing: {
                     if x.isFamily { MfpBadge(T.exercisesFamilyBadge, module: .saude) }
                 }
+                // The line between the rows takes its own point, as in the prototype.
+                .padding(.bottom, i < list.count - 1 ? 1 : 0)
                 .overlay(alignment: .bottom) { if i < list.count - 1 { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) } }
                 .contentShape(.rect)
             }
