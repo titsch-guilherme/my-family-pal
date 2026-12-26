@@ -387,7 +387,7 @@ private struct MealBlock: View {
         let items: [MfpMealLogItem] = day.future
             ? planned.map { MfpMealLogItem(id: $0.recipeId, name: $0.recipeName, kcal: "\(DiaryFmt.kcal($0.kcal)) kcal", meta: DiaryFmt.plannedMeta($0.portion, $0.serving)) }
             : entries.map { e in
-                let meta = DiaryFmt.entryMeta(e)
+                let meta = DiaryFmt.dayMeta(day, e)
                 return MfpMealLogItem(id: e.entryId, name: e.name, kcal: "\(DiaryFmt.kcal(e.values.kcal)) kcal", meta: meta.isEmpty ? nil : meta) { onOpen(e) }
             }
         // RF-ALI-DIARIO-006: a meal of the menu not logged from it yet offers "Comi o planejado" (prototype Diario, `hoje`).

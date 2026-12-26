@@ -35,6 +35,24 @@ import ViewInspector
         #expect(!shown.contains(Self.gone) && !shown.contains("cadastrado por"))
     }
 
+    @Test("[RF-ALI-DIARIO-011] C01 No diário da Lia, o que outro adulto registrou diz quem foi; o próprio, não (DIV-1996)")
+    func dependentDiary() async throws {
+        let m = await FoodsWorld().diary(member: "lia"), day = try #require(m.day)
+        let lines = m.d.entries.map { DiaryFmt.dayMeta(day, $0) }
+        #expect(lines.contains { $0.hasSuffix(" · Marina registrou") })
+        #expect(!lines.contains { $0.contains("Guilherme registrou") })
+        let own = await FoodsWorld(persona: .dependent).diary(), hers = try #require(own.day)
+        #expect(own.d.entries.contains { DiaryFmt.dayMeta(hers, $0).hasSuffix("Guilherme registrou") })
+        #expect(try texts(DiaryDayView(model: m, sectionNav: nil, snackbar: MfpSnackbarCenter(), navigator: nil, onNavigate: { _ in })).contains("Marina registrou"))
+    }
+
+    @Test("[RF-ALI-DIARIO-011] C01 No diário da Lia, quem saiu da família não aparece pelo id (DIV-2121)")
+    func dependentDiaryOfWhoLeft() async throws {
+        let m = await world().diary(member: "lia"), day = try #require(m.day)
+        #expect(!m.d.entries.isEmpty)
+        #expect(!m.d.entries.contains { DiaryFmt.dayMeta(day, $0).contains(Self.gone) || DiaryFmt.dayMeta(day, $0).contains("registrou") })
+    }
+
     @Test("[RF-ALI-DIARIO-008] C01 Alterar registro - de quem saiu da família ficam a refeição e a hora (DIV-2121)")
     func editEntry() async throws {
         let m = await world().diary()
