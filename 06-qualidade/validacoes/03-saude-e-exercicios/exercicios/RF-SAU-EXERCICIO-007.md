@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicio
 afeta: [servico-saude, app-android, app-ios, web-app, api-agente]
 rf: RF-SAU-EXERCICIO-007
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-26
 ---
 
 # Validação — RF-SAU-EXERCICIO-007 Vídeo de execução do exercício (link do YouTube da família)
@@ -28,7 +28,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Na execução` | `cf2808fed919a093` | E1 |
 | RN | `RN-SAU-EXERCICIO-009` | `5558b2a077f233a0` | E1 |
 | Contrato | `codigo/contratos/health/events/ExerciseVideoSet.v1.json` | `d2bd049d7b64ffc8` | E1 |
-| Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `198b3c5792f921dd` | E1 |
+| Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `2a82bee5fd2ea246` | E3 |
 | Contrato | `codigo/contratos/health/commands/SetExerciseVideo.v1.json` | `53b7ce2c6af98d08` | E1 |
 | Tela | `saude-e-exercicios/BibliotecaExercicios` | `74642d7f8267e7ab` | E2 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
@@ -59,7 +59,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Adicionar o vídeo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-007.test.tsx` | Local (Vitest) | E2 | passou |
 | C01 Adicionar o vídeo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C01 Adicionar o vídeo | and | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
-| C01 Adicionar o vídeo | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C01 Adicionar o vídeo | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio007Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C01 Adicionar o vídeo | ios | screenshot (swift-snapshot-testing, comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (simulador iPhone 18 Pro Max) | E4 | passou |
 | C01 Adicionar o vídeo | agente | unidade | `codigo/servicos/api-agente/tests/conversations/workouts.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Só a família vê | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E2 | passou |
 | C02 Só a família vê | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E2 | passou |
@@ -69,20 +70,22 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Link que não é do YouTube | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E2 | passou |
 | C03 Link que não é do YouTube | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-007.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Link que não é do YouTube | and | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
-| C03 Link que não é do YouTube | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C03 Link que não é do YouTube | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio007Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C03 Link que não é do YouTube | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio007Tests.swift` | Local (swift test, macOS) | E4 | passou |
+| C03 Link que não é do YouTube | ios | screenshot (swift-snapshot-testing, comparado ao protótipo) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (simulador iPhone 18 Pro Max) | E4 | passou |
 | C04 Abrir o vídeo | sau | N/A | N/A — sem camada do serviço na tabela de casos: é só da tela | — | — | — |
 | C04 Abrir o vídeo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-007.test.tsx` | Local (Vitest) | E2 | passou |
 | C04 Abrir o vídeo | and | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
-| C04 Abrir o vídeo | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Abrir o vídeo | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio007Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C05 Trocar ou tirar o vídeo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E2 | passou |
 | C05 Trocar ou tirar o vídeo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E2 | passou |
 | C05 Trocar ou tirar o vídeo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-007.test.tsx` | Local (Vitest) | E2 | passou |
 | C05 Trocar ou tirar o vídeo | and | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
-| C05 Trocar ou tirar o vídeo | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C05 Trocar ou tirar o vídeo | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio007Tests.swift` | Local (swift test, macOS) | E4 | passou |
 | C06 Na execução | sau | N/A | N/A — sem camada do serviço na tabela de casos: é só da tela | — | — | — |
 | C06 Na execução | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-007.test.tsx` | Local (Vitest) | E2 | passou |
 | C06 Na execução | and | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
-| C06 Na execução | ios | N/A | N/A — ainda sem código: o teste entra no PR da plataforma que implementar | — | — | — |
+| C06 Na execução | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio007Tests.swift` | Local (swift test, macOS) | E4 | passou |
 
 ## 2. Execuções
 
@@ -93,6 +96,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-23 | `8134625b4` | Local Linux (nuvem): Vitest (contratos 500; serviço: command-side 246, query-side 103; web-app: workouts, goals, ui-web), teclado e capturas no Chromium | passou | branch `claude/video-do-exercicio` (TRE-14, vídeo do exercício no serviço e no web); PR a abrir |
 | E2 | 2026-12-24 | `d8ebaf719` | Local Linux (nuvem): Vitest (contratos 596; serviço: command-side 259, query-side 122; web-app: workouts 314, goals 116, ui-web 117) e capturas no Chromium | passou | [PR 439](https://github.com/titsch-guilherme/my-family-pal/pull/439), com a `main` em `141fb32fa` |
 | E3 | 2026-12-24 | `2a7474804` | Local Linux (nuvem): Vitest (api-agente) | passou | [PR 439](https://github.com/titsch-guilherme/my-family-pal/pull/439), com a `main` em `b59d4c16a` |
+| E4 | 2026-12-26 | `961d0fa405` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | branch `claude/historico-e-recordes-ios`; app-ios workouts 300, goals 105, core 131, capturas 99 e 3 jornadas simuladas do Maestro |
 
 ## 3. RNF verificados junto
 
@@ -107,6 +111,9 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 |---|---|---|---|---|---|
 | V1 | 2026-12-23 | validação inicial | C01, C02, C03, C04, C05, C06 | — | E1 |
 | V2 | 2026-12-24 | Tela `saude-e-exercicios/BibliotecaExercicios` 4daa60d8→74642d7f | C01, C02, C03, C04, C05, C06 | — | E2 |
+| V3 | 2026-12-26 | só ios: Contrato `codigo/contratos/health/queries/GetExercise.v1.json` 198b3c57→2a82bee5 | C01, C02, C03, C04, C05, C06 | — | E4 |
+| V4 | 2026-12-26 | só and, sau, web: Contrato `codigo/contratos/health/queries/GetExercise.v1.json` falta em agente, and, sau, web | — | C01: o contrato só ganhou o campo opcional timerMode, que não trata do vídeo; C02: o contrato só ganhou o campo opcional timerMode, que não trata do vídeo; C03: o contrato só ganhou o campo opcional timerMode, que não trata do vídeo; C04: o contrato só ganhou o campo opcional timerMode, que não trata do vídeo; C05: o contrato só ganhou o campo opcional timerMode, que não trata do vídeo; C06: o contrato só ganhou o campo opcional timerMode, que não trata do vídeo | E2 |
+| V5 | 2026-12-26 | só agente: Contrato `codigo/contratos/health/queries/GetExercise.v1.json` falta em agente | — | C01: o contrato só ganhou o campo opcional timerMode, que não trata do vídeo; C02: o contrato só ganhou o campo opcional timerMode, que não trata do vídeo; C03: o contrato só ganhou o campo opcional timerMode, que não trata do vídeo; C04: o contrato só ganhou o campo opcional timerMode, que não trata do vídeo; C05: o contrato só ganhou o campo opcional timerMode, que não trata do vídeo; C06: o contrato só ganhou o campo opcional timerMode, que não trata do vídeo | E3 |
 
 ## 5. Critérios retirados
 
