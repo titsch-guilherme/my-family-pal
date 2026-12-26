@@ -14421,8 +14421,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:11"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:25:29"
     },
     {
       "arquivo": "and-meta-nutricional-antiga-compact-nativo.png",
@@ -14444,8 +14444,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:12"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:25:30"
     },
     {
       "arquivo": "and-meta-nutricional-antiga-expanded-escuro-nativo.png",
@@ -14467,8 +14467,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d943a33980",
-      "comparado_em": "2026-12-25T18:37:51"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:25:32"
     },
     {
       "arquivo": "and-meta-nutricional-antiga-expanded-nativo.png",
@@ -14490,8 +14490,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d943a33980",
-      "comparado_em": "2026-12-25T18:37:53"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:25:33"
     },
     {
       "arquivo": "and-meta-nutricional-antiga-large-escuro-nativo.png",
@@ -14513,8 +14513,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d943a33980",
-      "comparado_em": "2026-12-25T18:37:54"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:25:34"
     },
     {
       "arquivo": "and-meta-nutricional-antiga-large-nativo.png",
@@ -14536,8 +14536,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d943a33980",
-      "comparado_em": "2026-12-25T18:37:56"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:25:36"
     },
     {
       "arquivo": "and-meta-nutricional-antiga-medium-escuro-nativo.png",
@@ -14559,8 +14559,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:19"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:25:37"
     },
     {
       "arquivo": "and-meta-nutricional-antiga-medium-nativo.png",
@@ -14582,8 +14582,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:21"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:25:39"
     },
     {
       "arquivo": "and-meta-nutricional-dependente-compact-escuro-nativo.png",
@@ -14605,8 +14605,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:27"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:25:40"
     },
     {
       "arquivo": "and-meta-nutricional-dependente-compact-nativo.png",
@@ -14628,8 +14628,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:28"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:25:41"
     },
     {
       "arquivo": "and-meta-nutricional-dependente-expanded-escuro-nativo.png",
@@ -14651,8 +14651,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:30"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:25:43"
     },
     {
       "arquivo": "and-meta-nutricional-dependente-expanded-nativo.png",
@@ -14674,8 +14674,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:31"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:25:44"
     },
     {
       "arquivo": "and-meta-nutricional-dependente-large-escuro-nativo.png",
@@ -14697,8 +14697,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:32"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:25:46"
     },
     {
       "arquivo": "and-meta-nutricional-dependente-large-nativo.png",
@@ -14720,8 +14720,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:34"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:25:47"
     },
     {
       "arquivo": "and-meta-nutricional-dependente-medium-escuro-nativo.png",
@@ -14743,8 +14743,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:35"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:25:48"
     },
     {
       "arquivo": "and-meta-nutricional-dependente-medium-nativo.png",
@@ -14766,8 +14766,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:37"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:25:50"
     },
     {
       "arquivo": "and-meta-nutricional-dia-a-dia-compact-escuro-nativo.png",
@@ -14789,8 +14789,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:32"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:25:51"
     },
     {
       "arquivo": "and-meta-nutricional-dia-a-dia-compact-nativo.png",
@@ -14812,8 +14812,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:34"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:25:52"
     },
     {
       "arquivo": "and-meta-nutricional-dia-a-dia-expanded-escuro-nativo.png",
@@ -14835,8 +14835,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:35"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:25:54"
     },
     {
       "arquivo": "and-meta-nutricional-dia-a-dia-expanded-nativo.png",
@@ -14858,8 +14858,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:36"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:25:55"
     },
     {
       "arquivo": "and-meta-nutricional-dia-a-dia-large-escuro-nativo.png",
@@ -14881,8 +14881,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:38"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:25:56"
     },
     {
       "arquivo": "and-meta-nutricional-dia-a-dia-large-nativo.png",
@@ -14904,8 +14904,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:39"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:25:58"
     },
     {
       "arquivo": "and-meta-nutricional-dia-a-dia-medium-escuro-nativo.png",
@@ -14927,8 +14927,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:41"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:25:59"
     },
     {
       "arquivo": "and-meta-nutricional-dia-a-dia-medium-nativo.png",
@@ -14950,8 +14950,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:42"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:01"
     },
     {
       "arquivo": "and-meta-nutricional-gramas-compact-escuro-nativo.png",
@@ -14973,8 +14973,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:00"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:02"
     },
     {
       "arquivo": "and-meta-nutricional-gramas-compact-nativo.png",
@@ -14996,8 +14996,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:01"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:03"
     },
     {
       "arquivo": "and-meta-nutricional-gramas-expanded-escuro-nativo.png",
@@ -15019,8 +15019,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:02"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:05"
     },
     {
       "arquivo": "and-meta-nutricional-gramas-expanded-nativo.png",
@@ -15042,8 +15042,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:04"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:06"
     },
     {
       "arquivo": "and-meta-nutricional-gramas-large-escuro-nativo.png",
@@ -15065,8 +15065,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:05"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:07"
     },
     {
       "arquivo": "and-meta-nutricional-gramas-large-nativo.png",
@@ -15088,8 +15088,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:07"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:09"
     },
     {
       "arquivo": "and-meta-nutricional-gramas-medium-escuro-nativo.png",
@@ -15111,8 +15111,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:08"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:10"
     },
     {
       "arquivo": "and-meta-nutricional-gramas-medium-nativo.png",
@@ -15134,8 +15134,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:10"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:12"
     },
     {
       "arquivo": "and-meta-nutricional-historico-compact-escuro-nativo.png",
@@ -15157,8 +15157,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:22"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:13"
     },
     {
       "arquivo": "and-meta-nutricional-historico-compact-nativo.png",
@@ -15180,8 +15180,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:23"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:14"
     },
     {
       "arquivo": "and-meta-nutricional-historico-expanded-escuro-nativo.png",
@@ -15203,8 +15203,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:25"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:15"
     },
     {
       "arquivo": "and-meta-nutricional-historico-expanded-nativo.png",
@@ -15226,8 +15226,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:26"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:17"
     },
     {
       "arquivo": "and-meta-nutricional-historico-large-escuro-nativo.png",
@@ -15249,8 +15249,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:28"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:18"
     },
     {
       "arquivo": "and-meta-nutricional-historico-large-nativo.png",
@@ -15272,8 +15272,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:29"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:20"
     },
     {
       "arquivo": "and-meta-nutricional-historico-medium-escuro-nativo.png",
@@ -15295,8 +15295,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:31"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:21"
     },
     {
       "arquivo": "and-meta-nutricional-historico-medium-nativo.png",
@@ -15318,8 +15318,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:32"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:22"
     },
     {
       "arquivo": "and-meta-nutricional-outro-adulto-compact-escuro-nativo.png",
@@ -15341,8 +15341,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:38"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:23"
     },
     {
       "arquivo": "and-meta-nutricional-outro-adulto-compact-nativo.png",
@@ -15364,8 +15364,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:39"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:25"
     },
     {
       "arquivo": "and-meta-nutricional-outro-adulto-expanded-escuro-nativo.png",
@@ -15387,8 +15387,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:41"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:26"
     },
     {
       "arquivo": "and-meta-nutricional-outro-adulto-expanded-nativo.png",
@@ -15410,8 +15410,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:42"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:28"
     },
     {
       "arquivo": "and-meta-nutricional-outro-adulto-large-escuro-nativo.png",
@@ -15433,8 +15433,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:43"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:29"
     },
     {
       "arquivo": "and-meta-nutricional-outro-adulto-large-nativo.png",
@@ -15456,8 +15456,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:45"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:30"
     },
     {
       "arquivo": "and-meta-nutricional-outro-adulto-medium-escuro-nativo.png",
@@ -15479,8 +15479,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:46"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:32"
     },
     {
       "arquivo": "and-meta-nutricional-outro-adulto-medium-nativo.png",
@@ -15502,8 +15502,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:48"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:33"
     },
     {
       "arquivo": "and-meta-nutricional-percentual-compact-escuro-nativo.png",
@@ -15525,8 +15525,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:43"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:34"
     },
     {
       "arquivo": "and-meta-nutricional-percentual-compact-nativo.png",
@@ -15548,8 +15548,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:45"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:36"
     },
     {
       "arquivo": "and-meta-nutricional-percentual-expanded-escuro-nativo.png",
@@ -15571,8 +15571,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:46"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:37"
     },
     {
       "arquivo": "and-meta-nutricional-percentual-expanded-nativo.png",
@@ -15594,8 +15594,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:48"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:38"
     },
     {
       "arquivo": "and-meta-nutricional-percentual-large-escuro-nativo.png",
@@ -15617,8 +15617,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:49"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:40"
     },
     {
       "arquivo": "and-meta-nutricional-percentual-large-nativo.png",
@@ -15640,8 +15640,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:51"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:41"
     },
     {
       "arquivo": "and-meta-nutricional-percentual-medium-escuro-nativo.png",
@@ -15663,8 +15663,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:52"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:43"
     },
     {
       "arquivo": "and-meta-nutricional-percentual-medium-nativo.png",
@@ -15686,8 +15686,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:53"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:44"
     },
     {
       "arquivo": "and-meta-nutricional-remover-compact-escuro-nativo.png",
@@ -15709,8 +15709,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:11"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:45"
     },
     {
       "arquivo": "and-meta-nutricional-remover-compact-nativo.png",
@@ -15732,8 +15732,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:12"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:47"
     },
     {
       "arquivo": "and-meta-nutricional-remover-expanded-escuro-nativo.png",
@@ -15755,8 +15755,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d943a33980",
-      "comparado_em": "2026-12-25T18:37:57"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:48"
     },
     {
       "arquivo": "and-meta-nutricional-remover-expanded-nativo.png",
@@ -15778,8 +15778,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d943a33980",
-      "comparado_em": "2026-12-25T18:37:59"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:49"
     },
     {
       "arquivo": "and-meta-nutricional-remover-large-escuro-nativo.png",
@@ -15801,8 +15801,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d943a33980",
-      "comparado_em": "2026-12-25T18:38:00"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:51"
     },
     {
       "arquivo": "and-meta-nutricional-remover-large-nativo.png",
@@ -15824,8 +15824,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d943a33980",
-      "comparado_em": "2026-12-25T18:38:02"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:52"
     },
     {
       "arquivo": "and-meta-nutricional-remover-medium-escuro-nativo.png",
@@ -15847,8 +15847,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:20"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:54"
     },
     {
       "arquivo": "and-meta-nutricional-remover-medium-nativo.png",
@@ -15870,8 +15870,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:21"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:55"
     },
     {
       "arquivo": "and-meta-nutricional-sem-compact-escuro-nativo.png",
@@ -15893,8 +15893,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:33"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:56"
     },
     {
       "arquivo": "and-meta-nutricional-sem-compact-nativo.png",
@@ -15916,8 +15916,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:35"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:58"
     },
     {
       "arquivo": "and-meta-nutricional-sem-expanded-escuro-nativo.png",
@@ -15939,8 +15939,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:36"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:26:59"
     },
     {
       "arquivo": "and-meta-nutricional-sem-expanded-nativo.png",
@@ -15962,8 +15962,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:37"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:27:00"
     },
     {
       "arquivo": "and-meta-nutricional-sem-large-escuro-nativo.png",
@@ -15985,8 +15985,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:39"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:27:02"
     },
     {
       "arquivo": "and-meta-nutricional-sem-large-nativo.png",
@@ -16008,8 +16008,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:40"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:27:03"
     },
     {
       "arquivo": "and-meta-nutricional-sem-medium-escuro-nativo.png",
@@ -16031,8 +16031,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:42"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:27:05"
     },
     {
       "arquivo": "and-meta-nutricional-sem-medium-nativo.png",
@@ -16054,8 +16054,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:43"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:27:06"
     },
     {
       "arquivo": "and-meta-nutricional-sugerida-compact-escuro-nativo.png",
@@ -16077,8 +16077,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:55"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:27:07"
     },
     {
       "arquivo": "and-meta-nutricional-sugerida-compact-nativo.png",
@@ -16100,8 +16100,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:56"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:27:08"
     },
     {
       "arquivo": "and-meta-nutricional-sugerida-expanded-escuro-nativo.png",
@@ -16123,8 +16123,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:58"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:27:10"
     },
     {
       "arquivo": "and-meta-nutricional-sugerida-expanded-nativo.png",
@@ -16146,8 +16146,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:59"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:27:11"
     },
     {
       "arquivo": "and-meta-nutricional-sugerida-large-escuro-nativo.png",
@@ -16169,8 +16169,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T18:00:00"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:27:13"
     },
     {
       "arquivo": "and-meta-nutricional-sugerida-large-nativo.png",
@@ -16192,8 +16192,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T18:00:02"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:27:14"
     },
     {
       "arquivo": "and-meta-nutricional-sugerida-medium-escuro-nativo.png",
@@ -16215,8 +16215,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T18:00:03"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:27:16"
     },
     {
       "arquivo": "and-meta-nutricional-sugerida-medium-nativo.png",
@@ -16238,8 +16238,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T18:00:05"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:27:17"
     },
     {
       "arquivo": "and-meta-nutricional-ver-compact-escuro-nativo.png",
@@ -16261,8 +16261,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:22"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:27:18"
     },
     {
       "arquivo": "and-meta-nutricional-ver-compact-nativo.png",
@@ -16284,8 +16284,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:24"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:27:19"
     },
     {
       "arquivo": "and-meta-nutricional-ver-expanded-escuro-nativo.png",
@@ -16307,8 +16307,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d943a33980",
-      "comparado_em": "2026-12-25T18:38:03"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:27:21"
     },
     {
       "arquivo": "and-meta-nutricional-ver-expanded-nativo.png",
@@ -16330,8 +16330,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d943a33980",
-      "comparado_em": "2026-12-25T18:38:05"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:27:22"
     },
     {
       "arquivo": "and-meta-nutricional-ver-large-escuro-nativo.png",
@@ -16353,8 +16353,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d943a33980",
-      "comparado_em": "2026-12-25T18:38:06"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:27:24"
     },
     {
       "arquivo": "and-meta-nutricional-ver-large-nativo.png",
@@ -16376,8 +16376,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "d943a33980",
-      "comparado_em": "2026-12-25T18:38:08"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:27:25"
     },
     {
       "arquivo": "and-meta-nutricional-ver-medium-escuro-nativo.png",
@@ -16399,8 +16399,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:31"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:27:26"
     },
     {
       "arquivo": "and-meta-nutricional-ver-medium-nativo.png",
@@ -16422,8 +16422,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "e40ca77fd",
-      "comparado_em": "2026-12-25T17:59:32"
+      "sha": "937cad712c",
+      "comparado_em": "2026-12-26T02:27:28"
     },
     {
       "arquivo": "and-receitas-acoes-compact-escuro-nativo.png",
