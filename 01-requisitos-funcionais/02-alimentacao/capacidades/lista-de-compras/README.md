@@ -27,7 +27,7 @@ Todos os membros da família com conta, inclusive o dependente (decidido em 2026
 | RF-ALI-COMPRAS-005 | Marcar como comprado e desmarcar | pedido do responsável (2026-12-24, nota de lista do Google Keep) | aprovado |
 | RF-ALI-COMPRAS-006 | Mudar a ordem dos itens | pedido do responsável (2026-12-24, nota de lista do Google Keep) | aprovado |
 | RF-ALI-COMPRAS-007 | Limpar os comprados | derivado: a nota de exemplo tinha 221 itens concluídos | aprovado |
-| RF-ALI-COMPRAS-008 | Abrir a lista de qualquer seção da Alimentação | pedido do responsável (2026-12-26) | proposto |
+| RF-ALI-COMPRAS-008 | Abrir a lista de qualquer seção da Alimentação | pedido do responsável (2026-12-26) | aprovado |
 
 ## Fora desta capacidade
 
