@@ -251,7 +251,86 @@ describe('preferences by the conversation, with the real services', () => {
     expect(await change(world, { bodyWeight: 'lb' }, guilherme, iphone)).toHaveLength(1);
   });
 
-  it('nothing to change, the record of the streak and the shortcuts are not accepted', async () => {
+  const guilhermeHas = async (world: World) => {
+    const { navigationOrder, homeShortcuts } = (await preferencesOf(world)) as { navigationOrder?: { value: unknown }; homeShortcuts?: { value: unknown } };
+    return { order: navigationOrder?.value, shortcuts: homeShortcuts?.value };
+  };
+
+  it('[UA-APP-NAV] Mudar a ordem da navegação pela conversa', async () => {
+    const world = await makeWorld(new ScriptedModel());
+    const [card] = await change(world, { navigationOrder: ['health'] });
+    expect(card).toMatchObject({ type: 'result_card', title: 'Personalizar navegação', meta: 'Início, Saúde, Alimentação, Assistente, Família', link: { destination: 'family.navigation' } });
+    expect(await guilhermeHas(world)).toEqual({ order: ['health', 'nutrition', 'assistant', 'family'], shortcuts: undefined });
+    aMinuteLater(world);
+    // The others stay as they were, and not as the default has them.
+    expect(await change(world, { navigationOrder: ['home', 'family'] })).toMatchObject([{ meta: 'Início, Família, Saúde, Alimentação, Assistente' }]);
+    aMinuteLater(world);
+    expect(await change(world, { restoreDefault: ['navigationOrder'] })).toMatchObject([{ meta: 'Início, Alimentação, Saúde, Assistente, Família' }]);
+    expect((await guilhermeHas(world)).order).toBeNull();
+  });
+
+  it('[UA-APP-NAV] O Início não sai da primeira posição', async () => {
+    const world = await makeWorld(new ScriptedModel());
+    expect(await change(world, { navigationOrder: ['family', 'home'] })).toEqual([]);
+    expect(world.lastAnswers()[0]?.content).toContain('always the first');
+    expect(await preferencesOf(world)).toEqual({ dismissedNotices: [] });
+  });
+
+  it('[UA-INI-ATALHO] Pôr um atalho pela conversa', async () => {
+    const world = await makeWorld(new ScriptedModel());
+    expect(await change(world, { addShortcuts: ['health/measurements'] })).toMatchObject([{ title: 'Atalhos no Início', meta: 'Medidas' }]);
+    aMinuteLater(world);
+    expect(await change(world, { addShortcuts: ['nutrition/recipes'] })).toMatchObject([{ title: 'Atalhos no Início', meta: 'Medidas, Receitas', link: { destination: 'family.navigation' } }]);
+    expect((await guilhermeHas(world)).shortcuts).toEqual(['health/measurements', 'nutrition/recipes']);
+    expect(world.lastAnswers()[0]?.content).toContain('Medidas, Receitas');
+    aMinuteLater(world);
+    expect(await change(world, { firstShortcuts: ['nutrition/recipes'] })).toMatchObject([{ meta: 'Receitas, Medidas' }]);
+    aMinuteLater(world);
+    expect(await change(world, { removeShortcuts: ['nutrition/recipes', 'health/measurements'] })).toHaveLength(1);
+    expect((await guilhermeHas(world)).shortcuts).toEqual([]);
+    expect(world.lastAnswers()[0]?.content).toContain('no longer on Home');
+  });
+
+  it('[UA-INI-ATALHO] Já há quatro atalhos', async () => {
+    const world = await makeWorld(new ScriptedModel());
+    const four = ['nutrition/recipes', 'nutrition/diary', 'health/workouts', 'health/measurements'];
+    await change(world, { addShortcuts: four });
+    aMinuteLater(world);
+    expect(await change(world, { addShortcuts: ['health/goals'] })).toEqual([]);
+    expect(world.lastAnswers()[0]?.content).toContain('Receitas, Diário, Treinos, Medidas');
+    expect((await guilhermeHas(world)).shortcuts).toEqual(four);
+    // The person said which one goes out.
+    expect(await change(world, { addShortcuts: ['health/goals'], removeShortcuts: ['nutrition/diary'] })).toMatchObject([{ meta: 'Receitas, Treinos, Medidas, Objetivos' }]);
+  });
+
+  it('[UA-INI-ATALHO] Voltar só os atalhos ao padrão', async () => {
+    const world = await makeWorld(new ScriptedModel());
+    expect(await change(world, { navigationOrder: ['health'], addShortcuts: ['nutrition/recipes'] })).toMatchObject([
+      { title: 'Preferências', meta: 'Personalizar navegação: Início, Saúde, Alimentação, Assistente, Família · Atalhos no Início: Receitas' },
+    ]);
+    aMinuteLater(world);
+    expect(await change(world, { restoreDefault: ['homeShortcuts'] })).toHaveLength(1);
+    expect(await guilhermeHas(world)).toEqual({ order: ['health', 'nutrition', 'assistant', 'family'], shortcuts: null });
+  });
+
+  it('[UA-INI-ATALHO] Dependente com conta pede um atalho', async () => {
+    const world = await makeWorld(new ScriptedModel());
+    for (const args of [{ addShortcuts: ['nutrition/recipes'] }, { restoreDefault: ['homeShortcuts'] }]) {
+      expect(await change(world, args, lia)).toEqual([]);
+      expect(world.lastAnswers()[0]?.content).toContain('no shortcuts');
+    }
+    expect(await change(world, { navigationOrder: ['health'] }, lia)).toHaveLength(1);
+    expect(await preferencesOf(world, PEOPLE.lia)).toMatchObject({ navigationOrder: { value: ['health', 'nutrition', 'assistant', 'family'] } });
+  });
+
+  it('two shortcuts asked for in two calls of the same round both stay', async () => {
+    const calls = [['update_my_preferences', { addShortcuts: ['nutrition/recipes'] }], ['update_my_preferences', { addShortcuts: ['health/goals'] }]] as const;
+    const world = await makeWorld(new ScriptedModel({ calls }, say('Certo.')));
+    await world.send('põe receitas e objetivos nos atalhos', guilherme);
+    expect((await guilhermeHas(world)).shortcuts).toEqual(['nutrition/recipes', 'health/goals']);
+  });
+
+  it('nothing to change, the record of the streak and the whole list of the contract are not accepted', async () => {
     const world = await makeWorld(new ScriptedModel());
     expect(await change(world, {})).toEqual([]);
     expect(world.lastAnswers()[0]?.content).toContain('at least one unit');
