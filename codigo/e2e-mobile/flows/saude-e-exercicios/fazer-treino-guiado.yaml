@@ -13,7 +13,9 @@ tags:
       visible: "Aguarde"
     commands:
       - tapOn: "Aguarde"
-- tapOn: "Saúde"
+- tapOn:
+    text: "Saúde"
+    index: -1
 - extendedWaitUntil:
     visible:
       text: "Iniciar treino.*"

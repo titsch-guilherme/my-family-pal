@@ -3,6 +3,7 @@
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { DESTINATIONS, SHORTCUTS } from '../src/domain/navigation.ts';
 
 const CONTRACTS = new URL('../../../contratos/', import.meta.url);
 export const OUTPUT = new URL('../src/adapters/outbound/tools/catalog.generated.ts', import.meta.url);
@@ -115,10 +116,11 @@ const LOOKUP_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>> 
 };
 
 const oneOf = (values: readonly string[], description: string) => ({ type: 'string', enum: values, description });
+const someOf = (values: readonly string[], description: string) => ({ type: 'array', items: { type: 'string', enum: values }, minItems: 1, uniqueItems: true, description });
 
 /**
- * Parameters written for the model where the contract has another shape, or where leaving one out means something. The
- * order of the navigation and the shortcuts of the home are only changed on the screen (UA-APP-NAV, UA-INI-ATALHO).
+ * Parameters written for the model where the contract has another shape, or where leaving one out means something. Of the
+ * navigation and the shortcuts, only what changes: the tool completes the list with what the person has (DEC-2201).
  */
 const OWN_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>> = {
   UpdateMyPreferences: {
@@ -127,6 +129,11 @@ const OWN_PARAMS: Readonly<Record<string, Readonly<Record<string, object>>>> = {
     bodyMeasures: oneOf(['cm', 'in'], 'Body measurements and height.'),
     trainingLoad: oneOf(['kg', 'lb'], 'Load of the workouts.'),
     food: oneOf(['metric', 'us'], 'Foods. `metric`: g and ml; `us`: oz and fl oz.'),
+    navigationOrder: someOf(Object.keys(DESTINATIONS), 'Order of the main navigation: the destinations that go right after Home, in order. The ones left out come next, as they were: to put one last, name all the others. Home is always the first: asked to put another one first, or to move Home, say so and offer the second place instead of using this. `nutrition` is Food and `health` is Health.'),
+    addShortcuts: someOf(SHORTCUTS, 'Shortcuts to add to Home, after the ones there. Adults only, 4 at most: when it is full, ask which one goes out, and never choose it.'),
+    removeShortcuts: someOf(SHORTCUTS, 'Shortcuts the person asked to take out of Home.'),
+    firstShortcuts: someOf(SHORTCUTS, 'Shortcuts of Home that come first, in order, when the person says the position. A new one also goes in addShortcuts.'),
+    restoreDefault: someOf(['navigationOrder', 'homeShortcuts'], 'What goes back to the default. Only the one the person named.'),
   },
 };
 

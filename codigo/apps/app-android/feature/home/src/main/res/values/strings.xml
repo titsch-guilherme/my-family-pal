@@ -35,12 +35,18 @@
     <string name="nutrition_afternoon_snack">Afternoon snack</string>
     <string name="nutrition_dinner">Dinner</string>
     <string name="nutrition_late_snack">Late-night snack</string>
-    <string name="nutrition_today">Today</string>
+    <string name="nutrition_carbs">Carbs</string>
+    <string name="nutrition_protein">Protein</string>
+    <string name="nutrition_fat">Fat</string>
     <string name="nutrition_tomorrow">Tomorrow</string>
 
     <string name="nav_diary">Diary</string>
 
+    <string name="diary_day_summary">Day summary</string>
+
     <string name="menu_status_draft">Draft</string>
+
+    <string name="diary_macro_of">%1$s: %2$s of %3$s g</string>
 
     <string name="home_greeting_morning">Good morning, %1$s</string>
     <string name="home_greeting_afternoon">Good afternoon, %1$s</string>
@@ -48,7 +54,6 @@
     <string name="home_loading">Loading Home</string>
     <string name="home_steps_title">Getting started</string>
     <string name="home_step_add_members">Add members</string>
-    <string name="home_step_first_recipe">Add your first recipe</string>
     <string name="home_step_first_workout">Add your first workout</string>
     <string name="home_step_talk_to_assistant">Talk to the assistant</string>
     <string name="home_dismiss">Dismiss</string>
@@ -60,11 +65,8 @@
     <string name="home_notice_no_menu_action">Generate menu</string>
     <string name="home_notice_failed_invite">The invite for %1$s wasn\'t delivered</string>
     <string name="home_notice_failed_invite_action">View invite</string>
-    <string name="home_next_meal">Next meal · %1$s</string>
     <string name="home_meal_load_error">Couldn\'t load the meal</string>
-    <string name="home_workout_load_error">Couldn\'t load the workout</string>
     <string name="home_notices_load_error">Couldn\'t load the notices</string>
-    <string name="home_steps_load_error">Couldn\'t load the getting started steps</string>
     <string name="home_shortcuts_title">Shortcuts</string>
     <string name="home_assistant_entry">Ask the assistant something…</string>
     <string name="home_widget_diary">Family diary</string>
@@ -184,6 +186,5 @@
 
     <string name="menu_range_same_month">%3$s %1$s to %2$s</string>
     <string name="menu_range_two_months">%2$s %1$s to %4$s %3$s</string>
-
-    <string name="workouts_next_workout">Next workout · %1$s</string>
+    <string name="menu_guide_done_step">Done. </string>
 </resources>

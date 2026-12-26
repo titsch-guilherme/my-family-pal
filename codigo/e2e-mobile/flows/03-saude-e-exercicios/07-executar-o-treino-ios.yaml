@@ -48,7 +48,9 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Saúde"
     timeout: 30000
-- tapOn: "Saúde"
+- tapOn:
+    text: "Saúde"
+    index: -1
 - extendedWaitUntil:
     visible: "Nenhum treino ainda"
     timeout: 30000
@@ -344,7 +346,9 @@ onFlowComplete:
     timeout: 10000
 - assertNotVisible: "Resumo do treino"
 - assertNotVisible: "Treino concluído"
-- tapOn: "Saúde"
+- tapOn:
+    text: "Saúde"
+    index: -1
 # O toque com a lista ainda se acomodando pode se perder: toca de novo enquanto a lista estiver na tela.
 - waitForAnimationToEnd
 - repeat:
