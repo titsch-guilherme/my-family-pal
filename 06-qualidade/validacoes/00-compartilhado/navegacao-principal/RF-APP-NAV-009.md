@@ -27,7 +27,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Voltar do Android na raiz de um destino (decidido em 2026-12-10, APP-P-02)` | `1621040d9ae5e920` | E2 |
 | RN | `RN-APP-NAV-010` | `e37f29ca93a8d1d4` | E7 |
 | RN | `RN-APP-NAV-011` | `fa06009cbf31cbf8` | E2 |
-| Tela | `compartilhado/NavegacaoPrincipal` | `80f0209a67f93ed1` | E7 |
+| Tela | `compartilhado/NavegacaoPrincipal` | `277dd7c82ff9c878` | E9 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E4 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
@@ -50,18 +50,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Endereço de cada destino (decidido em 2026-12-10, APP-P-04) | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E7 | passou |
-| C05 Voltar do Android na raiz de um destino (decidido em 2026-12-10, APP-P-02) | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E6 | passou |
-| C02 Recarregar mantém o lugar | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E7 | passou |
-| C03 Voltar e avançar do navegador | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E7 | passou |
-| C04 Voltar do Android numa tela interna | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C01 Endereço de cada destino (decidido em 2026-12-10, APP-P-04) | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E9 | passou |
+| C05 Voltar do Android na raiz de um destino (decidido em 2026-12-10, APP-P-02) | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E8 | passou |
+| C02 Recarregar mantém o lugar | web | mockado (React com adaptadores simulados) | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E9 | passou |
+| C03 Voltar e avançar do navegador | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E9 | passou |
+| C04 Voltar do Android numa tela interna | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt` | Local (JVM, Gradle) | E8 | passou |
 | C01 Endereço de cada destino (decidido em 2026-12-10, APP-P-04) | and | — | N/A — endereços são do web-app | — | E2 | passou |
 | C02 Recarregar mantém o lugar | and | — | N/A — recarregar a página é do web-app | — | E2 | passou |
 | C03 Voltar e avançar do navegador | and | — | N/A — voltar e avançar do navegador são do web-app | — | E2 | passou |
 | C04 Voltar do Android numa tela interna | web | — | N/A — cenário do voltar do Android | — | E2 | passou |
 | C05 Voltar do Android na raiz de um destino (decidido em 2026-12-10, APP-P-02) | web | — | N/A — cenário do voltar do Android | — | E2 | passou |
-| C04 Voltar do Android numa tela interna | and | mockado (app Mock no JVM, Robolectric) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/NavigationSectionsMockedTest.kt` | Local (JVM, Gradle, app Mock) | E6 | passou |
-| C05 Voltar do Android na raiz de um destino (decidido em 2026-12-10, APP-P-02) | and | mockado (app Mock no JVM, Robolectric) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/NavigationSectionsMockedTest.kt` | Local (JVM, Gradle, app Mock) | E6 | passou |
+| C04 Voltar do Android numa tela interna | and | mockado (app Mock no JVM, Robolectric) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/NavigationSectionsMockedTest.kt` | Local (JVM, Gradle, app Mock) | E8 | passou |
+| C05 Voltar do Android na raiz de um destino (decidido em 2026-12-10, APP-P-02) | and | mockado (app Mock no JVM, Robolectric) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/NavigationSectionsMockedTest.kt` | Local (JVM, Gradle, app Mock) | E8 | passou |
 
 ## 2. Execuções
 
@@ -76,6 +76,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-17 | `1833398ad` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#256; web: shell 80, família 158, metas 104, alimentos 129, treinos 164, receitas 31, ui-web 84 e navegação 44 testes; `check-keyboard.mjs` com 16 conferências; 28 capturas comparadas, todas acima de 95% |
 | E6 | 2026-12-26 | `3946baf3b` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#729; Android unit-jvm do 00: 1338 testes, nenhuma falha, com o voltar numa tela interna e na raiz de um destino no app Mock inteiro; capturas `nav-*` gravadas de novo, todas acima de 95% |
 | E7 | 2026-12-26 | `3946baf3b` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#729; web: shell 157 e navegação 78 testes, nenhuma falha |
+| E8 | 2026-12-26 | `61e1fe17e` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#729 com a main depois da junção; o protótipo ganhou dois itens na lista de Preferências, que nenhum critério deste RF usa; Android unit-jvm do 00: 1339 testes, nenhuma falha |
+| E9 | 2026-12-26 | `61e1fe17e` | Local macOS: Vitest | passou | PR titsch-guilherme/my-family-pal#729 com a main depois da junção; o protótipo ganhou dois itens na lista de Preferências, que nenhum critério deste RF usa; web: shell 160 e navegação 78 testes, nenhuma falha |
 
 ## 3. RNF verificados junto
 
@@ -94,6 +96,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V4 | 2026-12-17 | só web: Tela `compartilhado/NavegacaoPrincipal` 5bd0f43f→43a54089; Componente `Chip` novo; Componente `NavigationRail` 4feab192→6018bfc4; Componente `ProgressBar` novo | C01, C02, C03, C04, C05 | — | E5 |
 | V5 | 2026-12-26 | só and: Cenário `Endereço de cada destino (decidido em 2026-12-10, APP-P-04)` 92b2232c→811d32c9; RN `RN-APP-NAV-010` 5b7b60ad→e37f29ca; Tela `compartilhado/NavegacaoPrincipal` 43a54089→80f0209a; Componente `Chip` e8dd6477→7b4bc821; Componente `NavigationRail` falta em and; Componente `ProgressBar` falta em and; Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03, C04, C05 | — | E6 |
 | V6 | 2026-12-26 | só web: Cenário `Endereço de cada destino (decidido em 2026-12-10, APP-P-04)` falta em web; RN `RN-APP-NAV-010` falta em web; Tela `compartilhado/NavegacaoPrincipal` falta em web; Componente `Chip` falta em web; Componente `Snackbar` falta em web | C01, C02, C03, C04, C05 | — | E7 |
+| V7 | 2026-12-26 | só and: Tela `compartilhado/NavegacaoPrincipal` 80f0209a→277dd7c8 | C01, C02, C03, C04, C05 | — | E8 |
+| V8 | 2026-12-26 | só web: Tela `compartilhado/NavegacaoPrincipal` falta em web | C01, C02, C03, C04, C05 | — | E9 |
 
 ## 5. Critérios retirados
 
