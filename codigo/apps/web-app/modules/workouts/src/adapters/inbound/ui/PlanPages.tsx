@@ -1179,6 +1179,8 @@ function CopyFromFamilySheet(props: { readonly open: boolean; readonly household
  */
 interface NewWorkoutDraft {
   readonly memberId: string;
+  /** As typed in the editor: the address keeps only the one the workout started with (RN-APP-NAV-004). */
+  name: string;
   exercises: ReadonlyArray<WorkoutExercise>;
   createdId?: string;
   planSaved?: boolean;
@@ -1248,7 +1250,9 @@ export function WorkoutEditPage() {
   useEffect(() => {
     if (!workoutId && exercises === null && member && (chosenIds.length === 0 || (chosen.data && defaults.data))) {
       // Coming back from the library: what was already set in the exercises of the workout being created stays.
-      const kept = newWorkoutDraft && member && newWorkoutDraft.memberId === member.memberId ? [...newWorkoutDraft.exercises] : [];
+      const own = newWorkoutDraft?.memberId === member.memberId ? newWorkoutDraft : null;
+      if (own) setName(own.name);
+      const kept = [...(own?.exercises ?? [])];
       const take = (id: string) => {
         const i = kept.findIndex((x) => x.exerciseId === id);
         return i < 0 ? undefined : kept.splice(i, 1)[0];
@@ -1258,9 +1262,9 @@ export function WorkoutEditPage() {
   }, [workoutId, chosen.data, defaults.data, chosenIds.length, exercises, member]);
   useEffect(() => {
     if (workoutId || exercises === null || !member) return;
-    if (newWorkoutDraft?.memberId === member.memberId) newWorkoutDraft.exercises = exercises;
-    else newWorkoutDraft = { memberId: member.memberId, exercises };
-  }, [workoutId, exercises, member]);
+    if (newWorkoutDraft?.memberId === member.memberId) Object.assign(newWorkoutDraft, { name, exercises });
+    else newWorkoutDraft = { memberId: member.memberId, name, exercises };
+  }, [workoutId, name, exercises, member]);
   // Another member in the same editor (the address changed): his workout is built again from the address.
   const draftOf = useRef(member?.memberId);
   useEffect(() => {
@@ -1282,7 +1286,7 @@ export function WorkoutEditPage() {
       if (onScreen.current) navigate(withParams(ROOT, { ...keep, workout: editing.data.workoutId }));
     } else {
       // Kept also when the save comes before the effect that starts the draft: the next save must find what this one created.
-      if (newWorkoutDraft?.memberId !== member.memberId) newWorkoutDraft = { memberId: member.memberId, exercises: list_ };
+      if (newWorkoutDraft?.memberId !== member.memberId) newWorkoutDraft = { memberId: member.memberId, name, exercises: list_ };
       const draft = newWorkoutDraft as NewWorkoutDraft;
       const before = draft.saving;
       const now = (async () => {

@@ -6,7 +6,7 @@ import { ActionDock, Banner, Button, Dialog, EmptyState, FoodBadge, IconButton, 
 import { routes } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import { defaultMeasureOf, markedGroups, type FoodDetail, type Measure } from '../../../domain/food.ts';
+import { authorName, defaultMeasureOf, markedGroups, type FoodDetail, type Measure } from '../../../domain/food.ts';
 import { useFoodsGateway } from '../../../di/foods-dependencies.tsx';
 import { FoodBar, Loading } from './FoodBar.tsx';
 import { CaloriePanel, FactsPanel, RestrictionBadges, RestrictionNotes, isBranded, sourceLine } from './food-view.tsx';
@@ -95,7 +95,8 @@ export function FoodDetailPage() {
     }
   };
 
-  const createdBy = f.createdBy ? t.foods.createdBy(context.data.memberNames[f.createdBy] ?? f.createdBy, shortDate(f.createdAt ?? '')) : '';
+  const author = f.createdBy ? authorName(context.data, f.createdBy) : undefined;
+  const createdBy = author ? t.foods.createdBy(author, shortDate(f.createdAt ?? '')) : '';
   const topBar = (
     <FoodBar
       title={f.name}
