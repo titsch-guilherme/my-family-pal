@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-
 afeta: [servico-identidade-familia, web-app, app-android, app-ios]
 rf: RF-IDF-FAMILIA-006
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-18
+atualizado: 2026-12-26
 ---
 
 # Validação — RF-IDF-FAMILIA-006 Remover membro adulto
@@ -30,18 +30,19 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-IDF-FAMILIA-011` | `0671181a6632a238` | E2 |
 | Contrato | `codigo/contratos/family/events/MemberRemoved.v1.json` | `c6c9f3e88a6daaef` | E2 |
 | Contrato | `codigo/contratos/family/commands/RemoveMember.v1.json` | `4f1085ed8b7373c0` | E3 |
-| Tela | `identidade-e-familia/PerfilAdulto` | `cef4b6dc3e53e052` | E6 |
+| Tela | `identidade-e-familia/PerfilAdulto` | `9b3085dbc4bcba13` | E11 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
 | Componente | `Button` | `14619664fcc3d575` | E2 |
-| Componente | `Card` | `b02205848c0fef54` | E2 |
+| Componente | `Card` | `45548f5420e11dbb` | E11 |
 | Componente | `Field` | `d52ff7b13a7cc200` | E2 |
 | Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E11 |
 | Componente | `NavigationRail` | `6018bfc482d1154d` | E6 |
 | Componente | `Sheet` | `3bc0c698c67722db` | E6 |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
-| Fluxo | `identidade-e-familia/04-perfil-sair-e-excluir-conta` | `44ea7df83fd70f6b` | E2 |
+| Fluxo | `identidade-e-familia/04-perfil-sair-e-excluir-conta` | `4bf12c461788c266` | E11 |
 
 ## 1. Critérios de aceite → testes
 
@@ -51,28 +52,28 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Remover adulto ativo | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-006.test.ts` | Local (Vitest) | E3 | passou |
 | C01 Remover adulto ativo | id-fam | unidade (projeção + consulta em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-familia-006.test.ts` | Local (Vitest) | E6 | passou |
-| C01 Remover adulto ativo | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E6 | passou |
-| C01 Remover adulto ativo | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E6 | passou |
-| C01 Remover adulto ativo | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E7 | passou |
-| C01 Remover adulto ativo | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E7 | passou |
-| C01 Remover adulto ativo | ios | unidade (adaptador HTTP) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/HTTPFamilyGatewayTests.swift` | Local (swift test, macOS) | E7 | passou |
+| C01 Remover adulto ativo | web | mockado (Testing Library + jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E11 | passou |
+| C01 Remover adulto ativo | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E10 | passou |
+| C01 Remover adulto ativo | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E10 | passou |
+| C01 Remover adulto ativo | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E10 | passou |
+| C01 Remover adulto ativo | ios | unidade (adaptador HTTP) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/HTTPFamilyGatewayTests.swift` | Local (swift test, macOS) | E10 | passou |
 | C01 Remover adulto ativo | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/01-identidade-e-familia/03-convites-entre-duas-contas.spec.mjs` | dev | E9 | passou |
 | C01 Remover adulto ativo | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/01-identidade-e-familia/03-convites-entre-duas-contas.yaml` | dev | E9 | passou |
 | C01 Remover adulto ativo | ios | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/01-identidade-e-familia/03-convites-com-aceite-pelo-web.yaml` | dev | E9 | passou |
 | C02 Não remove a si mesmo | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-006.test.ts` | Local (Vitest) | E3 | passou |
-| C02 Não remove a si mesmo | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E5 | passou |
-| C02 Não remove a si mesmo | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E6 | passou |
-| C02 Não remove a si mesmo | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E5 | passou |
+| C02 Não remove a si mesmo | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E11 | passou |
+| C02 Não remove a si mesmo | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E10 | passou |
+| C02 Não remove a si mesmo | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E10 | passou |
 | C03 Remover administrador mantendo ao menos um (decidido em 2026-12-07, PQ-024) | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-006.test.ts` | Local (Vitest) | E3 | passou |
-| C03 Remover administrador mantendo ao menos um (decidido em 2026-12-07, PQ-024) | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E5 | passou |
-| C03 Remover administrador mantendo ao menos um (decidido em 2026-12-07, PQ-024) | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E6 | passou |
-| C03 Remover administrador mantendo ao menos um (decidido em 2026-12-07, PQ-024) | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E5 | passou |
-| C03 Remover administrador mantendo ao menos um (decidido em 2026-12-07, PQ-024) | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E5 | passou |
+| C03 Remover administrador mantendo ao menos um (decidido em 2026-12-07, PQ-024) | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E11 | passou |
+| C03 Remover administrador mantendo ao menos um (decidido em 2026-12-07, PQ-024) | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E10 | passou |
+| C03 Remover administrador mantendo ao menos um (decidido em 2026-12-07, PQ-024) | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E10 | passou |
+| C03 Remover administrador mantendo ao menos um (decidido em 2026-12-07, PQ-024) | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E10 | passou |
 | C04 Membro pendente | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-006.test.ts` | Local (Vitest) | E3 | passou |
-| C04 Membro pendente | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E5 | passou |
-| C04 Membro pendente | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E6 | passou |
-| C04 Membro pendente | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E5 | passou |
-| C04 Membro pendente | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E5 | passou |
+| C04 Membro pendente | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E11 | passou |
+| C04 Membro pendente | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E10 | passou |
+| C04 Membro pendente | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E10 | passou |
+| C04 Membro pendente | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E10 | passou |
 
 ## 2. Execuções
 
@@ -89,6 +90,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E7 | 2026-12-18 | `cbdadb5db` | Local macOS: swift test e capturas no simulador (iOS), Gradle JVM, Roborazzi e Maestro no emulador Android contra dev, teclado do web no Playwright | passou | PR do aviso a membro removido (branch `claude/project-thread-vhlxng`, DEC-619), com a `main` de 2026-12-18 e o logo novo do PR 259; iOS família 216 e 115 capturas; Android 2.035 JVM e 4 jornadas Maestro do módulo 01 (a jornada 03 falhou uma vez esperando "Rui (você)" e passou na rodada seguinte, sem mudança); web teclado 16/16. No iOS, cada teste novo do C01 foi visto falhar com o aviso tirado do app |
 | E8 | 2026-12-18 | `a6cf4341a` | Maestro no emulador Android e no simulador iOS contra dev, Playwright contra o web-app de dev | passou | PR das jornadas do aviso (branch `claude/aviso-removido-jornadas`), com o serviço do PR titsch-guilherme/my-family-pal#314 já em dev (deploy-dev de 9dc93aa4a); jornadas 03 do web, do Android e do iPhone conferem "Você não faz mais parte da família {nome}" na conta removida; web 4, Android 4 e iOS 4 jornadas do 01, nenhuma falhou |
 | E9 | 2026-12-18 | `b0d0a908a` | Maestro no emulador Android e no simulador iOS contra dev, Playwright contra o web-app de dev | passou | Revisão do PR titsch-guilherme/my-family-pal#347: as jornadas 03 conferem também "Os dados pessoais de {nome} (metas, objetivos, progresso, treinos) deixam a família." e "As receitas que {nome} criou continuam na família." na folha de remoção, com a `main` de 2026-12-18; web 4, Android 4 e iOS 4 jornadas do 01, nenhuma falhou |
+| E10 | 2026-12-23 | `6fc314770` | Local macOS: Gradle JVM (Android) e swift test (iOS) | passou | a mesma execução da E9 do RF-IDF-AUTH-005, no [PR 463](https://github.com/titsch-guilherme/my-family-pal/pull/463): Android família 356; iOS família 232. É posterior à "Zona de perigo" do perfil, e desde então o protótipo só mudou de texto no README (r34, DEC-1662) |
+| E11 | 2026-12-26 | `8c10e31dc` | Local Linux (nuvem): Vitest (web-app), teclado e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#813 (branch `claude/sair-da-familia-web`, DIV-2122); web: família 201, conta 24, shell 160, web-runtime 7 e teclado 16; 16 capturas do módulo, a menor em 96,7% do protótipo |
 
 ## 3. RNF verificados junto
 
@@ -105,6 +108,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V2 | 2026-12-13 | RN `RN-IDF-FAMILIA-006` bc3896f4→25968bf7; Contrato `codigo/contratos/family/commands/RemoveMember.v1.json` 294d5a83→4f1085ed; Tela `identidade-e-familia/PerfilAdulto` 232bcbdb→2efc7bd7; Componente `NavigationRail` 1ef68b25→4feab192; Componente `Sheet` 893ee580→d93df143 | C01, C02, C03, C04 | — | E3 |
 | V3 | 2026-12-17 | só ios, web: Tela `identidade-e-familia/PerfilAdulto` 2efc7bd7→cef4b6dc; Componente `NavigationRail` 4feab192→6018bfc4; Componente `Sheet` d93df143→3bc0c698 | C02, C03, C04 | C01: já estava falho e segue assim (DEC-617). A confirmação foi reexecutada e passa, e a mudança das telas não mexe no aviso que falta a quem foi removido | E5 |
 | V4 | 2026-12-17 | só and: Tela `identidade-e-familia/PerfilAdulto` falta em and; Componente `NavigationRail` falta em and; Componente `Sheet` falta em and | C01, C02, C03, C04 | — | E6 |
+| V5 | 2026-12-26 | só and, ios: Tela `identidade-e-familia/PerfilAdulto` cef4b6dc→9b3085db; Componente `Card` b0220584→45548f54; Componente `ListItem` novo; Fluxo `identidade-e-familia/04-perfil-sair-e-excluir-conta` 44ea7df8→4bf12c46 | C02, C03, C04 | C01: os testes locais foram refeitos e passam nesta execução, e as jornadas contra dev continuam sendo as da E9, porque a mudança da tela (Zona de perigo e item Preferências) é no próprio perfil e a remoção acontece no perfil da outra pessoa | E10 |
+| V6 | 2026-12-26 | só web: Tela `identidade-e-familia/PerfilAdulto` falta em web; Componente `Card` falta em web; Componente `ListItem` falta em web; Fluxo `identidade-e-familia/04-perfil-sair-e-excluir-conta` falta em web | C02, C03, C04 | C01: os testes locais foram refeitos e passam nesta execução, e as jornadas contra dev continuam sendo as da E9, porque a mudança da tela (Zona de perigo e item Preferências) é no próprio perfil e a remoção acontece no perfil da outra pessoa | E11 |
 
 ## 5. Critérios retirados
 

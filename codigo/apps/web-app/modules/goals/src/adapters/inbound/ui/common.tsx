@@ -3,10 +3,10 @@
 
 import { Avatar, Banner, Button, Chip, DateField, EmptyState, FirstLoad, ProgressBar, SkeletonList, ProgressChart, TopBar, iconButtonClass, type AvatarTone, type DateFieldProps } from '@mfp/ui';
 import { uiLocale } from '@mfp/web-navigation';
-import { DestinationSectionNav } from '@mfp/web-navigation/react';
+import { DestinationSectionNav, useAskedMember } from '@mfp/web-navigation/react';
 import type { UseQueryResult } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { Link } from 'react-router';
 import { chartAxis, daysBetween, memberOf, visibleMembers, type Goal, type Household, type Member, type ProgressEntry } from '../../../domain/health.ts';
 import { formatDate, formatShown, formatShownNumber, localDateOf, shownUnit, subjectName, toShown, formatValue } from './format.ts';
 import { t } from './texts.ts';
@@ -64,14 +64,12 @@ export function GoalsDateField({ notes = true, ...props }: Omit<DateFieldProps, 
   );
 }
 
-/** The member whose data the screen shows (`?member=`), the viewer by default. */
-export function useMemberParam(household: Household | undefined): [Member | undefined, (memberId: string) => string] {
-  const [params] = useSearchParams();
-  const asked = params.get('member');
-  const visible = household ? visibleMembers(household) : [];
-  const current = visible.find((m) => m.memberId === asked) ?? (household ? memberOf(household, household.viewerMemberId) : undefined);
-  return [current, (memberId) => `?member=${encodeURIComponent(memberId)}`];
-}
+/**
+ * The member whose data the screen shows (`?member=`, the viewer by default) and the read of the family for `LoadState`
+ * while there is none. `whenGone`: see `useAskedMember`.
+ */
+export const useMemberParam = (household: UseQueryResult<Household>, whenGone: 'viewer' | 'error' = 'error') =>
+  useAskedMember(household, { membersOf: visibleMembers, viewerOf: (h) => memberOf(h, h.viewerMemberId), whenGone });
 
 /** `?member=` to keep on links, empty for the viewer. */
 export const memberQuery = (household: Household | undefined, member: Member | undefined): string =>
