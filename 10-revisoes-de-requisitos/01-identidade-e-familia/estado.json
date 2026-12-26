@@ -4715,6 +4715,20 @@
           "hash": "1667ebd07f365214",
           "hash_anterior": "27609941c8d915bf",
           "feedback": "correção mecânica (DEC-054: vale o RF aprovado); DIV-1991"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: destino de texto já aprovado",
+          "divergencias": [
+            "DIV-2091"
+          ],
+          "hash": "f1caacf491c21b5c",
+          "hash_anterior": "1667ebd07f365214",
+          "feedback": "correção mecânica (DEC-054: destino de texto já aprovado); DIV-2091"
         }
       ],
       "decisao": "aprovado",
@@ -4722,7 +4736,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1667ebd07f365214"
+      "hash": "f1caacf491c21b5c"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",

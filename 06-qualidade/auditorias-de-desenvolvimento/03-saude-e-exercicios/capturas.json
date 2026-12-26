@@ -3729,6 +3729,176 @@
       "origem": "roborazzi"
     },
     {
+      "arquivo": "and-resumo-treino-ja-salvo-atualizado-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoAtualizado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Treino já salvo: treino atualizado (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo-atualizado",
+      "dados": "app com adaptadores simulados",
+      "sha": "9b0a33091d",
+      "capturado_em": "2026-12-26T02:43:20",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-resumo-treino-ja-salvo-atualizado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoAtualizado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Treino já salvo: treino atualizado (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo-atualizado",
+      "dados": "app com adaptadores simulados",
+      "sha": "9b0a33091d",
+      "capturado_em": "2026-12-26T02:43:20",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-resumo-treino-ja-salvo-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C01",
+        "RF-SAU-EXECUCAO-017:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Treino já salvo, aberto pelo assistente (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo",
+      "dados": "app com adaptadores simulados",
+      "sha": "9b0a33091d",
+      "capturado_em": "2026-12-26T02:43:20",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-resumo-treino-ja-salvo-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C01",
+        "RF-SAU-EXECUCAO-017:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Treino já salvo, aberto pelo assistente (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo",
+      "dados": "app com adaptadores simulados",
+      "sha": "9b0a33091d",
+      "capturado_em": "2026-12-26T02:43:20",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-resumo-treino-ja-salvo-livre-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoLivre",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Treino livre já salvo: salvar como treino novo (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo-livre",
+      "dados": "app com adaptadores simulados",
+      "sha": "9b0a33091d",
+      "capturado_em": "2026-12-26T02:43:20",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-resumo-treino-ja-salvo-livre-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoLivre",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Treino livre já salvo: salvar como treino novo (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo-livre",
+      "dados": "app com adaptadores simulados",
+      "sha": "9b0a33091d",
+      "capturado_em": "2026-12-26T02:43:20",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-resumo-treino-ja-salvo-marcado-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoMarcado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Treino já salvo: levar as mudanças para o treino (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo-marcado",
+      "dados": "app com adaptadores simulados",
+      "sha": "9b0a33091d",
+      "capturado_em": "2026-12-26T02:43:21",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-resumo-treino-ja-salvo-marcado-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "ResumoTreino",
+      "estado": "jaSalvoMarcado",
+      "rfs": [
+        "RF-SAU-EXECUCAO-017"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-017:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Treino já salvo: levar as mudanças para o treino (RF-SAU-EXECUCAO-017)",
+      "roteiro": "resumo-treino-ja-salvo-marcado",
+      "dados": "app com adaptadores simulados",
+      "sha": "9b0a33091d",
+      "capturado_em": "2026-12-26T02:43:21",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-resumo-treino-livre-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
