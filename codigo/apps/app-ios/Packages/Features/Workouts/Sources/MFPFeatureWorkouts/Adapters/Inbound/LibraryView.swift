@@ -90,7 +90,8 @@ public struct LibraryView: View {
             }
         } else {
             let rows = model.rows
-            VStack(spacing: 0) {
+            // Only the rows on screen are built: the library has over a thousand exercises.
+            LazyVStack(spacing: 0) {
                 ForEach(Array(rows.enumerated()), id: \.element.id) { i, e in row(e, divided: i < rows.count - 1) }
             }
             .mfpDividedList()
