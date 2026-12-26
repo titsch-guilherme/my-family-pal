@@ -141,7 +141,7 @@ private let config = CognitoConfig(domain: URL(string: "https://auth.example.com
         #expect(await renewedEnded.count == 0)
     }
 
-    @Test("[RF-IDF-AUTH-008] leaving the account tells the app too")
+    @Test("leaving the account still tells the app")
     func signOutTellsTheApp() async {
         let (session, ended) = appSession(FakeEndpoint(nil))
         await session.signOut()
