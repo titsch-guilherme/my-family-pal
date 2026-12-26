@@ -5,27 +5,36 @@ import com.myfamilypal.core.config.AppConfig
 import com.myfamilypal.core.config.Environment
 import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.MfpHttpClient
+import com.myfamilypal.core.storage.LocalCache
 import com.myfamilypal.core.testing.FakeSessionProvider
 import com.myfamilypal.feature.workouts.adapters.outbound.HttpHealthStore
+import com.myfamilypal.feature.workouts.adapters.outbound.session.HttpSessionArchive
 import com.myfamilypal.feature.workouts.domain.ExerciseCatalog
 import com.myfamilypal.feature.workouts.domain.ExerciseVocabulary
 import com.myfamilypal.feature.workouts.domain.Workout
+import com.myfamilypal.feature.workouts.domain.session.CompletedSession
 import com.myfamilypal.feature.workouts.sessao.SessionWorld
 import com.myfamilypal.feature.workouts.sessao.ok
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
+import io.ktor.http.content.OutgoingContent
 import io.ktor.http.headersOf
 import java.io.IOException
 import java.time.Clock
+import java.time.LocalDate
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Test
 
 /**
@@ -42,6 +51,9 @@ class AccountSwitchTest {
     private val asked = CompletableDeferred<Unit>()
     private val calls = mutableListOf<Pair<String, String?>>()
 
+    /** The family of each finished workout sent. */
+    private val finished = mutableListOf<String>()
+
     /** Each member has a family of their own, with one exercise ("x-<member>") used in one workout ("w-<member>"). */
     private val store = HttpHealthStore(
         ApiClient(
@@ -53,6 +65,18 @@ class AccountSwitchTest {
                     val name = request.url.encodedPath.substringAfterLast('/')
                     calls += name to request.url.parameters["familyId"]
                     if (name == heldName) gate?.let { asked.complete(Unit); it.await() }
+                    if (name == HttpSessionArchive.NAME) {
+                        val body = (request.body as OutgoingContent.ByteArrayContent).bytes().decodeToString()
+                        val family = Json.parseToJsonElement(body).jsonObject.getValue("familyId").jsonPrimitive.content
+                        finished += family
+                        // The service refuses a family the person is not in, and a refusal takes the workout out of the queue.
+                        if (family != "f-$id") {
+                            return@MockEngine respond(
+                                """{"title":"Forbidden","status":403,"code":"not-a-family-member"}""", HttpStatusCode.Forbidden,
+                                headersOf(HttpHeaders.ContentType, "application/problem+json"),
+                            )
+                        }
+                    }
                     respond(answer(name, id), HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "application/json"))
                 },
                 timeZone = { "America/Sao_Paulo" },
@@ -138,5 +162,34 @@ class AccountSwitchTest {
         assertTrue(exercise !in w.sessions.withoutHistory(s))
         w.sessions.signedOut()
         assertTrue(exercise in w.sessions.withoutHistory(s))
+    }
+
+    @Test
+    fun `DIV-2090 o treino salvo sem conexao vai com a familia de quem o fez, e nao com a da conta anterior`() = runTest {
+        // Kept across accounts, as on the device: each entry says whose it is (DEC-445).
+        val kept = mutableMapOf<String, String>()
+        val cache = object : LocalCache {
+            override suspend fun get(key: String) = kept[key]
+            override suspend fun put(key: String, json: String) { kept[key] = json }
+            override suspend fun clear() = kept.clear()
+            override suspend fun clearExcept(keep: Set<String>) { kept.keys.retainAll(keep) }
+        }
+        val archive = HttpSessionArchive(store, cache) { "u-$member" }
+        // Ana's family is in memory when she leaves; Bruno trains without a connection.
+        assertEquals("m-ana", viewer())
+        store.healthMembers.signedOut()
+        member = "m-bruno"
+        offline = true
+        val workout = CompletedSession(
+            id = "s-bruno", memberId = "m-bruno", loggedBy = "m-bruno", workoutId = null, workoutName = "A",
+            date = LocalDate.of(2026, 12, 8), durationMinutes = 30, exercises = emptyList(), note = null,
+        )
+        assertFalse(archive.save(workout).ok().synced)
+        // Bruno signs out and in again, now with a connection.
+        store.healthMembers.signedOut()
+        offline = false
+        assertEquals(setOf("s-bruno"), archive.flush(), "the service took it")
+        assertEquals(listOf("f-m-bruno"), finished)
+        assertFalse("s-bruno" in kept[HttpSessionArchive.KEY].orEmpty())
     }
 }
