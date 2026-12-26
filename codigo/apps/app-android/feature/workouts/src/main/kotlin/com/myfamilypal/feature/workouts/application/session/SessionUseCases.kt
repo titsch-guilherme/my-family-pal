@@ -292,7 +292,7 @@ class SessionUseCases(
     suspend fun toggleRest(s: WorkoutSession) = update(s) { SessionPause.toggleRest(it, now()) }
     /** Makes or undoes the superset of the exercise, for this session (RF-SAU-EXECUCAO-005 C07). */
     suspend fun toggleSuperset(s: WorkoutSession, exercise: Int) = update(s) {
-        if (SessionRules.blockOf(it, exercise).size > 1) SessionRules.unlinkSuperset(it, exercise, now()) else SessionRules.linkSuperset(it, exercise, now())
+        if (SessionRules.inSuperset(it, exercise)) SessionRules.unlinkSuperset(it, exercise, now()) else SessionRules.linkSuperset(it, exercise, now())
     }
     suspend fun reachSummary(s: WorkoutSession) = update(s) { SessionRules.reachSummary(it, now()) }
     suspend fun skipRest(s: WorkoutSession) = update(s) { SessionRules.skipRest(it, now()) }

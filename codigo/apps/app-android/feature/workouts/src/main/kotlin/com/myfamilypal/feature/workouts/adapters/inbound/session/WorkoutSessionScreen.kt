@@ -716,7 +716,7 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
                     val replaced = SessionRules.replaced(s.exercises, s.current)
                     if (!replaced) SheetAction(WorkoutGlyphs.Swap, stringResource(R.string.session_swap_today), stringResource(R.string.session_swap_today_help)) { vm.openPicker(swap = true) }
                     SheetAction(SessionGlyphs.Plus, stringResource(R.string.session_add_after)) { vm.openPicker(swap = false) }
-                    val grouped = SessionRules.blockOf(s, s.current).size > 1
+                    val grouped = SessionRules.inSuperset(s, s.current)
                     if (!replaced && (grouped || SessionRules.canLinkSuperset(s, s.current))) {
                         SheetAction(SessionGlyphs.Link, stringResource(if (grouped) R.string.workouts_undo_superset else R.string.session_superset_with_next), stringResource(R.string.session_superset_hint), onClick = vm::toggleSuperset)
                     }

@@ -5,6 +5,7 @@ import com.myfamilypal.feature.workouts.domain.session.SaveOptions
 import com.myfamilypal.feature.workouts.domain.session.SessionChanges
 import com.myfamilypal.feature.workouts.domain.session.SessionOrigin
 import com.myfamilypal.feature.workouts.domain.session.SessionRules
+import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -232,5 +233,76 @@ class RfSauExecucao005Test {
         val s = w.sessions.skip(w.sessions.goTo(w.start(PULL1), 4), 4)
         assertTrue(s.exercises[4].skipped, "the segment shows as skipped")
         assertEquals(5, s.current, "the next one")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-005) C11 em superset, o descanso volta a apontar para o antigo`() = runTest {
+        val w = SessionWorld()
+        val row = w.store.exercise("barbell-bent-over-row")!!
+        var s = w.sessions.toggleSuperset(w.start(PULL1), 1)
+        s = w.sessions.log(w.sessions.log(s, 1, 0), 2, 0)
+        val back = w.sessions.swap(w.sessions.swap(s, 1, w.store.exercise("plank")!!), 2, row)
+        assertEquals(s.exercises, back.exercises, "the superset is the same of before")
+        assertEquals(s.rest!!.exerciseIndex to s.rest!!.setIndex, back.rest!!.exerciseIndex to back.rest!!.setIndex, "the rest announces the set on screen, not its partner's")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-005) C11 voltar depois de duas trocas não aumenta as séries`() = runTest {
+        val w = SessionWorld()
+        val plank = w.store.exercise("plank")!!
+        // 1 of the row, 1 of the plank and 1 left, of the 3 of the workout.
+        var s = w.sessions.swap(w.sessions.log(w.start(PULL1), 1, 0), 1, plank)
+        s = w.sessions.log(s, 2, 0)
+        val before = s.exercises
+        s = w.sessions.swap(s, 2, w.store.exercise("face-pull")!!)
+        assertEquals(listOf(1, 1, 1), s.exercises.slice(1..3).map { it.sets.size })
+        assertEquals(before, w.sessions.swap(s, 3, plank).exercises)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-005) C10 voltar com todas feitas mantém as séries que ele tinha no dia`() = runTest {
+        val row = "barbell-bent-over-row"
+        // One set more than the workout, and one less.
+        val changes = listOf<suspend (SessionWorld) -> WorkoutSession>({ it.sessions.addSet(it.start(PULL1), 1) }, { it.sessions.removeSet(it.start(PULL1), 1, 2) })
+        changes.forEach { change ->
+            val w = SessionWorld()
+            val all = w.logAll(change(w), 1)
+            val back = w.sessions.swap(w.sessions.swap(all, 1, w.store.exercise("plank")!!), 2, w.store.exercise(row)!!)
+            assertEquals(all.exercises, back.exercises)
+        }
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-005) C12 desfazer a série removida não reabre o exercício trocado`() = runTest {
+        val w = SessionWorld()
+        val logged = w.sessions.log(w.start(PULL1), 1, 0)
+        val old = logged.exercises[1]
+        val swapped = w.sessions.swap(w.sessions.removeSet(logged, 1, 2), 1, w.store.exercise("plank")!!)
+        assertEquals(swapped.exercises, w.sessions.restoreSet(swapped, old.item.id, old.sets[2], old.setsChanged).exercises)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-005) C12 o novo sozinho com o antigo não é superset`() = runTest {
+        val w = SessionWorld()
+        var s = w.sessions.swap(w.sessions.log(w.sessions.toggleSuperset(w.start(PULL1), 1), 1, 0), 1, w.store.exercise("plank")!!)
+        // Added between the plank and its partner: the superset is over.
+        w.sessions.addAfter(s, 2, w.store.exercise("face-pull")!!)
+        s = w.reload(s)
+        assertFalse(SessionRules.inSuperset(s, 2))
+        s = w.sessions.toggleSuperset(s, 2)
+        assertEquals(listOf(1, 2, 3), SessionRules.blockOf(s, 2), "it links with the next one instead of undoing")
+        assertTrue(SessionRules.inSuperset(s, 2))
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-005) C09 pulado o novo, o treino fica com o exercício que é dele`() = runTest {
+        val w = SessionWorld()
+        val before = w.store.workouts.getValue(PULL1).exercises
+        // Swapped with nothing done, one set done, swapped again, and the last one skipped: the service gives the place back (DEC-566).
+        var s = w.sessions.swap(w.start(PULL1), 1, w.store.exercise("face-pull")!!)
+        s = w.sessions.swap(w.sessions.log(s, 1, 0), 1, w.store.exercise("plank")!!)
+        s = w.sessions.skip(s, 2)
+        assertFalse(SessionChanges.of(s).any)
+        assertEquals(before.map { it.exerciseId }, SessionRules.updatedExercises(s, before, SaveOptions(updateWorkout = true)).map { it.exerciseId })
     }
 }
