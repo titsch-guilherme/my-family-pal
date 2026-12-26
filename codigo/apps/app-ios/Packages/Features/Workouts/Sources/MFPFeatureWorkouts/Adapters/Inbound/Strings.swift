@@ -82,6 +82,16 @@ enum T {
     static var exercisesFilterLegs: String { pick("Pernas", "Legs") }
     static var exercisesFilterArms: String { pick("Braços", "Arms") }
     static var exercisesFilterDumbbells: String { pick("Halteres", "Dumbbells") }
+    static var exercisesFilters: String { pick("Filtros", "Filters") }
+    static func exercisesFiltersActiveOne(_ count: Int) -> String { pick("Filtros, \(count) ativo", "Filters, \(count) active") }
+    static func exercisesFiltersActive(_ count: Int) -> String { pick("Filtros, \(count) ativos", "Filters, \(count) active") }
+    static var exercisesActiveFilters: String { pick("Filtros ativos", "Active filters") }
+    static func exercisesRemoveFilter(_ filter: String) -> String { pick("Tirar o filtro \(filter)", "Remove the filter \(filter)") }
+    static var exercisesFilterMuscle: String { pick("Grupo muscular", "Muscle group") }
+    static func exercisesShowCountOne(_ count: Int) -> String { pick("Ver \(count) exercício", "See \(count) exercise") }
+    static func exercisesShowCount(_ count: Int) -> String { pick("Ver \(count) exercícios", "See \(count) exercises") }
+    static var exercisesClearFilters: String { pick("Limpar", "Clear") }
+    static var exercisesCreateHint: String { pick("Não achou? Crie um exercício da família.", "Can't find it? Create a family exercise.") }
     static func exercisesSameMuscles(_ muscles: String) -> String { pick("Mesmos músculos · \(muscles)", "Same muscles · \(muscles)") }
     static var exercisesRecent: String { pick("Usados recentemente", "Recently used") }
     static func exercisesSelect(_ name: String) -> String { pick("Escolher \(name)", "Select \(name)") }
