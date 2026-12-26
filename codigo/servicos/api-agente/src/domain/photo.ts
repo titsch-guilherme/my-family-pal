@@ -27,8 +27,8 @@ export const photoOf = (bytes: Uint8Array): Photo | undefined => {
   return format && { format, bytes };
 };
 
-/** Dependents have no photo button (screen `Assistente`, state `inicio-dependente`). */
-export const maySendPhotos = (role: ChatRole): boolean => role !== 'dependent';
+/** Dependents only where their photos are released: in production, not before the legal review of their data (RN-IA-CONVERSA-024, PQ-050). */
+export const maySendPhotos = (role: ChatRole, dependentPhotos: boolean): boolean => role !== 'dependent' || dependentPhotos;
 
 /** Title of a conversation that starts with a photo alone. Same text as `assistant.photoSent` (checked by a test). */
 export const PHOTO_SENT: Readonly<Record<Locale, string>> = { 'pt-BR': 'Foto enviada', 'en-US': 'Photo sent' };

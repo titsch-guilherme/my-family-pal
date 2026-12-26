@@ -139,6 +139,16 @@ describe('RF-IDF-FAMILIA-001 Criar a primeira família', () => {
     expect(((await button('Criar família')) as HTMLButtonElement).disabled).toBe(true);
   });
 
+  it('[RF-IDF-FAMILIA-001] C01 enquanto cria, o botão fica ocupado e um segundo clique não cria outra família', async () => {
+    let calls = 0;
+    await renderFamily('/family/create', { as: 'u-casey', gateway: { createFamily: () => { calls += 1; return new Promise(() => undefined); } } });
+    fireEvent.click(await button('Criar família'));
+    const busy = (await button('Criando…')) as HTMLButtonElement;
+    expect([busy.getAttribute('aria-busy'), busy.disabled]).toEqual(['true', false]);
+    fireEvent.click(busy);
+    expect(calls).toBe(1);
+  });
+
   it('[RF-IDF-FAMILIA-001] C02 a família criada vale na hora, mesmo com o contexto do servidor atrasado', async () => {
     // GetMyContext is a projection: right after CMD-CreateFamily it may still say "no family" (or the family just left).
     const state = createFakeState(() => NOW);
