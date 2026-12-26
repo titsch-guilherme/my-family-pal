@@ -233,7 +233,10 @@ extension View {
             snackbar.show(MfpSnackbarMessage(flashText(e), error: e == .failed))
             session.flash = nil
         }
-        return onChange(of: session.flash) { _, e in show(e) }.onAppear { show(session.flash) }
+        // On arriving, the notice is already in place; it only slides in over a screen that was open.
+        var quiet = Transaction()
+        quiet.disablesAnimations = true
+        return onChange(of: session.flash) { _, e in show(e) }.onAppear { withTransaction(quiet) { show(session.flash) } }
     }
 }
 

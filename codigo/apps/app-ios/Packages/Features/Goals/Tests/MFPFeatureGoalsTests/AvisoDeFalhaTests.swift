@@ -148,6 +148,7 @@ import AppKit
         let host = NSHostingView(rootView: GoalsRootView(useCases: w.useCases, section: section, session: session, sectionNav: AnyView(EmptyView())))
         let window = NSWindow(contentRect: CGRect(x: 0, y: 0, width: 390, height: 844), styleMask: .borderless, backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false
+        window.appearance = NSAppearance(named: .aqua)  // the Mac may be in dark mode
         window.contentView = host
         window.orderFrontRegardless()
         defer { window.close() }
