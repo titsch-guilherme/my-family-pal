@@ -5,7 +5,7 @@
 
 import { ActionDock, Banner, Button, Dialog, EmptyState, Field, ListItem, ListItemContent, MacroSplit, Screen, SegmentedControl, listItemClass, useSnackbar } from '@mfp/ui';
 import { routes, withoutThousands } from '@mfp/web-navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
 import { effectiveKcal, gramsFromPercent, type Targets, type TargetsInput } from '../../../../domain/diary.ts';
@@ -83,6 +83,8 @@ export function TargetsPage() {
   const action = useFoodAction();
   const remember = useRememberSavedTargets();
   const [removeOpen, setRemoveOpen] = useState(false);
+  // Who left the family with it open gave place to the user: it would change the wrong person's data (DIV-2148).
+  useEffect(() => setRemoveOpen(false), [params.gone]);
   const [kept, setKept] = useState(() => new Set(KEPT_STALE));
   const keep = (key: string) => {
     KEPT_STALE.add(key);
