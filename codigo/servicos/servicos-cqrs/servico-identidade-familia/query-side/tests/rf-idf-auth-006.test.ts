@@ -47,6 +47,33 @@ describe('RF-IDF-AUTH-006 Sessão mantida entre aberturas (web, token handler)',
     expect(cognito.exchangeCode).toHaveBeenCalledWith({ code: 'c', codeVerifier: 'v', redirectUri: REDIRECT });
   });
 
+  it('[RF-IDF-AUTH-010] C02 reauthenticating with another account is refused and leaves the session as it was (DIV-2141)', async () => {
+    const token = (claims: object) => `h.${Buffer.from(JSON.stringify(claims)).toString('base64url')}.s`;
+    const reauthenticate = async (claims: object, account: object) => {
+      const cognito = fakeCognito({ exchangeCode: async () => ({ accessToken: token(claims), refreshToken: 'rt-new', expiresIn: 3600 }) });
+      const result = await make(cognito)(event('token', { cookies: [`${COOKIE_NAME}=rt-1`], body: { code: 'c', codeVerifier: 'v', redirectUri: REDIRECT, account } }));
+      return { result, revoked: vi.mocked(cognito.revoke).mock.calls.flat() };
+    };
+    const ana = { userId: 'u-ana', subject: 's-1' };
+    const other = await reauthenticate({ sub: 's-2', 'mfp:uid': 'u-bia' }, ana);
+    expect(other.result.statusCode).toBe(403);
+    expect(JSON.parse(other.result.body)).toEqual({ error: 'other-account' });
+    expect(other.result.cookies).toBeUndefined();
+    expect(other.revoked).toEqual(['rt-new']);
+    // The same person may enter in another way (Google or password), or have a token from before `mfp:uid`.
+    for (const [claims, account] of [
+      [{ sub: 's-9', 'mfp:uid': 'u-ana' }, ana],
+      [{ sub: 's-1', 'mfp:uid': 'u-ana' }, { subject: 's-1' }],
+    ] as const) {
+      const same = await reauthenticate(claims, account);
+      expect(same.result.statusCode).toBe(200);
+      expect(same.result.cookies?.[0]).toContain(`${COOKIE_NAME}=rt-new;`);
+      expect(same.revoked).toEqual([]);
+    }
+    // Nothing known about the current account: nothing is the same.
+    expect((await reauthenticate({}, {})).result.statusCode).toBe(403);
+  });
+
   it('[RF-IDF-AUTH-006] C01 C03 Reabrir o app com sessão válida e abrir um endereço do web-app: the cookie gives new tokens on a full page load', async () => {
     const result = await make()(event('refresh', { cookies: [`${COOKIE_NAME}=rt-1`] }));
     expect(result.statusCode).toBe(200);
