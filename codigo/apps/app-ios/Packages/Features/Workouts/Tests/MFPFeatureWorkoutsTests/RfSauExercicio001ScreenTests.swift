@@ -154,6 +154,8 @@ import ViewInspector
         #expect(try texts(view).contains("Não achou? Crie um exercício da família."))
         try tap(view, "Criar exercício da família")
         #expect(model.creating)
+        // Nothing is chosen for the person: the groups start empty (C03).
+        #expect(LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {}).startingDraft == ExerciseDraft(name: "remada"))
         let swap = LibraryModel(purpose: .swap(position: 1, itemId: "w-pull1-1", exerciseId: "barbell-bent-over-row"), useCases: w.uc, flow: model.flow)
         await swap.refresh()
         #expect(try !texts(LibraryView(model: swap, training: nil, onBack: {}, onOpen: { _ in }, onDone: {})).contains("Criar exercício da família"))

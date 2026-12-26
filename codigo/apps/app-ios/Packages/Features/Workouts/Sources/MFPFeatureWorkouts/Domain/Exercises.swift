@@ -129,7 +129,7 @@ public struct ExerciseDraft: Sendable, Equatable {
     public var equipment: Equipment
     public var logType: LogType
 
-    public init(name: String, primary: [MuscleGroup], secondary: [MuscleGroup] = [], equipment: Equipment = .other, logType: LogType = .weightReps) {
+    public init(name: String, primary: [MuscleGroup] = [], secondary: [MuscleGroup] = [], equipment: Equipment = .other, logType: LogType = .weightReps) {
         self.name = name; self.primary = primary; self.secondary = secondary; self.equipment = equipment; self.logType = logType
     }
 

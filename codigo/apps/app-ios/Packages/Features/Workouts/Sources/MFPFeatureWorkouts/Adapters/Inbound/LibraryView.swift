@@ -17,16 +17,16 @@ public struct LibraryView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     public init(model: LibraryModel, training: TrainingModel?, onBack: @escaping () -> Void, onOpen: @escaping (String) -> Void,
-                onDone: @escaping () -> Void, draftName: String? = nil, swapChoice: String? = nil) {
+                onDone: @escaping () -> Void, draft: ExerciseDraft? = nil, swapChoice: String? = nil) {
         self.model = model; self.training = training; self.onBack = onBack; self.onOpen = onOpen; self.onDone = onDone
-        _draft = State(initialValue: Self.blank(draftName ?? model.query))
+        _draft = State(initialValue: draft ?? ExerciseDraft(name: model.query))
         _swapChoice = State(initialValue: swapChoice)
     }
 
-    /// New exercise: starts with Glúteos and Quadríceps, as the prototype (r11), and with weight and reps.
-    private static func blank(_ name: String) -> ExerciseDraft { ExerciseDraft(name: name, primary: [.glutes, .quadriceps]) }
+    /// New exercise: the text of the search as its name and no group, which is the person's choice (RF-SAU-EXERCICIO-003 C03).
+    var startingDraft: ExerciseDraft { ExerciseDraft(name: model.query) }
 
-    private func create() { draft = Self.blank(model.query); model.creating = true }
+    private func create() { draft = startingDraft; model.creating = true }
 
     private var swapping: (position: Int, itemId: String, exerciseId: String)? {
         if case .swap(let p, let i, let e, _) = model.purpose { (p, i, e) } else { nil }
