@@ -101,6 +101,15 @@ public final class FoodsChanges {
     }
 
     public func take() -> FoodsNotice? { defer { notice = nil }; return notice }
+
+    /// The person left the account: nothing of theirs passes to the next one (DIV-1995).
+    func signedOut() {
+        memberId = nil
+        date = nil
+        draftTargets = nil
+        notice = nil
+        version += 1
+    }
 }
 
 /// The stack of one Food section (Diário or Alimentos).
