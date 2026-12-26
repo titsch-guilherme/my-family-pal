@@ -85,7 +85,7 @@ class HttpHealthStoreTest {
     private val workout = """{"workoutId":"w-1","memberId":"m-mar","name":"Pull 1","estimatedMinutes":40,"estimatedMinutesSource":"calculated",
         "exercises":[{"exerciseId":"pull-up","sets":[{"reps":8},{"reps":8}],"restSeconds":90,"supersetGroup":null,"exerciseName":"Barra fixa","logType":"reps","equipment":"bodyweight"}],
         "copiedFrom":null,"updatedAt":"2026-12-01T10:00:00Z"}"""
-    private val plan = """{"active":{"planId":"p-1","name":"Ciclo","model":"cycle","cycle":[{"workoutId":"w-1"},{"workoutId":null}]},
+    private var plan = """{"active":{"planId":"p-1","name":"Ciclo","model":"cycle","cycle":[{"workoutId":"w-1"},{"workoutId":null}]},
         "next":{"position":1,"weekday":null,"workoutId":"w-1","workoutName":"Pull 1","restSuggestedBefore":0},"inactivePlans":[]}"""
 
     private fun engine() = MockEngine { request ->
@@ -197,6 +197,20 @@ class HttpHealthStoreTest {
         assertNotEquals("s-quick", command("LogWorkoutSession").request.headers[MfpHeaders.IDEMPOTENCY_KEY])
         r.logDone(QuickLog("s-quick-2", "m-mar", "w-1", Instant.parse("2026-12-08T11:14:00Z"), null)).ok()
         assertValid("LogWorkoutSession")
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-008) C01 the plan says who built it - a member, the team, or nobody`() = runTest {
+        val base = plan
+        suspend fun builtBy(author: String): String? {
+            plan = base.replace(""""model":"cycle",""", """"model":"cycle","createdBy":"$author",""")
+            return store.workoutRepository.activePlan("m-mar").ok()!!.builtBy
+        }
+        assertEquals("Guilherme", builtBy("m-gui"))
+        assertEquals("Equipe My Family Pal", builtBy("Equipe My Family Pal"))
+        assertNull(builtBy("m-mar"), "their own plan")
+        assertNull(builtBy("m-gone"), "no longer in the family: only the id is known")
+        assertNull(store.also { plan = base }.workoutRepository.activePlan("m-mar").ok()!!.builtBy, "a service that does not say it yet")
     }
 
     @Test

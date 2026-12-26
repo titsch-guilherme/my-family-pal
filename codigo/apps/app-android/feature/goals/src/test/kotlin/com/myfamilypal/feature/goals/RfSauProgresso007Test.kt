@@ -163,6 +163,35 @@ class RfSauProgresso007Test {
         assertEquals(listOf(92.0), vm.snapshotNow().entries.filter { it.assessmentId == id }.map { it.value })
     }
 
+    @Test
+    fun `(RF-SAU-PROGRESSO-007) C01 the saved assessment waits for every measure, not only the first (DIV-237)`() = runTest(main.dispatcher) {
+        // The entries of the assessment reach the read side one after the other.
+        var shown = Int.MAX_VALUE
+        val w = World(service = { inner ->
+            object : HealthGateway by inner {
+                override suspend fun snapshot(): MfpResult<HealthSnapshot> = inner.snapshot().let { r ->
+                    if (r !is MfpResult.Success || shown == Int.MAX_VALUE) r
+                    else r.value.let { v ->
+                        val new = v.entries.filter { it.assessmentId == v.assessments.last().id }
+                        MfpResult.Success(v.copy(entries = v.entries - new.drop(shown++).toSet()))
+                    }
+                }
+                override suspend fun recordAssessment(command: RecordAssessmentCommand): MfpResult<String> = inner.recordAssessment(command).also { shown = 1 }
+            }
+        })
+        val vm = AssessmentViewModel(w.useCases)
+        vm.start(null)
+        advanceUntilIdle()
+        val measures = listOf("circumference-waist", "circumference-neck", "circumference-hips")
+        vm.update { it.copy(choice = AssessmentChoice.Custom, customIds = measures) }
+        vm.next()
+        vm.update { it.copy(values = mapOf(measures[0] to "92", measures[1] to "39", measures[2] to "98")) }
+        vm.requestSave()
+        vm.save()
+        advanceUntilIdle()
+        val id = assertIs<String>(vm.form.value.resultId)
+        assertEquals(3, vm.snapshotNow().assessmentMeasures(id).size)
+    }
 
     @Test
     fun `(RF-SAU-PROGRESSO-007) C06 Conta para os objetivos - back on Medidas, the measures of the assessment are there`() = runTest(main.dispatcher) {

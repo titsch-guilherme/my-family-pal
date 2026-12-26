@@ -296,8 +296,16 @@ class WorkoutsScreenTest {
     fun `(RF-SAU-TREINO-008) C01 Responsavel na tela`() {
         x.plan("Theo")
         x.seesPart("Você é responsável por ele")
+        x.seesPart("montado por Guilherme")
         x.tap("Adicionar treino")
         assertEquals(THEO, world.workout(create("Prancha")).memberId)
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-008) C01 Quem montou o plano por dia da semana na tela`() {
+        world.store.plans[MARINA] = plan(MARINA).copy(builtBy = "Equipe My Family Pal")
+        x.plan("Marina")
+        x.seesPart("Por dia da semana · 3 treinos · montado por Equipe My Family Pal · próximo: amanhã 18:00")
     }
 
     @Test

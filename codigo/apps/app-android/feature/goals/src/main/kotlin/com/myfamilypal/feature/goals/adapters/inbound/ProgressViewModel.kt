@@ -92,14 +92,16 @@ class ProgressViewModel @Inject constructor(useCases: HealthUseCases) : HealthVi
         refresh()
     }
 
+    override suspend fun read() = useCases.snapshot(goalId)
+
     fun goal(s: HealthSnapshot): Goal? = goalId?.let { s.goal(it) }
 
     fun metric(s: HealthSnapshot): Metric = goal(s)?.metric ?: CatalogMetric(measureId ?: GoalsViewModel.WEIGHT)
 
     fun member(s: HealthSnapshot): HealthMember = s.member(goal(s)?.memberId ?: memberParam ?: s.viewerId) ?: s.viewer
 
-    /** Every entry of the member's measure, newest first (RN-SAU-PROGRESSO-005). */
-    fun history(s: HealthSnapshot): List<ProgressEntry> = s.history(member(s).id, metric(s))
+    /** Every entry of the goal, or of the member's measure, newest first (RN-SAU-PROGRESSO-005). */
+    fun history(s: HealthSnapshot): List<ProgressEntry> = goal(s)?.let(s::history) ?: s.history(member(s).id, metric(s))
 
     /** Entries of the chart period, oldest first; at least the latest one, so a lone old entry still shows a point. */
     fun chartEntries(s: HealthSnapshot): List<ProgressEntry> {

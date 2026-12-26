@@ -125,13 +125,15 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
      */
     open fun refresh() {
         viewModelScope.launch {
-            _snapshot.value = when (val r = useCases.snapshot()) {
+            _snapshot.value = when (val r = read()) {
                 is MfpResult.Success -> Load.Ready(r.value)
                 is MfpResult.Failure -> if (_snapshot.value is Load.Ready) _snapshot.value else Load.Failed(r.error)
             }
             onRefreshed()
         }
     }
+
+    protected open suspend fun read(): MfpResult<HealthSnapshot> = useCases.snapshot()
 
     protected open fun onRefreshed() = Unit
 
@@ -159,7 +161,7 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
                 is MfpResult.Success -> {
                     for (wait in listOf(0L) + if (settled != null) SETTLE_WAITS else emptyList()) {
                         if (wait > 0) delay(wait)
-                        val r = useCases.snapshot()
+                        val r = read()
                         if (r is MfpResult.Success) {
                             _snapshot.value = Load.Ready(r.value)
                             if (settled == null || settled(r.value, result.value)) break

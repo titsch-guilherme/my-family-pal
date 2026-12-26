@@ -265,20 +265,20 @@ private fun ColumnScope.PlanBody(ui: PlanUi, vm: WorkoutsPlanViewModel, wide: Bo
 private fun planMeta(o: WorkoutsOverview): String {
     val plan = o.plan ?: return ""
     val model = stringResource(if (plan.model == PlanModel.Cycle) R.string.workouts_plan_by_structure else R.string.workouts_plan_by_weekday)
+    val builtBy = plan.builtBy?.takeIf { it != o.member.name }?.let { stringResource(R.string.workouts_built_by, it) }
     if (plan.model == PlanModel.Weekly) {
         // "Por dia da semana · 3 treinos · próximo: amanhã 18:00" (RF-SAU-TREINO-006).
         val n = plan.weekly.values.count { it != null }
         val wText = if (n == 1) stringResource(R.string.workouts_count_workouts_one, n) else stringResource(R.string.workouts_count_workouts, n)
-        return listOfNotNull(model, wText, nextWhen(o)?.let { stringResource(R.string.workouts_next_ref, it) }).joinToString(DOT)
+        return listOfNotNull(model, wText, builtBy, nextWhen(o)?.let { stringResource(R.string.workouts_next_ref, it) }).joinToString(DOT)
     }
     val workouts = plan.cycle.count { it != null }
     val rests = plan.cycle.size - workouts
     val wText = if (workouts == 1) stringResource(R.string.workouts_count_workouts_one, workouts) else stringResource(R.string.workouts_count_workouts, workouts)
     val rText = if (rests == 1) stringResource(R.string.workouts_count_rests_one, rests) else stringResource(R.string.workouts_count_rests, rests)
-    val builtBy = plan.builtBy?.takeIf { it != o.member.name }
     val next = o.nextDay?.workout?.let { stringResource(R.string.workouts_next_ref, stringResource(R.string.workouts_day_with_name, (o.nextPosition ?: 0) + 1, it.name)) }
     val parts = if (builtBy != null) {
-        listOfNotNull(model, stringResource(R.string.workouts_workouts_and_rests, wText, rText), stringResource(R.string.workouts_built_by, builtBy), next)
+        listOfNotNull(model, stringResource(R.string.workouts_workouts_and_rests, wText, rText), builtBy, next)
     } else {
         listOfNotNull(model, stringResource(R.string.workouts_cycle_summary, plan.cycle.size, wText, rText), next)
     }
