@@ -39,9 +39,9 @@ import UIKit
         }
     }
 
-    private func gravar<V: View>(_ id: String, secao: Int = 0, notice: FoodsNotice? = nil, @ViewBuilder _ tela: () -> V) async throws {
+    private func gravar<V: View>(_ id: String, secao: Int = 0, notice: FoodsNotice? = nil, rolarAte: ((UITextField) -> Bool)? = nil, @ViewBuilder _ tela: () -> V) async throws {
         let mostrar = aviso(notice)
-        try await Captura.gravar(id, secao: secao) {
+        try await Captura.gravar(id, secao: secao, rolarAte: rolarAte) {
             let _ = mostrar()
             tela()
         }
@@ -425,6 +425,21 @@ import UIKit
         }
         try await gravar("alimentos-criar-composto", secao: 3) { FoodFormView(model: m, onBack: {}) }
     }
+
+    /// "Rende (porções)", the only field of the form with the keyboard of whole numbers, in the middle of the screen.
+    private func panela(_ id: String, servings: String, save: Bool = false) async throws {
+        let m = await FoodsWorld().form()
+        try await fillPot(m)
+        m.edit { $0.servings = servings }
+        if save { #expect(await m.save() == .servings) }
+        try await gravar(id, secao: 3, rolarAte: { $0.keyboardType == .numberPad }) { FoodFormView(model: m, onBack: {}) }
+    }
+
+    @Test("[RF-ALI-ALIMENTO-021] alimentos-criar-composto-porcoes")
+    func alimentosCriarCompostoPorcoes() async throws { try await panela("alimentos-criar-composto-porcoes", servings: "5") }
+
+    @Test("[RF-ALI-ALIMENTO-021] alimentos-criar-composto-erro")
+    func alimentosCriarCompostoErro() async throws { try await panela("alimentos-criar-composto-erro", servings: "0", save: true) }
 
     @Test("[RF-ALI-ALIMENTO-019] alimentos-refeicoes")
     func alimentosRefeicoes() async throws {

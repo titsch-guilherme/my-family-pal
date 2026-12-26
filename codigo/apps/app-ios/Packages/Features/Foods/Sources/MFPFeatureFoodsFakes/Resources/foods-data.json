@@ -635,6 +635,135 @@
    "allergens": [],
    "notForDiets": [],
    "verified": true
+  },
+  {
+   "foodId": "alimento-carne-moida",
+   "name": "Carne moída",
+   "brand": null,
+   "barcode": null,
+   "state": "solid",
+   "category": "beef",
+   "per100": {
+    "kcal": 176,
+    "proteinG": 20.5,
+    "carbsG": 0,
+    "fatG": 10
+   },
+   "nutrientsPer100": {},
+   "measures": [
+    {
+     "measureId": "medida-libra",
+     "kind": "custom",
+     "baseAmount": 453.59,
+     "name": "libra (454 g)"
+    }
+   ],
+   "allergens": [],
+   "notForDiets": [],
+   "verified": true
+  },
+  {
+   "foodId": "alimento-cebola",
+   "name": "Cebola",
+   "brand": null,
+   "barcode": null,
+   "state": "solid",
+   "category": "vegetables",
+   "per100": {
+    "kcal": 38,
+    "proteinG": 1.1,
+    "carbsG": 9,
+    "fatG": 0.1
+   },
+   "nutrientsPer100": {},
+   "measures": [
+    {
+     "measureId": "medida-unidade",
+     "kind": "unit",
+     "baseAmount": 143
+    }
+   ],
+   "allergens": [],
+   "notForDiets": [],
+   "verified": true
+  },
+  {
+   "foodId": "alimento-sal",
+   "name": "Sal",
+   "brand": null,
+   "barcode": null,
+   "state": "solid",
+   "category": "sauces-and-condiments",
+   "per100": {
+    "kcal": 0,
+    "proteinG": 0,
+    "carbsG": 0,
+    "fatG": 0
+   },
+   "nutrientsPer100": {},
+   "measures": [
+    {
+     "measureId": "medida-colher-de-cha",
+     "kind": "custom",
+     "baseAmount": 6,
+     "name": "colher de chá"
+    }
+   ],
+   "allergens": [],
+   "notForDiets": [],
+   "verified": true
+  },
+  {
+   "foodId": "alimento-pimenta-do-reino",
+   "name": "Pimenta-do-reino",
+   "brand": null,
+   "barcode": null,
+   "state": "solid",
+   "category": "sauces-and-condiments",
+   "per100": {
+    "kcal": 251,
+    "proteinG": 10.4,
+    "carbsG": 64,
+    "fatG": 3.3
+   },
+   "nutrientsPer100": {},
+   "measures": [
+    {
+     "measureId": "medida-colher-de-cha",
+     "kind": "custom",
+     "baseAmount": 2.3,
+     "name": "colher de chá"
+    }
+   ],
+   "allergens": [],
+   "notForDiets": [],
+   "verified": true
+  },
+  {
+   "foodId": "alimento-paprica",
+   "name": "Páprica",
+   "brand": null,
+   "barcode": null,
+   "state": "solid",
+   "category": "sauces-and-condiments",
+   "per100": {
+    "kcal": 282,
+    "proteinG": 14.1,
+    "carbsG": 54,
+    "fatG": 13
+   },
+   "nutrientsPer100": {},
+   "measures": [
+    {
+     "measureId": "medida-colher-de-cha",
+     "kind": "custom",
+     "baseAmount": 2.3,
+     "name": "colher de chá"
+    }
+   ],
+   "allergens": [],
+   "notForDiets": [],
+   "verified": true
   }
  ],
  "diaryToday": "2026-12-12",

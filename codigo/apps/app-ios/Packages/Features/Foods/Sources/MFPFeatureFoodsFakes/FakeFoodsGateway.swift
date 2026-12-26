@@ -257,7 +257,7 @@ public actor FakeFoodsGateway: FoodsGateway {
         try edit(foodId) { $0.allergens = allergens; $0.notForDiets = notForDiets }
     }
 
-    /// What a composite food takes from its ingredients (RN-ALI-ALIMENTO-020); `servingId` is its default measure's id.
+    /// What a composite food takes from its ingredients (RN-ALI-ALIMENTO-020), per 100 g the same for any number of servings; `servingId` is its default measure's id.
     private func composed(_ food: FakeFood, _ input: CompositeFoodInput, servingId: String) throws -> FakeFood {
         let used = try input.ingredients.map { i in
             guard let f = foods.first(where: { $0.foodId == i.foodId }), let m = recordableMeasures(f).first(where: { $0.measureId == i.measureId }) else { throw refused("food-not-found") }
@@ -265,13 +265,13 @@ public actor FakeFoodsGateway: FoodsGateway {
         }
         let ingredients = used.map(\.ingredient)
         guard (1...50).contains(input.servings) else { throw refused("invalid-servings") }
-        let serving = CompositeRules.serving(ingredients, servings: input.servings)
-        func per100(_ value: Double) -> Double { round2(value * 100 / serving.amount) }
+        let serving = CompositeRules.serving(ingredients, servings: input.servings), whole = CompositeRules.serving(ingredients)
+        func per100(_ value: Double) -> Double { round2(value * 100 / whole.amount) }
         func united(_ lists: [[String]]) -> [String] { lists.joined().reduce(into: []) { if !$0.contains($1) { $0.append($1) } } }
         var f = food
         f.name = input.name
         f.category = input.category ?? food.category
-        f.per100 = Macros(per100(serving.values.kcal), per100(serving.values.proteinG), per100(serving.values.carbsG), per100(serving.values.fatG))
+        f.per100 = Macros(per100(whole.values.kcal), per100(whole.values.proteinG), per100(whole.values.carbsG), per100(whole.values.fatG))
         f.measures = [Measure(servingId, kind: "serving", name: input.servingName.replacing(/^1\s+/, with: ""), baseAmount: serving.amount)] + food.measures.dropFirst()
         f.allergens = united(used.map(\.food.allergens))
         f.notForDiets = united(used.map(\.food.notForDiets))

@@ -63,7 +63,8 @@ enum Captura {
     }
 
     /// `secao`: a seção de Alimentação da tela (0 Diário, 1 Cardápio, 2 Receitas, 3 Alimentos), em destaque na gaveta.
-    static func gravar<V: View>(_ id: String, moldura: Moldura = .detalhe, secao: Int = 0, largo: (() -> AnyView)? = nil,
+    /// `rolarAte`: the field whose label stops in the middle of the screen, as `rolar_ate` of the roteiro does in the prototype.
+    static func gravar<V: View>(_ id: String, moldura: Moldura = .detalhe, secao: Int = 0, largo: (() -> AnyView)? = nil, rolarAte: ((UITextField) -> Bool)? = nil,
                                 @ViewBuilder _ tela: () -> V) async throws {
         // The family of the prototype is in Brazil: times read in São Paulo ("às 7:42"), whatever the Mac's time zone.
         setenv("TZ", "America/Sao_Paulo", 1); tzset(); NSTimeZone.resetSystemTimeZone()
@@ -107,7 +108,8 @@ enum Captura {
                 let config = ViewImageConfig(safeArea: tamanho.safeArea, size: tamanho.tela, traits: traits)
                 // A primeira renderização mede a TopBar (a folha a deixa fora do véu): grava a segunda.
                 var imagem = UIImage()
-                for _ in 0..<2 {
+                for vez in 0..<2 {
+                    if vez == 1, let rolarAte { try rolar(vc.view, ate: rolarAte) }
                     imagem = await withCheckedContinuation { (c: CheckedContinuation<UIImage, Never>) in
                         Snapshotting<UIViewController, UIImage>.image(on: config, traits: traits).snapshot(vc).run { c.resume(returning: $0) }
                     }
@@ -118,6 +120,19 @@ enum Captura {
                 if let pasta { try png.write(to: pasta.appendingPathComponent(nome)) }
             }
         }
+    }
+
+    private static func campos(_ v: UIView) -> [UITextField] { (v as? UITextField).map { [$0] } ?? v.subviews.flatMap(campos) }
+
+    private static func rolar(_ raiz: UIView, ate escolhe: (UITextField) -> Bool) throws {
+        let campo = try #require(campos(raiz).first(where: escolhe))
+        var pai = campo.superview
+        while let v = pai, !(v is UIScrollView) { pai = v.superview }
+        let rolagem = try #require(pai as? UIScrollView)
+        // The label is above the 48 pt box, 6 pt apart, and is 18 pt high: its center is 39 pt above the center of the box.
+        let rotulo = campo.convert(CGPoint(x: 0, y: campo.bounds.midY), to: raiz).y - 39
+        let fim = max(0, rolagem.contentSize.height + rolagem.adjustedContentInset.bottom - rolagem.bounds.height)
+        rolagem.contentOffset.y = min(max(rolagem.contentOffset.y + rotulo - raiz.bounds.midY, -rolagem.adjustedContentInset.top), fim)
     }
 }
 #endif
