@@ -679,14 +679,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ccf4a25ce65a0d46"
+        },
+        {
+          "rodada": "2026-12-25-r20",
+          "data": "2026-12-24",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "db3b8d34f4d70137"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-24-r19",
+      "rodada": "2026-12-25-r20",
       "data": "2026-12-24",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ccf4a25ce65a0d46"
+      "hash": "db3b8d34f4d70137"
     },
     "RF:RF-APP-DADOS-001": {
       "tipo": "RF",
@@ -2507,6 +2515,16 @@
       "gerada_em": "2026-12-24T18:14:22",
       "itens": 93,
       "registrada_em": "2026-12-24T18:14:24",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-25-r20",
+      "gerada_em": "2026-12-25T09:16:34",
+      "itens": 93,
+      "registrada_em": "2026-12-25T09:16:37",
       "revisor": "Guilherme",
       "aprovados": 1,
       "rejeitados": 0,

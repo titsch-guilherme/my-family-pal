@@ -1,5 +1,6 @@
 import AdminListFoodSuggestions from '@mfp/contracts/nutrition/admin/queries/AdminListFoodSuggestions.v1.json' with { type: 'json' };
 import { describe, expect, it } from 'vitest';
+import { DynamoBrandedProducts } from '../src/adapters/outbound/dynamodb/dynamo-read-model.ts';
 import { DynamoFoodSuggestions } from '../src/adapters/outbound/dynamodb/dynamo-food-suggestions.ts';
 import { MemoryFoodSuggestions } from '../src/adapters/outbound/memory/memory-food-suggestions.ts';
 import type { StoredSuggestion } from '../src/domain/food-suggestion.ts';
@@ -29,6 +30,20 @@ describe('RF-BKO-CATBASE-006: fila de sugestões', () => {
     const foods = [managedFood({ foodId: 'a', barcode: '0078000000001' }), managedFood({ foodId: 'b', barcode: null, name: 'Pão Integral', brand: 'Serra' })];
     const { body } = await list([suggestion(1), suggestion(2, { name: 'pao integral', brand: 'SERRA' }), suggestion(3, { name: 'pao integral' })], foods).query(LIST, {});
     expect(body.items.map(({ possibleDuplicateOf }: { possibleDuplicateOf: string | null }) => possibleDuplicateOf)).toEqual(['a', 'b', null]);
+  });
+
+  it('C02: aponta o produto de marca com o mesmo código, quando o catálogo da equipe não tem um item parecido', async () => {
+    const asked: unknown[] = [];
+    const client = {
+      send: async ({ input }: { input: { RequestItems: Record<string, { Keys: { PK: string; SK: string }[] }> } }) => {
+        asked.push(input.RequestItems);
+        return { Responses: { branded: [{ data: { foodId: 'off-00078000000002', active: true } }, { data: { foodId: 'off-00078000000003', active: false } }] } };
+      },
+    };
+    const queue = new MemoryFoodSuggestions([suggestion(1), suggestion(2), suggestion(3), suggestion(4, { barcode: null })]);
+    const { body } = await makeManagement([managedFood({ foodId: 'a', barcode: '78000000001' })], {}, undefined, undefined, queue, new DynamoBrandedProducts(client as never, 'branded')).query(LIST, {});
+    expect(body.items.map(({ possibleDuplicateOf }: { possibleDuplicateOf: string | null }) => possibleDuplicateOf)).toEqual(['a', 'off-00078000000002', null, null]);
+    expect(asked).toEqual([{ branded: { Keys: ['01', '02', '03'].map((n) => ({ PK: `CATALOG#open-food-facts#${n}`, SK: `FOOD#off-000780000000${n}` })) } }]);
   });
 
   it('50 por página, e quem só consulta não abre a fila', async () => {

@@ -48,6 +48,12 @@
       "maxLength": 64,
       "description": "Identificador opaco (ULID)."
     },
+    "familyName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "Nome que as listas do painel e a trilha mostram. Sem ele, mostram o id."
+    },
     "monthlyCapUsd": {
       "type": "number",
       "minimum": 0.5,

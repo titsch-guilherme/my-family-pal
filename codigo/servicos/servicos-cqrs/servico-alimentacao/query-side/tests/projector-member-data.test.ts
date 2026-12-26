@@ -65,6 +65,15 @@ describe('projector: a member\'s data mirrors the write table', () => {
     expect(await views.getRecord(FAMILY, 'targets', MEMBERS.marina)).toEqual({ memberId: MEMBERS.marina, targets: null });
   });
 
+  it('[RF-ALI-MACRO-004] targets: the drafts recalculated with them come along', async () => {
+    const { views, source, project } = setup();
+    source.putRecord({ familyId: FAMILY, kind: 'targets', id: MEMBERS.marina, version: 2, data: { memberId: MEMBERS.marina, targets: null } });
+    source.putRecord({ familyId: FAMILY, kind: 'menu', id: '2026-12-07', version: 2, data: { status: 'draft', coverage: [] } });
+    await views.putRecordIfNewer({ familyId: FAMILY, kind: 'menu', id: '2026-12-07', version: 1, data: { status: 'draft', coverage: ['old'] } });
+    await project(event('mfp.nutrition.MacroTargetsSet.v1', { memberId: MEMBERS.marina }));
+    expect(await views.getRecord(FAMILY, 'menu', '2026-12-07')).toEqual({ status: 'draft', coverage: [] });
+  });
+
   it('ignores events of other services and nutrition events without a member', async () => {
     const { project } = setup();
     expect(await project(event('mfp.health.WorkoutCreated.v1', { workoutId: 'W' }))).toBe('ignored');

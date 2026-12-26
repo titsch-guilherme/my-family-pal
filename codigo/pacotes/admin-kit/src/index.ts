@@ -2,4 +2,4 @@
 export * from './core.ts';
 export { createAdminApi, type AdminApi, type AdminApiOptions, type AuditSubject } from './http/admin-api.ts';
 export { commandOperation, queryOperation, type AdminContract, type Operation } from './http/operations.ts';
-export { authorizerClaims, type ClaimsSource } from './http/session-hook.ts';
+export { accessTokenOf, authorizerClaims, type ClaimsSource } from './http/session-hook.ts';

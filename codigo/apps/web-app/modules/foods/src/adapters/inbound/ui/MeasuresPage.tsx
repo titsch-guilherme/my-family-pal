@@ -9,9 +9,9 @@ import { MEASURE_KINDS } from '../../../domain/reference-names.generated.ts';
 import { useFoodsGateway } from '../../../di/foods-dependencies.tsx';
 import { FamilyFoodScreen } from './family-food.tsx';
 import { FoodBar } from './FoodBar.tsx';
-import { routes } from '@mfp/web-navigation';
+import { routes, withoutThousands } from '@mfp/web-navigation';
 import { amount, measureKindName, measureName, unitOf } from './format.ts';
-import { foodUnitLabel, storedAmount, useFoodUnits } from './food-units.ts';
+import { foodUnitLabel, storedAmount, useUnitsChange } from './food-units.ts';
 import { t } from './texts.ts';
 import { commandErrorText } from './error-text.ts';
 import { useFoodAction } from './use-foods.ts';
@@ -30,9 +30,9 @@ function MeasuresView({ food, context }: { readonly food: FoodDetail; readonly c
   const [name, setName] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const unit = unitOf(food);
-  useFoodUnits();
+  useUnitsChange(() => setEquals(''));
   // Typed in oz or fl oz in US, kept in g or mL (RN-ALI-ALIMENTO-011).
-  const typed = parseDecimal(equals);
+  const typed = parseDecimal(withoutThousands(equals));
   const value = typed === undefined || Number.isNaN(typed) ? typed : storedAmount(typed, unit);
   const amountError = value === undefined || Number.isNaN(value) || value <= 0 ? t.foods.errorPositive : undefined;
   const nameError = kind === 'custom' && !name.trim() ? t.foods.errorMeasureName : undefined;
