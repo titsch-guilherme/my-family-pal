@@ -2,7 +2,6 @@ package com.myfamilypal.feature.home
 
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.config.AppConfig
-import com.myfamilypal.core.contracts.AggregateVersion
 import com.myfamilypal.core.config.Environment
 import com.myfamilypal.core.contracts.AggregateVersion
 import com.myfamilypal.core.networking.ApiClient
@@ -66,17 +65,17 @@ class HttpHomeGatewayTest {
         respond(body, HttpStatusCode.OK, json)
     }
 
-    private fun gateway(versions: ReadYourWrites = ReadYourWrites()) = HttpHomeGateway(
+    private fun gateway(versions: ReadYourWrites = this.versions) = HttpHomeGateway(
         ApiClient(MfpHttpClient.create(AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true), FakeSessionProvider(), engine(), timeZone = { "America/Sao_Paulo" })),
         versions,
     )
 
     private fun <T> MfpResult<T>.ok(): T = (this as MfpResult.Success).value
 
-    @Test fun `(RNF-CQRS-CONS-001) ADR-0078 the recipes of the Home wait for the recipe just written in Receitas`() = runTest {
-        val versions = ReadYourWrites().apply { record(listOf(AggregateVersion("recipe/R-2", 1))) }
-        assertEquals(2, gateway(versions).recipes("F-1").ok())
-        assertEquals(listOf("/api/nutrition/v1/queries/SearchRecipes?familyId=F-1&versions=recipe/R-2:1"), calls)
+    @Test fun `(RNF-CQRS-CONS-001) ADR-0078 the nutrition summary waits for the diary entry just written in Alimentação`() = runTest {
+        versions.record(listOf(AggregateVersion("entry/E-1", 1)))
+        gateway().nutritionSummary("F-1", period).ok()
+        assertEquals(listOf("/api/nutrition/v1/queries/GetHomeNutritionSummary?date=2026-12-08&familyId=F-1&from=2026-09-08&versions=entry/E-1:1"), calls)
     }
 
     @Test fun `(RF-INI-PASSOS-001) C01 right after the family is created the Home waits for the account to have it`() = runTest {

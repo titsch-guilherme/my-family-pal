@@ -1081,7 +1081,7 @@ def coletar(mod: str) -> dict:
                         continue
                     # A captura vale para a tela com que foi comparada (`design_por_tamanho`, ex.: Família em
                     # expanded/large é o FamiliaAdaptativa, DEC-002).
-                    if not any(c["plataforma"] == plat and t in (c["tela"], comp_por_arq.get(c["arquivo"], {}).get("tela")) for c in caps):
+                    if not any(c["plataforma"] == plat and t in (nome_da_tela(c["tela"]), nome_da_tela(comp_por_arq.get(c["arquivo"], {}).get("tela"))) for c in caps):
                         faltando.append(f"{t} ({ROTULO_PLAT[plat]})")
             elif not any(adiamento_cobre(x, "visual", plataforma=plat) for x in adi_vis) and not any(c["plataforma"] == plat for c in caps):
                 faltando.append(f"qualquer tela ({ROTULO_PLAT[plat]})")
@@ -2437,6 +2437,18 @@ def _prototipo_da_tela(mod: str, tela: str) -> str:
     return " ".join(txt.split())
 
 
+def nome_da_tela(tela) -> str:
+    """Nome da tela sem o módulo de design: o roteiro escreve `compartilhado/NavegacaoPrincipal` quando a tela é de
+    outro módulo (como o comparar-design.cjs lê), e o README da tela diz só `NavegacaoPrincipal`."""
+    return (tela or "").rsplit("/", 1)[-1]
+
+
+def itens_da_tela(itens: list[dict], rid: str, tela: str, plat: str) -> list[dict]:
+    """Itens do roteiro que provam o RF nesta tela e plataforma, também pela tela de outro tamanho."""
+    return [i for i in itens if rid in i.get("rfs", []) and plat in i.get("plataformas", [])
+            and tela in {nome_da_tela(x) for x in [i.get("tela")] + [v.get("tela") for v in (i.get("design_por_tamanho") or {}).values()]}]
+
+
 def roteiro_cobrado(rid: str, tela: str, plat: str, regras: dict, adiadas) -> bool:
     """O RF precisa de um item do roteiro nesta tela e plataforma? Não, se a tela é só de outra plataforma, se está
     adiada, ou se o RF foi decidido como sem evidência visual (`sem_visual`: gesto, foco, ordem de leitura)."""
@@ -2473,9 +2485,7 @@ def pre_voo(mod: str, ctx: dict) -> tuple[dict, dict]:
             for p in plats:
                 if not roteiro_cobrado(rid, t, p, regras, adiadas):
                     continue
-                itens = [i for i in rot if rid in i.get("rfs", []) and p in i.get("plataformas", [])
-                         and t in ([i.get("tela")] + [v.get("tela") for v in (i.get("design_por_tamanho") or {}).values()])]
-                if not itens:
+                if not itens_da_tela(rot, rid, t, p):
                     grupos["roteiro"].append(f"{rid}: sem item no roteiro para a tela {t} em {ROTULO_PLAT[p]} "
                                              f"(acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)")
 

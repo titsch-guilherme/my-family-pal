@@ -1,14 +1,16 @@
 {
   "modulo": "07-inicio",
-  "sha": "64086d8cf",
-  "data": "2026-12-23T21:23:02",
-  "pronto": true,
-  "bloqueios": 0,
+  "sha": "d2d88ceed4",
+  "data": "2026-12-26T02:03:37",
+  "pronto": false,
+  "bloqueios": 1,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [],
+      "bloqueios": [
+        "1 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): ART-TEXTOS"
+      ],
       "avisos": [],
       "resumo": "27 de 27 RFs prontos"
     },
@@ -31,12 +33,12 @@
       "titulo": "Catálogo de textos completo",
       "bloqueios": [],
       "avisos": [
-        "RF-INI-ATALHO-003: \"Mais\" não aparece em nenhum protótipo do módulo (telas do RF: Inicio)",
-        "RF-INI-ATALHO-003: \"Restaurar padrão\" não aparece em nenhum protótipo do módulo (telas do RF: Inicio)",
-        "RF-INI-ATALHO-003: \"Personalizar navegação\" não aparece em nenhum protótipo do módulo (telas do RF: Inicio)",
         "RF-INI-PAINEL-001: \"Restam 860 kcal\" não aparece em nenhum protótipo do módulo (telas do RF: InicioPainel)",
         "RF-INI-PAINEL-002: \"Guilherme, 1.240 de 2.100 calorias\" não aparece em nenhum protótipo do módulo (telas do RF: InicioPainel)",
-        "RF-INI-PAINEL-003: \"Jantar · Salada de grão-de-bico\" não aparece em nenhum protótipo do módulo (telas do RF: InicioPainel)"
+        "RF-INI-PAINEL-003: \"Jantar · Salada de grão-de-bico\" não aparece em nenhum protótipo do módulo (telas do RF: InicioPainel)",
+        "RF-INI-PAINEL-004: \"1 de 2 feitos\" não aparece em nenhum protótipo do módulo (telas do RF: InicioPainel)",
+        "RF-INI-PAINEL-004: \"Guilherme · 18:00\" não aparece em nenhum protótipo do módulo (telas do RF: InicioPainel)",
+        "RF-INI-PAINEL-004: \"Marina · feito\" não aparece em nenhum protótipo do módulo (telas do RF: InicioPainel)"
       ],
       "resumo": ""
     },
@@ -52,14 +54,14 @@
         "RF-INI-PAINEL-010: cita regras ou requisitos de ALI (telas: InicioPainel); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-INI-PAINEL-011: cita regras ou requisitos de ALI (telas: InicioPainel); se a tela só fecha com esse módulo, registre um adiamento"
       ],
-      "resumo": "107 de 107 cenários ligados a um estado"
+      "resumo": "110 de 110 cenários ligados a um estado"
     },
     {
       "chave": "dados",
       "titulo": "Dados de exemplo do módulo, válidos contra o contrato",
       "bloqueios": [],
       "avisos": [
-        "36 de 45 textos dos dados de exemplo não aparecem em nenhum protótipo do módulo: os protótipos ainda não leem a fixture (ex.: Achei os três alimentos. Confira antes de registrar.; Almoço de hoje; Arroz com frango grelhado)"
+        "35 de 45 textos dos dados de exemplo não aparecem em nenhum protótipo do módulo: os protótipos ainda não leem a fixture (ex.: Achei os três alimentos. Confira antes de registrar.; Almoço de hoje; Arroz com frango grelhado)"
       ],
       "resumo": "12 de 12 consultas com resposta de exemplo"
     },

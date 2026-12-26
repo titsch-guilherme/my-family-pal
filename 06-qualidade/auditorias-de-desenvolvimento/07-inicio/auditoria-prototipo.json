@@ -1,7 +1,7 @@
 {
   "modulo": "07-inicio",
-  "sha": "f02675b5d",
-  "gerado_em": "2026-12-23T02:43:36",
+  "sha": "d2d88ceed4",
+  "gerado_em": "2026-12-26T02:02:43",
   "tamanhos": [
     "compact",
     "medium",
@@ -40,7 +40,7 @@
     "InicioPainel": {
       "prototipo": "05-design/telas/3-aprovado/inicio/InicioPainel/InicioPainel.dc.html",
       "etapa": "3-aprovado",
-      "hash": "ad1e383106fa4e50",
+      "hash": "0e5026bf8b371331",
       "estados": [
         "vazio",
         "guiaAlimentacao",
@@ -59,8 +59,8 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 220,
-        "dado": 4,
+        "catalogo": 225,
+        "dado": 3,
         "fora": 0
       },
       "bloqueios": 0
@@ -80,8 +80,8 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 266,
-      "dado": 4,
+      "catalogo": 271,
+      "dado": 3,
       "fora": 0
     }
   }

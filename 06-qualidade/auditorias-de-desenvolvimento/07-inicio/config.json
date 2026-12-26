@@ -1,5 +1,5 @@
 {
-  "descricao": "Suítes que provam o módulo 07 (Início). Mesmo formato do config.json do módulo 01. Começa pelo web-app e pelas preferências do membro no servico-identidade-familia (ADR-0070); Android e iOS: testes unitários das preferências, dos atalhos e do Início, e as capturas nativas. Os adiamentos são só dos requisitos que o painel tornou obsoletos no web (DEC-319).",
+  "descricao": "Suítes que provam o módulo 07 (Início). Mesmo formato do config.json do módulo 01. Começa pelo web-app e pelas preferências do membro no servico-identidade-familia (ADR-0070); Android e iOS: testes unitários das preferências, dos atalhos e do Início, e as capturas nativas. Os adiamentos são só dos requisitos que o painel tornou obsoletos no web e no Android (DEC-319).",
   "aderencia_minima": 0.95,
   "contrato": "family",
   "catalogo_destinos": [
@@ -87,11 +87,10 @@
     {
       "tela": "Inicio",
       "plataformas": [
-        "and",
         "ios"
       ],
       "decisao": "DEC-319",
-      "motivo": "No web o painel de widgets (`InicioPainel`) substituiu esta tela; Android e iPhone seguem com ela até o painel entrar neles (INI-P-25, PQ-433)."
+      "motivo": "No web e no Android o painel de widgets (`InicioPainel`) substituiu esta tela; o iPhone segue com ela até o painel entrar nele (INI-P-25, PQ-433)."
     }
   ],
   "adiamentos": [
@@ -104,10 +103,11 @@
         "design"
       ],
       "decisao": "DEC-319",
-      "gatilho": "sem retomada no web: obsoleto com o painel",
-      "motivo": "O painel substituiu a tela `Inicio` no web; o responsável decidiu na r11 que este requisito fica obsoleto em cada plataforma quando o painel entra nela (INI-P-25, PQ-433).",
+      "gatilho": "sem retomada no web e no Android: obsoleto com o painel",
+      "motivo": "O painel substituiu a tela `Inicio` no web e no Android; o responsável decidiu na r11 que este requisito fica obsoleto em cada plataforma quando o painel entra nela (INI-P-25, PQ-433).",
       "componentes": [
-        "web-app"
+        "web-app",
+        "app-android"
       ]
     },
     {
@@ -119,10 +119,11 @@
         "design"
       ],
       "decisao": "DEC-319",
-      "gatilho": "sem retomada no web: obsoleto com o painel",
-      "motivo": "O painel substituiu a tela `Inicio` no web; o responsável decidiu na r11 que este requisito fica obsoleto em cada plataforma quando o painel entra nela (INI-P-25, PQ-433).",
+      "gatilho": "sem retomada no web e no Android: obsoleto com o painel",
+      "motivo": "O painel substituiu a tela `Inicio` no web e no Android; o responsável decidiu na r11 que este requisito fica obsoleto em cada plataforma quando o painel entra nela (INI-P-25, PQ-433).",
       "componentes": [
-        "web-app"
+        "web-app",
+        "app-android"
       ]
     },
     {
@@ -133,10 +134,11 @@
         "design"
       ],
       "decisao": "DEC-319",
-      "gatilho": "sem retomada no web: obsoleto com o painel",
-      "motivo": "O painel substituiu a tela `Inicio` no web; o responsável decidiu na r11 que este requisito fica obsoleto em cada plataforma quando o painel entra nela (INI-P-25, PQ-433). As janelas de refeição (C01 a C06) seguem provadas por teste de unidade, porque o Cardápio de hoje as usa.",
+      "gatilho": "sem retomada no web e no Android: obsoleto com o painel",
+      "motivo": "O painel substituiu a tela `Inicio` no web e no Android; o responsável decidiu na r11 que este requisito fica obsoleto em cada plataforma quando o painel entra nela (INI-P-25, PQ-433). As janelas de refeição (C01 a C06) seguem provadas por teste de unidade, porque o Cardápio de hoje as usa.",
       "componentes": [
-        "web-app"
+        "web-app",
+        "app-android"
       ]
     },
     {
@@ -148,10 +150,11 @@
         "design"
       ],
       "decisao": "DEC-319",
-      "gatilho": "sem retomada no web: obsoleto com o painel",
-      "motivo": "O painel substituiu a tela `Inicio` no web; o responsável decidiu na r11 que este requisito fica obsoleto em cada plataforma quando o painel entra nela (INI-P-25, PQ-433).",
+      "gatilho": "sem retomada no web e no Android: obsoleto com o painel",
+      "motivo": "O painel substituiu a tela `Inicio` no web e no Android; o responsável decidiu na r11 que este requisito fica obsoleto em cada plataforma quando o painel entra nela (INI-P-25, PQ-433).",
       "componentes": [
-        "web-app"
+        "web-app",
+        "app-android"
       ]
     },
     {
@@ -163,10 +166,11 @@
         "design"
       ],
       "decisao": "DEC-319",
-      "gatilho": "sem retomada no web: obsoleto com o painel",
-      "motivo": "O painel substituiu a tela `Inicio` no web; o responsável decidiu na r11 que este requisito fica obsoleto em cada plataforma quando o painel entra nela (INI-P-25, PQ-433).",
+      "gatilho": "sem retomada no web e no Android: obsoleto com o painel",
+      "motivo": "O painel substituiu a tela `Inicio` no web e no Android; o responsável decidiu na r11 que este requisito fica obsoleto em cada plataforma quando o painel entra nela (INI-P-25, PQ-433).",
       "componentes": [
-        "web-app"
+        "web-app",
+        "app-android"
       ]
     }
   ],
