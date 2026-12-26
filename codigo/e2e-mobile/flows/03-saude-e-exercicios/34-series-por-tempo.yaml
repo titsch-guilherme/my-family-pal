@@ -1,12 +1,12 @@
 appId: ${APP_ID}
-name: "[RF-SAU-EXECUCAO-016][RF-SAU-EXERCICIO-003] 13 séries por tempo no iPhone"
+name: "[RF-SAU-EXECUCAO-016][RF-SAU-EXERCICIO-003] 34 séries por tempo no iPhone"
 tags:
   - 03-saude-e-exercicios
   - ios
 onFlowComplete:
   - runScript: ../../scripts/limpeza.js
 ---
-# Jornada 13 — Séries por tempo (módulo 03, iPhone). Caixa preta contra dev (ADR-0066): uma conta de teste vazia cria um
+# Jornada 34 — Séries por tempo (módulo 03, iPhone). Caixa preta contra dev (ADR-0066): uma conta de teste vazia cria um
 # exercício da família com contagem regressiva, monta um treino com ele, "Prancha", "Prancha lateral" e "Corrida" e faz as
 # séries com o relógio da série. O relógio é o de verdade: as contagens usam o alvo padrão de 1 minuto. Nada é simulado.
 #
