@@ -49,7 +49,9 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Alimentação"
     timeout: 30000
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 - tapOn: "Alimentos"
 - extendedWaitUntil:
     visible: "A família ainda não cadastrou alimentos"

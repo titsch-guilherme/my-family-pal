@@ -305,7 +305,9 @@ onFlowComplete:
     timeout: 30000
 
 # O cardápio da semana, em rascunho.
-- tapOn: "Alimentação"
+- tapOn:
+    text: "Alimentação"
+    index: -1
 - extendedWaitUntil:
     visible: "Cardápio"
     timeout: 20000
