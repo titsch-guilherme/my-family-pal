@@ -1763,6 +1763,52 @@
         "web:account"
       ]
     },
+    "terms.newHello": {
+      "en-US": "Hi again, {name}",
+      "pt-BR": "Olá de novo, {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:account"
+      ]
+    },
+    "terms.newTitle": {
+      "en-US": "The terms have changed",
+      "pt-BR": "Os termos mudaram",
+      "destinos": [
+        "web:account"
+      ]
+    },
+    "terms.newLead": {
+      "en-US": "We updated the Terms of Use and the Privacy Policy. To keep using the app, accept the new version.",
+      "pt-BR": "Atualizamos os Termos de Uso e a Política de Privacidade. Para continuar usando o app, aceite a nova versão.",
+      "destinos": [
+        "web:account"
+      ]
+    },
+    "terms.newVersion": {
+      "en-US": "Version 2 · what changed is at the top",
+      "pt-BR": "Versão 2 · o que mudou está no início",
+      "destinos": [
+        "web:account"
+      ],
+      "nota": "Muda junto com terms.version a cada versão nova publicada dos documentos."
+    },
+    "terms.newAccept": {
+      "en-US": "Accept and continue",
+      "pt-BR": "Aceitar e continuar",
+      "destinos": [
+        "web:account"
+      ]
+    },
+    "terms.newRefuse": {
+      "en-US": "Not now (sign out)",
+      "pt-BR": "Agora não (sair da conta)",
+      "destinos": [
+        "web:account"
+      ]
+    },
     "profile.title": {
       "en-US": "Your profile",
       "pt-BR": "Seu perfil",

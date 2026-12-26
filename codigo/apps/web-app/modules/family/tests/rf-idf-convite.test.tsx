@@ -34,6 +34,17 @@ describe('RF-IDF-CONVITE-001/-015 add member and share on the web-app', () => {
     expect(await screen.findByText(/copie manualmente/)).toBeTruthy();
   });
 
+  it('[RF-IDF-CONVITE-001] C01 enquanto cria, o botão fica ocupado e um segundo clique não cria outro convite', async () => {
+    let calls = 0;
+    await renderFamily('/family/add', { gateway: { createInvite: () => { calls += 1; return new Promise(() => undefined); } } });
+    fireEvent.change(await screen.findByLabelText('Nome'), { target: { value: 'Bia' } });
+    fireEvent.click(await button(/Compartilhar convite/));
+    const busy = (await button('Criando convite…')) as HTMLButtonElement;
+    expect([busy.getAttribute('aria-busy'), busy.disabled]).toEqual(['true', false]);
+    fireEvent.click(busy);
+    expect(calls).toBe(1);
+  });
+
   it('[RF-IDF-CONVITE-001] C03 nome vazio desabilita o envio', async () => {
     await renderFamily('/family/add');
     expect(((await button(/Compartilhar convite/)) as HTMLButtonElement).disabled).toBe(true);

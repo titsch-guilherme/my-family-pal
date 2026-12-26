@@ -3,6 +3,7 @@
 // personas and fictitious data never reach a published bundle. Inside the local build the `dev.fakeAdapters` flag of
 // config.json still picks fake (memory profile) or HTTP (full profile).
 import { useFlag } from '@mfp/web-config/react';
+import { HttpError } from '@mfp/web-networking';
 import { createFakeFamilyGateway, createFakeStateFor, FAKE_PERSONAS, prototypeClock, type FakePersona } from '../adapters/outbound/fake-family-gateway.ts';
 import { createFakeLicenseSource } from '../adapters/outbound/fake-license-source.ts';
 import type { LicenseSource } from '../domain/about.ts';
@@ -32,23 +33,37 @@ function devPersona(): FakePersona {
 }
 
 const MEMBERS_DELAY_KEY = 'mfp.dev-fake.members-delay';
+const SLOW_KEY = 'mfp.dev-fake.slow';
+const FAILING_KEY = 'mfp.dev-fake.failing';
+const SLOW_MS = 20_000;
 
-/** The fake with the member list answering after `mfp.dev-fake.members-delay` ms (sessionStorage), to look at the first load and at a refresh in progress. */
-function withMembersDelay(gateway: FamilyGateway): FamilyGateway {
-  return {
-    ...gateway,
-    listMembers: async (familyId, call) => {
-      const ms = Number(sessionStorage.getItem(MEMBERS_DELAY_KEY)) || 0;
-      if (ms) await new Promise((resolve) => setTimeout(resolve, ms));
-      return gateway.listMembers(familyId, call);
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * The fake with the waits and failures asked in the sessionStorage, to look at the screens that only last a moment:
+ * `mfp.dev-fake.members-delay` is the wait of the member list in ms, `mfp.dev-fake.slow` the call that takes 20 s and
+ * `mfp.dev-fake.failing` the call that fails as without a connection (both with the name of a gateway method).
+ */
+function withFaults(gateway: FamilyGateway): FamilyGateway {
+  return new Proxy(gateway, {
+    get(target, name, receiver) {
+      const method: unknown = Reflect.get(target, name, receiver);
+      if (typeof method !== 'function') return method;
+      return async (...args: unknown[]) => {
+        const ms = name === 'listMembers' ? Number(sessionStorage.getItem(MEMBERS_DELAY_KEY)) || 0 : 0;
+        if (ms) await sleep(ms);
+        if (sessionStorage.getItem(SLOW_KEY) === name) await sleep(SLOW_MS);
+        if (sessionStorage.getItem(FAILING_KEY) === name) throw new HttpError({ kind: 'network', correlationId: 'fake' });
+        return method.apply(target, args);
+      };
     },
-  };
+  });
 }
 
 let fake: FamilyGateway | undefined;
 
 const adapters: LocalAdapters = {
-  gateway: () => (fake ??= withMembersDelay(createFakeFamilyGateway(createFakeStateFor(devPersona(), prototypeClock()), 150))),
+  gateway: () => (fake ??= withFaults(createFakeFamilyGateway(createFakeStateFor(devPersona(), prototypeClock()), 150))),
   licenseSource: () => createFakeLicenseSource(),
 };
 

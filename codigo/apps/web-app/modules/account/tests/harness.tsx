@@ -32,6 +32,7 @@ export async function renderAccount(path: string, state: FakeAccountState = crea
           <Routes>
             <Route path="/home" element={<Where />} />
             <Route path="/family/*" element={<Where />} />
+            <Route path="/auth/*" element={<Where />} />
             <Route path="*" element={<StandaloneModuleRoutes module={accountModule} />} />
           </Routes>
         </MemoryRouter>

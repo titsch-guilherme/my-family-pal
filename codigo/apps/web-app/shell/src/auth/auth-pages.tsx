@@ -1,4 +1,4 @@
-import { Banner, BrandLogo, Button, EmptyState, EntryScreen, Field } from '@mfp/ui';
+import { Banner, BannerIcon, BrandLogo, Button, EmptyState, EntryScreen, Field } from '@mfp/ui';
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
 import { useWebRuntime } from '@mfp/web-runtime/react';
@@ -12,22 +12,28 @@ export function RequireSession(props: { readonly children?: ReactNode }) {
   const { status } = useSession();
   const location = useLocation();
   if (status === 'unknown') return <p role="status">{t.shell.checkingSession}</p>;
-  if (status === 'anonymous') return <Navigate to={routes.auth.signIn(`${location.pathname}${location.search}`)} replace />;
+  // Refusing the terms signs out and stays on "Conta não criada" (RF-IDF-AUTH-011 C02).
+  const signedOutHere = (location.state as { signedOut?: boolean } | null)?.signedOut === true;
+  if (status === 'anonymous' && !signedOutHere) return <Navigate to={routes.auth.signIn(`${location.pathname}${location.search}`)} replace />;
   return props.children;
 }
 
+const LOCK = 'M7 11h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zM8 11V8a4 4 0 0 1 8 0v3';
+
+interface SignInError {
+  readonly tone: 'danger' | 'info' | 'warning';
+  readonly icon?: ReactNode;
+  readonly title?: string;
+  readonly body: string;
+}
+
 /** Error states of the Login screen (approved prototype): `?error=` set by the callback. */
-const SIGN_IN_ERRORS = {
-  get failed() {
-    return { title: t.intro.failed };
-  },
-  get expired() {
-    return { title: t.intro.expired };
-  },
-  get restricted() {
-    return { title: t.intro.restrictedTitle, body: t.intro.restrictedBody };
-  },
-} as const;
+function signInError(code: string | null): SignInError | null {
+  if (code === 'failed') return { tone: 'danger', body: t.intro.failed };
+  if (code === 'expired') return { tone: 'info', icon: <BannerIcon path="M12 7v5l3 2" />, body: t.intro.expired };
+  if (code === 'restricted') return { tone: 'warning', icon: <BannerIcon circle={false} path={LOCK} />, title: t.intro.restrictedTitle, body: t.intro.restrictedBody };
+  return null;
+}
 
 /** Catalog key of the toggle (`codigo/contratos/flags/flags.json`), evaluated by the server. */
 const FLAG_PASSWORD_SIGN_IN = 'auth.password-sign-in.enabled';
@@ -94,7 +100,7 @@ export function SignInPage() {
   const { status } = useSession();
   const [params] = useSearchParams();
   const returnTo = safeReturnTo(params.get('returnTo'));
-  const error = SIGN_IN_ERRORS[params.get('error') as keyof typeof SIGN_IN_ERRORS] ?? null;
+  const error = signInError(params.get('error'));
   const [busy, setBusy] = useState(false);
   const passwordSignIn = usePasswordSignIn();
 
@@ -113,8 +119,8 @@ export function SignInPage() {
         bottom={
           <>
             {error ? (
-              <Banner tone={'body' in error ? 'warning' : 'danger'} role="alert" title={'body' in error ? error.title : undefined}>
-                {'body' in error ? error.body : error.title}
+              <Banner tone={error.tone} role={error.tone === 'info' ? 'status' : 'alert'} icon={error.icon} title={error.title}>
+                {error.body}
               </Banner>
             ) : null}
             <Button
@@ -122,8 +128,8 @@ export function SignInPage() {
               size="lg"
               block
               busy={busy}
-              disabled={busy}
               onClick={() => {
+                if (busy) return;
                 setBusy(true);
                 session.signIn({ returnTo }).finally(() => setBusy(false));
               }}

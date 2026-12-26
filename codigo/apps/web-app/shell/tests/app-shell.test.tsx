@@ -1,12 +1,13 @@
 // @vitest-environment jsdom
 import { createDevSessionProvider } from '@mfp/web-auth/local';
+import { useSessionProvider } from '@mfp/web-auth/react';
 import { parseRuntimeConfig } from '@mfp/web-config';
 import type { ModuleId } from '@mfp/web-navigation';
 import type { FeatureModule } from '@mfp/web-navigation/react';
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { MemoryRouter, Navigate, useParams } from 'react-router';
+import { MemoryRouter, Navigate, useLocation, useParams } from 'react-router';
 import { safeReturnTo } from '../src/auth/auth-pages.tsx';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { AppRoutes } from '../src/app/App.tsx';
@@ -19,6 +20,13 @@ beforeEach(() => {
   document.documentElement.lang = 'pt-BR';
 });
 
+/** Stand-in for the terms: refusing marks the entry and signs out (TermsPage). */
+function TermsPage() {
+  const session = useSessionProvider();
+  const signedOut = (useLocation().state as { signedOut?: boolean } | null)?.signedOut === true;
+  return signedOut ? <button onClick={() => void session.signOut()}>Sair</button> : <Navigate to="/account/terms" replace state={{ signedOut: true }} />;
+}
+
 function InvitePage() {
   return <p>convite {useParams().token}</p>;
 }
@@ -28,7 +36,7 @@ const modules: Partial<Record<ModuleId, FeatureModule>> = {
     id: 'account',
     title: 'Conta',
     // Stand-in for the real `/account/start`, which routes by GetMyContext.
-    routes: [{ path: 'account', children: [{ path: 'start', element: <Navigate to="/home" replace /> }] }],
+    routes: [{ path: 'account', children: [{ path: 'start', element: <Navigate to="/home" replace /> }, { path: 'terms', element: <TermsPage /> }] }],
     navItems: [],
   },
   home: {
@@ -115,6 +123,20 @@ describe('shell', () => {
   it('[RF-IDF-AUTH-009] C02 Conta não convidada no ambiente dev', async () => {
     await renderShell('/auth/sign-in?error=restricted', { anonymous: true });
     expect((await screen.findByRole('alert')).textContent).toContain('Esta conta não foi convidada para o ambiente de desenvolvimento.');
+  });
+
+  it('[RF-IDF-AUTH-006] a sessão encerrada volta ao login com um aviso informativo, não com um erro', async () => {
+    await renderShell('/auth/sign-in?error=expired', { anonymous: true });
+    expect((await screen.findByText('Sua sessão terminou. Entre de novo.')).closest('[role="status"]')).toBeTruthy();
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('[RF-IDF-AUTH-011] C02 quem recusa os termos fica na tela depois de sair, sem ir para o login', async () => {
+    await renderShell('/account/terms');
+    fireEvent.click(await screen.findByRole('button', { name: 'Sair' }));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(screen.getByRole('button', { name: 'Sair' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Continuar com Google' })).toBeNull();
   });
 
   it('[RF-IDF-AUTH-009] C03 Mesma regra de destino: o login com Google no web-app passa pelo destino de entrada (RF-IDF-AUTH-005)', async () => {
