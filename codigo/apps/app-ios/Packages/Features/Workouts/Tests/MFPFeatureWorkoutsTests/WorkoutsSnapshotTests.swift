@@ -313,6 +313,16 @@ import UIKit
         }
     }
 
+    @Test("[RF-SAU-EXERCICIO-003] C05 biblioteca-exercicios-criar-tempo")
+    func bibliotecaCriarTempo() async throws {
+        let w = await World()
+        let (m, t) = await biblioteca(w, .addToDay(position: 2), query: "Cadeirinha na parede") { $0.creating = true }
+        try await Captura.gravar("biblioteca-exercicios-criar-tempo") {
+            LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {},
+                        draft: ExerciseDraft(name: "Cadeirinha na parede", primary: [.glutes, .quadriceps], record: .countdown))
+        }
+    }
+
     @Test("[RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-004] biblioteca-exercicios-detalhe")
     func bibliotecaDetalhe() async throws {
         let w = await World()

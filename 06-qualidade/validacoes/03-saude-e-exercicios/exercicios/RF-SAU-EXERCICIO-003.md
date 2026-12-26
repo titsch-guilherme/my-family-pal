@@ -79,7 +79,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Exercício por tempo (proposta, 2026-12-24) | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E13 | passou |
 | C05 Exercício por tempo (proposta, 2026-12-24) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-003.test.tsx` | Local (Vitest) | E13 | passou |
 | C05 Exercício por tempo (proposta, 2026-12-24) | and | N/A | N/A — cenário novo da r35, ainda sem código (DEC-1326): o teste entra no PR da plataforma que implementar | — | — | — |
-| C05 Exercício por tempo (proposta, 2026-12-24) | ios | N/A | N/A — cenário novo da r35, ainda sem código (DEC-1326): o teste entra no PR da plataforma que implementar | — | — | — |
+| C05 Exercício por tempo (proposta, 2026-12-24) | ios | N/A | N/A — a criação por tempo já tem código e testes no iPhone; a série que conta para baixo no treino vem com o relógio (RF-SAU-EXECUCAO-016), e o teste entra no PR dele (DEC-1326) | — | — | — |
 | C01 Criar | agente | unidade | `codigo/servicos/api-agente/tests/conversations/workouts.test.ts` | Local (Vitest) | E13 | passou |
 | C05 Exercício por tempo (proposta, 2026-12-24) | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E13 | passou |
 | C05 Exercício por tempo (proposta, 2026-12-24) | agente | unidade | `codigo/servicos/api-agente/tests/conversations/workouts.test.ts` | Local (Vitest) | E13 | passou |

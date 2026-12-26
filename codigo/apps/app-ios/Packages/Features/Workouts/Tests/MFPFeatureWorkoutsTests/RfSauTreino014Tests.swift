@@ -52,4 +52,14 @@ import Testing
             #expect(zip(list, list.dropFirst()).allSatisfy { key($0, source).lexicographicallyPrecedes(key($1, source)) || key($0, source) == key($1, source) })
         }
     }
+
+    @Test("[RF-SAU-TREINO-014] C02 trocar repetições por tempo dá a cada série um alvo de tempo, e o cronômetro fica com uma")
+    func swapsTheWayOfRecording() async {
+        let item = await World().workout("w-legs1").items[1]
+        let plank = WorkoutRules.swap(item, to: ex("plank"))
+        #expect(plank.sets == item.sets.map { _ in SetTarget(durationSeconds: 60) })
+        #expect(WorkoutRules.swap(item, to: ex("running")).sets == [SetTarget(durationSeconds: 1200)])
+        let back = WorkoutRules.swap(plank, to: ex("back-squat"))
+        #expect(back.sets == item.sets.map { _ in SetTarget(reps: 12) })
+    }
 }

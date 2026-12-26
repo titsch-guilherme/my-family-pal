@@ -191,11 +191,18 @@ public enum WorkoutRules {
     }
 
     /// Trocar por equivalente (RN-SAU-TREINO-014): herda séries e alvos de repetição/duração; a carga fica só se o
-    /// equipamento é o mesmo.
+    /// equipamento é o mesmo. From repetitions to time, or back, each set takes the app's own target, and a stopwatch goes
+    /// down to its one set: the service refuses a set without the target of its type (RN-SAU-TREINO-003).
     public static func swap(_ item: WorkoutItem, to exercise: Exercise) -> WorkoutItem {
         var out = item
         let keepLoad = exercise.equipment == item.exercise.equipment && exercise.logType.hasLoad
         out.exercise = exercise
+        let sameWay = item.sets.allSatisfy { exercise.logType.hasDuration ? $0.durationSeconds != nil : $0.reps != nil }
+        guard sameWay else {
+            let own = TrainingDefaults.app.sets(of: exercise)
+            out.sets = exercise.usesStopwatch ? own : item.sets.map { _ in own[0] }
+            return out
+        }
         out.sets = item.sets.map { SetTarget(reps: $0.reps, durationSeconds: $0.durationSeconds, loadKg: keepLoad ? $0.loadKg : nil) }
         return out
     }

@@ -176,4 +176,13 @@ enum MuscleNames {
     static func name(_ g: MuscleGroup) -> String { BaseExerciseCatalog.muscleNames[g]?(Fmt.language) ?? g.rawValue }
     static func name(_ e: Equipment) -> String { BaseExerciseCatalog.equipmentNames[e]?(Fmt.language) ?? e.rawValue }
     static func name(_ l: LogType) -> String { BaseExerciseCatalog.logTypeNames[l]?(Fmt.language) ?? l.rawValue }
+    /// By time, the name says how the time is counted (RN-SAU-EXERCICIO-010).
+    static func name(_ r: RecordChoice) -> String {
+        switch r {
+        case .countdown: T.exercisesLogTypeCountdown
+        case .stopwatch: T.exercisesLogTypeStopwatch
+        case .distanceDuration: T.exercisesLogTypeDistance
+        case .weightReps, .reps: name(r.logType)
+        }
+    }
 }
