@@ -1,3 +1,4 @@
+import MFPDesignSystem
 import SwiftUI
 import ViewInspector
 @testable import MFPFeatureGoals
@@ -12,6 +13,20 @@ import ViewInspector
     try view.inspect().find(ViewType.Button.self, where: { b in
         b.findAll(ViewType.Text.self).contains { (try? $0.string()) == title }
     })
+}
+
+/// Marks the option or checkbox with this title.
+@MainActor func screenChoose(_ view: some View, _ title: String) throws {
+    try view.inspect().find(ViewType.Toggle.self, where: { t in
+        t.findAll(ViewType.Text.self).contains { (try? $0.string()) == title }
+    }).tap()
+}
+
+/// Types in the field with this label.
+@MainActor func screenType(_ view: some View, _ label: String, _ text: String) throws {
+    try view.inspect().find(MfpField.self, where: { f in
+        f.findAll(ViewType.Text.self).contains { (try? $0.string()) == label }
+    }).find(ViewType.TextField.self).setInput(text)
 }
 
 /// Waits for what a tap started.

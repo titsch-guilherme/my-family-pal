@@ -19,6 +19,80 @@ import ViewInspector
         return m
     }
 
+    private func newGoal(_ w: World) async -> (GoalFormModel, GoalFormView) {
+        let m = GoalFormModel(useCases: w.useCases, session: GoalsSession())
+        await m.refresh()
+        return (m, GoalFormView(model: m, sectionNav: AnyView(EmptyView())))
+    }
+
+    private func created(_ w: World, _ m: GoalFormModel, _ view: GoalFormView) async throws -> Goal {
+        try screenButton(view, T.goalsCreate).tap()
+        await until { m.createdGoalId != nil }
+        return try await w.goal(try #require(m.createdGoalId))
+    }
+
+    @Test("[RF-SAU-OBJETIVO-002] C01 Objetivo de peso: pelos passos da tela, o valor atual vira o primeiro registro de hoje")
+    func weightGoal() async throws {
+        let w = World()
+        let (m, view) = await newGoal(w)
+        try screenChoose(view, T.goalsTypeBodyWeight)
+        // The weight is its own measure: the step of the measure is only passed through.
+        while m.step != .values { try screenButton(view, T.commonContinue).tap() }
+        try screenType(view, T.goalsStartValue, "86")
+        try screenType(view, T.goalsTarget, "78")
+        m.deadline = Day(2027, 6, 30)
+        m.title = "Chegar a 78 kg"
+        let goal = try await created(w, m, view)
+        #expect(goal.title == "Chegar a 78 kg" && goal.status == .active && goal.targetValue == 78 && goal.deadline == Day(2027, 6, 30))
+        let start = try #require(try await w.load().history(of: goal).first { $0.isGoalInitial && $0.value == 86 })
+        #expect(start.date == World.today)
+    }
+
+    @Test("[RF-SAU-OBJETIVO-002] C02 Medida corporal: Cintura escolhida na lista da tela")
+    func waistGoal() async throws {
+        let w = World(seed: .waistWithoutGoal)
+        let (m, view) = await newGoal(w)
+        try screenChoose(view, T.goalsTypeMeasurement)
+        try screenButton(view, T.commonContinue).tap()
+        #expect(m.step == .measure)
+        try screenChoose(view, GFmt.longName(.catalog("circumference-waist")))
+        try screenButton(view, T.commonContinue).tap()
+        try screenType(view, T.goalsStartValue, "96")
+        try screenType(view, T.goalsTarget, "86")
+        m.title = "Reduzir a cintura para 86 cm"
+        let goal = try await created(w, m, view)
+        #expect(goal.measure == .catalog("circumference-waist") && goal.unit == "cm" && goal.initialValue == 96 && goal.targetValue == 86)
+        #expect(goal.title == "Reduzir a cintura para 86 cm")
+    }
+
+    @Test("[RF-SAU-OBJETIVO-002] C03 Desempenho: nome e unidade digitados na tela")
+    func performanceGoal() async throws {
+        let w = World()
+        let (m, view) = await newGoal(w)
+        try screenChoose(view, T.goalsTypePerformance)
+        try screenButton(view, T.commonContinue).tap()
+        try screenType(view, T.goalsPerformanceName, "Corrida 5 km")
+        #expect(try screenButton(view, T.commonContinue).isDisabled())  // the unit is still missing
+        try screenType(view, T.goalsPerformanceUnit, "min")
+        try screenButton(view, T.commonContinue).tap()
+        try screenType(view, T.goalsStartValue, "36")
+        try screenType(view, T.goalsTarget, "28")
+        m.title = "Corrida 5 km em 28 min"
+        let goal = try await created(w, m, view)
+        #expect(goal.measure == .performance("Corrida 5 km") && goal.unit == "min" && goal.targetValue == 28)
+    }
+
+    @Test("[RF-SAU-OBJETIVO-002] C05 Dependente com conta vinculada: a tela oferece Novo objetivo só para o próprio perfil")
+    func ownDependent() async throws {
+        let model = GoalsListModel(useCases: World(viewer: FakeGoalsGateway.theo).useCases, session: GoalsSession())
+        await model.refresh()
+        model.skipReachedPrompt()
+        let texts = try screenTexts(GoalsListView(model: model, sectionNav: AnyView(EmptyView())))
+        #expect(texts.contains(T.goalsNew))
+        // No one else to choose: only Theo's own profile.
+        #expect(model.data?.members.map(\.memberId) == [FakeGoalsGateway.theo])
+    }
+
     @Test("[RF-SAU-OBJETIVO-002] C04 Alvo igual ao valor atual: o app recusa e explica na tela")
     func targetEqualsStart() async throws {
         let w = World()
