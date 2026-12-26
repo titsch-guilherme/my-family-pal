@@ -1,7 +1,7 @@
 {
   "modulo": "01-identidade-e-familia",
-  "sha": "84a3a3c0c",
-  "data": "2026-12-25T19:02:49",
+  "sha": "7f29a5b15",
+  "data": "2026-12-25T21:49:01",
   "pronto": true,
   "bloqueios": 0,
   "secoes": [
@@ -17,7 +17,7 @@
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "644 renderizações em 21 telas"
+      "resumo": "648 renderizações em 21 telas"
     },
     {
       "chave": "consistencia",
@@ -28,7 +28,7 @@
         "MembroPendente [irmao] em expanded, large a tela `expirado` segue FamiliaAdaptativa `ana` (roteiro, item `pendente-expirado`), que não mostra: \"O link não funciona mais. Gere um novo convite para\"; \"; não precisa cadastrar de novo.\"; \"Convite\"; \"Link\"; \"enviado no convite (por segurança, não fica guardado)\"; \"verá\" (+2)",
         "MembroPendente [irmao] em expanded, large a tela `valido` segue FamiliaAdaptativa `pedro` (roteiro, item `pendente-valido`), que não mostra: \"Convite\"; \"verá\"; \"“Você aparecerá como\"; \"Envia o mesmo link de novo. A validade não muda.\""
       ],
-      "resumo": "644 células em 21 telas"
+      "resumo": "648 células em 21 telas"
     },
     {
       "chave": "textos",
