@@ -187,6 +187,7 @@ internal fun PreferencesUpdate.notYetRead(remote: MemberPreferences): Preference
         firstStepsDismissed = ahead(firstStepsDismissed, remote.firstStepsDismissed),
         language = ahead(language, remote.language),
         units = ahead(units, remote.units),
+        restSound = ahead(restSound, remote.restSound),
         notices = left,
     )
     return rest.takeIf { it != PreferencesUpdate() }
