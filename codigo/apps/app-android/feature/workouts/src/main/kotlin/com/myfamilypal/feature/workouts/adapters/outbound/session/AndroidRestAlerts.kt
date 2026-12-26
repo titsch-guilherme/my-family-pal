@@ -33,7 +33,16 @@ import com.myfamilypal.feature.workouts.R
 import com.myfamilypal.feature.workouts.application.session.SessionUseCases
 import com.myfamilypal.feature.workouts.domain.session.RestAlerts
 import com.myfamilypal.feature.workouts.domain.session.RestState
+import com.myfamilypal.feature.workouts.domain.session.SetTimer
+import com.myfamilypal.feature.workouts.domain.session.SetTimers
+import com.myfamilypal.feature.workouts.domain.session.TimerCue
+import com.myfamilypal.feature.workouts.domain.session.TimerPhase
+import com.myfamilypal.feature.workouts.domain.session.TimerReading
 import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
+import com.myfamilypal.feature.workouts.domain.TimerMode
+import com.myfamilypal.feature.workouts.adapters.clockAction
+import com.myfamilypal.feature.workouts.adapters.clockDigits
+import com.myfamilypal.feature.workouts.adapters.setTime
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
@@ -57,6 +66,8 @@ data class OngoingSession(
     val restTotalSeconds: Int,
     /** Paused by the person: no count and no end of the rest (RN-SAU-EXECUCAO-014). */
     val paused: Boolean = false,
+    /** The clock of a set done by time, instead of a rest (RF-SAU-EXECUCAO-016). */
+    val timer: SetTimer? = null,
 )
 
 /**
@@ -73,9 +84,19 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
     override fun markPermissionAsked() = prefs.edit().putBoolean(KEY_ASKED, true).apply()
 
     override fun restStarted(session: WorkoutSession, rest: RestState) {
+        follow(of(session, rest))
+    }
+
+    /** The worker shows [o] until the session ends; what was said about the rest or the set before goes away. */
+    private fun follow(o: OngoingSession) {
         NotificationManagerCompat.from(context).cancel(REST_ID)
-        ongoing.value = of(session, rest)
+        ongoing.value = o
         WorkManager.getInstance(context).enqueueUniqueWork(WORK, ExistingWorkPolicy.KEEP, OneTimeWorkRequestBuilder<SessionForegroundWorker>().build())
+    }
+
+    override fun timerChanged(session: WorkoutSession) {
+        val o = of(session, rest = null)
+        if (session.timer != null) follow(o) else ongoing.value = o
     }
 
     override fun restCleared() {
@@ -84,7 +105,8 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
 
     override fun paused(session: WorkoutSession) {
         val rest = session.rest
-        if (rest == null) ongoing.value = ongoing.value?.copy(paused = session.paused)
+        if (session.timer != null) timerChanged(session)
+        else if (rest == null) ongoing.value = ongoing.value?.copy(paused = session.paused)
         else if (session.paused) ongoing.value = of(session, rest) else restStarted(session, rest)
     }
 
@@ -128,6 +150,8 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
         const val ONGOING_ID = 3101
         const val REST_ID = 3102
         const val ACTION_SKIP = "com.myfamilypal.workouts.SKIP_REST"
+        const val ACTION_TIMER_NEXT = "com.myfamilypal.workouts.TIMER_NEXT"
+        const val ACTION_TIMER_PAUSE = "com.myfamilypal.workouts.TIMER_PAUSE"
         const val ACTION_PLUS = "com.myfamilypal.workouts.PLUS_15"
         const val EXTRA_MEMBER = "member"
 
@@ -136,10 +160,11 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
         val inApp = MutableStateFlow(false)
 
         fun of(s: WorkoutSession, rest: RestState?): OngoingSession {
-            val index = rest?.exerciseIndex ?: s.current
+            val timer = s.timer.takeIf { rest == null }
+            val index = rest?.exerciseIndex ?: timer?.exercise ?: s.current
             val e = s.exercises.getOrNull(index)
-            val set = (rest?.setIndex ?: e?.pendingSet ?: 0) + 1
-            return OngoingSession(s.memberId, s.workoutName, e?.item?.name.orEmpty(), set, e?.sets?.size ?: 0, rest?.endsAt?.takeIf { rest.paused == null }, rest?.totalSeconds ?: 0, paused = s.paused || rest?.paused != null)
+            val set = (rest?.setIndex ?: timer?.set ?: e?.pendingSet ?: 0) + 1
+            return OngoingSession(s.memberId, s.workoutName, e?.item?.name.orEmpty(), set, e?.sets?.size ?: 0, rest?.endsAt?.takeIf { rest.paused == null }, rest?.totalSeconds ?: 0, paused = s.paused || rest?.paused != null || timer?.paused != null, timer = timer)
         }
 
         fun soundOn(context: Context): Boolean = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_SOUND, true)
@@ -229,7 +254,8 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
             .setContentTitle(context.getString(R.string.health_join_dot, o.exerciseName, context.getString(R.string.session_set_of_total, o.setNumber.toString(), o.setTotal.toString())))
             .apply {
                 val end = o.restEndsAt
-                if (end != null && end.isAfter(now)) {
+                if (o.timer != null) timer(context, o, SetTimers.read(o.timer, now))
+                else if (end != null && end.isAfter(now)) {
                     val left = ((end.toEpochMilli() - now.toEpochMilli() + 999) / 1000).toInt()
                     setContentText(context.getString(R.string.health_join_dot, context.getString(R.string.session_rest_remaining, "%02d:%02d".format(left / 60, left % 60)), o.workoutName))
                     setUsesChronometer(true)
@@ -247,11 +273,69 @@ class AndroidRestAlerts(private val context: Context) : RestAlerts {
             }
             .build()
 
+        /** "12:46 de 20:00 · Cardio e core", the system chronometer, the part of the target and the two actions of the clock. */
+        private fun NotificationCompat.Builder.timer(context: Context, o: OngoingSession, reading: TimerReading) {
+            val timer = reading.timer
+            val counting = reading.phase == TimerPhase.Run
+            val target = timer.targetSeconds
+            val text = when {
+                timer.paused != null -> context.getString(R.string.session_set_paused)
+                reading.phase == TimerPhase.Prepare -> context.getString(R.string.session_get_ready)
+                reading.phase == TimerPhase.Switch -> context.getString(R.string.session_switch_sides)
+                target == null -> clockDigits(reading.seconds)
+                else -> context.getString(R.string.session_time_of_target, clockDigits(reading.seconds), setTime(context.resources, target))
+            }
+            setContentText(context.getString(R.string.health_join_dot, text, o.workoutName))
+            if (counting && target != null) setProgress(PROGRESS_STEPS, (reading.fraction * PROGRESS_STEPS).toInt(), false)
+            if (counting && timer.paused == null) {
+                val down = timer.mode == TimerMode.Countdown
+                setUsesChronometer(true)
+                setChronometerCountDown(down)
+                setWhen(timer.startedAt.toEpochMilli() + if (down) (target ?: 0) * 1000L else 0L)
+                setShowWhen(true)
+            }
+            addAction(0, context.getString(clockAction(reading)), action(context, ACTION_TIMER_NEXT, o.memberId, 3))
+            if (counting) addAction(0, context.getString(if (timer.paused != null) R.string.session_resume else R.string.session_pause), action(context, ACTION_TIMER_PAUSE, o.memberId, 4))
+        }
+
+        /**
+         * What the clock of a set signals out of the app (RN-SAU-EXECUCAO-013, -017): the sound of the last 3 s, the
+         * vibration at zero, and "Alvo de 20:00 alcançado" with both.
+         */
+        fun timerSignal(context: Context, o: OngoingSession, cue: TimerCue.Kind) {
+            if (inApp.value) return
+            when (cue) {
+                TimerCue.Kind.Ending -> if (soundOn(context)) play(context)
+                TimerCue.Kind.Zero -> vibrate(context)
+                TimerCue.Kind.Target -> {
+                    if (soundOn(context)) play(context)
+                    vibrate(context)
+                    val target = o.timer?.targetSeconds ?: return
+                    alert(context, context.getString(R.string.health_join_dot, o.exerciseName, context.getString(R.string.session_set_target_reached, setTime(context.resources, target))))
+                }
+            }
+        }
+
+        /** "Tempo! Série 1 de Prancha registrada." */
+        fun timerEnded(context: Context, o: OngoingSession) {
+            if (!inApp.value) alert(context, context.getString(R.string.session_set_time_up_notification, o.setNumber.toString(), o.exerciseName))
+        }
+
+        @SuppressLint("MissingPermission")
+        private fun alert(context: Context, text: String) {
+            if (canNotify(context)) NotificationManagerCompat.from(context).notify(REST_ID, alertNotification(context, text))
+        }
+
+        private const val PROGRESS_STEPS = 1000
+
         /** "Descanso acabou: série 3 de Pullover com halter", with the vibration of its channel. */
-        fun restDoneNotification(context: Context, o: OngoingSession) = NotificationCompat.Builder(context, CHANNEL_REST)
+        fun restDoneNotification(context: Context, o: OngoingSession) =
+            alertNotification(context, context.getString(R.string.session_rest_done_notification, o.setNumber.toString(), o.exerciseName))
+
+        fun alertNotification(context: Context, text: String) = NotificationCompat.Builder(context, CHANNEL_REST)
             .setSmallIcon(R.drawable.ic_stat_workout)
             .setContentTitle(context.applicationInfo.loadLabel(context.packageManager))
-            .setContentText(context.getString(R.string.session_rest_done_notification, o.setNumber.toString(), o.exerciseName))
+            .setContentText(text)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setContentIntent(launch(context))
@@ -284,6 +368,8 @@ class SessionForegroundWorker(context: Context, params: WorkerParameters) : Coro
             }
         }
         var alertedFor: Instant? = null
+        var signalled: String? = null
+        val sessions = lazy { EntryPointAccessors.fromApplication(ctx, SessionEntryPoint::class.java).sessions() }
         try {
             while (true) {
                 val o = AndroidRestAlerts.ongoing.value ?: break
@@ -293,6 +379,14 @@ class SessionForegroundWorker(context: Context, params: WorkerParameters) : Coro
                 if (end != null && end.toEpochMilli() - now.toEpochMilli() <= 3000 && alertedFor != end) {
                     alertedFor = end
                     AndroidRestAlerts.restEnded(ctx, o)
+                }
+                val cue = o.timer?.let { SetTimers.cue(it, now) }
+                if (cue != null && cue.id != signalled) AndroidRestAlerts.timerSignal(ctx, o, cue.kind)
+                signalled = cue?.id
+                // With the execution on screen the set is logged there.
+                if (o.timer != null && !AndroidRestAlerts.inApp.value && SetTimers.read(o.timer, now).finished != null) {
+                    val logged = sessions.value.open(o.memberId)?.let { sessions.value.tick(it) }
+                    if (logged != null && logged.timer == null) AndroidRestAlerts.timerEnded(ctx, o)
                 }
                 delay(1000)
             }
@@ -313,7 +407,7 @@ interface SessionEntryPoint {
     fun sessions(): SessionUseCases
 }
 
-/** "Pular descanso" and "+15 s" of the persistent notification, without opening the app. */
+/** "Pular descanso", "+15 s" and the actions of the clock of a set in the persistent notification, without opening the app. */
 class RestActionReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val memberId = intent.getStringExtra(AndroidRestAlerts.EXTRA_MEMBER) ?: return
@@ -325,6 +419,8 @@ class RestActionReceiver : BroadcastReceiver() {
                 when (intent.action) {
                     AndroidRestAlerts.ACTION_SKIP -> sessions.skipRest(s)
                     AndroidRestAlerts.ACTION_PLUS -> sessions.adjustRest(s, 15)
+                    AndroidRestAlerts.ACTION_TIMER_NEXT -> sessions.nextOfTimer(s)
+                    AndroidRestAlerts.ACTION_TIMER_PAUSE -> sessions.toggleTimer(s)
                 }
             } finally {
                 pending.finish()

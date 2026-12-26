@@ -46,6 +46,8 @@ data class SummaryUi(
 ) {
     val session: WorkoutSession get() = context.session
     val changes: SessionChanges get() = SessionChanges.of(session)
+    /** The set being corrected is a time, not repetitions. */
+    fun isTime(x: SummaryEdit): Boolean = session.exercises[x.exercise].let { it.isTime(it.sets[x.set]) }
 }
 
 data class SummaryEdit(val exercise: Int, val set: Int, val load: String, val reps: String)
@@ -147,20 +149,21 @@ class WorkoutSummaryViewModel @Inject constructor(private val sessions: SessionU
         if (u.busy || u.saved != null) return
         val v = u.session.exercises[exercise].sets[set]
         val same = u.editing?.exercise == exercise && u.editing.set == set
-        edit { it.copy(editing = if (same) null else SummaryEdit(exercise, set, v.loadKg?.let(WorkoutSessionViewModel::plain).orEmpty(), (v.reps ?: v.durationSeconds)?.toString().orEmpty())) }
+        edit { it.copy(editing = if (same) null else SummaryEdit(exercise, set, v.loadKg?.let(WorkoutSessionViewModel::plain).orEmpty(), WorkoutSessionViewModel.shownCount(u.session.exercises[exercise], v))) }
     }
 
     fun editFields(load: String, reps: String) = edit { u ->
-        u.copy(editing = u.editing?.copy(load = load.filter { c -> c.isDigit() || c == ',' || c == '.' }.take(6), reps = reps.filter(Char::isDigit).take(4)))
+        u.copy(editing = u.editing?.copy(load = load.filter { c -> c.isDigit() || c == ',' || c == '.' }.take(6), reps = WorkoutSessionViewModel.typedCount(null, reps, time = u.editing?.let(u::isTime) == true)))
     }
 
     /** "Pronto": volume, records and 1RM follow from the corrected set. */
     fun saveEdit() {
         val u = ui ?: return
         val e = u.editing ?: return
-        val reps = e.reps.toIntOrNull()?.takeIf { it > 0 } ?: return
         val exercise = u.session.exercises[e.exercise]
-        if (!WorkoutSessionViewModel.accepted(exercise, e.load, e.reps)) return
+        val time = u.isTime(e)
+        val reps = WorkoutSessionViewModel.countOf(exercise, e.reps, time)?.takeIf { it > 0 } ?: return
+        if (!WorkoutSessionViewModel.accepted(exercise, e.load, e.reps, time)) return
         val load = WorkoutSessionViewModel.parse(e.load, kept = exercise.sets[e.set].loadKg)
         if (load == null && u.session.exercises[e.exercise].sets[e.set].loadKg != null) return
         viewModelScope.launch {

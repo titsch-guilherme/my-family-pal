@@ -11,6 +11,8 @@ import androidx.test.core.app.ApplicationProvider
 import com.myfamilypal.feature.workouts.adapters.outbound.session.AndroidRestAlerts
 import com.myfamilypal.feature.workouts.adapters.outbound.session.OngoingSession
 import com.myfamilypal.feature.workouts.domain.session.SessionPause
+import com.myfamilypal.feature.workouts.domain.session.TimerCue
+import com.myfamilypal.feature.workouts.fake.SessionSeed
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
 import java.time.Instant
 import kotlin.test.assertEquals
@@ -82,6 +84,34 @@ class RestAlertsTest {
         assertTrue(channel.shouldVibrate(), "the notification vibrates")
         assertNull(channel.sound, "and is silent by itself")
         assertFalse(vibrator.isVibrating, "the channel vibrates: the app does not do it twice")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-016) C11 Relogio fora do app`() {
+        val w = SessionWorld().apply { SessionSeed.timed(store) }
+        val running = runBlocking { w.sessions.startTimer(w.start(SessionSeed.CARDIO_CORE), 0, 1200) }
+        w.clock.advance(12 * 60 + 46)
+        val o = AndroidRestAlerts.of(running, rest = null)
+        val n = AndroidRestAlerts.ongoingNotification(app, o, w.clock.instant())
+        assertEquals("Corrida · Série 1 de 1", n.extras.getCharSequence(Notification.EXTRA_TITLE).toString())
+        assertEquals("12:46 de 20:00 · Cardio e core", n.extras.getCharSequence(Notification.EXTRA_TEXT).toString())
+        assertEquals(listOf("Concluir série", "Pausar"), n.actions.map { it.title.toString() })
+        assertTrue(n.extras.getBoolean(Notification.EXTRA_SHOW_CHRONOMETER))
+        // The target reached: the sound, the vibration and the notification.
+        AndroidRestAlerts.timerSignal(app, o, TimerCue.Kind.Target)
+        assertEquals("Corrida · Alvo de 20:00 alcançado", shown(AndroidRestAlerts.REST_ID)!!.extras.getCharSequence(Notification.EXTRA_TEXT).toString())
+        assertNotNull(shadowOf(audio).lastAudioFocusRequest)
+        assertTrue(vibrator.isVibrating)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-016) C11 a contagem que chega ao fim fora do app avisa que registrou`() {
+        val w = SessionWorld().apply { SessionSeed.timed(store) }
+        val plank = runBlocking { w.sessions.startTimer(w.sessions.goTo(w.start(SessionSeed.CARDIO_CORE), 1), 1, 30) }
+        val o = AndroidRestAlerts.of(plank, rest = null)
+        assertEquals("Prepare-se · Cardio e core", AndroidRestAlerts.ongoingNotification(app, o, w.clock.instant()).extras.getCharSequence(Notification.EXTRA_TEXT).toString())
+        AndroidRestAlerts.timerEnded(app, o)
+        assertEquals("Tempo! Série 1 de Prancha registrada.", shown(AndroidRestAlerts.REST_ID)!!.extras.getCharSequence(Notification.EXTRA_TEXT).toString())
     }
 
     @Test

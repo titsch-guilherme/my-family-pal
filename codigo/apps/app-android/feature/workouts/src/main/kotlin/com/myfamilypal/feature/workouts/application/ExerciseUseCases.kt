@@ -95,7 +95,7 @@ class ExerciseUseCases(private val exercises: ExerciseRepository, private val me
 
     /** "Duplicar como exercício da família": copies the attributes of a base exercise (RN-SAU-EXERCICIO-005). */
     fun duplicateDraft(base: Exercise): ExerciseDraft =
-        ExerciseDraft(base.name, base.primaryMuscles, base.secondaryMuscles, base.equipment, base.logType, duplicatedFrom = base.id)
+        ExerciseDraft(base.name, base.primaryMuscles, base.secondaryMuscles, base.equipment, base.logType, timerMode = base.timerMode, duplicatedFrom = base.id)
 
     suspend fun update(exerciseId: String, draft: ExerciseDraft): MfpResult<Exercise> {
         val viewer = members.viewer().orFail { return it }

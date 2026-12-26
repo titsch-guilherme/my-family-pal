@@ -29,6 +29,8 @@ import com.myfamilypal.feature.workouts.domain.session.SessionPause
 import com.myfamilypal.feature.workouts.domain.session.SessionRest
 import com.myfamilypal.feature.workouts.domain.session.SessionRules
 import com.myfamilypal.feature.workouts.domain.session.SessionSet
+import com.myfamilypal.feature.workouts.domain.session.SetTimers
+import com.myfamilypal.feature.workouts.domain.session.TimerPhase
 import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
 import java.time.Clock
 import java.time.Instant
@@ -179,6 +181,7 @@ class SessionUseCases(
         if (session.id in ended) return next
         drafts.put(next)
         when {
+            next.timer != session.timer && next.rest == null -> alerts.timerChanged(next)
             next.paused != session.paused -> alerts.paused(next)
             next.rest != null && next.rest != session.rest -> alerts.restStarted(next, next.rest)
             next.rest == null && session.rest != null -> alerts.restCleared()
@@ -272,7 +275,32 @@ class SessionUseCases(
     }
     suspend fun reachSummary(s: WorkoutSession) = update(s) { SessionRules.reachSummary(it, now()) }
     suspend fun skipRest(s: WorkoutSession) = update(s) { SessionRules.skipRest(it, now()) }
-    suspend fun tick(s: WorkoutSession) = update(s) { SessionRules.tick(it, now()) }
+    /** What ended by itself: a countdown that got to zero logs its set, from the moment it did, and a rest gives way to its end. */
+    suspend fun tick(s: WorkoutSession) = update(s) {
+        val end = it.timer?.let { timer -> SetTimers.read(timer, now()).finished }
+        SessionRules.tick(if (end == null) it else logTimer(it, end.seconds, end.at), now())
+    }
+
+    private fun logTimer(s: WorkoutSession, seconds: Int, at: Instant): WorkoutSession =
+        s.timer?.let { SessionRules.logTimer(s, seconds, now(), knownHistory(s, it.exercise), at) } ?: s
+
+    /** Starts the clock of the set to do of the exercise (RF-SAU-EXECUCAO-016), with the target typed or the set's. */
+    suspend fun startTimer(s: WorkoutSession, exercise: Int, targetSeconds: Int?) = update(s) { SetTimers.start(it, exercise, targetSeconds, now()) }
+
+    /** The main action while the clock runs: "Começar agora", "Trocar agora", "Parar e registrar" or "Concluir série". */
+    suspend fun nextOfTimer(s: WorkoutSession) = update(s) {
+        val reading = SetTimers.read(it.timer ?: return@update it, now())
+        when {
+            reading.finished != null -> logTimer(it, reading.finished.seconds, reading.finished.at)
+            reading.phase != TimerPhase.Run -> SetTimers.skipPrepare(it, now())
+            reading.onFirstSide -> SetTimers.endFirstSide(it, now())
+            else -> logTimer(it, reading.secondsToLog, now())
+        }
+    }
+
+    /** "Pausar" and "Retomar" of the clock of the set: the workout's goes on (C07). */
+    suspend fun toggleTimer(s: WorkoutSession) = update(s) { SetTimers.toggle(it, now()) }
+    suspend fun cancelTimer(s: WorkoutSession) = update(s) { SetTimers.cancel(it, now()) }
     suspend fun goTo(s: WorkoutSession, exercise: Int) = update(s) { SessionRules.goTo(it, exercise, now()) }
     suspend fun skip(s: WorkoutSession, exercise: Int) = update(s) { SessionRules.skip(it, exercise, now()) }
     suspend fun exerciseNote(s: WorkoutSession, exercise: Int, note: String) = update(s) { SessionRules.exerciseNote(it, exercise, note, now()) }

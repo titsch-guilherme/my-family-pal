@@ -181,8 +181,12 @@ class WorkoutsScreenTest {
         x.tap(world.workout(id).name)
         x.tapLabel("Ações de Prancha")
         x.tap("Editar séries e descanso")
-        (1..3).forEach { x.type("Repetições da série $it", "45") }
+        // By time there is no load and no repetition column (DIV-1613), and the time is typed as digits.
+        x.noLabel("Repetições da série 1")
+        x.noLabel("Carga da série 1")
+        (1..3).forEach { x.type("Tempo da série $it", "45") }
         x.tap("Pronto")
+        x.sees("3 × 45 s")
         assertTrue(exercises(id).single().sets.let { s -> s.size == 3 && s.all { it.durationSeconds == 45 && it.reps == null } })
     }
 

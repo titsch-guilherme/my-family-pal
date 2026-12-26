@@ -1896,7 +1896,11 @@
         "and",
         "ios"
       ],
-      "como_chegar": "Saúde → ExecucaoTreino, estado \"tempoSegundoPlano\" do protótipo: Fora do app: relógio da série"
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"tempoSegundoPlano\" do protótipo: Fora do app: relógio da série",
+      "so_evidencia": [
+        "and",
+        "ios"
+      ]
     },
     {
       "id": "resumo-treino-resumo",

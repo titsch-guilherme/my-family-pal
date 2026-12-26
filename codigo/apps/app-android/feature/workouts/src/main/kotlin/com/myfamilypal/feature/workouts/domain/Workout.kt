@@ -19,7 +19,12 @@ data class WorkoutExercise(
     val restSeconds: Int = Workouts.DEFAULT_REST_SECONDS,
     val supersetGroup: Int? = null,
     val note: String? = null,
+    /** Only in the exercises done by time; read it with [timer]. */
+    val timerMode: TimerMode? = null,
+    /** One side at a time: a countdown counts both (RN-SAU-EXECUCAO-017). */
+    val perSide: Boolean = false,
 ) {
+    val timer: TimerMode? get() = TimerMode.of(logType, timerMode)
     val perDumbbell: Boolean get() = equipment == Equipment.DUMBBELL_PAIR
 }
 
@@ -56,7 +61,7 @@ object Workouts {
     const val MAX_EXERCISES = 50
     const val MAX_SETS = 20
     const val MAX_REPS = 200
-    const val MAX_DURATION_SECONDS = 7200
+    const val MAX_DURATION_SECONDS = 21_600
     const val MAX_LOAD_KG = 999.0
     const val SECONDS_PER_REP = 3
     const val CHANGE_SECONDS = 60
@@ -172,29 +177,36 @@ object Workouts {
             exerciseId = replacement.id,
             name = replacement.name,
             logType = replacement.logType,
+            timerMode = replacement.timerMode,
+            perSide = replacement.perSide,
             equipment = replacement.equipment,
             primaryMuscles = replacement.primaryMuscles,
             secondaryMuscles = replacement.secondaryMuscles,
-            sets = old.sets.map { if (timed(old.logType) != timed(replacement.logType)) usualTarget(replacement.logType) else if (sameEquipment) it else it.copy(loadKg = null) },
+            sets = if ((old.timer != null) != (replacement.timer != null)) usualSets(replacement, old.sets.size) else old.sets.map { if (sameEquipment) it else it.copy(loadKg = null) },
         )
     }
 
-    /** Measured by its seconds, not by repetitions. */
-    private fun timed(logType: LogType) = logType == LogType.Duration || logType == LogType.DistanceDuration
+    /** Time of a set that has no target yet: 20 min with a stopwatch, 60 s counting down (RF-SAU-TREINO-015). */
+    fun usualSeconds(mode: TimerMode?): Int = if (mode == TimerMode.Stopwatch) 1200 else 60
 
-    /** The target of a set that has none in the measure of its exercise: 60 s or 12 repetitions (DIV-1584). */
-    private fun usualTarget(logType: LogType) = if (timed(logType)) SetTarget(durationSeconds = 60) else SetTarget(reps = 12)
+    /** Sets of an exercise with no target in its measure (DIV-1584): 12 repetitions, or its usual time, in one set with a stopwatch. */
+    private fun usualSets(exercise: Exercise, count: Int): List<SetTarget> {
+        val target = exercise.timer?.let { SetTarget(durationSeconds = usualSeconds(it)) } ?: SetTarget(reps = 12)
+        return List(if (exercise.timer == TimerMode.Stopwatch) 1 else count) { target }
+    }
 
-    /** A new exercise of the workout: three sets of 12 (or 60 s), no load, the default rest (RF-SAU-TREINO-015). */
+    /** A new exercise of the workout: three sets of 12 (or 60 s), or one of 20 min with a stopwatch, no load, the default rest (RF-SAU-TREINO-015). */
     fun newExercise(id: String, exercise: Exercise): WorkoutExercise = WorkoutExercise(
         id = id,
         exerciseId = exercise.id,
         name = exercise.name,
         logType = exercise.logType,
+        timerMode = exercise.timerMode,
+        perSide = exercise.perSide,
         equipment = exercise.equipment,
         primaryMuscles = exercise.primaryMuscles,
         secondaryMuscles = exercise.secondaryMuscles,
-        sets = List(3) { usualTarget(exercise.logType) },
+        sets = usualSets(exercise, 3),
     )
 
     /** Applies the load of [index] to the following sets ("Aplicar às séries seguintes"). */
