@@ -78,10 +78,9 @@ public actor HTTPFoodsGateway: FoodsGateway {
         let dependent = family.kind == "dependent"
         // When the list cannot be read, the last one stands. Without one, the person's own screens still work, and the ones
         // of another member say they could not load (`FoodsUseCases.member`, DIV-2123).
-        if let read = try? await query(FamilyContracts.listFamilyMembersPath, ["familyId": family.familyId, "limit": "100"],
-                                       of: family.familyId) as ListFamilyMembersResponse {
-            lastList = (family.familyId, family.memberId, read.items)
-        }
+        let read = try? await query(FamilyContracts.listFamilyMembersPath, ["familyId": family.familyId, "limit": "100"],
+                                       of: family.familyId) as ListFamilyMembersResponse
+        if let read { lastList = (family.familyId, family.memberId, read.items) }
         let list = lastList.flatMap { $0.familyId == family.familyId && $0.memberId == family.memberId ? $0.items : nil }
         let members = list ?? []
         let active = members.filter { $0.status == "active" && (!dependent || $0.memberId == family.memberId) }
@@ -89,7 +88,7 @@ public actor HTTPFoodsGateway: FoodsGateway {
                             memberNames: Dictionary(members.map { ($0.memberId, $0.displayName) }, uniquingKeysWith: { a, _ in a }),
                             members: active.map { FamilyMember($0.memberId, $0.displayName, dependent: $0.kind == "dependent") },
                             // A dependent opens only their own, with or without the list (DEC-101).
-                            membersKnown: dependent || list != nil)
+                            membersKnown: dependent || read != nil)
     }
 
     // MARK: Catalog

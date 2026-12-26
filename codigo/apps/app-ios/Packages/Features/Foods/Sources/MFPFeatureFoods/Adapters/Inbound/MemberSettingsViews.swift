@@ -110,6 +110,8 @@ struct TargetsView: View {
             }
         }
         .task { await model.load() }
+        // "Remover a meta?" of one member never goes on with another's (DIV-2148).
+        .onChange(of: model.current?.memberId) { old, _ in if old != nil { removeOpen = false } }
         .mfpDialog(isPresented: $removeOpen) {
             MfpDialog(T.targetsRemoveTitle, actions: [  // prototype MetaNutricional `remover`: no icon
                 MfpDialogAction(T.commonCancel) { removeOpen = false },

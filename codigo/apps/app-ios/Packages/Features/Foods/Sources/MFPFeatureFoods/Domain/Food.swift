@@ -95,7 +95,8 @@ public struct FoodsContext: Equatable, Sendable {
     public let familyId: String, memberId: String, canEdit: Bool, memberNames: [String: String]
     /// Members whose diary the user may open (all for an adult, only self for a dependent; DEC-101).
     public let members: [FamilyMember]
-    /// False while the member list could not be read: nobody knows yet whether another member can be opened (DIV-2123).
+    /// False while the member list could not be read, also when `members` is the one of an earlier read: who is not in it may
+    /// have just joined, so nobody knows yet whether that member can be opened (DIV-2123).
     public let membersKnown: Bool
     public init(familyId: String, memberId: String, canEdit: Bool, memberNames: [String: String], members: [FamilyMember] = [], membersKnown: Bool = true) {
         self.familyId = familyId; self.memberId = memberId; self.canEdit = canEdit; self.memberNames = memberNames; self.members = members

@@ -39,6 +39,8 @@ public struct DiaryRootView: View {
         // the section opens straight on an inner screen, and the screen stays blank (DIV-1300).
         ZStack { screen }
             .onChange(of: flow.stack) { _, stack in onDepthChange(!stack.isEmpty); prepare() }
+            // Who was on screen left the family (DIV-2148).
+            .onChange(of: changes.departures) { _, _ in flow.popToMemberChoice() }
             .onChange(of: reselections) { _, _ in if !flow.stack.isEmpty { flow.stack = [] } }
             .onAppear {
                 model.onNotice = { [snackbar] notice, undo in
@@ -62,11 +64,11 @@ public struct DiaryRootView: View {
         // Each settings screen keeps its model while it is on the stack; an edit screen starts fresh each time.
         let stack = flow.stack
         if stack.contains(.targets) || stack.contains(.targetsHistory) || stack.contains(.targetsDaily) { if targets == nil { targets = TargetsModel(useCases: useCases, changes: changes) } } else { targets = nil }
-        if flow.screen == .targetsEdit { if targetsEdit == nil { targetsEdit = TargetsModel(useCases: useCases, changes: changes) } } else { targetsEdit = nil }
+        if flow.screen == .targetsEdit { if targetsEdit == nil { targetsEdit = TargetsModel(useCases: useCases, changes: changes, choosesMember: false) } } else { targetsEdit = nil }
         if stack.contains(.targetsCalculate) { if targetsSuggest == nil { targetsSuggest = TargetsSuggestModel(useCases: useCases, changes: changes) } } else { targetsSuggest = nil }
         if stack.contains(.restrictions) { if restrictions == nil { restrictions = RestrictionsModel(useCases: useCases, changes: changes) } } else { restrictions = nil }
         if flow.screen == .restrictionsDiet || flow.screen == .restrictionsAllergies {
-            if restrictionsEdit == nil { restrictionsEdit = RestrictionsModel(useCases: useCases, changes: changes) }
+            if restrictionsEdit == nil { restrictionsEdit = RestrictionsModel(useCases: useCases, changes: changes, choosesMember: false) }
         } else {
             restrictionsEdit = nil
         }

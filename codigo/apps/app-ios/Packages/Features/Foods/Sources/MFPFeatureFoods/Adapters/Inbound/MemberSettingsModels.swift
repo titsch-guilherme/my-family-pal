@@ -28,10 +28,14 @@ public class MemberDataModel<Value: Equatable & Sendable>: FoodsCommandModel {
     /// Set once a save is done: the view goes back, and the screen under it says what was saved.
     public private(set) var saved = false
     private var seenVersion: Int
+    /// The screen has the member chips. Without them it is about one member only, and closes when that member leaves.
+    private let choosesMember: Bool
+    private var closed = false
     private let fetch: @MainActor (FoodsUseCases, FoodsContext, String) async throws -> Value
 
-    init(useCases: FoodsUseCases, changes: FoodsChanges, fetch: @escaping @MainActor (FoodsUseCases, FoodsContext, String) async throws -> Value) {
+    init(useCases: FoodsUseCases, changes: FoodsChanges, choosesMember: Bool, fetch: @escaping @MainActor (FoodsUseCases, FoodsContext, String) async throws -> Value) {
         self.fetch = fetch
+        self.choosesMember = choosesMember
         seenVersion = changes.version
         super.init(useCases: useCases, changes: changes)
     }
@@ -40,6 +44,9 @@ public class MemberDataModel<Value: Equatable & Sendable>: FoodsCommandModel {
 
     /// Loads the diary's member (or the user); a later call only reloads after a change.
     public func load() async {
+        // The screen over it may have found that the member left: this one goes on with the user, as the diary (DIV-2148).
+        let follows = current.map { (changes.memberId ?? $0.memberId) == $0.memberId } ?? true
+        if !follows, choosesMember { state = .loading }
         if state.value != nil, changes.version == seenVersion { return }
         let changed = changes.version != seenVersion
         seenVersion = changes.version
@@ -59,14 +66,26 @@ public class MemberDataModel<Value: Equatable & Sendable>: FoodsCommandModel {
 
     /// `quiet`: a failure keeps what is on screen.
     private func refresh(quiet: Bool = false) async {
+        guard !closed else { return }
         do {
             let context = try await useCases.context()
-            let member = try useCases.member(context, asked: changes.memberId)
+            let asked = changes.memberId
+            let member = try useCases.member(context, asked: asked)
+            let gone = useCases.isGone(context, asked: asked)
+            if gone { changes.memberLeft(own: member); memberLeft() }
+            // What was typed for one member is never saved to another (DIV-2148): the form closes, or stays with whom it was.
+            if !choosesMember {
+                if gone { closed = true; state = .loading; return }
+                if let current, current.memberId != member { return }
+            }
             state = .ready(MemberData(context: context, memberId: member, data: try await fetch(useCases, context, member)))
         } catch {
             if !quiet || state.value == nil { state = .failed(asFoodsError(error)) }
         }
     }
+
+    /// The member on screen left the family: what was open for them closes.
+    func memberLeft() {}
 
     /// The member chips: another member's data (RF-ALI-MACRO-002, -006; RF-ALI-RESTRICAO-003).
     public func pick(member: String) async {
@@ -93,8 +112,9 @@ public class MemberDataModel<Value: Equatable & Sendable>: FoodsCommandModel {
 /// `kept`, and the view would not redraw when they change (review of PR 752).
 @Observable @MainActor
 public final class TargetsModel: MemberDataModel<MemberTargets> {
-    public init(useCases: FoodsUseCases, changes: FoodsChanges) {
-        super.init(useCases: useCases, changes: changes) { u, c, m in try await u.targets(c, member: m, history: true) }
+    /// `choosesMember`: false on "Alterar meta", which has no member chips.
+    public init(useCases: FoodsUseCases, changes: FoodsChanges, choosesMember: Bool = true) {
+        super.init(useCases: useCases, changes: changes, choosesMember: choosesMember) { u, c, m in try await u.targets(c, member: m, history: true) }
     }
 
     /// CMD-SetMemberMacroTargets; back to the target, which says it was saved.
@@ -132,6 +152,7 @@ public final class TargetsModel: MemberDataModel<MemberTargets> {
             Task { await self.setDaily(food) }
         }
     }
+    override func memberLeft() { picker = nil }
     func setDaily(_ food: FoodIngredient) async {
         guard let s = current, await run({ try await useCases.setDailyFood(s.context, member: s.memberId, food) }) else { return }
         picker = nil
@@ -176,12 +197,21 @@ public final class TargetsSuggestModel: FoodsCommandModel {
     public var sex = ""
     public var birthDate = ""
     private var asked: SuggestionParams?
+    private var closed = false
     private var pending: Task<Void, Never>?
 
     public func load() async {
+        guard !closed else { return }
         do {
             let context = try await useCases.context()
             let member = try useCases.member(context, asked: changes.memberId)
+            // Without the member chips, it closes when that member left the family (DIV-2148).
+            if useCases.isGone(context, asked: changes.memberId) {
+                closed = true
+                state = .loading
+                changes.memberLeft(own: member)
+                return
+            }
             if context.members.first(where: { $0.memberId == member })?.dependent == true {
                 state = .ready(Ready(context: context, memberId: member, prefill: SuggestionPrefill(goal: nil, currentWeightKg: nil, targetWeightKg: nil,
                     hasWeightGoal: false, activityLevel: nil, restingKcal: nil), goalTitle: nil))
@@ -282,8 +312,9 @@ public final class TargetsSuggestModel: FoodsCommandModel {
 /// RF-ALI-RESTRICAO-001, -002, -003.
 @MainActor
 public final class RestrictionsModel: MemberDataModel<DietaryRestrictions> {
-    public init(useCases: FoodsUseCases, changes: FoodsChanges) {
-        super.init(useCases: useCases, changes: changes) { u, c, m in try await u.restrictions(c, member: m) }
+    /// `choosesMember`: false on the diet and the allergies, which have no member chips.
+    public init(useCases: FoodsUseCases, changes: FoodsChanges, choosesMember: Bool = true) {
+        super.init(useCases: useCases, changes: changes, choosesMember: choosesMember) { u, c, m in try await u.restrictions(c, member: m) }
     }
 
     public func save(diet: String?, restrictions: [String]) async {

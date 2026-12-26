@@ -56,6 +56,8 @@ struct DiaryDayView: View {
             if model.loadingDay { FoodsLoading(shape: .day, what: T.navDiary) }
         }
         .mfpSheet(item: openSheet) { kind in if let day { sheet(kind, day) } }
+        // A sheet opened for one member never goes on with another's data (DIV-2148).
+        .onChange(of: day?.memberId) { old, _ in if old != nil { closeSheets() } }
         .task { await model.load() }
     }
 
@@ -63,6 +65,10 @@ struct DiaryDayView: View {
         guard model.canChange() else { return }
         copyTo = meal
         Task { await model.loadCopySources(meal) }
+    }
+
+    private func closeSheets() {
+        pickDate = false; addOpen = false; moreOpen = false; itemOpen = nil; copyTo = nil; planned = nil
     }
 
     private var openSheet: Sheet? {
