@@ -6,7 +6,7 @@ import com.myfamilypal.feature.home.domain.OpenWorkout
 import com.myfamilypal.feature.home.domain.SummaryPeriod
 import com.myfamilypal.feature.home.domain.panelMembers
 import com.myfamilypal.feature.home.domain.panelOrder
-import com.myfamilypal.feature.home.domain.withOpenWorkout
+import com.myfamilypal.feature.home.domain.withOpenWorkouts
 import com.myfamilypal.feature.home.fake.FakePanel
 import java.time.LocalDate
 import java.time.LocalTime
@@ -33,7 +33,7 @@ fun panelOf(state: String): PanelUiState {
         members = Load.Ready(panelMembers(fake.members, "M-GUILHERME")),
         menus = Load.Ready(listOf(fake.menu)),
         nutrition = Load.Ready(fake.nutrition(period)),
-        health = if (state == "erroSaude") Load.Failed else Load.Ready(fake.health(period).withOpenWorkout("M-GUILHERME", openIn(state))),
+        health = if (state == "erroSaude") Load.Failed else Load.Ready(fake.health(period).withOpenWorkouts(listOfNotNull(openIn(state)).associateBy { "M-GUILHERME" })),
         keptBest = if (state == "sequenciaZerada") 12 else null,
         celebrating = state == "feito",
     )

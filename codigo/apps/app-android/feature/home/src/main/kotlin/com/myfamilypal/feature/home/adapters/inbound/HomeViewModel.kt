@@ -34,7 +34,7 @@ import com.myfamilypal.feature.home.domain.panelOrder
 import com.myfamilypal.feature.home.domain.setupGuide
 import com.myfamilypal.feature.home.domain.streakOf
 import com.myfamilypal.feature.home.domain.weekStartOf
-import com.myfamilypal.feature.home.domain.withOpenWorkout
+import com.myfamilypal.feature.home.domain.withOpenWorkouts
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -110,8 +110,8 @@ class HomeViewModel @Inject constructor(
         val earlierDays: Load<Int> = Load.Loading,
         val invites: Load<List<FailedInvite>> = Load.Loading,
         val conversations: Load<Int?> = Load.Loading,
-        /** Of whoever is using the app, on this device. Never kept with the summary: the workout module keeps it. */
-        val openWorkout: OpenWorkout? = null,
+        /** The sessions open on this device, by member. Never kept with the summary: the workout module keeps them. */
+        val openWorkouts: Map<String, OpenWorkout> = emptyMap(),
         /** The day being celebrated since the Home opened. */
         val celebrating: LocalDate? = null,
         val refreshing: Boolean = false,
@@ -171,7 +171,7 @@ class HomeViewModel @Inject constructor(
             started = true
             restore()
         }
-        readOpenWorkout()
+        readOpenWorkouts()
         load().join()
     }
 
@@ -260,7 +260,7 @@ class HomeViewModel @Inject constructor(
             if (store.snapshot() != null) keep(ctx)
             return
         }
-        readOpenWorkout()
+        readOpenWorkouts()
 
         val here = launched.value
         val shown = here.forWhom(ctx)
@@ -272,7 +272,7 @@ class HomeViewModel @Inject constructor(
                 async { read({ it.members }, { copy(members = it) }) { gateway.members(familyId) } },
                 if (here.nutrition) async { read({ it.menus }, { copy(menus = it) }) { menus(familyId, menuWeeks(at)) } } else null,
                 if (shown.nutrition) async { read({ it.nutrition }, { copy(nutrition = it) }) { gateway.nutritionSummary(familyId, period) } } else null,
-                if (shown.health) async { read({ it.health }, { copy(health = it) }) { gateway.healthSummary(familyId, period) } } else null,
+                if (shown.health) async { read({ it.health }, { copy(health = it) }) { health(familyId, period) } } else null,
                 if (ctx.isAdmin) async { read({ it.invites }, { copy(invites = it) }) { gateway.failedInvites(familyId) } } else null,
                 if (shown.assistant && !guideDismissed(preferences.state.value)) {
                     async { read({ it.conversations }, { copy(conversations = it) }) { gateway.ownConversations() } }
@@ -286,11 +286,20 @@ class HomeViewModel @Inject constructor(
         settle()
     }
 
-    /** The session open on this device, whatever the services answer. */
-    private suspend fun readOpenWorkout() {
-        val memberId = data.value.context.value()?.memberId ?: return
-        val open = deviceWorkout.open(memberId)
-        data.update { if (it.context.value()?.memberId == memberId) it.copy(openWorkout = open) else it }
+    /** The summary, with the sessions open here of the members it brings, so both show at once. */
+    private suspend fun health(familyId: String, period: SummaryPeriod): MfpResult<HomeHealthSummary> =
+        gateway.healthSummary(familyId, period).also { if (it is MfpResult.Success) readOpenWorkouts(it.value) }
+
+    /**
+     * The sessions open on this device, whatever the services answer: one's own and the ones run here for another member,
+     * such as a dependent (RF-SAU-EXECUCAO-015).
+     */
+    private suspend fun readOpenWorkouts(health: HomeHealthSummary? = data.value.health.value()) {
+        val me = data.value.context.value()?.memberId ?: return
+        val open = buildMap {
+            for (id in setOf(me) + health?.members.orEmpty().map { it.memberId }) deviceWorkout.open(id)?.let { put(id, it) }
+        }
+        data.update { if (it.context.value()?.memberId == me) it.copy(openWorkouts = open) else it }
     }
 
     /**
@@ -416,7 +425,7 @@ class HomeViewModel @Inject constructor(
             members = d.members.map { panelMembers(it, me) },
             menus = d.menus,
             nutrition = d.nutrition,
-            health = d.health.map { it.withOpenWorkout(me, d.openWorkout) }.takeIf { shown.health },
+            health = d.health.map { it.withOpenWorkouts(d.openWorkouts) }.takeIf { shown.health },
             earlierDays = d.earlierDays,
             keptBest = p.preferences.homeBestStreak?.value,
         )

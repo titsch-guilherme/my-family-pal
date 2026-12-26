@@ -52,7 +52,7 @@ import com.myfamilypal.feature.home.domain.streakOf
 import com.myfamilypal.feature.home.domain.todayMenu
 import com.myfamilypal.feature.home.domain.todayOf
 import com.myfamilypal.feature.home.domain.todayWorkouts
-import com.myfamilypal.feature.home.domain.withOpenWorkout
+import com.myfamilypal.feature.home.domain.withOpenWorkouts
 import com.myfamilypal.feature.home.domain.trainingWeek
 import java.time.LocalDate
 import org.junit.Assert.assertEquals
@@ -199,7 +199,7 @@ class PanelRulesTest {
 
     @Test fun `RF-INI-PAINEL-004 C02 a sessão aberta neste aparelho só muda o treino de hoje de quem a abriu`() {
         fun mine(training: Training, open: OpenWorkout?) =
-            todayWorkouts(family, health("guilherme" to training, "marina" to Training(WorkoutState.Scheduled)).withOpenWorkout("guilherme", open), "guilherme")
+            todayWorkouts(family, health("guilherme" to training, "marina" to Training(WorkoutState.Scheduled)).withOpenWorkouts(listOfNotNull(open).associateBy { "guilherme" }), "guilherme")
         val today = Training(WorkoutState.Scheduled, "18:00", "Treino A")
         val open = mine(today, OpenWorkout("S-HERE", "W"))!!
         assertEquals(TodayWorkouts.OpenSession("W", "S-HERE", here = true), open.inProgress)

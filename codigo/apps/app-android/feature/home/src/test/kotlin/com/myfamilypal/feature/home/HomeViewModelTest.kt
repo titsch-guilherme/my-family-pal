@@ -326,7 +326,17 @@ class HomeViewModelTest {
         open = null
         vm.open(HomeLaunched())
         assertEquals(planned, mine())
-        assertEquals(setOf("M-GUILHERME"), asked.toSet())
+        assertTrue("M-GUILHERME" in asked)
+    }
+
+    @Test fun `RF-INI-PAINEL-004 C02 o treino que conduzo neste aparelho para outro membro aparece em andamento já na primeira abertura`() = runBlocking {
+        val today = opened("sequenciaZerada").ui.panel!!.health!!.value()!!.members
+        val other = today.first { it.memberId != "M-GUILHERME" && it.today.workoutId != null && it.today.state == WorkoutState.Scheduled }
+        val vm = make(FakeHomeGateway("sequenciaZerada"), "sequenciaZerada", deviceWorkout = { id -> OpenWorkout("S-OTHER", other.today.workoutId).takeIf { id == other.memberId } })
+        vm.open(HomeLaunched())
+        val shown = vm.ui.panel!!.health!!.value()!!
+        assertEquals(WorkoutState.InProgress, shown.of(other.memberId)!!.today.state)
+        assertEquals(today.first { it.memberId == "M-GUILHERME" }.today, shown.of("M-GUILHERME")!!.today)
     }
 
     @Test fun `a família recém-criada que o serviço ainda não mostra aparece sozinha (DIV-1373)`() = runBlocking {
