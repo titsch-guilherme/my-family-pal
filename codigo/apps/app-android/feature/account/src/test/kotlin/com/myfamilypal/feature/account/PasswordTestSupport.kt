@@ -20,6 +20,7 @@ import com.myfamilypal.feature.account.application.PasswordFlow
 import com.myfamilypal.feature.account.domain.PasswordGateway
 import com.myfamilypal.feature.account.domain.PasswordProblem
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.yield
 
 const val ANA = "ana.lima@exemplo.com"
 const val GOOD_PASSWORD = "minha frase "
@@ -40,15 +41,22 @@ class PasswordWorld(on: Boolean = true) : PasswordLogin, PasswordGateway {
     val account = FakeSessionProvider(Session("u-ana", null, null, email = ANA, hasPassword = true))
     val change = PasswordChange(account, this)
 
+    /** Like the network, it answers later: a second tap finds the first one still on its way. */
+    private suspend fun <T> answered(call: String, answer: () -> T): T {
+        calls += call
+        yield()
+        return answer()
+    }
+
     override val available = MutableStateFlow(on)
-    override suspend fun signInWithPassword(email: String, password: String) = entering.also { calls += "enter $email $password" }
-    override suspend fun confirmSignUp(email: String, code: String) = confirming.also { calls += "confirm $email $code" }
-    override suspend fun confirmPassword(password: String) = current.also { calls += "check $password" }
-    override suspend fun signUp(name: String, email: String, password: String, locale: String) = answering.also { calls += "signUp $name $email $password $locale" }
-    override suspend fun resendSignUpCode(email: String) = answering.also { calls += "resend $email" }
-    override suspend fun requestPasswordCode(email: String) = answering.also { calls += "request $email" }
-    override suspend fun confirmPasswordReset(email: String, code: String, password: String) = answering.also { calls += "reset $email $code $password" }
-    override suspend fun changePassword(current: String, new: String) = answering.also { calls += "change $current $new" }
+    override suspend fun signInWithPassword(email: String, password: String) = answered("enter $email $password") { entering }
+    override suspend fun confirmSignUp(email: String, code: String) = answered("confirm $email $code") { confirming }
+    override suspend fun confirmPassword(password: String) = answered("check $password") { current }
+    override suspend fun signUp(name: String, email: String, password: String, locale: String) = answered("signUp $name $email $password $locale") { answering }
+    override suspend fun resendSignUpCode(email: String) = answered("resend $email") { answering }
+    override suspend fun requestPasswordCode(email: String) = answered("request $email") { answering }
+    override suspend fun confirmPasswordReset(email: String, code: String, password: String) = answered("reset $email $code $password") { answering }
+    override suspend fun changePassword(current: String, new: String) = answered("change $current $new") { answering }
 
     fun refusing(reason: PasswordRefusal) = apply { entering = PasswordOutcome.Refused(reason) }
 

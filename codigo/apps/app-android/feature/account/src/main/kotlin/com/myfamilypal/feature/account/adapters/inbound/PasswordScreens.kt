@@ -56,6 +56,9 @@ import kotlinx.coroutines.delay
 
 // E-mail and password (LoginComSenha, CriarConta, CodigoEmail and EsqueciSenha of the approved design; RF-IDF-SENHA-001 to -006).
 
+/** The e-mail is what the password manager keeps as the user name. */
+internal val EmailAutofill = ContentType.Username + ContentType.EmailAddress
+
 /** Back button, title and introduction on top, the form below and the actions at the bottom. */
 @Composable
 private fun PasswordFrame(title: String, intro: String, actions: @Composable ColumnScope.() -> Unit, form: @Composable ColumnScope.() -> Unit) {
@@ -109,7 +112,7 @@ private fun EmailField(value: String, onValue: (String) -> Unit, error: String? 
     enabled = enabled,
     imeAction = if (onSubmit != null) ImeAction.Done else ImeAction.Next,
     onSubmit = onSubmit,
-    autofill = ContentType.Username + ContentType.EmailAddress,
+    autofill = EmailAutofill,
 )
 
 @Composable

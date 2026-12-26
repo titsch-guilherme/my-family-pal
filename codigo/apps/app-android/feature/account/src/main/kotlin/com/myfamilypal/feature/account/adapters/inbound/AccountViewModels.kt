@@ -125,8 +125,8 @@ class IntroViewModel @Inject constructor(
         val email = flow.state.value.email
         val typed = _password.value
         if (_busy.value || _passwordBusy.value || email.isBlank() || typed.isEmpty()) return
+        _passwordBusy.value = true
         viewModelScope.launch {
-            _passwordBusy.value = true
             _outcome.value = null
             _passwordRefusal.value = null
             when (val result = passwords.signInWithPassword(email, typed)) {

@@ -30,6 +30,7 @@ import com.myfamilypal.feature.account.adapters.inbound.ChangePasswordRoute
 import com.myfamilypal.feature.account.adapters.inbound.ConfirmEmailRoute
 import com.myfamilypal.feature.account.adapters.inbound.CreateAccountRoute
 import com.myfamilypal.feature.account.adapters.inbound.ForgotPasswordRoute
+import com.myfamilypal.feature.account.adapters.inbound.EmailAutofill
 import com.myfamilypal.feature.account.adapters.inbound.IntroRoute
 import com.myfamilypal.feature.account.adapters.inbound.NewPasswordRoute
 import com.myfamilypal.feature.account.adapters.inbound.ProfileRoute
@@ -132,7 +133,7 @@ class PasswordScreensTest {
     fun `(RF-IDF-SENHA-003) C06 the entry fields say to the password manager what they are`() {
         val vm = PasswordWorld().intro()
         show { IntroRoute(vm) }
-        assertEquals(ContentType.Username + ContentType.EmailAddress, autofillOf("E-mail"))
+        assertEquals(EmailAutofill, autofillOf("E-mail"))
         assertEquals(ContentType.Password, autofillOf("Senha"))
     }
 

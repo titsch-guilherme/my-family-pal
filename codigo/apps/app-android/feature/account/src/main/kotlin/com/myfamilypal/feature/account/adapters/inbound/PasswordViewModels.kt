@@ -40,8 +40,8 @@ abstract class PasswordScreenViewModel(protected val passwords: PasswordLogin, v
         if (busyState.value) return
         problemState.value = refusal
         if (refusal != null) return
+        busyState.value = true
         viewModelScope.launch {
-            busyState.value = true
             problemState.value = request()
             busyState.value = false
         }
@@ -152,8 +152,8 @@ abstract class CodeViewModel(passwords: PasswordLogin, flow: PasswordFlow) : Pas
     fun resend() {
         val sent = flow.state.value
         if (_resending.value || busyState.value || PasswordRules.resendWait(sent.codeSentAt, flow.now()) > 0) return
+        _resending.value = true
         viewModelScope.launch {
-            _resending.value = true
             problemState.value = null
             val refused = askForCode(sent.email)
             _resendRefused.value = refused != null
@@ -304,8 +304,8 @@ class ChangePasswordViewModel @Inject constructor(
         val email = session.session.value?.email.orEmpty()
         _problem.value = if (current.isEmpty()) PasswordProblem.CurrentWrong else PasswordRules.refusal(new, email)
         if (_problem.value != null) return
+        _busy.value = true
         viewModelScope.launch {
-            _busy.value = true
             val refused = refusalOf(current) ?: gateway.changePassword(current, new)
             _problem.value = refused
             if (refused == null) {
