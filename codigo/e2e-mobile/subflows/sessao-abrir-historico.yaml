@@ -1,0 +1,57 @@
+appId: ${APP_ID}
+name: "abrir o detalhe de um exercício já feito, pela biblioteca"
+---
+# Dos Treinos: abre a biblioteca, busca o exercício e termina no detalhe com "Ver histórico" na tela. A leitura do
+# histórico atrasa um pouco o registro: sai e abre o detalhe de novo até ele mostrar o esperado.
+# env: BUSCA (parte do nome), EXERCICIO (nome inteiro) e ESPERADO (regex de um texto do cartão "Sua última vez").
+- tapOn: "Biblioteca de exercícios"
+- extendedWaitUntil:
+    visible: "Buscar por nome"
+    timeout: 20000
+- tapOn: "Buscar por nome"
+- inputText: ${BUSCA}
+- hideKeyboard
+- extendedWaitUntil:
+    visible: ${EXERCICIO}
+    timeout: 20000
+- tapOn: ${EXERCICIO}
+- extendedWaitUntil:
+    visible: "Ilustração do exercício"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Ver histórico"
+    direction: DOWN
+    timeout: 15000
+    centerElement: true
+    optional: true
+- repeat:
+    times: 5
+    while:
+      notVisible: ${ESPERADO}
+    commands:
+      - tapOn: "Voltar"
+      - extendedWaitUntil:
+          visible: ${EXERCICIO}
+          timeout: 15000
+      - waitForAnimationToEnd
+      - tapOn: ${EXERCICIO}
+      - extendedWaitUntil:
+          visible: "Ilustração do exercício"
+          timeout: 20000
+      - scrollUntilVisible:
+          element: "Ver histórico"
+          direction: DOWN
+          timeout: 15000
+          centerElement: true
+          optional: true
+- assertVisible: ${ESPERADO}
+- assertVisible: "Sua última vez"
+# No iPhone, ao rolar, o cartão pode parar atrás do título, onde o toque em "Ver histórico" não pega: puxa de volta.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - swipe:
+          start: "50%, 35%"
+          end: "50%, 75%"
+      - waitForAnimationToEnd

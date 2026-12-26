@@ -1,0 +1,291 @@
+appId: ${APP_ID}
+name: "[RF-SAU-TREINO-003][RF-SAU-TREINO-004][RF-SAU-TREINO-012][RF-SAU-TREINO-014][RF-SAU-TREINO-015] 18 ajustar o treino"
+tags:
+  - 03-saude-e-exercicios
+  - and
+  - ios
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Um treino com cinco exercícios, um deles por tempo. Ajusta o tempo da prancha, o descanso (a duração estimada
+# acompanha) e a ordem, sem arrastar, com um exercício e com um superset. Confere as sugestões de troca. Depois faz uma
+# série com 60 kg, salva a sessão e muda a carga alvo para 62,5 kg: o treino muda, a sessão registrada não.
+# Cobre (requisito · caso):
+#   RF-SAU-TREINO-003 · C02 Exercício por duração
+#   RF-SAU-TREINO-004 · C01 Atualizar carga
+#   RF-SAU-TREINO-012 · C01 Arrastar (Android); C02 Reordenar sem arrastar; C03 Superset se move junto
+#   RF-SAU-TREINO-014 · C01 Sugestões de troca
+#   RF-SAU-TREINO-015 · C01 Descanso padrão; C02 Duração estimada
+# Fora desta jornada: TREINO-003 C03 (nos apps o botão de adicionar só aparece com um exercício escolhido, sem o pedido
+# de "ao menos um exercício") e, no iPhone, TREINO-012 C01 (arrastar pela alça).
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Rui Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- runFlow: ../../subflows/familia-nova-em-treinos.yaml
+- tapOn: "Novo treino"
+- runFlow:
+    file: ../../subflows/escolher-exercicio.yaml
+    env: { BUSCA: "supino reto com", EXERCICIO: "Supino reto com barra" }
+- runFlow:
+    file: ../../subflows/escolher-exercicio.yaml
+    env: { ANTERIOR: "supino reto com", BUSCA: "pranch", EXERCICIO: "Prancha" }
+- runFlow:
+    file: ../../subflows/escolher-exercicio.yaml
+    env: { ANTERIOR: "pranch", BUSCA: "agachamento liv", EXERCICIO: "Agachamento livre" }
+- runFlow:
+    file: ../../subflows/escolher-exercicio.yaml
+    env: { ANTERIOR: "agachamento liv", BUSCA: "rosca dir", EXERCICIO: "Rosca direta" }
+- runFlow:
+    file: ../../subflows/escolher-exercicio.yaml
+    env: { ANTERIOR: "rosca dir", BUSCA: "triceps cor", EXERCICIO: "Tríceps corda" }
+- tapOn: "Adicionar 5"
+- extendedWaitUntil:
+    visible: ".*5 exercícios.*"
+    timeout: 30000
+- waitForAnimationToEnd
+# A lista mostra a duração estimada (TREINO-015 C02).
+- assertVisible: ".*cerca de .* min.* · 5 exercícios.*"
+- tapOn: ".*5 exercícios.*"
+- extendedWaitUntil:
+    visible: "Iniciar este treino"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "Cerca de .* · 5 exercícios · descanso padrão 1:30"
+    timeout: 20000
+- copyTextFrom: "Cerca de .* · 5 exercícios.*"
+- evalScript: ${output.duracao = maestro.copiedText}
+
+# A prancha é por tempo: entra com 3 × 60 s, sem repetições, e aceita 45 segundos (TREINO-003 C02). O descanso começa
+# em 1:30 e muda para 3:00 (TREINO-015 C01).
+- assertVisible:
+    text: "3 × (60 ?s|1:00)"
+    below: "Prancha"
+- runFlow:
+    file: ../../subflows/abrir-series.yaml
+    env: { EXERCICIO: "Prancha" }
+- assertVisible: "1:30"
+- tapOn: "Repetições da série 1"
+- waitForAnimationToEnd
+- eraseText: 6
+- inputText: "45"
+- tapOn: "Repetições da série 2"
+- waitForAnimationToEnd
+- eraseText: 6
+- inputText: "45"
+- tapOn: "Repetições da série 3"
+- waitForAnimationToEnd
+- eraseText: 6
+- inputText: "45"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- waitForAnimationToEnd
+- runFlow: ../../subflows/tocar-descanso-entre-series.yaml
+- eraseText: 6
+- inputText: "3:00"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-e2e-03-18-prancha-por-tempo
+- tapOn: "Pronto"
+- extendedWaitUntil:
+    visible: "3 × (45 ?s|0:45)"
+    timeout: 20000
+# Três descansos de mais 1:30 e três séries de menos 15 s: a estimativa sobe (TREINO-015 C02).
+- scrollUntilVisible:
+    element: "Cerca de .* · 5 exercícios.*"
+    direction: UP
+- copyTextFrom: "Cerca de .* · 5 exercícios.*"
+- assertTrue: ${maestro.copiedText != output.duracao}
+- runFlow:
+    file: ../../subflows/abrir-series.yaml
+    env: { EXERCICIO: "Prancha" }
+- assertVisible: "3:00"
+- tapOn: "Fechar"
+- waitForAnimationToEnd
+
+# Mover para cima e para baixo, pelo menu do exercício (TREINO-012 C02).
+- tapOn: "Ações de Prancha"
+- waitForAnimationToEnd
+- tapOn: "Mover para cima"
+- extendedWaitUntil:
+    visible:
+      text: "Supino reto com barra"
+      below: "Prancha"
+    timeout: 20000
+# A leitura do serviço pode chegar com a ordem de antes e trocar a lista debaixo do toque (família da DIV-243): espera.
+- extendedWaitUntil:
+    visible: "Ordem salva"
+    timeout: 8000
+    optional: true
+- waitForAnimationToEnd
+- tapOn: "Ações de Prancha"
+- waitForAnimationToEnd
+- tapOn: "Mover para baixo"
+- extendedWaitUntil:
+    visible:
+      text: "Prancha"
+      below: "Supino reto com barra"
+    timeout: 20000
+- waitForAnimationToEnd
+
+# Arrastar pela alça: a Prancha vai para cima do Supino e a duração estimada não muda (TREINO-012 C01). A alça não tem
+# nome, e o gesto usa a posição das duas primeiras linhas; o segundo gesto devolve a ordem.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - copyTextFrom: "Cerca de .* · 5 exercícios.*"
+      - evalScript: ${output.antesDeArrastar = maestro.copiedText}
+      - swipe: { start: "6%, 46%", end: "6%, 36%", duration: 1200 }
+      - extendedWaitUntil:
+          visible:
+            text: "Supino reto com barra"
+            below: "Prancha"
+          timeout: 20000
+      - copyTextFrom: "Cerca de .* · 5 exercícios.*"
+      - assertTrue: ${maestro.copiedText.split(" · ")[0] == output.antesDeArrastar.split(" · ")[0]}
+      - takeScreenshot: ${PLAT}-e2e-03-18-arrastado
+      - extendedWaitUntil:
+          visible: "Ordem salva"
+          timeout: 8000
+          optional: true
+      - waitForAnimationToEnd
+      - swipe: { start: "6%, 46%", end: "6%, 36%", duration: 1200 }
+      - extendedWaitUntil:
+          visible:
+            text: "Prancha"
+            below: "Supino reto com barra"
+          timeout: 20000
+      - waitForAnimationToEnd
+
+# O superset da rosca com o tríceps sobe inteiro (TREINO-012 C03).
+- scrollUntilVisible:
+    element: "Ações de Rosca direta"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Ações de Rosca direta"
+- waitForAnimationToEnd
+- tapOn: "Fazer superset com….*"
+- extendedWaitUntil:
+    visible: "SUPERSET.*"
+    timeout: 20000
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Ações de Tríceps corda"
+    direction: DOWN
+    centerElement: true
+- assertVisible:
+    text: "Tríceps corda"
+    below: "Rosca direta"
+- tapOn: "Ações de Tríceps corda"
+- waitForAnimationToEnd
+- tapOn: "Mover para cima"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Ações de Agachamento livre"
+    direction: DOWN
+- extendedWaitUntil:
+    visible:
+      text: "Agachamento livre"
+      below: "Tríceps corda"
+    timeout: 20000
+- assertVisible:
+    text: "Tríceps corda"
+    below: "Rosca direta"
+- assertVisible: "SUPERSET.*"
+- takeScreenshot: ${PLAT}-e2e-03-18-superset-movido
+
+# Sugestões de troca do supino, na ordem da regra, e a busca de qualquer outro (TREINO-014 C01).
+- scrollUntilVisible:
+    element: "Ações de Supino reto com barra"
+    direction: UP
+    centerElement: true
+- tapOn: "Ações de Supino reto com barra"
+- waitForAnimationToEnd
+- tapOn: "Trocar por outro.*"
+- extendedWaitUntil:
+    visible: "Buscar outro exercício"
+    timeout: 20000
+- waitForAnimationToEnd
+- assertVisible: "MESMOS MÚSCULOS · PEITO"
+- assertVisible: "Flexão de braços.*"
+- assertVisible:
+    text: "Supino inclinado com halteres.*"
+    below: "Flexão de braços.*"
+- assertVisible:
+    text: "Crucifixo com halteres.*"
+    below: "Supino inclinado com halteres.*"
+- takeScreenshot: ${PLAT}-e2e-03-18-sugestoes-de-troca
+- tapOn: "Fechar"
+- waitForAnimationToEnd
+
+# Uma sessão com 60 kg, salva com uma série; depois a carga alvo passa a 62,5 kg (TREINO-004 C01).
+- tapOn: "Iniciar este treino"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 5( · .*)?"
+    timeout: 30000
+- tapOn: "Carga da série 1"
+- inputText: "60"
+- tapOn: "Registrar série"
+- extendedWaitUntil:
+    visible: "Agora não"
+    timeout: 4000
+    optional: true
+- runFlow:
+    when:
+      visible: "Agora não"
+    commands:
+      - tapOn: "Agora não"
+- extendedWaitUntil:
+    visible: "Pular descanso"
+    timeout: 10000
+- tapOn: "Pular descanso"
+- tapOn: "Última página: resumo do treino"
+- extendedWaitUntil:
+    visible: "Resumo do treino"
+    timeout: 10000
+- tapOn: "Salvar treino"
+- extendedWaitUntil:
+    visible: "Salvar assim"
+    timeout: 10000
+- tapOn: "Salvar assim"
+- extendedWaitUntil:
+    visible: ".* · 5 exercícios.*"
+    timeout: 30000
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      notVisible: "Iniciar este treino"
+    commands:
+      - tapOn: ".* · 5 exercícios.*"
+- extendedWaitUntil:
+    visible: "Iniciar este treino"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/abrir-series.yaml
+    env: { EXERCICIO: "Supino reto com barra" }
+- tapOn: "Carga da série 1"
+- eraseText: 6
+- inputText: "62,5"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- waitForAnimationToEnd
+- tapOn: "Aplicar às séries seguintes.*"
+- tapOn: "Pronto"
+- extendedWaitUntil:
+    visible: "3 × 12 · 62,5 kg"
+    timeout: 20000
+- takeScreenshot: ${PLAT}-e2e-03-18-carga-nova
+# A sessão registrada continua com 60 kg, no detalhe do exercício.
+- runFlow:
+    file: ../../subflows/sessao-abrir-historico.yaml
+    env:
+      BUSCA: "Supino reto"
+      EXERCICIO: "Supino reto com barra"
+      ESPERADO: ".*60 kg.*"
+- assertNotVisible: ".*62,5 kg.*"
+- takeScreenshot: ${PLAT}-e2e-03-18-sessao-nao-muda

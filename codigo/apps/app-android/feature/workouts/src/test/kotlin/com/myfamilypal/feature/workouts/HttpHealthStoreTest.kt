@@ -82,7 +82,7 @@ class HttpHealthStoreTest {
         {"memberId":"m-gui","displayName":"Guilherme","kind":"adult","role":"admin","status":"active"},
         {"memberId":"m-mar","displayName":"Marina","kind":"adult","role":"member","status":"active"},
         {"memberId":"m-theo","displayName":"Theo","kind":"dependent","status":"active","isGuardianOf":false}],"nextToken":null}"""
-    private val workout = """{"workoutId":"w-1","memberId":"m-mar","name":"Pull 1","estimatedMinutes":40,"estimatedMinutesSource":"calculated",
+    private var workout = """{"workoutId":"w-1","memberId":"m-mar","name":"Pull 1","estimatedMinutes":40,"estimatedMinutesSource":"calculated",
         "exercises":[{"exerciseId":"pull-up","sets":[{"reps":8},{"reps":8}],"restSeconds":90,"supersetGroup":null,"exerciseName":"Barra fixa","logType":"reps","equipment":"bodyweight"}],
         "copiedFrom":null,"updatedAt":"2026-12-01T10:00:00Z"}"""
     private val plan = """{"active":{"planId":"p-1","name":"Ciclo","model":"cycle","cycle":[{"workoutId":"w-1"},{"workoutId":null}]},
@@ -211,6 +211,28 @@ class HttpHealthStoreTest {
         r.savePlan(active.copy(cycle = listOf("w-1", null, null))).ok()
         assertValid("SetWorkoutPlan")
         assertEquals(JsonPrimitive("p-1"), command("SetWorkoutPlan").body!!.jsonObject["planId"])
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-012) C02 after a move, the next action reaches the exercise shown, not the one in its old place`() = runTest {
+        fun served(vararg ids: String) {
+            workout = """{"workoutId":"w-1","memberId":"m-mar","name":"Pull 1","estimatedMinutes":40,"estimatedMinutesSource":"calculated","exercises":[""" +
+                ids.joinToString(",") { """{"exerciseId":"$it","sets":[{"reps":8}],"restSeconds":90,"supersetGroup":null,"exerciseName":"$it","logType":"reps","equipment":"bodyweight"}""" } +
+                """],"copiedFrom":null,"updatedAt":"2026-12-01T10:00:00Z"}"""
+        }
+        val r = store.workoutRepository
+        served("bench", "plank", "squat")
+        val before = r.get("w-1").ok()
+        val shown = r.save(before.copy(exercises = com.myfamilypal.feature.workouts.domain.Workouts.move(before.exercises, before.exercises[1].id, up = true))).ok()
+        assertEquals(listOf("plank", "bench", "squat"), shown.exercises.map { it.exerciseId })
+        served("plank", "bench", "squat")
+        // The screen acts with the names it shows, on the workout just read again.
+        val again = r.get("w-1").ok()
+        val moved = com.myfamilypal.feature.workouts.domain.Workouts.move(again.exercises, shown.exercises[0].id, up = false)
+        assertEquals(listOf("bench", "plank", "squat"), moved.map { it.exerciseId })
+        // The same exercise twice in the workout keeps two names.
+        served("plank", "bench", "plank")
+        assertEquals(3, r.get("w-1").ok().exercises.map { it.id }.toSet().size)
     }
 
     @Test
@@ -437,6 +459,22 @@ class HttpHealthStoreTest {
         calls.filter { it.request.method == HttpMethod.Get }.forEach { c ->
             val params = c.request.url.parameters.names().associateWith { c.request.url.parameters[it]!! }
             assertEquals(emptyList(), ContractSchemas.queryParamErrors("health", c.name, params), "${c.name} $params")
+        }
+    }
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-001) C03 the library follows the language changed with the app open`() = runTest {
+        val api = ApiClient(MfpHttpClient.create(AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true), FakeSessionProvider(), engine(), timeZone = { "America/Sao_Paulo" }))
+        val library = HttpHealthStore(api, clock) { com.myfamilypal.feature.workouts.adapters.outbound.ExerciseCatalogSource.load() }.exercises
+        suspend fun row() = library.catalog().ok().exercises.first { it.id == "barbell-bent-over-row" }.name
+        val before = java.util.Locale.getDefault()
+        try {
+            java.util.Locale.setDefault(java.util.Locale.forLanguageTag("pt-BR"))
+            assertEquals("Remada curvada com barra", row())
+            java.util.Locale.setDefault(java.util.Locale.US)
+            assertEquals("Barbell bent-over row", row())
+        } finally {
+            java.util.Locale.setDefault(before)
         }
     }
 }

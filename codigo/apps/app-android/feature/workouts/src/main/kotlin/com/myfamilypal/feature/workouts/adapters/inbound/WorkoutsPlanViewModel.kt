@@ -32,6 +32,7 @@ import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
+import java.util.Locale
 import javax.inject.Inject
 
 /** Overlay of the Treinos screen: one sheet or dialog at a time. */
@@ -127,32 +128,50 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     val notice = notices.receiveAsFlow()
     private var memberId: String? = null
     private var undo: Triple<String, WorkoutExercise, Int>? = null
-    private var vocabulary: ExerciseVocabulary? = null
+    /** The names of muscles and equipment, with the language they are in: read again when the app language changes (DIV-1622). */
+    private var vocabulary: Pair<String, ExerciseVocabulary>? = null
 
     private val ui get() = (_state.value as? Load.Ready)?.value
 
-    /** Without a member, the one chosen in another section of Saúde (RN-APP-NAV-008), then the last one shown here. */
+    /**
+     * The screen opened, or came back to the front. Without a member, the one chosen in another section of Saúde
+     * (RN-APP-NAV-008), then the last one shown here. Back from the session or the library, the workout that was open
+     * stays open (DIV-1615).
+     */
     fun load(memberId: String? = MfpDestinationMember.selected.value ?: this.memberId) {
         this.memberId = memberId
         viewModelScope.launch {
-            refresh(keepView = false)
+            refresh(entering = true)
             val member = ui?.overview?.member?.id ?: return@launch
             workouts.takeChangedFromLibrary(member)?.let { showUpdated(it) }
         }
     }
 
-    private suspend fun refresh(keepView: Boolean = true) {
+    private suspend fun refresh(keepView: Boolean = true, entering: Boolean = false) {
         val before = ui
-        val v = vocabulary ?: (exercises.library(null) as? MfpResult.Success)?.value?.catalog?.vocabulary?.also { vocabulary = it }
+        val v = vocabulary()
         when (val r = workouts.overview(memberId)) {
             is MfpResult.Success -> {
                 // A read can take seconds while the projection catches up with a command (ADR-0078). What the person
                 // opened meanwhile (a workout, a day) stays: the E2E journey Android 03/06 against dev lost that tap.
-                val previous = ui?.takeIf { (keepView || it !== before) && it.overview.member.id == r.value.member.id }
-                _state.value = Load.Ready(previous?.with(r.value) ?: PlanUi(r.value, v ?: ExerciseVocabulary(emptyMap(), emptyMap(), emptyMap())))
+                val shown = ui?.takeIf { (keepView || it !== before) && it.overview.member.id == r.value.member.id }
+                val previous = when {
+                    !entering || shown !== before -> shown
+                    // The workout that was open was deleted in its own screen: back to the overview.
+                    shown?.day?.id.let { id -> id != null && r.value.workouts.none { it.id == id } } -> null
+                    else -> shown?.copy(overlay = null)
+                }
+                val names = v ?: previous?.vocabulary ?: ExerciseVocabulary(emptyMap(), emptyMap(), emptyMap())
+                _state.value = Load.Ready(previous?.with(r.value)?.copy(vocabulary = names) ?: PlanUi(r.value, names))
             }
             is MfpResult.Failure -> _state.value = Load.Failed(r.error)
         }
+    }
+
+    private suspend fun vocabulary(): ExerciseVocabulary? {
+        val language = Locale.getDefault().language
+        vocabulary?.takeIf { it.first == language }?.let { return it.second }
+        return (exercises.library(null) as? MfpResult.Success)?.value?.catalog?.vocabulary?.also { vocabulary = language to it }
     }
 
     /**
