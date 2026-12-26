@@ -59,6 +59,15 @@ class FakeHealthGateway(val state: FakeState = FakeState.seed()) : HealthGateway
         fun entry(member: String, metric: Metric, value: Double, date: String, author: String = member, note: String? = null, time: String = "08:00", id: String? = null, assessment: String? = null, source: EntrySource = EntrySource.Manual) =
             ProgressEntry(id ?: nextId("e"), member, metric, value, LocalDate.parse(date), author, at(date, time), note, assessmentId = assessment, source = source).also { entries += it }
 
+        /** The entries of the goal, as the service links them: the initial one and those recorded while it was active. */
+        fun entriesOf(goal: Goal): List<ProgressEntry> = entries.filter { e ->
+            e.id == goal.initialEntryId || (
+                e.memberId == goal.memberId && e.metric.key == goal.metric.key &&
+                    goal.createdAt?.let { !e.createdAt.isBefore(it) } == true &&
+                    goal.statusChangedAt?.takeIf { goal.status != GoalStatus.Active }?.let { e.createdAt.isAfter(it) } != true
+                )
+        }
+
         companion object {
             /** The prototypes' day for the health module (Progresso "Hoje, 8 dez", AvaliacaoCorporal "8 dez"); nothing after it. */
             val TODAY: LocalDate = LocalDate.of(2026, 12, 8)
@@ -149,6 +158,13 @@ class FakeHealthGateway(val state: FakeState = FakeState.seed()) : HealthGateway
     var laggingReads = 0
     private var published: HealthSnapshot? = null
 
+    /** As the service: what was recorded with the goal open, and the older entries of its measure. */
+    override suspend fun goalEntries(goal: Goal): MfpResult<Set<String>> {
+        val entries = state.entries.filter { it.memberId == goal.memberId && it.metric.key == goal.metric.key }
+        val initial = entries.firstOrNull { it.id == goal.initialEntryId } ?: return MfpResult.Success(entries.map { it.id }.toSet())
+        return MfpResult.Success(entries.filter { it.date < initial.date || it.createdAt >= initial.createdAt }.map { it.id }.toSet())
+    }
+
     override suspend fun snapshot(): MfpResult<HealthSnapshot> {
         val previous = published
         if (laggingReads > 0 && previous != null) {
@@ -163,7 +179,7 @@ class FakeHealthGateway(val state: FakeState = FakeState.seed()) : HealthGateway
                 today = state.today,
                 now = state.tick(),
                 members = state.members.toList(),
-                goals = state.goals.filter { it.memberId in visible },
+                goals = state.goals.filter { it.memberId in visible }.map { it.copy(entryCount = state.entriesOf(it).size.coerceAtLeast(1)) },
                 entries = state.entries.filter { it.memberId in visible },
                 assessments = state.assessments.filter { it.memberId in visible },
             ).also { published = it },
@@ -209,8 +225,8 @@ class FakeHealthGateway(val state: FakeState = FakeState.seed()) : HealthGateway
         val goal = state.goals.firstOrNull { it.id == goalId } ?: return notFound()
         if (!HealthAccess.canDeleteGoal(viewer(), member(goal.memberId)!!)) return forbidden
         state.goals.remove(goal)
-        // The goal's history (every entry of its measure, RN-SAU-PROGRESSO-008) goes with it (RN-SAU-OBJETIVO-007).
-        state.entries.removeAll { it.memberId == goal.memberId && it.metric.key == goal.metric.key }
+        // The goal's own entries go with it (RN-SAU-OBJETIVO-007); the ones from before it stay.
+        state.entries.removeAll(state.entriesOf(goal).toSet())
         return MfpResult.Success(Unit)
     }
 

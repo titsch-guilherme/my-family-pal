@@ -78,6 +78,8 @@ data class Goal(
     val closedValue: Double? = null,
     /** When the goal was created, UTC (DEC-050). */
     val createdAt: Instant? = null,
+    /** Entries that belong to the goal and go with it when it is deleted (RN-SAU-OBJETIVO-007), counted by the service. */
+    val entryCount: Int = 1,
 )
 
 enum class EntrySource { Manual, EstimatedFromSkinfolds }
@@ -111,6 +113,9 @@ data class BodyAssessment(
     val estimatedBodyFatPercent: Double? = null,
 )
 
+/** The author the service gives, by name instead of a member id, for what the team recorded (RN-BKO-API-004). */
+private const val TEAM_AUTHOR = "Equipe My Family Pal"
+
 /** Everything the screens of goals and progress need from the service, for one family and one signed-in member. */
 data class HealthSnapshot(
     val viewerId: String,
@@ -120,9 +125,13 @@ data class HealthSnapshot(
     val goals: List<Goal>,
     val entries: List<ProgressEntry>,
     val assessments: List<BodyAssessment>,
+    /** The entries of the goals read on their own, by goal (`goalEntries`); a goal not here shows every entry of its measure. */
+    val goalEntries: Map<String, Set<String>> = emptyMap(),
 ) {
     val viewer: HealthMember get() = members.first { it.id == viewerId }
     fun member(id: String): HealthMember? = members.firstOrNull { it.id == id }
+    /** The name of who recorded something; null for someone no longer in the family, known only by the id. */
+    fun authorName(id: String): String? = if (id == TEAM_AUTHOR) id else member(id)?.name
     fun goal(id: String): Goal? = goals.firstOrNull { it.id == id }
     fun entry(id: String): ProgressEntry? = entries.firstOrNull { it.id == id }
     fun assessment(id: String): BodyAssessment? = assessments.firstOrNull { it.id == id }
@@ -136,6 +145,10 @@ data class HealthSnapshot(
     /** Entries of one member and measure, newest first (date, then creation: RN-SAU-PROGRESSO-003). */
     fun history(memberId: String, metric: Metric): List<ProgressEntry> =
         entries.filter { it.memberId == memberId && it.metric.key == metric.key }.sortedWith(GoalRules.newestFirst)
+
+    /** The history of a goal: without the entry of the measure it started from, which its initial entry repeats (DIV-175). */
+    fun history(goal: Goal): List<ProgressEntry> =
+        history(goal.memberId, goal.metric).let { all -> goalEntries[goal.id]?.let { ids -> all.filter { it.id in ids } } ?: all }
 
     fun goalsOf(memberId: String): List<Goal> = goals.filter { it.memberId == memberId }
     fun activeGoals(memberId: String, metric: Metric): List<Goal> =
