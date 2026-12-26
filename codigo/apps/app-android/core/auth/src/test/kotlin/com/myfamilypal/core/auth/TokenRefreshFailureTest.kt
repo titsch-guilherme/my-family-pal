@@ -68,7 +68,7 @@ class TokenRefreshFailureTest {
     }
 
     @Test
-    fun `(RF-IDF-TESTE-002) the throttling of InitiateAuth comes as a 400 and is not a refusal (DIV-2142)`() {
+    fun `(RF-IDF-AUTH-006) C01 the throttling of InitiateAuth comes as a 400 and is not a refusal (DIV-2142)`() {
         assertFalse(TokenEndpointUnavailableException.isRefusal(400, """{"__type":"TooManyRequestsException","message":"Rate exceeded"}"""))
         assertTrue(TokenEndpointUnavailableException.isRefusal(400, """{"__type":"NotAuthorizedException","message":"Refresh Token has been revoked"}"""))
     }
