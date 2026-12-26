@@ -78,3 +78,5 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 ## 6. Desvios e observações
 
 O campo da conta, no serviço, entra antes dos aplicativos: o serviço sem ele recusa o pedido inteiro. O web, o Android e o iPhone preenchem as linhas deles nos próprios PRs.
+
+Os seis textos `preferences.restSound*` do catálogo, com o carimbo da DIV-524, entram com o PR do som no web (dona: thread "Fechar o web e o serviço da Saúde"), só com o destino do web. O Android (PR 618) e o iPhone (frente 3, com a troca do `rest-countdown.wav`) acrescentam o destino deles.

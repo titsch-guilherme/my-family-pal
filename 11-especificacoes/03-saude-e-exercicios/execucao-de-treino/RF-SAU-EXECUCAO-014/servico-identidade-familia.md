@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-014-servico-identidade-familia
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: bloqueada   # gerado
+prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-014
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-identidade-familia]
-base: 648520d18fa0a9f3
-atualizado: 2026-12-19
+base: be124e420e065e81
+atualizado: 2026-12-26
 ---
 
 # RF-SAU-EXECUCAO-014 · servico-identidade-familia — Escolher o som do fim do descanso
@@ -25,10 +25,10 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-19-r29 (2026-12-19) |
-| Auditoria de prontidão do RF | ⛔ | ADRs aprovados: ADR-0070 (alterado depois da aprovação) |
-| Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 
-**Bloqueada:** resolva os itens ⛔ antes de começar.
+**Pronta.**
 
 ## 2. Onde implementar
 
@@ -43,6 +43,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 |---|---|---|---|
 | `CMD-UpdateMyPreferences` | trata no `command-side` (handler + agregado + outbox) | [UpdateMyPreferences.v1.json](../../../../codigo/contratos/family/commands/UpdateMyPreferences.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md) |
 | `QRY-GetMyPreferences` | responde no `query-side` (projeção) | [GetMyPreferences.v1.json](../../../../codigo/contratos/family/queries/GetMyPreferences.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md) |
+| `EVT-UserPreferencesUpdated` | publica pelo outbox no `command-side`; projeções do `query-side` consomem | [UserPreferencesUpdated.v1.json](../../../../codigo/contratos/family/events/UserPreferencesUpdated.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md) |
 
 ## 4. Regras de negócio
 
@@ -54,7 +55,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 ## 5. Qualidade exigida
 
-- **RNF:** — (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **RNF:** [RNF-USAB-010](../../../../02-requisitos-nao-funcionais/01-sistema/usabilidade-e-acessibilidade/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
 - **ADRs:** [ADR-0070](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0070-preferencias-do-membro-no-servidor.md) (aprovado).
 
 ## 6. Critérios de aceite → testes
@@ -71,7 +72,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 - **Níveis:** unidade (domínio e handlers) e integração (Fastify `inject`, adaptadores) em `tests/` de cada lado; contrato (payload validado pelo JSON Schema). Onde roda: CI ci-servicos-cqrs ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm typecheck && pnpm test && pnpm build` em `command-side` e `query-side` ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-014.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-EXECUCAO-014 --componentes id-fam,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `id-fam`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-SAU-EXECUCAO-014.md](../../../../06-qualidade/validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-014.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-EXECUCAO-014 --componentes id-fam,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `id-fam`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 7. Base desta spec
@@ -86,8 +87,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Som desligado na execução` | `697cea35d9e037ed` |
 | Cenário | `Som padrão` | `8cfd49cbbf351b63` |
 | RN | `RN-SAU-EXECUCAO-013` | `19e87315a39b2e01` |
-| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `8430c1743ae99ba8` |
-| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `e95ad027e6a20174` |
+| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `8979ca1e48523433` |
+| Contrato | `codigo/contratos/family/events/UserPreferencesUpdated.v1.json` | `3206e6978be7787a` |
+| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `e530b3b11ebce126` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -101,3 +103,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-19 | criada | gerada a partir do RF aprovado |
+| 2026-12-26 | base alterada | Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (8430c174→8979ca1e); Contrato `codigo/contratos/family/events/UserPreferencesUpdated.v1.json` (novo); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (e95ad027→e530b3b1) |

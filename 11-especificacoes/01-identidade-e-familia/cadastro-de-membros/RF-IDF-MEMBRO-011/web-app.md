@@ -7,8 +7,8 @@ rf: RF-IDF-MEMBRO-011
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [web-app]
-base: f03bbad3f61bb45e
-atualizado: 2026-12-24
+base: 5ebdcda0660e3c5e
+atualizado: 2026-12-26
 ---
 
 # RF-IDF-MEMBRO-011 · web-app — Idioma do app escolhido pelo usuário
@@ -73,8 +73,6 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Preferencias | medium | NavigationRail | 1 | — | — | o próprio |
 | Preferencias | expanded | NavigationRail | 1 | — | — | o próprio |
 | Preferencias | large | rail expandido (gaveta) | 1 | — | — | o próprio |
-
-- Preferencias: a medição é anterior ao protótipo atual (rode `auditoria_dev.py consistencia <modulo>` e gere a spec de novo).
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -224,7 +222,12 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1660** (2026-12-24): **O web da tela "Sua conta está bloqueada" (`RF-IDF-AUTH-012`) começa com o módulo 01 em "não pronto" (a revisar pelo Guilherme).** `auditoria_dev.py pronto 01` ainda acusa 27 bloqueios, nenhum deste RF nem da tela `ContaBloqueada`. A exceção à regra 20 vale só para o `RF-IDF-AUTH-012`. Bloqueios antigos e dono de c… _(vigente até a revisão)_
 - **DEC-1661** (2026-12-24): **81 estados dos protótipos do módulo 01 ficam sem captura no roteiro (a revisar pelo Guilherme).** Nenhum cenário da tabela de casos de teste aprovada pede captura deles; a prova é o teste na camada declarada. A lista, por tela, está em `estados_sem_captura` da `config.json` do módulo. Os estados de `InicioDependen… _(vigente até a revisão)_
 - **DEC-1662** (2026-12-25): **Nove RFs do módulo 01 não pedem captura em uma segunda tela, e o estado `comFamilia` do Login desenha o mesmo que `primeiro` (a revisar pelo Guilherme).** Cada um desses RFs (senha 001 a 006 e 009, teste 002 e membro 011) já tem captura na tela principal dele; na outra, a tabela de casos de teste aprovada pede só… _(vigente até a revisão)_
+- **DEC-1676** (2026-12-24): **Escolhas de desenho das receitas do app, no serviço e no web.** (a) "Do app" é um filtro que liga e desliga ao lado das refeições: as refeições filtram as receitas do app; "Todas" e "Favoritas" voltam às da família. (b) Depois de "Adicionar à família", a pessoa continua na receita do app, e o botão vira "Ver na fa…
 - **DEC-1691** (2026-12-24): **`ci-web-app` e `ci-servicos` rodam num job só cada**, no lugar de um job por pacote mais `changes`, `matrix complete` e `resultado`. Rodam os mesmos pacotes e as mesmas checagens, e o job se chama `resultado`. O motivo é a fila do GitHub: 522 jobs à espera em 2026-12-24, 207 deles do `ci-web-app`. A revisar pelo r…
+- **DEC-1940** (2026-12-25): **O aviso "A meta de … mudou" (`RF-ALI-MACRO-004` C02) fica logo depois de "Ninguém da família tem meta" e antes de refeição vazia na pilha de avisos do cardápio.** Gerar o cardápio de novo com a meta nova pode resolver os avisos que vêm depois. A rodada r27 aprovou o aviso e não disse a posição. A `RN-ALI-CARDAPIO-…
+- **DEC-1951** (2026-12-25): **A meta sugerida aceita o gasto em repouso na mesma faixa do perfil de saúde: 500 a 10.000 kcal por dia.** O contrato `CalculateSuggestedMacroTargets.v1` aceitava 800 a 4.000, sem regra que pedisse isso, e a tela aceita e traz preenchido qualquer valor do perfil. Quem tinha 600 ou 5.000 kcal recebia erro com um val…
+- **DEC-1955** (2026-12-25): **"Porção inválida" fala da medida do alimento da família (rodada r29 do 02).** O caso `RF-ALI-ALIMENTO-004` C03 pedia editar a porção padrão para zero, e nenhum app tem esse campo. Passa a ser: adicionar uma medida com quantidade zero ou negativa é recusado, com o pedido de um valor maior que 0. A camada E2E contin…
+- **DEC-2011** (2026-12-25): **Nos campos de número da alimentação, o separador de milhar do idioma do app, seguido de exatamente três algarismos, é lido como milhar:** em português o ponto ("1.500" é 1500, "1.500,5" é 1500,5) e em inglês a vírgula ("1,500" é 1500). Antes "1.500" era lido como 1,5, sem aviso. Os outros pontos e vírgulas continu…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -280,8 +283,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Voltar ao idioma do sistema` | `e437db25d22eaf34` |
 | RN | `RN-IDF-MEMBRO-015` | `2db7758faccaba07` |
 | RN | `RN-IDF-MEMBRO-016` | `497c86e35228a8f0` |
-| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `329a359eae524fbb` |
-| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `722503cfd1825a56` |
+| Contrato | `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` | `8979ca1e48523433` |
+| Contrato | `codigo/contratos/family/queries/GetMyPreferences.v1.json` | `e530b3b11ebce126` |
 | Tela | `identidade-e-familia/InicioDependente` | `fcd3d32468175919` |
 | Tela | `identidade-e-familia/PerfilAdulto` | `9b3085dbc4bcba13` |
 | Tela | `identidade-e-familia/Preferencias` | `6bdab0738a8efbc5` |
@@ -320,3 +323,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | base alterada | Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (0064ea24→8430c174); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (63000250→f599c32f) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f); Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (8430c174→329a359e); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (f599c32f→722503cf); Tela `identidade-e-familia/Preferencias` (f2c2e9c7→6bdab073) |
 | 2026-12-24 | base alterada | Componente `ActionDock` (removido); Componente `Skeleton` (novo); Componente `Snackbar` (removido); Tela `identidade-e-familia/InicioDependente` (6a352520→fcd3d324); Tela `identidade-e-familia/PerfilAdulto` (b56b3a43→9b3085db) |
+| 2026-12-26 | base alterada | Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (329a359e→8979ca1e); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (722503cf→e530b3b1) |
