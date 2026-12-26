@@ -57,6 +57,13 @@ public struct TrainingView: View {
         if let editing { editPage(editing) } else { planPage }
     }
 
+    /// Without a plan there is no action bar, so the notice goes down to just over the TabBar, 76 pt from the edge of the
+    /// screen (`.tp-snack--tabbar`). The snackbar adds 12 pt of its own.
+    private func snackbarBottom(wide: Bool) -> CGFloat {
+        if let data, data.plan == nil { return sizeClass == .regular ? (wide ? 12 : 64) : 0 }
+        return sizeClass == .regular ? 92 : 88
+    }
+
     private var planPage: some View {
         GeometryReader { geo in
             let wide = geo.size.width >= 840
@@ -90,7 +97,7 @@ public struct TrainingView: View {
             // `.tp-snack--dock`: acima da barra de ação (164 pt da borda no celular, contando a TabBar; 104 pt nos demais).
             // Centrada na janela, não na área de conteúdo: o protótipo a põe no meio da tela (rail e gaveta incluídos).
             .overlay {
-                Color.clear.mfpSnackbar(snackbar).padding(.bottom, sizeClass == .regular ? 92 : 88)
+                Color.clear.mfpSnackbar(snackbar).padding(.bottom, snackbarBottom(wide: wide))
                     .offset(x: sizeClass == .regular ? -leadingInset / 2 : 0)
             }
         }
@@ -746,7 +753,7 @@ public struct TrainingView: View {
                 HealthActionRow(glyph: HealthGlyph.edit, title: T.workoutsEditWorkout) { model.sheet = nil; model.flow.push(.editWorkout(w.id)) }
                 HealthActionRow(glyph: HealthGlyph.copy, title: T.workoutsCopyTo) { model.sheet = .copyWorkout }
                 if model.selectedDay?.loose == false {
-                    HealthActionRow(glyph: HealthGlyph.archive, title: T.workoutsRemoveFromPlan, meta: T.workoutsRemoveFromPlanMeta) { model.askRemoveFromPlan() }
+                    HealthActionRow(glyph: HealthGlyph.minusCircle, title: T.workoutsRemoveFromPlan, meta: T.workoutsRemoveFromPlanMeta) { model.askRemoveFromPlan() }
                 }
                 HealthActionRow(glyph: HealthGlyph.trash, title: T.workoutsDeleteWorkout, danger: true) { model.sheet = .deleteWorkout }
             }

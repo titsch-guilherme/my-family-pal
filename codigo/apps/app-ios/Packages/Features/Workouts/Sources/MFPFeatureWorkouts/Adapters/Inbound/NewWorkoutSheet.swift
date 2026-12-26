@@ -1,13 +1,14 @@
 import MFPDesignSystem
 import SwiftUI
 
-/// `mfp-field__help` under a choice and `.tp-block__hint`: 13/1.4 secondary.
+/// Secondary text that explains a choice (`.mfp-field__help`, 12/1.45) or, with `block`, a list (`.tp-block__hint`, 13/1.4).
 struct HealthHint: View {
     let text: String
-    init(_ text: String) { self.text = text }
+    let block: Bool
+    init(_ text: String, block: Bool = false) { self.text = text; self.block = block }
     var body: some View {
-        Text(text).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
-            .mfpLineHeight(1.4, size: 13).fixedSize(horizontal: false, vertical: true)
+        Text(text).font(block ? MfpFont.sans(13, .footnote) : MfpFont.sans(12, .caption)).foregroundStyle(MfpColor.textSecondary)
+            .mfpLineHeight(block ? 1.4 : 1.45, size: block ? 13 : 12).fixedSize(horizontal: false, vertical: true)
     }
 }
 
@@ -31,7 +32,7 @@ struct NewWorkoutSheet: View {
                     MfpButton(T.workoutsChooseExercises, large: true, action: choose)
                     if form.existing, !form.full { MfpButton(T.workoutsUseExistingWorkout, variant: .text) { model.useExisting() } }
                 }
-                .padding(.horizontal, MfpSpace.s5).padding(.top, 6)
+                .padding(.horizontal, MfpSpace.s5).padding(.top, 6).padding(.bottom, MfpSpace.s2)  // .tp-form
             }
         }
     }

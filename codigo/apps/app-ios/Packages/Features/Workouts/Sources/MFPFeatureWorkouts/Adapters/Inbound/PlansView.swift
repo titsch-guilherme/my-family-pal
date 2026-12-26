@@ -40,7 +40,7 @@ struct HealthBlock<Content: View>: View {
             Text(title.uppercased(with: Fmt.locale)).font(MfpFont.sans(13, .footnote, .bold)).tracking(0.52)
                 .mfpLineHeight(1.3, size: 13).foregroundStyle(MfpColor.textSecondary)
                 .accessibilityLabel(title).accessibilityAddTraits(.isHeader)
-            if let hint { HealthHint(hint) }
+            if let hint { HealthHint(hint, block: true) }
             content
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -186,8 +186,9 @@ struct PlansView: View {
                     MfpButton(own ? T.workoutsUseThisPlan : T.workoutsUseACopy, large: true) { Task { await model.choose(p) } }
                     if own { MfpButton(T.workoutsDeletePlan, variant: .dangerText) { model.sheet = .delete(p) } }
                 }
+                .padding(.top, MfpSpace.s2)  // .tp-sheet-actions
             }
-            .padding(.horizontal, MfpSpace.s5).padding(.top, 6)
+            .padding(.horizontal, MfpSpace.s5).padding(.top, 6).padding(.bottom, MfpSpace.s2)  // .tp-form
         }
     }
 
