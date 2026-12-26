@@ -237,7 +237,23 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         return defaults[memberId] ?? .app
     }
 
-    public func plan(memberId: String) async throws -> WorkoutPlan? { try check(); return plans[memberId] }
+    public func plan(memberId: String) async throws -> WorkoutPlan? {
+        try check()
+        if laggingPlanReads > 0 {
+            laggingPlanReads -= 1
+            return lagPlans[memberId]
+        }
+        return plans[memberId]
+    }
+
+    var laggingPlanReads = 0
+    var lagPlans: [String: WorkoutPlan] = [:]
+    /// The next `reads` reads of a plan answer the plans as they are now, even after a command: the reading side of the
+    /// service, late (DIV-219).
+    public func lagPlanReads(_ reads: Int) {
+        lagPlans = plans
+        laggingPlanReads = reads
+    }
     @discardableResult
     public func savePlan(_ p: WorkoutPlan) async throws -> String { try check(); plans[p.memberId] = p; return p.id }
 

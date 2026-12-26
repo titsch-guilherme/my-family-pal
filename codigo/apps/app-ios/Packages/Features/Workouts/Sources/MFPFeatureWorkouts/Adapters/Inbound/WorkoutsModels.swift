@@ -245,8 +245,9 @@ public final class TrainingModel {
     /// leitura não alcança, a tela mostra o que foi salvo e relê em 1, 2 e 4 s (o recuo por tempo do ADR-0078, item 5).
     private var written: [String: (workout: Workout, at: Date)] = [:]
     private static let writtenWindow: TimeInterval = 15
-    /// The same for the order of the days: `plan` is shown while the reading side still answers `before`.
-    private var writtenPlan: (before: WorkoutPlan, plan: WorkoutPlan, at: Date)?
+    /// The same for the order of the days: `plan` is shown while the reading side still answers one of the orders `before` it.
+    /// Two days moved in a row leave two of them.
+    private var writtenPlan: (before: [WorkoutPlan], plan: WorkoutPlan, at: Date)?
     private var catchingUp = false
 
     /// Guarda o treino salvo para ele valer sobre uma leitura atrasada.
@@ -266,7 +267,11 @@ public final class TrainingModel {
             if Self.same(read, entry.workout) { written[id] = nil } else { d = d.replacing(entry.workout); behind = true }
         }
         if let w = writtenPlan {
-            if fetched.plan == w.before, useCases.now.timeIntervalSince(w.at) <= Self.writtenWindow {
+            // By the days alone: the last done position is a guess of this device until the service answers.
+            let old = fetched.plan.map { read in
+                read.id == w.plan.id && read.model != w.plan.model && w.before.contains { $0.model == read.model }
+            } ?? false
+            if old, useCases.now.timeIntervalSince(w.at) <= Self.writtenWindow {
                 d = d.reordered(w.plan)
                 behind = true
             } else { writtenPlan = nil }
@@ -559,7 +564,8 @@ public final class TrainingModel {
         state = .ready(d.reordered(moved))
         let ok = await act {
             try await useCases.savePlan(moved, member: d.member, viewer: d.viewer)
-            writtenPlan = (plan, moved, useCases.now)
+            let earlier = writtenPlan.flatMap { $0.plan.id == plan.id ? $0.before : nil } ?? []
+            writtenPlan = (earlier + [plan], moved, useCases.now)
         }
         if !ok {
             openedDay = opened

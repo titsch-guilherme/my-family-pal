@@ -46,6 +46,21 @@ import Testing
         }
     }
 
+    @Test("[RF-SAU-TREINO-010] C07 Dois dias movidos em seguida: a leitura atrasada não traz de volta a ordem de antes")
+    func twoMovesWhileTheReadIsLate() async throws {
+        let w = await World()
+        let m = await training(w)
+        let expected = ["Empurrar 1", "Folga", "Puxar 1", "Pernas 1", "Empurrar 2", "Puxar 2", "Pernas 2", "Folga"]
+        // The read after each move still answers the order from before both.
+        await w.gateway.lagPlanReads(2)
+        await m.moveDay(from: 3, to: 2)
+        await m.moveDay(from: 2, to: 1)
+        #expect(names(m) == expected)
+        // The reading side caught up.
+        await m.refresh()
+        #expect(names(m) == expected)
+    }
+
     @Test("[RF-SAU-TREINO-010] C07 Sem conexão, a ordem volta ao que era e o app avisa")
     func notSaved() async throws {
         let w = await World()
