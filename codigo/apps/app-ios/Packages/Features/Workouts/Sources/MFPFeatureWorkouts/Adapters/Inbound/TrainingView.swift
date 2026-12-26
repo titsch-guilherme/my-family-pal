@@ -404,9 +404,9 @@ public struct TrainingView: View {
                 .accessibilityLabel(T.workoutsPlanDays)
             HStack(spacing: MfpSpace.s2) {
                 addButton(T.workoutsAddWorkout)
-                if !weekly {
+                // Only while one more day fits in the cycle (RN-SAU-TREINO-010, DIV-2176).
+                if !weekly, d.days.count < PlanRules.maxPositions {
                     Button(T.workoutsAddRest) { Task { await model.addRest() } }.buttonStyle(.mfp(.text, fullWidth: false))
-                        .disabled(d.days.count >= PlanRules.maxPositions)
                 }
             }
             if !d.others.isEmpty {
