@@ -29,6 +29,17 @@ describe('RF-SAU-EXERCICIO-004', () => {
     expect(fake.state.library.workouts.get('w-theo-b')!.exercises.some((e) => e.exerciseId === 'fx-remada-invertida')).toBe(false);
   });
 
+  for (const [why, error] of [['o serviço recusa', Object.assign(new Error('conflict'), { status: 409 })], ['não há resposta', new Error('no answer')]] as const) {
+    it(`[RF-SAU-EXERCICIO-004] C02 Excluir em uso: quando ${why}, avisa, e o exercício continua (DIV-2180)`, async () => {
+      const fake = await renderWorkouts('/workouts/exercises/new?edit=fx-remada-invertida', { edit: (f) => void Object.assign(f.library, { deleteCustomExercise: () => Promise.reject(error) }) });
+      fireEvent.click(await button('Excluir'));
+      fireEvent.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Excluir' }));
+      expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
+      expect(screen.getByRole('textbox', { name: 'Nome' })).toBeTruthy();
+      expect(fake.state.library.family.some((e) => e.exerciseId === 'fx-remada-invertida')).toBe(true);
+    });
+  }
+
   it('[RF-SAU-EXERCICIO-004] C02 Excluir em uso: o toque durante a contagem abre a confirmação quando ela chega', async () => {
     let arrive = () => {};
     await renderWorkouts('/workouts/exercises/new?edit=fx-remada-invertida', {

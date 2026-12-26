@@ -580,7 +580,13 @@ export function ExerciseCreatePage() {
               className="mfp-button mfp-button--danger"
               onClick={async () => {
                 setConfirm(false);
-                await remove.mutateAsync([editId!]);
+                try {
+                  await remove.mutateAsync([editId!]);
+                } catch {
+                  // Also when the service refuses it, as the only exercise of a workout (DIV-2180).
+                  notSaved();
+                  return;
+                }
                 navigate(withParams(LIB, keep));
               }}
             >
