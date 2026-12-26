@@ -120,11 +120,6 @@ onFlowComplete:
       - runFlow:
           file: ../../subflows/conferir-filtro.yaml
           env: { FILTRO: "Costas", MARCADO: "false" }
-      # A rolagem para quando "Halteres" aparece, e a busca pode ficar atrás do cabeçalho: volta ao topo da lista.
-      - swipe:
-          start: 50%, 40%
-          end: 50%, 85%
-      - waitForAnimationToEnd
 
 # Exercício base: ilustração, músculos principais e auxiliares no mapa, equipamento, passos e o aviso; sem editar nem
 # excluir, com "Duplicar como exercício da família" (EXERCICIO-002 C01, EXERCICIO-004 C03).
