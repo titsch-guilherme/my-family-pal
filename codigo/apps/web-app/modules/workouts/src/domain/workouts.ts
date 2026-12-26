@@ -177,9 +177,12 @@ export interface Plan {
   readonly days?: ReadonlyArray<PlanDay>;
   /** Structure model (RF-SAU-TREINO-010): positions in order, null = rest. */
   readonly cycle?: ReadonlyArray<{ readonly workoutId: string | null }>;
-  /** Who built the plan ("montado por Guilherme" for a dependent's plan); not in QRY-GetWorkoutPlan v1. */
+  /** Who built the plan ("montado por Guilherme" for a dependent's plan): a member id, or `TEAM_AUTHOR`. */
   readonly createdBy?: string | null;
 }
+
+/** The author the service gives, by name instead of a member id, for a plan the team built (RN-BKO-API-004). */
+export const TEAM_AUTHOR = 'Equipe My Family Pal';
 
 export interface PlanView {
   readonly active: Plan | null;

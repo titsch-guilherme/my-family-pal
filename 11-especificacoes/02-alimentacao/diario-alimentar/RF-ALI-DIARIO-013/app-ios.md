@@ -152,6 +152,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
 | `diario-hoje` | Diario `hoje` | compact | — |
+| `diario-marina` | Diario `marina` | compact | — |
 | `diario-lia` | Diario `lia` | compact | — |
 
 **Fluxos:** [01-registrar-no-diario](../../../../05-design/fluxos/3-aprovado/alimentacao/01-registrar-no-diario/README.md).
