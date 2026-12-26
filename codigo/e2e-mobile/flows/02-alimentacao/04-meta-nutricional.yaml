@@ -16,12 +16,12 @@ onFlowComplete:
 #   RF-ALI-MACRO-001 · C01, C02 e C03
 #   RF-ALI-MACRO-003 · C01
 #   RF-ALI-MACRO-008 · C01
-#   RF-ALI-MACRO-009 · C03 e C04
+#   RF-ALI-MACRO-009 · C01, C02, C03 e C04
 #   RF-ALI-MACRO-011 · C01
 #   RF-ALI-DIARIO-001 · C01 e C02
 #   RF-ALI-DIARIO-013 · C01
 #   RF-ALI-DIARIO-014 · C01 e C02
-# Fora desta lista, como no web: MACRO-009 C01 e C02 (DIV-200 e DIV-202).
+# No iPhone, o MACRO-009 C02 ainda não é conferido: a soma no anel vem por outro PR.
 
 # Pré-voo: conta de teste vazia; entra, aceita os termos, cria a família e abre a meta pelo diário.
 - runScript:
@@ -109,7 +109,7 @@ onFlowComplete:
     commands:
       - evalScript: ${output.avisoDaMeta = 'na meta'}
 
-# Calorias e %: soma diferente de 100% não salva; 2.000 kcal em 50/20/30 vira 250, 100 e 67 g.
+# Calorias e %: soma diferente de 100% não salva; 2.000 kcal em 50/20/30 vira 250, 100 e 67 g (MACRO-009 C01).
 - tapOn: "Alterar a meta"
 - extendedWaitUntil:
     visible: "Alterar meta"
@@ -146,6 +146,24 @@ onFlowComplete:
       CAMPO: "Gordura, %"
       VALOR: "30"
 - assertVisible: "Ajuste para somar 100%"
+# O anel mostra a soma, e "Salvar" fica desativado (MACRO-009 C02).
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "105%\\. Carboidrato 50%, proteína 25%, gordura 30%.*"
+          direction: DOWN
+      # O botão guarda o estado desativado; o texto é um elemento dentro dele.
+      - assertVisible:
+          enabled: false
+          containsChild: "Salvar"
+      - tapOn: "Salvar"
+      - waitForAnimationToEnd
+      - assertVisible: "Ajuste para somar 100%"
+      - scrollUntilVisible:
+          element: "Proteína, %"
+          direction: UP
 - runFlow:
     file: ../../subflows/preencher-numero.yaml
     env:

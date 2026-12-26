@@ -141,7 +141,7 @@ onFlowComplete:
     visible: "${output.menos}"
     timeout: 10000
 - scrollUntilVisible:
-    element: "Semana anterior"
+    element: "Diário"
     direction: UP
 - tapOn: "Diário"
 - extendedWaitUntil:

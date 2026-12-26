@@ -5067,7 +5067,8 @@
       "cenario": "C01",
       "titulo": "Meta por calorias",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-meta-nutricional"
     },
     {
       "rf": "RF-ALI-MACRO-009",
@@ -5089,7 +5090,8 @@
       "cenario": "C02",
       "titulo": "Soma diferente de 100%",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "04-meta-nutricional"
     },
     {
       "rf": "RF-ALI-MACRO-009",

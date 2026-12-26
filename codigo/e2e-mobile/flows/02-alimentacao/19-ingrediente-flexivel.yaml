@@ -215,7 +215,7 @@ onFlowComplete:
     direction: DOWN
 - assertNotVisible: "Para você: .*"
 - scrollUntilVisible:
-    element: "Semana anterior"
+    element: "Receitas"
     direction: UP
 
 # Marcar o arroz: a receita mostra o selo só nele e a nota, com os mesmos valores (RECEITA-012 C01).
@@ -394,7 +394,7 @@ onFlowComplete:
     direction: DOWN
 - assertNotVisible: "Para você: 333 g de .*"
 - scrollUntilVisible:
-    element: "Semana anterior"
+    element: "Receitas"
     direction: UP
 
 # Desmarcar: o selo some e o próximo cardápio usa a quantidade da receita (RECEITA-012 C03).
