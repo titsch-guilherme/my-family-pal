@@ -2715,6 +2715,12 @@
         "em": "2026-12-23T21:46:43",
         "confirmado_por": "Guilherme, thread do módulo 07 no projeto, 2026-12-24 02:45 UTC (\"aprovado\")"
       }
+    },
+    {
+      "rodada": "2026-12-26-r13",
+      "gerada_em": "2026-12-26T14:40:48",
+      "itens": 111,
+      "registrada_em": null
     }
   ],
   "auditorias": [
