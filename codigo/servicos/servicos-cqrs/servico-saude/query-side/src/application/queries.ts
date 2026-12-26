@@ -310,6 +310,7 @@ const handlersOf = (deps: QueryDeps) => {
               model: active.model,
               ...(active.days ? { days: active.days } : {}),
               ...(active.cycle ? { cycle: active.cycle } : {}),
+              createdBy: authorOf(active.createdBy),
             }
           : null,
         next: next && nextName ? { ...next, workoutName: nextName } : null,
