@@ -8,6 +8,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.tsx';
 import {
   addDays,
+  authorName,
   canFixEntries,
   daysBetween,
   memberOf,
@@ -51,12 +52,13 @@ function daysLeft(today: string, deadline: string): string {
 
 /**
  * "8 dez · registrado por Marina · nota: …" (RF-SAU-PROGRESSO-002: date, note and author when someone else recorded it).
- * An author who is not a member comes with a name already: "Equipe My Family Pal" (RN-BKO-API-004).
+ * The author is left out when he is no longer in the family: only his id is known.
  */
 function entryMeta(household: Household, member: Member, entry: ProgressEntry, today: string, startLabel: string | null): string {
   const parts = [entry.date === today ? t.progress.today(formatDate(entry.date)) : formatDate(entry.date)];
   if (startLabel) parts.push(startLabel);
-  if (entry.createdBy !== member.memberId) parts.push(entry.createdBy === household.viewerMemberId ? t.progress.recordedByYou : t.progress.recordedBy(memberOf(household, entry.createdBy)?.displayName ?? entry.createdBy));
+  const author = entry.createdBy === member.memberId ? undefined : authorName(household, entry.createdBy);
+  if (author) parts.push(entry.createdBy === household.viewerMemberId ? t.progress.recordedByYou : t.progress.recordedBy(author));
   if (entry.note) parts.push(t.health.noteRef(entry.note));
   return parts.reduce((a, b) => t.health.joinDot(a, b));
 }

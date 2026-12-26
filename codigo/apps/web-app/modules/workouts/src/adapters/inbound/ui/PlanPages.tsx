@@ -18,7 +18,7 @@ import { cycleAfterLog, type QuickLog } from '../../../domain/quick-log.ts';
 import { blocksOf, cycleCount, editedMinutes, estimateMinutes, makeSuperset, moveCyclePosition, moveExercise, moveExerciseBeside, newWorkoutExercise, nextInWeek, removeExercise, supersetRestSeconds, swapExercise, undoSuperset, weekOf, WEEKDAYS, workoutInput, workoutMuscles } from '../../../domain/plan.ts';
 import { MAX_CYCLE_DAYS, firstPlan, placementOf, placementParam } from '../../../domain/new-workout.ts';
 import { doneExerciseCount, type SessionProgress } from '../../../domain/session.ts';
-import type { ExerciseSummary, Household, Member, Plan, PlanDay, Weekday, Workout, WorkoutExercise } from '../../../domain/workouts.ts';
+import { TEAM_AUTHOR, type ExerciseSummary, type Household, type Member, type Plan, type PlanDay, type Weekday, type Workout, type WorkoutExercise } from '../../../domain/workouts.ts';
 import { BodyMapIcon, ClockIcon, ExerciseArt, HandleIcon, LinkIcon, LoadState, MembersHeader, MoreIcon, PlanIcon, PlusIcon, SearchIcon, TrashIcon, EditIcon, CopyIcon, ArchiveIcon, DoneIcon, keys, memberParam, nameOf, toneOf, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
 import { clock, dot, duration, lastDone, list, target, weekdayName, workoutGroups } from './library-format.ts';
 import { CopyDialog, ExerciseActionsSheet, MusclesSheet, SetsSheet, SupersetSheet, SwapSheet } from './plan-sheets.tsx';
@@ -66,18 +66,18 @@ const usualRest = (w: Workout): number => {
 };
 
 function planMeta(plan: Plan, view: PlanOverview, household: Household, member: Member, weeklyNext: ReturnType<typeof nextInWeek>): string {
-  const builtBy = plan.createdBy && plan.createdBy !== member.memberId ? household.members.find((m) => m.memberId === plan.createdBy) : undefined;
+  const builtBy = plan.createdBy === TEAM_AUTHOR ? TEAM_AUTHOR : plan.createdBy === member.memberId ? undefined : household.members.find((m) => m.memberId === plan.createdBy)?.displayName;
   if (plan.model === 'cycle') {
     const c = cycleCount(plan.cycle ?? []);
     const workouts = countText(c.workouts, t.workouts.countWorkoutsOne, t.workouts.countWorkouts);
     const rests = countText(c.rests, t.workouts.countRestsOne, t.workouts.countRests);
     const next = view.view.next;
     const nextRef = next && next.position != null ? t.workouts.nextRef(t.workouts.dayWithName(next.position + 1, next.workoutName)) : null;
-    if (builtBy) return dot(t.workouts.workoutPlanByStructure, t.workouts.workoutsAndRests(workouts, rests), t.workouts.builtBy(builtBy.displayName), nextRef);
+    if (builtBy) return dot(t.workouts.workoutPlanByStructure, t.workouts.workoutsAndRests(workouts, rests), t.workouts.builtBy(builtBy), nextRef);
     return dot(t.workouts.workoutPlanByStructure, t.workouts.cycleSummary(c.days, workouts, rests), nextRef);
   }
   const n = (plan.days ?? []).filter((d) => d.workoutId).length;
-  return dot(t.workouts.planByWeekday, countText(n, t.workouts.countWorkoutsOne, t.workouts.countWorkouts), builtBy ? t.workouts.builtBy(builtBy.displayName) : null, weeklyNext ? t.workouts.nextRef(weeklyWhen(weeklyNext)) : null);
+  return dot(t.workouts.planByWeekday, countText(n, t.workouts.countWorkoutsOne, t.workouts.countWorkouts), builtBy ? t.workouts.builtBy(builtBy) : null, weeklyNext ? t.workouts.nextRef(weeklyWhen(weeklyNext)) : null);
 }
 
 /** "amanhã 18:00", "hoje 7:00", "quarta 18:00" (RF-SAU-TREINO-006). */

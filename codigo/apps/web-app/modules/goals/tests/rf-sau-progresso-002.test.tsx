@@ -37,6 +37,13 @@ describe('RF-SAU-PROGRESSO-002 Ver histórico e gráfico de progresso', () => {
     expect(await screen.findByText('1 dez · registrado por Equipe My Family Pal')).toBeTruthy();
   });
 
+  it('[RF-SAU-PROGRESSO-002] C02 Lista: no author, and not his id, when who recorded is no longer in the family', async () => {
+    await renderGoals('/goals/g-weight', { edit: (s) => (s.entries = s.entries.map((e) => (e.createdBy === MARINA ? { ...e, createdBy: '01JEYQ8Z3N4T5V6W7X8Y9ZABCD' } : e))) });
+    await click('Ver os 10 registros');
+    expect(await screen.findByText('1 dez')).toBeTruthy();
+    expect(screen.queryByText(/registrado por/)).toBeNull();
+  });
+
   it('[RF-SAU-PROGRESSO-002] C03 Poucos dados', async () => {
     await renderGoals('/goals/g-weight', { variant: 'singleWeight' });
     expect(await screen.findByText('Registre mais valores para ver a evolução')).toBeTruthy();
