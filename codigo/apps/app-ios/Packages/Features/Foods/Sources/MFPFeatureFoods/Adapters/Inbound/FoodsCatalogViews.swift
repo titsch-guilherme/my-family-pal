@@ -165,7 +165,7 @@ struct FoodDetailView: View {
                 ActionCard(glyph: FoodGlyph.leaf, title: T.foodsAllergensAndDiets) { model.sheet = false; onNavigate(.allergens(c.food.foodId)) }
                 ActionCard(glyph: FoodGlyph.trash, title: T.nutritionDelete, danger: true) { model.sheet = false; model.clearError(); model.confirmDelete = true }
             }
-            .padding(.horizontal, MfpSpace.s5)
+            .padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s2)
         }
     }
 
@@ -445,7 +445,7 @@ struct FoodFormView: View {
 
     /// "O app guarda por 100 g (217 kcal) e cria a medida “fatia = 30 g”." while the serving values are valid.
     private func storedPreview(_ f: FoodForm, _ unit: String) -> String? {
-        func ok(_ t: String) -> Double? { FoodRules.parseDecimal(t).flatMap { $0.isNaN ? nil : $0 } }
+        func ok(_ t: String) -> Double? { FoodRules.parseDecimal(t, portuguese: Fmt.pt).flatMap { $0.isNaN ? nil : $0 } }
         guard let typed = ok(f.servingAmount), typed > 0, case let serving = FoodUnits.stored(typed, unit), let carbs = ok(f.carbsG), let protein = ok(f.proteinG), let fat = ok(f.fatG) else { return nil }
         let kcal = ok(f.kcal) ?? FoodRules.kcalFromMacros(protein: protein, carbs: carbs, fat: fat)
         let per100 = FoodRules.servingToPer100(Macros(kcal, protein, carbs, fat), serving: serving)
@@ -571,8 +571,8 @@ struct ActionCard: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: MfpSpace.s3) {
-                MfpStrokeIcon(glyph, size: 20, lineWidth: 2)
-                Text(title).font(MfpFont.sans(15, .body, .semibold)).lineLimit(1)
+                MfpStrokeIcon(glyph, size: 22, lineWidth: 2)
+                Text(title).font(MfpFont.sans(16, .body, .bold)).lineLimit(1)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             .foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textPrimary)

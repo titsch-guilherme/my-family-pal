@@ -187,9 +187,9 @@ enum DiaryFmt {
         return "\(measureLabel(m.name ?? m.kind, 1)) (\(Fmt.amount(m.baseAmount, Fmt.unit(liquid))))"
     }
 
-    /// A quantity typed with comma or point, above 0 and up to 9999, with two decimals at most; else nil.
+    /// A quantity typed with comma or point ("1.500" is 1500 in Portuguese), above 0 and up to 9999, with two decimals at most; else nil.
     static func parseQuantity(_ text: String) -> Double? {
-        guard let n = Double(text.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: ".")), n > 0, n <= 9999 else { return nil }
+        guard let n = Double(TypedNumber.normalized(text, portuguese: Fmt.pt)), n > 0, n <= 9999 else { return nil }
         return (n * 100).rounded() / 100
     }
 }

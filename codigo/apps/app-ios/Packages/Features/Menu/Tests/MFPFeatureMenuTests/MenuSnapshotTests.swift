@@ -69,10 +69,10 @@ import UIKit
         try await semana("cardapio-aprovar", m)
     }
 
-    @Test("[RF-ALI-CARDAPIO-005] cardapio-aprovado")
+    @Test("[RF-ALI-CARDAPIO-005] [RF-ALI-COMPRAS-002] C01 cardapio-aprovado")
     func cardapioAprovado() async throws {
         let m = await MenuWorld().withDraft().week(nextWeek)
-        if let n = await m.approve() { snackbar.show(MfpSnackbarMessage(noticeText(n))) }
+        if let n = await m.approve() { showMenuNotice(n, snackbar) {} }
         try await semana("cardapio-aprovado", m)
     }
 
