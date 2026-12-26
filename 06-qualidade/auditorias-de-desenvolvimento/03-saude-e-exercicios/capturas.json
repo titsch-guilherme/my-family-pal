@@ -21068,9 +21068,9 @@
       "tema": "claro",
       "descricao": "Circunferências completas, lado direito e esquerdo",
       "roteiro": "avaliacao-corporal-circunferencias",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6710)",
-      "sha": "f47253bb49",
-      "capturado_em": "2026-12-26T02:20:53",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:25:26",
       "origem": "playwright"
     },
     {
@@ -21106,9 +21106,9 @@
       "tema": "claro",
       "descricao": "Confirmar antes de salvar",
       "roteiro": "avaliacao-corporal-confirmar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6710)",
-      "sha": "f47253bb49",
-      "capturado_em": "2026-12-26T02:20:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:25:23",
       "origem": "playwright"
     },
     {
@@ -21150,9 +21150,9 @@
       "tema": "claro",
       "descricao": "Avaliação do Theo: sem gordura estimada",
       "roteiro": "avaliacao-corporal-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6710)",
-      "sha": "f47253bb49",
-      "capturado_em": "2026-12-26T02:20:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:25:30",
       "origem": "playwright"
     },
     {
@@ -21192,9 +21192,9 @@
       "tema": "claro",
       "descricao": "3 dobras, com o “como medir” de cada uma",
       "roteiro": "avaliacao-corporal-dobras3",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6710)",
-      "sha": "f47253bb49",
-      "capturado_em": "2026-12-26T02:20:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:25:16",
       "origem": "playwright"
     },
     {
@@ -21234,9 +21234,9 @@
       "tema": "claro",
       "descricao": "Valor fora da faixa",
       "roteiro": "avaliacao-corporal-erro-faixa",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6710)",
-      "sha": "f47253bb49",
-      "capturado_em": "2026-12-26T02:20:41",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:25:19",
       "origem": "playwright"
     },
     {
@@ -21352,9 +21352,9 @@
       "tema": "claro",
       "descricao": "Escolher o protocolo",
       "roteiro": "avaliacao-corporal-protocolo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6710)",
-      "sha": "f47253bb49",
-      "capturado_em": "2026-12-26T02:20:26",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:25:03",
       "origem": "playwright"
     },
     {
@@ -21390,9 +21390,9 @@
       "tema": "claro",
       "descricao": "Escolher o protocolo",
       "roteiro": "avaliacao-corporal-protocolo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6710)",
-      "sha": "f47253bb49",
-      "capturado_em": "2026-12-26T02:20:32",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:25:10",
       "origem": "playwright"
     },
     {
@@ -21428,9 +21428,9 @@
       "tema": "claro",
       "descricao": "Escolher o protocolo",
       "roteiro": "avaliacao-corporal-protocolo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6710)",
-      "sha": "f47253bb49",
-      "capturado_em": "2026-12-26T02:20:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:25:13",
       "origem": "playwright"
     },
     {
@@ -21466,9 +21466,9 @@
       "tema": "claro",
       "descricao": "Escolher o protocolo",
       "roteiro": "avaliacao-corporal-protocolo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6710)",
-      "sha": "f47253bb49",
-      "capturado_em": "2026-12-26T02:20:29",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:25:07",
       "origem": "playwright"
     },
     {
@@ -23574,9 +23574,9 @@
       "tema": "claro",
       "descricao": "Arquivados",
       "roteiro": "objetivos-arquivados",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 10596)",
-      "sha": "da4070798",
-      "capturado_em": "2026-12-24T13:22:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:24:30",
       "origem": "playwright"
     },
     {
@@ -23656,9 +23656,9 @@
       "tema": "claro",
       "descricao": "Concluídos",
       "roteiro": "objetivos-concluidos",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:7800: servidor desta worktree (pid 10596)",
-      "sha": "da4070798",
-      "capturado_em": "2026-12-24T13:22:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:24:26",
       "origem": "playwright"
     },
     {
@@ -23828,9 +23828,9 @@
       "tema": "claro",
       "descricao": "Criar: partida, alvo, prazo e nome",
       "roteiro": "objetivos-criar-valores",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6710)",
-      "sha": "f47253bb49",
-      "capturado_em": "2026-12-26T02:19:28",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:24:23",
       "origem": "playwright"
     },
     {
@@ -24061,9 +24061,9 @@
       "tema": "claro",
       "descricao": "Objetivos ativos, um com alvo atingido",
       "roteiro": "objetivos-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3710: servidor desta worktree (pid 44688)",
-      "sha": "a62ada3a4",
-      "capturado_em": "2026-12-18T19:52:10",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:24:06",
       "origem": "playwright"
     },
     {
@@ -24103,9 +24103,9 @@
       "tema": "claro",
       "descricao": "Objetivos ativos, um com alvo atingido",
       "roteiro": "objetivos-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3710: servidor desta worktree (pid 44688)",
-      "sha": "a62ada3a4",
-      "capturado_em": "2026-12-18T19:52:14",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:24:13",
       "origem": "playwright"
     },
     {
@@ -24145,9 +24145,9 @@
       "tema": "claro",
       "descricao": "Objetivos ativos, um com alvo atingido",
       "roteiro": "objetivos-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3710: servidor desta worktree (pid 44688)",
-      "sha": "a62ada3a4",
-      "capturado_em": "2026-12-18T19:52:16",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:24:16",
       "origem": "playwright"
     },
     {
@@ -24187,9 +24187,9 @@
       "tema": "claro",
       "descricao": "Objetivos ativos, um com alvo atingido",
       "roteiro": "objetivos-lista",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3710: servidor desta worktree (pid 44688)",
-      "sha": "a62ada3a4",
-      "capturado_em": "2026-12-18T19:52:12",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:24:10",
       "origem": "playwright"
     },
     {
@@ -24208,9 +24208,9 @@
       "tema": "claro",
       "descricao": "Marina vê os objetivos do Guilherme",
       "roteiro": "objetivos-outro-adulto",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3710: servidor desta worktree (pid 44688)",
-      "sha": "a62ada3a4",
-      "capturado_em": "2026-12-18T19:52:49",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:24:33",
       "origem": "playwright"
     },
     {
@@ -24315,9 +24315,9 @@
       "tema": "claro",
       "descricao": "Sem objetivos",
       "roteiro": "objetivos-vazio",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3710: servidor desta worktree (pid 44688)",
-      "sha": "a62ada3a4",
-      "capturado_em": "2026-12-18T19:52:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:24:20",
       "origem": "playwright"
     },
     {
@@ -24481,9 +24481,9 @@
       "tema": "claro",
       "descricao": "Registrar: valor e data inválidos",
       "roteiro": "progresso-erro",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6710)",
-      "sha": "f47253bb49",
-      "capturado_em": "2026-12-26T02:20:04",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:24:57",
       "origem": "playwright"
     },
     {
@@ -24603,9 +24603,9 @@
       "tema": "claro",
       "descricao": "Medidas: último valor de cada uma",
       "roteiro": "progresso-medidas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6710)",
-      "sha": "f47253bb49",
-      "capturado_em": "2026-12-26T02:19:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:24:37",
       "origem": "playwright"
     },
     {
@@ -24643,9 +24643,9 @@
       "tema": "claro",
       "descricao": "Medidas: último valor de cada uma",
       "roteiro": "progresso-medidas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6710)",
-      "sha": "f47253bb49",
-      "capturado_em": "2026-12-26T02:19:37",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:24:43",
       "origem": "playwright"
     },
     {
@@ -24683,9 +24683,9 @@
       "tema": "claro",
       "descricao": "Medidas: último valor de cada uma",
       "roteiro": "progresso-medidas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6710)",
-      "sha": "f47253bb49",
-      "capturado_em": "2026-12-26T02:19:40",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:24:46",
       "origem": "playwright"
     },
     {
@@ -24723,9 +24723,9 @@
       "tema": "claro",
       "descricao": "Medidas: último valor de cada uma",
       "roteiro": "progresso-medidas",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6710)",
-      "sha": "f47253bb49",
-      "capturado_em": "2026-12-26T02:19:34",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:24:40",
       "origem": "playwright"
     },
     {
@@ -24859,9 +24859,9 @@
       "tema": "claro",
       "descricao": "Registrado: andamento recalculado",
       "roteiro": "progresso-registrado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6710)",
-      "sha": "f47253bb49",
-      "capturado_em": "2026-12-26T02:20:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:24:53",
       "origem": "playwright"
     },
     {
@@ -24897,9 +24897,9 @@
       "tema": "claro",
       "descricao": "Registrar peso",
       "roteiro": "progresso-registrar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6710)",
-      "sha": "f47253bb49",
-      "capturado_em": "2026-12-26T02:19:57",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:24:50",
       "origem": "playwright"
     },
     {
@@ -24981,9 +24981,9 @@
       "tema": "claro",
       "descricao": "Medida sem objetivo: sugerir criar",
       "roteiro": "progresso-sem-objetivo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6710)",
-      "sha": "f47253bb49",
-      "capturado_em": "2026-12-26T02:20:16",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:25:00",
       "origem": "playwright"
     },
     {
@@ -26207,9 +26207,9 @@
       "tema": "claro",
       "descricao": "Responsável vendo os treinos do Theo",
       "roteiro": "treinos-plano-dependente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 6710)",
-      "sha": "f47253bb49",
-      "capturado_em": "2026-12-26T02:17:59",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 31150)",
+      "sha": "cb0a5cc383",
+      "capturado_em": "2026-12-26T06:24:03",
       "origem": "playwright"
     },
     {
