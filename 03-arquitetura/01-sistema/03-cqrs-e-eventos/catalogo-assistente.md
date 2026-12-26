@@ -32,7 +32,7 @@ Slug no path: `/agent/v1/...` (fora de `/api`, invariante 4: o agente é isolado
 | `CMD-DeleteConversation` | self | `conversationId` | `ok` | RF-IA-CONVERSA-009 |
 | `CMD-DeleteAllConversations` | self | — | `ok` | RF-IA-CONVERSA-009 |
 | `CMD-RateAssistantMessage` | self | `conversationId`, `messageId`, `rating?`, `reason?`, `shareConversation?` | `ok` | RF-IA-CONVERSA-017 |
-| `CMD-CreateAttachmentUpload` | self (adulto) | `contentType`, `sizeBytes` | `attachmentId`, `uploadUrl`, `expiresAt` | RF-IA-RECEITA-001, RF-IA-CONVERSA-014 |
+| `CMD-CreateAttachmentUpload` | self (adulto; dependente com conta quando a foto dele está liberada no ambiente, `RN-IA-CONVERSA-024`) | `contentType`, `sizeBytes` | `attachmentId`, `uploadUrl`, `expiresAt` | RF-IA-RECEITA-001, RF-IA-CONVERSA-014 |
 
 ## Queries
 

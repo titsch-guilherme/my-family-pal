@@ -4819,6 +4819,48 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
+          "regra": "DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela",
+          "divergencias": [
+            "DIV-2050"
+          ],
+          "hash": "265ae1c28a3fc836",
+          "hash_anterior": "1667ebd07f365214",
+          "feedback": "correção mecânica (DEC-319: o painel substitui a tela Inicio em cada plataforma quando entra nela); DIV-2050"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só os destinos mudam; nenhum texto novo nem alterado",
+          "divergencias": [
+            "DIV-2050"
+          ],
+          "hash": "3c31562e71bbe46a",
+          "hash_anterior": "3091bac726e4f446",
+          "feedback": "correção mecânica (DEC-054: só os destinos mudam; nenhum texto novo nem alterado); DIV-2050"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: só os destinos mudam; nenhum texto novo nem alterado",
+          "divergencias": [
+            "DIV-2050"
+          ],
+          "hash": "5afaa83e7f9483a7",
+          "hash_anterior": "008647adf73ed597",
+          "feedback": "correção mecânica (DEC-054: só os destinos mudam; nenhum texto novo nem alterado); DIV-2050"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
           "regra": "DEC-054: vale o protótipo Termos aprovado (novaVersao)",
           "divergencias": [
             "DIV-2191"
@@ -4826,6 +4868,20 @@
           "hash": "6d9d6f2b8d9f9c18",
           "hash_anterior": "008647adf73ed597",
           "feedback": "correção mecânica (DEC-054: vale o protótipo Termos aprovado (novaVersao)); DIV-2191"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: vale o protótipo Termos aprovado (novaVersao); junção com os textos que entraram na main",
+          "divergencias": [
+            "DIV-2191"
+          ],
+          "hash": "cb19660583b47c8b",
+          "hash_anterior": "5afaa83e7f9483a7",
+          "feedback": "correção mecânica (DEC-054: vale o protótipo Termos aprovado (novaVersao); junção com os textos que entraram na main); DIV-2191"
         }
       ],
       "decisao": "aprovado",
@@ -4833,7 +4889,7 @@
       "data": "2026-12-25",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6d9d6f2b8d9f9c18"
+      "hash": "cb19660583b47c8b"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",

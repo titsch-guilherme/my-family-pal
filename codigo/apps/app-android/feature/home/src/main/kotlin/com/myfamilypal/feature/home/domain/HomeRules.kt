@@ -95,35 +95,6 @@ fun nextMeal(menus: List<WeekMenu?>, now: LocalDateTime): NextMeal? {
     return null
 }
 
-data class PlanDay(val weekday: DayOfWeek, val workoutId: String?, val time: String?)
-
-data class WorkoutPlanView(val days: List<PlanDay>, val next: PlanNext?) {
-    data class PlanNext(val weekday: DayOfWeek?, val workoutId: String, val workoutName: String)
-}
-
-sealed interface WorkoutDay {
-    data object Today : WorkoutDay
-    data object Tomorrow : WorkoutDay
-    data class OnDate(val date: LocalDate) : WorkoutDay
-}
-
-data class NextWorkout(val workoutId: String, val name: String, val day: WorkoutDay?, val time: String?)
-
-/** RN-INI-RESUMO-004: the next workout of whoever is using the app; `null`: no plan, no card. */
-fun nextWorkout(plan: WorkoutPlanView?, now: LocalDateTime): NextWorkout? {
-    val next = plan?.next ?: return null
-    val weekday = next.weekday
-    val time = weekday?.let { w -> plan.days.firstOrNull { it.weekday == w }?.time }
-    val day = weekday?.let { w ->
-        when (val offset = (w.value - now.dayOfWeek.value + 7) % 7) {
-            0 -> WorkoutDay.Today
-            1 -> WorkoutDay.Tomorrow
-            else -> WorkoutDay.OnDate(now.toLocalDate().plusDays(offset.toLong()))
-        }
-    }
-    return NextWorkout(next.workoutId, next.workoutName, day, time)
-}
-
 data class FailedInvite(val inviteId: String, val invitedName: String, val targetMemberId: String)
 
 sealed interface Notice {
@@ -154,39 +125,20 @@ fun noticeStack(failedInvites: List<FailedInvite>, menu: WeekMenu?, menuLaunched
         if (menuLaunched && menu == null) add(Notice.NoMenu(weekStart))
     }.filterNot { dismissed(it.key) }
 
-enum class FirstStep { AddMembers, FirstRecipe, FirstWorkout, TalkToAssistant }
-
-data class StepFacts(
-    val isAdmin: Boolean,
-    val otherMembers: Int?,
-    val recipes: Int?,
-    val ownWorkouts: Int?,
-    /** `null` while QRY-ListConversations is not served: the step stays not done (INI-P-10). */
-    val ownConversations: Int?,
-    val assistantLaunched: Boolean,
-    val recipesLaunched: Boolean = true,
-    val workoutsLaunched: Boolean = true,
-)
-
-/** RN-INI-PASSOS-001..003: steps to show (with done), `null` when the area does not show (dismissed, all done, unknown). */
-fun firstSteps(facts: StepFacts, dismissed: Boolean): List<Pair<FirstStep, Boolean>>? {
-    if (dismissed) return null
-    if (facts.recipesLaunched && facts.recipes == null) return null
-    if (facts.workoutsLaunched && facts.ownWorkouts == null) return null
-    if (facts.isAdmin && facts.otherMembers == null) return null
-    val steps = buildList {
-        if (facts.isAdmin) add(FirstStep.AddMembers to ((facts.otherMembers ?: 0) > 0))
-        if (facts.recipesLaunched) add(FirstStep.FirstRecipe to ((facts.recipes ?: 0) > 0))
-        if (facts.workoutsLaunched) add(FirstStep.FirstWorkout to ((facts.ownWorkouts ?: 0) > 0))
-        if (facts.assistantLaunched) add(FirstStep.TalkToAssistant to ((facts.ownConversations ?: 0) > 0))
-    }
-    return if (steps.all { it.second }) null else steps
-}
-
 /** Who is using the app (QRY-GetMyContext). */
-data class HomeContext(val displayName: String, val familyId: String?, val memberId: String?, val isAdmin: Boolean)
+data class HomeContext(
+    val displayName: String,
+    val familyId: String?,
+    val memberId: String?,
+    val isAdmin: Boolean,
+    /** Their own Home is the one of module 01: the two summaries answer 403 to them (RN-INI-PAINEL-010). */
+    val isDependent: Boolean = false,
+)
 
 /** The device clock (local time); fixed at the prototype's day in the mock variant and the captures. */
 fun interface HomeClock {
     fun now(): LocalDateTime
+
+    /** The instant a read is stamped with (epoch millis); fixed in the captures. */
+    fun millis(): Long = System.currentTimeMillis()
 }

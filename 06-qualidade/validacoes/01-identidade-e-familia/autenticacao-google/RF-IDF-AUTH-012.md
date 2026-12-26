@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenti
 afeta: [app-android, app-ios, web-app]
 rf: RF-IDF-AUTH-012
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-25
+atualizado: 2026-12-26
 ---
 
 # Validação — RF-IDF-AUTH-012 Conta bloqueada
@@ -53,26 +53,26 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C05 Voltar para o login | web | mockado (Vitest e Testing Library, app inteiro com serviço simulado) | `codigo/apps/web-app/shell/tests/rf-idf-auth-012.test.tsx` | Local (Vitest, Linux) | E1 | passou |
 | C06 Depois do desbloqueio | web | unitário (Vitest, adaptador do Cognito) | `codigo/pacotes/web-auth/tests/rf-idf-auth-012.test.ts` | Local (Vitest, Linux) | E1 | passou |
 | C07 Outras recusas não mostram esta tela | web | unitário (Vitest, shell com serviço simulado) | `codigo/apps/web-app/shell/tests/rf-idf-auth-012.test.tsx` | Local (Vitest, Linux) | E1 | passou |
-| C01 Bloqueio durante o uso | and | unitário (JUnit, adaptador do Cognito) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/CognitoSessionProviderTest.kt` | Local (Gradle, Linux) | E2 | passou |
-| C01 Bloqueio durante o uso | and | unitário (JUnit, dados do aparelho) | `codigo/apps/app-android/app/src/test/kotlin/com/myfamilypal/app/session/SessionDataCleanupTest.kt` | Local (Gradle, Linux) | E2 | passou |
-| C01 Bloqueio durante o uso | and | mockado (Compose com Robolectric, app inteiro) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/BlockedAccountMockedTest.kt` | Local (Gradle, Linux) | E2 | passou |
-| C01 Bloqueio durante o uso | and | screenshot (Roborazzi, comparado com o protótipo) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/capturas/AccountScreenshotTest.kt` | Local (Gradle, Linux) | E2 | passou |
+| C01 Bloqueio durante o uso | and | unitário (JUnit, adaptador do Cognito) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/CognitoSessionProviderTest.kt` | Local (Gradle, Linux) | E4 | passou |
+| C01 Bloqueio durante o uso | and | unitário (JUnit, dados do aparelho) | `codigo/apps/app-android/app/src/test/kotlin/com/myfamilypal/app/session/SessionDataCleanupTest.kt` | Local (Gradle, Linux) | E4 | passou |
+| C01 Bloqueio durante o uso | and | mockado (Compose com Robolectric, app inteiro) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/BlockedAccountMockedTest.kt` | Local (Gradle, Linux) | E4 | passou |
+| C01 Bloqueio durante o uso | and | screenshot (Roborazzi, comparado com o protótipo) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/capturas/AccountScreenshotTest.kt` | Local (Gradle, Linux) | E4 | passou |
 | C01 Bloqueio durante o uso | ios |  |  |  |  |  |
-| C02 Entrar com a conta bloqueada | and | unitário (JUnit, adaptador do Cognito) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/CognitoSessionProviderTest.kt` | Local (Gradle, Linux) | E2 | passou |
-| C02 Entrar com a conta bloqueada | and | mockado (Compose com Robolectric, módulo da conta) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/RfIdfAuth012Test.kt` | Local (Gradle, Linux) | E2 | passou |
+| C02 Entrar com a conta bloqueada | and | unitário (JUnit, adaptador do Cognito) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/CognitoSessionProviderTest.kt` | Local (Gradle, Linux) | E4 | passou |
+| C02 Entrar com a conta bloqueada | and | mockado (Compose com Robolectric, módulo da conta) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/RfIdfAuth012Test.kt` | Local (Gradle, Linux) | E4 | passou |
 | C02 Entrar com a conta bloqueada | ios |  |  |  |  |  |
-| C03 Família bloqueada | and | unitário (JUnit, cliente HTTP) | `codigo/apps/app-android/core/networking/src/test/kotlin/com/myfamilypal/core/networking/MfpHttpClientTest.kt` | Local (Gradle, Linux) | E2 | passou |
-| C03 Família bloqueada | and | mockado (Compose com Robolectric, módulo da conta) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/RfIdfAuth012Test.kt` | Local (Gradle, Linux) | E2 | passou |
+| C03 Família bloqueada | and | unitário (JUnit, cliente HTTP) | `codigo/apps/app-android/core/networking/src/test/kotlin/com/myfamilypal/core/networking/MfpHttpClientTest.kt` | Local (Gradle, Linux) | E4 | passou |
+| C03 Família bloqueada | and | mockado (Compose com Robolectric, módulo da conta) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/RfIdfAuth012Test.kt` | Local (Gradle, Linux) | E4 | passou |
 | C03 Família bloqueada | ios |  |  |  |  |  |
-| C04 Falar com o suporte | and | mockado (Compose com Robolectric, módulo da conta) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/RfIdfAuth012Test.kt` | Local (Gradle, Linux) | E2 | passou |
-| C04 Falar com o suporte | and | screenshot (Roborazzi, comparado com o protótipo) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/capturas/AccountScreenshotTest.kt` | Local (Gradle, Linux) | E2 | passou |
+| C04 Falar com o suporte | and | mockado (Compose com Robolectric, módulo da conta) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/RfIdfAuth012Test.kt` | Local (Gradle, Linux) | E4 | passou |
+| C04 Falar com o suporte | and | screenshot (Roborazzi, comparado com o protótipo) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/capturas/AccountScreenshotTest.kt` | Local (Gradle, Linux) | E4 | passou |
 | C04 Falar com o suporte | ios |  |  |  |  |  |
-| C05 Voltar para o login | and | mockado (Compose com Robolectric, app inteiro) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/BlockedAccountMockedTest.kt` | Local (Gradle, Linux) | E2 | passou |
+| C05 Voltar para o login | and | mockado (Compose com Robolectric, app inteiro) | `codigo/apps/app-android/app/src/testMock/kotlin/com/myfamilypal/app/ui/BlockedAccountMockedTest.kt` | Local (Gradle, Linux) | E4 | passou |
 | C05 Voltar para o login | ios |  |  |  |  |  |
-| C06 Depois do desbloqueio | and | unitário (JUnit, adaptador do Cognito) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/CognitoSessionProviderTest.kt` | Local (Gradle, Linux) | E2 | passou |
-| C06 Depois do desbloqueio | and | mockado (Compose com Robolectric, módulo da conta) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/RfIdfAuth012Test.kt` | Local (Gradle, Linux) | E2 | passou |
+| C06 Depois do desbloqueio | and | unitário (JUnit, adaptador do Cognito) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/CognitoSessionProviderTest.kt` | Local (Gradle, Linux) | E4 | passou |
+| C06 Depois do desbloqueio | and | mockado (Compose com Robolectric, módulo da conta) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/RfIdfAuth012Test.kt` | Local (Gradle, Linux) | E4 | passou |
 | C06 Depois do desbloqueio | ios |  |  |  |  |  |
-| C07 Outras recusas não mostram esta tela | and | unitário (JUnit, cliente HTTP) | `codigo/apps/app-android/core/networking/src/test/kotlin/com/myfamilypal/core/networking/MfpHttpClientTest.kt` | Local (Gradle, Linux) | E2 | passou |
+| C07 Outras recusas não mostram esta tela | and | unitário (JUnit, cliente HTTP) | `codigo/apps/app-android/core/networking/src/test/kotlin/com/myfamilypal/core/networking/MfpHttpClientTest.kt` | Local (Gradle, Linux) | E4 | passou |
 | C07 Outras recusas não mostram esta tela | ios |  |  |  |  |  |
 
 ## 2. Execuções
@@ -84,6 +84,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-24 | `7567bf194c` | Local (Linux, nuvem): Vitest (shell 156, web-auth 27, serviço identidade query-side 135) e seis capturas do web a 100% do protótipo | passou | PR titsch-guilherme/my-family-pal#619 |
 | E2 | 2026-12-25 | `6243567424` | Local (Linux, nuvem): suítes unitárias e de Compose do Android, Lint e 12 capturas de 99,1% a 99,8% do protótipo | passou | PR titsch-guilherme/my-family-pal#662 |
 | E3 | 2026-12-25 | `d619c775c` | dev (web publicado): conta de teste bloqueada pelo comando do backoffice; a tela apareceu pelo uso e pelo login com e-mail e senha, e a conta entrou de novo depois do desbloqueio | passou | PR titsch-guilherme/my-family-pal#662 |
+| E4 | 2026-12-26 | `14709dfa7` | Local (Linux, nuvem): suíte JVM e capturas do Android | passou | PR titsch-guilherme/my-family-pal#858 (DIV-2143); 2921 testes, nenhum falhou, e 12 capturas de 99,1% a 99,8% do protótipo; o teste novo foi visto falhar sem a correção. Jornadas Maestro do 01 em `b39886b3f`: 5 de 5 (DEC-2046) |
 
 ## 3. RNF verificados junto
 

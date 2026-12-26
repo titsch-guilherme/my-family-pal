@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-INI-PAINEL-009-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Implementar o Início no Android
 rf: RF-INI-PAINEL-009
 componente: app-android
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/painel-da-familia/historias-de-usuario, 10-revisoes-de-requisitos/07-inicio]
 afeta: [app-android]
 base: 570b9525d104b469
-atualizado: 2026-12-24
+atualizado: 2026-12-26
 ---
 
 # RF-INI-PAINEL-009 · app-android — Estados vazio, em andamento e feito
@@ -220,3 +220,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | criada | gerada a partir do RF aprovado |
 | 2026-12-22 | base alterada | Tela `inicio/InicioPainel` (90dcdd98→8e4e2073) |
 | 2026-12-24 | base alterada | Componente `Widget` (322dbe14→37e87a4e) |
+| 2026-12-26 | status a fazer → em implementação | Implementar o Início no Android |

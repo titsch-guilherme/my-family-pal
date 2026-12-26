@@ -59,10 +59,12 @@ export const dev: EnvConfig = {
   // Prod keeps it hidden until each capability passes its own G0.
   // The Assistant is shown in dev before its model answers (DEC-1651): until then it says that it is unavailable
   // (07-devops/operacao §3.3).
-  // Tasks (module 08) stays hidden until all its screens and its service are there.
+  // Tasks (module 08) stays hidden until all its screens and its service are there. When it comes in, the assistant also
+  // offers it in the navigation and in the shortcuts (api-agente, src/domain/navigation.ts).
   webApp: { hiddenModules: ['tasks'] },
   assistant: {
     throttle: { rate: 5, burst: 10 },
+    dependentPhotos: true,
     // The cheapest Claude of today. Its reasoning would come out of the 1,000 tokens of an answer.
     model: {
       id: 'us.anthropic.claude-haiku-5-5',
