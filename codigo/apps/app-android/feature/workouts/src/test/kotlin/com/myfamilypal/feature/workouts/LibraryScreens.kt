@@ -8,10 +8,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
@@ -19,7 +24,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
@@ -37,8 +42,11 @@ import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseLibraryRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseLibraryViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutEditRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutEditViewModel
+import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutPlansRoute
+import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutPlansViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutsPlanViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutsRoute
+import com.myfamilypal.feature.workouts.application.WorkoutUseCases
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore
 import java.util.Locale
 
@@ -46,10 +54,13 @@ import java.util.Locale
  * Treinos and the exercise library drawn over the in-memory store, read and tapped as a person does (mocked layer,
  * DEC-261). The test moves to the screen a tap leads to with [follow], as the app's navigation would.
  */
-class LibraryScreens(private val compose: ComposeContentTestRule, val world: HealthWorld = HealthWorld()) {
+class LibraryScreens(private val compose: ComposeContentTestRule, val world: HealthWorld = HealthWorld(), private val workouts: WorkoutUseCases = world.workouts) {
     val store: FakeHealthStore get() = world.store
     val navigated = mutableListOf<MfpRoute>()
     var backs = 0
+    /** Links handed to the system, which opens them outside the app. */
+    val opened = mutableListOf<String>()
+    private val uriHandler = object : UriHandler { override fun openUri(uri: String) { opened += uri } }
     private var shown = false
     private var content by androidx.compose.runtime.mutableStateOf<@Composable () -> Unit>({})
 
@@ -61,7 +72,7 @@ class LibraryScreens(private val compose: ComposeContentTestRule, val world: Hea
     private fun show(screen: @Composable () -> Unit) {
         if (!shown) {
             Locale.setDefault(Locale.forLanguageTag("pt-BR"))
-            compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides navigator) { MfpTheme { Surface(Modifier.fillMaxSize()) { androidx.compose.runtime.key(content) { content() } } } } }
+            compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides navigator, LocalUriHandler provides uriHandler) { MfpTheme { Surface(Modifier.fillMaxSize()) { androidx.compose.runtime.key(content) { content() } } } } }
             shown = true
         }
         compose.runOnIdle { content = screen }
@@ -82,11 +93,12 @@ class LibraryScreens(private val compose: ComposeContentTestRule, val world: Hea
     fun follow() = open(navigated.last())
 
     fun open(route: MfpRoute) = when (route) {
-        is MfpRoute.ExerciseLibrary -> ExerciseLibraryViewModel(world.exercises, world.workouts).let { vm -> show { ExerciseLibraryRoute(route, vm) } }
+        is MfpRoute.ExerciseLibrary -> ExerciseLibraryViewModel(world.exercises, workouts).let { vm -> show { ExerciseLibraryRoute(route, vm) } }
         is MfpRoute.ExerciseDetail -> ExerciseDetailViewModel(world.exercises, world.workouts).let { vm -> show { ExerciseDetailRoute(route, vm) } }
         is MfpRoute.ExerciseHistory -> ExerciseHistoryViewModel(world.exercises).let { vm -> show { ExerciseHistoryRoute(route, vm) } }
         is MfpRoute.ExerciseCreate -> ExerciseCreateViewModel(world.exercises, world.workouts).let { vm -> show { ExerciseCreateRoute(route, vm) } }
         is MfpRoute.WorkoutEdit -> WorkoutEditViewModel(world.workouts).let { vm -> show { WorkoutEditRoute(route, vm) } }
+        is MfpRoute.WorkoutPlans -> WorkoutPlansViewModel(world.workouts).let { vm -> show { WorkoutPlansRoute(route, vm) } }
         else -> error("$route is not a screen of this harness")
     }
 
@@ -107,7 +119,12 @@ class LibraryScreens(private val compose: ComposeContentTestRule, val world: Hea
     }
     fun tapLabel(l: String) { label(l).performClick(); compose.waitForIdle() }
     /** Marks an exercise of the library, wherever it is in the list. */
-    fun pick(name: String) { label("Escolher $name").performScrollTo().performClick(); compose.waitForIdle() }
+    fun pick(name: String) {
+        // The list composes only the rows on screen.
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasAnyDescendant(hasContentDescription("Escolher $name")) or hasContentDescription("Escolher $name"))
+        label("Escolher $name").performClick()
+        compose.waitForIdle()
+    }
     fun type(field: String, value: String) { label(field).performTextReplacement(value); compose.waitForIdle() }
 
     /** Types in a Field, found by its visible label. */

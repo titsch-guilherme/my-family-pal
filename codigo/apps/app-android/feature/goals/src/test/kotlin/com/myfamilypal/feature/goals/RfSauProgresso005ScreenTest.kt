@@ -58,6 +58,17 @@ class RfSauProgresso005ScreenTest {
     }
 
     @Test
+    fun `(RF-SAU-PROGRESSO-005) C02 Objetivo criado depois - the entry it started from does not show twice`() {
+        val app = HealthScreens(compose, World {
+            entries.removeAll { it.metric == FakeState.WEIGHT && it.id != "e-weight-start" }
+            entries += entries.single { it.id == "e-weight-start" }.let { it.copy(id = "e-weight-before", createdAt = it.createdAt.minusSeconds(60)) }
+        })
+        app.goal("g-weight")
+        app.sees("Registre mais valores para ver a evolução")
+        app.seesLabel("Peso: um registro, 86,0 kg em 6 out")
+    }
+
+    @Test
     fun `(RF-SAU-PROGRESSO-005) C03 Com objetivo ativo da mesma medida - one entry counts for both goals, without asking`() {
         val app = HealthScreens(compose, World { goals += goals.first { it.id == "g-weight" }.copy(id = "g-weight-80", title = "Chegar a 80 kg", target = 80.0) })
         app.goal("g-weight")

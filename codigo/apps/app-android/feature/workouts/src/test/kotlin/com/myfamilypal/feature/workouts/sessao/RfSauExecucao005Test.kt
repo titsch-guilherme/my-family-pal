@@ -3,6 +3,7 @@ package com.myfamilypal.feature.workouts.sessao
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
 import com.myfamilypal.feature.workouts.domain.session.SaveOptions
 import com.myfamilypal.feature.workouts.domain.session.SessionChanges
+import com.myfamilypal.feature.workouts.domain.session.SessionOrigin
 import com.myfamilypal.feature.workouts.domain.session.SessionRules
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
@@ -161,6 +162,31 @@ class RfSauExecucao005Test {
         assertEquals("plank", after[1].exerciseId)
         assertEquals(before[1].sets.size, after[1].sets.size, "the number of sets the workout had")
         assertTrue(after[1].sets.all { it.durationSeconds != null })
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-005) C11 trocar de volta antes da primeira série desfaz a troca`() = runTest {
+        val w = SessionWorld()
+        val s = w.start(PULL1)
+        val swapped = w.sessions.swap(s, 1, w.store.exercise("plank")!!)
+        assertTrue(SessionChanges.of(swapped).any)
+        val back = w.sessions.swap(swapped, 1, w.store.exercise("barbell-bent-over-row")!!)
+        assertEquals(SessionOrigin.Planned, back.exercises[1].origin)
+        assertEquals(null to null, back.exercises[1].swappedFrom to back.exercises[1].swappedFromId)
+        assertFalse(SessionChanges.of(back).any)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-005) C09 a contagem de outro exercício segue nele depois da troca`() = runTest {
+        val w = SessionWorld().apply { SessionSeed.timed(store) }
+        // The core exercise comes after the one swapped: with a set done there, it goes one place further.
+        var s = w.sessions.log(w.start(SessionSeed.CARDIO_CORE), 0, 0)
+        val plank = s.exercises.indexOfFirst { it.timed && it.item.exerciseId == "plank" }
+        assertTrue(plank > 0)
+        s = w.sessions.startTimer(s, plank, 30)
+        val swapped = w.sessions.swap(s, 0, w.store.exercise("face-pull")!!)
+        assertEquals(plank + 1, swapped.timer!!.exercise)
+        assertEquals(1, swapped.exercises.size - s.exercises.size)
     }
 
     @Test

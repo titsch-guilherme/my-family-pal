@@ -17,6 +17,8 @@ import com.myfamilypal.core.navigation.LocalDestinationSections
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.workouts.domain.TimerMode
+import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.HealthWorld
 import com.myfamilypal.feature.workouts.R
 import com.myfamilypal.feature.workouts.adapters.inbound.EquipmentChip
@@ -28,7 +30,11 @@ import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseHistoryRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseHistoryViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseLibraryRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseLibraryViewModel
+import com.myfamilypal.feature.workouts.adapters.inbound.Load
 import com.myfamilypal.feature.workouts.adapters.inbound.MuscleChip
+import com.myfamilypal.feature.workouts.adapters.inbound.PlansUi
+import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutPlansRoute
+import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutPlansViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutsPlanViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutEditRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutEditViewModel
@@ -41,8 +47,12 @@ import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.LEG_PRESS
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.MARINA
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULLOVER
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.STRENGTH_PLAN
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.THEO
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.WHOLE_BODY_PLAN
+import com.myfamilypal.feature.workouts.application.PlanReturn
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
+import com.myfamilypal.feature.workouts.domain.ExerciseVideo
 import com.myfamilypal.feature.workouts.domain.LoggedSet
 import java.time.LocalDate
 import java.util.Locale
@@ -194,6 +204,11 @@ class PlanScreenshotTest(private val v: PlanVariant) {
             PlanScreen({ ExerciseLibraryRoute(route, vm) }, { vm.act(w) })
         }
 
+        private fun videoSheet(link: String, save: Boolean = false): (HealthWorld) -> PlanScreen = { w ->
+            val vm = ExerciseDetailViewModel(w.exercises, w.workouts)
+            PlanScreen({ ExerciseDetailRoute(MfpRoute.ExerciseDetail(PULLOVER, GUILHERME), vm) }, { vm.editVideo(); vm.typeVideoLink(link); if (save) vm.saveVideo() })
+        }
+
         private val pickDay3 = MfpRoute.ExerciseLibrary(mode = "pick", workoutId = LEGS1, memberId = GUILHERME)
 
         private fun ExerciseLibraryViewModel.rowSearch() {
@@ -219,6 +234,19 @@ class PlanScreenshotTest(private val v: PlanVariant) {
             w.store.workouts.values.removeAll { it.memberId == GUILHERME }
             w.store.plans.remove(GUILHERME)
         }
+
+        /** Guilherme without an active plan: Empurrar 1 and the others are free (semPlano). */
+        private fun archived(w: HealthWorld) {
+            w.store.archive(GUILHERME)
+            w.workouts.returnToPlan(PlanReturn.Archived(GUILHERME, "Empurrar, puxar e pernas"))
+        }
+
+        private fun plans(act: WorkoutPlansViewModel.(PlansUi) -> Unit = {}): (HealthWorld) -> PlanScreen = { w ->
+            val vm = WorkoutPlansViewModel(w.workouts)
+            PlanScreen({ WorkoutPlansRoute(MfpRoute.WorkoutPlans(GUILHERME), vm) }, { vm.act((vm.state.value as Load.Ready).value) })
+        }
+
+        private fun saved(w: HealthWorld) { w.store.seedSavedPlans() }
 
         private val all = PlanSize.entries
 
@@ -249,10 +277,20 @@ class PlanScreenshotTest(private val v: PlanVariant) {
                 val vm = ExerciseCreateViewModel(w.exercises, w.workouts)
                 PlanScreen({ ExerciseCreateRoute(MfpRoute.ExerciseCreate(name = "Subida no caixote com mochila", workoutId = LEGS1), vm) }, { vm.selectMuscle("glutes"); vm.selectMuscle("quadriceps") })
             }, prepare = { w -> w.store.family.removeAll { it.id == BOX_STEP_UP } }),
+            PlanCase(listOf("RF-SAU-EXERCICIO-003"), "biblioteca-exercicios-criar-tempo", { w ->
+                val vm = ExerciseCreateViewModel(w.exercises, w.workouts)
+                PlanScreen({ ExerciseCreateRoute(MfpRoute.ExerciseCreate(name = "Cadeirinha na parede", workoutId = LEGS1), vm) }, { vm.selectMuscle("glutes"); vm.selectMuscle("quadriceps"); vm.setLogType(LogType.Duration, TimerMode.Countdown) })
+            }, scenario = "C05 Exercício por tempo"),
             PlanCase(listOf("RF-SAU-EXERCICIO-002", "RF-SAU-EXERCICIO-004"), "biblioteca-exercicios-detalhe", { w ->
                 val vm = ExerciseDetailViewModel(w.exercises, w.workouts)
                 PlanScreen({ ExerciseDetailRoute(MfpRoute.ExerciseDetail(PULLOVER, GUILHERME), vm) })
             }),
+            PlanCase(listOf("RF-SAU-EXERCICIO-007"), "biblioteca-exercicios-detalhe-video", { w ->
+                val vm = ExerciseDetailViewModel(w.exercises, w.workouts)
+                PlanScreen({ ExerciseDetailRoute(MfpRoute.ExerciseDetail(PULLOVER, GUILHERME), vm) })
+            }, prepare = { w -> w.store.videos[PULLOVER] = ExerciseVideo("https://youtu.be/abc123XYZ_0", GUILHERME, LocalDate.of(2026, 12, 15)) }, scenario = "C01 Adicionar o vídeo"),
+            PlanCase(listOf("RF-SAU-EXERCICIO-007"), "biblioteca-exercicios-adicionar-video", videoSheet("https://youtu.be/abc123XYZ_0"), scenario = "C01 Adicionar o vídeo"),
+            PlanCase(listOf("RF-SAU-EXERCICIO-007"), "biblioteca-exercicios-video-invalido", videoSheet("https://example.com/video", save = true), scenario = "C03 Link que não é do YouTube"),
             PlanCase(listOf("RF-SAU-EXERCICIO-005", "RF-SAU-EXERCICIO-006"), "biblioteca-exercicios-historico", { w ->
                 val vm = ExerciseHistoryViewModel(w.exercises)
                 PlanScreen({ ExerciseHistoryRoute(MfpRoute.ExerciseHistory(PULLOVER, GUILHERME), vm) })
@@ -306,6 +344,18 @@ class PlanScreenshotTest(private val v: PlanVariant) {
             PlanCase(listOf("RF-SAU-TREINO-006"), "treinos-plano-plano-semanal", plan(MARINA) { focusDay(2) }, destination = true),
             PlanCase(listOf("RF-SAU-TREINO-006", "RF-SAU-TREINO-010"), "treinos-plano-criar-plano", plan { openCreatePlan(); setPlanName("Empurrar, puxar e pernas") }, destination = true, prepare = ::emptyPlan),
             PlanCase(listOf("RF-SAU-TREINO-016"), "treinos-plano-copiar-de", plan { openCopyFrom() }, destination = true, prepare = ::emptyPlan),
+            // TreinosPlano: new workout, out of the plan and the plans of the family (RF-SAU-TREINO-003, -017, -018).
+            PlanCase(listOf("RF-SAU-TREINO-003"), "treinos-plano-novo-treino", plan { openNewWorkout("Treino") }, destination = true),
+            PlanCase(listOf("RF-SAU-TREINO-003"), "treinos-plano-novo-treino-semanal", plan(MARINA) { openNewWorkout("Treino") }, destination = true),
+            PlanCase(listOf("RF-SAU-TREINO-003"), "treinos-plano-novo-treino-sem-plano", plan { openNewWorkout("Treino") }, destination = true, prepare = ::emptyPlan),
+            PlanCase(listOf("RF-SAU-TREINO-017"), "treinos-plano-tirar-do-plano", plan { openDay(2); askRemoveFromPlan() }, destination = true),
+            PlanCase(listOf("RF-SAU-TREINO-018", "RF-SAU-TREINO-016"), "treinos-plano-acoes-plano", plan { openPlanMenu() }, destination = true),
+            PlanCase(listOf("RF-SAU-TREINO-018"), "treinos-plano-sem-plano", plan(), destination = true, prepare = ::archived),
+            PlanCase(listOf("RF-SAU-TREINO-018"), "treinos-plano-planos", plans(), prepare = ::saved, sizes = listOf(PlanSize.compact, PlanSize.expanded)),
+            PlanCase(listOf("RF-SAU-TREINO-018"), "treinos-plano-arquivar-plano", plans { askArchive() }, prepare = ::saved),
+            PlanCase(listOf("RF-SAU-TREINO-018"), "treinos-plano-escolher-plano", plans { ui -> open(ui.shelf.saved.first { it.id == STRENGTH_PLAN }) }, prepare = ::saved),
+            PlanCase(listOf("RF-SAU-TREINO-018"), "treinos-plano-escolher-plano-outro", plans { ui -> open(ui.shelf.saved.first { it.id == WHOLE_BODY_PLAN }) }, prepare = ::saved),
+            PlanCase(listOf("RF-SAU-TREINO-018"), "treinos-plano-excluir-plano", plans { ui -> open(ui.shelf.saved.first { it.id == STRENGTH_PLAN }); askDelete() }, prepare = ::saved),
         )
 
         @JvmStatic

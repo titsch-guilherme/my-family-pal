@@ -38,6 +38,7 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -87,6 +88,8 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
     var renaming by remember { mutableStateOf(false) }
     var renamingFamily by remember { mutableStateOf(false) }
     var unknownLink by remember { mutableStateOf(false) }
+    val training by viewModel.training.state.collectAsStateWithLifecycle()
+    var editingTraining by rememberSaveable { mutableStateOf(false) }
     val content = (state as? Load.Ready)?.value
     CollectEffects(viewModel.effect, snackbar, onShareUnknown = { unknownLink = true }, messageArg = { content?.member?.displayName.orEmpty() })
     ShowLeftNotice(snackbar)
@@ -149,13 +152,23 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
                 val c = s.value
                 CompositionLocalProvider(LocalWideDetail provides wide) { when {
                     c.member.status == MemberStatus.Pending -> PendingMember(c, viewModel, confirm, onRename = { renaming = true })
-                    c.member.kind == MemberKind.Dependent -> DependentProfile(c, viewModel, confirm, onRename = { renaming = true })
+                    c.member.kind == MemberKind.Dependent -> DependentProfile(c, viewModel, confirm, onRename = { renaming = true }, onTraining = { editingTraining = true })
                     else -> AdultProfile(c, viewModel, confirm, onRename = { renaming = true })
                 } }
             }
         }
     }
     ConfirmHost(confirm, busy)
+    if (editingTraining && content != null) {
+        LaunchedEffect(viewModel) { viewModel.openTraining() }
+        TrainingDefaultsSheet(
+            training,
+            dependentName = content.member.displayName,
+            onSave = { viewModel.training.save(it) { editingTraining = false } },
+            onRetry = viewModel.training::read,
+            onDismiss = { editingTraining = false },
+        )
+    }
     if (renaming && content != null) {
         val pending = content.member.status == MemberStatus.Pending
         val resources = LocalContext.current.resources
@@ -329,10 +342,11 @@ private object DependentGlyphs {
     val food by lazy { mfpStrokeIcon("DepFood", MfpNavGlyphs.FOOD) }
     val health by lazy { mfpStrokeIcon("DepHealth", MfpNavGlyphs.HEALTH) }
     val workout by lazy { mfpStrokeIcon("DepWorkout", "M6.5 6.5 17.5 17.5M4 9l5-5M15 20l5-5M2 11l2-2M13 22l2-2M11 2l-2 2M22 13l-2 2") }
+    val training by lazy { mfpStrokeIcon("DepTraining", "M4 7h10M18 7h2M4 17h2M10 17h10M18 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM10 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0z") }
 }
 
 @Composable
-private fun DependentProfile(c: MemberViewModel.Content, vm: MemberViewModel, confirm: MutableState<Confirm?>, onRename: () -> Unit) {
+private fun DependentProfile(c: MemberViewModel.Content, vm: MemberViewModel, confirm: MutableState<Confirm?>, onRename: () -> Unit, onTraining: () -> Unit) {
     val navigator = LocalMfpNavigator.current
     val m = c.member
     val name = m.displayName
@@ -371,6 +385,8 @@ private fun DependentProfile(c: MemberViewModel.Content, vm: MemberViewModel, co
         if (available.allows(MfpRoute.Goals)) add { MfpListItem(stringResource(R.string.dependent_goals), leading = if (wide) null else ({ MfpListItemIcon(DependentGlyphs.food, module = MfpModule.Alimentacao) }), chevron = true, divided = true, compact = true, onClick = { navigator.navigate(MfpRoute.Goals) }) }
         if (available.allows(MfpRoute.Goals)) add { MfpListItem(stringResource(R.string.dependent_objectives), leading = if (wide) null else ({ MfpListItemIcon(DependentGlyphs.health, module = MfpModule.Saude) }), chevron = true, divided = true, compact = true, onClick = { navigator.navigate(MfpRoute.Goals) }) }
         if (available.allows(MfpRoute.Workouts)) add { MfpListItem(stringResource(R.string.dependent_workouts), leading = if (wide) null else ({ MfpListItemIcon(DependentGlyphs.workout, module = MfpModule.Saude) }), chevron = true, divided = true, compact = true, onClick = { navigator.navigate(MfpRoute.Workouts) }) }
+        // With or without a linked account: who changes them is the guardian (RF-SAU-TREINO-019 C05, DEC-1151).
+        if (available.allows(MfpRoute.Workouts)) add { MfpListItem(stringResource(R.string.preferences_training), leading = if (wide) null else ({ MfpListItemIcon(DependentGlyphs.training, module = MfpModule.Saude) }), chevron = true, divided = true, compact = true, onClick = onTraining) }
     }
     if (controls.isNotEmpty()) MfpCard(Modifier.fillMaxWidth()) {
         MfpCardTitle(stringResource(R.string.dependent_control_title), display = true)

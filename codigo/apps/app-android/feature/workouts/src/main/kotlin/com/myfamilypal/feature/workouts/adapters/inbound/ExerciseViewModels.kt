@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.common.code
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.workouts.application.ExerciseOverview
 import com.myfamilypal.feature.workouts.application.ExerciseProgress
@@ -18,6 +19,9 @@ import com.myfamilypal.feature.workouts.domain.ExerciseQuery
 import com.myfamilypal.feature.workouts.domain.ExerciseSearch
 import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.Muscles
+import com.myfamilypal.feature.workouts.domain.PlanPlacement
+import com.myfamilypal.feature.workouts.domain.TimerMode
+import com.myfamilypal.feature.workouts.domain.VideoLink
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -40,6 +44,8 @@ sealed interface Load<out T> {
 sealed interface HealthEffect {
     data class Navigate(val route: MfpRoute) : HealthEffect
     data object Back : HealthEffect
+    /** The command failed and nothing changed: the screen says so and stays, to try again. */
+    data object NotSaved : HealthEffect
 }
 
 /** Group chips of the library (RF-SAU-EXERCICIO-001): "Todos" plus the prototype's groups. */
@@ -54,11 +60,8 @@ enum class EquipmentChip(val equipment: Set<String>) {
 
 /** How the library was opened: to browse, to pick exercises for a workout, or to swap one (RF-SAU-TREINO-014). */
 enum class LibraryMode { Browse, Pick, Swap;
-    companion object { fun of(value: String) = when (value) { "pick", MODE_PLAN -> Pick; "swap" -> Swap; else -> Browse } }
+    companion object { fun of(value: String) = when (value) { "pick" -> Pick; "swap" -> Swap; else -> Browse } }
 }
-
-/** Library opened by "Criar plano": the chosen exercises make the first workout of a new plan. */
-const val MODE_PLAN = "plan"
 
 data class LibraryUi(
     val data: LibraryData,
@@ -72,10 +75,12 @@ data class LibraryUi(
     val dayNumber: Int? = null,
     val swapping: WorkoutExercise? = null,
     val busy: Boolean = false,
-    val asPlan: Boolean = false,
-    /** "Criar plano": the plan's name and model from the dialog. */
+    /** A new workout: its name and its place in the plan, chosen before the exercises (RF-SAU-TREINO-003 C05 to C07). */
+    val newName: String? = null,
+    val placement: PlanPlacement? = null,
+    /** The new workout is the first one of a new plan with this name (RF-SAU-TREINO-010). */
     val planName: String? = null,
-    val planWeekly: Boolean = false,
+    val failure: SaveFailure? = null,
     /** Swap: the exercise chosen to replace the one of the workout (single choice, "Trocar"). */
     val swapChoice: String? = null,
     /** The "Filtros" sheet is open; each choice in it applies at once (RF-SAU-EXERCICIO-001 C07). */
@@ -116,6 +121,9 @@ data class LibraryUi(
     }
 }
 
+/** Why the new workout was not saved: the place in the plan is gone (saving again keeps it free), or anything else. */
+enum class SaveFailure { Place, Other }
+
 @HiltViewModel
 class ExerciseLibraryViewModel @Inject constructor(private val exercises: ExerciseUseCases, private val workouts: WorkoutUseCases) : ViewModel() {
     private val _state = MutableStateFlow<Load<LibraryUi>>(Load.Loading)
@@ -141,8 +149,8 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
             val previous = (_state.value as? Load.Ready)?.value
             _state.value = Load.Ready(
                 previous?.copy(data = data, workout = workout, dayNumber = day, selected = previous.selected + created, query = if (created.isEmpty()) previous.query else "")
-                    ?: LibraryUi(data, mode, workout = workout, dayNumber = day, swapping = swapping, muscle = if (mode == LibraryMode.Swap) muscleChipOf(swapping) else MuscleChip.All, asPlan = route.mode == MODE_PLAN,
-                        planName = route.planName, planWeekly = route.planWeekly).let { ui -> if (mode == LibraryMode.Swap) ui.copy(swapChoice = ui.rows.firstOrNull()?.id) else ui },
+                    ?: LibraryUi(data, mode, workout = workout, dayNumber = day, swapping = swapping, muscle = if (mode == LibraryMode.Swap) muscleChipOf(swapping) else MuscleChip.All, newName = route.newName,
+                        placement = PlanPlacement.of(route.placement), planName = route.planName).let { ui -> if (mode == LibraryMode.Swap) ui.copy(swapChoice = ui.rows.firstOrNull()?.id) else ui },
             )
         }
     }
@@ -180,20 +188,24 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
 
     /**
      * "Adicionar 2 ao Dia 3": the chosen exercises go to the end of the workout (RF-SAU-EXERCICIO-001 C05). Without a
-     * workout ("Novo treino", "Criar plano"), they make a new one named [newName].
+     * workout ("Novo treino"), they make a new one with the name and the place chosen before; [defaultName] when there is none.
      */
-    fun addSelected(newName: String = "") {
+    fun addSelected(defaultName: String = "") {
         val s = (_state.value as? Load.Ready)?.value ?: return
         val workout = s.workout
         viewModelScope.launch {
-            edit { it.copy(busy = true) }
-            val result = if (workout != null) workouts.addExercises(workout.id, s.selected) else workouts.create(s.data.memberId, newName, s.selected, asPlan = s.asPlan, planName = s.planName ?: newName, weekly = s.planWeekly)
+            edit { it.copy(busy = true, failure = null) }
+            val result = if (workout != null) workouts.addExercises(workout.id, s.selected) else workouts.create(s.data.memberId, s.newName ?: defaultName, s.selected, s.placement, s.planName)
             when (result) {
                 is MfpResult.Success -> {
                     if (workout != null) (result.value as? Workout)?.let(workouts::changedFromLibrary)
                     effects.send(HealthEffect.Back)
                 }
-                is MfpResult.Failure -> edit { it.copy(busy = false) }
+                is MfpResult.Failure -> edit {
+                    // The plan changed meanwhile: the place goes away and the next save keeps the workout free.
+                    if (result.error.code in WorkoutUseCases.PLACE_REFUSED) it.copy(busy = false, failure = SaveFailure.Place, placement = null)
+                    else it.copy(busy = false, failure = SaveFailure.Other)
+                }
             }
         }
     }
@@ -217,6 +229,9 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
 
 // ------------------------------------------------------------------------------------------------ Detail
 
+/** The sheet "Vídeo de execução" (RF-SAU-EXERCICIO-007): [invalid] and [failed] go away when the link changes. */
+data class VideoSheetUi(val link: String = "", val invalid: Boolean = false, val failed: Boolean = false)
+
 @HiltViewModel
 class ExerciseDetailViewModel @Inject constructor(private val exercises: ExerciseUseCases, private val workouts: WorkoutUseCases) : ViewModel() {
     private val _state = MutableStateFlow<Load<ExerciseOverview>>(Load.Loading)
@@ -225,6 +240,13 @@ class ExerciseDetailViewModel @Inject constructor(private val exercises: Exercis
     val effect = effects.receiveAsFlow()
     /** Workouts that would lose the exercise (delete dialog), or null when the dialog is closed. */
     val deleting = MutableStateFlow<Int?>(null)
+    /** The sheet that adds or changes the family's video, or null when it is closed. */
+    val videoSheet = MutableStateFlow<VideoSheetUi?>(null)
+    /** The video is being saved or taken away. */
+    val videoBusy = MutableStateFlow(false)
+    private val videoFailures = Channel<Unit>(Channel.BUFFERED)
+    /** Taking the video away failed: with no sheet open, the screen says it in a snackbar. */
+    val videoFailed = videoFailures.receiveAsFlow()
     private val countFailures = Channel<Unit>(Channel.BUFFERED)
     /** The workouts could not be counted: the dialog stays closed, since "em nenhum treino" would be a guess (DIV-2019). */
     val countFailed = countFailures.receiveAsFlow()
@@ -266,13 +288,43 @@ class ExerciseDetailViewModel @Inject constructor(private val exercises: Exercis
         }
     }
 
+    fun editVideo() { if (ready?.video?.canChange == true && !videoBusy.value) videoSheet.value = VideoSheetUi() }
+
+    fun closeVideo() { videoSheet.value = null }
+
+    fun typeVideoLink(link: String) = videoSheet.update { it?.copy(link = link, invalid = false, failed = false) }
+
+    /** "Salvar": a link that is not of YouTube stays in the field with the error, and nothing is sent (C03). */
+    fun saveVideo() {
+        val sheet = videoSheet.value ?: return
+        if (VideoLink.normalize(sheet.link) == null) { videoSheet.value = sheet.copy(invalid = true, failed = false); return }
+        changeVideo(sheet.link) { ok -> videoSheet.update { if (ok) null else it?.copy(failed = true) } }
+    }
+
+    fun removeVideo() = changeVideo(null) { ok -> if (!ok) videoFailures.trySend(Unit) }
+
+    private fun changeVideo(link: String?, done: (Boolean) -> Unit) {
+        val id = ready?.exercise?.id ?: return
+        if (videoBusy.value) return
+        videoBusy.value = true
+        viewModelScope.launch {
+            val r = exercises.setVideo(id, link)
+            if (r is MfpResult.Success) _state.update { s ->
+                // The same link again changes nothing in the service: who added it and when stay.
+                if (s !is Load.Ready || (link != null && s.value.video?.video?.url == r.value?.video?.url)) s else Load.Ready(s.value.copy(video = r.value))
+            }
+            videoBusy.value = false
+            done(r is MfpResult.Success)
+        }
+    }
+
     /** "Adicionar ao treino": to the member's next workout of the plan (or the first workout), then back. */
     fun addToWorkout() {
         val exercise = ready?.exercise ?: return
         viewModelScope.launch {
             val overview = (workouts.overview(memberId) as? MfpResult.Success)?.value ?: return@launch
             val target = overview.nextDay?.workout ?: overview.workouts.firstOrNull() ?: return@launch
-            if (workouts.addExercises(target.id, listOf(exercise.id)) is MfpResult.Success) effects.send(HealthEffect.Back)
+            effects.send(if (workouts.addExercises(target.id, listOf(exercise.id)) is MfpResult.Success) HealthEffect.Back else HealthEffect.NotSaved)
         }
     }
 }
@@ -307,6 +359,8 @@ data class ExerciseForm(
     val primaries: List<String> = emptyList(),
     val equipment: String = Equipment.OTHER,
     val logType: LogType = LogType.WeightReps,
+    /** How the time counts; only for [LogType.Duration]. */
+    val timerMode: TimerMode? = null,
     val secondary: List<String> = emptyList(),
     val allMuscles: Boolean = false,
     val editingId: String? = null,
@@ -354,11 +408,11 @@ class ExerciseCreateViewModel @Inject constructor(private val exercises: Exercis
                 source == null -> base.copy(suggested = frequent.take(SUGGESTED))
                 source.origin == ExerciseOrigin.Family -> base.copy(
                     name = source.name, primaries = source.primaryMuscles.take(ExerciseSearch.PRIMARY_MAX), secondary = source.secondaryMuscles, equipment = source.equipment,
-                    logType = source.logType, editingId = source.id, suggested = (source.primaryMuscles + frequent).distinct().take(SUGGESTED),
+                    logType = source.logType, timerMode = source.timer, editingId = source.id, suggested = (source.primaryMuscles + frequent).distinct().take(SUGGESTED),
                 )
                 else -> exercises.duplicateDraft(source).let { d ->
                     base.copy(name = d.name, primaries = d.primaryMuscles.take(ExerciseSearch.PRIMARY_MAX), secondary = d.primaryMuscles.drop(ExerciseSearch.PRIMARY_MAX) + d.secondaryMuscles, equipment = d.equipment,
-                        logType = d.logType, duplicatedFrom = source.id, suggested = (d.primaryMuscles + frequent).distinct().take(SUGGESTED))
+                        logType = d.logType, timerMode = TimerMode.of(d.logType, d.timerMode), duplicatedFrom = source.id, suggested = (d.primaryMuscles + frequent).distinct().take(SUGGESTED))
                 }
             }
         }
@@ -375,12 +429,13 @@ class ExerciseCreateViewModel @Inject constructor(private val exercises: Exercis
     }
     fun showAllMuscles() = _state.update { it.copy(allMuscles = true) }
     fun setEquipment(id: String) = _state.update { it.copy(equipment = id) }
-    fun setLogType(t: LogType) = _state.update { it.copy(logType = t) }
+    /** "Como registrar"; an exercise by time says how the clock counts (RF-SAU-EXERCICIO-003 C05). */
+    fun setLogType(t: LogType, mode: TimerMode? = null) = _state.update { it.copy(logType = t, timerMode = TimerMode.of(t, mode)) }
 
     /** "Salvar e adicionar": creates (or saves) the family exercise; the library that opened the form picks it. */
     fun save() {
         val f = _state.value
-        val draft = ExerciseDraft(f.name, f.primaries, f.secondary.filter { it !in f.primaries }, f.equipment, f.logType, f.duplicatedFrom)
+        val draft = ExerciseDraft(f.name, f.primaries, f.secondary.filter { it !in f.primaries }, f.equipment, f.logType, f.duplicatedFrom, f.timerMode)
         if (!ExerciseSearch.validate(draft)) { _state.update { it.copy(invalid = true) }; return }
         viewModelScope.launch {
             _state.update { it.copy(busy = true) }

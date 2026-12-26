@@ -76,6 +76,8 @@ class ProgressViewModel @Inject constructor(useCases: HealthUseCases) : HealthVi
     private val _justRecorded = MutableStateFlow<String?>(null)
     val justRecorded: StateFlow<String?> = _justRecorded.asStateFlow()
 
+    override val asked: String? get() = memberParam
+
     fun startGoal(goalId: String, memberId: String?) {
         if (started) return
         started = true
@@ -92,14 +94,16 @@ class ProgressViewModel @Inject constructor(useCases: HealthUseCases) : HealthVi
         refresh()
     }
 
+    override suspend fun read() = useCases.snapshot(goalId)
+
     fun goal(s: HealthSnapshot): Goal? = goalId?.let { s.goal(it) }
 
     fun metric(s: HealthSnapshot): Metric = goal(s)?.metric ?: CatalogMetric(measureId ?: GoalsViewModel.WEIGHT)
 
     fun member(s: HealthSnapshot): HealthMember = s.member(goal(s)?.memberId ?: memberParam ?: s.viewerId) ?: s.viewer
 
-    /** Every entry of the member's measure, newest first (RN-SAU-PROGRESSO-005). */
-    fun history(s: HealthSnapshot): List<ProgressEntry> = s.history(member(s).id, metric(s))
+    /** Every entry of the goal, or of the member's measure, newest first (RN-SAU-PROGRESSO-005). */
+    fun history(s: HealthSnapshot): List<ProgressEntry> = goal(s)?.let(s::history) ?: s.history(member(s).id, metric(s))
 
     /** Entries of the chart period, oldest first; at least the latest one, so a lone old entry still shows a point. */
     fun chartEntries(s: HealthSnapshot): List<ProgressEntry> {
@@ -263,6 +267,9 @@ class MeasurementsViewModel @Inject constructor(useCases: HealthUseCases) : Heal
     val memberId: StateFlow<String?> = _memberId.asStateFlow()
     private var started = false
 
+    override val asked: String? get() = _memberId.value
+    override val hasSelector: Boolean get() = true
+
     fun start(memberId: String?) {
         // Back on the screen (from an assessment, a goal or another section): read again, what changed there shows here.
         if (started) return refresh()
@@ -270,13 +277,18 @@ class MeasurementsViewModel @Inject constructor(useCases: HealthUseCases) : Heal
         // RN-APP-NAV-008: the member chosen in another section of Saúde is the one shown here.
         if (memberId != null) MfpDestinationMember.select(memberId)
         _memberId.value = memberId ?: MfpDestinationMember.selected.value
-        viewModelScope.launch { MfpDestinationMember.selected.collect { id -> if (id != null) _memberId.value = id } }
+        viewModelScope.launch { MfpDestinationMember.selected.collect { id -> if (id != null && id != _memberId.value) show(id) } }
         refresh()
     }
 
     fun selectMember(id: String) {
         MfpDestinationMember.select(id)
+        show(id)
+    }
+
+    private fun show(id: String) {
         _memberId.value = id
+        readAgainIfUnknown()
     }
 
     fun member(s: HealthSnapshot): HealthMember = s.member(_memberId.value ?: s.viewerId) ?: s.viewer

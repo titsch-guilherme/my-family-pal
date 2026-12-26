@@ -38,6 +38,23 @@ class RfSauProgresso002ScreenTest {
     }
 
     @Test
+    fun `(RF-SAU-PROGRESSO-002) C02 Lista - the team of the product as the author`() {
+        val app = HealthScreens(compose, World { entries.replaceAll { if (it.authorId == "marina") it.copy(authorId = "Equipe My Family Pal") else it } })
+        app.goal("g-weight")
+        app.tap("Ver os 10 registros")
+        app.sees("1 dez · registrado por Equipe My Family Pal")
+    }
+
+    @Test
+    fun `(RF-SAU-PROGRESSO-002) C02 Lista - no author when who recorded is no longer in the family`() {
+        val app = HealthScreens(compose, World { entries.replaceAll { if (it.authorId == "marina") it.copy(authorId = "01JEYQ8Z3N4T5V6W7X8Y9ZABCD") else it } })
+        app.goal("g-weight")
+        app.tap("Ver os 10 registros")
+        app.sees("1 dez")
+        app.doesNotSee("1 dez · registrado por ", "01JEYQ8Z3N4T5V6W7X8Y9ZABCD")
+    }
+
+    @Test
     fun `(RF-SAU-PROGRESSO-002) C03 Poucos dados - one point and the hint`() {
         val app = HealthScreens(compose, World { entries.removeAll { it.metric == FakeState.WEIGHT && it.id != "e-weight-start" } })
         app.goal("g-weight")

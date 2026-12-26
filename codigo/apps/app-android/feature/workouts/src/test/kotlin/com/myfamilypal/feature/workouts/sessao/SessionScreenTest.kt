@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.workouts.sessao
 
+import com.myfamilypal.feature.workouts.domain.ExerciseVideo
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsFocused
@@ -452,6 +453,17 @@ class SessionScreenTest {
         assertEquals(MfpRoute.ExerciseDetail(x.current.exercises[pullover].item.exerciseId, GUILHERME), x.navigated.single())
         assertNotNull(x.current.rest, "the clocks go on")
         assertEquals(1, x.current.exercises[pullover].pendingSet, "\"voltar\" falls on the same set")
+    }
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-007) C06 Na execução`() {
+        x.w.store.videos[PULLOVER] = ExerciseVideo("https://youtu.be/abc123XYZ_0", GUILHERME, LocalDate.of(2026, 12, 7))
+        openedPullover()
+        x.tap("Registrar série")
+        x.tap(name)
+        x.followToDetail()
+        x.sees("Vídeo da família", "Ver vídeo")
+        assertNotNull(x.current.rest, "the clocks go on")
     }
 
     // ------------------------------------------------------------------------------------ RF-SAU-EXECUCAO-006

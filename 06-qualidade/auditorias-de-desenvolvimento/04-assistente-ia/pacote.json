@@ -325,17 +325,17 @@
     "TEXTO:targets.remove": "de0030fb7daf8024",
     "TEXTO:targets.removeTitle": "5a7cde309398269f",
     "TEXTO:workouts.activeWorkoutPlan": "1acbce81509b1ce4",
-    "TEXTO:workouts.archive": "278ca766feb4e9b4",
-    "TEXTO:workouts.archiveTitle": "c1b131a7d3c75338",
+    "TEXTO:workouts.archive": "7f8c7a65922d726c",
+    "TEXTO:workouts.archiveTitle": "2d407d0e5527a38e",
     "TEXTO:workouts.copy": "b9dcfeec296ec950",
     "TEXTO:workouts.copyTitle": "918f928271a37636",
-    "TEXTO:workouts.createWorkoutPlan": "15a30d12db9a8e34",
+    "TEXTO:workouts.createWorkoutPlan": "32ed431544358bbd",
     "TEXTO:workouts.editTitle": "3faa1835affb598b",
     "TEXTO:workouts.logDoneTitle": "eab6daec100d460c",
     "TEXTO:workouts.newWorkout": "37b8e8d1af6cb392",
-    "TEXTO:workouts.removeFromPlan": "fa34dcae934ec119",
-    "TEXTO:workouts.removeFromPlanTitle": "27a929296fb34f5a",
-    "TEXTO:workouts.useThisPlan": "b31211e381d61575",
+    "TEXTO:workouts.removeFromPlan": "4d073b1652338e31",
+    "TEXTO:workouts.removeFromPlanTitle": "e4064ef0505eb2ce",
+    "TEXTO:workouts.useThisPlan": "2afb252af337cf29",
     "TEXTO:exercises.metric1rm": "289a0c26839c0828",
     "TEXTO:exercises.metricHeaviest": "d9a1ddb8dc4df942",
     "TEXTO:exercises.recordMostReps": "022240fc605675c7",
@@ -2133,6 +2133,60 @@
       "sha": "671c8f345",
       "de": "09e17f8b95ded0c2",
       "para": "9b6bc60c4c4376ec"
+    },
+    {
+      "item": "TEXTO:workouts.archive",
+      "classe": "mecanica",
+      "ref": "DIV-2091",
+      "em": "2026-12-26T03:17:16",
+      "sha": "9ff8eae78e",
+      "de": "278ca766feb4e9b4",
+      "para": "7f8c7a65922d726c"
+    },
+    {
+      "item": "TEXTO:workouts.archiveTitle",
+      "classe": "mecanica",
+      "ref": "DIV-2091",
+      "em": "2026-12-26T03:17:18",
+      "sha": "9ff8eae78e",
+      "de": "c1b131a7d3c75338",
+      "para": "2d407d0e5527a38e"
+    },
+    {
+      "item": "TEXTO:workouts.createWorkoutPlan",
+      "classe": "mecanica",
+      "ref": "DIV-2091",
+      "em": "2026-12-26T03:17:20",
+      "sha": "9ff8eae78e",
+      "de": "15a30d12db9a8e34",
+      "para": "32ed431544358bbd"
+    },
+    {
+      "item": "TEXTO:workouts.removeFromPlan",
+      "classe": "mecanica",
+      "ref": "DIV-2091",
+      "em": "2026-12-26T03:17:22",
+      "sha": "9ff8eae78e",
+      "de": "fa34dcae934ec119",
+      "para": "4d073b1652338e31"
+    },
+    {
+      "item": "TEXTO:workouts.removeFromPlanTitle",
+      "classe": "mecanica",
+      "ref": "DIV-2091",
+      "em": "2026-12-26T03:17:23",
+      "sha": "9ff8eae78e",
+      "de": "27a929296fb34f5a",
+      "para": "e4064ef0505eb2ce"
+    },
+    {
+      "item": "TEXTO:workouts.useThisPlan",
+      "classe": "mecanica",
+      "ref": "DIV-2091",
+      "em": "2026-12-26T03:17:25",
+      "sha": "9ff8eae78e",
+      "de": "b31211e381d61575",
+      "para": "2afb252af337cf29"
     }
   ]
 }

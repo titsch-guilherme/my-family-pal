@@ -8,6 +8,7 @@ import com.myfamilypal.feature.workouts.domain.session.CompletedSession
 import com.myfamilypal.feature.workouts.domain.session.SaveReceipt
 import com.myfamilypal.feature.workouts.domain.session.SessionArchive
 import com.myfamilypal.feature.workouts.domain.session.SessionOrigin
+import com.myfamilypal.feature.workouts.domain.session.SessionRules
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.Json
@@ -172,6 +173,8 @@ class HttpSessionArchive(
                                 // Which exercise of the workout it is behind today, instead of the order telling it (DIV-166).
                                 if (e.origin == SessionOrigin.Added) put("replacesExerciseId", kotlinx.serialization.json.JsonNull)
                                 else e.swappedFromId?.let { put("replacesExerciseId", it) }
+                                // It gave its place to a later one and stays only with its sets done (RN-SAU-EXECUCAO-006).
+                                if (SessionRules.replaced(s.exercises, i)) put("replaced", true)
                             }
                         },
                     ),

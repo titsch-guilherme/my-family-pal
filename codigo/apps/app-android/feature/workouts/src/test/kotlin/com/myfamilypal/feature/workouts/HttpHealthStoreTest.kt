@@ -15,14 +15,21 @@ import com.myfamilypal.feature.workouts.domain.CopyScope
 import com.myfamilypal.feature.workouts.domain.Equipment
 import com.myfamilypal.feature.workouts.domain.ExerciseCatalog
 import com.myfamilypal.feature.workouts.domain.ExerciseDraft
+import com.myfamilypal.feature.workouts.domain.FreeWorkout
+import com.myfamilypal.feature.workouts.domain.ExerciseVideo
 import com.myfamilypal.feature.workouts.domain.HealthAccess
 import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.PlanModel
+import com.myfamilypal.feature.workouts.domain.PlanPlacement
+import com.myfamilypal.feature.workouts.domain.PlanSlot
 import com.myfamilypal.feature.workouts.domain.QuickLog
 import com.myfamilypal.feature.workouts.domain.SetTarget
+import com.myfamilypal.feature.workouts.domain.TimerMode
+import com.myfamilypal.feature.workouts.domain.TrainingDefaults
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.WorkoutPlan
+import com.myfamilypal.feature.workouts.domain.Workouts
 import com.myfamilypal.feature.workouts.domain.session.CompletedSession
 import com.myfamilypal.feature.workouts.domain.session.SessionExercise
 import com.myfamilypal.feature.workouts.domain.session.SessionOrigin
@@ -86,7 +93,7 @@ class HttpHealthStoreTest {
     private val workout = """{"workoutId":"w-1","memberId":"m-mar","name":"Pull 1","estimatedMinutes":40,"estimatedMinutesSource":"calculated",
         "exercises":[{"exerciseId":"pull-up","sets":[{"reps":8},{"reps":8}],"restSeconds":90,"supersetGroup":null,"exerciseName":"Barra fixa","logType":"reps","equipment":"bodyweight"}],
         "copiedFrom":null,"updatedAt":"2026-12-01T10:00:00Z"}"""
-    private val plan = """{"active":{"planId":"p-1","name":"Ciclo","model":"cycle","cycle":[{"workoutId":"w-1"},{"workoutId":null}]},
+    private var plan = """{"active":{"planId":"p-1","name":"Ciclo","model":"cycle","cycle":[{"workoutId":"w-1"},{"workoutId":null}]},
         "next":{"position":1,"weekday":null,"workoutId":"w-1","workoutName":"Pull 1","restSuggestedBefore":0},"inactivePlans":[]}"""
 
     private fun engine() = MockEngine { request ->
@@ -113,9 +120,14 @@ class HttpHealthStoreTest {
                 else """{"items":[{"exerciseId":"fam-1","origin":"family","name":"Remada no banco","primaryMuscles":["back"],"equipment":"dumbbell_single","logType":"weight_reps"}],"nextToken":null}""",
                 HttpStatusCode.OK, json,
             )
-            name == "GetExercise" -> respond("""{"exerciseId":"fam-1","origin":"family","name":"Remada no banco","primaryMuscles":["back"],"secondaryMuscles":["biceps"],"equipment":"dumbbell_single","logType":"weight_reps","status":"active","createdBy":"m-gui"}""", HttpStatusCode.OK, json)
+            name == "GetExercise" && q["exerciseId"] == "fam-2" -> respond("""{"exerciseId":"fam-2","origin":"family","name":"Remo na garagem","primaryMuscles":[],"secondaryMuscles":[],"equipment":"machine","logType":"duration","timerMode":"stopwatch","status":"active","createdBy":"m-gui"}""", HttpStatusCode.OK, json)
+            name == "GetExercise" -> respond("""{"exerciseId":"fam-1","origin":"family","name":"Remada no banco","primaryMuscles":["back"],"secondaryMuscles":["biceps"],"equipment":"dumbbell_single","logType":"weight_reps","status":"active","createdBy":"m-gui","video":{"url":"https://youtu.be/abc123XYZ_0","addedBy":"m-mar","addedAt":"2026-12-08T01:30:00Z"}}""", HttpStatusCode.OK, json)
             name == "ListWorkouts" -> respond(if (q["memberId"] == "m-mar") """{"items":[{"workoutId":"w-1","name":"Pull 1","exerciseCount":1,"estimatedMinutes":40,"lastSessionAt":"2026-12-05T18:00:00Z","inActivePlan":true}],"nextToken":null}""" else """{"items":[],"nextToken":null}""", HttpStatusCode.OK, json)
             name == "GetWorkout" && q["workoutId"] == "w-1" -> respond(workout, HttpStatusCode.OK, json)
+            name == "ListWorkoutPlans" -> respond("""{"active":null,"saved":[{"planId":"p-9","memberId":"m-gui","name":"Corpo todo","model":"weekly","days":7,"workouts":1,"rests":6,
+                "updatedAt":"2026-11-02T01:00:00Z","positions":[{"weekday":"mon","workoutId":"w-5","workoutName":"Corpo todo A","exerciseCount":6},{"weekday":"tue","workoutId":null}]}],
+                "freeWorkouts":[{"workoutId":"w-1","name":"Pull 1","exerciseCount":1,"estimatedMinutes":40,"lastSessionAt":null}]}""", HttpStatusCode.OK, json)
+            name == "GetTrainingDefaults" -> respond("""{"sets":4,"reps":10,"durationSeconds":45,"restSeconds":120,"updatedAt":null}""", HttpStatusCode.OK, json)
             name == "GetWorkoutPlan" -> respond(plan, HttpStatusCode.OK, json)
             name == "GetExerciseHistory" -> respond("""{"items":[{"sessionId":"s-1","performedAt":"2026-12-06T01:30:00Z","sets":[{"setIndex":1,"reps":6},{"setIndex":0,"reps":8}],"estimatedOneRepMaxKg":null,"volumeKg":0}],"nextToken":null}""", HttpStatusCode.OK, json)
             else -> respond("""{"title":"Not found","status":404}""", HttpStatusCode.NotFound, headersOf(HttpHeaders.ContentType, "application/problem+json"))
@@ -168,6 +180,19 @@ class HttpHealthStoreTest {
     }
 
     @Test
+    fun `(RF-SAU-EXERCICIO-007) the family video is read from the service and changed by its contract`() = runTest {
+        val e = store.exercises
+        assertEquals(ExerciseVideo("https://youtu.be/abc123XYZ_0", "m-mar", LocalDate.of(2026, 12, 7)), e.video("fam-1").ok(), "the day is the one of the person's time zone")
+        val url = "https://youtu.be/zzz123XYZ_9"
+        assertEquals(ExerciseVideo(url, "m-mar", LocalDate.of(2026, 12, 8)), e.setVideo("fam-1", url).ok(), "added by whoever is signed in")
+        assertValid("SetExerciseVideo")
+        assertEquals(JsonPrimitive(url), command("SetExerciseVideo").body!!.jsonObject["url"])
+        assertNull(e.setVideo("fam-1", null).ok())
+        assertValid("SetExerciseVideo")
+        assertEquals(JsonNull, command("SetExerciseVideo").body!!.jsonObject["url"])
+    }
+
+    @Test
     fun `B1 workout and plan commands follow their contracts`() = runTest {
         val r = store.workoutRepository
         // A workout made on the device: CreateWorkout, with the device id as the idempotency key.
@@ -198,6 +223,65 @@ class HttpHealthStoreTest {
         assertNotEquals("s-quick", command("LogWorkoutSession").request.headers[MfpHeaders.IDEMPOTENCY_KEY])
         r.logDone(QuickLog("s-quick-2", "m-mar", "w-1", Instant.parse("2026-12-08T11:14:00Z"), null)).ok()
         assertValid("LogWorkoutSession")
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-008) C01 the plan says who built it - a member, the team, or nobody`() = runTest {
+        val base = plan
+        suspend fun builtBy(author: String): String? {
+            plan = base.replace(""""model":"cycle",""", """"model":"cycle","createdBy":"$author",""")
+            return store.workoutRepository.activePlan("m-mar").ok()!!.builtBy
+        }
+        assertEquals("Guilherme", builtBy("m-gui"))
+        assertEquals("Equipe My Family Pal", builtBy("Equipe My Family Pal"))
+        assertNull(builtBy("m-mar"), "their own plan")
+        assertNull(builtBy("m-gone"), "no longer in the family: only the id is known")
+        assertNull(store.also { plan = base }.workoutRepository.activePlan("m-mar").ok()!!.builtBy, "a service that does not say it yet")
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-003) C06 C07 the new workout takes its place in the plan, or none`() = runTest {
+        val r = store.workoutRepository
+        val workout = Workout("device-2", "m-mar", "Treino D", listOf(item("push-up")))
+        fun placement() = command("CreateWorkout").body!!.jsonObject["placement"]?.toString()
+        assertEquals("agg-1", r.create(workout, PlanPlacement.CycleEnd).ok().id)
+        assertValid("CreateWorkout")
+        assertEquals("""{"cycle":"end"}""", placement())
+        assertEquals("device-2", command("CreateWorkout").request.headers[MfpHeaders.IDEMPOTENCY_KEY])
+        r.create(workout, PlanPlacement.Weekday(DayOfWeek.TUESDAY)).ok()
+        assertValid("CreateWorkout")
+        assertEquals("""{"weekday":"tue"}""", placement())
+        r.create(workout, null).ok()
+        assertValid("CreateWorkout")
+        assertNull(placement(), "a free workout")
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-017) (RF-SAU-TREINO-018) the plan commands follow their contracts`() = runTest {
+        val r = store.workoutRepository
+        r.removeFromPlan(r.activePlan("m-mar").ok()!!, 0).ok()
+        assertValid("RemoveWorkoutFromPlan")
+        assertEquals(JsonPrimitive(0), command("RemoveWorkoutFromPlan").body!!.jsonObject["position"])
+        r.removeFromPlan(WorkoutPlan("p-2", "m-mar", "Semana", PlanModel.Weekly, weekly = mapOf(DayOfWeek.MONDAY to "w-1", DayOfWeek.WEDNESDAY to "w-2")), 2).ok()
+        assertValid("RemoveWorkoutFromPlan")
+        assertEquals(JsonPrimitive("wed"), command("RemoveWorkoutFromPlan").body!!.jsonObject["weekday"])
+        r.archivePlan("p-1").ok()
+        assertValid("ArchiveWorkoutPlan")
+        r.choosePlan("m-mar", "p-1").ok()
+        assertValid("ChooseWorkoutPlan")
+        r.deletePlan("p-1").ok()
+        assertValid("DeleteWorkoutPlan")
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-018) C01 the plans of the family are read with their days`() = runTest {
+        val shelf = store.workoutRepository.shelf("m-mar").ok()
+        assertNull(shelf.active)
+        val saved = shelf.saved.single()
+        assertEquals(PlanModel.Weekly, saved.model)
+        assertEquals(LocalDate.of(2026, 11, 1), saved.updatedOn, "the day in the member's time zone")
+        assertEquals(listOf(PlanSlot(DayOfWeek.MONDAY, "Corpo todo A", 6), PlanSlot(DayOfWeek.TUESDAY, null)), saved.slots)
+        assertEquals(listOf(FreeWorkout("w-1", "Pull 1", 1, 40, null)), shelf.free)
     }
 
     @Test
@@ -327,6 +411,18 @@ class HttpHealthStoreTest {
     }
 
     @Test
+    fun `(RF-SAU-EXECUCAO-005) C09 the Finish says which exercise gave its place to another with its sets done`() {
+        val e = fixtureSession.exercises.first()
+        val taker = e.copy(item = item("plank"), placeId = e.place, origin = SessionOrigin.Swapped, swappedFromId = e.item.exerciseId)
+        val session = fixtureSession.copy(exercises = listOf(e, taker))
+        val (old, new) = HttpSessionArchive.body(session)["exercises"]!!.jsonArray.map { it.jsonObject }
+        assertEquals(JsonPrimitive(true), old["replaced"])
+        assertFalse("replaced" in new)
+        assertEquals(JsonPrimitive(e.item.exerciseId), new["replacesExerciseId"])
+        assertTrue(ContractSchemas.commandErrors("health", "FinishWorkoutSession", HttpSessionArchive.body("f-1", session)).isEmpty())
+    }
+
+    @Test
     fun `cr01 SAU-005 the options of the summary go in the Finish itself`() = runTest {
         val archive = HttpSessionArchive(store, cache) { user }
         val options = com.myfamilypal.feature.workouts.domain.session.SaveOptions(updateWorkout = true, useTodayLoads = true)
@@ -452,5 +548,22 @@ class HttpHealthStoreTest {
             val params = c.request.url.parameters.names().associateWith { c.request.url.parameters[it]!! }
             assertEquals(emptyList(), ContractSchemas.queryParamErrors("health", c.name, params), "${c.name} $params")
         }
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-019) C04 the defaults are asked for the owner of the workout, as GetTrainingDefaults v1 wants`() = runTest {
+        assertEquals(TrainingDefaults(sets = 4, reps = 10, durationSeconds = 45, restSeconds = 120), store.workoutRepository.trainingDefaults("m-mar").ok())
+        val params = calls.last { it.name == "GetTrainingDefaults" }.request.url.parameters.entries().associate { it.key to it.value.first() }
+        assertEquals("m-mar", params["memberId"])
+        assertTrue(ContractSchemas.queryParamErrors("health", "GetTrainingDefaults", params).isEmpty())
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-019) C08 a family exercise with the stopwatch enters with 1 x 20 min and the rest of the defaults`() = runTest {
+        val exercise = store.exercises.get("fam-2").ok()
+        val added = Workouts.newExercise("x", exercise, store.workoutRepository.trainingDefaults("m-mar").ok())
+        assertEquals(TimerMode.Stopwatch, added.timer)
+        assertEquals(listOf(SetTarget(durationSeconds = 1200)), added.sets)
+        assertEquals(120, added.restSeconds)
     }
 }
