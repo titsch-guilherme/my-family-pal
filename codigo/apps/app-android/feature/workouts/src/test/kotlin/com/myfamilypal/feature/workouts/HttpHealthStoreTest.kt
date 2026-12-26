@@ -24,10 +24,12 @@ import com.myfamilypal.feature.workouts.domain.PlanPlacement
 import com.myfamilypal.feature.workouts.domain.PlanSlot
 import com.myfamilypal.feature.workouts.domain.QuickLog
 import com.myfamilypal.feature.workouts.domain.SetTarget
+import com.myfamilypal.feature.workouts.domain.TimerMode
 import com.myfamilypal.feature.workouts.domain.TrainingDefaults
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.WorkoutPlan
+import com.myfamilypal.feature.workouts.domain.Workouts
 import com.myfamilypal.feature.workouts.domain.session.CompletedSession
 import com.myfamilypal.feature.workouts.domain.session.SessionExercise
 import com.myfamilypal.feature.workouts.domain.session.SessionSet
@@ -117,6 +119,7 @@ class HttpHealthStoreTest {
                 else """{"items":[{"exerciseId":"fam-1","origin":"family","name":"Remada no banco","primaryMuscles":["back"],"equipment":"dumbbell_single","logType":"weight_reps"}],"nextToken":null}""",
                 HttpStatusCode.OK, json,
             )
+            name == "GetExercise" && q["exerciseId"] == "fam-2" -> respond("""{"exerciseId":"fam-2","origin":"family","name":"Remo na garagem","primaryMuscles":[],"secondaryMuscles":[],"equipment":"machine","logType":"duration","timerMode":"stopwatch","status":"active","createdBy":"m-gui"}""", HttpStatusCode.OK, json)
             name == "GetExercise" -> respond("""{"exerciseId":"fam-1","origin":"family","name":"Remada no banco","primaryMuscles":["back"],"secondaryMuscles":["biceps"],"equipment":"dumbbell_single","logType":"weight_reps","status":"active","createdBy":"m-gui","video":{"url":"https://youtu.be/abc123XYZ_0","addedBy":"m-mar","addedAt":"2026-12-08T01:30:00Z"}}""", HttpStatusCode.OK, json)
             name == "ListWorkouts" -> respond(if (q["memberId"] == "m-mar") """{"items":[{"workoutId":"w-1","name":"Pull 1","exerciseCount":1,"estimatedMinutes":40,"lastSessionAt":"2026-12-05T18:00:00Z","inActivePlan":true}],"nextToken":null}""" else """{"items":[],"nextToken":null}""", HttpStatusCode.OK, json)
             name == "GetWorkout" && q["workoutId"] == "w-1" -> respond(workout, HttpStatusCode.OK, json)
@@ -527,5 +530,14 @@ class HttpHealthStoreTest {
         val params = calls.last { it.name == "GetTrainingDefaults" }.request.url.parameters.entries().associate { it.key to it.value.first() }
         assertEquals("m-mar", params["memberId"])
         assertTrue(ContractSchemas.queryParamErrors("health", "GetTrainingDefaults", params).isEmpty())
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-019) C08 a family exercise with the stopwatch enters with 1 x 20 min and the rest of the defaults`() = runTest {
+        val exercise = store.exercises.get("fam-2").ok()
+        val added = Workouts.newExercise("x", exercise, store.workoutRepository.trainingDefaults("m-mar").ok())
+        assertEquals(TimerMode.Stopwatch, added.timer)
+        assertEquals(listOf(SetTarget(durationSeconds = 1200)), added.sets)
+        assertEquals(120, added.restSeconds)
     }
 }

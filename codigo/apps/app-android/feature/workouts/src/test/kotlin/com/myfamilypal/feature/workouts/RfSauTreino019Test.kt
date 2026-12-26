@@ -39,7 +39,7 @@ class RfSauTreino019Test {
             assertEquals(120, e.restSeconds, id)
             assertEquals(TimerMode.Stopwatch, e.timer, id)
         }
-        // A family exercise by duration has no mode yet and counts as a countdown.
+        // A family exercise by duration without the mode, saved before it existed, counts as a countdown.
         val family = catalog.getValue("plank").copy(id = "fam-1", origin = ExerciseOrigin.Family, logType = LogType.Duration)
         assertEquals(4, Workouts.newExercise("x", family, mine).sets.size)
     }
