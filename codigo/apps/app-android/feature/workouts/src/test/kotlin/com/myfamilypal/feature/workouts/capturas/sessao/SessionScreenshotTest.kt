@@ -45,6 +45,11 @@ import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULLOVER
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.THEO
 import com.myfamilypal.feature.workouts.adapters.outbound.session.AndroidRestAlerts
+import com.myfamilypal.feature.workouts.adapters.inbound.session.SavedSummaryScreen
+import com.myfamilypal.feature.workouts.adapters.inbound.session.SavedSummaryViewModel
+import com.myfamilypal.feature.workouts.application.session.SavedSessionUseCases
+import com.myfamilypal.feature.workouts.domain.session.SavedSession
+import com.myfamilypal.feature.workouts.fake.FakeSavedSessions
 import com.myfamilypal.feature.workouts.fake.SessionSeed
 import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
 import com.myfamilypal.feature.workouts.sessao.SessionWorld
@@ -219,6 +224,14 @@ class SessionScreenshotTest(private val v: SessionVariant) {
             val vm = WorkoutSummaryViewModel(w.sessions)
             vm.open(s, dialog)
             SessionScreen({ WorkoutSummaryScreen(vm, leaveAfterSave = false) }, { vm.act(w) })
+        }
+
+        /** ResumoTreino of a workout the service already has. */
+        private fun savedSummary(act: SavedSummaryViewModel.() -> Unit = {}, prepare: suspend SessionWorld.() -> SavedSession): (SessionWorld) -> SessionScreen = { w ->
+            val session = run { w.prepare() }
+            val vm = SavedSummaryViewModel(SavedSessionUseCases(FakeSavedSessions(w.store).apply { saved[session.id] = session }, w.members, w.clock))
+            vm.load(MfpRoute.SavedWorkoutSummary(session.id))
+            SessionScreen({ SavedSummaryScreen(vm) }, { vm.act() })
         }
 
         /**
@@ -465,6 +478,10 @@ class SessionScreenshotTest(private val v: SessionVariant) {
             SessionCase(listOf("RF-SAU-EXECUCAO-007"), "resumo-treino-salvo", summary(act = { save() }) { prototypeSummary() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-009"), "resumo-treino-sem-rede", summary(act = { w -> w.archive.online = false; save() }) { prototypeSummary() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-006", "RF-SAU-EXECUCAO-007"), "resumo-treino-livre", summary(act = { toggleSaveAsNew(true, org.robolectric.RuntimeEnvironment.getApplication().getString(com.myfamilypal.feature.workouts.R.string.workouts_free_workout)) }) { freeSummary() }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-017"), "resumo-treino-ja-salvo", savedSummary { FakeSavedSessions.of(prototypeSummary(), clock.instant()) }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-017"), "resumo-treino-ja-salvo-marcado", savedSummary({ toggleUpdate(true) }) { FakeSavedSessions.of(prototypeSummary(), clock.instant()) }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-017"), "resumo-treino-ja-salvo-atualizado", savedSummary({ toggleUpdate(true); take() }) { FakeSavedSessions.of(prototypeSummary(), clock.instant()) }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-017"), "resumo-treino-ja-salvo-livre", savedSummary({ toggleSaveAsNew(true, RuntimeEnvironment.getApplication().getString(com.myfamilypal.feature.workouts.R.string.workouts_free_workout)) }) { FakeSavedSessions.of(freeSummary(), clock.instant()) }),
             SessionCase(listOf("RF-SAU-EXECUCAO-008"), "resumo-treino-sem-recorde", summary {
                 val s = start(PULL1)
                 clock.advance(58 * 60)

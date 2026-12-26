@@ -148,7 +148,7 @@ class HttpHealthStore(
 
     // ------------------------------------------------------------------------------------------- transport
 
-    private suspend inline fun <reified T> query(name: String, params: Map<String, String>): MfpResult<T> {
+    internal suspend inline fun <reified T> query(name: String, params: Map<String, String>): MfpResult<T> {
         val kinds = HealthReadScopes.kindsOf(name)
         return versions.readMany({ id -> kinds.any { id.startsWith("$it/") } }) { pending ->
             api.query<T>(ApiPaths.query(ServiceSlug.Health, 1, name), if (pending.isEmpty()) params else params + ("versions" to ReadYourWrites.versionsParam(pending)))
