@@ -1115,8 +1115,9 @@ public final class SessionModel {
     }
 
     /// O que o serviço aceita numa série (FinishWorkoutSession): fora disso, o treino inteiro seria recusado ao salvar.
-    private static let repsAccepted = 1...200
-    private static let loadAccepted = 0.0...999.0
+    static let repsAccepted = 1...200
+    static let durationAccepted = 1...7200
+    static let loadAccepted = 0.0...999.0
 
     /// Os valores dos campos da série atual; nil com um campo vazio, que não é número ou que o serviço não aceita.
     public var typedValue: LoggedSet? {
@@ -1238,6 +1239,23 @@ public final class SessionModel {
         if isLastExercise { finish(); return }
         go(to: s.currentIndex + 1); fieldsOf = nil; syncFields()
     }
+    /// O botão principal do rodapé: com tudo feito, ou no último exercício já feito, é "Concluir treino" (RF-SAU-EXECUCAO-007 C05).
+    public enum MainAction: Equatable, Sendable { case skipRest, addExercise, finish, nextExercise, logSet }
+    public var mainAction: MainAction {
+        guard let s = session else { return .addExercise }
+        if let r = s.rest, r.remaining(at: now) > 0 { return .skipRest }
+        guard let e = s.current else { return .addExercise }
+        if s.exercises.allSatisfy({ $0.skipped || $0.isComplete }) { return .finish }
+        guard e.currentSetIndex == nil else { return .logSet }
+        return isLastExercise ? .finish : .nextExercise
+    }
+
+    /// "Próximo exercício" num exercício já feito: o próximo com série por fazer.
+    public func goToPending() {
+        guard let s = session, let i = SessionRules.nextPending(s, after: s.currentIndex) else { return }
+        go(to: i); fieldsOf = nil; syncFields()
+    }
+
     /// "Fazer em superset com o próximo" ou "Desfazer superset", só nesta sessão (RF-SAU-EXECUCAO-005 C07).
     public var inSuperset: Bool { session.map { SessionRules.group(of: $0.currentIndex, in: $0).count > 1 } ?? false }
     public var canSupersetNext: Bool { session.map { SessionRules.canLinkSuperset($0, exercise: $0.currentIndex) } ?? false }
@@ -1332,7 +1350,15 @@ public final class SessionModel {
 @Observable @MainActor
 public final class SummaryModel {
     public enum Dialog: Equatable, Sendable { case incomplete(done: Int, total: Int), discard }
+    /// A série em correção, com o texto dos campos (RF-SAU-EXECUCAO-007 C06).
+    public struct Edit: Equatable, Sendable {
+        public let exerciseId: String
+        public let set: Int
+        public var load: String
+        public var reps: String
+    }
     public var dialog: Dialog?
+    public var edit: Edit?
     public var note = ""
     public var updateWorkout = false
     public var useTodayLoads = false
@@ -1380,9 +1406,74 @@ public final class SummaryModel {
         return await save()
     }
 
+    // MARK: Corrigir uma série (RF-SAU-EXECUCAO-007 C06)
+
+    /// Salvo no aparelho, o treino já não muda aqui.
+    public var canCorrect: Bool {
+        guard let s = flow.session else { return false }
+        return !busy && !savedOffline && (s.synced || s.pendingOptions == nil)
+    }
+
+    /// Toca na série: abre os campos dela embaixo da tabela; tocar de novo fecha.
+    public func editSet(_ exerciseId: String, _ set: Int) {
+        guard canCorrect, let e = flow.session?.exercises.first(where: { $0.id == exerciseId }), e.sets.indices.contains(set), e.sets[set].done else { return }
+        if edit?.exerciseId == exerciseId, edit?.set == set { edit = nil; return }
+        let v = e.sets[set].value
+        edit = Edit(exerciseId: exerciseId, set: set, load: v.loadKg.map(Fmt.loadField) ?? "", reps: (v.durationSeconds ?? v.reps).map(String.init) ?? "")
+    }
+
+    /// Os valores digitados; nil com um campo vazio ou que não serve ("Pronto" fica indisponível).
+    public var editedValue: LoggedSet? {
+        guard let x = edit, let e = flow.session?.exercises.first(where: { $0.id == x.exerciseId }), e.sets.indices.contains(x.set),
+              let count = Int(x.reps.trimmingCharacters(in: .whitespaces)),
+              (e.exercise.logType.hasDuration ? SessionModel.durationAccepted : SessionModel.repsAccepted).contains(count) else { return nil }
+        var v = e.sets[x.set].value
+        if e.exercise.logType.hasDuration { v.durationSeconds = count } else { v.reps = count }
+        // Sem mexer no texto, a carga guardada fica como está: a ida e volta por libras não a arredonda de novo.
+        if e.exercise.logType.hasLoad, x.load != v.loadKg.map(Fmt.loadField) ?? "" {
+            guard let typed = SessionModel.load(x.load) else { return nil }
+            let kg = Fmt.storedLoad(typed)
+            guard SessionModel.loadAccepted.contains(kg) else { return nil }
+            v.loadKg = kg
+        }
+        return v
+    }
+
+    /// "Pronto": volume, recordes e 1RM do resumo saem da série corrigida, que fica guardada no aparelho.
+    public func finishEdit() {
+        guard canCorrect, let x = edit, let v = editedValue, var s = flow.session,
+              let e = s.exercises.firstIndex(where: { $0.id == x.exerciseId }) else { return }
+        SessionRules.correct(&s, exercise: e, set: x.set, value: v)
+        edit = nil
+        flow.session = s
+        let uc = useCases, lang = flow.language, next = s
+        flow.write { await uc.persist(next, language: lang) }
+    }
+
     public func backToWorkout() {
         dialog = nil
+        keepNote()
         flow.pop()
+    }
+
+    /// A nota escrita aqui fica com a sessão ao voltar a um exercício (RF-SAU-EXECUCAO-007 C05, "sem perder nada"): o
+    /// resumo é refeito quando a pessoa volta a ele.
+    private func keepNote() {
+        guard canCorrect, var s = flow.session, s.note != note else { return }
+        SessionRules.setSessionNote(&s, note)
+        flow.session = s
+        let uc = useCases, lang = flow.language, next = s
+        flow.write { await uc.persist(next, language: lang) }
+    }
+
+    /// Toque num segmento da barra de passos: volta à sessão nesse exercício, sem perder nada.
+    public func backToExercise(_ index: Int) {
+        guard canCorrect, var s = flow.session, s.exercises.indices.contains(index) else { return }
+        SessionRules.go(&s, to: index)
+        flow.session = s
+        let uc = useCases, lang = flow.language, next = s
+        flow.write { await uc.persist(next, language: lang) }
+        backToWorkout()
     }
 
     /// Nome digitado sem os espaços das pontas; vazio fica o nome da sessão.
@@ -1394,6 +1485,8 @@ public final class SummaryModel {
     public func save() async -> Bool {
         guard var s = flow.session, !busy else { return false }
         busy = true; actionError = nil
+        // Salvo no aparelho, o treino já não muda: os campos da correção não ficam na tela sem efeito.
+        edit = nil
         defer { busy = false }
         SessionRules.setSessionNote(&s, note)
         let options = SaveOptions(updateWorkout: updateWorkout, useTodayLoads: useTodayLoads,
