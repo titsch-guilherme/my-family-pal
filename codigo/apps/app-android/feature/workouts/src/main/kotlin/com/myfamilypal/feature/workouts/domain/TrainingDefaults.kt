@@ -16,7 +16,7 @@ data class TrainingDefaults(
      * duration (RN-SAU-TREINO-003), so an exercise just added has to be savable as it is.
      */
     fun setsOf(exercise: Exercise): List<SetTarget> = when {
-        exercise.stopwatch -> listOf(SetTarget(durationSeconds = STOPWATCH_SECONDS))
+        exercise.timer == TimerMode.Stopwatch -> listOf(SetTarget(durationSeconds = STOPWATCH_SECONDS))
         exercise.logType == LogType.Duration -> List(sets) { SetTarget(durationSeconds = durationSeconds) }
         else -> List(sets) { SetTarget(reps = reps) }
     }

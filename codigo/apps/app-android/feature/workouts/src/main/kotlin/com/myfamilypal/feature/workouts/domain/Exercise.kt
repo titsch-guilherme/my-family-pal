@@ -19,6 +19,26 @@ enum class LogType(val key: String) {
     }
 }
 
+/** How an exercise by time is timed (RN-SAU-EXERCICIO-010): the target down to zero, or the time done until the person stops. */
+enum class TimerMode(val key: String) {
+    Countdown("countdown"),
+    Stopwatch("stopwatch");
+
+    companion object {
+        fun ofKey(key: String?): TimerMode? = entries.firstOrNull { it.key == key }
+
+        /**
+         * None for an exercise not done by time, always the stopwatch for distance and time, and the countdown for the ones
+         * by duration saved before the mode existed (RN-SAU-EXERCICIO-010).
+         */
+        fun of(logType: LogType, kept: TimerMode?): TimerMode? = when (logType) {
+            LogType.DistanceDuration -> Stopwatch
+            LogType.Duration -> kept ?: Countdown
+            else -> null
+        }
+    }
+}
+
 /** Closed lists of RN-SAU-EXERCICIO-002 (ids of ART-EXERCICIOS). */
 object Muscles {
     const val CHEST = "chest"
@@ -74,12 +94,11 @@ data class Exercise(
     val curated: Boolean = false,
     /** Unilateral base exercise (`perSide` in ART-EXERCICIOS): the library row ends with "por lado" (RN-SAU-EXERCICIO-002). */
     val perSide: Boolean = false,
-    /**
-     * The time is the result, not the goal (`timerMode` in ART-EXERCICIOS, RN-SAU-EXERCICIO-010): distance and duration
-     * always, and the base exercises the catalog marks. A family exercise by duration counts as a countdown.
-     */
-    val stopwatch: Boolean = logType == LogType.DistanceDuration,
+    /** Only in the ones done by time; read it with [timer]. */
+    val timerMode: TimerMode? = null,
 ) {
+    val timer: TimerMode? get() = TimerMode.of(logType, timerMode)
+
     /** The words the search compares, made once per exercise. */
     val terms: ExerciseTerms by lazy(LazyThreadSafetyMode.PUBLICATION) { ExerciseTerms(name, synonyms) }
 
@@ -109,6 +128,7 @@ data class ExerciseDraft(
     val equipment: String = Equipment.OTHER,
     val logType: LogType = LogType.WeightReps,
     val duplicatedFrom: String? = null,
+    val timerMode: TimerMode? = null,
 )
 
 /** Search filters of the library: text plus one muscle chip and one equipment chip, combinable. */

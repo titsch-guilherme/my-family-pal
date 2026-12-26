@@ -1970,7 +1970,8 @@ def areas_da_suite(s: dict) -> set[str] | None:
     """Pastas do repositório que a suíte testa, lidas do comando dela; None quando ela roda a pasta inteira.
 
     Gradle: `:feature:foods:testDebugUnitTest` testa `feature/foods`; tarefa sem módulo (`testDebugUnitTest`) roda todos.
-    `snapshots.sh` do iOS: os pacotes de `MFP_SNAPSHOT_PACKAGES` ou, sem a variável, os do padrão do script.
+    `snapshots.sh` do iOS: os pacotes de `MFP_SNAPSHOT_PACKAGES` ou, sem a variável, os do padrão do script. `Core` é
+    `Packages/Core`, cujos testes com UIKit só rodam no simulador.
     """
     cmd, raiz = s.get("comando", ""), s["pasta"].rstrip("/")
     if "gradlew" in cmd:
@@ -1984,8 +1985,22 @@ def areas_da_suite(s: dict) -> set[str] | None:
             or re.search(padrao, rr.ler(f"{raiz}/scripts/snapshots.sh"))
         if m:
             return {f"{raiz}/{x}" for pac in m.group(1).split()
-                    for x in (("MyFamilyPal", "MyFamilyPalMock", "MyFamilyPalMockTests") if pac == "App" else (f"Packages/Features/{pac}",))}
+                    for x in (("MyFamilyPal", "MyFamilyPalMock", "MyFamilyPalMockTests") if pac == "App"
+                              else ("Packages/Core",) if pac == "Core" else (f"Packages/Features/{pac}",))}
     return None
+
+
+def jornada_de_outra_plataforma(f: str, componente: str) -> bool:
+    """Se o fluxo do Maestro só tem as etiquetas (`and`, `ios`) de outra plataforma: mudá-lo não envelhece esta suíte.
+
+    Fluxo sem etiqueta de plataforma, apagado ou que perdeu a etiqueta neste PR continua cobrado, pela versão da base.
+    """
+    if not na_pasta(f, f"{JORNADAS_MOBILE}/flows") or not f.endswith(".yaml") or not os.path.isfile(os.path.join(R, f)):
+        return False
+    etiquetas = lambda t: set(re.findall(r"^\s*-\s*(and|ios)\s*$", t.split("\n---", 1)[0], re.M))
+    agora = etiquetas(rr.ler(f))
+    antes = etiquetas(git("show", f"{BASE_DO_PR}:{f}")) if BASE_DO_PR else set()
+    return bool(agora) and PLATAFORMAS_UI.get(componente) not in agora | antes
 
 
 def suites_do_pr(cfgs: dict[str, dict], afetados: list[str], modulos_tocados: set[str], alterados: set[str],
@@ -2012,7 +2027,8 @@ def suites_do_pr(cfgs: dict[str, dict], afetados: list[str], modulos_tocados: se
                 and not na_pasta(s["pasta"], JORNADAS_CANAIS)
             if jornada and not cobrada:
                 nomes = {mod, re.sub(r"^\d+-", "", mod)}
-                cobrada = any(na_pasta(f, s["pasta"]) and nomes & set(f.split("/")) for f in alterados)
+                cobrada = any(na_pasta(f, s["pasta"]) and nomes & set(f.split("/")) and not jornada_de_outra_plataforma(f, s["componente"])
+                              for f in alterados)
             elif falhou:
                 cobrada = True
             if cobrada:

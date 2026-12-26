@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.workouts.adapters.inbound.session
 
+import com.myfamilypal.feature.workouts.adapters.inbound.setTime
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -283,8 +284,9 @@ private fun ExerciseCard(e: SessionExercise, editing: SummaryEdit?, onEdit: ((In
         }
         val recordLabel = stringResource(R.string.health_record_badge)
         val rows = e.sets.withIndex().filter { it.value.done }.map { (i, set) ->
-            val reps = set.reps ?: set.durationSeconds ?: 0
-            val text = if (e.item.logType == LogType.WeightReps && set.loadKg != null) stringResource(R.string.health_set_weight_reps, kg(set.loadKg), reps)
+            val reps = set.reps ?: 0
+            val text = if (e.isTime(set)) setTime(set.durationSeconds ?: 0)
+            else if (e.item.logType == LogType.WeightReps && set.loadKg != null) stringResource(R.string.health_set_weight_reps, kg(set.loadKg), reps)
             else if (reps == 1) stringResource(R.string.health_count_reps_one, reps) else stringResource(R.string.health_count_reps, reps)
             val oneRm = Strength.epley(set.loadKg, set.reps)?.let(Strength::roundHalf)
             val est = when {
@@ -331,10 +333,11 @@ private fun ExerciseCard(e: SessionExercise, editing: SummaryEdit?, onEdit: ((In
 @Composable
 private fun EditSet(e: SessionExercise, x: SummaryEdit, vm: WorkoutSummaryViewModel) {
     val n = x.set + 1
-    val filled = (x.reps.toIntOrNull() ?: 0) > 0 && WorkoutSessionViewModel.accepted(e, x.load, x.reps) && (!e.weighted || WorkoutSessionViewModel.parse(x.load) != null || e.sets[x.set].loadKg == null)
+    val time = e.isTime(e.sets[x.set])
+    val filled = (WorkoutSessionViewModel.countOf(e, x.reps, time) ?: 0) > 0 && WorkoutSessionViewModel.accepted(e, x.load, x.reps, time) && (!e.weighted || WorkoutSessionViewModel.parse(x.load) != null || e.sets[x.set].loadKg == null)
     Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) {
         if (e.weighted) MfpField(stringResource(R.string.summary_set_weight, n), x.load, { vm.editFields(it, x.reps) }, Modifier.weight(1f), kind = MfpFieldKind.Decimal, onSubmit = vm::saveEdit)
-        MfpField(stringResource(R.string.health_col_reps), x.reps, { vm.editFields(x.load, it) }, Modifier.weight(1f), kind = MfpFieldKind.Integer, onSubmit = vm::saveEdit)
+        MfpField(if (time) stringResource(R.string.session_time_of_set, n) else stringResource(R.string.health_col_reps), x.reps, { vm.editFields(x.load, it) }, Modifier.weight(1f), kind = if (time) MfpFieldKind.Text else MfpFieldKind.Integer, onSubmit = vm::saveEdit)
         MfpButton(stringResource(R.string.summary_edit_done), vm::saveEdit, enabled = filled)
     }
 }

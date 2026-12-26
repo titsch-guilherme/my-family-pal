@@ -108,6 +108,7 @@ import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.feature.workouts.R
 import com.myfamilypal.feature.workouts.application.PlanDay
 import com.myfamilypal.feature.workouts.application.WorkoutsOverview
+import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.PlanModel
 import com.myfamilypal.feature.workouts.domain.Plans
 import com.myfamilypal.feature.workouts.domain.QuickLogs
@@ -808,6 +809,9 @@ private fun ActionsSheet(e: WorkoutExercise, ui: PlanUi, vm: WorkoutsPlanViewMod
 @Composable
 private fun SetsSheet(e: WorkoutExercise, o: PlanOverlay.Sets, ui: PlanUi, vm: WorkoutsPlanViewModel) {
     val c = MfpTheme.colors
+    val timed = e.timer != null
+    // The load is of the exercises logged with one: none by time or by repetitions alone.
+    val weighted = e.logType == LogType.WeightReps
     PlanSheet(
         vm::close,
         stringResource(R.string.workouts_sets_title, e.name),
@@ -818,7 +822,15 @@ private fun SetsSheet(e: WorkoutExercise, o: PlanOverlay.Sets, ui: PlanUi, vm: W
         actions = { MfpButton(stringResource(R.string.common_done), vm::saveSets, modifier = Modifier.fillMaxWidth(), busy = o.saving) },
     ) {
         Column {
-            MfpSetTableHead(listOf(stringResource(R.string.health_col_set), stringResource(R.string.health_col_weight_unit, loadLabel()), stringResource(R.string.health_col_reps), ""))
+            MfpSetTableHead(
+                listOfNotNull(
+                    stringResource(R.string.health_col_set),
+                    if (weighted) stringResource(R.string.health_col_weight_unit, loadLabel()) else null,
+                    stringResource(if (timed) R.string.session_time_column else R.string.health_col_reps),
+                    "",
+                ),
+                repsOnly = !weighted,
+            )
             o.reps.indices.forEach { i ->
                 // mfp-set-row--current: the set being edited (once a field of it takes focus), with the 4 dp bar on the start edge.
                 val current = o.focused && i == o.current
@@ -835,8 +847,8 @@ private fun SetsSheet(e: WorkoutExercise, o: PlanOverlay.Sets, ui: PlanUi, vm: W
                     HorizontalDivider(color = c.borderDefault)
                     Row(Modifier.fillMaxWidth().heightIn(min = 55.dp).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text((i + 1).toString(), modifier = Modifier.width(44.dp), style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, fontWeight = FontWeight.Bold))
-                        Box(Modifier.weight(1f)) { SetField(o.loads[i], { vm.setLoad(i, it) }, stringResource(R.string.health_weight_of_set, i + 1), KeyboardType.Decimal, { vm.focusSet(i) }) }
-                        Box(Modifier.weight(1f)) { SetField(o.reps[i], { vm.setReps(i, it) }, stringResource(R.string.health_reps_of_set, i + 1), KeyboardType.Number, { vm.focusSet(i) }) }
+                        if (weighted) Box(Modifier.weight(1f)) { SetField(o.loads[i], { vm.setLoad(i, it) }, stringResource(R.string.health_weight_of_set, i + 1), KeyboardType.Decimal, { vm.focusSet(i) }) }
+                        Box(Modifier.weight(1f)) { SetField(o.reps[i], { vm.setReps(i, it) }, stringResource(if (timed) R.string.session_time_of_set else R.string.health_reps_of_set, i + 1), if (timed) KeyboardType.Text else KeyboardType.Number, { vm.focusSet(i) }) }
                         Box(Modifier.width(48.dp), contentAlignment = Alignment.Center) {
                             MfpIconButton(MfpGlyphs.Close, stringResource(R.string.workouts_remove_set, i + 1), { vm.removeSet(i) }, enabled = o.reps.size > 1)
                         }

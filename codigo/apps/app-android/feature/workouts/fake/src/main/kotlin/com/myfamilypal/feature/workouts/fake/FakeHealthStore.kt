@@ -67,8 +67,8 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
     /** A workout exercise from the library, with targets as (reps, load) pairs. */
     fun item(exerciseId: String, vararg sets: Pair<Int, Double?>, rest: Int = Workouts.DEFAULT_REST_SECONDS, group: Int? = null): WorkoutExercise {
         val e = requireNotNull(exercise(exerciseId)) { exerciseId }
-        val targets = sets.map { (v, load) -> if (e.logType == LogType.Duration) SetTarget(durationSeconds = v, loadKg = load) else SetTarget(reps = v, loadKg = load) }
-        return WorkoutExercise(newId("we"), e.id, e.name, e.logType, e.equipment, e.primaryMuscles, e.secondaryMuscles, targets, rest, group, stopwatch = e.stopwatch)
+        val targets = sets.map { (v, load) -> if (e.timer != null) SetTarget(durationSeconds = v, loadKg = load) else SetTarget(reps = v, loadKg = load) }
+        return WorkoutExercise(newId("we"), e.id, e.name, e.logType, e.equipment, e.primaryMuscles, e.secondaryMuscles, targets, rest, group, timerMode = e.timerMode, perSide = e.perSide)
     }
 
     private fun sets(n: Int, reps: Int, load: Double?) = Array(n) { reps to load }
@@ -178,15 +178,15 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
         override suspend fun lastUsed(memberId: String) = MfpResult.Success(lastUsed[memberId].orEmpty().toMap())
         override suspend fun history(memberId: String, exerciseId: String) = MfpResult.Success(history[memberId to exerciseId].orEmpty().sortedByDescending { it.date })
         override suspend fun createCustom(draft: ExerciseDraft): MfpResult<Exercise> {
-            val e = Exercise(newId("fam"), ExerciseOrigin.Family, draft.name, draft.primaryMuscles, draft.secondaryMuscles, draft.equipment, draft.logType, createdBy = viewerId, duplicatedFrom = draft.duplicatedFrom)
+            val e = Exercise(newId("fam"), ExerciseOrigin.Family, draft.name, draft.primaryMuscles, draft.secondaryMuscles, draft.equipment, draft.logType, createdBy = viewerId, duplicatedFrom = draft.duplicatedFrom, timerMode = draft.timerMode)
             family += e
             return MfpResult.Success(e)
         }
         override suspend fun updateCustom(exerciseId: String, draft: ExerciseDraft): MfpResult<Exercise> {
             val i = family.indexOfFirst { it.id == exerciseId }
             if (i < 0) return MfpResult.Failure(MfpError.NotFound())
-            family[i] = family[i].copy(name = draft.name, primaryMuscles = draft.primaryMuscles, secondaryMuscles = draft.secondaryMuscles, equipment = draft.equipment, logType = draft.logType)
-            workouts.replaceAll { _, w -> w.copy(exercises = w.exercises.map { if (it.exerciseId == exerciseId) it.copy(name = draft.name, equipment = draft.equipment, logType = draft.logType, primaryMuscles = draft.primaryMuscles) else it }) }
+            family[i] = family[i].copy(name = draft.name, primaryMuscles = draft.primaryMuscles, secondaryMuscles = draft.secondaryMuscles, equipment = draft.equipment, logType = draft.logType, timerMode = draft.timerMode)
+            workouts.replaceAll { _, w -> w.copy(exercises = w.exercises.map { if (it.exerciseId == exerciseId) it.copy(name = draft.name, equipment = draft.equipment, logType = draft.logType, timerMode = draft.timerMode, primaryMuscles = draft.primaryMuscles) else it }) }
             return MfpResult.Success(family[i])
         }
         override suspend fun deleteCustom(exerciseId: String): MfpResult<Unit> {

@@ -5,6 +5,7 @@ import com.myfamilypal.feature.workouts.domain.ExerciseCatalog
 import com.myfamilypal.feature.workouts.domain.ExerciseOrigin
 import com.myfamilypal.feature.workouts.domain.ExerciseVocabulary
 import com.myfamilypal.feature.workouts.domain.LogType
+import com.myfamilypal.feature.workouts.domain.TimerMode
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -56,7 +57,7 @@ object ExerciseCatalogSource {
                 active = o["status"]?.jsonPrimitive?.content != "inactive",
                 curated = "source" !in o,
                 perSide = o["perSide"]?.jsonPrimitive?.content == "true",
-                stopwatch = logType == LogType.DistanceDuration || o["timerMode"]?.jsonPrimitive?.content == "stopwatch",
+                timerMode = TimerMode.ofKey(o["timerMode"]?.jsonPrimitive?.content),
             )
         }
         return ExerciseCatalog(vocabulary, exercises, Locale.forLanguageTag(tag))
