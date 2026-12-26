@@ -47,6 +47,28 @@ enum Fmt {
         return (pad ? String(format: "%02d", m) : "\(m)") + ":" + String(format: "%02d", s)
     }
 
+    /// "0:18", "12:46", "1:05:00": the digits of the clock of a set.
+    static func clockDigits(_ seconds: Int) -> String {
+        seconds < 3600 ? clock(seconds) : "\(seconds / 3600):" + clock(seconds % 3600, pad: true)
+    }
+
+    /// The time of a set (RN-SAU-EXECUCAO-017): "45 s" below 1 min, "1:30", and "1:05:00" from 1 h.
+    static func setTime(_ seconds: Int) -> String { seconds < 60 ? T.sessionSeconds(seconds) : clockDigits(seconds) }
+
+    /// Seconds of a typed time: "45", "45 s", "1:30" or "1:05:00"; nil when it is not one from 1 s to 6 h.
+    static func parseSetTime(_ text: String) -> Int? {
+        var t = text.trimmingCharacters(in: .whitespaces).lowercased()
+        if t.hasSuffix("s") { t = t.dropLast().trimmingCharacters(in: .whitespaces) }
+        let parts = t.split(separator: ":", omittingEmptySubsequences: false).map(String.init)
+        guard (1...3).contains(parts.count), parts.allSatisfy({ !$0.isEmpty && $0.count <= 5 && $0.allSatisfy { ("0"..."9").contains($0) } }) else { return nil }
+        let n = parts.compactMap { Int($0) }
+        // With a colon each part stays below 60 ("1:75" is a slip); without hours the minutes may go past it ("90:00").
+        if n.count > 1, parts[n.count - 1].count != 2 || n[n.count - 1] > 59 { return nil }
+        if n.count == 3, n[1] > 59 { return nil }
+        let total = n.reduce(0) { $0 * 60 + $1 }
+        return (1...SetTimerRules.maxSeconds).contains(total) ? total : nil
+    }
+
     /// "1:30" (ou "90") em segundos; nil se não der para ler.
     static func seconds(_ text: String) -> Int? {
         let parts = text.trimmingCharacters(in: .whitespaces).split(separator: ":")
@@ -91,7 +113,7 @@ enum Fmt {
     /// "14 × 12 · 14 × 12 · 14 × 10" (sem unidade).
     static func setsInline(_ sets: [LoggedSet]) -> String {
         sets.map { s in
-            if let d = s.durationSeconds { return clock(d) }
+            if let d = s.durationSeconds { return setTime(d) }
             if let l = s.loadKg { return T.healthSetWeightReps(load(l), s.reps.map(String.init) ?? "–") }
             return s.reps.map(String.init) ?? "–"
         }.joined(separator: " · ")
@@ -162,7 +184,7 @@ enum Fmt {
     /// cronômetro, "1 × 20:00" (RF-SAU-TREINO-019).
     static func target(_ sets: [SetTarget], stopwatch: Bool = false) -> String {
         guard !sets.isEmpty else { return "" }
-        let values = sets.map { s in s.durationSeconds.map { stopwatch ? clock($0) : T.sessionSeconds($0) } ?? s.reps.map(String.init) ?? "–" }
+        let values = sets.map { s in s.durationSeconds.map { stopwatch ? clockDigits($0) : T.sessionSeconds($0) } ?? s.reps.map(String.init) ?? "–" }
         let reps = Set(values).count == 1 ? values[0] : values.joined(separator: ", ")
         let loads = sets.compactMap(\.loadKg)
         guard let lo = loads.min(), let hi = loads.max() else { return T.workoutsTargetShort("\(sets.count)", reps) }
@@ -176,4 +198,13 @@ enum MuscleNames {
     static func name(_ g: MuscleGroup) -> String { BaseExerciseCatalog.muscleNames[g]?(Fmt.language) ?? g.rawValue }
     static func name(_ e: Equipment) -> String { BaseExerciseCatalog.equipmentNames[e]?(Fmt.language) ?? e.rawValue }
     static func name(_ l: LogType) -> String { BaseExerciseCatalog.logTypeNames[l]?(Fmt.language) ?? l.rawValue }
+    /// By time, the name says how the time is counted (RN-SAU-EXERCICIO-010).
+    static func name(_ r: RecordChoice) -> String {
+        switch r {
+        case .countdown: T.exercisesLogTypeCountdown
+        case .stopwatch: T.exercisesLogTypeStopwatch
+        case .distanceDuration: T.exercisesLogTypeDistance
+        case .weightReps, .reps: name(r.logType)
+        }
+    }
 }

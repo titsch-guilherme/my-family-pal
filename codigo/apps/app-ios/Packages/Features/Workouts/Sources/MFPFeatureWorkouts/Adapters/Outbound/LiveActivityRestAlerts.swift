@@ -15,6 +15,8 @@ public protocol SessionActivityPresenting: Sendable {
 public actor LiveActivityRestAlerts: RestAlerts {
     /// Id do aviso do fim do descanso (um por vez).
     public static let restAlertId = "workouts.rest-end"
+    /// The end of a countdown, or the target of a stopwatch (RF-SAU-EXECUCAO-016 C11).
+    public static let setTimerAlertId = "workouts.set-timer"
     /// Som de contagem (05-design/design-system/sons/rest-countdown.wav, copiado para o app).
     public static let sound = "rest-countdown.wav"
     /// Antecedência do aviso: os três pulsos dos últimos 3 s (RN-SAU-EXECUCAO-005).
@@ -43,27 +45,59 @@ public actor LiveActivityRestAlerts: RestAlerts {
         // o descanso pelo relógio do aparelho, então o fim vai para "agora + o que falta".
         var local = s
         if let ends = s.rest?.endsAt { local.rest?.endsAt = Date().addingTimeInterval(ends.timeIntervalSince(now())) }
+        if let started = s.timer?.startedAt { local.timer?.startedAt = Date().addingTimeInterval(started.timeIntervalSince(now())) }
         guard let glance = SessionGlance(local, language: language) else { await sessionEnded(); return }
         await presenter.show(glance, sessionId: s.id)
-        if let ends = glance.restEndsAt, ends.timeIntervalSinceNow > Self.lead {
-            await notifier.schedule(LocalAlert(id: Self.restAlertId, title: glance.workoutName,
-                                               body: Self.restDoneText(glance, language: language),
+        let rest = SessionGlance(await scheduleSetTimer(local, language: language), language: language)
+        if let rest, let ends = rest.restEndsAt, ends.timeIntervalSinceNow > Self.lead {
+            await notifier.schedule(LocalAlert(id: Self.restAlertId, title: rest.workoutName,
+                                               body: Self.restDoneText(rest, language: language),
                                                fireAt: ends.addingTimeInterval(-Self.lead), sound: Self.sound))
         } else {
             await notifier.cancel(id: Self.restAlertId)
         }
     }
 
+    /// Schedules the alert of the clock of the set and returns the session its rest alert comes from: a countdown that
+    /// ends with the app closed logs the set and starts the rest, and nobody is there to schedule that one then.
+    private func scheduleSetTimer(_ s: WorkoutSession, language: AppLanguage) async -> WorkoutSession {
+        var after = s
+        after.timer = nil
+        guard let t = s.timer, s.exercises.indices.contains(t.exercise) else { await notifier.cancel(id: Self.setTimerAlertId); return after }
+        let name = s.exercises[t.exercise].exercise.name(language)
+        var alert: (at: Date, body: String)?
+        if let end = SetTimerRules.endsAt(t) {
+            alert = (end, Self.text(language) { T.sessionSetTimeUpNotification(t.set + 1, name) })
+            after = s
+            SetTimerRules.log(&after, seconds: t.targetSeconds ?? 1, at: end)
+            if after.exercises.allSatisfy({ $0.skipped || $0.isComplete }) { after.rest = nil }
+        } else if t.stopwatch, !t.isPaused, let target = t.targetSeconds {
+            alert = (t.startedAt.addingTimeInterval(Double(target)),
+                     Self.text(language) { T.healthJoinDot(name, T.sessionSetTargetReached(Fmt.setTime(target))) })
+        }
+        if let alert, alert.at.timeIntervalSinceNow > 0 {
+            await notifier.schedule(LocalAlert(id: Self.setTimerAlertId, title: s.workoutName, body: alert.body, fireAt: alert.at, sound: Self.sound))
+        } else {
+            await notifier.cancel(id: Self.setTimerAlertId)
+        }
+        return after
+    }
+
     public func sessionEnded() async {
         await notifier.cancel(id: Self.restAlertId)
+        await notifier.cancel(id: Self.setTimerAlertId)
         await presenter.end()
     }
 
     /// "Descanso acabou: série 3 de Pullover com halter" (a série que vem depois do descanso).
     static func restDoneText(_ g: SessionGlance, language: AppLanguage) -> String {
+        text(language) { T.sessionRestDoneNotification(g.setNumber, g.exerciseName) }
+    }
+
+    private static func text(_ language: AppLanguage, _ make: () -> String) -> String {
         let pt = T.portuguese
         T.portuguese = language == .ptBR
         defer { T.portuguese = pt }
-        return T.sessionRestDoneNotification(g.setNumber, g.exerciseName)
+        return make()
     }
 }

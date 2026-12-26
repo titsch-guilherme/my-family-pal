@@ -97,22 +97,23 @@ public struct WorkoutsUseCases: Sendable {
 
     /// Cria o personalizado da família (RF-SAU-EXERCICIO-003); nada é salvo sem nome ou tipo de registro.
     public func createCustomExercise(name: String, primary: [MuscleGroup], secondary: [MuscleGroup] = [], equipment: Equipment,
-                                     logType: LogType?, createdBy: String) async throws -> Exercise {
+                                     logType: LogType?, stopwatch: Bool? = nil, createdBy: String) async throws -> Exercise {
         let errors = ExerciseRules.validate(name: name, logType: logType, primary: primary, secondary: secondary)
         guard errors.isEmpty, let logType else { throw WorkoutsError(.validation, errors.first.map { "\($0)" }) }
         let e = Exercise(id: ids.uuid(), names: .init(name.trimmingCharacters(in: .whitespacesAndNewlines)), primary: primary,
-                         secondary: secondary, equipment: equipment, logType: logType, origin: .family, createdBy: createdBy)
+                         secondary: secondary, equipment: equipment, logType: logType, origin: .family, createdBy: createdBy, stopwatch: stopwatch)
         return try await gateway.createCustomExercise(e)
     }
 
     /// "Duplicar como exercício da família" (RF-SAU-EXERCICIO-004 C03): the copy takes what the person adjusted in the form
     /// and the steps of the original.
     public func duplicateAsFamily(_ base: Exercise, with draft: ExerciseDraft, language: AppLanguage, createdBy: String) async throws -> Exercise {
-        let errors = ExerciseRules.validate(name: draft.name, logType: draft.logType, primary: draft.primary, secondary: draft.secondaryLeft)
+        let errors = ExerciseRules.validate(name: draft.name, logType: draft.record.logType, primary: draft.primary, secondary: draft.secondaryLeft)
         guard errors.isEmpty else { throw WorkoutsError(.validation, errors.first.map { "\($0)" }) }
         return try await gateway.createCustomExercise(Exercise(
             id: ids.uuid(), names: .init(draft.name.trimmingCharacters(in: .whitespacesAndNewlines)), primary: draft.primary, secondary: draft.secondaryLeft,
-            equipment: draft.equipment, logType: draft.logType, origin: .family, steps: .init(base.steps(language)), createdBy: createdBy))
+            equipment: draft.equipment, logType: draft.record.logType, origin: .family, steps: .init(base.steps(language)), createdBy: createdBy,
+            stopwatch: draft.record.countsUp))
     }
 
     /// Changes a family exercise (RF-SAU-EXERCICIO-004 C01) and returns it as it stays. What the form does not show (the
@@ -120,15 +121,15 @@ public struct WorkoutsUseCases: Sendable {
     @discardableResult
     public func updateCustomExercise(_ e: Exercise, with draft: ExerciseDraft, viewer: Viewer) async throws -> Exercise {
         guard ExerciseRules.canEdit(e, viewer: viewer) else { throw WorkoutsError(.forbidden) }
-        let errors = ExerciseRules.validate(name: draft.name, logType: draft.logType, primary: draft.primary, secondary: draft.secondaryLeft)
+        let errors = ExerciseRules.validate(name: draft.name, logType: draft.record.logType, primary: draft.primary, secondary: draft.secondaryLeft)
         guard errors.isEmpty else { throw WorkoutsError(.validation, errors.first.map { "\($0)" }) }
         var updated = e
         updated.names = .init(draft.name.trimmingCharacters(in: .whitespacesAndNewlines))
         updated.primary = draft.primary
         updated.secondary = draft.secondaryLeft
         updated.equipment = draft.equipment
-        // The countdown or stopwatch of the exercise goes with its type of record: another type starts with its own.
-        if draft.logType != e.logType { updated.logType = draft.logType; updated.stopwatch = nil }
+        updated.logType = draft.record.logType
+        updated.stopwatch = draft.record.countsUp
         try await gateway.updateCustomExercise(updated)
         return updated
     }

@@ -96,6 +96,8 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     static func muscle(_ v: String) -> MuscleGroup? { MuscleGroup(rawValue: v) }
     static func equipment(_ v: String) -> Equipment { Equipment(rawValue: v) ?? .other }
     static func logType(_ v: String) -> LogType { LogType(rawValue: v) ?? .weightReps }
+    /// By time only: `stopwatch` counts up, `countdown` counts down.
+    static func timerMode(_ e: Exercise) -> String? { RecordChoice(e).countsUp.map { $0 ? "stopwatch" : "countdown" } }
     static func date(_ v: String?) -> Date? {
         guard let v else { return nil }
         return (try? Date.ISO8601FormatStyle(includingFractionalSeconds: true).parse(v)) ?? (try? Date.ISO8601FormatStyle().parse(v))
@@ -120,7 +122,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         return Exercise(id: d.exerciseId, names: family ? .init(d.name) : (base?.names ?? .init(d.name)), synonyms: base?.synonyms ?? .init([]),
                         primary: d.primaryMuscles.compactMap(Self.muscle), secondary: d.secondaryMuscles?.compactMap(Self.muscle) ?? base?.secondary ?? [],
                         equipment: Self.equipment(d.equipment), logType: Self.logType(d.logType), origin: family ? .family : .base,
-                        steps: base?.steps ?? .init([]), curated: base?.curated, stopwatch: base?.stopwatch)
+                        steps: base?.steps ?? .init([]), curated: base?.curated, stopwatch: d.timerMode.map { $0 == "stopwatch" } ?? base?.stopwatch)
     }
 
     static func body(_ items: [WorkoutItem]) -> [WorkoutExerciseInputDTO] {
@@ -216,11 +218,12 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         let fid = try await familyId()
         let data = try await command(HealthWorkoutsContracts.createCustomExercisePath, CreateCustomExerciseRequest(
             familyId: fid, name: e.names.pt, primaryMuscles: e.primary.map(\.rawValue), secondaryMuscles: e.secondary.map(\.rawValue),
-            equipment: e.equipment.rawValue, logType: e.logType.rawValue, duplicatedFrom: nil), idempotencyKey: e.id)
+            equipment: e.equipment.rawValue, logType: e.logType.rawValue,
+            timerMode: Self.timerMode(e), duplicatedFrom: nil), idempotencyKey: e.id)
         let id = try Self.aggregateId(data)
         var created = e
         created = Exercise(id: id, names: e.names, primary: e.primary, secondary: e.secondary, equipment: e.equipment, logType: e.logType,
-                           origin: .family, steps: e.steps, createdBy: e.createdBy)
+                           origin: .family, steps: e.steps, createdBy: e.createdBy, stopwatch: e.stopwatch)
         exerciseCache[id] = created
         written[id] = (created, .now)
         libraryCache = [:]
@@ -231,7 +234,8 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         let fid = try await familyId()
         try await command(HealthWorkoutsContracts.updateCustomExercisePath, UpdateCustomExerciseRequest(
             familyId: fid, exerciseId: e.id, name: e.names.pt, primaryMuscles: e.primary.map(\.rawValue),
-            secondaryMuscles: e.secondary.map(\.rawValue), equipment: e.equipment.rawValue, logType: e.logType.rawValue))
+            secondaryMuscles: e.secondary.map(\.rawValue), equipment: e.equipment.rawValue, logType: e.logType.rawValue,
+            timerMode: Self.timerMode(e)))
         exerciseCache[e.id] = e
         written[e.id] = (e, .now)
         libraryCache = [:]
@@ -283,7 +287,8 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
             let d: WorkoutDTO = try await query(HealthWorkoutsContracts.getWorkoutPath, ["familyId": fid, "workoutId": item.workoutId])
             let items = d.exercises.enumerated().map { i, x in
                 let e = exerciseCache[x.exerciseId] ?? Exercise(id: x.exerciseId, names: .init(x.exerciseName), primary: [],
-                                                                 equipment: Self.equipment(x.equipment), logType: Self.logType(x.logType), origin: .family)
+                                                                 equipment: Self.equipment(x.equipment), logType: Self.logType(x.logType), origin: .family,
+                                                                 stopwatch: x.timerMode.map { $0 == "stopwatch" })
                 return WorkoutItem(id: "\(d.workoutId)-\(i)", exercise: e,
                                    sets: x.sets.map { SetTarget(reps: $0.reps, durationSeconds: $0.durationSeconds, loadKg: $0.loadKg) },
                                    restSeconds: x.restSeconds, supersetId: Self.group(x.supersetGroup))

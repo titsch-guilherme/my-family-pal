@@ -80,6 +80,32 @@ public enum LogType: String, Sendable, CaseIterable, Hashable, Codable {
     public var hasDuration: Bool { self == .duration || self == .distanceDuration }
 }
 
+/// "Como registrar" of the form: the type of record and, by time, how the time is counted (RN-SAU-EXERCICIO-010).
+public enum RecordChoice: String, Sendable, CaseIterable, Hashable {
+    case weightReps, reps, countdown, stopwatch, distanceDuration
+
+    public var logType: LogType {
+        switch self {
+        case .weightReps: .weightReps
+        case .reps: .reps
+        case .countdown, .stopwatch: .duration
+        case .distanceDuration: .distanceDuration
+        }
+    }
+
+    /// Nil when it is not by time.
+    public var countsUp: Bool? { logType.hasDuration ? self != .countdown : nil }
+
+    public init(_ e: Exercise) {
+        self = switch e.logType {
+        case .weightReps: .weightReps
+        case .reps: .reps
+        case .duration: e.usesStopwatch ? .stopwatch : .countdown
+        case .distanceDuration: .distanceDuration
+        }
+    }
+}
+
 public enum ExerciseOrigin: String, Sendable, Equatable, Codable { case base, family }
 
 public struct Exercise: Sendable, Equatable, Identifiable, Hashable, Codable {
@@ -127,16 +153,16 @@ public struct ExerciseDraft: Sendable, Equatable {
     public var primary: [MuscleGroup]
     public var secondary: [MuscleGroup]
     public var equipment: Equipment
-    public var logType: LogType
+    public var record: RecordChoice
 
-    public init(name: String, primary: [MuscleGroup] = [], secondary: [MuscleGroup] = [], equipment: Equipment = .other, logType: LogType = .weightReps) {
-        self.name = name; self.primary = primary; self.secondary = secondary; self.equipment = equipment; self.logType = logType
+    public init(name: String, primary: [MuscleGroup] = [], secondary: [MuscleGroup] = [], equipment: Equipment = .other, record: RecordChoice = .weightReps) {
+        self.name = name; self.primary = primary; self.secondary = secondary; self.equipment = equipment; self.record = record
     }
 
     /// The form opened with an exercise: the primary groups that do not fit in three become secondary.
     public init(_ e: Exercise, language: AppLanguage) {
         self.init(name: e.name(language), primary: Array(e.primary.prefix(Self.primaryMax)), secondary: Array(e.primary.dropFirst(Self.primaryMax)) + e.secondary,
-                  equipment: e.equipment, logType: e.logType)
+                  equipment: e.equipment, record: RecordChoice(e))
     }
 
     /// The secondary groups without the ones chosen as primary.

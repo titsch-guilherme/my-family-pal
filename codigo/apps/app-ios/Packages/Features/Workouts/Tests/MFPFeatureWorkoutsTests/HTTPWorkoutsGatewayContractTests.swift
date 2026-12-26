@@ -55,6 +55,8 @@ import Testing
                                     timeZone: { TimeZone(identifier: timeZone)! }), t)
     }
 
+    private func lastBody(_ t: RoutedTransport) -> String { String(decoding: t.requests.last { $0.httpBody != nil }?.httpBody ?? Data(), as: UTF8.self) }
+
     /// Calls every command the iOS sends, with domain data from the prototype family.
     private func callEverything(_ gw: HTTPWorkoutsGateway, updating: HTTPWorkoutsGateway) async throws {
         let w = await World()
@@ -148,6 +150,23 @@ import Testing
         let (other, _) = gateway(Self.routes())
         #expect(try await other.createCustomExercise(created).id == "fam-1")
         #expect(try await other.exercises().map { $0.name(.ptBR) } == ["Remada nova"])
+    }
+
+    @Test("[RF-SAU-EXERCICIO-003] C05 the way the time is counted goes in the command and comes back in the queries")
+    func timerMode() async throws {
+        var routes = Self.routes()
+        routes["/SearchExercises"] = #"{"items":[{"exerciseId":"fam-9","origin":"family","name":"Corrida na areia","primaryMuscles":[],"equipment":"other","logType":"duration","timerMode":"stopwatch","lastUsedAt":null}],"nextToken":null}"#
+        let (gw, t) = gateway(routes)
+        var e = try #require(try await gw.exercises().first)
+        #expect(e.usesStopwatch)
+        #expect(try await gw.createCustomExercise(e).usesStopwatch)
+        #expect(lastBody(t).contains(#""timerMode":"stopwatch""#))
+        e.stopwatch = false
+        try await gw.updateCustomExercise(e)
+        #expect(lastBody(t).contains(#""timerMode":"countdown""#))
+        e.logType = .reps
+        try await gw.updateCustomExercise(e)
+        #expect(!lastBody(t).contains("timerMode"))
     }
 
     @Test("B4 by default the header is TimeZone.current")

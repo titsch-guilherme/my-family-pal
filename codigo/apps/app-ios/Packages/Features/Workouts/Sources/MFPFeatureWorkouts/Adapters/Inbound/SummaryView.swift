@@ -227,7 +227,7 @@ public struct SummaryView: View {
     }
 
     private func value(_ v: LoggedSet, _ e: Exercise) -> String {
-        if let d = v.durationSeconds { return Fmt.clock(d) }
+        if let d = v.durationSeconds { return Fmt.setTime(d) }
         let reps = v.reps ?? 0
         guard e.logType.hasLoad, let l = v.loadKg else { return reps == 1 ? T.healthCountRepsOne(reps) : T.healthCountReps(reps) }
         return T.healthSetWeightReps(Fmt.kg(l), "\(reps)")

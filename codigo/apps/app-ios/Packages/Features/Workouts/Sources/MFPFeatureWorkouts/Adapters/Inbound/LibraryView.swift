@@ -286,7 +286,7 @@ public struct LibraryView: View {
             MfpActionDock {
                 MfpButton(T.exercisesSaveAndAdd, large: true) {
                     Task {
-                        if await model.create(name: draft.name, primary: draft.primary, equipment: draft.equipment, logType: draft.logType) == nil {
+                        if await model.create(draft) == nil {
                             snackbar.show(MfpSnackbarMessage(T.commonNetwork, error: true))
                         }
                     }

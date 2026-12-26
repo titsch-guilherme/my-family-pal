@@ -313,6 +313,16 @@ import UIKit
         }
     }
 
+    @Test("[RF-SAU-EXERCICIO-003] C05 biblioteca-exercicios-criar-tempo")
+    func bibliotecaCriarTempo() async throws {
+        let w = await World()
+        let (m, t) = await biblioteca(w, .addToDay(position: 2), query: "Cadeirinha na parede") { $0.creating = true }
+        try await Captura.gravar("biblioteca-exercicios-criar-tempo") {
+            LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {},
+                        draft: ExerciseDraft(name: "Cadeirinha na parede", primary: [.glutes, .quadriceps], record: .countdown))
+        }
+    }
+
     @Test("[RF-SAU-EXERCICIO-002][RF-SAU-EXERCICIO-004] biblioteca-exercicios-detalhe")
     func bibliotecaDetalhe() async throws {
         let w = await World()
@@ -408,20 +418,72 @@ import UIKit
         try await gravarSessao("execucao-treino-sugestao-carga", w, f) { $0.syncFields() }
     }
 
-    #if canImport(ActivityKit)
-    /// Outside the app the rest shows as a Live Activity on the lock screen (ADR-0039). The system draws it there, so a
-    /// test cannot reach the real lock screen: this draws the same view with the state the session publishes, on the
-    /// tint the widget asks for. Evidence only (the script marks it so); the wallpaper is the system's.
-    @Test("[RF-SAU-EXECUCAO-004] execucao-treino-segundo-plano")
-    func execucaoSegundoPlano() async throws {
+    // MARK: Série por tempo (RF-SAU-EXECUCAO-016)
+
+    /// "Cardio e core" with `current` on screen. `gone` seconds of the clock (the 5 of "Prepare-se" included) when it runs.
+    private func gravarTempo(_ id: String, _ current: Int, elapsed: TimeInterval = 32 * 60 + 14, gone: TimeInterval? = nil,
+                             prepare: (SessionModel) -> Void = { _ in }) async throws {
         let w = await World()
-        let f = try await sessaoPullover(w, logFirst: true)
-        let local = try #require(f.session)
-        let glance = try #require(SessionGlance(local, language: .ptBR))
-        // The view is drawn at the instant of the test clock, not the system's: the capture is the same at any time.
-        let state = WorkoutActivityAttributes.ContentState(glance)
-        let attributes = WorkoutActivityAttributes(sessionId: local.id, workoutName: local.workoutName)
-        try await Captura.gravar("execucao-treino-segundo-plano", moldura: .nenhuma, tamanhos: [.compact]) {
+        let f = flow(w)
+        f.session = try await w.cardio(current: current, elapsed: elapsed)
+        f.stack = [.session]
+        try await gravarSessao(id, w, f) { m in
+            m.signal = { _ in }
+            m.syncFields()
+            guard let gone else { return }
+            w.clock.advance(-gone)
+            m.startClock()
+            w.clock.advance(gone)
+            m.tick()
+            prepare(m)
+        }
+    }
+
+    @Test("[RF-SAU-EXECUCAO-016] C01 C09 execucao-treino-contagem")
+    func tempoContagem() async throws { try await gravarTempo("execucao-treino-contagem", 1) }
+
+    @Test("[RF-SAU-EXECUCAO-016] C01 execucao-treino-contagem-preparo")
+    func tempoPreparo() async throws { try await gravarTempo("execucao-treino-contagem-preparo", 1, gone: 1) }
+
+    @Test("[RF-SAU-EXECUCAO-016] C01 execucao-treino-contagem-correndo")
+    func tempoCorrendo() async throws { try await gravarTempo("execucao-treino-contagem-correndo", 1, gone: 17) }
+
+    @Test("[RF-SAU-EXECUCAO-016] C07 execucao-treino-contagem-pausada")
+    func tempoPausada() async throws { try await gravarTempo("execucao-treino-contagem-pausada", 1, gone: 17) { $0.toggleClock() } }
+
+    @Test("[RF-SAU-EXECUCAO-016] C02 execucao-treino-contagem-fim")
+    func tempoFim() async throws { try await gravarTempo("execucao-treino-contagem-fim", 1, gone: 37) }
+
+    @Test("[RF-SAU-EXECUCAO-016] C04 execucao-treino-contagem-lado")
+    func tempoLado() async throws { try await gravarTempo("execucao-treino-contagem-lado", 2, gone: 36) }
+
+    @Test("[RF-SAU-EXECUCAO-016] C05 execucao-treino-cronometro")
+    func tempoCronometro() async throws { try await gravarTempo("execucao-treino-cronometro", 0, elapsed: 8) }
+
+    @Test("[RF-SAU-EXECUCAO-016] C05 execucao-treino-cronometro-correndo")
+    func tempoCronometroCorrendo() async throws {
+        try await gravarTempo("execucao-treino-cronometro-correndo", 0, elapsed: 12 * 60 + 54, gone: 12 * 60 + 46)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-016] C06 execucao-treino-cronometro-alvo")
+    func tempoCronometroAlvo() async throws {
+        try await gravarTempo("execucao-treino-cronometro-alvo", 0, elapsed: 23 * 60 + 49, gone: 23 * 60 + 41)
+    }
+
+    #if canImport(ActivityKit)
+    /// The clock of the set on the lock screen, drawn as `execucao-treino-segundo-plano`.
+    @Test("[RF-SAU-EXECUCAO-016] C11 execucao-treino-tempo-segundo-plano")
+    func tempoSegundoPlano() async throws {
+        let w = await World()
+        var s = try await w.cardio(current: 1, elapsed: 32 * 60 + 14)
+        SetTimerRules.start(&s, targetSeconds: 30, perSide: false, at: w.clock.now.addingTimeInterval(-17))
+        try await gravarForaDoApp("execucao-treino-tempo-segundo-plano", w, s)
+    }
+
+    private func gravarForaDoApp(_ id: String, _ w: World, _ s: WorkoutSession) async throws {
+        let state = WorkoutActivityAttributes.ContentState(try #require(SessionGlance(s, language: .ptBR)))
+        let attributes = WorkoutActivityAttributes(sessionId: s.id, workoutName: s.workoutName)
+        try await Captura.gravar(id, moldura: .nenhuma, tamanhos: [.compact]) {
             VStack {
                 Spacer()
                 LockScreenView(attributes: attributes, state: state, at: w.clock.now)
@@ -433,6 +495,18 @@ import UIKit
             .background(Color(white: 0.18))
             .toolbar(.hidden, for: .navigationBar)
         }
+    }
+
+    /// Outside the app the rest shows as a Live Activity on the lock screen (ADR-0039). The system draws it there, so a
+    /// test cannot reach the real lock screen: this draws the same view with the state the session publishes, on the
+    /// tint the widget asks for. Evidence only (the script marks it so); the wallpaper is the system's.
+    @Test("[RF-SAU-EXECUCAO-004] execucao-treino-segundo-plano")
+    func execucaoSegundoPlano() async throws {
+        let w = await World()
+        let f = try await sessaoPullover(w, logFirst: true)
+        let local = try #require(f.session)
+        // The view is drawn at the instant of the test clock, not the system's: the capture is the same at any time.
+        try await gravarForaDoApp("execucao-treino-segundo-plano", w, local)
     }
     #endif
 

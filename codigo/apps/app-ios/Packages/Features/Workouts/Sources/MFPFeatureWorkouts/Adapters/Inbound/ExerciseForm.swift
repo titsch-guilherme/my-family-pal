@@ -40,14 +40,23 @@ struct ExerciseForm: View {
                 ForEach(Self.equipment, id: \.self) { e in Button(MuscleNames.name(e)) { draft.equipment = e } }
             }
             // "Como registrar" é um campo de escolha, como o Equipamento (r11).
-            selectField(T.exercisesHowToLog, value: MuscleNames.name(draft.logType)) {
-                ForEach(LogType.allCases, id: \.self) { t in Button(MuscleNames.name(t)) { draft.logType = t } }
+            selectField(T.exercisesHowToLog, value: MuscleNames.name(draft.record), help: recordHelp) {
+                ForEach(RecordChoice.allCases, id: \.self) { c in Button(MuscleNames.name(c)) { draft.record = c } }
             }
             MfpParagraph(T.exercisesCreateHelp, size: 14, style: .subheadline, lineHeight: 1.45, color: MfpColor.textSecondary)
         }
         // `mfp-screen__body--form`: até 560 pt, centralizado.
         .frame(maxWidth: 560, alignment: .leading)
         .frame(maxWidth: .infinity)
+    }
+
+    /// What the choice means, for the two ways of counting the time (C05).
+    private var recordHelp: String? {
+        switch draft.record {
+        case .countdown: T.exercisesLogTypeCountdownHint
+        case .stopwatch: T.exercisesLogTypeStopwatchHint
+        case .weightReps, .reps, .distanceDuration: nil
+        }
     }
 
     @ViewBuilder private var muscleChips: some View {
@@ -60,7 +69,7 @@ struct ExerciseForm: View {
     }
 
     /// Campo de escolha (`select.mfp-field__input`): rótulo em cima e o valor no campo; o menu lista as opções.
-    private func selectField<Options: View>(_ label: String, value: String, @ViewBuilder options: () -> Options) -> some View {
+    private func selectField<Options: View>(_ label: String, value: String, help: String? = nil, @ViewBuilder options: () -> Options) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(label).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
             Menu { options() } label: {
@@ -75,6 +84,8 @@ struct ExerciseForm: View {
             }
             .accessibilityLabel(label)
             .accessibilityValue(value)
+            .accessibilityHint(help ?? "")
+            if let help { MfpFieldMessage(help) }
         }
     }
 }
