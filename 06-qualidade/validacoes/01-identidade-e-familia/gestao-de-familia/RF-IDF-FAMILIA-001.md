@@ -17,27 +17,27 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-IDF-FAMILIA-001` | `4cb7ab484ff6dcd0` | E2 | — |
-| Cenário | `Tela de primeira família` | `8ca20ad210f4d550` | E2 | — |
-| Cenário | `Criar a família` | `6fa101eeb93c6223` | E2 | — |
-| Cenário | `Desistir e usar um convite` | `1a2a827752eafaa8` | E2 | — |
-| RN | `RN-IDF-FAMILIA-002` | `d95afa3a378cf6db` | E2 | — |
-| RN | `RN-IDF-FAMILIA-003` | `60b1043548f8b5cd` | E2 | — |
-| RN | `RN-IDF-FAMILIA-004` | `751a1cd166b2d585` | E2 | — |
-| Contrato | `codigo/contratos/family/commands/CreateFamily.v1.json` | `b2a4155066766cc1` | E2 | — |
-| Contrato | `codigo/contratos/family/events/FamilyCreated.v1.json` | `168e3bfc0be588d6` | E2 | — |
-| Contrato | `codigo/contratos/family/events/MemberJoined.v1.json` | `007709ef73a7b995` | E2 | — |
-| Tela | `identidade-e-familia/CriarFamilia` | `1cebb4dac0faaf0d` | E2 | — |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
-| Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | E9 | — |
-| Fluxo | `identidade-e-familia/01-entrada` | `4ce184758e7f2cd7` | E11 | and, ios |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-IDF-FAMILIA-001` | `4cb7ab484ff6dcd0` | E2 |
+| Cenário | `Tela de primeira família` | `8ca20ad210f4d550` | E2 |
+| Cenário | `Criar a família` | `6fa101eeb93c6223` | E2 |
+| Cenário | `Desistir e usar um convite` | `1a2a827752eafaa8` | E2 |
+| RN | `RN-IDF-FAMILIA-002` | `d95afa3a378cf6db` | E2 |
+| RN | `RN-IDF-FAMILIA-003` | `60b1043548f8b5cd` | E2 |
+| RN | `RN-IDF-FAMILIA-004` | `751a1cd166b2d585` | E2 |
+| Contrato | `codigo/contratos/family/commands/CreateFamily.v1.json` | `b2a4155066766cc1` | E2 |
+| Contrato | `codigo/contratos/family/events/FamilyCreated.v1.json` | `168e3bfc0be588d6` | E2 |
+| Contrato | `codigo/contratos/family/events/MemberJoined.v1.json` | `007709ef73a7b995` | E2 |
+| Tela | `identidade-e-familia/CriarFamilia` | `1cebb4dac0faaf0d` | E2 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E9 |
+| Fluxo | `identidade-e-familia/01-entrada` | `4ce184758e7f2cd7` | E12 |
 
 ## 1. Critérios de aceite → testes
 
@@ -47,11 +47,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|---|
 | C01 Tela de primeira família | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-001.test.ts` | Local (Vitest) | E3 | passou |
 | C01 Tela de primeira família | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E11 | passou |
-| C01 Tela de primeira família | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E9 | passou |
+| C01 Tela de primeira família | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E12 | passou |
 | C01 Tela de primeira família | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C02 Criar a família | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-001.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Criar a família | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E11 | passou |
-| C02 Criar a família | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E9 | passou |
+| C02 Criar a família | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E12 | passou |
 | C02 Criar a família | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C03 Desistir e usar um convite | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-001.test.ts` | Local (Vitest) | E3 | passou |
 | C03 Desistir e usar um convite | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/01-identidade-e-familia/03-convites-entre-duas-contas.spec.mjs` | dev | E8 | passou |
@@ -75,6 +75,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E9 | 2026-12-23 | `1ee840fdc` | Local macOS: Gradle JVM (Android) | passou | PR titsch-guilherme/my-family-pal#485 (branch `claude/project-thread-qw2pdi`); Android: 2223 testes do app, dos quais 357 da família |
 | E10 | 2026-12-23 | `1ee840fdc` | dev: Maestro no emulador Android | passou | PR titsch-guilherme/my-family-pal#485 (branch `claude/project-thread-qw2pdi`); jornadas do módulo no Android, 5 de 5, com a 01 (primeiro acesso) e a 03 (convites). Gravações só no Mac, por mostrarem dados de teste |
 | E11 | 2026-12-26 | `a11a3969d` | Local Linux (nuvem): Vitest (web-app) e capturas no Chromium | passou | PR da branch `claude/project-thread-ir8laz` (DIV-2190, DIV-2191 e DIV-2192); web: conta 24, família 217, shell 162; capturas do módulo a partir de 95% do protótipo |
+| E12 | 2026-12-26 | `59538cff1` | CI `ci-app-android` (JVM, app inteiro) | passou | [execução 51957471283](https://github.com/titsch-guilherme/my-family-pal/actions/runs/51957471283), na `main` |
 
 ## 3. RNF verificados junto
 
@@ -92,6 +93,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V3 | 2026-12-17 | só ios, web: Componente `Sheet` d93df143→3bc0c698 | C01, C02, C03 | — | E7 |
 | V4 | 2026-12-23 | só and: Componente `Sheet` falta em and | C01, C02, C03 | — | E9 |
 | V5 | 2026-12-26 | só web: Fluxo `identidade-e-familia/01-entrada` 478aeb6d→4ce18475 | C01, C02 | C03: o fluxo de entrada só ganhou os textos do bloqueio e do login por senha, e sair da conta em Criar sua família não mudou | E11 |
+| V6 | 2026-12-26 | só ios: Fluxo `identidade-e-familia/01-entrada` falta em and, ios | — | C01: só texto, a r34 do 01 (DEC-1662) acrescentou o bloqueio e o login por senha ao fluxo, e criar a família não mudou; C02: só texto, a r34 do 01 (DEC-1662) acrescentou o bloqueio e o login por senha ao fluxo, e criar a família não mudou; C03: só texto, a r34 do 01 (DEC-1662) acrescentou o bloqueio e o login por senha ao fluxo, e criar a família não mudou | E12 |
+| V7 | 2026-12-26 | só and: Fluxo `identidade-e-familia/01-entrada` falta em and | C01, C02 | C03: só texto, a r34 do 01 (DEC-1662) acrescentou o bloqueio e o login por senha ao fluxo, e desistir de criar a família não mudou | E12 |
 
 ## 5. Critérios retirados
 

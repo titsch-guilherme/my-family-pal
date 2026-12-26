@@ -17,20 +17,20 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-IDF-AUTH-011` | `066f7dd239a5e483` | E2 | — |
-| Cenário | `Primeiro acesso` | `90ff3141539beddb` | E2 | — |
-| Cenário | `Não aceita` | `9cd7d8093229565a` | E2 | — |
-| Cenário | `Nova versão dos termos` | `0ab40080de311134` | E2 | — |
-| RN | `RN-IDF-AUTH-011` | `48b549b4b25bf456` | E2 | — |
-| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `c674cea51bdbff49` | E5 | and, id-fam, ios |
-| Contrato | `codigo/contratos/family/commands/RegisterUserAccount.v1.json` | `4c5bc1a827c8907d` | E3 | — |
-| Tela | `identidade-e-familia/Termos` | `8e122878645c8ee7` | E2 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
-| Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E2 | — |
-| Fluxo | `identidade-e-familia/01-entrada` | `4ce184758e7f2cd7` | E5 | and, ios |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-IDF-AUTH-011` | `066f7dd239a5e483` | E2 |
+| Cenário | `Primeiro acesso` | `90ff3141539beddb` | E2 |
+| Cenário | `Não aceita` | `9cd7d8093229565a` | E2 |
+| Cenário | `Nova versão dos termos` | `0ab40080de311134` | E2 |
+| RN | `RN-IDF-AUTH-011` | `48b549b4b25bf456` | E2 |
+| Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `c674cea51bdbff49` | E6 |
+| Contrato | `codigo/contratos/family/commands/RegisterUserAccount.v1.json` | `4c5bc1a827c8907d` | E3 |
+| Tela | `identidade-e-familia/Termos` | `8e122878645c8ee7` | E2 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
+| Fluxo | `identidade-e-familia/01-entrada` | `4ce184758e7f2cd7` | E6 |
 
 ## 1. Critérios de aceite → testes
 
@@ -38,20 +38,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Primeiro acesso | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-011.test.ts` | Local (Vitest) | E4 | passou |
+| C01 Primeiro acesso | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-011.test.ts` | Local (Vitest) | E6 | passou |
 | C01 Primeiro acesso | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E5 | passou |
 | C01 Primeiro acesso | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E5 | passou |
-| C01 Primeiro acesso | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C01 Primeiro acesso | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C01 Primeiro acesso | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C01 Primeiro acesso | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C01 Primeiro acesso | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E4 | passou |
 | C01 Primeiro acesso | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E4 | passou |
-| C02 Não aceita | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-011.test.ts` | Local (Vitest) | E4 | passou |
+| C02 Não aceita | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-011.test.ts` | Local (Vitest) | E6 | passou |
 | C02 Não aceita | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E5 | passou |
-| C02 Não aceita | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C02 Não aceita | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C02 Não aceita | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E4 | passou |
-| C03 Nova versão dos termos | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-011.test.ts` | Local (Vitest) | E4 | passou |
+| C03 Nova versão dos termos | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-011.test.ts` | Local (Vitest) | E6 | passou |
 | C03 Nova versão dos termos | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E5 | passou |
-| C03 Nova versão dos termos | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C03 Nova versão dos termos | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C03 Nova versão dos termos | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E4 | passou |
 
 ## 2. Execuções
@@ -65,6 +65,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-12 | `ceb5d6ce` | Local macOS: Vitest (serviço command-side 92 e query-side 41; web-app 159), Gradle JVM (Android 264), swift test (iOS 22+20+72) | passou | PR titsch-guilherme/my-family-pal#26 (branch `claude/project-thread-mt46xf`); contrato `RegisterUserAccount` passa a listar `EVT-UserTermsAccepted` (C03 de RF-IDF-AUTH-011). Fluxos Maestro: o código do app não mudou depois da execução anterior (`623c7d32`). |
 | E4 | 2026-12-13 | `279e4141` | Local macOS: Vitest (serviço command-side 94 e query-side 44; web-app family 121, account 17, shell 65, ui-web 49), Gradle JVM e Roborazzi (Android), swift test (iOS core 57, family 116, account 23) e snapshots (106); capturas do módulo refeitas no web, Android e iOS | passou | PR titsch-guilherme/my-family-pal#94 |
 | E5 | 2026-12-26 | `a11a3969d` | Local Linux (nuvem): Vitest (web-app) e capturas no Chromium | passou | PR da branch `claude/project-thread-ir8laz` (DIV-2190, DIV-2191 e DIV-2192); web: conta 24, família 217, shell 162; capturas do módulo a partir de 95% do protótipo |
+| E6 | 2026-12-26 | `59538cff1` | CI `ci-app-android` (JVM, app inteiro) e Local Linux (nuvem): Vitest do serviço | passou | [execução 51957471283](https://github.com/titsch-guilherme/my-family-pal/actions/runs/51957471283), na `main`; serviço: command-side 246 e query-side 163 testes, no mesmo código |
 
 ## 3. RNF verificados junto
 
@@ -81,6 +82,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V2 | 2026-12-11 | Contrato `codigo/contratos/family/commands/RegisterUserAccount.v1.json` 3ea0e952→4c5bc1a8 | C01, C02, C03 | — | E3 |
 | V3 | 2026-12-13 | Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` d9f9324f→22df786f | C01, C02, C03 | — | E4 |
 | V4 | 2026-12-26 | só web: Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` 22df786f→c674cea5; Fluxo `identidade-e-familia/01-entrada` 478aeb6d→4ce18475 | C01, C02, C03 | — | E5 |
+| V5 | 2026-12-26 | só and, id-fam: Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` falta em and, id-fam, ios; Fluxo `identidade-e-familia/01-entrada` falta em and, ios | C01, C02, C03 | — | E6 |
+| V6 | 2026-12-26 | só ios: Contrato `codigo/contratos/family/queries/GetMyContext.v1.json` falta em ios; Fluxo `identidade-e-familia/01-entrada` falta em ios | — | C01: o contrato só ganhou campos opcionais e o fluxo só ganhou o bloqueio e o login por senha, e o aceite no iPhone não mudou; C02: o contrato só ganhou campos opcionais e o fluxo só ganhou o bloqueio e o login por senha, e o aceite no iPhone não mudou; C03: o contrato só ganhou campos opcionais e o fluxo só ganhou o bloqueio e o login por senha, e o aceite no iPhone não mudou | E6 |
 
 ## 5. Critérios retirados
 
@@ -91,4 +94,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+DIV-2191: no Android e no iPhone, o C03 pede o novo aceite, mas com os textos do primeiro acesso ("Antes de começar"), e não com a tela `novaVersao` do protótipo. No web, corrigido em 2026-12-26.
