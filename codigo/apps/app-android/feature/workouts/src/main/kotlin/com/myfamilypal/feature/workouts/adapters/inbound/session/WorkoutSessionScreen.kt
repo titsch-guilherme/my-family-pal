@@ -96,13 +96,19 @@ import com.myfamilypal.core.designsystem.components.MfpSetRow
 import com.myfamilypal.core.designsystem.components.MfpSetState
 import com.myfamilypal.core.designsystem.components.MfpSetTableAdd
 import com.myfamilypal.core.designsystem.components.MfpSetTableHead
+import com.myfamilypal.core.designsystem.components.MfpSetTimer
+import com.myfamilypal.core.designsystem.components.MfpSetTimerState
+import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
 import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.workouts.R
+import com.myfamilypal.feature.workouts.adapters.clockAction
+import com.myfamilypal.feature.workouts.adapters.clockDigits
 import com.myfamilypal.feature.workouts.adapters.inbound.DOT
+import com.myfamilypal.feature.workouts.adapters.inbound.setTime
 import com.myfamilypal.feature.workouts.adapters.inbound.appLocale
 import com.myfamilypal.feature.workouts.adapters.inbound.loadLabel
 import com.myfamilypal.feature.workouts.adapters.inbound.loadUnit
@@ -126,6 +132,7 @@ import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.feature.workouts.domain.Equipment
 import com.myfamilypal.feature.workouts.domain.ExerciseVocabulary
 import com.myfamilypal.feature.workouts.domain.Strength
+import com.myfamilypal.feature.workouts.domain.TimerMode
 import com.myfamilypal.feature.workouts.domain.session.LoadChange
 import com.myfamilypal.feature.workouts.domain.session.LoadSuggestion
 import com.myfamilypal.feature.workouts.domain.session.SessionExercise
@@ -133,6 +140,8 @@ import com.myfamilypal.feature.workouts.domain.session.SessionPause
 import com.myfamilypal.feature.workouts.domain.session.SessionRest
 import com.myfamilypal.feature.workouts.domain.session.SessionRules
 import com.myfamilypal.feature.workouts.domain.session.SessionSet
+import com.myfamilypal.feature.workouts.domain.session.TimerPhase
+import com.myfamilypal.feature.workouts.domain.session.TimerReading
 
 /** ExecucaoTreino (route [MfpRoute.WorkoutSession]). */
 @Composable
@@ -149,6 +158,9 @@ fun WorkoutSessionScreen(vm: WorkoutSessionViewModel) {
     val context = LocalContext.current
     val removedText = stringResource(R.string.session_set_removed, "%d")
     val undo = stringResource(R.string.common_undo)
+    val timeInvalid = stringResource(R.string.session_time_invalid)
+    val otherClock = stringResource(R.string.session_other_timer_running, "%s")
+    val goToExercise = stringResource(R.string.session_go_to_exercise, "%s")
     val permissions = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle) {
@@ -176,6 +188,11 @@ fun WorkoutSessionScreen(vm: WorkoutSessionViewModel) {
                 is SessionEffect.Removed -> {
                     val r = snackbar.showSnackbar(removedText.replace("%d", e.setNumber.toString()), undo, duration = SnackbarDuration.Short)
                     if (r == SnackbarResult.ActionPerformed) vm.undo(e)
+                }
+                SessionEffect.TimeInvalid -> snackbar.showSnackbar(MfpSnackbarVisuals(timeInvalid, error = true))
+                is SessionEffect.OtherClock -> {
+                    val r = snackbar.showSnackbar(otherClock.replace("%s", e.name), goToExercise.replace("%s", e.name), duration = SnackbarDuration.Short)
+                    if (r == SnackbarResult.ActionPerformed) vm.goTo(e.exercise)
                 }
             }
         }
@@ -414,16 +431,25 @@ private fun LoadTip(x: LoadSuggestion, usable: Boolean, onUse: () -> Unit) {
     }
 }
 
-/** "Costas, peito · halteres em par · 1RM estimado da última vez: 19,5 kg". */
+/**
+ * "Costas, peito · halteres em par · 1RM estimado da última vez: 19,5 kg", or "Abdômen · peso corporal · por lado ·
+ * última vez: 25 s" of an exercise done by time, which has no 1RM.
+ */
 @Composable
 private fun exerciseLine(e: SessionExercise, v: ExerciseVocabulary?): String {
     val muscles = (e.item.primaryMuscles + e.item.secondaryMuscles).distinct().take(2).mapIndexed { i, m -> (v?.muscle(m) ?: m).let { if (i == 0) it else lower(it) } }
     val equipment = lower(v?.equipment(e.item.equipment) ?: e.item.equipment)
+    val muscleText = muscles.joinToString(", ").ifEmpty { null }
+    if (e.timed) {
+        val side = if (e.item.perSide) stringResource(R.string.health_per_side) else null
+        val last = e.last?.sets?.mapNotNull { it.durationSeconds }?.maxOrNull()?.let { stringResource(R.string.session_last_time, setTime(it)) }
+        return listOfNotNull(muscleText, equipment, side, last).joinToString(DOT)
+    }
     val oneRm = when {
         !e.weighted -> stringResource(R.string.session_one_rm_not_applicable)
         else -> e.last?.let { Strength.sessionOneRepMax(it.sets) }?.let { stringResource(R.string.session_last_estimated1rm, kg(it)) }
     }
-    return listOfNotNull(muscles.joinToString(", ").ifEmpty { null }, equipment, oneRm).joinToString(DOT)
+    return listOfNotNull(muscleText, equipment, oneRm).joinToString(DOT)
 }
 
 @Composable
@@ -431,7 +457,8 @@ private fun SetTable(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSession
     val s = ui.session
     val started = !ui.preview
     val single = !e.weighted
-    val cols = if (single) listOf(stringResource(R.string.health_col_set), stringResource(R.string.health_col_reps), stringResource(R.string.session_col_done))
+    val countColumn = stringResource(if (!e.timed) R.string.health_col_reps else if (e.item.perSide) R.string.session_time_per_side_column else R.string.session_time_column)
+    val cols = if (single) listOf(stringResource(R.string.health_col_set), countColumn, stringResource(R.string.session_col_done))
     else listOf(stringResource(R.string.health_col_set), loadLabel(), stringResource(R.string.health_col_reps), stringResource(R.string.session_col_done))
     Column(Modifier.fillMaxWidth().padding(top = top).semantics { }) {
         MfpSetTableHead(cols.mapIndexed { i, t -> if (i == cols.lastIndex) "" else t }, repsOnly = single)
@@ -445,11 +472,17 @@ private fun SetTable(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSession
                 else -> MfpSetState.Planned
             }
             val n = i + 1
+            val counting = ui.clock?.timer?.takeIf { it.exercise == s.current && it.set == i }
+            if (counting != null) {
+                // The set whose clock runs shows its target and takes no typing: "Cancelar" gives the field back.
+                MfpSetRow(index = n.toString(), cells = listOf(MfpSetCell(counting.targetSeconds?.let { setTime(it) }.orEmpty())), state = state, checkLabel = stringResource(R.string.health_set_n, n), repsOnly = true)
+                return@forEachIndexed
+            }
             val loadText = if (current) ui.load else e.shownLoad(i)?.let { number(shownLoad(it, loadUnit())) } ?: "–"
-            val repsText = if (current) ui.reps else (set.reps ?: set.durationSeconds)?.toString() ?: "–"
+            val repsText = if (current) ui.reps else WorkoutSessionViewModel.shownCount(e, set).ifEmpty { "–" }
             val hint = if (perDumbbell && current) stringResource(R.string.health_per_dumbbell) else null
             val loadCell = MfpSetCell(loadText, hint = hint, input = current, onValueChange = if (current) vm::setLoad else null, decimal = true, label = stringResource(R.string.health_weight_of_set, n), onSubmit = vm::logCurrent, onDismiss = vm::keyboardClosed, autoFocus = current && ui.focusFields)
-            val repsCell = MfpSetCell(repsText, input = current, onValueChange = if (current) vm::setReps else null, label = stringResource(R.string.health_reps_of_set, n), onSubmit = vm::logCurrent, onDismiss = vm::keyboardClosed, autoFocus = current && single && ui.focusFields)
+            val repsCell = MfpSetCell(repsText, input = current, onValueChange = if (current) vm::setReps else null, time = e.timed, label = stringResource(if (e.timed) R.string.session_time_of_set else R.string.health_reps_of_set, n), onSubmit = vm::logCurrent, onDismiss = vm::keyboardClosed, autoFocus = current && single && ui.focusFields)
             MfpSetRow(
                 index = n.toString(),
                 cells = if (single) listOf(repsCell) else listOf(loadCell, repsCell),
@@ -503,8 +536,13 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
     // RN-APP-TELA-003: with the keyboard open the rest is one line with its own "Pular", and the set can be logged.
     val panel = mfpFooterPanel()
     val typing = panel != MfpFooterPanel.Full
+    // Only the exercise the clock counts shows it; on another one the screen is as usual (C10).
+    val counting = ui.clock?.takeIf { it.timer.exercise == s.current }
     Column(Modifier.fillMaxWidth()) {
-        if (panel == MfpFooterPanel.Hidden) Unit else if (rest != null) {
+        ClockAnnouncer(ui)
+        if (panel == MfpFooterPanel.Hidden) Unit else if (counting != null) {
+            SetClock(counting, s.exercises[s.current], onTogglePause = vm::toggleClock, onCancel = vm::cancelClock)
+        } else if (rest != null) {
             val left = rest.remainingSeconds(ui.now)
             MfpRestTimer(
                 label = stringResource(if (rest.paused != null) R.string.session_rest_paused else R.string.session_rest),
@@ -550,22 +588,93 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
             val main = Modifier.then(if (compact) Modifier.weight(1f) else Modifier.widthIn(min = 280.dp))
             when {
                 ui.preview -> MfpButton(stringResource(R.string.session_start_workout), vm::startWorkout, main, large = true)
+                counting != null -> MfpButton(stringResource(clockAction(counting)), vm::nextOfClock, main, large = true)
                 rest != null && !typing -> MfpButton(stringResource(R.string.session_skip_rest), vm::skipRest, main, style = MfpButtonStyle.Secondary, large = true)
                 s.currentExercise == null -> MfpButton(stringResource(R.string.workouts_add_exercise), { vm.openPicker(swap = false) }, main, large = true)
                 s.allDone || s.currentExercise?.pendingSet == null && s.current == s.exercises.lastIndex -> MfpButton(stringResource(R.string.session_finish), vm::openSummary, main, large = true)
                 s.currentExercise?.pendingSet == null -> MfpButton(stringResource(R.string.session_next_exercise), vm::goToPending, main, large = true)
+                s.currentExercise?.timed == true && !typing -> {
+                    val start = if (s.currentExercise?.item?.timer == TimerMode.Countdown) R.string.session_start_countdown else R.string.session_start_stopwatch
+                    MfpButton(stringResource(start), vm::startClock, main, large = true)
+                }
                 else -> MfpButton(stringResource(R.string.session_log_set), vm::logCurrent, main, large = true)
             }
         }
     }
 }
 
-/** "14 kg × 12" of the set after the rest (or "6" for reps only). */
+/** The panel of a set done by time, in the place of the rest (RF-SAU-EXECUCAO-016). */
+@Composable
+private fun SetClock(x: TimerReading, e: SessionExercise, onTogglePause: () -> Unit, onCancel: () -> Unit) {
+    val timer = x.timer
+    val counting = x.phase == TimerPhase.Run
+    val paused = timer.paused != null
+    val target = timer.targetSeconds?.let { setTime(it) }
+    val label = when {
+        paused -> stringResource(R.string.session_set_paused)
+        x.phase == TimerPhase.Prepare -> stringResource(R.string.session_get_ready)
+        x.phase == TimerPhase.Switch -> stringResource(R.string.session_switch_sides)
+        else -> stringResource(R.string.session_set_of_total, timer.set + 1, e.sets.size)
+    }
+    val time = if (counting) clockDigits(x.seconds) else x.seconds.toString()
+    MfpSetTimer(
+        label = label,
+        time = time,
+        meta = when {
+            target == null -> null
+            x.phase == TimerPhase.Prepare -> stringResource(R.string.health_join_dot, e.item.name, target)
+            x.phase == TimerPhase.Switch -> stringResource(R.string.session_second_side, e.item.name, target)
+            x.targetReached -> stringResource(R.string.session_set_target_reached, target)
+            else -> stringResource(R.string.session_set_target, target)
+        },
+        fraction = x.fraction,
+        description = "${e.item.name}, $label, $time",
+        state = when {
+            paused -> MfpSetTimerState.Paused
+            !counting -> MfpSetTimerState.Prepare
+            x.targetReached -> MfpSetTimerState.TargetReached
+            else -> MfpSetTimerState.Running
+        },
+        // Taking position is too short to pause; the pause of the workout may still catch it there.
+        pauseText = if (paused) stringResource(R.string.session_resume) else if (counting) stringResource(R.string.session_pause) else null,
+        onTogglePause = onTogglePause,
+        cancelText = stringResource(R.string.common_cancel),
+        onCancel = onCancel,
+    )
+}
+
+/** What the screen reader says of the clock (C13): the start, half, the last 10 s and the end, never each second. */
+@Composable
+private fun ClockAnnouncer(ui: SessionScreenUi) {
+    val x = ui.clock
+    val text = if (x != null && x.finished == null) clockNews(x) else ui.timeUp?.let { stringResource(R.string.session_set_time_up_notification, it.set, it.exercise) }
+    if (text != null) Box(Modifier.size(1.dp).semantics { contentDescription = text; liveRegion = LiveRegionMode.Polite })
+}
+
+@Composable
+private fun clockNews(x: TimerReading): String {
+    val target = x.timer.targetSeconds
+    val half = (target ?: 0) / 2
+    return when {
+        x.timer.paused != null -> stringResource(R.string.session_set_paused)
+        x.phase == TimerPhase.Prepare -> stringResource(R.string.session_get_ready)
+        x.phase == TimerPhase.Switch -> stringResource(R.string.session_switch_sides)
+        x.timer.mode == TimerMode.Stopwatch || target == null ->
+            if (x.targetReached && target != null) stringResource(R.string.session_set_target_reached, setTime(target)) else stringResource(R.string.session_stopwatch_started_a11y)
+        x.seconds <= LAST_SECONDS && half > LAST_SECONDS -> stringResource(R.string.session_ten_seconds_left_a11y)
+        x.seconds <= half -> stringResource(R.string.session_halfway_a11y, setTime(half))
+        else -> stringResource(R.string.session_countdown_started_a11y, setTime(target))
+    }
+}
+
+private const val LAST_SECONDS = 10
+
+/** "14 kg × 12" of the set after the rest ("6" for reps only, "30 s" of a time). */
 @Composable
 private fun nextSetText(ui: SessionScreenUi, exercise: Int, set: Int?): String? {
     val e = ui.session.exercises.getOrNull(exercise) ?: return null
     val v: SessionSet = set?.let { e.sets.getOrNull(it) } ?: return null
-    val reps = (v.reps ?: v.durationSeconds)?.toString() ?: return null
+    val reps = WorkoutSessionViewModel.shownCount(e, v).ifEmpty { return null }
     return e.shownLoad(set)?.let { stringResource(R.string.health_set_weight_reps, kg(it), reps) } ?: reps
 }
 

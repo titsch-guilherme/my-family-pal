@@ -142,6 +142,9 @@ sealed interface MfpRoute : NavKey {
     @Serializable data class WorkoutSession(val workoutId: String? = null, val memberId: String? = null, val free: Boolean = false, val exercise: Int? = null) : MfpRoute
     @Serializable data class WorkoutSummary(val sessionId: String) : MfpRoute
 
+    /** ResumoTreino de um treino já salvo, só para leitura (RF-SAU-EXECUCAO-017): aberto por "Abrir resumo", do assistente. */
+    @Serializable data class SavedWorkoutSummary(val sessionId: String) : MfpRoute
+
     /** Objetivos e medidas de outro membro, criar objetivo, andamento e avaliação corporal (RF-SAU-OBJETIVO-*, -PROGRESSO-*). */
     @Serializable data class MemberGoals(val memberId: String) : MfpRoute
     @Serializable data class GoalDetail(val goalId: String, val memberId: String? = null) : MfpRoute

@@ -10,6 +10,7 @@ import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.workouts.domain.ExerciseOrigin
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
 import com.myfamilypal.feature.workouts.domain.LogType
+import com.myfamilypal.feature.workouts.domain.TimerMode
 import com.myfamilypal.feature.workouts.domain.LoggedSet
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.INVERTED_ROW
@@ -92,6 +93,19 @@ class ExerciseScreenTest {
         x.detail(made.id, GUILHERME)
         x.sees("Alongamento livre", "Exercício da família")
         x.doesNotSee("Músculos", "Principal")
+    }
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-003) C05 Exercicio por tempo na tela`() {
+        x.open(MfpRoute.ExerciseCreate(name = "Cadeirinha na parede"))
+        x.tapLabel("Como registrar")
+        x.tap("Tempo com contagem regressiva")
+        x.sees("O tempo é a meta: conta para baixo e avisa no fim, como a prancha.")
+        x.tap("Salvar e adicionar")
+        val made = world.store.family.single { it.name == "Cadeirinha na parede" }
+        assertEquals(LogType.Duration to TimerMode.Countdown, made.logType to made.timer)
+        x.detail(made.id, GUILHERME)
+        x.sees("Tempo com contagem regressiva")
     }
 
     @Test

@@ -80,6 +80,20 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Treino livre | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
 | C01 Abrir o resumo do treino salvo | sau |  | N/A — o serviço só responde o resumo; abrir e mostrar é do app |  |  |  |
 | C04 Nenhuma opção marcada | sau |  | N/A — sem opção marcada o app não chama o serviço |  |  |  |
+| C01 Abrir o resumo do treino salvo | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao017Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C02 Levar as mudanças para o treino | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao017Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C03 Usar as cargas de hoje | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao017Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C04 Nenhuma opção marcada | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao017Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C05 Nada a levar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao017Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C06 O treino mudou depois | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao017Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C07 Treino livre | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao017Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C08 Resumo de um dependente | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao017Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C01 Abrir o resumo do treino salvo | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/HttpSavedSessionsTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C06 O treino mudou depois | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/HttpSavedSessionsTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C01 Abrir o resumo do treino salvo | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E6 | passou |
+| C02 Levar as mudanças para o treino | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E6 | passou |
+| C04 Nenhuma opção marcada | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E6 | passou |
+| C07 Treino livre | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E6 | passou |
 
 ## 2. Execuções
 
@@ -91,6 +105,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-24 | `11e227fe9` | Local (Vitest; capturas no Chromium) | passou | [PR 516](https://github.com/titsch-guilherme/my-family-pal/pull/516), já na main; command-side 295, query-side 173, workouts 386; capturas do resumo já salvo refeitas no PR 516 (`00dcfc118`) |
 | E3 | 2026-12-26 | `fa9f48b1ea` | Local (Vitest) | passou | [PR 808](https://github.com/titsch-guilherme/my-family-pal/pull/808); web-app: workouts 418, goals 132, ui-web 135, shell 157; servico-saude: command-side 304, query-side 181; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
 | E4 | 2026-12-26 | `fa9f48b1ea` | Local (Vitest) | passou | [PR 808](https://github.com/titsch-guilherme/my-family-pal/pull/808); web-app: workouts 418, goals 132, ui-web 135, shell 157; servico-saude: command-side 304, query-side 181; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
+| E5 | 2026-12-26 | `02f749d71` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | [PR 817](https://github.com/titsch-guilherme/my-family-pal/pull/817); app-android unit-jvm 910; capturas do resumo com 95% ou mais |
+| E6 | 2026-12-26 | `56311cd53` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | [PR 817](https://github.com/titsch-guilherme/my-family-pal/pull/817), com a `main` e as correções das revisões do 816; app-android unit-jvm 914; 172 capturas refeitas |
 
 ## 3. RNF verificados junto
 
