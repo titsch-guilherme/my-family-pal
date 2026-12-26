@@ -121,8 +121,8 @@ const puxar = (alvo) => alvo.evaluate(async (el) => {
 
 async function passo(page, p, base) {
   if (p.clicar) return (await localizar(page, p.clicar)).click();
-  // Campo de busca (`type="search"`) tem o papel searchbox. O campo de data não tem papel: vale o rótulo, com o valor `AAAA-MM-DD`.
-  if (p.preencher) return page.getByRole('textbox', { name: p.preencher.campo, exact: true }).or(page.getByRole('searchbox', { name: p.preencher.campo, exact: true })).or(page.locator('input[list]').and(page.getByRole('combobox', { name: p.preencher.campo, exact: true }))).or(page.locator('input[type="date"]').and(page.getByLabel(p.preencher.campo, { exact: true }))).first().fill(p.preencher.valor);
+  // Campo de busca (`type="search"`) tem o papel searchbox. Os de data e de senha não têm papel: vale o rótulo (a data com o valor `AAAA-MM-DD`).
+  if (p.preencher) return page.getByRole('textbox', { name: p.preencher.campo, exact: true }).or(page.getByRole('searchbox', { name: p.preencher.campo, exact: true })).or(page.locator('input[list]').and(page.getByRole('combobox', { name: p.preencher.campo, exact: true }))).or(page.locator('input[type="date"], input[type="password"]').and(page.getByLabel(p.preencher.campo, { exact: true }))).first().fill(p.preencher.valor);
   if (p.marcar) {
     const cb = page.getByRole('checkbox', { name: p.marcar }).or(page.getByRole('switch', { name: p.marcar })).first();
     return cb.check({ force: true }).catch(() => page.getByText(p.marcar, { exact: true }).first().click());
@@ -152,6 +152,8 @@ async function passo(page, p, base) {
   if (p.sessao) return page.evaluate((v) => { for (const [k, x] of Object.entries(v)) sessionStorage.setItem(k, String(x)); }, p.sessao);
   // `{"zoom": {"percentual": 200, "janela": [640, 1136]}}`: o zoom do navegador, que deixa menos px para a página (RNF-USAB-005).
   if (p.zoom) return page.setViewportSize({ width: Math.round(p.zoom.janela[0] * 100 / p.zoom.percentual), height: Math.round(p.zoom.janela[1] * 100 / p.zoom.percentual) });
+  // `{"bloquear_copia": true}`: o navegador recusa escrever na área de transferência (RF-IDF-CONVITE-015).
+  if (p.bloquear_copia) return page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new DOMException('blocked', 'NotAllowedError')); });
   // `{"tocar": "Texto"}`: toca também no controle indisponível (`aria-disabled`), que responde com um aviso.
   if (p.tocar) return (await localizar(page, p.tocar)).click({ force: true });
   // `{"puxar": "Texto na tela"}`: puxa a lista para atualizar, com o dedo sobre esse texto.

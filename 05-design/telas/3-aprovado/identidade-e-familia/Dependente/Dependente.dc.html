@@ -146,7 +146,8 @@
           <sc-if value="{{dialogHasField}}">
             <div class="mfp-field">
               <label class="mfp-field__label" for="nome">Nome</label>
-              <input class="mfp-field__input" id="nome" type="text" maxlength="60" value="{{renameValue}}" onChange="{{onRename}}">
+              <input class="mfp-field__input" id="nome" type="text" maxlength="60" value="{{renameValue}}" onChange="{{onRename}}" aria-describedby="nome-h">
+              <p class="mfp-field__help" id="nome-h">Aparece para toda a família. Até 60 caracteres.</p>
             </div>
           </sc-if>
           <div class="mfp-dialog__actions">
@@ -227,7 +228,7 @@ class Component extends DCLogic {
     const share = Lk('mfp-button--primary', 'Compartilhar convite de vínculo', '../Compartilhar/Compartilhar.dc.html?state=nativo');
     const LINK = {
       semConta: { badge: 'Sem conta', badgeCls: 'mfp-badge', body: 'Se ' + name + ' tiver uma conta Google, compartilhe um convite de vínculo. Com a própria conta, ' + name + ' entra no app e você continua gerenciando o perfil.', actions: [share], convertHelp: true },
-      vinculoPendente: { badge: 'Vínculo pendente', badgeCls: 'mfp-badge mfp-badge--warning', body: 'Convite de vínculo compartilhado em 6 de dezembro; vale até 13 de dezembro. Quando ' + name + ' aceitar, a conta aparece aqui.', actions: [Lk('mfp-button--primary', 'Compartilhar de novo', '../Compartilhar/Compartilhar.dc.html?state=nativo'), B('mfp-button--outline', 'Cancelar convite de vínculo', go('confirmarCancelarVinculo'))], convertHelp: true },
+      vinculoPendente: { badge: 'Vínculo pendente', badgeCls: 'mfp-badge mfp-badge--warning', body: 'Convite de vínculo válido até 13 de dezembro. Quando ' + name + ' aceitar, a conta aparece aqui.', actions: [Lk('mfp-button--primary', 'Compartilhar de novo', '../Compartilhar/Compartilhar.dc.html?state=nativo'), B('mfp-button--outline', 'Cancelar convite de vínculo', go('confirmarCancelarVinculo'))], convertHelp: true },
       vinculada: { badge: 'Vinculada', badgeCls: 'mfp-badge mfp-badge--success', body: name + ' entra com lia.exemplo@gmail.com. Você continua gerenciando o perfil e os dados.', actions: [B('mfp-button--outline', 'Desvincular', go('confirmarDesvincular')), B('mfp-button--secondary', 'Converter em perfil adulto', go('confirmarConverter'))], convertHelp: false }
     };
     const L = LINK[link];
