@@ -129,7 +129,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E14 | 2026-12-26 | `f47253bb4` | Local Linux (nuvem): capturas no Chromium | passou | [PR 801](https://github.com/titsch-guilherme/my-family-pal/pull/801), capturas das telas da Saúde no web |
 | E15 | 2026-12-26 | `e2c1df03e` | Local (swift test, macOS) | passou | [PR 802](https://github.com/titsch-guilherme/my-family-pal/pull/802), `main` em `e2c1df03e`: Workouts 267, Goals 105 |
 | E16 | 2026-12-26 | `5a7a9659d` | Local Linux (nuvem): JVM (Gradle, Roborazzi) e Vitest | passou | [PR 810](https://github.com/titsch-guilherme/my-family-pal/pull/810); app-android unit-jvm 883; servico-saude 302+179, web-app workouts 411, goals 128 |
-| E17 | 2026-12-26 | `76ffad2ec2` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | PR titsch-guilherme/my-family-pal#856: suíte JVM do 03 (1063 testes) e 198 capturas comparadas |
+| E17 | 2026-12-26 | `191dcf456a` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | PR titsch-guilherme/my-family-pal#856: suíte JVM do 03 (1070 testes) e 198 capturas comparadas |
 
 ## 3. RNF verificados junto
 
