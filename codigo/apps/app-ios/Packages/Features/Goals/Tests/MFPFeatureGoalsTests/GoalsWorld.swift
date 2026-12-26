@@ -22,6 +22,6 @@ struct World {
 }
 
 /// Erro do domínio lançado pelo bloco (ou `nil`).
-func thrown(_ block: () async throws -> Void) async -> GoalsError? {
+func thrown(isolation: isolated (any Actor)? = #isolation, _ block: () async throws -> Void) async -> GoalsError? {
     do { try await block(); return nil } catch let e as GoalsError { return e } catch { return GoalsError(.network) }
 }

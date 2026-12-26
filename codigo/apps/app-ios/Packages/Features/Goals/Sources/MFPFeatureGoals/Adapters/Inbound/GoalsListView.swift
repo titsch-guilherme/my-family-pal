@@ -122,7 +122,7 @@ public struct GoalsListView: View {
         }
     }
 
-    private func reachedDialog(_ g: Goal) -> some View {
+    func reachedDialog(_ g: Goal) -> some View {
         MfpDialog(T.goalsReachedTitle(GFmt.plain(g.targetValue, g.unit, g.measure)), actions: [
             MfpDialogAction(T.commonNotNow) { model.skipReachedPrompt() },
             MfpDialogAction(T.goalsCompleteGoal, variant: .primary) { Task { _ = await model.complete(g) } },
@@ -131,7 +131,7 @@ public struct GoalsListView: View {
         }
     }
 
-    private var healthNoticeDialog: some View {
+    var healthNoticeDialog: some View {
         MfpDialog(T.goalsDependentWarningTitle(data?.member.displayName ?? ""), actions: [
             MfpDialogAction(T.commonCancel) { model.healthNotice = false },
             MfpDialogAction(T.commonGotIt, variant: .primary) { model.healthNotice = false; onCreate() },
