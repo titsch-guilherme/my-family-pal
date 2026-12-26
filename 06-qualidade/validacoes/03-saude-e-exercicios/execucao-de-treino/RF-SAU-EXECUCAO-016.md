@@ -36,8 +36,8 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-SAU-EXECUCAO-017` | `a497252437f7464b` | E1 |
 | Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `2a82bee5fd2ea246` | E2 |
 | Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `5af23863735792b7` | E1 |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `dd2b310f53b78514` | E1 |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `ba7ab227d7143ba1` | E2 |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `2e7190b65ee6a863` | E6 |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `bf699a3a9f545954` | E6 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E1 |
 | Componente | `Button` | `14619664fcc3d575` | E1 |
 | Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
@@ -59,78 +59,78 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Iniciar a contagem regressiva | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C01 Iniciar a contagem regressiva | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E3 | passou |
-| C01 Iniciar a contagem regressiva | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E3 | passou |
-| C01 Iniciar a contagem regressiva | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
-| C02 Contagem chega ao fim | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E3 | passou |
-| C02 Contagem chega ao fim | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E3 | passou |
-| C02 Contagem chega ao fim | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E3 | passou |
-| C02 Contagem chega ao fim | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
-| C03 Parar antes do fim | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E3 | passou |
-| C03 Parar antes do fim | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E3 | passou |
-| C03 Parar antes do fim | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E3 | passou |
+| C01 Iniciar a contagem regressiva | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E6 | passou |
+| C01 Iniciar a contagem regressiva | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E6 | passou |
+| C01 Iniciar a contagem regressiva | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E7 | passou |
+| C02 Contagem chega ao fim | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E6 | passou |
+| C02 Contagem chega ao fim | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E6 | passou |
+| C02 Contagem chega ao fim | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E6 | passou |
+| C02 Contagem chega ao fim | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E7 | passou |
+| C03 Parar antes do fim | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E6 | passou |
+| C03 Parar antes do fim | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E6 | passou |
+| C03 Parar antes do fim | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E6 | passou |
 | C04 Um lado de cada vez | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C04 Um lado de cada vez | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E3 | passou |
-| C04 Um lado de cada vez | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E3 | passou |
-| C04 Um lado de cada vez | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
-| C05 Registrar com o cronômetro | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E3 | passou |
-| C05 Registrar com o cronômetro | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E3 | passou |
-| C05 Registrar com o cronômetro | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E3 | passou |
-| C05 Registrar com o cronômetro | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C04 Um lado de cada vez | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E6 | passou |
+| C04 Um lado de cada vez | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E6 | passou |
+| C04 Um lado de cada vez | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E7 | passou |
+| C05 Registrar com o cronômetro | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E6 | passou |
+| C05 Registrar com o cronômetro | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E6 | passou |
+| C05 Registrar com o cronômetro | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E6 | passou |
+| C05 Registrar com o cronômetro | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E7 | passou |
 | C06 Cronômetro passa do alvo | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C06 Cronômetro passa do alvo | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E3 | passou |
-| C06 Cronômetro passa do alvo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E3 | passou |
-| C06 Cronômetro passa do alvo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C06 Cronômetro passa do alvo | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E6 | passou |
+| C06 Cronômetro passa do alvo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E6 | passou |
+| C06 Cronômetro passa do alvo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E7 | passou |
 | C07 Pausar o relógio da série | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C07 Pausar o relógio da série | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E3 | passou |
-| C07 Pausar o relógio da série | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E3 | passou |
-| C07 Pausar o relógio da série | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C07 Pausar o relógio da série | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E6 | passou |
+| C07 Pausar o relógio da série | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E6 | passou |
+| C07 Pausar o relógio da série | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E7 | passou |
 | C08 Cancelar sem registrar | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C08 Cancelar sem registrar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E3 | passou |
-| C09 Digitar o tempo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E3 | passou |
-| C09 Digitar o tempo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E3 | passou |
-| C09 Digitar o tempo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E2 | passou |
+| C08 Cancelar sem registrar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E6 | passou |
+| C09 Digitar o tempo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-contrato.test.ts` | Local (Vitest) | E6 | passou |
+| C09 Digitar o tempo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E6 | passou |
+| C09 Digitar o tempo | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E7 | passou |
 | C10 Um relógio de série por vez | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C10 Um relógio de série por vez | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E3 | passou |
+| C10 Um relógio de série por vez | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E6 | passou |
 | C11 Fora do app | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C11 Fora do app | web | — | N/A — aviso fora do app só no Android e no iOS; a tabela de casos de teste não pede o web | — | — | — |
 | C12 App fechado durante a contagem | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C12 App fechado durante a contagem | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E3 | passou |
-| C12 App fechado durante a contagem | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E3 | passou |
+| C12 App fechado durante a contagem | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016-regras.test.ts` | Local (Vitest) | E6 | passou |
+| C12 App fechado durante a contagem | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E6 | passou |
 | C13 Leitor de tela | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C13 Leitor de tela | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E3 | passou |
-| C01 Iniciar a contagem regressiva | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016Test.kt` | Local (JVM, Gradle) | E4 | passou |
-| C02 Contagem chega ao fim | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016Test.kt` | Local (JVM, Gradle) | E4 | passou |
-| C03 Parar antes do fim | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016Test.kt` | Local (JVM, Gradle) | E4 | passou |
-| C04 Um lado de cada vez | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016Test.kt` | Local (JVM, Gradle) | E4 | passou |
-| C05 Registrar com o cronômetro | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016Test.kt` | Local (JVM, Gradle) | E4 | passou |
-| C06 Cronômetro passa do alvo | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016Test.kt` | Local (JVM, Gradle) | E4 | passou |
-| C07 Pausar o relógio da série | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016Test.kt` | Local (JVM, Gradle) | E4 | passou |
-| C08 Cancelar sem registrar | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016Test.kt` | Local (JVM, Gradle) | E4 | passou |
-| C09 Digitar o tempo | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016Test.kt` | Local (JVM, Gradle) | E4 | passou |
-| C10 Um relógio de série por vez | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016Test.kt` | Local (JVM, Gradle) | E4 | passou |
-| C12 App fechado durante a contagem | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016Test.kt` | Local (JVM, Gradle) | E4 | passou |
-| C01 Iniciar a contagem regressiva | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016ScreenTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C02 Contagem chega ao fim | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016ScreenTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C03 Parar antes do fim | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016ScreenTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C04 Um lado de cada vez | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016ScreenTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C05 Registrar com o cronômetro | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016ScreenTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C06 Cronômetro passa do alvo | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016ScreenTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C07 Pausar o relógio da série | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016ScreenTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C08 Cancelar sem registrar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016ScreenTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C09 Digitar o tempo | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016ScreenTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C10 Um relógio de série por vez | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016ScreenTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C12 App fechado durante a contagem | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016ScreenTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C13 Leitor de tela | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016ScreenTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C11 Fora do app | and | mockado (Robolectric, sem tela) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RestAlertsTest.kt` | Local (JVM, Gradle) | E4 | passou |
-| C01 Iniciar a contagem regressiva | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E4 | passou |
-| C02 Contagem chega ao fim | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E4 | passou |
-| C04 Um lado de cada vez | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E4 | passou |
-| C05 Registrar com o cronômetro | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E4 | passou |
-| C06 Cronômetro passa do alvo | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E4 | passou |
-| C07 Pausar o relógio da série | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E4 | passou |
-| C09 Digitar o tempo | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E4 | passou |
-| C11 Fora do app | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E4 | passou |
+| C13 Leitor de tela | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-016.test.tsx` | Local (Vitest) | E6 | passou |
+| C01 Iniciar a contagem regressiva | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016Test.kt` | Local (JVM, Gradle) | E5 | passou |
+| C02 Contagem chega ao fim | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016Test.kt` | Local (JVM, Gradle) | E5 | passou |
+| C03 Parar antes do fim | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016Test.kt` | Local (JVM, Gradle) | E5 | passou |
+| C04 Um lado de cada vez | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016Test.kt` | Local (JVM, Gradle) | E5 | passou |
+| C05 Registrar com o cronômetro | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016Test.kt` | Local (JVM, Gradle) | E5 | passou |
+| C06 Cronômetro passa do alvo | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016Test.kt` | Local (JVM, Gradle) | E5 | passou |
+| C07 Pausar o relógio da série | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016Test.kt` | Local (JVM, Gradle) | E5 | passou |
+| C08 Cancelar sem registrar | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016Test.kt` | Local (JVM, Gradle) | E5 | passou |
+| C09 Digitar o tempo | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016Test.kt` | Local (JVM, Gradle) | E5 | passou |
+| C10 Um relógio de série por vez | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016Test.kt` | Local (JVM, Gradle) | E5 | passou |
+| C12 App fechado durante a contagem | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016Test.kt` | Local (JVM, Gradle) | E5 | passou |
+| C01 Iniciar a contagem regressiva | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016ScreenTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C02 Contagem chega ao fim | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016ScreenTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C03 Parar antes do fim | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016ScreenTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C04 Um lado de cada vez | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016ScreenTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C05 Registrar com o cronômetro | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016ScreenTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C06 Cronômetro passa do alvo | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016ScreenTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C07 Pausar o relógio da série | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016ScreenTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C08 Cancelar sem registrar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016ScreenTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C09 Digitar o tempo | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016ScreenTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C10 Um relógio de série por vez | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016ScreenTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C12 App fechado durante a contagem | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016ScreenTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C13 Leitor de tela | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao016ScreenTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C11 Fora do app | and | mockado (Robolectric, sem tela) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RestAlertsTest.kt` | Local (JVM, Gradle) | E5 | passou |
+| C01 Iniciar a contagem regressiva | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E5 | passou |
+| C02 Contagem chega ao fim | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E5 | passou |
+| C04 Um lado de cada vez | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E5 | passou |
+| C05 Registrar com o cronômetro | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E5 | passou |
+| C06 Cronômetro passa do alvo | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E5 | passou |
+| C07 Pausar o relógio da série | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E5 | passou |
+| C09 Digitar o tempo | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E5 | passou |
+| C11 Fora do app | and | screenshot (Roborazzi) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (JVM, Gradle) | E5 | passou |
 
 ## 2. Execuções
 
@@ -142,6 +142,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E2 | 2026-12-24 | `e78e94d5b` | Local Linux (nuvem): Vitest (serviço: command-side 279, query-side 148; web-app: workouts 380, goals 119, ui-web 133; api-agente 606), teclado e 73 capturas no Chromium (as capturas em `f4604019a`, sem mudança no web depois) | passou | PR my-family-pal#516 |
 | E3 | 2026-12-26 | `6dec92556` | Local Linux (nuvem): JVM (Gradle, Roborazzi) e Vitest | passou | [PR 816](https://github.com/titsch-guilherme/my-family-pal/pull/816); app-android unit-jvm 882; servico-saude 302+179, web-app workouts 411, goals 128 |
 | E4 | 2026-12-26 | `6b1f637e6` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | [PR 816](https://github.com/titsch-guilherme/my-family-pal/pull/816), com as correções da revisão; app-android unit-jvm 888; 164 capturas iguais, pixel a pixel, às de `6dec92556` |
+| E5 | 2026-12-26 | `86bbe0b06` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | [PR 816](https://github.com/titsch-guilherme/my-family-pal/pull/816), com a `main` e as correções das duas revisões; app-android unit-jvm 892; 164 capturas refeitas |
+| E6 | 2026-12-26 | `ab510aaa96` | Local (Vitest) | passou | código da `main` com o PR 808, rodado na revisão do [PR 815](https://github.com/titsch-guilherme/my-family-pal/pull/815): servico-saude 304 e 181, web-app workouts 418, api-agente `workout.test.ts` |
+| E7 | 2026-12-26 | `86bbe0b067` | Local (Chromium) | passou | [PR 816](https://github.com/titsch-guilherme/my-family-pal/pull/816): as 9 telas do relógio no web refeitas contra o protótipo aprovado na r38 e na r39 (músculos e ícone novos), de 97,0% a 99,9% |
 
 ## 3. RNF verificados junto
 
@@ -156,6 +159,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 |---|---|---|---|---|---|
 | V1 | 2026-12-24 | validação inicial | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E1 |
 | V2 | 2026-12-24 | só sau, web: Contrato `codigo/contratos/health/queries/GetExercise.v1.json` 13623855→2a82bee5; Tela `saude-e-exercicios/ExecucaoTreino` ab4aadcd→ba7ab227 | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E2 |
+| V3 | 2026-12-26 | só and: Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` dd2b310f→2e7190b6; Tela `saude-e-exercicios/ExecucaoTreino` ba7ab227→bf699a3a | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E5 |
+| V4 | 2026-12-26 | só sau, web: Contrato `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` falta em sau, web; Tela `saude-e-exercicios/ExecucaoTreino` falta em web | C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13 | — | E6 |
 
 ## 5. Critérios retirados
 
