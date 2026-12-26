@@ -47,17 +47,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Destinos em "Mais" viram atalhos | web | mockado | `codigo/pacotes/web-navigation/tests/shortcuts.test.ts` | Local (Vitest) | E3 | passou |
-| C01 Destinos em "Mais" viram atalhos | and | unitário | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/HomeShortcutsTest.kt` | Local (JVM, Gradle) | E8 | passou |
-| C01 Destinos em "Mais" viram atalhos | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeScreenTest.kt` | Local (JVM, Gradle) | E8 | passou |
+| C01 Destinos em "Mais" viram atalhos | and | unitário | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/HomeShortcutsTest.kt` | Local (JVM, Gradle) | E9 | passou |
+| C01 Destinos em "Mais" viram atalhos | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeScreenTest.kt` | Local (JVM, Gradle) | E9 | passou |
 | C01 Destinos em "Mais" viram atalhos | ios | mockado | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/HomeShortcutsTests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Cinco destinos ou menos | web | mockado | `codigo/pacotes/web-navigation/tests/shortcuts.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Cinco destinos ou menos | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/07-inicio/01-inicio-do-adulto.spec.mjs` | dev | E4 | passou |
-| C02 Cinco destinos ou menos | and | unitário | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/HomeShortcutsTest.kt` | Local (JVM, Gradle) | E8 | passou |
-| C02 Cinco destinos ou menos | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeScreenTest.kt` | Local (JVM, Gradle) | E8 | passou |
+| C02 Cinco destinos ou menos | and | unitário | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/HomeShortcutsTest.kt` | Local (JVM, Gradle) | E9 | passou |
+| C02 Cinco destinos ou menos | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeScreenTest.kt` | Local (JVM, Gradle) | E9 | passou |
 | C02 Cinco destinos ou menos | ios | mockado | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/HomeShortcutsTests.swift` | Local (swift test, macOS) | E2 | passou |
 | C03 Restaurar padrão | web | mockado | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Restaurar padrão | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/07-inicio/03-atalhos-do-inicio.spec.mjs` | dev | E5 | passou |
-| C03 Restaurar padrão | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/app/src/test/kotlin/com/myfamilypal/app/ui/HomeShortcutsCustomizeTest.kt` | Local (JVM, Gradle) | E8 | passou |
+| C03 Restaurar padrão | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/app/src/test/kotlin/com/myfamilypal/app/ui/HomeShortcutsCustomizeTest.kt` | Local (JVM, Gradle) | E9 | passou |
 
 ## 2. Execuções
 
@@ -73,6 +73,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E6 | 2026-12-26 | `b732d8ad98` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#804; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E7 | 2026-12-26 | `b56d052c32` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#804; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E8 | 2026-12-26 | `7ef7356644` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#804; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
+| E9 | 2026-12-26 | `5c018f1c17` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#804; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 
 ## 3. RNF verificados junto
 
