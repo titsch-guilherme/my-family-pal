@@ -1,8 +1,8 @@
 {
   "modulo": "02-alimentacao",
   "titulo": "02-alimentacao",
-  "gerado_em": "2026-12-26T17:25:38",
-  "sha": "9b516d6b4",
+  "gerado_em": "2026-12-26T17:29:40",
+  "sha": "185cdbd7a",
   "rfs": [
     {
       "id": "RF-ALI-ALIMENTO-001",
@@ -11700,6 +11700,76 @@
             "suite": "foods",
             "sha": "0a44956de",
             "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-ALIMENTO-019 Refeições em que o alimento entra no cardápio > [RF-ALI-ALIMENTO-019] C03 O cardápio usa o alimento nas refeições marcadas",
+            "classe": "tests/rf-ali-alimento-019.test.tsx",
+            "status": "passou",
+            "tempo": "0.176490473",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-ALIMENTO-019 Refeições em que o alimento entra no cardápio > [RF-ALI-ALIMENTO-019] C03 ajustar a porção de um alimento não o manda como receita nem consulta uma receita",
+            "classe": "tests/rf-ali-alimento-019.test.tsx",
+            "status": "passou",
+            "tempo": "0.221014695",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-ALIMENTO-019 Refeições em que o alimento entra no cardápio > [RF-ALI-ALIMENTO-019] C05 o aviso de restrição de um alimento é o mesmo de uma receita",
+            "classe": "tests/rf-ali-alimento-019.test.tsx",
+            "status": "passou",
+            "tempo": "0.044600079",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-ALIMENTO-019 Refeições em que o alimento entra no cardápio > [RF-ALI-ALIMENTO-019] C03 trocar o alimento por uma receita mostra as porções da receita",
+            "classe": "tests/rf-ali-alimento-019.test.tsx",
+            "status": "passou",
+            "tempo": "0.119050113",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-ALIMENTO-019 Refeições em que o alimento entra no cardápio > [RF-ALI-ALIMENTO-019] C03 a medida padrão: própria, por tipo ou em gramas",
+            "classe": "tests/rf-ali-alimento-019.test.tsx",
+            "status": "passou",
+            "tempo": "0.001034085",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-ALIMENTO-019 Refeições em que o alimento entra no cardápio > [RF-ALI-ALIMENTO-019] DIV-2034: the measure takes the plural of the language",
+            "classe": "tests/rf-ali-alimento-019.test.tsx",
+            "status": "passou",
+            "tempo": "0.003672317",
+            "criterios": [],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
           }
         ]
       },
@@ -12155,7 +12225,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "7 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
+          "detalhe": "13 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
         },
         {
           "chave": "visual",
@@ -14699,8 +14769,8 @@
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "aviso",
-          "detalhe": "base ainda não fechada (`revalidar --execucao`)"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
@@ -21571,18 +21641,26 @@
         "web-receitas-escolher-ingrediente-expanded.png",
         "web-receitas-escolher-ingrediente-large.png",
         "web-receitas-escolher-ingrediente-medium.png",
+        "web-receitas-ingrediente-compact.png",
         "web-receitas-ingrediente-digitar-codigo-compact.png",
         "web-receitas-ingrediente-digitar-codigo-expanded.png",
         "web-receitas-ingrediente-digitar-codigo-large.png",
         "web-receitas-ingrediente-digitar-codigo-medium.png",
+        "web-receitas-ingrediente-expanded.png",
+        "web-receitas-ingrediente-large.png",
+        "web-receitas-ingrediente-medium.png",
         "web-receitas-ingrediente-nao-encontrado-compact.png",
         "web-receitas-ingrediente-nao-encontrado-expanded.png",
         "web-receitas-ingrediente-nao-encontrado-large.png",
         "web-receitas-ingrediente-nao-encontrado-medium.png"
       ],
       "design": [
+        "web-receitas-ingrediente-compact.png",
+        "web-receitas-ingrediente-large.png",
+        "web-receitas-ingrediente-medium.png",
         "web-receitas-escolher-ingrediente-large.png",
         "web-receitas-ingrediente-digitar-codigo-large.png",
+        "web-receitas-ingrediente-expanded.png",
         "web-receitas-ingrediente-nao-encontrado-large.png",
         "web-receitas-escolher-ingrediente-medium.png",
         "web-receitas-ingrediente-digitar-codigo-medium.png",
@@ -21636,10 +21714,14 @@
           ],
           "status": "aviso",
           "capturas": [
+            "web-receitas-ingrediente-compact.png",
             "web-receitas-ingrediente-digitar-codigo-compact.png",
             "web-receitas-ingrediente-digitar-codigo-expanded.png",
             "web-receitas-ingrediente-digitar-codigo-large.png",
-            "web-receitas-ingrediente-digitar-codigo-medium.png"
+            "web-receitas-ingrediente-digitar-codigo-medium.png",
+            "web-receitas-ingrediente-expanded.png",
+            "web-receitas-ingrediente-large.png",
+            "web-receitas-ingrediente-medium.png"
           ]
         },
         {
@@ -21750,8 +21832,8 @@
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "aviso",
-          "detalhe": "base ainda não fechada (`revalidar --execucao`)"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
@@ -21763,13 +21845,13 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "aviso",
-          "detalhe": "12 captura(s); faltam: Receitas (Android), Receitas (iOS)"
+          "detalhe": "16 captura(s); faltam: Receitas (Android), Receitas (iOS)"
         },
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
           "status": "ok",
-          "detalhe": "média 99% em 12 comparação(ões)"
+          "detalhe": "média 99% em 16 comparação(ões)"
         },
         {
           "chave": "casos",
@@ -24074,6 +24156,50 @@
             "suite": "foods",
             "sha": "0a44956de",
             "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-MACRO-004 Alterar meta de macros > [RF-ALI-MACRO-004] C02 Rascunho avisa que a meta mudou: \"Gerar cardápio\" abre a geração, com a substituição do rascunho",
+            "classe": "tests/rf-ali-macro-004.test.tsx",
+            "status": "passou",
+            "tempo": "0.354171024",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-MACRO-004 Alterar meta de macros > [RF-ALI-MACRO-004] C02 o aviso sai quando a pessoa o fecha",
+            "classe": "tests/rf-ali-macro-004.test.tsx",
+            "status": "passou",
+            "tempo": "0.075582319",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-MACRO-004 Alterar meta de macros > [RN-ALI-MACRO-009] um aviso por membro",
+            "classe": "tests/rf-ali-macro-004.test.tsx",
+            "status": "passou",
+            "tempo": "0.058949326",
+            "criterios": [],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-MACRO-004 Alterar meta de macros > [RN-ALI-MACRO-009] o dependente com conta só vê o aviso da própria meta, sem gerar",
+            "classe": "tests/rf-ali-macro-004.test.tsx",
+            "status": "passou",
+            "tempo": "0.056133264",
+            "criterios": [],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
           }
         ]
       },
@@ -24293,7 +24419,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "1 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
+          "detalhe": "5 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
         },
         {
           "chave": "visual",
@@ -31272,7 +31398,58 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "web-app": [
+          {
+            "nome": "RF-ALI-RESTRICAO-004 restrições de quem come, pelo serviço > [RF-ALI-RESTRICAO-004] C04 a restrição volta com o membro consultado (DIV-208)",
+            "classe": "tests/http-menu-gateway.test.ts",
+            "status": "passou",
+            "tempo": "0.021187532",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-RESTRICAO-004 Restrições no cardápio > [RF-ALI-RESTRICAO-004] C02 Dieta de um membro: todas as refeições geradas são compatíveis com a dieta vegetariana",
+            "classe": "tests/rf-ali-restricao-004.test.tsx",
+            "status": "passou",
+            "tempo": "0.169707285",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-RESTRICAO-004 Restrições no cardápio > [RF-ALI-RESTRICAO-004] C03 Poucas receitas compatíveis: avisa e lista as restrições que mais limitaram",
+            "classe": "tests/rf-ali-restricao-004.test.tsx",
+            "status": "passou",
+            "tempo": "0.148242534",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-RESTRICAO-004 Restrições no cardápio > [RF-ALI-RESTRICAO-004] C04 Troca manual de receita: avisa a restrição de quem come e pede confirmação antes de trocar",
+            "classe": "tests/rf-ali-restricao-004.test.tsx",
+            "status": "passou",
+            "tempo": "0.124582976",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [
         "and-cardapio-avisos-compact-escuro-nativo.png",
         "and-cardapio-avisos-compact-nativo.png",
@@ -31683,8 +31860,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "4 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
         },
         {
           "chave": "visual",
@@ -32071,6 +32248,18 @@
             ],
             "suite": "recipes",
             "sha": "0a44956de",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "Allergen badges (RF-ALI-RESTRICAO-005) > [RF-ALI-RESTRICAO-005] C02 O aviso mais largo que o cartão quebra a linha em vez de sair dele",
+            "classe": "tests/nutrition-badges.test.ts",
+            "status": "passou",
+            "tempo": "0.003051314",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "shell",
+            "sha": "ba8b76814",
             "sha_publicado": ""
           }
         ]
@@ -32542,7 +32731,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
+          "detalhe": "5 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
         },
         {
           "chave": "visual",
@@ -46905,7 +47094,64 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "web-app": [
+          {
+            "nome": "RF-ALI-CARDAPIO-001 o cardápio abre com a família criada depois de o módulo carregar > [RF-ALI-CARDAPIO-001] o contexto ainda sem a família logo depois de criá-la: a semana espera e abre",
+            "classe": "tests/familia-criada-depois.test.tsx",
+            "status": "passou",
+            "tempo": "0.084463735",
+            "criterios": [],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-001 o cardápio abre com a família criada depois de o módulo carregar > [RF-ALI-CARDAPIO-001] sem família quando abriu; criada depois, \"Tentar de novo\" abre a semana",
+            "classe": "tests/familia-criada-depois.test.tsx",
+            "status": "passou",
+            "tempo": "0.237911345",
+            "criterios": [],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-001 o cardápio abre com a família criada depois de o módulo carregar > [RF-ALI-CARDAPIO-001] o contexto guarda os membros: Família o lê de novo depois de uma mudança na família (meta.household, revisão do PR 427)",
+            "classe": "tests/familia-criada-depois.test.tsx",
+            "status": "passou",
+            "tempo": "0.038329784",
+            "criterios": [],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-001 Ver o cardápio da semana > [RF-ALI-CARDAPIO-001] C01 Ver um dia: refeições do dia com receita, kcal por porção, porções de cada membro e o selo",
+            "classe": "tests/rf-ali-cardapio-001.test.tsx",
+            "status": "passou",
+            "tempo": "0.31611339",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-001 Ver o cardápio da semana > [RF-ALI-CARDAPIO-001] C02 Semana sem cardápio: \"Ainda não há cardápio para esta semana\" e \"Gerar cardápio\" para adultos",
+            "classe": "tests/rf-ali-cardapio-001.test.tsx",
+            "status": "passou",
+            "tempo": "0.068666805",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [
         "and-cardapio-semana-compact-escuro-nativo.png",
         "and-cardapio-semana-compact-nativo.png",
@@ -47176,8 +47422,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "5 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
         },
         {
           "chave": "visual",
@@ -47398,7 +47644,46 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "web-app": [
+          {
+            "nome": "RF-ALI-CARDAPIO-002 Gerar o cardápio da semana > [RF-ALI-CARDAPIO-002] C01 Geração: cria o cardápio em Rascunho com receitas da família e mostra a cobertura",
+            "classe": "tests/rf-ali-cardapio-002.test.tsx",
+            "status": "passou",
+            "tempo": "0.396288774",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-002 Gerar o cardápio da semana > [RF-ALI-CARDAPIO-002] C02 Sem permissão: o dependente não vê \"Gerar cardápio\" nem o ajuste das refeições",
+            "classe": "tests/rf-ali-cardapio-002.test.tsx",
+            "status": "passou",
+            "tempo": "0.079439029",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-002 Gerar o cardápio da semana > [RF-ALI-CARDAPIO-002] C03 Sem receitas: explica que é preciso cadastrar receitas e leva a \"Nova receita\"",
+            "classe": "tests/rf-ali-cardapio-002.test.tsx",
+            "status": "passou",
+            "tempo": "0.070906325",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [
         "and-cardapio-gerando-compact-escuro-nativo.png",
         "and-cardapio-gerando-compact-nativo.png",
@@ -47733,8 +48018,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "3 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
         },
         {
           "chave": "visual",
@@ -48029,7 +48314,154 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "web-app": [
+          {
+            "nome": "RF-ALI-CARDAPIO-003 Ver a cobertura das metas por membro e por dia > [RF-ALI-CARDAPIO-003] C01 Cobertura do dia: % por macro e atendido entre 90% e 110%",
+            "classe": "tests/rf-ali-cardapio-003.test.tsx",
+            "status": "passou",
+            "tempo": "0.22907042",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-003 Ver a cobertura das metas por membro e por dia > [RF-ALI-CARDAPIO-003] C01 \"Meta atendida\" só com as calorias e todos os macros da meta na faixa",
+            "classe": "tests/rf-ali-cardapio-003.test.tsx",
+            "status": "passou",
+            "tempo": "0.079799697",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-003 Ver a cobertura das metas por membro e por dia > [RF-ALI-CARDAPIO-003] C01 limites da faixa, só com os macros da meta: {\"kcal\":90,\"protein\":110}",
+            "classe": "tests/rf-ali-cardapio-003.test.tsx",
+            "status": "passou",
+            "tempo": "0.000660091",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-003 Ver a cobertura das metas por membro e por dia > [RF-ALI-CARDAPIO-003] C01 limites da faixa, só com os macros da meta: {\"kcal\":100}",
+            "classe": "tests/rf-ali-cardapio-003.test.tsx",
+            "status": "passou",
+            "tempo": "0.000297658",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-003 Ver a cobertura das metas por membro e por dia > [RF-ALI-CARDAPIO-003] C01 limites da faixa, só com os macros da meta: {\"kcal\":89.9,\"protein\":100}",
+            "classe": "tests/rf-ali-cardapio-003.test.tsx",
+            "status": "passou",
+            "tempo": "0.000366934",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-003 Ver a cobertura das metas por membro e por dia > [RF-ALI-CARDAPIO-003] C01 limites da faixa, só com os macros da meta: {\"kcal\":100,\"protein\":110.1}",
+            "classe": "tests/rf-ali-cardapio-003.test.tsx",
+            "status": "passou",
+            "tempo": "0.000285184",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-003 Ver a cobertura das metas por membro e por dia > [RF-ALI-CARDAPIO-003] C01 limites da faixa, só com os macros da meta: {\"kcal\":100,\"protein\":100,\"carbs\":100,\"fat\":111}",
+            "classe": "tests/rf-ali-cardapio-003.test.tsx",
+            "status": "passou",
+            "tempo": "0.000167012",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-003 Ver a cobertura das metas por membro e por dia > [RF-ALI-CARDAPIO-003] C01 limites da faixa, só com os macros da meta: {\"kcal\":0,\"protein\":95,\"carbs\":105}",
+            "classe": "tests/rf-ali-cardapio-003.test.tsx",
+            "status": "passou",
+            "tempo": "0.000241895",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-003 Ver a cobertura das metas por membro e por dia > [RF-ALI-CARDAPIO-003] C01 limites da faixa, só com os macros da meta: {\"kcal\":0,\"protein\":62,\"carbs\":105}",
+            "classe": "tests/rf-ali-cardapio-003.test.tsx",
+            "status": "passou",
+            "tempo": "0.000209606",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-003 Ver a cobertura das metas por membro e por dia > [RF-ALI-CARDAPIO-003] C01 Meta sem calorias: mostra só os macros definidos, sem \"0% da meta\" (DIV-1309)",
+            "classe": "tests/rf-ali-cardapio-003.test.tsx",
+            "status": "passou",
+            "tempo": "0.053821614",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-003 Ver a cobertura das metas por membro e por dia > [RF-ALI-CARDAPIO-003] C02 Valores da meta não aparecem: o adulto vê a cobertura % da outra adulta",
+            "classe": "tests/rf-ali-cardapio-003.test.tsx",
+            "status": "passou",
+            "tempo": "0.044344615",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-003 Ver a cobertura das metas por membro e por dia > [RF-ALI-CARDAPIO-003] C03 Membro sem meta: aparece como \"sem meta\" e sem cobertura",
+            "classe": "tests/rf-ali-cardapio-003.test.tsx",
+            "status": "passou",
+            "tempo": "0.042826653",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [
         "and-cardapio-semana-atendida-compact-escuro-nativo.png",
         "and-cardapio-semana-atendida-compact-nativo.png",
@@ -48363,8 +48795,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "12 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
         },
         {
           "chave": "visual",
@@ -48655,7 +49087,94 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "web-app": [
+          {
+            "nome": "RF-ALI-CARDAPIO-004 Ajustar uma refeição > [RF-ALI-CARDAPIO-004] C01 Trocar a receita: o jantar de quarta passa a usar a receita escolhida",
+            "classe": "tests/rf-ali-cardapio-004.test.tsx",
+            "status": "passou",
+            "tempo": "0.407159974",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-004 Ajustar uma refeição > [RF-ALI-CARDAPIO-004] C02 Ajustar porção manualmente: a porção fica marcada como manual",
+            "classe": "tests/rf-ali-cardapio-004.test.tsx",
+            "status": "passou",
+            "tempo": "0.063371158",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-004 Ajustar uma refeição > [RF-ALI-CARDAPIO-004] C03 Receita de categoria incompatível: avisa e pede confirmação (permitido)",
+            "classe": "tests/rf-ali-cardapio-004.test.tsx",
+            "status": "passou",
+            "tempo": "0.108889503",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-004 Ajustar uma refeição > [RF-ALI-CARDAPIO-004] C02 a porção salva chega numa leitura tardia sem apagar o que foi digitado (DIV-207)",
+            "classe": "tests/rf-ali-cardapio-004.test.tsx",
+            "status": "passou",
+            "tempo": "0.082317775",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-004 Ajustar uma refeição > [RF-ALI-CARDAPIO-004] C02 os membros que chegam numa leitura tardia entram com a porção, sem apagar o que foi digitado",
+            "classe": "tests/rf-ali-cardapio-004.test.tsx",
+            "status": "passou",
+            "tempo": "0.041524579",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-004 Ajustar uma refeição > [RF-ALI-CARDAPIO-004] C02 reabrir logo depois de salvar mostra a porção salva, ajustada à mão, antes da projeção (DIV-207)",
+            "classe": "tests/rf-ali-cardapio-004.test.tsx",
+            "status": "passou",
+            "tempo": "0.096590124",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-004 Ajustar uma refeição > [RF-ALI-CARDAPIO-004] C01 trocar a receita depois de salvar a porção esquece a porção guardada: as porções são recalculadas (DIV-207)",
+            "classe": "tests/rf-ali-cardapio-004.test.tsx",
+            "status": "passou",
+            "tempo": "0.170965838",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [
         "and-cardapio-refeicao-compact-escuro-nativo.png",
         "and-cardapio-refeicao-compact-nativo.png",
@@ -48911,8 +49430,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "7 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
         },
         {
           "chave": "visual",
@@ -49161,7 +49680,34 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "web-app": [
+          {
+            "nome": "RF-ALI-CARDAPIO-005 Aprovar o cardápio > [RF-ALI-CARDAPIO-005] C01 Aprovação: \"Aprovar\" e confirmar muda o estado para Aprovado",
+            "classe": "tests/rf-ali-cardapio-005.test.tsx",
+            "status": "passou",
+            "tempo": "0.397481795",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-005 Aprovar o cardápio > [RF-ALI-CARDAPIO-005] C02 Edição de cardápio aprovado: ajustar uma refeição mantém o cardápio Aprovado",
+            "classe": "tests/rf-ali-cardapio-005.test.tsx",
+            "status": "passou",
+            "tempo": "0.138353268",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [
         "and-cardapio-aprovado-compact-escuro-nativo.png",
         "and-cardapio-aprovado-compact-nativo.png",
@@ -49461,8 +50007,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "2 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
         },
         {
           "chave": "visual",
@@ -49661,7 +50207,34 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "web-app": [
+          {
+            "nome": "RF-ALI-CARDAPIO-006 Gerar de novo, substituindo o cardápio existente > [RF-ALI-CARDAPIO-006] C01 Substituição com confirmação: avisa a substituição, só gera depois de confirmar e nasce em Rascunho",
+            "classe": "tests/rf-ali-cardapio-006.test.tsx",
+            "status": "passou",
+            "tempo": "0.448375317",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-006 Gerar de novo, substituindo o cardápio existente > [RF-ALI-CARDAPIO-006] C02 Cancelar: o cardápio atual permanece",
+            "classe": "tests/rf-ali-cardapio-006.test.tsx",
+            "status": "passou",
+            "tempo": "0.119434381",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [
         "and-cardapio-gerar-compact-escuro-nativo.png",
         "and-cardapio-gerar-compact-nativo.png",
@@ -49872,8 +50445,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "2 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
         },
         {
           "chave": "visual",
@@ -50082,7 +50655,34 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "web-app": [
+          {
+            "nome": "RF-ALI-CARDAPIO-008 Navegar entre semanas e consultar semanas passadas > [RF-ALI-CARDAPIO-008] C01 Navegação: a semana seguinte mostra o cardápio dela ou \"Ainda não há cardápio para esta semana\"",
+            "classe": "tests/rf-ali-cardapio-008.test.tsx",
+            "status": "passou",
+            "tempo": "0.178839261",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-008 Navegar entre semanas e consultar semanas passadas > [RF-ALI-CARDAPIO-008] C02 Semana passada: somente leitura",
+            "classe": "tests/rf-ali-cardapio-008.test.tsx",
+            "status": "passou",
+            "tempo": "0.093385566",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [
         "and-cardapio-semana-compact-escuro-nativo.png",
         "and-cardapio-semana-compact-nativo.png",
@@ -50386,8 +50986,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "2 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
         },
         {
           "chave": "visual",
@@ -50618,7 +51218,106 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "web-app": [
+          {
+            "nome": "RF-ALI-CARDAPIO-009 Avisos quando não é possível atender as metas > [RF-ALI-CARDAPIO-009] C01 Cobertura baixa: \"Meta de proteína de Marina não atendida\" e sugere receitas ou a meta",
+            "classe": "tests/rf-ali-cardapio-009.test.tsx",
+            "status": "passou",
+            "tempo": "0.254701289",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-009 Avisos quando não é possível atender as metas > [RF-ALI-CARDAPIO-009] C02 Ninguém tem meta: avisa que não há cobertura e leva a \"Metas diárias de macros\"",
+            "classe": "tests/rf-ali-cardapio-009.test.tsx",
+            "status": "passou",
+            "tempo": "0.087601626",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-009 Avisos quando não é possível atender as metas > [RF-ALI-CARDAPIO-009] C03 Poucas receitas: repete receitas acima do limite de variedade e avisa",
+            "classe": "tests/rf-ali-cardapio-009.test.tsx",
+            "status": "passou",
+            "tempo": "0.076981019",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-009 Avisos quando não é possível atender as metas > [RF-ALI-CARDAPIO-009] C04 Vários avisos viram um",
+            "classe": "tests/rf-ali-cardapio-009.test.tsx",
+            "status": "passou",
+            "tempo": "0.094535513",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-009 Avisos quando não é possível atender as metas > [RF-ALI-CARDAPIO-009] C04 a ordem é a da RN-ALI-CARDAPIO-015",
+            "classe": "tests/rf-ali-cardapio-009.test.tsx",
+            "status": "passou",
+            "tempo": "0.003354792",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-009 Avisos quando não é possível atender as metas > [RF-ALI-CARDAPIO-009] C05 Dispensar um aviso",
+            "classe": "tests/rf-ali-cardapio-009.test.tsx",
+            "status": "passou",
+            "tempo": "0.227089782",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-009 Avisos quando não é possível atender as metas > [RF-ALI-CARDAPIO-009] C05 se o serviço recusa, o aviso volta com o erro",
+            "classe": "tests/rf-ali-cardapio-009.test.tsx",
+            "status": "passou",
+            "tempo": "0.150459597",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-009 Avisos quando não é possível atender as metas > [RF-ALI-CARDAPIO-009] C06 O aviso dispensado volta quando o cardápio muda",
+            "classe": "tests/rf-ali-cardapio-009.test.tsx",
+            "status": "passou",
+            "tempo": "0.127693092",
+            "criterios": [
+              "C06"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [
         "and-cardapio-avisos-compact-escuro-nativo.png",
         "and-cardapio-avisos-compact-nativo.png",
@@ -51089,8 +51788,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "8 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
         },
         {
           "chave": "visual",
@@ -51527,7 +52226,44 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "web-app": [
+          {
+            "nome": "RF-ALI-CARDAPIO-010 Replicar (duplicar) uma refeição > [RF-ALI-CARDAPIO-010] C01 Replicar uma refeição: o destino passa a ter a mesma receita e as mesmas porções",
+            "classe": "tests/rf-ali-cardapio-010.test.tsx",
+            "status": "passou",
+            "tempo": "0.430804392",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-010 Replicar (duplicar) uma refeição > [RN-ALI-CARDAPIO-012] o próprio dia só entra como destino em outra refeição",
+            "classe": "tests/rf-ali-cardapio-010.test.tsx",
+            "status": "passou",
+            "tempo": "0.107022722",
+            "criterios": [],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-010 Replicar (duplicar) uma refeição > [RF-ALI-CARDAPIO-010] C02 Cópia independente: mudar a origem não muda a cópia",
+            "classe": "tests/rf-ali-cardapio-010.test.tsx",
+            "status": "passou",
+            "tempo": "0.0881122",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [
         "and-cardapio-duplicar-refeicao-compact-escuro-nativo.png",
         "and-cardapio-duplicar-refeicao-compact-nativo.png",
@@ -51719,8 +52455,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "3 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
         },
         {
           "chave": "visual",
@@ -51913,7 +52649,34 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "web-app": [
+          {
+            "nome": "RF-ALI-CARDAPIO-012 Replicar (duplicar) um cardápio semanal anterior > [RF-ALI-CARDAPIO-012] C01 Replicar a semana passada: a semana atual recebe as refeições copiadas, em Rascunho",
+            "classe": "tests/rf-ali-cardapio-012.test.tsx",
+            "status": "passou",
+            "tempo": "0.342011176",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-012 Replicar (duplicar) um cardápio semanal anterior > [RF-ALI-CARDAPIO-012] C01 a semana seguinte repete a semana atual, que tem cardápio aprovado (DIV-206)",
+            "classe": "tests/rf-ali-cardapio-012.test.tsx",
+            "status": "passou",
+            "tempo": "0.089974179",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [
         "and-cardapio-duplicar-semana-compact-escuro-nativo.png",
         "and-cardapio-duplicar-semana-compact-nativo.png",
@@ -52104,8 +52867,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "2 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
         },
         {
           "chave": "visual",
@@ -52254,7 +53017,34 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "web-app": [
+          {
+            "nome": "RF-ALI-CARDAPIO-011 Consultar o cardápio de hoje > [RF-ALI-CARDAPIO-011] C01 Hoje: as refeições de hoje e de amanhã, com as porções de cada um",
+            "classe": "tests/rf-ali-cardapio-011.test.tsx",
+            "status": "passou",
+            "tempo": "0.206126638",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-011 Consultar o cardápio de hoje > [RF-ALI-CARDAPIO-011] C02 Cardápio em rascunho: mostra o conteúdo com o selo \"Rascunho\"",
+            "classe": "tests/rf-ali-cardapio-011.test.tsx",
+            "status": "passou",
+            "tempo": "0.066584494",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [
         "and-cardapio-hoje-compact-escuro-nativo.png",
         "and-cardapio-hoje-compact-nativo.png",
@@ -52467,8 +53257,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "2 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
         },
         {
           "chave": "visual",
@@ -52724,6 +53514,54 @@
       "testes": {
         "web-app": [
           {
+            "nome": "RF-ALI-CARDAPIO-013 Guia de primeiro uso do cardápio > [RF-ALI-CARDAPIO-013] C01 Família sem cardápio vê o guia",
+            "classe": "tests/rf-ali-cardapio-013.test.tsx",
+            "status": "passou",
+            "tempo": "0.178211602",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-013 Guia de primeiro uso do cardápio > [RF-ALI-CARDAPIO-013] C02 Cada passo leva à tela certa",
+            "classe": "tests/rf-ali-cardapio-013.test.tsx",
+            "status": "passou",
+            "tempo": "0.153134193",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-013 Guia de primeiro uso do cardápio > [RF-ALI-CARDAPIO-013] C04 Gerar sem terminar o guia",
+            "classe": "tests/rf-ali-cardapio-013.test.tsx",
+            "status": "passou",
+            "tempo": "0.087021492",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-013 Guia de primeiro uso do cardápio > [RF-ALI-CARDAPIO-013] C06 Dispensar o guia",
+            "classe": "tests/rf-ali-cardapio-013.test.tsx",
+            "status": "passou",
+            "tempo": "0.069288682",
+            "criterios": [
+              "C06"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
             "nome": "RF-ALI-CARDAPIO-013 Guia de primeiro uso do cardápio > [RF-ALI-CARDAPIO-013] C02 Cada passo leva à tela certa: Receitas abre com o filtro da refeição do passo",
             "classe": "tests/rf-ali-cardapio-013.test.tsx",
             "status": "passou",
@@ -52733,6 +53571,18 @@
             ],
             "suite": "recipes",
             "sha": "0a44956de",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "SetupGuide > [RF-ALI-CARDAPIO-013] C01 shows the progress and puts the done steps at the end",
+            "classe": "tests/setup-guide.test.tsx",
+            "status": "passou",
+            "tempo": "0.087687076",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "ui-web",
+            "sha": "ba8b76814",
             "sha_publicado": ""
           }
         ]
@@ -53145,7 +53995,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "1 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
+          "detalhe": "6 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
         },
         {
           "chave": "visual",
@@ -53594,7 +54444,140 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "web-app": [
+          {
+            "nome": "RF-ALI-CARDAPIO-014 Ajustar os ingredientes flexíveis à meta de cada membro > [RF-ALI-CARDAPIO-014] C07 Ver as próprias quantidades: só nas refeições ajustadas, na semana e em Hoje",
+            "classe": "tests/rf-ali-cardapio-014.test.tsx",
+            "status": "passou",
+            "tempo": "0.147841599",
+            "criterios": [
+              "C07"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-014 Ajustar os ingredientes flexíveis à meta de cada membro > [RF-ALI-CARDAPIO-014] C07 Hoje mostra as mesmas quantidades",
+            "classe": "tests/rf-ali-cardapio-014.test.tsx",
+            "status": "passou",
+            "tempo": "0.06215635",
+            "criterios": [
+              "C07"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-014 Ajustar os ingredientes flexíveis à meta de cada membro > [RF-ALI-CARDAPIO-014] C08 Ver as quantidades de todos e o total a preparar",
+            "classe": "tests/rf-ali-cardapio-014.test.tsx",
+            "status": "passou",
+            "tempo": "0.121038604",
+            "criterios": [
+              "C08"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-014 Ajustar os ingredientes flexíveis à meta de cada membro > [RF-ALI-CARDAPIO-014] C09 Mudar uma quantidade à mão: envia só ela, o total muda e a quantidade fica como manual",
+            "classe": "tests/rf-ali-cardapio-014.test.tsx",
+            "status": "passou",
+            "tempo": "1.174839023",
+            "criterios": [
+              "C09"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-014 Ajustar os ingredientes flexíveis à meta de cada membro > [RN-ALI-CARDAPIO-018] uma quantidade inválida impede salvar",
+            "classe": "tests/rf-ali-cardapio-014.test.tsx",
+            "status": "passou",
+            "tempo": "0.046619806",
+            "criterios": [],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-014 Ajustar os ingredientes flexíveis à meta de cada membro > [RN-ALI-CARDAPIO-018] trocar a receita tira o painel dos ingredientes da receita de antes",
+            "classe": "tests/rf-ali-cardapio-014.test.tsx",
+            "status": "passou",
+            "tempo": "0.082944047",
+            "criterios": [],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-014 Ajustar os ingredientes flexíveis à meta de cada membro > [RN-ALI-ALIMENTO-011] em onças, mostra e guarda a quantidade convertida",
+            "classe": "tests/rf-ali-cardapio-014.test.tsx",
+            "status": "passou",
+            "tempo": "0.063072333",
+            "criterios": [],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-014 Ajustar os ingredientes flexíveis à meta de cada membro > [RN-ALI-CARDAPIO-018] em onças, o limite vale para os gramas que o serviço guarda",
+            "classe": "tests/rf-ali-cardapio-014.test.tsx",
+            "status": "passou",
+            "tempo": "0.057765744",
+            "criterios": [],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-014 Ajustar os ingredientes flexíveis à meta de cada membro > [RN-ALI-ALIMENTO-011] as unidades que chegam com a tela aberta mudam o painel na hora, e 50 g digitados não viram 50 onças",
+            "classe": "tests/rf-ali-cardapio-014.test.tsx",
+            "status": "passou",
+            "tempo": "0.06031754",
+            "criterios": [],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-014 Ajustar os ingredientes flexíveis à meta de cada membro > [RN-ALI-CARDAPIO-018] mil gramas ou mais aparecem no campo sem o ponto de milhar, que seria lido como decimal",
+            "classe": "tests/rf-ali-cardapio-014.test.tsx",
+            "status": "passou",
+            "tempo": "0.097842681",
+            "criterios": [],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-014 Ajustar os ingredientes flexíveis à meta de cada membro > [RN-ALI-CARDAPIO-018] \"1.500\" digitado em português é 1500 (DEC-2011)",
+            "classe": "tests/rf-ali-cardapio-014.test.tsx",
+            "status": "passou",
+            "tempo": "0.053370728",
+            "criterios": [],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-CARDAPIO-014 Ajustar os ingredientes flexíveis à meta de cada membro > [RF-ALI-CARDAPIO-014] C11 Receita sem ingrediente flexível: as telas continuam como antes",
+            "classe": "tests/rf-ali-cardapio-014.test.tsx",
+            "status": "passou",
+            "tempo": "0.020816729",
+            "criterios": [
+              "C11"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [
         "and-cardapio-hoje-flexivel-compact-escuro-nativo.png",
         "and-cardapio-hoje-flexivel-compact-nativo.png",
@@ -54239,8 +55222,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "12 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
         },
         {
           "chave": "visual",
@@ -54770,7 +55753,78 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "web-app": [
+          {
+            "nome": "RF-ALI-COMPRAS-001 Ver a lista de compras da família > [RF-ALI-COMPRAS-001] C01 Abrir a lista pelo Cardápio: o ícone do topo abre o que falta e \"4 comprados\" recolhido",
+            "classe": "tests/rf-ali-compras-001.test.tsx",
+            "status": "passou",
+            "tempo": "0.282319924",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-COMPRAS-001 Ver a lista de compras da família > [RF-ALI-COMPRAS-001] C03 Lista vazia: explica de onde vêm os itens e oferece \"Adicionar item\" e \"Ver cardápio\"",
+            "classe": "tests/rf-ali-compras-001.test.tsx",
+            "status": "passou",
+            "tempo": "0.055270615",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-COMPRAS-001 Ver a lista de compras da família > [RF-ALI-COMPRAS-001] C04 Dependente com conta usa a lista: vê o ícone no Cardápio e adiciona \"Maçã\"",
+            "classe": "tests/rf-ali-compras-001.test.tsx",
+            "status": "passou",
+            "tempo": "0.109894769",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-COMPRAS-001 Ver a lista de compras da família > [RF-ALI-COMPRAS-001] C05 Sem conexão: a lista guardada continua com o aviso da hora, e nada pode ser mudado",
+            "classe": "tests/rf-ali-compras-001.test.tsx",
+            "status": "passou",
+            "tempo": "0.095508571",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-COMPRAS-001 Ver a lista de compras da família > [RF-ALI-COMPRAS-001] primeiro uso: a lista que ainda não existe é preparada antes de aparecer",
+            "classe": "tests/rf-ali-compras-001.test.tsx",
+            "status": "passou",
+            "tempo": "0.047714525",
+            "criterios": [],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-COMPRAS-001 Ver a lista de compras da família > [RF-ALI-COMPRAS-001] a leitura que falha oferece \"Tentar de novo\"",
+            "classe": "tests/rf-ali-compras-001.test.tsx",
+            "status": "passou",
+            "tempo": "0.027939429",
+            "criterios": [],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [
         "and-cardapio-semana-compact-escuro-nativo.png",
         "and-cardapio-semana-compact-nativo.png",
@@ -55297,8 +56351,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "6 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
         },
         {
           "chave": "visual",
@@ -55706,7 +56760,44 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "web-app": [
+          {
+            "nome": "RF-ALI-COMPRAS-002 Receber na lista os ingredientes do cardápio aprovado > [RF-ALI-COMPRAS-002] C01 Aprovar o cardápio preenche a lista: \"Ver lista\" abre os itens com a quantidade para comprar",
+            "classe": "tests/rf-ali-compras-002.test.tsx",
+            "status": "passou",
+            "tempo": "0.934297618",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-COMPRAS-002 Receber na lista os ingredientes do cardápio aprovado > [RF-ALI-COMPRAS-002] C06 Unidade configurada no app: em oz e fl oz, e a medida própria do alimento não muda",
+            "classe": "tests/rf-ali-compras-002.test.tsx",
+            "status": "passou",
+            "tempo": "0.076155715",
+            "criterios": [
+              "C06"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-COMPRAS-002 Receber na lista os ingredientes do cardápio aprovado > [RF-ALI-COMPRAS-002] arredonda para cima: múltiplo de 5, kg e L a partir de 1.000, e a medida própria no inteiro",
+            "classe": "tests/rf-ali-compras-002.test.tsx",
+            "status": "passou",
+            "tempo": "0.004260294",
+            "criterios": [],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [
         "and-cardapio-aprovado-compact-escuro-nativo.png",
         "and-cardapio-aprovado-compact-nativo.png",
@@ -56132,8 +57223,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "3 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
         },
         {
           "chave": "visual",
@@ -56518,7 +57609,22 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "web-app": [
+          {
+            "nome": "RF-ALI-COMPRAS-003 Manter a lista em dia quando o cardápio muda > [RF-ALI-COMPRAS-003] C01 Tirar uma refeição do cardápio: ao voltar para o app, \"Peito de frango\" passa a 440 g no mesmo lugar",
+            "classe": "tests/rf-ali-compras-003.test.tsx",
+            "status": "passou",
+            "tempo": "0.714234831",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [
         "and-compras-lista-compact-escuro-nativo.png",
         "and-compras-lista-compact-nativo.png",
@@ -56871,8 +57977,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "1 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
         },
         {
           "chave": "visual",
@@ -57235,7 +58341,130 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "web-app": [
+          {
+            "nome": "RF-ALI-COMPRAS lista de compras, pelo serviço > [RF-ALI-COMPRAS-004] C01 adiciona os textos e devolve os ids dos itens",
+            "classe": "tests/http-menu-gateway.test.ts",
+            "status": "passou",
+            "tempo": "0.003493048",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-COMPRAS-004 Adicionar, editar e remover um item > [RF-ALI-COMPRAS-004] C01 Adicionar vários itens seguidos: entram no fim e o campo continua aberto e vazio",
+            "classe": "tests/rf-ali-compras-004.test.tsx",
+            "status": "passou",
+            "tempo": "0.371522222",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-COMPRAS-004 Adicionar, editar e remover um item > [RF-ALI-COMPRAS-004] C02 Texto vazio: nada é adicionado e o campo fecha",
+            "classe": "tests/rf-ali-compras-004.test.tsx",
+            "status": "passou",
+            "tempo": "0.089345936",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-COMPRAS-004 Adicionar, editar e remover um item > [RF-ALI-COMPRAS-004] C03 Editar um item escrito: muda o texto no mesmo lugar",
+            "classe": "tests/rf-ali-compras-004.test.tsx",
+            "status": "passou",
+            "tempo": "0.077124002",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-COMPRAS-004 Adicionar, editar e remover um item > [RF-ALI-COMPRAS-004] C03 Editar um item recém-adicionado, antes de o serviço responder: o campo abre e guarda o que foi escrito",
+            "classe": "tests/rf-ali-compras-004.test.tsx",
+            "status": "passou",
+            "tempo": "0.108362268",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-COMPRAS-004 Adicionar, editar e remover um item > [RF-ALI-COMPRAS-004] C03 O item novo recusado enquanto é editado some, e a lista volta a atualizar ao puxar",
+            "classe": "tests/rf-ali-compras-004.test.tsx",
+            "status": "passou",
+            "tempo": "0.083273454",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-COMPRAS-004 Adicionar, editar e remover um item > [RF-ALI-COMPRAS-004] C04 Editar um item do cardápio: vira item escrito; sem mudar o texto, continua do cardápio",
+            "classe": "tests/rf-ali-compras-004.test.tsx",
+            "status": "passou",
+            "tempo": "0.090769967",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-COMPRAS-004 Adicionar, editar e remover um item > [RF-ALI-COMPRAS-004] C05 Remover e desfazer: \"Desfazer\" devolve ao mesmo lugar",
+            "classe": "tests/rf-ali-compras-004.test.tsx",
+            "status": "passou",
+            "tempo": "0.087942108",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-COMPRAS-004 Adicionar, editar e remover um item > [RF-ALI-COMPRAS-004] C06 Lista no limite: o item não entra e o app pede para marcar ou remover algum",
+            "classe": "tests/rf-ali-compras-004.test.tsx",
+            "status": "passou",
+            "tempo": "0.308840572",
+            "criterios": [
+              "C06"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-COMPRAS-004 Adicionar, editar e remover um item > [RF-ALI-COMPRAS-004] C06 Lista no limite por outra pessoa: a recusa do serviço tira o item da tela e explica",
+            "classe": "tests/rf-ali-compras-004.test.tsx",
+            "status": "passou",
+            "tempo": "0.051442459",
+            "criterios": [
+              "C06"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [
         "and-compras-adicionar-compact-escuro-nativo.png",
         "and-compras-adicionar-compact-nativo.png",
@@ -57717,8 +58946,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "10 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
         },
         {
           "chave": "visual",
@@ -58169,7 +59398,78 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "web-app": [
+          {
+            "nome": "RF-ALI-COMPRAS lista de compras, pelo serviço > [RF-ALI-COMPRAS-005] C01 a leitura depois de marcar espera a versão que o comando gravou (ADR-0078)",
+            "classe": "tests/http-menu-gateway.test.ts",
+            "status": "passou",
+            "tempo": "0.001869201",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-COMPRAS-005 Marcar como comprado e desmarcar > [RF-ALI-COMPRAS-005] C01 Marcar um item: sai de \"a comprar\" e a contagem passa a \"5 comprados\"",
+            "classe": "tests/rf-ali-compras-005.test.tsx",
+            "status": "passou",
+            "tempo": "0.21458982",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-COMPRAS-005 Marcar como comprado e desmarcar > [RF-ALI-COMPRAS-005] C02 Ver os comprados: do marcado por último ao mais antigo",
+            "classe": "tests/rf-ali-compras-005.test.tsx",
+            "status": "passou",
+            "tempo": "0.046147753",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-COMPRAS-005 Marcar como comprado e desmarcar > [RF-ALI-COMPRAS-005] C03 Desmarcar: volta ao fim de \"a comprar\"",
+            "classe": "tests/rf-ali-compras-005.test.tsx",
+            "status": "passou",
+            "tempo": "0.051539985",
+            "criterios": [
+              "C03"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-COMPRAS-005 Marcar como comprado e desmarcar > [RF-ALI-COMPRAS-005] marcar o item que acabou de ser escrito usa o id que o serviço deu",
+            "classe": "tests/rf-ali-compras-005.test.tsx",
+            "status": "passou",
+            "tempo": "0.09117397",
+            "criterios": [],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-COMPRAS-005 Marcar como comprado e desmarcar > [RF-ALI-COMPRAS-005] o item que outra pessoa já tirou: avisa e a lista volta a ser a do serviço",
+            "classe": "tests/rf-ali-compras-005.test.tsx",
+            "status": "passou",
+            "tempo": "0.07149158",
+            "criterios": [],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [
         "and-compras-comprados-compact-escuro-nativo.png",
         "and-compras-comprados-compact-nativo.png",
@@ -58487,8 +59787,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "6 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
         },
         {
           "chave": "visual",
@@ -58835,7 +60135,70 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "web-app": [
+          {
+            "nome": "RF-ALI-COMPRAS-006 Mudar a ordem dos itens > [RF-ALI-COMPRAS-006] C01 Arrastar um item: \"Cebola\" vai da terceira linha ao topo, sem abrir \"Mover\"",
+            "classe": "tests/rf-ali-compras-006.test.tsx",
+            "status": "passou",
+            "tempo": "0.323253711",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-COMPRAS-006 Mudar a ordem dos itens > [RF-ALI-COMPRAS-006] C01 Arrastar para baixo, e até o fim da lista",
+            "classe": "tests/rf-ali-compras-006.test.tsx",
+            "status": "passou",
+            "tempo": "0.263883117",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-COMPRAS-006 Mudar a ordem dos itens > [RF-ALI-COMPRAS-006] C01 Arrastar até perto da borda rola a página, e o item segue até onde ela chegou",
+            "classe": "tests/rf-ali-compras-006.test.tsx",
+            "status": "passou",
+            "tempo": "0.250387593",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-COMPRAS-006 Mudar a ordem dos itens > [RF-ALI-COMPRAS-006] C02 Mover sem arrastar: \"Mover para cima\" leva \"Cebola\" ao segundo lugar",
+            "classe": "tests/rf-ali-compras-006.test.tsx",
+            "status": "passou",
+            "tempo": "0.713218486",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          },
+          {
+            "nome": "RF-ALI-COMPRAS-006 Mudar a ordem dos itens > [RF-ALI-COMPRAS-006] C02 \"Mover\" aberto antes de o serviço responder ao item novo ainda acha a linha",
+            "classe": "tests/rf-ali-compras-006.test.tsx",
+            "status": "passou",
+            "tempo": "0.164338485",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [
         "and-compras-mover-compact-escuro-nativo.png",
         "and-compras-mover-compact-nativo.png",
@@ -59027,8 +60390,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "5 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
         },
         {
           "chave": "visual",
@@ -59267,7 +60630,22 @@
       "criterios_adiados": {},
       "erros_registro": [],
       "avisos_registro": [],
-      "testes": {},
+      "testes": {
+        "web-app": [
+          {
+            "nome": "RF-ALI-COMPRAS-007 Limpar os comprados > [RF-ALI-COMPRAS-007] C01 Limpar e desfazer: os 4 somem e \"Desfazer\" os devolve",
+            "classe": "tests/rf-ali-compras-007.test.tsx",
+            "status": "passou",
+            "tempo": "0.260414136",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "menu",
+            "sha": "ba8b76814",
+            "sha_publicado": ""
+          }
+        ]
+      },
       "capturas": [
         "and-compras-comprados-compact-escuro-nativo.png",
         "and-compras-comprados-compact-nativo.png",
@@ -59540,8 +60918,8 @@
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS, Web"
+          "status": "aviso",
+          "detalhe": "1 teste(s) passaram; sem resultado de: servico-alimentacao, Android, iOS"
         },
         {
           "chave": "visual",
@@ -59719,8 +61097,8 @@
       },
       "base": {
         "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-        "ok": 17,
-        "aviso": 73,
+        "ok": 19,
+        "aviso": 71,
         "falha": 0,
         "na": 0,
         "adiado": 0
@@ -59728,8 +61106,8 @@
       "execucao": {
         "rotulo": "Testes que citam o RF executados e passando, em cada componente",
         "ok": 0,
-        "aviso": 64,
-        "falha": 25,
+        "aviso": 84,
+        "falha": 5,
         "na": 0,
         "adiado": 1
       },
@@ -59776,6 +61154,20 @@
     },
     {
       "componente": "web-app",
+      "nome": "menu",
+      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/testes/web-app__menu.xml",
+      "passou": 130,
+      "falhou": 0,
+      "pulou": 0,
+      "total": 130,
+      "sha": "ba8b76814",
+      "data": "2026-12-26T17:26:19",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/testes/web-app__menu.xml",
+      "codigo_saida": 0,
+      "maquina": "Linux"
+    },
+    {
+      "componente": "web-app",
       "nome": "recipes",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/testes/web-app__recipes.xml",
       "passou": 77,
@@ -59785,6 +61177,34 @@
       "sha": "0a44956de",
       "data": "2026-12-26T17:24:50",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/testes/web-app__recipes.xml",
+      "codigo_saida": 0,
+      "maquina": "Linux"
+    },
+    {
+      "componente": "web-app",
+      "nome": "shell",
+      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/testes/web-app__shell.xml",
+      "passou": 160,
+      "falhou": 0,
+      "pulou": 0,
+      "total": 160,
+      "sha": "ba8b76814",
+      "data": "2026-12-26T17:26:25",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/testes/web-app__shell.xml",
+      "codigo_saida": 0,
+      "maquina": "Linux"
+    },
+    {
+      "componente": "web-app",
+      "nome": "ui-web",
+      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/testes/web-app__ui-web.xml",
+      "passou": 135,
+      "falhou": 0,
+      "pulou": 0,
+      "total": 135,
+      "sha": "ba8b76814",
+      "data": "2026-12-26T17:26:33",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/home/user/my-family-pal/06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/testes/web-app__ui-web.xml",
       "codigo_saida": 0,
       "maquina": "Linux"
     }
@@ -100296,9 +101716,9 @@
       "tema": "claro",
       "descricao": "Cadastrar: alimento ou receita",
       "roteiro": "adicionar-alimento-cadastrar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:33:08",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "ba8b76814",
+      "capturado_em": "2026-12-26T17:26:04",
       "origem": "playwright"
     },
     {
@@ -100319,9 +101739,9 @@
       "tema": "claro",
       "descricao": "Cadastrar: alimento ou receita",
       "roteiro": "adicionar-alimento-cadastrar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:33:16",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "ba8b76814",
+      "capturado_em": "2026-12-26T17:26:13",
       "origem": "playwright"
     },
     {
@@ -100342,9 +101762,9 @@
       "tema": "claro",
       "descricao": "Cadastrar: alimento ou receita",
       "roteiro": "adicionar-alimento-cadastrar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:33:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "ba8b76814",
+      "capturado_em": "2026-12-26T17:26:17",
       "origem": "playwright"
     },
     {
@@ -100365,9 +101785,9 @@
       "tema": "claro",
       "descricao": "Cadastrar: alimento ou receita",
       "roteiro": "adicionar-alimento-cadastrar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:33:12",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "ba8b76814",
+      "capturado_em": "2026-12-26T17:26:09",
       "origem": "playwright"
     },
     {
@@ -100474,9 +101894,9 @@
       "tema": "claro",
       "descricao": "Código inválido",
       "roteiro": "adicionar-alimento-codigo-invalido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:35:43",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "ba8b76814",
+      "capturado_em": "2026-12-26T17:26:39",
       "origem": "playwright"
     },
     {
@@ -100495,9 +101915,9 @@
       "tema": "claro",
       "descricao": "Código inválido",
       "roteiro": "adicionar-alimento-codigo-invalido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:35:52",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "ba8b76814",
+      "capturado_em": "2026-12-26T17:26:48",
       "origem": "playwright"
     },
     {
@@ -100516,9 +101936,9 @@
       "tema": "claro",
       "descricao": "Código inválido",
       "roteiro": "adicionar-alimento-codigo-invalido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:35:56",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "ba8b76814",
+      "capturado_em": "2026-12-26T17:26:53",
       "origem": "playwright"
     },
     {
@@ -100537,9 +101957,9 @@
       "tema": "claro",
       "descricao": "Código inválido",
       "roteiro": "adicionar-alimento-codigo-invalido",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:35:47",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "ba8b76814",
+      "capturado_em": "2026-12-26T17:26:43",
       "origem": "playwright"
     },
     {
@@ -100941,9 +102361,9 @@
       "tema": "claro",
       "descricao": "Digitar o código (web e sem câmera)",
       "roteiro": "adicionar-alimento-digitar-codigo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:35:27",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "ba8b76814",
+      "capturado_em": "2026-12-26T17:26:21",
       "origem": "playwright"
     },
     {
@@ -100965,9 +102385,9 @@
       "tema": "claro",
       "descricao": "Digitar o código (web e sem câmera)",
       "roteiro": "adicionar-alimento-digitar-codigo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:35:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "ba8b76814",
+      "capturado_em": "2026-12-26T17:26:30",
       "origem": "playwright"
     },
     {
@@ -100989,9 +102409,9 @@
       "tema": "claro",
       "descricao": "Digitar o código (web e sem câmera)",
       "roteiro": "adicionar-alimento-digitar-codigo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:35:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "ba8b76814",
+      "capturado_em": "2026-12-26T17:26:34",
       "origem": "playwright"
     },
     {
@@ -101013,9 +102433,9 @@
       "tema": "claro",
       "descricao": "Digitar o código (web e sem câmera)",
       "roteiro": "adicionar-alimento-digitar-codigo",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:35:31",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "ba8b76814",
+      "capturado_em": "2026-12-26T17:26:26",
       "origem": "playwright"
     },
     {
@@ -101506,9 +102926,9 @@
       "tema": "claro",
       "descricao": "Código não encontrado",
       "roteiro": "adicionar-alimento-nao-encontrado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:36:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "ba8b76814",
+      "capturado_em": "2026-12-26T17:26:57",
       "origem": "playwright"
     },
     {
@@ -101529,9 +102949,9 @@
       "tema": "claro",
       "descricao": "Código não encontrado",
       "roteiro": "adicionar-alimento-nao-encontrado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:36:10",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "ba8b76814",
+      "capturado_em": "2026-12-26T17:27:07",
       "origem": "playwright"
     },
     {
@@ -101552,9 +102972,9 @@
       "tema": "claro",
       "descricao": "Código não encontrado",
       "roteiro": "adicionar-alimento-nao-encontrado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:36:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "ba8b76814",
+      "capturado_em": "2026-12-26T17:27:11",
       "origem": "playwright"
     },
     {
@@ -101575,9 +102995,9 @@
       "tema": "claro",
       "descricao": "Código não encontrado",
       "roteiro": "adicionar-alimento-nao-encontrado",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:36:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "ba8b76814",
+      "capturado_em": "2026-12-26T17:27:02",
       "origem": "playwright"
     },
     {
@@ -113273,9 +114693,9 @@
       "tema": "claro",
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:55:35",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "ba8b76814",
+      "capturado_em": "2026-12-26T17:27:14",
       "origem": "playwright"
     },
     {
@@ -113295,9 +114715,9 @@
       "tema": "claro",
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:55:41",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "ba8b76814",
+      "capturado_em": "2026-12-26T17:27:20",
       "origem": "playwright"
     },
     {
@@ -113317,9 +114737,9 @@
       "tema": "claro",
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:55:44",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "ba8b76814",
+      "capturado_em": "2026-12-26T17:27:23",
       "origem": "playwright"
     },
     {
@@ -113339,9 +114759,9 @@
       "tema": "claro",
       "descricao": "Criar receita com as refeições em que se aplica",
       "roteiro": "receitas-criar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:55:38",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "ba8b76814",
+      "capturado_em": "2026-12-26T17:27:18",
       "origem": "playwright"
     },
     {
@@ -114120,19 +115540,21 @@
       "estado": "ingrediente",
       "rfs": [
         "RF-ALI-RECEITA-008",
-        "RF-ALI-RECEITA-012"
+        "RF-ALI-RECEITA-012",
+        "RF-ALI-RECEITA-013"
       ],
       "criterios": [
         "RF-ALI-RECEITA-008:C01",
-        "RF-ALI-RECEITA-012:C02"
+        "RF-ALI-RECEITA-012:C02",
+        "RF-ALI-RECEITA-013:C02"
       ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:55:50",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "ba8b76814",
+      "capturado_em": "2026-12-26T17:27:29",
       "origem": "playwright"
     },
     {
@@ -114227,19 +115649,21 @@
       "estado": "ingrediente",
       "rfs": [
         "RF-ALI-RECEITA-008",
-        "RF-ALI-RECEITA-012"
+        "RF-ALI-RECEITA-012",
+        "RF-ALI-RECEITA-013"
       ],
       "criterios": [
         "RF-ALI-RECEITA-008:C01",
-        "RF-ALI-RECEITA-012:C02"
+        "RF-ALI-RECEITA-012:C02",
+        "RF-ALI-RECEITA-013:C02"
       ],
       "tamanho": "expanded",
       "tema": "claro",
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:56:01",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "ba8b76814",
+      "capturado_em": "2026-12-26T17:27:41",
       "origem": "playwright"
     },
     {
@@ -114334,19 +115758,21 @@
       "estado": "ingrediente",
       "rfs": [
         "RF-ALI-RECEITA-008",
-        "RF-ALI-RECEITA-012"
+        "RF-ALI-RECEITA-012",
+        "RF-ALI-RECEITA-013"
       ],
       "criterios": [
         "RF-ALI-RECEITA-008:C01",
-        "RF-ALI-RECEITA-012:C02"
+        "RF-ALI-RECEITA-012:C02",
+        "RF-ALI-RECEITA-013:C02"
       ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:56:06",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "ba8b76814",
+      "capturado_em": "2026-12-26T17:27:46",
       "origem": "playwright"
     },
     {
@@ -114441,19 +115867,21 @@
       "estado": "ingrediente",
       "rfs": [
         "RF-ALI-RECEITA-008",
-        "RF-ALI-RECEITA-012"
+        "RF-ALI-RECEITA-012",
+        "RF-ALI-RECEITA-013"
       ],
       "criterios": [
         "RF-ALI-RECEITA-008:C01",
-        "RF-ALI-RECEITA-012:C02"
+        "RF-ALI-RECEITA-012:C02",
+        "RF-ALI-RECEITA-013:C02"
       ],
       "tamanho": "medium",
       "tema": "claro",
       "descricao": "Ingrediente numa medida do alimento",
       "roteiro": "receitas-ingrediente",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 15033)",
-      "sha": "faab9d0da",
-      "capturado_em": "2026-12-26T06:55:55",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 20954)",
+      "sha": "ba8b76814",
+      "capturado_em": "2026-12-26T17:27:35",
       "origem": "playwright"
     },
     {
@@ -153752,8 +155180,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "faab9d0da",
-        "comparado_em": "2026-12-26T06:59:39"
+        "sha": "ba8b76814",
+        "comparado_em": "2026-12-26T17:27:49"
       },
       {
         "arquivo": "web-adicionar-alimento-cadastrar-expanded.png",
@@ -153775,8 +155203,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "faab9d0da",
-        "comparado_em": "2026-12-26T06:59:40"
+        "sha": "ba8b76814",
+        "comparado_em": "2026-12-26T17:27:50"
       },
       {
         "arquivo": "web-adicionar-alimento-cadastrar-large.png",
@@ -153798,8 +155226,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "faab9d0da",
-        "comparado_em": "2026-12-26T06:59:41"
+        "sha": "ba8b76814",
+        "comparado_em": "2026-12-26T17:27:52"
       },
       {
         "arquivo": "web-adicionar-alimento-cadastrar-medium.png",
@@ -153821,8 +155249,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "faab9d0da",
-        "comparado_em": "2026-12-26T06:59:43"
+        "sha": "ba8b76814",
+        "comparado_em": "2026-12-26T17:27:53"
       },
       {
         "arquivo": "web-adicionar-alimento-calorias-rapidas-compact.png",
@@ -153936,8 +155364,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "faab9d0da",
-        "comparado_em": "2026-12-26T06:59:49"
+        "sha": "ba8b76814",
+        "comparado_em": "2026-12-26T17:27:54"
       },
       {
         "arquivo": "web-adicionar-alimento-codigo-invalido-expanded.png",
@@ -153959,8 +155387,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "faab9d0da",
-        "comparado_em": "2026-12-26T06:59:51"
+        "sha": "ba8b76814",
+        "comparado_em": "2026-12-26T17:27:56"
       },
       {
         "arquivo": "web-adicionar-alimento-codigo-invalido-large.png",
@@ -153982,8 +155410,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "faab9d0da",
-        "comparado_em": "2026-12-26T06:59:52"
+        "sha": "ba8b76814",
+        "comparado_em": "2026-12-26T17:27:57"
       },
       {
         "arquivo": "web-adicionar-alimento-codigo-invalido-medium.png",
@@ -154005,8 +155433,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "faab9d0da",
-        "comparado_em": "2026-12-26T06:59:53"
+        "sha": "ba8b76814",
+        "comparado_em": "2026-12-26T17:27:58"
       },
       {
         "arquivo": "web-adicionar-alimento-descartar-compact.png",
@@ -154396,8 +155824,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "faab9d0da",
-        "comparado_em": "2026-12-26T07:00:11"
+        "sha": "ba8b76814",
+        "comparado_em": "2026-12-26T17:28:00"
       },
       {
         "arquivo": "web-adicionar-alimento-digitar-codigo-expanded.png",
@@ -154419,8 +155847,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "faab9d0da",
-        "comparado_em": "2026-12-26T07:00:12"
+        "sha": "ba8b76814",
+        "comparado_em": "2026-12-26T17:28:01"
       },
       {
         "arquivo": "web-adicionar-alimento-digitar-codigo-large.png",
@@ -154442,8 +155870,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "faab9d0da",
-        "comparado_em": "2026-12-26T07:00:13"
+        "sha": "ba8b76814",
+        "comparado_em": "2026-12-26T17:28:02"
       },
       {
         "arquivo": "web-adicionar-alimento-digitar-codigo-medium.png",
@@ -154465,8 +155893,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "faab9d0da",
-        "comparado_em": "2026-12-26T07:00:15"
+        "sha": "ba8b76814",
+        "comparado_em": "2026-12-26T17:28:04"
       },
       {
         "arquivo": "web-adicionar-alimento-escolhidos-compact.png",
@@ -154856,8 +156284,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "faab9d0da",
-        "comparado_em": "2026-12-26T07:00:32"
+        "sha": "ba8b76814",
+        "comparado_em": "2026-12-26T17:28:05"
       },
       {
         "arquivo": "web-adicionar-alimento-nao-encontrado-expanded.png",
@@ -154879,8 +156307,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "faab9d0da",
-        "comparado_em": "2026-12-26T07:00:33"
+        "sha": "ba8b76814",
+        "comparado_em": "2026-12-26T17:28:06"
       },
       {
         "arquivo": "web-adicionar-alimento-nao-encontrado-large.png",
@@ -154902,8 +156330,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "faab9d0da",
-        "comparado_em": "2026-12-26T07:00:35"
+        "sha": "ba8b76814",
+        "comparado_em": "2026-12-26T17:28:08"
       },
       {
         "arquivo": "web-adicionar-alimento-nao-encontrado-medium.png",
@@ -154925,8 +156353,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "faab9d0da",
-        "comparado_em": "2026-12-26T07:00:36"
+        "sha": "ba8b76814",
+        "comparado_em": "2026-12-26T17:28:09"
       },
       {
         "arquivo": "web-adicionar-alimento-receita-compact.png",
@@ -166080,8 +167508,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "faab9d0da",
-        "comparado_em": "2026-12-26T07:05:25"
+        "sha": "ba8b76814",
+        "comparado_em": "2026-12-26T17:28:10"
       },
       {
         "arquivo": "web-receitas-criar-expanded.png",
@@ -166103,8 +167531,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "faab9d0da",
-        "comparado_em": "2026-12-26T07:05:26"
+        "sha": "ba8b76814",
+        "comparado_em": "2026-12-26T17:28:12"
       },
       {
         "arquivo": "web-receitas-criar-large.png",
@@ -166126,8 +167554,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "faab9d0da",
-        "comparado_em": "2026-12-26T07:05:27"
+        "sha": "ba8b76814",
+        "comparado_em": "2026-12-26T17:28:13"
       },
       {
         "arquivo": "web-receitas-criar-medium.png",
@@ -166149,8 +167577,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "faab9d0da",
-        "comparado_em": "2026-12-26T07:05:29"
+        "sha": "ba8b76814",
+        "comparado_em": "2026-12-26T17:28:14"
       },
       {
         "arquivo": "web-receitas-detalhe-compact.png",
@@ -166908,8 +168336,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "faab9d0da",
-        "comparado_em": "2026-12-26T07:06:07"
+        "sha": "ba8b76814",
+        "comparado_em": "2026-12-26T17:28:16"
       },
       {
         "arquivo": "web-receitas-ingrediente-digitar-codigo-compact.png",
@@ -167023,8 +168451,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "faab9d0da",
-        "comparado_em": "2026-12-26T07:06:08"
+        "sha": "ba8b76814",
+        "comparado_em": "2026-12-26T17:28:17"
       },
       {
         "arquivo": "web-receitas-ingrediente-flexivel-compact.png",
@@ -167138,8 +168566,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "faab9d0da",
-        "comparado_em": "2026-12-26T07:06:15"
+        "sha": "ba8b76814",
+        "comparado_em": "2026-12-26T17:28:18"
       },
       {
         "arquivo": "web-receitas-ingrediente-medium.png",
@@ -167161,8 +168589,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "faab9d0da",
-        "comparado_em": "2026-12-26T07:06:16"
+        "sha": "ba8b76814",
+        "comparado_em": "2026-12-26T17:28:20"
       },
       {
         "arquivo": "web-receitas-ingrediente-nao-encontrado-compact.png",
@@ -167908,43 +169336,43 @@
       "id": "02/catalogo-de-alimentos",
       "completos": 0,
       "total": 22,
-      "faltam": 764
+      "faltam": 756
     },
     {
       "id": "02/catalogo-de-receitas",
       "completos": 0,
       "total": 12,
-      "faltam": 234
+      "faltam": 225
     },
     {
       "id": "02/macros-por-membro",
       "completos": 0,
       "total": 13,
-      "faltam": 228
+      "faltam": 225
     },
     {
       "id": "02/preferencias-e-restricoes",
       "completos": 0,
       "total": 6,
-      "faltam": 219
+      "faltam": 215
     },
     {
       "id": "02/diario-alimentar",
       "completos": 0,
       "total": 17,
-      "faltam": 386
+      "faltam": 380
     },
     {
       "id": "02/cardapio-semanal",
       "completos": 0,
       "total": 13,
-      "faltam": 286
+      "faltam": 271
     },
     {
       "id": "02/lista-de-compras",
       "completos": 0,
       "total": 7,
-      "faltam": 157
+      "faltam": 147
     }
   ]
 }
