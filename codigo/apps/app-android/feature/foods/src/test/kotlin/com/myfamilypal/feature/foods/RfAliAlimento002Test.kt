@@ -1,7 +1,11 @@
 package com.myfamilypal.feature.foods
 
-import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.foods.adapters.inbound.CameraAccess
+import com.myfamilypal.feature.foods.domain.BarcodeLookup
+import com.myfamilypal.feature.foods.domain.FoodsGateway
+import kotlinx.coroutines.delay
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -61,5 +65,33 @@ class RfAliAlimento002Test : FoodsScreenTest() {
         s.exists("O código de barras tem de 8 a 14 números.")
         s.absent("Não encontramos", substring = true)
         assertEquals(before, s.world.navigator.routes.size)
+    }
+
+    @Test
+    fun `(RF-ALI-ALIMENTO-002) C02 Código digitado - a resposta que chega depois de Voltar é ignorada (DIV-2222)`() {
+        var fails = false
+        val slow = FoodsScreens(compose, FoodsWorld { service ->
+            object : FoodsGateway by service {
+                override suspend fun lookupFoodByBarcode(familyId: String, barcode: String): MfpResult<BarcodeLookup> {
+                    delay(1_000)
+                    return if (fails) MfpResult.Failure(MfpError.Network()) else service.lookupFoodByBarcode(familyId, barcode)
+                }
+            }
+        })
+        slow.openReader()
+        listOf(false, true).forEach { late ->
+            fails = late
+            slow.click("Digitar o código")
+            slow.type("Código de barras", YOGURT_CODE)
+            slow.click("Buscar")
+            slow.tap("Voltar")
+            // The same step again: the first answer is not for it.
+            slow.click("Digitar o código")
+            slow.idle(2_000)
+            assertEquals("", slow.valueOf("Código de barras"))
+            slow.absent("Produto encontrado", substring = true)
+            slow.absent("Quanto?")
+            slow.tap("Voltar")
+        }
     }
 }

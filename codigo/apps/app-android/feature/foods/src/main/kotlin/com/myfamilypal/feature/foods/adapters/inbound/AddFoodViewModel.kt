@@ -192,6 +192,9 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
         }
     }
 
+    /** Counts the steps of the reader opened and closed: an answer asked in an earlier one is late. */
+    private var step = 0
+
     private var seen = false
     private var rereadJob: Job? = null
 
@@ -224,11 +227,13 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
     fun takeNotice(): FoodsNotice? = if (changes.notice.value == FoodsNotice.Saved) changes.take() else null
 
     fun openScanner() {
+        step++
         clearError()
         update { it.copy(scan = Scan.Camera) }
     }
 
     override fun typeCode() {
+        step++
         clearError()
         update { it.copy(scan = Scan.Typing()) }
     }
@@ -236,6 +241,7 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
     override fun setCode(text: String) = update { it.copy(scan = Scan.Typing(text, (it.scan as? Scan.Typing)?.tried == true)) }
 
     override fun closeScanner() {
+        step++
         clearError()
         update { it.copy(scan = null) }
     }
@@ -255,11 +261,16 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
 
     private fun lookup(code: String, retries: Int = 0) {
         val s = current() ?: return
-        run({ diary.gateway.lookupFoodByBarcode(s.context.familyId, code) }) { r ->
+        val asked = step
+        // "Voltar" before the answer: the step it belongs to is gone, even if the same one was opened again.
+        run({ diary.gateway.lookupFoodByBarcode(s.context.familyId, code) }, handled = { step != asked }) { r ->
+            if (step != asked) return@run
             val foodId = r.foodId
             when {
                 foodId != null -> viewModelScope.launch {
-                    when (val f = useCases.food(s.context, foodId)) {
+                    val f = useCases.food(s.context, foodId)
+                    if (step != asked) return@launch
+                    when (f) {
                         is MfpResult.Failure -> fail(f.error.toAction())
                         is MfpResult.Success -> {
                             _detailFood.value = f.value
@@ -271,7 +282,7 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
                 // The new food may take a moment to reach the query side (eventual consistency).
                 retries > 0 -> viewModelScope.launch {
                     delay(700)
-                    lookup(code, retries - 1)
+                    if (step == asked) lookup(code, retries - 1)
                 }
                 else -> update { it.copy(scan = Scan.NotFound(code, r.canCreate)) }
             }
