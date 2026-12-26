@@ -384,7 +384,7 @@ export function createFakeAssistantGateway({ state = '', stepMs = 180 }: FakeAss
   };
 
   return {
-    start: () => Promise.resolve({ ...(STARTS[state] ?? ADMIN), photoInput: state !== 'inicio-dependente' }),
+    start: () => Promise.resolve(STARTS[state] ?? ADMIN),
     conversation: (conversationId) => Promise.resolve(stored.get(conversationId) ?? { conversationId, messages: [] }),
     actions: () => Promise.resolve(prototypeActions(state)),
     stop: () => Promise.resolve(),

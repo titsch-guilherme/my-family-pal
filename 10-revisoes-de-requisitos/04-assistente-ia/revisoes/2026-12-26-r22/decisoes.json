@@ -1,0 +1,51 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "04-assistente-ia",
+  "rodada": "2026-12-26-r22",
+  "gerado_em": "2026-12-26T14:40:46",
+  "exportado_em": "2026-12-26T14:46:06Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado por mensagem na thread 'Preparar a rodada das duas decisões recusadas' em 2026-12-26 14:46 UTC ('aprovado').",
+  "itens": {
+    "RF:RF-IA-CONVERSA-014": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "47fb9f4af4999fd8",
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-014",
+      "titulo": "Foto na conversa"
+    },
+    "CAP:conversacao": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "eefe7bd7ac5e392b",
+      "tipo": "CAP",
+      "id": "CAP-IA-CONVERSA",
+      "titulo": "conversacao"
+    },
+    "ART:dados-de-exemplo": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "597692c9ae2f800b",
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos"
+    },
+    "CT:RF-IA-CONVERSA-014": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "499c4c464cc5748d",
+      "tipo": "CT",
+      "id": "RF-IA-CONVERSA-014 · casos de teste",
+      "titulo": "Foto na conversa"
+    },
+    "TELA:assistente-ia/Assistente": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "738b6395bfe88908",
+      "tipo": "TELA",
+      "id": "assistente-ia/Assistente",
+      "titulo": "Assistente"
+    }
+  }
+}

@@ -62,10 +62,12 @@
    "tela": "Assistente",
    "estado": "inicio-dependente",
    "rfs": [
-    "RF-IA-CONVERSA-006"
+    "RF-IA-CONVERSA-006",
+    "RF-IA-CONVERSA-014"
    ],
    "criterios": [
-    "RF-IA-CONVERSA-006:C03"
+    "RF-IA-CONVERSA-006:C03",
+    "RF-IA-CONVERSA-014:C11"
    ],
    "descricao": "Início, dependente com conta",
    "plataformas": [
