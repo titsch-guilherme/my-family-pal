@@ -10944,8 +10944,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18837)",
-      "sha": "8775b025b4",
-      "capturado_em": "2026-12-26T02:44:07",
+      "sha": "e5a42bee98",
+      "capturado_em": "2026-12-26T03:02:53",
       "origem": "playwright"
     },
     {
@@ -11004,8 +11004,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 18837)",
-      "sha": "8775b025b4",
-      "capturado_em": "2026-12-26T02:44:17",
+      "sha": "e5a42bee98",
+      "capturado_em": "2026-12-26T03:03:01",
       "origem": "playwright"
     },
     {
