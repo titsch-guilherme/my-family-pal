@@ -201,8 +201,21 @@ import ViewInspector
         let w = await World()
         let m = await model(w, family)
         await w.gateway.loseNextAnswer()
-        #expect(await m.delete() == false)
-        #expect(await m.delete())
+        #expect(await m.delete() == .failed)
+        #expect(await m.delete() == .deleted)
+    }
+
+    @Test("[RF-SAU-EXERCICIO-004] C02 O segundo toque em Excluir não diz que falhou (DIV-2182)")
+    func deleteTwice() async throws {
+        let w = await World()
+        let m = await model(w, family)
+        async let first = m.delete()
+        async let second = m.delete()
+        let answers = await [first, second]
+        #expect(answers.contains(.deleted) && answers.contains(.ignored))
+        // The dialog is still closing after the exercise is gone.
+        #expect(await m.delete() == .ignored)
+        #expect(!(try await w.gateway.exercises().contains { $0.id == family }))
     }
 
     @Test("[RF-SAU-EXERCICIO-004] C03 A cópia de um exercício com mais de três músculos principais cabe no formulário")

@@ -112,7 +112,13 @@ public struct ExerciseView: View {
             MfpDialog(T.exercisesDeleteTitle(e.name(Fmt.language)), danger: true, actions: [
                 MfpDialogAction(T.commonCancel) { model.deleting = nil },
                 MfpDialogAction(T.commonDelete, variant: .danger) {
-                    Task { if await model.delete() { onDeleted() } else { fail(T.commonNetwork) } }
+                    Task {
+                        switch await model.delete() {
+                        case .deleted: onDeleted()
+                        case .failed: fail(T.commonNetwork)
+                        case .ignored: break
+                        }
+                    }
                 },
             ], onDismiss: { model.deleting = nil }) {
                 MfpDialogBody(count == 0 ? T.exercisesDeleteBodyUnused : count == 1 ? T.exercisesDeleteBodyOne(count) : T.exercisesDeleteBody(count))

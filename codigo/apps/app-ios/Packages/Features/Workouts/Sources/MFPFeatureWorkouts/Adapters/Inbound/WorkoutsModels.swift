@@ -761,6 +761,7 @@ public final class ExerciseModel {
     /// Workouts that lose the exercise: the confirmation is open.
     public var deleting: Int?
     public private(set) var busy = false
+    private var deleted = false
     /// The copy that was asked for and has no answer yet, and its key.
     private var sent: (content: Exercise, id: String)?
 
@@ -823,12 +824,20 @@ public final class ExerciseModel {
         return true
     }
 
-    public func delete() async -> Bool {
-        guard let c = state.value, !busy else { return false }
+    public enum DeleteResult: Equatable, Sendable {
+        case deleted, failed
+        /// A second tap: the first one is on its way or already took it out.
+        case ignored
+    }
+
+    public func delete() async -> DeleteResult {
+        guard let c = state.value, !busy, !deleted else { return .ignored }
         busy = true
         defer { busy = false }
         deleting = nil
-        do { try await useCases.deleteCustomExercise(c.exercise, viewer: c.viewer); return true } catch { return false }
+        do { try await useCases.deleteCustomExercise(c.exercise, viewer: c.viewer) } catch { return .failed }
+        deleted = true
+        return .deleted
     }
 }
 
