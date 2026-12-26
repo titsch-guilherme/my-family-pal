@@ -298,7 +298,7 @@ struct CoverageRow: Equatable, Identifiable {
     let id: String
     let name: String
     let value: String
-    /// Accessible name of the bar ("Marina: 101% da meta"); nil without a target.
+    /// Accessible name of the bar ("Marina: 101% da meta"); nil without a target or without calories in it.
     let barLabel: String?
     let progress: Double?
     let macros: [Macro]
@@ -321,9 +321,10 @@ func coverageRows(_ context: MenuContext, _ coverage: [Coverage], date: MenuDay)
         let macros = [(c.protein, T.menuProteinCoverage), (c.carbs, T.menuCarbsCoverage), (c.fat, T.menuFatCoverage)].compactMap { percent, text in
             percent.map { CoverageRow.Macro(text: text(MFmt.pct($0)), met: MenuRules.isMet($0)) }
         }
-        return CoverageRow(id: m.memberId, name: name, value: T.menuCoveragePercent(pct), barLabel: T.menuMemberCoverage(name, pct),
-                           progress: min(max(c.kcal / 100, 0), 1), macros: macros, note: nil,
-                           met: MenuRules.isMet(c.kcal) && macros.allSatisfy(\.met))
+        return CoverageRow(id: m.memberId, name: name, value: c.hasKcalTarget ? T.menuCoveragePercent(pct) : "",
+                           barLabel: c.hasKcalTarget ? T.menuMemberCoverage(name, pct) : nil,
+                           progress: c.hasKcalTarget ? min(max(c.kcal / 100, 0), 1) : nil, macros: macros, note: nil,
+                           met: (!c.hasKcalTarget || MenuRules.isMet(c.kcal)) && macros.allSatisfy(\.met))
     }
 }
 

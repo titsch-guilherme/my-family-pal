@@ -28,7 +28,25 @@ import Testing
         #expect(met(101, 95, 98, 127) == false)
         #expect(met(89, 95, 98, 104) == false)
         #expect(met(101, 95, nil, nil) == true)  // only the macros the target sets count
+        #expect(met(0, 95, 98, nil) == true)  // and no calories to meet when the target has none, as on Android and the web
+        #expect(met(0, 62, 98, nil) == false)
         #expect(T.menuTargetMet == "Meta atendida")
+    }
+
+    @Test("[RF-ALI-CARDAPIO-003] C01 Meta sem calorias - mostra só os macros definidos, sem 0 por cento da meta (DIV-1309)")
+    func rfAliCardapio003C01NoKcal() async throws {
+        let w = MenuWorld()
+        await w.edit { state in
+            for (week, var menu) in state.menus {
+                menu.coverage = menu.coverage.map { $0.memberId == "marina" ? Coverage("marina", $0.date, kcal: 0, protein: 62, carbs: 117) : $0 }
+                state.menus[week] = menu
+            }
+        }
+        let marina = try #require(await w.week().coverage.first { $0.id == "marina" })
+        #expect(marina.value == "")
+        #expect(marina.barLabel == nil)
+        #expect(marina.progress == nil)
+        #expect(marina.macros.map(\.text) == ["Prot. 62%", "Carb. 117%"] && !marina.met)
     }
 
     @Test("[RF-ALI-CARDAPIO-003] C02 Valores da meta não aparecem - o adulto vê a cobertura percentual da outra adulta")

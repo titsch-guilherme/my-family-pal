@@ -109,6 +109,8 @@ public struct FoodDetailDTO: Codable, Equatable, Sendable {
     public let menuMeals: [String]?
     /// Only in a composite food (RF-ALI-ALIMENTO-018).
     public let composition: CompositionDTO?
+    /// Only in a base item: the family already copied it (RF-ALI-ALIMENTO-004 C02).
+    public let inFamily: Bool?
 }
 
 public struct CompositionDTO: Codable, Equatable, Sendable {

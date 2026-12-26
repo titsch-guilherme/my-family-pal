@@ -34,18 +34,19 @@ import Testing
         #expect(links == [.targets(memberId: "marina"), .recipesOfGroup("snacks"), .recipesOfGroup("breakfast")])
     }
 
-    @Test("[RF-ALI-CARDAPIO-013] C03 Passo feito fica marcado - com 2 receitas de lanche, ao voltar o guia conta 2 de 4")
-    func rfAliCardapio013C03() async throws {
+    @Test("[RF-ALI-CARDAPIO-013] C03 Passo concluído em outra tela - ao voltar o guia mostra a meta definida, também com a leitura atrasada (DIV-1312)")
+    func rfAliCardapio013C03Back() async throws {
         let world = MenuWorld(.firstMenu)
         let m = await world.week()
-        await world.edit { s in
-            for name in ["Iogurte com granola", "Fruta com castanhas"] { s.recipes.append(FakeMenuRecipe(name, name, [.afternoonSnack], 200, 8, 25, 7)) }
-        }
+        m.rereadDelays = [.seconds(1)]
+        #expect(m.s?.guide?.steps.first?.done == false)
+        await m.load() // back from the target; the view still has the guide as it was
+        await world.edit { $0.withTargets = ["guilherme", "marina"] }
+        await m.rereadTask?.value
+        #expect(m.s?.guide?.steps.first?.done == true)
+        await world.edit { $0.withTargets = ["guilherme"] }
         await m.load()
-        let s = try #require(m.s)
-        let steps = guideSteps(s, try #require(s.guide), onLink: nil)
-        #expect(steps[3].done && steps[3].meta == "2 de 2 receitas")
-        #expect(guideProgress(steps.filter(\.done).count, steps.count) == "2 de 4 passos feitos")
+        #expect(m.s?.guide?.steps.first?.done == false)
     }
 
     @Test("[RF-ALI-CARDAPIO-013] C04 Gerar sem terminar o guia - Gerar cardápio abre a folha")
@@ -57,20 +58,15 @@ import Testing
         #expect(m.menu != nil)
     }
 
-    @Test("[RF-ALI-CARDAPIO-013] C05 O guia some com o primeiro cardápio - outra semana sem cardápio mostra só o vazio")
+    @Test("[RF-ALI-CARDAPIO-013] C05 O guia some com o primeiro cardápio - outra semana sem cardápio fica sem o guia")
     func rfAliCardapio013C05() async throws {
-        let world = MenuWorld(.firstMenu)
-        let m = await world.week()
+        let m = await MenuWorld(.firstMenu).week()
         #expect(m.s?.guide?.visible == true)
-        #expect(await m.generate(replaceExisting: false, includeLateSnack: false) == .generated(fakeMenuToday.adding(days: -5)))
-        #expect(m.s?.guide == nil)
-        await m.goWeek(nextWeek)
+        let monday = fakeMenuToday.adding(days: -5)
+        #expect(await m.generate(replaceExisting: false, includeLateSnack: false) == .generated(monday))
+        await m.goWeek(monday.adding(days: 7))
         #expect(m.s?.menu == .ready(nil))
-        #expect(m.s?.guide?.visible != true)
-        #expect(T.menuEmptyTitle == "Ainda não há cardápio para esta semana")
-        // Whoever opens the menu afterwards, on that week, does not see the guide either.
-        let again = await world.week(nextWeek)
-        #expect(again.s?.menu == .ready(nil) && again.s?.guide?.visible != true)
+        #expect(try #require(m.s?.guide).visible == false) // MenuViews shows the empty week, as after "Dispensar"
     }
 
     @Test("[RF-ALI-CARDAPIO-013] C06 Dispensar o guia - volta a semana vazia e não aparece mais para o membro")

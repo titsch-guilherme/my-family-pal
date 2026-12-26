@@ -65,6 +65,8 @@ data class FoodDetail(
     val menuMeals: List<Meal> = emptyList(),
     /** Only in a composite food (RF-ALI-ALIMENTO-018). */
     val composition: Composition? = null,
+    /** Only in a base item: the family already copied it (RF-ALI-ALIMENTO-004 C02). */
+    val inFamily: Boolean = false,
 ) {
     /** The groups of the screen that [menuMeals] touches (RN-ALI-ALIMENTO-021). */
     val menuGroups: Set<MenuMealGroup> get() = MenuMealGroup.of(menuMeals)

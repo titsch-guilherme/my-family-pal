@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+name: "abrir o ajuste de uma refeição do dia no cardápio"
+---
+# env: REFEICAO (o nome dela, como na tela). Para o jantar, a última do dia, use ajustar-ultima-refeicao.
+- scrollUntilVisible:
+    element: "Semana anterior"
+    direction: UP
+- scrollUntilVisible:
+    element: ${REFEICAO}
+    direction: DOWN
+    centerElement: true
+- scrollUntilVisible:
+    element:
+      text: "Ajustar .*"
+      below: ${REFEICAO}
+    direction: DOWN
+- tapOn:
+    text: "Ajustar .*"
+    below: ${REFEICAO}
+- extendedWaitUntil:
+    visible: ".* · ${REFEICAO}"
+    timeout: 15000
