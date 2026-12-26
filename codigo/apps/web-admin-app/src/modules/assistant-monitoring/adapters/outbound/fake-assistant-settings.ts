@@ -1,4 +1,5 @@
 import { LIMITS, type AssistantSettings, type SettingChange, type SettingName, type UsageSettings } from '../../domain/settings.ts';
+import { exceptionsMade } from './fake-open-family.ts';
 
 const CAP_CHANGED = new Date(2026, 11, 1, 10, 0);
 const DURATION_CHANGED = new Date(2026, 10, 20, 10, 0);
@@ -18,7 +19,8 @@ export function createFakeAssistantSettings(): AssistantSettings {
       corrections: null,
     },
     exceptions: [
-      { familyId: 'fam_7Q2K', familyName: 'Família de Guilherme', capUsd: 6, until: '2027-01-31', reason: 'Teste do modo treino', by: 'Rafa' },
+      // Not the id of the record, which opens with the default cap.
+      { familyId: 'fam_7Q2K_listed', familyName: 'Família de Guilherme', capUsd: 6, until: '2027-01-31', reason: 'Teste do modo treino', by: 'Rafa' },
       { familyId: 'fam_3A8B', familyName: 'Família Andrade', capUsd: 8, until: null, reason: 'Família parceira do piloto', by: 'Rafa' },
       { familyId: 'fam_5L6M', familyName: 'Família Lima', capUsd: 0.5, until: '2027-01-15', reason: 'Uso fora do padrão em análise', by: 'Rafa' },
     ],
@@ -28,7 +30,7 @@ export function createFakeAssistantSettings(): AssistantSettings {
     { at: DURATION_CHANGED, about: { setting: 'durationSeconds' }, previous: 45, current: 60, by: 'Rafa', channel: 'web', reason: 'respostas longas cortadas' },
   ];
   return {
-    current: async () => settings,
+    current: async () => ({ ...settings, exceptions: [...settings.exceptions, ...exceptionsMade()] }),
     changes: async () => ({ items: changes, nextCursor: null }),
     async prepare({ values }, part) {
       const lower = (values.monthlyCap ?? 0) < settings.values.monthlyCap;

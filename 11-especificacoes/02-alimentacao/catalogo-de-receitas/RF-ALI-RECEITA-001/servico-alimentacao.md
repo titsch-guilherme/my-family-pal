@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-RECEITA-001-servico-alimentacao
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: thread Implementar módulo de alimentação
 rf: RF-ALI-RECEITA-001
@@ -8,7 +8,7 @@ componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
 base: 1877804a4c53fbe7
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # RF-ALI-RECEITA-001 · servico-alimentacao — Listar e buscar receitas da família
@@ -106,3 +106,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` (30e7b7d9→c9e454dd) |
 | 2026-12-23 | base alterada | Contrato `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` (c9e454dd→10119ae1) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` (c9e454dd→10119ae1) |
+| 2026-12-25 | status a atualizar → implementada |  |

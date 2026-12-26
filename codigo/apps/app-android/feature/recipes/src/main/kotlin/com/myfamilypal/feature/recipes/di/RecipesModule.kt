@@ -2,6 +2,7 @@ package com.myfamilypal.feature.recipes.di
 
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
+import com.myfamilypal.feature.recipes.adapters.inbound.AppRecipeRoute
 import com.myfamilypal.feature.recipes.adapters.inbound.RecipeDetailRoute
 import com.myfamilypal.feature.recipes.adapters.inbound.RecipeFormRoute
 import com.myfamilypal.feature.recipes.adapters.inbound.RecipesRoute
@@ -26,6 +27,7 @@ object RecipesModule {
     fun provideNavEntries(): NavEntryInstaller = NavEntryInstaller { scope ->
         scope.entry<MfpRoute.Recipes> { RecipesRoute(meal = it.meal) }
         scope.entry<MfpRoute.RecipeDetail> { RecipeDetailRoute(it.recipeId) }
+        scope.entry<MfpRoute.AppRecipeDetail> { AppRecipeRoute(it.baseRecipeId) }
         scope.entry<MfpRoute.RecipeCreate> { RecipeFormRoute(null) }
         scope.entry<MfpRoute.RecipeEdit> { RecipeFormRoute(it.recipeId) }
     }

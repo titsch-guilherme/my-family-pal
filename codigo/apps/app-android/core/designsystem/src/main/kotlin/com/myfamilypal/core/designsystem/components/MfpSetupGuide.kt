@@ -13,15 +13,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -70,17 +72,27 @@ fun MfpSetupGuide(
     MfpCard(modifier.fillMaxWidth()) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
-                Column(Modifier.weight(1f)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     MfpCardOverline(overline)
                     MfpCardTitle(title, Modifier.semantics { heading() }, display = displayTitle)
                 }
                 if (dismissText != null && onDismiss != null) {
-                    MfpButton(dismissText, onDismiss, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
+                    MfpButton(dismissText, onDismiss, Modifier.pillHeight(), style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
                 }
             }
-            if (body != null) MfpCardBody(body)
+            if (body != null) Text(body, style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 20.3.sp), color = c.textSecondary)
             tabs?.invoke()
-            MfpProgressBar(progressText(done, total), value = if (total == 0) 0f else done.toFloat() / total)
+            Column(Modifier.padding(bottom = 13.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                val progress = progressText(done, total)
+                MfpProgressBar(progress, value = if (total == 0) 0f else done.toFloat() / total, showLabel = false)
+                Text(
+                    progress,
+                    // mfp-progress-label; the bar already announces it.
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, fontWeight = FontWeight.Medium, lineHeight = 18.2.sp),
+                    color = c.textSecondary,
+                    modifier = Modifier.clearAndSetSemantics {},
+                )
+            }
             Column {
                 ordered.forEachIndexed { i, step ->
                     if (i > 0) HorizontalDivider(color = c.borderDefault, thickness = 1.dp)
@@ -111,12 +123,12 @@ private fun SetupGuideStepRow(step: MfpSetupGuideStep, current: Boolean, doneTex
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 step.title,
-                style = TextStyle(fontSize = 15.sp, fontWeight = FontWeight.Medium, lineHeight = 20.sp),
+                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, fontWeight = FontWeight.Medium, lineHeight = 20.25.sp),
                 color = if (step.done) c.textSecondary else c.textPrimary,
             )
             Text(
                 step.meta,
-                style = TextStyle(fontSize = 13.sp, lineHeight = 18.sp),
+                style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, fontWeight = FontWeight.Normal, lineHeight = 18.2.sp),
                 color = c.textSecondary,
                 // Android resources drop the trailing space of "Feito. ": put it back between the two.
                 modifier = if (step.done) Modifier.semantics { contentDescription = doneText.trimEnd() + " " + step.meta } else Modifier,
@@ -126,10 +138,17 @@ private fun SetupGuideStepRow(step: MfpSetupGuideStep, current: Boolean, doneTex
             MfpButton(
                 step.actionText,
                 step.onAction,
-                modifier = if (step.actionLabel != null) Modifier.semantics { contentDescription = step.actionLabel } else Modifier,
+                modifier = Modifier.pillHeight().then(if (step.actionLabel != null) Modifier.semantics { contentDescription = step.actionLabel } else Modifier),
                 style = MfpButtonStyle.Secondary,
                 size = MfpButtonSize.Small,
             )
         }
     }
+}
+
+/** The small button counts for the row as its 40 dp pill; the rest of its touch target goes over the row's padding. */
+private fun Modifier.pillHeight(): Modifier = layout { measurable, constraints ->
+    val p = measurable.measure(constraints.copy(minHeight = 0))
+    val height = minOf(p.height, 40.dp.roundToPx())
+    layout(p.width, height) { p.place(0, (height - p.height) / 2) }
 }

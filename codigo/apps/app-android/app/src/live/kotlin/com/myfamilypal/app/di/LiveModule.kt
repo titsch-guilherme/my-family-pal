@@ -117,7 +117,7 @@ object LiveModule {
     @Provides
     fun provideHomeClock(): HomeClock = HomeClock { java.time.LocalDateTime.now() }
 
-    /** Alimentação (02): servico-alimentacao por HTTP; visível em dev e escondida em prod até o G0 (VariantDestinations). */
+    /** Alimentação (02): servico-alimentacao por HTTP; visível em dev e em prod (VariantDestinations, DEC-2010). */
     @Provides
     @Singleton
     fun provideFoodsGateway(http: HttpFoodsGateway): FoodsGateway = http

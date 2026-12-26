@@ -12,6 +12,7 @@ import com.myfamilypal.core.contracts.NutritionContracts
 import com.myfamilypal.core.contracts.ServiceSlug
 import com.myfamilypal.core.contracts.WeeklyMenuResponse
 import com.myfamilypal.core.networking.ApiClient
+import com.myfamilypal.core.networking.NutritionApi
 import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.networking.ReadYourWrites.Companion.withMinVersion
 import com.myfamilypal.feature.home.domain.FailedInvite
@@ -31,9 +32,10 @@ import javax.inject.Inject
 
 /**
  * The Home over HTTP: each owning service's own query (RN-INI-RESUMO-009), the same calls as the web-app. What this run
- * wrote in another module is waited for (ADR-0078): the family by its version, the health summary by the documents it reads.
+ * wrote in another module is waited for (ADR-0078): the family by its version, the two summaries by the documents they read.
  */
 class HttpHomeGateway @Inject constructor(private val api: ApiClient, private val versions: ReadYourWrites) : HomeGateway {
+    private val nutrition = NutritionApi(api, versions)
 
     override suspend fun myContext(): MfpResult<HomeContext> =
         api.query<MyContextDto>(FamilyContracts.getMyContextPath).map { c ->
@@ -41,7 +43,7 @@ class HttpHomeGateway @Inject constructor(private val api: ApiClient, private va
         }
 
     override suspend fun weekMenu(familyId: String, weekStart: LocalDate): MfpResult<WeekMenu?> =
-        api.query<WeeklyMenuResponse>(NutritionContracts.getWeeklyMenu, mapOf("familyId" to familyId, "weekStart" to weekStart.toString())).map { r ->
+        nutrition.query<WeeklyMenuResponse>(NutritionContracts.getWeeklyMenu, mapOf("familyId" to familyId, "weekStart" to weekStart.toString())).map { r ->
             r.menu?.let { m ->
                 WeekMenu(
                     menuId = m.menuId,
@@ -87,7 +89,7 @@ class HttpHomeGateway @Inject constructor(private val api: ApiClient, private va
     }
 
     override suspend fun nutritionSummary(familyId: String, period: SummaryPeriod): MfpResult<HomeNutritionSummary> =
-        api.query<NutritionSummaryDto>(NutritionContracts.getHomeNutritionSummary, params(familyId, period)).map { it.toDomain() }
+        nutrition.query<NutritionSummaryDto>(NutritionContracts.getHomeNutritionSummary, params(familyId, period)).map { it.toDomain() }
 
     override suspend fun healthSummary(familyId: String, period: SummaryPeriod): MfpResult<HomeHealthSummary> =
         versions.readMany({ id -> HEALTH_KINDS.any { id.startsWith("$it/") } }) { pending ->

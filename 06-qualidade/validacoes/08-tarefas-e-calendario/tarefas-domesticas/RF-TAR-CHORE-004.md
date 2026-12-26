@@ -54,6 +54,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C02 Logo em seguida | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-chore.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Enquanto não é feita | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-chore.test.ts` | Local (Vitest) | E1 | passou |
 | C04 Desmarcar | tar | unitário | `codigo/servicos/servicos-cqrs/servico-tarefas-e-calendario/command-side/tests/rf-tar-chore.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Um tempo depois | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-chore-004.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Logo em seguida | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-chore-004.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Enquanto não é feita | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-chore-004.test.tsx` | Local (Vitest) | E3 | passou |
+| C04 Desmarcar | web | mockado | `codigo/apps/web-app/modules/tasks/tests/rf-tar-chore-004.test.tsx` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
 
@@ -62,6 +66,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `2438fb8d4` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#542; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
+| E2 | 2026-12-24 | `54445ad57e` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#659; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
+| E3 | 2026-12-24 | `3274b4489b` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#659; anexos em `06-qualidade/auditorias-de-desenvolvimento/08-tarefas-e-calendario/_local/` |
 
 ## 3. RNF verificados junto
 

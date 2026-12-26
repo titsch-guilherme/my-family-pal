@@ -1,5 +1,6 @@
+import type { BaseRecipeView } from '../../../domain/base-recipe-view.ts';
 import { type BaseFoodView, type FamilyFoodView, matches, normalize } from '../../../domain/food-view.ts';
-import type { BaseCatalogSource, BaseSearch, DocProgress, FoodReadModel, MirroredKind, MirroredRecord, ReadModel, WriteModelSource } from '../../../ports/read-model.ts';
+import type { BaseCatalogSource, BaseRecipeSource, BaseSearch, DocProgress, FoodReadModel, MirroredKind, MirroredRecord, ReadModel, WriteModelSource } from '../../../ports/read-model.ts';
 import { MemoryMirror } from './memory-mirror.ts';
 
 const key = (familyId: string, foodId: string) => `${familyId}#${foodId}`;
@@ -91,7 +92,23 @@ export class MemoryBaseCatalog implements BaseCatalogSource {
     return this.#items.get(foodId);
   }
 
+  async getMany(foodIds: ReadonlyArray<string>) {
+    return new Map(foodIds.flatMap((id) => (this.#items.has(id) ? [[id, this.#items.get(id)!] as const] : [])));
+  }
+
   async byBarcode(barcode: string) {
     return [...this.#items.values()].find((b) => b.active && b.barcode === barcode);
+  }
+}
+
+export class MemoryBaseRecipes implements BaseRecipeSource {
+  readonly #items: ReadonlyArray<BaseRecipeView>;
+
+  constructor(items: ReadonlyArray<BaseRecipeView>) {
+    this.#items = items;
+  }
+
+  async list() {
+    return this.#items;
   }
 }

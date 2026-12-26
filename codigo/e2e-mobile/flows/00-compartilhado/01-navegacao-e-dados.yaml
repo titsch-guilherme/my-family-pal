@@ -360,11 +360,12 @@ onFlowComplete:
           visible: "Fechar"
           timeout: 15000
       - takeScreenshot: ${PLAT}-e2e-00-folha-aberta
+      - waitForAnimationToEnd
+      # Da linha "Editar" ao fim da tela: o arrasto precisa passar da metade da folha para fechá-la.
       - swipe:
-          from:
-            text: "Editar.*"
-          direction: DOWN
-          duration: 400
+          start: "50%, 67%"
+          end: "50%, 99%"
+          duration: 300
       - extendedWaitUntil:
           notVisible: "Fechar"
           timeout: 10000

@@ -49,10 +49,24 @@ export interface Recipe extends RecipeSnapshot {
   readonly partialNutrients: ReadonlyArray<string>;
   readonly instructions: string | null;
   readonly prepMinutes: number | null;
+  /** Only in a copy of an app recipe: which one it came from (RN-ALI-RECEITA-012). */
+  readonly fromBaseRecipeId?: string;
   readonly createdBy: string;
   readonly createdAt: string;
   readonly updatedAt: string;
   readonly version: number;
+}
+
+/** Recipe of the app (operators only; RN-ALI-RECEITA-011): the families read it and copy it. */
+export interface BaseRecipe {
+  readonly recipeId: string;
+  /** The en-US name; `names` has the pt-BR one. */
+  readonly name: string;
+  readonly names?: { readonly 'pt-BR'?: string } | undefined;
+  readonly servings: number;
+  readonly meals: ReadonlyArray<Meal>;
+  readonly ingredients: ReadonlyArray<IngredientInput>;
+  readonly active: boolean;
 }
 
 export interface RecipeFields {
@@ -79,8 +93,9 @@ const checkName = (name: string): string => {
   return trimmed;
 };
 
-const checkServings = (servings: number): number => {
-  if (!Number.isInteger(servings) || servings < 1 || servings > SERVINGS_MAX) fail('invalid-servings', `A recipe makes 1 to ${SERVINGS_MAX} servings.`);
+/** 1 to 50 servings, for a recipe and for a composite food (RN-ALI-RECEITA-002, RN-ALI-ALIMENTO-023). */
+export const checkServings = (servings: number): number => {
+  if (!Number.isInteger(servings) || servings < 1 || servings > SERVINGS_MAX) fail('invalid-servings', `The ingredients make 1 to ${SERVINGS_MAX} servings.`);
   return servings;
 };
 
@@ -188,6 +203,7 @@ export function newRecipe(input: {
   readonly familyId: string;
   readonly fields: RecipeFields;
   readonly foods: ReadonlyMap<string, IngredientFood>;
+  readonly fromBaseRecipeId?: string;
   readonly createdBy: string;
   readonly now: Date;
 }): Recipe {
@@ -204,6 +220,7 @@ export function newRecipe(input: {
     ...derived(ingredients, servings, input.foods),
     instructions: checkInstructions(fields.instructions),
     prepMinutes: checkPrep(fields.prepMinutes),
+    ...(input.fromBaseRecipeId ? { fromBaseRecipeId: input.fromBaseRecipeId } : {}),
     createdBy: input.createdBy,
     createdAt: input.now.toISOString(),
     updatedAt: input.now.toISOString(),

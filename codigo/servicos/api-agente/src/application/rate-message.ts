@@ -3,6 +3,7 @@ import { isRetained, MAX_MESSAGES } from '../domain/conversation.ts';
 import { canBeRated, sharedFrom, type Rating, type RatingReason } from '../domain/rating.ts';
 import type { Caller } from '../ports/caller.ts';
 import type { Clock, ConversationRepository } from '../ports/conversation-repository.ts';
+import type { MemberContextReader } from '../ports/member-context.ts';
 import type { RatingLog } from '../ports/rating-log.ts';
 
 export interface RateMessage {
@@ -14,10 +15,12 @@ export interface RateMessage {
   readonly shareConversation?: boolean;
 }
 
-/** CMD-RateAssistantMessage (RF-IA-CONVERSA-017). Like the history, it needs a session but not a family. */
+/** CMD-RateAssistantMessage (RF-IA-CONVERSA-017). Like the history, it needs a session but not a family, and refuses who the team blocked. */
 export const rateMessageHandler =
-  ({ conversations, clock }: { readonly conversations: ConversationRepository; readonly clock: Clock }) =>
-  async ({ userId }: Caller, { conversationId, messageId, rating, reason, shareConversation = false }: RateMessage, log: RatingLog): Promise<{ readonly ok: true }> => {
+  ({ members, conversations, clock }: { readonly members: MemberContextReader; readonly conversations: ConversationRepository; readonly clock: Clock }) =>
+  async (caller: Caller, { conversationId, messageId, rating, reason, shareConversation = false }: RateMessage, log: RatingLog): Promise<{ readonly ok: true }> => {
+    await members.read(caller);
+    const { userId } = caller;
     const now = clock.now();
     const found = await conversations.find(userId, conversationId, MAX_MESSAGES);
     const message = found?.messages.find((each) => each.messageId === messageId);

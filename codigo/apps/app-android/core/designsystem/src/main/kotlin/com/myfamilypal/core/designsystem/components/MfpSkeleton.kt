@@ -79,7 +79,8 @@ fun rememberDelayedFlag(active: Boolean, delayMs: Long = SKELETON_DELAY_MS): Boo
     return active && shown
 }
 
-enum class MfpSkeletonShape { Text, TextSmall, Title, Circle, Block, Chip }
+/** `Box`: the checkbox of a row (24 dp, corners 7). */
+enum class MfpSkeletonShape { Text, TextSmall, Title, Circle, Block, Chip, Box }
 
 private fun Modifier.skeletonShine(still: Boolean): Modifier = composed {
     val c = MfpTheme.colors
@@ -102,7 +103,13 @@ private fun Modifier.skeletonShine(still: Boolean): Modifier = composed {
 
 /** One shape of the skeleton, with the sizes of `mfp-components.css`. */
 @Composable
-fun MfpSkeletonShape(shape: MfpSkeletonShape, still: Boolean, modifier: Modifier = Modifier) {
+fun MfpSkeletonShape(
+    shape: MfpSkeletonShape,
+    still: Boolean,
+    modifier: Modifier = Modifier,
+    /** Share of the available width, when the real content is not as wide as the shape's default. */
+    fraction: Float? = null,
+) {
     val spec: Triple<Float?, Dp, Shape> = when (shape) {
         MfpSkeletonShape.Text -> Triple(0.7f, 12.dp, RoundedCornerShape(4.dp))
         MfpSkeletonShape.TextSmall -> Triple(0.45f, 10.dp, RoundedCornerShape(4.dp))
@@ -110,12 +117,14 @@ fun MfpSkeletonShape(shape: MfpSkeletonShape, still: Boolean, modifier: Modifier
         MfpSkeletonShape.Circle -> Triple(null, 40.dp, CircleShape)
         MfpSkeletonShape.Block -> Triple(1f, 96.dp, RoundedCornerShape(12.dp))
         MfpSkeletonShape.Chip -> Triple(null, 24.dp, CircleShape)
+        MfpSkeletonShape.Box -> Triple(null, 24.dp, RoundedCornerShape(7.dp))
     }
     val (w, h, s) = spec
     val sized = when (shape) {
         MfpSkeletonShape.Circle -> modifier.size(40.dp)
         MfpSkeletonShape.Chip -> modifier.width(64.dp).height(h)
-        else -> modifier.fillMaxWidth(w ?: 1f).height(h)
+        MfpSkeletonShape.Box -> modifier.size(24.dp)
+        else -> modifier.fillMaxWidth(fraction ?: w ?: 1f).height(h)
     }
     Box(sized.clip(s).skeletonShine(still))
 }
@@ -152,6 +161,33 @@ fun MfpSkeletonList(label: String, modifier: Modifier = Modifier, rows: Int = 5,
                     MfpSkeletonShape(MfpSkeletonShape.TextSmall, motionless)
                 }
                 if (chip) MfpSkeletonShape(MfpSkeletonShape.Chip, motionless)
+            }
+        }
+    }
+}
+
+/** A card of the screen (a food, a recipe, a meal): its title and two lines, on the card's own surface. */
+@Composable
+fun MfpSkeletonCard(still: Boolean, modifier: Modifier = Modifier) {
+    MfpCard(modifier.fillMaxWidth()) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            MfpSkeletonShape(MfpSkeletonShape.Title, still)
+            MfpSkeletonShape(MfpSkeletonShape.Text, still)
+            MfpSkeletonShape(MfpSkeletonShape.TextSmall, still)
+        }
+    }
+}
+
+/** The detail of one item: the panel at the top (nutrition, summary), the title and its lines. */
+@Composable
+fun MfpSkeletonDetail(label: String, modifier: Modifier = Modifier, rows: Int = 4, still: Boolean = rememberReducedMotion()) {
+    MfpSkeleton(label, modifier, still) { motionless ->
+        MfpSkeletonShape(MfpSkeletonShape.Block, motionless, Modifier.height(180.dp))
+        MfpSkeletonShape(MfpSkeletonShape.Title, motionless)
+        repeat(rows) {
+            Column(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically)) {
+                MfpSkeletonShape(MfpSkeletonShape.Text, motionless)
+                MfpSkeletonShape(MfpSkeletonShape.TextSmall, motionless)
             }
         }
     }

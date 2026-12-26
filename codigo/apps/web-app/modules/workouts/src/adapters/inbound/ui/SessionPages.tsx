@@ -63,8 +63,8 @@ import { timerModeOf } from '../../../domain/workouts.ts';
 import type { ExerciseChoice } from '../../../domain/session-gateway.ts';
 import type { ExerciseHistoryItem, Household, Member } from '../../../domain/workouts.ts';
 import { ICON, Icon, artOf, listArtOf } from './session-icons.tsx';
-import { loadUnitLabel, storedLoad, useLoadUnit } from './load-unit.ts';
-import { equipmentText, formatDayMonth, formatElapsed, formatKg, formatLoad, formatLongDate, formatNumber, formatRest, formatShortTime, formatTime, listAnd, musclesText, parseNumber } from './session-format.ts';
+import { loadUnitLabel, storedLoad, useLoadUnit, useLoadUnitChange } from './load-unit.ts';
+import { equipmentText, formatDayMonth, formatElapsed, formatKg, formatLoad, formatLongDate, formatNumber, formatRest, formatShortTime, formatTime, listAnd, loadAccepted, musclesText, parseNumber, repsAccepted } from './session-format.ts';
 import { leadsDependent, useSessionChanges, useSessionData, useTick } from './session-state.ts';
 import { sessionSteps, useSwipe } from './session-steps.ts';
 import { setsLine } from './library-format.ts';
@@ -271,18 +271,25 @@ const initialOverlay = (proto: string | null): Overlay =>
 const PROTO_ADD_SEARCH = 'encolhimento';
 const PROTO_SWAP_SEARCH = 'supino';
 
-/** Values of a set for its log type: the shown numbers become the logged ones (RN-SAU-EXECUCAO-003). */
-function valuesOf(ex: SessionExercise, load: string, reps: string): SessionSet {
+/**
+ * Values of a set for its log type: the shown numbers become the logged ones (RN-SAU-EXECUCAO-003). Null with a number
+ * the service does not take. `kept` is the load of a field nobody typed in: reading its text back from lb would turn
+ * 14 kg into 14,02 and give a false record.
+ */
+function valuesOf(ex: SessionExercise, load: string, reps: string, kept?: number): SessionSet | null {
   const out: { loadKg?: number; reps?: number; durationSeconds?: number } = {};
   if (timerModeOf(ex)) {
     const time = parseSetTime(reps);
     return time === null ? out : { durationSeconds: time };
   }
   const r = parseNumber(reps);
-  if (r !== null && r > 0) out.reps = Math.round(r);
+  if (r !== null) out.reps = Math.round(r);
   const l = parseNumber(load);
-  if (weighted(ex) && l !== null) out.loadKg = storedLoad(l);
-  return out;
+  if (weighted(ex) && l !== null) out.loadKg = kept ?? storedLoad(l);
+  const accepted =
+    (out.reps === undefined || repsAccepted(out.reps)) &&
+    (out.loadKg === undefined || loadAccepted(out.loadKg));
+  return accepted ? out : null;
 }
 
 const shownValue = (ex: SessionExercise, set: SessionSet): string => {
@@ -326,6 +333,8 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
   const { latest, show, run, keep, settled } = useSessionChanges(member.memberId, session, setSession);
   const [overlay, setOverlay] = useState<Overlay>(() => initialOverlay(proto));
   const [drafts, setDrafts] = useState<Record<string, string>>({});
+  // Empty, not back to the suggested load: closing the keyboard logs a filled set, and it would log a load nobody typed.
+  useLoadUnitChange(() => setDrafts((d) => Object.fromEntries(Object.entries(d).map(([k, v]) => [k, k.endsWith(':load') ? '' : v]))));
   const [editing, setEditing] = useState<number | null>(null);
   const [focusSet, setFocusSet] = useState<number | null>(null);
   const pendingLog = useRef<{ ex: number; set: number; values: SessionSet } | null>(null);
@@ -425,9 +434,11 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
     // The last set of the workout: the summary is the next page (RF-SAU-EXECUCAO-007 C01).
     if (latest.current.exercises.every(isFinished)) void openSummary();
   };
-  const typedValues = (e: number, s: number): SessionSet => {
+  const typedValues = (e: number, s: number): SessionSet | null => {
     const exercise = latest.current.exercises[e]!;
-    return valuesOf(exercise, draftOf(e, s, 'load', shownLoad(exercise, s)), draftOf(e, s, 'reps', shownValue(exercise, exercise.sets[s]!)));
+    const suggested = shownLoad(exercise, s);
+    const load = draftOf(e, s, 'load', suggested);
+    return valuesOf(exercise, load, draftOf(e, s, 'reps', shownValue(exercise, exercise.sets[s]!)), load === suggested ? suggestedLoad(exercise, s) : undefined);
   };
   /** A time outside 1 s to 6 h, or that cannot be read, is not logged (RN-SAU-EXECUCAO-017). */
   const refusesTime = (e: number, values: SessionSet): boolean => {
@@ -437,7 +448,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
   };
   const submit = (e: number, s: number) => {
     const values = typedValues(e, s);
-    if (refusesTime(e, values)) return;
+    if (!values || refusesTime(e, values)) return;
     if (device.noticePermission() === 'default' && !device.noticeAsked()) {
       pendingLog.current = { ex: e, set: s, values };
       setOverlay({ kind: 'permission' });
@@ -448,13 +459,14 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
   const answerNotice = async (allow: boolean) => {
     setOverlay(null);
     await device.answerNotice(allow);
-    const p = pendingLog.current ?? (ex && current >= 0 ? { ex: index, set: current, values: typedValues(index, current) } : null);
+    const values = ex && current >= 0 ? typedValues(index, current) : null;
+    const p = pendingLog.current ?? (values ? { ex: index, set: current, values } : null);
     pendingLog.current = null;
     if (p) doLog(p.ex, p.set, p.values);
   };
   const correct = (e: number, s: number) => {
     const values = typedValues(e, s);
-    if (refusesTime(e, values)) return;
+    if (!values || refusesTime(e, values)) return;
     setEditing(null);
     clearDrafts(e, s);
     void run((x) => uc.corrected(x, e, s, values), (x) => uc.saveSet(x, e, s));
@@ -467,6 +479,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
     const exercise = latest.current.exercises[e]!;
     if (drafts[key(e, s, 'load')] === undefined && drafts[key(e, s, 'reps')] === undefined) return;
     const values = typedValues(e, s);
+    if (!values) return;
     if ((weighted(exercise) && values.loadKg === undefined) || (values.reps === undefined && values.durationSeconds === undefined)) return;
     if (editing === s) correct(e, s);
     else if (!isDone(exercise.sets[s]!)) submit(e, s);
@@ -517,7 +530,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
       return;
     }
     // A time typed and not logged is the target the person wants now.
-    const values = typedValues(index, current);
+    const values = typedValues(index, current) ?? {};
     if ((mode === 'countdown' || drafts[key(index, current, 'reps')] !== undefined) && refusesTime(index, values)) return;
     clearDrafts(index, current);
     setEditing(null);
@@ -847,7 +860,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
             setEditing(null);
             setFocusSet(null);
             if (overlay.kind === 'swap') clearDrafts(index);
-            if (overlay.kind === 'swap') void change((x) => swapExercise(x, index, choice.exercise));
+            if (overlay.kind === 'swap') void change((x) => swapExercise(x, index, choice.exercise, choice.last ?? {}));
             else
               void change((x) => {
                 const added = addExerciseAfter(x, index, { ...choice.exercise, restSeconds: 90 }, choice.last ?? {});

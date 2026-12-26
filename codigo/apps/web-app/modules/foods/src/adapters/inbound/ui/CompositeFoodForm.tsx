@@ -1,39 +1,38 @@
 // Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020): a family food made of others. The serving is the sum of
-// the ingredients and has a name; no value is typed. Prototype Alimentos, state `criarComposto`; the ingredient is
+// the ingredients, divided by the servings they make (RF-ALI-ALIMENTO-021), and has a name; no value is typed. Prototype Alimentos, state `criarComposto`; the ingredient is
 // chosen and measured in two steps, as in a recipe (Receitas, `ingrediente`).
 
-import { ActionDock, Banner, Button, Checkbox, EmptyState, Field, FoodBadge, FoodItem, IconButton, ListItem, Screen, SegmentedControl, SelectField, foodItemLinkStyle, useSnackbar } from '@mfp/ui';
-import { useId, useState, type ReactNode } from 'react';
+import { ActionDock, Banner, Button, Checkbox, Field, IconButton, ListItem, Screen, SegmentedControl, SelectField, useSnackbar } from '@mfp/ui';
+import { useId, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useFoodsGateway } from '../../../di/foods-dependencies.tsx';
 import {
   MENU_MEAL_GROUPS,
   cleanName,
   mealsOfGroups,
-  round2,
-  scaleMacros,
   servingOf,
+  servingsFrom,
   type FoodDetail,
   type FoodForm,
   type FoodIngredient,
-  type FoodSource,
-  type FoodSummary,
   type FoodsContext,
-  type Macros,
   type MenuMealGroup,
 } from '../../../domain/food.ts';
-import { measureOption, parseQuantity, recordableMeasures } from './diary/EditEntryPage.tsx';
 import { quantityText } from './diary/diary-format.ts';
 import { commandErrorText } from './error-text.ts';
-import { FoodBar, Loading } from './FoodBar.tsx';
-import { storedQuantity, useFoodUnits } from './food-units.ts';
-import { amount, basis, categoryOptions, menuGroupName, num, unitOf } from './format.ts';
-import { BackIcon, PlusIcon, SearchIcon, TrashIcon } from './icons.tsx';
+import { FoodBar } from './FoodBar.tsx';
+import { FoodPicker } from './FoodPicker.tsx';
+import { useFoodUnits } from './food-units.ts';
+import { amount, categoryOptions, menuGroupName, num } from './format.ts';
+import { PlusIcon, TrashIcon } from './icons.tsx';
 import { t } from './texts.ts';
-import { searchText, useFood, useFoodAction, useFoodSearch } from './use-foods.ts';
+import { useFoodAction } from './use-foods.ts';
 
 /** How the values of a new food are given; `ingredients` makes a composite one. */
 export type Basis = FoodForm['basis'] | 'ingredients';
+
+/** Three options do not fit side by side on a phone: the text wraps instead of leaving the screen (DEC-1675). */
+const wrapping = (text: string) => <span style={{ whiteSpace: 'normal' }}>{text}</span>;
 
 export function BasisControl({ value, onChange }: { readonly value: Basis; readonly onChange: (value: Basis) => void }) {
   return (
@@ -43,15 +42,13 @@ export function BasisControl({ value, onChange }: { readonly value: Basis; reado
       value={value}
       onChange={onChange}
       items={[
-        { id: 'per100', label: t.foods.per100g },
-        { id: 'perServing', label: t.foods.perLabelServing },
-        { id: 'ingredients', label: t.foods.byIngredients },
+        { id: 'per100', label: wrapping(t.foods.per100g) },
+        { id: 'perServing', label: wrapping(t.foods.perLabelServing) },
+        { id: 'ingredients', label: wrapping(t.foods.byIngredients) },
       ]}
     />
   );
 }
-
-type Step = { readonly kind: 'form' } | { readonly kind: 'search' } | { readonly kind: 'quantity'; readonly foodId: string };
 
 export function CompositeFoodForm(props: {
   readonly context: FoodsContext;
@@ -73,44 +70,50 @@ export function CompositeFoodForm(props: {
   const gateway = useFoodsGateway();
   const action = useFoodAction();
   const formId = useId();
-  const [step, setStep] = useState<Step>({ kind: 'form' });
+  const [picking, setPicking] = useState(false);
   const [name, setName] = useState(editing?.name ?? props.name);
   const [category, setCategory] = useState(editing?.category ?? props.category);
   const [servingName, setServingName] = useState(editing?.composition?.servingName ?? '');
+  const [makes, setMakes] = useState(String(editing?.composition?.servings ?? 1));
   const [ingredients, setIngredients] = useState<readonly FoodIngredient[]>(editing?.composition?.ingredients ?? []);
   const [groups, setGroups] = useState<readonly MenuMealGroup[]>([]);
   const [submitted, setSubmitted] = useState(false);
 
-  if (step.kind === 'search') {
-    return <IngredientSearch context={context} exclude={editing?.foodId} onBack={() => setStep({ kind: 'form' })} onChoose={(food) => setStep({ kind: 'quantity', foodId: food.foodId })} />;
-  }
-  if (step.kind === 'quantity') {
+  if (picking) {
     return (
-      <IngredientQuantity
+      <FoodPicker
         context={context}
-        foodId={step.foodId}
-        duplicate={ingredients.some((i) => i.foodId === step.foodId)}
-        onBack={() => setStep({ kind: 'search' })}
+        titles={{ search: t.recipes.chooseIngredient, quantity: t.recipes.ingredient }}
+        exclude={editing?.foodId}
+        refuse={(foodId) => (ingredients.some((i) => i.foodId === foodId) ? t.foods.duplicateIngredient : undefined)}
+        onBack={() => setPicking(false)}
         onDone={(ingredient) => {
           setIngredients((list) => [...list, ingredient]);
-          setStep({ kind: 'form' });
+          setPicking(false);
         }}
       />
     );
   }
 
   const input = { name: cleanName(name), servingName: cleanName(servingName) };
-  const serving = servingOf(ingredients);
+  const servings = servingsFrom(makes);
+  const serving = servingOf(ingredients, servings);
   const servingAmount = amount(serving.amount, 'g');
+  /** There is a serving to show: an invalid number of servings makes none. */
+  const composed = ingredients.length > 0 && servings !== undefined;
+  const servingHelp =
+    servings !== undefined && servings > 1
+      ? t.foods.compositeServingsHelp(amount(servingOf(ingredients).amount, 'g'), String(servings), servingAmount)
+      : t.foods.compositeServingHelp(servingAmount);
 
   const save = async () => {
     setSubmitted(true);
-    const missing = !input.name ? 'name' : !input.servingName ? 'servingName' : undefined;
-    if (missing) {
-      document.getElementById(`${formId}-${missing}`)?.focus();
+    const wrong = !input.name ? 'name' : servings === undefined ? 'servings' : !input.servingName ? 'servingName' : undefined;
+    if (wrong || servings === undefined) {
+      document.getElementById(`${formId}-${wrong}`)?.focus();
       return;
     }
-    const body = { ...input, ...(category ? { category } : {}), ingredients: ingredients.map(({ foodId, measureId, quantity }) => ({ foodId, measureId, quantity })) };
+    const body = { ...input, servings, ...(category ? { category } : {}), ingredients: ingredients.map(({ foodId, measureId, quantity }) => ({ foodId, measureId, quantity })) };
     const saved = await action.run(async () => {
       if (!editing) return (await gateway.createCompositeFood(context.familyId, { ...body, ...(groups.length > 0 ? { menuMeals: mealsOfGroups(groups) } : {}) })).foodId;
       await gateway.updateCompositeFood(context.familyId, editing.foodId, body);
@@ -165,19 +168,29 @@ export function CompositeFoodForm(props: {
             ))}
           </ul>
         ) : null}
-        <Button variant="secondary" type="button" icon={<PlusIcon />} onClick={() => setStep({ kind: 'search' })}>
+        <Button variant="secondary" type="button" icon={<PlusIcon />} onClick={() => setPicking(true)}>
           {t.recipes.addIngredient}
         </Button>
-        <Field
-          id={`${formId}-servingName`}
-          label={t.foods.servingName}
-          value={servingName}
-          maxLength={40}
-          help={ingredients.length > 0 ? t.foods.compositeServingHelp(servingAmount) : undefined}
-          error={submitted && !input.servingName ? t.foods.errorServingNameRequired : undefined}
-          onChange={(e) => setServingName(e.target.value)}
-        />
-        {ingredients.length > 0 ? (
+        <div className="mfp-nutri-fields">
+          <Field
+            id={`${formId}-servings`}
+            label={t.recipes.yieldField}
+            inputMode="numeric"
+            value={makes}
+            error={submitted && servings === undefined ? t.recipes.servingsInvalid : undefined}
+            onChange={(e) => setMakes(e.target.value)}
+          />
+          <Field
+            id={`${formId}-servingName`}
+            label={t.foods.servingName}
+            value={servingName}
+            maxLength={40}
+            help={composed ? servingHelp : undefined}
+            error={submitted && !input.servingName ? t.foods.errorServingNameRequired : undefined}
+            onChange={(e) => setServingName(e.target.value)}
+          />
+        </div>
+        {composed ? (
           <section className="mfp-nutri-panel" aria-label={t.nutrition.calories}>
             <p className="mfp-nutri-note">{t.foods.compositeServing(input.servingName || t.nutrition.serving, servingAmount)}</p>
             <p className="mfp-nutri-big">
@@ -205,123 +218,6 @@ export function CompositeFoodForm(props: {
           </fieldset>
         )}
       </div>
-    </Screen>
-  );
-}
-
-/* ------------------------------------------------------------------------------------------ ingredient */
-
-/** The bar of a step inside the form: "Voltar" goes to the step before, not to another address. */
-const StepBar = ({ title, onBack }: { readonly title: ReactNode; readonly onBack: () => void }) => (
-  <FoodBar
-    title={title}
-    navigation={
-      <IconButton label={t.common.back} variant="outline" onClick={onBack}>
-        <BackIcon />
-      </IconButton>
-    }
-  />
-);
-
-/** "Da família · 100 mL · 62 kcal", with the macros and the verified badge, as the search of a recipe. */
-function IngredientFood(props: { readonly food: { readonly name: string; readonly source: FoodSource; readonly verified: boolean }; readonly size: string; readonly values: Macros; readonly onChoose?: () => void }) {
-  const { food, size, values, onChoose } = props;
-  return (
-    <FoodItem
-      name={food.name}
-      meta={t.recipes.foodLine(food.source === 'base' ? t.foods.baseCatalog : t.recipes.familyCatalog, size, num(values.kcal, 0))}
-      badges={food.verified ? <FoodBadge kind="verified">{t.foods.verified}</FoodBadge> : null}
-      macrosLabel={t.nutrition.macros}
-      macros={[
-        { kind: 'carbs', text: t.foods.carbsShort(num(values.carbsG, 0)) },
-        { kind: 'protein', text: t.foods.proteinShort(num(values.proteinG, 0)) },
-        { kind: 'fat', text: t.foods.fatShort(num(values.fatG, 0)) },
-      ]}
-      {...(onChoose
-        ? {
-            link: (content: ReactNode) => (
-              <button type="button" style={{ ...foodItemLinkStyle, background: 'none', border: 0, padding: 0, font: 'inherit', textAlign: 'start', cursor: 'pointer', width: '100%' }} onClick={onChoose}>
-                {content}
-              </button>
-            ),
-          }
-        : {})}
-    />
-  );
-}
-
-function IngredientSearch(props: { readonly context: FoodsContext; readonly exclude: string | undefined; readonly onBack: () => void; readonly onChoose: (food: FoodSummary) => void }) {
-  const [text, setText] = useState('');
-  const search = useFoodSearch(props.context, text, '');
-  const items = (search.data?.items ?? []).filter((f) => f.foodId !== props.exclude);
-  return (
-    <Screen centered gap={4} topBar={<StepBar title={t.recipes.chooseIngredient} onBack={props.onBack} />}>
-      <Field type="search" label={t.foods.searchPlaceholder} hideLabel autoFocus placeholder={t.foods.searchPlaceholder} leading={<SearchIcon />} value={text} onChange={(e) => setText(e.target.value)} />
-      {!searchText(text) ? null : search.isPending ? (
-        <Loading what={t.recipes.ingredients} />
-      ) : items.length === 0 ? (
-        <EmptyState tone="alimentacao" illustration={<SearchIcon />} title={t.addFood.nothingFound(text.trim())} />
-      ) : (
-        <div className="mfp-nutri-stack">
-          {items.map((f) => (
-            <IngredientFood key={f.foodId} food={f} size={amount(f.baseAmount ?? 100, unitOf(f))} values={f.perDefault} onChoose={() => props.onChoose(f)} />
-          ))}
-        </div>
-      )}
-    </Screen>
-  );
-}
-
-function IngredientQuantity(props: { readonly context: FoodsContext; readonly foodId: string; readonly duplicate: boolean; readonly onBack: () => void; readonly onDone: (ingredient: FoodIngredient) => void }) {
-  const food = useFood(props.context, props.foodId);
-  if (food.data) return <QuantityForm {...props} food={food.data} />;
-  return (
-    <Screen centered gap={4} topBar={<StepBar title={t.recipes.ingredient} onBack={props.onBack} />}>
-      {food.isError ? <EmptyState role="alert" tone="danger" title={t.common.loadError} /> : <Loading shape="item" what={t.recipes.ingredient} />}
-    </Screen>
-  );
-}
-
-function QuantityForm(props: { readonly food: FoodDetail; readonly duplicate: boolean; readonly onBack: () => void; readonly onDone: (ingredient: FoodIngredient) => void }) {
-  const { food, duplicate } = props;
-  const unit = unitOf(food);
-  const measures = recordableMeasures(food);
-  const [measureId, setMeasureId] = useState(food.defaultMeasureId ?? (unit === 'mL' ? 'milliliter' : 'gram'));
-  const [quantity, setQuantity] = useState('');
-  const [tried, setTried] = useState(false);
-  const measure = measures.find((m) => m.measureId === measureId) ?? measures[0]!;
-  // Grams and millilitres are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
-  const typed = parseQuantity(quantity);
-  const stored = typed === null ? null : storedQuantity(typed, measure.measureId);
-  const baseAmount = stored === null ? 0 : round2(measure.baseAmount * stored);
-  const values = scaleMacros(food.per100, baseAmount);
-
-  const add = () => {
-    setTried(true);
-    if (stored === null || duplicate) return;
-    props.onDone({ foodId: food.foodId, measureId: measure.measureId, name: food.name, measureName: measure.name ?? measure.kind, quantity: stored, values, baseAmount, baseUnit: unit });
-  };
-
-  return (
-    <Screen
-      centered
-      gap={3}
-      topBar={<StepBar title={t.recipes.ingredient} onBack={props.onBack} />}
-      dock={
-        <ActionDock className="mfp-nutri-action-dock" role="group" aria-label={t.common.mainAction}>
-          <Button size="lg" onClick={add}>
-            {t.nutrition.add}
-          </Button>
-        </ActionDock>
-      }
-    >
-      <IngredientFood food={food} size={basis(unit)} values={food.per100} />
-      {duplicate ? <Banner tone="danger" role="alert">{t.foods.duplicateIngredient}</Banner> : null}
-      <div className="mfp-nutri-qty">
-        <Field label={t.addFood.howMuch} inputMode="decimal" value={quantity} error={tried && stored === null ? t.addFood.quantityInvalid : undefined} onChange={(e) => setQuantity(e.target.value)} />
-        <SelectField label={t.nutrition.measure} value={measure.measureId} options={measures.map((m) => ({ value: m.measureId, label: measureOption(m, unit) }))} onChange={(e) => setMeasureId(e.target.value)} />
-      </div>
-      {stored === null ? null : <p className="mfp-nutri-note">{t.recipes.ingredientValues(amount(baseAmount, unit), num(values.kcal, 0), num(values.carbsG, 0), num(values.proteinG, 0), num(values.fatG, 0))}</p>}
     </Screen>
   );
 }

@@ -72,11 +72,12 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val session by sessionProvider.session.collectAsStateWithLifecycle()
+            val blocked by sessionProvider.blocked.collectAsStateWithLifecycle()
             // The member's preferences follow the session (ADR-0070): read on sign-in, forgotten on sign-out.
-            androidx.compose.runtime.LaunchedEffect(session?.userId) {
+            androidx.compose.runtime.LaunchedEffect(session?.userId, blocked) {
                 preferencesSync.onSession(session?.userId)
                 // What the device kept belongs to the account signed in (cr01 CMP-001); then what waited is sent.
-                sessionDataCleanup.onSession(session?.userId)
+                sessionDataCleanup.onSession(session?.userId, blocked)
                 sessionObservers.forEach { it.onSession(session != null) }
                 if (session != null) pendingWork.poke()
             }
@@ -84,6 +85,7 @@ class MainActivity : ComponentActivity() {
                 MfpApp(
                     entryInstallers = entryInstallers,
                     signedIn = session != null,
+                    blocked = blocked,
                     deepLink = pendingDeepLink,
                     onDeepLinkConsumed = { pendingDeepLink = null },
                     navigationOrderStore = navigationOrderStore,
