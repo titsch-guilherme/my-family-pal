@@ -53,6 +53,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Membro sai | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E6 | passou |
 | C01 Membro sai | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E7 | passou |
 | C01 Membro sai | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E7 | passou |
+| C01 Membro sai | ios | unidade (memória do módulo) | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/SignOutTests.swift` | Local (swift test, macOS) | E8 | passou |
+| C01 Membro sai | ios | unidade (memória do módulo) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/AccountSwitchTests.swift` | Local (swift test, macOS) | E8 | passou |
 | C02 Último administrador com outros adultos (decidido em 2026-12-07, PQ-024) | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-familia-008.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Último administrador com outros adultos (decidido em 2026-12-07, PQ-024) | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-familia.test.tsx` | Local (Vitest) | E4 | passou |
 | C02 Último administrador com outros adultos (decidido em 2026-12-07, PQ-024) | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E6 | passou |
@@ -80,6 +82,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E5 | 2026-12-17 | `1b6c0ce78` | Local macOS: swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#281; iOS família 213. Cada caso somado aqui foi visto falhar com a regra quebrada no app |
 | E6 | 2026-12-17 | `d2e20ea62` | Local macOS: Gradle JVM e Roborazzi (Android), Maestro no emulador Android contra dev | passou | PR do aviso a membro removido (branch `claude/project-thread-n2oaao`, DEC-619); Android 1.846 JVM, capturas de `perfil-proprio` e 4 jornadas Maestro do módulo 01 |
 | E7 | 2026-12-18 | `cbdadb5db` | Local macOS: swift test e capturas no simulador (iOS), Gradle JVM, Roborazzi e Maestro no emulador Android contra dev, teclado do web no Playwright | passou | PR do aviso a membro removido (branch `claude/project-thread-vhlxng`, DEC-619), com a `main` de 2026-12-18 e o logo novo do PR 259; iOS família 216 e 115 capturas; Android 2.035 JVM e 4 jornadas Maestro do módulo 01 (a jornada 03 falhou uma vez esperando "Rui (você)" e passou na rodada seguinte, sem mudança); web teclado 16/16. No iOS, cada teste novo do C01 foi visto falhar com o aviso tirado do app |
+| E8 | 2026-12-26 | `5499c440e` | Local (swift test, macOS) | passou | branch `local/saida-da-conta`, PR a abrir; quem sai da família e cria outra vê o Início e os treinos da nova (DIV-1998): Início 65 e Treinos 268. `SignOutCleanupTests` do app Mock ainda por rodar no simulador |
 
 ## 3. RNF verificados junto
 

@@ -23,4 +23,18 @@ import Testing
         #expect(app.recipes.changes.draft("new") == nil && app.recipes.flow.stack.isEmpty)
         #expect(app.menu.flow.stack.isEmpty)
     }
+
+    @Test("[RF-IDF-FAMILIA-008] C01 sair da família, sem sair da conta, também limpa o que os módulos guardam dela (DIV-1998)")
+    func leavingTheFamilyReachesTheModules() async {
+        let app = AppDependencies.variant()
+        await app.homeModel.start(app.homeLaunched)
+        app.foods.changes.memberId = "marina"
+        app.recipes.changes.saveDraft("new", RecipeForm())
+        app.menu.flow.stack = [.shopping]
+
+        await app.leftMainArea()
+        #expect(app.homeModel.savedAt == nil && app.foods.changes.memberId == nil)
+        #expect(app.recipes.changes.draft("new") == nil && app.menu.flow.stack.isEmpty)
+        #expect(await app.session.currentSession() != nil)
+    }
 }

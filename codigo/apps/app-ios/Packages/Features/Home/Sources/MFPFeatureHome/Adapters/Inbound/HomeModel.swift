@@ -100,7 +100,8 @@ public final class HomeModel {
         await load()
     }
 
-    /// The person left the account: nothing read for them is shown to the next one (RN-IDF-AUTH-007).
+    /// The person left the account or the family: nothing read for them is shown to the next one, nor in the next family
+    /// (RN-IDF-AUTH-007, DIV-1998).
     public func signedOut() {
         account += 1
         started = false

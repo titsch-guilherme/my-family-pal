@@ -3,6 +3,8 @@ import Testing
 @testable import MFPFeatureWorkouts
 
 @MainActor @Suite struct RfSauTreino002Tests {
+    init() { T.portuguese = true }
+
     @Test("[RF-SAU-TREINO-002] C01 Detalhe")
     func detail() async throws {
         let w = await World()

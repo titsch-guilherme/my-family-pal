@@ -272,6 +272,9 @@ public struct WorkoutsUseCases: Sendable {
         await gateway.signedOut()
     }
 
+    /// The gateway keeps the family of the viewer while the app runs; another family starts from a new read (DIV-1998).
+    public func leftFamily() async { await gateway.signedOut() }
+
     /// Inicia a sessão (RF-SAU-EXECUCAO-001): de um treino ou livre; recusa se já há uma em andamento do mesmo membro.
     /// O histórico não é esperado: chega depois, com a sessão já na tela (`history(for:)`).
     public func start(workout: Workout?, member: HealthMember, viewer: Viewer, freeName: String, replacing: Bool = false) async throws -> WorkoutSession {

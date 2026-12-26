@@ -7,17 +7,19 @@ import Testing
 @MainActor @Suite struct SignOutTests {
     /// Another account each time `account` changes; a read waits while `held`.
     private actor Accounts {
-        var name = "Guilherme", down = false
+        var name = "Guilherme", family = "F-Guilherme", down = false
         private var held = false, waiting: [CheckedContinuation<Void, Never>] = []
-        func enter(_ name: String, down: Bool = false) { self.name = name; self.down = down }
+        func enter(_ name: String, family: String? = nil, down: Bool = false) {
+            self.name = name; self.family = family ?? "F-\(name)"; self.down = down
+        }
         func hold() { held = true }
         func release() { held = false; waiting.forEach { $0.resume() }; waiting = [] }
         var waits: Bool { !waiting.isEmpty }
         func read() async throws -> HomeContext {
-            let mine = name
+            let mine = name, family = family
             if down { throw FakeHomeGateway.Failure() }
             if held { await withCheckedContinuation { waiting.append($0) } }
-            return HomeContext(displayName: mine, familyId: "F-\(mine)", memberId: "M-\(mine)", isAdmin: true)
+            return HomeContext(displayName: mine, familyId: family, memberId: "M-\(mine)", isAdmin: true)
         }
     }
 
@@ -53,6 +55,16 @@ import Testing
         await accounts.enter("Marina")
         await m.start(HomeLaunched())
         #expect(m.context.value?.displayName == "Marina" && m.notices.value?.contains { $0.key.hasPrefix("failed-invite") } == false)
+    }
+
+    @Test("[RF-IDF-FAMILIA-008] C01 quem saiu da família e criou outra vê o Início da nova, e não o da anterior (DIV-1998)")
+    func nextFamily() async {
+        let (m, accounts) = await home()
+        m.signedOut()
+        await accounts.enter("Guilherme", family: "F-nova")
+        await m.start(HomeLaunched())
+        #expect(m.context.value?.displayName == "Guilherme" && m.context.value?.familyId == "F-nova")
+        #expect(m.notices.value?.contains { $0.key.hasPrefix("failed-invite") } == false)
     }
 
     @Test("[RF-IDF-AUTH-008] C01 sem conexão na próxima conta, o Início mostra a falha, e não os dados de quem saiu (DIV-1995)")

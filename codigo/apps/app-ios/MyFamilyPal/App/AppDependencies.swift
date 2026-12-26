@@ -157,6 +157,17 @@ final class AppDependencies {
         store.reportSystemLanguage()
     }
 
+    /// The main area closed without signing out: the person left the family (or was removed) and goes to "Criar família".
+    /// Nothing the modules keep of that family is shown in the next one (DIV-1998). Family keeps the name of the family
+    /// that was left, which that screen shows.
+    func leftMainArea() async {
+        homeModel.signedOut()
+        foods.signedOut()
+        recipes.signedOut()
+        menu.signedOut()
+        await workouts.leftFamily()
+    }
+
     func handle(url: URL) {
         if let route = DeepLinkParser.route(for: url, allowedHosts: [config.environment.host]) {
             router.go(to: route)
