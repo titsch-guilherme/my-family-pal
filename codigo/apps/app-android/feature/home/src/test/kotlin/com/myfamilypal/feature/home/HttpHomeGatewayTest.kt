@@ -37,11 +37,19 @@ class HttpHomeGatewayTest {
     private val versions = ReadYourWrites()
     private val period = SummaryPeriod.of(LocalDate.of(2026, 12, 8))
 
+    /** How many times GetMyContext says the projection is behind; a read without `minVersion` meanwhile has no family yet. */
+    private var behind = 0
+
     private fun engine() = MockEngine { request ->
         val path = request.url.encodedPath
         val q = request.url.parameters
         calls += path + "?" + q.names().sorted().joinToString("&") { "$it=${q[it]}" }
         if (q["familyId"] == "F-DOWN") return@MockEngine respond("""{"title":"Unavailable","status":503}""", HttpStatusCode.ServiceUnavailable, json)
+        if (path.endsWith("/GetMyContext") && behind > 0) {
+            if (q["minVersion"] == null) return@MockEngine respond("""{"userId":"u-1","displayName":"Guilherme Titschkoski","family":null}""", HttpStatusCode.OK, json)
+            behind--
+            return@MockEngine respond("""{"type":"about:blank","title":"behind","status":409,"code":"projection-behind"}""", HttpStatusCode.Conflict, headersOf(HttpHeaders.ContentType, "application/problem+json"))
+        }
         val body = when (path.substringAfterLast('/')) {
             "GetMyContext" -> """{"userId":"u-1","displayName":"Guilherme Titschkoski","family":{"familyId":"F-1","name":"Silva","memberId":"M-GUI","kind":"adult","role":"admin"}}"""
             "GetWeeklyMenu" -> if (q["weekStart"] == "2026-12-07") """{"menu":{"menuId":"MENU-1","weekStart":"2026-12-07","status":"draft","meals":[
@@ -69,6 +77,14 @@ class HttpHomeGatewayTest {
         val versions = ReadYourWrites().apply { record(listOf(AggregateVersion("recipe/R-2", 1))) }
         assertEquals(2, gateway(versions).recipes("F-1").ok())
         assertEquals(listOf("/api/nutrition/v1/queries/SearchRecipes?familyId=F-1&versions=recipe/R-2:1"), calls)
+    }
+
+    @Test fun `(RF-INI-PASSOS-001) C01 right after the family is created the Home waits for the account to have it`() = runTest {
+        behind = 1
+        val context = gateway(ReadYourWrites().apply { record(listOf(AggregateVersion("u-1", 2))) }).myContext().ok()
+        assertEquals("F-1", context.familyId)
+        assertEquals(true, context.isAdmin, "\"Adicionar membros\" is a step of the admin")
+        assertEquals(listOf("", "minVersion=2", "minVersion=2"), calls.map { it.substringAfter("GetMyContext?") })
     }
 
     @Test fun `RF-INI-RESUMO-009 cada cartão vem da consulta do serviço dono`() = runTest {

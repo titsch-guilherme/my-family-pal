@@ -32,15 +32,26 @@ import javax.inject.Inject
 
 /**
  * The Home over HTTP: each owning service's own query (RN-INI-RESUMO-009), the same calls as the web-app. What this run
- * wrote in another module is waited for (ADR-0078): the family by its version, the two summaries by the documents they read.
+ * wrote in another module is waited for (ADR-0078): the account and the family by their versions, the two summaries by the documents they read.
  */
 class HttpHomeGateway @Inject constructor(private val api: ApiClient, private val versions: ReadYourWrites) : HomeGateway {
     private val nutrition = NutritionApi(api, versions)
 
-    override suspend fun myContext(): MfpResult<HomeContext> =
-        api.query<MyContextDto>(FamilyContracts.getMyContextPath).map { c ->
-            HomeContext(c.displayName, c.family?.familyId, c.family?.memberId, c.family?.role == "admin", c.family?.kind == "dependent")
+    /**
+     * The account waits for the version this run wrote (ADR-0078): right after "Criar família" the read could still come
+     * without the family, and the Home took the admin for a member without one (DIV-1616). The first read says whose
+     * account it is.
+     */
+    override suspend fun myContext(): MfpResult<HomeContext> {
+        val first = api.query<MyContextDto>(FamilyContracts.getMyContextPath)
+        val me = (first as? MfpResult.Success)?.value?.userId
+        val read = if (versions.minVersion(me) == null) {
+            first
+        } else {
+            versions.read(me) { minVersion -> api.query<MyContextDto>(FamilyContracts.getMyContextPath, emptyMap<String, String>().withMinVersion(minVersion)) }
         }
+        return read.map { c -> HomeContext(c.displayName, c.family?.familyId, c.family?.memberId, c.family?.role == "admin", c.family?.kind == "dependent") }
+    }
 
     override suspend fun weekMenu(familyId: String, weekStart: LocalDate): MfpResult<WeekMenu?> =
         nutrition.query<WeeklyMenuResponse>(NutritionContracts.getWeeklyMenu, mapOf("familyId" to familyId, "weekStart" to weekStart.toString())).map { r ->
