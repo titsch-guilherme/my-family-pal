@@ -27,6 +27,8 @@ export const errorCode = (error: unknown): string | undefined => {
 /** Waits between reads of a context that has no family yet (the projection catching up with CMD-CreateFamily). */
 export const NO_FAMILY_WAITS_MS: readonly number[] = [400, 800, 1_600, 3_200];
 
+const NO_MEMBERS_RETRY_MS = 3_000;
+
 /** Reads the context again while it has no family, up to `waits.length` times; then the last answer stands. */
 export async function untilFamily<T>(read: () => Promise<T | null>, signal?: AbortSignal, waits: readonly number[] = NO_FAMILY_WAITS_MS): Promise<T | null> {
   let context = await read();
@@ -50,7 +52,9 @@ export function useFoodsContext() {
   const context = useQuery({
     queryKey: foodsKeys.context,
     queryFn: ({ signal }) => untilFamily(() => gateway.getContext({ signal }), signal),
-    staleTime: (query) => (query.state.data ? 60_000 : 0),
+    staleTime: (query) => (query.state.data?.members ? 60_000 : 0),
+    // The member list could not be read (a 429, for example): asked again until it comes (DIV-2123).
+    refetchInterval: (query) => (query.state.data && !query.state.data.members ? NO_MEMBERS_RETRY_MS : false),
     // `meta.household`: the context holds the members, so the family module reads it again after a change in the family
     // (its `settle`); a dependent created in Família shows here without waiting for the 60 s (review of PR 427).
     meta: { household: true },
