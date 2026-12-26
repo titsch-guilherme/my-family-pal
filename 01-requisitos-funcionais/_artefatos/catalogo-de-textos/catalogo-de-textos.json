@@ -23553,7 +23553,8 @@
         "android:account",
         "ios:account",
         "web:shell",
-        "web:account"
+        "web:account",
+        "web:family"
       ]
     },
     "password.hidePassword": {
@@ -23563,7 +23564,8 @@
         "android:account",
         "ios:account",
         "web:shell",
-        "web:account"
+        "web:account",
+        "web:family"
       ]
     },
     "password.forgot": {

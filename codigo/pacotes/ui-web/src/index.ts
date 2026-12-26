@@ -154,6 +154,7 @@ export {
   type SnackbarMessage,
   type SnackbarProps,
 } from './overlays.tsx';
+export { PasswordDialog, type PasswordDialogProps } from './password-dialog.tsx';
 export { ModuleScene, type ModuleSceneName, type ModuleSceneProps } from './module-scene.tsx';
 export { BrandArt, BrandLogo, BrandSymbol, EntryForm, EntryScreen, type EntryFormProps, type EntryScreenProps } from './brand.tsx';
 export {

@@ -35,6 +35,7 @@ function devPersona(): FakePersona {
 const MEMBERS_DELAY_KEY = 'mfp.dev-fake.members-delay';
 const SLOW_KEY = 'mfp.dev-fake.slow';
 const FAILING_KEY = 'mfp.dev-fake.failing';
+const OLD_SIGN_IN_KEY = 'mfp.dev-fake.old-sign-in';
 const SLOW_MS = 20_000;
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -42,7 +43,8 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 /**
  * The fake with the waits and failures asked in the sessionStorage, to look at the screens that only last a moment:
  * `mfp.dev-fake.members-delay` is the wait of the member list in ms, `mfp.dev-fake.slow` the call that takes 20 s and
- * `mfp.dev-fake.failing` the call that fails as without a connection (both with the name of a gateway method).
+ * `mfp.dev-fake.failing` the call that fails as without a connection (both with the name of a gateway method). With
+ * `mfp.dev-fake.old-sign-in`, deleting the account asks to sign in again, until the simulated session does.
  */
 function withFaults(gateway: FamilyGateway): FamilyGateway {
   return new Proxy(gateway, {
@@ -52,6 +54,9 @@ function withFaults(gateway: FamilyGateway): FamilyGateway {
       return async (...args: unknown[]) => {
         const ms = name === 'listMembers' ? Number(sessionStorage.getItem(MEMBERS_DELAY_KEY)) || 0 : 0;
         if (ms) await sleep(ms);
+        if (name === 'deleteUserAccount' && sessionStorage.getItem(OLD_SIGN_IN_KEY) !== null) {
+          throw new HttpError({ kind: 'http', status: 403, correlationId: 'fake', problem: { type: 'about:blank', title: 'reauthentication-required', status: 403, code: 'reauthentication-required' } });
+        }
         if (sessionStorage.getItem(SLOW_KEY) === name) await sleep(SLOW_MS);
         if (sessionStorage.getItem(FAILING_KEY) === name) throw new HttpError({ kind: 'network', correlationId: 'fake' });
         return method.apply(target, args);

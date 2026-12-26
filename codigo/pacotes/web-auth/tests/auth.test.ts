@@ -164,7 +164,7 @@ describe('adaptador Cognito', () => {
     const HANDLER = '/api/auth/v1';
 
     /** Ana is signed in, reauthenticates and comes back on a new page load with the token `back`. */
-    const reauthenticated = async (back: string, options: { handler?: 'answers' | 'unreachable'; reauthenticate?: boolean; blockedIn?: 'redirect' | 'exchange'; currentBlocked?: boolean } = {}) => {
+    const reauthenticated = async (back: string, options: { handler?: 'answers' | 'unreachable'; reauthenticate?: boolean; blockedIn?: 'redirect' | 'exchange'; cancelled?: boolean; currentBlocked?: boolean } = {}) => {
       const navigate = vi.fn<(url: string) => void>();
       const asked: Array<{ url: string; body: string }> = [];
       const ana = token('s-1', 'u-ana');
@@ -194,8 +194,12 @@ describe('adaptador Cognito', () => {
       answer = back;
       returning = true;
       const after = create();
-      const outcome = await after.handleRedirectCallback(callback(options.blockedIn === 'redirect' ? refused : undefined)).catch((error: { code?: string }) => error.code);
-      return { outcome, status: after.getSnapshot().status, token: after.getSnapshot().session?.accessToken ?? null, ana, asked };
+      let backTo: string | undefined;
+      const outcome = await after.handleRedirectCallback(callback(options.cancelled ? 'error=access_denied' : options.blockedIn === 'redirect' ? refused : undefined)).catch((error: { code?: string; returnTo?: string }) => {
+        backTo = error.returnTo;
+        return error.code;
+      });
+      return { outcome, backTo, status: after.getSnapshot().status, token: after.getSnapshot().session?.accessToken ?? null, ana, asked };
     };
     const BIA = token('s-2', 'u-bia');
 
@@ -207,7 +211,7 @@ describe('adaptador Cognito', () => {
 
     it('tells the token handler who is reauthenticating; refused, the session goes on with who was signed in', async () => {
       const result = await reauthenticated(BIA, { handler: 'answers' });
-      expect(result).toMatchObject({ outcome: 'other-account', token: result.ana });
+      expect(result).toMatchObject({ outcome: 'other-account', backTo: '/account/profile', token: result.ana });
       expect(JSON.parse(result.asked.filter((a) => a.url === `${HANDLER}/token`).at(-1)!.body)).toMatchObject({ account: { userId: 'u-ana', subject: 's-1' } });
     });
 
@@ -220,8 +224,14 @@ describe('adaptador Cognito', () => {
     // DIV-2143: Cognito refuses a blocked account in the redirect or in the exchange, without saying whose it is.
     it.each(['redirect', 'exchange'] as const)('a blocked account does not end the session of who was signed in, refused in the %s', async (where) => {
       const result = await reauthenticated(BIA, { handler: 'answers', blockedIn: where });
-      expect(result).toMatchObject({ outcome: 'account-blocked', status: 'authenticated', token: result.ana });
+      expect(result).toMatchObject({ outcome: 'account-blocked', backTo: '/account/profile', status: 'authenticated', token: result.ana });
       expect(result.asked.map((a) => a.url)).not.toContain(`${HANDLER}/logout`);
+    });
+
+    it('[RF-IDF-AUTH-010] C08 cancelled at Google, the session goes on and the error says where to go back to', async () => {
+      const result = await reauthenticated(BIA, { handler: 'answers', cancelled: true });
+      expect(result).toMatchObject({ outcome: 'idp-error', backTo: '/account/profile', status: 'authenticated', token: result.ana });
+      expect(await reauthenticated(BIA, { handler: 'answers', cancelled: true, reauthenticate: false })).toMatchObject({ outcome: 'idp-error', backTo: undefined, status: 'unknown' });
     });
 
     it('when it is the current account that is blocked, its session ends as blocked', async () => {

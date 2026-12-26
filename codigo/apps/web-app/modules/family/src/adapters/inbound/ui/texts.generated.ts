@@ -388,6 +388,8 @@ export const PT_BR = {
     faqContact: 'Escreva para support@my-family-pal.com',
   },
   password: {
+    showPassword: 'Mostrar senha',
+    hidePassword: 'Ocultar senha',
     forgot: 'Esqueci minha senha',
     tooMany: 'Muitas tentativas. Espere alguns minutos e tente de novo.',
     currentPassword: 'Senha atual',
@@ -787,6 +789,8 @@ export const EN_US: Texts = {
     faqContact: 'Email support@my-family-pal.com',
   },
   password: {
+    showPassword: 'Show password',
+    hidePassword: 'Hide password',
     forgot: 'Forgot my password',
     tooMany: 'Too many attempts. Wait a few minutes and try again.',
     currentPassword: 'Current password',
