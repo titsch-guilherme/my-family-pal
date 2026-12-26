@@ -44,6 +44,12 @@ class PlanChangeNotDoneTest {
     private fun WorkoutsPlanViewModel.ui(): PlanUi = assertIs<Load.Ready<PlanUi>>(state.value).value
     private suspend fun WorkoutsPlanViewModel.nothingElseSaid() = assertNull(withTimeoutOrNull(1_000) { notice.first() })
 
+    /** "Por estrutura" is only offered for a plan by weekday. */
+    private fun byWeekday() {
+        val plan = world.store.plans.getValue(GUILHERME)
+        world.store.plans[GUILHERME] = plan.copy(model = PlanModel.Weekly, cycle = emptyList(), weekly = mapOf(DayOfWeek.MONDAY to PULL1, DayOfWeek.THURSDAY to LEGS1))
+    }
+
     /** [act] closes what it was asked from, says that it was not done, and leaves the workout on screen as it was. */
     private suspend fun TestScope.fails(vm: WorkoutsPlanViewModel, act: () -> Unit) {
         world.saveUnavailable = true
@@ -112,13 +118,13 @@ class PlanChangeNotDoneTest {
         val vm = day()
         world.planFailure = MfpError.Network()
         fails(vm, vm::addRest)
+        byWeekday()
         fails(vm) { vm.openPlanMenu(); vm.useStructure() }
     }
 
     @Test
     fun `DIV-2173 tocar duas vezes em voltar para a estrutura muda o plano e nao diz que falhou`() = runTest(main.dispatcher) {
-        val plan = world.store.plans.getValue(GUILHERME)
-        world.store.plans[GUILHERME] = plan.copy(model = PlanModel.Weekly, cycle = emptyList(), weekly = mapOf(DayOfWeek.MONDAY to PULL1, DayOfWeek.THURSDAY to LEGS1))
+        byWeekday()
         val vm = day()
         vm.openPlanMenu()
         vm.useStructure()
