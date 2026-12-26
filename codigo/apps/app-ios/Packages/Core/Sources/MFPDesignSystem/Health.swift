@@ -175,23 +175,25 @@ public struct MfpStepProgress: View {
     }
     public var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            HStack(spacing: 4) {
-                ForEach(Array(steps.enumerated()), id: \.offset) { i, s in
-                    Button { onSelect(i) } label: { bar(s.0).frame(maxWidth: .infinity, minHeight: 24).contentShape(.rect) }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(s.1)
-                }
-                if let summary {
-                    Button { onSelect(steps.count) } label: {
-                        Group {
-                            if summary.current { Capsule().fill(MfpColor.actionPrimaryBg).frame(height: 6) }
-                            else { Capsule().strokeBorder(MfpColor.borderStrong, lineWidth: 1).frame(height: 6) }
-                        }
-                        .frame(width: 24).frame(minHeight: 24).contentShape(.rect)
+            if !steps.isEmpty || summary != nil {
+                HStack(spacing: 4) {
+                    ForEach(Array(steps.enumerated()), id: \.offset) { i, s in
+                        Button { onSelect(i) } label: { bar(s.0).frame(maxWidth: .infinity, minHeight: 24).contentShape(.rect) }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(s.1)
                     }
-                    .buttonStyle(.plain)
-                    .disabled(!summary.enabled)
-                    .accessibilityLabel(summary.label)
+                    if let summary {
+                        Button { onSelect(steps.count) } label: {
+                            Group {
+                                if summary.current { Capsule().fill(MfpColor.actionPrimaryBg).frame(height: 6) }
+                                else { Capsule().strokeBorder(MfpColor.borderStrong, lineWidth: 1).frame(height: 6) }
+                            }
+                            .frame(width: 24).frame(minHeight: 24).contentShape(.rect)
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(!summary.enabled)
+                        .accessibilityLabel(summary.label)
+                    }
                 }
             }
             if let nav {

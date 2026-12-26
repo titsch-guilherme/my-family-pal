@@ -67,8 +67,10 @@ public struct SessionView: View {
             }
             top(s)
             if s.exercises.isEmpty {
-                // Treino livre ainda vazio: só a linha "Treino livre · nenhum exercício ainda", sem segmentos.
-                MfpStepProgress(steps: [], label: T.healthJoinDot(s.workoutName, T.sessionNoExercisesYet))
+                // Treino livre ainda vazio: "Treino livre · nenhum exercício ainda" entre as setas, que ainda não têm destino,
+                // sem segmentos (RF-SAU-EXECUCAO-001 C03).
+                MfpStepProgress(steps: [], label: T.healthJoinDot(s.workoutName, T.sessionNoExercisesYet),
+                                nav: .init(previous: T.sessionPreviousExercise, next: T.sessionNextExercise, onPrevious: nil, onNext: nil))
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, MfpSpace.s4).padding(.top, 4)
             } else {

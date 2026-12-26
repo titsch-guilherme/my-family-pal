@@ -1,5 +1,7 @@
 import Foundation
+import SwiftUI
 import Testing
+import ViewInspector
 @testable import MFPFeatureWorkouts
 
 @Suite struct RfSauExecucao001Tests {
@@ -131,5 +133,63 @@ import Testing
         // A sessão nova pode ser mudada: o fecho da descartada não a prende.
         m.logCurrentSet()
         #expect(m.session?.exercises[0].doneCount == 1)
+    }
+}
+
+/// Começar pela tela Treinos, com os repositórios em memória.
+@MainActor @Suite(.serialized) struct RfSauExecucao001StartTests {
+    init() { T.portuguese = true }
+
+    private func open(_ w: World, _ workout: String? = nil) async throws -> (TrainingView, TrainingModel) {
+        let m = TrainingModel(useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        await m.refresh()
+        if let workout { m.tab = .day(try #require(m.data?.days.first { $0.workout?.id == workout }).position) }
+        return (TrainingView(model: m, sectionNav: AnyView(EmptyView())), m)
+    }
+
+    private func tap(_ text: String, in view: some View) throws {
+        try view.inspect().find(ViewType.Button.self, where: { b in
+            b.findAll(ViewType.Text.self).contains { (try? $0.string())?.hasPrefix(text) == true }
+        }).tap()
+    }
+
+    private func started(_ m: TrainingModel) async throws -> WorkoutSession {
+        for _ in 0..<400 where m.flow.session == nil { try? await Task.sleep(for: .milliseconds(5)) }
+        #expect(m.flow.screen == .session)
+        return try #require(m.flow.session)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-001] C01 Iniciar o próximo dia do plano na tela")
+    func startNext() async throws {
+        let w = await World()
+        let (view, m) = try await open(w)
+        let next = try #require(m.data?.next?.workout)
+        try tap(T.sessionStartWorkout, in: view)
+        let s = try await started(m)
+        #expect(s.workoutId == next.id && s.currentIndex == 0 && s.exercises.count == next.items.count)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-001] C02 Iniciar outro treino na tela")
+    func startOther() async throws {
+        let w = await World()
+        let (view, m) = try await open(w, "w-legs1")
+        #expect(m.data?.next?.workout?.id != "w-legs1")
+        try tap(T.workoutsStartThis, in: view)
+        #expect(try await started(m).workoutId == "w-legs1")
+    }
+
+    @Test("[RF-SAU-EXECUCAO-001] C03 Treino livre: começa vazio, e o primeiro passo é adicionar um exercício")
+    func startFree() async throws {
+        let w = await World()
+        let (_, m) = try await open(w)
+        #expect(await m.startFree())
+        let s = try await started(m)
+        #expect(s.isFree && s.exercises.isEmpty)
+        // Sem exercício, "Próximo" não tem para onde ir: nem outro exercício, nem o resumo.
+        let session = SessionModel(useCases: w.uc, flow: m.flow)
+        session.goNext(); session.goPrevious()
+        #expect(m.flow.screen == .session)
+        await session.add(ex("pull-up"))
+        #expect(session.session?.exercises.map(\.exercise.id) == ["pull-up"] && session.session?.current?.sets.isEmpty == false)
     }
 }
