@@ -217,7 +217,8 @@ test('[RF-SAU-TREINO-008][RF-SAU-TREINO-016][RF-SAU-TREINO-019][RF-SAU-EXERCICIO
     await expect(own.getByText('Treino da Lia')).toHaveCount(0);
     await expect(whoseWorkouts(own)).toHaveCount(0);
     await own.goto(at(`workouts/exercises/barbell-bench-press/history?member=${ana}`));
-    await expect(own.getByText('Histórico · você')).toBeVisible(SETTLED);
+    // Someone the Theo's family does not show: an error, never the history of another person nor his own (DIV-2144).
+    await expect(own.getByRole('heading', { name: 'Não foi possível carregar' })).toBeVisible(SETTLED);
     await expect(own.getByText('40 × 12')).toHaveCount(0);
   });
 

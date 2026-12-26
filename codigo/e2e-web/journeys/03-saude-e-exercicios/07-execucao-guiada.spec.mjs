@@ -197,7 +197,7 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-004][RF-SAU-EXE
     await expect(title(page, 'Barra fixa')).toBeVisible();
     await expect(button(page, 'Exercício 3 de 4: Remada curvada com barra (feito)')).toBeVisible();
     await expect(page.getByRole('textbox', { name: /^Carga da série/ })).toHaveCount(0);
-    await expect(page.getByRole('textbox', { name: 'Repetições da série 2' })).toBeVisible();
+    await expect(page.getByRole('textbox', { name: 'Repetições da série 1' })).toBeVisible();
     await button(page, 'Adicionar série').click();
   });
 

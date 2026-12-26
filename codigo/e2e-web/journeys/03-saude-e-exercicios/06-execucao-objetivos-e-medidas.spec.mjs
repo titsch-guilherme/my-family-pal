@@ -195,11 +195,11 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     await expect(title(page, 'Barra fixa')).toBeVisible();
     await expect(page.getByText(/^Costas.* · peso corporal · 1RM não se aplica$/)).toBeVisible();
     // Body weight: the sets have repetitions only.
-    await expect(page.getByRole('textbox', { name: 'Carga da série 2' })).toHaveCount(0);
-    await expect(page.getByRole('textbox', { name: 'Repetições da série 2' })).toHaveValue('12');
+    await expect(page.getByRole('textbox', { name: /^Carga da série/ })).toHaveCount(0);
+    await expect(page.getByRole('textbox', { name: 'Repetições da série 1' })).toHaveValue('12');
     // The set already done stays in the exercise that did it, and the new one has the two left (RF-SAU-EXECUCAO-005 C09).
     await expect(page.getByRole('button', { name: 'Exercício 2 de 3: Remada curvada com barra (feito)' })).toBeVisible();
-    await expect(page.getByRole('textbox', { name: 'Repetições da série 3' })).toHaveCount(0);
+    await expect(progress(page).nth(2)).toHaveText(/0 de 2/);
     // Back to the first one, with nothing done in the new one: a single exercise with the set done and the two left (C11).
     await swapTo('Remada curvada com barra');
     await expect(progress(page)).toHaveCount(2);
