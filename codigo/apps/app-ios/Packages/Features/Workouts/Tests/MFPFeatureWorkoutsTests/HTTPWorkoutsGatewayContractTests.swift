@@ -131,6 +131,25 @@ import Testing
         #expect(items.map { "\($0.name)=\($0.value ?? "")" } == ["familyId=f-1", "memberId=\(World.m)"])
     }
 
+    @Test("[RF-SAU-EXERCICIO-004] C01 C02 an answer older than the command brings back neither the previous name nor the deleted exercise")
+    func lateReadAfterChange() async throws {
+        var routes = Self.routes()
+        routes["/SearchExercises"] = #"{"items":[{"exerciseId":"fam-1","origin":"family","name":"Remada","primaryMuscles":["back"],"equipment":"other","logType":"reps","lastUsedAt":null}],"nextToken":null}"#
+        let (gw, _) = gateway(routes)
+        var e = try #require(try await gw.exercises().first)
+        e.names = .init("Remada na mesa")
+        try await gw.updateCustomExercise(e)
+        #expect(try await gw.exercises().map { $0.name(.ptBR) } == ["Remada na mesa"])
+        try await gw.deleteCustomExercise(id: e.id)
+        #expect(try await gw.exercises().isEmpty)
+        // The service has not listed the new one yet either.
+        var created = e
+        created.names = .init("Remada nova")
+        let (other, _) = gateway(Self.routes())
+        #expect(try await other.createCustomExercise(created).id == "fam-1")
+        #expect(try await other.exercises().map { $0.name(.ptBR) } == ["Remada nova"])
+    }
+
     @Test("B4 by default the header is TimeZone.current")
     func timeZoneDefault() async throws {
         let t = RoutedTransport(Self.routes())

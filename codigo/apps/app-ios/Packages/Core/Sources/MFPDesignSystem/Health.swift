@@ -66,6 +66,37 @@ public extension MfpChip where Leading == EmptyView {
     }
 }
 
+/// `mfp-chip--removable`: a filter already chosen, shown outside the filters panel. The whole chip takes it off; the × is
+/// only drawn (`mfp-chip__remove`, 24 pt with a 16 pt stroke). `removeLabel` is what VoiceOver reads ("Tirar o filtro Costas").
+public struct MfpRemovableChip: View {
+    let label: String
+    let removeLabel: String
+    let onRemove: () -> Void
+    public init(_ label: String, removeLabel: String, onRemove: @escaping () -> Void) {
+        self.label = label; self.removeLabel = removeLabel; self.onRemove = onRemove
+    }
+    public var body: some View {
+        Button(action: onRemove) {
+            HStack(spacing: 6) {
+                Text(label).font(MfpFont.sans(14, .subheadline, .bold)).lineLimit(1)
+                MfpStrokeIcon("M6 6l12 12M18 6 6 18", size: 16, lineWidth: 2.5).frame(width: 24, height: 24)
+            }
+            .foregroundStyle(MfpColor.actionSecondaryFg)
+            // 16 before the label and 8 after the ×, inside the 1.5 border.
+            .padding(.leading, MfpSpace.s4 + 1.5).padding(.trailing, MfpSpace.s2 + 1.5)
+            .frame(minHeight: 40)
+            .background {
+                RoundedRectangle(cornerRadius: 999, style: .circular).fill(MfpColor.actionSecondaryBg)
+                    .overlay { RoundedRectangle(cornerRadius: 999, style: .circular).strokeBorder(MfpColor.actionPrimaryBg, lineWidth: 1.5) }
+            }
+            .fixedSize()
+            .contentShape(.capsule)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(removeLabel)
+    }
+}
+
 /// Avatar de 22 pt dentro do chip de membro (tom do `MfpAvatar`).
 public struct MfpMiniAvatar: View {
     let name: String

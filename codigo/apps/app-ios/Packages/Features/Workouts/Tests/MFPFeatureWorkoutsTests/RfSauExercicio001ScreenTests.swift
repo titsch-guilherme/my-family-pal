@@ -74,7 +74,7 @@ import ViewInspector
         #expect(!shown.contains("Remada curvada com barra"))
     }
 
-    private func tap(_ view: LibraryView, _ label: String) throws {
+    private func tap(_ view: some View, _ label: String) throws {
         try view.inspect().find(ViewType.Button.self, where: { button in
             button.findAll(ViewType.Text.self).contains { (try? $0.string()) == label }
         }).tap()
@@ -85,7 +85,7 @@ import ViewInspector
         for _ in 0..<400 where !(await done()) { try? await Task.sleep(for: .milliseconds(5)) }
     }
 
-    private func texts(_ view: LibraryView) throws -> [String] {
+    private func texts(_ view: some View) throws -> [String] {
         try view.inspect().findAll(ViewType.Text.self).compactMap { try? $0.string() }
     }
 
@@ -95,22 +95,72 @@ import ViewInspector
         let model = LibraryModel(purpose: .browse, useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
         await model.refresh()
         let view = LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {})
+        let sheet = LibraryFilters(model: model)
         let matches = { (e: Exercise) in
             !Set(e.primary + e.secondary).isDisjoint(with: MuscleRegion.back.groups) && e.equipment.filterFamily == .dumbbellPair
         }
-        try tap(view, "Costas")
+        try tap(sheet, "Costas")
         await until { model.regions == [.back] }
-        try tap(view, "Halteres")
+        try tap(sheet, "Halteres")
         await until { !model.results.isEmpty && model.results.allSatisfy(matches) }
         #expect(!model.results.isEmpty && model.results.allSatisfy(matches))
         let shown = try texts(view)
         #expect(shown.contains("Pullover com halter"))
         #expect(!shown.contains("Remada curvada com barra"))
         // The active chip comes off with a second touch.
-        try tap(view, "Halteres")
+        try tap(sheet, "Halteres")
         await until { model.results.contains { !matches($0) } }
         #expect(model.equipment.isEmpty)
         #expect(try texts(view).contains("Remada curvada com barra"))
+    }
+
+    @Test("[RF-SAU-EXERCICIO-001] C07 Filtros recolhidos (pedido de 2026-12-15, EXR-01)")
+    func foldedFilters() async throws {
+        let w = await World()
+        let model = LibraryModel(purpose: .browse, useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        await model.refresh()
+        let view = LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {})
+        let sheet = LibraryFilters(model: model)
+        // Closed: only the button, with no group or equipment on the screen.
+        #expect(try !texts(view).contains("Costas") && !texts(view).contains("Halteres"))
+        try labelled(view, "Filtros").tap()
+        #expect(model.filtersOpen)
+        let all = try texts(sheet)
+        for name in ["Grupo muscular", "Todos", "Costas", "Peito", "Pernas", "Equipamento", "Halteres", "Barra", "Limpar"] { #expect(all.contains(name), "\(name)") }
+        try tap(sheet, "Costas")
+        try tap(sheet, "Halteres")
+        await until { model.activeFilters == 2 && model.results.allSatisfy { $0.equipment.filterFamily == .dumbbellPair } }
+        // The button of the sheet says how many exercises there are and closes it.
+        try tap(sheet, "Ver \(model.rows.count) exercícios")
+        #expect(!model.filtersOpen)
+        // Closed again: the ones chosen are chips that take them off, and the button counts them.
+        _ = try labelled(view, "Filtros, 2 ativos")
+        try labelled(view, "Tirar o filtro Halteres").tap()
+        await until { model.equipment.isEmpty }
+        _ = try labelled(view, "Filtros, 1 ativo")
+        try tap(sheet, "Limpar")
+        await until { model.activeFilters == 0 }
+        _ = try labelled(view, "Filtros")
+        #expect(try !texts(view).contains("Costas"))
+    }
+
+    @Test("[RF-SAU-EXERCICIO-003] C04 o atalho da busca abre o exercício da família, menos na troca")
+    func createShortcut() async throws {
+        let w = await World()
+        let model = LibraryModel(purpose: .browse, useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        model.query = "remada"
+        await model.refresh()
+        let view = LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {})
+        #expect(try texts(view).contains("Não achou? Crie um exercício da família."))
+        try tap(view, "Criar exercício da família")
+        #expect(model.creating)
+        let swap = LibraryModel(purpose: .swap(position: 1, itemId: "w-pull1-1", exerciseId: "barbell-bent-over-row"), useCases: w.uc, flow: model.flow)
+        await swap.refresh()
+        #expect(try !texts(LibraryView(model: swap, training: nil, onBack: {}, onOpen: { _ in }, onDone: {})).contains("Criar exercício da família"))
+    }
+
+    private func labelled(_ view: LibraryView, _ label: String) throws -> InspectableView<ViewType.Button> {
+        try view.inspect().find(ViewType.Button.self, where: { (try? $0.accessibilityLabel().string()) == label })
     }
 
     @Test("[RF-SAU-EXERCICIO-001] C02 Dois filtros tocados em seguida: a lista é a dos filtros marcados")

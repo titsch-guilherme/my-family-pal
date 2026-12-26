@@ -105,22 +105,32 @@ public struct WorkoutsUseCases: Sendable {
         return try await gateway.createCustomExercise(e)
     }
 
-    /// "Duplicar como exercício da família" (RF-SAU-EXERCICIO-004 C03).
-    public func duplicateAsFamily(_ base: Exercise, language: AppLanguage, createdBy: String) async throws -> Exercise {
-        var e = base
-        e = Exercise(id: ids.uuid(), names: .init(base.name(language)), primary: e.primary, secondary: e.secondary, equipment: e.equipment,
-                     logType: e.logType, origin: .family, steps: .init(base.steps(language)), createdBy: createdBy)
-        return try await gateway.createCustomExercise(e)
+    /// "Duplicar como exercício da família" (RF-SAU-EXERCICIO-004 C03): the copy takes what the person adjusted in the form
+    /// and the steps of the original.
+    public func duplicateAsFamily(_ base: Exercise, with draft: ExerciseDraft, language: AppLanguage, createdBy: String) async throws -> Exercise {
+        let errors = ExerciseRules.validate(name: draft.name, logType: draft.logType, primary: draft.primary, secondary: draft.secondaryLeft)
+        guard errors.isEmpty else { throw WorkoutsError(.validation, errors.first.map { "\($0)" }) }
+        return try await gateway.createCustomExercise(Exercise(
+            id: ids.uuid(), names: .init(draft.name.trimmingCharacters(in: .whitespacesAndNewlines)), primary: draft.primary, secondary: draft.secondaryLeft,
+            equipment: draft.equipment, logType: draft.logType, origin: .family, steps: .init(base.steps(language)), createdBy: createdBy))
     }
 
-    public func renameCustomExercise(_ e: Exercise, to name: String, viewer: Viewer) async throws {
+    /// Changes a family exercise (RF-SAU-EXERCICIO-004 C01) and returns it as it stays. What the form does not show (the
+    /// secondary muscles, the steps) is kept.
+    @discardableResult
+    public func updateCustomExercise(_ e: Exercise, with draft: ExerciseDraft, viewer: Viewer) async throws -> Exercise {
         guard ExerciseRules.canEdit(e, viewer: viewer) else { throw WorkoutsError(.forbidden) }
-        guard ExerciseRules.validate(name: name, logType: e.logType, primary: e.primary, secondary: e.secondary).isEmpty else {
-            throw WorkoutsError(.validation, "name")
-        }
+        let errors = ExerciseRules.validate(name: draft.name, logType: draft.logType, primary: draft.primary, secondary: draft.secondaryLeft)
+        guard errors.isEmpty else { throw WorkoutsError(.validation, errors.first.map { "\($0)" }) }
         var updated = e
-        updated.names = .init(name.trimmingCharacters(in: .whitespacesAndNewlines))
+        updated.names = .init(draft.name.trimmingCharacters(in: .whitespacesAndNewlines))
+        updated.primary = draft.primary
+        updated.secondary = draft.secondaryLeft
+        updated.equipment = draft.equipment
+        // The countdown or stopwatch of the exercise goes with its type of record: another type starts with its own.
+        if draft.logType != e.logType { updated.logType = draft.logType; updated.stopwatch = nil }
         try await gateway.updateCustomExercise(updated)
+        return updated
     }
 
     /// Quantos treinos perdem o exercício ao excluir (a confirmação simples diz o número).

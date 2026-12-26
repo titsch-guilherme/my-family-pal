@@ -453,6 +453,10 @@ public final class LibraryModel {
     /// Escolhidos (na ordem do toque).
     public var selected: [String] = []
     public var creating = false
+    /// The "Filtros" sheet is open; each choice in it applies at once (RF-SAU-EXERCICIO-001 C07).
+    public var filtersOpen = false
+    /// The first list has arrived: before it, no rows does not mean nothing was found.
+    public private(set) var loaded = false
     public var actionError: WorkoutsError?
     private var initialized = false
     /// Number of the last load: typing or tapping two filters quickly leaves loads in flight, and an older one that
@@ -462,6 +466,14 @@ public final class LibraryModel {
     private var known: [String: Exercise] = [:]
     /// Os escolhidos, na ordem do toque.
     public var picked: [Exercise] { selected.compactMap { known[$0] } }
+    /// Escolhidos ficam no topo enquanto a busca muda (RN-SAU-EXERCICIO-001); sem busca, os recentes vêm primeiro.
+    public var rows: [Exercise] { picked + results.filter { !selected.contains($0.id) } }
+    public var isSwap: Bool { if case .swap = purpose { true } else { false } }
+    public var activeFilters: Int { regions.count + equipment.count }
+    public var nothingFound: Bool { loaded && rows.isEmpty }
+    /// "Criar exercício da família" by the search (RF-SAU-EXERCICIO-003 C04): the empty search has its own button, and a
+    /// swap only chooses among what exists.
+    public var offersCreate: Bool { !isSwap && !nothingFound }
     public let purpose: LibraryPurpose
     public let useCases: WorkoutsUseCases
     public let flow: WorkoutsFlow
@@ -475,6 +487,7 @@ public final class LibraryModel {
 
     public func refresh() async {
         await load()
+        loaded = true
         for e in results { known[e.id] = e }
         if selected.contains(where: { known[$0] == nil }) {
             for e in (try? await useCases.gateway.exercises()) ?? [] where selected.contains(e.id) { known[e.id] = e }
@@ -511,6 +524,27 @@ public final class LibraryModel {
     public func toggle(_ e: Exercise) {
         known[e.id] = e
         toggle(e.id)
+    }
+
+    /// Chosen from its own screen (a new copy, for example).
+    public func pick(_ e: Exercise) {
+        known[e.id] = e
+        if !selected.contains(e.id) { selected.append(e.id) }
+    }
+
+    /// Deleted: it leaves the chosen ones and the list on screen.
+    public func forget(_ id: String) {
+        selected.removeAll { $0 == id }
+        known[id] = nil
+        results.removeAll { $0.id == id }
+    }
+
+    /// The exercise changed on its own screen: the row on top of the list is not read again by the search.
+    public func changed(_ e: Exercise) { if known[e.id] != nil { known[e.id] = e } }
+
+    public func clearFilters() async {
+        regions = []; equipment = []
+        await refresh()
     }
 
     public func toggle(region: MuscleRegion?) async {
@@ -577,7 +611,7 @@ public final class LibraryModel {
         do {
             let viewer = try await useCases.gateway.viewer()
             let e = try await useCases.createCustomExercise(name: name, primary: primary, equipment: equipment, logType: logType, createdBy: viewer.memberId)
-            selected.append(e.id)
+            pick(e)
             creating = false
             await refresh()
             return e
@@ -627,9 +661,63 @@ public final class ExerciseModel {
         }
     }
 
-    public func duplicate() async -> Exercise? {
-        guard let c = state.value else { return nil }
-        return try? await useCases.duplicateAsFamily(c.exercise, language: flow.language, createdBy: c.viewer.memberId)
+    // MARK: Family exercise (RF-SAU-EXERCICIO-004)
+
+    public enum FormKind: Equatable, Sendable { case edit, duplicate }
+    /// The form is open, to change the family exercise or to copy the base one.
+    public private(set) var form: FormKind?
+    public var draft = ExerciseDraft(name: "", primary: [])
+    /// Workouts that lose the exercise: the confirmation is open.
+    public var deleting: Int?
+    public private(set) var busy = false
+
+    public var canEdit: Bool { state.value.map { ExerciseRules.canEdit($0.exercise, viewer: $0.viewer) } ?? false }
+
+    public func open(_ kind: FormKind) {
+        guard let c = state.value else { return }
+        draft = ExerciseDraft(c.exercise, language: flow.language)
+        form = kind
+    }
+
+    public func closeForm() { form = nil }
+
+    /// Saves the form and returns the exercise as it stays; when it fails, the form stays open with what was typed.
+    public func save() async -> Exercise? {
+        guard let c = state.value, let form, !busy else { return nil }
+        busy = true
+        defer { busy = false }
+        do {
+            switch form {
+            case .edit:
+                let e = try await useCases.updateCustomExercise(c.exercise, with: draft, viewer: c.viewer)
+                state = .ready(Content(exercise: e, history: c.history, records: Records.personalRecords(c.history, equipment: e.equipment), viewer: c.viewer))
+                self.form = nil
+                return e
+            case .duplicate:
+                let e = try await useCases.duplicateAsFamily(c.exercise, with: draft, language: flow.language, createdBy: c.viewer.memberId)
+                self.form = nil
+                return e
+            }
+        } catch { return nil }
+    }
+
+    /// Counts the workouts and opens the confirmation. Without the count it stays closed and answers false, since "em
+    /// nenhum treino" would be a guess (DIV-2018, DIV-2019).
+    public func askDelete() async -> Bool {
+        guard let c = state.value, !busy else { return true }
+        busy = true
+        defer { busy = false }
+        guard let count = try? await useCases.deletionImpact(c.exercise) else { return false }
+        deleting = count
+        return true
+    }
+
+    public func delete() async -> Bool {
+        guard let c = state.value, !busy else { return false }
+        busy = true
+        defer { busy = false }
+        deleting = nil
+        do { try await useCases.deleteCustomExercise(c.exercise, viewer: c.viewer); return true } catch { return false }
     }
 }
 

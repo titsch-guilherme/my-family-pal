@@ -16758,6 +16758,7 @@
       "pt-BR": "Filtros",
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Botão que abre os filtros da biblioteca e título do painel (RF-SAU-EXERCICIO-001 C07)."
@@ -16770,6 +16771,7 @@
       ],
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Rótulo acessível do botão Filtros com um filtro escolhido."
@@ -16782,6 +16784,7 @@
       ],
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Rótulo acessível do botão Filtros com dois filtros ou mais."
@@ -16791,6 +16794,7 @@
       "pt-BR": "Filtros ativos",
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Rótulo acessível do grupo de filtros escolhidos, abaixo da busca."
@@ -16803,6 +16807,7 @@
       ],
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Rótulo acessível do chip removível."
@@ -16812,6 +16817,7 @@
       "pt-BR": "Grupo muscular",
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Título do grupo no painel de filtros."
@@ -16824,6 +16830,7 @@
       ],
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Botão que fecha o painel de filtros, com um resultado."
@@ -16836,6 +16843,7 @@
       ],
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Botão que fecha o painel de filtros (zero, dois ou mais)."
@@ -16845,6 +16853,7 @@
       "pt-BR": "Limpar",
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Tira todos os filtros."
@@ -16854,6 +16863,7 @@
       "pt-BR": "Não achou? Crie um exercício da família.",
       "destinos": [
         "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "Dica do atalho de criação na busca (RF-SAU-EXERCICIO-003 C04)."

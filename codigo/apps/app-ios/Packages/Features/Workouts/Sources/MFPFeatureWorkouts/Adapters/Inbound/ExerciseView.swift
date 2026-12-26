@@ -9,21 +9,39 @@ public struct ExerciseView: View {
     let onBack: () -> Void
     let onHistory: () -> Void
     let onAdd: () -> Void
+    let onChanged: (Exercise) -> Void
+    let onCreated: (Exercise) -> Void
+    let onDeleted: () -> Void
+    @State private var snackbar = MfpSnackbarCenter()
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     public init(model: ExerciseModel, history: Bool, addLabel: String? = nil, onBack: @escaping () -> Void,
-                onHistory: @escaping () -> Void = {}, onAdd: @escaping () -> Void = {}) {
+                onHistory: @escaping () -> Void = {}, onAdd: @escaping () -> Void = {}, onChanged: @escaping (Exercise) -> Void = { _ in },
+                onCreated: @escaping (Exercise) -> Void = { _ in }, onDeleted: @escaping () -> Void = {}) {
         self.model = model; self.history = history; self.addLabel = addLabel; self.onBack = onBack
         self.onHistory = onHistory; self.onAdd = onAdd
+        self.onChanged = onChanged; self.onCreated = onCreated; self.onDeleted = onDeleted
     }
 
     public var body: some View {
         GeometryReader { geo in
             VStack(spacing: 0) {
-                if let c = model.state.value {
+                if let kind = model.form {
+                    form(kind)
+                } else if let c = model.state.value {
                     MfpTopBar(c.exercise.name(Fmt.language), overline: history ? T.exercisesHistoryOverline(owner(c)) : T.healthOverlineWorkouts,
-                              large: true, backLabel: T.commonBack, onBack: onBack)
-                        .healthPageTop(sizeClass)
+                              large: true, backLabel: T.commonBack, onBack: onBack) {
+                        // Only the family's own exercises, for who may change them (RF-SAU-EXERCICIO-004 C03).
+                        if !history, model.canEdit {
+                            Button { model.open(.edit) } label: { MfpStrokeIcon(HealthGlyph.edit) }
+                                .buttonStyle(.mfpIcon())
+                                .accessibilityLabel(T.commonEdit)
+                            Button { Task { if !(await model.askDelete()) { fail(T.workoutsError) } } } label: { MfpStrokeIcon(HealthGlyph.trash) }
+                                .buttonStyle(.mfpIcon())
+                                .accessibilityLabel(T.commonDelete)
+                        }
+                    }
+                    .healthPageTop(sizeClass)
                     ScrollView {
                         VStack(alignment: .leading, spacing: MfpSpace.s4) {
                             if history { historyBody(c) } else { detail(c, wide: geo.size.width >= 840) }
@@ -43,7 +61,50 @@ public struct ExerciseView: View {
             }
             .background(MfpColor.bgApp)
         }
+        .overlay(alignment: .bottom) { Color.clear.mfpSnackbar(snackbar).padding(.bottom, 88).allowsHitTesting(snackbar.current != nil) }
+        .mfpDialog(isPresented: Binding(get: { model.deleting != nil }, set: { if !$0 { model.deleting = nil } })) { deleteDialog }
         .task { await model.refresh() }
+    }
+
+    private func fail(_ text: String) { snackbar.show(MfpSnackbarMessage(text, error: true)) }
+
+    // MARK: Editar, duplicar e excluir (RF-SAU-EXERCICIO-004)
+
+    @ViewBuilder private func form(_ kind: ExerciseModel.FormKind) -> some View {
+        MfpTopBar(kind == .edit ? T.exercisesEditTitle : T.exercisesCreateTitle, overline: T.healthOverlineWorkouts, large: true,
+                  backLabel: T.commonBack, onBack: { model.closeForm() })
+            .healthPageTop(sizeClass)
+        ScrollView {
+            ExerciseForm(draft: $model.draft)
+                .padding(.horizontal, HealthPage.margin(sizeClass))
+                .padding(.top, MfpSpace.s2)
+                .padding(.bottom, 96)
+        }
+        .mfpScrollsWithKeyboard()
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            MfpActionDock {
+                MfpButton(kind == .duplicate && addLabel != nil ? T.exercisesSaveAndAdd : T.commonSave, busy: model.busy, large: true) {
+                    Task {
+                        guard let e = await model.save() else { fail(T.commonNetwork); return }
+                        if kind == .edit { onChanged(e) } else { onCreated(e) }
+                    }
+                }
+                .disabled(!model.draft.hasName)
+            }
+        }
+    }
+
+    @ViewBuilder var deleteDialog: some View {
+        if let count = model.deleting, let e = model.state.value?.exercise {
+            MfpDialog(T.exercisesDeleteTitle(e.name(Fmt.language)), danger: true, actions: [
+                MfpDialogAction(T.commonCancel) { model.deleting = nil },
+                MfpDialogAction(T.commonDelete, variant: .danger) {
+                    Task { if await model.delete() { onDeleted() } else { fail(T.commonNetwork) } }
+                },
+            ], onDismiss: { model.deleting = nil }) {
+                MfpDialogBody(count == 0 ? T.exercisesDeleteBodyUnused : count == 1 ? T.exercisesDeleteBodyOne(count) : T.exercisesDeleteBody(count))
+            }
+        }
     }
 
     private func owner(_ c: ExerciseModel.Content) -> String {
@@ -79,7 +140,7 @@ public struct ExerciseView: View {
         .font(MfpFont.sans(14, .subheadline))
         if !e.isFamily {
             VStack(alignment: .leading, spacing: 6) {
-                MfpButton(T.exercisesDuplicate, variant: .outline) { Task { _ = await model.duplicate() } }
+                MfpButton(T.exercisesDuplicate, variant: .outline) { model.open(.duplicate) }
                 Text(T.exercisesDuplicateHelp).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
                     .mfpLineHeight(1.45, size: 14)
             }

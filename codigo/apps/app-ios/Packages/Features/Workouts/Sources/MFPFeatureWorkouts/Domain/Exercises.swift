@@ -119,6 +119,36 @@ public struct Exercise: Sendable, Equatable, Identifiable, Hashable, Codable {
     public var hasMuscles: Bool { !primary.isEmpty || !secondary.isEmpty }
 }
 
+/// Family exercise being created, copied or changed in the form.
+public struct ExerciseDraft: Sendable, Equatable {
+    public static let primaryMax = 3, secondaryMax = 5
+    public var name: String
+    /// Up to three (RF-SAU-EXERCICIO-003).
+    public var primary: [MuscleGroup]
+    public var secondary: [MuscleGroup]
+    public var equipment: Equipment
+    public var logType: LogType
+
+    public init(name: String, primary: [MuscleGroup], secondary: [MuscleGroup] = [], equipment: Equipment = .other, logType: LogType = .weightReps) {
+        self.name = name; self.primary = primary; self.secondary = secondary; self.equipment = equipment; self.logType = logType
+    }
+
+    /// The form opened with an exercise: the primary groups that do not fit in three become secondary.
+    public init(_ e: Exercise, language: AppLanguage) {
+        self.init(name: e.name(language), primary: Array(e.primary.prefix(Self.primaryMax)), secondary: Array(e.primary.dropFirst(Self.primaryMax)) + e.secondary,
+                  equipment: e.equipment, logType: e.logType)
+    }
+
+    /// The secondary groups without the ones chosen as primary.
+    public var secondaryLeft: [MuscleGroup] { Array(secondary.filter { !primary.contains($0) }.prefix(Self.secondaryMax)) }
+    public var hasName: Bool { !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+
+    /// Marks or unmarks a primary group; a fourth one is ignored.
+    public mutating func toggle(_ g: MuscleGroup) {
+        if primary.contains(g) { primary.removeAll { $0 == g } } else if primary.count < Self.primaryMax { primary.append(g) }
+    }
+}
+
 public enum ExerciseRules {
     public static let nameMax = 80
 
