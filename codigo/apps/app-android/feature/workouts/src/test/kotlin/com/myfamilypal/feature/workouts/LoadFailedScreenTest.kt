@@ -1,10 +1,12 @@
 package com.myfamilypal.feature.workouts
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULLOVER
+import kotlinx.coroutines.CompletableDeferred
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -57,6 +59,20 @@ class LoadFailedScreenTest {
 
     @Test
     fun `(RN-APP-DADOS-007) Criar exercicio sem leitura, tentar de novo`() = triesAgain("Como registrar") { x.open(MfpRoute.ExerciseCreate(name = "Prancha")) }
+
+    @Test
+    fun `(RN-APP-DADOS-007) Criar exercicio mostra o carregamento enquanto tenta de novo`() {
+        world.readsFail = true
+        x.open(MfpRoute.ExerciseCreate(name = "Prancha"))
+        x.sees(ERROR, RETRY)
+        world.readsFail = false
+        val read = CompletableDeferred<Unit>().also { world.slowRead = it }
+        x.tap(RETRY)
+        x.doesNotSee(ERROR)
+        compose.waitUntil(5_000) { compose.onAllNodesWithContentDescription("Carregando", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        read.complete(Unit)
+        x.sees("Como registrar")
+    }
 
     private companion object {
         const val ERROR = "Não foi possível carregar. Tente de novo em instantes."

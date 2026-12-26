@@ -397,7 +397,7 @@ class ExerciseCreateViewModel @Inject constructor(private val exercises: Exercis
     fun load(name: String?, copyOf: String?, workoutId: String? = null) {
         _state.update { it.copy(failed = false) }
         viewModelScope.launch {
-            val data = (exercises.library(null) as? MfpResult.Success)?.value 
+            val data = (exercises.library(null) as? MfpResult.Success)?.value
                 ?: return@launch _state.update { it.copy(failed = it.vocabulary == null) }
             val vocabulary = data.catalog.vocabulary
             val source = copyOf?.let { id -> data.catalog.exercises.firstOrNull { it.id == id } }
