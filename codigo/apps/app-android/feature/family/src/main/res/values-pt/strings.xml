@@ -170,6 +170,10 @@
     <string name="adult_reauth_title">Confirme que é você</string>
     <string name="adult_reauth_body">Por segurança, entre de novo com a sua conta Google e repita a exclusão logo em seguida.</string>
     <string name="adult_reauth_confirm">Entrar de novo</string>
+    <string name="adult_reauth_password_body">Para excluir a conta, digite a sua senha atual.</string>
+    <string name="adult_reauth_with_google">Confirmar com o Google</string>
+    <string name="adult_reauth_deleting">Excluindo…</string>
+    <string name="adult_reauth_refused">Não deu para confirmar que é você, e a conta não foi excluída. Use a mesma conta deste perfil.</string>
     <string name="adult_delete_family_losing_access">Perdem o acesso: %1$s. Os convites pendentes deixam de funcionar.</string>
     <string name="adult_delete_family_pending_invites">Os convites pendentes deixam de funcionar.</string>
     <string name="adult_delete_family_deleted">São excluídos: %1$s, os convites e todos os dados da família.</string>
@@ -381,6 +385,13 @@
     <string name="about_faq_more">Não encontrou o que procurava?</string>
     <string name="about_faq_ask_assistant">Pergunte ao assistente</string>
     <string name="about_faq_contact">Escreva para support@my-family-pal.com</string>
+
+    <string name="password_show_password">Mostrar senha</string>
+    <string name="password_hide_password">Ocultar senha</string>
+    <string name="password_forgot">Esqueci minha senha</string>
+    <string name="password_too_many">Muitas tentativas. Espere alguns minutos e tente de novo.</string>
+    <string name="password_current_password">Senha atual</string>
+    <string name="password_current_wrong">Senha atual incorreta.</string>
 
     <string name="family_meta_adult_password">E-mail e senha · %1$s</string>
 </resources>

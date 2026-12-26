@@ -47,6 +47,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.myfamilypal.core.auth.PasswordConfirmation
 import com.myfamilypal.core.auth.SignInOutcome
 import com.myfamilypal.core.designsystem.components.MfpAvatar
 import com.myfamilypal.core.designsystem.components.MfpAvatarSize
@@ -59,6 +60,8 @@ import com.myfamilypal.core.designsystem.components.mfpCompactWindow
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpProgressBar
+import com.myfamilypal.core.designsystem.components.MfpPasswordDialog
+import com.myfamilypal.core.designsystem.components.MfpPasswordDialogTexts
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.MfpTopBar
 import com.myfamilypal.core.designsystem.theme.MfpTheme
@@ -258,7 +261,9 @@ fun ProfileRoute(viewModel: ProfileViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val error by viewModel.error.collectAsStateWithLifecycle()
+    val refused by viewModel.refused.collectAsStateWithLifecycle()
     val reauth by viewModel.needsReauth.collectAsStateWithLifecycle()
+    val passwordPrompt by viewModel.passwordPrompt.collectAsStateWithLifecycle()
     val navigator = LocalMfpNavigator.current
     var dialog by remember { mutableStateOf<String?>(null) }
     CollectNavigation(viewModel.navigation)
@@ -288,7 +293,7 @@ fun ProfileRoute(viewModel: ProfileViewModel = hiltViewModel()) {
                                     MfpAvatar(AccountRules.firstName(name), size = MfpAvatarSize.Large)
                                     Column(Modifier.weight(1f)) {
                                         Text(stringResource(R.string.common_you, name), style = MaterialTheme.typography.titleMedium)
-                                        Text(stringResource(R.string.profile_google_account), style = MaterialTheme.typography.bodyMedium, color = c.textSecondary)
+                                        Text(stringResource(if (viewModel.hasPassword) R.string.profile_password_account else R.string.profile_google_account), style = MaterialTheme.typography.bodyMedium, color = c.textSecondary)
                                     }
                                 }
                                 ProfileFacts(
@@ -301,6 +306,7 @@ fun ProfileRoute(viewModel: ProfileViewModel = hiltViewModel()) {
                                 )
                             }
                             if (error) MfpBanner(stringResource(R.string.profile_error), tone = MfpTone.Danger)
+                            if (refused) MfpBanner(stringResource(R.string.profile_reauth_refused), tone = MfpTone.Danger)
                             MfpButton(stringResource(R.string.profile_sign_out), { dialog = "signOut" }, Modifier.fillMaxWidth(), MfpButtonStyle.Outline)
                             // Preferências without a family: only Idioma and Unidades (Preferencias, IDF-P-25).
                             MfpListItem(stringResource(R.string.preferences_title), meta = stringResource(R.string.preferences_entry_meta_no_family), chevron = true, onClick = { navigator.navigate(MfpRoute.FamilyPreferences) })
@@ -342,8 +348,34 @@ fun ProfileRoute(viewModel: ProfileViewModel = hiltViewModel()) {
             title = stringResource(R.string.profile_reauth_title),
             body = stringResource(R.string.profile_reauth_body),
             confirm = stringResource(R.string.profile_reauth_confirm),
+            dismiss = stringResource(R.string.common_cancel),
             onConfirm = viewModel::reauthenticate,
             onDismiss = viewModel::dismissReauth,
+        )
+    }
+    passwordPrompt?.let { prompt ->
+        val uriHandler = LocalUriHandler.current
+        MfpPasswordDialog(
+            MfpPasswordDialogTexts(
+                title = stringResource(R.string.profile_reauth_title),
+                body = stringResource(R.string.profile_reauth_password_body),
+                label = stringResource(R.string.password_current_password),
+                show = stringResource(R.string.password_show_password),
+                hide = stringResource(R.string.password_hide_password),
+                forgot = stringResource(R.string.password_forgot),
+                google = if (prompt.withGoogleToo) stringResource(R.string.profile_reauth_with_google) else null,
+                cancel = stringResource(R.string.common_cancel),
+                confirm = stringResource(R.string.profile_delete_confirm),
+                busy = stringResource(R.string.profile_reauth_deleting),
+            ),
+            error = if (prompt.problem == PasswordConfirmation.Wrong) stringResource(R.string.password_current_wrong) else null,
+            locked = if (prompt.problem == PasswordConfirmation.TooManyAttempts) stringResource(R.string.password_too_many) else null,
+            busy = prompt.busy,
+            onEdit = viewModel::editPassword,
+            onSubmit = viewModel::deleteWithPassword,
+            onForgot = { uriHandler.openUri(viewModel.forgotPasswordUrl) },
+            onGoogle = viewModel::confirmWithGoogle,
+            onDismiss = viewModel::dismissPassword,
         )
     }
 }

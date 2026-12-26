@@ -412,9 +412,12 @@ fun MfpField(
     capitalization: KeyboardCapitalization? = null,
     /** Accessible name when the label alone does not say what the field is ("Marina" of "Arroz branco cru para Marina, em gramas"). */
     accessibleName: String? = null,
+    /** Accessible names of the eye of a password, "Mostrar senha" and "Ocultar senha" (RF-IDF-SENHA-003 C05); without them, no eye. */
+    reveal: Pair<String, String>? = null,
 ) {
     val c = MfpTheme.colors
     val dimmed = readOnly && !select
+    var revealed by remember { mutableStateOf(false) }
     val interaction = remember { MutableInteractionSource() }
     val focused by interaction.collectIsFocusedAsState()
     if (!readOnly && kind != MfpFieldKind.Search) MfpTrackTyped(value, focused)
@@ -456,7 +459,7 @@ fun MfpField(
             singleLine = singleLine,
             minLines = if (singleLine) 1 else 3,
             interactionSource = interaction,
-            visualTransformation = if (kind == MfpFieldKind.Password) PasswordVisualTransformation() else VisualTransformation.None,
+            visualTransformation = if (kind == MfpFieldKind.Password && !revealed) PasswordVisualTransformation() else VisualTransformation.None,
             keyboardOptions = when (kind) {
                 MfpFieldKind.Password -> KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false)
                 MfpFieldKind.Integer -> KeyboardOptions(keyboardType = KeyboardType.Number)
@@ -485,6 +488,9 @@ fun MfpField(
                 leadingIcon = leadingIcon?.let { { Icon(it, contentDescription = null, tint = c.textSecondary, modifier = Modifier.size(20.dp)) } },
                 trailingIcon = when {
                     trailing != null -> trailing
+                    reveal != null -> ({
+                        MfpIconButton(if (revealed) MfpGlyphs.EyeOff else MfpGlyphs.Eye, if (revealed) reveal.second else reveal.first, { revealed = !revealed }, enabled = enabled, quiet = true)
+                    })
                     // mfp-field__unit: 14 from the edge; the number ends 56 from it (padding-right 56).
                     // A fixed slot, so the number ends at the same place whatever the unit ("mm", "cm", "kg").
                     unit != null -> ({

@@ -1,6 +1,14 @@
 package com.myfamilypal.feature.family
 
+import com.myfamilypal.core.auth.PasswordConfirmation
+import com.myfamilypal.core.auth.Reauthentication
+import com.myfamilypal.core.auth.Session
 import com.myfamilypal.core.auth.SignInOutcome
+import com.myfamilypal.core.testing.FakeSessionProvider
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import com.myfamilypal.core.auth.TestSignIn
+import com.myfamilypal.feature.family.adapters.inbound.ReauthenticationRefused
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.MfpRoute
@@ -667,6 +675,64 @@ class FamilyAndMembersTest {
         vm.reauthenticate()
         advanceUntilIdle()
         assertIs<MfpError.Unknown>(vm.actionError.value)
+        assertEquals(0, w.session.signOuts)
+    }
+
+    private fun passwords(w: World, answer: PasswordConfirmation) = object : TestSignIn {
+        override val available = MutableStateFlow(true)
+        override suspend fun signIn(email: String, password: String) = SignInOutcome.Failed
+        override suspend fun confirm(password: String): PasswordConfirmation {
+            if (answer == PasswordConfirmation.Confirmed) w.state.recentSignIn = true
+            return answer
+        }
+    }
+
+    private fun TestScope.deletingWithPassword(answer: PasswordConfirmation): Pair<FakeSessionProvider, MemberViewModel> {
+        val w = World("u-marina")
+        w.state.recentSignIn = false
+        val session = FakeSessionProvider(Session("u-marina", null, null, email = "marina@example.test", hasPassword = true, hasGoogle = true))
+        val vm = MemberViewModel(w.useCases, session, w.data, Reauthentication(session, passwords(w, answer)))
+        vm.load("m-marina1")
+        advanceUntilIdle()
+        vm.deleteAccount()
+        advanceUntilIdle()
+        assertTrue(assertNotNull(vm.passwordPrompt.value).withGoogleToo)
+        assertFalse(vm.needsReauth.value)
+        vm.deleteWithPassword("a-senha")
+        advanceUntilIdle()
+        return session to vm
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-010) C05 com a senha atual certa a conta é excluída na hora (DIV-2194)`() = runTest(main.dispatcher) {
+        val (session, vm) = deletingWithPassword(PasswordConfirmation.Confirmed)
+        assertNull(vm.passwordPrompt.value)
+        assertNull(vm.actionError.value)
+        assertEquals(1, session.signOuts)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-010) C06 a senha atual errada fica na janela e nada é excluído (DIV-2194)`() = runTest(main.dispatcher) {
+        for (problem in listOf(PasswordConfirmation.Wrong, PasswordConfirmation.TooManyAttempts)) {
+            val (session, vm) = deletingWithPassword(problem)
+            assertEquals(problem, vm.passwordPrompt.value?.problem)
+            assertEquals(0, session.signOuts)
+            vm.confirmWithGoogle()
+            assertNull(vm.passwordPrompt.value)
+            assertTrue(vm.needsReauth.value)
+        }
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-010) C08 a recusa não se confunde com falta de conexão (DIV-2194)`() = runTest(main.dispatcher) {
+        assertEquals(ReauthenticationRefused, deletingWithPassword(PasswordConfirmation.Refused).second.actionError.value)
+        assertIs<MfpError.Network>(deletingWithPassword(PasswordConfirmation.Failed).second.actionError.value)
+        val w = World("u-marina")
+        w.session.nextSignIn = SignInOutcome.Refused
+        val vm = MemberViewModel(w.useCases, w.session, w.data)
+        vm.reauthenticate()
+        advanceUntilIdle()
+        assertEquals(ReauthenticationRefused, vm.actionError.value)
         assertEquals(0, w.session.signOuts)
     }
 

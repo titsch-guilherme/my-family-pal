@@ -25,6 +25,9 @@ data class AppConfig(
         require(!baseUrl.endsWith("/")) { "baseUrl must not end with '/': $baseUrl" }
     }
 
+    /** "Esqueci minha senha" of the web app of the same environment, while the app has no screen of its own (RF-IDF-SENHA-004). */
+    val forgotPasswordUrl: String get() = "$baseUrl/app/auth/forgot-password"
+
     /**
      * Public legal page of the same environment (RN-LND-LEGAL-006) in the app language: en-US without prefix
      * (`https://dev.my-family-pal.com/terms/`), pt-BR under `/pt-br/`. `anchor` without `#`, e.g. `dependents` (RN-LND-LEGAL-007).

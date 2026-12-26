@@ -4,6 +4,9 @@ import com.myfamilypal.core.config.AppConfig
 import com.myfamilypal.core.config.LegalPage
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.myfamilypal.core.auth.PasswordConfirmation
+import com.myfamilypal.core.auth.PasswordPrompt
+import com.myfamilypal.core.auth.Reauthentication
 import com.myfamilypal.core.auth.SessionProvider
 import com.myfamilypal.core.auth.NoTestSignIn
 import com.myfamilypal.core.auth.SignInOutcome
@@ -24,6 +27,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -70,6 +74,8 @@ class IntroViewModel @Inject constructor(
                 // Blocked: the shell shows the blocked screen in place of the app (RF-IDF-AUTH-012).
                 SignInOutcome.Cancelled, SignInOutcome.Blocked -> Unit
                 SignInOutcome.Failed, SignInOutcome.Restricted -> _outcome.value = result
+                // Only a reauthentication is refused; here it would be one more failure.
+                SignInOutcome.Refused -> _outcome.value = SignInOutcome.Failed
             }
         }
     }
@@ -202,9 +208,11 @@ class ProfileViewModel @Inject constructor(
     private val useCases: AccountUseCases,
     private val session: SessionProvider,
     private val stored: StoredFamily = StoredFamily.None,
+    private val reauthentication: Reauthentication = Reauthentication(session),
 ) : AccountBaseViewModel() {
     /** E-mail of the Google account (ID token), shown on the profile without family. */
     val email: String? get() = session.session.value?.email
+    val hasPassword: Boolean get() = session.session.value?.hasPassword == true
 
     sealed interface State {
         data object Loading : State
@@ -220,6 +228,13 @@ class ProfileViewModel @Inject constructor(
     val error: StateFlow<Boolean> = _error.asStateFlow()
     private val _needsReauth = MutableStateFlow(false)
     val needsReauth: StateFlow<Boolean> = _needsReauth.asStateFlow()
+    private val _refused = MutableStateFlow(false)
+    /** The reauthentication did not confirm who the person is: nothing was deleted (RF-IDF-AUTH-010 C08). */
+    val refused: StateFlow<Boolean> = _refused.asStateFlow()
+    private val _passwordPrompt = MutableStateFlow<PasswordPrompt?>(null)
+    /** The current password being asked before the account is deleted (RF-IDF-AUTH-010 C05); `null` when it is not. */
+    val passwordPrompt: StateFlow<PasswordPrompt?> = _passwordPrompt.asStateFlow()
+    val forgotPasswordUrl: String get() = reauthentication.forgotPasswordUrl
 
     init {
         refresh()
@@ -259,11 +274,12 @@ class ProfileViewModel @Inject constructor(
         viewModelScope.launch {
             _busy.value = true
             _error.value = false
+            _refused.value = false
             val r = useCases.deleteAccount()
             _busy.value = false
             when {
                 r is MfpResult.Success -> signOut()
-                (r as MfpResult.Failure).error.code == REAUTH -> _needsReauth.value = true
+                (r as MfpResult.Failure).error.code == REAUTH -> reauthentication.passwordPrompt().let { if (it != null) _passwordPrompt.value = it else _needsReauth.value = true }
                 else -> _error.value = true
             }
         }
@@ -272,9 +288,49 @@ class ProfileViewModel @Inject constructor(
     fun reauthenticate() {
         _needsReauth.value = false
         viewModelScope.launch {
-            // FL-IDF-AUTH-05 E1: also when the sign-in was with another account (DIV-2140).
-            if (session.reauthenticate() == SignInOutcome.Failed) _error.value = true
+            // FL-IDF-AUTH-05 E1: refused, or with another account (DIV-2140), is not the same as without a connection.
+            when (reauthentication.withGoogle()) {
+                SignInOutcome.Refused -> _refused.value = true
+                SignInOutcome.Failed -> _error.value = true
+                else -> Unit
+            }
         }
+    }
+
+    /** The right password deletes the account at once, without repeating the steps (RF-IDF-AUTH-010 C05). */
+    fun deleteWithPassword(password: String) {
+        val prompt = _passwordPrompt.value ?: return
+        if (prompt.busy) return
+        _passwordPrompt.value = prompt.copy(problem = null, busy = true)
+        viewModelScope.launch {
+            when (val answer = reauthentication.confirm(password)) {
+                PasswordConfirmation.Wrong, PasswordConfirmation.TooManyAttempts -> _passwordPrompt.value = prompt.copy(problem = answer)
+                PasswordConfirmation.Confirmed -> {
+                    val deleted = useCases.deleteAccount() is MfpResult.Success
+                    _passwordPrompt.value = null
+                    if (deleted) signOut() else _error.value = true
+                }
+                else -> {
+                    _passwordPrompt.value = null
+                    if (answer == PasswordConfirmation.Refused) _refused.value = true else _error.value = true
+                }
+            }
+        }
+    }
+
+    /** What was said about the last password is gone once it is edited. */
+    fun editPassword() {
+        _passwordPrompt.update { it?.copy(problem = null) }
+    }
+
+    fun dismissPassword() {
+        _passwordPrompt.value = null
+    }
+
+    /** RF-IDF-AUTH-010 C07: an account with both chooses Google instead. */
+    fun confirmWithGoogle() {
+        _passwordPrompt.value = null
+        _needsReauth.value = true
     }
 
     fun dismissReauth() {

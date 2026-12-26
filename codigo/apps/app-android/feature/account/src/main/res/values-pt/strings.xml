@@ -67,6 +67,10 @@
     <string name="profile_reauth_title">Confirme que é você</string>
     <string name="profile_reauth_body">Por segurança, entre de novo com a sua conta Google e repita a exclusão logo em seguida.</string>
     <string name="profile_reauth_confirm">Entrar de novo</string>
+    <string name="profile_reauth_password_body">Para excluir a conta, digite a sua senha atual.</string>
+    <string name="profile_reauth_with_google">Confirmar com o Google</string>
+    <string name="profile_reauth_deleting">Excluindo…</string>
+    <string name="profile_reauth_refused">Não deu para confirmar que é você, e a conta não foi excluída. Use a mesma conta deste perfil.</string>
     <string name="profile_error">Não foi possível concluir. Verifique a conexão e tente de novo.</string>
 
     <string name="adult_danger_zone">Zona de perigo</string>

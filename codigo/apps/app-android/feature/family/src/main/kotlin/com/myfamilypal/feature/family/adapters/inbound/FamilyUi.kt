@@ -298,6 +298,7 @@ internal const val DATA_PROGRESS_TAG = "mfp-data-progress"
 internal fun errorText(error: MfpError?): String? = when {
     error == null -> null
     error.code == FamilyUseCases.INVALID_NAME -> stringResource(R.string.common_name_invalid)
+    error == ReauthenticationRefused -> stringResource(R.string.adult_reauth_refused)
     else -> stringResource(R.string.common_network)
 }
 

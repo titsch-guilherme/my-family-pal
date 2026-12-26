@@ -170,6 +170,10 @@
     <string name="adult_reauth_title">Confirm it\'s you</string>
     <string name="adult_reauth_body">For security, sign in again with your Google account and repeat the deletion right after.</string>
     <string name="adult_reauth_confirm">Sign in again</string>
+    <string name="adult_reauth_password_body">To delete your account, enter your current password.</string>
+    <string name="adult_reauth_with_google">Confirm with Google</string>
+    <string name="adult_reauth_deleting">Deleting…</string>
+    <string name="adult_reauth_refused">We couldn\'t confirm it\'s you, so the account wasn\'t deleted. Use the same account as this profile.</string>
     <string name="adult_delete_family_losing_access">Losing access: %1$s. Pending invites stop working.</string>
     <string name="adult_delete_family_pending_invites">Pending invites stop working.</string>
     <string name="adult_delete_family_deleted">Deleted: %1$s, the invites and all of the family\'s data.</string>
@@ -381,6 +385,13 @@
     <string name="about_faq_more">Didn\'t find what you were looking for?</string>
     <string name="about_faq_ask_assistant">Ask the assistant</string>
     <string name="about_faq_contact">Email support@my-family-pal.com</string>
+
+    <string name="password_show_password">Show password</string>
+    <string name="password_hide_password">Hide password</string>
+    <string name="password_forgot">Forgot my password</string>
+    <string name="password_too_many">Too many attempts. Wait a few minutes and try again.</string>
+    <string name="password_current_password">Current password</string>
+    <string name="password_current_wrong">Incorrect current password.</string>
 
     <string name="family_meta_adult_password">E-mail and password · %1$s</string>
 </resources>

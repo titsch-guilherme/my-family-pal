@@ -67,6 +67,10 @@
     <string name="profile_reauth_title">Confirm it\'s you</string>
     <string name="profile_reauth_body">For security, sign in again with your Google account and repeat the deletion right after.</string>
     <string name="profile_reauth_confirm">Sign in again</string>
+    <string name="profile_reauth_password_body">To delete your account, enter your current password.</string>
+    <string name="profile_reauth_with_google">Confirm with Google</string>
+    <string name="profile_reauth_deleting">Deleting…</string>
+    <string name="profile_reauth_refused">We couldn\'t confirm it\'s you, so the account wasn\'t deleted. Use the same account as this profile.</string>
     <string name="profile_error">Couldn\'t finish. Check your connection and try again.</string>
 
     <string name="adult_danger_zone">Danger zone</string>

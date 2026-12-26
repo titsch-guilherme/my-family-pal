@@ -69,6 +69,8 @@ class CognitoSessionProvider(
             val description = query["error_description"].orEmpty()
             return when {
                 AccountBlockedException.isRefusal(description) -> refuseBlocked(reauthenticate)
+                // Cancelled at Google too: whoever was reauthenticating is told that nothing was deleted (RF-IDF-AUTH-010 C08).
+                reauthenticate -> SignInOutcome.Refused
                 description.contains("not invited", ignoreCase = true) -> SignInOutcome.Restricted
                 error == "access_denied" -> SignInOutcome.Cancelled
                 else -> SignInOutcome.Failed
@@ -83,7 +85,7 @@ class CognitoSessionProvider(
         }
         if (accepted) return SignInOutcome.Success
         response.refreshToken?.let { endpoint.revoke(it) }
-        return SignInOutcome.Failed
+        return SignInOutcome.Refused
     }
 
     /**
@@ -103,6 +105,24 @@ class CognitoSessionProvider(
             .getOrElse { return if (it is AccountBlockedException) refuseBlocked() else SignInOutcome.Failed } ?: return SignInOutcome.Failed
         mutex.withLock { apply(response, previousRefresh = null, viaApi = true) }
         return SignInOutcome.Success
+    }
+
+    /** RF-IDF-AUTH-010 C05 and C06: a refusal never ends the session, not even the one of a blocked account (DIV-2143). */
+    override suspend fun confirmPassword(password: String): PasswordConfirmation {
+        val api = passwords ?: return PasswordConfirmation.Failed
+        val email = state.value?.email ?: return PasswordConfirmation.Failed
+        val response = runCatching { api.signIn(email, password) }.getOrElse {
+            return when {
+                it is AccountBlockedException -> PasswordConfirmation.Refused
+                it is PasswordNotCheckedException && it.tooManyAttempts -> PasswordConfirmation.TooManyAttempts
+                else -> PasswordConfirmation.Failed
+            }
+        } ?: return PasswordConfirmation.Wrong
+        val accepted = mutex.withLock {
+            // Signed out while the answer was on its way: nothing to confirm any more.
+            (tokens != null && isCurrentAccount(response.accessToken)).also { if (it) apply(response, previousRefresh = null, viaApi = true) }
+        }
+        return if (accepted) PasswordConfirmation.Confirmed else PasswordConfirmation.Refused
     }
 
     override suspend fun accessToken(): String? = mutex.withLock {
@@ -132,12 +152,12 @@ class CognitoSessionProvider(
 
     /**
      * Blocked account at the sign-in. In a [reauthentication] the refusal does not say whose account is blocked, and it may
-     * be another one: it is a failure and the live session goes on (DIV-2143). If the block is of the current account, the
+     * be another one: it is refused and the live session goes on (DIV-2143). If the block is of the current account, the
      * next service request tells it ([block]).
      */
     private suspend fun refuseBlocked(reauthentication: Boolean = false): SignInOutcome {
         val refresh = mutex.withLock {
-            if (reauthentication && tokens != null) return SignInOutcome.Failed
+            if (reauthentication && tokens != null) return SignInOutcome.Refused
             tokens?.refreshToken.also { clear(blocked = true) }
         }
         refresh?.let { endpoint.revoke(it) }

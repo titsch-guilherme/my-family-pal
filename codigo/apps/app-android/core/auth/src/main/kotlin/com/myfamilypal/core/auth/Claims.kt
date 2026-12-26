@@ -1,6 +1,8 @@
 package com.myfamilypal.core.auth
 
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonObject
@@ -24,8 +26,25 @@ internal object Claims {
         val email = id?.text("email") ?: claims.text("email")
         val userId = claims.text("mfp:uid") ?: claims.text("sub") ?: error("token without sub")
         val membership = claims.text("mfp:memberships")?.split(' ')?.firstOrNull { it.contains(':') }
-        return Session(userId = userId, familyId = membership?.substringBefore(':'), role = membership?.substringAfter(':'), displayName = name, email = email)
+        // Cognito names an account created by a Google sign-in `Google_<id>`. Any other name is an account with a password,
+        // which keeps its name when Google is linked to it (RF-IDF-SENHA-008).
+        val hasPassword = id?.text("cognito:username")?.startsWith("google_", ignoreCase = true) == false
+        return Session(
+            userId = userId,
+            familyId = membership?.substringBefore(':'),
+            role = membership?.substringAfter(':'),
+            displayName = name,
+            email = email,
+            hasPassword = hasPassword,
+            hasGoogle = hasPassword && linkedToGoogle(id?.get("identities")),
+        )
     }
+
+    /** `identities` of the ID token: the external accounts linked to this one, as a list or as its JSON text. */
+    private fun linkedToGoogle(identities: JsonElement?): Boolean = runCatching {
+        val list = if (identities is JsonPrimitive) Json.parseToJsonElement(identities.content) else identities
+        (list as? JsonArray).orEmpty().any { ((it as? JsonObject)?.get("providerName") as? JsonPrimitive)?.content == "Google" }
+    }.getOrDefault(false)
 
     fun subject(accessToken: String): String? = of(accessToken).text("sub")
 

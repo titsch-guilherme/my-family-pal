@@ -1969,6 +1969,7 @@
       "en-US": "To delete your account, enter your current password.",
       "pt-BR": "Para excluir a conta, digite a sua senha atual.",
       "destinos": [
+        "android:account",
         "web:account"
       ]
     },
@@ -1976,6 +1977,7 @@
       "en-US": "Confirm with Google",
       "pt-BR": "Confirmar com o Google",
       "destinos": [
+        "android:account",
         "web:account"
       ]
     },
@@ -1983,6 +1985,7 @@
       "en-US": "Deleting…",
       "pt-BR": "Excluindo…",
       "destinos": [
+        "android:account",
         "web:account"
       ]
     },
@@ -1990,6 +1993,7 @@
       "en-US": "We couldn't confirm it's you, so the account wasn't deleted. Use the same account as this profile.",
       "pt-BR": "Não deu para confirmar que é você, e a conta não foi excluída. Use a mesma conta deste perfil.",
       "destinos": [
+        "android:account",
         "web:account"
       ]
     },
@@ -3495,6 +3499,7 @@
       "en-US": "To delete your account, enter your current password.",
       "pt-BR": "Para excluir a conta, digite a sua senha atual.",
       "destinos": [
+        "android:family",
         "web:family"
       ]
     },
@@ -3502,6 +3507,7 @@
       "en-US": "Confirm with Google",
       "pt-BR": "Confirmar com o Google",
       "destinos": [
+        "android:family",
         "web:family"
       ]
     },
@@ -3509,6 +3515,7 @@
       "en-US": "Deleting…",
       "pt-BR": "Excluindo…",
       "destinos": [
+        "android:family",
         "web:family"
       ]
     },
@@ -3516,6 +3523,7 @@
       "en-US": "We couldn't confirm it's you, so the account wasn't deleted. Use the same account as this profile.",
       "pt-BR": "Não deu para confirmar que é você, e a conta não foi excluída. Use a mesma conta deste perfil.",
       "destinos": [
+        "android:family",
         "web:family"
       ]
     },
@@ -23551,6 +23559,7 @@
       "pt-BR": "Mostrar senha",
       "destinos": [
         "android:account",
+        "android:family",
         "ios:account",
         "web:shell",
         "web:account",
@@ -23562,6 +23571,7 @@
       "pt-BR": "Ocultar senha",
       "destinos": [
         "android:account",
+        "android:family",
         "ios:account",
         "web:shell",
         "web:account",
@@ -23573,6 +23583,7 @@
       "pt-BR": "Esqueci minha senha",
       "destinos": [
         "android:account",
+        "android:family",
         "ios:account",
         "web:shell",
         "web:account",
@@ -23741,6 +23752,7 @@
       "pt-BR": "Muitas tentativas. Espere alguns minutos e tente de novo.",
       "destinos": [
         "android:account",
+        "android:family",
         "ios:account",
         "web:shell",
         "web:account",
@@ -23957,6 +23969,7 @@
       "pt-BR": "Senha atual",
       "destinos": [
         "android:account",
+        "android:family",
         "ios:account",
         "web:account",
         "web:family"
@@ -23967,6 +23980,7 @@
       "pt-BR": "Senha atual incorreta.",
       "destinos": [
         "android:account",
+        "android:family",
         "ios:account",
         "web:account",
         "web:family"

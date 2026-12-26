@@ -7,8 +7,18 @@ import kotlinx.coroutines.flow.StateFlow
 /**
  * `displayName` and `email`: `name` and `email` claims of the Google ID token (greeting of the entry screens before the account
  * exists, and the e-mail of the profile without family).
+ * `hasPassword`: the account has a password of its own, even when this session came from Google linked to it
+ * (RF-IDF-SENHA-007). `hasGoogle`: an account with a password that also signs in with Google (RF-IDF-SENHA-008).
  */
-data class Session(val userId: String, val familyId: String?, val role: String?, val displayName: String? = null, val email: String? = null)
+data class Session(
+    val userId: String,
+    val familyId: String?,
+    val role: String?,
+    val displayName: String? = null,
+    val email: String? = null,
+    val hasPassword: Boolean = false,
+    val hasGoogle: Boolean = false,
+)
 
 /**
  * Session port: what the rest of the app sees of authentication.
@@ -27,7 +37,8 @@ interface SessionProvider {
     /**
      * Signs in again even with a live session, so the new token carries a fresh `auth_time`: the reauthentication of
      * destructive actions such as deleting the account (RN-IDF-AUTH-010, cr01 IDF-002). Signing in with another account,
-     * or with a blocked one, is [SignInOutcome.Failed] and keeps the current session (DIV-2140, DIV-2143). Defaults to [signIn].
+     * with a blocked one, or refused by the provider, is [SignInOutcome.Refused] and keeps the current session (DIV-2140,
+     * DIV-2143); [SignInOutcome.Failed] is left for the network. Defaults to [signIn].
      */
     suspend fun reauthenticate(): SignInOutcome = signIn()
 
@@ -53,4 +64,6 @@ sealed interface SignInOutcome {
     data object Restricted : SignInOutcome
     /** Blocked account (RF-IDF-AUTH-012): no session is created and [SessionProvider.blocked] becomes `true`. */
     data object Blocked : SignInOutcome
+    /** Only of [SessionProvider.reauthenticate]: it did not confirm who is signed in, and the session goes on (RF-IDF-AUTH-010 C08). */
+    data object Refused : SignInOutcome
 }
