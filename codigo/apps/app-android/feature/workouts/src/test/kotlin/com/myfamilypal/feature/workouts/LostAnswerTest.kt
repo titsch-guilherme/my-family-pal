@@ -195,6 +195,22 @@ class LostAnswerTest {
     }
 
     @Test
+    fun `DIV-2171 uma recusa depois da resposta perdida nao tira o treino do plano que entrou`() = runTest(main.dispatcher) {
+        world.store.archive(GUILHERME)
+        world.answersLost = true
+        world.planUnread = true
+        assertIs<MfpResult.Failure>(firstOfPlan())
+        world.answersLost = false
+        world.planFailure = MfpError.Server(429)
+        assertIs<MfpResult.Failure>(firstOfPlan())
+        assertEquals(listOf(made().single().id), cycle(), "the plan that was made keeps its workout")
+        world.planFailure = null
+        world.planUnread = false
+        assertIs<MfpResult.Success<*>>(firstOfPlan())
+        assertEquals(listOf(made().single().id), cycle())
+    }
+
+    @Test
     fun `DIV-2171 o plano recusado leva o treino junto`() = runTest(main.dispatcher) {
         world.store.archive(GUILHERME)
         world.planFailure = MfpError.Validation(code = "invalid-plan-name")

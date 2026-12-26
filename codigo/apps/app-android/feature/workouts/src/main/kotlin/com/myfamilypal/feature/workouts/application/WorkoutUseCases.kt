@@ -289,8 +289,8 @@ class WorkoutUseCases(
         val defaults = workouts.trainingDefaults(memberId).orFail { return it }
         val workout = Workout(ids.newId(), memberId, name.trim(), chosen.map { Workouts.newExercise(ids.newId(), it, defaults) })
         checkSave(workout)?.let { return it }
-        val saved = withoutPlan(wish).orFail { return it }
-            ?: workouts.create(workout, placement.takeIf { planName == null }).orFail { return it }
+        val left = withoutPlan(wish).orFail { return it }
+        val saved = left ?: workouts.create(workout, placement.takeIf { planName == null }).orFail { return it }
         if (planName != null) {
             val plan = if (placement is PlanPlacement.Weekday) WorkoutPlan(ids.newId(), memberId, planName, PlanModel.Weekly, weekly = mapOf(placement.day to saved.id))
             else WorkoutPlan(ids.newId(), memberId, planName, PlanModel.Cycle, cycle = listOf(saved.id))
@@ -299,7 +299,8 @@ class WorkoutUseCases(
                 // The service may have made the plan although its answer was lost: without its only workout, that plan would
                 // stay with nothing but rests (DIV-2171). So the workout stays, and the next attempt uses it. A refused
                 // plan was not made: the workout goes away with it, or also waits when it cannot be deleted (DIV-2170).
-                leftWithoutPlan = if (planned.error.answerLost || workouts.delete(saved.id) is MfpResult.Failure) wish to saved else null
+                // One left by an earlier attempt always stays: this refusal (429, for instance) says nothing about that plan.
+                leftWithoutPlan = if (planned.error.answerLost || left != null || workouts.delete(saved.id) is MfpResult.Failure) wish to saved else null
                 return planned
             }
             leftWithoutPlan = null
