@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: "abrir as séries e o descanso de um exercício do treino"
+---
+# No treino aberto: rola até o exercício e abre "Editar séries e descanso". env: EXERCICIO (nome inteiro).
+- scrollUntilVisible:
+    element: "Ações de ${EXERCICIO}"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Ações de ${EXERCICIO}"
+- waitForAnimationToEnd
+- tapOn: "Editar séries e descanso.*"
+- extendedWaitUntil:
+    visible: "${EXERCICIO} · séries"
+    timeout: 15000
+- waitForAnimationToEnd

@@ -1,0 +1,30 @@
+appId: ${APP_ID}
+name: "entrar com uma conta nova e abrir Treinos"
+---
+# Conta de teste vazia: entra, aceita os termos, cria a família e abre Saúde, em Treinos vazio.
+# env: NOME (de quem usa o app). A conta fica em output.conta. A jornada precisa da limpeza no onFlowComplete.
+- runScript:
+    file: ../scripts/pre-voo.js
+    env:
+      NOME: ${NOME}
+- runFlow: abrir-app.yaml
+- runFlow:
+    file: entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Saúde"
+    timeout: 30000
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000

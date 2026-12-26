@@ -1,0 +1,94 @@
+appId: ${APP_ID}
+name: "[RF-SAU-EXERCICIO-001] 32 busca de exercício em inglês"
+tags:
+  - 03-saude-e-exercicios
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 32 — Busca de exercício com o app em inglês (módulo 03). Caixa preta contra dev (ADR-0066): uma conta de teste
+# vazia vê a remada curvada na biblioteca em português, troca o app para inglês e acha o mesmo exercício por "row".
+# Nada é simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-SAU-EXERCICIO-001 · C03 Busca no idioma do app
+
+- runFlow:
+    file: ../../subflows/conta-em-treinos.yaml
+    env:
+      NOME: "Ana Teste"
+- tapOn: "Biblioteca de exercícios"
+- extendedWaitUntil:
+    visible: "Buscar por nome"
+    timeout: 20000
+- tapOn: "Buscar por nome"
+- inputText: "remada curvada"
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Remada curvada com barra"
+    timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 20000
+
+# Idioma: English (US), em Preferências, no próprio perfil. A tela muda na hora, com a folha aberta.
+- runFlow:
+    file: ../../subflows/abrir-proprio-perfil.yaml
+    env:
+      NOME: "Ana Teste"
+- scrollUntilVisible:
+    element: "Preferências"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Preferências"
+- extendedWaitUntil:
+    visible: "Idioma do sistema.*"
+    timeout: 20000
+- waitForAnimationToEnd
+- tapOn: "Idioma"
+- waitForAnimationToEnd
+- tapOn: "English \\(US\\)"
+- extendedWaitUntil:
+    visible: "System language"
+    timeout: 20000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Preferences"
+    timeout: 10000
+- waitForAnimationToEnd
+- runFlow: ../../subflows/voltar.yaml
+- waitForAnimationToEnd
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Health"
+    timeout: 20000
+- waitForAnimationToEnd
+- tapOn: "Health"
+
+# "row" acha a mesma remada, com o nome em inglês, e não mostra o nome em português (EXERCICIO-001 C03).
+- extendedWaitUntil:
+    visible: "Exercise library"
+    timeout: 30000
+- tapOn: "Exercise library"
+- extendedWaitUntil:
+    visible: "Search by name"
+    timeout: 20000
+- tapOn: "Search by name"
+- inputText: "row"
+- hideKeyboard
+- extendedWaitUntil:
+    notVisible: ".*[Bb]ench press.*"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: ".* [Rr]ow.*"
+    timeout: 20000
+- assertNotVisible: "Remada.*"
+- takeScreenshot: ${PLAT}-e2e-03-32-busca-em-ingles
+- tapOn: "row"
+- eraseText: 10
+- inputText: "bent-over row"
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Barbell bent-over row"
+    timeout: 20000

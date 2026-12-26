@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+name: "abrir um treino pela visão geral"
+---
+# Termina no detalhe do treino, com "Iniciar este treino". Se o detalhe já estiver na tela, não toca em nada.
+# env: CARTAO (regex de um texto do cartão do treino na lista).
+- extendedWaitUntil:
+    visible: "${CARTAO}|Iniciar este treino"
+    timeout: 30000
+# O toque com a lista ainda se acomodando pode se perder: toca de novo enquanto a lista estiver na tela.
+- waitForAnimationToEnd
+- repeat:
+    times: 3
+    while:
+      visible: "Adicionar treino"
+    commands:
+      - tapOn: ${CARTAO}
+      - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Iniciar este treino"
+    timeout: 30000

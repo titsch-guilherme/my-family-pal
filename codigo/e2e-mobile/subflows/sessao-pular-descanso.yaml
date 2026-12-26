@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+name: "pular o descanso"
+---
+- extendedWaitUntil:
+    visible: "Pular descanso"
+    timeout: 10000
+- tapOn: "Pular descanso"
+- extendedWaitUntil:
+    notVisible: "Pular descanso"
+    timeout: 5000
