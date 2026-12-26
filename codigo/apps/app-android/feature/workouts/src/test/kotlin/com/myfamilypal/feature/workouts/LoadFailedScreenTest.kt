@@ -41,22 +41,22 @@ class LoadFailedScreenTest {
     fun `(RF-SAU-TREINO-001) C01 Treinos sem leitura, tentar de novo`() = triesAgain("Empurrar 1", "Puxar 1") { x.plan() }
 
     @Test
-    fun `(RF-SAU-TREINO-018) C01 Planos de treino sem leitura, tentar de novo`() = triesAgain("Planos de treino") { x.open(MfpRoute.WorkoutPlans(GUILHERME)) }
+    fun `(RN-APP-DADOS-007) Planos de treino sem leitura, tentar de novo`() = triesAgain("Planos de treino") { x.open(MfpRoute.WorkoutPlans(GUILHERME)) }
 
     @Test
-    fun `(RF-SAU-TREINO-004) C01 Editar treino sem leitura, tentar de novo`() = triesAgain("Salvar") { x.open(MfpRoute.WorkoutEdit(PULL1)) }
+    fun `(RN-APP-DADOS-007) Editar treino sem leitura, tentar de novo`() = triesAgain("Salvar") { x.open(MfpRoute.WorkoutEdit(PULL1)) }
 
     @Test
-    fun `(RF-SAU-EXERCICIO-001) C01 Biblioteca sem leitura, tentar de novo`() = triesAgain("Pullover com halter") { x.open(MfpRoute.ExerciseLibrary(memberId = GUILHERME)) }
+    fun `(RN-APP-DADOS-007) Biblioteca sem leitura, tentar de novo`() = triesAgain("Pullover com halter") { x.open(MfpRoute.ExerciseLibrary(memberId = GUILHERME)) }
 
     @Test
-    fun `(RF-SAU-EXERCICIO-002) C01 Exercicio sem leitura, tentar de novo`() = triesAgain("Adicionar ao treino") { x.detail(PULLOVER, GUILHERME) }
+    fun `(RN-APP-DADOS-007) Exercicio sem leitura, tentar de novo`() = triesAgain("Adicionar ao treino") { x.detail(PULLOVER, GUILHERME) }
 
     @Test
-    fun `(RF-SAU-EXERCICIO-005) C01 Historico sem leitura, tentar de novo`() = triesAgain { x.history(PULLOVER, GUILHERME) }
+    fun `(RN-APP-DADOS-007) Historico sem leitura, tentar de novo`() = triesAgain { x.history(PULLOVER, GUILHERME) }
 
     @Test
-    fun `(RF-SAU-EXERCICIO-003) C01 Criar exercicio sem leitura, tentar de novo`() = triesAgain("Como registrar") { x.open(MfpRoute.ExerciseCreate(name = "Prancha")) }
+    fun `(RN-APP-DADOS-007) Criar exercicio sem leitura, tentar de novo`() = triesAgain("Como registrar") { x.open(MfpRoute.ExerciseCreate(name = "Prancha")) }
 
     private companion object {
         const val ERROR = "Não foi possível carregar. Tente de novo em instantes."
