@@ -1,8 +1,8 @@
 {
   "modulo": "02-alimentacao",
   "titulo": "02-alimentacao",
-  "gerado_em": "2026-12-26T19:25:02",
-  "sha": "27349f5e3",
+  "gerado_em": "2026-12-26T21:15:58",
+  "sha": "7d9915b42",
   "rfs": [
     {
       "id": "RF-ALI-ALIMENTO-001",
@@ -69022,6 +69022,16 @@
       "testes": {
         "app-android": [
           {
+            "nome": "[RF-ALI-COMPRAS-001][RF-ALI-COMPRAS-002][RF-ALI-COMPRAS-003][RF-ALI-COMPRAS-004][RF-ALI-COMPRAS-005][RF-ALI-COMPRAS-006][RF-ALI-COMPRAS-007] 20 lista de compras",
+            "classe": "[RF-ALI-COMPRAS-001][RF-ALI-COMPRAS-002][RF-ALI-COMPRAS-003][RF-ALI-COMPRAS-004][RF-ALI-COMPRAS-005][RF-ALI-COMPRAS-006][RF-ALI-COMPRAS-007] 20 lista de compras",
+            "status": "passou",
+            "tempo": "932.051",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7d9915b42d",
+            "sha_publicado": ""
+          },
+          {
             "nome": "(RF-ALI-COMPRAS-001) quem saiu da família não vê mais a lista dela - a cópia do aparelho é apagada",
             "classe": "com.myfamilypal.feature.menu.RfAliCompras001Test",
             "status": "passou",
@@ -69860,7 +69870,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "29 teste(s) passaram; sem resultado de: servico-alimentacao, iOS"
+          "detalhe": "30 teste(s) passaram; sem resultado de: servico-alimentacao, iOS"
         },
         {
           "chave": "visual",
@@ -69878,7 +69888,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "16/28 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "20/28 caso × componente com teste na camada; faltam: C01 E2E × ios, C01 E2E × web, C02 E2E × ios, C02 E2E × web, C03 E2E × ios, C03 E2E × web, C04 E2E × ios, C04 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -69887,14 +69897,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Abrir a lista pelo Cardápio",
-          "motivo": "jornada `20-lista-de-compras` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Abrir a lista pelo Cardápio",
@@ -69911,14 +69913,6 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "A mesma lista para todos",
-          "motivo": "jornada `20-lista-de-compras` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "A mesma lista para todos",
@@ -69935,14 +69929,6 @@
         {
           "caso": "C03",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Lista vazia",
-          "motivo": "jornada `20-lista-de-compras` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Lista vazia",
@@ -69955,14 +69941,6 @@
           "componente": "web-app",
           "titulo": "Lista vazia",
           "motivo": "jornada `14-lista-de-compras` sem resultado contra dev"
-        },
-        {
-          "caso": "C04",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Dependente com conta usa a lista",
-          "motivo": "jornada `20-lista-de-compras` sem resultado contra dev"
         },
         {
           "caso": "C04",
@@ -70003,7 +69981,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -70029,7 +70007,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -70063,7 +70041,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -70089,7 +70067,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -70270,6 +70248,16 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
+          {
+            "nome": "[RF-ALI-COMPRAS-001][RF-ALI-COMPRAS-002][RF-ALI-COMPRAS-003][RF-ALI-COMPRAS-004][RF-ALI-COMPRAS-005][RF-ALI-COMPRAS-006][RF-ALI-COMPRAS-007] 20 lista de compras",
+            "classe": "[RF-ALI-COMPRAS-001][RF-ALI-COMPRAS-002][RF-ALI-COMPRAS-003][RF-ALI-COMPRAS-004][RF-ALI-COMPRAS-005][RF-ALI-COMPRAS-006][RF-ALI-COMPRAS-007] 20 lista de compras",
+            "status": "passou",
+            "tempo": "932.051",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7d9915b42d",
+            "sha_publicado": ""
+          },
           {
             "nome": "(RF-ALI-COMPRAS-002) C06 Unidade configurada no app - em oz e fl oz, e a medida própria do alimento não muda",
             "classe": "com.myfamilypal.feature.menu.RfAliCompras002Test",
@@ -70828,7 +70816,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "12 teste(s) passaram; sem resultado de: servico-alimentacao, iOS"
+          "detalhe": "13 teste(s) passaram; sem resultado de: servico-alimentacao, iOS"
         },
         {
           "chave": "visual",
@@ -70846,7 +70834,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "11/23 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "15/23 caso × componente com teste na camada; faltam: C01 E2E × ios, C01 E2E × web, C02 E2E × ios, C02 E2E × web, C03 E2E × ios, C03 E2E × web, C06 E2E × ios, C06 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -70855,14 +70843,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Aprovar o cardápio preenche a lista",
-          "motivo": "jornada `20-lista-de-compras` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Aprovar o cardápio preenche a lista",
@@ -70879,14 +70859,6 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Rascunho não mexe na lista",
-          "motivo": "jornada `20-lista-de-compras` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Rascunho não mexe na lista",
@@ -70903,14 +70875,6 @@
         {
           "caso": "C03",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "O mesmo alimento em duas receitas",
-          "motivo": "jornada `20-lista-de-compras` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "O mesmo alimento em duas receitas",
@@ -70923,14 +70887,6 @@
           "componente": "web-app",
           "titulo": "O mesmo alimento em duas receitas",
           "motivo": "jornada `14-lista-de-compras` sem resultado contra dev"
-        },
-        {
-          "caso": "C06",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Unidade configurada no app",
-          "motivo": "jornada `20-lista-de-compras` sem resultado contra dev"
         },
         {
           "caso": "C06",
@@ -70977,7 +70933,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -71003,7 +70959,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -71029,7 +70985,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -71087,7 +71043,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -71215,6 +71171,16 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
+          {
+            "nome": "[RF-ALI-COMPRAS-001][RF-ALI-COMPRAS-002][RF-ALI-COMPRAS-003][RF-ALI-COMPRAS-004][RF-ALI-COMPRAS-005][RF-ALI-COMPRAS-006][RF-ALI-COMPRAS-007] 20 lista de compras",
+            "classe": "[RF-ALI-COMPRAS-001][RF-ALI-COMPRAS-002][RF-ALI-COMPRAS-003][RF-ALI-COMPRAS-004][RF-ALI-COMPRAS-005][RF-ALI-COMPRAS-006][RF-ALI-COMPRAS-007] 20 lista de compras",
+            "status": "passou",
+            "tempo": "932.051",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7d9915b42d",
+            "sha_publicado": ""
+          },
           {
             "nome": "(RF-ALI-COMPRAS-003) C01 Tirar uma refeição do cardápio - ao voltar para o app, Peito de frango passa a 440 g no mesmo lugar",
             "classe": "com.myfamilypal.feature.menu.RfAliCompras003Test",
@@ -71596,7 +71562,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "2 teste(s) passaram; sem resultado de: servico-alimentacao, iOS"
+          "detalhe": "3 teste(s) passaram; sem resultado de: servico-alimentacao, iOS"
         },
         {
           "chave": "visual",
@@ -71614,7 +71580,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "6/18 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C04 E2E × and, C04 E2E × ios…"
+          "detalhe": "10/18 caso × componente com teste na camada; faltam: C01 E2E × ios, C01 E2E × web, C02 E2E × ios, C02 E2E × web, C04 E2E × ios, C04 E2E × web, C05 E2E × ios, C05 E2E × web"
         }
       ],
       "sem_linha": [],
@@ -71623,14 +71589,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Tirar uma refeição do cardápio",
-          "motivo": "jornada `20-lista-de-compras` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Tirar uma refeição do cardápio",
@@ -71647,14 +71605,6 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Precisa de mais depois de comprado",
-          "motivo": "jornada `20-lista-de-compras` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Precisa de mais depois de comprado",
@@ -71671,14 +71621,6 @@
         {
           "caso": "C04",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Item removido não volta na mesma semana",
-          "motivo": "jornada `20-lista-de-compras` sem resultado contra dev"
-        },
-        {
-          "caso": "C04",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Item removido não volta na mesma semana",
@@ -71691,14 +71633,6 @@
           "componente": "web-app",
           "titulo": "Item removido não volta na mesma semana",
           "motivo": "jornada `14-lista-de-compras` sem resultado contra dev"
-        },
-        {
-          "caso": "C05",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Gerar o cardápio de novo",
-          "motivo": "jornada `20-lista-de-compras` sem resultado contra dev"
         },
         {
           "caso": "C05",
@@ -71731,7 +71665,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -71757,7 +71691,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -71795,7 +71729,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -71821,7 +71755,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -71961,6 +71895,16 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
+          {
+            "nome": "[RF-ALI-COMPRAS-001][RF-ALI-COMPRAS-002][RF-ALI-COMPRAS-003][RF-ALI-COMPRAS-004][RF-ALI-COMPRAS-005][RF-ALI-COMPRAS-006][RF-ALI-COMPRAS-007] 20 lista de compras",
+            "classe": "[RF-ALI-COMPRAS-001][RF-ALI-COMPRAS-002][RF-ALI-COMPRAS-003][RF-ALI-COMPRAS-004][RF-ALI-COMPRAS-005][RF-ALI-COMPRAS-006][RF-ALI-COMPRAS-007] 20 lista de compras",
+            "status": "passou",
+            "tempo": "932.051",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7d9915b42d",
+            "sha_publicado": ""
+          },
           {
             "nome": "(RF-ALI-COMPRAS-004) C03 O item novo recusado enquanto é editado some, e só a recusa dele é explicada",
             "classe": "com.myfamilypal.feature.menu.RfAliCompras004Test",
@@ -72877,7 +72821,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "39 teste(s) passaram; sem resultado de: servico-alimentacao, iOS"
+          "detalhe": "40 teste(s) passaram; sem resultado de: servico-alimentacao, iOS"
         },
         {
           "chave": "visual",
@@ -72895,7 +72839,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "19/34 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "24/34 caso × componente com teste na camada; faltam: C01 E2E × ios, C01 E2E × web, C02 E2E × ios, C02 E2E × web, C03 E2E × ios, C03 E2E × web, C04 E2E × ios, C04 E2E × web…"
         }
       ],
       "sem_linha": [],
@@ -72904,14 +72848,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Adicionar vários itens seguidos",
-          "motivo": "jornada `20-lista-de-compras` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Adicionar vários itens seguidos",
@@ -72928,14 +72864,6 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Texto vazio",
-          "motivo": "jornada `20-lista-de-compras` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Texto vazio",
@@ -72952,14 +72880,6 @@
         {
           "caso": "C03",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Editar um item escrito",
-          "motivo": "jornada `20-lista-de-compras` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Editar um item escrito",
@@ -72976,14 +72896,6 @@
         {
           "caso": "C04",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Editar um item do cardápio",
-          "motivo": "jornada `20-lista-de-compras` sem resultado contra dev"
-        },
-        {
-          "caso": "C04",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Editar um item do cardápio",
@@ -72996,14 +72908,6 @@
           "componente": "web-app",
           "titulo": "Editar um item do cardápio",
           "motivo": "jornada `14-lista-de-compras` sem resultado contra dev"
-        },
-        {
-          "caso": "C05",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Remover e desfazer",
-          "motivo": "jornada `20-lista-de-compras` sem resultado contra dev"
         },
         {
           "caso": "C05",
@@ -73050,7 +72954,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -73084,7 +72988,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -73124,7 +73028,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -73150,7 +73054,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -73184,7 +73088,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -73330,6 +73234,16 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
+          {
+            "nome": "[RF-ALI-COMPRAS-001][RF-ALI-COMPRAS-002][RF-ALI-COMPRAS-003][RF-ALI-COMPRAS-004][RF-ALI-COMPRAS-005][RF-ALI-COMPRAS-006][RF-ALI-COMPRAS-007] 20 lista de compras",
+            "classe": "[RF-ALI-COMPRAS-001][RF-ALI-COMPRAS-002][RF-ALI-COMPRAS-003][RF-ALI-COMPRAS-004][RF-ALI-COMPRAS-005][RF-ALI-COMPRAS-006][RF-ALI-COMPRAS-007] 20 lista de compras",
+            "status": "passou",
+            "tempo": "932.051",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7d9915b42d",
+            "sha_publicado": ""
+          },
           {
             "nome": "(RF-ALI-COMPRAS-005) o item que outra pessoa já tirou - avisa e a lista volta a ser a do serviço",
             "classe": "com.myfamilypal.feature.menu.RfAliCompras005Test",
@@ -73836,7 +73750,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "17 teste(s) passaram; sem resultado de: servico-alimentacao, iOS"
+          "detalhe": "18 teste(s) passaram; sem resultado de: servico-alimentacao, iOS"
         },
         {
           "chave": "visual",
@@ -73854,7 +73768,7 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "6/18 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web, C03 E2E × and, C03 E2E × ios…"
+          "detalhe": "9/18 caso × componente com teste na camada; faltam: C01 E2E × ios, C01 E2E × web, C02 E2E × ios, C02 E2E × web, C03 E2E × ios, C03 E2E × web, C04 E2E × and, C04 E2E × ios…"
         }
       ],
       "sem_linha": [],
@@ -73863,14 +73777,6 @@
         {
           "caso": "C01",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Marcar um item",
-          "motivo": "jornada `20-lista-de-compras` sem resultado contra dev"
-        },
-        {
-          "caso": "C01",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Marcar um item",
@@ -73887,14 +73793,6 @@
         {
           "caso": "C02",
           "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Ver os comprados",
-          "motivo": "jornada `20-lista-de-compras` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
           "abrev": "ios",
           "componente": "app-ios",
           "titulo": "Ver os comprados",
@@ -73907,14 +73805,6 @@
           "componente": "web-app",
           "titulo": "Ver os comprados",
           "motivo": "jornada `14-lista-de-compras` sem resultado contra dev"
-        },
-        {
-          "caso": "C03",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Desmarcar",
-          "motivo": "jornada `20-lista-de-compras` sem resultado contra dev"
         },
         {
           "caso": "C03",
@@ -73971,7 +73861,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -74005,7 +73895,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -74031,7 +73921,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -74185,6 +74075,16 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
+          {
+            "nome": "[RF-ALI-COMPRAS-001][RF-ALI-COMPRAS-002][RF-ALI-COMPRAS-003][RF-ALI-COMPRAS-004][RF-ALI-COMPRAS-005][RF-ALI-COMPRAS-006][RF-ALI-COMPRAS-007] 20 lista de compras",
+            "classe": "[RF-ALI-COMPRAS-001][RF-ALI-COMPRAS-002][RF-ALI-COMPRAS-003][RF-ALI-COMPRAS-004][RF-ALI-COMPRAS-005][RF-ALI-COMPRAS-006][RF-ALI-COMPRAS-007] 20 lista de compras",
+            "status": "passou",
+            "tempo": "932.051",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7d9915b42d",
+            "sha_publicado": ""
+          },
           {
             "nome": "(RF-ALI-COMPRAS-006) C01 Arrastar um item - Cebola vai da terceira linha ao topo, sem abrir Mover",
             "classe": "com.myfamilypal.feature.menu.RfAliCompras006Test",
@@ -74549,7 +74449,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "15 teste(s) passaram; sem resultado de: servico-alimentacao, iOS"
+          "detalhe": "16 teste(s) passaram; sem resultado de: servico-alimentacao, iOS"
         },
         {
           "chave": "visual",
@@ -74567,20 +74467,12 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "4/10 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web, C02 E2E × and, C02 E2E × ios, C02 E2E × web"
+          "detalhe": "6/10 caso × componente com teste na camada; faltam: C01 E2E × ios, C01 E2E × web, C02 E2E × ios, C02 E2E × web"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Arrastar um item",
-          "motivo": "jornada `20-lista-de-compras` sem resultado contra dev"
-        },
         {
           "caso": "C01",
           "camada": "e2e",
@@ -74596,14 +74488,6 @@
           "componente": "web-app",
           "titulo": "Arrastar um item",
           "motivo": "jornada `14-lista-de-compras` sem resultado contra dev"
-        },
-        {
-          "caso": "C02",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Mover sem arrastar",
-          "motivo": "jornada `20-lista-de-compras` sem resultado contra dev"
         },
         {
           "caso": "C02",
@@ -74636,7 +74520,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -74670,7 +74554,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -74790,6 +74674,16 @@
       "avisos_registro": [],
       "testes": {
         "app-android": [
+          {
+            "nome": "[RF-ALI-COMPRAS-001][RF-ALI-COMPRAS-002][RF-ALI-COMPRAS-003][RF-ALI-COMPRAS-004][RF-ALI-COMPRAS-005][RF-ALI-COMPRAS-006][RF-ALI-COMPRAS-007] 20 lista de compras",
+            "classe": "[RF-ALI-COMPRAS-001][RF-ALI-COMPRAS-002][RF-ALI-COMPRAS-003][RF-ALI-COMPRAS-004][RF-ALI-COMPRAS-005][RF-ALI-COMPRAS-006][RF-ALI-COMPRAS-007] 20 lista de compras",
+            "status": "passou",
+            "tempo": "932.051",
+            "criterios": [],
+            "suite": "e2e",
+            "sha": "7d9915b42d",
+            "sha_publicado": ""
+          },
           {
             "nome": "(RF-ALI-COMPRAS-007) C01 Limpar e desfazer - os 4 somem e Desfazer os devolve",
             "classe": "com.myfamilypal.feature.menu.RfAliCompras007Test",
@@ -75151,7 +75045,7 @@
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
           "status": "aviso",
-          "detalhe": "8 teste(s) passaram; sem resultado de: servico-alimentacao, iOS"
+          "detalhe": "9 teste(s) passaram; sem resultado de: servico-alimentacao, iOS"
         },
         {
           "chave": "visual",
@@ -75169,20 +75063,12 @@
           "chave": "casos",
           "rotulo": "Cada caso de teste com teste na camada declarada (unitário, mockado, screenshot, E2E)",
           "status": "aviso",
-          "detalhe": "6/9 caso × componente com teste na camada; faltam: C01 E2E × and, C01 E2E × ios, C01 E2E × web"
+          "detalhe": "7/9 caso × componente com teste na camada; faltam: C01 E2E × ios, C01 E2E × web"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
       "casos_faltas": [
-        {
-          "caso": "C01",
-          "camada": "e2e",
-          "abrev": "and",
-          "componente": "app-android",
-          "titulo": "Limpar e desfazer",
-          "motivo": "jornada `20-lista-de-compras` sem resultado contra dev"
-        },
         {
           "caso": "C01",
           "camada": "e2e",
@@ -75228,7 +75114,7 @@
             "e2e": [
               [
                 "and",
-                false
+                true
               ],
               [
                 "ios",
@@ -76325,6 +76211,20 @@
     }
   },
   "suites": [
+    {
+      "componente": "app-android",
+      "nome": "e2e",
+      "arquivo": "06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/testes/app-android__e2e.xml",
+      "passou": 1,
+      "falhou": 0,
+      "pulou": 0,
+      "total": 1,
+      "sha": "7d9915b42d",
+      "data": "2026-12-26T16:14:49",
+      "comando": "sh scripts/rodar.sh and 02-alimentacao/20-lista-de-compras.yaml",
+      "codigo_saida": 0,
+      "maquina": "Darwin"
+    },
     {
       "componente": "app-android",
       "nome": "unit-jvm",
@@ -184625,43 +184525,43 @@
       "id": "02/catalogo-de-alimentos",
       "completos": 0,
       "total": 22,
-      "faltam": 739
+      "faltam": 738
     },
     {
       "id": "02/catalogo-de-receitas",
       "completos": 0,
       "total": 12,
-      "faltam": 219
+      "faltam": 218
     },
     {
       "id": "02/macros-por-membro",
       "completos": 0,
       "total": 13,
-      "faltam": 212
+      "faltam": 211
     },
     {
       "id": "02/preferencias-e-restricoes",
       "completos": 0,
       "total": 6,
-      "faltam": 213
+      "faltam": 212
     },
     {
       "id": "02/diario-alimentar",
       "completos": 0,
       "total": 17,
-      "faltam": 406
+      "faltam": 405
     },
     {
       "id": "02/cardapio-semanal",
       "completos": 0,
       "total": 13,
-      "faltam": 270
+      "faltam": 269
     },
     {
       "id": "02/lista-de-compras",
       "completos": 0,
       "total": 8,
-      "faltam": 149
+      "faltam": 125
     }
   ]
 }
