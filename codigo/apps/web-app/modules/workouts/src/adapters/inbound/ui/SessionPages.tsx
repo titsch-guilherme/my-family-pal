@@ -683,7 +683,7 @@ function ActiveSessionView({ household, member, session, setSession, open, onSta
                   <Chip mode="action" icon={<Icon d={ICON.note} />} disabled={!started} onClick={() => setOverlay({ kind: 'note' })}>
                     {t.health.note}
                   </Chip>
-                  {started ? (
+                  {started && !ex.replaced ? (
                     <Chip mode="action" icon={<Icon d={ICON.skip} />} onClick={skip}>
                       {t.session.skipExercise}
                     </Chip>

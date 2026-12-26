@@ -90,10 +90,11 @@ describe('RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios dur
     expect(screen.getByRole('button', { name: 'Exercício 4 de 8: Pullover com halter (feito)' })).toBeTruthy();
     await waitFor(() => expect(sessionOf(fake).exercises[4]).toMatchObject({ exerciseName: 'Supino inclinado com halteres', sets: [{ reps: 9, loadKg: 22 }, { reps: 9, loadKg: 22 }], swappedFrom: { exerciseName: 'Pullover com halter' } }));
     expect(sessionOf(fake).exercises[3]).toMatchObject({ exerciseName: 'Pullover com halter', sets: done, replaced: true });
-    // On the exercise swapped there is nothing left to add or swap.
+    // On the exercise swapped there is nothing left to add, skip or swap.
     await click('Exercício 4 de 8: Pullover com halter (feito)');
     expect(await heading('Pullover com halter')).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Adicionar série' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Pular exercício' })).toBeNull();
     await click('Mais ações do exercício');
     expect(await screen.findByRole('button', { name: /Adicionar exercício depois deste/ })).toBeTruthy();
     expect(screen.queryByRole('button', { name: /Trocar só hoje/ })).toBeNull();
