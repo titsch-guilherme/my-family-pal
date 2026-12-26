@@ -98,7 +98,7 @@ fun MfpButton(
     // mfp-button reserves (transparent when not drawn; CSS border-box). A Compose border takes no room.
     val padding = PaddingValues(horizontal = (if (style == MfpButtonStyle.Text) 16.dp else size.paddingX) + 1.5.dp)
     val disabledColors: @Composable (ButtonColors) -> ButtonColors = { it.copy(disabledContainerColor = c.bgSubtle, disabledContentColor = c.textDisabled) }
-    val dashed = if (disabled && style != MfpButtonStyle.Text) Modifier.dashedPill(c.borderStrong) else Modifier
+    val dashed = if (disabled && !(style == MfpButtonStyle.Text && onBrand)) Modifier.dashedPill(c.borderStrong) else Modifier
     when (style) {
         MfpButtonStyle.Primary -> Button(
             action, m.then(dashed), enabled, shape = MfpButtonShape, contentPadding = padding,
@@ -124,8 +124,12 @@ fun MfpButton(
             ),
         ) { content() }
         MfpButtonStyle.Text -> TextButton(
-            action, m, enabled, shape = MfpButtonShape, contentPadding = padding,
-            colors = ButtonDefaults.textButtonColors(contentColor = if (onBrand) c.textOnBrand else c.actionSecondaryFg, disabledContentColor = c.textDisabled),
+            action, m.then(dashed), enabled, shape = MfpButtonShape, contentPadding = padding,
+            colors = ButtonDefaults.textButtonColors(
+                contentColor = if (onBrand) c.textOnBrand else c.actionSecondaryFg,
+                disabledContainerColor = if (onBrand) Color.Transparent else c.bgSubtle,
+                disabledContentColor = c.textDisabled,
+            ),
         ) { content() }
     }
 }
