@@ -73,7 +73,7 @@ public struct ExerciseView: View {
             .accessibilityLabel(T.exercisesIllustrationLabel)
         Grid(alignment: .leading, horizontalSpacing: MfpSpace.s4, verticalSpacing: 6) {
             fact(T.exercisesEquipment, e.equipment == .dumbbellPair ? T.exercisesEquipmentPerDumbbell(MuscleNames.name(e.equipment)) : MuscleNames.name(e.equipment))
-            fact(T.exercisesLogType, LogChoice(e).name)
+            fact(T.exercisesLogType, MuscleNames.name(e.logType))
             fact(T.exercisesOrigin, e.isFamily ? T.exercisesOriginFamily : T.exercisesOriginLibrary)
         }
         .font(MfpFont.sans(14, .subheadline))

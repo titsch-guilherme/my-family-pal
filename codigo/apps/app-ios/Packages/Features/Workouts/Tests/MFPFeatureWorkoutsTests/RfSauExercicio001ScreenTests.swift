@@ -164,6 +164,22 @@ import ViewInspector
         #expect(model.filtersOpen && model.activeFilters == 0)
     }
 
+    @Test("[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-003] C04 Só os filtros não acham nada: a mensagem e o botão de criar")
+    func nothingFoundByFilters() async throws {
+        let w = await World()
+        let model = LibraryModel(purpose: .browse, useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        let view = LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {})
+        // Before the first answer, an empty list is not "nothing found".
+        #expect(try !texts(view).contains("Nenhum exercício com esse nome"))
+        await model.toggle(region: .cardio)
+        await model.toggle(equipment: .cable)
+        #expect(model.results.isEmpty)
+        #expect(try texts(view).contains("Nenhum exercício com esse nome"))
+        #expect(try labels(view).contains("Tirar o filtro Cabo"))
+        try tap(view, "Criar exercício da família")
+        #expect(model.creating && model.draft.name.isEmpty)
+    }
+
     @Test("[RF-SAU-EXERCICIO-003] C04 Atalho na busca na tela")
     func createShortcut() async throws {
         let w = await World()

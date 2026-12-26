@@ -77,8 +77,8 @@ public struct LibraryView: View {
         } else if model.regions.isEmpty && model.equipment.isEmpty && !model.recent.isEmpty && !rows.isEmpty {
             overlineText(T.exercisesRecent)
         }
-        if rows.isEmpty && !model.query.isEmpty {
-            HealthEmptyState(T.exercisesEmptyTitle, message: T.exercisesEmptyBody(model.query), glyph: HealthGlyph.search) {
+        if model.nothingFound {
+            HealthEmptyState(T.exercisesEmptyTitle, message: model.query.isEmpty ? nil : T.exercisesEmptyBody(model.query), glyph: HealthGlyph.search) {
                 MfpButton(T.exercisesCreateFamily) { create() }
             }
         } else {

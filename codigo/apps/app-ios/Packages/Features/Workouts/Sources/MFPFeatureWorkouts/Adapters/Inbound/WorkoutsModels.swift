@@ -449,6 +449,10 @@ public final class LibraryModel {
     public var regions: Set<MuscleRegion> = []
     public var equipment: Set<Equipment> = []
     public private(set) var results: [Exercise] = []
+    /// The last load answered: only then an empty list means that nothing was found.
+    private var answered = false
+    /// Nothing found by the text or by the filters alone, which has its own message and "Criar exercício da família".
+    public var nothingFound: Bool { results.isEmpty && picked.isEmpty && (!query.isEmpty || answered && activeFilters > 0) }
     public private(set) var recent: [String] = []
     /// Escolhidos (na ordem do toque).
     public var selected: [String] = []
@@ -499,12 +503,14 @@ public final class LibraryModel {
                 (regions.isEmpty || e.primary.contains { regions.contains($0.region) } || e.secondary.contains { g in regions.contains { $0.groups.contains(g) } })
                     && (equipment.isEmpty || equipment.contains(e.equipment.filterFamily))
             }.prefix(Self.swapShown))
+            answered = true
             return
         }
-        let found = (try? await useCases.search(query, filter: .init(regions: regions, equipment: equipment), language: flow.language,
-                                                memberId: member)) ?? []
+        let found = try? await useCases.search(query, filter: .init(regions: regions, equipment: equipment), language: flow.language,
+                                               memberId: member)
         guard load == loads else { return }
-        results = found
+        results = found ?? []
+        answered = found != nil
     }
 
     public func toggle(_ id: String) {
