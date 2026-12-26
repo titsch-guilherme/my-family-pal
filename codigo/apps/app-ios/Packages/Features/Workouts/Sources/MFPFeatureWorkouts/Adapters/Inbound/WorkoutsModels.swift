@@ -878,6 +878,12 @@ public final class LibraryModel {
         } catch { actionError = asWorkoutsError(error); return false }
     }
 
+    private struct NewWorkoutContent: Equatable {
+        let name: String, memberId: String, exercises: [Exercise], defaults: TrainingDefaults, placement: PlanPlacement?, newPlan: String?
+    }
+    /// The new workout sent without an answer yet: its key and its items, whose ids are part of what is sent.
+    private var sentWorkout: (content: NewWorkoutContent, id: String, items: [WorkoutItem])?
+
     /// "Adicionar N" de Novo treino: os escolhidos viram o treino do membro, com o nome e o lugar escolhidos antes
     /// (RF-SAU-TREINO-003, DIV-211). O lado de leitura do serviço atrasa o comando: relê os treinos por alguns segundos até o novo aparecer, para os
     /// Treinos voltarem com ele (passivo de E2E contra dev, 2026-12-18).
@@ -891,8 +897,15 @@ public final class LibraryModel {
         do {
             let place = dropsPlace ? nil : draft.placement
             let defaults = try await useCases.gateway.trainingDefaults(memberId: d.member.id)
-            let w = try await useCases.createWorkout(name: draft.name, items: WorkoutRules.append(picked, to: [], defaults: defaults) { _ in ids.uuid() },
-                                                     for: d.member, viewer: d.viewer, placement: place, newPlan: draft.newPlan)
+            // Tried again after a lost answer, the same workout goes with the same key. Changed, it is another command: the
+            // service refuses a key that comes back with other content (DIV-2155).
+            let content = NewWorkoutContent(name: draft.name, memberId: d.member.id, exercises: picked, defaults: defaults, placement: place, newPlan: draft.newPlan)
+            let sending = if let sentWorkout, sentWorkout.content == content { sentWorkout } else {
+                (content: content, id: ids.uuid(), items: WorkoutRules.append(picked, to: [], defaults: defaults) { _ in ids.uuid() })
+            }
+            sentWorkout = sending
+            let w = try await useCases.createWorkout(id: sending.id, name: draft.name, items: sending.items, for: d.member, viewer: d.viewer,
+                                                     placement: place, newPlan: draft.newPlan) { sentWorkout = nil }
             selected = []
             let inPlan = place != nil || draft.newPlan != nil
             await training.settle { o in inPlan ? o.days.contains { $0.workout?.id == w.id } : o.workouts.contains { $0.id == w.id } }

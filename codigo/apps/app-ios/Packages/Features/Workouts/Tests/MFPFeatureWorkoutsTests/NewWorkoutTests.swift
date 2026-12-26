@@ -66,6 +66,35 @@ import ViewInspector
         #expect(m.data?.day(at: 8)?.workout?.name == "Braços")
     }
 
+    @Test("[RF-SAU-TREINO-003] C06 Tentar de novo depois de uma resposta perdida não cria outro treino (DIV-2155)")
+    func retryCreatesOnce() async throws {
+        let w = await World()
+        let m = await training(w)
+        m.openNewWorkout()
+        m.newWorkout?.name = "Braços"
+        let l = library(w, m, try #require(m.chooseExercises()))
+        await w.gateway.loseNextWorkoutAnswer()
+        #expect(await !l.createWorkout(in: m))
+        #expect(l.createFailure == .notSaved)
+        #expect(await l.createWorkout(in: m))
+        let made = try await w.gateway.workouts(memberId: World.g).filter { $0.name == "Braços" }
+        #expect(made.count == 1)
+        #expect(m.data?.days.filter { $0.workout?.name == "Braços" }.count == 1)
+    }
+
+    @Test("[RF-SAU-TREINO-003] C06 Outra escolha depois de uma resposta perdida vai como outro treino (DIV-2155)")
+    func changedAfterLostAnswer() async throws {
+        let w = await World()
+        let m = await training(w)
+        m.openNewWorkout()
+        m.newWorkout?.name = "Braços"
+        let l = library(w, m, try #require(m.chooseExercises()))
+        await w.gateway.loseNextWorkoutAnswer()
+        #expect(await !l.createWorkout(in: m))
+        l.toggle("dumbbell-pullover")
+        #expect(await l.createWorkout(in: m), "the service would refuse the same key with other content")
+    }
+
     @Test("[RF-SAU-TREINO-003] C07 Entra no plano semanal, no primeiro dia de folga")
     func restDay() async throws {
         let w = await World()

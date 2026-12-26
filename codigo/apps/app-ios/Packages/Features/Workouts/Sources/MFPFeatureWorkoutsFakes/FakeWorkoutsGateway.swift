@@ -45,6 +45,8 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     public private(set) var finished: [WorkoutSession] = []
     public private(set) var discarded: [String] = []
     var offline = false
+    var losesWorkoutAnswer = false
+    var createdWorkouts: [String: Workout] = [:]
     /// O próximo FinishWorkoutSession é recusado com este erro (o serviço recusou o corpo).
     var finishRefusal: WorkoutsError?
     private var heldHistory: [CheckedContinuation<Void, Never>]?
@@ -71,6 +73,8 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     // MARK: Ajustes de teste
 
     public func setOffline(_ value: Bool) { offline = value }
+    /// The next workout is created, but its answer does not arrive.
+    public func loseNextWorkoutAnswer() { losesWorkoutAnswer = true }
     public func refuseFinish(_ error: WorkoutsError?) { finishRefusal = error }
     public func addMember(_ m: HealthMember) { membersList.append(m) }
     public func setViewer(_ id: String) { viewerId = id }
@@ -215,6 +219,11 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     @discardableResult
     public func createWorkout(_ w: Workout, placement: PlanPlacement?) async throws -> String {
         try check()
+        // As the service: the same key with the same content answers the workout already made; with other content, it is refused.
+        if let made = createdWorkouts[w.id] {
+            guard made == w else { throw WorkoutsError(.conflict) }
+            return w.id
+        }
         if var p = plans[w.memberId] {
             switch (placement, p.model) {
             case (nil, _): break
@@ -228,7 +237,10 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
             }
             plans[w.memberId] = p
         }
-        return try await saveWorkout(w)
+        createdWorkouts[w.id] = w
+        let id = try await saveWorkout(w)
+        if losesWorkoutAnswer { losesWorkoutAnswer = false; throw WorkoutsError(.network) }
+        return id
     }
 
     public func deleteWorkout(id: String) async throws {
