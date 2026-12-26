@@ -174,6 +174,14 @@ import UIKit
     @Test("[RF-ALI-DIARIO-011] diario-lia")
     func diarioLia() async throws { try await dia("diario-lia", await FoodsWorld().diary(member: "lia")) }
 
+    /// Her own account: no member selector.
+    @Test("[RF-ALI-DIARIO-011] diario-lia-propria")
+    func diarioLiaPropria() async throws {
+        let m = await FoodsWorld(persona: .dependent).diary()
+        #expect(m.day?.memberId == "lia")
+        try await dia("diario-lia-propria", m)
+    }
+
     @Test("[RF-ALI-DIARIO-001] diario-mais-acoes")
     func diarioMaisAcoes() async throws { try await dia("diario-mais-acoes", await FoodsWorld().diary(), sheet: .more) }
 
