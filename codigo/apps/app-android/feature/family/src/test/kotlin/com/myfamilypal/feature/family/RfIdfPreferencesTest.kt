@@ -79,9 +79,15 @@ class RfIdfPreferencesTest {
                 state.preferences.language?.value, state.preferences.units?.value, data, hasFamily, system = AppLanguage.Portuguese,
                 onLanguage = { runBlocking { store.update(language = MemberPreferencesStore.Change.Set(it)) } },
                 onUnits = { runBlocking { store.update(units = MemberPreferencesStore.Change.Set(it)) } },
+                restSound = state.preferences.restSound?.value,
+                onRestSound = { runBlocking { store.update(restSound = MemberPreferencesStore.Change.Set(it)) } },
+                playRestSound = { played += it },
             )
         }
     }
+
+    /** The sounds Preferências played, in order (RF-SAU-EXECUCAO-014 C02). */
+    private val played = mutableListOf<com.myfamilypal.core.navigation.RestSound>()
 
     private fun store(backend: Backend) = MemberPreferencesStore().also { runBlocking { it.configure(backend, "u-guilherme") } }
 
@@ -224,5 +230,25 @@ class RfIdfPreferencesTest {
         compose.waitUntil(5_000) { count("Guilherme", substring = true) > 0 }
         absent("ZONA DE PERIGO")
         absent("Remover da família")
+    }
+
+    @Test fun `(RF-SAU-EXECUCAO-014) C01 Som padrão - sem escolha, Preferências mostra o Clássico`() {
+        preferences(World(), store(Backend()))
+        val rows = listOf("Unidades", "Som do fim do descanso", "Personalizar navegação").map { compose.onNodeWithText(it).fetchSemanticsNode().boundsInRoot.top }
+        assertEquals(rows.sorted(), rows)
+        exists("Clássico")
+        tap("Som do fim do descanso")
+        exists("Toca nos últimos 3 segundos do descanso. Para desligar, use o menu da execução do treino.")
+        exists("Três toques e um sinal longo no fim. É o padrão.")
+    }
+
+    @Test fun `(RF-SAU-EXECUCAO-014) C02 Escolher o som grave - toca uma vez e vai para a conta`() {
+        val backend = Backend()
+        preferences(World(), store(backend))
+        tap("Som do fim do descanso")
+        tap("Grave")
+        assertEquals(listOf(com.myfamilypal.core.navigation.RestSound.Low), played)
+        assertEquals(com.myfamilypal.core.navigation.RestSound.Low, backend.saved.last().restSound?.value)
+        exists("Grave")
     }
 }
