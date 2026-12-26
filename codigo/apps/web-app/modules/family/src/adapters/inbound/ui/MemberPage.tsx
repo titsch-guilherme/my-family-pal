@@ -219,7 +219,7 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
           title: t.adult.reauthTitle,
           body: t.adult.reauthBody,
           confirm: t.adult.reauthConfirm,
-          onConfirm: () => session.signIn({ returnTo: location.pathname }),
+          onConfirm: () => session.signIn({ returnTo: location.pathname, reauthenticate: true }),
         });
       }
       closeDialog();
