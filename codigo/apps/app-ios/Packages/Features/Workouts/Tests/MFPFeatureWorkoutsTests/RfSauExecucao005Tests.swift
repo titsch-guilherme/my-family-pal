@@ -85,6 +85,83 @@ import Testing
         #expect(s.currentIndex == 1)
         #expect(s.totalSets == 21 - 3)
     }
+
+    @Test("[RF-SAU-EXECUCAO-005] C04 Pular exercício: passar por ele não tira a marca, fazer uma série tira")
+    func skippedStaysSkipped() async throws {
+        let w = await World()
+        var s = try await w.start("w-pull1")
+        SessionRules.logCurrentSet(&s, at: w.clock.now)
+        SessionRules.skip(&s)
+        // A série feita antes de pular conta; as que faltavam, não.
+        #expect(s.doneSets == 1 && s.totalSets == 21 - 2)
+        SessionRules.go(&s, to: 0)
+        #expect(s.currentIndex == 0 && s.exercises[0].skipped && s.totalSets == 21 - 2)
+        SessionRules.logCurrentSet(&s, at: w.clock.now)
+        #expect(!s.exercises[0].skipped && s.doneSets == 2 && s.totalSets == 21)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-005] C02 Trocar na hora com séries feitas: elas ficam")
+    func swapKeepsLoggedSets() async throws {
+        let w = await World()
+        var s = try await w.start("w-pull1")
+        let i = s.index(of: "barbell-bent-over-row")
+        SessionRules.go(&s, to: i)
+        SessionRules.logCurrentSet(&s, value: LoggedSet(loadKg: 42, reps: 9), at: w.clock.now)
+        let done = s.exercises[i].sets[0]
+        SessionRules.swap(&s, to: ex("one-arm-dumbbell-row"), history: nil)
+        #expect(s.exercises[i].exercise.id == "one-arm-dumbbell-row" && s.exercises[i].sets.count == 3)
+        #expect(s.exercises[i].sets[0].done && s.exercises[i].sets[0].value == done.value && s.exercises[i].sets[0].completedAt == done.completedAt)
+        #expect(!s.exercises[i].sets[0].record)
+        // O alvo não é o do exercício de antes: com outro equipamento, a carga dele não vale (RN-SAU-TREINO-014).
+        #expect(s.exercises[i].sets[0].target.loadKg == nil)
+        #expect(s.exercises[i].currentSetIndex == 1 && s.exercises[i].sets[1].value.loadKg == nil)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-005] C02 Trocar na hora entre repetição e tempo: toda série feita tem o valor que o serviço pede",
+          arguments: [("barbell-bent-over-row", "plank"), ("plank", "barbell-bent-over-row")])
+    func swapBetweenRepsAndTime(from: String, to: String) async throws {
+        let w = await World()
+        var s = try await w.start("w-pull1")
+        SessionRules.addExercise(&s, ex(from), id: "troca", history: nil)
+        SessionRules.logCurrentSet(&s, at: w.clock.now)
+        #expect(s.exercises.first { $0.id == "troca" }?.doneCount == 1)
+        SessionRules.go(&s, to: try #require(s.exercises.firstIndex { $0.id == "troca" }))
+        SessionRules.swap(&s, to: ex(to), history: nil)
+        #expect(s.current?.exercise.id == to && s.current?.sets.count == 3 && s.current?.doneCount == 0)
+        // Registrar com os valores mostrados, como o botão faz, também manda o que o tipo do novo pede.
+        SessionRules.logCurrentSet(&s, at: w.clock.now)
+        let sent = try #require(HTTPWorkoutsGateway.finishRequest(s, familyId: "f-1", options: .init()).exercises.first { $0.exerciseId == to })
+        let done = sent.sets.filter { $0.completedAt != nil }
+        #expect(done.count == 1)
+        #expect(done.allSatisfy { ex(to).logType.hasDuration ? $0.durationSeconds != nil && $0.reps == nil : $0.reps != nil && $0.durationSeconds == nil })
+    }
+
+    @Test("[RF-SAU-EXECUCAO-005] C02 Trocar na hora entre repetição e tempo: vale a última sessão, senão o padrão")
+    func swapBetweenRepsAndTimeValues() async throws {
+        let w = await World()
+        let start = try await w.start("w-pull1")
+        func swapped(_ from: String, _ to: String, _ last: LoggedSet?) -> [LoggedSet] {
+            var s = start
+            SessionRules.addExercise(&s, ex(from), id: "troca", history: nil)
+            let history = last.map { [ExerciseHistoryEntry(sessionId: "h", date: w.clock.now, workoutName: "A", sets: [$0])] }
+            SessionRules.swap(&s, to: ex(to), history: history)
+            return s.current?.sets.map(\.value) ?? []
+        }
+        #expect(swapped("barbell-bent-over-row", "plank", nil).map(\.durationSeconds) == [60, 60, 60])
+        #expect(swapped("barbell-bent-over-row", "plank", LoggedSet(durationSeconds: 40)).map(\.durationSeconds) == [40, 40, 40])
+        #expect(swapped("plank", "barbell-bent-over-row", nil).map(\.reps) == [12, 12, 12])
+        #expect(swapped("plank", "barbell-bent-over-row", LoggedSet(loadKg: 30, reps: 8)) == Array(repeating: LoggedSet(loadKg: 30, reps: 8), count: 3))
+    }
+
+    @Test("[RF-SAU-EXECUCAO-005] C03 Trocar o exercício adicionado hoje: continua como adicionado")
+    func swapOfAnAddedExerciseStaysAdded() async throws {
+        let w = await World()
+        var s = try await w.start("w-pull1")
+        SessionRules.addExercise(&s, ex("barbell-bent-over-row"), id: "novo", history: nil)
+        SessionRules.swap(&s, to: ex("one-arm-dumbbell-row"), history: nil)
+        #expect(s.current?.id == "novo" && s.current?.exercise.id == "one-arm-dumbbell-row")
+        #expect(s.current?.addedToday == true && s.current?.swappedFrom == nil)
+    }
 }
 
 /// Ir, trocar, adicionar e pular na tela da execução (mockado: SessionModel sobre os repositórios em memória).
