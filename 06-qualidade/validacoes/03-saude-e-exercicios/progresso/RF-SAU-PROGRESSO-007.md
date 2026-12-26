@@ -116,7 +116,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E17 | 2026-12-26 | `4d47fde41` | Local Linux: Vitest | passou | PR titsch-guilherme/my-family-pal#794: servico-saude command-side 302 e query-side 178, web-app goals 126; contratos e tela mudados depois da E4 |
 | E18 | 2026-12-26 | `d42ec084b` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#794: pacote Goals do iPhone, 105 testes; o código do iPhone não muda no PR |
 | E19 | 2026-12-26 | `40a243ecd` | Local Linux: JVM (Gradle) | passou | PR titsch-guilherme/my-family-pal#794: app-android unit-jvm 825 (03) e 1334 (00); "Registrar medida" abre uma avaliação nova também pelo atalho "Medidas" (DIV-1974) |
-| E20 | 2026-12-25 | `63de1dbab` | Local macOS: swift test e xcodebuild (simulador) | passou | PR titsch-guilherme/my-family-pal#821: app-ios goals 164, core 134, snapshots 92; 312 capturas da tela refeitas e comparadas com o protótipo |
+| E20 | 2026-12-26 | `e51367787` | Local macOS: swift test e xcodebuild (simulador) | passou | PR titsch-guilherme/my-family-pal#821: app-ios goals 165, core 134, snapshots 94; 328 capturas da tela refeitas e comparadas com o protótipo |
 
 ## 3. RNF verificados junto
 
