@@ -83,7 +83,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-13 | `94167b3e` | Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#73 (branch `claude/project-thread-llpxgm`, DIV-015, DEC-059); serviço 94 command-side + 42 query-side, web-app todos os módulos (family 87, goals 59), Android `testDebugUnitTest` de todos os módulos, iOS Family 87 e Goals 66; nenhum falhou. Maestro e snapshots não reexecutados nesta rodada (sem emulador ligado) |
 | E5 | 2026-12-17 | `a3072a99` | Local macOS: Vitest, Gradle JVM (Android) e swift test (iOS) | passou | main depois do PR titsch-guilherme/my-family-pal#260; serviço command-side 166 e query-side 89; web-app family 155 e account 19; landing-page 176; Android family 307, account 39 e app 20; iOS `Core` 88, Account 30 e Family 168; nenhuma falha |
 | E6 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest, swift test e JVM (Gradle) | passou | PR titsch-guilherme/my-family-pal#256; suítes inteiras de and, id-fam, ios, land, depois da mudança do Sheet e do ActionDock |
-| E7 | 2026-12-26 | `0c733a7ea` | Nuvem: JVM (Gradle), testes de unidade de todos os módulos do Android | passou | PR titsch-guilherme/my-family-pal#872 (DIV-1620: a tela recriada não abre de novo o link já aberto); 3.086 testes, nenhuma falha. A jornada de aparelho ainda não rodou neste SHA |
+| E7 | 2026-12-26 | `0c733a7ea` | Nuvem: JVM (Gradle), testes de unidade de todos os módulos do Android | passou | PR titsch-guilherme/my-family-pal#872 (DIV-1620: a tela recriada não abre de novo o link já aberto); 3.086 testes, nenhuma falha. Depois, neste SHA, a jornada 01/07 passou contra dev no Android e no iPhone |
 
 ## 3. RNF verificados junto
 
