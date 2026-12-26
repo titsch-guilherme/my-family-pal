@@ -503,7 +503,7 @@ struct FoodMeasuresView: View {
     @State private var picking = false
 
     var body: some View {
-        FoodsPage(title: T.foodsMeasures, large: true, onBack: onBack, spacing: MfpSpace.s3, snackbar: snackbar) {
+        FoodsPage(title: T.foodsMeasures, large: true, onBack: onBack, spacing: MfpSpace.s3, top: 7, snackbar: snackbar) {
             switch model.state {
             case .loading: FoodsLoading(shape: .item)
             case .failed: FoodsLoadError()
