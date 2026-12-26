@@ -104,6 +104,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C09 Pausar o descanso | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E19 | passou |
 | C09 Pausar o descanso | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E22 | passou |
 | C09 Pausar o descanso | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E22 | passou |
+| C09 Pausar o descanso | ios | mockado (tela real no simulador, repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (simulador de iPhone, macOS) | E23 | passou |
 | C10 Guardar o novo descanso | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C10 Guardar o novo descanso | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E19 | passou |
 | C10 Guardar o novo descanso | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E22 | passou |
@@ -161,6 +162,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E20 | 2026-12-23 | `8e6e2b2d5` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#384 |
 | E21 | 2026-12-23 | `a6141a2fd` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#384 |
 | E22 | 2026-12-23 | `51b781613` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#384 |
+| E23 | 2026-12-26 | `bfd2bc345` | Local (swift test e simulador, macOS) | passou | branch `claude/relogio-do-treino-ios`; relógio do treino que parava na tela (`DIV-527`): Core 131, Workouts 267, Goals 105, capturas 93. Não revalida a tela, que mudou por outro RF (SetTimer) |
 
 ## 3. RNF verificados junto
 
