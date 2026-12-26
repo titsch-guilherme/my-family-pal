@@ -186,6 +186,26 @@ struct DataWorld {
         #expect(await next.savedOwnMember() == nil)
     }
 
+    @Test("[RF-IDF-AUTH-006] C01 quem acaba de criar a família, ou a abriu, volta a abrir o app sem conexão (DIV-2210)")
+    func createdOrOpened() async {
+        let created = DataWorld(w: World("u-casey"))
+        let model = CreateFamilyModel(useCases: created.w.useCases, flash: created.w.flash, session: created.w.session, env: created.env)
+        await model.refresh()
+        model.name = "Família nova"
+        #expect(!(await created.env.hasFamily()))
+        await model.create()
+        #expect(model.next == .home)
+        #expect(await created.env.hasFamily())
+
+        let opened = DataWorld()
+        await opened.list().load()
+        #expect(await opened.env.hasFamily())
+        // Opened with new terms still to accept: the mark leaves.
+        await opened.w.gateway.setAcceptedTerms("terms-0.0+privacy-0.0", at: "2026-12-08T14:00:00Z")
+        await opened.list().refresh()
+        #expect(!(await opened.env.hasFamily()))
+    }
+
     // MARK: RF-APP-DADOS-004
 
     @Test("[RF-APP-DADOS-004] C01 and C02 a family action offline warns and is neither sent nor queued")
