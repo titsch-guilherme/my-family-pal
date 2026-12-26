@@ -13,10 +13,12 @@ import ViewInspector
 
 private actor Kept {
     private(set) var memberId: String?
-    init(_ memberId: String?) { self.memberId = memberId }
-    func forget() { memberId = nil }
+    init(_ memberId: String?) { self.memberId = memberId; family = memberId != nil }
+    private(set) var family: Bool
+    func forget() { memberId = nil; family = false }
+    func remember() { family = true }
     nonisolated var profile: SavedProfile {
-        SavedProfile(memberId: { await self.memberId }, hasFamily: { await self.memberId != nil }, forget: { await self.forget() })
+        SavedProfile(memberId: { await self.memberId }, hasFamily: { await self.family }, remember: { await self.remember() }, forget: { await self.forget() })
     }
 }
 
@@ -275,6 +277,22 @@ private struct NoNavigator: Navigator { func go(to route: Route) {} }
             let refused = await launched(AccountError(code), kept: Kept("m-guilherme"))
             #expect(refused.next == nil && refused.failed)
         }
+    }
+
+    @Test("[RF-IDF-AUTH-006] C01 basta uma leitura da conta com família para o app abrir depois sem conexão (DIV-2210)")
+    func oneReadingIsEnough() async {
+        let kept = Kept(nil)
+        #expect(await launched(nil, kept: kept).next == .home)
+        #expect(await launched(AccountError(AccountError.noConnection), kept: kept).next == .home)
+    }
+
+    @Test("[RF-IDF-AUTH-011] C03 com termos novos por aceitar, o app não abre sem conexão com o que estava guardado (DIV-2210)")
+    func newTermsStillToAccept() async {
+        let old = AccountContext(userId: "u-guilherme", displayName: "Guilherme", familyName: "Família de Guilherme", memberId: "m-guilherme",
+                                 termsAcceptedVersion: "terms-0.0+privacy-0.0")
+        let kept = Kept("m-guilherme")
+        #expect(await launched(nil, context: old, kept: kept).next == .accountTerms)
+        #expect(await launched(AccountError(AccountError.noConnection), context: old, kept: kept).failed)
     }
 
     @Test("[RF-IDF-AUTH-006] C01 quem ficou sem família não abre mais com a que estava guardada (DIV-2210)")

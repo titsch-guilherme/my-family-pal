@@ -193,6 +193,7 @@ public final class FamilyDataEnvironment {
     public let cache: any CacheStore
     let now: () -> Date
     private static let key = "family.snapshot.v1"
+    private static let inFamilyKey = "family.member.v1"
 
     public init(connectivity: any ConnectivityMonitor, cache: any CacheStore, now: @escaping () -> Date = Date.init) {
         self.connectivity = connectivity; self.cache = cache; self.now = now
@@ -201,6 +202,14 @@ public final class FamilyDataEnvironment {
     func read() async -> FamilySnapshot? {
         guard let data = await cache.value(forKey: Self.key) else { return nil }
         return try? JSONDecoder().decode(FamilySnapshot.self, from: data)
+    }
+
+    /// In the same store, so signing out and leaving the family erase it too.
+    func rememberFamily() async { await cache.set(Data([1]), forKey: Self.inFamilyKey) }
+
+    func hasFamily() async -> Bool {
+        if await cache.value(forKey: Self.inFamilyKey) != nil { return true }
+        return await read() != nil
     }
 
     func write(_ data: FamilyData, profile: MemberProfile? = nil) async -> Date {

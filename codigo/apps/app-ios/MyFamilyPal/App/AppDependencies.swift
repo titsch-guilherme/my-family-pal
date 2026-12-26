@@ -118,6 +118,7 @@ final class AppDependencies {
         account = built.account
         built.account.savedProfile = SavedProfile(memberId: { await built.family.savedOwnMember() },
                                                           hasFamily: { await built.family.hasSavedFamily() },
+                                                          remember: { await built.family.rememberFamily() },
                                                           forget: { await cache.removeAll() })
         family = built.family
         home = built.home

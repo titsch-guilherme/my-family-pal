@@ -155,6 +155,11 @@ struct DataWorld {
         let module = FamilyModule(gateway: d.w.gateway, session: d.w.session, environment: .dev, data: d.env)
         #expect(await module.savedOwnMember() == nil)
         #expect(!(await module.hasSavedFamily()))
+        // Entering the app reads the account for the badge: enough to open later, without Família nor a profile.
+        module.publishBadge = { _ in }
+        await module.refreshBadge()
+        #expect(await module.hasSavedFamily())
+        #expect(await module.savedOwnMember() == nil)
         // The list keeps who the person is, but not their profile yet.
         await d.list().load()
         #expect(await module.hasSavedFamily())
