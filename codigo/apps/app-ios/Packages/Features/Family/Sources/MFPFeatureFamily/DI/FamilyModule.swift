@@ -42,6 +42,13 @@ public final class FamilyModule {
         flash.leftFamily = nil
     }
 
+    /// The person's own member, when their profile is kept on the device and opens without a connection (DIV-2166).
+    public func savedOwnMember() async -> String? {
+        guard let kept = await data.read() else { return nil }
+        let own = kept.data.viewer.memberId
+        return kept.profiles[own] == nil ? nil : own
+    }
+
     /// Aba Família: lista e, na pilha, perfis de membro e "Adicionar membro" (`path` vem do app); a partir de 840 pt de
     /// janela, lista-detalhe (FamiliaAdaptativa) com a mesma `path`.
     /// `preferences`: the member's own (language, units, navigation), shown and changed in Preferências.

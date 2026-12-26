@@ -142,15 +142,25 @@ public final class ProfileModel {
     private let useCases: AccountUseCases
     private let session: any SessionProvider
 
-    public init(useCases: AccountUseCases, session: any SessionProvider) { self.useCases = useCases; self.session = session }
+    private let saved: SavedProfile
+
+    public init(useCases: AccountUseCases, session: any SessionProvider, saved: SavedProfile = .none) {
+        self.useCases = useCases; self.session = session; self.saved = saved
+    }
 
     public func refresh() async {
         email = await session.currentSession()?.email
         do {
             guard let context = try await useCases.gateway.getMyContext() else { next = .accountTerms; return }
             if let memberId = context.memberId { next = .familyMember(id: memberId); return }
+            await saved.forget()
             state = .ready(context)
         } catch {
+            // Without a connection the profile kept on the device opens, and says from when it is (DIV-2166).
+            if (error as? AccountError)?.code == AccountError.noConnection, let memberId = await saved.memberId() {
+                next = .familyMember(id: memberId)
+                return
+            }
             state = .failed
         }
     }

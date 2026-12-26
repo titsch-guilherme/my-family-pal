@@ -31,6 +31,8 @@ public struct AccountError: Error, Equatable, Sendable {
     public let code: String?
     public init(_ code: String? = nil) { self.code = code }
     public static let reauthenticationRequired = "reauthentication-required"
+    /// The request did not reach the service.
+    public static let noConnection = "no-connection"
 }
 
 public enum AccountRules {
@@ -48,6 +50,19 @@ public enum AccountRules {
     }
 
     public static func firstName(_ name: String) -> String { name.split(whereSeparator: \.isWhitespace).first.map(String.init) ?? "" }
+}
+
+/// The person's own member profile kept on the device, which the account's screen opens without a connection (RN-APP-DADOS-001,
+/// DIV-2166). The Family module keeps it; the app connects the two.
+public struct SavedProfile: Sendable {
+    /// The member, only when the profile itself is kept.
+    public let memberId: @Sendable () async -> String?
+    /// The service says this account is in no family: what is kept of one leaves.
+    public let forget: @Sendable () async -> Void
+    public init(memberId: @escaping @Sendable () async -> String?, forget: @escaping @Sendable () async -> Void) {
+        self.memberId = memberId; self.forget = forget
+    }
+    public static let none = SavedProfile(memberId: { nil }, forget: {})
 }
 
 /// Port to the service. `getMyContext` returns `nil` when there is no account yet.

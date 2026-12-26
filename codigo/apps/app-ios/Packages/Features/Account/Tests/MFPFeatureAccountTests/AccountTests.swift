@@ -3,12 +3,28 @@ import Foundation
 import MFPAuth
 import MFPConfig
 import MFPNavigation
+import MFPNetworking
 import MFPTesting
 import Testing
 @testable import MFPFeatureAccount
 import MFPFeatureAccountFakes
 import MFPAuthFakes
 import ViewInspector
+
+private actor Kept {
+    private(set) var memberId: String?
+    init(_ memberId: String?) { self.memberId = memberId }
+    func forget() { memberId = nil }
+}
+
+/// Answers `status`, or fails before reaching the service.
+private struct Transport: HTTPTransport {
+    let status: Int?
+    func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+        guard let status else { throw URLError(.notConnectedToInternet) }
+        return (Data("{}".utf8), HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!)
+    }
+}
 
 private struct NoNavigator: Navigator { func go(to route: Route) {} }
 
@@ -155,6 +171,53 @@ private struct NoNavigator: Navigator { func go(to route: Route) {} }
         await model.signOut()
         #expect(await session.signOuts == 1)
         #expect(model.next == .intro)
+    }
+
+    /// The profile's model without a connection or with another failure, over what the device keeps.
+    private func opened(_ error: AccountError?, context: AccountContext? = FakeAccountGateway.seeded, kept: Kept) async -> ProfileModel {
+        let gateway = FakeAccountGateway(context: context)
+        await gateway.setFailNext(error)
+        let model = ProfileModel(useCases: AccountUseCases(gateway: gateway), session: FakeSessionProvider(),
+                                 saved: SavedProfile(memberId: { await kept.memberId }, forget: { await kept.forget() }))
+        await model.refresh()
+        return model
+    }
+
+    @Test("[RF-APP-DADOS-001] C01 sem conexão, a conta abre o perfil guardado no aparelho (DIV-2166)")
+    func opensTheSavedProfile() async {
+        let model = await opened(AccountError(AccountError.noConnection), kept: Kept("m-guilherme"))
+        #expect(model.next == .familyMember(id: "m-guilherme") && model.state != .failed)
+    }
+
+    @Test("[RF-APP-DADOS-001] C01 sem conexão e sem perfil guardado, fica a falha com a saída da conta (DIV-2166)")
+    func nothingSaved() async {
+        let model = await opened(AccountError(AccountError.noConnection), kept: Kept(nil))
+        #expect(model.next == nil && model.state == .failed)
+    }
+
+    @Test("[RF-APP-DADOS-001] C01 uma falha que não é de conexão não abre o perfil guardado (DIV-2166)", arguments: [nil, "account-blocked"])
+    func otherFailures(code: String?) async {
+        let model = await opened(AccountError(code), kept: Kept("m-guilherme"))
+        #expect(model.next == nil && model.state == .failed)
+    }
+
+    @Test("[RF-APP-DADOS-001] C01 o serviço diz que a conta está sem família e o que o aparelho guardava sai (DIV-2166)")
+    func forgets() async {
+        let kept = Kept("m-guilherme"), model = await opened(nil, context: noFamily, kept: kept)
+        #expect(model.state == .ready(noFamily))
+        #expect(await kept.memberId == nil)
+    }
+
+    @Test("[RF-APP-DADOS-001] C01 a leitura que não chega ao serviço é falta de conexão; a recusa dele, não (DIV-2166)")
+    func gatewayTellsThemApart() async throws {
+        func code(_ transport: Transport) async -> String? {
+            do {
+                _ = try await HTTPAccountGateway(client: APIClient(baseURL: URL(string: "https://example.test")!, transport: transport, middlewares: [])).getMyContext()
+                return "none"
+            } catch { return (error as? AccountError)?.code }
+        }
+        #expect(await code(Transport(status: nil)) == AccountError.noConnection)
+        #expect(await code(Transport(status: 500)) != AccountError.noConnection)
     }
 
     @Test("[RF-IDF-AUTH-010] C02 exclui a conta e sai")
