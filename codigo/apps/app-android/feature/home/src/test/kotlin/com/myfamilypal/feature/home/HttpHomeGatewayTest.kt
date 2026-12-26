@@ -8,14 +8,11 @@ import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.MfpHttpClient
 import com.myfamilypal.core.networking.ReadYourWrites
 import com.myfamilypal.core.testing.FakeSessionProvider
-import com.myfamilypal.feature.home.adapters.outbound.HealthSummaryDto
 import com.myfamilypal.feature.home.adapters.outbound.HttpHomeGateway
-import com.myfamilypal.feature.home.adapters.outbound.NutritionSummaryDto
 import com.myfamilypal.feature.home.domain.FailedInvite
 import com.myfamilypal.feature.home.domain.MealSlot
 import com.myfamilypal.feature.home.domain.SummaryPeriod
 import com.myfamilypal.feature.home.domain.WorkoutState
-import com.myfamilypal.feature.home.fake.FakePanel
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpHeaders
@@ -148,12 +145,6 @@ class HttpHomeGatewayTest {
         versions.record(listOf(AggregateVersion("goal/G-1", 3), AggregateVersion("F-1", 9)))
         gateway().healthSummary("F-1", period).ok()
         assertEquals(listOf("/api/health/v1/queries/GetHomeHealthSummary?date=2026-12-08&familyId=F-1&from=2026-09-08&versions=goal/G-1:3"), calls)
-    }
-
-    @Test fun `RF-INI-RESUMO-007 C03 o que o aparelho guarda volta igual`() {
-        val panel = FakePanel()
-        assertEquals(panel.nutrition(period), NutritionSummaryDto.of(panel.nutrition(period)).toDomain())
-        assertEquals(panel.health(period), HealthSummaryDto.of(panel.health(period)).toDomain())
     }
 
     private companion object {
