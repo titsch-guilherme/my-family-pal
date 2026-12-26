@@ -111,7 +111,7 @@ class AccountSwitchTest {
         lateAnswer("ListFamilyMembers", ask = { viewer() }) { assertEquals("m-bruno", viewer()) }
 
     @Test
-    fun `(RF-SAU-EXERCICIO-001) DIV-2090 os exercicios que chegam depois da saida nao ficam para a conta seguinte`() =
+    fun `DIV-2090 os exercicios que chegam depois da saida nao ficam para a conta seguinte`() =
         lateAnswer("GetExercise", ask = { store.exercises.catalog() }) {
             assertIs<MfpResult.Success<*>>(store.exercises.get("x-m-bruno"))
             calls.clear()
@@ -121,7 +121,7 @@ class AccountSwitchTest {
         }
 
     @Test
-    fun `(RF-SAU-TREINO-003) DIV-2090 um treino criado pela conta anterior nao e conhecido da seguinte`() = runTest {
+    fun `DIV-2090 um treino criado pela conta anterior nao e conhecido da seguinte`() = runTest {
         store.workoutRepository.save(Workout("w-new", "m-ana", "A", emptyList())).ok()
         store.healthMembers.signedOut()
         member = "m-bruno"
@@ -131,7 +131,7 @@ class AccountSwitchTest {
     }
 
     @Test
-    fun `(RF-SAU-EXECUCAO-009) DIV-2090 o historico lido na execucao sai com a conta`() = runTest {
+    fun `DIV-2090 o historico lido na execucao sai com a conta`() = runTest {
         val w = SessionWorld()
         val s = w.start()
         val exercise = s.exercises.first().item.exerciseId

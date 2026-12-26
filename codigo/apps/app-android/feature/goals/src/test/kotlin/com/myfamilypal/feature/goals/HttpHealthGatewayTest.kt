@@ -258,7 +258,7 @@ class HttpHealthGatewayTest {
     }
 
     @Test
-    fun `(RF-SAU-PROGRESSO-002) DIV-2090 depois de sair, o que e registrado vai para a familia de quem entrou`() = runTest {
+    fun `DIV-2090 depois de sair, o que e registrado vai para a familia de quem entrou`() = runTest {
         val g = gateway()
         val useCases = com.myfamilypal.feature.goals.application.HealthUseCases(g)
         g.snapshot().ok()
