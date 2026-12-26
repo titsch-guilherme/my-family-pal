@@ -1414,7 +1414,7 @@
     },
     {
       "arquivo": "ios-alimentos-alergenos-medium-escuro-nativo.png",
-      "decisao": "DEC-2132",
+      "decisao": "DEC-2133",
       "tela": "Alimentos",
       "estado": "alergenos",
       "tamanho": "medium",
@@ -1426,7 +1426,7 @@
     },
     {
       "arquivo": "ios-alimentos-alergenos-medium-nativo.png",
-      "decisao": "DEC-2132",
+      "decisao": "DEC-2133",
       "tela": "Alimentos",
       "estado": "alergenos",
       "tamanho": "medium",
@@ -1438,7 +1438,7 @@
     },
     {
       "arquivo": "ios-alimentos-medidas-medium-nativo.png",
-      "decisao": "DEC-2132",
+      "decisao": "DEC-2133",
       "tela": "Alimentos",
       "estado": "medidas",
       "tamanho": "medium",
