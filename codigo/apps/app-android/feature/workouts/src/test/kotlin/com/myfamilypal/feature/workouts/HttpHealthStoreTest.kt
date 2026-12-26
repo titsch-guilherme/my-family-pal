@@ -25,6 +25,7 @@ import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import com.myfamilypal.feature.workouts.domain.WorkoutPlan
 import com.myfamilypal.feature.workouts.domain.session.CompletedSession
 import com.myfamilypal.feature.workouts.domain.session.SessionExercise
+import com.myfamilypal.feature.workouts.domain.session.SessionOrigin
 import com.myfamilypal.feature.workouts.domain.session.SessionSet
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
@@ -310,6 +311,19 @@ class HttpHealthStoreTest {
         assertEquals(2, sets.split("\"completedAt\"").size - 1, "the set not done goes without the time (DIV-165): $sets")
         assertTrue("\"loadKg\":60," in sets && "\"loadKg\":62.5" in sets, sets)
         assertTrue("\"completedAt\":\"2026-12-08T10:12:00Z\"" in sets, sets)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-006) the Finish says which exercise of the workout a swapped one replaces, and that an added one replaces none`() {
+        val e = fixtureSession.exercises.first()
+        val session = fixtureSession.copy(
+            exercises = listOf(e, e.copy(origin = SessionOrigin.Swapped, swappedFrom = "Prancha", swappedFromId = "plank"), e.copy(origin = SessionOrigin.Added)),
+        )
+        val (same, swapped, added) = HttpSessionArchive.body(session)["exercises"]!!.jsonArray.map { it.jsonObject }
+        assertFalse("replacesExerciseId" in same)
+        assertEquals(JsonPrimitive("plank"), swapped["replacesExerciseId"])
+        assertEquals(JsonNull, added["replacesExerciseId"])
+        assertTrue(ContractSchemas.commandErrors("health", "FinishWorkoutSession", HttpSessionArchive.body("f-1", session)).isEmpty())
     }
 
     @Test
