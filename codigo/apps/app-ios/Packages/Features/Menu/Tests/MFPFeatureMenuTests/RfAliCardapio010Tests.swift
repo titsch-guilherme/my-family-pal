@@ -1,5 +1,8 @@
 import Foundation
+import MFPDesignSystem
+import SwiftUI
 import Testing
+import ViewInspector
 @testable import MFPFeatureMenu
 @testable import MFPFeatureMenuFakes
 
@@ -48,6 +51,16 @@ import Testing
         #expect(await m.repeatMeal().map(noticeText) == "Refeição repetida em 1 dia.")
         let source = try #require(await w.meal(mon, .dinner)), copy = try #require(await w.meal(tue, .lunch))
         #expect(source.recipeId == copy.recipeId && source.servings == copy.servings)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-010] C01 \"Repetir em outros dias\" fica na tela da refeição, numa lista de cartões, e abre a escolha dos dias")
+    func opensFromTheMeal() async throws {
+        let m = await MenuWorld().withDraft().adjust(mon, .dinner)
+        let screen = try MenuMealView(model: m, snackbar: MfpSnackbarCenter(), onBack: {}).inspect()
+        let items = screen.findAll(ViewType.Button.self).filter { (try? $0.labelView().find(MfpListItem<EmptyView, EmptyView>.self)) != nil }
+        #expect(try items.map { try $0.labelView().find(ViewType.Text.self).string() } == ["Trocar a receita", "Repetir em outros dias", "Deixar a refeição vazia"])
+        try items[1].tap()
+        #expect(m.sheet == .repeatMeal)
     }
 
     @Test("[RF-ALI-CARDAPIO-010] C02 Cópia independente - mudar a origem não muda a cópia")
