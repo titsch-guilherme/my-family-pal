@@ -155,14 +155,14 @@
       "ssim": 1,
       "layout": 1,
       "cor": 1,
-      "conteudo": 0.6483,
+      "conteudo": 0.6609,
       "aderencia": 1,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "44e137e04",
-      "comparado_em": "2026-12-23T18:44:51"
+      "sha": "51d6aa7929",
+      "comparado_em": "2026-12-26T19:35:59"
     },
     {
       "arquivo": "web-excluir-conta-large.png",
@@ -178,14 +178,14 @@
       "ssim": 1,
       "layout": 1,
       "cor": 1,
-      "conteudo": 0.3552,
+      "conteudo": 0.3589,
       "aderencia": 1,
       "deslocamento": 0,
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "44e137e04",
-      "comparado_em": "2026-12-23T18:44:53"
+      "sha": "51d6aa7929",
+      "comparado_em": "2026-12-26T19:36:02"
     },
     {
       "arquivo": "web-inicio-aceito-compact.png",

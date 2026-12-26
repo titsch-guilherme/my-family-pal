@@ -4,7 +4,7 @@ status: gerado
 rf: RF-LND-LEGAL-004
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/conteudo-legal]
 afeta: [web-app, landing-page]
-atualizado: 2026-12-17
+atualizado: 2026-12-26
 ---
 
 # RF-LND-LEGAL-004 — Página pública de exclusão de conta
@@ -17,8 +17,8 @@ Requisito: [RF-LND-LEGAL-004](../../../../01-requisitos-funcionais/06-landing-pa
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
-| `landing-page` | [landing-page.md](landing-page.md) | a atualizar | pronta |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | bloqueada |
+| `landing-page` | [landing-page.md](landing-page.md) | a atualizar | bloqueada |
 
 ## Contratos (costura entre componentes)
 

@@ -476,9 +476,9 @@
       "tema": "claro",
       "descricao": "Como excluir a conta e os dados",
       "roteiro": "excluir-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
-      "sha": "44e137e04",
-      "capturado_em": "2026-12-23T18:44:11",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 17682)",
+      "sha": "51d6aa7929",
+      "capturado_em": "2026-12-26T19:35:53",
       "origem": "playwright"
     },
     {
@@ -496,9 +496,9 @@
       "tema": "claro",
       "descricao": "Como excluir a conta e os dados",
       "roteiro": "excluir-conta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 19085)",
-      "sha": "44e137e04",
-      "capturado_em": "2026-12-23T18:44:13",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3300: servidor desta worktree (pid 17682)",
+      "sha": "51d6aa7929",
+      "capturado_em": "2026-12-26T19:35:56",
       "origem": "playwright"
     },
     {
