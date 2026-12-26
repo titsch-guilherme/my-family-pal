@@ -35,6 +35,8 @@ public enum MenuScreen: Hashable, Sendable {
     case meal(MenuDay, Meal)
     /// Today's and tomorrow's meals (prototype Cardapio, `hoje`).
     case today
+    /// The family's shopping list (prototype ListaDeCompras).
+    case shopping
 }
 
 /// Navigation inside Cardápio.
@@ -147,8 +149,9 @@ public final class MenuWeekModel: MenuCommandModel {
         state = .ready(s)
     }
 
-    /// On appearing: the first load, or a refresh. A target or a recipe changed in another section moves the guide and the
-    /// coverage, so every return reads the week again (RF-ALI-CARDAPIO-013 C03, DIV-1312).
+    /// On appearing: the first load, or the week again. What it shows also changes elsewhere: a member's target recalculates
+    /// the coverage of the draft (RF-ALI-MACRO-004 C01), and a target or a recipe moves the guide (RF-ALI-CARDAPIO-013 C03,
+    /// DIV-1312).
     public func load() async {
         guard current != nil else { return await loadAll() }
         await reloadWeek()
@@ -169,8 +172,10 @@ public final class MenuWeekModel: MenuCommandModel {
         }
     }
 
-    private func fetch(_ weekStart: MenuDay) async {
+    /// `week`: nil for the week on screen.
+    private func fetch(_ week: MenuDay?) async {
         guard let s = current else { return }
+        let weekStart = week ?? s.weekStart
         let result: Load<WeeklyMenu?>
         do { result = .ready(try await useCases.week(s.context, weekStart)) } catch { result = .failed(asMenuError(error)) }
         // The guide only shows in place of the empty week; a guide that fails to load leaves the empty state.
@@ -182,8 +187,7 @@ public final class MenuWeekModel: MenuCommandModel {
     }
 
     func reloadWeek() async {
-        guard let s = current else { return }
-        await fetch(s.weekStart)
+        await fetch(nil)
     }
 
     private func rereadSoon() {
