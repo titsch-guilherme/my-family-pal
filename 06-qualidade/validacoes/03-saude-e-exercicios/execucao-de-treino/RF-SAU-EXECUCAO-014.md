@@ -35,19 +35,24 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Som padrão | id-fam | unidade | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-sau-execucao-014.test.ts` | Local (Vitest) | E1 | passou |
 | C01 Som padrão | and |  |  |  |  |  |
 | C01 Som padrão | ios |  |  |  |  |  |
-| C01 Som padrão | web |  |  |  |  |  |
+| C01 Som padrão | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-014-unidades.test.ts` | Local (Vitest) |  |  |
+| C01 Som padrão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-014.test.tsx` | Local (Vitest) |  |  |
+| C01 Som padrão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/family/tests/rf-idf-preferencias.test.tsx` | Local (Vitest) |  |  |
 | C02 Escolher o som grave | id-fam | unidade | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-sau-execucao-014.test.ts` | Local (Vitest) | E1 | passou |
 | C02 Escolher o som grave | and |  |  |  |  |  |
 | C02 Escolher o som grave | ios |  |  |  |  |  |
-| C02 Escolher o som grave | web |  |  |  |  |  |
+| C02 Escolher o som grave | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-014.test.tsx` | Local (Vitest) |  |  |
+| C02 Escolher o som grave | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/family/tests/rf-idf-preferencias.test.tsx` | Local (Vitest) |  |  |
+| C02 Escolher o som grave | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json` | Local (Chromium) |  |  |
 | C03 A escolha vale em todos os aparelhos | id-fam | unidade | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-sau-execucao-014.test.ts` | Local (Vitest) | E1 | passou |
 | C03 A escolha vale em todos os aparelhos | and |  |  |  |  |  |
 | C03 A escolha vale em todos os aparelhos | ios |  |  |  |  |  |
-| C03 A escolha vale em todos os aparelhos | web |  |  |  |  |  |
+| C03 A escolha vale em todos os aparelhos | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-014.test.tsx` | Local (Vitest) |  |  |
 | C04 Som desligado na execução | id-fam | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C04 Som desligado na execução | and |  |  |  |  |  |
 | C04 Som desligado na execução | ios |  |  |  |  |  |
-| C04 Som desligado na execução | web |  |  |  |  |  |
+| C04 Som desligado na execução | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-014-unidades.test.ts` | Local (Vitest) |  |  |
+| C04 Som desligado na execução | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-014.test.tsx` | Local (Vitest) |  |  |
 
 ## 2. Execuções
 
@@ -78,6 +83,6 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-O campo da conta, no serviço, entra antes dos aplicativos: o serviço sem ele recusa o pedido inteiro. O web, o Android e o iPhone preenchem as linhas deles nos próprios PRs.
+O campo da conta, no serviço, entra antes dos aplicativos: o serviço sem ele recusa o pedido inteiro. O Android e o iPhone preenchem as linhas deles nos próprios PRs.
 
-Os seis textos `preferences.restSound*` do catálogo, com o carimbo da DIV-524, entram com o PR do som no web (dona: thread "Fechar o web e o serviço da Saúde"), só com o destino do web. O Android (PR 618) e o iPhone (frente 3, com a troca do `rest-countdown.wav`) acrescentam o destino deles.
+Os seis textos `preferences.restSound*` do catálogo entraram com o som no web, com o carimbo da DIV-524, só com o destino do web. O Android (PR 618) e o iPhone (frente 3, com a troca do `rest-countdown.wav`) acrescentam o destino deles.
