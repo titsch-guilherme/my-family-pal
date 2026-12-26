@@ -5,6 +5,9 @@ import java.time.LocalDate
 
 /** Commands and queries of the health service for goals, progress and body assessments (codigo/contratos/health). */
 interface HealthGateway {
+    /** The session ended: what is kept in memory for the account goes with it (ADR-0038, DIV-2090). */
+    fun signedOut() = Unit
+
     /** The member's local date: the device clock in the HTTP adapter (DEC-120), the seed's day in the fake. */
     fun today(): LocalDate
 
