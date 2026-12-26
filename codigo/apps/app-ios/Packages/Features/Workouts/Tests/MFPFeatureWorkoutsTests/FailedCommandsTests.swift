@@ -65,4 +65,80 @@ import ViewInspector
         await m.copyPlan(to: target)
         #expect(m.sheet == nil && m.flow.flash == .failed)
     }
+
+    // MARK: Asked twice (DIV-2183, DIV-2184)
+
+    private func online(_ w: World) async -> TrainingModel {
+        let m = TrainingModel(useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        await m.refresh()
+        m.tab = .day(2)
+        return m
+    }
+
+    @Test("[RF-SAU-TREINO-005] O segundo toque em Excluir não diz que falhou")
+    func deleteTwice() async throws {
+        let m = await online(await World())
+        let id = try #require(m.selectedDay?.workout?.id)
+        async let first = m.deleteWorkout(id)
+        async let second = m.deleteWorkout(id)
+        let answers = await [first, second]
+        #expect(answers.filter { $0 }.count == 1)
+        #expect(m.workout(id) == nil && m.flow.flash == nil)
+    }
+
+    @Test("[RF-SAU-TREINO-005] Excluir de novo depois de uma resposta perdida termina a exclusão")
+    func deleteAfterLostAnswer() async throws {
+        let w = await World()
+        let m = await online(w)
+        let id = try #require(m.selectedDay?.workout?.id)
+        await w.gateway.loseNextWriteAnswer()
+        #expect(await m.deleteWorkout(id) == false)
+        #expect(m.flow.flash == .failed)
+        m.flow.flash = nil
+        #expect(await m.deleteWorkout(id))
+        #expect(m.workout(id) == nil && m.flow.flash == nil)
+    }
+
+    @Test("[RF-SAU-TREINO-017] C01 Tirar do plano de novo depois de uma resposta perdida, ou com dois toques, não tira o dia seguinte")
+    func removeTwice() async throws {
+        let left = ["w-push1", "w-pull1", nil, "w-push2", "w-pull2", "w-legs2", nil]
+        let w = await World()
+        let m = await online(w)
+        await w.gateway.loseNextWriteAnswer()
+        await m.removeFromPlan(position: 2)
+        #expect(m.flow.flash == .notSaved)
+        await m.removeFromPlan(position: 2)
+        #expect(await w.gateway.planOf(World.g)?.cycle.map(\.workoutId) == left)
+        #expect(m.flow.flash == .removedFromPlan(workout: "Pernas 1"))
+
+        let other = await World()
+        let twice = await online(other)
+        async let first: Void = twice.removeFromPlan(position: 2)
+        async let second: Void = twice.removeFromPlan(position: 2)
+        _ = await (first, second)
+        #expect(await other.gateway.planOf(World.g)?.cycle.map(\.workoutId) == left)
+        #expect(twice.flow.flash == .removedFromPlan(workout: "Pernas 1"))
+    }
+
+    @Test("[RF-SAU-TREINO-018] C02 C05 Arquivar e excluir um plano de novo depois de uma resposta perdida termina o que foi pedido")
+    func plansAfterLostAnswer() async throws {
+        let w = await World()
+        await w.gateway.seedSavedPlans()
+        let training = await online(w)
+        let m = PlansModel(training: training)
+        await m.refresh()
+        let plan = try #require(m.state.value?.saved.first { $0.id == FakeWorkoutsGateway.strengthPlan })
+        await w.gateway.loseNextWriteAnswer()
+        await m.delete(plan)
+        #expect(m.notSaved)
+        await m.delete(plan)
+        #expect(!m.notSaved && m.state.value?.saved.contains { $0.id == plan.id } == false)
+
+        let active = try #require(m.state.value?.active)
+        await w.gateway.loseNextWriteAnswer()
+        await m.archive(active)
+        #expect(m.notSaved)
+        await m.archive(active)
+        #expect(!m.notSaved && training.data?.plan == nil && training.flow.flash == .archived(plan: active.name))
+    }
 }

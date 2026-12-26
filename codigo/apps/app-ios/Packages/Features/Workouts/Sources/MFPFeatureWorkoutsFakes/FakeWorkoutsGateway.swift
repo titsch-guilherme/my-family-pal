@@ -49,6 +49,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     var planRefusal: WorkoutsError?
     var deletionFails = false
     var losesPlanAnswer = false
+    var lostRemoval: (plan: WorkoutPlan, position: Int)?
     /// The next new plan is saved, but its answer does not arrive.
     public func loseNextPlanAnswer() { losesPlanAnswer = true }
     var createdWorkouts: [String: Workout] = [:]
@@ -262,6 +263,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
             p.model = .cycle(p.cycle.filter { $0.workoutId != id })
             plans[w.memberId] = p
         }
+        try answer()
     }
 
     public func trainingDefaults(memberId: String) async throws -> TrainingDefaults {
@@ -309,8 +311,12 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     public func removeFromPlan(_ p: WorkoutPlan, position: Int) async throws {
         try check()
         guard let current = plans[p.memberId], current.id == p.id else { throw WorkoutsError(.notFound) }
+        // As the service with the same key: over the plan the person had when the answer was lost, it is the same removal.
+        if let lost = lostRemoval, lost.plan == p, lost.position == position { lostRemoval = nil; return }
         guard let next = PlanRules.removingDay(position, from: current) else { throw WorkoutsError(.validation, WorkoutsUseCases.planNeedsAWorkout) }
         plans[p.memberId] = next
+        if losesWriteAnswer { lostRemoval = (p, position) }
+        try answer()
     }
 
     private func summary(_ p: WorkoutPlan, _ at: Date) -> PlanSummary {
@@ -338,8 +344,11 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
 
     public func archivePlan(id: String) async throws {
         try check()
-        guard let p = plans.values.first(where: { $0.id == id }) else { throw WorkoutsError(.notFound) }
+        guard let p = plans.values.first(where: { $0.id == id }) else {
+            throw savedPlans.contains { $0.plan.id == id } ? WorkoutsError(.conflict, "plan-not-active") : WorkoutsError(.notFound)
+        }
         archive(memberId: p.memberId)
+        try answer()
     }
 
     public func choosePlan(id: String, memberId: String) async throws {
@@ -356,6 +365,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         try check()
         guard let i = savedPlans.firstIndex(where: { $0.plan.id == id }) else { throw WorkoutsError(.notFound) }
         savedPlans.remove(at: i)
+        try answer()
     }
 
     @discardableResult

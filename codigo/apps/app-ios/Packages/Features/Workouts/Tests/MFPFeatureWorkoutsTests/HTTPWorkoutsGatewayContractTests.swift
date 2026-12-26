@@ -171,6 +171,38 @@ import Testing
         #expect(Set(keys).count == 3)
     }
 
+    @Test("[RF-SAU-TREINO-017] C01 Tirar do plano de novo depois de uma resposta perdida leva a mesma chave; no plano já sem o dia, outra (DIV-2184)")
+    func removalKeepsItsKey() async throws {
+        let t = LosingTransport("RemoveWorkoutFromPlan")
+        let gw = HTTPWorkoutsGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: t, middlewares: [IdempotencyKeyMiddleware()]))
+        func plan(_ ids: [String]) -> WorkoutPlan {
+            WorkoutPlan(id: "p-1", memberId: "m-guilherme", name: "P", model: .cycle(ids.map { .workout($0) }), createdBy: nil)
+        }
+        await #expect(throws: WorkoutsError.self) { try await gw.removeFromPlan(plan(["w-1", "w-2", "w-3"]), position: 0) }
+        // The screen was read again and shows the plan without the day: taking the first one away is another wish.
+        try await gw.removeFromPlan(plan(["w-2", "w-3"]), position: 0)
+        let keys = t.keys("RemoveWorkoutFromPlan")
+        #expect(keys.count == 2 && keys[0] != nil && keys[0] != keys[1])
+
+        let again = LosingTransport("RemoveWorkoutFromPlan")
+        let other = HTTPWorkoutsGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: again, middlewares: [IdempotencyKeyMiddleware()]))
+        await #expect(throws: WorkoutsError.self) { try await other.removeFromPlan(plan(["w-1", "w-2"]), position: 0) }
+        try await other.removeFromPlan(plan(["w-1", "w-2"]), position: 0)
+        let same = again.keys("RemoveWorkoutFromPlan")
+        #expect(same.count == 2 && same[0] != nil && same[0] == same[1])
+    }
+
+    @Test("[RF-SAU-TREINO-018] C04 Escolher de novo o plano de outra pessoa depois de uma resposta perdida leva a mesma chave (DIV-2184)")
+    func choiceKeepsItsKey() async throws {
+        let t = LosingTransport("ChooseWorkoutPlan")
+        let gw = HTTPWorkoutsGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: t, middlewares: [IdempotencyKeyMiddleware()]))
+        await #expect(throws: WorkoutsError.self) { try await gw.choosePlan(id: "p-2", memberId: "m-guilherme") }
+        try await gw.choosePlan(id: "p-2", memberId: "m-guilherme")
+        try await gw.choosePlan(id: "p-2", memberId: "m-guilherme")
+        let keys = t.keys("ChooseWorkoutPlan")
+        #expect(keys.count == 3 && keys[0] != nil && keys[0] == keys[1] && keys[2] != keys[1])
+    }
+
     @Test("[RF-SAU-TREINO-018] C01 ListWorkoutPlans: active, saved and free workouts")
     func plansAreRead() async throws {
         var routes = Self.routes()

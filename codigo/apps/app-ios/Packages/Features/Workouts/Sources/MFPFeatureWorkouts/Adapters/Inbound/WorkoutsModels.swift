@@ -356,6 +356,15 @@ public final class TrainingModel {
         return (try? await useCases.overview(memberId: asked.member.id, calendar: Fmt.calendar)) ?? asked
     }
 
+    @ObservationIgnored private var running: Set<String> = []
+
+    /// What a sheet or a dialog asks for goes once: a second tap while it closes does nothing (DIV-2183).
+    private func once(_ name: String, _ block: () async -> Bool) async -> Bool {
+        guard running.insert(name).inserted else { return false }
+        defer { running.remove(name) }
+        return await block()
+    }
+
     private func act(_ block: () async throws -> Void) async -> Bool {
         await takeTurn()
         actionError = nil
@@ -505,7 +514,7 @@ public final class TrainingModel {
     public func copyPlan(to target: HealthMember) async {
         guard let d = data, let plan = d.plan else { return }
         sheet = nil
-        if await act({ try await useCases.copyPlan(plan, to: target, viewer: d.viewer, members: d.members) }) {
+        if await once("copy plan \(target.id)", { await act { try await useCases.copyPlan(plan, to: target, viewer: d.viewer, members: d.members) } }) {
             flow.flash = .copied(member: target.name)
         }
     }
@@ -513,7 +522,7 @@ public final class TrainingModel {
     public func copyWorkout(to target: HealthMember) async {
         guard let d = data, let w = selectedDay?.workout else { return }
         sheet = nil
-        _ = await act { try await useCases.copyWorkout(w, to: target, viewer: d.viewer, members: d.members) }
+        _ = await once("copy workout \(target.id)") { await act { try await useCases.copyWorkout(w, to: target, viewer: d.viewer, members: d.members) } }
     }
 
     /// Treino aberto em "Editar treino".
@@ -532,7 +541,7 @@ public final class TrainingModel {
     public func deleteWorkout(_ id: String) async -> Bool {
         guard let d = data, let w = workout(id) else { return false }
         sheet = nil
-        let ok = await act { try await useCases.deleteWorkout(w, member: d.member, viewer: d.viewer) }
+        let ok = await once("delete \(id)") { await act { try await useCases.deleteWorkout(w, member: d.member, viewer: d.viewer) } }
         if ok { tab = .overview }
         return ok
     }
@@ -548,10 +557,10 @@ public final class TrainingModel {
             sheet = .week
             return
         }
-        await changePlan {
+        _ = await once("create plan") { await changePlan {
             let cycle = $0.workouts.prefix(PlanRules.maxPositions).map { CycleSlot.workout($0.id) }
             try await useCases.createPlan(name: trimmed, model: .cycle(cycle), member: $0.member, viewer: $0.viewer)
-        }
+        } }
     }
 
     // MARK: Novo treino (RF-SAU-TREINO-003 C05 a C09)
@@ -582,7 +591,7 @@ public final class TrainingModel {
         if case .weekly? = data?.plan?.model { openWeek() } else { sheet = .addToPlan }
     }
 
-    public func addToPlan(_ workoutId: String) async { await append(.workout(workoutId)) }
+    public func addToPlan(_ workoutId: String) async { _ = await once("add \(workoutId)") { await append(.workout(workoutId)); return true } }
     /// A day of the cycle dragged, or moved by its accessibility actions, to another position (RF-SAU-TREINO-010 C07). The list
     /// changes at once, and the day that was open goes with its workout.
     /// Another day can be moved before the last one is saved.
@@ -647,7 +656,7 @@ public final class TrainingModel {
     public func saveWeek() async {
         guard let form = week, form.valid else { return }
         if form.newPlan == nil, data?.plan?.model == form.model { sheet = nil; return }
-        await changePlan { d in
+        _ = await once("save week") { await changePlan { d in
             if let name = form.newPlan {
                 try await useCases.createPlan(name: name, model: form.model, member: d.member, viewer: d.viewer)
             } else if var plan = d.plan {
@@ -655,7 +664,7 @@ public final class TrainingModel {
                 plan.lastDonePosition = nil
                 try await useCases.savePlan(plan, member: d.member, viewer: d.viewer)
             }
-        }
+        } }
     }
 
     /// "Por estrutura", from a weekly plan.
@@ -676,19 +685,19 @@ public final class TrainingModel {
     public func removeFromPlan(position: Int) async {
         guard let removed = data?.day(at: position)?.workout else { return }
         let name = removed.name
-        let ok = await changePlan { d in
+        let ok = await once("remove from plan") { await changePlan { d in
             guard let plan = d.plan else { return }
             // A change that was on its way may have moved the day.
             let same = d.day(at: position)?.workout?.id == removed.id
             guard let position = same ? position : d.days.first(where: { $0.workout?.id == removed.id })?.position else { throw WorkoutsError(.notFound) }
             try await useCases.removeFromPlan(plan, position: position, member: d.member, viewer: d.viewer)
-        }
+        } }
         if ok { flow.flash = .removedFromPlan(workout: name) }
     }
 
     public func archivePlan() async {
         guard let plan = data?.plan else { return }
-        if await changePlan({ _ in try await useCases.gateway.archivePlan(id: plan.id) }) { flow.flash = .archived(plan: plan.name) }
+        if await once("archive", { await changePlan { _ in try await useCases.archivePlan(id: plan.id) } }) { flow.flash = .archived(plan: plan.name) }
     }
 
     /// Opens the detail of a workout, in the plan or free.
@@ -708,7 +717,7 @@ public final class TrainingModel {
     }
 
     public func copy(from source: PlanSource) async {
-        await changePlan { d in try await useCases.copyPlan(source.plan, to: d.member, viewer: d.viewer, members: d.members) }
+        _ = await once("copy from") { await changePlan { d in try await useCases.copyPlan(source.plan, to: d.member, viewer: d.viewer, members: d.members) } }
     }
 
     /// "Iniciar treino": o próximo (overview) ou o dia aberto. Havendo sessão em andamento, pergunta.
@@ -1012,7 +1021,7 @@ public final class PlansModel {
     public func archive(_ p: PlanSummary) async {
         guard let memberId else { return }
         let before = training.data?.plan
-        guard await command({ try await useCases.gateway.archivePlan(id: p.id) }) else { return }
+        guard await command({ try await useCases.archivePlan(id: p.id) }) else { return }
         await training.planChanged(from: before, member: memberId)
         training.flow.flash = .archived(plan: p.name)
         training.flow.pop()
@@ -1028,7 +1037,7 @@ public final class PlansModel {
     }
 
     public func delete(_ p: PlanSummary) async {
-        guard await command({ try await useCases.gateway.deletePlan(id: p.id) }) else { return }
+        guard await command({ try await useCases.deletePlan(id: p.id) }) else { return }
         // It is gone now, even while the reading side still lists it (DIV-219).
         if let s = state.value { state = .ready(PlanShelf(active: s.active, saved: s.saved.filter { $0.id != p.id }, free: s.free)) }
     }

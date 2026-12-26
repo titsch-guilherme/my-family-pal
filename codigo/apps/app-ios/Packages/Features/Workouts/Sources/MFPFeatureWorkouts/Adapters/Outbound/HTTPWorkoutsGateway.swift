@@ -72,14 +72,17 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     }
 
     /// A command that creates something: sent again after a lost answer, it does not create twice.
-    private func creating<B: Encodable>(_ path: String, _ body: B) async throws -> Data {
-        let key = try creations.key(path, body)
+    /// `attempt` tells one wish from another when the body alone does not.
+    @discardableResult
+    private func creating<B: Encodable>(_ path: String, _ body: B, attempt: (any Encodable)? = nil) async throws -> Data {
+        let wish = attempt ?? body
+        let key = try creations.key(path, wish)
         do {
             let answer = try await command(path, body, idempotencyKey: key)
-            try creations.made(path, body)
+            try creations.made(path, wish)
             return answer
         } catch {
-            try creations.lost(path, body, key: key)
+            try creations.lost(path, wish, key: key)
             throw error
         }
     }
@@ -391,10 +394,18 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
 
     public func removeFromPlan(_ p: WorkoutPlan, position: Int) async throws {
         let fid = try await familyId()
-        try await command(HealthWorkoutsContracts.removeWorkoutFromPlanPath, p.isCycle
+        let request = p.isCycle
             ? RemoveWorkoutFromPlanRequest(familyId: fid, planId: p.id, position: position)
-            : RemoveWorkoutFromPlanRequest(familyId: fid, planId: p.id, weekday: Weekday.allCases[position].rawValue))
+            : RemoveWorkoutFromPlanRequest(familyId: fid, planId: p.id, weekday: Weekday.allCases[position].rawValue)
+        // The service knows the day by its position, and the next day takes that position: asked again over the same plan, it is
+        // the same removal; over the plan already without the day, it is another one (DIV-2184).
+        let days = p.isCycle ? p.cycle.map(\.workoutId) : Weekday.allCases.map { day in
+            if case .weekly(let week) = p.model { week[day]?.workoutId } else { nil }
+        }
+        try await creating(HealthWorkoutsContracts.removeWorkoutFromPlanPath, request, attempt: Removal(planId: p.id, position: position, days: days))
     }
+
+    private struct Removal: Encodable { let planId: String, position: Int, days: [String?] }
 
     public func plans(memberId: String) async throws -> PlanShelf {
         let r: ListWorkoutPlansResponse = try await query(HealthWorkoutsContracts.listWorkoutPlansPath,
@@ -417,7 +428,8 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     }
 
     public func choosePlan(id: String, memberId: String) async throws {
-        try await command(HealthWorkoutsContracts.chooseWorkoutPlanPath, ["familyId": try await familyId(), "memberId": memberId, "planId": id])
+        // Someone else's plan becomes a copy: asked again after a lost answer, it is not copied twice (DIV-2184).
+        try await creating(HealthWorkoutsContracts.chooseWorkoutPlanPath, ["familyId": try await familyId(), "memberId": memberId, "planId": id])
     }
 
     public func deletePlan(id: String) async throws {

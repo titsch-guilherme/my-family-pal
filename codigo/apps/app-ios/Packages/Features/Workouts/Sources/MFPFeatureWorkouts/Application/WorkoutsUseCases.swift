@@ -260,7 +260,19 @@ public struct WorkoutsUseCases: Sendable {
     /// Excluir o treino tira-o do plano e mantém as sessões (RF-SAU-TREINO-005).
     public func deleteWorkout(_ w: Workout, member: HealthMember, viewer: Viewer) async throws {
         guard WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
-        try await gateway.deleteWorkout(id: w.id)
+        try await Self.gone { try await gateway.deleteWorkout(id: w.id) }
+    }
+
+    /// Asked again after a lost answer, it is already gone: that is what the person wanted (DIV-2183).
+    private static func gone(_ command: () async throws -> Void) async throws {
+        do { try await command() } catch let error as WorkoutsError where error.kind == .notFound {}
+    }
+
+    public func deletePlan(id: String) async throws { try await Self.gone { try await gateway.deletePlan(id: id) } }
+
+    /// As `deletePlan`: the service refuses a plan that is already among the saved ones.
+    public func archivePlan(id: String) async throws {
+        do { try await gateway.archivePlan(id: id) } catch let error as WorkoutsError where error.code == "plan-not-active" {}
     }
 
     public func savePlan(_ p: WorkoutPlan, member: HealthMember, viewer: Viewer) async throws {
