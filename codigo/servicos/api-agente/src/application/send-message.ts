@@ -55,6 +55,7 @@ export interface SendMessageDeps {
   readonly assistant: Assistant | undefined;
   /** `undefined`: no photos in this environment. */
   readonly photos: PhotoStore | undefined;
+  readonly dependentPhotos: boolean;
 }
 
 /** Writes the answer as events. It goes to the end even when nobody is listening anymore (RN-IA-CONVERSA-017). */
@@ -210,7 +211,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
             instructions: INSTRUCTIONS,
             context: contextFor({ member, locale: request.locale, timeZone: caller.timeZone, now: startedAt, workout: request.sessionContext }),
             history: toModel(history, await lastProposal(userId, history), photo),
-            tools: assistant.tools.offeredTo(member.role, deps.photos !== undefined),
+            tools: assistant.tools.offeredTo(member.role, deps.photos !== undefined && maySendPhotos(member.role, deps.dependentPhotos)),
             toolContext: { caller, member, locale: request.locale, conversationId, now: startedAt, today: localDate(startedAt, caller.timeZone), ...(request.sessionContext ? { workout: request.sessionContext } : {}) },
             stopped: watcher.stopped,
           },
@@ -272,7 +273,7 @@ export const sendMessageHandler = (deps: SendMessageDeps) => {
     // Read on every request: who left the family, or changed role, is treated as such right away (RN-IA-LIMITES-012).
     const member = await members.read(caller);
     if (!member) throw new ForbiddenError('The assistant needs a family.', 'not-a-family-member');
-    if (attachmentId && !maySendPhotos(member.role)) throw new ForbiddenError('Only adults send photos.', 'adults-only');
+    if (attachmentId && !maySendPhotos(member.role, deps.dependentPhotos)) throw new ForbiddenError('Only adults send photos.', 'adults-only');
 
     const now = clock.now();
     // Sent again: it takes nothing from the limits, and they do not hide an answer that already exists.

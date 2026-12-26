@@ -228,7 +228,7 @@ Toda ferramenta com alvo usa, por padrão, o próprio usuário; adultos leem e a
 
 ## Catálogo — 00 Compartilhado e 07 Início
 
-**Nenhuma ferramenta.** Navegação, ordem dos destinos, atalhos e primeiros passos são preferências do aparelho e da tela, sem command de serviço. O resumo do Início é montado das mesmas queries dos módulos 02 e 03, que o assistente já usa. O atalho do Início para o assistente é `RF-INI-RESUMO-005`.
+Nenhuma ferramenta própria. A ordem da navegação e os atalhos do Início são preferências da conta: o assistente as lê com `get_my_preferences` e as muda com `update_my_preferences`, da tabela do módulo 01 (ADR-0082 §4, `DEC-2201`). Trocar de destino e dispensar os primeiros passos são só da tela. O resumo do Início é montado das mesmas queries dos módulos 02 e 03, que o assistente já usa. O atalho do Início para o assistente é `RF-INI-RESUMO-005`.
 
 ## Catálogo — 05 Backoffice
 
