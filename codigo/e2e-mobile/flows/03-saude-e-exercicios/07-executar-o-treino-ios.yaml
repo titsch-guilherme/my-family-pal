@@ -1,5 +1,5 @@
 appId: ${APP_ID}
-name: "[RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXECUCAO-004][RF-SAU-EXECUCAO-005][RF-SAU-EXECUCAO-007][RF-SAU-EXECUCAO-008] 07 executar o treino no iPhone"
+name: "[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXECUCAO-004][RF-SAU-EXECUCAO-005][RF-SAU-EXECUCAO-007][RF-SAU-EXECUCAO-008] 07 executar o treino no iPhone"
 tags:
   - 03-saude-e-exercicios
   - ios
@@ -12,6 +12,7 @@ onFlowComplete:
 # pular. Nada é simulado.
 #
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-SAU-EXECUCAO-001 · C05 Abrir o treino sem iniciar; C06 Tocar num exercício com o treino em andamento
 #   RF-SAU-EXECUCAO-002 · C02 Registrar com um toque; C04 Registrar pela tecla de envio do teclado; C06 Peso corporal;
 #                         C08 Registrar ao fechar o teclado; C10 Carga da série anterior
 #   RF-SAU-EXECUCAO-002 · C01 Valores sugeridos
@@ -81,7 +82,32 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Iniciar este treino"
     timeout: 30000
-- tapOn: "Iniciar este treino"
+# Tocar no segundo exercício mostra o treino parado nele: sem relógio e sem o que registrar (EXECUCAO-001 C05).
+- tapOn: "Barra fixa, .*"
+- extendedWaitUntil:
+    visible: "Exercício 2 de 2( · .*)?"
+    timeout: 30000
+- assertVisible: "2 exercícios · .*"
+- assertVisible: "Iniciar treino"
+- assertNotVisible: "Pausar o treino"
+- assertNotVisible: "Registrar série.*"
+# "Iniciar treino" começa no primeiro exercício.
+- tapOn: "Iniciar treino"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 2( · .*)?"
+    timeout: 30000
+- assertVisible: "Pausar o treino"
+# Com o treino em andamento, o mesmo toque vai para a sessão, nesse exercício (EXECUCAO-001 C06).
+- tapOn: "Sair da execução.*"
+- extendedWaitUntil:
+    visible: "Barra fixa, .*"
+    timeout: 30000
+- tapOn: "Barra fixa, .*"
+- extendedWaitUntil:
+    visible: "Exercício 2 de 2( · .*)?"
+    timeout: 30000
+- assertVisible: "Pausar o treino"
+- tapOn: "Exercício anterior"
 - extendedWaitUntil:
     visible: "Exercício 1 de 2( · .*)?"
     timeout: 30000
