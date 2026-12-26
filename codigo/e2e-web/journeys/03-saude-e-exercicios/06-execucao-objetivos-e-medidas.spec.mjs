@@ -177,7 +177,15 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     await expect(progress(page).nth(1)).toHaveText(/1 de 3/);
   });
 
-  await test.step('trocar só hoje, adicionar um exercício na hora e pular um exercício', async () => {
+  await test.step('trocar só hoje, voltar ao trocado, adicionar um exercício na hora e pular um exercício', async () => {
+    const swapTo = async (name) => {
+      await more(page).click();
+      await dialog(page).getByRole('button', { name: /^Trocar só hoje/ }).click();
+      await dialog(page).getByRole('button', { name: 'Buscar outro exercício' }).click();
+      await dialog(page).getByRole('searchbox', { name: 'Buscar exercício' }).fill(name.toLowerCase());
+      await dialog(page).getByRole('button', { name: new RegExp(`^${name} Costas ·`) }).click();
+      await expect(title(page, name)).toBeVisible();
+    };
     await more(page).click();
     await dialog(page).getByRole('button', { name: /^Trocar só hoje/ }).click();
     await expect(dialog(page).getByText('Mesmos músculos · costas')).toBeVisible();
@@ -192,6 +200,12 @@ test('[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXE
     // The set already done stays in the exercise that did it, and the new one has the two left (RF-SAU-EXECUCAO-005 C09).
     await expect(page.getByRole('button', { name: 'Exercício 2 de 3: Remada curvada com barra (feito)' })).toBeVisible();
     await expect(page.getByRole('textbox', { name: 'Repetições da série 3' })).toHaveCount(0);
+    // Back to the first one, with nothing done in the new one: a single exercise with the set done and the two left (C11).
+    await swapTo('Remada curvada com barra');
+    await expect(progress(page)).toHaveCount(2);
+    await expect(progress(page).nth(1)).toHaveText(/1 de 3/);
+    await swapTo('Barra fixa');
+    await expect(progress(page)).toHaveCount(3);
     await more(page).click();
     await dialog(page).getByRole('button', { name: 'Adicionar exercício depois deste' }).click();
     await expect(dialog(page).getByText(/^Entra depois de Barra fixa, com 3 séries\./)).toBeVisible();
