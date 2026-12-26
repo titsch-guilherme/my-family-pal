@@ -3,11 +3,12 @@
 // used to compose internal modules statically, with the same shape.
 
 import { createContext, useContext, type ComponentType, type ReactNode } from 'react';
-import { Link, Navigate, Outlet, useRoutes, type RouteObject } from 'react-router';
+import { Link, Navigate, Outlet, useLocation, useRoutes, type RouteObject } from 'react-router';
 import type { DestinationId } from '../destinations.ts';
 import type { NavItem } from '../nav-item.ts';
 import type { ShortcutOption } from '../shortcuts.ts';
 import { MODULE_MOUNTS, type ModuleId } from '../modules.ts';
+import { routes } from '../routes.ts';
 
 export { useAskedMember, type AskedMemberOptions, type FamilyRead } from './asked-member.ts';
 
@@ -168,4 +169,25 @@ export function MainNavigationProvider(props: { readonly value: MainNavigationVa
 /** `null` without the shell (standalone remote). */
 export function useMainNavigation(): MainNavigationValue | null {
   return useContext(MainNavigationContext);
+}
+
+/**
+ * Opens the family's shopping list from the top of a food section, and tells it where to go back to
+ * (RF-ALI-COMPRAS-008, RN-ALI-COMPRAS-017). Nothing shows where the menu, which has the list, is not launched.
+ */
+export function ShoppingListLink(props: { readonly label: string; readonly className?: string; readonly children: ReactNode }) {
+  const { pathname, search } = useLocation();
+  const sections = useMainNavigation()?.sections;
+  if (sections && !sections.includes('nutrition/menu')) return null;
+  return (
+    <Link to={routes.menu.shopping()} state={{ shoppingFrom: `${pathname}${search}` }} className={props.className} aria-label={props.label}>
+      {props.children}
+    </Link>
+  );
+}
+
+/** Where "Voltar" of the shopping list goes: the section it was opened from, or the menu when opened by its address. */
+export function useShoppingListBack(): string {
+  const from = (useLocation().state as { shoppingFrom?: unknown } | null)?.shoppingFrom;
+  return typeof from === 'string' ? from : routes.menu.root();
 }

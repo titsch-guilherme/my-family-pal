@@ -608,7 +608,7 @@
     "TEXTO:shopping.offline": "b8ca3787086dc4be",
     "TEXTO:shopping.remove": "7907c7680d269311",
     "TEXTO:shopping.removed": "8dca944867fdbca1",
-    "TEXTO:shopping.title": "c8d8456c5854f483",
+    "TEXTO:shopping.title": "15783eccc9439a0c",
     "TEXTO:shopping.toBuy": "a013d9b2fece2021",
     "TEXTO:shopping.viewList": "4647c907436be70d",
     "TEXTO:shopping.viewMenu": "96171b08a68fc40a",
@@ -9696,6 +9696,15 @@
       "sha": "0d84c6808",
       "de": "9e1e302a596a0ee2",
       "para": "bde427de87752e49"
+    },
+    {
+      "item": "TEXTO:shopping.title",
+      "classe": "mecanica",
+      "ref": "DIV-2230",
+      "em": "2026-12-26T18:26:38",
+      "sha": "7505e5b76",
+      "de": "c8d8456c5854f483",
+      "para": "15783eccc9439a0c"
     }
   ]
 }

@@ -1,16 +1,16 @@
 // Alimentos (RF-ALI-ALIMENTO-001, -012, -015): the family's foods first, then the base catalog, with search and
 // category chips. Prototype 05-design/telas/3-aprovado/alimentacao/Alimentos, states `lista` and `vazioFamilia`.
 
-import { Button, Chip, ChipGroup, EmptyState, Fab, Field, FoodBadge, FoodItem, Screen, foodItemLinkStyle, type FoodItemMacro } from '@mfp/ui';
+import { Button, Chip, ChipGroup, EmptyState, Fab, Field, FoodBadge, FoodItem, Screen, foodItemLinkStyle, iconButtonClass, type FoodItemMacro } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
-import { DestinationSectionNav } from '@mfp/web-navigation/react';
+import { DestinationSectionNav, ShoppingListLink } from '@mfp/web-navigation/react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import type { FoodSummary } from '../../../domain/food.ts';
 import { FoodBar, Loading } from './FoodBar.tsx';
 import { amount, categoryName, measureKindName, nutrientName, nutrientUnit, num } from './format.ts';
 import { barcodeLink } from './BarcodePage.tsx';
-import { BarcodeIcon, LeafIcon, SearchIcon } from './icons.tsx';
+import { BarcodeIcon, CartIcon, LeafIcon, SearchIcon } from './icons.tsx';
 import { t } from './texts.ts';
 import { useQuickItems } from './diary/use-diary.ts';
 import { searchText, useFoodSearch, useFoodsContext } from './use-foods.ts';
@@ -79,7 +79,16 @@ export function FoodsListPage() {
   const quick = useQuickItems(context.data?.familyId, context.data?.memberId ?? '');
   const favorites = new Set((quick.data?.favorites ?? []).filter((f) => f.itemKind === 'food').map((f) => f.itemId));
   const canEdit = context.data?.canEdit ?? false;
-  const topBar = <FoodBar title={t.nav.foods} />;
+  const topBar = (
+    <FoodBar
+      title={t.nav.foods}
+      actions={
+        <ShoppingListLink label={t.shopping.title} className={iconButtonClass()}>
+          <CartIcon />
+        </ShoppingListLink>
+      }
+    />
+  );
 
   // From the first load on, the search stays at hand: what is loading or failed shows in place of the list (DIV-326;
   // "Esqueleto por tela": the real search field, then the rows).
