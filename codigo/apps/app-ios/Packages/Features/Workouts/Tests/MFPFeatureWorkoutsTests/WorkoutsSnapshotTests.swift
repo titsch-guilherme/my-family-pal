@@ -777,6 +777,37 @@ import UIKit
         try await gravarResumo("resumo-treino-livre", m)
     }
 
+    /// Not a capture: the clock is read again every second on the real screen, which the model tests do not see (DIV-527).
+    @Test("[RF-SAU-EXECUCAO-004] C09 Pausar o descanso, o relógio do treino segue na tela")
+    func clockKeepsMovingOnScreen() async throws {
+        let w = await World()
+        var s = try await w.start("w-pull1")
+        _ = SessionRules.logSet(&s, exercise: 0, set: 0, value: nil, at: w.clock.now)
+        let f = flow(w)
+        f.session = s; f.stack = [.session]
+        let m = SessionModel(useCases: w.uc, flow: f)
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+        window.rootViewController = UIHostingController(rootView: SessionView(model: m, onExit: {}, onLibrary: { _ in }, onHistory: { _ in }, onDiscarded: {}))
+        window.isHidden = false
+        defer { window.isHidden = true }
+        // The top bar only: the workout name and its clock.
+        func topBar() -> Data? {
+            UIGraphicsImageRenderer(size: CGSize(width: 390, height: 120)).image { window.layer.render(in: $0.cgContext) }.pngData()
+        }
+        try await Task.sleep(for: .seconds(1.5))
+        m.toggleRest()
+        #expect(m.session?.rest?.isPaused == true)
+        try await Task.sleep(for: .seconds(1.5))
+        var last = topBar()
+        for second in 1...4 {
+            w.clock.advance(1)
+            try await Task.sleep(for: .seconds(1.5))
+            let now = topBar()
+            #expect(now != last, "o relógio parou na tela na leitura \(second)")
+            last = now
+        }
+    }
+
     @Test("[RF-SAU-EXECUCAO-007][RF-SAU-EXECUCAO-008] resumo-treino-sem-recorde")
     func resumoSemRecorde() async throws {
         let w = await World()
