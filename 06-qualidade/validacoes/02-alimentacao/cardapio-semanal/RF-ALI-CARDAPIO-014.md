@@ -68,37 +68,37 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Ajuste distribuído no dia | and | N/A | N/A — regra do serviço, provada em `ali`; no aplicativo entra na jornada Maestro 02/19, do ingrediente flexível | — | — | — |
-| C01 Ajuste distribuído no dia | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C01 Ajuste distribuído no dia | ios | N/A | N/A — regra do serviço, provada em `ali`; no iPhone, a tela com as quantidades é provada no C07 e no C08 | — | — | — |
 | C01 Ajuste distribuído no dia | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/18-ingrediente-flexivel.spec.mjs` | dev | E3 | passou |
 | C02 Dia que já atende a meta | and | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
-| C02 Dia que já atende a meta | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C02 Dia que já atende a meta | ios | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
 | C02 Dia que já atende a meta | web | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
 | C03 Só o que precisa muda | and | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
-| C03 Só o que precisa muda | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C03 Só o que precisa muda | ios | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
 | C03 Só o que precisa muda | web | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
 | C04 Diminuir quando passa da meta | and | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
-| C04 Diminuir quando passa da meta | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C04 Diminuir quando passa da meta | ios | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
 | C04 Diminuir quando passa da meta | web | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
 | C05 Limite do ajuste | and | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
-| C05 Limite do ajuste | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C05 Limite do ajuste | ios | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
 | C05 Limite do ajuste | web | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
 | C06 Membro sem meta | and | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
-| C06 Membro sem meta | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C06 Membro sem meta | ios | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
 | C06 Membro sem meta | web | N/A | N/A — conta do serviço, provada em `ali`; a tela só mostra o resultado | — | — | — |
 | C07 Ver as próprias quantidades | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio014Test.kt` | Local (JVM, Gradle) | E7 | passou |
-| C07 Ver as próprias quantidades | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C07 Ver as próprias quantidades | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio014Tests.swift` | Local (swift test, macOS) | E9 | passou |
 | C07 Ver as próprias quantidades | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-014.test.tsx` | Local (Vitest) | E6 | passou |
 | C08 Ver as quantidades de todos e o total a preparar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio014Test.kt` | Local (JVM, Gradle) | E7 | passou |
-| C08 Ver as quantidades de todos e o total a preparar | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C08 Ver as quantidades de todos e o total a preparar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio014Tests.swift` | Local (swift test, macOS) | E9 | passou |
 | C08 Ver as quantidades de todos e o total a preparar | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-014.test.tsx` | Local (Vitest) | E6 | passou |
 | C09 Mudar uma quantidade à mão | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio014Test.kt` | Local (JVM, Gradle) | E7 | passou |
-| C09 Mudar uma quantidade à mão | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C09 Mudar uma quantidade à mão | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio014Tests.swift` | Local (swift test, macOS) | E9 | passou |
 | C09 Mudar uma quantidade à mão | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-014.test.tsx` | Local (Vitest) | E6 | passou |
 | C10 Registrar o que estava no cardápio | and | N/A | N/A — regra do serviço, provada em `ali`; no aplicativo entra na jornada Maestro 02/19, do ingrediente flexível | — | — | — |
-| C10 Registrar o que estava no cardápio | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C10 Registrar o que estava no cardápio | ios | N/A | N/A — regra do serviço, provada em `ali`; no iPhone entra na jornada Maestro 02/19, do ingrediente flexível | — | — | — |
 | C10 Registrar o que estava no cardápio | web | E2E caixa preta (Playwright, contra dev) | `codigo/e2e-web/journeys/02-alimentacao/18-ingrediente-flexivel.spec.mjs` | dev | E3 | passou |
 | C11 Receita sem ingrediente flexível | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio014Test.kt` | Local (JVM, Gradle) | E7 | passou |
-| C11 Receita sem ingrediente flexível | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
+| C11 Receita sem ingrediente flexível | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio014Tests.swift` | Local (swift test, macOS) | E9 | passou |
 | C11 Receita sem ingrediente flexível | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-014.test.tsx` | Local (Vitest) | E6 | passou |
 | C01 Ajuste distribuído no dia | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-014.test.ts` | Local (Vitest) | E6 | passou |
 | C02 Dia que já atende a meta | ali | unitário (Vitest) | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-014.test.ts` | Local (Vitest) | E6 | passou |
@@ -126,6 +126,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E6 | 2026-12-25 | `7b431539b` | Local (Vitest) | passou | PR do aviso de meta mudada e do selo "Meta atendida" (branch `claude/project-thread-wd46ha`): command-side e query-side do `servico-alimentacao`, módulos do web-app e `ui-web` |
 | E7 | 2026-12-25 | `7b431539b` | Local (JVM, Gradle) | passou | PR do aviso de meta mudada e do selo "Meta atendida" (branch `claude/project-thread-wd46ha`): suíte `unit-jvm` inteira do app Android |
 | E8 | 2026-12-25 | `60b4d4cd` | dev (Playwright, web-app publicado) | passou | Jornada web `18-ingrediente-flexivel`, com "1.500" na quantidade da pessoa: o total a preparar soma 1.500 g (DEC-2011); suíte E2E do módulo, 25 de 25 |
+| E9 | 2026-12-26 | `c99950604` | Local (swift test, macOS) | passou | PR do cardápio no iPhone (branch `local/cardapio-729`, a abrir), sobre a main `59538cff1` e o PR dos alimentos: pacote `Menu` 115 de 115. C07, C08, C09 e C11 em `RfAliCardapio014Tests`; as três capturas `-flexivel` ficam para a janela do simulador |
 
 ## 3. RNF verificados junto
 
