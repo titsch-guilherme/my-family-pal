@@ -86,6 +86,8 @@ export function GoalsPage() {
   const seeded = useRef(false);
 
   const goals = all.data ?? [];
+  // Who left the family with a sheet open gave place to the viewer: what the sheet saves would go to the wrong person (DIV-2144).
+  useEffect(() => setOverlay(null), [member?.memberId]);
   // Opens the overlay a prototype state shows (fake adapters only), once the data is there.
   useEffect(() => {
     if (seeded.current || !proto || !all.data) return;

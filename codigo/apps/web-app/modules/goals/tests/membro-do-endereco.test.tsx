@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 // DIV-2144: the person of `?member=` is never replaced by the viewer without a word, in Objetivos, Medidas and the
 // assessment, when the family could not be read, when the person has just joined and when the person has left.
-import { cleanup, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { THEO } from '../src/adapters/outbound/fake-health-gateway.ts';
 import type { HealthGateway } from '../src/domain/health-gateway.ts';
 import { click } from './steps.ts';
-import { renderGoals } from './harness.tsx';
+import { dialog, renderGoals } from './harness.tsx';
 
 const GUILHERME = 'm-guilherme';
 const GONE = 'm-saiu';
@@ -90,5 +90,25 @@ describe('DIV-2144 Pessoa pedida no endereço da Saúde', () => {
     await click('Tentar de novo');
     await waitFor(() => expect(w.members).toHaveBeenCalledWith(THEO));
     expect(w.members).not.toHaveBeenCalledWith(GUILHERME);
+  });
+
+  it.each([
+    ['/measurements', 'Registrar medida'],
+    ['/goals', /^Novo objetivo para/],
+  ])('%s: quem sai da família com a folha aberta fecha a folha, que gravaria em quem usa o app', async (path, open) => {
+    let gone = false;
+    const w = watched((real) => ({
+      getHousehold: async (call) => {
+        const h = await real.getHousehold(call);
+        return gone ? { ...h, members: h.members.filter((m) => m.memberId !== THEO) } : h;
+      },
+    }));
+    const h = await renderGoals(`${path}?member=${THEO}`, { gateway: w.gateway });
+    await click(open);
+    expect(await dialog()).toBeTruthy();
+    gone = true;
+    await act(() => h.queryClient.invalidateQueries({ queryKey: ['health-goals', 'household'] }));
+    await waitFor(() => expect(chosen()).toContain('Você'));
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 });

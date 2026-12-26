@@ -574,6 +574,8 @@ export function MeasurementsPage() {
   const record = useCommand(uc.recordProgress);
   const [recording, setRecording] = useState(false);
   const [measureId, setMeasureId] = useState(BODY_WEIGHT);
+  // Who left the family with a sheet open gave place to the viewer: what the sheet saves would go to the wrong person (DIV-2144).
+  useEffect(() => setRecording(false), [member?.memberId]);
   const assessments = useAssessments(member?.memberId);
   const lastAssessment = assessments.data?.[0];
   if (!household.data || !member) return <LoadState of={[familyRead]} />;

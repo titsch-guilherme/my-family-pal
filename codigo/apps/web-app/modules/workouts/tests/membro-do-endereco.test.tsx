@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 // DIV-2144: the person of `?member=` is never replaced by the viewer without a word in Treinos, in the library and in
 // the guided session, when the family could not be read, when the person has just joined and when the person has left.
-import { cleanup, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { GUILHERME, THEO } from '../src/adapters/outbound/fake-household.ts';
 import type { FakeWorkouts } from '../src/di/local-adapters.local.ts';
 import type { Household } from '../src/domain/workouts.ts';
-import { renderWorkouts } from './harness.tsx';
+import { dialog, readFamilyAgain, renderWorkouts } from './harness.tsx';
 
 const GONE = 'm-saiu';
 /** Screens of one person, with no choice of whose workouts they show. */
@@ -68,5 +68,22 @@ describe('DIV-2144 Pessoa pedida no endereço de Treinos', () => {
     await renderWorkouts(`/workouts?member=${THEO}`, { edit: (fake) => void (members = watch(fake)) });
     await waitFor(() => expect([...members]).toContain(THEO));
     expect(chosen()).toContain('Theo');
+  });
+
+  it('quem sai da família com a folha de criar aberta fecha a folha, que gravaria em quem usa o app', async () => {
+    let gone = false;
+    const household = async (real: () => Promise<Household>): Promise<Household> => {
+      const h = await real();
+      return gone ? { ...h, members: h.members.filter((m) => m.memberId !== THEO) } : h;
+    };
+    await renderWorkouts(`/workouts?member=${THEO}`, { edit: (fake) => void watch(fake, household) });
+    fireEvent.click(await screen.findByRole('button', { name: 'Adicionar treino' }));
+    expect(await dialog()).toBeTruthy();
+    gone = true;
+    await readFamilyAgain();
+    await waitFor(() => expect(chosen()).toContain('Você'));
+    // The sheet is out while the viewer's plan loads, and came back with it.
+    expect((await screen.findAllByText('Empurrar, puxar e pernas'))[0]).toBeTruthy();
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 });

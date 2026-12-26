@@ -131,6 +131,8 @@ export function PlanPage() {
   const archive = useCommand(uc.archivePlan);
   const logDone = useCommand(uc.logDone);
   const seeded = useRef(false);
+  // Who left the family with a sheet open gave place to the viewer: what the sheet saves would go to the wrong person (DIV-2144).
+  useEffect(() => setOverlay(null), [memberId]);
 
   const data = overview.data;
   const plan = data?.view.active ?? null;
