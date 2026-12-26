@@ -704,6 +704,20 @@ struct World {
         #expect(await w.gateway.families[created ?? ""] == nil)
     }
 
+    @Test("[RF-IDF-CONVITE-013] C02 quem troca de família deixa de ter no aparelho os dados da anterior")
+    func switchLeavesNothingOnTheDevice() async throws {
+        let w = World("u-casey")
+        _ = try await w.useCases.createFamily(name: "Família de Casey")
+        let cache = InMemoryCacheStore()
+        await cache.set(Data("list".utf8), forKey: "shopping.snapshot.v1")
+        let model = InviteModel(token: FakeFamilyGateway.pedroToken, useCases: w.useCases, flash: w.flash, session: w.session, cache: cache)
+        await model.refresh()
+        #expect(await cache.value(forKey: "shopping.snapshot.v1") != nil)
+        await model.switchAndAccept()
+        #expect(model.accepted)
+        #expect(await cache.value(forKey: "shopping.snapshot.v1") == nil)
+    }
+
     // cr01 IDF-006: leaving and accepting were two commands; the sole adult lost the family when the accept failed.
     @Test("[RF-IDF-CONVITE-013] C02 convite cancelado durante a troca: o único adulto continua na família atual")
     func switchKeepsFamilyWhenInviteIsGone() async throws {

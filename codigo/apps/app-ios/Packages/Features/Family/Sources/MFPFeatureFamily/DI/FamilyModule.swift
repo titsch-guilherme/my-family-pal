@@ -72,6 +72,6 @@ public final class FamilyModule {
 
     /// Aceitar convite aberto por deep link (`/invite/{token}`).
     public func makeInviteView(token: String, navigator: any Navigator) -> some View {
-        InviteView(model: InviteModel(token: token, useCases: useCases, flash: flash, session: session), legal: legal, navigator: navigator).id(token)
+        InviteView(model: InviteModel(token: token, useCases: useCases, flash: flash, session: session, cache: data.cache), legal: legal, navigator: navigator).id(token)
     }
 }
