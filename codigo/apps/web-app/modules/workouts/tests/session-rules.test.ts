@@ -67,14 +67,23 @@ describe('Regras da execução do treino', () => {
     expect(pair(swapExercise(reps, 3, plank))[1]!.sets).toEqual([{ durationSeconds: 60 }]);
     expect(pair(swapExercise(reps, 3, plank, { durationSeconds: 40 }))[1]!.sets).toEqual([{ durationSeconds: 40 }]);
     expect(pair(swapExercise(time, 3, row))).toMatchObject([{ exerciseId: 'plank', sets: [{ durationSeconds: 45, completedAt: at }] }, { exerciseId: 'row', sets: [{ reps: 12 }] }]);
-    // Every set done: the new one still has one to do.
-    expect(pair(swapExercise(withSets(pullover, [done]), 3, row))[1]!.sets).toEqual([{ reps: 12 }]);
     // Without a set done it only takes the place.
     expect(swapExercise(withSets(pullover, [{ reps: 10 }, { reps: 10 }]), 3, row).exercises).toHaveLength(7);
     expect(swapExercise(withSets(pullover, [{ reps: 10 }, { reps: 10 }]), 3, row).exercises[3]).toMatchObject({ exerciseId: 'row', sets: [{ reps: 10 }, { reps: 10 }] });
   });
 
-  it('[RF-SAU-EXECUCAO-005] C09 Trocar com séries já feitas: voltar ao exercício junta de novo as séries (regra)', () => {
+  it('[RF-SAU-EXECUCAO-005] C10 Trocar com todas as séries feitas (regra)', () => {
+    const s = state('serie');
+    const { restSeconds: _rest, sets: _sets, ...pullover } = s.exercises[3]!;
+    const done = [12, 12, 10].map((reps) => ({ reps, loadKg: 20, completedAt: new Date(NOW).toISOString() }));
+    const started: ActiveSession = { ...s, exercises: s.exercises.map((e, i) => (i === 3 ? { ...e, sets: done } : e)) };
+    const swapped = swapExercise(started, 3, { ...pullover, exerciseId: 'plank', exerciseName: 'Prancha', logType: 'duration' });
+    expect(swapped.exercises[3]).toMatchObject({ exerciseId: pullover.exerciseId, sets: done, replaced: true });
+    expect(swapped.exercises[4]).toMatchObject({ exerciseId: 'plank', sets: [{ durationSeconds: 60 }] });
+    expect(swapped.exercises[4]!.sets).toHaveLength(1);
+  });
+
+  it('[RF-SAU-EXECUCAO-005] C11 Voltar ao exercício trocado (regra)', () => {
     const at = new Date(NOW).toISOString();
     const s = state('serie');
     const { restSeconds: _rest, sets: _sets, ...pullover } = s.exercises[3]!;
@@ -88,7 +97,7 @@ describe('Regras da execução do treino', () => {
     expect(sessionChanges(back)).toMatchObject({ swaps: [], other: false });
   });
 
-  it('[RF-SAU-EXECUCAO-005] C09 Trocar com séries já feitas: o resumo diz uma troca, e o superset e o descanso contam só o novo (regra)', () => {
+  it('[RF-SAU-EXECUCAO-005] C12 Exercício trocado que ficou na sessão: o resumo diz uma troca, e o superset e o descanso contam só o novo (regra)', () => {
     const at = new Date(NOW).toISOString();
     const s = state('superset');
     const curl = s.exercises.findIndex((e) => e.exerciseName === 'Rosca direta');
