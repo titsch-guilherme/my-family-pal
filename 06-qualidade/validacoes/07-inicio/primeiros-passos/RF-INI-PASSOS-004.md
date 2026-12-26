@@ -62,6 +62,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Um guia por módulo na família nova | ali | unitário (Vitest, HTTP em memória) | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ini-painel.test.ts` | Local (Vitest) | E2 | passou |
 | C01 Um guia por módulo na família nova | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/SetupGuideTest.kt` | Local (JVM, Gradle) | E11 | passou |
 | C01 Um guia por módulo na família nova | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeViewModelTest.kt` | Local (JVM, Gradle) | E11 | passou |
+| C01 Um guia por módulo na família nova | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/07-inicio/01-inicio-do-adulto.yaml` | dev | E12 | passou |
 | C02 Guia de Alimentação | and, ios, web |  |  |  |  |  |
 | C02 Guia de Alimentação | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/guia-por-modulo.test.ts` | Local (Vitest) | E3 | passou |
 | C02 Guia de Alimentação | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E3 | passou |
@@ -80,6 +81,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C04 Cada passo leva à tela certa | sau | — | N/A — navegação no app | — | — | — |
 | C04 Cada passo leva à tela certa | ali | — | N/A — acontece no app | — | — | — |
 | C04 Cada passo leva à tela certa | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeScreenTest.kt` | Local (JVM, Gradle) | E11 | passou |
+| C04 Cada passo leva à tela certa | and | E2E caixa preta (Maestro, contra dev) | `codigo/e2e-mobile/flows/07-inicio/01-inicio-do-adulto.yaml` | dev | E12 | passou |
 | C05 Módulo pronto sai do guia | and, ios, web |  |  |  |  |  |
 | C05 Módulo pronto sai do guia | web | unitário (Vitest) | `codigo/apps/web-app/modules/home/tests/guia-por-modulo.test.ts` | Local (Vitest) | E3 | passou |
 | C05 Módulo pronto sai do guia | web | mockado (Testing Library, gateway simulado) | `codigo/apps/web-app/modules/home/tests/painel-tela.test.tsx` | Local (Vitest) | E3 | passou |
@@ -109,6 +111,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E9 | 2026-12-26 | `5c018f1c17` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#804; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E10 | 2026-12-26 | `5bc2f83b2c` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#804; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E11 | 2026-12-26 | `ed7001fd25` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#804; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
+| E12 | 2026-12-26 | `cf8bde52d9` | dev | passou | PR titsch-guilherme/my-family-pal#804; jornada 07/01 do Android no emulador `MFP_E2E`, com o app de dev do PR |
 
 ## 3. RNF verificados junto
 
