@@ -33,6 +33,7 @@ import com.myfamilypal.feature.workouts.domain.session.SetTimers
 import com.myfamilypal.feature.workouts.domain.session.TimerPhase
 import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
 import java.time.Clock
+import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
@@ -289,11 +290,11 @@ class SessionUseCases(
     /**
      * The session as the device keeps it, for the summary opened with the clock of a set running: the notification may
      * have logged the set, and a countdown that got to zero logs it here. No rest starts, and the workout lasts until
-     * the end of that set.
+     * the end of that set. The set that ended less than [grace] ago is left to the notification, which logs it and says so.
      */
-    suspend fun followInSummary(s: WorkoutSession): WorkoutSession {
+    suspend fun followInSummary(s: WorkoutSession, grace: Duration = Duration.ZERO): WorkoutSession {
         val kept = drafts.byId(s.id) ?: return s
-        val end = kept.timer?.let { SetTimers.read(it, now()).finished }
+        val end = kept.timer?.let { SetTimers.read(it, now()).finished }?.takeIf { !it.at.plus(grace).isAfter(now()) }
         if (end == null && kept.rest == null && kept.restDone == null) return kept
         return update(kept) {
             val logged = if (end == null) it else logTimer(it, end.seconds, end.at).copy(lastActivityAt = maxOf(it.lastActivityAt, end.at))
