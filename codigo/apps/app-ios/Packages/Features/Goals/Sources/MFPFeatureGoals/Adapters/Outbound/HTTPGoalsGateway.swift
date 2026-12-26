@@ -114,6 +114,8 @@ public actor HTTPGoalsGateway: GoalsGateway {
     private let client: APIClient
     private let encoder = JSONEncoder()
     private let now: @Sendable () -> Date
+    /// The keys of the creations whose answer was lost, for when the person tries again (DIV-2156).
+    private var creations = CreationKeys()
 
     /// `timeZone`: the device zone sent in `X-Time-Zone` on every health call (DEC-120), whatever chain the client has.
     public init(client: APIClient, now: @escaping @Sendable () -> Date = { Date() },
@@ -161,10 +163,25 @@ public actor HTTPGoalsGateway: GoalsGateway {
         }
     }
 
+    /// `step`: part of a creation that goes on after it, so its answer does not end the attempt.
     @discardableResult
-    private func command(_ path: String, _ body: [String: JSONValue]) async throws -> Data {
+    private func command(_ path: String, _ body: [String: JSONValue], idempotencyKey: String? = nil, step: Bool = false) async throws -> Data {
         let data = try encoder.encode(body)
-        return try await mapped { try await client.commandHealth(path, body: data) }
+        let answer = try await mapped { try await client.commandHealth(path, body: data, idempotencyKey: idempotencyKey) }
+        if !step { creations.answered() }
+        return answer
+    }
+
+    /// A command that creates something: sent again after a lost answer, it does not create twice. `idField`: the id the app
+    /// gives to what it creates, which is the key itself.
+    private func creating(_ path: String, _ body: [String: JSONValue], idField: String? = nil) async throws -> (answer: Data, key: String) {
+        let key = try creations.key(path, body)
+        var sent = body
+        if let idField { sent[idField] = .string(key) }
+        do { return (try await command(path, sent, idempotencyKey: key), key) } catch {
+            try creations.lost(path, body, key: key)
+            throw error
+        }
     }
 
     // MARK: Mapeamento (valores desconhecidos caem no padrão mais restritivo)
@@ -285,7 +302,8 @@ public actor HTTPGoalsGateway: GoalsGateway {
     }
 
     public func updateHealthProfile(_ familyId: String, memberId: String, _ change: HealthProfileChange) async throws {
-        try await command(HealthGoalsPath.updateHealthProfile, Self.profileBody(familyId: familyId, memberId: memberId, change))
+        // An assessment saves the profile first: tried again, it must still find its key.
+        try await command(HealthGoalsPath.updateHealthProfile, Self.profileBody(familyId: familyId, memberId: memberId, change), step: true)
     }
 
     // MARK: Commands
@@ -296,7 +314,7 @@ public actor HTTPGoalsGateway: GoalsGateway {
                                          "initialValue": .number(draft.initialValue ?? 0), "targetValue": .number(draft.targetValue ?? 0)]
         body.merge(Self.measureFields(draft.measure)) { $1 }
         if let d = draft.deadline { body["deadline"] = .string(d.iso) }
-        let data = try await command(HealthGoalsPath.createGoal, body)
+        let data = try await creating(HealthGoalsPath.createGoal, body).answer
         // O `aggregateId` vem sempre no command que cria (DEC-050); o `result.goalId` é o mesmo valor.
         let a = Self.accepted(data, as: CreateGoalResult.self)
         guard let id = a.aggregateId ?? a.result?.goalId else { throw GoalsError(.network) }
@@ -326,7 +344,7 @@ public actor HTTPGoalsGateway: GoalsGateway {
                                          "value": .number(draft.value ?? 0), "date": .string(draft.date.iso)]
         body.merge(Self.measureFields(draft.measure)) { $1 }
         if !draft.note.isEmpty { body["note"] = .string(draft.note) }
-        let data = try await command(HealthGoalsPath.recordProgress, body)
+        let data = try await creating(HealthGoalsPath.recordProgress, body).answer
         let a = Self.accepted(data, as: RecordProgressResult.self)
         guard let r = a.result else { throw GoalsError(.network) }
         return RecordResult(entryId: a.aggregateId ?? r.entryId, goalIds: r.goalIds, suggestCreateGoal: r.suggestCreateGoal,
@@ -346,16 +364,15 @@ public actor HTTPGoalsGateway: GoalsGateway {
     }
 
     public func recordAssessment(_ familyId: String, _ draft: AssessmentDraft) async throws -> AssessmentRecorded {
-        let assessmentId = UUID().uuidString.lowercased()
         var body: [String: JSONValue] = [
-            "familyId": .string(familyId), "memberId": .string(draft.memberId), "assessmentId": .string(assessmentId),
+            "familyId": .string(familyId), "memberId": .string(draft.memberId),
             "protocolId": draft.protocolId.map { .string($0) } ?? .null, "date": .string(draft.date.iso),
             "measures": .array(draft.values.sorted { $0.key < $1.key }.map { .object(["measureId": .string($0.key), "value": .number($0.value)]) }),
         ]
         if let inputs = draft.estimateInputs {
             body["estimateInputs"] = .object(["sex": .string(inputs.sex.rawValue), "birthDate": .string(inputs.birthDate.iso)])
         }
-        let data = try await command(HealthGoalsPath.recordBodyAssessment, body)
+        let (data, assessmentId) = try await creating(HealthGoalsPath.recordBodyAssessment, body, idField: "assessmentId")
         let a = Self.accepted(data, as: RecordAssessmentResult.self)
         guard let r = a.result else { throw GoalsError(.network) }
         let assessment = BodyAssessment(assessmentId: a.aggregateId ?? assessmentId, memberId: draft.memberId, protocolId: draft.protocolId,

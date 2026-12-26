@@ -36,6 +36,74 @@ import Testing
                                  timeZone: { TimeZone(identifier: timeZone)! }), t)
     }
 
+    /// The first call of `lost` arrives at the service and its answer does not come back.
+    final class LosingTransport: HTTPTransport, @unchecked Sendable {
+        private let inner: RoutedTransport
+        private let lock = NSLock()
+        private var lost: String?
+        init(_ lost: String, _ routes: [String: String]) { self.lost = lost; inner = RoutedTransport(routes) }
+        func requests(_ command: String) -> [URLRequest] { inner.requests.filter { $0.url!.lastPathComponent == command } }
+        func keys(_ command: String) -> [String?] { requests(command).map { $0.value(forHTTPHeaderField: "Idempotency-Key") } }
+        func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+            let answer = try await inner.send(request)
+            let loses = lock.withLock { () -> Bool in
+                guard request.url!.lastPathComponent == lost else { return false }
+                lost = nil
+                return true
+            }
+            if loses { throw URLError(.timedOut) }
+            return answer
+        }
+    }
+
+    private func losing(_ command: String, _ answer: String) -> (HTTPGoalsGateway, LosingTransport) {
+        let t = LosingTransport(command, ["/\(command)": answer, "/UpdateHealthProfile": #"{"commandId":"c","status":"completed"}"#])
+        return (HTTPGoalsGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: t, middlewares: [IdempotencyKeyMiddleware()])), t)
+    }
+
+    private func expectKept(_ keys: [String?]) {
+        #expect(keys.count == 3 && keys.first != .some(nil))
+        guard keys.count == 3 else { return }
+        #expect(keys[0] == keys[1])
+        #expect(keys[2] != keys[1], "answered, the same again is another one")
+    }
+
+    @Test("[RF-SAU-OBJETIVO-002] O objetivo sem resposta vai de novo com a mesma chave (DIV-2156)")
+    func goalKeepsItsKey() async throws {
+        let (gw, t) = losing("CreateGoal", #"{"commandId":"c-1","status":"completed","aggregateId":"goal-9","result":{"goalId":"goal-9","initialEntryId":"e-1","status":"active"}}"#)
+        let draft = GoalDraft(memberId: "m-1", type: .bodyWeight, measure: .bodyWeight, unit: "kg", initialValue: 85.4, targetValue: 78, deadline: nil, title: "Chegar a 78 kg")
+        await #expect(throws: GoalsError.self) { _ = try await gw.createGoal("f-1", draft) }
+        for _ in 0..<2 { _ = try await gw.createGoal("f-1", draft) }
+        expectKept(t.keys("CreateGoal"))
+    }
+
+    @Test("[RF-SAU-PROGRESSO-001] O registro sem resposta vai de novo com a mesma chave (DIV-2156)")
+    func entryKeepsItsKey() async throws {
+        let (gw, t) = losing("RecordProgress", #"{"commandId":"c-2","status":"completed","aggregateId":"entry-7","result":{"entryId":"entry-7","goalIds":[],"reachedGoalIds":[],"suggestCreateGoal":false}}"#)
+        let draft = EntryDraft(memberId: "m-1", measure: .bodyWeight, unit: "kg", value: 80.9, date: Day(2026, 12, 8), note: "")
+        await #expect(throws: GoalsError.self) { _ = try await gw.recordProgress("f-1", draft) }
+        for _ in 0..<2 { _ = try await gw.recordProgress("f-1", draft) }
+        expectKept(t.keys("RecordProgress"))
+    }
+
+    @Test("[RF-SAU-PROGRESSO-007] A avaliação sem resposta vai de novo com a mesma chave e o mesmo id, mesmo gravando o perfil antes (DIV-2156)")
+    func assessmentKeepsItsKey() async throws {
+        let (gw, t) = losing("RecordBodyAssessment", #"{"commandId":"c-3","status":"completed","result":{"entryIds":["e-1"],"estimatedBodyFatPercent":null,"reachedGoalIds":[],"missingProfile":[]}}"#)
+        let draft = Self.skinfolds()
+        let profile = HealthProfileChange(sex: .some(.male))
+        try await gw.updateHealthProfile("f-1", memberId: "m-1", profile)
+        await #expect(throws: GoalsError.self) { _ = try await gw.recordAssessment("f-1", draft) }
+        try await gw.updateHealthProfile("f-1", memberId: "m-1", profile)
+        _ = try await gw.recordAssessment("f-1", draft)
+        _ = try await gw.recordAssessment("f-1", draft)
+        expectKept(t.keys("RecordBodyAssessment"))
+        let ids = try t.requests("RecordBodyAssessment").map {
+            let body = try #require($0.httpBody)
+            return (try JSONSerialization.jsonObject(with: body) as? [String: Any])?["assessmentId"] as? String
+        }
+        #expect(ids == t.keys("RecordBodyAssessment"))
+    }
+
     @Test("[RF-SAU-PROGRESSO-007] Avaliações pela query ListBodyAssessments, da mais recente para a mais antiga")
     func listBodyAssessments() async throws {
         let (gw, t) = gateway(["/ListBodyAssessments": """
