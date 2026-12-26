@@ -21,10 +21,17 @@ onFlowComplete:
 # Sem sessões anteriores não há recorde: o recálculo é conferido pelo volume. "Descartar e começar outra" aparece no
 # diálogo, mas a jornada segue por "Continuar a sessão".
 
-- runFlow:
-    file: ../../subflows/conta-em-treinos.yaml
+- runScript:
+    file: ../../scripts/pre-voo.js
     env:
       NOME: "Ana Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- runFlow: ../../subflows/familia-nova-em-treinos.yaml
 
 # O treino de supino e agachamento e, depois, o de rosca.
 - tapOn: "Novo treino"

@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: "criar a família da conta nova e abrir Treinos"
+---
+# Conta de teste vazia que acabou de entrar: aceita os termos, cria a família e abre Saúde, em Treinos vazio.
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Saúde"
+    timeout: 30000
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000

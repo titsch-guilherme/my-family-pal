@@ -13,10 +13,17 @@ onFlowComplete:
 # Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
 #   RF-SAU-EXERCICIO-001 · C03 Busca no idioma do app
 
-- runFlow:
-    file: ../../subflows/conta-em-treinos.yaml
+- runScript:
+    file: ../../scripts/pre-voo.js
     env:
       NOME: "Ana Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- runFlow: ../../subflows/familia-nova-em-treinos.yaml
 - tapOn: "Biblioteca de exercícios"
 - extendedWaitUntil:
     visible: "Buscar por nome"

@@ -18,10 +18,17 @@ onFlowComplete:
 #   RF-SAU-TREINO-015 · C01 Descanso padrão; C02 Duração estimada
 # Fora desta jornada: TREINO-003 C03 (nos apps o botão de adicionar só aparece com um exercício escolhido, sem o pedido
 # de "ao menos um exercício") e, no iPhone, TREINO-012 C01 (arrastar pela alça).
-- runFlow:
-    file: ../../subflows/conta-em-treinos.yaml
+- runScript:
+    file: ../../scripts/pre-voo.js
     env:
       NOME: "Rui Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- runFlow: ../../subflows/familia-nova-em-treinos.yaml
 - tapOn: "Novo treino"
 - runFlow:
     file: ../../subflows/escolher-exercicio.yaml
