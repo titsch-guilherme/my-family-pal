@@ -126,7 +126,7 @@ a { color: inherit; }
 .proto-entry__top, .proto-entry__bottom { display: flex; flex-direction: column; gap: var(--mfp-space-4); }
 .proto-entry__inline-art { height: 220px; }
 @container proto (min-width: 600px) {
-  .proto-entry__pane { width: 100%; max-width: var(--mfp-size-form-max, 560px); margin: 0 auto; justify-content: center; gap: var(--mfp-space-8, 40px); padding: 48px 32px; }
+  .proto-entry__pane { width: 100%; max-width: var(--mfp-size-form-max, 560px); margin: 0 auto; justify-content: safe center; gap: var(--mfp-space-8, 40px); padding: 48px 32px; }
   .proto-entry__inline-art { height: 260px; }
 }
 @container proto (min-width: 840px) {
