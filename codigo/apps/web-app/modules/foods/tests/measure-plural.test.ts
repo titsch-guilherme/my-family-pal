@@ -20,12 +20,13 @@ describe('DIV-2035 Plural das medidas com nome livre', () => {
     table('pt-BR', {
       escumadeira: 'escumadeiras', caixinha: 'caixinhas', concha: 'conchas', sachê: 'sachês', bisnagão: 'bisnagões', porção: 'porções',
       grão: 'grãos', mão: 'mãos', pão: 'pães', colher: 'colheres',
+      ovo: 'ovos', uva: 'uvas', pé: 'pés', noz: 'nozes', cda: 'cda', lt: 'lt', kg: 'kg',
       un: 'un', pct: 'pct', 'pote da vó': 'pote da vó', barril: 'barril', anel: 'anel',
     });
   });
 
   it('em português, as medidas do catálogo base (em inglês) não ganham plural inventado', () => {
-    table('pt-BR', { roll: 'roll', container: 'container', cracker: 'cracker', order: 'order', shell: 'shell', pepper: 'pepper', tbsp: 'tbsp', cookie: 'cookies', package: 'packages', potato: 'potatoes', jumbo: 'jumbo', mini: 'mini' });
+    table('pt-BR', { roll: 'roll', container: 'container', cracker: 'cracker', order: 'order', shell: 'shell', pepper: 'pepper', tbsp: 'tbsp', jar: 'jar', bar: 'bar', pie: 'pies', cookie: 'cookies', package: 'packages', potato: 'potatoes', jumbo: 'jumbo', mini: 'mini' });
   });
 
   it('em inglês: es, ies, os irregulares e os que não mudam', () => {
@@ -33,6 +34,7 @@ describe('DIV-2035 Plural das medidas com nome livre', () => {
       sandwich: 'sandwiches', pouch: 'pouches', dash: 'dashes', patty: 'patties', pastry: 'pastries', berry: 'berries', kidney: 'kidneys',
       leaf: 'leaves', loaf: 'loaves', half: 'halves', goose: 'geese', tomato: 'tomatoes', roll: 'rolls', container: 'containers',
       goldfish: 'goldfish', crayfish: 'crayfish', shrimp: 'shrimp', each: 'each', jumbo: 'jumbo', chips: 'chips', tbsp: 'tbsp', un: 'un',
+      jar: 'jars', bar: 'bars', can: 'cans', pie: 'pies', box: 'boxes', egg: 'eggs', cup: 'cups', tsp: 'tsp', oz: 'oz', lb: 'lb',
     });
   });
 

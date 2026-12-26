@@ -48,5 +48,6 @@ describe('RF-ALI-COMPRAS-002 Receber na lista os ingredientes do cardápio aprov
     expect(measure(1.2, 'caixinha')).toBe('2 caixinhas');
     // An abbreviation stays as written (DIV-2035).
     expect(measure(2, 'un')).toBe('2 un');
+    expect(measure(2, 'ovo')).toBe('2 ovos');
   });
 });

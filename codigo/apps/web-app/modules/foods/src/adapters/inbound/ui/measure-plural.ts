@@ -21,7 +21,7 @@ function portuguesePlural(name: string): string {
   if (/^goose$/i.test(name)) return englishPlural(name);
   if (/^pão$/i.test(name)) return name.replace(/ão$/, 'ães');
   if (/ão$/i.test(name) && !/^(grão|mão)$/i.test(name)) return name.replace(/ão$/, 'ões');
-  return /(r|(pot|tom)ato)$/i.test(name) ? `${name}es` : `${name}s`;
+  return /([rz]|(pot|tom)ato)$/i.test(name) ? `${name}es` : `${name}s`;
 }
 
 /** Plural of a measure of the catalog of measures: "fatias", "colheres de sopa", "onças fluidas", "fluid ounces". */
@@ -36,8 +36,11 @@ export function pluralOf(name: string, language: Language): string {
 
 /**
  * Whether a free name, made up by the family or from the base catalog, is a whole word whose plural is safe to write:
- * "3 escumadeiras" (RF-ALI-DIARIO-006 C05), "2 sandwiches". An abbreviation ("un", "tbsp") or a phrase ("pote da vó")
- * stays as written, and so does, in Portuguese, a word that does not end in a vowel: most are English ("2 roll").
+ * "3 escumadeiras" (RF-ALI-DIARIO-006 C05), "2 ovos", "2 jars". An abbreviation ("un", "cda", "tbsp") or a phrase ("pote
+ * da vó") stays as written, and so does, in Portuguese, a word that does not end in a vowel: most are English ("2 roll").
+ * A name of three letters is a word when it reads as one: a vowel in the first two letters in Portuguese, any in English.
  */
 export const takesPlural = (name: string, language: Language): boolean =>
-  language === 'en-US' ? /^[a-z]{4,}$/i.test(name) && /[aeiou]/i.test(name) : /^(\p{L}{3,}[aeiouáéíóúâêôã]|pão|mão|colher)$/iu.test(name);
+  language === 'en-US'
+    ? /^[a-z]{3,}$/i.test(name) && /[aeiou]/i.test(name)
+    : /^(\p{L}{3,}[aeiouáéíóúâêôã]|(\p{L}[aeiouáéíóúâêôã]|[aeiouáéíóúâêôã]\p{L})[aeiouáéíóúâêôã]|pé|pá|noz|colher)$/iu.test(name);
