@@ -33,11 +33,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Som padrão | id-fam | unidade | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-sau-execucao-014.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Som padrão | and |  |  |  |  |  |
+| C01 Som padrão | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RestAlertsTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Som padrão | and | mockado (Compose + conta em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfPreferencesTest.kt` | Local (JVM, Gradle) | E2 | passou |
 | C01 Som padrão | ios |  |  |  |  |  |
 | C01 Som padrão | web |  |  |  |  |  |
 | C02 Escolher o som grave | id-fam | unidade | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-sau-execucao-014.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Escolher o som grave | and |  |  |  |  |  |
+| C02 Escolher o som grave | and | mockado (Compose + conta em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfPreferencesTest.kt` | Local (JVM, Gradle) | E2 | passou |
 | C02 Escolher o som grave | ios |  |  |  |  |  |
 | C02 Escolher o som grave | web |  |  |  |  |  |
 | C03 A escolha vale em todos os aparelhos | id-fam | unidade | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-sau-execucao-014.test.ts` | Local (Vitest) | E1 | passou |
@@ -45,7 +46,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 A escolha vale em todos os aparelhos | ios |  |  |  |  |  |
 | C03 A escolha vale em todos os aparelhos | web |  |  |  |  |  |
 | C04 Som desligado na execução | id-fam | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
-| C04 Som desligado na execução | and |  |  |  |  |  |
+| C04 Som desligado na execução | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RestAlertsTest.kt` | Local (JVM, Gradle) | E2 | passou |
 | C04 Som desligado na execução | ios |  |  |  |  |  |
 | C04 Som desligado na execução | web |  |  |  |  |  |
 
@@ -56,6 +57,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-26 | `5a0d2bc419` | Local (Vitest) | passou | [PR 825](https://github.com/titsch-guilherme/my-family-pal/pull/825); servico-identidade-familia: command-side 246, query-side 160 |
+| E2 | 2026-12-26 | `3ec85950b` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | [PR 836](https://github.com/titsch-guilherme/my-family-pal/pull/836); app-android unit-jvm 916 no 03 e 3027 no 01; 28 capturas de Preferências comparadas com o protótipo |
 
 ## 3. RNF verificados junto
 
