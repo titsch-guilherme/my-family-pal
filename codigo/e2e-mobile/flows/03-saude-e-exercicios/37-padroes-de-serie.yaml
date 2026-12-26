@@ -43,7 +43,7 @@ onFlowComplete:
     visible: "Nenhum treino ainda"
     timeout: 30000
 
-# Sem preferência: 3 × 12, 3 × 1:00 por tempo e descanso de 1:30 (C03).
+# Sem preferência: 3 × 12, 3 × 60 s por tempo e descanso de 1:30 (C03).
 - tapOn: "Novo treino"
 - extendedWaitUntil:
     visible: "Buscar por nome"
@@ -85,7 +85,7 @@ onFlowComplete:
     text: "3 × 12.*"
     below: "Remada curvada com barra"
 - assertVisible:
-    text: "3 × 1:00.*"
+    text: "3 × 60 s.*"
     below: "Prancha lateral"
 - runFlow: ../../subflows/voltar.yaml
 - extendedWaitUntil:
@@ -220,7 +220,7 @@ onFlowComplete:
     text: "3 × 12.*"
     below: "Remada curvada com barra"
 - assertVisible:
-    text: "3 × 1:00.*"
+    text: "3 × 60 s.*"
     below: "Prancha lateral"
 - scrollUntilVisible:
     element: "Agachamento livre"
