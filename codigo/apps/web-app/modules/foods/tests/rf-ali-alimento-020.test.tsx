@@ -67,6 +67,15 @@ describe('RF-ALI-ALIMENTO-020 Usar um produto de marca do Open Food Facts', () =
     expect(screen.getByText('Alérgenos não informados')).toBeTruthy();
   });
 
+  it('[RF-ALI-ALIMENTO-020] C03 a cópia sem nenhum selo para mostrar não deixa a linha de selos vazia', async () => {
+    const state = createFakeFoodsState();
+    state.family = [...state.family, extraFood({ foodId: 'plain-bar', name: 'Plain bar', allergens: [], notForDiets: ['vegan'], dataSource: 'open-food-facts' })];
+    await renderFoods('/foods/plain-bar', { state });
+    await heading('Plain bar');
+    expect(screen.getByText('Alérgenos não informados')).toBeTruthy();
+    expect(document.querySelector('.mfp-nutri-chips')).toBeNull(); // only the family's food draws the row
+  });
+
   it('[RF-ALI-ALIMENTO-020] C03 a cópia não ganha selo de dieta que a embalagem não confirma', async () => {
     const state = createFakeFoodsState();
     const branded = extraFood({ foodId: 'wheat-bar', name: 'Wheat bar', allergens: ['wheat'], dataSource: 'open-food-facts' });

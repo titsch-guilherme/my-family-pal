@@ -3,7 +3,7 @@ id: RN-IDF-SOBRE
 status: proposto
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app]
 afeta: [app-android, app-ios, web-app, api-agente]
-atualizado: 2026-12-13
+atualizado: 2026-12-25
 ---
 
 # regras-de-negocio — sobre-o-app
@@ -20,3 +20,4 @@ atualizado: 2026-12-13
 | RN-IDF-SOBRE-006 | A seção "Dados e conteúdo" lista **cada fonte externa** que tem itens no catálogo base de prod (hoje Open Food Facts, sob ODbL e Database Contents License, e USDA FoodData Central, CC0 1.0), com o texto de atribuição, o link da fonte e o link da licença. Fonte nova ganha atribuição antes de os itens chegarem a prod. A atribuição no detalhe do alimento continua no módulo 02 (ADR-0046). Os textos de atribuição ficam no catálogo de textos; os nomes das fontes não se traduzem. | ADR-0046; `RN-ALI-ALIMENTO-012`, `RN-ALI-ALIMENTO-019` | RF-IDF-SOBRE-005 |
 | RN-IDF-SOBRE-007 | As perguntas frequentes ficam no catálogo de textos (grupo `about`), em en-US e pt-BR, agrupadas por assunto, e vão dentro do app **(decidido em 2026-12-13, IDF-P-20)**. Só aparecem as perguntas de módulos disponíveis na versão e no ambiente (feature toggle do módulo). Quando um RF aprovado muda um comportamento descrito numa resposta, a resposta muda no mesmo PR do requisito. As respostas descrevem o comportamento dos requisitos aprovados e não criam regra nova. | pedido do responsável (2026-12-13); `RNF-I18N-001`, `RNF-I18N-002` | RF-IDF-SOBRE-006 |
 | RN-IDF-SOBRE-008 | Perguntas frequentes e licenças funcionam sem conexão (conteúdo empacotado). Só os links externos (termos, política, fonte e licença de dados, e-mail de suporte) dependem de conexão; sem ela, seguem `RF-APP-DADOS-004`. | `RF-APP-DADOS-003`, `RF-APP-DADOS-004` | RF-IDF-SOBRE-002 a -006 |
+| RN-IDF-SOBRE-009 | **Cópia aberta do Open Food Facts:** (a) o cartão da fonte tem o link "Baixar os dados", que baixa um arquivo público com os produtos do Open Food Facts como estão no nosso catálogo, inclusive as correções da equipe. (b) O arquivo é um só, com endereço fixo e igual em todos os ambientes, sem conta, cadastro nem custo, e traz dentro o nome da fonte, a licença (ODbL) e o link dela. (c) Ele nunca leva dado de família: nem as cópias que as famílias editaram, nem o que elas registraram. (d) É refeito a cada versão nova da carga, antes de ela chegar a prod, e uma vez por mês quando a equipe corrigiu algum produto (decidido em 2026-12-25, IDF-P-39). (e) O link só entra numa versão do app publicada em prod com o arquivo já no ar. O USDA FoodData Central é de domínio público e não pede cópia aberta. | (decidido em 2026-12-24, ALI-P-55); `RN-ALI-ALIMENTO-022` (g); ADR-0046; ODbL 1.0, 4.4 e 4.6; `RNF-PRIV-004` | RF-IDF-SOBRE-005 |

@@ -94,6 +94,8 @@ describe('RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios dur
       fireEvent.touchStart(body, { touches: [{ clientX: from, clientY: 300 }] });
       fireEvent.touchEnd(body, { changedTouches: [{ clientX: to, clientY: 310 }] });
     };
+    // The horizontal drag is the page's: otherwise Chrome takes it as "back" and leaves the session (DIV-2015).
+    expect(document.querySelector<HTMLElement>('.mfp-sx-body')!.style.touchAction).toBe('pan-y pinch-zoom');
     swipe(300, 120);
     expect(await heading('Puxada na polia')).toBeTruthy();
     swipe(120, 300);

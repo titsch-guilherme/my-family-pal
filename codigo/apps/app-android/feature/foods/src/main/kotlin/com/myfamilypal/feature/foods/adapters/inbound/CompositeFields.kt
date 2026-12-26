@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -22,30 +21,40 @@ import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpCheckbox
 import com.myfamilypal.core.designsystem.components.MfpField
+import com.myfamilypal.core.designsystem.components.MfpFieldKind
 import com.myfamilypal.core.designsystem.components.MfpIconButton
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.theme.MfpTheme
-import com.myfamilypal.core.designsystem.theme.cssLineBox
 import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.CompositeRules
 import com.myfamilypal.feature.foods.domain.FieldError
 import com.myfamilypal.feature.foods.domain.FoodForm
+import com.myfamilypal.feature.foods.domain.FormField
 import com.myfamilypal.feature.foods.domain.MenuMealGroup
 
 /**
- * "Pelos ingredientes" (RF-ALI-ALIMENTO-018): the ingredients, the name of the serving they add up to, its values and,
- * in a new food, the meals of the generated menu. Prototype Alimentos, state `criarComposto`.
+ * "Pelos ingredientes" (RF-ALI-ALIMENTO-018, -021): the ingredients, how many servings they make, the name of one, its
+ * values and, in a new food, the meals of the generated menu. Prototype Alimentos, states `criarComposto`,
+ * `criarCompostoPorcoes` and `criarCompostoErro`.
  */
 @Composable
-internal fun CompositeFields(form: FoodForm, editing: Boolean, servingNameError: FieldError?, servingNameModifier: Modifier, onEdit: ((FoodForm) -> FoodForm) -> Unit, onAddIngredient: () -> Unit) {
+internal fun CompositeFields(form: FoodForm, editing: Boolean, errors: Map<FormField, FieldError>, at: (FormField) -> Modifier, onEdit: ((FoodForm) -> FoodForm) -> Unit, onAddIngredient: () -> Unit) {
     val res = LocalContext.current.resources
-    val serving = CompositeRules.serving(form.ingredients)
-    val amount = FoodsFormat.amount(serving.amount, "g")
-    FormGroup(stringResource(R.string.recipes_ingredients))
+    val servings = CompositeRules.servings(form.servings)
+    val serving = CompositeRules.serving(form.ingredients, servings ?: 1)
+    val amount = FoodsFormat.amount(res, serving.amount, liquid = false)
+    // There is a serving to show: an invalid number of servings makes none.
+    val composed = form.ingredients.isNotEmpty() && servings != null
+    val servingHelp = when {
+        !composed -> null
+        servings == 1 -> stringResource(R.string.foods_composite_serving_help, amount)
+        else -> stringResource(R.string.foods_composite_servings_help, FoodsFormat.amount(res, CompositeRules.serving(form.ingredients).amount, liquid = false), servings.toString(), amount)
+    }
+    NutriGroup(stringResource(R.string.recipes_ingredients))
     if (form.ingredients.isNotEmpty()) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             form.ingredients.forEach { i ->
-                val quantity = "${FoodsFormat.num(i.quantity, 2)} ${DiaryFormat.measureLabel(res, i.measureName, i.quantity)}"
+                val quantity = DiaryFormat.quantityText(res, i.quantity, i.measureName)
                 MfpListItem(
                     title = i.name,
                     meta = "$quantity · ${FoodsFormat.num(i.values.kcal, 0)} kcal",
@@ -55,35 +64,40 @@ internal fun CompositeFields(form: FoodForm, editing: Boolean, servingNameError:
         }
     }
     MfpButton(stringResource(R.string.recipes_add_ingredient), onAddIngredient, Modifier.fillMaxWidth(), style = MfpButtonStyle.Secondary, icon = FoodIcons.Plus)
-    MfpField(
-        stringResource(R.string.foods_serving_name),
-        form.servingName,
-        { v -> onEdit { it.copy(servingName = v) } },
-        servingNameModifier,
-        help = if (form.ingredients.isNotEmpty()) stringResource(R.string.foods_composite_serving_help, amount) else null,
-        error = errorText(servingNameError),
-        maxLength = 40,
+    FieldGrid(
+        {
+            MfpField(
+                stringResource(R.string.recipes_yield_field),
+                form.servings,
+                { v -> onEdit { it.copy(servings = v) } },
+                at(FormField.Servings),
+                kind = MfpFieldKind.Integer,
+                error = errorText(errors[FormField.Servings]),
+            )
+        },
+        {
+            MfpField(
+                stringResource(R.string.foods_serving_name),
+                form.servingName,
+                { v -> onEdit { it.copy(servingName = v) } },
+                at(FormField.ServingName),
+                help = servingHelp,
+                error = errorText(errors[FormField.ServingName]),
+                maxLength = 40,
+            )
+        },
     )
-    if (form.ingredients.isNotEmpty()) {
+    if (composed) {
         // Read as one text when an ingredient changes the sum: serving, calories and macros.
         Panel(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {
             Note(stringResource(R.string.foods_composite_serving, form.servingName.trim().ifEmpty { stringResource(R.string.nutrition_serving) }, amount))
-            Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                // sx-big: Fraunces 600 34/1.1, the unit in DM Sans 500 14.
-                Text(
-                    FoodsFormat.num(serving.values.kcal, 0),
-                    Modifier.cssLineBox(37.4.sp),
-                    style = MaterialTheme.typography.displayLarge.copy(fontSize = 34.sp, lineHeight = 37.4.sp, fontFeatureSettings = "tnum"),
-                    color = MfpTheme.colors.textPrimary,
-                )
-                Text("kcal", Modifier.padding(bottom = 5.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
-            }
+            BigCalories(serving.values.kcal)
             Note(stringResource(R.string.foods_macros_line, FoodsFormat.num(serving.values.carbsG, 0), FoodsFormat.num(serving.values.proteinG, 0), FoodsFormat.num(serving.values.fatG, 0)))
         }
     }
     // An existing food has its own screen for this ("No cardápio", RF-ALI-ALIMENTO-019).
     if (!editing) {
-        FormGroup(stringResource(R.string.foods_menu_meals))
+        NutriGroup(stringResource(R.string.foods_menu_meals))
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             MenuMealGroup.entries.forEach { g ->
                 MfpCheckbox(FoodsFormat.menuGroupName(res, g), g in form.menuGroups, { on -> onEdit { it.copy(menuGroups = if (on) it.menuGroups + g else it.menuGroups - g) } })

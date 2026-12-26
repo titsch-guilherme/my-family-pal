@@ -13,6 +13,7 @@
 // `web.pagina_inteira` (captura a página inteira, não só a primeira tela: páginas longas como a landing).
 // No roteiro, por item: `web.cookies` = "recusar" (padrão: fecha o aviso), "aceitar" ou "manter" (o aviso é o estado
 // capturado); `web.flags` = flags somadas ao /config.json só nesta captura; `web.userAgent` = navegador simulado (ex.: celular Android, para a página que muda por aparelho); `web.idioma` = idioma do navegador (padrão pt-BR; ex.: en-US, ou pt-BR numa página en-US para a sugestão de idioma).
+// `rolar_ate` = texto que fica no meio da tela, para o estado que só aparece abaixo da primeira dobra (`rolagem.cjs`).
 // Passos: clicar, preencher, marcar, esperar, ausente, tecla, pausa, topo, desfocar, ir; `capturar` marca onde a imagem é tirada num fluxo com vídeo.
 // Precisa do pacote `playwright` resolvível (global, NODE_PATH ou `pnpm dlx`). Dados sempre sintéticos.
 //
@@ -26,6 +27,7 @@
 const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
+const { rolarAte } = require('./rolagem.cjs');
 
 const TAMANHOS = { compact: [390, 844], medium: [673, 841], expanded: [1024, 768], large: [1440, 900] };
 
@@ -119,8 +121,8 @@ const puxar = (alvo) => alvo.evaluate(async (el) => {
 
 async function passo(page, p, base) {
   if (p.clicar) return (await localizar(page, p.clicar)).click();
-  // Campo de busca (`type="search"`) tem o papel searchbox.
-  if (p.preencher) return page.getByRole('textbox', { name: p.preencher.campo, exact: true }).or(page.getByRole('searchbox', { name: p.preencher.campo, exact: true })).or(page.locator('input[list]').and(page.getByRole('combobox', { name: p.preencher.campo, exact: true }))).first().fill(p.preencher.valor);
+  // Campo de busca (`type="search"`) tem o papel searchbox. O campo de data não tem papel: vale o rótulo, com o valor `AAAA-MM-DD`.
+  if (p.preencher) return page.getByRole('textbox', { name: p.preencher.campo, exact: true }).or(page.getByRole('searchbox', { name: p.preencher.campo, exact: true })).or(page.locator('input[list]').and(page.getByRole('combobox', { name: p.preencher.campo, exact: true }))).or(page.locator('input[type="date"]').and(page.getByLabel(p.preencher.campo, { exact: true }))).first().fill(p.preencher.valor);
   if (p.marcar) {
     const cb = page.getByRole('checkbox', { name: p.marcar }).or(page.getByRole('switch', { name: p.marcar })).first();
     return cb.check({ force: true }).catch(() => page.getByText(p.marcar, { exact: true }).first().click());
@@ -154,6 +156,10 @@ async function passo(page, p, base) {
   if (p.tocar) return (await localizar(page, p.tocar)).click({ force: true });
   // `{"puxar": "Texto na tela"}`: puxa a lista para atualizar, com o dedo sobre esse texto.
   if (p.puxar) return puxar(page.getByText(p.puxar).first());
+  // `{"opcoes": "Campo"}`: abre a lista de um `select` na própria página. A lista nativa é desenhada pelo sistema, fora da imagem.
+  if (p.opcoes) return page.getByRole('combobox', { name: p.opcoes, exact: true }).evaluate((el) => { el.size = el.options.length; el.style.height = 'auto'; });
+  // `{"voltar": true}`: o voltar do navegador, sem recarregar a página (o que o cenário mudou nos dados simulados continua).
+  if (p.voltar) return page.goBack();
   if (p.ir) return page.goto(/^https?:/.test(p.ir) ? p.ir : base.replace(/\/$/, '') + '/' + p.ir.replace(/^\//, ''), { waitUntil: 'networkidle' });
   if (p.capturar) return undefined; // marca de onde sai a imagem; tratada no laço principal
   throw new Error('passo desconhecido: ' + JSON.stringify(p));
@@ -249,6 +255,8 @@ async function fecharCookies(page, modo = 'recusar') {
           ]));
           // Página inteira: volta ao topo (um passo pode ter rolado até o rodapé; o cabeçalho fixo sairia no meio da imagem).
           if (inteira) { await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(300); }
+          // `rolar_ate` no item: o estado só aparece abaixo da primeira dobra.
+          else if (c.rolar_ate) { await rolarAte(page.locator('body'), c.rolar_ate); await page.waitForTimeout(300); }
           await page.screenshot({ path: png, fullPage: inteira });
         };
         // `{"capturar": true}` no meio dos passos: a imagem sai ali (o estado do protótipo) e o vídeo segue o fluxo até o fim.

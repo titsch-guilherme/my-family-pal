@@ -195,11 +195,16 @@ struct RootView: View {
                             meal: { if case .recipesOfGroup(let meal) = router.nutritionEntry { meal } else { nil } }(),
                             onDepthChange: { router.foodsDeep = $0 })
                     case .menu:
-                        dependencies.menu.makeRootView(sectionNav: AnyView(nutritionSections), onLink: menuLink, onDepthChange: { router.foodsDeep = $0 })
+                        dependencies.menu.makeRootView(connectivity: dependencies.connectivity, sectionNav: AnyView(nutritionSections), onLink: menuLink, onDepthChange: { router.foodsDeep = $0 })
                     default:
                         dependencies.foods.makeRootView(sectionNav: AnyView(nutritionSections),
                                                         initial: router.nutritionEntry == .foodCreate ? [.create(barcode: nil)] : [],
-                                                        onDepthChange: { router.foodsDeep = $0 })
+                                                        onDepthChange: { router.foodsDeep = $0 },
+                                                        onCreateDone: router.nutritionEntry == .foodCreate ? { foodId in
+                                                            // Back to the recipe being written, with the food registered (RF-ALI-RECEITA-003 C05).
+                                                            if let foodId { dependencies.recipes.useCreatedFood(foodId) }
+                                                            router.go(to: .recipes)
+                                                        } : nil)
                     }
                 }
                 // Recriada ao trocar de seção ou num pedido novo de outra seção, não ao trocar de destino (RN-APP-NAV-004).
@@ -265,7 +270,7 @@ struct RootView: View {
 
     @ViewBuilder private func sectionView(_ route: MFPNavigation.Route) -> some View {
         switch route {
-        case .menu: dependencies.menu.makeRootView()
+        case .menu: dependencies.menu.makeRootView(connectivity: dependencies.connectivity)
         case .recipes: dependencies.recipes.makeRootView()
         case .diary: dependencies.foods.makeDiaryView(connectivity: dependencies.connectivity)
         case .foods: dependencies.foods.makeRootView()

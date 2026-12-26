@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-ALI-CARDAPIO-014-servico-alimentacao
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Implementar o ingrediente flexível na receita
 rf: RF-ALI-CARDAPIO-014
@@ -132,3 +132,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-25 | status a fazer → em implementação | Implementar o ingrediente flexível na receita |
 | 2026-12-25 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/commands/UpdateMenuMeal.v1.json` (ed6de08a→1bfd1439) |
 | 2026-12-25 | status a atualizar → em implementação | Implementar o ingrediente flexível na receita |
+| 2026-12-25 | status em implementação → implementada |  |

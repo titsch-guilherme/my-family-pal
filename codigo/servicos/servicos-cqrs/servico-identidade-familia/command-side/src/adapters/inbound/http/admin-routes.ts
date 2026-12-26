@@ -3,6 +3,7 @@ import AdminBlockUser from '@mfp/contracts/family/admin/commands/AdminBlockUser.
 import AdminDeleteUserAccount from '@mfp/contracts/family/admin/commands/AdminDeleteUserAccount.v1.json' with { type: 'json' };
 import AdminDemoteMember from '@mfp/contracts/family/admin/commands/AdminDemoteMember.v1.json' with { type: 'json' };
 import AdminEndUserSessions from '@mfp/contracts/family/admin/commands/AdminEndUserSessions.v1.json' with { type: 'json' };
+import AdminExportUserData from '@mfp/contracts/family/admin/commands/AdminExportUserData.v1.json' with { type: 'json' };
 import AdminPromoteMember from '@mfp/contracts/family/admin/commands/AdminPromoteMember.v1.json' with { type: 'json' };
 import AdminRemoveMember from '@mfp/contracts/family/admin/commands/AdminRemoveMember.v1.json' with { type: 'json' };
 import AdminRevealSensitiveData from '@mfp/contracts/family/admin/commands/AdminRevealSensitiveData.v1.json' with { type: 'json' };
@@ -35,4 +36,5 @@ export const registerAdminCommands = (admin: AdminApi, { actions, revealSensitiv
   admin.command(AdminDemoteMember, actions.demoteMember, aboutMember);
   admin.command(AdminRemoveMember, actions.removeMember, aboutMember);
   admin.command(AdminDeleteUserAccount, actions.deleteUserAccount, aboutUser);
+  admin.command(AdminExportUserData, actions.exportUserData, aboutUser);
 };

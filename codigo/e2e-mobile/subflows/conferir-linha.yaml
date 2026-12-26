@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: "conferir o valor de uma linha"
+---
+# A linha é o elemento que tem o nome como filho direto (cabeçalho da refeição ou item do diário); o valor fica nela.
+# env: LINHA (o nome, em regex) e VALOR (o texto, em regex).
+- extendedWaitUntil:
+    visible:
+      containsChild:
+        text: ${LINHA}
+      containsDescendants:
+        - text: ${LINHA}
+        - text: ${VALOR}
+    timeout: 10000

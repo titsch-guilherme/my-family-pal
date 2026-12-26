@@ -14,6 +14,7 @@ import com.myfamilypal.feature.workouts.domain.CopyScope
 import com.myfamilypal.feature.workouts.domain.Exercise
 import com.myfamilypal.feature.workouts.domain.ExerciseVocabulary
 import com.myfamilypal.feature.workouts.domain.Plans
+import com.myfamilypal.feature.workouts.domain.QuickLogs
 import com.myfamilypal.feature.workouts.domain.SetTarget
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
@@ -28,6 +29,8 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.DayOfWeek
+import java.time.LocalDate
+import java.time.LocalDateTime
 import java.time.LocalTime
 import javax.inject.Inject
 
@@ -46,6 +49,32 @@ sealed interface PlanOverlay {
     /** "Ações do treino": edit, copy or delete the workout of the day (RF-SAU-TREINO-004/-005/-016). */
     data class WorkoutActions(val workoutId: String) : PlanOverlay
     data class DeleteWorkout(val workoutId: String) : PlanOverlay
+    /**
+     * "Registrar treino feito" (RF-SAU-TREINO-007 C04, C05): date, time and minutes as typed. [tried] shows what is wrong
+     * after the first "Registrar"; [saving] while it is sent, and [failed] when the service did not take it.
+     */
+    data class LogDone(
+        val workoutId: String,
+        val sessionId: String,
+        val now: LocalDateTime,
+        val date: LocalDate,
+        val time: String,
+        val minutes: String,
+        val estimate: String,
+        val tried: Boolean = false,
+        val saving: Boolean = false,
+        val failed: Boolean = false,
+    ) : PlanOverlay {
+        val at: LocalDateTime? get() = WorkoutsPlanViewModel.parseTime(time)?.let(date::atTime)
+        val dateOk: Boolean get() = QuickLogs.validDate(date, now.toLocalDate())
+        val timeOk: Boolean get() = at?.let { !dateOk || it <= now } ?: false
+        val minutesOk: Boolean get() = QuickLogs.validMinutes(minutes)
+        val changed: Boolean get() = date != now.toLocalDate() || time != clockText(now) || minutes != estimate
+
+        companion object {
+            fun clockText(at: LocalDateTime): String = "%02d:%02d".format(at.hour, at.minute)
+        }
+    }
     /** "Criar plano": its name and model (RF-SAU-TREINO-006/-010). */
     data class CreatePlan(val name: String = "", val weekly: Boolean = false) : PlanOverlay
     /** "Copiar de alguém da família": the plans of the other adults (RF-SAU-TREINO-016). */
@@ -62,6 +91,8 @@ sealed interface PlanNotice {
     data class Removed(val name: String, val dayNumber: Int?, val workoutName: String) : PlanNotice
     data class Copied(val targetName: String) : PlanNotice
     data object NotSaved : PlanNotice
+    /** [nextDay]: the day of the structure that comes next, 1-based; null outside a structure plan. */
+    data class Logged(val name: String, val date: LocalDate, val today: LocalDate, val nextDay: Int?) : PlanNotice
 }
 
 data class PlanUi(
@@ -78,6 +109,8 @@ data class PlanUi(
     val day: Workout? get() = workoutId?.let { id -> overview.workouts.firstOrNull { it.id == id } }
         ?: dayPosition?.let { overview.days.getOrNull(it)?.workout }
     val dayNumber: Int? get() = if (workoutId != null) null else dayPosition?.plus(1)
+    /** The guided session of the workout shown is open: it goes on from there, with no quick log (RF-SAU-TREINO-007 C06). */
+    val ongoingHere: Boolean get() = day?.let { it.id == overview.activeSession?.workoutId } ?: false
     /** The overview read again: the detail tab follows the next workout, unless the person chose or opened a day. */
     fun with(read: WorkoutsOverview): PlanUi = copy(overview = read, dayPosition = if (followsNext) read.nextPosition else dayPosition)
     val followsNext: Boolean get() = !dayTab && workoutId == null && dayPosition == overview.nextPosition
@@ -168,6 +201,43 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         val id = (ui?.overlay as? PlanOverlay.WorkoutActions)?.workoutId ?: ui?.day?.id ?: return
         edit { it.copy(overlay = null) }
         effects.trySend(HealthEffect.Navigate(MfpRoute.WorkoutEdit(id)))
+    }
+
+    /** "Registrar como feito": the sheet starts with now and the estimate of the workout (RF-SAU-TREINO-007 C04). */
+    fun openLogDone() = edit { s ->
+        val id = (s.overlay as? PlanOverlay.WorkoutActions)?.workoutId ?: s.day?.id
+        val workout = s.overview.workouts.firstOrNull { it.id == id } ?: return@edit s
+        if (s.overview.activeSession?.workoutId == workout.id) return@edit s
+        val now = workouts.now()
+        val estimate = Workouts.estimatedMinutes(workout).toString()
+        s.copy(overlay = PlanOverlay.LogDone(workout.id, workouts.newSessionId(), now, now.toLocalDate(), PlanOverlay.LogDone.clockText(now), estimate, estimate))
+    }
+
+    private fun editLogDone(change: (PlanOverlay.LogDone) -> PlanOverlay.LogDone) = edit { s -> (s.overlay as? PlanOverlay.LogDone)?.let { s.copy(overlay = change(it)) } ?: s }
+    fun setLogDate(date: LocalDate) = editLogDone { it.copy(date = date) }
+    fun setLogTime(text: String) = editLogDone { it.copy(time = text) }
+    fun setLogMinutes(text: String) = editLogDone { it.copy(minutes = text) }
+
+    /** "Registrar": the day shows "feito hoje" and the plan moves on; refused, the sheet stays with what was typed. */
+    fun logDone() {
+        val s = ui ?: return
+        val o = s.overlay as? PlanOverlay.LogDone ?: return
+        if (o.saving) return
+        val workout = s.overview.workouts.firstOrNull { it.id == o.workoutId } ?: return
+        val at = o.at
+        if (at == null || !o.dateOk || !o.timeOk || !o.minutesOk) return editLogDone { it.copy(tried = true) }
+        val plan = s.overview.plan
+        val done = Plans.positionDone(plan, workout.id)
+        editLogDone { it.copy(tried = true, saving = true, failed = false) }
+        viewModelScope.launch {
+            if (workouts.logDone(workout, o.sessionId, at, o.minutes.trim().toIntOrNull()) is MfpResult.Success) {
+                edit { it.copy(overlay = null) }
+                notices.send(PlanNotice.Logged(workout.name, o.date, o.now.toLocalDate(), done?.let { Plans.nextPosition(plan!!.cycle, it) }?.plus(1)))
+                refresh()
+            } else {
+                editLogDone { it.copy(saving = false, failed = true) }
+            }
+        }
     }
 
     fun copyWorkout() = edit { s ->

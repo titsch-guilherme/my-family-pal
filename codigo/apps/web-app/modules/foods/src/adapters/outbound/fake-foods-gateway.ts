@@ -159,8 +159,8 @@ export function createFakeFoodsGateway(state: FakeFoodsState = createFakeFoodsSt
   };
   const id = () => `fake-food-${state.nextId++}`;
   const anyFood = (foodId: string) => [...state.family, ...state.base, ...state.extra].find((f) => f.foodId === foodId);
-  /** What a composite food takes from its ingredients (RN-ALI-ALIMENTO-020). */
-  const compose = (input: Pick<CompositeFoodInput, 'servingName' | 'ingredients'>, servingMeasureId: string) => {
+  /** What a composite food takes from its ingredients (RN-ALI-ALIMENTO-020, -023). */
+  const compose = (input: Pick<CompositeFoodInput, 'servingName' | 'servings' | 'ingredients'>, servingMeasureId: string) => {
     const ingredients = input.ingredients.map(({ foodId, measureId, quantity }) => {
       const f = anyFood(foodId);
       if (!f) throw new FoodsError('food-not-found');
@@ -169,7 +169,7 @@ export function createFakeFoodsGateway(state: FakeFoodsState = createFakeFoodsSt
       const baseAmount = round2(measure.baseAmount * quantity);
       return { foodId, measureId, quantity, name: f.name, measureName: measure.name ?? measure.kind, values: scaleMacros(f.per100, baseAmount), baseAmount, baseUnit: f.state === 'liquid' ? ('mL' as const) : ('g' as const) };
     });
-    const { amount, values } = servingOf(ingredients);
+    const { amount, values } = servingOf(ingredients, input.servings);
     const of = (list: 'allergens' | 'notForDiets') => [...new Set(ingredients.flatMap((i) => anyFood(i.foodId)![list]))];
     return {
       state: 'solid',
@@ -177,7 +177,7 @@ export function createFakeFoodsGateway(state: FakeFoodsState = createFakeFoodsSt
       serving: { measureId: servingMeasureId, kind: 'serving' as const, name: input.servingName.replace(/^1\s+/, ''), baseAmount: amount },
       allergens: of('allergens'),
       notForDiets: of('notForDiets'),
-      composition: { servingName: input.servingName, servingAmount: amount, ingredients, partialNutrients: [] },
+      composition: { servingName: input.servingName, servings: input.servings, servingAmount: amount, ingredients, partialNutrients: [] },
     };
   };
   return {
@@ -209,7 +209,7 @@ export function createFakeFoodsGateway(state: FakeFoodsState = createFakeFoodsSt
       if (f) return detail(f, 'family', state.menuMeals[f.foodId]);
       const b = [...state.base, ...state.extra].find((x) => x.foodId === foodId);
       if (!b) throw new FoodsError('food-not-found');
-      return detail(b, 'base', state.menuMeals[b.foodId]);
+      return { ...detail(b, 'base', state.menuMeals[b.foodId]), inFamily: state.family.some((x) => x.fromBaseFoodId === b.foodId) };
     },
     async lookupFoodByBarcode(_familyId, barcode) {
       await wait(latencyMs);

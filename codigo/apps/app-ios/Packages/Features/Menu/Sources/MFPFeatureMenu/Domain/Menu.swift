@@ -146,6 +146,7 @@ public enum WeekPosition: Sendable { case earlier, past, current, next, later }
 /// Warning codes of the service (DEC-104), parsed.
 public enum MenuWarning: Equatable, Sendable {
     case noTargets
+    case targetsChanged(memberId: String)
     case noRecipes(Meal)
     case repeatedRecipes
     case restrictions([String])
@@ -191,6 +192,10 @@ public enum MenuRules {
     public static func parseWarning(_ code: String) -> MenuWarning? {
         if code == "no-targets" { return .noTargets }
         if code == "repeated-recipes" { return .repeatedRecipes }
+        if code.hasPrefix("targets-changed:") {
+            let memberId = String(code.dropFirst("targets-changed:".count))
+            return memberId.isEmpty ? nil : .targetsChanged(memberId: memberId)
+        }
         if code.hasPrefix("no-recipes:") { return Meal(rawValue: String(code.dropFirst("no-recipes:".count))).map { .noRecipes($0) } }
         if code.hasPrefix("restrictions:") {
             return .restrictions(code.dropFirst("restrictions:".count).split(separator: ",").map(String.init).filter { !$0.isEmpty })

@@ -128,7 +128,9 @@ describe('tables of the management API', () => {
     await writer.append({ ...record, id: 'r1', target: { type: 'member', id: 'm' }, familyId: 'fam' });
     await writer.append({ ...record, id: 'r2', target: { type: 'user', id: 'u' } });
     await writer.append({ ...record, id: 'r3', target: { type: 'operator', id: 'rafa' } });
-    expect(db.sent.map((input) => (input.Item as Input).about)).toEqual(['fam', 'u', undefined]);
+    // The history of an account stays with it after it leaves the family.
+    await writer.append({ ...record, id: 'r4', target: { type: 'user', id: 'u' }, familyId: 'fam' });
+    expect(db.sent.map((input) => (input.Item as Input).about)).toEqual(['fam', 'u', undefined, 'u']);
 
     const pages = [{ Items: [db.sent[0]?.Item], LastEvaluatedKey: { PK: 'next' } }, { Items: [] }];
     const asked: Input[] = [];
