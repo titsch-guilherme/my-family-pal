@@ -38,7 +38,6 @@ name: "cadastrar pelo rótulo o produto que o código não achou"
     env:
       CAMPO: "Gordura, g"
       VALOR: ${GORDURA}
-- runFlow: fechar-teclado.yaml
 - scrollUntilVisible:
     element: ".*${CODIGO}.*"
     direction: DOWN
