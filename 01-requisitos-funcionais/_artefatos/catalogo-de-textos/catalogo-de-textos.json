@@ -6184,7 +6184,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.quickCalories": {
@@ -6511,7 +6512,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.scanHint": {
@@ -6538,7 +6540,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.scannerLabel": {
@@ -6556,7 +6559,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.search": {
@@ -6566,6 +6570,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "web:recipes",
         "web:tasks",
         "web:calendar"
       ]
@@ -6579,7 +6584,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.codeNotFoundBody": {
@@ -6588,7 +6594,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.createWithCode": {
@@ -6597,7 +6604,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.searchByName": {
@@ -6606,7 +6614,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.productFound": {
@@ -9591,7 +9600,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ],
       "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
     },
