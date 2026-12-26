@@ -16,6 +16,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -28,15 +29,18 @@ import com.myfamilypal.core.designsystem.components.MfpDividedList
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpSegmented
 import com.myfamilypal.core.designsystem.components.MfpSheet
+import com.myfamilypal.core.designsystem.sound.MfpRestSound
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.AppLanguage
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MemberPreferencesStore
 import com.myfamilypal.core.navigation.MemberPreferencesStore.Change
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.navigation.RestSound
 import com.myfamilypal.core.navigation.UnitChoice
 import com.myfamilypal.feature.family.R
 import com.myfamilypal.feature.family.application.FamilyUseCases
+import com.myfamilypal.feature.family.domain.TrainingDefaults
 import com.myfamilypal.core.common.MfpResult
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -48,7 +52,8 @@ import javax.inject.Inject
 // Preferências (TELA-IDF-PREFERENCIAS, r27 and r28 of module 01; IDF-P-25, -26 and -28): the preferences of the account
 // that uses the app, valid on all its devices and for everything it sees. The adult opens it from the own profile; the
 // dependent with a linked account, from the Family tab. Prototype 05-design/telas/3-aprovado/identidade-e-familia/Preferencias,
-// state `adulto`: Idioma, Unidades and Personalizar navegação, with no save button. Each choice applies at once and goes to
+// state `adulto`: Idioma, Unidades, Som do fim do descanso (RF-SAU-EXECUCAO-014, r31) and Personalizar navegação, with no
+// save button. Each choice applies at once and goes to
 // the account (ADR-0042 preference pattern, ADR-0070, ADR-0082). On Android the language is applied with the system's
 // per-app language (RN-IDF-MEMBRO-016): the app does that when the account's language changes.
 
@@ -64,6 +69,9 @@ class PreferencesViewModel @Inject constructor(
     private val _hasFamily = MutableStateFlow(true)
     val hasFamily: StateFlow<Boolean> = _hasFamily.asStateFlow()
 
+    /** The adult's own training defaults (RF-SAU-TREINO-019); the dependent's are the guardian's to change. */
+    val training = TrainingDefaultsEditor(useCases, viewModelScope)
+
     init {
         viewModelScope.launch {
             env.snapshots.read()?.toData()?.let { _family.value = it }
@@ -73,7 +81,10 @@ class PreferencesViewModel @Inject constructor(
 
     override suspend fun reload(): Boolean {
         val r = useCases.loadFamily()
-        if (r is MfpResult.Success) _family.value = r.value
+        if (r is MfpResult.Success) {
+            _family.value = r.value
+            r.value.viewer.let { if (!it.isDependent) training.load(it.familyId, it.memberId) }
+        }
         // Without a family (the service says the person has none): only Idioma and Unidades.
         if (r is MfpResult.Failure && r.error is com.myfamilypal.core.common.MfpError.NotFound) _hasFamily.value = false
         return r is MfpResult.Success
@@ -81,9 +92,10 @@ class PreferencesViewModel @Inject constructor(
 
     fun pickLanguage(language: AppLanguage?) = viewModelScope.launch { preferences.update(language = Change.Set(language)) }
     fun pickUnits(units: UnitChoice) = viewModelScope.launch { preferences.update(units = Change.Set(units)) }
+    fun pickRestSound(sound: RestSound) = viewModelScope.launch { preferences.update(restSound = Change.Set(sound)) }
 }
 
-internal enum class PreferencesSheet { Language, Units }
+internal enum class PreferencesSheet { Language, Units, Training, RestSound }
 
 /** Name of a language in its own language (the catalog keeps them so). */
 @Composable
@@ -98,13 +110,20 @@ fun PreferencesRoute(vm: PreferencesViewModel = hiltViewModel()) {
     val state by vm.preferences.state.collectAsStateWithLifecycle()
     val family by vm.family.collectAsStateWithLifecycle()
     val hasFamily by vm.hasFamily.collectAsStateWithLifecycle()
+    val training by vm.training.state.collectAsStateWithLifecycle()
     PreferencesContent(
         language = state.preferences.language?.value,
         units = state.preferences.units?.value,
+        restSound = state.preferences.restSound?.value,
         family = family,
         hasFamily = hasFamily,
         onLanguage = { vm.pickLanguage(it) },
         onUnits = { vm.pickUnits(it) },
+        training = training,
+        onTrainingOpen = vm.training::clearError,
+        onTrainingSave = vm.training::save,
+        onTrainingRetry = vm.training::read,
+        onRestSound = { vm.pickRestSound(it) },
     )
 }
 
@@ -118,8 +137,16 @@ internal fun PreferencesContent(
     system: AppLanguage = systemLanguage(),
     initialSheet: PreferencesSheet? = null,
     initialGranular: Boolean = false,
+    restSound: RestSound? = null,
     onLanguage: (AppLanguage?) -> Unit,
     onUnits: (UnitChoice) -> Unit,
+    training: TrainingUi = TrainingUi(),
+    onTrainingOpen: () -> Unit = {},
+    onTrainingSave: (TrainingDefaults, onSaved: () -> Unit) -> Unit = { _, _ -> },
+    onTrainingRetry: () -> Unit = {},
+    onRestSound: (RestSound) -> Unit = {},
+    /** Plays the sound just picked (RF-SAU-EXECUCAO-014 C02); tests record it instead. */
+    playRestSound: ((RestSound) -> Unit)? = null,
 ) {
     val navigator = LocalMfpNavigator.current
     val snackbar = remember { SnackbarHostState() }
@@ -137,6 +164,10 @@ internal fun PreferencesContent(
             null -> R.string.preferences_units_custom_summary
         },
     )
+    val context = LocalContext.current
+    val sound = restSound ?: RestSound.Classic
+    val soundName: @Composable (RestSound) -> String = { stringResource(if (it == RestSound.Low) R.string.preferences_rest_sound_low else R.string.preferences_rest_sound_classic) }
+    val play = playRestSound ?: { s: RestSound -> MfpRestSound.play(context, low = s == RestSound.Low) }
     val wide = familyListDetail() && family != null
     FamilyFrame(
         title = stringResource(R.string.preferences_title),
@@ -156,14 +187,22 @@ internal fun PreferencesContent(
                         sheet = PreferencesSheet.Units
                     })
                 }
+                add { MfpListItem(stringResource(R.string.preferences_rest_sound), meta = soundName(sound), chevron = true, divided = true, onClick = { sheet = PreferencesSheet.RestSound }) }
                 if (hasFamily) add {
                     MfpListItem(stringResource(R.string.navigation_customize), meta = stringResource(R.string.preferences_navigation_meta), chevron = true, divided = true, onClick = { navigator.navigate(MfpRoute.NavigationSettings) })
+                }
+                // Only the adult: a dependent's defaults are changed by the guardian, in the dependent's profile (C07).
+                if (hasFamily && family != null && !dependent) add {
+                    MfpListItem(stringResource(R.string.preferences_training), meta = trainingMeta(training.saved), chevron = true, divided = true, onClick = {
+                        onTrainingOpen()
+                        sheet = PreferencesSheet.Training
+                    })
                 }
             },
         )
         if (dependent) Text(stringResource(R.string.preferences_dependent_note), style = MaterialTheme.typography.bodySmall.copy(lineHeight = 1.5.em), color = MfpTheme.colors.textSecondary)
     }
-    // Each pick is saved at once (no Salvar): closing never asks to discard (RN-APP-TELA-006 does not apply).
+    // Language and units: each pick is saved at once (no Salvar), so closing never asks to discard (RN-APP-TELA-006 does not apply).
     when (sheet) {
         PreferencesSheet.Language -> MfpSheet(onDismiss = { sheet = null }, title = stringResource(R.string.preferences_language), closeLabel = stringResource(R.string.common_close), unsaved = false) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -192,6 +231,19 @@ internal fun PreferencesContent(
                 UnitGroup(stringResource(R.string.preferences_units_training_load), listOf("kg", "lb"), effective.trainingLoad.ordinal) { onUnits(effective.copy(trainingLoad = UnitChoice.Mass.entries[it])) }
                 UnitGroup(stringResource(R.string.preferences_units_food), listOf("g, ml", "oz, fl oz"), effective.food.ordinal) { onUnits(effective.copy(food = UnitChoice.Food.entries[it])) }
                 Text(stringResource(R.string.preferences_units_fixed_note), style = MaterialTheme.typography.bodySmall.copy(lineHeight = 1.5.em), color = MfpTheme.colors.textSecondary)
+            }
+        }
+        // The four values are saved together, with Salvar.
+        PreferencesSheet.Training -> TrainingDefaultsSheet(training, dependentName = null, onSave = { onTrainingSave(it) { sheet = null } }, onRetry = onTrainingRetry, onDismiss = { sheet = null })
+        PreferencesSheet.RestSound -> MfpSheet(onDismiss = { sheet = null }, title = stringResource(R.string.preferences_rest_sound), closeLabel = stringResource(R.string.common_close), unsaved = false) {
+            Text(stringResource(R.string.preferences_rest_sound_body), style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 1.5.em), color = MfpTheme.colors.textSecondary)
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(RestSound.Classic to R.string.preferences_rest_sound_classic_detail, RestSound.Low to R.string.preferences_rest_sound_low_detail).forEach { (s, detail) ->
+                    MfpCheckboxCard(soundName(s), sound == s, {
+                        play(s)
+                        onRestSound(s)
+                    }, description = stringResource(detail), radio = true)
+                }
             }
         }
         null -> Unit

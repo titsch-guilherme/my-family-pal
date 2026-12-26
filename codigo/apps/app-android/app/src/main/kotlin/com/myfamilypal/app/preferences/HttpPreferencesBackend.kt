@@ -12,6 +12,7 @@ import com.myfamilypal.core.navigation.DismissedNotice
 import com.myfamilypal.core.navigation.MemberPreferences
 import com.myfamilypal.core.navigation.PreferencesBackend
 import com.myfamilypal.core.navigation.PreferencesUpdate
+import com.myfamilypal.core.navigation.RestSound
 import com.myfamilypal.core.navigation.Timed
 import com.myfamilypal.core.navigation.UnitChoice
 import com.myfamilypal.core.networking.ApiClient
@@ -42,6 +43,7 @@ class HttpPreferencesBackend @Inject constructor(private val api: ApiClient) : P
             firstStepsDismissed = update.firstStepsDismissed?.let { TimedValueDto(JsonPrimitive(it.value), it.updatedAt) },
             language = update.language?.let { TimedValueDto(it.value?.let { l -> JsonPrimitive(l.tag) } ?: JsonNull, it.updatedAt) },
             units = update.units?.let { TimedValueDto(it.value?.let { u -> json.encodeToJsonElement(UnitChoice.serializer(), u) } ?: JsonNull, it.updatedAt) },
+            restSound = update.restSound?.let { TimedValueDto(it.value?.let { s -> JsonPrimitive(s.wire) } ?: JsonNull, it.updatedAt) },
             homeBestStreak = update.homeBestStreak?.let { TimedValueDto(JsonPrimitive(it.value), it.updatedAt) },
             notices = update.notices.takeIf { it.isNotEmpty() }?.map { NoticeChangeDto(it.key, it.dismissed, it.updatedAt) },
         )
@@ -63,6 +65,8 @@ internal fun MyPreferencesDto.toDomain() = MemberPreferences(
     language = language?.let { Timed(AppLanguage.of((it.value as? JsonPrimitive)?.contentOrNull), it.updatedAt) },
     // An unknown unit (a newer app wrote it) reads as "default of the language", never as a crash.
     units = units?.let { t -> Timed((t.value as? JsonObject)?.let { runCatching { json.decodeFromJsonElement(UnitChoice.serializer(), it) }.getOrNull() }, t.updatedAt) },
+    // An unknown sound (a newer app wrote it) reads as Classic, the default.
+    restSound = restSound?.let { Timed(RestSound.of((it.value as? JsonPrimitive)?.contentOrNull), it.updatedAt) },
     homeBestStreak = homeBestStreak?.let { t -> (t.value as? JsonPrimitive)?.intOrNull?.let { Timed(it, t.updatedAt) } },
     dismissedNotices = dismissedNotices.map { DismissedNotice(it.key, it.dismissedAt) },
 )

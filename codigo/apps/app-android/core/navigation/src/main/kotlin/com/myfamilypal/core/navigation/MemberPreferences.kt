@@ -65,6 +65,27 @@ data class UnitChoice(val bodyWeight: Mass, val bodyMeasures: Length, val traini
     }
 }
 
+/** Rest end sound of the account (RF-SAU-EXECUCAO-014, RN-SAU-EXECUCAO-013); `null` is the default, Classic. */
+@Serializable
+enum class RestSound(val wire: String) {
+    @kotlinx.serialization.SerialName("classic") Classic("classic"),
+    @kotlinx.serialization.SerialName("low") Low("low");
+
+    companion object {
+        fun of(wire: String?): RestSound? = entries.firstOrNull { it.wire == wire }
+    }
+}
+
+/** The rest end sound in use now (the account's choice, else Classic); the app keeps it current, tests set it. */
+object RestSoundInUse {
+    @Volatile var current: RestSound = RestSound.Classic
+        private set
+
+    fun set(sound: RestSound) {
+        current = sound
+    }
+}
+
 /** Conversion of RN-IDF-MEMBRO-019: values are stored in SI with two decimals and shown with up to two. */
 object UnitConversion {
     enum class Shown(val factor: Double) { Kg(1.0), Lb(0.45359237), Cm(1.0), In(2.54), G(1.0), Oz(28.349523125), Ml(1.0), FlOz(29.5735295625) }
@@ -115,6 +136,8 @@ data class MemberPreferences(
     val language: Timed<AppLanguage?>? = null,
     /** Units of the account (RF-IDF-MEMBRO-012); `null` value = the default of the language. */
     val units: Timed<UnitChoice?>? = null,
+    /** Rest end sound of the account (RF-SAU-EXECUCAO-014); `null` value = Classic. */
+    val restSound: Timed<RestSound?>? = null,
     /** Record of the Home's streak, in days (RN-INI-PAINEL-009): the largest value stays, not the latest (INI-P-21). */
     val homeBestStreak: Timed<Int>? = null,
     /** Dismissed notice keys (`failed-invite:<id>`, `draft-menu:<menuId>`, `no-menu:<weekStart>`). */
@@ -133,6 +156,7 @@ data class PreferencesUpdate(
     val firstStepsDismissed: Timed<Boolean>? = null,
     val language: Timed<AppLanguage?>? = null,
     val units: Timed<UnitChoice?>? = null,
+    val restSound: Timed<RestSound?>? = null,
     val homeBestStreak: Timed<Int>? = null,
     val notices: List<NoticeChange> = emptyList(),
 ) {
@@ -143,6 +167,7 @@ data class PreferencesUpdate(
         firstStepsDismissed = later.firstStepsDismissed ?: firstStepsDismissed,
         language = later.language ?: language,
         units = later.units ?: units,
+        restSound = later.restSound ?: restSound,
         homeBestStreak = largest(homeBestStreak, later.homeBestStreak),
         notices = (notices.associateBy { it.key } + later.notices.associateBy { it.key }).values.toList(),
     )
@@ -166,6 +191,7 @@ internal fun PreferencesUpdate.notYetRead(remote: MemberPreferences): Preference
         firstStepsDismissed = ahead(firstStepsDismissed, remote.firstStepsDismissed),
         language = ahead(language, remote.language),
         units = ahead(units, remote.units),
+        restSound = ahead(restSound, remote.restSound),
         homeBestStreak = homeBestStreak?.takeIf { it.value > (remote.homeBestStreak?.value ?: 0) },
         notices = left,
     )
@@ -221,6 +247,7 @@ fun MemberPreferences.apply(update: PreferencesUpdate): MemberPreferences {
         firstStepsDismissed = newer(firstStepsDismissed, update.firstStepsDismissed),
         language = newer(language, update.language),
         units = newer(units, update.units),
+        restSound = newer(restSound, update.restSound),
         homeBestStreak = largest(homeBestStreak, update.homeBestStreak),
         dismissedNotices = dismissed,
     )
@@ -233,6 +260,7 @@ private fun MemberPreferences.asUpdate() = PreferencesUpdate(
     firstStepsDismissed = firstStepsDismissed,
     language = language,
     units = units,
+    restSound = restSound,
     homeBestStreak = homeBestStreak,
     notices = dismissedNotices.map { NoticeChange(it.key, true, it.dismissedAt) },
 )
@@ -302,6 +330,7 @@ class MemberPreferencesStore(
         firstStepsDismissed: Boolean? = null,
         language: Change<AppLanguage?> = Change.Keep,
         units: Change<UnitChoice?> = Change.Keep,
+        restSound: Change<RestSound?> = Change.Keep,
         homeBestStreak: Int? = null,
         dismissNotice: String? = null,
         restoreNotice: String? = null,
@@ -313,6 +342,7 @@ class MemberPreferencesStore(
             firstStepsDismissed = firstStepsDismissed?.let { Timed(it, at) },
             language = (language as? Change.Set)?.let { Timed(it.value, at) },
             units = (units as? Change.Set)?.let { Timed(it.value, at) },
+            restSound = (restSound as? Change.Set)?.let { Timed(it.value, at) },
             homeBestStreak = homeBestStreak?.let { Timed(it, at) },
             notices = listOfNotNull(
                 dismissNotice?.let { NoticeChange(it, true, at) },

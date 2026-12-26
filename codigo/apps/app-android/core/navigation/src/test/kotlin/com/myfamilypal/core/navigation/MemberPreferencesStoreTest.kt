@@ -107,6 +107,22 @@ class MemberPreferencesStoreTest {
         assertEquals(false, storage.data.containsKey(MemberPreferencesStore.sentEntry("u-1")))
     }
 
+    @Test fun `(RF-SAU-EXECUCAO-014) C03 o som aceito pelo serviço continua valendo ao abrir o app antes de a leitura mostrá-lo`() = runTest {
+        val storage = MemoryStorage()
+        val backend = LaggingBackend(MemberPreferences(restSound = Timed(RestSound.Classic, "2026-12-08T11:00:00Z")))
+        val before = MemberPreferencesStore(storage) { at }
+        before.configure(backend, member = "u-1")
+        before.update(restSound = MemberPreferencesStore.Change.Set(RestSound.Low))
+        val after = MemberPreferencesStore(storage) { at }
+        after.configure(backend, member = "u-1")
+        assertEquals(RestSound.Low, after.state.value.preferences.restSound?.value)
+        // Chosen later on another device: that one wins.
+        backend.remote = MemberPreferences(restSound = Timed(RestSound.Classic, "2026-12-08T13:00:00Z"))
+        after.refresh()
+        assertEquals(RestSound.Classic, after.state.value.preferences.restSound?.value)
+        assertEquals(false, storage.data.containsKey(MemberPreferencesStore.sentEntry("u-1")))
+    }
+
     @Test fun `RF-APP-NAV-010 C01 a ordem aceita guardada no aparelho perde para uma mudança mais nova de outro aparelho`() = runTest {
         val storage = MemoryStorage()
         val backend = LaggingBackend()
