@@ -29,4 +29,13 @@ describe('RF-SAU-PROGRESSO-004 Excluir registro', () => {
     expect(within(form).queryByRole('button', { name: 'Excluir registro' })).toBeNull();
     expect(within(form).getByText(/Chegar a 78 kg/)).toBeTruthy();
   });
+
+  it('[RF-SAU-PROGRESSO-004] C01 quando a exclusão falha, avisa, e o registro continua (DIV-2180)', async () => {
+    await renderGoals('/goals/g-weight', { gateway: () => ({ deleteProgressEntry: () => Promise.reject(new Error('no answer')) }) });
+    fireEvent.click(await screen.findByRole('button', { name: /^81,4 kg/ }));
+    await click('Excluir registro');
+    fireEvent.click(within(await screen.findByRole('dialog', { name: 'Excluir o registro de 8 dez?' })).getByRole('button', { name: 'Excluir' }));
+    expect(await screen.findByText('Não foi possível carregar')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^81,4 kg/ })).toBeTruthy();
+  });
 });

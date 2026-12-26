@@ -396,6 +396,7 @@ export function AssessmentResultPage() {
   const uc = useGoalsUseCases();
   const navigate = useNavigate();
   const remove = useCommand(uc.deleteBodyAssessment);
+  const snackbar = useSnackbar();
   const [deleting, setDeleting] = useState(proto === 'excluir');
   const hh = household.data;
   if (!hh || !member || !history.data) return <LoadState of={[familyRead, history]} />;
@@ -473,7 +474,11 @@ export function AssessmentResultPage() {
               className="mfp-button mfp-button--danger"
               onClick={async () => {
                 setDeleting(false);
-                await remove.mutateAsync([assessmentId!]);
+                try {
+                  await remove.mutateAsync([assessmentId!]);
+                } catch {
+                  return snackbar({ text: t.common.loadError, tone: 'error' });
+                }
                 navigate(measuresHref);
               }}
             >
