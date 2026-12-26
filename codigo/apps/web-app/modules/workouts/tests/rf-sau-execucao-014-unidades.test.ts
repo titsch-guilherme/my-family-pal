@@ -1,7 +1,8 @@
 // RF-SAU-EXECUCAO-014 Escolher o som do fim do descanso, camada unitária: o som da conta (Clássico quando ninguém
 // escolheu), a forma dos dois sons (RN-SAU-EXECUCAO-013) e o liga e desliga do aparelho.
 import { REST_SOUNDS, configureMemberPreferences, refreshMemberPreferences, restSoundChoice } from '@mfp/web-navigation';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { createBrowserSessionDevice } from '../src/adapters/outbound/browser-session-device.ts';
 import { createFakeSessionDevice } from '../src/adapters/outbound/fake-session-device.ts';
 
 describe('RF-SAU-EXECUCAO-014 (unitário)', () => {
@@ -22,5 +23,32 @@ describe('RF-SAU-EXECUCAO-014 (unitário)', () => {
     device.restComplete('low');
     expect(device.sounds).toEqual([]);
     expect(device.soundOn()).toBe(false);
+  });
+
+  it('[RF-SAU-EXECUCAO-014] C04 Som desligado na execução: no navegador, ligado toca o som pedido e desligado nada toca', () => {
+    const tones: number[] = [];
+    const param = () => ({ value: 0, setValueAtTime: () => undefined, exponentialRampToValueAtTime: () => undefined });
+    vi.stubGlobal('AudioContext', class {
+      currentTime = 0;
+      destination = {};
+      createGain = () => ({ gain: param(), connect: (to: unknown) => to });
+      createOscillator = () => {
+        const frequency = param();
+        return { frequency, connect: (to: unknown) => to, start: () => void tones.push(frequency.value), stop: () => undefined };
+      };
+    });
+    try {
+      const device = createBrowserSessionDevice();
+      device.setSound(true);
+      device.pulse('low');
+      device.restComplete('low');
+      expect(tones).toEqual([523.25, 659.26]);
+      device.setSound(false);
+      device.pulse('low');
+      device.restComplete('low');
+      expect(tones).toHaveLength(2);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
