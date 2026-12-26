@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
@@ -38,6 +39,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -169,11 +171,30 @@ fun ExerciseLibraryRoute(route: MfpRoute.ExerciseLibrary, viewModel: ExerciseLib
         // Only the rows on screen are composed: the whole library at once froze the screen for seconds.
         val list = rememberLazyListState()
         ScrollToTopOnReselect { list.animateScrollToItem(0) }
+        KeepPlaceOnPick(list, ui?.selected.orEmpty())
         LazyColumn(Modifier.fillMaxSize(), list, contentPadding = framePadding()) {
             if (ui == null) item(key = "state") { LoadBody(state) {} } else libraryItems(ui, viewModel)
         }
     }
     if (ui?.filtersOpen == true) FiltersSheet(ui, viewModel)
+}
+
+private fun rowKey(exerciseId: String) = "row-$exerciseId"
+
+/**
+ * Picking an exercise takes its row to the top of the results, and unpicking takes it back. A list follows the first row
+ * on screen by its key, so when that is the row picked it would jump with it: here the list stays where it is.
+ */
+@Composable
+private fun KeepPlaceOnPick(list: LazyListState, selected: List<String>) {
+    val before = remember { mutableStateOf(selected) }
+    SideEffect {
+        val moved = (before.value - selected) + (selected - before.value)
+        if (moved.isEmpty()) return@SideEffect
+        before.value = selected
+        val first = list.layoutInfo.visibleItemsInfo.firstOrNull { it.index == list.firstVisibleItemIndex }?.key
+        if (moved.any { rowKey(it) == first }) list.requestScrollToItem(list.firstVisibleItemIndex, list.firstVisibleItemScrollOffset)
+    }
 }
 
 private fun LazyListScope.libraryItems(s: LibraryUi, vm: ExerciseLibraryViewModel) {
@@ -192,7 +213,7 @@ private fun LazyListScope.libraryItems(s: LibraryUi, vm: ExerciseLibraryViewMode
         }
         return
     }
-    itemsIndexed(rows, key = { _, e -> "row-${e.id}" }, contentType = { _, _ -> "row" }) { i, e ->
+    itemsIndexed(rows, key = { _, e -> rowKey(e.id) }, contentType = { _, _ -> "row" }) { i, e ->
         DividedRow(first = i == 0, last = i == rows.lastIndex) { LibraryRow(e, s, vm) }
     }
 }

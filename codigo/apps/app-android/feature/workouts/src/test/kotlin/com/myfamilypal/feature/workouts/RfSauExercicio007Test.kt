@@ -104,6 +104,18 @@ class RfSauExercicio007Test {
         x.doesNotSee("Ver vídeo")
     }
 
+    /** The service keeps who added it and when: the screen cannot say otherwise until the next reading. */
+    @Test
+    fun `(RF-SAU-EXERCICIO-007) C05 O mesmo link de novo mantém quem o adicionou`() {
+        saved(by = MARINA)
+        x.detail(PULLOVER, GUILHERME)
+        x.tap("Trocar vídeo")
+        x.fill("Link do YouTube", "$url?si=who-shared")
+        x.tap("Salvar")
+        x.doesNotSee("Vídeo de execução")
+        x.sees("youtu.be/abc123XYZ_0 · adicionado por Marina em 7 de dez.")
+    }
+
     /** RN-SAU-EXERCICIO-009: a dependent with an account only watches it, and sees no card without a video. */
     @Test
     fun `(RF-SAU-EXERCICIO-007) C05 O dependente só assiste`() {

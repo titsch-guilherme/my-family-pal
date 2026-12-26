@@ -298,7 +298,10 @@ class ExerciseDetailViewModel @Inject constructor(private val exercises: Exercis
         videoBusy.value = true
         viewModelScope.launch {
             val r = exercises.setVideo(id, link)
-            if (r is MfpResult.Success) _state.update { s -> if (s is Load.Ready) Load.Ready(s.value.copy(video = r.value)) else s }
+            if (r is MfpResult.Success) _state.update { s ->
+                // The same link again changes nothing in the service: who added it and when stay.
+                if (s !is Load.Ready || (link != null && s.value.video?.video?.url == r.value?.video?.url)) s else Load.Ready(s.value.copy(video = r.value))
+            }
             videoBusy.value = false
             done(r is MfpResult.Success)
         }

@@ -153,6 +153,27 @@ class RfSauExercicio001ScreenTest {
         absent(rows.first().name)
     }
 
+    /** The row goes to the top of the results when it is picked, and back when it is not: the list does not go with it. */
+    @Test
+    fun `(RF-SAU-EXERCICIO-001) C05 escolher a primeira linha da tela mantem o lugar na lista`() {
+        open(MfpRoute.ExerciseLibrary(mode = "pick", workoutId = FakeHealthStore.PULL1, memberId = FakeHealthStore.GUILHERME))
+        val list = compose.onNode(hasScrollToIndexAction())
+        val first = rows[59]
+        val near = rows[61]
+        list.performScrollToIndex(60)
+        compose.waitForIdle()
+        described("Escolher ${first.name}").performClick()
+        compose.waitForIdle()
+        assertEquals("picked, on top of the results", first.id, rows.first().id)
+        top(near.name)
+        list.performScrollToIndex(1)
+        compose.waitForIdle()
+        described("Escolher ${first.name}").performClick()
+        compose.waitForIdle()
+        assertEquals("back in its place", first.id, rows[59].id)
+        top(rows.first().name)
+    }
+
     @Test
     fun `(RF-SAU-EXERCICIO-001) C06 Buscar com erro de digitacao na tela`() {
         val names = search("agachameto")
