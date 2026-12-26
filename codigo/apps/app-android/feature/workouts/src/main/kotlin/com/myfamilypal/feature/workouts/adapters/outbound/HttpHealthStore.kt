@@ -21,6 +21,7 @@ import com.myfamilypal.feature.workouts.domain.ExerciseDraft
 import com.myfamilypal.feature.workouts.domain.ExerciseOrigin
 import com.myfamilypal.feature.workouts.domain.ExerciseRepository
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
+import com.myfamilypal.feature.workouts.domain.FreeWorkout
 import com.myfamilypal.feature.workouts.domain.HealthAccess
 import com.myfamilypal.feature.workouts.domain.HealthMember
 import com.myfamilypal.feature.workouts.domain.HealthMembers
@@ -28,6 +29,10 @@ import com.myfamilypal.feature.workouts.domain.HealthViewer
 import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.LoggedSet
 import com.myfamilypal.feature.workouts.domain.PlanModel
+import com.myfamilypal.feature.workouts.domain.PlanPlacement
+import com.myfamilypal.feature.workouts.domain.PlanShelf
+import com.myfamilypal.feature.workouts.domain.PlanSlot
+import com.myfamilypal.feature.workouts.domain.PlanSummary
 import com.myfamilypal.feature.workouts.domain.QuickLog
 import com.myfamilypal.feature.workouts.domain.SetTarget
 import com.myfamilypal.feature.workouts.domain.Workout
@@ -402,13 +407,27 @@ class HttpHealthStore(
                     workout
                 }
             } else {
-                // The device id only serves as the idempotency key; the workout keeps the service's id.
-                send("CreateWorkout", buildJsonObject { put("familyId", familyId); put("memberId", workout.memberId); workoutBody(workout) }, key = workout.id).map { a ->
-                    val id = a.aggregateId ?: workout.id
-                    knownWorkouts += id
-                    lastSessions[id] = workout.lastSessionOn
-                    workout.copy(id = id)
+                create(workout, null)
+            }
+        }
+
+        override suspend fun create(workout: Workout, placement: PlanPlacement?): MfpResult<Workout> = withFamily { familyId ->
+            val body = buildJsonObject {
+                put("familyId", familyId)
+                put("memberId", workout.memberId)
+                workoutBody(workout)
+                when (placement) {
+                    null -> Unit
+                    PlanPlacement.CycleEnd -> put("placement", buildJsonObject { put("cycle", "end") })
+                    is PlanPlacement.Weekday -> put("placement", buildJsonObject { put("weekday", weekday(placement.day)) })
                 }
+            }
+            // The device id only serves as the idempotency key; the workout keeps the service's id.
+            send("CreateWorkout", body, key = workout.id).map { a ->
+                val id = a.aggregateId ?: workout.id
+                knownWorkouts += id
+                lastSessions[id] = workout.lastSessionOn
+                workout.copy(id = id)
             }
         }
 
@@ -464,6 +483,35 @@ class HttpHealthStore(
             send("SetWorkoutPlan", body).map { a -> plan.copy(id = a.aggregateId ?: plan.id).also { activePlans[plan.memberId] = it } }
         }
 
+        override suspend fun removeFromPlan(plan: WorkoutPlan, position: Int): MfpResult<Unit> = planCommand("RemoveWorkoutFromPlan") {
+            put("planId", plan.id)
+            if (plan.model == PlanModel.Weekly) put("weekday", weekday(DayOfWeek.entries[position])) else put("position", position)
+        }
+
+        override suspend fun shelf(memberId: String): MfpResult<PlanShelf> = withFamily { familyId ->
+            query<WorkoutPlansResponse>("ListWorkoutPlans", mapOf("familyId" to familyId, "memberId" to memberId)).map { r ->
+                PlanShelf(
+                    active = r.active?.toDomain(),
+                    saved = r.saved.map { it.toDomain() },
+                    free = r.freeWorkouts.map { FreeWorkout(it.workoutId, it.name, it.exerciseCount, it.estimatedMinutes, it.lastSessionAt?.let(::dateOf)) },
+                )
+            }
+        }
+
+        override suspend fun archivePlan(planId: String): MfpResult<Unit> = planCommand("ArchiveWorkoutPlan") { put("planId", planId) }
+
+        override suspend fun choosePlan(memberId: String, planId: String): MfpResult<Unit> = planCommand("ChooseWorkoutPlan") {
+            put("memberId", memberId)
+            put("planId", planId)
+        }
+
+        override suspend fun deletePlan(planId: String): MfpResult<Unit> = planCommand("DeleteWorkoutPlan") { put("planId", planId) }
+
+        /** A command that changes which plan is active or what is in it: the plan as last read is no longer the current one. */
+        private suspend fun planCommand(name: String, body: JsonObjectBuilder.() -> Unit): MfpResult<Unit> = withFamily { familyId ->
+            send(name, buildJsonObject { put("familyId", familyId); body() }).map { activePlans.clear() }
+        }
+
         override suspend fun copy(scope: CopyScope, sourceId: String, targetMemberId: String): MfpResult<CopyResult> = withFamily { familyId ->
             val body = buildJsonObject {
                 put("familyId", familyId)
@@ -495,12 +543,26 @@ class HttpHealthStore(
     }
 
     /** The name of who built the plan: null for the member's own, and for someone no longer in the family. */
-    private fun builtBy(author: String?, memberId: String): String? = when (author) {
+    private fun Kept.builtBy(author: String?, memberId: String): String? = when (author) {
         null, memberId -> null
         // The service gives the team by its name, not by a member id (RN-BKO-API-004).
         TEAM_AUTHOR -> author
         else -> context?.viewer?.member(author)?.name
     }
+
+    private fun dateOf(instant: String): java.time.LocalDate = Instant.parse(instant).atZone(clock.zone).toLocalDate()
+
+    private fun PlanSummaryDto.toDomain() = PlanSummary(
+        id = planId,
+        memberId = memberId,
+        name = name,
+        model = if (model == "weekly") PlanModel.Weekly else PlanModel.Cycle,
+        days = days,
+        workouts = workouts,
+        rests = rests,
+        updatedOn = dateOf(updatedAt),
+        slots = positions.map { p -> PlanSlot(p.weekday?.let(::dayOf), p.workoutName.takeIf { p.workoutId != null }, p.exerciseCount ?: 0) },
+    )
 
     private fun WorkoutPlanResponse.toDomain(memberId: String): WorkoutPlan? {
         val a = active ?: return null
@@ -668,6 +730,28 @@ internal data class PlanNextDto(val position: Int? = null, val weekday: String? 
 
 @Serializable
 internal data class WorkoutPlanResponse(val active: ActivePlanDto? = null, val next: PlanNextDto? = null)
+
+@Serializable
+internal data class PlanPositionDto(val weekday: String? = null, val workoutId: String? = null, val workoutName: String? = null, val exerciseCount: Int? = null)
+
+@Serializable
+internal data class PlanSummaryDto(
+    val planId: String,
+    val memberId: String,
+    val name: String,
+    val model: String,
+    val days: Int,
+    val workouts: Int,
+    val rests: Int,
+    val updatedAt: String,
+    val positions: List<PlanPositionDto> = emptyList(),
+)
+
+@Serializable
+internal data class FreeWorkoutDto(val workoutId: String, val name: String, val exerciseCount: Int, val estimatedMinutes: Int, val lastSessionAt: String? = null)
+
+@Serializable
+internal data class WorkoutPlansResponse(val active: PlanSummaryDto? = null, val saved: List<PlanSummaryDto> = emptyList(), val freeWorkouts: List<FreeWorkoutDto> = emptyList())
 
 /** The JSON array of a result field, empty when absent. */
 internal fun JsonElement?.asArray(): JsonArray = (this as? JsonArray) ?: JsonArray(emptyList())

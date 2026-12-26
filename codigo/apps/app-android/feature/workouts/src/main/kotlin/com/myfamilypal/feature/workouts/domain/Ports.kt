@@ -37,12 +37,30 @@ interface WorkoutRepository {
 
     suspend fun save(workout: Workout): MfpResult<Workout>
 
+    /** A new workout, in its [placement] of the active plan; without one (or without an active plan) it is free (RN-SAU-TREINO-017). */
+    suspend fun create(workout: Workout, placement: PlanPlacement?): MfpResult<Workout>
+
     suspend fun delete(workoutId: String): MfpResult<Unit>
 
     /** The member's active plan, if any. */
     suspend fun activePlan(memberId: String): MfpResult<WorkoutPlan?>
 
     suspend fun savePlan(plan: WorkoutPlan): MfpResult<WorkoutPlan>
+
+    /** Takes the workout of a day out of the active plan; [position] is the cycle's, or the weekday's from Monday (RF-SAU-TREINO-017). */
+    suspend fun removeFromPlan(plan: WorkoutPlan, position: Int): MfpResult<Unit>
+
+    /** The active plan, the family's saved plans and the free workouts of the member (RF-SAU-TREINO-018). */
+    suspend fun shelf(memberId: String): MfpResult<PlanShelf>
+
+    /** The active plan goes to the saved ones. */
+    suspend fun archivePlan(planId: String): MfpResult<Unit>
+
+    /** A saved plan becomes the member's active one: their own as it was, someone else's as an independent copy. */
+    suspend fun choosePlan(memberId: String, planId: String): MfpResult<Unit>
+
+    /** Deletes a saved plan; its workouts stay. */
+    suspend fun deletePlan(planId: String): MfpResult<Unit>
 
     /** Independent copy of a workout or of the whole plan for another member (RN-SAU-TREINO-016). */
     suspend fun copy(scope: CopyScope, sourceId: String, targetMemberId: String): MfpResult<CopyResult>
