@@ -606,6 +606,11 @@ public final class LibraryModel {
     }
 
     var draft = Draft()
+    private struct NewExercise: Equatable {
+        let name: String, primary: [MuscleGroup], equipment: Equipment, logType: LogType?, stopwatch: Bool?
+    }
+    /// What was sent without an answer yet, and its key.
+    private var sent: (content: NewExercise, id: String)?
     private var saving = false
     enum SaveResult: Equatable { case saved, incomplete, busy, failed }
 
@@ -624,8 +629,14 @@ public final class LibraryModel {
     public func create(name: String, primary: [MuscleGroup], equipment: Equipment, logType: LogType?, stopwatch: Bool? = nil) async -> Exercise? {
         do {
             let viewer = try await useCases.gateway.viewer()
-            let e = try await useCases.createCustomExercise(name: name, primary: primary, equipment: equipment, logType: logType,
+            // Tried again after a lost answer, the same exercise goes with the same key. Changed, it is another command: the
+            // service refuses a key that comes back with other content.
+            let content = NewExercise(name: name, primary: primary, equipment: equipment, logType: logType, stopwatch: stopwatch)
+            let id = sent?.content == content ? sent!.id : useCases.newId()
+            sent = (content, id)
+            let e = try await useCases.createCustomExercise(id: id, name: name, primary: primary, equipment: equipment, logType: logType,
                                                                stopwatch: stopwatch, createdBy: viewer.memberId)
+            sent = nil
             selected.append(e.id)
             creating = false
             await refresh()
@@ -676,9 +687,17 @@ public final class ExerciseModel {
         }
     }
 
+    /// The key of a copy that was asked for and has no answer yet.
+    private var copyId: String?
+
     public func duplicate() async -> Exercise? {
         guard let c = state.value else { return nil }
-        return try? await useCases.duplicateAsFamily(c.exercise, language: flow.language, createdBy: c.viewer.memberId)
+        // Asked again after a lost answer, the copy goes with the same key; once made, asking again is another copy (DIV-2119).
+        let id = copyId ?? useCases.newId()
+        copyId = id
+        guard let copy = try? await useCases.duplicateAsFamily(c.exercise, id: id, language: flow.language, createdBy: c.viewer.memberId) else { return nil }
+        copyId = nil
+        return copy
     }
 }
 

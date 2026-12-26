@@ -42,6 +42,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     public private(set) var finished: [WorkoutSession] = []
     public private(set) var discarded: [String] = []
     var offline = false
+    var losesAnswer = false
     /// O próximo FinishWorkoutSession é recusado com este erro (o serviço recusou o corpo).
     var finishRefusal: WorkoutsError?
     private var heldHistory: [CheckedContinuation<Void, Never>]?
@@ -67,6 +68,8 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     // MARK: Ajustes de teste
 
     public func setOffline(_ value: Bool) { offline = value }
+    /// The next exercise is created, but its answer does not arrive.
+    public func loseNextAnswer() { losesAnswer = true }
     public func refuseFinish(_ error: WorkoutsError?) { finishRefusal = error }
     public func addMember(_ m: HealthMember) { membersList.append(m) }
     public func setViewer(_ id: String) { viewerId = id }
@@ -100,7 +103,10 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
 
     public func createCustomExercise(_ e: Exercise) async throws -> Exercise {
         try check()
+        // The same key again answers what was created the first time, as the service does.
+        if let made = catalog.first(where: { $0.id == e.id }) { return made }
         catalog.append(e)
+        if losesAnswer { losesAnswer = false; throw WorkoutsError(.network) }
         return e
     }
 

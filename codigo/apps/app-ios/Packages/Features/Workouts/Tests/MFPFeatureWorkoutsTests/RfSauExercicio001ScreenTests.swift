@@ -218,6 +218,46 @@ import ViewInspector
         #expect(try texts(view).contains("Da família"))
     }
 
+    @Test("[RF-SAU-EXERCICIO-003] C01 Tentar de novo depois de uma resposta perdida não repete o exercício (DIV-2119)")
+    func retryAfterLostAnswer() async throws {
+        let w = await World()
+        let (model, _) = createForm(w, "Subida no caixote")
+        model.draft.log = .weightReps
+        await w.gateway.loseNextAnswer()
+        #expect(await model.saveDraft() == .failed)
+        #expect(model.creating && model.draft.name == "Subida no caixote")
+        #expect(await model.saveDraft() == .saved)
+        func made(_ name: String) async throws -> Int { try await w.gateway.exercises().filter { $0.names.pt == name }.count }
+        #expect(try await made("Subida no caixote") == 1)
+        // The same name again, on purpose, is another exercise.
+        model.creating = true
+        #expect(await model.saveDraft() == .saved)
+        #expect(try await made("Subida no caixote") == 2)
+        // Changed before trying again, it goes with another key: the service would refuse the old one.
+        await w.gateway.loseNextAnswer()
+        model.draft.name = "Subida alta"
+        #expect(await model.saveDraft() == .failed)
+        model.draft.name = "Subida lateral"
+        #expect(await model.saveDraft() == .saved)
+        #expect(try await made("Subida lateral") == 1)
+    }
+
+    @Test("[RF-SAU-EXERCICIO-004] C03 Duplicar de novo depois de uma resposta perdida faz uma cópia só (DIV-2119)")
+    func duplicateAfterLostAnswer() async throws {
+        let w = await World()
+        let model = ExerciseModel(exerciseId: "dumbbell-pullover", useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        await model.refresh()
+        let before = try await w.gateway.exercises().count
+        await w.gateway.loseNextAnswer()
+        #expect(await model.duplicate() == nil)
+        let copy = try #require(await model.duplicate())
+        #expect(copy.isFamily)
+        #expect(try await w.gateway.exercises().count == before + 1)
+        // Asked again once made, it is another copy.
+        #expect(await model.duplicate()?.id != copy.id)
+        #expect(try await w.gateway.exercises().count == before + 2)
+    }
+
     @Test("[RF-SAU-EXERCICIO-003] C02 Campos mínimos na tela")
     func missingFieldsOnScreen() async throws {
         let w = await World()
