@@ -64,10 +64,7 @@ struct CompositeFields: View {
         let name = form.servingName.trimmingCharacters(in: .whitespaces)
         return Panel {
             Note(T.foodsCompositeServing(name.isEmpty ? T.nutritionServing : name, amount))
-            HStack(alignment: .lastTextBaseline, spacing: 4) {
-                Text(Fmt.num(values.kcal, 0)).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                Text("kcal").font(MfpFont.sans(14, .subheadline, .medium)).foregroundStyle(MfpColor.textSecondary)
-            }
+            BigCalories(value: Fmt.num(values.kcal, 0))
             Note(T.foodsMacrosLine(Fmt.num(values.carbsG, 0), Fmt.num(values.proteinG, 0), Fmt.num(values.fatG, 0)))
         }
         .accessibilityElement(children: .combine)
