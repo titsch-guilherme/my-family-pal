@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-AUTH-010-servico-identidade-familia
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-AUTH-010
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: 943989c462985b1b
-atualizado: 2026-12-09
+base: 95ae8ab1ef0646b3
+atualizado: 2026-12-26
 ---
 
 # RF-IDF-AUTH-010 · servico-identidade-familia — Excluir conta (item "Excluir conta" no perfil)
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-08-r02 (2026-12-08) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-26-r37 (2026-12-26) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 4 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-identidade-familia family` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -69,13 +69,17 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C02 Excluir conta | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` |
 | C03 Único administrador ou único adulto ativo | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` |
 | C04 Dependente com conta vinculada | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` |
+| C05 Conta com senha | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` |
+| C06 Senha atual errada na exclusão | cobre | Unitário | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` |
+| C07 Conta com senha e com Google | provável N/A | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` |
+| C08 Google recusado ou de outra conta | cobre | — (sem caso neste componente: `N/A — motivo` no registro) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-AUTH-010] <título do cenário>`, para `grep -r RF-IDF-AUTH-010 codigo/` achar todos.
 
 - **Níveis:** unidade (domínio e handlers) e integração (Fastify `inject`, adaptadores) em `tests/` de cada lado; contrato (payload validado pelo JSON Schema). Onde roda: CI ci-servicos-cqrs ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Camadas:** a coluna Camada vem da tabela **Casos de teste** do RF, aprovada na revisão. Cada caso precisa de um teste nessa camada (no registro, a coluna `Nível` começa pelo nome da camada), e a auditoria de desenvolvimento confere.
 - **Verificar antes do PR:** `pnpm typecheck && pnpm test && pnpm build` em `command-side` e `query-side` ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** [RF-IDF-AUTH-010.md](../../../../06-qualidade/validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-010.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IDF-AUTH-010 --componentes id-fam,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `id-fam`), acrescenta a execução e, no fim, `revalidar` e `indice 01-identidade-e-familia --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-IDF-AUTH-010.md](../../../../06-qualidade/validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-010.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IDF-AUTH-010 --componentes id-fam,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `id-fam`), acrescenta a execução e, no fim, `revalidar` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 7. Base desta spec
@@ -84,10 +88,14 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IDF-AUTH-010` | `8b25b258b07d4e0e` |
+| RF | `RF-IDF-AUTH-010` | `2b793cb550a85acc` |
+| Cenário | `Conta com senha` | `3f82df6a9e865786` |
+| Cenário | `Conta com senha e com Google` | `40a264e6421644eb` |
 | Cenário | `Dependente com conta vinculada` | `9e2d48df9a52baed` |
 | Cenário | `Excluir conta` | `cde7e3b8b57a7131` |
+| Cenário | `Google recusado ou de outra conta` | `4047d07adcc2dcdd` |
 | Cenário | `Itens no perfil` | `8f0c6b573cfbcd30` |
+| Cenário | `Senha atual errada na exclusão` | `caae742b9d6a0acc` |
 | Cenário | `Único administrador ou único adulto ativo` | `02ac8a739b55ccd9` |
 | RN | `RN-IDF-AUTH-010` | `c631014375e4afce` |
 | Contrato | `codigo/contratos/family/commands/DeleteUserAccount.v1.json` | `86061ee1f7bd28de` |
@@ -109,3 +117,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → implementada |  |
 | 2026-12-09 | status implementada → implementada |  |
+| 2026-12-26 | base alterada; status implementada → a atualizar | Cenário `Conta com senha` (novo); Cenário `Conta com senha e com Google` (novo); Cenário `Google recusado ou de outra conta` (novo); Cenário `Senha atual errada na exclusão` (novo); RF `RF-IDF-AUTH-010` (8b25b258→2b793cb5) |

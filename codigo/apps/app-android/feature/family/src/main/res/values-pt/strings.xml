@@ -377,7 +377,7 @@
     <string name="about_faq_account_questions_item1">Quem vê os meus dados?</string>
     <string name="about_faq_account_questions_item2">Como excluo a minha conta?</string>
     <string name="about_faq_account_answers_item1">Os adultos da sua família veem e editam as informações uns dos outros. Os dados dos dependentes ficam com os responsáveis. Ninguém fora da família vê os seus dados.</string>
-    <string name="about_faq_account_answers_item2">No seu perfil, na tela Família, toque em Excluir conta e confirme com a sua senha ou entrando de novo com Google. A conta e os seus dados na família são excluídos.</string>
+    <string name="about_faq_account_answers_item2">No seu perfil, na tela Família, toque em Excluir conta e confirme entrando de novo com Google. A conta e os seus dados na família são excluídos.</string>
     <string name="about_faq_more">Não encontrou o que procurava?</string>
     <string name="about_faq_ask_assistant">Pergunte ao assistente</string>
     <string name="about_faq_contact">Escreva para support@my-family-pal.com</string>

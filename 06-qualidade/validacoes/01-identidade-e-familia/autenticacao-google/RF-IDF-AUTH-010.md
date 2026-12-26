@@ -4,7 +4,7 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario]
 afeta: [servico-identidade-familia, web-app, app-android, app-ios]
 rf: RF-IDF-AUTH-010
-status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-26
 ---
 
@@ -19,17 +19,21 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-IDF-AUTH-010` | `8b25b258b07d4e0e` | E2 |
+| RF | `RF-IDF-AUTH-010` | `2b793cb550a85acc` | E14 |
 | Cenário | `Itens no perfil` | `8f0c6b573cfbcd30` | E2 |
 | Cenário | `Excluir conta` | `cde7e3b8b57a7131` | E2 |
 | Cenário | `Único administrador ou único adulto ativo` | `02ac8a739b55ccd9` | E2 |
 | Cenário | `Dependente com conta vinculada` | `9e2d48df9a52baed` | E2 |
+| Cenário | `Conta com senha` | `3f82df6a9e865786` | E14 |
+| Cenário | `Senha atual errada na exclusão` | `caae742b9d6a0acc` | E14 |
+| Cenário | `Conta com senha e com Google` | `40a264e6421644eb` | E14 |
+| Cenário | `Google recusado ou de outra conta` | `4047d07adcc2dcdd` | E14 |
 | RN | `RN-IDF-AUTH-010` | `c631014375e4afce` | E2 |
 | Contrato | `codigo/contratos/family/commands/DeleteUserAccount.v1.json` | `86061ee1f7bd28de` | E2 |
 | Contrato | `codigo/contratos/family/events/FamilyDeleted.v1.json` | `25ebecdada9bf7da` | E2 |
 | Contrato | `codigo/contratos/family/events/MemberLeft.v1.json` | `1879332691fb9709` | E2 |
 | Contrato | `codigo/contratos/family/events/UserAccountDeleted.v1.json` | `851068bc53d56295` | E2 |
-| Tela | `identidade-e-familia/PerfilAdulto` | `28a209a29a222f34` | E13 |
+| Tela | `identidade-e-familia/PerfilAdulto` | `4274ed086fc3dbd0` | E14 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
@@ -48,29 +52,54 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Itens no perfil | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E10 | passou |
-| C01 Itens no perfil | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E13 | passou |
+| C01 Itens no perfil | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E14 | passou |
+| C01 Itens no perfil | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E14 | passou |
 | C01 Itens no perfil | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E12 | passou |
 | C01 Itens no perfil | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E7 | passou |
-| C02 Excluir conta | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E10 | passou |
-| C02 Excluir conta | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E13 | passou |
-| C02 Excluir conta | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E13 | passou |
-| C02 Excluir conta | web | unidade (Vitest, adaptador Cognito com o token handler) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E13 | passou |
-| C02 Excluir conta | id-fam | unidade (Vitest, token handler) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-006.test.ts` | Local (Vitest) | E10 | passou |
+| C02 Excluir conta | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E14 | passou |
+| C02 Excluir conta | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E14 | passou |
+| C02 Excluir conta | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E14 | passou |
+| C02 Excluir conta | web | unidade (Vitest, adaptador Cognito com o token handler) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E14 | passou |
+| C02 Excluir conta | id-fam | unidade (Vitest, token handler) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-006.test.ts` | Local (Vitest) | E14 | passou |
 | C02 Excluir conta | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E12 | passou |
 | C02 Excluir conta | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E12 | passou |
 | C02 Excluir conta | and | unitário (JVM, provedor de sessão Cognito) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/CognitoSessionProviderTest.kt` | Local (JVM, Gradle) | E12 | passou |
 | C02 Excluir conta | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E8 | passou |
 | C02 Excluir conta | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E8 | passou |
 | C02 Excluir conta | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E8 | passou |
-| C03 Único administrador ou único adulto ativo | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E10 | passou |
-| C03 Único administrador ou único adulto ativo | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E13 | passou |
+| C03 Único administrador ou único adulto ativo | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E14 | passou |
+| C03 Único administrador ou único adulto ativo | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E14 | passou |
 | C03 Único administrador ou único adulto ativo | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E12 | passou |
 | C03 Único administrador ou único adulto ativo | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E7 | passou |
-| C04 Dependente com conta vinculada | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E10 | passou |
-| C04 Dependente com conta vinculada | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E13 | passou |
+| C04 Dependente com conta vinculada | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E14 | passou |
+| C04 Dependente com conta vinculada | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E14 | passou |
 | C04 Dependente com conta vinculada | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E12 | passou |
 | C04 Dependente com conta vinculada | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E7 | passou |
+| C05 Conta com senha | id-fam | unitário (Vitest, comandos do serviço em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E14 | passou |
+| C05 Conta com senha | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth-010-senha.test.tsx` | Local (Vitest) | E14 | passou |
+| C05 Conta com senha | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth-010-senha.test.tsx` | Local (Vitest) | E14 | passou |
+| C05 Conta com senha | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest) | E14 | passou |
+| C05 Conta com senha | and |  |  |  |  |  |
+| C05 Conta com senha | ios |  |  |  |  |  |
+| C06 Senha atual errada na exclusão | id-fam | unitário (Vitest, token handler) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-006.test.ts` | Local (Vitest) | E14 | passou |
+| C06 Senha atual errada na exclusão | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth-010-senha.test.tsx` | Local (Vitest) | E14 | passou |
+| C06 Senha atual errada na exclusão | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth-010-senha.test.tsx` | Local (Vitest) | E14 | passou |
+| C06 Senha atual errada na exclusão | web | unitário (Vitest) | `codigo/pacotes/web-auth/tests/rf-idf-senha.test.ts` | Local (Vitest) | E14 | passou |
+| C06 Senha atual errada na exclusão | and |  |  |  |  |  |
+| C06 Senha atual errada na exclusão | ios |  |  |  |  |  |
+| C07 Conta com senha e com Google | id-fam | — | N/A — o serviço não escolhe o meio: o app decide pelo token | — | — | — |
+| C07 Conta com senha e com Google | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth-010-senha.test.tsx` | Local (Vitest) | E14 | passou |
+| C07 Conta com senha e com Google | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth-010-senha.test.tsx` | Local (Vitest) | E14 | passou |
+| C07 Conta com senha e com Google | web | unitário (Vitest) | `codigo/pacotes/web-auth/tests/rf-idf-senha.test.ts` | Local (Vitest) | E14 | passou |
+| C07 Conta com senha e com Google | and |  |  |  |  |  |
+| C07 Conta com senha e com Google | ios |  |  |  |  |  |
+| C08 Google recusado ou de outra conta | id-fam | — | N/A — a recusa acontece no login do Google e nenhum pedido de exclusão sai | — | — | — |
+| C08 Google recusado ou de outra conta | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth-010-senha.test.tsx` | Local (Vitest) | E14 | passou |
+| C08 Google recusado ou de outra conta | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth-010-senha.test.tsx` | Local (Vitest) | E14 | passou |
+| C08 Google recusado ou de outra conta | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest) | E14 | passou |
+| C08 Google recusado ou de outra conta | web | unitário (Vitest) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E14 | passou |
+| C08 Google recusado ou de outra conta | and |  |  |  |  |  |
+| C08 Google recusado ou de outra conta | ios |  |  |  |  |  |
 
 ## 2. Execuções
 
@@ -90,6 +119,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E10 | 2026-12-26 | `52c01b119` | Local Linux (nuvem): Vitest (serviço, web), suíte de teclado e capturas do web | passou | PR titsch-guilherme/my-family-pal#830 (branch `claude/reautenticar-a-mesma-conta`), DIV-2141 e DIV-2143; serviço 242 command-side e 162 query-side, web-auth 37, família 203, conta 24, shell 160 e teclado 16; os testes novos foram vistos falhar sem a correção |
 | E12 | 2026-12-26 | `cd8d0cea8` | Local Linux (nuvem): Gradle JVM e Roborazzi (Android) | passou | PR titsch-guilherme/my-family-pal#827; suíte JVM do app inteira, 2920 testes, nenhum falhou; capturas `login`, `perfil-proprio` e `excluir-conta` refeitas |
 | E13 | 2026-12-26 | `ee67a33826` | Local Linux (nuvem): Vitest (web-app) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#879; web: conta 40, família 223, shell 212, web-auth 63 |
+| E14 | 2026-12-26 | `834320b766` | Local Linux (nuvem): Vitest (serviço, web-app) e capturas no Chromium | passou | PR titsch-guilherme/my-family-pal#884, DIV-2194; serviço 247 command-side e 163 query-side; web: conta 48, família 230, shell 215, web-auth 72 |
 
 ## 3. RNF verificados junto
 
@@ -113,6 +143,9 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V9 | 2026-12-26 | só web: Tela `identidade-e-familia/PerfilAdulto` 9b3085db→28a209a2 | C01, C02, C03, C04 | — | E13 |
 | V10 | 2026-12-26 | só and: Tela `identidade-e-familia/PerfilAdulto` falta em and, ios | — | C01: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram; C02: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram; C03: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram; C04: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram | E13 |
 | V11 | 2026-12-26 | só ios: Tela `identidade-e-familia/PerfilAdulto` falta em ios | — | C01: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram; C02: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram; C03: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram; C04: a DIV-2193 só acrescentou ao protótipo o estado senhaTrocada do próprio perfil, e os estados deste cenário não mudaram | E13 |
+| V12 | 2026-12-26 | só id-fam, web: RF `RF-IDF-AUTH-010` 8b25b258→2b793cb5; Cenário `Conta com senha` novo; Cenário `Senha atual errada na exclusão` novo; Cenário `Conta com senha e com Google` novo; Cenário `Google recusado ou de outra conta` novo; Tela `identidade-e-familia/PerfilAdulto` 28a209a2→4274ed08 | C01, C02, C03, C04, C05, C06, C07, C08 | — | E14 |
+| V13 | 2026-12-26 | só and: RF `RF-IDF-AUTH-010` falta em and, ios; Cenário `Conta com senha` falta em and, ios; Cenário `Senha atual errada na exclusão` falta em and, ios; Cenário `Conta com senha e com Google` falta em and, ios; Cenário `Google recusado ou de outra conta` falta em and, ios; Tela `identidade-e-familia/PerfilAdulto` falta em and, ios | — | C01: a r37 do 01 só acrescentou ao protótipo os estados da reautenticação com a senha atual, e os estados deste cenário não mudaram; C02: a r37 do 01 só acrescentou ao protótipo os estados da reautenticação com a senha atual, e os estados deste cenário não mudaram; C03: a r37 do 01 só acrescentou ao protótipo os estados da reautenticação com a senha atual, e os estados deste cenário não mudaram; C04: a r37 do 01 só acrescentou ao protótipo os estados da reautenticação com a senha atual, e os estados deste cenário não mudaram; C05: cenário novo da r37, ainda sem código neste app, com a linha em branco até o PR dele (DIV-2194); C06: cenário novo da r37, ainda sem código neste app, com a linha em branco até o PR dele (DIV-2194); C07: cenário novo da r37, ainda sem código neste app, com a linha em branco até o PR dele (DIV-2194); C08: cenário novo da r37, ainda sem código neste app, com a linha em branco até o PR dele (DIV-2194) | E14 |
+| V14 | 2026-12-26 | só ios: RF `RF-IDF-AUTH-010` falta em ios; Cenário `Conta com senha` falta em ios; Cenário `Senha atual errada na exclusão` falta em ios; Cenário `Conta com senha e com Google` falta em ios; Cenário `Google recusado ou de outra conta` falta em ios; Tela `identidade-e-familia/PerfilAdulto` falta em ios | — | C01: a r37 do 01 só acrescentou ao protótipo os estados da reautenticação com a senha atual, e os estados deste cenário não mudaram; C02: a r37 do 01 só acrescentou ao protótipo os estados da reautenticação com a senha atual, e os estados deste cenário não mudaram; C03: a r37 do 01 só acrescentou ao protótipo os estados da reautenticação com a senha atual, e os estados deste cenário não mudaram; C04: a r37 do 01 só acrescentou ao protótipo os estados da reautenticação com a senha atual, e os estados deste cenário não mudaram; C05: cenário novo da r37, ainda sem código neste app, com a linha em branco até o PR dele (DIV-2194); C06: cenário novo da r37, ainda sem código neste app, com a linha em branco até o PR dele (DIV-2194); C07: cenário novo da r37, ainda sem código neste app, com a linha em branco até o PR dele (DIV-2194); C08: cenário novo da r37, ainda sem código neste app, com a linha em branco até o PR dele (DIV-2194) | E14 |
 
 ## 5. Critérios retirados
 

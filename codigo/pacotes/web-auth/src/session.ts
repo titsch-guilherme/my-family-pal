@@ -8,7 +8,7 @@ export interface SessionUser {
   readonly pictureUrl?: string;
   /** The account has a password of its own, even when this session came from Google linked to it (RF-IDF-SENHA-007). */
   readonly hasPassword?: boolean;
-  /** An account with a password that also signs in with Google (RF-IDF-SENHA-008): it may confirm who it is with either one. */
+  /** An account with a password that also signs in with Google (RF-IDF-AUTH-010 C07): it may confirm who it is with either one. */
   readonly hasGoogle?: boolean;
 }
 
