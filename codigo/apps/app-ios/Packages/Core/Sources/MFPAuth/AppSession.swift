@@ -20,6 +20,8 @@ public struct AppSession: SessionProvider {
 
     public func currentSession() async -> Session? { await inner.currentSession() }
     public func signIn() async -> SignInOutcome { await inner.signIn() }
+    /// Forwarded on purpose: the default of the port is a plain sign-in, which reuses the browser's Google session.
+    public func reauthenticate() async -> SignInOutcome { await inner.reauthenticate() }
     public func signOut() async {
         await inner.signOut()
         await onEnd()
