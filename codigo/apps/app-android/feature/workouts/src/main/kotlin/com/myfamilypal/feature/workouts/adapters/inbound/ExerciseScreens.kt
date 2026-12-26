@@ -721,7 +721,7 @@ fun ExerciseCreateRoute(route: MfpRoute.ExerciseCreate, viewModel: ExerciseCreat
             )
             if (f.logType == LogType.Duration) {
                 val hint = if (f.timerMode == TimerMode.Stopwatch) R.string.exercises_log_type_stopwatch_hint else R.string.exercises_log_type_countdown_hint
-                Text(stringResource(hint), Modifier.padding(top = 6.dp), style = bodySm(), color = MfpTheme.colors.textSecondary)
+                Text(stringResource(hint), Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 17.4.sp, fontWeight = FontWeight.Medium), color = MfpTheme.colors.textSecondary)
             }
         }
         Text(stringResource(R.string.exercises_create_help), style = bodySm(), color = MfpTheme.colors.textSecondary)

@@ -71,6 +71,7 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -86,6 +87,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.theme.MfpTheme
@@ -722,7 +724,7 @@ fun MfpSetTimer(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(label.uppercase(), color = c.textSecondary, textAlign = TextAlign.Center, style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.96.sp))
-            Text(time, color = digits, textAlign = TextAlign.Center, maxLines = 1, style = MaterialTheme.typography.displayLarge.copy(fontSize = 72.sp, lineHeight = 72.sp, fontFeatureSettings = "tnum"))
+            Text(time, color = digits, textAlign = TextAlign.Center, maxLines = 1, modifier = Modifier.lineBox(72.sp), style = MaterialTheme.typography.displayLarge.copy(fontSize = 72.sp, lineHeight = 72.sp, fontFeatureSettings = "tnum"))
             if (meta != null) {
                 val reached = state == MfpSetTimerState.TargetReached
                 Text(
@@ -742,6 +744,13 @@ fun MfpSetTimer(
             SetTimerAction(cancelText, MfpGlyphs.Close, c.textSecondary, Color.Transparent, onCancel)
         }
     }
+}
+
+/** A line of text in a box of [height], as in CSS: Compose keeps the whole height of the font when the line is shorter. */
+private fun Modifier.lineBox(height: TextUnit) = layout { measurable, constraints ->
+    val text = measurable.measure(constraints)
+    val h = height.roundToPx()
+    layout(text.width, h) { text.place(0, (h - text.height) / 2) }
 }
 
 @Composable
