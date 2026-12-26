@@ -15,6 +15,8 @@ import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.designsystem.components.MfpActionDock
 import com.myfamilypal.core.designsystem.components.MfpButton
+import com.myfamilypal.core.navigation.CreatedFood
+import com.myfamilypal.core.navigation.IngredientFor
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.foods.R
@@ -33,9 +35,10 @@ import kotlinx.coroutines.launch
 
 // "Ler código de barras" of the food list (RF-ALI-ALIMENTO-002, -008; prototype Alimentos): the same reader as
 // "Adicionar alimento", without a meal. A food found opens its detail; a code not found offers the form with it.
+// Opened from "Escolha o ingrediente" (RF-ALI-RECEITA-013, RF-ALI-ALIMENTO-022), the food goes back to the form that asked.
 
 @HiltViewModel
-class FoodBarcodeViewModel @Inject constructor(private val diary: DiaryUseCases, useCases: FoodsUseCases, changes: FoodsChanges) :
+class FoodBarcodeViewModel @Inject constructor(private val diary: DiaryUseCases, useCases: FoodsUseCases, changes: FoodsChanges, private val createdFood: CreatedFood) :
     FoodsBaseViewModel(useCases, changes), BarcodeScanner {
     data class State(val context: FoodsContext, val scan: Scan = Scan.Camera, val found: String? = null)
 
@@ -90,9 +93,14 @@ class FoodBarcodeViewModel @Inject constructor(private val diary: DiaryUseCases,
     /** Where to go once: the food found, or [LIST]. */
     fun takeFound(): String? = current()?.found?.also { update { s -> s.copy(found = null) } }
 
+    /** The food found is the ingredient the form waits for. */
+    fun give(foodId: String, to: IngredientFor) = createdFood.give(foodId, to)
+
     private fun lookup(code: String) {
         val s = current() ?: return
         run({ diary.gateway.lookupFoodByBarcode(s.context.familyId, code) }) { r ->
+            // "Voltar" before the answer: the step it belongs to is gone.
+            if (current()?.scan?.let { it::class } != s.scan::class) return@run
             val foodId = r.foodId
             update { if (foodId != null) it.copy(found = foodId) else it.copy(scan = Scan.NotFound(code, r.canCreate)) }
         }
@@ -104,7 +112,7 @@ class FoodBarcodeViewModel @Inject constructor(private val diary: DiaryUseCases,
 }
 
 @Composable
-fun FoodBarcodeRoute(vm: FoodBarcodeViewModel = hiltViewModel()) {
+fun FoodBarcodeRoute(vm: FoodBarcodeViewModel = hiltViewModel(), ingredientFor: IngredientFor? = null) {
     val state by vm.state.collectAsStateWithLifecycle()
     val busy by vm.busy.collectAsStateWithLifecycle()
     val error by vm.error.collectAsStateWithLifecycle()
@@ -116,7 +124,12 @@ fun FoodBarcodeRoute(vm: FoodBarcodeViewModel = hiltViewModel()) {
         when (val found = vm.takeFound()) {
             null -> Unit
             FoodBarcodeViewModel.LIST -> navigator.back()
-            else -> navigator.replace(MfpRoute.FoodDetail(found))
+            else -> if (ingredientFor != null) {
+                vm.give(found, ingredientFor)
+                navigator.back()
+            } else {
+                navigator.replace(MfpRoute.FoodDetail(found))
+            }
         }
     }
     val scan = s?.scan
@@ -133,7 +146,7 @@ fun FoodBarcodeRoute(vm: FoodBarcodeViewModel = hiltViewModel()) {
         when (val st = state) {
             Load.Loading -> FoodsLoading()
             is Load.Failed -> FoodsLoadError(vm::retry)
-            is Load.Ready -> ScanContent(st.value.scan, busy, error, vm, onCreateWithCode = { navigator.replace(MfpRoute.FoodCreateWithCode(it)) })
+            is Load.Ready -> ScanContent(st.value.scan, busy, error, vm, onCreateWithCode = { navigator.replace(MfpRoute.FoodCreateWithCode(it, ingredientFor)) })
         }
     }
 }

@@ -24,6 +24,7 @@ import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpFieldKind
+import com.myfamilypal.core.designsystem.components.MfpFilterChip
 import com.myfamilypal.core.designsystem.components.MfpFoodBadgeKind
 import com.myfamilypal.core.designsystem.components.MfpFoodItem
 import com.myfamilypal.core.designsystem.components.MfpFoodMacro
@@ -40,13 +41,14 @@ import com.myfamilypal.feature.foods.domain.Macros
 
 /**
  * The two steps of [FoodPicker], as the ingredient of a recipe (Receitas, `ingrediente`). [duplicates]: foods already
- * chosen, refused with a message. [searchTitle] and [title]: the name of each step.
+ * chosen, refused with a message. [searchTitle] and [title]: the name of each step. [onBarcode]: offers "Código de
+ * barras" beside the search (RF-ALI-ALIMENTO-022); without it only the name finds a food.
  */
 @Composable
-internal fun FoodPickerScreens(state: FoodPicker.State, picker: FoodPicker, title: String, duplicates: Set<String>, snackbar: SnackbarHostState, searchTitle: String = stringResource(R.string.recipes_choose_ingredient), error: String? = null, busy: Boolean = false, onDone: (FoodIngredient) -> Unit) {
+internal fun FoodPickerScreens(state: FoodPicker.State, picker: FoodPicker, title: String, duplicates: Set<String>, snackbar: SnackbarHostState, searchTitle: String = stringResource(R.string.recipes_choose_ingredient), error: String? = null, busy: Boolean = false, onBarcode: (() -> Unit)? = null, onDone: (FoodIngredient) -> Unit) {
     BackHandler { picker.back() }
     if (state.foodId == null) {
-        SearchStep(state.search, searchTitle, picker, snackbar)
+        SearchStep(state.search, searchTitle, picker, snackbar, onBarcode)
         return
     }
     when (val food = state.food) {
@@ -58,11 +60,12 @@ internal fun FoodPickerScreens(state: FoodPicker.State, picker: FoodPicker, titl
 }
 
 @Composable
-private fun SearchStep(search: FoodPicker.Search, title: String, picker: FoodPicker, snackbar: SnackbarHostState) {
+private fun SearchStep(search: FoodPicker.Search, title: String, picker: FoodPicker, snackbar: SnackbarHostState, onBarcode: (() -> Unit)?) {
     val res = LocalContext.current.resources
     FoodsFrame(title, snackbar, onBack = picker::back) {
         val placeholder = stringResource(R.string.foods_search_placeholder)
         MfpField(placeholder, search.text, picker::setText, placeholder = placeholder, kind = MfpFieldKind.Search, leadingIcon = FoodIcons.Search, hideLabel = true)
+        if (onBarcode != null) MfpFilterChip(stringResource(R.string.add_food_barcode), selected = false, onClick = onBarcode, Modifier.chipRows(), icon = FoodIcons.Barcode)
         when (val r = search.results) {
             null -> Unit
             Load.Loading -> FoodsLoading()

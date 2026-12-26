@@ -38,6 +38,7 @@ import com.myfamilypal.core.designsystem.components.MfpCheckbox
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpFieldKind
+import com.myfamilypal.core.designsystem.components.MfpFilterChip
 import com.myfamilypal.core.designsystem.components.MfpFoodBadgeKind
 import com.myfamilypal.core.designsystem.components.MfpFoodItem
 import com.myfamilypal.core.designsystem.components.MfpFoodMacro
@@ -205,6 +206,7 @@ private fun IngredientSearch(s: RecipeFormViewModel.State, snackbar: SnackbarHos
     RecipesFrame(stringResource(R.string.recipes_choose_ingredient), snackbar, onBack = vm::stepBack) {
         val placeholder = stringResource(R.string.foods_search_placeholder)
         MfpField(label = placeholder, value = s.searchText, onValueChange = vm::setSearchText, placeholder = placeholder, kind = MfpFieldKind.Search, leadingIcon = RecipeIcons.Search, hideLabel = true)
+        MfpFilterChip(stringResource(R.string.add_food_barcode), selected = false, onClick = vm::scanIngredient, Modifier.trimVertical(top = 4.dp, bottom = 4.dp), icon = RecipeIcons.Barcode)
         when (val r = s.foods) {
             null -> Unit
             Load.Loading -> RecipesLoading(RecipesShape.List, stringResource(R.string.recipes_ingredients))

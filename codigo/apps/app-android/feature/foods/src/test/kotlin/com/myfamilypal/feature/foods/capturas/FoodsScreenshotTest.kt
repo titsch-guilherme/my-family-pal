@@ -4,6 +4,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import com.myfamilypal.core.navigation.UnitChoice
 import com.myfamilypal.core.navigation.UnitsInUse
 import com.myfamilypal.feature.foods.domain.Macros
+import com.myfamilypal.core.navigation.IngredientFor
 import com.myfamilypal.feature.foods.FoodsScreens
 import com.myfamilypal.feature.foods.FoodsWorld
 import com.myfamilypal.feature.foods.latte
@@ -65,6 +66,29 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
         private fun diario(rf: String, id: String, abas: Boolean = true, roteiro: FoodsScreens.() -> Unit) = Caso(listOf(rf), id, 1, abas, roteiro)
         private fun adicionar(rf: String, id: String, roteiro: FoodsScreens.() -> Unit) = Caso(listOf(rf), id, 1, false, roteiro)
         private fun alimentos(rf: String, id: String, abas: Boolean = false, roteiro: FoodsScreens.() -> Unit) = Caso(listOf(rf), id, 3, abas, roteiro)
+
+        private fun receitas(id: String, roteiro: FoodsScreens.() -> Unit) = Caso(listOf("RF-ALI-RECEITA-013"), id, 2, false, roteiro)
+
+        /** The prototype draws the flashlight, which is offered in low light (ADR-0048 item 5). */
+        private fun FoodsScreens.ingredientReader(ingredientFor: IngredientFor) {
+            barcode(ingredientFor)
+            world.reader.lowLight(true)
+            idle()
+            world.reader.lowLight(false)
+            idle()
+        }
+
+        private fun FoodsScreens.ingredientCode(ingredientFor: IngredientFor) {
+            barcode(ingredientFor)
+            click("Digitar o código")
+            type("Código de barras", UNKNOWN_CODE)
+        }
+
+        private fun FoodsScreens.ingredientNotFound(ingredientFor: IngredientFor) {
+            barcode(ingredientFor)
+            world.reader.read(UNKNOWN_CODE)
+            idle()
+        }
 
         private fun FoodsScreens.escolherDois() {
             add(meal = "afternoon_snack")
@@ -400,6 +424,26 @@ class FoodsScreenshotTest(private val v: Variante<FoodsScreens>) {
                 click("Lanches")
                 scrollToTop()
             },
+            alimentos("RF-ALI-ALIMENTO-022", "alimentos-escolher-ingrediente") {
+                form()
+                click("Pelos ingredientes")
+                click("Adicionar ingrediente")
+            },
+            alimentos("RF-ALI-ALIMENTO-022", "alimentos-ingrediente") {
+                form()
+                click("Pelos ingredientes")
+                click("Adicionar ingrediente")
+                type("Buscar alimento", "leite integral")
+                clickLast("Leite integral")
+                type("Quanto?", "50")
+            },
+            alimentos("RF-ALI-ALIMENTO-022", "alimentos-ingrediente-leitor") { ingredientReader(IngredientFor.CompositeFood) },
+            alimentos("RF-ALI-ALIMENTO-022", "alimentos-ingrediente-digitar-codigo") { ingredientCode(IngredientFor.CompositeFood) },
+            alimentos("RF-ALI-ALIMENTO-022", "alimentos-ingrediente-nao-encontrado") { ingredientNotFound(IngredientFor.CompositeFood) },
+            // The reader of a recipe is this module's screen, under Receitas (RF-ALI-RECEITA-013).
+            receitas("receitas-ingrediente-leitor") { ingredientReader(IngredientFor.Recipe) },
+            receitas("receitas-ingrediente-digitar-codigo") { ingredientCode(IngredientFor.Recipe) },
+            receitas("receitas-ingrediente-nao-encontrado") { ingredientNotFound(IngredientFor.Recipe) },
             alimentos("RF-ALI-ALIMENTO-021", "alimentos-criar-composto-porcoes") {
                 form()
                 pot()

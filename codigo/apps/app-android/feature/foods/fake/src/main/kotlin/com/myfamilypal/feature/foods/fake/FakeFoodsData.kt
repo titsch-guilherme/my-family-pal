@@ -155,6 +155,14 @@ internal val DIARY_FOODS: List<FakeFood> = listOf(
             allergens = listOf("milk"), notForDiets = emptyList(), verified = true,
             createdBy = null, createdAt = null, fromBaseFoodId = null, defaultQuantity = null, active = true,
         ),
+        // The coconut milk of the recipes, found by its barcode (RF-ALI-RECEITA-013).
+        FakeFood(
+            foodId = "alimento-leite-de-coco", name = "Leite de coco", brand = null, barcode = "7891234500014", liquid = true, category = "beverages",
+            per100 = Macros(190.0, 2.0, 3.0, 19.0), nutrientsPer100 = emptyMap(),
+            measures = emptyList(),
+            allergens = emptyList(), notForDiets = emptyList(), verified = true,
+            createdBy = null, createdAt = null, fromBaseFoodId = null, defaultQuantity = null, active = true,
+        ),
         FakeFood(
             foodId = "alimento-acucar", name = "Açúcar", brand = null, barcode = null, liquid = false, category = "sweets-and-desserts",
             per100 = Macros(387.0, 0.0, 100.0, 0.0), nutrientsPer100 = emptyMap(),

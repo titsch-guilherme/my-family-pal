@@ -3,6 +3,7 @@ package com.myfamilypal.feature.foods
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
+import com.myfamilypal.core.navigation.IngredientFor
 import com.myfamilypal.feature.foods.domain.FieldError
 import com.myfamilypal.feature.foods.domain.FoodForm
 import com.myfamilypal.feature.foods.domain.FormField
@@ -35,14 +36,14 @@ class RfAliAlimento005Test : FoodsScreenTest() {
     @Test
     fun `(RF-ALI-ALIMENTO-005) C01 Cadastro válido - aberto por uma receita, o alimento salvo volta para ela (RF-ALI-RECEITA-003 C05)`() {
         listOf(false, true).forEach { forRecipe ->
-            s.form(forRecipe = forRecipe)
+            s.form(ingredientFor = IngredientFor.Recipe.takeIf { forRecipe })
             s.fill(compose, "Nome", "Fubá $forRecipe")
             s.fill(compose, "Carboidrato, g", "75")
             s.fill(compose, "Proteína, g", "10")
             s.fill(compose, "Gordura, g", "1")
             s.click("Salvar")
             val food = s.world.state.family.first { it.name == "Fubá $forRecipe" }
-            assertEquals(food.foodId.takeIf { forRecipe }, s.world.createdFood.foodId.value)
+            assertEquals(food.foodId.takeIf { forRecipe }, s.world.createdFood.foodId(IngredientFor.Recipe).value)
         }
     }
 

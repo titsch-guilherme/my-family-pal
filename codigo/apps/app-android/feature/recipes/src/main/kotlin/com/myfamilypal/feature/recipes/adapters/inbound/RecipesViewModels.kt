@@ -6,6 +6,7 @@ import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.code
 import com.myfamilypal.core.navigation.CreatedFood
+import com.myfamilypal.core.navigation.IngredientFor
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.recipes.application.RecipesUseCases
 import com.myfamilypal.feature.recipes.domain.AppRecipeSummary
@@ -477,11 +478,11 @@ class RecipeFormViewModel @Inject constructor(useCases: RecipesUseCases, changes
     private var searchJob: Job? = null
 
     init {
-        // RF-ALI-RECEITA-003 C05: the food registered from this search comes back as the ingredient to measure.
+        // RF-ALI-RECEITA-003 C05, RF-ALI-RECEITA-013: the food registered from this search, or found by its barcode, comes back as the ingredient to measure.
         viewModelScope.launch {
-            createdFood.foodId.collect { id ->
+            createdFood.foodId(IngredientFor.Recipe).collect { id ->
                 if (id == null || (state.value as? Load.Ready)?.value?.step != Step.Search) return@collect
-                createdFood.taken()
+                createdFood.taken(IngredientFor.Recipe)
                 searchJob?.cancel()
                 update { it.copy(searchText = "", foods = null) }
                 chooseFood(id, justCreated = true)
@@ -600,9 +601,14 @@ class RecipeFormViewModel @Inject constructor(useCases: RecipesUseCases, changes
     }
 
     /** "Cadastrar alimento": the form is kept for the way back (RF-ALI-RECEITA-003 C05). */
-    fun createFood() {
+    fun createFood() = leave(MfpRoute.FoodCreateForRecipe)
+
+    /** "Código de barras" beside the search (RF-ALI-RECEITA-013): the reader gives back the food to measure. */
+    fun scanIngredient() = leave(MfpRoute.IngredientBarcode(IngredientFor.Recipe))
+
+    private fun leave(route: MfpRoute) {
         (state.value as? Load.Ready)?.value?.let { changes.saveDraft(draftId, it.form) }
-        emit(RecipesEffect.Navigate(MfpRoute.FoodCreateForRecipe))
+        emit(RecipesEffect.Navigate(route))
     }
 
     companion object {

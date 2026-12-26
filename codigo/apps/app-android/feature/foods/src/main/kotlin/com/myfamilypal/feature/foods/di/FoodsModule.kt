@@ -1,6 +1,7 @@
 package com.myfamilypal.feature.foods.di
 
 import com.myfamilypal.core.navigation.CreatedFood
+import com.myfamilypal.core.navigation.IngredientFor
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
 import com.myfamilypal.core.storage.UserPreferences
@@ -65,9 +66,10 @@ object FoodsModule {
         scope.entry<MfpRoute.Foods> { FoodsRoute() }
         scope.entry<MfpRoute.FoodDetail> { FoodDetailRoute(it.foodId) }
         scope.entry<MfpRoute.FoodCreate> { FoodFormRoute(null) }
-        scope.entry<MfpRoute.FoodCreateForRecipe> { FoodFormRoute(null, forRecipe = true) }
-        scope.entry<MfpRoute.FoodCreateWithCode> { FoodFormRoute(null, barcode = it.barcode) }
+        scope.entry<MfpRoute.FoodCreateForRecipe> { FoodFormRoute(null, ingredientFor = IngredientFor.Recipe) }
+        scope.entry<MfpRoute.FoodCreateWithCode> { FoodFormRoute(null, barcode = it.barcode, ingredientFor = it.ingredientFor) }
         scope.entry<MfpRoute.FoodBarcode> { FoodBarcodeRoute() }
+        scope.entry<MfpRoute.IngredientBarcode> { FoodBarcodeRoute(ingredientFor = it.ingredientFor) }
         scope.entry<MfpRoute.FoodEdit> { FoodFormRoute(it.foodId) }
         scope.entry<MfpRoute.FoodMeasures> { FoodMeasuresRoute(it.foodId) }
         scope.entry<MfpRoute.FoodAllergens> { FoodAllergensRoute(it.foodId) }
