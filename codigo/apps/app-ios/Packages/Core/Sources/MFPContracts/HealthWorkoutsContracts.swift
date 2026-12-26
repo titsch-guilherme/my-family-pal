@@ -63,6 +63,8 @@ public struct ExerciseListItemDTO: Codable, Equatable, Sendable {
     public let lastUsedAt: String?
     /// Opcional (ADR-0076): a resposta de um serviço anterior não traz.
     public let secondaryMuscles: [String]?
+    /// `countdown` | `stopwatch`, only by time (RN-SAU-EXERCICIO-010).
+    public let timerMode: String?
 }
 
 public struct SearchExercisesResponse: Codable, Equatable, Sendable {
@@ -166,6 +168,8 @@ public struct WorkoutExerciseDTO: Codable, Equatable, Sendable {
     public let exerciseName: String
     public let logType: String
     public let equipment: String
+    /// `countdown` | `stopwatch`, only by time (RN-SAU-EXERCICIO-010).
+    public let timerMode: String?
 }
 
 public struct WorkoutDTO: Codable, Equatable, Sendable {
@@ -333,10 +337,12 @@ public struct CreateCustomExerciseRequest: Codable, Equatable, Sendable {
     public let secondaryMuscles: [String]
     public let equipment: String
     public let logType: String
+    /// `countdown` | `stopwatch`, only by time (RN-SAU-EXERCICIO-010).
+    public let timerMode: String?
     public let duplicatedFrom: String?
-    public init(familyId: String, name: String, primaryMuscles: [String], secondaryMuscles: [String], equipment: String, logType: String, duplicatedFrom: String?) {
+    public init(familyId: String, name: String, primaryMuscles: [String], secondaryMuscles: [String], equipment: String, logType: String, timerMode: String?, duplicatedFrom: String?) {
         self.familyId = familyId; self.name = name; self.primaryMuscles = primaryMuscles; self.secondaryMuscles = secondaryMuscles
-        self.equipment = equipment; self.logType = logType; self.duplicatedFrom = duplicatedFrom
+        self.equipment = equipment; self.logType = logType; self.timerMode = timerMode; self.duplicatedFrom = duplicatedFrom
     }
 }
 

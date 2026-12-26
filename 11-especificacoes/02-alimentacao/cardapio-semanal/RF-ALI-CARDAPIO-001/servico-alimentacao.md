@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-CARDAPIO-001-servico-alimentacao
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-CARDAPIO-001
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 97e1f1aef25a9296
-atualizado: 2026-12-24
+base: 3ea7c3b586a946a5
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-CARDAPIO-001 · servico-alimentacao — Ver o cardápio da semana
@@ -87,7 +87,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-CARDAPIO-001` | `bf09c5d544d2c0e2` |
 | RN | `RN-ALI-CARDAPIO-003` | `5c931e970310a599` |
 | RN | `RN-ALI-CARDAPIO-004` | `620dd7cd6ce6f044` |
-| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `02a8cf1e7fd041b5` |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `d973f4eabe4f64a3` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -108,3 +108,7 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (f039e7e4→5f0b5fcb) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (f039e7e4→8648b815) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (8648b815→02a8cf1e) |
+| 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (02a8cf1e→cf00d232) |
+| 2026-12-25 | status a atualizar → implementada |  |
+| 2026-12-26 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (cf00d232→d973f4ea) |
+| 2026-12-26 | status a atualizar → implementada |  |

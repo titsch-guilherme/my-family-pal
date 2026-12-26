@@ -95,21 +95,26 @@ public struct WorkoutsUseCases: Sendable {
         ExerciseRules.swapSuggestions(for: exercise, in: try await gateway.exercises(), excluding: excluding, language: language)
     }
 
+    public func newId() -> String { ids.uuid() }
+
     /// Cria o personalizado da família (RF-SAU-EXERCICIO-003); nada é salvo sem nome ou tipo de registro.
-    public func createCustomExercise(name: String, primary: [MuscleGroup], secondary: [MuscleGroup] = [], equipment: Equipment,
-                                     logType: LogType?, createdBy: String) async throws -> Exercise {
+    /// `id` is the idempotency key: sent again with the same one, the exercise is created only once (DIV-2119).
+    public func createCustomExercise(id: String? = nil, name: String, primary: [MuscleGroup], secondary: [MuscleGroup] = [], equipment: Equipment,
+                                     logType: LogType?, stopwatch: Bool? = nil, createdBy: String) async throws -> Exercise {
         let errors = ExerciseRules.validate(name: name, logType: logType, primary: primary, secondary: secondary)
         guard errors.isEmpty, let logType else { throw WorkoutsError(.validation, errors.first.map { "\($0)" }) }
-        let e = Exercise(id: ids.uuid(), names: .init(name.trimmingCharacters(in: .whitespacesAndNewlines)), primary: primary,
-                         secondary: secondary, equipment: equipment, logType: logType, origin: .family, createdBy: createdBy)
+        let e = Exercise(id: id ?? ids.uuid(), names: .init(name.trimmingCharacters(in: .whitespacesAndNewlines)), primary: primary,
+                         secondary: secondary, equipment: equipment, logType: logType, origin: .family, createdBy: createdBy,
+                         stopwatch: stopwatch)
         return try await gateway.createCustomExercise(e)
     }
 
     /// "Duplicar como exercício da família" (RF-SAU-EXERCICIO-004 C03).
-    public func duplicateAsFamily(_ base: Exercise, language: AppLanguage, createdBy: String) async throws -> Exercise {
+    public func duplicateAsFamily(_ base: Exercise, id: String? = nil, language: AppLanguage, createdBy: String) async throws -> Exercise {
         var e = base
-        e = Exercise(id: ids.uuid(), names: .init(base.name(language)), primary: e.primary, secondary: e.secondary, equipment: e.equipment,
-                     logType: e.logType, origin: .family, steps: .init(base.steps(language)), createdBy: createdBy)
+        e = Exercise(id: id ?? ids.uuid(), names: .init(base.name(language)), primary: e.primary, secondary: e.secondary, equipment: e.equipment,
+                     logType: e.logType, origin: .family, steps: .init(base.steps(language)), createdBy: createdBy,
+                     stopwatch: e.stopwatch)
         return try await gateway.createCustomExercise(e)
     }
 
@@ -266,6 +271,7 @@ public struct WorkoutsUseCases: Sendable {
     /// treino de quem saiu à próxima conta. A fila de envio fica.
     public func signedOut() async {
         for s in await store.open() { await ended(s) }
+        await gateway.signedOut()
     }
 
     /// Inicia a sessão (RF-SAU-EXECUCAO-001): de um treino ou livre; recusa se já há uma em andamento do mesmo membro.

@@ -157,9 +157,11 @@
         "RF-IDF-SOBRE-001:C02",
         "RF-IDF-SOBRE-002:C01",
         "RF-IDF-SOBRE-002:C03",
-        "RF-IDF-SOBRE-003:C01"
+        "RF-IDF-SOBRE-003:C01",
+        "RF-IDF-SOBRE-003:C02",
+        "RF-IDF-SOBRE-003:C06"
       ],
-      "descricao": "Sobre o app: logotipo, nome, versão e os quatro itens, com a versão aceita dos termos e da política",
+      "descricao": "Sobre o app: logotipo, nome, versão e os quatro itens, com a versão aceita dos termos e da política; os Termos abrem no navegador a partir daqui, e uma versão nova ainda não aceita não muda a versão mostrada",
       "plataformas": [
         "web",
         "and",
@@ -262,7 +264,8 @@
         "RF-IDF-SOBRE-004:C02",
         "RF-IDF-SOBRE-005:C01",
         "RF-IDF-SOBRE-005:C02",
-        "RF-IDF-SOBRE-005:C03"
+        "RF-IDF-SOBRE-005:C03",
+        "RF-IDF-SOBRE-005:C06"
       ],
       "descricao": "Licenças e atribuições: dados e conteúdo (Open Food Facts, USDA) antes das bibliotecas de código aberto",
       "plataformas": [
@@ -973,7 +976,9 @@
         "RF-IDF-AUTH-008",
         "RF-IDF-AUTH-010",
         "RF-IDF-FAMILIA-008",
-        "RF-IDF-MEMBRO-008"
+        "RF-IDF-MEMBRO-008",
+        "RF-IDF-MEMBRO-011",
+        "RF-IDF-MEMBRO-012"
       ],
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "plataformas": [
@@ -1125,7 +1130,8 @@
         "RF-IDF-AUTH-005",
         "RF-IDF-AUTH-006",
         "RF-IDF-AUTH-007",
-        "RF-IDF-AUTH-009"
+        "RF-IDF-AUTH-009",
+        "RF-IDF-SENHA-009"
       ],
       "descricao": "Introdução e Entrar com Google",
       "plataformas": [
@@ -1167,7 +1173,8 @@
       "criterios": [
         "RF-IDF-AUTH-002:C01",
         "RF-IDF-AUTH-002:C02",
-        "RF-IDF-AUTH-009:C01"
+        "RF-IDF-AUTH-009:C01",
+        "RF-IDF-SENHA-009:C01"
       ]
     },
     {
@@ -1520,6 +1527,39 @@
       ]
     },
     {
+      "id": "preferencias-som-descanso",
+      "tela": "Preferencias",
+      "estado": "somDescanso",
+      "rfs": [
+        "RF-SAU-EXECUCAO-014"
+      ],
+      "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family/preferences",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "clicar": "Som do fim do descanso"
+          },
+          {
+            "pausa": 400
+          }
+        ]
+      },
+      "como_chegar": "Seu perfil → Preferências",
+      "criterios": [
+        "RF-SAU-EXECUCAO-014:C01",
+        "RF-SAU-EXECUCAO-014:C02"
+      ]
+    },
+    {
       "id": "preferencias-treinos",
       "tela": "Preferencias",
       "estado": "treinos",
@@ -1782,6 +1822,337 @@
         ]
       },
       "como_chegar": "Entrar com a conta vinculada de um dependente e abrir o Início"
+    },
+    {
+      "id": "login-senha",
+      "tela": "LoginComSenha",
+      "estado": "padrao",
+      "rfs": [
+        "RF-IDF-SENHA-001",
+        "RF-IDF-SENHA-003",
+        "RF-IDF-SENHA-009",
+        "RF-IDF-AUTH-002",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-TESTE-002"
+      ],
+      "descricao": "Introdução com Google, e-mail e senha; botão desabilitado com os campos vazios",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); abrir o app sem sessão",
+      "criterios": [
+        "RF-IDF-SENHA-001:C01",
+        "RF-IDF-SENHA-003:C04"
+      ]
+    },
+    {
+      "id": "login-senha-visivel",
+      "tela": "LoginComSenha",
+      "estado": "senhaVisivel",
+      "rfs": [
+        "RF-IDF-SENHA-003"
+      ],
+      "descricao": "Senha visível",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); preencher os campos e tocar no olho do campo \"Senha\"",
+      "criterios": [
+        "RF-IDF-SENHA-003:C05"
+      ]
+    },
+    {
+      "id": "login-senha-incorretos",
+      "tela": "LoginComSenha",
+      "estado": "incorretos",
+      "rfs": [
+        "RF-IDF-SENHA-003"
+      ],
+      "descricao": "E-mail ou senha incorretos",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); tentar entrar com a senha errada",
+      "criterios": [
+        "RF-IDF-SENHA-003:C03"
+      ]
+    },
+    {
+      "id": "login-senha-bloqueio",
+      "tela": "LoginComSenha",
+      "estado": "bloqueio",
+      "rfs": [
+        "RF-IDF-SENHA-006"
+      ],
+      "descricao": "Bloqueio temporário por tentativas",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); errar a senha 5 vezes e tentar de novo",
+      "criterios": [
+        "RF-IDF-SENHA-006:C01"
+      ]
+    },
+    {
+      "id": "login-senha-erro-rede",
+      "tela": "LoginComSenha",
+      "estado": "erroRede",
+      "rfs": [
+        "RF-IDF-SENHA-003",
+        "RF-IDF-AUTH-007"
+      ],
+      "descricao": "Falha de rede, com o e-mail mantido",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); tentar entrar sem conexão"
+    },
+    {
+      "id": "criar-conta",
+      "tela": "CriarConta",
+      "estado": "preenchido",
+      "rfs": [
+        "RF-IDF-SENHA-001"
+      ],
+      "descricao": "Criar conta: só nome, e-mail e senha, com o aceite dos Termos",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); \"Criar conta com e-mail\" e preencher",
+      "criterios": [
+        "RF-IDF-SENHA-001:C02",
+        "RF-IDF-SENHA-001:C03"
+      ]
+    },
+    {
+      "id": "criar-conta-sem-aceite",
+      "tela": "CriarConta",
+      "estado": "semAceite",
+      "rfs": [
+        "RF-IDF-SENHA-001"
+      ],
+      "descricao": "Termos não aceitos, botão desabilitado",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); preencher sem marcar o aceite",
+      "criterios": [
+        "RF-IDF-SENHA-001:C06"
+      ]
+    },
+    {
+      "id": "criar-conta-digitando",
+      "tela": "CriarConta",
+      "estado": "digitando",
+      "rfs": [
+        "RF-IDF-SENHA-005"
+      ],
+      "descricao": "Indicação do tamanho ao digitar a senha",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); digitar 7 caracteres na senha",
+      "criterios": [
+        "RF-IDF-SENHA-005:C05"
+      ]
+    },
+    {
+      "id": "criar-conta-email-invalido",
+      "tela": "CriarConta",
+      "estado": "emailInvalido",
+      "rfs": [
+        "RF-IDF-SENHA-001"
+      ],
+      "descricao": "E-mail em formato inválido",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); informar um e-mail sem formato válido",
+      "criterios": [
+        "RF-IDF-SENHA-001:C08"
+      ]
+    },
+    {
+      "id": "criar-conta-senha-curta",
+      "tela": "CriarConta",
+      "estado": "senhaCurta",
+      "rfs": [
+        "RF-IDF-SENHA-001",
+        "RF-IDF-SENHA-005"
+      ],
+      "descricao": "Senha fora das regras",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); informar uma senha com menos de 10 caracteres",
+      "criterios": [
+        "RF-IDF-SENHA-001:C07",
+        "RF-IDF-SENHA-005:C01"
+      ]
+    },
+    {
+      "id": "codigo-email",
+      "tela": "CodigoEmail",
+      "estado": "preenchido",
+      "rfs": [
+        "RF-IDF-SENHA-002"
+      ],
+      "descricao": "Confirmar o e-mail com o código",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); criar a conta e digitar o código",
+      "criterios": [
+        "RF-IDF-SENHA-002:C01"
+      ]
+    },
+    {
+      "id": "codigo-email-errado",
+      "tela": "CodigoEmail",
+      "estado": "codigoErrado",
+      "rfs": [
+        "RF-IDF-SENHA-002",
+        "RF-IDF-SENHA-004"
+      ],
+      "descricao": "Código incorreto",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); informar um código errado",
+      "criterios": [
+        "RF-IDF-SENHA-002:C02",
+        "RF-IDF-SENHA-004:C04"
+      ]
+    },
+    {
+      "id": "codigo-email-reenviado",
+      "tela": "CodigoEmail",
+      "estado": "reenviado",
+      "rfs": [
+        "RF-IDF-SENHA-002"
+      ],
+      "descricao": "Código reenviado",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); tocar em \"Reenviar código\"",
+      "criterios": [
+        "RF-IDF-SENHA-002:C04"
+      ]
+    },
+    {
+      "id": "nova-senha",
+      "tela": "CodigoEmail",
+      "estado": "novaSenha",
+      "rfs": [
+        "RF-IDF-SENHA-004"
+      ],
+      "descricao": "Nova senha depois do pedido do código",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); \"Esqueci minha senha\" e \"Enviar código\"",
+      "criterios": [
+        "RF-IDF-SENHA-004:C01",
+        "RF-IDF-SENHA-004:C03"
+      ]
+    },
+    {
+      "id": "esqueci-senha",
+      "tela": "EsqueciSenha",
+      "estado": "preenchido",
+      "rfs": [
+        "RF-IDF-SENHA-004"
+      ],
+      "descricao": "Pedir o código para trocar a senha",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); \"Esqueci minha senha\""
+    },
+    {
+      "id": "perfil-com-senha",
+      "tela": "PerfilAdulto",
+      "estado": "proprioComSenha",
+      "rfs": [
+        "RF-IDF-SENHA-007"
+      ],
+      "descricao": "Item \"Trocar senha\" no próprio perfil",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); abrir o próprio perfil com uma conta com senha",
+      "criterios": [
+        "RF-IDF-SENHA-007:C01"
+      ]
+    },
+    {
+      "id": "trocar-senha",
+      "tela": "TrocarSenha",
+      "estado": "preenchido",
+      "rfs": [
+        "RF-IDF-SENHA-007"
+      ],
+      "descricao": "Trocar a senha",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); próprio perfil, \"Trocar senha\"",
+      "criterios": [
+        "RF-IDF-SENHA-007:C03"
+      ]
+    },
+    {
+      "id": "trocar-senha-errada",
+      "tela": "TrocarSenha",
+      "estado": "atualErrada",
+      "rfs": [
+        "RF-IDF-SENHA-007"
+      ],
+      "descricao": "Senha atual incorreta",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Login por e-mail e senha ligado no servidor e na interface (RN-IDF-SENHA-011); informar a senha atual errada e salvar",
+      "criterios": [
+        "RF-IDF-SENHA-007:C04"
+      ]
     }
   ]
 }

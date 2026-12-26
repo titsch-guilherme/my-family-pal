@@ -85,7 +85,8 @@ describe('RF-SAU-EXECUCAO-007 Resumo do treino concluído', () => {
     const before = sessionOf(fake).exercises;
     await click('Concluir treino');
     await heading('Treino concluído');
-    const page = document.querySelector('.mfp-rs-page')!;
+    const page = document.querySelector<HTMLElement>('.mfp-rs-page')!;
+    expect(page.style.touchAction).toBe('pan-y pinch-zoom');
     fireEvent.touchStart(page, { touches: [{ clientX: 100, clientY: 300 }] });
     fireEvent.touchEnd(page, { changedTouches: [{ clientX: 300, clientY: 300 }] });
     expect(await heading('Tríceps corda')).toBeTruthy();

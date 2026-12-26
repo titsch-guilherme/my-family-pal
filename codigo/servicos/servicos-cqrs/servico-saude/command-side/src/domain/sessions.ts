@@ -39,6 +39,7 @@ export interface SessionExerciseInput {
   readonly supersetGroup?: number | null;
   readonly note?: string;
   readonly skipped?: boolean;
+  readonly replacesExerciseId?: string | null;
 }
 
 /** The values of a set follow the exercise's log type (RN-SAU-EXECUCAO-003, RN-SAU-EXERCICIO-002). */
@@ -98,6 +99,8 @@ export const sessionExercises = (
       return done;
     });
     const note = noteOf(e.note, `/exercises/${i}/note`);
+    // A client that does not say it (another browser, the phones) does not take away what the session already knew.
+    const replaces = e.replacesExerciseId !== undefined ? e.replacesExerciseId : before?.replacesExerciseId;
     return {
       ...snapshot(info, before),
       sets: [...sets].sort((a, b) => a.setIndex - b.setIndex),
@@ -106,6 +109,7 @@ export const sessionExercises = (
       supersetGroup: e.supersetGroup ?? null,
       ...(note ? { note } : {}),
       ...(e.skipped ? { skipped: true } : {}),
+      ...(replaces !== undefined ? { replacesExerciseId: replaces } : {}),
     };
   });
   return normalizeSupersets(exercises);
@@ -408,14 +412,17 @@ const advancePlan = (work: Work, session: Session): Session => {
   return { ...session, planId: plan.id, planPosition: position };
 };
 
-/** Targets taken from what was done today (RN-SAU-EXECUCAO-008). */
+/**
+ * Targets taken from what was done today (RN-SAU-EXECUCAO-008). Without today's loads, a set of the workout keeps its
+ * target even when it has no load; only a set new to the workout brings the one of the session.
+ */
 const targetsFrom = (exercise: SessionExercise, original: WorkoutExercise | undefined, todayLoads: boolean): TargetSet[] =>
   exercise.sets.map((set) => {
     const before = original?.exerciseId === exercise.exerciseId ? original.sets[set.setIndex] : undefined;
     const byDuration = exercise.logType === 'duration' || exercise.logType === 'distance_duration';
     const reps = before?.reps ?? set.reps;
     const durationSeconds = before?.durationSeconds ?? set.durationSeconds;
-    const loadKg = todayLoads && set.completedAt !== undefined ? (set.loadKg ?? before?.loadKg) : (before?.loadKg ?? set.loadKg);
+    const loadKg = todayLoads && set.completedAt !== undefined ? (set.loadKg ?? before?.loadKg) : (before ?? set).loadKg;
     return {
       ...(byDuration ? { durationSeconds: durationSeconds ?? 60 } : { reps: reps ?? 1 }),
       ...(loadKg !== undefined && exercise.logType === 'weight_reps' ? { loadKg } : {}),
@@ -425,9 +432,9 @@ const targetsFrom = (exercise: SessionExercise, original: WorkoutExercise | unde
 /**
  * What a skipped exercise leaves in the workout: skipping is only for today (DEC-566), so the workout keeps its own
  * exercise. One of the workout stays; one swapped today gives the place back to the exercise it took; one added today
- * does not enter (null). The command says neither "swapped" nor "added", so it follows from the order: between two
- * exercises that are in both, the ones missing in the session were swapped. When that gap has fewer missing than new
- * ones, a missing one goes back to a skipped one first: the workout never loses an exercise to a skip.
+ * does not enter (null). `replacesExerciseId` says which is which (DIV-166). Without it, it follows from the order:
+ * between two exercises that are in both, the ones missing in the session were swapped. When that gap has fewer missing
+ * than new ones, a missing one goes back to a skipped one first: the workout never loses an exercise to a skip.
  */
 const keptBySkipped = (session: Session, workout: Workout): ReadonlyMap<SessionExercise, WorkoutExercise | null> => {
   const kept = new Map<SessionExercise, WorkoutExercise | null>();
@@ -435,13 +442,15 @@ const keptBySkipped = (session: Session, workout: Workout): ReadonlyMap<SessionE
   const before = new Map<WorkoutExercise | null, SessionExercise[]>([[null, []]]);
   let last: WorkoutExercise | null = null;
   for (const e of session.exercises) {
-    const own = [...missing].find((w) => w.exerciseId === e.exerciseId);
+    const said = e.replacesExerciseId;
+    const own = [...missing].find((w) => w.exerciseId === (said === undefined ? e.exerciseId : said));
     if (own) {
       missing.delete(own);
       before.set(own, []);
       if (e.skipped) kept.set(e, own);
       last = own;
-    } else before.get(last)!.push(e);
+    } else if (said !== null) before.get(last)!.push(e);
+    else if (e.skipped) kept.set(e, null);
   }
   for (const [anchor, fresh] of before) {
     const gap: WorkoutExercise[] = [];

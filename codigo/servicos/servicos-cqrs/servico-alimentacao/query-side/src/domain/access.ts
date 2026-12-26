@@ -12,6 +12,7 @@ const active = (member: DirectoryMember | undefined): member is DirectoryMember 
 export const actingMember = (directory: FamilyDirectory | undefined, userId: string): DirectoryMember => {
   const member = directory?.members.find((m) => m.userId === userId && active(m));
   if (!member) throw new ForbiddenError('The user does not belong to this family.', 'not-a-family-member');
+  if (member.access?.blocked || directory?.access?.blocked) throw new ForbiddenError('The account is blocked.', 'account-blocked');
   return member;
 };
 

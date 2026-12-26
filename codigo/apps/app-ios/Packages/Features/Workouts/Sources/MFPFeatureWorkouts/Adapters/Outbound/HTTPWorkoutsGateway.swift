@@ -10,6 +10,8 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     private let locale: String
     private let encoder = JSONEncoder()
     private var context: Viewer?
+    /// Goes up when a person leaves the account: an answer asked before that is not kept for the next one (DIV-1617).
+    private var account = 0
     private var exerciseCache: [String: Exercise] = [:]
     private struct LibraryDownload { let id: UUID, at: Date, task: Task<[ExerciseListItemDTO], any Error> }
     private var libraryCache: [String: LibraryDownload] = [:]
@@ -45,9 +47,12 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         }
     }
 
-    private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String]) async throws -> T {
+    /// A query of `aggregateId`, when it has one, waits for the version this run wrote of it (ADR-0078).
+    private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String], of aggregateId: String? = nil) async throws -> T {
         try await mapped {
-            try await client.send(.query(path, queryItems: params.sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
+            try await client.written.read(aggregateId) { [client] minVersion in
+                try await client.send(.query(path, queryItems: params.withMinVersion(minVersion).sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
+            }
         }
     }
 
@@ -89,6 +94,9 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     static func muscle(_ v: String) -> MuscleGroup? { MuscleGroup(rawValue: v) }
     static func equipment(_ v: String) -> Equipment { Equipment(rawValue: v) ?? .other }
     static func logType(_ v: String) -> LogType { LogType(rawValue: v) ?? .weightReps }
+    /// `timerMode` of the contract; nil when the service did not say (the type of record decides).
+    static func stopwatch(_ v: String?) -> Bool? { v.map { $0 == "stopwatch" } }
+    static func timerMode(_ e: Exercise) -> String? { e.logType.hasDuration ? (e.usesStopwatch ? "stopwatch" : "countdown") : nil }
     static func date(_ v: String?) -> Date? {
         guard let v else { return nil }
         return (try? Date.ISO8601FormatStyle(includingFractionalSeconds: true).parse(v)) ?? (try? Date.ISO8601FormatStyle().parse(v))
@@ -113,7 +121,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         return Exercise(id: d.exerciseId, names: family ? .init(d.name) : (base?.names ?? .init(d.name)), synonyms: base?.synonyms ?? .init([]),
                         primary: d.primaryMuscles.compactMap(Self.muscle), secondary: d.secondaryMuscles?.compactMap(Self.muscle) ?? base?.secondary ?? [],
                         equipment: Self.equipment(d.equipment), logType: Self.logType(d.logType), origin: family ? .family : .base,
-                        steps: base?.steps ?? .init([]), curated: base?.curated, stopwatch: base?.stopwatch)
+                        steps: base?.steps ?? .init([]), curated: base?.curated, stopwatch: Self.stopwatch(d.timerMode) ?? base?.stopwatch)
     }
 
     static func body(_ items: [WorkoutItem]) -> [WorkoutExerciseInputDTO] {
@@ -129,11 +137,19 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
 
     public func viewer() async throws -> Viewer {
         if let context { return context }
+        let asked = account
         let d: MyContextDTO = try await query(FamilyContracts.getMyContextPath, [:])
         guard let f = d.family else { throw WorkoutsError(.forbidden) }
         let v = Viewer(familyId: f.familyId, memberId: f.memberId, kind: f.kind == "dependent" ? .dependent : .adult, isAdmin: f.role == "admin")
-        context = v
+        if asked == account { context = v }
         return v
+    }
+
+    public func signedOut() {
+        account += 1
+        context = nil
+        exerciseCache = [:]
+        libraryCache = [:]
     }
 
     public func members() async throws -> [HealthMember] {
@@ -143,7 +159,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         repeat {
             var params = ["familyId": v.familyId, "limit": "100"]
             if let next { params["nextToken"] = next }
-            let page: ListFamilyMembersResponse = try await query(FamilyContracts.listFamilyMembersPath, params)
+            let page: ListFamilyMembersResponse = try await query(FamilyContracts.listFamilyMembersPath, params, of: v.familyId)
             for m in page.items where m.status == "active" {
                 out.append(HealthMember(id: m.memberId, name: m.displayName, kind: m.kind == "dependent" ? .dependent : .adult,
                                         hasAccount: m.hasLinkedAccount ?? (m.kind != "dependent"),
@@ -157,8 +173,9 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     // MARK: Biblioteca
 
     public func exercises() async throws -> [Exercise] {
+        let asked = account
         let out = try await library(memberId: nil).map(exercise)
-        for e in out { exerciseCache[e.id] = e }
+        if asked == account { for e in out { exerciseCache[e.id] = e } }
         return out
     }
 
@@ -200,15 +217,16 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     }
 
     public func createCustomExercise(_ e: Exercise) async throws -> Exercise {
+        let asked = account
         let fid = try await familyId()
         let data = try await command(HealthWorkoutsContracts.createCustomExercisePath, CreateCustomExerciseRequest(
             familyId: fid, name: e.names.pt, primaryMuscles: e.primary.map(\.rawValue), secondaryMuscles: e.secondary.map(\.rawValue),
-            equipment: e.equipment.rawValue, logType: e.logType.rawValue, duplicatedFrom: nil), idempotencyKey: e.id)
+            equipment: e.equipment.rawValue, logType: e.logType.rawValue, timerMode: Self.timerMode(e), duplicatedFrom: nil), idempotencyKey: e.id)
         let id = try Self.aggregateId(data)
         var created = e
         created = Exercise(id: id, names: e.names, primary: e.primary, secondary: e.secondary, equipment: e.equipment, logType: e.logType,
-                           origin: .family, steps: e.steps, createdBy: e.createdBy)
-        exerciseCache[id] = created
+                           origin: .family, steps: e.steps, createdBy: e.createdBy, stopwatch: e.stopwatch)
+        if asked == account { exerciseCache[id] = created }
         libraryCache = [:]
         return created
     }
@@ -278,7 +296,8 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
             let d: WorkoutDTO = try await query(HealthWorkoutsContracts.getWorkoutPath, ["familyId": fid, "workoutId": item.workoutId])
             let items = d.exercises.enumerated().map { i, x in
                 let e = exerciseCache[x.exerciseId] ?? Exercise(id: x.exerciseId, names: .init(x.exerciseName), primary: [],
-                                                                 equipment: Self.equipment(x.equipment), logType: Self.logType(x.logType), origin: .family)
+                                                                 equipment: Self.equipment(x.equipment), logType: Self.logType(x.logType), origin: .family,
+                                                                 stopwatch: Self.stopwatch(x.timerMode))
                 return WorkoutItem(id: "\(d.workoutId)-\(i)", exercise: e,
                                    sets: x.sets.map { SetTarget(reps: $0.reps, durationSeconds: $0.durationSeconds, loadKg: $0.loadKg) },
                                    restSeconds: x.restSeconds, supersetId: Self.group(x.supersetGroup))

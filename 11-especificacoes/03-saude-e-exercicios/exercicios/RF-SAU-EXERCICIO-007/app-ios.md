@@ -7,7 +7,7 @@ rf: RF-SAU-EXERCICIO-007
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 7d678cc3c5eb26c0
+base: 791ef0b00786d7cb
 atualizado: 2026-12-24
 ---
 
@@ -211,7 +211,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-EXERCICIO-009` | `5558b2a077f233a0` |
 | Contrato | `codigo/contratos/health/commands/SetExerciseVideo.v1.json` | `53b7ce2c6af98d08` |
 | Contrato | `codigo/contratos/health/events/ExerciseVideoSet.v1.json` | `d2bd049d7b64ffc8` |
-| Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `198b3c5792f921dd` |
+| Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `2a82bee5fd2ea246` |
 | Tela | `saude-e-exercicios/BibliotecaExercicios` | `74642d7f8267e7ab` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -244,3 +244,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | criada | gerada a partir do RF aprovado |
 | 2026-12-24 | base alterada | Tela `saude-e-exercicios/BibliotecaExercicios` (4daa60d8→74642d7f) |
 | 2026-12-24 | status a fazer → em implementação | Levar os itens de treino ao Android e ao iPhone |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/health/queries/GetExercise.v1.json` (198b3c57→2a82bee5) |

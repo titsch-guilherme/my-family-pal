@@ -30,10 +30,13 @@ const touched = (name: string, data: Data): Array<readonly [MirroredKind, string
     }
     case 'MacroTargetsSet':
     case 'MacroTargetsDeleted':
-      // The history first: `versions` answers only the target, so once it is here its history is too (DEC-317).
-      return memberId ? [['targetsversion', `${memberId}#`], ['targets', memberId]] : [];
+      // The history first: `versions` answers only the target, so once it is here its history is too (DEC-317). The drafts
+      // got the coverage of the new target in the same transaction (RN-ALI-MACRO-009).
+      return memberId ? [['targetsversion', `${memberId}#`], ['menu', ''], ['targets', memberId]] : [];
     case 'DietaryRestrictionsSet':
       return memberId ? [['restrictions', memberId]] : [];
+    case 'DailyFoodSet':
+      return memberId ? [['dailyfoods', memberId]] : [];
     case 'FavoriteItemSet':
       // The family's (DEC-1563), and the member's own from before it, for an event still on its way.
       return memberId ? [['favorite', 'family#'], ['favorite', `${memberId}#`]] : [];
@@ -154,11 +157,14 @@ export const createProjector = (source: WriteModelSource, views: ReadModel) => {
       await views.deleteDirectory(event.familyid);
       return 'applied';
     }
-    const leaving = str((event.data ?? {}) as Data, 'memberId');
+    const data = (event.data ?? {}) as Data;
+    // The events of an account belong to no family; the ones that matter here say which one it is in.
+    const familyId = str(data, 'familyId') ?? event.familyid;
+    const leaving = str(data, 'memberId');
     if ((name === 'MemberRemoved' || name === 'MemberLeft') && leaving) await views.deleteHealth(event.familyid, leaving);
     for (let attempt = 1; ; attempt += 1) {
-      const stored = await views.getDirectory(event.familyid);
-      const next = applyFamilyEvent(stored?.directory ?? { familyId: event.familyid, members: [] }, name, (event.data ?? {}) as Data, event.time ?? new Date(0).toISOString());
+      const stored = await views.getDirectory(familyId);
+      const next = applyFamilyEvent(stored?.directory ?? { familyId, members: [] }, name, data, event.time ?? new Date(0).toISOString());
       if (next === 'unchanged') return 'ignored';
       try {
         await views.putDirectory(next, stored?.version);

@@ -98,6 +98,7 @@ import ViewInspector
         let matches = { (e: Exercise) in
             !Set(e.primary + e.secondary).isDisjoint(with: MuscleRegion.back.groups) && e.equipment.filterFamily == .dumbbellPair
         }
+        try tap(view, "Filtros")
         try tap(view, "Costas")
         await until { model.regions == [.back] }
         try tap(view, "Halteres")
@@ -106,11 +107,216 @@ import ViewInspector
         let shown = try texts(view)
         #expect(shown.contains("Pullover com halter"))
         #expect(!shown.contains("Remada curvada com barra"))
-        // The active chip comes off with a second touch.
-        try tap(view, "Halteres")
+        // The active filter is a chip that takes it off.
+        model.filtersOpen = false
+        try takeOff(view, "Tirar o filtro Halteres")
         await until { model.results.contains { !matches($0) } }
         #expect(model.equipment.isEmpty)
         #expect(try texts(view).contains("Remada curvada com barra"))
+    }
+
+    private func labels(_ view: LibraryView) throws -> [String] {
+        try view.inspect().findAll(ViewType.Button.self).compactMap { try? $0.accessibilityLabel().string() }
+    }
+
+    private func takeOff(_ view: LibraryView, _ label: String) throws {
+        try view.inspect().find(ViewType.Button.self, where: { (try? $0.accessibilityLabel().string()) == label }).tap()
+    }
+
+    @Test("[RF-SAU-EXERCICIO-001] C07 Filtros recolhidos na tela")
+    func foldedFilters() async throws {
+        let w = await World()
+        let model = LibraryModel(purpose: .browse, useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        await model.refresh()
+        let view = LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {})
+        // Folded: no group nor equipment on the screen, only the button.
+        #expect(try !texts(view).contains("Costas"))
+        #expect(model.activeFilters == 0)
+        try tap(view, "Filtros")
+        #expect(model.filtersOpen)
+        try tap(view, "Costas")
+        try tap(view, "Halteres")
+        await until { model.activeFilters == 2 }
+        #expect(model.filtersOpen, "choosing does not close the sheet")
+        await model.refresh()
+        try tap(view, model.results.count == 1 ? "Ver 1 exercício" : "Ver \(model.results.count) exercícios")
+        #expect(!model.filtersOpen)
+        #expect(try texts(view).contains("2"))
+        #expect(try view.inspect().findAll(MfpButton.self).contains { (try? $0.accessibilityLabel().string()) == "Filtros, 2 ativos" })
+        #expect(try labels(view).filter { $0.hasPrefix("Tirar o filtro") } == ["Tirar o filtro Costas", "Tirar o filtro Halteres"])
+        try takeOff(view, "Tirar o filtro Costas")
+        await until { model.activeFilters == 1 }
+        try takeOff(view, "Tirar o filtro Halteres")
+        await until { model.activeFilters == 0 }
+        #expect(try labels(view).allSatisfy { !$0.hasPrefix("Tirar o filtro") })
+    }
+
+    @Test("[RF-SAU-EXERCICIO-001] C07 Limpar tira os filtros sem fechar a folha")
+    func clearFilters() async throws {
+        let w = await World()
+        let model = LibraryModel(purpose: .browse, useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        await model.toggle(region: .back)
+        await model.toggle(equipment: .dumbbellPair)
+        model.filtersOpen = true
+        let view = LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {})
+        try tap(view, "Limpar")
+        await until { model.activeFilters == 0 }
+        #expect(model.filtersOpen && model.activeFilters == 0)
+    }
+
+    @Test("[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-003] C04 Só os filtros não acham nada: a mensagem e o botão de criar")
+    func nothingFoundByFilters() async throws {
+        let w = await World()
+        let model = LibraryModel(purpose: .browse, useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        let view = LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {})
+        // Before the first answer, an empty list is not "nothing found".
+        #expect(try !texts(view).contains("Nenhum exercício com esse nome"))
+        await model.toggle(region: .cardio)
+        await model.toggle(equipment: .cable)
+        #expect(model.results.isEmpty)
+        #expect(try texts(view).contains("Nenhum exercício com esse nome"))
+        #expect(try labels(view).contains("Tirar o filtro Cabo"))
+        try tap(view, "Criar exercício da família")
+        #expect(model.creating && model.draft.name.isEmpty)
+    }
+
+    @Test("[RF-SAU-EXERCICIO-003] C04 Atalho na busca na tela")
+    func createShortcut() async throws {
+        let w = await World()
+        let model = LibraryModel(purpose: .browse, useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        model.query = "remada"
+        await model.refresh()
+        let view = LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {})
+        #expect(try texts(view).contains("Não achou? Crie um exercício da família."))
+        try tap(view, "Criar exercício da família")
+        #expect(model.creating)
+        #expect(try view.inspect().findAll(ViewType.TextField.self).compactMap { try? $0.input() }.contains("remada"))
+    }
+
+    private func createForm(_ w: World, _ name: String) -> (LibraryModel, LibraryView) {
+        let model = LibraryModel(purpose: .browse, useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        model.creating = true
+        model.draft = .init(name: name)
+        return (model, LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {}))
+    }
+
+    @Test("[RF-SAU-EXERCICIO-003] C01 Criar na tela")
+    func createOnScreen() async throws {
+        let w = await World()
+        let (model, view) = createForm(w, "Subida no caixote com mochila")
+        // "Mais…" shows the other muscles.
+        #expect(try !texts(view).contains("Peito"))
+        try tap(view, "Mais…")
+        #expect(try texts(view).contains("Peito") && !texts(view).contains("Mais…"))
+        try tap(view, "Quadríceps")
+        try tap(view, "Carga e repetições")
+        try tap(view, "Salvar e adicionar")
+        await until { !model.creating && !model.picked.isEmpty }
+        let created = try #require(try await w.gateway.exercises().first { $0.names.pt == "Subida no caixote com mochila" })
+        #expect(created.isFamily && created.primary == [.quadriceps] && created.equipment == .other && created.logType == .weightReps)
+        #expect(model.selected == [created.id])
+        #expect(try texts(view).contains("Da família"))
+    }
+
+    @Test("[RF-SAU-EXERCICIO-003] C01 Tentar de novo depois de uma resposta perdida não repete o exercício (DIV-2119)")
+    func retryAfterLostAnswer() async throws {
+        let w = await World()
+        let (model, _) = createForm(w, "Subida no caixote")
+        model.draft.log = .weightReps
+        await w.gateway.loseNextAnswer()
+        #expect(await model.saveDraft() == .failed)
+        #expect(model.creating && model.draft.name == "Subida no caixote")
+        #expect(await model.saveDraft() == .saved)
+        func made(_ name: String) async throws -> Int { try await w.gateway.exercises().filter { $0.names.pt == name }.count }
+        #expect(try await made("Subida no caixote") == 1)
+        // The same name again, on purpose, is another exercise.
+        model.creating = true
+        #expect(await model.saveDraft() == .saved)
+        #expect(try await made("Subida no caixote") == 2)
+        // Changed before trying again, it goes with another key: the service would refuse the old one.
+        await w.gateway.loseNextAnswer()
+        model.draft.name = "Subida alta"
+        #expect(await model.saveDraft() == .failed)
+        model.draft.name = "Subida lateral"
+        #expect(await model.saveDraft() == .saved)
+        #expect(try await made("Subida lateral") == 1)
+    }
+
+    @Test("[RF-SAU-EXERCICIO-004] C03 Duplicar de novo depois de uma resposta perdida faz uma cópia só (DIV-2119)")
+    func duplicateAfterLostAnswer() async throws {
+        let w = await World()
+        let model = ExerciseModel(exerciseId: "dumbbell-pullover", useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        await model.refresh()
+        let before = try await w.gateway.exercises().count
+        await w.gateway.loseNextAnswer()
+        #expect(await model.duplicate() == nil)
+        let copy = try #require(await model.duplicate())
+        #expect(copy.isFamily)
+        #expect(try await w.gateway.exercises().count == before + 1)
+        // Asked again once made, it is another copy.
+        #expect(await model.duplicate()?.id != copy.id)
+        #expect(try await w.gateway.exercises().count == before + 2)
+    }
+
+    @Test("[RF-SAU-EXERCICIO-003] C02 Campos mínimos na tela")
+    func missingFieldsOnScreen() async throws {
+        let w = await World()
+        let before = try await w.gateway.exercises().count
+        let (model, view) = createForm(w, "  ")
+        #expect(try !texts(view).contains("Escolha como registrar."))
+        try tap(view, "Salvar e adicionar")
+        await until { model.draft.checked }
+        #expect(try texts(view).contains("Digite um nome de 1 a 80 caracteres."))
+        #expect(try texts(view).contains("Escolha como registrar."))
+        #expect(model.creating)
+        #expect(try await w.gateway.exercises().count == before)
+        // Fixing a field takes its message away.
+        model.draft.name = "Subida"
+        try tap(view, "Só repetições")
+        #expect(try !texts(view).contains("Digite um nome de 1 a 80 caracteres.") && !texts(view).contains("Escolha como registrar."))
+    }
+
+    @Test("[RF-SAU-EXERCICIO-003] C03 Sem grupo muscular na tela")
+    func withoutMusclesOnScreen() async throws {
+        let w = await World()
+        let (model, view) = createForm(w, "Corrida na areia")
+        try tap(view, "Tempo com cronômetro")
+        try tap(view, "Salvar e adicionar")
+        await until { !model.creating }
+        let created = try #require(try await w.gateway.exercises().first { $0.names.pt == "Corrida na areia" })
+        #expect(!created.hasMuscles)
+    }
+
+    @Test("[RF-SAU-EXERCICIO-003] C05 Exercício por tempo na tela: as cinco formas de registrar e o que cada uma quer dizer")
+    func timedChoices() async throws {
+        let w = await World()
+        let (model, view) = createForm(w, "Cadeirinha na parede")
+        #expect(try !texts(view).contains { $0.hasPrefix("O tempo é") })
+        try tap(view, "Tempo com contagem regressiva")
+        let shown = try texts(view)
+        for name in ["Carga e repetições", "Só repetições", "Tempo com contagem regressiva", "Tempo com cronômetro", "Distância e tempo (cronômetro)"] {
+            #expect(shown.contains(name))
+        }
+        #expect(shown.contains("O tempo é a meta: conta para baixo e avisa no fim, como a prancha."))
+        try tap(view, "Tempo com cronômetro")
+        #expect(try texts(view).contains("O tempo é o resultado: conta para cima até você parar, como a corrida."))
+        try tap(view, "Tempo com contagem regressiva")
+        try tap(view, "Salvar e adicionar")
+        await until { !model.creating }
+        let created = try #require(try await w.gateway.exercises().first { $0.names.pt == "Cadeirinha na parede" })
+        #expect(created.logType == .duration && created.stopwatch == false)
+    }
+
+    @Test("[RF-SAU-EXERCICIO-001] C07 Na troca o grupo já vem escolhido, sem o atalho de criar")
+    func swapHasNoShortcut() async throws {
+        let w = await World()
+        let items = await w.workout("w-pull1").items
+        let model = LibraryModel(purpose: .swap(position: 1, itemId: "w-pull1-1", exerciseId: "barbell-bent-over-row", inWorkout: items.map(\.exercise.id)),
+                                 useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        await model.refresh()
+        let view = LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {})
+        #expect(try !texts(view).contains("Criar exercício da família"))
+        #expect(try labels(view).contains("Tirar o filtro Costas"))
     }
 
     @Test("[RF-SAU-EXERCICIO-001] C02 Dois filtros tocados em seguida: a lista é a dos filtros marcados")

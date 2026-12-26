@@ -15,6 +15,12 @@
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
     },
     {
+      "componente": "servico-identidade-familia",
+      "nome": "command-side",
+      "pasta": "codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
       "componente": "web-app",
       "nome": "workouts",
       "pasta": "codigo/apps/web-app/modules/workouts",
@@ -255,40 +261,6 @@
       "decisao": "DEC-654",
       "gatilho": "etapa B da execução e histórico no iPhone",
       "motivo": "O iPhone ainda não mostra a primeira vez de um exercício sem \"Recorde\" na execução (captura execucao-treino-primeira-vez, RF-SAU-EXERCICIO-006:C03); entra com a etapa B da execução e o histórico no iPhone (aprovado pelo Guilherme em 2026-12-20 01:56 UTC, \"A\")."
-    },
-    {
-      "rf": "RF-SAU-EXERCICIO-001",
-      "telas": [
-        "BibliotecaExercicios"
-      ],
-      "verificacoes": [
-        "casos",
-        "criterios"
-      ],
-      "casos": [
-        "C07"
-      ],
-      "componentes": [
-        "app-ios"
-      ],
-      "decisao": "DEC-812",
-      "gatilho": "PR da biblioteca da r31",
-      "motivo": "C07 (filtros recolhidos) entrou com a r31 depois que o PR 383 (tela de treinos do iPhone) já estava pronto; a biblioteca da r31 é o PR seguinte da thread da tela de treinos. Aprovado pelo Guilherme em 2026-12-20."
-    },
-    {
-      "rf": "RF-SAU-EXERCICIO-001",
-      "telas": [
-        "BibliotecaExercicios"
-      ],
-      "verificacoes": [
-        "design"
-      ],
-      "componentes": [
-        "app-ios"
-      ],
-      "decisao": "DEC-812",
-      "gatilho": "PR da biblioteca da r31",
-      "motivo": "A r31 redesenhou a BibliotecaExercicios (filtros recolhidos); o iPhone ainda mostra a versão anterior até o PR da biblioteca da r31, e as capturas ficam entre 62% e 76% de aderência. As capturas continuam sendo feitas. Extensão aprovada pelo Guilherme em 2026-12-20."
     },
     {
       "rf": "RF-SAU-EXECUCAO-004",
@@ -539,6 +511,13 @@
         "C04"
       ],
       "motivo": "Muda quem vê ou pode fazer a ação, não o desenho: a tela é a mesma dos outros cenários do RF, sem estado próprio no protótipo. Provada em teste unitário ou mockado."
+    },
+    {
+      "rf": "RF-SAU-TREINO-019",
+      "criterios": [
+        "C08"
+      ],
+      "motivo": "Regra de cálculo, de dados ou de ordenação sem desenho próprio: a tela é a mesma dos outros cenários do RF. Provada em teste unitário ou mockado."
     },
     {
       "rf": "RF-SAU-EXECUCAO-001",
@@ -834,6 +813,13 @@
       "motivo": "Regra de cálculo, de dados ou de ordenação sem desenho próprio: a tela é a mesma dos outros cenários do RF. Provada em teste unitário ou mockado."
     },
     {
+      "rf": "RF-SAU-EXERCICIO-002",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "A ficha é a mesma do C01, com o texto do modo de tempo no lugar do tipo de registro. Provado em teste mockado."
+    },
+    {
       "rf": "RF-SAU-EXECUCAO-013",
       "criterios": [
         "C01",
@@ -844,6 +830,29 @@
         "C06"
       ],
       "motivo": "Só a unidade do texto muda (kg por lb, cm por in), sem estado próprio no protótipo (DEC-649). Provado em teste de unidade e mockado, e na jornada E2E que troca a unidade em Preferências."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-016",
+      "criterios": [
+        "C03",
+        "C08",
+        "C12"
+      ],
+      "motivo": "Leva a um estado já capturado (descanso, série com o alvo, relógio correndo). Provado em teste mockado."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-016",
+      "criterios": [
+        "C10"
+      ],
+      "motivo": "Validação ou confirmação sem estado próprio no protótipo aprovado. Provada em teste mockado; um estado próprio entra se a rodada pedir."
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-016",
+      "criterios": [
+        "C13"
+      ],
+      "motivo": "Som, movimento, idioma ou aviso do sistema: não muda o desenho do estado ou não aparece numa captura da tela. Provado em teste mockado."
     },
     {
       "rf": "RF-SAU-PROGRESSO-009",

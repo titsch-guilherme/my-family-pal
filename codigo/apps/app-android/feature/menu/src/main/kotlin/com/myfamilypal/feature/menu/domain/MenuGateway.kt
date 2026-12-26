@@ -15,9 +15,11 @@ interface MenuGateway {
     /** Returns the warnings of the new menu. */
     suspend fun generateMenu(familyId: String, weekStart: LocalDate, replaceExisting: Boolean, includeLateSnack: Boolean): MfpResult<List<String>>
 
-    /** No [recipeId] and no [servings] leaves the meal empty. */
-    suspend fun updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String? = null, servings: List<ServingChange> = emptyList()): MfpResult<Unit>
+    /** Only what changed. No [recipeId], [servings] nor [amounts] leaves the meal empty. */
+    suspend fun updateMeal(familyId: String, menuId: String, slot: Slot, recipeId: String? = null, servings: List<ServingChange> = emptyList(), amounts: List<AmountChange> = emptyList()): MfpResult<Unit>
     suspend fun approveMenu(familyId: String, menuId: String): MfpResult<Unit>
+    /** CMD-DismissMenuWarnings (RN-ALI-CARDAPIO-015): only for the member, until the menu changes. */
+    suspend fun dismissWarnings(familyId: String, menuId: String, warnings: List<String>): MfpResult<Unit>
     suspend fun duplicateMeal(familyId: String, menuId: String, from: Slot, to: List<Slot>): MfpResult<Unit>
     suspend fun duplicateWeek(familyId: String, sourceWeekStart: LocalDate, targetWeekStart: LocalDate, replaceExisting: Boolean): MfpResult<Unit>
     suspend fun listRecipes(familyId: String): MfpResult<List<RecipeOption>>
@@ -29,6 +31,24 @@ interface MenuGateway {
     /** The menu's first-use guide (QRY-GetMenuSetupGuide) and its dismissal by the member (CMD-DismissMenuSetupGuide). */
     suspend fun getSetupGuide(familyId: String): MfpResult<MenuGuide>
     suspend fun dismissSetupGuide(familyId: String): MfpResult<Unit>
+
+    /** QRY-GetShoppingList (RF-ALI-COMPRAS-001). */
+    suspend fun getShoppingList(familyId: String): MfpResult<ShoppingList>
+
+    /** CMD-PrepareShoppingList: the first list, with what is missing of the menus already approved. */
+    suspend fun prepareShoppingList(familyId: String): MfpResult<Unit>
+
+    /** CMD-AddShoppingItems: the ids of the new items, in the order of [texts]. */
+    suspend fun addShoppingItems(familyId: String, texts: List<String>): MfpResult<List<String>>
+    suspend fun updateShoppingItem(familyId: String, itemId: String, change: ShoppingChange): MfpResult<Unit>
+    suspend fun setShoppingItemsChecked(familyId: String, itemIds: List<String>, checked: Boolean): MfpResult<Unit>
+    suspend fun removeShoppingItem(familyId: String, itemId: String): MfpResult<Unit>
+
+    /** CMD-ClearCheckedShoppingItems: the ids of the cleared items, to undo it. */
+    suspend fun clearCheckedShoppingItems(familyId: String): MfpResult<List<String>>
+
+    /** CMD-RestoreShoppingItems: undoes a removal or a clearing, each item back in its place. */
+    suspend fun restoreShoppingItems(familyId: String, itemIds: List<String>): MfpResult<Unit>
 }
 
 /** "Today" of the menu screens: fixed on 12/12/2026 in the mock variant (the web's `FAKE_TODAY`), the device's date otherwise. */

@@ -41,59 +41,83 @@ func deleteBody(_ r: RecipeDetail) -> String {
 // MARK: - List
 
 /// Receitas (RF-ALI-RECEITA-001; RF-ALI-RESTRICAO-005 C02).
+/// With "Do app" (RF-ALI-RECEITA-010).
 struct RecipesListView: View {
     @Bindable var model: RecipesListModel
     let sectionNav: AnyView?
     let snackbar: MfpSnackbarCenter
     let onOpen: (String) -> Void
+    let onOpenApp: (String) -> Void
     let onCreate: () -> Void
 
     var body: some View {
         let s = model.state.value
         RecipesPage(title: T.recipesTitle, sectionNav: sectionNav,
-                    fab: s.map { $0.context.canEdit && !$0.emptyFamily } == true ? (T.nutritionAdd, onCreate) : nil, snackbar: snackbar) {
-            switch model.state {
-            case .loading: RecipesLoading()
-            case .failed: RecipesLoadError { Task { await model.retry() } }
-            case .ready(let s): content(s)
+                    fab: s.map { $0.context.canEdit && !$0.emptyFamily && !$0.fromApp } == true ? (T.nutritionAdd, onCreate) : nil, snackbar: snackbar) {
+            if case .failed = model.state {
+                RecipesLoadError { Task { await model.retry() } }
+            } else if let s, s.emptyFamily {
+                MfpEmptyState(T.recipesEmpty, message: T.recipesEmptyBody, glyph: RecipeGlyph.leaf, module: .alimentacao) {
+                    if s.context.canEdit { MfpButton(T.addFoodCreateRecipe, action: onCreate) }
+                    MfpButton(T.recipesViewFromApp, variant: .outline) { model.toggleApp() }
+                }
+            } else {
+                // The search and the chips are there from the first load; what the user asks meanwhile is kept.
+                searchControls
+                if model.shownFromApp { Note(T.recipesFromAppNote) }
+                if let s, s.fromApp { appResults(s) } else if let s, s.results != .loading { results(s) } else { RecipesLoading(shape: .cards) }
             }
         }
         .task { await model.load() }
     }
 
-    @ViewBuilder private func content(_ s: RecipesListModel.State) -> some View {
-        if s.emptyFamily {
-            MfpEmptyState(T.recipesEmpty, message: T.recipesEmptyBody, glyph: RecipeGlyph.leaf, module: .alimentacao) {
-                if s.context.canEdit { MfpButton(T.addFoodCreateRecipe, action: onCreate) }
+    @ViewBuilder private var searchControls: some View {
+        let filter = model.shownFilter
+        MfpSearchField(T.recipesSearchPlaceholder, text: Binding(get: { model.shownText }, set: { model.setText($0) }), placeholder: T.recipesSearchPlaceholder)
+        MfpCluster(spacing: MfpSpace.s2) {
+            MfpChip(T.recipesAll, selected: filter == nil && !model.shownFromApp) { model.setFilter(nil) }
+            ForEach(recipeChips, id: \.self) { g in
+                MfpChip(RFmt.groupName(g), selected: filter == .group(g)) { model.setFilter(.group(g)) }
             }
+            MfpChip(T.recipesFavorites, selected: filter == .favorites) { model.setFilter(.favorites) }
+            MfpChip(T.recipesFromApp, selected: model.shownFromApp) { model.toggleApp() }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(T.recipesMealGroup)
+    }
+
+    @ViewBuilder private func results(_ s: RecipesListModel.State) -> some View {
+        let items = s.items
+        if case .failed = s.results {
+            RecipesLoadError { Task { await model.retry() } }
+        } else if items.isEmpty {
+            nothing(s)
         } else {
-            MfpSearchField(T.recipesSearchPlaceholder, text: Binding(get: { s.text }, set: { model.setText($0) }), placeholder: T.recipesSearchPlaceholder)
-            MfpCluster(spacing: MfpSpace.s2) {
-                MfpChip(T.recipesAll, selected: s.filter == nil) { model.setFilter(nil) }
-                ForEach(recipeChips, id: \.self) { g in
-                    MfpChip(RFmt.groupName(g), selected: s.filter == .group(g)) { model.setFilter(.group(g)) }
-                }
-                MfpChip(T.recipesFavorites, selected: s.filter == .favorites) { model.setFilter(.favorites) }
+            RecipeColumns {
+                ForEach(items) { r in RecipeCard(recipe: r, excluded: s.excluded, member: s.context.displayName) { onOpen(r.recipeId) } }
             }
-            .accessibilityElement(children: .contain)
-            .accessibilityLabel(T.recipesMealGroup)
-            switch s.results {
-            case .loading: RecipesLoading()
-            case .failed: RecipesLoadError { Task { await model.retry() } }
-            case .ready:
-                let items = s.items
-                if items.isEmpty {
-                    MfpEmptyState(s.searching ? T.addFoodNothingFound(s.text.trimmingCharacters(in: .whitespaces)) : T.recipesEmpty, glyph: RecipeGlyph.search)
-                } else {
-                    // `.sx-grid`: one column, two from 600 pt and three from 1200, 12 apart, the cards of a row equal.
-                    WithViewport { viewport in
-                        RecipeGrid(columns: viewport >= 1000 ? 3 : viewport >= 520 ? 2 : 1, spacing: MfpSpace.s3) {
-                            ForEach(items) { r in RecipeCard(recipe: r, excluded: s.excluded, member: s.context.displayName) { onOpen(r.recipeId) } }
-                        }
-                    }
+        }
+    }
+
+    /// RF-ALI-RECEITA-010 C01 (state `catalogoBase`).
+    @ViewBuilder private func appResults(_ s: RecipesListModel.State) -> some View {
+        let items = s.appItems
+        switch s.appResults {
+        case .loading: RecipesLoading(shape: .cards)
+        case .failed: RecipesLoadError { Task { await model.retryApp() } }
+        case .ready where items.isEmpty: nothing(s)
+        case .ready:
+            RecipeColumns {
+                ForEach(items) { a in
+                    RecipeCard(recipe: a.recipe, excluded: s.excluded, member: s.context.displayName,
+                               badge: a.familyRecipeId == nil ? nil : T.recipesInFamily) { onOpenApp(a.id) }
                 }
             }
         }
+    }
+
+    private func nothing(_ s: RecipesListModel.State) -> some View {
+        MfpEmptyState(s.searching ? T.addFoodNothingFound(s.text.trimmingCharacters(in: .whitespaces)) : T.recipesEmpty, glyph: RecipeGlyph.search)
     }
 }
 
@@ -101,6 +125,7 @@ struct RecipeCard: View {
     let recipe: RecipeSummary
     let excluded: [String]
     let member: String
+    var badge: String?
     let action: () -> Void
     var body: some View {
         Button(action: action) {
@@ -113,7 +138,7 @@ struct RecipeCard: View {
                         Note(summaryNote(recipe))
                         Note(mealsAndMacros(recipe))
                     }
-                    AllergenBadges(allergens: recipe.allergens, excluded: excluded, member: member)
+                    AllergenBadges(allergens: recipe.allergens, excluded: excluded, member: member, lead: badge)
                 }
                 .frame(maxHeight: .infinity, alignment: .topLeading)
             }
@@ -121,6 +146,16 @@ struct RecipeCard: View {
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// `.sx-grid`: one column, two from 600 pt and three from 1200, 12 apart, the cards of a row equal.
+struct RecipeColumns<Cards: View>: View {
+    @ViewBuilder let cards: () -> Cards
+    var body: some View {
+        WithViewport { viewport in
+            RecipeGrid(columns: viewport >= 1000 ? 3 : viewport >= 520 ? 2 : 1, spacing: MfpSpace.s3) { cards() }
+        }
     }
 }
 
@@ -160,6 +195,30 @@ struct RecipeGrid: Layout {
 
 // MARK: - Detail
 
+/// `.sx-split`: from 840 pt the summary (2fr, at least 300) sits beside the ingredients (3fr), 16 apart; below, one
+/// column. Each side is a `.sx-stack` (gap 12).
+struct RecipeSplit<Summary: View, Secondary: View>: View {
+    @ViewBuilder let summary: () -> Summary
+    @ViewBuilder let secondary: () -> Secondary
+
+    var body: some View {
+        WithViewport { viewport in
+            if viewport >= 760 {
+                HStack(alignment: .top, spacing: MfpSpace.s4) {
+                    VStack(alignment: .leading, spacing: MfpSpace.s3) { summary() }
+                        .frame(width: max(300, (min(viewport - 2 * MfpSpace.s6, 720) - MfpSpace.s4) * 2 / 5))
+                    VStack(alignment: .leading, spacing: MfpSpace.s3) { secondary() }
+                }
+            } else {
+                VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                    VStack(alignment: .leading, spacing: MfpSpace.s3) { summary() }
+                    VStack(alignment: .leading, spacing: MfpSpace.s3) { secondary() }
+                }
+            }
+        }
+    }
+}
+
 /// Receita (RF-ALI-RECEITA-002, -005, -006, -009; RF-ALI-RESTRICAO-005 C01).
 struct RecipeDetailView: View {
     @Bindable var model: RecipeDetailModel
@@ -175,7 +234,7 @@ struct RecipeDetailView: View {
         RecipesPage(title: c?.recipe.name ?? T.recipesTitle, onBack: onBack, onMore: c != nil ? { model.clearError(); model.sheet = true } : nil,
                     snackbar: snackbar) {
             switch model.state {
-            case .loading: RecipesLoading()
+            case .loading: RecipesLoading(shape: .item)
             case .failed(let e):
                 if e.code == "recipe-not-found" { MfpEmptyState(T.recipesNotFound, module: .alimentacao) }
                 else { RecipesLoadError { Task { await model.retry() } } }
@@ -232,25 +291,8 @@ struct RecipeDetailView: View {
         }
     }
 
-    /// `.sx-split`: from 840 pt the summary (2fr, at least 300) sits beside the ingredients (3fr), 16 apart; below, one
-    /// column. Each side is a `.sx-stack` (gap 12).
-    @ViewBuilder private func detail(_ c: RecipeDetailModel.Content) -> some View {
-        WithViewport { viewport in split(c, viewport: viewport) }
-    }
-
-    @ViewBuilder private func split(_ c: RecipeDetailModel.Content, viewport: CGFloat) -> some View {
-        if viewport >= 760 {
-            HStack(alignment: .top, spacing: MfpSpace.s4) {
-                VStack(alignment: .leading, spacing: MfpSpace.s3) { summary(c) }
-                    .frame(width: max(300, (min(viewport - 2 * MfpSpace.s6, 720) - MfpSpace.s4) * 2 / 5))
-                VStack(alignment: .leading, spacing: MfpSpace.s3) { secondary(c) }
-            }
-        } else {
-            VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                VStack(alignment: .leading, spacing: MfpSpace.s3) { summary(c) }
-                VStack(alignment: .leading, spacing: MfpSpace.s3) { secondary(c) }
-            }
-        }
+    private func detail(_ c: RecipeDetailModel.Content) -> some View {
+        RecipeSplit { summary(c) } secondary: { secondary(c) }
     }
 
     @ViewBuilder private func summary(_ c: RecipeDetailModel.Content) -> some View {
@@ -267,8 +309,9 @@ struct RecipeDetailView: View {
         let r = c.recipe
         Panel {
             PanelHeading(T.recipesIngredients)
+            if r.ingredients.contains(where: \.flexible) { Note(T.recipesFlexibleNote) }
             VStack(spacing: MfpSpace.s2) {
-                ForEach(r.ingredients) { i in IngredientRow(ingredient: i) { model.ingredient = i } }
+                ForEach(r.ingredients) { i in IngredientRow(ingredient: i, badge: true) { model.ingredient = i } }
             }
         }
         if let instructions = r.instructions, !instructions.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {

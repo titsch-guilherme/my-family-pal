@@ -28,6 +28,12 @@ describe('RF-ALI-ALIMENTO-004 Adicionar alimento do catálogo base ao catálogo 
     expect(h.store.records.size).toBe(0);
     const ok = await h.ok<{ foodId: string }>(PEOPLE.marina, 'AddFoodToFamilyCatalog', { familyId: FAMILY, baseFoodId: IOGURTE, defaultMeasure: { kind: 'serving', baseAmount: 200 } });
     expect(h.food(ok.foodId)).toMatchObject({ measures: [{ kind: 'serving', baseAmount: 200 }, {}, {}, {}] });
+    // The apps type an amount only when a measure is added to the food of the family (DEC-1955).
+    for (const baseAmount of [0, -5]) {
+      const refused = await h.send(PEOPLE.marina, 'AddFoodMeasure', { familyId: FAMILY, foodId: ok.foodId, measure: { kind: 'slice', baseAmount } });
+      expect([400, 422]).toContain(refused.status);
+    }
+    expect(h.food(ok.foodId)?.measures).toHaveLength(4);
   });
 
   it('[RF-ALI-ALIMENTO-004] nome do catálogo base acima de 80 caracteres: a cópia perde as partes do meio e pode ser salva', async () => {
@@ -47,6 +53,13 @@ describe('RF-ALI-ALIMENTO-004 Adicionar alimento do catálogo base ao catálogo 
     const pork = (cut: string) => `Carne suína, fresca, lombo, raquete (bisteca ou assado), com osso, ${cut}, crua`;
     expect(copyName(pork('só a parte magra'))).toBe('Carne suína, fresca, lombo, raquete (bisteca ou assado), só a parte magra, crua');
     expect(copyName(pork('carne e gordura'))).toBe('Carne suína, fresca, lombo, raquete (bisteca ou assado), carne e gordura, crua');
+    // The second part is the food when the first one is only its group.
+    expect(copyName('Bebidas, bebida de suco tipo ponche de frutas, concentrado congelado, preparada com água')).toBe(
+      'Bebidas, bebida de suco tipo ponche de frutas, preparada com água',
+    );
+    expect(copyName('Biscoitos salgados de água e sal (saltines), com pouco sal (inclui oyster, soda, para sopa)')).toBe(
+      'Biscoitos salgados de água e sal (saltines), com pouco sal',
+    );
   });
 
   it('dependente não altera o catálogo; item inexistente responde 404', async () => {

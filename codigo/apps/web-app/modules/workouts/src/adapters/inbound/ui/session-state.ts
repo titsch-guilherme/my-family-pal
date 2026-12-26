@@ -32,7 +32,9 @@ export function useSessionData() {
     (async () => {
       try {
         const household = await uc.getHousehold({ signal: controller.signal });
-        const member = household.members.find((m) => m.memberId === (memberParam ?? household.viewerMemberId)) ?? household.members.find((m) => m.memberId === household.viewerMemberId)!;
+        // Someone the family does not have is an error, never the viewer: the sets would go to the wrong person (DIV-2144).
+        const member = household.members.find((m) => m.memberId === (memberParam || household.viewerMemberId));
+        if (!member) throw new Error('member_not_found');
         const session = await uc.getActiveSession(member.memberId, { signal: controller.signal });
         if (alive) setState({ status: 'ready', data: { household, member, session } });
       } catch {
@@ -72,6 +74,8 @@ export function useSessionChanges(memberId: string, session: ActiveSession, setS
   const confirmed = useRef(session);
   const count = useRef(0);
   const failed = useRef(0);
+  /** A change the service refused is still on the screen, for the next one to bring. */
+  const unsent = useRef(false);
   const [sending, setSending] = useState(false);
   const show = (s: ActiveSession) => {
     latest.current = s;
@@ -86,9 +90,11 @@ export function useSessionChanges(memberId: string, session: ActiveSession, setS
       try {
         const saved = await save({ ...shown, revision: confirmed.current.revision });
         confirmed.current = saved;
+        unsent.current = false;
         if (!uc.hasEnded(shown)) show({ ...latest.current, revision: saved.revision });
       } catch {
         failed.current = n;
+        unsent.current = n !== count.current;
         if (uc.hasEnded(shown)) return;
         if (n === count.current) show(confirmed.current);
         snackbar({ text: t.common.loadError, tone: 'error' });
@@ -97,6 +103,11 @@ export function useSessionChanges(memberId: string, session: ActiveSession, setS
       }
     });
   };
+  /**
+   * A change of the device state alone (the clock of a set) does not go to the service, unless a change before it did not
+   * get there: then it goes as a draft and brings that one, or the screen would show as done a set the service never got.
+   */
+  const keep = (edit: (s: ActiveSession) => ActiveSession): Promise<void> => run(edit, (s) => (unsent.current ? uc.change(s) : uc.keep(s)));
   /** Waits for the changes made so far: false when another one came meanwhile or the last one did not get there. */
   const settled = async (): Promise<boolean> => {
     const n = count.current;
@@ -104,18 +115,18 @@ export function useSessionChanges(memberId: string, session: ActiveSession, setS
     await uc.inOrder(memberId, async () => undefined);
     return n === count.current && (failed.current === before || failed.current !== n);
   };
-  return { latest, show, run, settled, sending };
+  return { latest, show, run, keep, settled, sending };
 }
 
 /** The viewer leads the session of a dependent they are responsible for (RF-SAU-EXECUCAO-010). */
 export const leadsDependent = (household: Household, member: Member): boolean => member.kind === 'dependent' && member.memberId !== household.viewerMemberId;
 
-/** Renders again every second while `running`, for a clock read from the start time. */
-export function useTick(running: boolean): void {
+/** Renders again every second (or `everyMs`) while `running`, for a clock read from the start time. */
+export function useTick(running: boolean, everyMs = 1000): void {
   const [, tick] = useState(0);
   useEffect(() => {
     if (!running) return undefined;
-    const id = setInterval(() => tick((n) => n + 1), 1000);
+    const id = setInterval(() => tick((n) => n + 1), everyMs);
     return () => clearInterval(id);
-  }, [running]);
+  }, [running, everyMs]);
 }

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-MACRO-006
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro]
 afeta: [servico-alimentacao]
-atualizado: 2026-12-24
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-MACRO-006 — Adulto vê e edita a meta de outro adulto (sem delegação)
@@ -17,7 +17,7 @@ Requisito: [RF-ALI-MACRO-006](../../../../01-requisitos-funcionais/02-alimentaca
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | em implementação | pronta |
+| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)
 

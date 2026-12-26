@@ -33,10 +33,13 @@ export interface SignInOptions {
   /**
    * Asks for a fresh sign-in even with a live session (`prompt=login`), so the new token carries a new `auth_time`:
    * the reauthentication of destructive actions such as deleting the account (RN-IDF-AUTH-010, cr01 IDF-002).
+   * Coming back with another account is an error of the callback and does not switch the session (DIV-2141).
    */
   readonly reauthenticate?: boolean;
   /** Sign-in name typed before the redirect: the managed login opens with it filled in. */
   readonly loginHint?: string;
+  /** Registers a passkey in the managed login and comes back signed in, for who entered without one. */
+  readonly addPasskey?: boolean;
 }
 
 export interface SessionProvider {

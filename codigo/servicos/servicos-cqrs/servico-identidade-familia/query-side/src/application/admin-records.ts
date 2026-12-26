@@ -1,6 +1,7 @@
 import { NotFoundError } from '@mfp/service-kit/errors';
 import { inviteState, type BlockView, type FamilyView, type UserView } from '../domain/views.ts';
 import type { AccountDirectory } from '../ports/read-model.ts';
+import { isExportGone } from './admin-data-export.ts';
 import { earliest, lastAccess, statusOf } from './admin-search.ts';
 import type { Clock } from './queries.ts';
 
@@ -25,12 +26,13 @@ export const createAdminRecords = (directory: AccountDirectory, clock: Clock, de
     const [family, accesses] = await Promise.all([user.familyId ? directory.getFamily(user.familyId) : undefined, directory.listAccesses(userId)]);
     const member = family?.members.find((m) => m.memberId === user.memberId && m.status === 'active');
     const signedInSince = new Date(clock.now().getTime() - SESSION_DAYS * DAY_MS).toISOString();
+    const latest = [...accesses].sort((a, b) => b.lastUsedAt.localeCompare(a.lastUsedAt))[0];
     const units = user.preferences?.units?.value;
     return {
       userId,
       name: member?.displayName ?? user.displayName,
       email: user.email,
-      loginProvider: 'google' as const,
+      loginProviders: latest?.loginProviders ?? [],
       createdAt: user.createdAt ?? null,
       lastAccessAt: lastAccess(accesses).of([userId]),
       status: statusOf(user),
@@ -53,7 +55,9 @@ export const createAdminRecords = (directory: AccountDirectory, clock: Clock, de
           return device && lastUsedAt >= signedInSince && lastUsedAt > (user.sessionsEndedAt ?? '') ? [{ device, lastUsedAt }] : [];
         })
         .sort((a, b) => b.lastUsedAt.localeCompare(a.lastUsedAt)),
-      openPrivacyRequests: [],
+      openPrivacyRequests: (user.dataExports ?? [])
+        .filter(({ exportedAt }) => !isExportGone(exportedAt, clock.now()))
+        .map(({ number, receivedAt, dueAt, exportId }) => ({ number, receivedAt, ...(dueAt ? { dueAt } : {}), exportId })),
     };
   },
 

@@ -42,4 +42,16 @@ import ViewInspector
         }).tap()
         #expect(opened)
     }
+
+    @Test("[RF-SAU-EXERCICIO-002] C03 Como o tempo é contado (proposta, 2026-12-24)")
+    func howTimeIsCounted() async throws {
+        let w = await World()
+        for (name, counted) in [("Prancha", "Tempo com contagem regressiva"), ("Corrida", "Distância e tempo (cronômetro)")] {
+            let e = try #require(try await w.gateway.exercises().first { $0.names.pt == name }, "\(name)")
+            let model = ExerciseModel(exerciseId: e.id, useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+            await model.refresh()
+            let shown = try texts(ExerciseView(model: model, history: false, onBack: {}))
+            #expect(shown.contains(counted), "\(name): \(shown)")
+        }
+    }
 }

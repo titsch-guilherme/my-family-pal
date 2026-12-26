@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-CARDAPIO-009-servico-alimentacao
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-CARDAPIO-009
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 6bc08e725085bcfa
-atualizado: 2026-12-24
+base: 5d4e70b25f82b75c
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-CARDAPIO-009 · servico-alimentacao — Avisos quando não é possível atender as metas
@@ -51,7 +51,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 |---|---|
 | `RN-ALI-CARDAPIO-006` | O cardápio usa **apenas receitas elegíveis do catálogo da família** (`RN-ALI-RECEITA-007`) e os **alimentos com refeições marcadas pela família** (`RN-ALI-ALIMENTO-021`), cada um só nas refeições marcadas. Uma receita ou um alimento aparece no máximo 2 vezes por semana, salvo falta de opções. |
 | `RN-ALI-CARDAPIO-007` | **Melhor esforço:** o app busca a melhor cobertura possível. Se não alcança a faixa, o cardápio é gerado mesmo assim, com aviso por dia e membro. Nunca cria receitas nem inclui alimento fora do catálogo da família. Sem receitas elegíveis para um tipo de refeição, essa refeição fica vazia com aviso. Sem metas, usa porção padrão. |
-| `RN-ALI-CARDAPIO-015` | **Avisos dispensáveis e empilhados:** os avisos de atenção do cardápio (metas não atendidas, ninguém com meta, refeição vazia, poucas receitas para variar e poucas receitas compatíveis com as restrições, `RN-ALI-CARDAPIO-007` e `RN-ALI-RESTRICAO-004`) podem ser **dispensados** por qualquer membro que os vê. A dispensa vale **só para quem dispensou**, em todos os aparelhos dele, e para aquele aviso daquele cardápio. O aviso dispensado **volta** quando o cardápio da semana muda (gerar de novo, ajustar uma refeição, replicar uma refeição ou aprovar) e o aviso continua valendo. Com **dois ou mais avisos**, a tela mostra um só, recolhido, com "Mais N avisos"; tocar abre a lista, e "Mostrar menos" recolhe; a tela abre sempre recolhida. Ordem: ninguém com meta, refeição vazia, meta não atendida (por dia e membro), poucas receitas compatíveis com as restrições, poucas receitas para variar. O aviso de informação "Rascunho" fica fora da pilha e não se dispensa. |
+| `RN-ALI-CARDAPIO-015` | **Avisos dispensáveis e empilhados:** os avisos de atenção do cardápio (metas não atendidas, ninguém com meta, meta de um membro mudada depois de gerar, refeição vazia, poucas receitas para variar e poucas receitas compatíveis com as restrições, `RN-ALI-CARDAPIO-007` e `RN-ALI-RESTRICAO-004`) podem ser **dispensados** por qualquer membro que os vê. A dispensa vale **só para quem dispensou**, em todos os aparelhos dele, e para aquele aviso daquele cardápio. O aviso dispensado **volta** quando o cardápio da semana muda (gerar de novo, ajustar uma refeição, replicar uma refeição ou aprovar) e o aviso continua valendo. Com **dois ou mais avisos**, a tela mostra um só, recolhido, com "Mais N avisos"; tocar abre a lista, e "Mostrar menos" recolhe; a tela abre sempre recolhida. Ordem: ninguém com meta, meta de um membro mudada, refeição vazia, meta não atendida (por dia e membro), poucas receitas compatíveis com as restrições, poucas receitas para variar. O aviso de informação "Rascunho" fica fora da pilha e não se dispensa. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/regras-de-negocio/README.md).
 
@@ -94,8 +94,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Vários avisos viram um` | `79a140c403ec9115` |
 | RN | `RN-ALI-CARDAPIO-006` | `fc5c4e68ab7c5f37` |
 | RN | `RN-ALI-CARDAPIO-007` | `1151cfc2273bfcf4` |
-| RN | `RN-ALI-CARDAPIO-015` | `89907886666a49be` |
-| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `ef9f23e8cffd8809` |
+| RN | `RN-ALI-CARDAPIO-015` | `d8d1ff15961c40cc` |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `3a8813e230071cd8` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -113,3 +113,7 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-14 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (ba89d172→3b1200bd) |
 | 2026-12-22 | base alterada | Cenário `Dispensar um aviso` (novo); Cenário `O aviso dispensado volta quando o cardápio muda` (novo); Cenário `Vários avisos viram um` (novo); RF `RF-ALI-CARDAPIO-009` (1cccc628→93019fbe); RN `RN-ALI-CARDAPIO-006` (d6389a60→fc5c4e68); RN `RN-ALI-CARDAPIO-015` (novo) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (3b1200bd→ef9f23e8) |
+| 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` (ef9f23e8→3a8813e2) |
+| 2026-12-25 | status a atualizar → implementada |  |
+| 2026-12-26 | base alterada; status implementada → a atualizar | RN `RN-ALI-CARDAPIO-015` (89907886→d8d1ff15) |
+| 2026-12-26 | status a atualizar → implementada |  |

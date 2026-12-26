@@ -10,10 +10,11 @@ import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'reac
 import { useLibraryUseCases, useProtoState, useProtoTyped } from '../../../di/workouts-dependencies.tsx';
 import { EQUIPMENT_FILTERS, MUSCLE_FILTERS, equipmentOfFilter, matchesFilters, musclesOfFilter, sharedPrimaryMuscles, type EquipmentFilterId, type MuscleFilterId } from '../../../domain/exercises.ts';
 import { swapExercise, workoutInput } from '../../../domain/plan.ts';
-import { EQUIPMENT, MUSCLES, type DoneSet, type Equipment, type Exercise, type ExerciseHistoryItem, type ExerciseSummary, type LogType, type Muscle, type PersonalRecord, type RecordKind } from '../../../domain/workouts.ts';
+import { EQUIPMENT, MUSCLES, compareInstants, timerModeOf, type DoneSet, type Equipment, type Exercise, type ExerciseHistoryItem, type ExerciseSummary, type Muscle, type PersonalRecord, type RecordKind } from '../../../domain/workouts.ts';
 import { CREATED_RETRIES, CREATED_RETRY_MS, DumbbellIcon, ExerciseArt, FiltersIcon, LoadState, PlusIcon, SearchIcon, TrashIcon, EditIcon, keys, memberParam, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
 import { ExerciseVideoCard } from './ExerciseVideoCard.tsx';
 import { doneSets, dot, equipment, exerciseMeta, kg, list, logType, longDate, lowerFirst, muscle, num, setsLine, shortDate } from './library-format.ts';
+import { forgetNewExerciseDraft, keepNewExerciseDraft, loadNewExerciseDraft } from './new-exercise-draft.ts';
 import { muscleMapLabels } from './plan-sheets.tsx';
 import { loadUnitLabel, useLoadUnit } from './load-unit.ts';
 import { t } from './texts.ts';
@@ -76,9 +77,11 @@ export function LibraryPage() {
   const uc = useLibraryUseCases();
   const proto = useProtoState();
   const household = useHousehold();
-  const member = useMember(household.data);
+  const [member, familyRead] = useMember(household);
   const [params, setParams] = useSearchParams();
   const latestParams = useRef(params);
+  // Back in the library, the exercise that was being created is over (saved or given up).
+  useEffect(() => forgetNewExerciseDraft(), []);
   useEffect(() => {
     latestParams.current = params;
   }, [params]);
@@ -121,7 +124,7 @@ export function LibraryPage() {
     [search.data, muscleFilter, equipFilter, ctx.swap, workout.data],
   );
   const browsing = !text && muscleFilter === 'all' && !equipFilter && !ctx.swap;
-  const recent = browsing ? [...filtered].filter((e) => e.lastUsedAt).sort((a, b) => b.lastUsedAt!.localeCompare(a.lastUsedAt!)).slice(0, RECENT_COUNT) : [];
+  const recent = browsing ? [...filtered].filter((e) => e.lastUsedAt).sort((a, b) => compareInstants(b.lastUsedAt!, a.lastUsedAt!)).slice(0, RECENT_COUNT) : [];
   // Swapping without a search shows the suggestions: the exercises sharing a primary muscle, in the order of
   // RN-SAU-TREINO-014 (the search already sorts them), at most five.
   const suggestions = ctx.swap && !text && source.data ? filtered.filter((e) => sharedPrimaryMuscles(e, source.data) > 0).slice(0, RECENT_COUNT) : null;
@@ -131,7 +134,7 @@ export function LibraryPage() {
   const listed = recent.length ? recent : (suggestions ?? filtered);
   const shown = ctx.add && !ctx.swap ? [...chosen, ...listed.filter((e) => !picked.includes(e.exerciseId))] : listed;
 
-  if (!household.data || !member) return <LoadState of={[household]} />;
+  if (!household.data || !member) return <LoadState of={[familyRead]} />;
   const hh = household.data;
   const keep = memberParam(hh, member);
   const setParam = (k: string, v: string | null) => {
@@ -361,7 +364,18 @@ const muscleFilterName = (id: MuscleFilterId): string =>
 
 const FORM_MUSCLES: ReadonlyArray<Muscle> = ['glutes', 'quadriceps', 'hamstrings', 'calves'];
 const FORM_EQUIPMENT: ReadonlyArray<Equipment> = ['other', 'dumbbell_pair', 'dumbbell_single', 'barbell', 'machine', 'bodyweight', 'cable', 'kettlebell', 'band'];
-const FORM_LOG: ReadonlyArray<LogType> = ['weight_reps', 'reps', 'duration', 'distance_duration'];
+/** "Como registrar": the log type and, by time, how it is counted (RN-SAU-EXERCICIO-010). */
+type LogChoice = Pick<ExerciseSummary, 'logType' | 'timerMode'>;
+const FORM_LOG: Readonly<Record<string, LogChoice>> = {
+  weight_reps: { logType: 'weight_reps' },
+  reps: { logType: 'reps' },
+  countdown: { logType: 'duration', timerMode: 'countdown' },
+  stopwatch: { logType: 'duration', timerMode: 'stopwatch' },
+  distance_duration: { logType: 'distance_duration', timerMode: 'stopwatch' },
+};
+const logChoiceOf = (e: LogChoice): string => (e.logType === 'duration' ? timerModeOf(e)! : e.logType);
+/** What the choice means, under the field (the times only). */
+const logHint = (choice: string | null): string | null => (choice === 'countdown' ? t.exercises.logTypeCountdownHint : choice === 'stopwatch' ? t.exercises.logTypeStopwatchHint : null);
 
 /** Novo exercício da família (RF-SAU-EXERCICIO-003), editar e excluir (-004), duplicar um exercício base (-004 C03). */
 export function ExerciseCreatePage() {
@@ -370,20 +384,23 @@ export function ExerciseCreatePage() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const household = useHousehold();
-  const member = useMember(household.data);
+  const [member, familyRead] = useMember(household);
   const ctx = useContext_();
   const editId = params.get('edit');
   const fromId = params.get('from');
   const baseId = editId ?? fromId;
   const base = useQuery({ queryKey: keys.exercise(baseId ?? ''), queryFn: ({ signal }) => uc.getExercise(baseId!, { signal }), enabled: !!baseId });
   const inUse = useQuery({ queryKey: [...keys.exercise(editId ?? ''), 'uses'], queryFn: ({ signal }) => uc.countWorkoutsUsing(editId!, { signal }), enabled: !!editId });
-  const [name, setName] = useState(params.get('exercise') ?? (proto === 'criar' ? 'Subida no caixote com mochila' : ''));
-  const [primary, setPrimary] = useState<Muscle[]>(proto === 'criar' ? ['glutes', 'quadriceps'] : []);
+  const [name, setName] = useState(params.get('exercise') ?? (proto === 'criar' ? 'Subida no caixote com mochila' : proto === 'criarTempo' ? 'Cadeirinha na parede' : ''));
+  const [primary, setPrimary] = useState<Muscle[]>(proto === 'criar' || proto === 'criarTempo' ? ['glutes', 'quadriceps'] : []);
   const [equip, setEquip] = useState<Equipment>('other');
-  const [log, setLog] = useState<LogType | null>(proto === 'criar' ? 'weight_reps' : null);
+  const [log, setLog] = useState<string | null>(proto === 'criar' ? 'weight_reps' : proto === 'criarTempo' ? 'countdown' : null);
   const [more, setMore] = useState(false);
   const [errors, setErrors] = useState<{ name?: boolean; log?: boolean }>({});
   const [confirm, setConfirm] = useState(false);
+  /** Waiting for the count to open the confirmation: how many of its reads had failed at the tap, or null. */
+  const [asked, setAsked] = useState<number | null>(null);
+  const snackbar = useSnackbar();
   const [loaded, setLoaded] = useState(false);
   const create = useCommand(uc.createExercise);
   const update = useCommand(uc.updateExercise);
@@ -396,25 +413,61 @@ export function ExerciseCreatePage() {
       setName(base.data.name);
       setPrimary([...base.data.primaryMuscles]);
       setEquip(base.data.equipment);
-      setLog(base.data.logType);
+      setLog(logChoiceOf(base.data));
     }
   }, [base.data, loaded]);
 
-  if (!household.data || !member) return <LoadState of={[household]} />;
+  // The draft of whoever is creating it: read once, over the exercise it started from, and kept from then on.
+  const draftOf = editId || proto || (fromId && !loaded) ? null : (household.data?.viewerMemberId ?? null);
+  const [draftRead, setDraftRead] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
+  useEffect(() => {
+    if (!draftOf || saved) return;
+    if (draftRead === draftOf) return keepNewExerciseDraft(draftOf, fromId, { name, primary, equipment: equip, log });
+    const kept = loadNewExerciseDraft(draftOf, fromId);
+    if (kept) {
+      setName(kept.name);
+      setPrimary([...kept.primary]);
+      setEquip(kept.equipment);
+      setLog(kept.log);
+    }
+    setDraftRead(draftOf);
+  }, [draftOf, draftRead, saved, fromId, name, primary, equip, log]);
+
+  // The confirmation waits for the count of workouts that use it: it must not say "em nenhum treino" from an old count.
+  // The tap is kept meanwhile, because the count is read again several times after a command (`settle`, DIV-2016).
+  // Without a count there is no confirmation: "em nenhum treino" would be a guess (DIV-2018).
+  const { isFetching: counting, isPaused: offline, isError: countFailed, errorUpdateCount: failures } = inUse;
+  useEffect(() => {
+    if (asked === null || counting) return;
+    // The new read, asked for at the tap, has not started yet.
+    if (countFailed && !offline && failures === asked) return;
+    setAsked(null);
+    if (countFailed || offline) snackbar({ text: t.common.loadError, tone: 'error' });
+    else setConfirm(true);
+  }, [asked, counting, offline, countFailed, failures, snackbar]);
+  const askDelete = () => {
+    setAsked(countFailed ? failures : -1);
+    if (countFailed) void inUse.refetch();
+  };
+
+  if (!household.data || !member) return <LoadState of={[familyRead]} />;
   const keep = memberParam(household.data, member);
   const muscles = more ? MUSCLES.filter((m) => m !== 'full_body') : [...new Set([...FORM_MUSCLES, ...primary])];
   const submit = async () => {
     const bad = { name: name.trim().length < 1 || name.trim().length > 80, log: !log };
     setErrors(bad);
     if (bad.name || bad.log || !log) return;
-    const input = { name: name.trim(), primaryMuscles: primary, secondaryMuscles: editId ? (base.data?.secondaryMuscles ?? []) : fromId ? (base.data?.secondaryMuscles ?? []) : [], equipment: equip, logType: log, ...(fromId ? { duplicatedFrom: fromId } : {}) };
+    const input = { name: name.trim(), primaryMuscles: primary, secondaryMuscles: editId ? (base.data?.secondaryMuscles ?? []) : fromId ? (base.data?.secondaryMuscles ?? []) : [], equipment: equip, ...FORM_LOG[log]!, ...(fromId ? { duplicatedFrom: fromId } : {}) };
     if (editId) {
       await update.mutateAsync([editId, input]);
       navigate(withParams(`${LIB}/${editId}`, { ...keep, ...contextParams(ctx) }));
       return;
     }
     const { exerciseId } = await create.mutateAsync([input]);
-    const summary: ExerciseSummary = { exerciseId, origin: 'family', name: input.name, primaryMuscles: primary, equipment: equip, logType: log };
+    setSaved(true);
+    forgetNewExerciseDraft();
+    const summary: ExerciseSummary = { exerciseId, origin: 'family', name: input.name, primaryMuscles: primary, equipment: equip, ...FORM_LOG[log]! };
     if (ctx.add === 'new') navigate(withParams(`${ROOT}/new`, { ...keep, ex: [...ctx.ex, exerciseId].join(','), name: ctx.name, place: ctx.place, plan: ctx.plan }));
     else if (ctx.add) {
       await add.mutateAsync([ctx.add, [summary]]);
@@ -422,6 +475,7 @@ export function ExerciseCreatePage() {
     } else navigate(withParams(`${LIB}/${exerciseId}`, keep), { state: { created: true } });
   };
   const uses = inUse.data ?? 0;
+  const hint = logHint(log);
   return (
     <Screen className="tp-screen"
       form
@@ -475,15 +529,20 @@ export function ExerciseCreatePage() {
           <label className="mfp-field__label" htmlFor="ex-log">
             {t.exercises.howToLog}
           </label>
-          {/* A choice field with the four log types (r11); empty until the person picks one. */}
-          <select className="mfp-field__input bl-select" id="ex-log" value={log ?? ''} aria-invalid={errors.log ? true : undefined} onChange={(e) => setLog((e.target.value || null) as LogType | null)}>
+          {/* A choice field with the log types (r11) and, by time, the two modes (r35); empty until the person picks one. */}
+          <select className="mfp-field__input bl-select" id="ex-log" value={log ?? ''} aria-invalid={errors.log ? true : undefined} aria-describedby={hint ? 'ex-log-hint' : undefined} onChange={(e) => setLog(e.target.value || null)}>
             {log ? null : <option value="" disabled />}
-            {FORM_LOG.map((l) => (
-              <option key={l} value={l}>
-                {logType(l)}
+            {Object.entries(FORM_LOG).map(([id, choice]) => (
+              <option key={id} value={id}>
+                {logType(choice)}
               </option>
             ))}
           </select>
+          {hint ? (
+            <p className="mfp-field__help" id="ex-log-hint">
+              {hint}
+            </p>
+          ) : null}
           {errors.log ? (
             <p className="mfp-field__error" role="alert" style={{ display: 'flex', margin: '6px 0 0' }}>
               {t.exercises.logTypeRequired}
@@ -494,8 +553,7 @@ export function ExerciseCreatePage() {
           {t.exercises.createHelp}
         </p>
         {editId ? (
-          // Waits for the count of workouts that use it: the confirmation must not say "em nenhum treino" from an old count.
-          <button type="button" className="mfp-button mfp-button--text tp-danger" disabled={inUse.isFetching} onClick={() => setConfirm(true)}>
+          <button type="button" className="mfp-button mfp-button--text tp-danger" aria-busy={asked !== null || undefined} onClick={askDelete}>
             <TrashIcon />
             {t.common.delete}
           </button>
@@ -551,7 +609,7 @@ export function ExerciseDetailPage() {
   const uc = useLibraryUseCases();
   const { exerciseId = '' } = useParams();
   const household = useHousehold();
-  const member = useMember(household.data);
+  const [member, familyRead] = useMember(household);
   const ctx = useContext_();
   const navigate = useNavigate();
   // Arriving from "Salvar" of a new exercise: the read model may not have it yet, so "not found" is asked again for a
@@ -566,7 +624,7 @@ export function ExerciseDetailPage() {
   });
   const history = useQuery({ queryKey: keys.history(member?.memberId ?? '', exerciseId), queryFn: ({ signal }) => uc.exerciseHistory(member!.memberId, exerciseId, { signal }), enabled: !!member });
   const add = useCommand(uc.addExercises);
-  if (!household.data || !member || !exercise.data) return <LoadState of={[household, exercise]} />;
+  if (!household.data || !member || !exercise.data) return <LoadState of={[familyRead, exercise]} />;
   const keep = memberParam(household.data, member);
   const x: Exercise = exercise.data;
   const last = history.data?.last ?? null;
@@ -621,7 +679,7 @@ export function ExerciseDetailPage() {
             <dt>{t.exercises.equipment}</dt>
             <dd>{x.equipment === 'dumbbell_pair' ? t.exercises.equipmentPerDumbbell(equipment(x.equipment)) : equipment(x.equipment)}</dd>
             <dt>{t.exercises.logType}</dt>
-            <dd>{logType(x.logType)}</dd>
+            <dd>{logType(x)}</dd>
             <dt>{t.exercises.origin}</dt>
             <dd>{family ? t.exercises.originFamily : t.exercises.originLibrary}</dd>
           </dl>
@@ -696,10 +754,10 @@ export function ExerciseHistoryPage() {
   const uc = useLibraryUseCases();
   const { exerciseId = '' } = useParams();
   const household = useHousehold();
-  const member = useMember(household.data);
+  const [member, familyRead] = useMember(household);
   const [metric, setMetric] = useState<Metric>('1rm');
   const data = useQuery({ queryKey: keys.history(member?.memberId ?? '', exerciseId), queryFn: ({ signal }) => uc.exerciseHistory(member!.memberId, exerciseId, { signal }), enabled: !!member });
-  if (!household.data || !member || !data.data) return <LoadState of={[household, data]} />;
+  if (!household.data || !member || !data.data) return <LoadState of={[familyRead, data]} />;
   const hh = household.data;
   const keep = memberParam(hh, member);
   const { exercise, history, records } = data.data;
@@ -788,7 +846,7 @@ function RecordCard(props: { readonly record: PersonalRecord; readonly pair: boo
 /** Line of the metric per session, oldest first; the record session is marked (prototype `bl-chart`). */
 function HistoryChart(props: { readonly history: ReadonlyArray<ExerciseHistoryItem>; readonly metric: Metric; readonly recordSession: string | null }) {
   const points = [...props.history]
-    .sort((a, b) => a.performedAt.localeCompare(b.performedAt))
+    .sort((a, b) => compareInstants(a.performedAt, b.performedAt))
     .map((h) => ({ h, v: metricValue(h, props.metric) }))
     .filter((p): p is { h: ExerciseHistoryItem; v: number } => p.v !== null);
   if (!points.length) return null;

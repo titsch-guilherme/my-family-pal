@@ -3,12 +3,16 @@
 import { uiLocale } from '@mfp/web-navigation';
 import { groupsOfMeals, type MealGroup, type Meal, type Measure, type RecipeIngredient } from '../../../domain/recipe.ts';
 import { ALLERGENS, MEASURE_KINDS, NUTRIENTS, RESTRICTIONS, UNIVERSAL_MEASURES } from '../../../domain/reference-names.generated.ts';
+import { pluralOf, takesPlural } from './measure-plural.ts';
 import { t } from './texts.ts';
 import { foodSystem, foodUnitLabel, plainMeasureBase, plainMeasureName, shownAmount } from './food-units.ts';
 
 const lang = () => uiLocale();
 
 export const num = (value: number, digits = 1) => new Intl.NumberFormat(lang(), { maximumFractionDigits: digits }).format(value);
+
+/** A quantity as its field shows it: as `num`, without the thousands separator, which the field would read back as a decimal ("1.250" as 1,25). */
+export const fieldQuantity = (value: number) => new Intl.NumberFormat(lang(), { maximumFractionDigits: 2, useGrouping: false }).format(value);
 export const kcal = (value: number) => num(value, 0);
 /** Whole grams from 1 g, one decimal below ("25 g", "0,3 g"). */
 export const grams = (value: number) => num(value, Math.abs(value) < 1 && value !== 0 ? 1 : 0);
@@ -35,21 +39,18 @@ export function prepText(minutes: number): string {
   return m === 0 ? t.recipes.hours(String(h)) : t.recipes.hoursMinutes(String(h), String(m));
 }
 
-const plural = (name: string) => (/[aeiouáéíóú]$/i.test(name) ? `${name}s` : /[rsz]$/i.test(name) ? `${name}es` : name);
-
 /** Name of a measure in a line: "g", "mL", "xícara", "colheres de sopa"; universal ones by their catalog name. */
 export function measureLabel(measureName: string | undefined, quantity: number): string {
   if (!measureName) return '';
-  const many = quantity >= 2;
+  // The language decides where the plural starts: 2 in pt-BR, anything but 1 in en-US (DIV-215).
+  const many = new Intl.PluralRules(lang()).select(quantity) !== 'one';
   const universal = UNIVERSAL_MEASURES.find((m) => m.id === measureName);
   const plain = plainMeasureBase(universal?.id);
   if (plain) return foodUnitLabel(plain);
   const kind = MEASURE_KINDS.find((k) => k.id === measureName);
   const name = universal ? lower(universal[lang()]) : kind ? lower(kind[lang()]) : measureName;
-  if (!many) return name;
-  // "colher de sopa" -> "colheres de sopa": the first word takes the plural.
-  const [first = '', ...rest] = name.split(' ');
-  return [plural(first), ...rest].join(' ');
+  const known = [...UNIVERSAL_MEASURES, ...MEASURE_KINDS].some((m) => lower(m[lang()]) === lower(name));
+  return many && (known || takesPlural(name, lang())) ? pluralOf(name, lang()) : name;
 }
 
 /** A food amount kept in g or mL, in the unit of the preferences: "185 g", or "6,5 oz" in US (RN-ALI-ALIMENTO-011). */

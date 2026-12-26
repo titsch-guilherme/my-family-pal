@@ -1,8 +1,14 @@
-import type { Equipment, LogType, MuscleGroup } from './catalogs.ts';
+import type { Equipment, LogType, MuscleGroup, TimerMode } from './catalogs.ts';
 
 // Write model of servico-saude (03-arquitetura/01-sistema/04-dados). Each document is its own consistency unit
 // (optimistic `version`); a command commits all the documents it changed, the outbox and the idempotency record in
 // one transaction. Values are stored in SI (kg, cm, mm, %, m, s; PQ-147). Health data: never in events or logs.
+
+/** Whether an operator blocked an account or a family (RN-BKO-ACAO-003), with a delivery guard of its own. */
+export interface AccessState {
+  readonly blocked: boolean;
+  readonly updatedAt: string;
+}
 
 /** Member of the family as this service knows it: projection of the identity events (servico-identidade-familia). */
 export interface DirectoryMember {
@@ -15,11 +21,14 @@ export interface DirectoryMember {
   readonly status: 'active' | 'pending' | 'removed';
   /** Time of the last identity event applied to this member (out of order delivery guard). */
   readonly updatedAt: string;
+  /** State of the linked account. */
+  readonly access?: AccessState | undefined;
 }
 
 export interface FamilyDirectory {
   readonly familyId: string;
   readonly members: ReadonlyArray<DirectoryMember>;
+  readonly access?: AccessState | undefined;
 }
 
 export type DocKind = 'EXERCISE' | 'WORKOUT' | 'PLAN' | 'SESSION' | 'GOAL' | 'ENTRY' | 'ASSESSMENT' | 'PROFILE' | 'TRAININGDEFAULTS' | 'PLANLOG' | 'ACTIVE' | 'VIDEO';
@@ -40,6 +49,8 @@ export interface CustomExercise extends DocBase<'EXERCISE'> {
   readonly secondaryMuscles: ReadonlyArray<MuscleGroup>;
   readonly equipment: Equipment;
   readonly logType: LogType;
+  /** How its time is counted; absent in the ones not done by time and in the ones saved before the mode existed. */
+  readonly timerMode?: TimerMode;
   readonly duplicatedFrom: string | null;
   /** Member who created it (a dependent edits and deletes only his own). */
   readonly createdBy: string;
@@ -170,6 +181,8 @@ export interface SessionExercise {
   readonly supersetGroup: number | null;
   readonly note?: string;
   readonly skipped?: boolean;
+  /** Exercise of the workout this one was done in place of today; null when it was added today; absent when the client did not say (DIV-166). */
+  readonly replacesExerciseId?: string | null;
 }
 
 /**

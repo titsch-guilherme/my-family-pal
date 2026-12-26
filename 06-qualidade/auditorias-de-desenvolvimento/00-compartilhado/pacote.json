@@ -4,11 +4,11 @@
   "sha": "0d8c8a972",
   "itens": {
     "TELA:DadosEConexao": "025b2951c1eb445e",
-    "TELA:NavegacaoPrincipal": "ac513d4c61af2479",
+    "TELA:NavegacaoPrincipal": "0c1053d92ff36da2",
     "TELA:TecladoEFolhas": "5d77bc65d6cc0df2",
     "TEXTO:common.back": "9e6fd4d0027fdbd6",
     "TEXTO:common.cancel": "79493de11dd68b32",
-    "TEXTO:common.close": "8a9606ddd30d406b",
+    "TEXTO:common.close": "4351bdcbe2a974a9",
     "TEXTO:common.retry": "d025101e9a5c78a6",
     "TEXTO:common.save": "36f35733c7be3fb9",
     "TEXTO:intro.continue": "78305fe020893059",
@@ -120,7 +120,7 @@
     "TEXTO:sheet.keepEditing": "309340dcb7c1174f",
     "TEXTO:shell.checkingSession": "d4c15815cb6a01a3",
     "TEXTO:shell.finishingSignIn": "87c58a094c980939",
-    "TEXTO:shell.loadingModule": "4e91a129f666f92c",
+    "TEXTO:shell.loadingModule": "5cfd9c4817bc2e73",
     "TEXTO:shell.mainNavigation": "aaa631a5225707d4",
     "TEXTO:shell.moduleUnavailable": "d363525598ca421c",
     "TEXTO:shell.moduleUnavailableBody": "46af73c0d0faedb4",
@@ -323,6 +323,96 @@
       "para": "4e91a129f666f92c"
     },
     {
+      "item": "TEXTO:shell.loadingModule",
+      "classe": "mecanica",
+      "ref": "DIV-1601",
+      "em": "2026-12-24T12:54:21",
+      "sha": "e48e9b845",
+      "de": "54b9922dcbb00295",
+      "para": "1ff1ee0d5b8539b3"
+    },
+    {
+      "item": "TEXTO:shell.loadingModule",
+      "classe": "mecanica",
+      "ref": "DIV-1602",
+      "em": "2026-12-24T13:02:20",
+      "sha": "82f77d2ea",
+      "de": "54b9922dcbb00295",
+      "para": "594410d15a44acd5"
+    },
+    {
+      "item": "TEXTO:shell.loadingModule",
+      "classe": "mecanica",
+      "ref": "DIV-1602",
+      "em": "2026-12-24T17:25:06",
+      "sha": "0f3b93cab",
+      "de": "594410d15a44acd5",
+      "para": "071e0c60b326f382"
+    },
+    {
+      "item": "TEXTO:common.back",
+      "classe": "mecanica",
+      "ref": "DIV-1603",
+      "em": "2026-12-24T17:49:06",
+      "sha": "1a15c7a09",
+      "de": "732229cf95500718",
+      "para": "9e6fd4d0027fdbd6"
+    },
+    {
+      "item": "TEXTO:common.cancel",
+      "classe": "mecanica",
+      "ref": "DIV-1603",
+      "em": "2026-12-24T17:49:10",
+      "sha": "1a15c7a09",
+      "de": "7caab2e9843c91ec",
+      "para": "79493de11dd68b32"
+    },
+    {
+      "item": "TEXTO:common.close",
+      "classe": "mecanica",
+      "ref": "DIV-1603",
+      "em": "2026-12-24T17:49:14",
+      "sha": "1a15c7a09",
+      "de": "cbaa13b245368cbc",
+      "para": "8a9606ddd30d406b"
+    },
+    {
+      "item": "TEXTO:common.retry",
+      "classe": "mecanica",
+      "ref": "DIV-1603",
+      "em": "2026-12-24T17:49:18",
+      "sha": "1a15c7a09",
+      "de": "3fce05e8f10c4ce2",
+      "para": "d025101e9a5c78a6"
+    },
+    {
+      "item": "TEXTO:common.save",
+      "classe": "mecanica",
+      "ref": "DIV-1603",
+      "em": "2026-12-24T17:49:21",
+      "sha": "1a15c7a09",
+      "de": "e090a89e44fcd88c",
+      "para": "36f35733c7be3fb9"
+    },
+    {
+      "item": "TEXTO:tasks.title",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T17:49:25",
+      "sha": "1a15c7a09",
+      "de": "",
+      "para": "420346181c0abc8d"
+    },
+    {
+      "item": "TEXTO:calendar.title",
+      "classe": "decisao",
+      "ref": "DEC-1254",
+      "em": "2026-12-24T17:49:29",
+      "sha": "1a15c7a09",
+      "de": "",
+      "para": "c446af2d885015ff"
+    },
+    {
       "item": "TEXTO:nav.workoutsSection",
       "classe": "mecanica",
       "ref": "DIV-1249",
@@ -465,6 +555,33 @@
       "sha": "3724bf180",
       "de": "",
       "para": "f42911ad87fc5f05"
+    },
+    {
+      "item": "TEXTO:common.close",
+      "classe": "mecanica",
+      "ref": "DIV-1550",
+      "em": "2026-12-24T22:04:53",
+      "sha": "838a519543",
+      "de": "8a9606ddd30d406b",
+      "para": "4351bdcbe2a974a9"
+    },
+    {
+      "item": "TEXTO:shell.loadingModule",
+      "classe": "mecanica",
+      "ref": "DIV-1601",
+      "em": "2026-12-25T09:16:33",
+      "sha": "8c463ea81",
+      "de": "071e0c60b326f382",
+      "para": "5cfd9c4817bc2e73"
+    },
+    {
+      "item": "TELA:NavegacaoPrincipal",
+      "classe": "mecanica",
+      "ref": "DIV-524",
+      "em": "2026-12-26T03:18:10",
+      "sha": "a7fc5fe9c7",
+      "de": "ac513d4c61af2479",
+      "para": "0c1053d92ff36da2"
     }
   ]
 }

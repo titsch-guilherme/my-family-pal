@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-CARDAPIO-003-servico-alimentacao
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-CARDAPIO-003
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: ca3df4a997540774
-atualizado: 2026-12-24
+base: e9fc4b8aed09ed9c
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-CARDAPIO-003 · servico-alimentacao — Ver a cobertura das metas por membro e por dia
@@ -28,7 +28,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-alimentacao nutrition` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
-| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: ALI-P-03, ALI-P-17 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: ALI-P-03, ALI-P-17, ALI-P-57 |
 
 **Pronta**, depois de tratar os avisos ⚠️ acima.
 
@@ -49,7 +49,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-ALI-CARDAPIO-005` | **Cobertura** de um macro, para um membro e um dia = soma, nas refeições do dia, de (porções do membro × macro por porção da receita) ÷ alvo diário do macro × 100. Considera só os macros definidos na meta. O macro é "atendido" quando a cobertura está entre **90% e 110%** (parâmetro do produto). Cobertura da semana: média dos dias. |
+| `RN-ALI-CARDAPIO-005` | **Cobertura** de um macro, para um membro e um dia = soma, nas refeições do dia, de (porções do membro × macro por porção da receita) ÷ alvo diário do macro × 100. Considera só os macros definidos na meta. O macro é "atendido" quando a cobertura está entre **90% e 110%** (parâmetro do produto). A tela marca com ✓ cada macro atendido e mostra o selo **"Meta atendida"** ao membro só quando as calorias e todos os macros da meta dele estão nessa faixa. Cobertura da semana: média dos dias. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/regras-de-negocio/README.md).
 
@@ -84,8 +84,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Cobertura do dia` | `77b73924cb785f05` |
 | Cenário | `Membro sem meta` | `6da7fffac44b7398` |
 | Cenário | `Valores da meta não aparecem` | `67daacfb8fbbe91f` |
-| RN | `RN-ALI-CARDAPIO-005` | `bac8c6405d7a7500` |
-| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `02a8cf1e7fd041b5` |
+| RN | `RN-ALI-CARDAPIO-005` | `036bbe3eb0ab8045` |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `d973f4eabe4f64a3` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -105,3 +105,7 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-23 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (f039e7e4→5f0b5fcb) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (f039e7e4→8648b815) |
 | 2026-12-24 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (8648b815→02a8cf1e) |
+| 2026-12-25 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (02a8cf1e→cf00d232) |
+| 2026-12-25 | status a atualizar → implementada |  |
+| 2026-12-26 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (cf00d232→d973f4ea); RN `RN-ALI-CARDAPIO-005` (bac8c640→036bbe3e) |
+| 2026-12-26 | status a atualizar → implementada |  |

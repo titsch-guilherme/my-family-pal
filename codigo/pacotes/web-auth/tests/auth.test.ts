@@ -68,6 +68,13 @@ describe('PKCE', () => {
     expect(authorize.searchParams.get('prompt')).toBe('login');
     expect(authorize.searchParams.get('identity_provider')).toBe('Google');
   });
+
+  it('[RF-BKO-ACESSO-002] C01 opens the page that registers a passkey, which comes back like a sign-in', () => {
+    const params = { authority: 'https://operators.example.com', clientId: 'dashboard', redirectUri: 'https://admin.example.com/auth/callback', scopes: ['openid'], state: 's', codeChallenge: 'c' };
+    const url = new URL(buildAuthorizeUrl({ ...params, addPasskey: true }));
+    expect(url.pathname).toBe('/passkeys/add');
+    expect(url.search).toBe(new URL(buildAuthorizeUrl(params)).search);
+  });
 });
 
 describe('in-memory session', () => {
@@ -149,6 +156,81 @@ describe('adaptador Cognito', () => {
     const refreshBody = new URLSearchParams(String(fetchMock.mock.calls[1]![1]?.body));
     expect(refreshBody.get('grant_type')).toBe('refresh_token');
     expect(refreshBody.get('refresh_token')).toBe('r-1');
+  });
+
+  // DIV-2141: what comes after the reauthentication is destructive ("Excluir conta") and would act on the other account.
+  describe('[RF-IDF-AUTH-010] C02 reauthentication', () => {
+    const token = (sub: string, uid: string) => jwt({ sub, 'mfp:uid': uid });
+    const HANDLER = '/api/auth/v1';
+
+    /** Ana is signed in, reauthenticates and comes back on a new page load with the token `back`. */
+    const reauthenticated = async (back: string, options: { handler?: 'answers' | 'unreachable'; reauthenticate?: boolean; blockedIn?: 'redirect' | 'exchange'; currentBlocked?: boolean } = {}) => {
+      const navigate = vi.fn<(url: string) => void>();
+      const asked: Array<{ url: string; body: string }> = [];
+      const ana = token('s-1', 'u-ana');
+      let answer = ana;
+      let returning = false;
+      const fetchMock = vi.fn<typeof fetch>(async (input, init) => {
+        const url = String(input);
+        asked.push({ url, body: String(init?.body) });
+        if (url === `${HANDLER}/refresh` && options.currentBlocked) return Response.json({ error: 'account-blocked' }, { status: 403 });
+        if (url === `${HANDLER}/refresh`) return Response.json({ accessToken: ana, expiresIn: 900 });
+        if (url === `${HANDLER}/token`) {
+          if (returning && options.blockedIn) return Response.json({ error: 'account-blocked' }, { status: 403 });
+          if (returning && options.handler === 'unreachable') throw new Error('offline');
+          if (returning && back !== ana && (JSON.parse(String(init?.body)) as { account?: object }).account) return Response.json({ error: 'other-account' }, { status: 403 });
+          return Response.json({ accessToken: answer, expiresIn: 900 });
+        }
+        return Response.json({ access_token: answer, refresh_token: 'r', expires_in: 900 });
+      });
+      const storage = memoryStorage();
+      const create = () => createCognitoSessionProvider({ ...base, transientStorage: storage, navigate, fetch: fetchMock, ...(options.handler ? { tokenHandlerUrl: HANDLER } : {}) });
+      const callback = (answer = 'code=c') => `${base.redirectUri}?${answer}&state=${new URL(navigate.mock.lastCall![0]).searchParams.get('state')}`;
+      const refused = `error=invalid_request&error_description=${encodeURIComponent('PreTokenGeneration failed with error The account is blocked.')}`;
+      const before = create();
+      await before.signIn();
+      await before.handleRedirectCallback(callback());
+      await before.signIn({ returnTo: '/account/profile', reauthenticate: options.reauthenticate ?? true });
+      answer = back;
+      returning = true;
+      const after = create();
+      const outcome = await after.handleRedirectCallback(callback(options.blockedIn === 'redirect' ? refused : undefined)).catch((error: { code?: string }) => error.code);
+      return { outcome, status: after.getSnapshot().status, token: after.getSnapshot().session?.accessToken ?? null, ana, asked };
+    };
+    const BIA = token('s-2', 'u-bia');
+
+    it('goes on with the same account, by Google or by password', async () => {
+      for (const back of [token('s-1', 'u-ana'), token('s-9', 'u-ana')]) {
+        expect(await reauthenticated(back)).toMatchObject({ outcome: { returnTo: '/account/profile' }, token: back });
+      }
+    });
+
+    it('tells the token handler who is reauthenticating; refused, the session goes on with who was signed in', async () => {
+      const result = await reauthenticated(BIA, { handler: 'answers' });
+      expect(result).toMatchObject({ outcome: 'other-account', token: result.ana });
+      expect(JSON.parse(result.asked.filter((a) => a.url === `${HANDLER}/token`).at(-1)!.body)).toMatchObject({ account: { userId: 'u-ana', subject: 's-1' } });
+    });
+
+    it('refuses the other account without the handler too', async () => {
+      const unreachable = await reauthenticated(BIA, { handler: 'unreachable' });
+      expect(unreachable).toMatchObject({ outcome: 'other-account', token: unreachable.ana });
+      expect(await reauthenticated(BIA)).toMatchObject({ outcome: 'other-account', token: null });
+    });
+
+    // DIV-2143: Cognito refuses a blocked account in the redirect or in the exchange, without saying whose it is.
+    it.each(['redirect', 'exchange'] as const)('a blocked account does not end the session of who was signed in, refused in the %s', async (where) => {
+      const result = await reauthenticated(BIA, { handler: 'answers', blockedIn: where });
+      expect(result).toMatchObject({ outcome: 'account-blocked', status: 'authenticated', token: result.ana });
+      expect(result.asked.map((a) => a.url)).not.toContain(`${HANDLER}/logout`);
+    });
+
+    it('when it is the current account that is blocked, its session ends as blocked', async () => {
+      expect(await reauthenticated(BIA, { handler: 'answers', blockedIn: 'exchange', currentBlocked: true })).toMatchObject({ outcome: 'account-blocked', status: 'blocked', token: null });
+    });
+
+    it('a plain sign-in may switch the account', async () => {
+      expect(await reauthenticated(BIA, { handler: 'answers', reauthenticate: false })).toMatchObject({ outcome: { returnTo: '/account/profile' }, token: BIA });
+    });
   });
 
   it('rejeita callback com state diferente', async () => {
@@ -249,6 +331,26 @@ describe('RF-IDF-AUTH-006 sessão do web-app entre cargas da página (token hand
     const offline = createCognitoSessionProvider({ ...base, transientStorage: memoryStorage(), navigate: () => {}, fetch: vi.fn<typeof fetch>(async () => { throw new TypeError('offline'); }) });
     await offline.initialize();
     expect(offline.getSnapshot().status).toBe('anonymous');
+  });
+
+  it('[RF-BKO-ACESSO-002] C01 a passkey registered with the session alive comes back without a code, and the session goes on', async () => {
+    const fetchMock = vi.fn<typeof fetch>(async () => tokens('Bia'));
+    const provider = createCognitoSessionProvider({ ...base, transientStorage: memoryStorage(), navigate: () => {}, fetch: fetchMock });
+    await provider.signIn({ returnTo: '/operators', addPasskey: true });
+    expect(await provider.handleRedirectCallback(base.redirectUri)).toEqual({ returnTo: '/operators' });
+    expect(provider.getSnapshot().session?.user.name).toBe('Bia');
+    expect(String(fetchMock.mock.calls[0]![0])).toBe(`${base.tokenHandlerUrl}/refresh`);
+    // The dashboard has no handler: the live session at Cognito gives a code at once.
+    const navigate = vi.fn<(url: string) => void>();
+    const { tokenHandlerUrl: _none, ...inMemory } = base;
+    const dashboard = createCognitoSessionProvider({ ...inMemory, transientStorage: memoryStorage(), navigate });
+    await dashboard.signIn({ returnTo: '/operators', addPasskey: true });
+    void dashboard.handleRedirectCallback(`${base.redirectUri}?result=success`);
+    await vi.waitFor(() => expect(navigate).toHaveBeenCalledTimes(2));
+    expect(navigate.mock.calls.map(([url]) => new URL(url).pathname)).toEqual(['/passkeys/add', '/oauth2/authorize']);
+    // Any other callback without a code is still refused.
+    await provider.signIn({ returnTo: '/operators' });
+    await expect(provider.handleRedirectCallback(base.redirectUri)).rejects.toMatchObject({ code: 'state-mismatch' });
   });
 
   it('[RF-IDF-AUTH-006] C01 the callback exchanges the code through the handler; the refresh token never reaches JS', async () => {

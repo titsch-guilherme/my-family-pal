@@ -153,6 +153,7 @@ const handlersOf = (deps: QueryDeps) => {
           ...e,
           exerciseName: exerciseName(e.exerciseId, locale, customs),
           logType: info?.logType ?? 'weight_reps',
+          ...(info?.timerMode ? { timerMode: info.timerMode } : {}),
           equipment: info?.equipment ?? 'other',
         };
       }),
@@ -197,6 +198,7 @@ const handlersOf = (deps: QueryDeps) => {
           secondaryMuscles: e.secondaryMuscles,
           equipment: e.equipment,
           logType: e.logType,
+          ...(e.timerMode ? { timerMode: e.timerMode } : {}),
           synonyms: e.synonyms,
           curated: e.curated,
           lastUsedAt: lastUsed.get(e.exerciseId) ?? null,
@@ -219,6 +221,7 @@ const handlersOf = (deps: QueryDeps) => {
         secondaryMuscles: e.secondaryMuscles,
         equipment: e.equipment,
         logType: e.logType,
+        ...(e.timerMode ? { timerMode: e.timerMode } : {}),
         steps: e.steps,
         illustration: e.illustration,
         status: e.status,
@@ -239,6 +242,7 @@ const handlersOf = (deps: QueryDeps) => {
         .map(({ s, e }) => ({
           sessionId: s.id,
           performedAt: s.performedAt,
+          workoutName: s.workoutName,
           sets: e.sets.filter((set) => set.completedAt !== undefined),
           estimatedOneRepMaxKg: sessionOneRepMax(e),
           volumeKg: exerciseVolume(e),
@@ -306,6 +310,7 @@ const handlersOf = (deps: QueryDeps) => {
               model: active.model,
               ...(active.days ? { days: active.days } : {}),
               ...(active.cycle ? { cycle: active.cycle } : {}),
+              createdBy: authorOf(active.createdBy),
             }
           : null,
         next: next && nextName ? { ...next, workoutName: nextName } : null,

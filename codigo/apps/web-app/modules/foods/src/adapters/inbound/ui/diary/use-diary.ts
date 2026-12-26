@@ -5,8 +5,9 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useMemo } from 'react';
 import { useSearchParams } from 'react-router';
 import { useFoodsGateway, useNow } from '../../../../di/foods-dependencies.tsx';
-import { isDate, isMeal, localDate, mealOfHour, type Meal, type Targets } from '../../../../domain/diary.ts';
+import { DEFAULT_SPLIT, isDate, isMeal, localDate, mealOfHour, type Meal, type Targets, type WeightGoal } from '../../../../domain/diary.ts';
 import type { FamilyMember, FoodsContext } from '../../../../domain/food.ts';
+import { NUTRITION_GOALS } from '../../../../domain/reference-names.generated.ts';
 import { useFoodsContext } from '../use-foods.ts';
 
 export const diaryKeys = {
@@ -32,15 +33,22 @@ export interface DiaryParams {
 
 /** Member, day and meal of the diary screens, from the URL with safe defaults. */
 export function useDiaryParams(): DiaryParams & { readonly contextQuery: ReturnType<typeof useFoodsContext> } {
-  const contextQuery = useFoodsContext();
-  const context = contextQuery.data;
+  const read = useFoodsContext();
   const [params] = useSearchParams();
   const now = useNow()();
   const today = localDate(now);
   const asked = params.get('member');
+  // Without the member list, or with an old one that does not have `asked`, nobody knows if `asked` can be opened: the screen waits for the list instead of showing, or
+  // changing, the viewer's own data in place of that person's (DIV-2123).
+  const unknown = !!asked && !!read.data && asked !== read.data.memberId && (!read.data.members || (!!read.data.membersStale && !read.data.members.some((m) => m.memberId === asked)));
+  const contextQuery = unknown ? ({ ...read, data: undefined, isPending: true } as unknown as typeof read) : read;
+  const context = contextQuery.data;
   const members = context?.members ?? [];
   const allowed = !!asked && (members.some((m) => m.memberId === asked) || asked === context?.memberId);
-  const memberId = allowed ? asked : (context?.memberId ?? '');
+  // While the context is being read, whoever the address asks for stays: the back links and the day arrows on screen
+  // would otherwise drop them and open the viewer's own data.
+  const waiting = !!asked && context === undefined;
+  const memberId = allowed || waiting ? asked : (context?.memberId ?? '');
   const rawDate = params.get('date');
   const date = isDate(rawDate) ? rawDate : today;
   const rawMeal = params.get('meal');
@@ -64,6 +72,26 @@ export function useDiaryParams(): DiaryParams & { readonly contextQuery: ReturnT
         return s ? `?${s}` : '';
       },
   };
+}
+
+const GOAL_IDS: Readonly<Record<WeightGoal, string>> = { lose: 'lose-weight', maintain: 'maintain-weight', gain: 'gain-weight' };
+export const goalOf = (goal: WeightGoal) => NUTRITION_GOALS.find((g) => g.id === GOAL_IDS[goal])!;
+
+/** What the service already knows for a suggestion: the weight goal, the weight and the profile. Adults only. */
+export function useSuggestionPrefill(familyId: string | undefined, memberId: string, enabled: boolean) {
+  const gateway = useFoodsGateway();
+  return useQuery({
+    queryKey: ['foods', familyId ?? '', 'suggestion', memberId, 'prefill'],
+    queryFn: ({ signal }) => gateway.calculateSuggestedMacroTargets(familyId!, memberId, {}, { signal }),
+    enabled: !!familyId && !!memberId && enabled,
+  });
+}
+
+/** RN-ALI-MACRO-012: the split of the member's goal, or the one of "Manter peso" without a goal, for a dependent and
+ * while the goal is not known. */
+export function useGoalSplit(params: DiaryParams): { readonly carbs: number; readonly protein: number; readonly fat: number } {
+  const goal = useSuggestionPrefill(params.context?.familyId, params.memberId, params.member?.kind !== 'dependent').data?.prefill?.goal;
+  return goal ? goalOf(goal).macroSplit : DEFAULT_SPLIT;
 }
 
 /**

@@ -60,6 +60,15 @@ interface PendingLogin {
   readonly verifier: string;
   readonly state: string;
   readonly returnTo: string;
+  readonly addPasskey?: true;
+  /** A reauthentication: the only account that may come back. */
+  readonly account?: Account;
+}
+
+/** Whose token it is. `userId` is the same in every way of signing in; an old token may have only the `subject`. */
+interface Account {
+  readonly userId?: string;
+  readonly subject?: string;
 }
 
 interface TokenResponse {
@@ -90,7 +99,7 @@ class HandlerError extends Error {
 }
 
 export class AuthError extends Error {
-  readonly code: 'state-mismatch' | 'missing-code' | 'token-exchange-failed' | 'idp-error' | 'invalid-credentials' | 'account-blocked';
+  readonly code: 'state-mismatch' | 'missing-code' | 'token-exchange-failed' | 'idp-error' | 'invalid-credentials' | 'account-blocked' | 'other-account';
 
   constructor(code: AuthError['code'], message: string) {
     super(message);
@@ -106,6 +115,10 @@ export class AuthError extends Error {
 const saysBlocked = (message: unknown): boolean => typeof message === 'string' && /account is blocked/i.test(message);
 const blockedError = () => new AuthError('account-blocked', 'The account is blocked.');
 const isBlockedError = (error: unknown): boolean => error instanceof AuthError && error.code === 'account-blocked';
+
+/** The reauthentication came back from another account (DIV-2141). */
+const otherAccountError = () => new AuthError('other-account', 'The reauthentication was made with another account.');
+const isOtherAccountError = (error: unknown): boolean => error instanceof AuthError && error.code === 'other-account';
 
 /** Text of an error answer of Cognito, whatever its shape; empty when it cannot be read. */
 const errorText = (response: Response): Promise<string> => response.text().catch(() => '');
@@ -140,7 +153,11 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       throw new HandlerError(action, 0);
     });
     if (response.status === 401) return null;
-    if (response.status === 403 && ((await response.json().catch(() => null)) as { error?: string } | null)?.error === 'account-blocked') throw blockedError();
+    if (response.status === 403) {
+      const refusal = ((await response.json().catch(() => null)) as { error?: string } | null)?.error;
+      if (refusal === 'account-blocked') throw blockedError();
+      if (refusal === 'other-account') throw otherAccountError();
+    }
     if (!response.ok) throw new HandlerError(action, response.status);
     if (action === 'logout') return null;
     const tokens = (await response.json()) as HandlerTokens;
@@ -244,6 +261,43 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
     }
   };
 
+  /**
+   * The reauthentication failed: who was signed in goes on, and nothing of theirs leaves the browser (DIV-2141, DIV-2143).
+   * If it is the current account that is blocked, its own refresh is refused and ends the session there.
+   */
+  const keepSession = async (error: Error): Promise<never> => {
+    renewInMemory = false;
+    await refresh();
+    throw error;
+  };
+
+  const signIn = async (signInOptions?: SignInOptions): Promise<void> => {
+    const pkce = await createPkcePair();
+    const current = store.getSnapshot().session;
+    const pending: PendingLogin = {
+      verifier: pkce.verifier,
+      state: generateState(),
+      returnTo: signInOptions?.returnTo ?? '/',
+      ...(signInOptions?.addPasskey ? { addPasskey: true } : {}),
+      ...(signInOptions?.reauthenticate && current ? { account: accountOf(current.accessToken) } : {}),
+    };
+    storage.setItem(PENDING_KEY, JSON.stringify(pending));
+    navigate(
+      buildAuthorizeUrl({
+        authority: options.domain,
+        clientId: options.clientId,
+        redirectUri: options.redirectUri,
+        scopes: options.scopes,
+        state: pending.state,
+        codeChallenge: pkce.challenge,
+        ...(options.identityProvider ? { identityProvider: options.identityProvider } : {}),
+        ...(signInOptions?.reauthenticate ? { prompt: 'login' as const } : {}),
+        ...(signInOptions?.loginHint ? { loginHint: signInOptions.loginHint } : {}),
+        ...(signInOptions?.addPasskey ? { addPasskey: true } : {}),
+      }),
+    );
+  };
+
   return {
     getSnapshot: store.getSnapshot,
     subscribe: store.subscribe,
@@ -268,24 +322,7 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       return refreshing;
     },
 
-    async signIn(signInOptions?: SignInOptions) {
-      const pkce = await createPkcePair();
-      const pending: PendingLogin = { verifier: pkce.verifier, state: generateState(), returnTo: signInOptions?.returnTo ?? '/' };
-      storage.setItem(PENDING_KEY, JSON.stringify(pending));
-      navigate(
-        buildAuthorizeUrl({
-          authority: options.domain,
-          clientId: options.clientId,
-          redirectUri: options.redirectUri,
-          scopes: options.scopes,
-          state: pending.state,
-          codeChallenge: pkce.challenge,
-          ...(options.identityProvider ? { identityProvider: options.identityProvider } : {}),
-          ...(signInOptions?.reauthenticate ? { prompt: 'login' as const } : {}),
-          ...(signInOptions?.loginHint ? { loginHint: signInOptions.loginHint } : {}),
-        }),
-      );
-    },
+    signIn,
 
     async handleRedirectCallback(url: string) {
       const params = new URL(url).searchParams;
@@ -296,19 +333,33 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       // link with the message in its address must not be enough.
       const ours = pending !== null && (params.get('state') ?? pending.state) === pending.state;
       if (params.get('error') && ours && saysBlocked(params.get('error_description'))) {
+        if (pending.account) return keepSession(blockedError());
         endBlocked();
         throw blockedError();
       }
       if (params.get('error')) throw new AuthError('idp-error', `Login recusado: ${params.get('error')}`);
+      // Who already had a session at Cognito registers the passkey and comes back without a code. Without the cookie of
+      // the handler the tokens were lost on the way: the live session at Cognito gives new ones, with nothing to type.
+      if (pending?.addPasskey && !params.has('code')) {
+        if (!(await refresh())) {
+          await signIn({ returnTo: pending.returnTo });
+          // The page is leaving: what waits for the callback must not move it somewhere else.
+          return new Promise(() => {});
+        }
+        return { returnTo: pending.returnTo };
+      }
       if (!pending || params.get('state') !== pending.state) throw new AuthError('state-mismatch', 'invalid state in the callback');
       const code = params.get('code');
       if (!code) throw new AuthError('missing-code', 'callback without code');
       const direct = () =>
         tokenRequest({ grant_type: 'authorization_code', code, redirect_uri: options.redirectUri, code_verifier: pending.verifier });
+      const { account } = pending;
+      const orRefused = <T>(exchange: () => Promise<T>): Promise<T> =>
+        account ? exchange().catch((error: Error) => (isBlockedError(error) || isOtherAccountError(error) ? keepSession(error) : Promise.reject(error))) : orBlocked(exchange);
       let tokens: TokenResponse | null;
       if (handlerUrl) {
         try {
-          tokens = await orBlocked(() => callHandler('token', { code, codeVerifier: pending.verifier, redirectUri: options.redirectUri }));
+          tokens = await orRefused(() => callHandler('token', { code, codeVerifier: pending.verifier, redirectUri: options.redirectUri, ...(account ? { account } : {}) }));
           renewInMemory = false;
         } catch (error) {
           // Handler missing or unreachable (route not deployed, proxy error, network): the sign-in must not depend
@@ -316,14 +367,18 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
           // open. A 400 (Cognito refused the code) is not retried: the code is single use.
           if (!(error instanceof HandlerError)) throw error;
           if (error.status === 400) throw new AuthError('token-exchange-failed', error.message);
-          tokens = await orBlocked(direct);
+          tokens = await orRefused(direct);
           // This session renews with its refresh token in memory, like the local environment.
           renewInMemory = true;
         }
       } else {
-        tokens = await orBlocked(direct);
+        tokens = await orRefused(direct);
       }
       if (!tokens) throw new AuthError('token-exchange-failed', 'the token handler refused the code');
+      if (account && !sameAccount(account, accountOf(tokens.access_token))) {
+        // Exchanged here, without the handler: these tokens are dropped, and its cookie, if any, is still the old one.
+        return keepSession(otherAccountError());
+      }
       refreshThroughApi = false;
       applyTokens(tokens, null);
       return { returnTo: pending.returnTo };
@@ -383,11 +438,16 @@ function userFromIdToken(idToken: string) {
   };
 }
 
-function subjectOf(accessToken: string): string {
+function accountOf(accessToken: string): Account {
   try {
-    const sub = decodeJwtPayload(accessToken)['sub'];
-    return typeof sub === 'string' ? sub : 'unknown';
+    const { sub, 'mfp:uid': userId } = decodeJwtPayload(accessToken);
+    return { ...(typeof userId === 'string' ? { userId } : {}), ...(typeof sub === 'string' ? { subject: sub } : {}) };
   } catch {
-    return 'unknown';
+    return {};
   }
 }
+
+const sameAccount = (a: Account, b: Account): boolean =>
+  (a.userId !== undefined && a.userId === b.userId) || (a.subject !== undefined && a.subject === b.subject);
+
+const subjectOf = (accessToken: string): string => accountOf(accessToken).subject ?? 'unknown';

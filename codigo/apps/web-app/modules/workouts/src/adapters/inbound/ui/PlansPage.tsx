@@ -9,7 +9,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { useLibraryUseCases, useProtoState } from '../../../di/workouts-dependencies.tsx';
-import type { FreeWorkout, Household, Member, PlanSummary } from '../../../domain/workouts.ts';
+import { compareInstants, type FreeWorkout, type Household, type Member, type PlanSummary } from '../../../domain/workouts.ts';
 import { DumbbellIcon, LoadState, PlanIcon, keys, memberParam, nameOf, toneOf, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
 import { mediumDate, dot, duration, lastDone, weekdayName } from './library-format.ts';
 import { t } from './texts.ts';
@@ -24,8 +24,6 @@ export function planSummaryText(p: PlanSummary): string {
   if (p.model === 'weekly') return dot(t.workouts.planByWeekday, workoutsText(p.workouts));
   return dot(t.workouts.workoutPlanByStructure, t.workouts.cycleSummary(p.days, workoutsText(p.workouts), countText(p.rests, t.workouts.countRestsOne, t.workouts.countRests)));
 }
-
-/** "2 de nov." / "Nov 2". */
 
 /** "8 exercícios · cerca de 1 h 05 · ontem". */
 export const freeWorkoutMeta = (w: FreeWorkout, today: string): string => dot(exercisesText(w.exerciseCount), t.workouts.aboutDuration(duration(w.estimatedMinutes)), lastDone(w.lastSessionAt, today) ?? t.workouts.notDoneYet);
@@ -48,7 +46,7 @@ export function PlansPage() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const snackbar = useSnackbar();
-  const member = useMember(hh);
+  const [member, familyRead] = useMember(household);
   const memberId = member?.memberId ?? '';
   const plans = useQuery({ retry: retryLateMember, queryKey: keys.plans(memberId), queryFn: ({ signal }) => uc.plans(memberId, { signal }), enabled: !!member });
   const [overlay, setOverlay] = useState<Overlay>(null);
@@ -65,7 +63,7 @@ export function PlansPage() {
     setOverlay({ kind: open.overlay, planId: open.plan });
   }, [proto, data]);
 
-  if (!hh || !member) return <LoadState of={[household]} />;
+  if (!hh || !member) return <LoadState of={[familyRead]} />;
   const keep = memberParam(hh, member);
   const back = withParams(ROOT, keep);
   const today = uc.today();
@@ -237,7 +235,7 @@ export function PlansPage() {
 }
 
 /** The workouts done last come first; the ones never done after them, in their order. */
-const recentFirst = (a: FreeWorkout, b: FreeWorkout): number => (b.lastSessionAt ?? '').localeCompare(a.lastSessionAt ?? '');
+const recentFirst = (a: FreeWorkout, b: FreeWorkout): number => !a.lastSessionAt || !b.lastSessionAt ? Number(!!b.lastSessionAt) - Number(!!a.lastSessionAt) : compareInstants(b.lastSessionAt, a.lastSessionAt);
 
 /** Treinos livres: the member's workouts outside the active plan (RF-SAU-TREINO-017, -018). */
 export function FreeWorkouts(props: { readonly household: Household; readonly member: Member; readonly workouts: ReadonlyArray<FreeWorkout>; readonly today: string; readonly hint?: boolean; readonly children?: ReactNode }) {
