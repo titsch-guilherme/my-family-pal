@@ -43,7 +43,7 @@ public final class FamilyModule {
     }
 
     /// The person was in a family at the last reading: the app opens without a connection (FL-IDF-AUTH-02 E2, DIV-2210).
-    /// Kept at every reading of the account, so it does not wait for Família or a profile to open.
+    /// Kept at every reading of the account or of the family, and when the person creates or joins one.
     public func hasSavedFamily() async -> Bool { await data.hasFamily() }
     public func rememberFamily(_ mayOpen: Bool) async { await data.rememberFamily(mayOpen) }
 
@@ -86,7 +86,7 @@ public final class FamilyModule {
 
     /// "Criar sua família", tela de entrada sem a navegação do app.
     public func makeCreateFamilyView(navigator: any Navigator) -> some View {
-        CreateFamilyView(model: CreateFamilyModel(useCases: useCases, flash: flash, session: session), navigator: navigator)
+        CreateFamilyView(model: CreateFamilyModel(useCases: useCases, flash: flash, session: session, env: data), navigator: navigator)
     }
 
     /// Aceitar convite aberto por deep link (`/invite/{token}`).

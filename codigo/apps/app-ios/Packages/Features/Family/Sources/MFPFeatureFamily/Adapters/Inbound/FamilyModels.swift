@@ -193,7 +193,7 @@ public final class FamilyDataEnvironment {
     public let cache: any CacheStore
     let now: () -> Date
     private static let key = "family.snapshot.v1"
-    private static let inFamilyKey = "family.member.v1"
+    static let inFamilyKey = "family.member.v1"
 
     public init(connectivity: any ConnectivityMonitor, cache: any CacheStore, now: @escaping () -> Date = Date.init) {
         self.connectivity = connectivity; self.cache = cache; self.now = now
@@ -217,6 +217,7 @@ public final class FamilyDataEnvironment {
         if let json = try? JSONEncoder().encode(FamilySnapshot(data: data, profiles: profiles, savedAt: at)) {
             await cache.set(json, forKey: Self.key)
         }
+        await rememberFamily(!data.context.termsPending)
         return at
     }
 }
@@ -780,9 +781,9 @@ public final class CreateFamilyModel: FamilyActionModel {
     private let session: any SessionProvider
     private var created = false
 
-    init(useCases: FamilyUseCases, flash: FamilyFlash, session: any SessionProvider) {
+    init(useCases: FamilyUseCases, flash: FamilyFlash, session: any SessionProvider, env: FamilyDataEnvironment? = nil) {
         self.session = session
-        super.init(useCases: useCases, flash: flash)
+        super.init(useCases: useCases, flash: flash, env: env)
     }
 
     /// The family the person is no longer in: the one just left here, or the one someone else removed them from.
@@ -828,6 +829,7 @@ public final class CreateFamilyModel: FamilyActionModel {
         guard FamilyRules.isValidName(name) else { return }
         created = true
         if await act({ try await useCases.createFamily(name: name) }) != nil {
+            await env?.rememberFamily(true)  // the read model may take a while to have it (DIV-2210)
             flash.familyCreated()
             flash.leftFamily = nil
             next = .home
@@ -915,6 +917,7 @@ public final class InviteModel: FamilyActionModel {
     /// What the device has is of the family before this one, the shopping list too (also when someone else took the person out).
     private func entered() async {
         await cache?.removeAll()
+        await cache?.set(Data([1]), forKey: FamilyDataEnvironment.inFamilyKey)
         accepted = true
     }
 
