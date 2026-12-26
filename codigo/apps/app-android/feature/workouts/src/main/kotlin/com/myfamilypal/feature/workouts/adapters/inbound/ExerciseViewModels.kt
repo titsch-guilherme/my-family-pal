@@ -222,16 +222,22 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
     /** "Trocar": the chosen exercise takes the place of the one of the workout (RF-SAU-TREINO-014). */
     fun swap() { (_state.value as? Load.Ready)?.value?.swapChoice?.let(::swapTo) }
 
+    /** The swap was sent, and it was not refused: another touch must not go back twice. */
+    private var swapSent = false
+
     private fun swapTo(exerciseId: String) {
         val s = (_state.value as? Load.Ready)?.value ?: return
         val workout = s.workout ?: return
         val old = s.swapping ?: return
+        if (swapSent) return
+        swapSent = true
         viewModelScope.launch {
             val result = workouts.swap(workout.id, old.id, exerciseId)
+            swapSent = result is MfpResult.Success
             if (result is MfpResult.Success) {
                 workouts.changedFromLibrary(result.value)
                 effects.send(HealthEffect.Back)
-            }
+            } else effects.send(HealthEffect.NotSaved)
         }
     }
 }

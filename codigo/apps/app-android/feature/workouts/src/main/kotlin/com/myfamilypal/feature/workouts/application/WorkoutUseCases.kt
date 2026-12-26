@@ -337,8 +337,16 @@ class WorkoutUseCases(
     /** "Usar um treino que já existe": one more day at the end of the cycle. */
     suspend fun addToCycle(memberId: String, workoutId: String, seen: WorkoutPlan? = null): MfpResult<WorkoutPlan> = appendToCycle(memberId, workoutId, seen)
 
-    suspend fun removeFromPlan(memberId: String, position: Int): MfpResult<Unit> {
+    /**
+     * The day goes by its position, so it is only sent for the plan the member was looking at ([seen]). When the saved one
+     * is already without the day, an attempt whose answer was lost did it: sent again, it would take out the next day (DIV-2174).
+     */
+    suspend fun removeFromPlan(memberId: String, position: Int, seen: WorkoutPlan? = null): MfpResult<Unit> {
         val plan = workouts.activePlan(memberId).orFail { return it } ?: return MfpResult.Failure(MfpError.NotFound())
+        if (seen != null && !Plans.sameDays(plan, seen)) {
+            val done = Plans.removeDay(seen, position)?.let { Plans.sameDays(plan, it) } == true
+            return if (done) MfpResult.Success(Unit) else MfpResult.Failure(MfpError.Conflict())
+        }
         if (Plans.removeDay(plan, position) == null) return MfpResult.Failure(MfpError.Validation(code = PLAN_NEEDS_A_WORKOUT))
         return workouts.removeFromPlan(plan, position)
     }
@@ -349,7 +357,8 @@ class WorkoutUseCases(
 
     suspend fun choosePlan(memberId: String, planId: String): MfpResult<Unit> = workouts.choosePlan(memberId, planId)
 
-    suspend fun deletePlan(planId: String): MfpResult<Unit> = workouts.deletePlan(planId)
+    /** A plan already gone counts as deleted: only the answer of an attempt was lost (DIV-2173). */
+    suspend fun deletePlan(planId: String): MfpResult<Unit> = workouts.deletePlan(planId).let { if (it is MfpResult.Failure) it.orGone(Unit) else it }
 
     suspend fun viewer(): MfpResult<HealthViewer> = members.viewer()
 

@@ -6,10 +6,14 @@ import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.testing.MainDispatcherRule
 import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseDetailViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseLibraryViewModel
+import com.myfamilypal.feature.workouts.adapters.inbound.Load
+import com.myfamilypal.feature.workouts.adapters.inbound.PlanNotice
+import com.myfamilypal.feature.workouts.adapters.inbound.PlanUi
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutsPlanViewModel
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.THEO
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
@@ -71,6 +75,38 @@ class LostAnswerTest {
         vm.addRest()
         advanceUntilIdle()
         assertEquals(before + listOf(null, null, null), cycle())
+    }
+
+    @Test
+    fun `DIV-2174 Tirar do plano outra vez nao tira o dia seguinte`() = runTest(main.dispatcher) {
+        val before = cycle()
+        val vm = plan()
+        fun removeSecondDay() { vm.openDay(1); vm.askRemoveFromPlan(); vm.removeFromPlan() }
+        world.answersLost = true
+        world.readsFail = true
+        removeSecondDay()
+        advanceUntilIdle()
+        assertEquals(PlanNotice.NotSaved, vm.notice.first())
+        world.answersLost = false
+        world.readsFail = false
+        removeSecondDay()
+        advanceUntilIdle()
+        assertIs<PlanNotice.RemovedFromPlan>(vm.notice.first())
+        assertEquals(before.filterIndexed { i, _ -> i != 1 }, cycle())
+    }
+
+    @Test
+    fun `DIV-2174 com o plano mudado em outro aparelho, Tirar do plano nao tira outro treino`() = runTest(main.dispatcher) {
+        val vm = plan()
+        vm.openDay(1)
+        vm.askRemoveFromPlan()
+        val changed = world.store.plans.getValue(GUILHERME).let { it.copy(cycle = it.cycle.reversed()) }
+        world.store.plans[GUILHERME] = changed
+        vm.removeFromPlan()
+        advanceUntilIdle()
+        assertEquals(PlanNotice.NotSaved, vm.notice.first())
+        assertEquals(changed.cycle, cycle())
+        assertEquals(changed.cycle, assertIs<Load.Ready<PlanUi>>(vm.state.value).value.overview.plan?.cycle, "the screen shows the plan as it is now")
     }
 
     @Test

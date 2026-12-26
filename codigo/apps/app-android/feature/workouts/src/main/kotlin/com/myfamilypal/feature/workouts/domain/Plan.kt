@@ -99,6 +99,10 @@ object Plans {
         return next.takeIf(::validate)
     }
 
+    /** The same plan with the same workouts on the same days, whatever was trained since. */
+    fun sameDays(a: WorkoutPlan, b: WorkoutPlan): Boolean =
+        a.id == b.id && a.model == b.model && a.cycle == b.cycle && a.weekly.filterValues { it != null } == b.weekly.filterValues { it != null }
+
     /** The structure seen by weekday (RF-SAU-TREINO-010 C08): its first seven positions from Monday on; the member adjusts them. */
     fun weekOf(plan: WorkoutPlan): Map<DayOfWeek, String?> =
         DayOfWeek.entries.associateWith { if (plan.model == PlanModel.Weekly) plan.weekly[it] else plan.cycle.getOrNull(it.ordinal) }

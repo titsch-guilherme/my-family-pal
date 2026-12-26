@@ -28,7 +28,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-private const val NOT_DONE = "Não foi possível concluir. Verifique a conexão e tente de novo."
+internal const val NOT_DONE = "Não foi possível concluir. Verifique a conexão e tente de novo."
 
 /** DIV-2180 and DIV-2172: what the service refused or did not answer is said, and nothing is left open and silent. */
 @RunWith(RobolectricTestRunner::class)

@@ -520,9 +520,15 @@ class HttpHealthStore(
             (if (current?.id == plan.id) send("SetWorkoutPlan", body) else create("SetWorkoutPlan", body)).map { a -> plan.copy(id = a.aggregateId ?: plan.id).also { activePlans[plan.memberId] = it } }
         }
 
-        override suspend fun removeFromPlan(plan: WorkoutPlan, position: Int): MfpResult<Unit> = planCommand("RemoveWorkoutFromPlan") {
-            put("planId", plan.id)
-            if (plan.model == PlanModel.Weekly) put("weekday", weekday(DayOfWeek.entries[position])) else put("position", position)
+        override suspend fun removeFromPlan(plan: WorkoutPlan, position: Int): MfpResult<Unit> = withFamily { familyId ->
+            val body = buildJsonObject {
+                put("familyId", familyId)
+                put("planId", plan.id)
+                if (plan.model == PlanModel.Weekly) put("weekday", weekday(DayOfWeek.entries[position])) else put("position", position)
+            }
+            // After a lost answer the read may still bring the plan of before: over the same days it is the same removal (DIV-2174).
+            val removal = JsonObject(body + ("cycle" to JsonArray(plan.cycle.map(::JsonPrimitive))))
+            creations.creating("RemoveWorkoutFromPlan", removal) { key -> send("RemoveWorkoutFromPlan", body, key) }.map { activePlans.clear() }
         }
 
         override suspend fun shelf(memberId: String): MfpResult<PlanShelf> = withFamily { familyId ->
@@ -537,9 +543,14 @@ class HttpHealthStore(
 
         override suspend fun archivePlan(planId: String): MfpResult<Unit> = planCommand("ArchiveWorkoutPlan") { put("planId", planId) }
 
-        override suspend fun choosePlan(memberId: String, planId: String): MfpResult<Unit> = planCommand("ChooseWorkoutPlan") {
-            put("memberId", memberId)
-            put("planId", planId)
+        override suspend fun choosePlan(memberId: String, planId: String): MfpResult<Unit> = withFamily { familyId ->
+            val body = buildJsonObject {
+                put("familyId", familyId)
+                put("memberId", memberId)
+                put("planId", planId)
+            }
+            // Someone else's plan becomes a copy: chosen again after a lost answer, it is the same copy (DIV-2175).
+            create("ChooseWorkoutPlan", body).map { activePlans.clear() }
         }
 
         override suspend fun deletePlan(planId: String): MfpResult<Unit> = planCommand("DeleteWorkoutPlan") { put("planId", planId) }

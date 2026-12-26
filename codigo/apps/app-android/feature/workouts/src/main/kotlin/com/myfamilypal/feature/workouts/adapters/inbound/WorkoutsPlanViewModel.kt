@@ -51,7 +51,7 @@ sealed interface PlanOverlay {
      * Editing the targets of one exercise: text of each cell while typing, the rest and "Aplicar às séries seguintes".
      * [saving] while they are sent: the sheet does not close (RN-APP-TELA-006).
      */
-    data class Sets(val exerciseId: String, val loads: List<String>, val reps: List<String>, val rest: String, val applyToNext: Boolean = false, val current: Int = 0, val focused: Boolean = false, val saving: Boolean = false) : PlanOverlay
+    data class Sets(val exerciseId: String, val loads: List<String>, val reps: List<String>, val rest: String, val applyToNext: Boolean = false, val current: Int = 0, val focused: Boolean = false, val saving: Boolean = false, val failed: Boolean = false) : PlanOverlay
     data class Swap(val exerciseId: String, val suggestions: List<Exercise>) : PlanOverlay
     data object PlanMenu : PlanOverlay
     /** Copy of the plan, or of one workout when [workoutId] is given ("Copiar para…" of the workout actions). */
@@ -117,7 +117,7 @@ sealed interface PlanOverlay {
     /** "Copiar de alguém da família": the plans of the other adults (RF-SAU-TREINO-016). */
     data class CopyFrom(val sources: List<CopySource>) : PlanOverlay
     /** "Por dia da semana": the workout (null is a rest) and the time of each weekday, as typed (RF-SAU-TREINO-006 C01, -010 C08); [newPlan] is the name of a plan being created. */
-    data class Weekly(val workouts: Map<DayOfWeek, String?>, val times: Map<DayOfWeek, String>, val newPlan: String? = null) : PlanOverlay {
+    data class Weekly(val workouts: Map<DayOfWeek, String?>, val times: Map<DayOfWeek, String>, val newPlan: String? = null, val saving: Boolean = false, val failed: Boolean = false) : PlanOverlay {
         val valid: Boolean get() = workouts.values.any { it != null } && workouts.keys.all { workouts[it] == null || times[it].isNullOrBlank() || WorkoutsPlanViewModel.parseTime(times[it].orEmpty()) != null }
     }
     data class Conflict(val session: ActiveSessionInfo, val workoutId: String) : PlanOverlay
@@ -230,7 +230,8 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         load(memberId)
     }
 
-    private suspend fun refresh(keepView: Boolean = true) {
+    /** [quiet]: without an answer, what is on screen stays, for a read nobody asked for. */
+    private suspend fun refresh(keepView: Boolean = true, quiet: Boolean = false) {
         val before = ui
         val v = vocabulary ?: (exercises.library(null) as? MfpResult.Success)?.value?.catalog?.vocabulary?.also { vocabulary = it }
         val days = daysChanged
@@ -246,7 +247,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
                 val previous = ui?.takeIf { (keepView || it !== before) && it.overview.member.id == r.value.member.id }
                 _state.value = Load.Ready(previous?.with(r.value) ?: PlanUi(r.value, v ?: ExerciseVocabulary(emptyMap(), emptyMap(), emptyMap())))
             }
-            is MfpResult.Failure -> _state.value = Load.Failed(r.error)
+            is MfpResult.Failure -> if (!quiet) _state.value = Load.Failed(r.error)
         }
     }
 
@@ -367,9 +368,15 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     }
 
     /** The notice sits under what is open: [asked] closes, and the member asks again (DIV-2172). */
-    private suspend fun notDone(asked: PlanOverlay) {
+    private suspend fun notDone(asked: PlanOverlay?) {
         edit { if (it.overlay == asked) it.copy(overlay = null) else it }
         notices.send(PlanNotice.NotSaved)
+    }
+
+    /** [notDone] for a change of the plan or of a workout: only its answer may have been lost, so the screen reads again what the service has (DIV-2173). */
+    private suspend fun changeNotDone(asked: PlanOverlay?) {
+        notDone(asked)
+        refresh(quiet = true)
     }
 
     // -------------------------------------------------------------------------------------------- new workout and new plan
@@ -454,14 +461,14 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         val name = s.overview.days.getOrNull(position)?.workout?.name ?: return
         edit { it.copy(overlay = null) }
         viewModelScope.launch {
-            when (val r = planInTurn { workouts.removeFromPlan(s.overview.member.id, position) }) {
+            when (val r = planInTurn { workouts.removeFromPlan(s.overview.member.id, position, seen = s.overview.plan) }) {
                 is MfpResult.Success -> {
                     refresh(keepView = false)
                     notices.send(PlanNotice.RemovedFromPlan(name))
                 }
                 // The plan keeps at least one workout: the way to stop following it is to archive it (C03).
                 is MfpResult.Failure ->
-                    if (r.error.code == WorkoutUseCases.PLAN_NEEDS_A_WORKOUT) edit { it.copy(overlay = PlanOverlay.PlanNeedsWorkout) } else notices.send(PlanNotice.NotSaved)
+                    if (r.error.code == WorkoutUseCases.PLAN_NEEDS_A_WORKOUT) edit { it.copy(overlay = PlanOverlay.PlanNeedsWorkout) } else changeNotDone(null)
             }
         }
     }
@@ -520,7 +527,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     private fun setsOf(e: WorkoutExercise) = PlanOverlay.Sets(e.id, e.sets.map { it.loadKg?.let(::plain).orEmpty() }, e.sets.map { s -> s.reps?.toString() ?: s.durationSeconds?.let(::fieldTime).orEmpty() }, clock(e.restSeconds))
 
     /** Something in the sets sheet is not as the workout has it: a value, a set added or removed, the "apply" box (DEC-631). */
-    fun setsChanged(o: PlanOverlay.Sets, e: WorkoutExercise): Boolean = setsOf(e) != o.copy(current = 0, focused = false, saving = false)
+    fun setsChanged(o: PlanOverlay.Sets, e: WorkoutExercise): Boolean = setsOf(e) != o.copy(current = 0, focused = false, saving = false, failed = false)
 
     private fun editSetsOverlay(change: (PlanOverlay.Sets) -> PlanOverlay.Sets) = edit { s -> (s.overlay as? PlanOverlay.Sets)?.let { s.copy(overlay = change(it)) } ?: s }
 
@@ -557,14 +564,15 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
             SetTarget(reps = if (byDuration) null else value, durationSeconds = if (byDuration) value else null, loadKg = o.loads[i].replace(',', '.').trim().toDoubleOrNull()?.let { storedLoad(it) })
         }
         val rest = parseRest(o.rest) ?: e.restSeconds
-        editSetsOverlay { it.copy(saving = true) }
+        editSetsOverlay { it.copy(saving = true, failed = false) }
         viewModelScope.launch {
             val r = inTurn { workouts.updateSets(day.id, e.id, sets, rest) }
             if (r is MfpResult.Success) {
                 edit { it.copy(overlay = null) }
                 showUpdated(r.value)
             } else {
-                editSetsOverlay { it.copy(saving = false) }
+                // What was typed stays, and the sheet says it: the snackbar would be behind it (DIV-2173).
+                editSetsOverlay { it.copy(saving = false, failed = true) }
             }
         }
     }
@@ -586,15 +594,16 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         val day = s.day ?: return
         val index = day.exercises.indexOfFirst { it.id == exerciseId }
         val removed = day.exercises.getOrNull(index) ?: return
-        change { workouts.remove(day.id, exerciseId) }
-        undo = Triple(day.id, removed, index)
-        notices.trySend(PlanNotice.Removed(removed.name, s.dayNumber, day.name))
+        change(onDone = {
+            undo = Triple(day.id, removed, index)
+            notices.trySend(PlanNotice.Removed(removed.name, s.dayNumber, day.name))
+        }) { workouts.remove(day.id, exerciseId) }
     }
 
     fun undoRemove() {
         val (workoutId, exercise, index) = undo ?: return
         undo = null
-        viewModelScope.launch { if (inTurn { workouts.restore(workoutId, exercise, index) } is MfpResult.Success) refresh() }
+        viewModelScope.launch { if (inTurn { workouts.restore(workoutId, exercise, index) } is MfpResult.Success) refresh() else changeNotDone(null) }
     }
 
     fun openSwap(exerciseId: String) {
@@ -635,7 +644,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         }
     }
 
-    private fun change(block: suspend (Workout) -> MfpResult<Workout>) {
+    private fun change(onDone: () -> Unit = {}, block: suspend (Workout) -> MfpResult<Workout>) {
         val s = ui ?: return
         val day = s.day ?: return
         viewModelScope.launch {
@@ -643,8 +652,9 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
             if (r is MfpResult.Success) {
                 // What was opened while this one waited stays open.
                 edit { if (it.overlay == s.overlay) it.copy(overlay = null) else it }
+                onDone()
                 showUpdated(r.value)
-            }
+            } else changeNotDone(s.overlay)
         }
     }
 
@@ -659,7 +669,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     /** "Adicionar folga": a rest at the end of the cycle (RF-SAU-TREINO-010). */
     fun addRest() {
         val s = ui ?: return
-        viewModelScope.launch { if (inTurn { addingDay(s) { workouts.addRest(s.overview.member.id, it) } } is MfpResult.Success) refresh() }
+        viewModelScope.launch { if (inTurn { addingDay(s) { workouts.addRest(s.overview.member.id, it) } } is MfpResult.Success) refresh() else notDone(s.overlay) }
     }
 
     /** A day of the structure dragged to another position (RF-SAU-TREINO-010 C07); the open detail follows its workout. */
@@ -683,29 +693,32 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         val plan = s.overview.plan ?: return@edit s
         s.copy(overlay = PlanOverlay.Weekly(Plans.weekOf(plan), plan.times.mapValues { (_, t) -> "%02d:%02d".format(t.hour, t.minute) }))
     }
-    fun setWeekday(day: DayOfWeek, workoutId: String?) = edit { s -> (s.overlay as? PlanOverlay.Weekly)?.let { s.copy(overlay = it.copy(workouts = it.workouts + (day to workoutId))) } ?: s }
-    fun setWeekdayTime(day: DayOfWeek, text: String) = edit { s -> (s.overlay as? PlanOverlay.Weekly)?.let { s.copy(overlay = it.copy(times = it.times + (day to text))) } ?: s }
+    private fun editWeekly(change: (PlanOverlay.Weekly) -> PlanOverlay.Weekly) = edit { s -> (s.overlay as? PlanOverlay.Weekly)?.let { s.copy(overlay = change(it)) } ?: s }
+    fun setWeekday(day: DayOfWeek, workoutId: String?) = editWeekly { it.copy(workouts = it.workouts + (day to workoutId)) }
+    fun setWeekdayTime(day: DayOfWeek, text: String) = editWeekly { it.copy(times = it.times + (day to text)) }
 
     fun saveWeekly() {
         val s = ui ?: return
         val o = s.overlay as? PlanOverlay.Weekly ?: return
-        if (!o.valid) return
+        if (!o.valid || o.saving) return
         val times = o.times.mapNotNull { (d, t) -> parseTime(t)?.let { d to it } }.toMap()
-        changePlan { workouts.planByWeekday(s.overview.member.id, o.workouts, times, o.newPlan) }
+        editWeekly { it.copy(saving = true, failed = false) }
+        // Refused, the sheet stays with the week that was chosen, and says it: the snackbar would be behind it (DIV-2173).
+        changePlan({ editWeekly { it.copy(saving = false, failed = true) } }) { workouts.planByWeekday(s.overview.member.id, o.workouts, times, o.newPlan) }
     }
 
     /** "Por estrutura", from a weekly plan. */
     fun useStructure() {
         val s = ui ?: return
-        changePlan { workouts.planByStructure(s.overview.member.id) }
+        changePlan({ changeNotDone(s.overlay) }) { workouts.planByStructure(s.overview.member.id) }
     }
 
-    private fun changePlan(block: suspend () -> MfpResult<WorkoutPlan>) {
+    private fun changePlan(onFailure: suspend () -> Unit, block: suspend () -> MfpResult<WorkoutPlan>) {
         viewModelScope.launch {
             if (planInTurn(block) is MfpResult.Success) {
                 edit { it.copy(overlay = null) }
                 refresh(keepView = false)
-            }
+            } else onFailure()
         }
     }
 
@@ -738,15 +751,22 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         effects.trySend(HealthEffect.Navigate(MfpRoute.WorkoutSession(workoutId = day.id, memberId = s.overview.member.id, exercise = index)))
     }
 
+    /** The session being discarded: another touch must not send it again and say that it failed. */
+    private var discardingId: String? = null
+
     fun discardAndStart() {
         val s = ui ?: return
         val o = s.overlay as? PlanOverlay.Conflict ?: return
+        if (discardingId == o.session.sessionId) return
+        discardingId = o.session.sessionId
         viewModelScope.launch {
-            if (workouts.discardSession(o.session.sessionId) is MfpResult.Success) {
+            val discarded = workouts.discardSession(o.session.sessionId) is MfpResult.Success
+            discardingId = null
+            if (discarded) {
                 edit { it.copy(overlay = null) }
                 effects.send(HealthEffect.Navigate(MfpRoute.WorkoutSession(workoutId = o.workoutId, memberId = s.overview.member.id)))
                 refresh()
-            }
+            } else notDone(o)
         }
     }
 

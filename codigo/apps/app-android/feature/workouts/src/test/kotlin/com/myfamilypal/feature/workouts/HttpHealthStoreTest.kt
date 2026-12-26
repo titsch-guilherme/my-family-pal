@@ -253,6 +253,28 @@ class HttpHealthStoreTest {
     }
 
     @Test
+    fun `DIV-2174 DIV-2175 removing a day and choosing a plan again after a lost answer go with the same key`() = runTest {
+        val r = store.workoutRepository
+        fun keys(name: String) = calls.filter { it.name == name }.map { it.request.headers[MfpHeaders.IDEMPOTENCY_KEY] }
+        val plan = WorkoutPlan("p-1", "m-mar", "Ciclo", PlanModel.Cycle, cycle = listOf("w-1", "w-2", "w-1"))
+        answersLost = true
+        assertIs<MfpResult.Failure>(r.removeFromPlan(plan, 0))
+        assertIs<MfpResult.Failure>(r.removeFromPlan(plan, 0))
+        assertIs<MfpResult.Failure>(r.removeFromPlan(plan.copy(cycle = listOf("w-2", "w-1")), 0))
+        assertValid("RemoveWorkoutFromPlan")
+        val (first, again, nextDay) = keys("RemoveWorkoutFromPlan")
+        assertEquals(first, again, "the same day of the same plan")
+        assertNotEquals(first, nextDay, "the plan without it: another day")
+
+        assertIs<MfpResult.Failure>(r.choosePlan("m-mar", "p-2"))
+        answersLost = false
+        r.choosePlan("m-mar", "p-2").ok()
+        r.choosePlan("m-mar", "p-2").ok()
+        assertEquals(2, keys("ChooseWorkoutPlan").toSet().size, "one copy for the lost answer, another when asked again")
+        assertEquals(keys("ChooseWorkoutPlan")[0], keys("ChooseWorkoutPlan")[1])
+    }
+
+    @Test
     fun `(RF-SAU-TREINO-008) C01 the plan says who built it - a member, the team, or nobody`() = runTest {
         val base = plan
         suspend fun builtBy(author: String): String? {

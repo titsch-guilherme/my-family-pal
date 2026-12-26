@@ -831,6 +831,10 @@ private fun ActionsSheet(e: WorkoutExercise, ui: PlanUi, vm: WorkoutsPlanViewMod
     }
 }
 
+/** The general error over the button of a sheet that stays open: the snackbar of the screen is behind it (DIV-2173). */
+@Composable
+private fun NotSavedInSheet() = Text(stringResource(R.string.common_network), style = bodySm(), color = MfpTheme.colors.dangerFg, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+
 @Composable
 private fun SetsSheet(e: WorkoutExercise, o: PlanOverlay.Sets, ui: PlanUi, vm: WorkoutsPlanViewModel) {
     val c = MfpTheme.colors
@@ -844,7 +848,10 @@ private fun SetsSheet(e: WorkoutExercise, o: PlanOverlay.Sets, ui: PlanUi, vm: W
         actionsGap = 12.dp,
         unsaved = vm.setsChanged(o, e),
         busy = o.saving,
-        actions = { MfpButton(stringResource(R.string.common_done), vm::saveSets, modifier = Modifier.fillMaxWidth(), busy = o.saving) },
+        actions = {
+            if (o.failed) NotSavedInSheet()
+            MfpButton(stringResource(R.string.common_done), vm::saveSets, modifier = Modifier.fillMaxWidth(), busy = o.saving)
+        },
     ) {
         Column {
             MfpSetTableHead(
@@ -960,7 +967,11 @@ private fun WeeklySheet(o: PlanOverlay.Weekly, ui: PlanUi, vm: WorkoutsPlanViewM
     PlanSheet(
         vm::close,
         stringResource(R.string.workouts_plan_by_weekday),
-        actions = { MfpButton(stringResource(R.string.common_save), vm::saveWeekly, enabled = o.valid, modifier = Modifier.fillMaxWidth()) },
+        busy = o.saving,
+        actions = {
+            if (o.failed) NotSavedInSheet()
+            MfpButton(stringResource(R.string.common_save), vm::saveWeekly, enabled = o.valid, modifier = Modifier.fillMaxWidth(), busy = o.saving)
+        },
     ) {
         java.time.DayOfWeek.entries.forEach { d ->
             val day = weekdayLong(d)

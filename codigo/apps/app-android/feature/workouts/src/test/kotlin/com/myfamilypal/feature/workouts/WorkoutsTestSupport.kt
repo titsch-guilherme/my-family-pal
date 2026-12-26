@@ -6,6 +6,7 @@ import com.myfamilypal.core.navigation.MfpDestinationMember
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore
 import com.myfamilypal.feature.workouts.application.ExerciseUseCases
 import com.myfamilypal.feature.workouts.application.WorkoutUseCases
+import com.myfamilypal.feature.workouts.domain.ActiveSessionProbe
 import com.myfamilypal.feature.workouts.domain.CopyResult
 import com.myfamilypal.feature.workouts.domain.CopyScope
 import com.myfamilypal.feature.workouts.domain.Exercise
@@ -37,6 +38,10 @@ class HealthWorld(val store: FakeHealthStore = FakeHealthStore.prototype()) {
     var exerciseInUse = false
     /** Workouts cannot be deleted, as without a connection. */
     var deleteUnavailable = false
+    /** Workouts cannot be saved, as without a connection. */
+    var saveUnavailable = false
+    /** The session in progress cannot be discarded, as without a connection. */
+    var discardUnavailable = false
     /** The service saves or deletes the workout or the plan, or deletes the exercise, but its answer never arrives. */
     var answersLost = false
     private fun <T> MfpResult<T>.orLost(): MfpResult<T> = if (answersLost) MfpResult.Failure(MfpError.Network()) else this
@@ -58,17 +63,25 @@ class HealthWorld(val store: FakeHealthStore = FakeHealthStore.prototype()) {
         object : WorkoutRepository by store.workoutRepository {
             override suspend fun get(workoutId: String): MfpResult<Workout> =
                 if (readsFail) MfpResult.Failure(MfpError.Network()) else store.workoutRepository.get(workoutId)
-            override suspend fun save(workout: Workout): MfpResult<Workout> = store.workoutRepository.save(workout).orLost()
+            override suspend fun save(workout: Workout): MfpResult<Workout> =
+                if (saveUnavailable) MfpResult.Failure(MfpError.Network()) else store.workoutRepository.save(workout).orLost()
             override suspend fun copy(scope: CopyScope, sourceId: String, targetMemberId: String): MfpResult<CopyResult> =
                 if (copyUnavailable) MfpResult.Failure(MfpError.Network()) else store.workoutRepository.copy(scope, sourceId, targetMemberId)
             override suspend fun delete(workoutId: String): MfpResult<Unit> =
                 if (deleteUnavailable) MfpResult.Failure(MfpError.Network()) else store.workoutRepository.delete(workoutId).orLost()
             override suspend fun savePlan(plan: WorkoutPlan): MfpResult<WorkoutPlan> =
                 planFailure?.let { MfpResult.Failure(it) } ?: store.workoutRepository.savePlan(plan).orLost()
+            override suspend fun removeFromPlan(plan: WorkoutPlan, position: Int): MfpResult<Unit> = store.workoutRepository.removeFromPlan(plan, position).orLost()
+            override suspend fun deletePlan(planId: String): MfpResult<Unit> = store.workoutRepository.deletePlan(planId).orLost()
             override suspend fun activePlan(memberId: String): MfpResult<WorkoutPlan?> =
                 if (planUnread) MfpResult.Failure(MfpError.Network()) else store.workoutRepository.activePlan(memberId)
         },
-        store.exercises, members, store.sessionProbe, store.clock,
+        store.exercises, members,
+        object : ActiveSessionProbe by store.sessionProbe {
+            override suspend fun discard(sessionId: String): MfpResult<Unit> =
+                if (discardUnavailable) MfpResult.Failure(MfpError.Network()) else store.sessionProbe.discard(sessionId)
+        },
+        store.clock,
     ) { "id-${++seq}" }
 
     init {
