@@ -142,6 +142,7 @@
     <string name="exercises_delete_body">Ele sai de %1$s treinos. As sessões já registradas ficam.</string>
     <string name="exercises_delete_body_one">Ele sai de %1$s treino. As sessões já registradas ficam.</string>
     <string name="exercises_delete_body_unused">Ele não está em nenhum treino.</string>
+    <string name="exercises_delete_only_exercise">“%1$s” é o único exercício de um treino. Edite ou exclua esse treino antes.</string>
     <string name="exercises_log_type_countdown">Tempo com contagem regressiva</string>
     <string name="exercises_log_type_stopwatch">Tempo com cronômetro</string>
     <string name="exercises_log_type_distance">Distância e tempo (cronômetro)</string>

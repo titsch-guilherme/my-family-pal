@@ -56,7 +56,7 @@ Tomadas pelo coordenador ou pelas threads, por delegação, enquanto o Guilherme
 | [DEC-1423](../../08-governanca/atas-e-decisoes/decisoes/DEC-1423.md) | Uma correção do catálogo base recalcula os alimentos compostos e as receitas que usam o item lendo a tabela inteira, no máximo a cada minuto. |
 | [DEC-1424](../../08-governanca/atas-e-decisoes/decisoes/DEC-1424.md) | Só vira sugestão ao catálogo base o produto com código de barras que o catálogo não tem, e a fila guarda quantas famílias o cadastraram, nunca quais. |
 | [DEC-1428](../../08-governanca/atas-e-decisoes/decisoes/DEC-1428.md) | As medidas de um item do catálogo base aceitam o que a carga traz: nome de até 60 caracteres e até 10.000 g. |
-| [DEC-1429](../../08-governanca/atas-e-decisoes/decisoes/DEC-1429.md) | O PR 621 (carga em lote do catálogo base) entra com 1.936 linhas de produto, acima do teto de cerca de 1.500 da `DEC-732`. |
+| DEC-1429 ([arquivada](../../08-governanca/atas-e-decisoes/arquivo/decisoes-arquivadas.md)) | O PR 621 (carga em lote do catálogo base) entra com 1.936 linhas de produto, acima do teto de cerca de 1.500 da `DEC-732`. |
 | [DEC-1431](../../08-governanca/atas-e-decisoes/decisoes/DEC-1431.md) | A linha do lote e a correção do catálogo base aceitam de volta o nome que o item já tem, com até 200 caracteres; só um nome novo segue o limite de 80. |
 | [DEC-1480](../../08-governanca/atas-e-decisoes/decisoes/DEC-1480.md) | Conta bloqueada recebe um só código, `403 account-blocked`, também quando o bloqueio é da família. |
 | [DEC-1481](../../08-governanca/atas-e-decisoes/decisoes/DEC-1481.md) | As sessões são encerradas no Cognito antes de o bloqueio ser gravado. |
