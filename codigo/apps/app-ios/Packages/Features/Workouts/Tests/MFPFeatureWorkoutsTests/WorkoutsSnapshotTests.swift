@@ -192,7 +192,7 @@ import UIKit
     @Test("[RF-SAU-TREINO-007] C04 treinos-plano-registrado")
     func planoRegistrado() async throws {
         let w = await World()
-        try await gravarPlano("treinos-plano-registrado", await plano(w, tab: .day(2)) { $0.openLogDone(); await $0.saveLogDone() })
+        try await gravarPlano("treinos-plano-registrado", await plano(w, tab: .day(2)) { $0.openLogDone(); await $0.saveLogDone(); $0.tab = .overview })
     }
 
     @Test("[RF-SAU-TREINO-003] C05 treinos-plano-novo-treino")

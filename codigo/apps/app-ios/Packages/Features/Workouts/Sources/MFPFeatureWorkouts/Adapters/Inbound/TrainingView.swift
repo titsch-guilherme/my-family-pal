@@ -1043,8 +1043,8 @@ private struct LogDoneSheet: View {
                 VStack(alignment: .leading, spacing: MfpSpace.s4) {
                     Text(summary(form)).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
                         .mfpLineHeight(1.45, size: 14).fixedSize(horizontal: false, vertical: true)
-                    // .tp-when: 3fr and 2fr, 12 apart.
-                    RatioColumns(ratio: 1.5, spacing: MfpSpace.s3) {
+                    // .tp-when: 3fr and 2fr, 8 apart.
+                    RatioColumns(ratio: 1.5, spacing: MfpSpace.s2) {
                         MfpDateField(T.workoutsLogDoneDate, text: relative(form).map { T.healthJoinDot($0, Fmt.fieldDate(form.day)) } ?? Fmt.fieldDate(form.day),
                                      relative: relative(form), error: form.dayOk ? nil : T.workoutsLogDoneDateInvalid, isOpen: $picking)
                         MfpField(T.workoutsLogDoneTime, text: field(\.time), error: form.tried && !form.timeOk ? T.workoutsLogDoneTimeInvalid : nil, maxLength: 5)
@@ -1064,7 +1064,7 @@ private struct LogDoneSheet: View {
                     }
                     MfpButton(T.workoutsLogDoneAction, busy: form.saving, large: true) { Task { await model.saveLogDone() } }
                 }
-                .padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s2)
+                .padding(.horizontal, MfpSpace.s5).padding(.vertical, MfpSpace.s2)
             }
         }
     }
