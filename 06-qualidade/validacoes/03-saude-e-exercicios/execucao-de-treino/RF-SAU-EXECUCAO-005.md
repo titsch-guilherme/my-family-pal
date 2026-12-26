@@ -101,6 +101,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Mudar o superset na sessão | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E24 | passou |
 | C07 Mudar o superset na sessão | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E24 | passou |
 | C08 Ver o detalhe do exercício | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E24 | passou |
+| C09 Trocar com séries já feitas | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C09 Trocar com séries já feitas | and | unidade, mockado e E2E | N/A — regra nova da r38 (DEC-2070), ainda sem código neste app (DIV-1584); pendente | — | — | pendente |
+| C09 Trocar com séries já feitas | web | unidade, mockado e E2E | N/A — regra nova da r38 (DEC-2070), ainda sem código neste app (DIV-1584); pendente | — | — | pendente |
+| C09 Trocar com séries já feitas | ios | unidade, mockado e E2E | N/A — regra nova da r38 (DEC-2070), ainda sem código neste app (DIV-1584); pendente | — | — | pendente |
 | C01 Ir para outro exercício | agente | unidade | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E26 | passou |
 
 ## 2. Execuções
