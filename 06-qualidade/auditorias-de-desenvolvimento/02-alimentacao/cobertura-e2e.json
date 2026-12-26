@@ -3997,7 +3997,8 @@
       "cenario": "C01",
       "titulo": "Refeição abaixo da faixa",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-016",
@@ -4020,7 +4021,8 @@
       "cenario": "C02",
       "titulo": "Ajustar a refeição",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-016",
@@ -4043,7 +4045,8 @@
       "cenario": "C03",
       "titulo": "Sem meta de calorias",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "07-receita-no-diario-e-dependente"
     },
     {
       "rf": "RF-ALI-DIARIO-016",
@@ -4058,14 +4061,16 @@
       "cenario": "C01",
       "titulo": "Juntar e registrar",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-017",
       "cenario": "C01",
       "titulo": "Juntar e registrar",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-017",
@@ -4080,14 +4085,16 @@
       "cenario": "C02",
       "titulo": "Desistir",
       "plataforma": "and",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-017",
       "cenario": "C02",
       "titulo": "Desistir",
       "plataforma": "ios",
-      "situacao": "a-cobrir"
+      "situacao": "coberto",
+      "jornada": "03-diario-alimentar"
     },
     {
       "rf": "RF-ALI-DIARIO-017",

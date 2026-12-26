@@ -1,5 +1,5 @@
 appId: ${APP_ID}
-name: "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015] 03 diário alimentar"
+name: "[RF-ALI-DIARIO-001][RF-ALI-DIARIO-002][RF-ALI-DIARIO-003][RF-ALI-DIARIO-007][RF-ALI-DIARIO-008][RF-ALI-DIARIO-009][RF-ALI-DIARIO-010][RF-ALI-DIARIO-012][RF-ALI-DIARIO-013][RF-ALI-DIARIO-014][RF-ALI-DIARIO-015][RF-ALI-DIARIO-017] 03 diário alimentar"
 tags:
   - 02-alimentacao
   - and
@@ -24,6 +24,7 @@ onFlowComplete:
 #   RF-ALI-DIARIO-013 · C03
 #   RF-ALI-DIARIO-014 · C04
 #   RF-ALI-DIARIO-015 · C01
+#   RF-ALI-DIARIO-017 · C01 e C02
 
 # Pré-voo: conta de teste vazia, sem meta; entra, aceita os termos, cria a família e abre o Diário.
 - runScript:
@@ -543,3 +544,73 @@ onFlowComplete:
     env:
       LINHA: "Café da manhã"
       VALOR: "139"
+
+# Juntar dois itens dos recentes, ajustar um e registrar os dois de uma vez no jantar; voltar com itens escolhidos pergunta
+# antes, e descartar não registra nada (DIARIO-017 C01 e C02). Porte do passo da jornada web 02/20.
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Jantar"
+- extendedWaitUntil:
+    visible: "Escolher Bananas, cruas"
+    timeout: 15000
+- tapOn: "Escolher Bananas, cruas"
+- tapOn: "Escolher Iogurte, natural, desnatado"
+- extendedWaitUntil:
+    visible: "Escolhidos \\(2\\)"
+    timeout: 10000
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Descartar 2 itens escolhidos\\?"
+    timeout: 10000
+- tapOn: "Continuar escolhendo"
+- tapOn: "Escolhidos \\(2\\)"
+- tapOn: "Iogurte, natural, desnatado.*"
+- extendedWaitUntil:
+    visible: "Quanto\\?.*"
+    timeout: 15000
+- runFlow: ../../subflows/escolher-gramas.yaml
+- runFlow:
+    file: ../../subflows/preencher-numero.yaml
+    env:
+      CAMPO: "Quanto\\?.*"
+      VALOR: "50"
+- tapOn: "Escolher"
+- tapOn: "Escolhidos \\(2\\)"
+- assertVisible: "Escolhidos: 2 itens.*"
+- tapOn: "Registrar 2 itens"
+- extendedWaitUntil:
+    visible: "2 itens registrados no jantar\\."
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Jantar"
+- assertVisible:
+    text: "Iogurte, natural, desnatado.*"
+    below: "Jantar"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Iogurte, natural, desnatado"
+      VALOR: "50 g.*"
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Jantar"
+- extendedWaitUntil:
+    visible: "Escolher Bananas, cruas"
+    timeout: 15000
+- tapOn: "Escolher Bananas, cruas"
+- tapOn: "Escolher Iogurte, natural, desnatado"
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Descartar 2 itens escolhidos\\?"
+    timeout: 10000
+- tapOn:
+    text: "Descartar"
+    below: "Descartar 2 itens escolhidos\\?"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 15000
+- assertNotVisible: ".* itens registrados no jantar\\."
