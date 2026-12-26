@@ -16,5 +16,5 @@ resumo: Rodadas r22 do 04 e r13 do 07 (foto do dependente e atalhos pelo assiste
 - **Foto do dependente:** `DEPENDENT_PHOTOS` no `api-agente`, desligada por padrão. Ligada em `dev` por `assistant.dependentPhotos`; a validação da infraestrutura recusa ligá-la em `prod`.
 - **Navegação e atalhos:** o modelo diz só o que muda (`navigationOrder`, `addShortcuts`, `removeShortcuts`, `firstShortcuts`, `restoreDefault`), e `family.ts` completa a lista com o que a pessoa tem. Os destinos ficam em `domain/navigation.ts`; quando o módulo de tarefas aparecer em `dev`, um teste cobra a inclusão dele ali.
 - **Cartão:** destino novo `family.navigation`, que o web abre em "Personalizar navegação". Android e iPhone precisam conhecê-lo quando tiverem a conversa.
-- **Catálogo de ferramentas:** o parágrafo do 00 e do 07 mudou e vence a aprovação da CAP-IA-FERRAMENTAS (rodada r23 do 04).
+- **Catálogo de ferramentas:** o parágrafo do 00 e do 07 mudou, e o Guilherme reaprovou a CAP-IA-FERRAMENTAS na r23 do 04 (2026-12-26 15:07 UTC).
 - **Sem prova:** jornada E2E do C11, que espera o modelo em `dev`.
