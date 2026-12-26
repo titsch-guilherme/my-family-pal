@@ -17,7 +17,7 @@ import Testing
         return s
     }
 
-    private func text(_ s: WorkoutSession, _ w: World) -> SessionBarText { SessionBarText(SessionGlance(s, at: w.clock.now)) }
+    private func text(_ s: WorkoutSession, _ w: World) -> SessionBarText { SessionBarText(SessionBarGlance(s, at: w.clock.now)) }
 
     /// Espera o cartão acompanhar o aparelho.
     private func until(_ done: () -> Bool) async throws {

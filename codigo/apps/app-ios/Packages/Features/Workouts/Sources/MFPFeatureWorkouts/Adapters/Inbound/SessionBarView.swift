@@ -36,7 +36,7 @@ struct SessionBarText: Equatable {
     let label: String
     let style: MfpSessionBarStyle
 
-    init(_ g: SessionGlance) {
+    init(_ g: SessionBarGlance) {
         let step = g.step.map { T.sessionStep($0, g.steps) } ?? T.sessionNoExercisesYet
         let clock = Fmt.clock(g.elapsedSeconds)
         let minutes = g.elapsedSeconds / 60
@@ -66,7 +66,7 @@ public struct SessionBarView: View {
     public var body: some View {
         if let s = model.session {
             TimelineView(.periodic(from: s.startedAt, by: 1)) { _ in
-                let text = SessionBarText(SessionGlance(s, at: model.useCases.now))
+                let text = SessionBarText(SessionBarGlance(s, at: model.useCases.now))
                 MfpSessionBar(title: text.title, time: text.time, meta: text.meta, actionTitle: T.commonContinue, label: text.label,
                               style: text.style) {
                     model.goOn()

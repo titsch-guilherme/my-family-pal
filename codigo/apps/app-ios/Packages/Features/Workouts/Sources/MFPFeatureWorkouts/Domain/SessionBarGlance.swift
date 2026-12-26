@@ -2,7 +2,7 @@ import Foundation
 
 /// The workout in progress at a glance (RF-SAU-EXECUCAO-015): what the card above the main navigation says, wherever the
 /// person is in the app.
-public struct SessionGlance: Sendable, Equatable {
+public struct SessionBarGlance: Sendable, Equatable {
     public let memberId: String
     /// Name of the member the workout is of, when the person signed in leads it for somebody else.
     public let memberName: String?
