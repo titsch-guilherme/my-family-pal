@@ -1990,6 +1990,19 @@ def areas_da_suite(s: dict) -> set[str] | None:
     return None
 
 
+def jornada_de_outra_plataforma(f: str, componente: str) -> bool:
+    """Se o fluxo do Maestro só tem as etiquetas (`and`, `ios`) de outra plataforma: mudá-lo não envelhece esta suíte.
+
+    Fluxo sem etiqueta de plataforma, apagado ou que perdeu a etiqueta neste PR continua cobrado, pela versão da base.
+    """
+    if not na_pasta(f, f"{JORNADAS_MOBILE}/flows") or not f.endswith(".yaml") or not os.path.isfile(os.path.join(R, f)):
+        return False
+    etiquetas = lambda t: set(re.findall(r"^\s*-\s*(and|ios)\s*$", t.split("\n---", 1)[0], re.M))
+    agora = etiquetas(rr.ler(f))
+    antes = etiquetas(git("show", f"{BASE_DO_PR}:{f}")) if BASE_DO_PR else set()
+    return bool(agora) and PLATAFORMAS_UI.get(componente) not in agora | antes
+
+
 def suites_do_pr(cfgs: dict[str, dict], afetados: list[str], modulos_tocados: set[str], alterados: set[str],
                  estado=None, com_jornada=tem_jornada) -> list[str]:
     """Bloqueios das suítes no portão de código.
@@ -2014,7 +2027,8 @@ def suites_do_pr(cfgs: dict[str, dict], afetados: list[str], modulos_tocados: se
                 and not na_pasta(s["pasta"], JORNADAS_CANAIS)
             if jornada and not cobrada:
                 nomes = {mod, re.sub(r"^\d+-", "", mod)}
-                cobrada = any(na_pasta(f, s["pasta"]) and nomes & set(f.split("/")) for f in alterados)
+                cobrada = any(na_pasta(f, s["pasta"]) and nomes & set(f.split("/")) and not jornada_de_outra_plataforma(f, s["componente"])
+                              for f in alterados)
             elif falhou:
                 cobrada = True
             if cobrada:
