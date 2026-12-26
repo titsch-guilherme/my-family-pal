@@ -198,6 +198,7 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
     private let date: DiaryDay?
     private let meal: Meal?
     private let recipeId: String?
+    private var closed = false
 
     public init(useCases: FoodsUseCases, changes: FoodsChanges, memberId: String? = nil, date: DiaryDay? = nil, meal: Meal? = nil, recipeId: String? = nil) {
         self.memberId = memberId; self.date = date; self.meal = meal; self.recipeId = recipeId
@@ -221,10 +222,18 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
             }
             return
         }
+        guard !closed else { return }
         state = .loading
         do {
             let context = try await useCases.context()
-            let member = try useCases.member(context, asked: memberId ?? changes.memberId)
+            let asked = memberId ?? changes.memberId
+            let member = try useCases.member(context, asked: asked)
+            // The diary under it still showed someone who left the family: it closes, and logs nothing to the user (DIV-2148).
+            if useCases.isGone(context, asked: asked) {
+                closed = true
+                changes.memberLeft(own: member)
+                return
+            }
             let day = date ?? changes.date ?? useCases.today()
             let diary = try await useCases.day(context, member: member, date: day)
             state = .ready(State(context: context, memberId: member, date: day, meal: meal ?? Meal.ofHour(useCases.now(), date: day), diary: diary))

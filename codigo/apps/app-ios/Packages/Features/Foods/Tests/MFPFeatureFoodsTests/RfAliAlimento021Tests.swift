@@ -101,7 +101,7 @@ import Testing
         #expect(String(decoding: try JSONEncoder().encode(update), as: UTF8.self).contains("\"servings\":5"))
     }
 
-    @Test("[RF-ALI-ALIMENTO-021] a medida conhecida vai para o plural a partir de 2, e a inventada pela família fica (DIV-2032)")
+    @Test("[RF-ALI-ALIMENTO-021] a medida conhecida vai para o plural a partir de 2, e a expressão inventada pela família fica (DIV-2032)")
     func measuresInThePlural() {
         T.portuguese = true
         #expect(DiaryFmt.quantityText(2, "colher de chá") == "2 colheres de chá")

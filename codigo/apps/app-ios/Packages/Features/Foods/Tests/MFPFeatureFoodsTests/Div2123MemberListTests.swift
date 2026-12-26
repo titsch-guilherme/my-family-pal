@@ -144,7 +144,12 @@ import Testing
         #expect(try await gateway.context()?.membersKnown == true)
         await service.set(fails: true)
         let last = try #require(try await gateway.context())
-        #expect(last.membersKnown && last.members.map(\.displayName) == ["Guilherme", "Lia"] && last.memberNames["m-2"] == "Lia")
+        #expect(last.members.map(\.displayName) == ["Guilherme", "Lia"] && last.memberNames["m-2"] == "Lia")
+        // Who is in the old list opens; who is not may have just joined, so the screen says it could not load.
+        let useCases = FoodsUseCases(gateway: gateway)
+        #expect(!last.membersKnown)
+        #expect(try useCases.member(last, asked: "m-2") == "m-2")
+        #expect(throws: FoodsError(.network, "members-unavailable")) { try useCases.member(last, asked: "m-3") }
     }
 
     @Test("[RF-ALI-DIARIO-011] C03 DIV-2123: a dependente abre só o próprio diário, com ou sem a lista")
