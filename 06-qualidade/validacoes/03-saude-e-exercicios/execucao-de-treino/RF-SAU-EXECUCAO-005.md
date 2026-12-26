@@ -105,21 +105,25 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Mudar o superset na sessão | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E24 | passou |
 | C07 Mudar o superset na sessão | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E24 | passou |
 | C08 Ver o detalhe do exercício | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E24 | passou |
-| C09 Trocar com séries já feitas | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
+| C09 Trocar com séries já feitas | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) |  |  |
+| C09 Trocar com séries já feitas | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-execucao-treino-salvo.test.ts` | Local (Vitest) |  |  |
 | C09 Trocar com séries já feitas | and | unidade, mockado e E2E | N/A — regra nova da r38 (DEC-2070), ainda sem código neste app (DIV-1584); pendente | — | — | pendente |
-| C09 Trocar com séries já feitas | web | unidade, mockado e E2E | N/A — regra nova da r38 (DEC-2070), ainda sem código neste app (DIV-1584); pendente | — | — | pendente |
+| C09 Trocar com séries já feitas | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) |  |  |
+| C09 Trocar com séries já feitas | web | unitário (adaptador HTTP) | `codigo/apps/web-app/modules/workouts/tests/http-session-gateway-sau.test.ts` | Local (Vitest) |  |  |
+| C09 Trocar com séries já feitas | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) |  |  |
 | C09 Trocar com séries já feitas | ios | unidade, mockado e E2E | N/A — regra nova da r38 (DEC-2070), ainda sem código neste app (DIV-1584); pendente | — | — | pendente |
 | C10 Trocar com todas as séries feitas | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C10 Trocar com todas as séries feitas | and | unidade | N/A — regra nova da r39 (DEC-2072), ainda sem código neste app (DIV-1584); pendente | — | — | pendente |
-| C10 Trocar com todas as séries feitas | web | unidade | N/A — regra nova da r39 (DEC-2072), ainda sem código neste app (DIV-1584); pendente | — | — | pendente |
+| C10 Trocar com todas as séries feitas | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) |  |  |
 | C10 Trocar com todas as séries feitas | ios | unidade | N/A — regra nova da r39 (DEC-2072), ainda sem código neste app (DIV-1584); pendente | — | — | pendente |
 | C11 Voltar ao exercício trocado | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C11 Voltar ao exercício trocado | and | unidade e E2E | N/A — regra nova da r39 (DEC-2072), ainda sem código neste app (DIV-1584); pendente | — | — | pendente |
-| C11 Voltar ao exercício trocado | web | unidade e E2E | N/A — regra nova da r39 (DEC-2072), ainda sem código neste app (DIV-1584); pendente | — | — | pendente |
+| C11 Voltar ao exercício trocado | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) |  |  |
 | C11 Voltar ao exercício trocado | ios | unidade e E2E | N/A — regra nova da r39 (DEC-2072), ainda sem código neste app (DIV-1584); pendente | — | — | pendente |
 | C12 Exercício trocado que ficou na sessão | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C12 Exercício trocado que ficou na sessão | and | unidade e mockado | N/A — regra nova da r39 (DEC-2072), ainda sem código neste app (DIV-1584); pendente | — | — | pendente |
-| C12 Exercício trocado que ficou na sessão | web | unidade e mockado | N/A — regra nova da r39 (DEC-2072), ainda sem código neste app (DIV-1584); pendente | — | — | pendente |
+| C12 Exercício trocado que ficou na sessão | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) |  |  |
+| C12 Exercício trocado que ficou na sessão | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-005.test.tsx` | Local (Vitest) |  |  |
 | C12 Exercício trocado que ficou na sessão | ios | unidade e mockado | N/A — regra nova da r39 (DEC-2072), ainda sem código neste app (DIV-1584); pendente | — | — | pendente |
 | C01 Ir para outro exercício | agente | unidade | `codigo/servicos/api-agente/tests/conversations/workout.test.ts` | Local (Vitest) | E30 | passou |
 
