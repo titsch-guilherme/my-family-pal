@@ -296,6 +296,7 @@ class WorkoutsScreenTest {
     fun `(RF-SAU-TREINO-008) C01 Responsavel na tela`() {
         x.plan("Theo")
         x.seesPart("Você é responsável por ele")
+        x.seesPart("montado por Guilherme")
         x.tap("Adicionar treino")
         assertEquals(THEO, world.workout(create("Prancha")).memberId)
     }

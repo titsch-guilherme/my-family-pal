@@ -397,7 +397,7 @@ class HttpHealthStore(
 
         override suspend fun activePlan(memberId: String): MfpResult<WorkoutPlan?> = withFamily { familyId ->
             query<WorkoutPlanResponse>("GetWorkoutPlan", mapOf("familyId" to familyId, "memberId" to memberId)).map { r ->
-                r.toDomain(memberId).also { activePlans[memberId] = it }
+                r.toDomain(memberId)?.copy(builtBy = builtBy(r.active?.createdBy, memberId)).also { activePlans[memberId] = it }
             }
         }
 
@@ -473,6 +473,14 @@ class HttpHealthStore(
         }
     }
 
+    /** The name of who built the plan: null for the member's own, and for someone no longer in the family. */
+    private fun builtBy(author: String?, memberId: String): String? = when (author) {
+        null, memberId -> null
+        // The service gives the team by its name, not by a member id (RN-BKO-API-004).
+        TEAM_AUTHOR -> author
+        else -> context?.viewer?.member(author)?.name
+    }
+
     private fun WorkoutPlanResponse.toDomain(memberId: String): WorkoutPlan? {
         val a = active ?: return null
         if (a.model == "weekly") {
@@ -494,6 +502,7 @@ class HttpHealthStore(
     }
 
     companion object {
+        private const val TEAM_AUTHOR = "Equipe My Family Pal"
         private val HHMM: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
         fun logTypeOf(key: String): LogType = LogType.entries.firstOrNull { it.key == key } ?: LogType.WeightReps
@@ -629,7 +638,9 @@ internal data class PlanDayDto(val weekday: String, val workoutId: String? = nul
 internal data class PlanSlotDto(val workoutId: String? = null)
 
 @Serializable
-internal data class ActivePlanDto(val planId: String, val name: String, val model: String, val days: List<PlanDayDto>? = null, val cycle: List<PlanSlotDto>? = null)
+internal data class ActivePlanDto(
+    val planId: String, val name: String, val model: String, val days: List<PlanDayDto>? = null, val cycle: List<PlanSlotDto>? = null, val createdBy: String? = null,
+)
 
 @Serializable
 internal data class PlanNextDto(val position: Int? = null, val weekday: String? = null, val workoutId: String? = null, val restSuggestedBefore: Int? = null)

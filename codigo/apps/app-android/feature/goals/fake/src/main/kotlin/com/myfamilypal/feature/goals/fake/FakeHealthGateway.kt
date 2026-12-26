@@ -149,6 +149,13 @@ class FakeHealthGateway(val state: FakeState = FakeState.seed()) : HealthGateway
     var laggingReads = 0
     private var published: HealthSnapshot? = null
 
+    /** As the service: what was recorded with the goal open, and the older entries of its measure. */
+    override suspend fun goalEntries(goal: Goal): MfpResult<Set<String>> {
+        val entries = state.entries.filter { it.memberId == goal.memberId && it.metric.key == goal.metric.key }
+        val initial = entries.firstOrNull { it.id == goal.initialEntryId } ?: return MfpResult.Success(entries.map { it.id }.toSet())
+        return MfpResult.Success(entries.filter { it.date < initial.date || it.createdAt >= initial.createdAt }.map { it.id }.toSet())
+    }
+
     override suspend fun snapshot(): MfpResult<HealthSnapshot> {
         val previous = published
         if (laggingReads > 0 && previous != null) {

@@ -11,6 +11,9 @@ interface HealthGateway {
     /** ListGoals + GetProgressHistory of the visible members, with the family's members and the signed-in one. */
     suspend fun snapshot(): MfpResult<HealthSnapshot>
 
+    /** GetProgressHistory of a goal: the ids of what counts for it and of the older entries of its measure (RN-SAU-PROGRESSO-008). */
+    suspend fun goalEntries(goal: Goal): MfpResult<Set<String>>
+
     /** CreateGoal: the initial value becomes the first entry (RN-SAU-OBJETIVO-003). Returns the goal id. */
     suspend fun createGoal(command: CreateGoalCommand): MfpResult<String>
 

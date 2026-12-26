@@ -9,6 +9,7 @@ import com.myfamilypal.core.networking.ApiClient
 import com.myfamilypal.core.networking.MfpHttpClient
 import com.myfamilypal.core.testing.ContractSchemas
 import com.myfamilypal.core.testing.FakeSessionProvider
+import com.myfamilypal.feature.goals.application.HealthUseCases
 import com.myfamilypal.feature.goals.adapters.outbound.HttpHealthGateway
 import com.myfamilypal.feature.goals.domain.CatalogMetric
 import com.myfamilypal.feature.goals.domain.CreateGoalCommand
@@ -100,6 +101,7 @@ class HttpHealthGatewayTest {
             name == "ListBodyAssessments" -> respond(if (q["memberId"] == "m-gui") assessments else """{"items":[]}""", HttpStatusCode.OK, json)
             name == "GetProgressHistory" && q.names() == setOf("familyId", "memberId") && q["memberId"] == "m-gui" -> respond(memberHistory.replace("[", "[$olderEntries"), HttpStatusCode.OK, json)
             name == "GetProgressHistory" && q.names() == setOf("familyId", "memberId") -> respond("""{"items":[],"targetValue":null}""", HttpStatusCode.OK, json)
+            name == "GetProgressHistory" && q["goalId"] == "g-1" -> respond(goalHistory, HttpStatusCode.OK, json)
             name == "GetHealthProfile" -> respond(profile, HttpStatusCode.OK, json)
             else -> respond("""{"title":"Not found","status":404}""", HttpStatusCode.NotFound, problem)
         }
@@ -240,6 +242,17 @@ class HttpHealthGatewayTest {
         assertEquals(9, reads.size, reads.map { it.name to it.request.url.parameters.names() }.toString())
         assertEquals(3, reads.count { it.name == "GetProgressHistory" })
         assertTrue(reads.filter { it.name == "GetProgressHistory" }.all { it.request.url.parameters.names() == setOf("familyId", "memberId") })
+    }
+
+    @Test
+    fun `(RF-SAU-PROGRESSO-005) C02 the history of the goal leaves out the entry it started from, which the service repeats (DIV-175)`() = runTest {
+        // Recorded before the goal, on the day it started: the service answers it for the measure, not for the goal.
+        olderEntries = """{"entryId":"e-0","measureId":"body-weight","performanceName":null,"value":86,"unit":"kg","date":"2026-10-06","source":"manual","assessmentId":null,"isGoalInitial":false,"createdBy":"m-gui","editedBy":null,"createdAt":"2026-10-06T10:00:00Z","editedAt":null},"""
+        val s = HealthUseCases(gateway()).snapshot("g-1").ok()
+        assertEquals(listOf("e-2", "e-1"), s.history(s.goal("g-1")!!).map { it.id })
+        assertEquals(3, s.history("m-gui", CatalogMetric("body-weight")).size, "Medidas keeps every entry")
+        val asked = calls.single { it.name == "GetProgressHistory" && it.request.url.parameters["goalId"] != null }.request.url.parameters
+        assertEquals(emptyList(), ContractSchemas.queryParamErrors("health", "GetProgressHistory", asked.names().associateWith { asked[it]!! }))
     }
 
     @Test
