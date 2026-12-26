@@ -761,7 +761,8 @@
     "TEXTO:session.timeLeft": "4e3291f8212ef69d",
     "TEXTO:session.timeOfSet": "3282ca34ef11366b",
     "TEXTO:session.timeOfTarget": "3ccce3c8c26efde2",
-    "TEXTO:session.timePerSideColumn": "59f8b93ca48b0de0"
+    "TEXTO:session.timePerSideColumn": "59f8b93ca48b0de0",
+    "TEXTO:exercises.deleteOnlyExercise": "6eb6561895bbe1a7"
   },
   "mudancas": [
     {
@@ -6883,6 +6884,15 @@
       "sha": "a7fc5fe9c7",
       "de": "594fdb50193ddbe4",
       "para": "7b01c7a73dd195f0"
+    },
+    {
+      "item": "TEXTO:exercises.deleteOnlyExercise",
+      "classe": "mecanica",
+      "ref": "DIV-2159",
+      "em": "2026-12-26T08:38:43",
+      "sha": "09ddb58ffd",
+      "de": "",
+      "para": "6eb6561895bbe1a7"
     }
   ]
 }

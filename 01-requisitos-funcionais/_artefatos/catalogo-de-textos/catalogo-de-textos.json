@@ -17452,6 +17452,19 @@
         "web:workouts"
       ]
     },
+    "exercises.deleteOnlyExercise": {
+      "en-US": "“{name}” is the only exercise in a workout. Edit or delete that workout first.",
+      "pt-BR": "“{name}” é o único exercício de um treino. Edite ou exclua esse treino antes.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Recusa do serviço (409) ao excluir um exercício da família (RF-SAU-EXERCICIO-004 C04)."
+    },
     "exercises.nameInvalid": {
       "en-US": "Enter a name with 1 to 80 characters.",
       "pt-BR": "Digite um nome de 1 a 80 caracteres.",
