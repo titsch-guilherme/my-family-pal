@@ -246,7 +246,10 @@ class ProfileViewModel @Inject constructor(private val useCases: AccountUseCases
 
     fun reauthenticate() {
         _needsReauth.value = false
-        viewModelScope.launch { session.reauthenticate() }
+        viewModelScope.launch {
+            // FL-IDF-AUTH-05 E1: also when the sign-in was with another account (DIV-2140).
+            if (session.reauthenticate() == SignInOutcome.Failed) _error.value = true
+        }
     }
 
     fun dismissReauth() {
