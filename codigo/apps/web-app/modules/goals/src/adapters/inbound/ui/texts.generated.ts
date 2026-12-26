@@ -276,6 +276,9 @@ export const PT_BR = {
     noteFutureOnly: 'Só datas depois de hoje podem ser escolhidas.',
     dayToday: (day: string) => `${day}, hoje`,
   },
+  workouts: {
+    saveFailed: 'Não foi possível salvar. Tente de novo.',
+  },
 };
 
 export type Texts = typeof PT_BR;
@@ -554,5 +557,8 @@ export const EN_US: Texts = {
     noteNoFuture: "Future dates can't be chosen.",
     noteFutureOnly: 'Only dates after today can be chosen.',
     dayToday: (day: string) => `${day}, today`,
+  },
+  workouts: {
+    saveFailed: "Couldn't save. Try again.",
   },
 };

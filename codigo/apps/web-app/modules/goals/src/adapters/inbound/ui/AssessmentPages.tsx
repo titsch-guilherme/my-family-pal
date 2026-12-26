@@ -374,7 +374,7 @@ export function AssessmentPage() {
             <button type="button" className="mfp-button mfp-button--text" onClick={() => setConfirm(false)}>
               {t.assessment.review}
             </button>
-            <button type="button" className="mfp-button mfp-button--primary" disabled={save.isPending || saveProfile.isPending} onClick={() => void submit().catch(() => snackbar({ text: t.common.loadError, tone: 'error' }))}>
+            <button type="button" className="mfp-button mfp-button--primary" disabled={save.isPending || saveProfile.isPending} onClick={() => void submit().catch(() => snackbar({ text: t.workouts.saveFailed, tone: 'error' }))}>
               {t.common.save}
             </button>
           </>
@@ -477,7 +477,7 @@ export function AssessmentResultPage() {
                 try {
                   await remove.mutateAsync([assessmentId!]);
                 } catch {
-                  return snackbar({ text: t.common.loadError, tone: 'error' });
+                  return snackbar({ text: t.workouts.saveFailed, tone: 'error' });
                 }
                 navigate(measuresHref);
               }}

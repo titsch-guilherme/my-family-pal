@@ -348,7 +348,7 @@ function SeriesScreen(props: { readonly series: Series; readonly overline: strin
   const removeEntry = useCommand(uc.deleteProgressEntry);
   const updateGoal = useUpdateGoal();
   /** The confirmation closed with the tap: what the service refused, or did not answer, is said here (DIV-2180). */
-  const notSaved = () => snackbar({ text: t.common.loadError, tone: 'error' });
+  const notSaved = () => snackbar({ text: t.workouts.saveFailed, tone: 'error' });
   const removeGoal = useDeleteGoal();
   const seeded = useRef(false);
   const fix = canFixEntries(household);

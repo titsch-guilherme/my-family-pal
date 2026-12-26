@@ -53,7 +53,7 @@ describe('RF-SAU-OBJETIVO-006 Excluir objetivo', () => {
         await click('Excluir');
       }
       fireEvent.click(within(await screen.findByRole('dialog', { name: /^Excluir/ })).getByRole('button', { name: 'Excluir' }));
-      expect(await screen.findByText('Não foi possível carregar')).toBeTruthy();
+      expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
       expect(state.goals.some((g) => g.goalId === 'g-waist')).toBe(true);
     });
   }
@@ -63,6 +63,6 @@ describe('RF-SAU-OBJETIVO-006 Excluir objetivo', () => {
     await click('Mais ações');
     await click('Excluir');
     fireEvent.click(within(await screen.findByRole('dialog', { name: /^Excluir/ })).getByRole('button', { name: 'Arquivar' }));
-    expect(await screen.findByText('Não foi possível carregar')).toBeTruthy();
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
   });
 });

@@ -35,7 +35,7 @@ describe('RF-SAU-PROGRESSO-004 Excluir registro', () => {
     fireEvent.click(await screen.findByRole('button', { name: /^81,4 kg/ }));
     await click('Excluir registro');
     fireEvent.click(within(await screen.findByRole('dialog', { name: 'Excluir o registro de 8 dez?' })).getByRole('button', { name: 'Excluir' }));
-    expect(await screen.findByText('Não foi possível carregar')).toBeTruthy();
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
     expect(screen.getByRole('button', { name: /^81,4 kg/ })).toBeTruthy();
   });
 });

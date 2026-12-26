@@ -80,7 +80,7 @@ export function GoalsPage() {
   const uc = useGoalsUseCases();
   const snackbar = useSnackbar();
   /** The confirmation closed with the tap: what the service refused, or did not answer, is said here (DIV-2180). */
-  const notSaved = () => snackbar({ text: t.common.loadError, tone: 'error' });
+  const notSaved = () => snackbar({ text: t.workouts.saveFailed, tone: 'error' });
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [understood, setUnderstood] = useState(false);
   const update = useUpdateGoal();

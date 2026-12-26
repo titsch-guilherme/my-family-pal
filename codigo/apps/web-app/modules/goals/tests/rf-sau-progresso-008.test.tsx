@@ -129,7 +129,7 @@ describe('RF-SAU-PROGRESSO-008 Gordura corporal estimada pelas dobras', () => {
     await renderGoals('/measurements/assessment/a-1', { gateway: () => ({ deleteBodyAssessment: () => Promise.reject(new Error('no answer')) }) });
     await click('Excluir avaliação');
     fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Excluir' }));
-    expect(await screen.findByText('Não foi possível carregar')).toBeTruthy();
+    expect(await screen.findByText('Não foi possível salvar. Tente de novo.')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Excluir avaliação' })).toBeTruthy();
   });
 });
