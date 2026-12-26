@@ -1,0 +1,150 @@
+appId: ${APP_ID}
+name: "[RF-ALI-ALIMENTO-011] 24 porção em onças"
+tags:
+  - 02-alimentacao
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 24 — A porção de quem usa as unidades imperiais (módulo 02, Android). Caixa preta contra dev (ADR-0066): uma
+# conta de teste vazia. Nada é simulado. Porte do fim da jornada web 20. Precisa do app com as unidades nas telas de
+# alimentos (DIV-336).
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-ALI-ALIMENTO-011 · C02 Unidade imperial
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos, cria a família e abre o Diário.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Alimentação"
+    timeout: 30000
+- tapOn: "Alimentação"
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 30000
+
+# Em gramas, 100 g de banana no café da manhã.
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Café da manhã"
+- runFlow:
+    file: ../../subflows/registrar-no-diario.yaml
+    env:
+      BUSCA: "banana"
+      ALIMENTO: "Bananas, cruas"
+      GRAMAS: "100"
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Café da manhã"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Bananas, cruas"
+      VALOR: "100 g"
+
+# Com a preferência em Imperial, o mesmo registro aparece em onças; as calorias não mudam (ALIMENTO-011 C02).
+- runFlow:
+    file: ../../subflows/abrir-proprio-perfil.yaml
+    env:
+      NOME: "Marina Teste"
+- scrollUntilVisible:
+    element: "Preferências"
+    direction: DOWN
+- tapOn: "Preferências"
+- extendedWaitUntil:
+    visible: "Unidades"
+    timeout: 15000
+- tapOn: "Unidades"
+- waitForAnimationToEnd
+- tapOn: "Imperial \\(EUA\\)"
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Imperial \\(EUA\\) \\(lb, in, oz\\)"
+    timeout: 10000
+- runFlow: ../../subflows/voltar-de-preferencias.yaml
+- runFlow:
+    when:
+      visible: "Sair da conta"
+    file: ../../subflows/voltar-para-familia.yaml
+- tapOn: "Alimentação"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Café da manhã"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Bananas, cruas"
+      VALOR: "3,5 oz"
+- assertNotVisible: "100 g"
+- takeScreenshot: ${PLAT}-e2e-02-24-diario-em-oncas
+
+# A quantidade também se digita em onças.
+- runFlow:
+    file: ../../subflows/adicionar-na-refeicao.yaml
+    env:
+      REFEICAO: "Almoço"
+- extendedWaitUntil:
+    visible: "Buscar alimento ou receita"
+    timeout: 15000
+- tapOn: "Buscar alimento ou receita"
+- inputText: "banana"
+- extendedWaitUntil:
+    visible: "Bananas, cruas"
+    timeout: 20000
+- runFlow: ../../subflows/fechar-teclado.yaml
+- tapOn: "Bananas, cruas"
+- extendedWaitUntil:
+    visible: "Quanto\\?(, .+)?"
+    timeout: 15000
+- runFlow:
+    when:
+      notVisible: "Medida: onças.*"
+    commands:
+      - tapOn: "Medida.*"
+      - extendedWaitUntil:
+          visible: "onças.*"
+          timeout: 10000
+      - tapOn: "onças.*"
+- runFlow:
+    file: ../../subflows/trocar-quantidade.yaml
+    env:
+      CAMPO: "Quanto\\?"
+      VALOR: "7"
+- tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: ".* registrado n[oa] .*"
+    timeout: 20000
+- runFlow: ../../subflows/ver-diario.yaml
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- runFlow:
+    file: ../../subflows/conferir-linha.yaml
+    env:
+      LINHA: "Bananas, cruas"
+      VALOR: "7 oz"

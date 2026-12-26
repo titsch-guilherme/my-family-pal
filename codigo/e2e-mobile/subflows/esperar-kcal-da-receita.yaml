@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "esperar as calorias novas de uma receita na lista"
+---
+# O recálculo depois de mudar um alimento chega à lista com atraso (consistência eventual): espera por ele.
+# env: RECEITA e KCAL (por porção).
+- scrollUntilVisible:
+    element: ${RECEITA}
+    direction: DOWN
+    centerElement: true
+- extendedWaitUntil:
+    visible:
+      text: ".*${KCAL} kcal por porção.*"
+      below: ${RECEITA}
+    timeout: 20000

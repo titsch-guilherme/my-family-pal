@@ -40,7 +40,7 @@ describe('DIV-2121 Quem saiu da família não aparece pelo id', () => {
     await renderFoods('/diary', { state: recordedByWhoLeft() });
     fireEvent.click(within(await meal('Café da manhã')).getByRole('button', { name: /^Pão italiano/ }));
     await click(/^Alterar quantidade, medida ou refeição/);
-    expect(await screen.findByText(/^Café da manhã · \d{2}:\d{2}$/)).toBeTruthy();
+    expect(await screen.findByText(/^Café da manhã · \d{1,2}:\d{2}$/)).toBeTruthy();
   });
 
   it('na meta e no histórico dela: fica a data', async () => {

@@ -4,7 +4,7 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario]
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-EXERCICIO-004
-status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-26
 ---
 
@@ -23,8 +23,9 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Editar` | `8f6f0720d6a2cc62` | E2 |
 | Cenário | `Excluir em uso` | `646dd7cbb7907744` | E2 |
 | Cenário | `Exercício base não é editável` | `3c476fb22ef01e28` | E2 |
+| Cenário | `Excluir o único exercício de um treino` | `6295858eb82e1740` | E17 |
 | RN | `RN-SAU-EXERCICIO-003` | `5f598b980bc66eed` | E2 |
-| RN | `RN-SAU-EXERCICIO-005` | `433f9b2ca641d61b` | E2 |
+| RN | `RN-SAU-EXERCICIO-005` | `83c268add8316e49` | E17 |
 | Contrato | `codigo/contratos/health/events/CustomExerciseDeleted.v1.json` | `020f394088319d59` | E2 |
 | Contrato | `codigo/contratos/health/events/CustomExerciseUpdated.v1.json` | `44dba8968fe56eb5` | E2 |
 | Contrato | `codigo/contratos/health/commands/DeleteCustomExercise.v1.json` | `2880b87dbf47fd3c` | E2 |
@@ -54,24 +55,28 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Editar | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E12 | passou |
+| C01 Editar | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E17 | passou |
 | C01 Editar | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio004Test.kt` | Local (JVM, Gradle) | E16 | passou |
 | C01 Editar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-004.test.tsx` | Local (Vitest) | E15 | passou |
-| C02 Excluir em uso | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E12 | passou |
+| C02 Excluir em uso | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E17 | passou |
 | C02 Excluir em uso | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio004Test.kt` | Local (JVM, Gradle) | E16 | passou |
 | C02 Excluir em uso | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-004.test.tsx` | Local (Vitest) | E15 | passou |
-| C03 Exercício base não é editável | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E12 | passou |
+| C03 Exercício base não é editável | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E17 | passou |
 | C03 Exercício base não é editável | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio004Test.kt` | Local (JVM, Gradle) | E16 | passou |
 | C03 Exercício base não é editável | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-004.test.tsx` | Local (Vitest) | E15 | passou |
-| C01 Editar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio004Tests.swift` | Local (swift test, macOS) | E17 | passou |
-| C01 Editar | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio004ScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
-| C02 Excluir em uso | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio004Tests.swift` | Local (swift test, macOS) | E17 | passou |
-| C02 Excluir em uso | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio004ScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
-| C03 Exercício base não é editável | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio004Tests.swift` | Local (swift test, macOS) | E17 | passou |
-| C03 Exercício base não é editável | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio004ScreenTests.swift` | Local (swift test, macOS) | E17 | passou |
+| C01 Editar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio004Tests.swift` | Local (swift test, macOS) | E18 | passou |
+| C01 Editar | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio004ScreenTests.swift` | Local (swift test, macOS) | E18 | passou |
+| C02 Excluir em uso | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio004Tests.swift` | Local (swift test, macOS) | E18 | passou |
+| C02 Excluir em uso | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio004ScreenTests.swift` | Local (swift test, macOS) | E18 | passou |
+| C03 Exercício base não é editável | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio004Tests.swift` | Local (swift test, macOS) | E18 | passou |
+| C03 Exercício base não é editável | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio004ScreenTests.swift` | Local (swift test, macOS) | E18 | passou |
 | C01 Editar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E16 | passou |
 | C02 Excluir em uso | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E16 | passou |
 | C03 Exercício base não é editável | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E16 | passou |
+| C04 Excluir o único exercício de um treino | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E17 | passou |
+| C04 Excluir o único exercício de um treino | and | mockado | N/A — cenário novo da r40, o app ainda não usa o texto (DIV-2159); pendente | — | — | pendente |
+| C04 Excluir o único exercício de um treino | ios | mockado | N/A — cenário novo da r40, o app ainda não usa o texto (DIV-2159); pendente | — | — | pendente |
+| C04 Excluir o único exercício de um treino | web | mockado | N/A — cenário novo da r40, o app ainda não usa o texto (DIV-2159); pendente | — | — | pendente |
 
 ## 2. Execuções
 
@@ -95,7 +100,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E14 | 2026-12-24 | `dbccb5e13` | Local (swift test, macOS) | passou | [PR 598](https://github.com/titsch-guilherme/my-family-pal/pull/598); Workouts 262; anterior só ao campo opcional `timerMode` no contrato de editar (PR 516), que este app não precisa mandar; protótipo e componentes da tela sem mudança desde então |
 | E15 | 2026-12-25 | `325a22391` | Local (Vitest e captura do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#774; sem a contagem de treinos, "Excluir" avisa do erro em vez de dizer que o exercício não está em nenhum treino (DIV-2018): workouts 409, ui-web 135, teclado 16 |
 | E16 | 2026-12-25 | `347e081e3` | Local Linux (nuvem): JVM, Gradle, com capturas Roborazzi | passou | PR titsch-guilherme/my-family-pal#776; sem a contagem de treinos, "Excluir" avisa do erro em vez de dizer que o exercício não está em nenhum treino (DIV-2019): treinos, metas e design system 821 |
-| E17 | 2026-12-26 | `e9f555219` | Local (swift test, macOS) | passou | branch `claude/editar-exercicio-ios`; editar, duplicar pelo formulário e excluir na página do exercício (DIV-2158): app-ios workouts 311 testes; a jornada 09 ainda não rodou no iPhone |
+| E17 | 2026-12-26 | `66b043a24` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#868; o serviço recusa excluir o único exercício de um treino (C04, rodada r40): command-side 324 |
+| E18 | 2026-12-26 | `e9f555219` | Local (swift test, macOS) | passou | branch `claude/editar-exercicio-ios`; editar, duplicar pelo formulário e excluir na página do exercício (DIV-2158): app-ios workouts 311 testes; a jornada 09 ainda não rodou no iPhone |
 
 ## 3. RNF verificados junto
 
@@ -119,6 +125,10 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V9 | 2026-12-25 | só sau: Contrato `codigo/contratos/health/commands/UpdateCustomExercise.v1.json` falta em and, ios, sau; Tela `saude-e-exercicios/BibliotecaExercicios` falta em and, ios; Componente `ActionDock` falta em ios; Componente `Card` falta em and, ios; Componente `Checkbox` falta em ios; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em ios; Componente `Sheet` falta em and, ios | C01, C02, C03 | — | E12 |
 | V10 | 2026-12-25 | só and: Contrato `codigo/contratos/health/commands/UpdateCustomExercise.v1.json` falta em and, ios; Tela `saude-e-exercicios/BibliotecaExercicios` falta em and, ios; Componente `ActionDock` falta em ios; Componente `Card` falta em and, ios; Componente `Checkbox` falta em ios; Componente `Chip` falta em and, ios; Componente `NavigationRail` falta em ios; Componente `Sheet` falta em and, ios | C01, C02, C03 | — | E13 |
 | V11 | 2026-12-25 | só ios: Contrato `codigo/contratos/health/commands/UpdateCustomExercise.v1.json` falta em ios; Tela `saude-e-exercicios/BibliotecaExercicios` falta em ios; Componente `ActionDock` falta em ios; Componente `Card` falta em ios; Componente `Checkbox` falta em ios; Componente `Chip` falta em ios; Componente `NavigationRail` falta em ios; Componente `Sheet` falta em ios | C01, C02, C03 | — | E14 |
+| V12 | 2026-12-26 | só sau: Cenário `Excluir o único exercício de um treino` novo; RN `RN-SAU-EXERCICIO-005` 433f9b2c→83c268ad | C01, C02, C03, C04 | — | E17 |
+| V13 | 2026-12-26 | só and: Cenário `Excluir o único exercício de um treino` falta em and, ios, web; RN `RN-SAU-EXERCICIO-005` falta em and, ios, web | — | C01: o cenário e o código do app não mudaram, e a regra ganha só a recusa do C04, que está pendente; C02: o cenário e o código do app não mudaram, e a regra ganha só a recusa do C04, que está pendente; C03: o cenário e o código do app não mudaram, e a regra ganha só a recusa do C04, que está pendente; C04: cenário novo da r40, pendente neste app (DIV-2159) | E17 |
+| V14 | 2026-12-26 | só web: Cenário `Excluir o único exercício de um treino` falta em ios, web; RN `RN-SAU-EXERCICIO-005` falta em ios, web | — | C01: o cenário e o código do app não mudaram, e a regra ganha só a recusa do C04, que está pendente; C02: o cenário e o código do app não mudaram, e a regra ganha só a recusa do C04, que está pendente; C03: o cenário e o código do app não mudaram, e a regra ganha só a recusa do C04, que está pendente; C04: cenário novo da r40, pendente neste app (DIV-2159) | E17 |
+| V15 | 2026-12-26 | só ios: Cenário `Excluir o único exercício de um treino` falta em ios; RN `RN-SAU-EXERCICIO-005` falta em ios | — | C01: o cenário e o código do app não mudaram, e a regra ganha só a recusa do C04, que está pendente; C02: o cenário e o código do app não mudaram, e a regra ganha só a recusa do C04, que está pendente; C03: o cenário e o código do app não mudaram, e a regra ganha só a recusa do C04, que está pendente; C04: cenário novo da r40, pendente neste app (DIV-2159) | E17 |
 
 ## 5. Critérios retirados
 

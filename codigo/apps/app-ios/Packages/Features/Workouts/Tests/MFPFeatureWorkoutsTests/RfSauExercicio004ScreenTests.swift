@@ -218,6 +218,23 @@ import ViewInspector
         #expect(!(try await w.gateway.exercises().contains { $0.id == family }))
     }
 
+    @Test("[RF-SAU-EXERCICIO-004] C04 Excluir o único exercício de um treino")
+    func onlyExercise() async throws {
+        let w = await World()
+        var workout = await w.workout("w-legs1")
+        workout.items = [WorkoutRules.newItem(id: "inv-only", exercise: ex(family))]
+        try await w.uc.updateWorkout(workout, member: w.member(World.g), viewer: w.viewer())
+        let m = await model(w, family)
+        let result = await m.delete()
+        #expect(result == .onlyExercise)
+        #expect(m.notice(result) == "“Remada invertida na mesa” é o único exercício de um treino. Edite ou exclua esse treino antes.")
+        #expect(try await w.gateway.exercises().contains { $0.id == family })
+        #expect(await w.workout("w-legs1").items.count == 1)
+        // The person takes the workout out of the way and tries again.
+        try await w.gateway.deleteWorkout(id: "w-legs1")
+        #expect(await m.delete() == .deleted)
+    }
+
     @Test("[RF-SAU-EXERCICIO-004] C03 A cópia de um exercício com mais de três músculos principais cabe no formulário")
     func copyWithManyMuscles() throws {
         var base = ex("barbell-bench-press")

@@ -6,6 +6,9 @@ public struct WorkoutsError: Error, Equatable, Sendable {
     public let kind: Kind
     public let code: String?
     public init(_ kind: Kind, _ code: String? = nil) { self.kind = kind; self.code = code }
+
+    /// DeleteCustomExercise: some workout has nothing but this exercise (RF-SAU-EXERCICIO-004 C04).
+    public static let onlyExerciseOfWorkout = "exercise-is-only-exercise-of-workout"
 }
 
 /// Item de "Meus treinos" (QRY-ListWorkouts).

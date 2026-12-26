@@ -826,6 +826,8 @@ public final class ExerciseModel {
 
     public enum DeleteResult: Equatable, Sendable {
         case deleted, failed
+        /// Some workout has nothing but this exercise: nothing was deleted (C04).
+        case onlyExercise
         /// A second tap: the first one is on its way or already took it out.
         case ignored
     }
@@ -835,9 +837,20 @@ public final class ExerciseModel {
         busy = true
         defer { busy = false }
         deleting = nil
-        do { try await useCases.deleteCustomExercise(c.exercise, viewer: c.viewer) } catch { return .failed }
+        do { try await useCases.deleteCustomExercise(c.exercise, viewer: c.viewer) } catch {
+            return (error as? WorkoutsError)?.code == WorkoutsError.onlyExerciseOfWorkout ? .onlyExercise : .failed
+        }
         deleted = true
         return .deleted
+    }
+
+    /// What the page says when the deletion did not happen.
+    func notice(_ result: DeleteResult) -> String? {
+        switch result {
+        case .deleted, .ignored: nil
+        case .failed: T.commonNetwork
+        case .onlyExercise: T.exercisesDeleteOnlyExercise(state.value?.exercise.name(Fmt.language) ?? "")
+        }
     }
 }
 

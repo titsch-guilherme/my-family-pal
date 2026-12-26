@@ -113,11 +113,8 @@ public struct ExerciseView: View {
                 MfpDialogAction(T.commonCancel) { model.deleting = nil },
                 MfpDialogAction(T.commonDelete, variant: .danger) {
                     Task {
-                        switch await model.delete() {
-                        case .deleted: onDeleted()
-                        case .failed: fail(T.commonNetwork)
-                        case .ignored: break
-                        }
+                        let result = await model.delete()
+                        if result == .deleted { onDeleted() } else if let notice = model.notice(result) { fail(notice) }
                     }
                 },
             ], onDismiss: { model.deleting = nil }) {

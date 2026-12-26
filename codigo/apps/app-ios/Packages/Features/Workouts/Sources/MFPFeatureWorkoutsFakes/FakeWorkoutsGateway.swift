@@ -125,6 +125,10 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         try check()
         guard let e = catalog.first(where: { $0.id == id }) else { throw WorkoutsError(.notFound) }
         guard e.isFamily else { throw WorkoutsError(.forbidden) }
+        // As the service: a workout is never left without exercises.
+        if workoutsById.values.contains(where: { !$0.items.isEmpty && $0.items.allSatisfy { $0.exercise.id == id } }) {
+            throw WorkoutsError(.conflict, WorkoutsError.onlyExerciseOfWorkout)
+        }
         catalog.removeAll { $0.id == id }
         for (wid, var w) in workoutsById {
             w.items.removeAll { $0.exercise.id == id }
