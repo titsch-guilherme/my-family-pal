@@ -15684,6 +15684,8 @@
       "destinos": [
         "android:menu",
         "web:menu",
+        "web:foods",
+        "web:recipes",
         "ios:menu"
       ]
     },
