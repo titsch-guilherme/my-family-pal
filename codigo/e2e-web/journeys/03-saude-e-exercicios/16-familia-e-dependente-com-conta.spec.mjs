@@ -267,7 +267,13 @@ test('[RF-SAU-TREINO-008][RF-SAU-TREINO-016][RF-SAU-TREINO-019][RF-SAU-EXERCICIO
     await button(sheet, 'Salvar registro').click();
     const entries = (of) => of.getByRole('list', { name: 'Registros' }).getByRole('listitem');
     for (const [who, author] of [[page, 'registrado por você'], [own, 'registrado por Ana']]) {
-      await main(who).getByRole('link', { name: /^Peso .* 51,0 kg$/ }).click(SETTLED);
+      const weight = main(who).getByRole('link', { name: /^Peso .* 51,0 kg$/ });
+      // The Theo has the list open since before: another person's record comes with the next read.
+      await expect(async () => {
+        if (who === own) await own.reload();
+        await expect(weight).toBeVisible({ timeout: 8_000 });
+      }).toPass({ timeout: 40_000 });
+      await weight.click();
       await expect(entries(who).filter({ hasText: '51,0' })).toContainText(author, SETTLED);
       // What the Theo recorded himself has no author on it.
       await expect(entries(who).filter({ hasText: '50,0' })).not.toContainText('registrado por');
