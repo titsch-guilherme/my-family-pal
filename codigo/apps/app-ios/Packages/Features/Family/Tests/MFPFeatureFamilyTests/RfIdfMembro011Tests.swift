@@ -194,3 +194,40 @@ private final class RecordingNavigator: Navigator, @unchecked Sendable {
         #expect(!guilherme.contains("Remover da família"))
     }
 }
+
+// RF-SAU-EXECUCAO-014 Escolher o som do fim do descanso, in Preferências on the iPhone (mocked layer, r31 of module 01).
+
+@MainActor @Suite(.serialized) struct RfSauExecucao014Tests {
+    init() { T.portuguese = true }
+
+    @Test("[RF-SAU-EXECUCAO-014] C01 Som padrão: with no choice, the row says Clássico, after Unidades")
+    func defaultSound() throws {
+        let drawn = try texts(PreferencesView(model: .fixed(), preferences: MemberPreferencesStore(), navigator: RecordingNavigator(),
+                                              systemLanguage: .portuguese))
+        let order = ["Unidades", "Som do fim do descanso", "Personalizar navegação"].compactMap { drawn.firstIndex(of: $0) }
+        #expect(order.count == 3 && order == order.sorted())
+        #expect(drawn.contains("Clássico"))
+        let sheet = try texts(RestSoundSheet(sound: .classic, onPick: { _ in }, onClose: {}))
+        for line in ["Som do fim do descanso", "Toca nos últimos 3 segundos do descanso. Para desligar, use o menu da execução do treino.",
+                     "Clássico", "Três toques e um sinal longo no fim. É o padrão.", "Grave", "Os mesmos toques, em tons mais baixos."] {
+            #expect(sheet.contains(line), "\(line)")
+        }
+    }
+
+    @Test("[RF-SAU-EXECUCAO-014] C02 Escolher o som grave: it plays once and goes to the account")
+    func pickLow() throws {
+        var picked: [RestSound] = []
+        let sheet = RestSoundSheet(sound: .classic, onPick: { picked.append($0) }, onClose: {})
+        try sheet.inspect().find(ViewType.Toggle.self, where: { try $0.labelView().find(text: "Grave") != nil }).tap()
+        #expect(picked == [.low])
+
+        var played: [RestSound] = []
+        let store = MemberPreferencesStore()
+        let view = PreferencesView(model: .fixed(), preferences: store, navigator: RecordingNavigator(), systemLanguage: .portuguese,
+                                   playRestSound: { played.append($0) })
+        view.pickRestSound(.low)
+        #expect(played == [.low])
+        #expect(store.preferences.restSound?.value == .low)
+        #expect(RestSound.low.fileName == "rest-countdown-grave.wav" && RestSound.classic.fileName == "rest-countdown.wav")
+    }
+}

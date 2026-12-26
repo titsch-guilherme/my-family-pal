@@ -226,6 +226,30 @@
       "aderencia": 0.9487,
       "regioes": [],
       "regra": "métrica da fonte DM Sans no iOS: a linha \"Costas, bíceps · peso corporal · 1RM não se aplica\" quebra uma palavra antes do protótipo, sem correção local"
+    },
+    {
+      "arquivo": "ios-execucao-treino-adicionar-na-hora-medium-nativo.png",
+      "tela": "ExecucaoTreino",
+      "estado": "adicionarNaHora",
+      "tamanho": "medium",
+      "tema": "claro",
+      "decisao": "DEC-2145",
+      "prototipo_hash": "7b01c7a73dd195f0",
+      "aderencia": 0.9437,
+      "regioes": [],
+      "motivo": "Temporária até o PR da troca com séries já feitas, no iPhone, que corrige a captura. Sem `regra`: vale só para o protótipo atual."
+    },
+    {
+      "arquivo": "ios-execucao-treino-trocar-busca-medium-nativo.png",
+      "tela": "ExecucaoTreino",
+      "estado": "trocarBusca",
+      "tamanho": "medium",
+      "tema": "claro",
+      "decisao": "DEC-2145",
+      "prototipo_hash": "7b01c7a73dd195f0",
+      "aderencia": 0.9451,
+      "regioes": [],
+      "motivo": "Temporária até o PR da troca com séries já feitas, no iPhone, que corrige a captura. Sem `regra`: vale só para o protótipo atual."
     }
   ],
   "telas_por_plataforma": [],
@@ -297,25 +321,6 @@
       "motivo": "A r31 redesenhou a BibliotecaExercicios (filtros recolhidos); o iPhone ainda mostra a versão anterior até o PR da biblioteca da r31, e as capturas ficam entre 62% e 76% de aderência. As capturas continuam sendo feitas. Extensão aprovada pelo Guilherme em 2026-12-20."
     },
     {
-      "rf": "RF-SAU-EXECUCAO-004",
-      "componentes": [
-        "app-ios"
-      ],
-      "casos": [
-        "C07",
-        "C11",
-        "C12"
-      ],
-      "verificacoes": [
-        "casos",
-        "criterios",
-        "base"
-      ],
-      "decisao": "DEC-653",
-      "gatilho": "PR do som do fim do descanso (RF-SAU-EXECUCAO-014)",
-      "motivo": "O som dos últimos segundos do descanso no iPhone (C07), com o aparelho no silencioso (C11) e desligado (C12) entra com o PR do som do fim do descanso, que muda esse som nas três plataformas (aprovado pelo Guilherme em 2026-12-20 00:31 UTC, \"Pode seguir com A\")."
-    },
-    {
       "rf": "RF-SAU-EXECUCAO-007",
       "componentes": [
         "app-ios"
@@ -353,16 +358,19 @@
       "componentes": [
         "app-ios"
       ],
-      "telas": [
-        "ExecucaoTreino"
+      "casos": [
+        "C09",
+        "C10",
+        "C11",
+        "C12"
       ],
       "verificacoes": [
-        "visual",
-        "design"
+        "casos",
+        "criterios"
       ],
-      "decisao": "DEC-656",
-      "gatilho": "PR do som do fim do descanso (RF-SAU-EXECUCAO-014)",
-      "motivo": "O menu do exercício no iPhone ainda não tem a linha \"Som do fim do descanso\", que entra com o PR do som (DEC-653); as capturas do menu voltam a ser cobradas nele."
+      "decisao": "DEC-2145",
+      "gatilho": "PR da troca com séries já feitas, no iPhone",
+      "motivo": "Trocar com séries já feitas (r39, DIV-1584) entra no iPhone num PR próprio, depois do PR 645. Decidido pelo coordenador em 2026-12-26, a revisar pelo Guilherme."
     }
   ],
   "contrato": "health",

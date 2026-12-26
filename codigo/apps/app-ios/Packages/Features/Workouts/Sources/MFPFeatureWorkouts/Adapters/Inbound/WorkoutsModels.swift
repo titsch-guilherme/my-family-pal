@@ -58,7 +58,14 @@ public enum LibraryPurpose: Equatable, Sendable {
 public final class WorkoutsFlow {
     public var memberId: String?
     public var stack: [WorkoutsScreen] = []
-    public var session: WorkoutSession? { didSet { if session?.id != oldValue?.id { closing = false } } }
+    public var session: WorkoutSession? {
+        didSet {
+            if session?.id != oldValue?.id { closing = false }
+            if RestCues.cancels(from: oldValue?.rest, to: session?.rest) { cancelRestSound() }
+        }
+    }
+    /// Os testes trocam para saber quando o som para.
+    @ObservationIgnored var cancelRestSound: @MainActor () -> Void = { RestSoundPlayer.cancel() }
     /// A sessão está sendo salva ou descartada: nada mais a muda.
     private(set) var closing = false
     /// Gravações no aparelho, uma de cada vez e na ordem em que aconteceram.
@@ -652,12 +659,16 @@ public final class SessionModel {
     /// Família (nome de quem treina quando o responsável registra pelo dependente).
     public private(set) var members: [HealthMember] = []
 
+    /// "Som do fim do descanso" deste aparelho (menu da execução).
+    public private(set) var restSound = true
+
     public init(useCases: WorkoutsUseCases, flow: WorkoutsFlow) { self.useCases = useCases; self.flow = flow }
 
     private var reading = false
 
     /// O que vem da rede chega com a sessão já na tela: a família, o histórico e os supersets do treino.
     public func loadMembers() async {
+        restSound = await useCases.alerts.soundOn()
         async let histories: Void = readHistories()
         async let supersets: Void = followWorkout()
         members = (try? await useCases.gateway.members()) ?? members
@@ -690,6 +701,17 @@ public final class SessionModel {
         let uc = useCases, lang = flow.language
         flow.write { await uc.persist(s, language: lang) }
         await followWorkout()
+    }
+
+    /// "Som do fim do descanso: ligado/desligado": vale já para o descanso que está correndo (o aviso é reagendado).
+    public func toggleRestSound() async {
+        restSound.toggle()
+        await useCases.alerts.setSound(restSound)
+        if !restSound { flow.cancelRestSound() }
+        guard let s = session, !closed else { return }
+        // Na fila das gravações: um treino concluído logo depois não recebe o aviso de volta.
+        let uc = useCases, lang = flow.language
+        flow.write { await uc.alerts.sessionChanged(s, language: lang) }
     }
 
     public var session: WorkoutSession? { flow.session }
