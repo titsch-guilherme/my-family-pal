@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-014-servico-identidade-familia
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-014
@@ -104,3 +104,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-19 | criada | gerada a partir do RF aprovado |
 | 2026-12-26 | base alterada | Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (8430c174→8979ca1e); Contrato `codigo/contratos/family/events/UserPreferencesUpdated.v1.json` (novo); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (e95ad027→e530b3b1) |
+| 2026-12-26 | status a fazer → implementada |  |
