@@ -38,7 +38,9 @@ onFlowComplete:
 - tapOn: "Criar família"
 
 # Plano por estrutura numa conta sem treinos: o plano precisa de um treino, então o primeiro é criado antes de salvar.
-- tapOn: "Saúde"
+- tapOn:
+    text: "Saúde"
+    index: -1
 - extendedWaitUntil:
     visible: "Nenhum treino ainda"
     timeout: 30000

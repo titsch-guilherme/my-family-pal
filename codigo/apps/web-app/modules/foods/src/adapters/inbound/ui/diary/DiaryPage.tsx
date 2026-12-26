@@ -18,9 +18,10 @@ import {
   energySummaryActionClass,
   useOnlineStatus,
   useSnackbar,
+  iconButtonClass,
 } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
-import { DestinationSectionNav } from '@mfp/web-navigation/react';
+import { DestinationSectionNav, ShoppingListLink } from '@mfp/web-navigation/react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
@@ -28,7 +29,7 @@ import { MEALS, addDays, type DiaryEntry, type FoodDiary, type LogItem, type Mea
 import { authorName } from '../../../../domain/food.ts';
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
-import { BackIcon, MoreIcon } from '../icons.tsx';
+import { BackIcon, CartIcon, MoreIcon } from '../icons.tsx';
 import { t } from '../texts.ts';
 import { useFoodAction } from '../use-foods.ts';
 import { CopyMealSheet } from './CopyMealSheet.tsx';
@@ -176,9 +177,14 @@ export function DiaryPage() {
       // Prototype Diario `marina` and `lia`: another member's diary names them in the overline.
       {...(!params.self && params.member ? { overline: `${t.nav.nutrition} · ${params.member.displayName}` } : {})}
       actions={
-        <IconButton label={t.nutrition.moreActions} onClick={() => setMoreOpen(true)}>
-          <MoreIcon />
-        </IconButton>
+        <>
+          <ShoppingListLink label={t.shopping.title} className={iconButtonClass()}>
+            <CartIcon />
+          </ShoppingListLink>
+          <IconButton label={t.nutrition.moreActions} onClick={() => setMoreOpen(true)}>
+            <MoreIcon />
+          </IconButton>
+        </>
       }
     />
   );

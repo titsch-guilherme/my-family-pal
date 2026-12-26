@@ -19,6 +19,7 @@ data class MyPreferencesDto(
     val language: TimedValueDto? = null,
     val units: TimedValueDto? = null,
     val restSound: TimedValueDto? = null,
+    val homeBestStreak: TimedValueDto? = null,
     val dismissedNotices: List<DismissedNoticeDto> = emptyList(),
 )
 
@@ -32,6 +33,7 @@ data class UpdateMyPreferencesBody(
     val language: TimedValueDto? = null,
     val units: TimedValueDto? = null,
     val restSound: TimedValueDto? = null,
+    val homeBestStreak: TimedValueDto? = null,
     val notices: List<NoticeChangeDto>? = null,
 )
 

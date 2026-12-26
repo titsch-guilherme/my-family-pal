@@ -46,6 +46,7 @@ export interface Overrides extends Partial<Stores> {
   readonly assistant?: Assistant;
   readonly services?: ServiceClient;
   readonly photos?: PhotoStore;
+  readonly dependentPhotos?: boolean;
   readonly clock?: Clock;
   readonly stopPollMs?: number;
 }
@@ -95,6 +96,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
       : { ...(await dynamoStores(config)), ...overrides };
   const services = overrides.services ?? new ServiceClient(config.apiBaseUrl, fetch, async () => (await settings.read()).requestLimits.transientRetries);
   const photos = overrides.photos ?? (await s3Photos(config));
+  const dependentPhotos = overrides.dependentPhotos ?? config.dependentPhotos;
   const clock = overrides.clock ?? systemClock;
   const commands = createCommandSender(services, clock);
   const family = new HttpMemberContextReader(services);
@@ -107,8 +109,8 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
     config,
     authenticator,
     handlers: {
-      getAssistantStart: getAssistantStartHandler({ members, availability, hasPhotos: photos !== undefined }),
-      createAttachmentUpload: createAttachmentUploadHandler({ members, clock, newId: ulid, photos }),
+      getAssistantStart: getAssistantStartHandler({ members, availability, hasPhotos: photos !== undefined, dependentPhotos }),
+      createAttachmentUpload: createAttachmentUploadHandler({ members, clock, newId: ulid, photos, dependentPhotos }),
       conversations: createConversationHandlers({ members, conversations, clock }),
       listMyActions,
       rateMessage: rateMessageHandler({ members, conversations, clock }),
@@ -127,6 +129,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
         stopPollMs: overrides.stopPollMs ?? STOP_POLL_MS,
         assistant,
         photos,
+        dependentPhotos,
       }),
     },
   };

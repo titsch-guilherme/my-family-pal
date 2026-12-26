@@ -38,6 +38,8 @@ export interface SessionExercise {
   readonly added?: boolean;
   /** Swapped after some of its sets: it stays with those alone, right before the one that took its place (C09). */
   readonly replaced?: boolean;
+  /** Took the place of an exercise with every set done: its one set to do is not of the workout (C10). */
+  readonly extraSet?: boolean;
   /** Sets added or removed during the session (RF-SAU-EXECUCAO-003). */
   readonly setsChanged?: boolean;
   /** Rest changed for the next sets of the session (RF-SAU-EXECUCAO-004). */
@@ -263,7 +265,9 @@ export function swapExercise(session: ActiveSession, exercise: number, by: Omit<
     // The rest and the superset are of the place: what changed while the other had it stays.
     const { replaced: _replaced, ...back } = left;
     const values = setValues(left.sets[left.sets.length - 1] ?? {});
-    const joined = { ...back, sets: [...left.sets, ...pending.map(() => values)], restSeconds: ex.restSeconds, supersetGroup: ex.supersetGroup ?? null, ...(ex.restChanged ? { restChanged: true } : {}) };
+    // The set the new one got only to have something to do leaves with it, unless the person changed its sets.
+    const missing = ex.extraSet && !ex.setsChanged ? [] : pending;
+    const joined = { ...back, sets: [...left.sets, ...missing.map(() => values)], restSeconds: ex.restSeconds, supersetGroup: ex.supersetGroup ?? null, ...(ex.restChanged ? { restChanged: true } : {}) };
     return putInPlace(s, exercise - 1, 2, [joined], exercise - 1);
   }
   const from = ex.swappedFrom ?? { exerciseId: ex.exerciseId, exerciseName: ex.exerciseName };
@@ -276,13 +280,13 @@ export function swapExercise(session: ActiveSession, exercise: number, by: Omit<
   };
   if (done.length > 0) {
     const { setsChanged: _changed, skipped: _skipped, ...kept } = ex;
-    return putInPlace(s, exercise, 1, [{ ...kept, sets: done, replaced: true }, { ...taker, sets: freshSets(by, Math.max(1, pending.length), last) }], exercise + 1);
+    return putInPlace(s, exercise, 1, [{ ...kept, sets: done, replaced: true }, { ...taker, sets: freshSets(by, Math.max(1, pending.length), last), ...(pending.length === 0 ? { extraSet: true } : {}) }], exercise + 1);
   }
   const sets =
     byDuration(ex.logType) === byDuration(by.logType)
       ? setsInPlace(by, pending).map((x) => setValues({ reps: x.reps, durationSeconds: x.durationSeconds, loadKg: by.equipment === ex.equipment ? x.loadKg : undefined }))
       : freshSets(by, pending.length, last);
-  return replaceExercise(s, exercise, () => ({ ...taker, sets, ...(ex.setsChanged ? { setsChanged: true } : {}) }));
+  return replaceExercise(s, exercise, () => ({ ...taker, sets, ...(ex.setsChanged ? { setsChanged: true } : {}), ...(ex.extraSet ? { extraSet: true } : {}) }));
 }
 
 /** Whether a swap leaves the new exercise with values of its own, not the ones of the exercise it took the place of. */

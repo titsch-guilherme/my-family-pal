@@ -141,6 +141,13 @@ class CaptureScriptChargeTest(unittest.TestCase):
         self.assertFalse(self.charged("RF-APP-NAV-001", screen="Wide"))
         self.assertTrue(self.charged("RF-APP-NAV-001", screen="Wide", platform="web"))
 
+    def test_an_item_with_the_screen_of_another_module_proves_that_screen(self):
+        items = [{"id": "shortcuts", "tela": "compartilhado/NavegacaoPrincipal", "rfs": ["RF-INI-ATALHO-002"], "plataformas": ["and"]}]
+        found = ad.itens_da_tela(items, "RF-INI-ATALHO-002", "NavegacaoPrincipal", "and")
+        self.assertEqual([i["id"] for i in found], ["shortcuts"])
+        self.assertEqual(ad.itens_da_tela(items, "RF-INI-ATALHO-002", "NavegacaoPrincipal", "ios"), [])
+        self.assertEqual(ad.itens_da_tela(items, "RF-INI-ATALHO-002", "InicioPainel", "and"), [])
+
 
 class DeferredCasesTest(unittest.TestCase):
     """A deferral that names cases or components covers only those: the decision is per case, not per requirement."""

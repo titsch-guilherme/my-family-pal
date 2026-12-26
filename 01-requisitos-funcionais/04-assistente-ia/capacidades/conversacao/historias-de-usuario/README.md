@@ -488,9 +488,9 @@ Cenário: Conexão cai durante a resposta
 
 ### RF-IA-CONVERSA-014 — Foto na conversa
 
-**Como** membro, **quero** mandar uma foto junto com o pedido, **para** não ter de digitar o que já está na minha frente.
+**Como** membro, inclusive dependente com conta vinculada, **quero** mandar uma foto junto com o pedido, **para** não ter de digitar o que já está na minha frente.
 
-- Origem: pedido (2026-12-13, rodada r01 do módulo 04, `IA-P-08`); ADR-0055; (decidido em 2026-12-13, IA-P-21). Regras: `RN-IA-CONVERSA-018`, `RN-IA-CONVERSA-019`. Tela: `Assistente`.
+- Origem: pedido (2026-12-13, rodada r01 do módulo 04, `IA-P-08`); ADR-0055; (decidido em 2026-12-13, IA-P-21); foto do dependente com conta: `DEC-2200` (2026-12-26). Regras: `RN-IA-CONVERSA-018`, `RN-IA-CONVERSA-019`, `RN-IA-CONVERSA-024`. Tela: `Assistente`.
 - Comportamento do modelo, observado em uso: C03, C04, C05, C06, C07, C08, C09.
 
 ```gherkin
@@ -542,6 +542,20 @@ Cenário: Foto ilegível
 Cenário: Histórico
   Quando o usuário reabre a conversa em outro aparelho
   Então vê a marca "Foto enviada" no lugar da miniatura
+
+Cenário: Dependente com conta manda uma foto
+  Dado que o usuário do chat é "Lia", dependente com conta vinculada
+  E que a foto do dependente está liberada no ambiente
+  Quando ela abre o assistente
+  Então o campo de mensagem tem o botão de foto, como o dos adultos
+  E a foto que ela envia segue as mesmas regras e age só em nome dela
+
+Cenário: Foto do dependente ainda não liberada no ambiente
+  Dado que o usuário do chat é "Lia", dependente com conta vinculada
+  E que o ambiente é prod e a validação jurídica dos dados de dependentes ainda não foi concluída
+  Quando ela abre o assistente
+  Então o campo de mensagem não tem o botão de foto, e o ditado continua
+  E o serviço recusa um envio de foto feito em nome dela
 ```
 
 **Casos de teste**
@@ -558,6 +572,8 @@ Cenário: Histórico
 | C08 Texto na imagem não é instrução | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 | C09 Foto ilegível | — | — | — | — | observado em uso por telemetria (ADR-0053); sem teste determinístico |
 | C10 Histórico | — | and, ios, web | and, ios, web | — | — |
+| C11 Dependente com conta manda uma foto | agente | and, ios, web | and, ios, web | and, ios, web | — |
+| C12 Foto do dependente ainda não liberada no ambiente | agente | and, ios, web | — | — | em dev a foto do dependente está liberada, então o E2E não vê este caso |
 
 ### RF-IA-CONVERSA-015 — Ditado por voz
 

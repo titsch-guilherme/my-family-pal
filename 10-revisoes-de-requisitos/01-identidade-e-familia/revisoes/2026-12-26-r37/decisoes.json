@@ -1,0 +1,60 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-26-r37",
+  "gerado_em": "2026-12-26T16:22:17",
+  "exportado_em": "2026-12-26T17:02:19Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovada pelo Guilherme no chat do projeto em 2026-12-26 17:02 UTC (\"Aprovado\", em resposta ao link da rodada). Sem exportação da página; arquivo montado pelo agente com o hash da rodada.",
+  "itens": {
+    "CAP:autenticacao-email-senha": {
+      "tipo": "CAP",
+      "id": "CAP-IDF-SENHA",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "348af6d98de62d74"
+    },
+    "RF:RF-IDF-AUTH-010": {
+      "tipo": "RF",
+      "id": "RF-IDF-AUTH-010",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4933dd1a7cacbc3a"
+    },
+    "CAP:autenticacao-google": {
+      "tipo": "CAP",
+      "id": "CAP-IDF-AUTH",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d61b1ce7037af7c0"
+    },
+    "ART:catalogo-de-textos": {
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f6fc94d517ef212b"
+    },
+    "CT:RF-IDF-AUTH-010": {
+      "tipo": "CT",
+      "id": "RF-IDF-AUTH-010 · casos de teste",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bc124d8837472f2c"
+    },
+    "TELA:identidade-e-familia/PerfilAdulto": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/PerfilAdulto",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4274ed086fc3dbd0"
+    },
+    "TELA:identidade-e-familia/SobreApp": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/SobreApp",
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "634b0fe22d927029"
+    }
+  }
+}
