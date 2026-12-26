@@ -1,0 +1,116 @@
+appId: ${APP_ID}
+name: "[RF-SAU-EXERCICIO-007] 35 vídeo do exercício"
+tags:
+  - 03-saude-e-exercicios
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 35 — Vídeo de execução do exercício (módulo 03). Caixa preta contra dev (ADR-0066): uma conta de teste vazia
+# cria a família, guarda o link de um vídeo num exercício da base, troca o link e o tira. Nada é simulado, e a jornada
+# não abre o YouTube. A tag `ios` entra quando o iPhone tiver o vídeo do exercício; até lá a jornada falharia nele.
+#
+# Cobre (requisito · caso):
+#   RF-SAU-EXERCICIO-007 · C01 Adicionar o vídeo, C05 Trocar ou tirar o vídeo
+# Fora desta lista: C05 "para toda a família". A conta é a única da família; o serviço prova essa parte.
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Ana Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+
+# Um exercício da base, achado pela busca.
+- extendedWaitUntil:
+    visible: "Saúde"
+    timeout: 30000
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000
+- tapOn: "Biblioteca de exercícios"
+- extendedWaitUntil:
+    visible: "Buscar por nome"
+    timeout: 20000
+- tapOn: "Buscar por nome"
+- inputText: "pullover com halter"
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Pullover com halter"
+    timeout: 20000
+- tapOn: "Pullover com halter"
+
+# Adicionar: o detalhe mostra o link e quem o adicionou (EXERCICIO-007 C01).
+- scrollUntilVisible:
+    element: "Adicionar vídeo"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "Adicionar vídeo"
+- extendedWaitUntil:
+    visible: "Vídeo de execução"
+    timeout: 10000
+- runFlow:
+    file: ../../subflows/preencher.yaml
+    env:
+      CAMPO: "Link do YouTube"
+      TEXTO: "https://youtu.be/abc123XYZ_0"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    notVisible: "Vídeo de execução"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "youtu\\.be/abc123XYZ_0 · adicionado por Ana.*"
+    direction: DOWN
+    timeout: 20000
+- assertVisible: "Vídeo da família"
+- assertVisible: "Ver vídeo"
+- takeScreenshot: ${PLAT}-e2e-03-35-video-da-familia
+
+# Trocar: o link novo fica no lugar do antigo (EXERCICIO-007 C05).
+- scrollUntilVisible:
+    element: "Trocar vídeo"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "Trocar vídeo"
+- extendedWaitUntil:
+    visible: "Vídeo de execução"
+    timeout: 10000
+- runFlow:
+    file: ../../subflows/preencher.yaml
+    env:
+      CAMPO: "Link do YouTube"
+      TEXTO: "https://youtu.be/xyz987ABC_1"
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    notVisible: "Vídeo de execução"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "youtu\\.be/xyz987ABC_1 · adicionado por Ana.*"
+    direction: DOWN
+    timeout: 20000
+- assertNotVisible: "youtu\\.be/abc123XYZ_0.*"
+
+# Tirar: o cartão volta a oferecer "Adicionar vídeo" (EXERCICIO-007 C05).
+- scrollUntilVisible:
+    element: "Tirar vídeo"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "Tirar vídeo"
+- extendedWaitUntil:
+    visible: "Adicionar vídeo"
+    timeout: 20000
+- assertNotVisible: "Ver vídeo"

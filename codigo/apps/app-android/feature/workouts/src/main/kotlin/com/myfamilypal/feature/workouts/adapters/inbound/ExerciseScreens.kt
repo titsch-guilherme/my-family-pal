@@ -11,12 +11,18 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -27,13 +33,13 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.ui.unit.Dp
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -63,6 +69,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.designsystem.components.MfpSkeletonList
+import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import com.myfamilypal.core.designsystem.components.MfpFirstLoad
 import com.myfamilypal.core.designsystem.components.MfpActionDock
 import com.myfamilypal.core.designsystem.components.MfpBadge
@@ -94,6 +101,7 @@ import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.navigation.ScrollToTopOnReselect
 import com.myfamilypal.feature.workouts.R
 import com.myfamilypal.feature.workouts.application.ExerciseOverview
 import com.myfamilypal.feature.workouts.application.ExerciseProgress
@@ -152,6 +160,8 @@ fun ExerciseLibraryRoute(route: MfpRoute.ExerciseLibrary, viewModel: ExerciseLib
         overline = overline,
         snackbar = snackbar,
         snackbarAboveDock = true,
+        scroll = false,
+        padded = false,
         scrim = ui?.filtersOpen == true,
         dock = if (ui != null && ui.mode == LibraryMode.Pick && ui.selected.isNotEmpty()) ({
             val count = ui.selected.size
@@ -162,52 +172,90 @@ fun ExerciseLibraryRoute(route: MfpRoute.ExerciseLibrary, viewModel: ExerciseLib
             MfpActionDock { MfpButton(stringResource(R.string.workouts_swap), viewModel::swap, large = true) }
         }) else null,
     ) {
-        LoadBody(state) { s -> LibraryBody(s, viewModel) }
+        // Only the rows on screen are composed: the whole library at once froze the screen for seconds.
+        val list = rememberLazyListState()
+        ScrollToTopOnReselect { list.animateScrollToItem(0) }
+        KeepPlaceOnPick(list, ui?.selected.orEmpty())
+        LazyColumn(Modifier.fillMaxSize(), list, contentPadding = framePadding()) {
+            if (ui == null) item(key = "state") { LoadBody(state) {} } else libraryItems(ui, viewModel)
+        }
     }
     if (ui?.filtersOpen == true) FiltersSheet(ui, viewModel)
 }
 
+private fun rowKey(exerciseId: String) = "row-$exerciseId"
+
+/**
+ * Picking an exercise takes its row to the top of the results, and unpicking takes it back. A list follows the first row
+ * on screen by its key, so when that is the row picked it would jump with it: here the list stays where it is.
+ */
 @Composable
-private fun LibraryBody(s: LibraryUi, vm: ExerciseLibraryViewModel) {
+private fun KeepPlaceOnPick(list: LazyListState, selected: List<String>) {
+    val before = remember { mutableStateOf(selected) }
+    SideEffect {
+        val moved = (before.value - selected) + (selected - before.value)
+        if (moved.isEmpty()) return@SideEffect
+        before.value = selected
+        val first = list.layoutInfo.visibleItemsInfo.firstOrNull { it.index == list.firstVisibleItemIndex }?.key
+        if (moved.any { rowKey(it) == first }) list.requestScrollToItem(list.firstVisibleItemIndex, list.firstVisibleItemScrollOffset)
+    }
+}
+
+private fun LazyListScope.libraryItems(s: LibraryUi, vm: ExerciseLibraryViewModel) {
+    val rows = s.rows
+    // The key keeps the search field, and its focus, while the results change under it.
+    item(key = "search") { LibraryHead(s, vm, empty = rows.isEmpty()) }
+    if (rows.isEmpty()) {
+        item(key = "empty") {
+            MfpEmptyState(
+                title = stringResource(R.string.exercises_empty_title),
+                body = if (s.query.isNotBlank()) stringResource(R.string.exercises_empty_body, s.query.trim()) else null,
+                icon = MfpHealthGlyphs.Search,
+                module = MfpModule.Saude,
+                actions = { MfpButton(stringResource(R.string.exercises_create_family), vm::create, modifier = Modifier.fillMaxWidth()) },
+            )
+        }
+        return
+    }
+    itemsIndexed(rows, key = { _, e -> rowKey(e.id) }, contentType = { _, _ -> "row" }) { i, e ->
+        DividedRow(first = i == 0, last = i == rows.lastIndex) { LibraryRow(e, s, vm) }
+    }
+}
+
+/** The search, the filters and what the rows below are, each 16 apart, as in the other screens. */
+@Composable
+private fun LibraryHead(s: LibraryUi, vm: ExerciseLibraryViewModel, empty: Boolean) = Column(
+    Modifier.padding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp),
+) {
     val vocabulary = s.data.catalog.vocabulary
     SearchField(s.query, vm::setQuery, stringResource(R.string.exercises_search_label), stringResource(R.string.exercises_search_placeholder))
     SearchTools(s, vm)
-    val rows = s.rows
-    if (rows.isEmpty()) {
-        MfpEmptyState(
-            title = stringResource(R.string.exercises_empty_title),
-            body = if (s.query.isNotBlank()) stringResource(R.string.exercises_empty_body, s.query.trim()) else null,
-            icon = MfpHealthGlyphs.Search,
-            module = MfpModule.Saude,
-            actions = { MfpButton(stringResource(R.string.exercises_create_family), vm::create, modifier = Modifier.fillMaxWidth()) },
-        )
-        return
-    }
-    when {
+    if (!empty) when {
         s.mode == LibraryMode.Swap -> {
             val muscles = s.swapping?.primaryMuscles.orEmpty().map { lower(vocabulary.muscle(it)) }
             Overline(stringResource(R.string.exercises_same_muscles, joinedList(muscles)))
         }
         s.recentOverline -> Overline(stringResource(R.string.exercises_recent))
     }
-    MfpDividedList(items = rows.map { e ->
-        {
-            MfpListItem(
-                title = e.name,
-                meta = exerciseMeta(e, vocabulary, perSide = true),
-                divided = true,
-                leading = { ExerciseArt(exerciseGlyph(e.equipment)) },
-                onClick = { vm.open(e) },
-                trailing = if (e.origin == ExerciseOrigin.Family || s.mode != LibraryMode.Browse) ({
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                        if (e.origin == ExerciseOrigin.Family) MfpBadge(stringResource(R.string.exercises_family_badge), module = MfpModule.Saude)
-                        if (s.mode == LibraryMode.Pick) MfpCheckboxMark(e.id in s.selected, stringResource(R.string.exercises_select, e.name), { vm.toggle(e.id) })
-                        if (s.mode == LibraryMode.Swap) MfpCheckboxMark(e.id == s.swapChoice, e.name, { vm.open(e) }, radio = true)
-                    }
-                }) else null,
-            )
-        }
-    })
+}
+
+@Composable
+private fun LibraryRow(e: Exercise, s: LibraryUi, vm: ExerciseLibraryViewModel) {
+    val vocabulary = s.data.catalog.vocabulary
+    MfpListItem(
+        title = e.name,
+        meta = exerciseMeta(e, vocabulary, perSide = true),
+        divided = true,
+        leading = { ExerciseArt(exerciseGlyph(e.equipment)) },
+        onClick = { vm.open(e) },
+        trailing = if (e.origin == ExerciseOrigin.Family || s.mode != LibraryMode.Browse) ({
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (e.origin == ExerciseOrigin.Family) MfpBadge(stringResource(R.string.exercises_family_badge), module = MfpModule.Saude)
+                if (s.mode == LibraryMode.Pick) MfpCheckboxMark(e.id in s.selected, stringResource(R.string.exercises_select, e.name), { vm.toggle(e.id) })
+                if (s.mode == LibraryMode.Swap) MfpCheckboxMark(e.id == s.swapChoice, e.name, { vm.open(e) }, radio = true)
+            }
+        }) else null,
+    )
 }
 
 /**
@@ -372,9 +420,13 @@ internal fun SearchField(value: String, onChange: (String) -> Unit, label: Strin
 fun ExerciseDetailRoute(route: MfpRoute.ExerciseDetail, viewModel: ExerciseDetailViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val deleting by viewModel.deleting.collectAsStateWithLifecycle()
-    CollectHealthEffects(viewModel.effect)
-    LaunchedEffect(route) { viewModel.load(route.exerciseId, route.memberId) }
+    val videoSheet by viewModel.videoSheet.collectAsStateWithLifecycle()
+    val videoBusy by viewModel.videoBusy.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
+    val videoFailed = stringResource(R.string.exercises_video_failed)
+    CollectHealthEffects(viewModel.effect)
+    LaunchedEffect(viewModel, videoFailed) { viewModel.videoFailed.collect { snackbar.showSnackbar(MfpSnackbarVisuals(videoFailed, error = true)) } }
+    LaunchedEffect(route) { viewModel.load(route.exerciseId, route.memberId) }
     val countFailed = stringResource(R.string.workouts_error)
     LaunchedEffect(viewModel, countFailed) { viewModel.countFailed.collect { snackbar.showSnackbar(MfpSnackbarVisuals(countFailed)) } }
     val ready = (state as? Load.Ready)?.value
@@ -388,8 +440,9 @@ fun ExerciseDetailRoute(route: MfpRoute.ExerciseDetail, viewModel: ExerciseDetai
         }) else null,
         dock = if (ready != null) ({ MfpActionDock { MfpButton(stringResource(R.string.exercises_add_to_workout), viewModel::addToWorkout, large = true) } }) else null,
     ) {
-        LoadBody(state) { o -> DetailBody(o, viewModel) }
+        LoadBody(state) { o -> DetailBody(o, videoBusy, viewModel) }
     }
+    videoSheet?.let { ExerciseVideoSheet(it, videoBusy, viewModel::typeVideoLink, viewModel::saveVideo, viewModel::closeVideo) }
     val count = deleting
     if (count != null && ready != null) {
         MfpDialog(
@@ -409,7 +462,7 @@ fun ExerciseDetailRoute(route: MfpRoute.ExerciseDetail, viewModel: ExerciseDetai
 }
 
 @Composable
-private fun DetailBody(o: ExerciseOverview, vm: ExerciseDetailViewModel) {
+private fun DetailBody(o: ExerciseOverview, videoBusy: Boolean, vm: ExerciseDetailViewModel) {
     val e = o.exercise
     val v = o.catalog.vocabulary
     val left: @Composable () -> Unit = {
@@ -421,6 +474,7 @@ private fun DetailBody(o: ExerciseOverview, vm: ExerciseDetailViewModel) {
             ) {
                 Icon(exerciseGlyph(e.equipment), contentDescription = stringResource(R.string.exercises_illustration_label), tint = MfpTheme.colors.moduleSaudeFg, modifier = Modifier.size(96.dp))
             }
+            o.video?.let { ExerciseVideoCard(it, videoBusy, vm::editVideo, vm::removeVideo) }
             Facts(listOf(
                 stringResource(R.string.exercises_equipment) to (if (e.perDumbbell) stringResource(R.string.exercises_equipment_per_dumbbell, v.equipment(e.equipment)) else v.equipment(e.equipment)),
                 stringResource(R.string.exercises_log_type) to v.logType(e.logType),

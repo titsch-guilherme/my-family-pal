@@ -22,6 +22,7 @@ import com.myfamilypal.feature.workouts.domain.ExerciseOrigin
 import com.myfamilypal.feature.workouts.domain.ExerciseRepository
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
 import com.myfamilypal.feature.workouts.domain.FreeWorkout
+import com.myfamilypal.feature.workouts.domain.ExerciseVideo
 import com.myfamilypal.feature.workouts.domain.HealthAccess
 import com.myfamilypal.feature.workouts.domain.HealthMember
 import com.myfamilypal.feature.workouts.domain.HealthMembers
@@ -308,6 +309,22 @@ class HttpHealthStore(
 
         override suspend fun deleteCustom(exerciseId: String): MfpResult<Unit> = withFamily { familyId ->
             send("DeleteCustomExercise", buildJsonObject { put("familyId", familyId); put("exerciseId", exerciseId) }).map { family.remove(exerciseId); Unit }
+        }
+
+        /** Always asked to the service: the video is not in the catalog the app ships with. */
+        override suspend fun video(exerciseId: String): MfpResult<ExerciseVideo?> = withFamily { familyId ->
+            query<ExerciseDto>("GetExercise", mapOf("familyId" to familyId, "exerciseId" to exerciseId, "locale" to locale)).map { dto ->
+                dto.video?.let { ExerciseVideo(it.url, it.addedBy, Instant.parse(it.addedAt).atZone(clock.zone).toLocalDate()) }
+            }
+        }
+
+        override suspend fun setVideo(exerciseId: String, url: String?): MfpResult<ExerciseVideo?> {
+            val viewer = when (val c = viewerContext()) {
+                is MfpResult.Failure -> return c
+                is MfpResult.Success -> c.value
+            }
+            val body = buildJsonObject { put("familyId", viewer.familyId); put("exerciseId", exerciseId); put("url", url) }
+            return send("SetExerciseVideo", body).map { url?.let { ExerciseVideo(it, viewer.viewer.memberId, java.time.LocalDate.now(clock)) } }
         }
 
         /** No usage query in v1: counts the workouts of the members the viewer sees. */
@@ -659,7 +676,12 @@ internal data class ExerciseDto(
     val steps: List<String>? = null,
     val status: String = "active",
     val createdBy: String? = null,
+    val video: ExerciseVideoDto? = null,
 )
+
+/** The family's video of the exercise (RF-SAU-EXERCICIO-007). */
+@Serializable
+internal data class ExerciseVideoDto(val url: String, val addedBy: String, val addedAt: String)
 
 @Serializable
 internal data class HistorySetDto(

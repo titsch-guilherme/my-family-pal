@@ -16,6 +16,7 @@ import com.myfamilypal.feature.workouts.domain.Equipment
 import com.myfamilypal.feature.workouts.domain.ExerciseCatalog
 import com.myfamilypal.feature.workouts.domain.ExerciseDraft
 import com.myfamilypal.feature.workouts.domain.FreeWorkout
+import com.myfamilypal.feature.workouts.domain.ExerciseVideo
 import com.myfamilypal.feature.workouts.domain.HealthAccess
 import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.PlanModel
@@ -115,7 +116,7 @@ class HttpHealthStoreTest {
                 else """{"items":[{"exerciseId":"fam-1","origin":"family","name":"Remada no banco","primaryMuscles":["back"],"equipment":"dumbbell_single","logType":"weight_reps"}],"nextToken":null}""",
                 HttpStatusCode.OK, json,
             )
-            name == "GetExercise" -> respond("""{"exerciseId":"fam-1","origin":"family","name":"Remada no banco","primaryMuscles":["back"],"secondaryMuscles":["biceps"],"equipment":"dumbbell_single","logType":"weight_reps","status":"active","createdBy":"m-gui"}""", HttpStatusCode.OK, json)
+            name == "GetExercise" -> respond("""{"exerciseId":"fam-1","origin":"family","name":"Remada no banco","primaryMuscles":["back"],"secondaryMuscles":["biceps"],"equipment":"dumbbell_single","logType":"weight_reps","status":"active","createdBy":"m-gui","video":{"url":"https://youtu.be/abc123XYZ_0","addedBy":"m-mar","addedAt":"2026-12-08T01:30:00Z"}}""", HttpStatusCode.OK, json)
             name == "ListWorkouts" -> respond(if (q["memberId"] == "m-mar") """{"items":[{"workoutId":"w-1","name":"Pull 1","exerciseCount":1,"estimatedMinutes":40,"lastSessionAt":"2026-12-05T18:00:00Z","inActivePlan":true}],"nextToken":null}""" else """{"items":[],"nextToken":null}""", HttpStatusCode.OK, json)
             name == "GetWorkout" && q["workoutId"] == "w-1" -> respond(workout, HttpStatusCode.OK, json)
             name == "ListWorkoutPlans" -> respond("""{"active":null,"saved":[{"planId":"p-9","memberId":"m-gui","name":"Corpo todo","model":"weekly","days":7,"workouts":1,"rests":6,
@@ -170,6 +171,19 @@ class HttpHealthStoreTest {
         assertValid("UpdateCustomExercise")
         e.deleteCustom("agg-1").ok()
         assertValid("DeleteCustomExercise")
+    }
+
+    @Test
+    fun `(RF-SAU-EXERCICIO-007) the family video is read from the service and changed by its contract`() = runTest {
+        val e = store.exercises
+        assertEquals(ExerciseVideo("https://youtu.be/abc123XYZ_0", "m-mar", LocalDate.of(2026, 12, 7)), e.video("fam-1").ok(), "the day is the one of the person's time zone")
+        val url = "https://youtu.be/zzz123XYZ_9"
+        assertEquals(ExerciseVideo(url, "m-mar", LocalDate.of(2026, 12, 8)), e.setVideo("fam-1", url).ok(), "added by whoever is signed in")
+        assertValid("SetExerciseVideo")
+        assertEquals(JsonPrimitive(url), command("SetExerciseVideo").body!!.jsonObject["url"])
+        assertNull(e.setVideo("fam-1", null).ok())
+        assertValid("SetExerciseVideo")
+        assertEquals(JsonNull, command("SetExerciseVideo").body!!.jsonObject["url"])
     }
 
     @Test

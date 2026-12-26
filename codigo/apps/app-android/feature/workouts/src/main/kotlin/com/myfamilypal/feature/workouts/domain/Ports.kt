@@ -24,6 +24,12 @@ interface ExerciseRepository {
     /** Removes it from every workout that uses it (RN-SAU-EXERCICIO-005). The command answers with the envelope only (DEC-050). */
     suspend fun deleteCustom(exerciseId: String): MfpResult<Unit>
 
+    /** The family's video of the exercise, or null without one (RF-SAU-EXERCICIO-007). */
+    suspend fun video(exerciseId: String): MfpResult<ExerciseVideo?>
+
+    /** Keeps [url] as the family's video, or takes it away (null); answers what the exercise is left with. */
+    suspend fun setVideo(exerciseId: String, url: String?): MfpResult<ExerciseVideo?>
+
     /** How many workouts of the family use the exercise (the warning before deleting). */
     suspend fun workoutsUsing(exerciseId: String): MfpResult<Int>
 }
