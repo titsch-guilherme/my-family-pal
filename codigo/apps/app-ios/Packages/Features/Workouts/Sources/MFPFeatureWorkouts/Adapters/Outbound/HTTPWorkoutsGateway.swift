@@ -382,7 +382,8 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
                                      restSeconds: ex.restSeconds, supersetGroup: g[i], note: ex.note.isEmpty ? nil : ex.note,
                                      skipped: ex.skipped ? true : nil,
                                      // O trocado hoje diz de quem é o lugar, e o acrescentado hoje, que não tem (DIV-166).
-                                     replacesExerciseId: ex.swappedFrom.map { .some($0.id) } ?? (ex.addedToday ? .some(nil) : nil))
+                                     replacesExerciseId: ex.swappedFrom.map { .some($0.id) } ?? (ex.addedToday ? .some(nil) : nil),
+                                     replaced: ex.isReplaced ? true : nil)
         }
         return FinishWorkoutSessionRequest(familyId: familyId, memberId: s.memberId, sessionId: s.id, workoutId: s.workoutId,
                                            startedAt: iso(s.startedAt), finishedAt: iso(finished), exercises: exercises,

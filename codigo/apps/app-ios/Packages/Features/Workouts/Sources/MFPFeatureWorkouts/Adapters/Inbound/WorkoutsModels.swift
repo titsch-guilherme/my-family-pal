@@ -645,7 +645,7 @@ public final class SessionModel {
     public var swapSearching = false
     public var sheet: Sheet?
     /// Série removida (para "Desfazer").
-    private var removed: (exercise: Int, set: Int, value: SessionSet)?
+    private var removed: (exercise: SessionExercise, set: Int, value: SessionSet)?
     public let useCases: WorkoutsUseCases
     public let flow: WorkoutsFlow
 
@@ -896,10 +896,10 @@ public final class SessionModel {
     public func addSet() { mutate { SessionRules.addSet(&$0, exercise: $0.currentIndex) } }
 
     public func removeSet(_ set: Int) {
-        guard let s = flow.session else { return }
+        guard let s = flow.session, let e = s.current else { return }
         var copy = s
         guard let value = SessionRules.removeSet(&copy, exercise: s.currentIndex, set: set) else { return }
-        removed = (s.currentIndex, set, value)
+        removed = (e, set, value)
         mutate { $0 = copy }
         flow.flash = .setRemoved
     }
@@ -908,7 +908,7 @@ public final class SessionModel {
         guard let r = removed else { return }
         removed = nil
         flow.flash = nil
-        mutate { SessionRules.undoRemove(&$0, exercise: r.exercise, set: r.set, r.value) }
+        mutate { SessionRules.undoRemove(&$0, from: r.exercise, set: r.set, r.value) }
     }
 
     public func skipExercise() { sheet = nil; mutate { SessionRules.skip(&$0) } }
@@ -916,9 +916,15 @@ public final class SessionModel {
 
     public func openSwap() async {
         guard let ex = session?.current else { return }
+        guard !ex.isReplaced else { return }
         // Os que já estão na sessão não entram (trocar por um deles repetiria o exercício hoje).
-        let inSession = Set(session?.exercises.map(\.exercise.id) ?? [])
-        let list = (try? await useCases.swapSuggestions(for: ex.swappedFrom ?? ex.exercise, excluding: inSession, language: flow.language)) ?? []
+        let out = session.map(SessionRules.swapExcluded) ?? []
+        let original = ex.swappedFrom ?? ex.exercise
+        var list = (try? await useCases.swapSuggestions(for: original, excluding: out, language: flow.language)) ?? []
+        // O que acabou de ser trocado vem primeiro: escolhê-lo desfaz a troca (RF-SAU-EXECUCAO-005 C11).
+        if let s = session, s.currentIndex > 0, let back = Optional(s.exercises[s.currentIndex - 1].exercise), !out.contains(back.id) {
+            list = [back] + list.filter { $0.id != back.id }
+        }
         sheet = .swap(list)
     }
 
@@ -932,7 +938,9 @@ public final class SessionModel {
     public func search() async {
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !q.isEmpty, let member = session?.memberId else { found = []; return }
-        found = (try? await useCases.search(q, filter: .init(), language: flow.language, memberId: member)) ?? []
+        let all = (try? await useCases.search(q, filter: .init(), language: flow.language, memberId: member)) ?? []
+        let out = swapSearching ? session.map(SessionRules.swapExcluded) ?? [] : []
+        found = all.filter { !out.contains($0.id) }
     }
 
     public func addAfterCurrent(_ exercise: Exercise) async {

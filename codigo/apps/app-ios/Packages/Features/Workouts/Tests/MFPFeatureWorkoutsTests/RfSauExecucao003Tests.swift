@@ -18,7 +18,7 @@ import Testing
         var s = try await w.start("w-legs1")
         let removed = try #require(SessionRules.removeSet(&s, exercise: 0, set: 3))
         #expect(s.exercises[0].sets.count == 3)
-        SessionRules.undoRemove(&s, exercise: 0, set: 3, removed)
+        SessionRules.undoRemove(&s, from: s.exercises[0], set: 3, removed)
         #expect(s.exercises[0].sets.count == 4 && s.exercises[0].sets[3] == removed)
         // Série já feita não sai sem querer.
         SessionRules.logCurrentSet(&s, at: w.clock.now)

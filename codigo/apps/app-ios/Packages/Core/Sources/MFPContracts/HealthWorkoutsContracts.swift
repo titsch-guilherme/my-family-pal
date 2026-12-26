@@ -356,11 +356,13 @@ public struct FinishSessionExerciseDTO: Codable, Equatable, Sendable {
     /// Exercício do treino que este substituiu só hoje; `.some(nil)` vai como `null`, o acrescentado hoje. `nil` não vai, e o
     /// serviço deduz pela ordem (DIV-166).
     public let replacesExerciseId: String??
+    /// Trocado depois de ter séries feitas: vai só com elas, e quem tomou o lugar dele vem depois. Sem o campo, não.
+    public let replaced: Bool?
     public init(exerciseId: String, exerciseName: String?, sets: [HistorySetDTO], restSeconds: Int?, supersetGroup: Int?, note: String?, skipped: Bool?,
-                replacesExerciseId: String?? = nil) {
+                replacesExerciseId: String?? = nil, replaced: Bool? = nil) {
         self.exerciseId = exerciseId; self.exerciseName = exerciseName; self.sets = sets; self.restSeconds = restSeconds
         self.supersetGroup = supersetGroup; self.note = note; self.skipped = skipped
-        self.replacesExerciseId = replacesExerciseId
+        self.replacesExerciseId = replacesExerciseId; self.replaced = replaced
     }
 }
 
