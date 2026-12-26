@@ -128,6 +128,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Som nos últimos 3 segundos | and | mockado | N/A — sinal final do som (r29), que chega com o código do som do descanso (PR 618); pendente | — | — | pendente |
 | C07 Som nos últimos 3 segundos | web | mockado | N/A — sinal final do som (r29), que chega com o código do som do descanso (PR 618); pendente | — | — | pendente |
 | C07 Som nos últimos 3 segundos | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E24 | passou |
+| C07 Som nos últimos 3 segundos | ios | mockado (sessão de áudio do sistema, no simulador) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/WorkoutsSnapshotTests.swift` | Local (Xcode, simulador de iPhone) | E24 | passou |
 | C08 Movimento reduzido | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E20 | passou |
 | C09 Pausar o descanso | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E20 | passou |
 | C09 Pausar o descanso | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E20 | passou |
@@ -166,7 +167,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E21 | 2026-12-23 | `a6141a2fd` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#384 |
 | E22 | 2026-12-23 | `51b781613` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#384 |
 | E23 | 2026-12-26 | `e2c1df03e2` | Local (Vitest) | passou | código da `main`, que este PR de documentos não muda: servico-saude 302 e 179, web-app workouts 411 |
-| E24 | 2026-12-26 | `420a94d4c` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 837](https://github.com/titsch-guilherme/my-family-pal/pull/837); app-ios: Core 132, Workouts 271, capturas do 03 93; o som de 4 s, o som desligado e o modo silencioso |
+| E24 | 2026-12-26 | `a839b5f83` | Local (swift test, macOS e Xcode, simulador de iPhone) | passou | [PR 837](https://github.com/titsch-guilherme/my-family-pal/pull/837); app-ios: Core 132, Workouts 273, capturas do 03 94; o som de 4 s, cancelado ao pular, ajustar ou pausar, a música de volta ao volume dela, o som desligado e o modo silencioso |
 
 ## 3. RNF verificados junto
 

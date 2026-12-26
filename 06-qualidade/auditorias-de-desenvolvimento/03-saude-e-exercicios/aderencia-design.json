@@ -10398,8 +10398,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "503633ed4",
-      "comparado_em": "2026-12-26T05:59:55"
+      "sha": "a839b5f83",
+      "comparado_em": "2026-12-26T06:54:02"
     },
     {
       "arquivo": "ios-execucao-treino-menu-compact-nativo.png",
@@ -10421,8 +10421,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "503633ed4",
-      "comparado_em": "2026-12-26T05:59:56"
+      "sha": "a839b5f83",
+      "comparado_em": "2026-12-26T06:54:03"
     },
     {
       "arquivo": "ios-execucao-treino-menu-expanded-escuro-nativo.png",
@@ -10444,8 +10444,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "503633ed4",
-      "comparado_em": "2026-12-26T05:59:58"
+      "sha": "a839b5f83",
+      "comparado_em": "2026-12-26T06:54:04"
     },
     {
       "arquivo": "ios-execucao-treino-menu-expanded-nativo.png",
@@ -10467,8 +10467,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "503633ed4",
-      "comparado_em": "2026-12-26T05:59:59"
+      "sha": "a839b5f83",
+      "comparado_em": "2026-12-26T06:54:06"
     },
     {
       "arquivo": "ios-execucao-treino-menu-large-escuro-nativo.png",
@@ -10490,8 +10490,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "503633ed4",
-      "comparado_em": "2026-12-26T06:00:00"
+      "sha": "a839b5f83",
+      "comparado_em": "2026-12-26T06:54:07"
     },
     {
       "arquivo": "ios-execucao-treino-menu-large-nativo.png",
@@ -10513,8 +10513,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "503633ed4",
-      "comparado_em": "2026-12-26T06:00:02"
+      "sha": "a839b5f83",
+      "comparado_em": "2026-12-26T06:54:08"
     },
     {
       "arquivo": "ios-execucao-treino-menu-medium-escuro-nativo.png",
@@ -10536,8 +10536,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "503633ed4",
-      "comparado_em": "2026-12-26T06:00:03"
+      "sha": "a839b5f83",
+      "comparado_em": "2026-12-26T06:54:09"
     },
     {
       "arquivo": "ios-execucao-treino-menu-medium-nativo.png",
@@ -10559,8 +10559,8 @@
       "regioes": [],
       "limiar": 0.95,
       "status": "ok",
-      "sha": "503633ed4",
-      "comparado_em": "2026-12-26T06:00:04"
+      "sha": "a839b5f83",
+      "comparado_em": "2026-12-26T06:54:11"
     },
     {
       "arquivo": "ios-execucao-treino-pausado-compact-escuro-nativo.png",
