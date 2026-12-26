@@ -194,11 +194,11 @@ struct FoodDetailView: View {
         } else {
             HStack(spacing: 6) {
                 let note = T.foodsDetailNoteBase(Fmt.categoryName(f.category)) + (f.brand.map { " · \($0)" } ?? "") + (f.barcode.map { " · " + T.foodsBarcodeLine($0) } ?? "")
-                Text(note + (f.verified ? " ·" : "")).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+                Text(note + (f.verified ? " ·" : "")).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
                 if f.verified { MfpFoodBadge(.verified, T.foodsVerified) }
             }
             RestrictionNotes(content: c)
-            if c.alreadyInFamily { MfpBanner(T.foodsAlreadyInFamily, tone: .success) } else { MfpBanner(T.foodsBaseReadOnly, tone: .info) }
+            if c.alreadyInFamily { MfpBanner(T.foodsAlreadyInFamily, tone: .success) } else { MfpBanner(T.foodsBaseReadOnly, tone: .info).tightBody() }
             if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
         }
         CaloriePanel(food: f, measure: c.shownMeasure)
@@ -240,7 +240,8 @@ struct CaloriePanel: View {
             HStack {
                 HStack(alignment: .lastTextBaseline, spacing: 4) {
                     Text(Fmt.num(values.kcal, 0)).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                    Text("kcal").font(MfpFont.sans(14, .subheadline, .semibold)).foregroundStyle(MfpColor.textSecondary)
+                        .mfpLineHeight(1.1, size: 34, serif: true)
+                    Text("kcal").font(MfpFont.sans(14, .subheadline, .medium)).foregroundStyle(MfpColor.textSecondary)
                 }
                 Spacer(minLength: MfpSpace.s2)
                 Text(line).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
