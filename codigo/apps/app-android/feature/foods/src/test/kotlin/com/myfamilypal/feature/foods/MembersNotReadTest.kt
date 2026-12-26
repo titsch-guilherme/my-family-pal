@@ -112,6 +112,13 @@ class MembersNotReadTest : FoodsScreenTest() {
     }
 
     @Test
+    fun `(RF-ALI-DIARIO-005) C01 - logging a recipe for the user opens without the list of members`() {
+        s.add(member = "", date = "", recipe = "receita-frango-ao-curry-com-arroz")
+        s.absent("Tentar de novo")
+        s.exists("620")
+    }
+
+    @Test
     fun `(RF-ALI-MACRO-002) C01 - the context says when the list of members could not be read`() = runTest {
         val engine = MockEngine { request ->
             val json = headersOf(HttpHeaders.ContentType, "application/json")

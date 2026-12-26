@@ -126,7 +126,7 @@ private fun PartialNotes(sums: List<NutrientSum>) {
 /** Loads the day of the diary for a detail page and shows [content] once it is there. */
 @Composable
 private fun DiaryDetail(title: String, memberId: String, date: String, viewModel: DiaryViewModel, content: @Composable (DiaryViewModel.Day, FoodDiary) -> Unit) {
-    LaunchedEffect(memberId, date) { viewModel.load(memberId, date) }
+    LaunchedEffect(memberId, date) { viewModel.load(memberId, date, onlyThisMember = true) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     CollectEffects(viewModel.effects, snackbar)

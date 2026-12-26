@@ -65,7 +65,7 @@ private fun scale(m: Macros, k: Double) = Macros(m.kcal * k, m.proteinG * k, m.c
 /** "Alterar registro" of one entry (RF-ALI-DIARIO-008 C01, C02): its own route, without the tab bar (prototype Diario `editar`). */
 @Composable
 fun EditEntryRoute(memberId: String, date: String, entryId: String, viewModel: DiaryViewModel = hiltViewModel()) {
-    LaunchedEffect(memberId, date) { viewModel.load(memberId, date) }
+    LaunchedEffect(memberId, date) { viewModel.load(memberId, date, onlyThisMember = true) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val error by viewModel.error.collectAsStateWithLifecycle()
