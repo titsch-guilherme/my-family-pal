@@ -188,8 +188,12 @@ export const tableRestrictionsText = (
 };
 export const restrictionName = (id: string) => nameIn(RESTRICTIONS, id).toLocaleLowerCase(lang());
 
-export const memberName = (members: ReadonlyArray<Member>, memberId: string, me: string) =>
-  memberId === me ? t.nutrition.you : (members.find((m) => m.memberId === memberId)?.displayName ?? memberId);
+export const nameOf = (member: Member, me: string) => (member.memberId === me ? t.nutrition.you : member.displayName);
+/** Null for who left the family: only the id is known, and it is not shown (DIV-2121). */
+export const memberName = (members: ReadonlyArray<Member>, memberId: string, me: string): string | null => {
+  const member = members.find((m) => m.memberId === memberId);
+  return member ? nameOf(member, me) : null;
+};
 
 /** One banner per kind of warning, the coverage ones grouped by member and macro (prototype Cardapio, `avisos`). */
 export interface WarningView {
@@ -206,7 +210,8 @@ export interface WarningView {
 
 /**
  * The banners in the order of RN-ALI-CARDAPIO-015: nobody has a target, target changed after the draft, empty meal, target not met (by day and member),
- * few recipes for the restrictions, few recipes to vary. Codes the app does not know are left out.
+ * few recipes for the restrictions, few recipes to vary. Codes the app does not know are left out, and so are the
+ * ones about someone who left the family (DIV-2121).
  */
 export function warningViews(codes: ReadonlyArray<string>, members: ReadonlyArray<Member>, me: string): WarningView[] {
   const all = codes.flatMap((code) => {
@@ -218,7 +223,10 @@ export function warningViews(codes: ReadonlyArray<string>, members: ReadonlyArra
   const out: WarningView[] = [];
   const noTargets = of('no-targets');
   if (noTargets.length > 0) out.push({ key: 'no-targets', title: t.menu.noTargetsTitle, body: t.menu.noTargetsBody, codes: noTargets.map((w) => w.code) });
-  for (const w of of('targets-changed')) out.push({ key: w.code, title: t.menu.targetChangedTitle(memberName(members, w.memberId, '')), body: t.menu.targetChangedBody, generate: true, codes: [w.code] });
+  for (const w of of('targets-changed')) {
+    const name = memberName(members, w.memberId, '');
+    if (name !== null) out.push({ key: w.code, title: t.menu.targetChangedTitle(name), body: t.menu.targetChangedBody, generate: true, codes: [w.code] });
+  }
   for (const w of of('no-recipes')) out.push({ key: `no-recipes:${w.meal}`, title: t.menu.fewCompatibleRecipes, body: t.menu.noRecipesForMeal(mealInText(w.meal)), recipes: true, codes: [w.code] });
 
   const position = (memberId: string) => members.findIndex((m) => m.memberId === memberId);
@@ -230,6 +238,7 @@ export function warningViews(codes: ReadonlyArray<string>, members: ReadonlyArra
   for (const [key, list] of coverage) {
     const first = list[0]!;
     const name = memberName(members, first.memberId, '');
+    if (name === null) continue;
     out.push({
       key: `coverage:${key}`,
       title: t.menu.targetNotMetTitle(macroName(first.macro), name),

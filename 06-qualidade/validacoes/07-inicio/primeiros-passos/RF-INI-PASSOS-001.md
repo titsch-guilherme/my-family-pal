@@ -54,12 +54,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Família recém-criada | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeRulesTest.kt` | Local (JVM, Gradle) | E2 | passou |
 | C01 Família recém-criada | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeScreenTest.kt` | Local (JVM, Gradle) | E5 | passou |
 | C01 Família recém-criada | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeRulesTests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Família recém-criada | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/Adr0078FamilyTests.swift` | Local (swift test, macOS) | E6 | passou |
+| C01 Família recém-criada | ios | mockado | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeScreenTests.swift` | Local (swift test, macOS) | E7 | passou |
+| C01 Família recém-criada | ios | screenshot | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeSnapshotTests.swift` | Local (simulador iPhone 18 Pro Max) | E7 | passou |
 | C02 Cada passo leva à tela certa | web | — | N/A — o painel substituiu a tela `Inicio` no web (INI-P-25, DEC-319) | — | — | — |
 | C02 Cada passo leva à tela certa | and | mockado (Robolectric Compose + ViewModel, adaptadores simulados) | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeScreenTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C02 Cada passo leva à tela certa | ios | mockado | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeScreenTests.swift` | Local (swift test, macOS) | E3 | passou |
+| C02 Cada passo leva à tela certa | ios | screenshot | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeSnapshotTests.swift` | Local (simulador iPhone 18 Pro Max) | E7 | passou |
 | C03 Membro que entra numa família já organizada | web | — | N/A — o painel substituiu a tela `Inicio` no web (INI-P-25, DEC-319) | — | — | — |
 | C03 Membro que entra numa família já organizada | and | unitário | `codigo/apps/app-android/feature/home/src/test/kotlin/com/myfamilypal/feature/home/HomeRulesTest.kt` | Local (JVM, Gradle) | E2 | passou |
 | C03 Membro que entra numa família já organizada | ios | unitário | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeRulesTests.swift` | Local (swift test, macOS) | E2 | passou |
+| C03 Membro que entra numa família já organizada | ios | mockado | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeScreenTests.swift` | Local (swift test, macOS) | E7 | passou |
+| C03 Membro que entra numa família já organizada | ios | screenshot | `codigo/apps/app-ios/Packages/Features/Home/Tests/MFPFeatureHomeTests/HomeSnapshotTests.swift` | Local (simulador iPhone 18 Pro Max) | E7 | passou |
 
 ## 2. Execuções
 
@@ -72,6 +78,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E3 | 2026-12-14 | `5eb217e1d` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#213; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E4 | 2026-12-14 | `5eb217e1d` | Local (JVM, Gradle; swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#213; camada mockado nativa; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
 | E5 | 2026-12-14 | `5eb217e1d` | Local (JVM, Gradle; swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#213; camada mockado nativa; anexos em `06-qualidade/auditorias-de-desenvolvimento/07-inicio/_local/` |
+| E6 | 2026-12-26 | `89fcd6c7e` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#818; o Início espera a versão da conta logo depois de criar a família (DIV-1616): Home 58, e o teste novo falha sem a correção. Causa lida no código, demora não medida no aparelho |
+| E7 | 2026-12-26 | `f440ffcb4` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | PR titsch-guilherme/my-family-pal#818; Home 60 testes e 11 de captura (88 imagens). A captura do C02 mostra os passos antes do toque; o destino de cada um está no teste mockado |
 
 ## 3. RNF verificados junto
 

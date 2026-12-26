@@ -243,11 +243,27 @@ export const recordEvents = (sessions: ReadonlyArray<Session>): PersonalRecord[]
   return events;
 };
 
-/** Current records: the last record event of each exercise and kind. */
+/**
+ * Current records: the best mark of each exercise and kind, with the session where it was first reached, from the second
+ * session of the exercise on (RN-SAU-EXERCICIO-007). A mark of the first session that no other beat is the record too,
+ * although it was no record event (DIV-220).
+ */
 export const currentRecords = (sessions: ReadonlyArray<Session>): PersonalRecord[] => {
   const current = new Map<string, PersonalRecord>();
-  for (const r of recordEvents(sessions)) current.set(`${r.exerciseId}|${r.kind}`, r);
-  return [...current.values()];
+  const seen = new Map<string, number>();
+  for (const session of chronological(sessions)) {
+    for (const e of session.exercises) {
+      if (!e.sets.some(done)) continue;
+      seen.set(e.exerciseId, (seen.get(e.exerciseId) ?? 0) + 1);
+      for (const [kind, value] of Object.entries(bestOf(e)) as [RecordKind, number][]) {
+        const key = `${e.exerciseId}|${kind}`;
+        if (value > (current.get(key)?.value ?? 0)) {
+          current.set(key, { exerciseId: e.exerciseId, kind, value, unit: kind === 'max_reps' ? 'reps' : 'kg', sessionId: session.id, achievedAt: session.performedAt });
+        }
+      }
+    }
+  }
+  return [...current.values()].filter((r) => (seen.get(r.exerciseId) ?? 0) > 1);
 };
 
 export interface GoalProgress {
