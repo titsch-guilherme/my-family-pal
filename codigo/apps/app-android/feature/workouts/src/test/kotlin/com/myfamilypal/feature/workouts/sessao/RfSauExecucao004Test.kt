@@ -1,7 +1,12 @@
 package com.myfamilypal.feature.workouts.sessao
 
 import com.myfamilypal.feature.workouts.fake.SessionSeed
+import com.myfamilypal.feature.workouts.adapters.outbound.session.HttpSessionArchive
+import com.myfamilypal.feature.workouts.domain.session.SaveOptions
+import com.myfamilypal.feature.workouts.domain.session.SessionRules
 import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
 import android.app.Notification
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -18,6 +23,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.time.Instant
+import java.time.LocalDate
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -41,6 +47,21 @@ class RfSauExecucao004Test {
         assertEquals(60, rest.remainingSeconds(w.clock.instant()))
         w.clock.advance(2)
         assertEquals(58, rest.remainingSeconds(w.clock.instant()), "counting down")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-004) C10 o novo descanso vai com o treino salvo (DIV-230)`() = runTest {
+        val w = SessionWorld()
+        val first = w.sessions.log(w.start(PULL1), 0, 0)
+        val before = first.exercises[0].item.restSeconds
+        val kept = w.sessions.keepRest(w.sessions.adjustRest(first, 15))
+        val body = HttpSessionArchive.body(SessionRules.complete(kept, LocalDate.of(2026, 12, 10), w.clock.instant(), SaveOptions(updateWorkout = true))!!)
+        assertEquals("true", body["updateWorkout"].toString())
+        assertEquals("${before + 15}", body["exercises"]!!.jsonArray[0].jsonObject["restSeconds"].toString())
+        assertEquals("${kept.exercises[1].item.restSeconds}", body["exercises"]!!.jsonArray[1].jsonObject["restSeconds"].toString(), "the others keep theirs")
+
+        w.sessions.save(kept, SaveOptions(updateWorkout = true)).ok()
+        assertEquals(before + 15, w.store.workouts.getValue(PULL1).exercises[0].restSeconds)
     }
 
     @Test

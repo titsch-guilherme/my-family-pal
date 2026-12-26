@@ -16,12 +16,11 @@ onFlowComplete:
 #                         C08 Registrar ao fechar o teclado; C10 Carga da série anterior
 #   RF-SAU-EXECUCAO-002 · C01 Valores sugeridos
 #   RF-SAU-EXECUCAO-003 · C02 Remover série
-#   RF-SAU-EXECUCAO-004 · C01 Descanso automático; C02 Ajustar e pular; C09 Pausar o descanso
+#   RF-SAU-EXECUCAO-004 · C01 Descanso automático; C02 Ajustar e pular; C09 Pausar o descanso;
+#                         C10 Guardar o novo descanso
 #   RF-SAU-EXECUCAO-005 · C01 Ir para outro exercício; C02 Trocar na hora; C04 Pular exercício
 #   RF-SAU-EXECUCAO-007 · C01 Resumo; C03 Séries não feitas; C05 Ir ao resumo e voltar
 #   RF-SAU-EXECUCAO-008 · C03 Atualizar as cargas alvo; C06 Voltar depois de salvar
-# Fora desta lista: "Usar 1:45 sempre" vale nas séries seguintes da sessão, mas "Atualizar o treino com essas
-# mudanças" não leva o novo descanso ao treino (DIV-230), então EXECUCAO-004 C10 fica de fora.
 #
 # Os valores do Gherkin (14 kg, descanso de 1:00) são do exemplo; aqui valem a carga digitada e o descanso padrão de
 # 1:30 do treino novo.
@@ -337,6 +336,8 @@ onFlowComplete:
     text: "20"
     below: "kg"
     leftOf: "12"
+# "Usar 1:45 sempre" foi ao treino com "Atualizar o treino com essas mudanças" (EXECUCAO-004 C10, DIV-230).
+- assertVisible: "Descanso 1:45"
 - tapOn: "Registrar série"
 - extendedWaitUntil:
     visible: "DESCANSO"
