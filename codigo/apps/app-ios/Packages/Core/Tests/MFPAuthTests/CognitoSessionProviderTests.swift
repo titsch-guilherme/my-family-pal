@@ -18,6 +18,16 @@ private final class FakeEndpoint: TokenEndpoint, @unchecked Sendable {
     func revoke(refreshToken: String) async { revoked.append(refreshToken) }
 }
 
+private struct NoNetwork: TokenEndpoint {
+    func token(_ form: [String: String]) async throws -> TokenResponse? { throw TokenEndpointUnavailable() }
+    func revoke(refreshToken: String) async {}
+}
+
+private actor Ended {
+    private(set) var count = 0
+    func add() { count += 1 }
+}
+
 /// Returns the callback URL built from the login URL (to copy the `state`).
 private struct FakeBrowser: WebAuthenticator {
     let reply: @Sendable (URLComponents) -> URL?
@@ -99,6 +109,59 @@ private let config = CognitoConfig(domain: URL(string: "https://auth.example.com
         let refused = CognitoSessionProvider(config: config, endpoint: FakeEndpoint(nil), store: refusedStore, authenticator: FakeBrowser { _ in nil })
         #expect(await refused.accessToken() == nil)
         #expect(refusedStore.value == nil)
+    }
+
+    /// Counts the notices of the app session over a real provider whose token has expired.
+    private func appSession(_ endpoint: any TokenEndpoint) -> (AppSession, Ended) {
+        let old = Tokens(accessToken: jwt(#"{"sub":"u-1","exp":1}"#), idToken: nil, refreshToken: "r-1", expiresAt: Date(timeIntervalSince1970: 1))
+        let provider = CognitoSessionProvider(config: config, endpoint: endpoint, store: MemoryStore(old), authenticator: FakeBrowser { _ in nil })
+        let ended = Ended()
+        return (AppSession(inner: provider) { await ended.add() }, ended)
+    }
+
+    @Test("[RF-IDF-AUTH-006] C02 (DIV-2100) a refused refresh tells the app that the session ended, once")
+    func refusedRefreshTellsTheApp() async {
+        let (session, ended) = appSession(FakeEndpoint(nil))
+        #expect(await session.accessToken() == nil)
+        #expect(await ended.count == 1)
+        #expect(await session.currentSession() == nil)
+        #expect(await session.accessToken() == nil)
+        #expect(await ended.count == 1)
+    }
+
+    @Test("[RF-IDF-AUTH-006] (DIV-2100) without network, or with the token renewed, the session goes on and the app is not told")
+    func sessionThatGoesOn() async {
+        let (offline, offlineEnded) = appSession(NoNetwork())
+        #expect(await offline.accessToken() == nil)
+        #expect(await offline.currentSession() != nil)
+        #expect(await offlineEnded.count == 0)
+        let fresh = jwt(#"{"sub":"u-1","exp":4102444800}"#)
+        let (renewed, renewedEnded) = appSession(FakeEndpoint(TokenResponse(accessToken: fresh, idToken: nil, refreshToken: nil, expiresIn: 3600)))
+        #expect(await renewed.accessToken() == fresh)
+        #expect(await renewedEnded.count == 0)
+    }
+
+    @Test("leaving the account still tells the app")
+    func signOutTellsTheApp() async {
+        let (session, ended) = appSession(FakeEndpoint(nil))
+        await session.signOut()
+        #expect(await ended.count == 1)
+        #expect(await session.currentSession() == nil)
+    }
+
+    @Test("[RF-IDF-AUTH-006] (DIV-2100) only 400 and 401 are a refusal of the sign-in service; the rest may pass")
+    func onlyARefusalEndsTheSession() throws {
+        for status in [400, 401] { #expect(try TokenAnswer.read(status, nil) == nil) }
+        for status in [0, 200, 302, 403, 404, 408, 429, 500, 503] {
+            #expect(throws: TokenEndpointUnavailable.self) { try TokenAnswer.read(status, nil) }
+        }
+        // InitiateAuth: the limit of requests comes with 400, and a challenge with 200.
+        #expect(throws: TokenEndpointUnavailable.self) {
+            try HTTPPasswordAuthAPI.answer(400, Data(#"{"__type":"TooManyRequestsException"}"#.utf8))
+        }
+        #expect(try HTTPPasswordAuthAPI.answer(400, Data(#"{"__type":"NotAuthorizedException"}"#.utf8)) == nil)
+        #expect(try HTTPPasswordAuthAPI.answer(200, Data(#"{"ChallengeName":"NEW_PASSWORD_REQUIRED"}"#.utf8)) == nil)
+        #expect(throws: TokenEndpointUnavailable.self) { try HTTPPasswordAuthAPI.answer(500, Data()) }
     }
 
     @Test func signOutRevokesTheRefreshToken() async {
