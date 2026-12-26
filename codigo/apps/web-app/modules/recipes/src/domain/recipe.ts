@@ -13,6 +13,9 @@ const GROUP_MEALS: Record<MealGroup, readonly Meal[]> = {
   snacks: ['afternoon_snack', 'late_snack'],
 };
 
+/** EAN/UPC as the contract takes it: 8 to 14 digits (QRY-LookupFoodByBarcode). */
+export const isBarcode = (text: string) => /^[0-9]{8,14}$/.test(text);
+
 export const mealsOfGroups = (groups: readonly MealGroup[]): Meal[] => MEALS.filter((m) => groups.some((g) => GROUP_MEALS[g].includes(m)));
 export const groupsOfMeals = (meals: readonly Meal[]): MealGroup[] => MEAL_GROUPS.filter((g) => GROUP_MEALS[g].some((m) => meals.includes(m)));
 /** The meal the search filters by for a chip (the service filters by one meal). */
