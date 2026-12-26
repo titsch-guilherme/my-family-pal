@@ -62,7 +62,7 @@ class PanelStateTest {
         assertEquals(PanelSlot.entries, ready.slots(Load.Ready(Unit)))
     }
 
-    @Test fun `a falha de Saúde fica nos widgets que dependem dela`() {
+    @Test fun `RF-INI-PAINEL-008 C08 a falha de Saúde fica nos widgets que dependem dela, sem sequência zerada`() {
         val failed = ready.copy(health = Load.Failed)
         assertEquals(listOf(PanelSlot.Diary, PanelSlot.MenuToday, PanelSlot.MenuWeek), failed.slots(Load.Ready(Unit)))
         assertNull(failed.today)

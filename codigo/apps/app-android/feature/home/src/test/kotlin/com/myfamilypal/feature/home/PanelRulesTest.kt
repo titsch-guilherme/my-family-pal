@@ -207,6 +207,15 @@ class PanelRulesTest {
         assertEquals(0 to 0, rest.done to rest.total)
     }
 
+    @Test fun `RF-INI-PAINEL-004 C06 o treino aberto em outro celular continua no horário até ser salvo`() {
+        fun marina(training: Training) = todayWorkouts(family, health("guilherme" to Training(WorkoutState.Rest), "marina" to training), "guilherme")!!
+        // The service keeps the other member's workout as scheduled until it is saved.
+        val open = marina(Training(WorkoutState.Scheduled, "18:00", "Treino B"))
+        assertEquals(listOf(WorkoutState.Rest to null, WorkoutState.Scheduled to "18:00"), open.rows.map { it.state to it.time })
+        assertNull(open.inProgress)
+        assertEquals(1 to 1, marina(Training(WorkoutState.Done, "18:00", "Treino B")).let { it.done to it.total })
+    }
+
     @Test fun `RF-INI-PAINEL-005 C01 pontos da semana`() {
         // The sessions of last week (2 days ago is Sunday) do not count.
         val week = trainingWeek(family, health("guilherme" to Training(sessions = mapOf(1 to 1, 2 to 1)), "marina" to Training(sessions = mapOf(0 to 1, 1 to 1))), today)
@@ -221,7 +230,7 @@ class PanelRulesTest {
         assertTrue(week.days.all { it.members.isEmpty() })
     }
 
-    @Test fun `RF-INI-PAINEL-006 C01 a C03 objetivos`() {
+    @Test fun `RF-INI-PAINEL-006 C01, C02 e C03 objetivos`() {
         assertEquals(GoalWidget(guilherme, true, "Chegar a 80 kg", 60, 0), goalWidget(family, health("guilherme" to Training(goal = "Chegar a 80 kg" to 60)), "guilherme"))
         val both = health("guilherme" to Training(goal = "Chegar a 80 kg" to 60, goals = 3), "marina" to Training(goal = "Correr 5 km" to 35))
         assertEquals(1, goalWidget(family, both, "guilherme")?.others)
@@ -325,13 +334,13 @@ class PanelRulesTest {
         assertFalse(diaryDone(emptyList()))
     }
 
-    @Test fun `RF-INI-PAINEL-010 C01 a C03 membros ativos, com quem está usando primeiro`() {
+    @Test fun `RF-INI-PAINEL-010 C01, C02 e C03 membros ativos, com quem está usando primeiro`() {
         val list = listOf(marina, lia, person("ana", status = MemberStatus.Pending), guilherme, person("jose", status = MemberStatus.Removed))
         assertEquals(listOf("guilherme", "marina", "lia"), panelMembers(list, "guilherme").map { it.memberId })
         assertEquals(listOf("lia", "marina", "guilherme"), panelMembers(list, "lia").map { it.memberId })
     }
 
-    @Test fun `RF-INI-PAINEL-011 C01 a C04 resumo do dia só de quem está usando`() {
+    @Test fun `RF-INI-PAINEL-011 C01, C02, C03 e C04 resumo do dia só de quem está usando`() {
         val food = nutrition("guilherme" to Food(1240, 2100), "marina" to Food(1950, 1800), "lia" to Food(500))
         assertEquals(EnergyToday(1240.0, 2100.0, over = false, differenceKcal = 860.0), energyToday("guilherme", food))
         assertEquals(EnergyToday(1950.0, 1800.0, over = true, differenceKcal = 150.0), energyToday("marina", food))

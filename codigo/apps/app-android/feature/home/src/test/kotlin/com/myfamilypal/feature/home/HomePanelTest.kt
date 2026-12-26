@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -75,6 +77,97 @@ class HomePanelTest {
         says(PanelTags.WORKOUT_WEEK, "3 treinos")
         says(PanelTags.GOALS, "60%", "Chegar a 80 kg", "+1 da família")
         compose.onNodeWithTag(PanelTags.CELEBRATION).assertDoesNotExist()
+    }
+
+    @Test fun `RF-INI-PAINEL-001 C04 cada widget leva ao módulo dono`() {
+        show(panelOf("andamento"))
+        val owners = mapOf(
+            PanelTags.MENU_TODAY to MfpRoute.MenuToday,
+            PanelTags.WORKOUT_TODAY to MfpRoute.Workouts,
+            PanelTags.FULL_DAY to MfpRoute.Diary(),
+            PanelTags.MENU_WEEK to MfpRoute.Menu,
+            PanelTags.WORKOUT_WEEK to MfpRoute.Workouts,
+            PanelTags.GOALS to MfpRoute.Goals,
+        )
+        owners.keys.forEach { compose.onNodeWithTag(it).performClick() }
+        assertEquals(owners.values.toList(), opened)
+    }
+
+    @Test fun `RF-INI-PAINEL-002 C01 e C04 um anel por membro, lido com o estado dele`() {
+        show(panelOf("andamento"))
+        says(PanelTags.DIARY, "59%", "meta atingida", "Guilherme, 1.240 de 2.100 calorias", "Marina, 1.800 de 1.800 calorias", "Lia, 2 de 4 refeições")
+    }
+
+    @Test fun `RF-INI-PAINEL-002 C03 tocar no membro abre o diário dele`() {
+        show(panelOf("andamento"))
+        compose.onNode(hasContentDescription("Marina, 1.800 de 1.800 calorias", substring = true) and hasClickAction()).performClick()
+        assertEquals(listOf<MfpRoute>(MfpRoute.Diary(memberId = "M-MARINA")), opened)
+    }
+
+    @Test fun `RF-INI-PAINEL-003 C01 a próxima refeição em destaque`() {
+        show(panelOf("andamento"))
+        says(PanelTags.MENU_TODAY, "Próxima · Jantar · Salada de grão-de-bico", "Café", "Almoço", "Lanche")
+    }
+
+    @Test fun `RF-INI-PAINEL-004 C01 o treino do dia por membro`() {
+        show(panelOf("andamento"))
+        says(PanelTags.WORKOUT_TODAY, "1 de 2 feitos", "Guilherme 18:00", "Marina feito", "Lia folga")
+    }
+
+    @Test fun `RF-INI-PAINEL-005 C01 os treinos da semana`() {
+        show(panelOf("andamento"))
+        says(PanelTags.WORKOUT_WEEK, "3 treinos nesta semana")
+    }
+
+    @Test fun `RF-INI-PAINEL-006 C01 o andamento do objetivo`() {
+        show(panelOf("andamento"))
+        says(PanelTags.GOALS, "60%", "Chegar a 80 kg", "+1 da família")
+    }
+
+    @Test fun `RF-INI-PAINEL-007 C03 o dia completo diz o que falta`() {
+        show(panelOf("andamento"))
+        says(PanelTags.FULL_DAY, "3 de 5", "Falta o jantar e o treino")
+    }
+
+    @Test fun `RF-INI-PAINEL-007 C05 e RF-INI-PAINEL-008 C08 sem Saúde, dia e sequência dizem a falha em vez de zero`() {
+        show(panelOf("erroSaude").copy(celebrating = true))
+        says(PanelTags.FULL_DAY, "Não foi possível carregar o dia completo", "Tentar de novo")
+        says(PanelTags.STREAK, "Não foi possível carregar a sequência", "Tentar de novo")
+        compose.onAllNodesWithText("0 dias", useUnmergedTree = true).assertCountEquals(0)
+        compose.onNodeWithTag(PanelTags.CELEBRATION).assertDoesNotExist()
+    }
+
+    @Test fun `RF-INI-PAINEL-009 C02 em andamento, o progresso parcial e a próxima ação`() {
+        show(panelOf("andamento"))
+        says(PanelTags.DIARY, "59%")
+        says(PanelTags.WORKOUT_TODAY, "1 de 2 feitos")
+        says(PanelTags.FULL_DAY, "3 de 5", "Falta o jantar e o treino")
+        says(PanelTags.STREAK, "Complete hoje para chegar a 7")
+    }
+
+    @Test fun `RF-INI-PAINEL-009 C03 feito no dia`() {
+        show(panelOf("feito"))
+        says(PanelTags.DIARY, "Guilherme, 2.050 de 2.100 calorias, dia completo", "Marina, 1.790 de 1.800 calorias, dia completo")
+        says(PanelTags.WORKOUT_TODAY, "2 de 2 feitos")
+        says(PanelTags.FULL_DAY, "Completo")
+        says(PanelTags.STREAK, "Hoje completo")
+    }
+
+    @Test fun `RF-INI-PAINEL-011 C03 o resumo do dia é só de quem está usando`() {
+        show(panelOf("andamento").copy(me = "M-MARINA"))
+        says(PanelTags.ENERGY, "Restam 0 kcal", "1.800 de 1.800 kcal")
+        compose.onAllNodesWithText("Restam 860 kcal", useUnmergedTree = true).assertCountEquals(0)
+    }
+
+    @Test fun `RF-INI-PAINEL-011 C04 sem meta não há resumo do dia`() {
+        show(panelOf("andamento").copy(me = "M-LIA"))
+        compose.onNodeWithTag(PanelTags.ENERGY).assertDoesNotExist()
+        compose.onNodeWithTag(PanelTags.DIARY).assertExists()
+    }
+
+    @Test fun `RF-INI-PAINEL-012 C01 e C03 o cardápio da semana, com o selo de rascunho`() {
+        show(panelOf("andamento"))
+        says(PanelTags.MENU_WEEK, "Rascunho", "7 a 13 de dezembro", "7 de 28 refeições registradas")
     }
 
     @Test fun `RF-INI-PAINEL-011 C02 acima da meta, sem o jantar faltando`() {

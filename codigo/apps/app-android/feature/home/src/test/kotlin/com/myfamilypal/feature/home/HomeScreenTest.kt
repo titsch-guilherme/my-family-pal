@@ -182,6 +182,16 @@ class HomeScreenTest {
         text("Bom dia, Guilherme").assertIsDisplayed()
     }
 
+    @Test fun `RF-INI-RESUMO-001 C06 a saudação muda com o Início aberto`() {
+        var now = LocalDate.of(2026, 12, 8).atTime(11, 59)
+        val vm = show(clock = HomeClock { now })
+        text("Bom dia, Guilherme").assertIsDisplayed()
+        now = now.plusMinutes(1)
+        vm.tick()
+        compose.waitForIdle()
+        text("Boa tarde, Guilherme").assertIsDisplayed()
+    }
+
     @Test fun `RF-INI-RESUMO-001 C08 o avatar leva ao próprio perfil`() {
         show()
         compose.onNode(androidx.compose.ui.test.SemanticsMatcher("abre o perfil") { it.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsActions.OnClick) { null }?.label == "Seu perfil" }).performClick()
@@ -219,6 +229,16 @@ class HomeScreenTest {
 
     @Test fun `RF-INI-ATALHO-001 C03 sem atalhos não há a área`() {
         show()
+        compose.onNodeWithTag(HomeTags.SHORTCUTS).assertDoesNotExist()
+    }
+
+    @Test fun `RF-INI-ATALHO-003 C01 sem escolha, os destinos que estão em Mais viram atalhos`() {
+        show("comAtalhos", shortcuts = HomeShortcuts.resolve(null, MfpDestination.defaultOrder, maxBar = 3))
+        listOf("Saúde", "Assistente", "Família").forEach { inside(it, HomeTags.SHORTCUTS).assertExists() }
+    }
+
+    @Test fun `RF-INI-ATALHO-003 C02 sem escolha e com cinco destinos não há a área de atalhos`() {
+        show("comAtalhos", shortcuts = HomeShortcuts.resolve(null, MfpDestination.defaultOrder))
         compose.onNodeWithTag(HomeTags.SHORTCUTS).assertDoesNotExist()
     }
 

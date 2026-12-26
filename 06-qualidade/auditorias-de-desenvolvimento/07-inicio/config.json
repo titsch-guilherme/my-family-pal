@@ -45,7 +45,7 @@
         "$ANDROID_HOME",
         "local.properties"
       ],
-      "comando": "./gradlew --console=plain :core:navigation:testDebugUnitTest :feature:home:testDebugUnitTest :app:testMockDebugUnitTest -Proborazzi.test.record=true",
+      "comando": "./gradlew --console=plain :core:designsystem:testDebugUnitTest :core:navigation:testDebugUnitTest :feature:home:testDebugUnitTest :app:testMockDebugUnitTest -Proborazzi.test.record=true",
       "resultados": "**/build/test-results/**/TEST-*.xml",
       "capturas": {
         "pasta": "feature/home",

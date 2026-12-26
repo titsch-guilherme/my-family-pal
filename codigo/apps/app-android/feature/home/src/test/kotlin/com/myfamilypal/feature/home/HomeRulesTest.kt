@@ -10,7 +10,10 @@ import com.myfamilypal.feature.home.domain.firstName
 import com.myfamilypal.feature.home.domain.greetingPeriod
 import com.myfamilypal.feature.home.domain.nextMeal
 import com.myfamilypal.feature.home.domain.noticeStack
+import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.ZoneId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -23,13 +26,20 @@ class HomeRulesTest {
     private fun menu(draft: Boolean = false, vararg meals: Pair<LocalDate, MealSlot>) =
         WeekMenu("M-1", week, draft, meals.map { (d, s) -> MenuMeal(d, s, "R-${s.wire}", "Receita ${s.wire} ${d.dayOfMonth}") })
 
-    @Test fun `RF-INI-RESUMO-001 C01 saudação por período e primeiro nome`() {
+    @Test fun `RF-INI-RESUMO-001 C01, C02, C03 e C04 saudação por período e primeiro nome`() {
         assertEquals(GreetingPeriod.Morning, greetingPeriod(at(5)))
         assertEquals(GreetingPeriod.Morning, greetingPeriod(at(11, 59)))
         assertEquals(GreetingPeriod.Afternoon, greetingPeriod(at(12)))
         assertEquals(GreetingPeriod.Evening, greetingPeriod(at(18)))
         assertEquals(GreetingPeriod.Evening, greetingPeriod(at(4, 59)))
         assertEquals("Guilherme", firstName("  Guilherme Titschkoski "))
+    }
+
+    @Test fun `RF-INI-RESUMO-001 C05 vale o horário de onde o membro está`() {
+        val instant = Instant.parse("2026-12-08T09:00:00Z")
+        fun period(zone: String) = greetingPeriod(LocalDateTime.ofInstant(instant, ZoneId.of(zone)))
+        assertEquals(GreetingPeriod.Morning, period("Europe/Lisbon"))
+        assertEquals(GreetingPeriod.Evening, period("America/New_York"))
     }
 
     @Test fun `RF-INI-RESUMO-003 C01 a próxima refeição é a da janela atual`() {
