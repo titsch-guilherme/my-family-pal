@@ -64,6 +64,20 @@ describe('RF-ALI-ALIMENTO-019 Refeições em que o alimento entra no cardápio',
     expect(menuOf(h)!.meals.map((m: any) => [m.meal, m.recipe.name])).toEqual(Array(7).fill(['afternoon_snack', 'Banana prata']));
   });
 
+  it('[RF-ALI-ALIMENTO-019] C02 o alimento do catálogo base entra no cardápio e na lista de compras com o nome no idioma do app (DEC-1565)', async () => {
+    const base = { ...seedBaseFoods()[0]!, foodId: BANANA, name: 'Bananas, raw', names: { 'pt-BR': 'Bananas, cruas' }, allergens: [], notForDiets: [] };
+    const h = await makeHarness([...seedBaseFoods(), base]);
+    await mark(h, BANANA, SNACKS);
+    const names = () => [...new Set(menuOf(h)!.meals.map((m: any) => m.recipe.name))];
+    expect((await generate(h)).status).toBe(200);
+    expect(names()).toEqual(['Bananas, raw']);
+    expect((await generate(h, WEEK, { replaceExisting: true, locale: 'pt-BR' })).status).toBe(200);
+    expect(names()).toEqual(['Bananas, cruas']);
+    await h.ok(PEOPLE.marina, 'ApproveWeeklyMenu', { familyId: FAMILY, menuId: menuOf(h)!.menuId });
+    const list = [...h.store.records.values()].find((r) => r.kind === 'shopping')!.data as { toBuy: Array<{ name: string }> };
+    expect(list.toBuy.map((i) => i.name)).toEqual(['Bananas, cruas']);
+  });
+
   it('[RF-ALI-ALIMENTO-019] C03 O cardápio usa o alimento nas refeições marcadas', async () => {
     const h = await makeHarness();
     await seedRecipes(h);

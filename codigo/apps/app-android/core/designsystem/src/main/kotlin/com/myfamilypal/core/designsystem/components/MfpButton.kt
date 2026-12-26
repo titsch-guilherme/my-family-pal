@@ -70,6 +70,8 @@ fun MfpButton(
      * `text-on-brand`, as the web.
      */
     onBrand: Boolean = false,
+    /** After the label: a count, as in "Filtros 2". */
+    trailing: (@Composable () -> Unit)? = null,
 ) {
     val c = MfpTheme.colors
     val disabled = !enabled
@@ -83,6 +85,7 @@ fun MfpButton(
             }
             // font 700 /1.2, text-align center: a label that wraps (a shrunk button) stays centred and compact.
             Text(text, textAlign = androidx.compose.ui.text.style.TextAlign.Center, style = MaterialTheme.typography.labelLarge.copy(fontSize = size.labelSize.sp, lineHeight = (size.labelSize * 1.2f).sp, fontWeight = FontWeight.Bold))
+            trailing?.invoke()
         }
     }
     // Small keeps a 48 dp touch target around a 40 dp pill.

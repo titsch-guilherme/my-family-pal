@@ -2,9 +2,10 @@
 // macro bar and the service's warning codes (DEC-104).
 
 import type { Macro } from '@mfp/ui';
-import { effectiveUnits, getMemberPreferences, shownFood, uiLocale } from '@mfp/web-navigation';
-import { addDays, daysBetween, parseWarning, type FoodServing, type Macros, type Meal, type MenuWarning, type Member } from '../../../domain/menu.ts';
+import { effectiveUnits, fromSi, getMemberPreferences, shownFood, storedFood, uiLocale, withoutThousands } from '@mfp/web-navigation';
+import { addDays, AMOUNT_MAX, daysBetween, parseAmount, parseWarning, type FlexibleIngredient, type FoodServing, type Macros, type Meal, type MenuWarning, type Member } from '../../../domain/menu.ts';
 import { ALLERGENS, DIETS, MEASURE_KINDS, RESTRICTIONS, UNIVERSAL_MEASURES } from '../../../domain/reference-names.generated.ts';
+import type { ShoppingAmount } from '../../../domain/shopping.ts';
 import { t } from './texts.ts';
 
 const lang = () => uiLocale();
@@ -65,8 +66,72 @@ export function foodPortion({ quantity, measureName }: FoodServing): string {
     return `${num(shownFood(quantity, food, base), food === 'us' ? 1 : 2)} ${unit}`;
   }
   // A measure of the food has its own name; a kind or a universal one comes as an id, in the language of the app.
-  const known = [...MEASURE_KINDS, ...UNIVERSAL_MEASURES].some((m) => m.id === measureName);
-  return `${num(quantity)} ${known ? nameIn([...MEASURE_KINDS, ...UNIVERSAL_MEASURES], measureName).toLocaleLowerCase(lang()) : measureName}`;
+  // A name the family made up stays as written; the rest takes the plural, as in the diary (DIV-2034).
+  const measures = [...MEASURE_KINDS, ...UNIVERSAL_MEASURES].map((m) => ({ id: m.id as string, name: m[lang()].toLocaleLowerCase(lang()) }));
+  const name = measures.find((m) => m.id === measureName)?.name ?? measureName;
+  const many = new Intl.PluralRules(lang()).select(quantity) !== 'one' && measures.some((m) => m.name === name.toLocaleLowerCase(lang()));
+  return `${num(quantity)} ${many ? plural(name) : name}`;
+}
+
+const foodSystem = () => effectiveUnits(getMemberPreferences().preferences.units?.value ?? null, lang()).food;
+
+/** Amount of a flexible ingredient without its unit, as its field shows it: "46", or "1,6" in oz. Without the thousands
+ * separator, which the field would read back as a decimal ("1.250" as 1,25). */
+export const ingredientQuantity = (value: number, unit: 'g' | 'mL'): string =>
+  new Intl.NumberFormat(lang(), { maximumFractionDigits: foodSystem() === 'us' ? 1 : 0, useGrouping: false }).format(shownFood(value, foodSystem(), unit));
+/** The amount typed for an ingredient, in g or mL; null when invalid. The limit is what the service stores: 400 oz fits the field and does not fit it. */
+export function typedIngredient(text: string, unit: 'g' | 'mL'): number | null {
+  const typed = parseAmount(withoutThousands(text));
+  const stored = typed === null ? null : storedFood(typed, foodSystem(), unit);
+  return stored !== null && stored <= AMOUNT_MAX ? stored : null;
+}
+/** "46 g", "1,6 oz". */
+export const ingredientAmount = (value: number, unit: 'g' | 'mL'): string =>
+  `${ingredientQuantity(value, unit)} ${foodSystem() === 'us' ? (unit === 'mL' ? t.nutrition.unitFlOz : t.nutrition.unitOz) : unit}`;
+/** "gramas", "mililitros", "onças". */
+export const ingredientUnitName = (unit: 'g' | 'mL'): string =>
+  foodSystem() === 'us' ? (unit === 'mL' ? t.nutrition.fluidOunces : t.nutrition.ounces) : nameIn(UNIVERSAL_MEASURES, unit === 'mL' ? 'milliliter' : 'gram').toLocaleLowerCase(lang());
+
+/** RN-ALI-CARDAPIO-018: "Para você: 60 g de arroz branco cru", only what differs from the recipe; `null` without any. */
+export function ownAmounts(ingredients: ReadonlyArray<FlexibleIngredient>, memberId: string): string | null {
+  const own = ingredients.flatMap((i) => {
+    const mine = i.members.find((m) => m.memberId === memberId);
+    return mine?.adjusted ? [t.menu.amountOfFood(ingredientAmount(mine.amount, i.unit), i.name.charAt(0).toLocaleLowerCase(lang()) + i.name.slice(1))] : [];
+  });
+  return own.length > 0 ? t.menu.ownAmounts(listText(own)) : null;
+}
+
+/** Plural of a measure in the UI language ("grande" → "grandes", "porção" → "porções"); sizes and compound names stay as they are in en-US. */
+function plural(name: string): string {
+  const [first = '', ...rest] = name.split(' ');
+  if (lang() === 'en-US') return /^(small|medium|large|custom)$|s$/.test(name) || (rest.length > 0 && !/^(fluid ounce|standard serving)$/.test(name)) ? name : `${name}s`;
+  // "colheres de sopa", "porções padrão": the first word takes the plural; in "onças fluidas" the adjective agrees.
+  if (rest[0] === 'de' || rest[0] === 'padrão') return [plural(first), ...rest].join(' ');
+  if (rest[0] === 'fluida') return `${plural(first)} fluidas`;
+  if (rest.length > 0 || /s$/.test(name)) return name;
+  if (/ão$/.test(name)) return name.replace(/ão$/, 'ões');
+  if (/[rz]$/.test(name)) return `${name}es`;
+  return /l$/.test(name) ? name.replace(/l$/, 'is') : `${name}s`;
+}
+
+/** Rounded up to a multiple of `step`; the noise of adding decimals does not count as more. */
+const upTo = (value: number, step: number) => Math.ceil(value / step - 1e-6) * step;
+
+/**
+ * An amount easy to buy, always rounded up (RN-ALI-COMPRAS-006): "2 grandes", "325 g", "1,4 kg", or "30,9 oz" in the
+ * units of the preferences.
+ */
+export function shoppingAmount({ value, unit, measure }: ShoppingAmount): string {
+  if (measure) {
+    const quantity = upTo(measure.quantity, 1);
+    const kind = MEASURE_KINDS.some((m) => m.id === measure.measureName);
+    const name = kind ? nameIn(MEASURE_KINDS, measure.measureName).toLocaleLowerCase(lang()) : measure.measureName;
+    return `${num(quantity)} ${quantity === 1 ? name : plural(name)}`;
+  }
+  const { food } = effectiveUnits(getMemberPreferences().preferences.units?.value ?? null, lang());
+  if (food === 'us') return `${num(upTo(fromSi(value, unit === 'mL' ? 'fl oz' : 'oz'), 0.1), 1)} ${unit === 'mL' ? t.nutrition.unitFlOz : t.nutrition.unitOz}`;
+  const rounded = upTo(value, 5);
+  return rounded < 1000 ? `${num(rounded)} ${unit}` : `${num(upTo(value / 1000, 0.01))} ${unit === 'mL' ? 'L' : 'kg'}`;
 }
 
 /** The bar of the meal card: share of the calories of protein, carbs and fat (as the prototype's aria-label). */
@@ -135,10 +200,12 @@ export interface WarningView {
   readonly codes: ReadonlyArray<string>;
   readonly targetOf?: string | undefined;
   readonly recipes?: boolean | undefined;
+  /** "Gerar cardápio" again, over the draft (RN-ALI-MACRO-009). */
+  readonly generate?: boolean | undefined;
 }
 
 /**
- * The banners in the order of RN-ALI-CARDAPIO-015: nobody has a target, empty meal, target not met (by day and member),
+ * The banners in the order of RN-ALI-CARDAPIO-015: nobody has a target, target changed after the draft, empty meal, target not met (by day and member),
  * few recipes for the restrictions, few recipes to vary. Codes the app does not know are left out.
  */
 export function warningViews(codes: ReadonlyArray<string>, members: ReadonlyArray<Member>, me: string): WarningView[] {
@@ -151,6 +218,7 @@ export function warningViews(codes: ReadonlyArray<string>, members: ReadonlyArra
   const out: WarningView[] = [];
   const noTargets = of('no-targets');
   if (noTargets.length > 0) out.push({ key: 'no-targets', title: t.menu.noTargetsTitle, body: t.menu.noTargetsBody, codes: noTargets.map((w) => w.code) });
+  for (const w of of('targets-changed')) out.push({ key: w.code, title: t.menu.targetChangedTitle(memberName(members, w.memberId, '')), body: t.menu.targetChangedBody, generate: true, codes: [w.code] });
   for (const w of of('no-recipes')) out.push({ key: `no-recipes:${w.meal}`, title: t.menu.fewCompatibleRecipes, body: t.menu.noRecipesForMeal(mealInText(w.meal)), recipes: true, codes: [w.code] });
 
   const position = (memberId: string) => members.findIndex((m) => m.memberId === memberId);

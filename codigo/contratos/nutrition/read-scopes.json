@@ -39,7 +39,9 @@
     },
     "GetMemberMacroTargets": {
       "kinds": [
-        "targets"
+        "targets",
+        "dailyfoods",
+        "food"
       ],
       "item": {
         "kind": "targets",
@@ -73,6 +75,16 @@
         "param": "recipeId"
       }
     },
+    "SearchBaseRecipes": {
+      "kinds": [
+        "recipe"
+      ]
+    },
+    "GetBaseRecipe": {
+      "kinds": [
+        "recipe"
+      ]
+    },
     "GetWeeklyMenu": {
       "kinds": [
         "menu",
@@ -85,6 +97,11 @@
         "guide",
         "recipe",
         "targets"
+      ]
+    },
+    "GetShoppingList": {
+      "kinds": [
+        "shopping"
       ]
     },
     "GetHomeNutritionSummary": {

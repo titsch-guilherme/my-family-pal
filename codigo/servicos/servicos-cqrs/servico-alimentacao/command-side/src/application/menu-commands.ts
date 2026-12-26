@@ -4,9 +4,11 @@
 
 import type { CommandOutput } from '@mfp/service-kit';
 import { ConflictError, DomainError, NotFoundError } from '@mfp/service-kit/errors';
+import { dailyFoodValues, type MemberDailyFoods } from '../domain/daily-foods.ts';
 import { localDateOf } from '../domain/local-date.ts';
 import type { Meal } from '../domain/diary.ts';
 import { event, type DomainEvent } from '../domain/events.ts';
+import { named, type Locale } from '../domain/food.ts';
 import type { MemberRestrictions, MemberTargets } from '../domain/member-data.ts';
 import {
   approve,
@@ -14,14 +16,17 @@ import {
   checkWeekStart,
   copyOfWeek,
   dishOfFood,
+  foodIdsOf,
   duplicateMeal,
   newMenu,
   seesWarning,
   snapshotOf,
   updateMeal,
+  withOpenComposites,
   type Dish,
   type DismissedMenuWarnings,
   type FoodMenuMeals,
+  type IngredientAmount,
   type MenuConstraint,
   type MenuMember,
   type WeeklyMenu,
@@ -29,18 +34,20 @@ import {
 import type { FamilyDirectory } from '../domain/members.ts';
 import type { Put, StoredRecord } from '../ports/write-store.ts';
 import type { Recipe } from '../domain/recipe.ts';
-import type { FamilyFood } from '../domain/food.ts';
 import { listRecipes, type RecipeDeps } from './recipe-commands.ts';
+import { familyFoods, foodLoader, shoppingList } from './shopping-commands.ts';
 
 /** The base catalog gives the category of base foods used as ingredients. */
 export type MenuDeps = RecipeDeps;
-import { adultMember, run, selfMember, type CommandEnvelope, type RunDeps } from './run.ts';
+import { adultMember, run, selfMember, type CommandEnvelope } from './run.ts';
 
 export interface GenerateWeeklyMenuBody {
   readonly familyId: string;
   readonly weekStart: string;
   readonly replaceExisting?: boolean;
   readonly options?: { readonly includeLateSnack?: boolean; readonly constraints?: ReadonlyArray<MenuConstraint> };
+  /** The app's language: a marked base food enters the menu with its name in it (DEC-1565). */
+  readonly locale?: Locale;
 }
 
 export interface UpdateMenuMealBody {
@@ -50,6 +57,8 @@ export interface UpdateMenuMealBody {
   readonly meal: Meal;
   readonly recipeId?: string;
   readonly servings?: ReadonlyArray<{ readonly memberId: string; readonly servings: number }>;
+  /** Amounts of flexible ingredients set by hand (RN-ALI-CARDAPIO-018). */
+  readonly ingredientAmounts?: ReadonlyArray<IngredientAmount>;
   /** Kept in the contract for compatibility; the "leftover" type no longer exists (RF-ALI-CARDAPIO-010), so it is ignored. */
   readonly leftoverOf?: { readonly date: string; readonly meal: Meal } | null;
 }
@@ -75,7 +84,7 @@ export interface DuplicateWeeklyMenuBody {
   readonly replaceExisting?: boolean;
 }
 
-const putMenu = (menu: WeeklyMenu, expectedVersion: number): Put => ({
+export const putMenu = (menu: WeeklyMenu, expectedVersion: number): Put => ({
   record: { familyId: menu.familyId, kind: 'menu', id: menu.weekStart, version: menu.version, data: menu },
   expectedVersion,
 });
@@ -92,20 +101,32 @@ const menuEvent = (type: string, input: { eventId: string; menu: WeeklyMenu; now
 
 const coverageOk = (menu: WeeklyMenu) => !menu.warnings.some((w) => w.startsWith('coverage:'));
 
-/** Active members of the family with their current target and restrictions (RN-ALI-CARDAPIO-004, RN-ALI-RESTRICAO-004). */
-const loadMembers = async (deps: RunDeps, familyId: string): Promise<MenuMember[]> => {
+/**
+ * Active members of the family with their current target, daily foods and restrictions (RN-ALI-CARDAPIO-004, -016,
+ * RN-ALI-RESTRICAO-004). A daily food the family deleted no longer counts.
+ */
+export const loadMembers = async (deps: MenuDeps, familyId: string): Promise<MenuMember[]> => {
   const directory = (await deps.directory.get(familyId)) as FamilyDirectory;
+  const loadFood = foodLoader(deps);
   const active = directory.members.filter((m) => m.status === 'active');
   return Promise.all(
     active.map(async (m) => {
-      const [targets, restrictions] = await Promise.all([
+      const [targets, restrictions, daily] = await Promise.all([
         deps.store.get<MemberTargets>(familyId, 'targets', m.memberId),
         deps.store.get<MemberRestrictions>(familyId, 'restrictions', m.memberId),
+        deps.store.get<MemberDailyFoods>(familyId, 'dailyfoods', m.memberId),
       ]);
+      const dailyFoods = await Promise.all(
+        (daily?.data.items ?? []).map(async (item) => {
+          const food = await loadFood(familyId, item.foodId);
+          return food ? [{ ...item, values: dailyFoodValues(item, food) }] : [];
+        }),
+      );
       const r = restrictions?.data;
       return {
         memberId: m.memberId,
         targets: targets?.data.targets ?? null,
+        dailyFoods: dailyFoods.flat(),
         restrictions: r ? { excludedAllergens: r.excludedAllergens, diet: r.diet } : undefined,
       };
     }),
@@ -116,6 +137,8 @@ export function menuCommands(deps: MenuDeps) {
   const nextId = () => deps.ids.next();
   const now = () => deps.clock.now();
   const today = (env: CommandEnvelope) => localDateOf(now(), env.timeZone);
+
+  const shopping = shoppingList(deps);
 
   const findMenu = async (ref: MenuRef): Promise<StoredRecord<WeeklyMenu>> => {
     const found = (await deps.store.list<WeeklyMenu>(ref.familyId, 'menu')).find((r) => r.data.menuId === ref.menuId);
@@ -138,23 +161,22 @@ export function menuCommands(deps: MenuDeps) {
       const members = await loadMembers(deps, ref.familyId);
       const { menu, changed } = await change(stored.data, members, member.memberId, now());
       return {
-        puts: [putMenu(menu, stored.version)],
+        // RN-ALI-COMPRAS-007: the shopping list follows an approved menu; a draft does not touch it.
+        puts: [putMenu(menu, stored.version), ...(menu.status === 'approved' ? [await shopping.withMenu(env, menu)] : [])],
         events: [menuEvent('WeeklyMenuUpdated', { eventId: nextId(), menu, now: now(), data: { changed: changed.map((c) => ({ date: c.date, meal: c.meal })) } })],
         aggregateId: menu.menuId,
       };
     });
 
-  /** The family's copy of a food, else the base item, also one deactivated after the family started to use it. */
-  const loadFood = async (familyId: string, foodId: string) =>
-    (await deps.store.get<FamilyFood>(familyId, 'food', foodId))?.data ?? (await deps.baseCatalog.get(foodId));
+  const loadFood = foodLoader(deps);
 
-  /** The foods marked for at least one meal, as dishes of one serving (RF-ALI-ALIMENTO-019). */
-  const markedFoods = async (familyId: string): Promise<Dish[]> => {
+  /** The foods marked for at least one meal, as dishes of one serving, base foods named in `locale` (RF-ALI-ALIMENTO-019). */
+  const markedFoods = async (familyId: string, locale: Locale | undefined): Promise<Dish[]> => {
     const marked = (await deps.store.list<FoodMenuMeals>(familyId, 'foodmeals')).filter((r) => r.data.meals.length > 0);
     const dishes = await Promise.all(
       marked.map(async ({ data }) => {
         const food = await loadFood(familyId, data.foodId);
-        return food ? [dishOfFood(food, data.meals)] : [];
+        return food ? [dishOfFood(named(food, locale), data.meals)] : [];
       }),
     );
     return dishes.flat();
@@ -162,7 +184,7 @@ export function menuCommands(deps: MenuDeps) {
 
   /** Category of each food of the dishes: the family's copy, else the base item (for `exclude_category`). */
   const categoriesOf = async (familyId: string, recipes: ReadonlyArray<Dish>) => {
-    const ids = [...new Set(recipes.flatMap((r) => r.ingredients.map((g) => g.foodId)))];
+    const ids = [...new Set(recipes.flatMap((r) => foodIdsOf(r)))];
     const found = await Promise.all(
       ids.map(async (foodId) => [foodId, (await loadFood(familyId, foodId))?.category ?? null] as const),
     );
@@ -177,8 +199,8 @@ export function menuCommands(deps: MenuDeps) {
         const weekStart = checkWeekStart(body.weekStart);
         assertNotPast(weekStart, today(env));
         const current = await existingFor(body.familyId, weekStart, body.replaceExisting);
-        const [recipes, foods, members] = await Promise.all([listRecipes(deps.store, body.familyId), markedFoods(body.familyId), loadMembers(deps, body.familyId)]);
-        const dishes: Dish[] = [...recipes.map((r) => r.data), ...foods];
+        const [recipes, marked, members, foods] = await Promise.all([listRecipes(deps.store, body.familyId), markedFoods(body.familyId, body.locale), loadMembers(deps, body.familyId), familyFoods(deps, body.familyId)]);
+        const dishes = [...recipes.map((r): Dish => r.data), ...marked].map((dish) => withOpenComposites(dish, foods));
         const constraints = body.options?.constraints ?? [];
         const categories = constraints.some((c) => c.type === 'exclude_category') ? await categoriesOf(body.familyId, dishes) : new Map<string, string | null>();
         const menu = newMenu({
@@ -211,9 +233,15 @@ export function menuCommands(deps: MenuDeps) {
           const planned = menu.meals.find((m) => m.recipe.food && m.recipe.recipeId === body.recipeId)?.recipe;
           const found = planned ? undefined : await deps.store.get<Recipe>(body.familyId, 'recipe', body.recipeId);
           if (!planned && !found) throw new NotFoundError('Recipe not found in the family.', 'recipe-not-found');
-          recipe = planned ?? snapshotOf(found!.data);
+          recipe = planned ?? snapshotOf(withOpenComposites(found!.data, await familyFoods(deps, body.familyId)));
         }
-        const input = { date: body.date, meal: body.meal, ...(recipe ? { recipe } : {}), ...(body.servings && body.servings.length > 0 ? { servings: body.servings } : {}) };
+        const input = {
+          date: body.date,
+          meal: body.meal,
+          ...(recipe ? { recipe } : {}),
+          ...(body.servings?.length ? { servings: body.servings } : {}),
+          ...(body.ingredientAmounts?.length ? { ingredientAmounts: body.ingredientAmounts } : {}),
+        };
         return { menu: updateMeal(menu, input, members, by, at), changed: [{ date: body.date, meal: body.meal }] };
       }),
 
@@ -279,7 +307,8 @@ export function menuCommands(deps: MenuDeps) {
         assertNotPast(stored.data.weekStart, today(env));
         const menu = approve(stored.data, await loadMembers(deps, body.familyId), member.memberId, now());
         return {
-          puts: [putMenu(menu, stored.version)],
+          // RN-ALI-COMPRAS-003: approving fills the shopping list, in the same transaction.
+          puts: [putMenu(menu, stored.version), await shopping.withMenu(env, menu)],
           events: [menuEvent('WeeklyMenuApproved', { eventId: nextId(), menu, now: now(), data: {} })],
           aggregateId: menu.menuId,
           };

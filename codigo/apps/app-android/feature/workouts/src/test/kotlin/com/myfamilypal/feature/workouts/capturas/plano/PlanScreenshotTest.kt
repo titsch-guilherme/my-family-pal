@@ -249,6 +249,13 @@ class PlanScreenshotTest(private val v: PlanVariant) {
                 selectMuscle(MuscleChip.Back)
                 toggleEquipment(EquipmentChip.Dumbbells)
             }),
+            PlanCase(listOf("RF-SAU-EXERCICIO-001"), "biblioteca-exercicios-filtros", library(pickDay3) {
+                toggle("one-arm-dumbbell-row")
+                toggle(PULLOVER)
+                selectMuscle(MuscleChip.Back)
+                toggleEquipment(EquipmentChip.Dumbbells)
+                openFilters()
+            }, scenario = "C07 Filtros recolhidos"),
             PlanCase(listOf("RF-SAU-TREINO-014"), "biblioteca-exercicios-trocar", { w ->
                 library(MfpRoute.ExerciseLibrary(mode = "swap", workoutId = PULL1, workoutExerciseId = exerciseId(w, PULL1, "barbell-bent-over-row"), memberId = GUILHERME)) { toggle("seated-cable-row") }(w)
             }),
@@ -308,6 +315,8 @@ class PlanScreenshotTest(private val v: PlanVariant) {
             PlanCase(listOf("RF-SAU-EXECUCAO-001"), "treinos-plano-sessao-aberta", plan { openDay(2); start() }, destination = true, prepare = { it.store.openSession() }),
             PlanCase(listOf("RF-SAU-TREINO-001", "RF-SAU-TREINO-003", "RF-SAU-EXECUCAO-001"), "treinos-plano-vazio", plan(), destination = true, prepare = ::emptyPlan),
             PlanCase(listOf("RF-SAU-TREINO-002", "RF-SAU-TREINO-004", "RF-SAU-TREINO-005"), "treinos-plano-acoes-treino", plan { openDay(2); openWorkoutActions() }, destination = true),
+            PlanCase(listOf("RF-SAU-TREINO-007"), "treinos-plano-registrar-feito", plan { openDay(2); openWorkoutActions(); openLogDone(); setLogTime("08:14") }, destination = true, scenario = "C04 Registro rápido sem a execução"),
+            PlanCase(listOf("RF-SAU-TREINO-007"), "treinos-plano-registrado", plan { openDay(2); openWorkoutActions(); openLogDone(); logDone(); showDay(false) }, destination = true, scenario = "C04 Registro rápido sem a execução"),
             PlanCase(listOf("RF-SAU-TREINO-003", "RF-SAU-TREINO-004"), "treinos-plano-editar-treino", edit()),
             PlanCase(listOf("RF-SAU-TREINO-005"), "treinos-plano-excluir-treino", edit { askDelete() }),
             PlanCase(listOf("RF-SAU-TREINO-006"), "treinos-plano-plano-semanal", plan(MARINA) { focusDay(2) }, destination = true),

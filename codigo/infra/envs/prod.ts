@@ -1,5 +1,6 @@
 import type { EnvConfig } from './_schema.ts';
-import { envVar } from './_vars.ts';
+import { loadBucketName } from '../lib/platform/names.ts';
+import { envVar, PLACEHOLDER_ACCOUNTS } from './_vars.ts';
 
 // prod lives on the apex (07-devops/ambientes): its records go in the apex zone of `mfp-shared`, not in a zone of its own.
 const origin = 'https://my-family-pal.com';
@@ -43,11 +44,14 @@ export const prod: EnvConfig = {
   preview: { inPipeline: true, webApp: true },
   // No service in prod yet (ADR-0051 decision 6, DEC-167): out of the web-app until theirs is deployed here. The
   // servico-alimentacao is up in prod with the base catalog loaded: foods, recipes and menu are shown, together (DEC-344).
-  webApp: { hiddenModules: ['assistant'] },
+  // Tasks (module 08) stays hidden until all its screens are there and its service is deployed here.
+  webApp: { hiddenModules: ['assistant', 'tasks'] },
   apexZone: {
     name: 'my-family-pal.com',
     writerRoleArn: `arn:aws:iam::${process.env.MFP_AWS_ACCOUNT_SHARED ?? ''}:role/mfp-dns-prod-writer`,
   },
+  // Branded products of Open Food Facts, on the web and on Android (DEC-1712). The synth fails without their open copy.
+  brandedFoods: { bucket: loadBucketName(envVar('MFP_AWS_ACCOUNT_SHARED', PLACEHOLDER_ACCOUNTS.shared)) },
   data: { retainOnDelete: true, pointInTimeRecovery: true, deletionProtection: true },
   observability: {
     logRetentionDays: 30,

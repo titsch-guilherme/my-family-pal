@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { READ_SCOPES } from '../src/application/queries.ts';
 import type { DocKind } from '../src/domain/model.ts';
-import { FAMILY, PEOPLE, assessment, customExercise, entry, goal, healthProfile, makeHarness, plan, session, sessionExercise, sets, workout } from './helpers.ts';
+import { FAMILY, PEOPLE, assessment, customExercise, entry, exerciseVideo, goal, healthProfile, makeHarness, plan, session, sessionExercise, sets, trainingDefaults, workout } from './helpers.ts';
 
 const DONE = '2026-12-07T10:00:00.000Z';
 
@@ -49,6 +49,18 @@ describe('ADR-0078 minVersion e versions nas consultas da saúde (DEC-900)', () 
     expect((await h.get(PEOPLE.guilherme, 'GetActiveWorkoutSession', { memberId: 'guilherme', versions: 'session/S9:4' })).status).toBe(200);
   });
 
+  it('[RF-SAU-EXERCICIO-007] C01, C05 the exercise waits for the video just added, and for the one just taken out', async () => {
+    const h = await makeHarness();
+    const link = { url: 'https://youtu.be/abcdefghijk', addedBy: 'guilherme', addedAt: DONE };
+    const read = (version: number) => h.get(PEOPLE.guilherme, 'GetExercise', { exerciseId: 'push-up', versions: `video/push-up:${version}` });
+    expect((await read(1)).status).toBe(409);
+    await h.save(exerciseVideo('push-up', link));
+    expect(await read(1)).toMatchObject({ status: 200, body: { video: { url: link.url } } });
+    expect((await read(2)).status).toBe(409);
+    await h.save(exerciseVideo('push-up', null));
+    expect(await read(2)).toMatchObject({ status: 200, body: { video: null } });
+  });
+
   it('[RF-APP-DADOS-006] an older version than the projection is no wait; a malformed pair is 400', async () => {
     const h = await makeHarness();
     await h.save(goal('G1', 'guilherme'));
@@ -79,6 +91,7 @@ describe('ADR-0078 minVersion e versions nas consultas da saúde (DEC-900)', () 
       assessment('A1', 'guilherme', '2026-12-07', ['E1']),
       goal('G1', 'guilherme'),
       healthProfile('guilherme'),
+      trainingDefaults('guilherme'),
     );
     const read: DocKind[] = [];
     const { get, list } = h.read;
@@ -100,6 +113,7 @@ describe('ADR-0078 minVersion e versions nas consultas da saúde (DEC-900)', () 
       getProgressHistory: { memberId: 'guilherme', measureId: 'body-weight' },
       listBodyAssessments: { memberId: 'guilherme' },
       getHealthProfile: { memberId: 'guilherme' },
+      getTrainingDefaults: { memberId: 'guilherme' },
       getHomeHealthSummary: { date: '2026-12-08', from: '2026-12-07' },
     };
     // One entry of `params` per query with a route (the type asks for it). The table may already have the line of a contract

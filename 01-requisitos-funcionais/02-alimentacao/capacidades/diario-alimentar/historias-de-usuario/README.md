@@ -342,7 +342,7 @@ Cenário: Remover
 ```gherkin
 Cenário: Marcar favorito
   Quando "Marina" toca no coração no detalhe de "Iogurte natural integral"
-  Então o alimento entra nos favoritos dela
+  Então o alimento entra nos favoritos da família
   E aparece na aba "Favoritos" ao registrar
 
 Cenário: Recentes
@@ -350,9 +350,10 @@ Cenário: Recentes
   Quando abre "Adicionar" em qualquer refeição
   Então "Banana" aparece em "Recentes" com a última quantidade usada
 
-Cenário: Favoritos são de cada membro
+Cenário: Favoritos são da família
   Dado que "Marina" favoritou o iogurte
-  Então o iogurte não aparece nos favoritos de "Guilherme"
+  Então o iogurte aparece também nos favoritos de "Guilherme"
+  E quando "Guilherme" o tira dos favoritos, ele sai para os dois
 ```
 
 **Casos de teste**
@@ -361,7 +362,7 @@ Cenário: Favoritos são de cada membro
 |---|---|---|---|---|
 | C01 Marcar favorito | ali | — | and, ios, web | and, ios, web |
 | C02 Recentes | ali | — | and, ios, web | and, ios, web |
-| C03 Favoritos são de cada membro | — | — | and, ios, web | and, ios, web |
+| C03 Favoritos são da família | ali | — | and, ios, web | and, ios, web |
 
 ### RF-ALI-DIARIO-010 — Copiar uma refeição de outro dia
 
@@ -516,7 +517,7 @@ Cenário: Resumo compacto ao adicionar
 | Caso de teste | Unitário | Mockado | Screenshot | E2E |
 |---|---|---|---|---|
 | C01 Resumo com meta | ali | — | and, ios, web | and, ios, web |
-| C02 Ajustar a meta pelo resumo | ali | — | — | and, ios, web |
+| C02 Ajustar a meta pelo resumo | and, ios, web | — | — | and, ios, web |
 | C03 Acima da meta | ali | — | and, ios, web | and, ios, web |
 | C04 Sem meta | ali | — | and, ios, web | and, ios, web |
 | C05 Resumo compacto ao adicionar | ali | — | and, ios, web | and, ios, web |
@@ -542,7 +543,7 @@ Cenário: Lanche da noite desligado
 
 Cenário: Exercício
   Quando "Marina" escolhe "Exercício"
-  Então o app abre o registro rápido de treino do módulo de saúde (RF-SAU-TREINO-007) para ela, na data do diário
+  Então o app abre Treinos, no módulo de saúde
 ```
 
 **Casos de teste**
@@ -551,7 +552,7 @@ Cenário: Exercício
 |---|---|---|---|---|
 | C01 Escolher a refeição | — | — | and, ios, web | and, ios, web |
 | C02 Lanche da noite desligado | — | — | and, ios, web | and, ios, web |
-| C03 Exercício | ali | — | — | and, ios, web |
+| C03 Exercício | and, ios, web | — | — | and, ios, web |
 
 ### RF-ALI-DIARIO-016 — Detalhe da refeição registrada
 

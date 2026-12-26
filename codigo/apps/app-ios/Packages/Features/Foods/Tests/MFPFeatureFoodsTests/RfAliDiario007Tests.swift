@@ -36,4 +36,21 @@ import Testing
         }
         #expect(T.addFoodQuickLimit == "Informe de 1 a 5.000 kcal.")
     }
+
+    @Test("[RF-ALI-DIARIO-007] C01 Calorias rápidas: o diário relê sozinho quando a projeção atrasa (DIV-1171)") func rfAliDiario007C01ProjectionBehind() async throws {
+        let w = FoodsWorld()
+        let m = await w.diary()
+        m.rereadDelay = .milliseconds(50)
+        let d = try #require(m.day)
+        let before = try #require(d.diary.value?.entries.count)
+        w.changes.changed()
+        await m.load()
+        #expect(m.day?.diary.value?.entries.count == before)
+        var f = QuickCalories()
+        f.name = "Café na padaria"; f.kcal = "250"
+        let q = try #require(f.input())
+        _ = try await w.useCases.log(d.context, member: d.memberId, date: d.date, meal: .afternoonSnack, items: [.quick(values: q.values, name: q.name)])
+        await m.rereadTask?.value
+        #expect(m.day?.diary.value?.entries.count == before + 1)
+    }
 }

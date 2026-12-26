@@ -4,15 +4,29 @@
 
 import type { InviteType, MemberKind, MemberRole } from './model.ts';
 import type { PreferenceField } from './preferences.ts';
+import type { Reveal } from './reveal.ts';
 
 /** `familyid` of the account events, which belong to no family (the envelope requires the attribute). */
 export const NO_FAMILY = 'none';
+
+/** An account, and the family it is in when it is in one. */
+export interface AccountInFamily {
+  readonly userId: string;
+  readonly familyId?: string | undefined;
+  readonly memberId?: string | undefined;
+}
 
 export interface EventDataMap {
   readonly UserAccountRegistered: { readonly userId: string };
   readonly UserTermsAccepted: { readonly userId: string; readonly termsVersion: string };
   readonly UserAccountDeleted: { readonly userId: string };
+  readonly UserDataExportRequested: { readonly exportId: string; readonly userId: string };
   readonly UserPreferencesUpdated: { readonly userId: string; readonly changedFields: ReadonlyArray<PreferenceField> };
+  readonly UserBlocked: AccountInFamily;
+  readonly UserUnblocked: AccountInFamily;
+  readonly UserSessionsEnded: { readonly userId: string };
+  readonly FamilyBlocked: { readonly familyId: string };
+  readonly FamilyUnblocked: { readonly familyId: string };
   readonly FamilyCreated: { readonly familyId: string; readonly name: string; readonly createdBy: string };
   readonly FamilyRenamed: { readonly familyId: string; readonly name: string };
   readonly FamilyDeleted: { readonly familyId: string };
@@ -41,6 +55,7 @@ export interface EventDataMap {
   readonly MemberRoleChanged: { readonly memberId: string; readonly role: MemberRole };
   readonly MemberRemoved: { readonly memberId: string; readonly kind: MemberKind };
   readonly MemberLeft: { readonly memberId: string; readonly kind: MemberKind };
+  readonly SensitiveDataRevealed: Reveal;
 }
 
 export type EventName = keyof EventDataMap;

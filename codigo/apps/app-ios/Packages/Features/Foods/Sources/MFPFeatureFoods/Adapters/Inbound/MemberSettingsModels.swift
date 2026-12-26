@@ -1,4 +1,5 @@
 import Foundation
+import MFPCommon
 import Observation
 
 // Screen state of the member's nutrition settings: the macro target (prototype MetaNutricional) and the diet and
@@ -40,8 +41,10 @@ public class MemberDataModel<Value: Equatable & Sendable>: FoodsCommandModel {
     /// Loads the diary's member (or the user); a later call only reloads after a change.
     public func load() async {
         if state.value != nil, changes.version == seenVersion { return }
+        let changed = changes.version != seenVersion
         seenVersion = changes.version
         await refresh()
+        if changed { rereadSoon() }
     }
 
     public func retry() async {
@@ -49,14 +52,27 @@ public class MemberDataModel<Value: Equatable & Sendable>: FoodsCommandModel {
         await refresh()
     }
 
-    private func refresh() async {
+    private func rereadSoon() {
+        rereadTask?.cancel()
+        rereadTask = rereadLater(after: rereadDelay) { [weak self] in await self?.refresh(quiet: true) }
+    }
+
+    /// `quiet`: a failure keeps what is on screen.
+    private func refresh(quiet: Bool = false) async {
         do {
             let context = try await useCases.context()
             let member = useCases.member(context, asked: changes.memberId)
             state = .ready(MemberData(context: context, memberId: member, data: try await fetch(useCases, context, member)))
         } catch {
-            state = .failed(asFoodsError(error))
+            if !quiet || state.value == nil { state = .failed(asFoodsError(error)) }
         }
+    }
+
+    /// The member chips: another member's data (RF-ALI-MACRO-002, -006; RF-ALI-RESTRICAO-003).
+    public func pick(member: String) async {
+        guard member != current?.memberId else { return }
+        changes.memberId = member
+        await retry()
     }
 
     func markSaved(_ notice: FoodsNotice?) {
@@ -69,11 +85,13 @@ public class MemberDataModel<Value: Equatable & Sendable>: FoodsCommandModel {
         changes.changed()
         seenVersion = changes.version
         await refresh()
+        rereadSoon()
     }
 }
 
-/// RF-ALI-MACRO-001 to -005, -008, -009, -011.
-@MainActor
+/// RF-ALI-MACRO-001 to -005, -008, -009, -011. `@Observable` here too: the parent's macro does not reach `goalSplit` and
+/// `kept`, and the view would not redraw when they change (review of PR 752).
+@Observable @MainActor
 public final class TargetsModel: MemberDataModel<MemberTargets> {
     public init(useCases: FoodsUseCases, changes: FoodsChanges) {
         super.init(useCases: useCases, changes: changes) { u, c, m in try await u.targets(c, member: m, history: true) }
@@ -85,6 +103,24 @@ public final class TargetsModel: MemberDataModel<MemberTargets> {
         if await run({ try await useCases.setTargets(s.context, member: s.memberId, input) }) { markSaved(.targetsSaved) }
     }
 
+    /// "Manter" of the stale notice (RF-ALI-MACRO-012): hidden until the weight changes again, for this app session.
+    public private(set) var kept: Set<String> = TargetsModel.keptStale
+    private static var keptStale: Set<String> = []
+    public func keep(_ key: String) { Self.keptStale.insert(key); kept = Self.keptStale }
+
+    /// Split of the member's weight goal (RN-ALI-MACRO-012, DIV-1952): "Restaurar a distribuição do objetivo" and the
+    /// `default_split` origin use it. Without an active goal, and for a dependent, the "Manter peso" split.
+    public private(set) var goalSplit: PercentSplit = DiaryRules.defaultSplit
+
+    public func loadGoalSplit() async {
+        guard let s = current, !s.dependent else { goalSplit = DiaryRules.defaultSplit; return }
+        let goal = try? await useCases.suggest(s.context, member: s.memberId, SuggestionParams()).prefill?.goal
+        goalSplit = goalSplitOf(goal)
+    }
+
+    /// The draft of "Alterar meta": the suggestion "Ajustar" opened it with, once, else the target in force.
+    public func takeDraft() -> Targets? { defer { changes.draftTargets = nil }; return changes.draftTargets }
+
     /// CMD-DeleteMemberMacroTargets (RF-ALI-MACRO-005). Returns whether it was removed (the view shows the Snackbar).
     public func remove() async -> Bool {
         guard let s = current else { return false }
@@ -92,6 +128,134 @@ public final class TargetsModel: MemberDataModel<MemberTargets> {
         await changedHere()
         return true
     }
+}
+
+/// Calcular meta (RF-ALI-MACRO-010, DEC-744): an adult's suggested target from the weight goal, the pace and the activity
+/// level, over what the health area knows of the member. The account is the service's; "Usar esta meta" writes in the
+/// health area only what it lacked (RN-ALI-MACRO-014, -015) and then the target with origin `suggested`.
+@Observable @MainActor
+public final class TargetsSuggestModel: FoodsCommandModel {
+    public struct Ready: Equatable, Sendable {
+        public let context: FoodsContext, memberId: String, prefill: SuggestionPrefill, goalTitle: String?
+        public var dependent: Bool { context.members.first { $0.memberId == memberId }?.dependent == true }
+    }
+    public private(set) var state: Load<Ready> = .loading
+    public private(set) var result: Suggestion?
+    public private(set) var saved = false
+
+    // The choices; nil = what the health area knows (prefill).
+    public var goal: WeightGoal?
+    public var pace: Double?
+    public var level: ActivityLevel?
+    public var resting: Bool?  // true = informed
+    public var restingText = ""
+    public var weightText = ""
+    public var targetText = ""
+    public var heightText = ""
+    public var sex = ""
+    public var birthDate = ""
+    private var asked: SuggestionParams?
+    private var pending: Task<Void, Never>?
+
+    public func load() async {
+        do {
+            let context = try await useCases.context()
+            let member = useCases.member(context, asked: changes.memberId)
+            if context.members.first(where: { $0.memberId == member })?.dependent == true {
+                state = .ready(Ready(context: context, memberId: member, prefill: SuggestionPrefill(goal: nil, currentWeightKg: nil, targetWeightKg: nil,
+                    hasWeightGoal: false, activityLevel: nil, restingKcal: nil), goalTitle: nil))
+                return
+            }
+            guard let prefill = try await useCases.suggest(context, member: member, SuggestionParams()).prefill else { throw FoodsError(.network, "invalid-response") }
+            let title = prefill.hasWeightGoal ? (try? await useCases.activeWeightGoalTitle(context, member: member)) ?? nil : nil
+            state = .ready(Ready(context: context, memberId: member, prefill: prefill, goalTitle: title))
+            await calculate()
+        } catch {
+            state = .failed(asFoodsError(error))
+        }
+    }
+
+    public var g: WeightGoal { goal ?? state.value?.prefill.goal ?? .lose }
+    public var lv: ActivityLevel { level ?? state.value?.prefill.activityLevel ?? .moderate }
+    public var informed: Bool { resting ?? (state.value?.prefill.restingKcal != nil) }
+    public var recommended: Double { NutritionNames.goals.first { $0.id == g.catalogId }?.recommendedPace ?? 0.5 }
+    public var paceInUse: Double? { g == .maintain ? nil : (pace ?? recommended) }
+
+    /// A number typed in a field, or nil when empty or out of `[min, max]` (the contract's limits).
+    static func typed(_ text: String, _ min: Double, _ max: Double, integer: Bool = false, toStored: (Double) -> Double = { $0 }) -> Double? {
+        // A whole number shown with its thousands separator ("1.750") is read back as 1750, not as 1,75.
+        let t = integer ? withoutThousands(text) : text.trimmingCharacters(in: .whitespaces)
+        guard !t.isEmpty, let raw = Double(t.replacingOccurrences(of: ",", with: ".")) else { return nil }
+        let n = toStored(raw)
+        return n >= min && n <= max && (!integer || n == n.rounded()) ? n : nil
+    }
+
+    /// Weights are typed in the unit of the preferences and kept in kg; the limits are the contract's, in kg.
+    public var weightKg: Double? { state.value?.prefill.currentWeightKg ?? Self.typed(weightText, 20, 500, toStored: FoodWeight.stored) }
+    public var targetKg: Double? {
+        guard let p = state.value?.prefill else { return nil }
+        return p.hasWeightGoal ? p.targetWeightKg : Self.typed(targetText, 20, 500, toStored: FoodWeight.stored)
+    }
+    public var restingKcal: Double? {
+        guard informed else { return nil }
+        return Self.typed(restingText, 500, 10000, integer: true) ?? (resting == nil ? state.value?.prefill.restingKcal : nil)
+    }
+
+    public var params: SuggestionParams {
+        let p = state.value?.prefill
+        var a = SuggestionParams(goal: g, activityLevel: lv, pacePercentPerWeek: paceInUse, restingKcal: restingKcal)
+        if p?.currentWeightKg == nil { a.weightKg = weightKg }
+        if p?.hasWeightGoal != true && g != .maintain { a.targetWeightKg = targetKg }
+        a.heightCm = Self.typed(heightText, 50, 272)
+        a.sex = sex.isEmpty ? nil : sex
+        a.birthDate = birthDate.isEmpty ? nil : birthDate
+        return a
+    }
+
+    /// The view calls it when `params` changes: the account again, 250 ms after the last change.
+    public func paramsChanged() {
+        guard state.value != nil, params != asked else { return }
+        pending?.cancel()
+        pending = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(250))
+            guard !Task.isCancelled else { return }
+            await self?.calculate()
+        }
+    }
+
+    public func calculate() async {
+        guard let s = state.value, !s.dependent else { return }
+        let a = params
+        asked = a
+        if let r = try? await useCases.suggest(s.context, member: s.memberId, a), asked == a { result = r }
+    }
+
+    public var suggested: Targets? { result?.problem == nil ? result?.suggested : nil }
+
+    /// "Usar esta meta": what the health area lacked, then the target; back to "Meta nutricional", which says so.
+    public func use(defaultTitle: (Double) -> String) async {
+        guard let s = state.value, let suggested else { return }
+        let p = s.prefill
+        var profile = SuggestionHealthWrites.Profile()
+        let a = params
+        profile.heightCm = a.heightCm; profile.sex = a.sex; profile.birthDate = a.birthDate
+        if lv != p.activityLevel { profile.activityLevel = lv }
+        if let r = restingKcal, r != p.restingKcal { profile.restingEnergyKcal = r }
+        var writes = SuggestionHealthWrites()
+        if !profile.isEmpty { writes.profile = profile }
+        if !p.hasWeightGoal, g != .maintain, let t = targetKg, let w = weightKg {
+            writes.weightGoal = (w, t, defaultTitle(t))
+        } else if p.currentWeightKg == nil, let w = weightKg {
+            writes.weightKg = w
+        }
+        if await run({ try await useCases.useSuggestion(s.context, member: s.memberId, writes: writes, targets: suggested, today: useCases.today().iso) }) {
+            changes.changed(.targetsSaved)
+            saved = true
+        }
+    }
+
+    /// "Ajustar": "Alterar meta" with the suggestion in place of the target in force.
+    public func adjust() { changes.draftTargets = suggested }
 }
 
 /// RF-ALI-RESTRICAO-001, -002, -003.
@@ -120,6 +284,14 @@ func splitOf(_ t: Targets) -> PercentSplit {
 
 func splitText(_ s: PercentSplit) -> String { "\(s.carbs)/\(s.protein)/\(s.fat)" }
 
+/// A whole number as the field shows it, with the thousands separator of either language ("2.200" in Portuguese,
+/// "2,200" in English), back to plain digits; any other text is returned as typed (review of PR 402).
+func withoutThousands(_ text: String) -> String {
+    let t = text.trimmingCharacters(in: .whitespaces)
+    guard t.range(of: #"^\d{1,3}([.,]\d{3})+$"#, options: .regularExpression) != nil else { return t }
+    return t.replacingOccurrences(of: ".", with: "").replacingOccurrences(of: ",", with: "")
+}
+
 /// Text of a whole number field ("" when empty).
 func wholeText(_ v: Double?) -> String {
     guard let v else { return "" }
@@ -137,13 +309,15 @@ public struct TargetsForm: Equatable, Sendable {
         let split = current.map(splitOf) ?? DiaryRules.defaultSplit
         percentMode = current?.percentMode == true
         carbs = wholeText(current?.carbsG); protein = wholeText(current?.proteinG); fat = wholeText(current?.fatG)
-        kcal = wholeText(current?.effectiveKcal ?? 2000)
+        kcal = DiaryFmt.kcal(current?.effectiveKcal ?? 2000)
         pctCarbs = String(split.carbs); pctProtein = String(split.protein); pctFat = String(split.fat)
     }
 
     /// nil when empty, NaN when not a whole number ≥ 0.
     static func whole(_ s: String) -> Double? {
-        let t = s.trimmingCharacters(in: .whitespaces)
+        // "2.200" or "2,200": the field shows the calories with the language's thousands separator (prototype
+        // MetaNutricional `percentual`).
+        let t = withoutThousands(s)
         if t.isEmpty { return nil }
         guard let v = Double(t.replacingOccurrences(of: ",", with: ".")), v >= 0, v == v.rounded(.down) else { return .nan }
         return v
@@ -170,7 +344,7 @@ public struct TargetsForm: Equatable, Sendable {
         guard toPercent != percentMode else { return }
         if toPercent, anyMacro, gramsOk, gramsKcal > 0 {
             let sp = FoodRules.calorieSplit(Macros(0, Self.z(p), Self.z(c), Self.z(f)))
-            kcal = wholeText(gramsKcal); pctCarbs = String(sp.carbs); pctProtein = String(sp.protein); pctFat = String(sp.fat)
+            kcal = DiaryFmt.kcal(gramsKcal); pctCarbs = String(sp.carbs); pctProtein = String(sp.protein); pctFat = String(sp.fat)
         }
         if !toPercent, let g = fromPercent, sum == 100 {
             carbs = String(g.carbs); protein = String(g.protein); fat = String(g.fat)
@@ -179,13 +353,12 @@ public struct TargetsForm: Equatable, Sendable {
         tried = false
     }
 
-    public mutating func restoreSplit() {
-        let d = DiaryRules.defaultSplit
+    public mutating func restoreSplit(_ d: PercentSplit = DiaryRules.defaultSplit) {
         pctCarbs = String(d.carbs); pctProtein = String(d.protein); pctFat = String(d.fat)
     }
 
     /// The command's input, or nil with `tried` set to show what is wrong.
-    public mutating func input() -> TargetsInput? {
+    public mutating func input(goal: PercentSplit = DiaryRules.defaultSplit) -> TargetsInput? {
         tried = true
         if !percentMode {
             guard gramsOk, anyMacro else { return nil }
@@ -193,6 +366,12 @@ public struct TargetsForm: Equatable, Sendable {
         }
         guard kcalOk, sum == 100, let g = fromPercent else { return nil }
         return TargetsInput(percentMode: true, kcal: k, proteinG: Double(g.protein), carbsG: Double(g.carbs), fatG: Double(g.fat), percent: split,
-                            origin: split == DiaryRules.defaultSplit ? .defaultSplit : .manual)
+                            origin: split == goal ? .defaultSplit : .manual)
     }
+}
+
+/// The split of a weight goal in catalogo-de-objetivos-nutricionais (perder peso 45/25/30); nil is "Manter peso".
+func goalSplitOf(_ goal: WeightGoal?) -> PercentSplit {
+    guard let goal, let s = NutritionNames.goals.first(where: { $0.id == goal.catalogId })?.split, s.count == 3 else { return DiaryRules.defaultSplit }
+    return PercentSplit(carbs: s[0], protein: s[1], fat: s[2])
 }

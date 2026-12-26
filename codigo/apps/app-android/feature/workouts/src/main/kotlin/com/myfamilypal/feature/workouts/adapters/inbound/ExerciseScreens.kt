@@ -25,9 +25,12 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
-import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
+import androidx.compose.ui.unit.Dp
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.Composable
@@ -36,6 +39,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
@@ -46,6 +51,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.offset
 import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
@@ -81,7 +87,9 @@ import com.myfamilypal.core.designsystem.components.MfpMuscle
 import com.myfamilypal.core.designsystem.components.MfpMuscleLegend
 import com.myfamilypal.core.designsystem.components.MfpMuscleLevel
 import com.myfamilypal.core.designsystem.components.MfpMuscleMap
+import com.myfamilypal.core.designsystem.components.MfpRemovableChip
 import com.myfamilypal.core.designsystem.components.MfpSegmented
+import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
@@ -144,6 +152,7 @@ fun ExerciseLibraryRoute(route: MfpRoute.ExerciseLibrary, viewModel: ExerciseLib
         overline = overline,
         snackbar = snackbar,
         snackbarAboveDock = true,
+        scrim = ui?.filtersOpen == true,
         dock = if (ui != null && ui.mode == LibraryMode.Pick && ui.selected.isNotEmpty()) ({
             val count = ui.selected.size
             val text = if (ui.dayNumber != null) stringResource(R.string.exercises_add_count_to_day, count, stringResource(R.string.workouts_day_n, ui.dayNumber)) else stringResource(R.string.exercises_add_count, count)
@@ -155,18 +164,14 @@ fun ExerciseLibraryRoute(route: MfpRoute.ExerciseLibrary, viewModel: ExerciseLib
     ) {
         LoadBody(state) { s -> LibraryBody(s, viewModel) }
     }
+    if (ui?.filtersOpen == true) FiltersSheet(ui, viewModel)
 }
 
 @Composable
 private fun LibraryBody(s: LibraryUi, vm: ExerciseLibraryViewModel) {
     val vocabulary = s.data.catalog.vocabulary
     SearchField(s.query, vm::setQuery, stringResource(R.string.exercises_search_label), stringResource(R.string.exercises_search_placeholder))
-    ChipRow(stringResource(R.string.exercises_filter_muscle_label)) {
-        MuscleChip.entries.forEach { chip -> MfpChip(muscleChipLabel(chip, vocabulary), selected = s.muscle == chip, onClick = { vm.selectMuscle(chip) }, leading = null) }
-    }
-    ChipRow(stringResource(R.string.exercises_filter_equipment_label)) {
-        EquipmentChip.entries.forEach { chip -> MfpChip(equipmentChipLabel(chip, vocabulary), selected = s.equipment == chip, onClick = { vm.toggleEquipment(chip) }, leading = null) }
-    }
+    SearchTools(s, vm)
     val rows = s.rows
     if (rows.isEmpty()) {
         MfpEmptyState(
@@ -203,6 +208,96 @@ private fun LibraryBody(s: LibraryUi, vm: ExerciseLibraryViewModel) {
             )
         }
     })
+}
+
+/**
+ * bl-tools: "Filtros" with how many are active, the shortcut that creates a family exercise (EXR-02) with its hint and,
+ * below, only the filters chosen, each one a chip that takes it off (EXR-01).
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SearchTools(s: LibraryUi, vm: ExerciseLibraryViewModel) {
+    val vocabulary = s.data.catalog.vocabulary
+    val count = s.activeFilters
+    val label = when (count) {
+        0 -> stringResource(R.string.exercises_filters)
+        1 -> stringResource(R.string.exercises_filters_active_one, count)
+        else -> stringResource(R.string.exercises_filters_active, count)
+    }
+    val filtersFocus = remember { FocusRequester() }
+    val equipmentFocus = remember { FocusRequester() }
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        // The Material button reserves 48 dp inside the ones MfpButton already adds; the touch area stays 48 dp.
+        CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                MfpButton(
+                    stringResource(R.string.exercises_filters), vm::openFilters,
+                    modifier = Modifier.overflowTouchTarget().focusRequester(filtersFocus).semantics { contentDescription = label },
+                    style = MfpButtonStyle.Outline, size = MfpButtonSize.Small, icon = WorkoutGlyphs.Filters,
+                    trailing = if (count == 0) null else ({ MfpBadge(count.toString(), Modifier.clearAndSetSemantics {}, module = MfpModule.Saude) }),
+                )
+                if (s.offersCreate) MfpButton(stringResource(R.string.exercises_create_family), vm::create, modifier = Modifier.overflowTouchTarget(), style = MfpButtonStyle.Text, size = MfpButtonSize.Small, icon = MfpGlyphs.Add)
+            }
+        }
+        if (s.offersCreate) Text(stringResource(R.string.exercises_create_hint), style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal), color = MfpTheme.colors.textSecondary)
+    }
+    if (count == 0) return
+    ChipRow(stringResource(R.string.exercises_active_filters)) {
+        // The focus goes to the filter that is left or, without any, to "Filtros" (Chip, removable).
+        if (s.muscle != MuscleChip.All) {
+            val name = muscleChipLabel(s.muscle, vocabulary)
+            MfpRemovableChip(name, stringResource(R.string.exercises_remove_filter, name), {
+                (if (s.equipment != null) equipmentFocus else filtersFocus).requestFocus()
+                vm.selectMuscle(MuscleChip.All)
+            })
+        }
+        if (s.equipment != null) {
+            val name = equipmentChipLabel(s.equipment, vocabulary)
+            MfpRemovableChip(name, stringResource(R.string.exercises_remove_filter, name), {
+                filtersFocus.requestFocus()
+                vm.toggleEquipment(s.equipment)
+            }, Modifier.focusRequester(equipmentFocus))
+        }
+    }
+}
+
+/** BibliotecaExercicios · filtros: the muscle groups and the equipment, applied as they are touched. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun FiltersSheet(s: LibraryUi, vm: ExerciseLibraryViewModel) {
+    val vocabulary = s.data.catalog.vocabulary
+    MfpSheet(
+        onDismiss = vm::closeFilters,
+        title = stringResource(R.string.exercises_filters),
+        closeLabel = stringResource(R.string.common_close),
+        dimBehind = false,
+        unsaved = false,
+        actions = {
+            val count = s.rows.size
+            // bl-panel: 8 under the buttons, besides the padding of the sheet.
+            Row(Modifier.padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                MfpButton(if (count == 1) stringResource(R.string.exercises_show_count_one, count) else stringResource(R.string.exercises_show_count, count), vm::closeFilters, Modifier.weight(1f), large = true)
+                MfpButton(stringResource(R.string.exercises_clear_filters), vm::clearFilters, style = MfpButtonStyle.Text)
+            }
+        },
+    ) {
+        FilterGroup(stringResource(R.string.exercises_filter_muscle), stringResource(R.string.exercises_filter_muscle_label)) {
+            MuscleChip.entries.forEach { chip -> MfpChip(muscleChipLabel(chip, vocabulary), selected = s.muscle == chip, onClick = { vm.selectMuscle(chip) }, leading = null) }
+        }
+        FilterGroup(stringResource(R.string.exercises_equipment), stringResource(R.string.exercises_filter_equipment_label)) {
+            EquipmentChip.entries.forEach { chip -> MfpChip(equipmentChipLabel(chip, vocabulary), selected = s.equipment == chip, onClick = { vm.toggleEquipment(chip) }, leading = null) }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun FilterGroup(title: String, label: String, chips: @Composable () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // mfp-field__label.
+        Text(title, style = MaterialTheme.typography.labelLarge, color = MfpTheme.colors.textPrimary)
+        FlowRow(Modifier.fillMaxWidth().spareEnd(4.dp).padding(bottom = 2.dp).semantics { contentDescription = label }, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { chips() }
+    }
 }
 
 @Composable
@@ -279,11 +374,14 @@ fun ExerciseDetailRoute(route: MfpRoute.ExerciseDetail, viewModel: ExerciseDetai
     val deleting by viewModel.deleting.collectAsStateWithLifecycle()
     CollectHealthEffects(viewModel.effect)
     LaunchedEffect(route) { viewModel.load(route.exerciseId, route.memberId) }
+    val snackbar = remember { SnackbarHostState() }
+    val countFailed = stringResource(R.string.workouts_error)
+    LaunchedEffect(viewModel, countFailed) { viewModel.countFailed.collect { snackbar.showSnackbar(MfpSnackbarVisuals(countFailed)) } }
     val ready = (state as? Load.Ready)?.value
     HealthFrame(
         title = ready?.exercise?.name.orEmpty(),
         overline = stringResource(R.string.health_overline_workouts),
-        snackbar = null,
+        snackbar = snackbar,
         actions = if (ready?.canEdit == true) ({
             MfpIconButton(MfpGlyphs.Edit, stringResource(R.string.common_edit), viewModel::duplicateOrEdit)
             MfpIconButton(WorkoutGlyphs.Trash, stringResource(R.string.common_delete), viewModel::askDelete)
@@ -655,6 +753,15 @@ internal fun <T> ChoiceSelect(label: String, value: String, options: List<Pair<T
 
 /** For screens that list exercises of a session or workout: the library meta of a base or family exercise. */
 internal fun Exercise.isFamily() = origin == ExerciseOrigin.Family
+
+/**
+ * Lets the content use [spare] of the margin at its end. The four first groups fill the 320 dp of the panel in a 360 dp
+ * window to the last one, and the rounding of each chip to pixels would send the fourth to another line.
+ */
+private fun Modifier.spareEnd(spare: Dp): Modifier = layout { measurable, constraints ->
+    val p = measurable.measure(constraints.copy(minWidth = 0, maxWidth = constraints.maxWidth + spare.roundToPx()))
+    layout(constraints.maxWidth, p.height) { p.placeRelative(0, 0) }
+}
 
 /** Lays the control out at its drawn size: the minimum touch target (48dp) still receives touches, overflowing by 4dp. */
 internal fun Modifier.overflowTouchTarget(): Modifier = layout { measurable, constraints ->

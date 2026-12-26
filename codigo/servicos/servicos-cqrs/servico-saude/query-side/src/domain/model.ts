@@ -1,8 +1,14 @@
-import type { Equipment, LogType, MuscleGroup } from './catalogs.ts';
+import type { Equipment, LogType, MuscleGroup, TimerMode } from './catalogs.ts';
 
 // Write model of servico-saude (03-arquitetura/01-sistema/04-dados). Each document is its own consistency unit
 // (optimistic `version`); a command commits all the documents it changed, the outbox and the idempotency record in
 // one transaction. Values are stored in SI (kg, cm, mm, %, m, s; PQ-147). Health data: never in events or logs.
+
+/** Whether an operator blocked an account or a family (RN-BKO-ACAO-003), with a delivery guard of its own. */
+export interface AccessState {
+  readonly blocked: boolean;
+  readonly updatedAt: string;
+}
 
 /** Member of the family as this service knows it: projection of the identity events (servico-identidade-familia). */
 export interface DirectoryMember {
@@ -15,14 +21,17 @@ export interface DirectoryMember {
   readonly status: 'active' | 'pending' | 'removed';
   /** Time of the last identity event applied to this member (out of order delivery guard). */
   readonly updatedAt: string;
+  /** State of the linked account. */
+  readonly access?: AccessState | undefined;
 }
 
 export interface FamilyDirectory {
   readonly familyId: string;
   readonly members: ReadonlyArray<DirectoryMember>;
+  readonly access?: AccessState | undefined;
 }
 
-export type DocKind = 'EXERCISE' | 'WORKOUT' | 'PLAN' | 'SESSION' | 'GOAL' | 'ENTRY' | 'ASSESSMENT' | 'PROFILE' | 'PLANLOG';
+export type DocKind = 'EXERCISE' | 'WORKOUT' | 'PLAN' | 'SESSION' | 'GOAL' | 'ENTRY' | 'ASSESSMENT' | 'PROFILE' | 'TRAININGDEFAULTS' | 'PLANLOG' | 'VIDEO';
 
 interface DocBase<K extends DocKind> {
   readonly kind: K;
@@ -40,10 +49,23 @@ export interface CustomExercise extends DocBase<'EXERCISE'> {
   readonly secondaryMuscles: ReadonlyArray<MuscleGroup>;
   readonly equipment: Equipment;
   readonly logType: LogType;
+  /** How its time is counted; absent in the ones not done by time and in the ones saved before the mode existed. */
+  readonly timerMode?: TimerMode;
   readonly duplicatedFrom: string | null;
   /** Member who created it (a dependent edits and deletes only his own). */
   readonly createdBy: string;
   readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+/**
+ * The family's execution video of an exercise, base or custom (RN-SAU-EXERCICIO-009); `id` is the exercise's. Taking the
+ * video out keeps the document with `video: null`: a removed one leaves a tombstone in the projection, and the family
+ * could not add a video to that exercise again.
+ */
+export interface ExerciseVideo extends DocBase<'VIDEO'> {
+  readonly video: { readonly url: string; readonly addedBy: string; readonly addedAt: string } | null;
+  readonly updatedBy: string;
   readonly updatedAt: string;
 }
 
@@ -188,6 +210,10 @@ export interface Session extends DocBase<'SESSION'> {
   /** Active plan when the session was saved and the cycle position it fulfilled (RN-SAU-TREINO-010). */
   readonly planId: string | null;
   readonly planPosition: number | null;
+  /** Last time this session was taken to its workout from the saved summary (RN-SAU-EXECUCAO-018). */
+  readonly takenToWorkoutAt?: string;
+  /** Workout created from this free session: it is created once (RN-SAU-EXECUCAO-018). */
+  readonly savedAsWorkoutId?: string;
   readonly createdAt: string;
 }
 
@@ -273,7 +299,22 @@ export interface HealthProfile extends DocBase<'PROFILE'> {
   readonly updatedAt: string;
 }
 
-export type AnyDoc = CustomExercise | Workout | Plan | Session | Goal | ProgressEntry | BodyAssessment | HealthProfile | PlanLog;
+/**
+ * Set defaults of a member (RN-SAU-TREINO-019, DEC-1150): what a new exercise gets in that member's workouts. The
+ * document id is the member id. A member who never changed them has none, and the defaults of the app apply.
+ */
+export interface TrainingDefaults extends DocBase<'TRAININGDEFAULTS'> {
+  readonly memberId: string;
+  readonly sets: number;
+  readonly reps: number;
+  /** Per set, in exercises by time. */
+  readonly durationSeconds: number;
+  readonly restSeconds: number;
+  readonly updatedBy: string;
+  readonly updatedAt: string;
+}
+
+export type AnyDoc = CustomExercise | Workout | Plan | Session | Goal | ProgressEntry | BodyAssessment | HealthProfile | TrainingDefaults | PlanLog | ExerciseVideo;
 export interface DocMap {
   readonly EXERCISE: CustomExercise;
   readonly WORKOUT: Workout;
@@ -283,7 +324,9 @@ export interface DocMap {
   readonly ENTRY: ProgressEntry;
   readonly ASSESSMENT: BodyAssessment;
   readonly PROFILE: HealthProfile;
+  readonly TRAININGDEFAULTS: TrainingDefaults;
   readonly PLANLOG: PlanLog;
+  readonly VIDEO: ExerciseVideo;
 }
 
 export interface DocKey {
@@ -292,3 +335,5 @@ export interface DocKey {
 }
 
 export const DEFAULT_REST_SECONDS = 90;
+/** What a new exercise gets when the member never set their own defaults (RN-SAU-TREINO-015, DEC-645). */
+export const APP_TRAINING_DEFAULTS = { sets: 3, reps: 12, durationSeconds: 60, restSeconds: DEFAULT_REST_SECONDS } as const;

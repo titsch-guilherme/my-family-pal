@@ -3,7 +3,7 @@ id: FL-IDF-AUTH
 status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-07
+atualizado: 2026-12-24
 ---
 
 # fluxos — autenticacao-google
@@ -121,3 +121,25 @@ flowchart TD
 
 **Pós-condições**
 - Conta e dados pessoais do usuário excluídos; conteúdo compartilhado permanece na família; ação registrada para auditoria.
+
+### FL-IDF-AUTH-06 — Conta bloqueada pelo backoffice
+
+- Ator principal: qualquer pessoa com conta, adulta ou dependente.
+- Requisitos: RF-IDF-AUTH-012. Regras: `RN-IDF-AUTH-013` a `RN-IDF-AUTH-015`.
+- Pré-condições: a conta, ou a família dela, está bloqueada (`RF-BKO-ACAO-001`, `-002`).
+- Gatilho: um serviço recusa um pedido do app, ou o login é recusado, por conta bloqueada.
+
+**Caminho feliz**
+1. O app encerra a sessão no dispositivo e apaga os dados locais da família.
+2. O app mostra "Sua conta está bloqueada", sem navegação.
+3. A pessoa escolhe "Escrever para o suporte", e o app de e-mail abre com o endereço preenchido.
+4. O suporte desbloqueia a conta.
+5. A pessoa volta para o login, entra e chega ao destino de `RF-IDF-AUTH-005`.
+
+**Caminhos alternativos**
+- A1: no passo 3, não há app de e-mail; a pessoa copia o endereço mostrado na tela.
+- A2: no passo 3, a pessoa escolhe "Voltar para o login" e entra com outra conta.
+- A3: antes do passo 1, a sessão terminou sem o app saber do bloqueio; o app mostra a introdução (`RF-IDF-AUTH-006`), e a tela aparece quando a pessoa tenta entrar.
+
+**Pós-condições**
+- Nenhum dado da família no dispositivo; no servidor, nada muda.

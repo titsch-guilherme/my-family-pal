@@ -6,7 +6,7 @@ import { createFakeSessionState, sessionsAt } from '../src/adapters/outbound/fak
 import { suggestLoad } from '../src/domain/load-suggestion.ts';
 import { elapsedMs, pauseWorkout, restLeftMs, resumeWorkout, toggleRest } from '../src/domain/session-pause.ts';
 import { adjustRest, keepRest, restToKeep } from '../src/domain/session-rest.ts';
-import { addExerciseAfter, canLinkSuperset, hasChanges, linkSuperset, sessionChanges, skipExercise, suggestedLoad, summarize, supersetOf, unlinkSuperset, type ActiveSession } from '../src/domain/session.ts';
+import { addExerciseAfter, canLinkSuperset, hasChanges, linkSuperset, sessionChanges, skipExercise, suggestedLoad, summarize, supersetOf, swapExercise, unlinkSuperset, type ActiveSession } from '../src/domain/session.ts';
 import { sessionSteps } from '../src/adapters/inbound/ui/session-steps.ts';
 
 const MIN = 60_000;
@@ -44,6 +44,34 @@ describe('Regras da execução do treino', () => {
     expect(kept.exercises[3]).toMatchObject({ restSeconds: 75, restChanged: true });
     expect(restToKeep(kept)).toBeNull();
     expect(sessionChanges(kept).rests).toEqual([{ name: 'Pullover com halter', seconds: 75 }]);
+  });
+
+  it('[RF-SAU-EXECUCAO-005] C02 Trocar na hora: a série feita só fica quando a medida é a mesma (regra)', () => {
+    const at = new Date(NOW).toISOString();
+    const { sets: _sets, restSeconds: _rest, ...pullover } = state('serie').exercises[3]!;
+    const plank = { ...pullover, exerciseId: 'plank', exerciseName: 'Prancha', logType: 'duration' as const };
+    const row = { ...pullover, exerciseId: 'row', exerciseName: 'Remada' };
+    const withSets = (by: typeof pullover | typeof plank, sets: ActiveSession['exercises'][number]['sets']): ActiveSession => {
+      const s = state('serie');
+      return { ...s, exercises: s.exercises.map((e, i) => (i === 3 ? { ...by, sets, restSeconds: e.restSeconds } : e)) };
+    };
+    const reps = withSets(pullover, [{ reps: 12, loadKg: 20, completedAt: at }, { reps: 12, loadKg: 20 }]);
+    const time = withSets(plank, [{ durationSeconds: 45, completedAt: at }, { durationSeconds: 45 }]);
+    // Same measure: what was logged stays, as it was logged.
+    expect(swapExercise(reps, 3, row).exercises[3]!.sets[0]).toEqual({ reps: 12, loadKg: 20, completedAt: at });
+    // Another measure: every set starts again with a value the service takes, from the last session or the usual one.
+    expect(swapExercise(reps, 3, plank).exercises[3]!.sets).toEqual([{ durationSeconds: 60 }, { durationSeconds: 60 }]);
+    expect(swapExercise(reps, 3, plank, { durationSeconds: 40 }).exercises[3]!.sets).toEqual([{ durationSeconds: 40 }, { durationSeconds: 40 }]);
+    expect(swapExercise(time, 3, row).exercises[3]!.sets).toEqual([{ reps: 12 }, { reps: 12 }]);
+  });
+
+  it('[RF-SAU-EXECUCAO-005] C03 Adicionar exercício na hora: trocado depois, continua adicionado (regra)', () => {
+    const { sets: _sets, ...pullover } = state('serie').exercises[3]!;
+    const added = addExerciseAfter(state('serie'), 3, { ...pullover, exerciseId: 'plank', exerciseName: 'Prancha', logType: 'duration' });
+    expect(added.exercises[4]!.sets).toEqual([{ durationSeconds: 60 }, { durationSeconds: 60 }, { durationSeconds: 60 }]);
+    const swapped = swapExercise(added, 4, { ...pullover, exerciseId: 'row', exerciseName: 'Remada' }).exercises[4]!;
+    expect(swapped.added).toBe(true);
+    expect(swapped.swappedFrom).toBeUndefined();
   });
 
   it('[RF-SAU-EXECUCAO-005] C06 Exercício com registro e não concluído (regra)', () => {

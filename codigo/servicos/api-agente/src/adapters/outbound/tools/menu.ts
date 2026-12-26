@@ -1,6 +1,6 @@
 import type { ToolContext } from '../../../ports/tools.ts';
 import { TO_CONFIRM, card, type Args, type Card } from './confirmation-card.ts';
-import { dateLabel, dayLabel, joined, mealLabel, portionLabel, textOf, type Meal } from './labels.ts';
+import { dateLabel, dayLabel, foodAmountLabel, joined, mealLabel, portionLabel, textOf, type FoodBase, type Meal } from './labels.ts';
 import { invalid, isRefusal, type Read, type Refusal } from './reads.ts';
 import type { DescribeDirect, DirectCommand } from './results.ts';
 
@@ -12,6 +12,19 @@ interface Slot {
 interface MenuMeal extends Slot {
   readonly recipeId: string;
   readonly recipeName?: string;
+  /** What each member eats of the ingredients that the menu may change (RN-ALI-CARDAPIO-018). */
+  readonly flexibleIngredients?: ReadonlyArray<{
+    readonly foodId: string;
+    readonly name: string;
+    readonly unit: FoodBase;
+    readonly members: ReadonlyArray<{ readonly memberId: string; readonly amount: number }>;
+  }>;
+}
+
+interface MealChanges {
+  readonly recipeId?: string;
+  readonly servings?: ReadonlyArray<{ readonly memberId: string; readonly servings: number }>;
+  readonly ingredientAmounts?: ReadonlyArray<{ readonly memberId: string; readonly foodId: string; readonly amount: number }>;
 }
 
 interface WeeklyMenu {
@@ -30,13 +43,15 @@ interface Change {
   /** One line for each meal that changes. */
   readonly lines: (label: DateLabel) => readonly string[];
   readonly isApproved: boolean;
+  /** Monday of the menu it is in. */
+  readonly weekStart: string;
 }
 
-const daysAfter = (date: string, days: number): string => new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
+export const daysAfter = (date: string, days: number): string => new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
 
-const mondayOf = (date: string): string => daysAfter(date, -((new Date(`${date}T00:00:00Z`).getUTCDay() + 6) % 7));
+export const mondayOf = (date: string): string => daysAfter(date, -((new Date(`${date}T00:00:00Z`).getUTCDay() + 6) % 7));
 
-const menuOf = async (read: Read, weekStart: string): Promise<WeeklyMenu | null> => (await read<{ menu: WeeklyMenu | null }>('nutrition', 'GetWeeklyMenu', { weekStart })).menu;
+export const menuOf = async (read: Read, weekStart: string): Promise<WeeklyMenu | null> => (await read<{ menu: WeeklyMenu | null }>('nutrition', 'GetWeeklyMenu', { weekStart })).menu;
 
 const NO_MENU = invalid('There is no such menu in the week of that day.');
 
@@ -50,7 +65,7 @@ const mealIn = ({ meals }: WeeklyMenu, { date, meal }: Slot): MenuMeal | undefin
 const slotLabel = ({ date, meal }: Slot, context: ToolContext, label: DateLabel): string => joined(mealLabel(meal, context.locale), label(date, context));
 
 /** "7 a 13 de dezembro". */
-const rangeOf = (weekStart: string, { locale }: ToolContext): string => {
+export const rangeOf = (weekStart: string, { locale }: ToolContext): string => {
   const end = daysAfter(weekStart, 6);
   const monthOf = (date: string): string => new Intl.DateTimeFormat(locale, { month: 'long', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
   const dayOf = (date: string): string => String(Number(date.slice(8)));
@@ -62,9 +77,9 @@ const rangeOf = (weekStart: string, { locale }: ToolContext): string => {
 const updateOf = async (read: Read, args: Args, context: ToolContext): Promise<Change | Refusal> => {
   const { locale } = context;
   const slot = args as unknown as Slot;
-  const { recipeId, servings } = args as { readonly recipeId?: string; readonly servings?: ReadonlyArray<{ readonly memberId: string; readonly servings: number }> };
+  const { recipeId, servings = [], ingredientAmounts = [] } = args as MealChanges;
   // An empty list is nothing too: the service would take the meal out of the menu.
-  if (!recipeId && !servings?.length) return invalid('Nothing to change was given.');
+  if (!recipeId && !servings.length && !ingredientAmounts.length) return invalid('Nothing to change was given.');
   const menu = await menuWith(read, args.menuId, slot.date);
   if (isRefusal(menu)) return menu;
   const before = mealIn(menu, slot);
@@ -73,11 +88,20 @@ const updateOf = async (read: Read, args: Args, context: ToolContext): Promise<C
   // A food can only be moved around in the menu it is already in; everything else is a recipe of the family.
   const known = menu.meals.find((each) => each.recipeId === recipeId)?.recipeName;
   const name = isSame ? (before?.recipeName ?? '') : (known ?? (await read<{ name: string }>('nutrition', 'GetRecipe', { recipeId })).name);
-  const members = servings?.length ? (await read<{ items: ReadonlyArray<{ memberId: string; displayName: string }> }>('family', 'ListFamilyMembers')).items : [];
-  const portions = servings?.map((each) => `${members.find(({ memberId }) => memberId === each.memberId)?.displayName ?? '?'} ${portionLabel(each.servings, 'serving', locale)}`) ?? [];
-  if (portions.some((portion) => portion.startsWith('? '))) return invalid('One of these people is not in the family.');
+  const members = servings.length || ingredientAmounts.length ? (await read<{ items: ReadonlyArray<{ memberId: string; displayName: string }> }>('family', 'ListFamilyMembers')).items : [];
+  const nameOf = (id: string): string | undefined => members.find(({ memberId }) => memberId === id)?.displayName;
+  if ([...servings, ...ingredientAmounts].some(({ memberId }) => !nameOf(memberId))) return invalid('One of these people is not in the family.');
+  const portions = servings.map((each) => `${nameOf(each.memberId)} ${portionLabel(each.servings, 'serving', context)}`);
+  for (const { memberId, foodId, amount } of ingredientAmounts) {
+    // The amounts of another recipe only exist after the menu has it.
+    const ingredient = isSame ? before?.flexibleIngredients?.find((each) => each.foodId === foodId) : undefined;
+    if (!ingredient) return invalid('Only the flexible ingredients that get_weekly_menu shows in this meal can have another amount, and not while the recipe is swapped.');
+    const old = ingredient.members.find((each) => each.memberId === memberId)?.amount;
+    const [from, to] = [old, amount].map((each) => (each === undefined ? undefined : foodAmountLabel(each, ingredient.unit, context)));
+    portions.push(`${ingredient.name} (${nameOf(memberId)}) ${from && from !== to ? `${from} → ` : ''}${to}`);
+  }
   const swap = before?.recipeName && !isSame ? `${before.recipeName} → ${name}` : name;
-  return { title: 'menu.adjustMeal', name, isApproved: menu.status === 'approved', lines: (label) => [`${slotLabel(slot, context, label)}: ${joined(swap, ...portions)}`] };
+  return { title: 'menu.adjustMeal', name, isApproved: menu.status === 'approved', weekStart: menu.weekStart, lines: (label) => [`${slotLabel(slot, context, label)}: ${joined(swap, ...portions)}`] };
 };
 
 const copyOf = async (read: Read, args: Args, context: ToolContext): Promise<Change | Refusal> => {
@@ -90,6 +114,7 @@ const copyOf = async (read: Read, args: Args, context: ToolContext): Promise<Cha
     title: 'menu.repeatOtherDays',
     name,
     isApproved: menu.status === 'approved',
+    weekStart: menu.weekStart,
     lines: (label) =>
       (args.to as readonly Slot[]).map((slot) => {
         const replaced = mealIn(menu, slot)?.recipeName;
@@ -112,7 +137,7 @@ const direct =
       title: change.title,
       value: lines,
       record: `${textOf(change.title, context.locale)}: ${change.lines(dayLabel).join('; ')}`,
-      result: { title: change.name, meta: lines, link: { destination: 'nutrition.menu' } },
+      result: { title: change.name, meta: lines, link: { destination: 'nutrition.menu', entityId: change.weekStart } },
     };
   };
 
@@ -148,7 +173,7 @@ export const duplicateWeeklyMenu: DescribeDirect = async (args, context, read) =
   return {
     title: 'menu.repeatWeek',
     value: weeks.line,
-    result: { title: textOf('menu.title', context.locale), meta: joined(weeks.target, textOf('menu.statusDraft', context.locale)), link: { destination: 'nutrition.menu' } },
+    result: { title: textOf('menu.title', context.locale), meta: joined(weeks.target, textOf('menu.statusDraft', context.locale)), link: { destination: 'nutrition.menu', entityId: String(args.targetWeekStart) } },
   };
 };
 

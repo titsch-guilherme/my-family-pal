@@ -34,7 +34,7 @@ Root (mfp-management: Organizations, billing consolidado, IAM Identity Center)
 | Conta | Para que serve | O que **não** tem |
 |---|---|---|
 | `mfp-management` | Organizations, faturamento consolidado, IAM Identity Center, Budgets consolidados, administração de SCP/RCP | Nenhuma carga de trabalho, nenhum dado de usuário. Acesso restrito ao responsável (com MFA) |
-| `mfp-security` | Bucket de log archive (CloudTrail organizacional, logs do Config), administrador delegado de GuardDuty, Security Hub e IAM Access Analyzer | Aplicações. Ninguém escreve aqui além dos serviços de log |
+| `mfp-security` | Bucket de log archive (CloudTrail organizacional, logs do Config), cópia imutável da trilha do backoffice (`DEC-1212`), administrador delegado de GuardDuty, Security Hub e IAM Access Analyzer | Aplicações. Só escrevem aqui os serviços de log e, por ambiente, a função que copia a trilha |
 | `mfp-shared` | Zona `my-family-pal.com` (Route 53), registros DNS de e-mail (SES/DKIM, quando houver), eventuais artefatos compartilhados | Dados de usuário |
 | `mfp-dev` | Ambiente `dev` completo (edge, identidade, serviços, dados sintéticos) e a zona delegada `dev.my-family-pal.com` | Dados reais de usuários |
 | `mfp-prod` | Ambiente `prod` completo | Acesso humano de escrita no dia a dia (só via pipeline ou break-glass) |
@@ -152,7 +152,7 @@ Resumo (decisão e análise completa em [ADR-0002](../02-decisoes-adr/0002-regia
 
 | Conta | Região | Observação |
 |---|---|---|
-| `mfp-management` | `us-east-1` | Organizations, Identity Center, AWS Budgets (um por conta de workload: `dev` US$ 20/mês, `prod` US$ 50/mês — PQ-068), Cost Explorer e Cost Anomaly Detection (globais); acesso das contas-membro ao próprio custo no Cost Explorer habilitado (dashboard de custos: [`alertas-e-slos.md`](../08-observabilidade-e-feature-toggles/alertas-e-slos.md)) |
+| `mfp-management` | `us-east-1` | Organizations, Identity Center, AWS Budgets (um por conta de workload: `dev` US$ 40/mês, `prod` US$ 50/mês — PQ-068), Cost Explorer e Cost Anomaly Detection (globais); acesso das contas-membro ao próprio custo no Cost Explorer habilitado (dashboard de custos: [`alertas-e-slos.md`](../08-observabilidade-e-feature-toggles/alertas-e-slos.md)) |
 | `mfp-security` | `us-east-1` | Agregadores de GuardDuty, Security Hub, Config; bucket de logs de auditoria |
 | `mfp-shared` | `us-east-1` | Zona Route 53 do apex (global), artefatos compartilhados |
 | `mfp-dev` / `mfp-prod` | `us-east-1` | Workload completo do ambiente e edge |

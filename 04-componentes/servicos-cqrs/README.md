@@ -27,6 +27,7 @@ Conjunto de microsserviços com separação entre commands (escrita) e queries (
 | servico-identidade-familia | 01 | `family` | [ficha](servico-identidade-familia/README.md) |
 | servico-alimentacao | 02 | `nutrition` | [ficha](servico-alimentacao/README.md) |
 | servico-saude | 03 | `health` | [ficha](servico-saude/README.md) |
+| servico-tarefas-e-calendario | 08 | `planner` | [ficha](servico-tarefas-e-calendario/README.md) |
 | servico-backoffice | 05 | `backoffice` | [ficha](servico-backoffice/README.md) |
 
 ## Requisitos de origem
@@ -54,7 +55,7 @@ Decisões de 2026-12-07 ([ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-
 | Item | Valor |
 |---|---|
 | Região AWS | `us-east-1` (primária; ADR-0002 aprovado com a mudança) |
-| Workflow de CI | `.github/workflows/ci-servicos.yml` (matriz por serviço) e `ci-contratos.yml`, com filtro de caminho em `codigo/servicos/servicos-cqrs/**` e `codigo/contratos/**` |
+| Workflow de CI | `.github/workflows/ci-servicos.yml` (todos os serviços num job só, `DEC-1691`) e `ci-contratos.yml`, com filtro de caminho em `codigo/servicos/servicos-cqrs/**` e `codigo/contratos/**` |
 | O que a CI roda | typecheck, testes (inclui arquitetura), build esbuild por função e validação/retrocompatibilidade dos contratos |
 | Template de PR | `.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md` (Definition of Done do componente; todo PR segue o template) |
 | Testado só localmente, com evidência no PR | execução local dos serviços; mudanças que atravessam vários serviços são testadas no ambiente local completo, com evidência no PR |

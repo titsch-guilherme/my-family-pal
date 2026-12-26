@@ -118,6 +118,42 @@ class WorkoutsScreenTest {
         assertEquals(MfpRoute.WorkoutEdit(LEGS1), x.navigated.single())
     }
 
+    // ------------------------------------------------------------------------------------ RF-SAU-TREINO-007 (quick log)
+
+    @Test
+    fun `(RF-SAU-TREINO-007) C04 Registro rapido sem a execucao na tela`() {
+        day("Puxar 1")
+        x.tapLabel("Ações do treino")
+        x.sees("Registrar como feito", "Sem passar pela execução")
+        x.tap("Registrar como feito")
+        x.sees("Registrar treino feito", "Puxar 1 · sem as séries. O Dia 2 conta como feito, e o próximo passa a ser o Dia 3.")
+        x.sees("Hoje · 8 dez 2026", "09:00", "58", "min")
+        x.tap("Registrar")
+        x.sees("Puxar 1 registrado hoje. O próximo é o Dia 3.")
+        assertEquals(PULL1, world.store.quickLogs.values.single().workoutId)
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-007) C05 uma hora depois de agora e recusada na tela`() {
+        day("Puxar 1")
+        x.tapLabel("Ações do treino")
+        x.tap("Registrar como feito")
+        x.type("Hora", "10:00")
+        x.tap("Registrar")
+        x.sees("Informe uma hora até agora.")
+        assertTrue(world.store.quickLogs.isEmpty())
+    }
+
+    @Test
+    fun `(RF-SAU-TREINO-007) C06 Treino em andamento na tela`() {
+        world.store.openSession()
+        day("Puxar 1")
+        x.sees("Continuar treino")
+        x.tapLabel("Ações do treino")
+        x.sees("Editar treino")
+        x.doesNotSee("Registrar como feito")
+    }
+
     // ------------------------------------------------------------------------------------ RF-SAU-TREINO-003 to -005
 
     @Test

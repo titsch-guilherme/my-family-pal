@@ -7,10 +7,10 @@
 import type { Actor } from '@mfp/service-kit';
 import { ProjectionBehindError, ValidationError } from '@mfp/service-kit/errors';
 import { NUTRITION_READ_SCOPES, type NutritionDocKind, type NutritionQueryName, type NutritionReadScope } from '@mfp/contracts/nutrition/read-scopes.ts';
-import { memberOf } from '../domain/access.ts';
+import { memberOf, type ReadPolicy } from '../domain/access.ts';
 import type { DirectoryStore, ProgressSource } from '../ports/read-model.ts';
 
-const KINDS: ReadonlySet<string> = new Set<NutritionDocKind>(['food', 'entry', 'targets', 'restrictions', 'favorite', 'recipe', 'menu', 'guide', 'foodmeals', 'menuwarnings']);
+const KINDS: ReadonlySet<string> = new Set<NutritionDocKind>(['food', 'entry', 'targets', 'restrictions', 'favorite', 'recipe', 'menu', 'guide', 'foodmeals', 'dailyfoods', 'menuwarnings', 'shopping']);
 
 /** At most this many pairs in one read (the contracts cap `versions` at 4,000 characters). */
 export const MAX_VERSION_PAIRS = 50;
@@ -44,7 +44,7 @@ interface Asked {
 }
 
 /** @throws ProjectionBehindError while a document the query waits for is behind in the projection. */
-export const assertCaughtUp = async (views: Views, scope: NutritionReadScope, q: Asked): Promise<void> => {
+export const assertCaughtUp = async (views: Views, scope: NutritionReadScope, q: Asked, mayRead: ReadPolicy = memberOf): Promise<void> => {
   const asked = q as Asked & Readonly<Record<string, unknown>>;
   const waits = parseVersions(typeof asked.versions === 'string' ? asked.versions : undefined).filter((w) => scope.kinds.includes(w.kind));
   const itemId = scope.item ? asked[scope.item.param] : undefined;
@@ -52,7 +52,7 @@ export const assertCaughtUp = async (views: Views, scope: NutritionReadScope, q:
     waits.push({ kind: scope.item.kind, id: itemId, version: asked.minVersion });
   }
   if (waits.length === 0) return;
-  await memberOf(views, q.actor, q.familyId);
+  await mayRead(views, q.actor, q.familyId);
   const progress = await Promise.all(waits.map((w) => views.progressOf(q.familyId, w.kind, w.id)));
   const behind = waits.some((w, i) => {
     const at = progress[i];

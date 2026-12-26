@@ -33,8 +33,16 @@ class UserPreferences(context: Context) {
         store.edit { if (order == null) it.remove(NAVIGATION_ORDER) else it[NAVIGATION_ORDER] = order.joinToString(",") }
     }
 
+    /** The health notice of "Dieta e alergias" already showed on this device (RF-ALI-RESTRICAO-002). */
+    val restrictionsNoticeSeen: Flow<Boolean> = store.data.map { it[RESTRICTIONS_NOTICE_SEEN] ?: false }
+
+    suspend fun setRestrictionsNoticeSeen() {
+        store.edit { it[RESTRICTIONS_NOTICE_SEEN] = true }
+    }
+
     private companion object {
         val ONBOARDING_DONE = booleanPreferencesKey("onboarding_done")
+        val RESTRICTIONS_NOTICE_SEEN = booleanPreferencesKey("restrictions_notice_seen")
         val NAVIGATION_ORDER = stringPreferencesKey("navigation_order")
     }
 }

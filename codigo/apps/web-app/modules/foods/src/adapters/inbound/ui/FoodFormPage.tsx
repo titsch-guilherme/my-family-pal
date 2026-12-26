@@ -1,22 +1,34 @@
 // Cadastrar / editar alimento (RF-ALI-ALIMENTO-005, -006, -011, -012, -013 C03, -016; RF-ALI-RESTRICAO-006 C01 via the
 // allergens screen afterwards). One form, as the approved prototype draws it (DEC-071): values per 100 g / 100 mL or
 // per label serving, solid or liquid; blank calories are computed from the macros (4/4/9).
-// Prototype Alimentos, states `criar` and `criarPorcao`.
+// Prototype Alimentos, states `criar` and `criarPorcao`; "Pelos ingredientes" is the composite food (CompositeFoodForm.tsx).
 
 import { ActionDock, Banner, Button, EmptyState, Field, Screen, SegmentedControl, SelectField, useSnackbar } from '@mfp/ui';
-import { routes } from '@mfp/web-navigation';
+import { routes, uiLocale, withoutThousands } from '@mfp/web-navigation';
 import { useEffect, useId, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
-import { emptyForm, formFromFood, isBarcode, kcalFromMacros, parseDecimal, servingToPer100, validateFoodForm, type FieldError, type FoodForm } from '../../../domain/food.ts';
+import { emptyForm, formFromFood, isBarcode, kcalFromMacros, parseDecimal, servingToPer100, validateFoodForm, type FieldError, type FoodForm, type FoodsContext } from '../../../domain/food.ts';
 import { useFoodsGateway } from '../../../di/foods-dependencies.tsx';
 import { foodPaths } from './FoodDetailPage.tsx';
 import { diaryAddFrom } from './BarcodePage.tsx';
+import { BasisControl, CompositeFoodForm } from './CompositeFoodForm.tsx';
 import { FoodBar, Loading } from './FoodBar.tsx';
 import { amount, categoryOptions, nutrientName, nutrientUnit, num } from './format.ts';
-import { foodUnitLabel, storedAmount, useFoodUnits } from './food-units.ts';
+import { foodUnitLabel, storedAmount, useUnitsChange } from './food-units.ts';
 import { t } from './texts.ts';
 import { commandErrorText } from './error-text.ts';
 import { useFood, useFoodAction, useFoodsContext } from './use-foods.ts';
+
+/** The form with its numbers as read: "1.500" typed in Portuguese is 1500 (DEC-2011). */
+const numbersOf = (form: FoodForm): FoodForm => ({
+  ...form,
+  kcal: withoutThousands(form.kcal),
+  carbsG: withoutThousands(form.carbsG),
+  proteinG: withoutThousands(form.proteinG),
+  fatG: withoutThousands(form.fatG),
+  servingAmount: withoutThousands(form.servingAmount),
+  nutrients: Object.fromEntries(Object.entries(form.nutrients).map(([id, text]) => [id, withoutThousands(text)])),
+});
 
 /** Optional nutrients offered by the form, as in the prototype; on edit, also the ones the food already informs. */
 const FORM_NUTRIENTS = ['fiber', 'sugars', 'sodium'] as const;
@@ -55,10 +67,14 @@ export function FoodFormPage() {
   const context = useFoodsContext();
   const food = useFood(context.data, foodId ?? '');
   const returnTo = editing ? null : recipeReturn(searchParams.get('returnTo'));
+  // What is typed so far, kept when the way to give the values changes between typing them and the ingredients.
+  const [typed, setTyped] = useState<FoodForm>(() => emptyForm(codeParam));
+  const [byIngredients, setByIngredients] = useState(false);
+  useUnitsChange(() => setTyped((f) => ({ ...f, servingAmount: '' })));
   const fromDiary = editing ? null : diaryAddFrom(searchParams);
   const back = editing ? routes.foods.food(foodId!) : (returnTo ?? fromDiary ?? routes.foods.root());
   const title = editing ? t.foods.editFood : t.foods.createFood;
-  if (context.isPending || (editing && food.isPending)) return <Screen centered topBar={<FoodBar title={title} back={back} />}><Loading /></Screen>;
+  if (context.isPending || (editing && food.isPending)) return <Screen centered topBar={<FoodBar title={title} back={back} />}><Loading shape="item" /></Screen>;
   if (!context.data || (editing && (!food.data || food.data.source !== 'family')) || !context.data.canEdit) {
     return (
       <Screen centered topBar={<FoodBar title={title} back={back} />}>
@@ -66,10 +82,50 @@ export function FoodFormPage() {
       </Screen>
     );
   }
-  return <FoodFormView key={foodId ?? 'new'} familyId={context.data.familyId} initial={editing ? formFromFood(food.data!) : emptyForm(codeParam)} foodId={foodId} title={title} back={back} returnTo={returnTo} done={fromDiary ? (id) => diaryAddFrom(searchParams, { food: id })! : undefined} />;
+  const done = (id: string) =>
+    editing ? routes.foods.food(id) : returnTo ? `${returnTo}?food=${encodeURIComponent(id)}` : fromDiary ? diaryAddFrom(searchParams, codeParam ? { food: id } : { createdFood: id })! : routes.foods.root();
+  const common = { context: context.data, title, back, done, replace: !!returnTo };
+  if (byIngredients || food.data?.composition) {
+    return (
+      <CompositeFoodForm
+        key={foodId ?? 'new'}
+        {...common}
+        name={typed.name}
+        category={typed.category}
+        editing={food.data}
+        onBasis={(basis, { name, category }) => {
+          setTyped((f) => ({ ...f, basis, name, category }));
+          setByIngredients(false);
+        }}
+      />
+    );
+  }
+  return (
+    <FoodFormView
+      key={foodId ?? 'new'}
+      {...common}
+      initial={editing ? formFromFood(food.data!, uiLocale() === 'pt-BR' ? ',' : '.') : typed}
+      foodId={foodId}
+      onIngredients={(form) => {
+        setTyped(form);
+        setByIngredients(true);
+      }}
+    />
+  );
 }
 
-function FoodFormView(props: { readonly familyId: string; readonly initial: FoodForm; readonly foodId: string | undefined; readonly title: string; readonly back: string; readonly returnTo: string | null; readonly done?: ((foodId: string) => string) | undefined }) {
+function FoodFormView(props: {
+  readonly context: FoodsContext;
+  readonly initial: FoodForm;
+  readonly foodId: string | undefined;
+  readonly title: string;
+  readonly back: string;
+  /** Where to go with the saved food, over this screen when `replace`. */
+  readonly done: (foodId: string) => string;
+  readonly replace: boolean;
+  readonly onIngredients: (form: FoodForm) => void;
+}) {
+  const { familyId } = props.context;
   const navigate = useNavigate();
   const snackbar = useSnackbar();
   const gateway = useFoodsGateway();
@@ -79,12 +135,13 @@ function FoodFormView(props: { readonly familyId: string; readonly initial: Food
   const [submitted, setSubmitted] = useState(false);
   const editing = !!props.foodId;
   const set = <K extends keyof FoodForm>(key: K) => (value: FoodForm[K]) => setForm((f) => ({ ...f, [key]: value }));
-  useFoodUnits();
+  useUnitsChange(() => set('servingAmount')(''));
   const unit = form.state === 'liquid' ? 'mL' : 'g';
+  const read = numbersOf(form);
   // The label serving is typed in oz or fl oz in US and kept in g or mL (RN-ALI-ALIMENTO-011).
-  const typedServing = parseDecimal(form.servingAmount);
+  const typedServing = parseDecimal(read.servingAmount);
   const servingSi = typedServing !== undefined && Number.isFinite(typedServing) && typedServing > 0 ? storedAmount(typedServing, unit) : undefined;
-  const { errors, input } = validateFoodForm(servingSi === undefined ? form : { ...form, servingAmount: String(servingSi) });
+  const { errors, input } = validateFoodForm(servingSi === undefined ? read : { ...read, servingAmount: String(servingSi) });
   const shown = submitted ? errors : {};
   const barcodeTaken = action.error === 'barcode-in-family';
   const perServing = form.basis === 'perServing';
@@ -102,7 +159,7 @@ function FoodFormView(props: { readonly familyId: string; readonly initial: Food
     }
     const done = await action.run(async () => {
       if (props.foodId) {
-        await gateway.updateFood(props.familyId, props.foodId, {
+        await gateway.updateFood(familyId, props.foodId, {
           name: input.name,
           ...(input.category ? { category: input.category } : {}),
           values: input.values,
@@ -110,12 +167,11 @@ function FoodFormView(props: { readonly familyId: string; readonly initial: Food
         });
         return props.foodId;
       }
-      return (await gateway.createFood(props.familyId, input)).foodId;
+      return (await gateway.createFood(familyId, input)).foodId;
     });
     if (!done) return;
     snackbar({ text: t.foods.saved });
-    if (!editing && props.returnTo) void navigate(`${props.returnTo}?food=${encodeURIComponent(done)}`, { replace: true });
-    else void navigate(editing ? routes.foods.food(done) : (props.done?.(done) ?? routes.foods.root()));
+    void navigate(props.done(done), { replace: props.replace });
   };
 
   const macroField = (key: 'kcal' | 'carbsG' | 'proteinG' | 'fatG', label: string, fieldUnit: string) => (
@@ -154,18 +210,7 @@ function FoodFormView(props: { readonly familyId: string; readonly initial: Food
       }}
     />
   );
-  const basis = editing ? null : (
-    <SegmentedControl
-      mode="radio"
-      label={t.foods.howToEnter}
-      value={form.basis}
-      onChange={set('basis')}
-      items={[
-        { id: 'per100', label: t.foods.per100g },
-        { id: 'perServing', label: t.foods.perLabelServing },
-      ]}
-    />
-  );
+  const basis = editing ? null : <BasisControl value={form.basis} onChange={(value) => (value === 'ingredients' ? props.onIngredients(form) : set('basis')(value))} />;
   const extraNutrients = [...new Set([...FORM_NUTRIENTS, ...Object.keys(props.initial.nutrients)])];
 
   let body;
@@ -174,8 +219,8 @@ function FoodFormView(props: { readonly familyId: string; readonly initial: Food
     const preview =
       serving && serving > 0 && !errors.carbsG && !errors.proteinG && !errors.fatG && !errors.servingAmount
         ? (() => {
-            const values = { proteinG: parseDecimal(form.proteinG)!, carbsG: parseDecimal(form.carbsG)!, fatG: parseDecimal(form.fatG)! };
-            const kcal = parseDecimal(form.kcal) ?? kcalFromMacros(values);
+            const values = { proteinG: parseDecimal(read.proteinG)!, carbsG: parseDecimal(read.carbsG)!, fatG: parseDecimal(read.fatG)! };
+            const kcal = parseDecimal(read.kcal) ?? kcalFromMacros(values);
             const per100 = servingToPer100({ kcal, ...values }, serving);
             const measure = t.foods.measureEquals(form.servingName.trim() || t.nutrition.serving, amount(serving, unit));
             return t.foods.storedPer100(num(per100.kcal, 0), measure);

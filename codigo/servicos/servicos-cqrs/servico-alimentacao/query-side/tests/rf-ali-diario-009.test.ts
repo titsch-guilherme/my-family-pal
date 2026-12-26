@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { entry, seedEntries, seedFavorite } from './diary-helpers.ts';
+import { entry, seedEntries, seedFavorite, seedMemberFavorite } from './diary-helpers.ts';
 import { MEMBERS, PEOPLE, makeHarness } from './helpers.ts';
 
 type Lists = { recent: Array<Record<string, unknown>>; favorites: Array<Record<string, unknown>> };
@@ -36,10 +36,25 @@ describe('RF-ALI-DIARIO-009 Favoritos e recentes', () => {
     expect(r.body.recent[0]).toMatchObject({ itemKind: 'food', itemId: 'alimento-arroz-branco-cozido', lastMeasureId: 'medida-escumadeira', verified: true });
   });
 
-  it('[RF-ALI-DIARIO-009] C03 Favoritos são de cada membro', async () => {
+  it('[RF-ALI-DIARIO-009] C03 Favoritos são da família', async () => {
     const h = await makeHarness();
     await seedFavorite(h.views, MEMBERS.marina, IOGURTE);
     const r = await h.get<Lists>(PEOPLE.guilherme, 'ListRecentAndFavoriteItems', { memberId: MEMBERS.guilherme });
-    expect(r.body.favorites).toEqual([]);
+    expect(r.body.favorites.map((f) => f.itemId)).toEqual([IOGURTE]);
+    // Os recentes continuam de cada membro.
+    await seedEntries(h.views, entry({ date: '2026-12-08' }));
+    expect((await h.get<Lists>(PEOPLE.guilherme, 'ListRecentAndFavoriteItems', { memberId: MEMBERS.guilherme })).body.recent).toEqual([]);
+  });
+
+  it('[RF-ALI-DIARIO-009] C03 os favoritos que cada membro tinha se juntam, sem repetir, até a família mudar o item (DEC-1563)', async () => {
+    const h = await makeHarness();
+    const ids = async () => (await h.get<Lists>(PEOPLE.guilherme, 'ListRecentAndFavoriteItems', { memberId: MEMBERS.guilherme })).body.favorites.map((f) => f.itemId);
+    await seedMemberFavorite(h.views, MEMBERS.marina, IOGURTE);
+    await seedMemberFavorite(h.views, MEMBERS.guilherme, IOGURTE, false, '2026-12-08T10:00:00.000Z');
+    await seedMemberFavorite(h.views, MEMBERS.guilherme, 'alimento-suco-de-laranja', true, '2026-12-08T10:00:00.000Z');
+    await seedMemberFavorite(h.views, MEMBERS.marina, 'alimento-suco-de-laranja');
+    expect(await ids()).toEqual(['alimento-suco-de-laranja', IOGURTE]);
+    await seedFavorite(h.views, MEMBERS.guilherme, IOGURTE, false, '2026-12-09T10:00:00.000Z');
+    expect(await ids()).toEqual(['alimento-suco-de-laranja']);
   });
 });
