@@ -1,0 +1,27 @@
+appId: ${APP_ID}
+name: "marcar um exercício na biblioteca"
+---
+# Na biblioteca aberta para escolher (Novo treino ou Adicionar exercício): troca a busca e marca o exercício.
+# O campo só tem o texto de ajuda quando está vazio, então a busca anterior é achada pelo valor.
+# env: BUSCA (parte do nome, diferente do nome inteiro), EXERCICIO (nome inteiro) e ANTERIOR (a busca que está no campo,
+# quando há uma).
+- runFlow:
+    when:
+      true: ${typeof ANTERIOR === 'undefined'}
+    commands:
+      - extendedWaitUntil:
+          visible: "Buscar por nome"
+          timeout: 20000
+      - tapOn: "Buscar por nome"
+- runFlow:
+    when:
+      true: ${typeof ANTERIOR !== 'undefined'}
+    commands:
+      - tapOn: ${ANTERIOR}
+      - eraseText: 40
+- inputText: ${BUSCA}
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "Escolher ${EXERCICIO}"
+    timeout: 20000
+- tapOn: "Escolher ${EXERCICIO}"

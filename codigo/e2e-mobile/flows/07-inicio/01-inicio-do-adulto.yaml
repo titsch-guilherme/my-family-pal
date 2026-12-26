@@ -1,0 +1,402 @@
+appId: ${APP_ID}
+name: "[RF-INI-RESUMO-001][RF-INI-RESUMO-002][RF-INI-RESUMO-006][RF-INI-PAINEL-001][RF-INI-PAINEL-003][RF-INI-PAINEL-004][RF-INI-PAINEL-005][RF-INI-PAINEL-009][RF-INI-PAINEL-012][RF-INI-PASSOS-003][RF-INI-PASSOS-004][RF-INI-ATALHO-001][RF-INI-ATALHO-002][RF-INI-ATALHO-003] 01 início do adulto"
+tags:
+  - 07-inicio
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 01 — O Início do adulto em widgets (módulo 07). Caixa preta contra dev (ADR-0066): uma conta de teste vazia cria
+# a família e usa o Início: a data, o próprio perfil, o painel vazio, o guia por módulo, os atalhos escolhidos e
+# restaurados, e o aviso e os widgets de um cardápio em rascunho e depois aprovado. Nada é simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-INI-RESUMO-001 · C07 Data por extenso no idioma do app; C08 Avatar leva ao próprio perfil
+#   RF-INI-RESUMO-002 · C01 Cardápio da semana em rascunho; C06 Nada pendente
+#   RF-INI-RESUMO-006 · C01 Módulos futuros não aparecem
+#   RF-INI-PAINEL-001 · C04 Widget leva ao módulo dono
+#   RF-INI-PAINEL-003 · C01 Próxima refeição em destaque; C03 Semana sem cardápio
+#   RF-INI-PAINEL-004 · C03 Ninguém tem plano
+#   RF-INI-PAINEL-005 · C02 Tocar abre os treinos
+#   RF-INI-PAINEL-009 · C01 Tudo vazio na família nova
+#   RF-INI-PAINEL-012 · C05 Tocar abre o cardápio da semana
+#   RF-INI-PASSOS-003 · C01 Dispensar
+#   RF-INI-PASSOS-004 · C01 Um guia por módulo na família nova; C04 Cada passo leva à tela certa
+#   RF-INI-ATALHO-001 · C01 Atalho abre o destino; C02 Atalho para uma seção; C03 Sem atalhos
+#   RF-INI-ATALHO-002 · C01 Escolher atalhos; C02 Limite de atalhos
+#   RF-INI-ATALHO-003 · C02 Cinco destinos ou menos; C03 Restaurar padrão
+# Fora desta lista: o passo e a entrada do assistente (não lançado no app de dev). Só Android: o iPhone ainda não tem o
+# painel de widgets, e entra nesta jornada quando tiver. Cada widget é um botão com uma frase só: título, estado e ação.
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "(Bom dia|Boa tarde|Boa noite), Marina"
+    timeout: 30000
+- extendedWaitUntil:
+    visible: "Primeiros passos"
+    timeout: 30000
+- extendedWaitUntil:
+    visible: "Adicionar membros"
+    timeout: 20000
+
+# O guia tem uma aba por módulo, com a contagem de cada passo.
+- assertVisible: "Prepare a sua família"
+- assertVisible: "0 de 1 membro"
+- tapOn:
+    text: "Alimentação"
+    index: 0
+- extendedWaitUntil:
+    visible: "Prepare a alimentação"
+    timeout: 10000
+- assertVisible: "Receitas por refeição"
+- assertVisible: "Gerar o primeiro cardápio"
+- tapOn:
+    text: "Saúde"
+    index: 0
+- extendedWaitUntil:
+    visible: "Prepare os treinos e objetivos"
+    timeout: 10000
+- assertVisible: "Cadastrar o primeiro treino"
+- assertVisible: "Montar o plano de treino"
+- tapOn:
+    text: "Família"
+    index: 0
+- extendedWaitUntil:
+    visible: "Prepare a sua família"
+    timeout: 10000
+
+# A data por extenso; os widgets vazios, cada um com a primeira ação do módulo; sem atalhos nem módulos que não existem.
+- evalScript: ${var d = new Date(); output.hoje = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'][d.getDay()] + ', ' + d.getDate() + ' de ' + ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'][d.getMonth()]}
+- assertVisible: ${output.hoje}
+- scrollUntilVisible:
+    element: "Ainda não há cardápio para esta semana"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Diário da família, Registre a primeira refeição, Registrar refeição"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Cardápio de hoje, Sem cardápio esta semana, Gerar cardápio"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Treino de hoje, Nenhum plano de treino, Criar plano"
+    direction: DOWN
+- takeScreenshot: ${PLAT}-e2e-07-01-painel-vazio
+- scrollUntilVisible:
+    element: "Cardápio da semana, Sem cardápio esta semana, Gerar cardápio"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Semana de treinos, Nenhum treino nesta semana"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Objetivos, Nenhum objetivo, .*"
+    direction: DOWN
+- swipe:
+    start: "50%, 75%"
+    end: "50%, 25%"
+- waitForAnimationToEnd
+- assertNotVisible: "Atalhos"
+- assertNotVisible: ".*(Calendário|Tarefas).*"
+
+# O widget Semana de treinos abre Treinos, em Saúde.
+- scrollUntilVisible:
+    element: "Semana de treinos, Nenhum treino nesta semana"
+    direction: UP
+- tapOn: "Semana de treinos, Nenhum treino nesta semana"
+- extendedWaitUntil:
+    visible: "Novo treino"
+    timeout: 30000
+- tapOn: "Início"
+- scrollUntilVisible:
+    element: "Adicionar: Adicionar membros"
+    direction: UP
+- takeScreenshot: ${PLAT}-e2e-07-01-familia-nova
+
+# O passo "Adicionar membros" abre Família, com a ação de adicionar.
+- tapOn: "Adicionar: Adicionar membros"
+- extendedWaitUntil:
+    visible: "Adicionar membro"
+    timeout: 20000
+- assertVisible: "Marina Teste \\(você\\)"
+- assertNotVisible: "Primeiros passos"
+- tapOn: "Início"
+- extendedWaitUntil:
+    visible: "Seu perfil"
+    timeout: 20000
+
+# O avatar abre o próprio perfil.
+- tapOn: "Seu perfil"
+- extendedWaitUntil:
+    visible: "Preferências"
+    timeout: 20000
+- assertVisible: "Marina Teste.*"
+
+# Receitas e Medidas viram atalhos do Início, nessa ordem.
+- runFlow: ../../subflows/abrir-personalizar-navegacao.yaml
+- scrollUntilVisible:
+    element: "Medidas.*"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Receitas.*"
+- tapOn: "Medidas.*"
+- tapOn: "Salvar"
+- runFlow: ../../subflows/inicio-reabrir.yaml
+- scrollUntilVisible:
+    element: "Atalhos"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Medidas"
+    direction: DOWN
+- assertVisible:
+    text: "Receitas"
+    leftOf: "Medidas"
+- takeScreenshot: ${PLAT}-e2e-07-01-atalhos
+
+# O atalho abre a seção: Receitas, em Alimentação. A receita criada dali conta no guia.
+- tapOn: "Receitas"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Criar receita"
+      NOME: "Arroz branco"
+      CATEGORIA: "Almoço e jantar"
+      BUSCA: "arroz branco cozido"
+      ALIMENTO: "Arroz, branco, grão longo, comum, enriquecido, cozido"
+      GRAMAS: "300"
+- extendedWaitUntil:
+    visible: "Seções de alimentação"
+    timeout: 20000
+
+# Com quatro atalhos escolhidos, os outros ficam indisponíveis.
+- runFlow:
+    file: ../../subflows/abrir-proprio-perfil.yaml
+    env:
+      NOME: "Marina Teste"
+- runFlow: ../../subflows/abrir-personalizar-navegacao.yaml
+- scrollUntilVisible:
+    element: "Objetivos.*"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Objetivos.*"
+- scrollUntilVisible:
+    element: "Restaurar padrão"
+    direction: DOWN
+- tapOn:
+    text: "Família"
+    above: "Restaurar padrão"
+    index: -1
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-e2e-07-01-quatro-atalhos
+- assertVisible:
+    enabled: false
+    containsChild: "Treinos"
+- tapOn: "Salvar"
+
+# O guia conta a receita criada; o atalho Família abre o destino.
+- runFlow: ../../subflows/inicio-reabrir.yaml
+- extendedWaitUntil:
+    visible: "Prepare a sua família"
+    timeout: 20000
+- tapOn:
+    text: "Alimentação"
+    index: 0
+- extendedWaitUntil:
+    visible: "1 de \\d+ receitas"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Atalhos"
+    direction: DOWN
+- swipe:
+    start: "50%, 75%"
+    end: "50%, 25%"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Família"
+    index: 0
+- extendedWaitUntil:
+    visible: "Marina Teste \\(você\\)"
+    timeout: 20000
+
+# "Restaurar padrão" tira os atalhos: com cinco destinos ou menos, o padrão não tem nenhum.
+- tapOn: "Marina Teste \\(você\\)"
+- runFlow: ../../subflows/abrir-personalizar-navegacao.yaml
+- scrollUntilVisible:
+    element: "Restaurar padrão"
+    direction: DOWN
+- tapOn: "Restaurar padrão"
+- extendedWaitUntil:
+    visible: "Restaurar a ordem padrão\\?"
+    timeout: 10000
+- tapOn:
+    text: "Restaurar"
+    below: "Restaurar a ordem padrão\\?"
+- extendedWaitUntil:
+    notVisible: "Restaurar a ordem padrão\\?"
+    timeout: 15000
+- waitForAnimationToEnd
+- runFlow: ../../subflows/inicio-reabrir.yaml
+- scrollUntilVisible:
+    element: "Objetivos, Nenhum objetivo, .*"
+    direction: DOWN
+- swipe:
+    start: "50%, 75%"
+    end: "50%, 25%"
+- waitForAnimationToEnd
+- assertNotVisible: "Atalhos"
+- scrollUntilVisible:
+    element: "Prepare a sua família"
+    direction: UP
+
+# O passo "Criar um objetivo" abre a criação de objetivo em Saúde.
+- tapOn:
+    text: "Saúde"
+    index: 0
+- extendedWaitUntil:
+    visible: "Prepare os treinos e objetivos"
+    timeout: 10000
+- tapOn: "Criar: Criar um objetivo"
+- extendedWaitUntil:
+    visible: "PASSO 1 DE 3.*"
+    timeout: 20000
+- takeScreenshot: ${PLAT}-e2e-07-01-criar-objetivo
+- runFlow: ../../subflows/voltar.yaml
+- extendedWaitUntil:
+    visible: "Nenhum objetivo ainda"
+    timeout: 20000
+- tapOn: "Início"
+- scrollUntilVisible:
+    element: "Primeiros passos"
+    direction: UP
+
+# O widget Treino de hoje abre os treinos em Saúde; o treino criado ali conta no guia.
+- scrollUntilVisible:
+    element: "Treino de hoje, Nenhum plano de treino, Criar plano"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Treino de hoje, Nenhum plano de treino, Criar plano"
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000
+- tapOn: "Novo treino"
+- runFlow:
+    file: ../../subflows/escolher-exercicio.yaml
+    env:
+      BUSCA: "barra fixa"
+      EXERCICIO: "Barra fixa"
+- tapOn: "Adicionar 1.*"
+- extendedWaitUntil:
+    visible: "Visão geral"
+    timeout: 30000
+
+# O cardápio da semana, em rascunho.
+- tapOn: "Alimentação"
+- extendedWaitUntil:
+    visible: "Cardápio"
+    timeout: 20000
+- tapOn: "Cardápio"
+- scrollUntilVisible:
+    element: "Gerar cardápio"
+    direction: DOWN
+    timeout: 30000
+- tapOn: "Gerar cardápio"
+- extendedWaitUntil:
+    visible: "Gerar"
+    timeout: 15000
+- tapOn: "Gerar"
+- extendedWaitUntil:
+    visible: "\\d+ (de \\S+ )?a \\d+ de .* · rascunho"
+    timeout: 60000
+
+# No Início: o guia conta o treino, e o aviso e os widgets mostram o cardápio em rascunho.
+- runFlow: ../../subflows/inicio-reabrir.yaml
+- extendedWaitUntil:
+    visible: "Prepare a sua família"
+    timeout: 20000
+- tapOn:
+    text: "Saúde"
+    index: 0
+- extendedWaitUntil:
+    visible: "Feito\\. 1 treino"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "O rascunho do cardápio está pronto para você revisar"
+    direction: DOWN
+- assertVisible: "Semana de .*"
+- scrollUntilVisible:
+    element: "Cardápio de hoje, Rascunho, Próxima · .* · Arroz branco"
+    direction: DOWN
+- takeScreenshot: ${PLAT}-e2e-07-01-rascunho
+
+# Dispensar o guia vale nas próximas aberturas.
+- scrollUntilVisible:
+    element: "Primeiros passos"
+    direction: UP
+- tapOn:
+    text: "Dispensar"
+    index: 0
+- extendedWaitUntil:
+    notVisible: "Primeiros passos"
+    timeout: 10000
+- extendedWaitUntil:
+    visible: "O rascunho do cardápio está pronto para você revisar"
+    timeout: 10000
+- runFlow: ../../subflows/inicio-reabrir.yaml
+- extendedWaitUntil:
+    visible: "Revisar cardápio"
+    timeout: 20000
+- assertNotVisible: "Primeiros passos"
+
+# "Revisar cardápio" abre a semana; aprovada, não há mais nada pendente e os widgets perdem o selo.
+- tapOn: "Revisar cardápio"
+- extendedWaitUntil:
+    visible: "\\d+ (de \\S+ )?a \\d+ de .* · rascunho"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "Aprovar"
+    direction: DOWN
+- tapOn: "Aprovar"
+- extendedWaitUntil:
+    visible: "Aprovar o cardápio de .*\\?"
+    timeout: 15000
+- tapOn:
+    text: "Aprovar"
+    index: -1
+- extendedWaitUntil:
+    notVisible: "Aprovar o cardápio de .*\\?"
+    timeout: 20000
+- runFlow: ../../subflows/inicio-reabrir.yaml
+- extendedWaitUntil:
+    visible: "Cardápio de hoje, Próxima · .* · Arroz branco"
+    timeout: 20000
+- assertNotVisible: "O rascunho do cardápio está pronto para você revisar"
+- assertNotVisible: "Ainda não há cardápio para esta semana"
+- assertNotVisible: "Dispensar"
+- takeScreenshot: ${PLAT}-e2e-07-01-nada-pendente
+
+# O widget Cardápio da semana abre a semana aprovada.
+- scrollUntilVisible:
+    element: "Cardápio da semana, .*"
+    direction: DOWN
+    centerElement: true
+- assertNotVisible: "Cardápio da semana, Rascunho.*"
+- tapOn: "Cardápio da semana, .*"
+- extendedWaitUntil:
+    visible: "\\d+ (de \\S+ )?a \\d+ de .* · aprovado"
+    timeout: 30000
