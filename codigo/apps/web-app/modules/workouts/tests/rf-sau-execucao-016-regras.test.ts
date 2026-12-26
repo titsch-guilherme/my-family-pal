@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { createFakeSessionState } from '../src/adapters/outbound/fake-session-gateway.ts';
 import { GUILHERME, NOW } from '../src/adapters/outbound/fake-household.ts';
 import { pauseWorkout, resumeWorkout } from '../src/domain/session-pause.ts';
-import { addExerciseAfter, removeSet, skipExercise, swapExercise, type ActiveSession } from '../src/domain/session.ts';
+import { addExerciseAfter, removeSet, logSet, skipExercise, swapExercise, type ActiveSession } from '../src/domain/session.ts';
 import { MAX_SET_SECONDS, cancelTimer, endFirstSide, isFirstSide, otherTimer, readTimer, secondsToLog, skipPrepare, startTimer, timerCue, toggleTimer } from '../src/domain/session-timer.ts';
 import { clockDigits, parseSetTime, setTime } from '../src/adapters/inbound/ui/set-time.ts';
 
@@ -113,6 +113,8 @@ describe('RF-SAU-EXECUCAO-016 Relógio da série', () => {
     expect(removeSet(plank, PLANK, 2).timer).toBe(plank.timer);
     const { sets: _s, restSeconds: _r, ...run } = plank.exercises[RUN]!;
     expect(swapExercise(plank, PLANK, run).timer).toBeNull();
+    // Swapping one before it, with a set done, moves it one place too.
+    expect(swapExercise(logSet(plank, RUN, 0, { durationSeconds: 60 }, new Date(NOW).toISOString()), RUN, { ...run, exerciseId: 'row' }).timer).toMatchObject({ exercise: PLANK + (RUN < PLANK ? 1 : 0), set: 0 });
     // An exercise added before it moves it one place.
     expect(addExerciseAfter(plank, RUN, { ...run, restSeconds: 90 }).timer).toMatchObject({ exercise: 2, set: 0 });
   });

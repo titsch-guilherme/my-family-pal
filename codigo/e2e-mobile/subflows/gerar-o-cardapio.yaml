@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "gerar o primeiro cardápio da semana na tela"
+---
+- extendedWaitUntil:
+    visible: "Gerar cardápio"
+    timeout: 20000
+- tapOn: "Gerar cardápio"
+- extendedWaitUntil:
+    visible: "Gerar"
+    timeout: 15000
+- tapOn: "Gerar"
+- extendedWaitUntil:
+    visible: "\\d+ (a \\d+ )?de .* · rascunho"
+    timeout: 60000

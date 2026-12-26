@@ -1,0 +1,29 @@
+appId: ${APP_ID}
+name: "trocar a receita da refeição aberta e salvar"
+---
+# Em "Ajustar refeição". env: RECEITA; MESMO_ASSIM ("sim" quando a categoria dela não combina com a refeição).
+- scrollUntilVisible:
+    element: "Trocar a receita"
+    direction: DOWN
+- tapOn: "Trocar a receita"
+- extendedWaitUntil:
+    visible: "Escolher a receita"
+    timeout: 15000
+- tapOn:
+    text: ${RECEITA}
+    below: "Escolher a receita"
+- runFlow:
+    when:
+      true: ${typeof MESMO_ASSIM !== 'undefined' && MESMO_ASSIM == 'sim'}
+    commands:
+      - extendedWaitUntil:
+          visible: "Usar mesmo assim"
+          timeout: 15000
+      - tapOn: "Usar mesmo assim"
+- extendedWaitUntil:
+    visible: "Trocar a receita"
+    timeout: 15000
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Refeição salva\\."
+    timeout: 20000

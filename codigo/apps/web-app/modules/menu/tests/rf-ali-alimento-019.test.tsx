@@ -73,6 +73,7 @@ describe('RF-ALI-ALIMENTO-019 Refeições em que o alimento entra no cardápio',
     const text = (measureName: string, quantity = 2) => foodPortion({ baseAmount: 100, baseUnit: 'g', measureId: 'x', quantity, measureName });
     expect(['slice', 'tablespoon', 'fluid-ounce', 'serving', 'colher de chá', 'pote da vó'].map((m) => text(m))).toEqual(['2 fatias', '2 colheres de sopa', '2 onças fluidas', '2 porções padrão', '2 colheres de chá', '2 pote da vó']);
     expect(text('slice', 1.5)).toBe('1,5 fatia');
+    expect([text('escumadeira', 3), text('un')]).toEqual(['3 escumadeiras', '2 un']);
     document.documentElement.lang = 'en-US';
     expect(['slice', 'tablespoon', 'fluid-ounce', 'large'].map((m) => text(m))).toEqual(['2 slices', '2 tablespoons', '2 fluid ounces', '2 large']);
     expect(text('slice', 1.5)).toBe('1.5 slices');

@@ -98,7 +98,7 @@ describe('RF-ALI-DIARIO-006 Registrar a refeição planejada no cardápio ("Comi
     expect(swapped.textContent).toContain('Quantidade sugerida para manter as calorias. Você pode mudar.');
     fireEvent.change(within(swapped).getByLabelText('Quantidade'), { target: { value: '4' } });
     fireEvent.click(within(swapped).getByRole('button', { name: 'Registrar tudo' }));
-    expect(await screen.findByText('Jantar registrado: Arroz branco cozido, 4 escumadeira.')).toBeTruthy();
+    expect(await screen.findByText('Jantar registrado: Arroz branco cozido, 4 escumadeiras.')).toBeTruthy();
     expect(h.calls.logPlannedMeal).toHaveBeenCalledWith(expect.any(String), {
       memberId: 'guilherme',
       date: '2026-12-12',

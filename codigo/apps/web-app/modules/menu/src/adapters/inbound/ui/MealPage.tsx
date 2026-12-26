@@ -10,7 +10,7 @@ import { useMenuGateway } from '../../../di/menu-dependencies.tsx';
 import { isDate, isPastWeek, MEALS, mondayOf, parseServing, servingOf, weekDays, type FlexibleIngredient, type Meal, type MemberRestrictions, type MenuContext, type MenuMeal, type RecipeInfo, type RecipeOption } from '../../../domain/menu.ts';
 import { RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
 import { commandErrorText } from './error-text.ts';
-import { allergenName, dayLong, dietName, ingredientAmount, ingredientQuantity, ingredientUnitName, kcalText, listText, mealInText, mealName, memberName, restrictionName, servingText, typedIngredient, weekdayInText } from './format.ts';
+import { allergenName, dayLong, dietName, ingredientAmount, ingredientQuantity, ingredientUnitName, kcalText, listText, mealInText, mealName, memberName, nameOf, restrictionName, servingText, typedIngredient, weekdayInText } from './format.ts';
 import { SearchIcon, WARNING_PATH } from './icons.tsx';
 import { Loading, MenuBar } from './MenuBar.tsx';
 import { FamilyMealCard, useMemberUnits } from './menu-view.tsx';
@@ -22,7 +22,8 @@ export function restrictionWarnings(recipe: RecipeInfo | undefined, restrictions
   if (!recipe) return [];
   const out: string[] = [];
   for (const r of restrictions) {
-    const name = context.members.find((m) => m.memberId === r.memberId)?.displayName ?? r.memberId;
+    const name = memberName(context.members, r.memberId, '');
+    if (name === null) continue;
     for (const allergen of recipe.allergens.filter((a) => r.excludedAllergens.includes(a))) {
       const restriction = RESTRICTIONS.find((x) => r.restrictions.includes(x.id) && (x.allergens as readonly string[]).includes(allergen));
       const sources = recipe.allergenSources?.[allergen];
@@ -200,7 +201,7 @@ function MealEditor({ context, menuId, meal, today, back }: { readonly context: 
               return (
                 <Field
                   key={m.memberId}
-                  label={memberName(context.members, m.memberId, context.memberId)}
+                  label={nameOf(m, context.memberId)}
                   inputMode="decimal"
                   value={texts[m.memberId] ?? ''}
                   help={manual ? t.menu.manualServing : undefined}
@@ -288,6 +289,8 @@ function FlexiblePanel(props: { readonly context: MenuContext; readonly ingredie
             <div className="mfp-nutri-members">
               {eaten.map((m) => {
                 const name = memberName(context.members, m.memberId, context.memberId);
+                // Who left the family has no field; the total stays what the menu, and so the shopping list, asks for (DIV-2121).
+                if (name === null) return null;
                 return (
                   <Field
                     key={m.memberId}

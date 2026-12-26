@@ -5,7 +5,7 @@ import { getMemberPreferences, subscribeMemberPreferences } from '@mfp/web-navig
 import { Fragment, useSyncExternalStore } from 'react';
 import { Link } from 'react-router';
 import { hasKcalTarget, isMet, isTargetMet, servingOf, type Coverage, type MenuContext, type MenuMeal } from '../../../domain/menu.ts';
-import { foodPortion, kcalText, macroShares, mealName, memberName, ownAmounts, servingText, servingUnit } from './format.ts';
+import { foodPortion, kcalText, macroShares, mealName, nameOf, ownAmounts, servingText, servingUnit } from './format.ts';
 import { MoreIcon } from './icons.tsx';
 import { t } from './texts.ts';
 import './menu.css';
@@ -67,7 +67,7 @@ export function CoveragePanel({ context, coverage, date, title }: { readonly con
       <h2>{title}</h2>
       {visible.map((m) => {
         const c = coverage.find((x) => x.memberId === m.memberId && x.date === date);
-        const name = memberName(context.members, m.memberId, context.memberId);
+        const name = nameOf(m, context.memberId);
         if (!c) {
           // The note follows the row as its own line of the panel (prototype Cardapio, `semana`).
           return (

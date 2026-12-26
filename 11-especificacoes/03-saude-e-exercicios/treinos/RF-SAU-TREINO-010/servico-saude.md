@@ -7,8 +7,8 @@ rf: RF-SAU-TREINO-010
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 70899f2e9c4b2001
-atualizado: 2026-12-20
+base: d1cd3590b7a6f509
+atualizado: 2026-12-26
 ---
 
 # RF-SAU-TREINO-010 · servico-saude — Plano de treino por estrutura (ciclo com folgas)
@@ -102,7 +102,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-TREINO-010` | `1642deefcbd2beff` |
 | Contrato | `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` | `0c20c35c5508d8c7` |
 | Contrato | `codigo/contratos/health/events/WorkoutPlanSet.v1.json` | `6a494985392176fd` |
-| Contrato | `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` | `47967893383123f2` |
+| Contrato | `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` | `0e14380ce99876bb` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -122,3 +122,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-16 | status a atualizar → implementada |  |
 | 2026-12-19 | base alterada; status implementada → a atualizar | Cenário `Criar plano de treino (pedido de 2026-12-15, TRE-08 e TRE-09)` (novo); RF `RF-SAU-TREINO-010` (b0300037→3039c011); RN `RN-SAU-TREINO-010` (063a3319→1642deef) |
 | 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` (605ca1d8→47967893) |
+| 2026-12-26 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` (47967893→0e14380c) |
+| 2026-12-26 | status a atualizar → implementada |  |

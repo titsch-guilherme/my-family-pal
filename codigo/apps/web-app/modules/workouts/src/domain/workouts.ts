@@ -41,6 +41,8 @@ export interface Household {
   readonly viewerMemberId: string;
   readonly viewerKind: MemberKind;
   readonly members: ReadonlyArray<Member>;
+  /** The service could not answer now, and this is an earlier read: who has just joined the family may be missing. */
+  readonly stale?: true;
 }
 
 /** Members whose workouts the viewer may see and manage: self, other adults (read), dependents under guard (RF-SAU-TREINO-008). */
@@ -177,9 +179,12 @@ export interface Plan {
   readonly days?: ReadonlyArray<PlanDay>;
   /** Structure model (RF-SAU-TREINO-010): positions in order, null = rest. */
   readonly cycle?: ReadonlyArray<{ readonly workoutId: string | null }>;
-  /** Who built the plan ("montado por Guilherme" for a dependent's plan); not in QRY-GetWorkoutPlan v1. */
+  /** Who built the plan ("montado por Guilherme" for a dependent's plan): a member id, or `TEAM_AUTHOR`. */
   readonly createdBy?: string | null;
 }
+
+/** The author the service gives, by name instead of a member id, for a plan the team built (RN-BKO-API-004). */
+export const TEAM_AUTHOR = 'Equipe My Family Pal';
 
 export interface PlanView {
   readonly active: Plan | null;

@@ -6,6 +6,7 @@ import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
+import { forgetFormDrafts } from '../src/adapters/inbound/ui/form-draft.ts';
 import { createFakeHealthGateway, createFakeState, MARINA, type FakeState, type FakeVariant } from '../src/adapters/outbound/fake-health-gateway.ts';
 import { GoalsDependenciesProvider } from '../src/di/goals-dependencies.tsx';
 import type { HealthGateway } from '../src/domain/health-gateway.ts';
@@ -23,8 +24,9 @@ export interface Harness {
 
 export async function renderGoals(
   path: string,
-  options: { readonly variant?: FakeVariant; readonly state?: FakeState; readonly protoStates?: boolean; readonly edit?: (state: FakeState) => void; readonly gateway?: (real: HealthGateway) => Partial<HealthGateway> } = {},
+  options: { readonly variant?: FakeVariant; readonly state?: FakeState; readonly protoStates?: boolean; readonly edit?: (state: FakeState) => void; readonly keepDrafts?: boolean; readonly gateway?: (real: HealthGateway) => Partial<HealthGateway>; /** What an earlier screen read a moment ago. */ readonly cached?: { readonly household: unknown } } = {},
 ): Promise<Harness> {
+  if (!options.keepDrafts) forgetFormDrafts();
   const state = options.state ?? createFakeState(options.variant ?? 'default');
   options.edit?.(state);
   const real = createFakeHealthGateway(state);
@@ -33,6 +35,7 @@ export async function renderGoals(
   const runtime = createWebRuntime(config, { app: 'web-app', origin: 'http://localhost', fetch: async () => Response.json({}) });
   runtime.queryClient.setDefaultOptions({ queries: { retry: false } });
   await runtime.session.initialize();
+  if (options.cached) runtime.queryClient.setQueryData(['health-goals', 'household'], options.cached.household, { updatedAt: Date.now() - 1 });
   render(
     <WebRuntimeProvider runtime={runtime}>
       <GoalsDependenciesProvider gateway={gateway} protoStates={options.protoStates ?? true}>
