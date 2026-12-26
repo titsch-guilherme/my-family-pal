@@ -45,7 +45,10 @@ export function useDiaryParams(): DiaryParams & { readonly contextQuery: ReturnT
   const context = contextQuery.data;
   const members = context?.members ?? [];
   const allowed = !!asked && (members.some((m) => m.memberId === asked) || asked === context?.memberId);
-  const memberId = allowed ? asked : (context?.memberId ?? '');
+  // While the context is being read, whoever the address asks for stays: the back links and the day arrows on screen
+  // would otherwise drop them and open the viewer's own data.
+  const waiting = !!asked && context === undefined;
+  const memberId = allowed || waiting ? asked : (context?.memberId ?? '');
   const rawDate = params.get('date');
   const date = isDate(rawDate) ? rawDate : today;
   const rawMeal = params.get('meal');

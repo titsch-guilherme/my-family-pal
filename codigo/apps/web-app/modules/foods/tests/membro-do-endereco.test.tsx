@@ -2,7 +2,7 @@
 // The address asks for a member (`?member=`). While the member list could not be read, the screen waits and reads it
 // again: it never shows, or changes, the data of the person who is looking in its place (DIV-2123).
 import type { HttpClient, HttpRequest } from '@mfp/web-networking';
-import { screen } from '@testing-library/react';
+import { cleanup, fireEvent, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { createFakeFoodsState } from '../src/adapters/outbound/fake-foods-gateway.ts';
 import { createHttpFoodsGateway } from '../src/adapters/outbound/http-foods-gateway.ts';
@@ -29,6 +29,16 @@ describe('DIV-2123 Pessoa pedida no endereço sem a lista de membros', () => {
     await new Promise((resolve) => setTimeout(resolve, 200));
     expect(screen.queryByRole('button', { name: 'Salvar' })).toBeNull();
     expect(h.calls.getMemberMacroTargets).not.toHaveBeenCalled();
+  });
+
+  it('enquanto espera, mudar o dia e voltar mantêm a pessoa pedida', async () => {
+    const diary = await renderFoods('/diary?member=lia', late(Infinity));
+    fireEvent.click(await screen.findByRole('button', { name: 'Dia anterior' }));
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    expect(diary.calls.getFoodDiary).not.toHaveBeenCalled();
+    cleanup();
+    await renderFoods('/diary/targets?member=lia', late(Infinity));
+    expect((await screen.findByRole('link', { name: 'Voltar' })).getAttribute('href')).toBe('/diary?member=lia');
   });
 
   it('sem pessoa no endereço, a tela abre mesmo sem a lista', async () => {
