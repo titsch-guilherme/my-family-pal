@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.workouts.adapters.inbound
 
+import com.myfamilypal.feature.workouts.adapters.setTime
 import android.icu.text.DateFormat
 import android.icu.text.ListFormatter
 import android.icu.text.NumberFormat
@@ -31,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -188,13 +190,17 @@ private const val MUSCLE_SCORE = 4
 /** Most groups a workout summary names. */
 private const val MUSCLE_NAMES = 3
 
-/** Target of an exercise (RN-SAU-TREINO-011): "3 × 12 · 150 kg", "4 × 10, 8, 8, 6 · 60 a 80 kg", "3 × 15". */
+/** The time of a set (RN-SAU-EXECUCAO-017): "45 s", "1:30" or "1:05:00". */
+@Composable
+internal fun setTime(seconds: Int): String = setTime(LocalResources.current, seconds)
+
+/** Target of an exercise (RN-SAU-TREINO-011): "3 × 12 · 150 kg", "4 × 10, 8, 8, 6 · 60 a 80 kg", "3 × 15", "3 × 30 s". */
 @Composable
 internal fun targetText(exercise: WorkoutExercise): String {
     val s = Workouts.summary(exercise)
     val reps = when (s) {
-        is TargetSummary.Uniform -> (s.reps ?: s.durationSeconds?.let { "${it}s" }) ?: ""
-        is TargetSummary.PerSet -> s.values.joinToString(", ") { it?.toString() ?: "–" }
+        is TargetSummary.Uniform -> (s.reps ?: s.durationSeconds?.let { setTime(it) }) ?: ""
+        is TargetSummary.PerSet -> s.values.map { v -> if (v == null) "–" else if (s.byDuration) setTime(v) else v.toString() }.joinToString(", ")
     }
     val min = s.minLoadKg
     val max = s.maxLoadKg

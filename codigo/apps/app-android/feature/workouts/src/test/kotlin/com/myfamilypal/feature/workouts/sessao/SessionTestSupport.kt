@@ -40,6 +40,9 @@ class RecordingRestAlerts(var asked: Boolean = true) : RestAlerts {
     override fun restStarted(session: WorkoutSession, rest: RestState) { started += rest }
     override fun restCleared() { cleared++ }
     override fun countdown() { countdowns++ }
+    /** The clocks the notification was told of; null: none counting. */
+    val clocks = mutableListOf<com.myfamilypal.feature.workouts.domain.session.SetTimer?>()
+    override fun timerChanged(session: WorkoutSession) { clocks += session.timer }
     var finished = 0
     override fun restFinished() { finished++ }
     val pauses = mutableListOf<Boolean>()
@@ -117,7 +120,9 @@ class Members(private val real: HealthMembers) : HealthMembers {
 class Service(private val real: SessionArchive) : SessionArchive by real {
     var refusal: MfpError? = null
     var gate: CompletableDeferred<Unit>? = null
+    val saved = mutableListOf<CompletedSession>()
     override suspend fun save(session: CompletedSession): MfpResult<SaveReceipt> {
+        saved += session
         gate?.await()
         return refusal?.let { MfpResult.Failure(it) } ?: real.save(session)
     }
@@ -137,7 +142,7 @@ class SessionVmHarness(val w: SessionWorld) {
 @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
 fun summaryVm(w: SessionWorld): com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSummaryViewModel {
     kotlinx.coroutines.Dispatchers.setMain(kotlinx.coroutines.test.UnconfinedTestDispatcher())
-    return com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSummaryViewModel(w.sessions)
+    return com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSummaryViewModel(w.sessions).apply { tickerEnabled = false }
 }
 
 /** In memory, for the tests only (ADR-0067: no in-memory double in the main sources of dev and prod). */

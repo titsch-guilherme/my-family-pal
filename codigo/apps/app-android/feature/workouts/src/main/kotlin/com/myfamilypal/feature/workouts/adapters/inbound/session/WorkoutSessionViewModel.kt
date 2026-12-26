@@ -13,9 +13,14 @@ import com.myfamilypal.feature.workouts.domain.Exercise
 import com.myfamilypal.feature.workouts.domain.ExerciseCatalog
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
 import com.myfamilypal.feature.workouts.domain.LogType
+import com.myfamilypal.feature.workouts.domain.TimerMode
+import com.myfamilypal.feature.workouts.adapters.fieldTime
 import com.myfamilypal.feature.workouts.domain.session.LoadSuggestion
 import com.myfamilypal.feature.workouts.domain.session.SessionExercise
 import com.myfamilypal.feature.workouts.domain.session.SessionSet
+import com.myfamilypal.feature.workouts.domain.session.SetTimers
+import com.myfamilypal.feature.workouts.domain.session.TimerCue
+import com.myfamilypal.feature.workouts.domain.session.TimerReading
 import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
@@ -35,7 +40,7 @@ import javax.inject.Inject
 /** Sheets and dialogs over the execution screen (ExecucaoTreino states). */
 sealed interface SessionOverlay {
     /** Before the first rest: "Quer um aviso quando o descanso acabar?" (SAU-P-20); the set is logged after the answer. */
-    data class Permission(val exercise: Int, val set: Int) : SessionOverlay
+    data class Permission(val exercise: Int, val set: Int, /** The clock of the set starts after the answer, instead of logging it. */ val clock: Boolean = false) : SessionOverlay
     data object Menu : SessionOverlay
     data class History(val sessions: List<ExerciseSession>) : SessionOverlay
     /** Forgotten session (6 h without activity, RN-SAU-EXECUCAO-010). */
@@ -53,6 +58,8 @@ sealed interface SessionOverlay {
     /** Correct a logged set, or change one still to do (RN-SAU-EXECUCAO-002 C07). */
     data class EditSet(val exercise: Int, val set: Int, val load: String, val reps: String) : SessionOverlay
 }
+
+data class TimeUp(val set: Int, val exercise: String)
 
 data class SessionScreenUi(
     val context: SessionContext,
@@ -74,7 +81,11 @@ data class SessionScreenUi(
     val suggestion: LoadSuggestion? = null,
     /** "Som do fim do descanso" (RN-SAU-EXECUCAO-013). */
     val sound: Boolean = true,
+    /** The set a countdown has just logged by itself, for the screen reader (RF-SAU-EXECUCAO-016 C13). */
+    val timeUp: TimeUp? = null,
 ) {
+    /** The clock of the set in progress as it reads now, on whichever exercise it counts. */
+    val clock: TimerReading? by lazy { session.timer?.let { SetTimers.read(it, now) } }
     val session: WorkoutSession get() = context.session
 }
 
@@ -91,6 +102,10 @@ sealed interface SessionEffect {
     data object Back : SessionEffect
     /** Snackbar with "Desfazer" (a removed set). */
     data class Removed(val setNumber: Int, val itemId: String, val set: SessionSet, val setsChanged: Boolean) : SessionEffect
+    /** A time that is not one from 1 s to 6 h was not logged (RN-SAU-EXECUCAO-017). */
+    data object TimeInvalid : SessionEffect
+    /** The clock of another exercise is counting: only one runs at a time (RF-SAU-EXECUCAO-016 C10). */
+    data class OtherClock(val name: String, val exercise: Int) : SessionEffect
     /** Ask the system for the notification permission (and activity recognition for the health foreground service). */
     data object RequestPermission : SessionEffect
 }
@@ -118,6 +133,12 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
     private var reading: Job? = null
     private var starting: Job? = null
     private var inFront = true
+
+    init {
+        // "Concluir série", "Pausar" or "Pular descanso" of the notification. Also out of the app: the rest goes on ticking
+        // here, and its end would put back the session from before the notification changed it.
+        viewModelScope.launch { sessions.kept.collect { id -> if (ui?.session?.id == id) readKept(id, onlyChanged = true) } }
+    }
 
     val ui: SessionScreenUi? get() = (_state.value as? SessionLoad.Ready)?.ui
 
@@ -208,6 +229,11 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         _state.value = SessionLoad.Ready(
             SessionScreenUi(ctx, sessions.clock.instant(), load, reps, overlay, preview = preview, sound = sessions.alerts.soundOn()).let { it.copy(suggestion = suggestion(it)) },
         )
+        // The app may have been closed while the clock counted: the notification comes back with it.
+        if (session.timer != null && !preview) {
+            val rest = session.rest?.takeIf { it.paused == null && it.remainingSeconds(sessions.clock.instant()) > 0 }
+            if (rest != null) sessions.alerts.restStarted(session, rest) else sessions.alerts.timerChanged(session)
+        }
         syncTicker()
         // What comes from the network arrives with the session already on screen (RN-APP-DADOS-007).
         viewModelScope.launch {
@@ -268,7 +294,7 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         val e = s.currentExercise ?: return "" to ""
         val pending = e.pendingSet ?: return "" to ""
         val set = e.sets[pending]
-        return (e.shownLoad(pending)?.let(::plain) ?: "") to (set.reps?.toString() ?: set.durationSeconds?.toString() ?: "")
+        return (e.shownLoad(pending)?.let(::plain) ?: "") to shownCount(e, set)
     }
 
     private fun suggestion(u: SessionScreenUi): LoadSuggestion? =
@@ -322,20 +348,34 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         val id = ui?.session?.id ?: return
         if (!visible) return
         viewModelScope.launch {
-            changes.withLock {
-                val fresh = sessions.session(id) ?: return@withLock
-                val ticked = sessions.tick(fresh)
-                edit { it.copy(context = it.context.copy(session = ticked), now = sessions.clock.instant()) }
-            }
-            syncTicker()
+            readKept(id)
             followWorkout()
         }
+    }
+
+    /** Takes the session as the device keeps it; [onlyChanged] leaves the screen alone when it already shows it. */
+    private suspend fun readKept(id: String, onlyChanged: Boolean = false) {
+        changes.withLock {
+            val u = ui?.takeIf { !it.preview } ?: return@withLock
+            val fresh = sessions.session(id) ?: return@withLock
+            if (onlyChanged && fresh == u.session) return@withLock
+            val ticked = sessions.tick(fresh)
+            // The clock may have logged its set meanwhile: the fields are of the set to do now, with what was typed in it.
+            val fields = fieldsOf(ticked)
+            edit {
+                it.copy(
+                    context = it.context.copy(session = ticked), now = sessions.clock.instant(),
+                    load = fields.first, reps = fields.second, typed = fields != valuesOf(ticked),
+                ).let { n -> n.copy(suggestion = suggestion(n)) }
+            }
+        }
+        syncTicker()
     }
 
     // --------------------------------------------------------------------------------------------- logging
 
     fun setLoad(text: String) = edit { it.copy(load = text.filter { c -> c.isDigit() || c == ',' || c == '.' }.take(6), typed = true) }.also { keepTyped { it.copy(load = ui?.load) } }
-    fun setReps(text: String) = edit { it.copy(reps = text.filter(Char::isDigit).take(4), typed = true) }.also { keepTyped { it.copy(reps = ui?.reps) } }
+    fun setReps(text: String) = edit { it.copy(reps = typedCount(it.session.currentExercise, text), typed = true) }.also { keepTyped { it.copy(reps = ui?.reps) } }
 
     /**
      * "Registrar série", the keyboard send key or the row check (RN-SAU-EXECUCAO-002): logs the current set with the
@@ -345,7 +385,7 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         val u = ui?.takeIf { !it.preview } ?: return
         val e = u.session.currentExercise ?: return
         val set = e.pendingSet ?: return
-        if (!accepted(e, u.load, u.reps)) return
+        if (refusesTime(e, u.reps) || !accepted(e, u.load, u.reps)) return
         if (!sessions.alerts.permissionAsked()) {
             edit { it.copy(overlay = SessionOverlay.Permission(u.session.current, set)) }
             return
@@ -362,14 +402,14 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         val e = u.session.currentExercise ?: return
         if (!u.typed || u.overlay != null) return
         if (e.item.logType == LogType.WeightReps && parse(u.load) == null) return
-        if ((u.reps.toIntOrNull() ?: 0) == 0) return
+        if ((countOf(e, u.reps) ?: 0) == 0) return
         logCurrent()
     }
 
     fun logSet(exercise: Int, set: Int) {
         val u = ui ?: return
-        val reps = u.reps.toIntOrNull()
         val current = u.session.exercises[exercise]
+        val reps = countOf(current, u.reps)
         if (u.session.current == exercise && !accepted(current, u.load, u.reps)) return
         val load = parse(u.load, kept = current.shownLoad(set))
         // The last set of the workout: the summary is the next page (RF-SAU-EXECUCAO-007 C01).
@@ -386,7 +426,57 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         sessions.alerts.markPermissionAsked()
         if (allow) _effects.trySend(SessionEffect.RequestPermission)
         edit { it.copy(overlay = null) }
-        logSet(o.exercise, o.set)
+        if (o.clock) startClock() else logSet(o.exercise, o.set)
+    }
+
+    /** A time outside 1 s to 6 h, or that cannot be read, is said and not logged. */
+    private fun refusesTime(e: SessionExercise, text: String): Boolean =
+        (e.timed && countOf(e, text) == null).also { if (it) _effects.trySend(SessionEffect.TimeInvalid) }
+
+    // -------------------------------------------------------------------------- clock of a set by time (RF-SAU-EXECUCAO-016)
+
+    /**
+     * "Iniciar contagem" or "Iniciar cronômetro": counts the set to do, with the time typed as its target. The clock of
+     * another exercise goes on, and the person is taken to it. The notification question comes before the first clock too:
+     * a countdown logs its set and starts the rest without another tap.
+     */
+    fun startClock() {
+        val u = ui?.takeIf { !it.preview } ?: return
+        val s = u.session
+        val e = s.currentExercise ?: return
+        val set = e.pendingSet ?: return
+        SetTimers.other(s, s.current)?.let { other ->
+            _effects.trySend(SessionEffect.OtherClock(other.item.name, s.timer!!.exercise))
+            return
+        }
+        // A stopwatch needs no target: only what was typed has to be a time.
+        if ((e.item.timer == TimerMode.Countdown || u.typed) && refusesTime(e, u.reps)) return
+        if (!sessions.alerts.permissionAsked()) {
+            edit { it.copy(overlay = SessionOverlay.Permission(s.current, set, clock = true)) }
+            return
+        }
+        val target = countOf(e, u.reps)
+        apply {
+            forgetTyped(e.item.id)
+            sessions.startTimer(it, s.current, target)
+        }
+    }
+
+    /** "Começar agora", "Trocar agora", "Parar e registrar" or "Concluir série". */
+    fun nextOfClock() = apply(then = { if (it.allDone) openSummary() }) { sessions.nextOfTimer(it) }
+    fun toggleClock() = apply(keepFields = true) { sessions.toggleTimer(it) }
+    /** "Cancelar": nothing is logged and the set shows its target again. */
+    fun cancelClock() = apply { sessions.cancelTimer(it) }
+
+    private var cued: String? = null
+
+    /** The sound of the last 3 s of a countdown, the vibration at zero, and both at the target of a stopwatch. */
+    private fun signal(cue: TimerCue?) {
+        if (cue != null && cue.id != cued) {
+            if (cue.kind != TimerCue.Kind.Zero) sessions.alerts.countdown()
+            if (cue.kind != TimerCue.Kind.Ending) sessions.alerts.restFinished()
+        }
+        cued = cue?.id
     }
 
     fun addSet() {
@@ -398,24 +488,26 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
     fun openSet(exercise: Int, set: Int) {
         val s = ui?.session ?: return
         val v = s.exercises[exercise].sets[set]
-        edit { it.copy(overlay = SessionOverlay.EditSet(exercise, set, v.loadKg?.let(::plain) ?: "", (v.reps ?: v.durationSeconds)?.toString() ?: "")) }
+        edit { it.copy(overlay = SessionOverlay.EditSet(exercise, set, v.loadKg?.let(::plain) ?: "", shownCount(s.exercises[exercise], v))) }
     }
 
     fun editSetFields(load: String, reps: String) = edit { u ->
         val o = u.overlay as? SessionOverlay.EditSet ?: return@edit u
-        u.copy(overlay = o.copy(load = load.filter { c -> c.isDigit() || c == ',' || c == '.' }.take(6), reps = reps.filter(Char::isDigit).take(4)))
+        u.copy(overlay = o.copy(load = load.filter { c -> c.isDigit() || c == ',' || c == '.' }.take(6), reps = typedCount(u.session.exercises[o.exercise], reps)))
     }
 
     /** Saves the correction of a logged set (volume and records recalculated). */
     fun saveSet() {
         val u = ui ?: return
         val o = u.overlay as? SessionOverlay.EditSet ?: return
-        if (!accepted(u.session.exercises[o.exercise], o.load, o.reps)) return
+        val e = u.session.exercises[o.exercise]
+        if (refusesTime(e, o.reps) || !accepted(e, o.load, o.reps)) return
+        val reps = countOf(e, o.reps)
         apply { s ->
             val set = s.exercises[o.exercise].sets[o.set]
             val load = parse(o.load, kept = set.loadKg)
-            if (set.done) sessions.correct(s, o.exercise, o.set, o.reps.toIntOrNull(), load)
-            else sessions.edit(s, o.exercise, o.set, o.reps.toIntOrNull(), load)
+            if (set.done) sessions.correct(s, o.exercise, o.set, reps, load)
+            else sessions.edit(s, o.exercise, o.set, reps, load)
         }
     }
 
@@ -467,6 +559,14 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
         // A paused rest makes no sound and gives no notice (RN-SAU-EXECUCAO-014).
         val rest = u.session.rest?.takeIf { it.paused == null }
         val now = sessions.clock.instant()
+        val timer = u.session.timer
+        signal(timer?.let { SetTimers.cue(it, now) })
+        // Out of the app the notification logs it, and says so.
+        if (inFront && timer != null && SetTimers.read(timer, now).finished != null) {
+            // Zero: the set is logged by itself and the rest starts (C02); after the last set, the summary.
+            val done = TimeUp(timer.set + 1, u.session.exercises[timer.exercise].item.name)
+            return apply(overlay = u.overlay, then = { edit { x -> x.copy(timeUp = done) }; if (it.allDone) openSummary() }) { sessions.tick(it) }
+        }
         if (rest != null && rest.remainingSeconds(now) in 1..3 && countdownFor != rest.endsAt) {
             countdownFor = rest.endsAt
             sessions.alerts.countdown()
@@ -486,11 +586,14 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
     /** Outside the screen only the rest needs the count: the clock of the workout is read when the person comes back. */
     private val ticking: Boolean get() = ui?.let { !it.preview && !it.session.paused && (inFront || it.session.rest != null) } == true
 
+    /** Often enough for the digits of a set's clock to follow the time closely. */
+    private val tickMs: Long get() = if (ui?.session?.timer?.let { it.paused == null } == true) CLOCK_TICK_MS else TICK_MS
+
     private fun syncTicker() {
         if (tickerEnabled && ticking && ticker?.isActive != true) {
             ticker = viewModelScope.launch {
                 while (isActive && ticking) {
-                    delay(TICK_MS)
+                    delay(tickMs)
                     if (ticking) tick()
                 }
             }
@@ -610,6 +713,7 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
 
     companion object {
         const val TICK_MS = 1000L
+        const val CLOCK_TICK_MS = 250L
 
         /**
          * A load typed in the unit of whoever uses the app, kept in kg with two decimals (RF-SAU-EXECUCAO-002 C11,
@@ -623,14 +727,24 @@ class WorkoutSessionViewModel @Inject constructor(private val sessions: SessionU
          */
         fun parse(text: String, kept: Double?): Double? = if (kept != null && text == plain(kept)) kept else parse(text)
 
-        /** The longest time of a set: 6 h (RN-SAU-EXECUCAO-017). */
-        const val MAX_SET_SECONDS = 21_600
+        /**
+         * The number of a set as its field shows it: repetitions, or the time as RN-SAU-EXECUCAO-017 writes it.
+         */
+        fun shownCount(e: SessionExercise, set: SessionSet): String =
+            if (e.isTime(set)) set.durationSeconds?.let(::fieldTime).orEmpty() else set.reps?.toString().orEmpty()
+
+        /** What the field takes: digits, and in a time the colon and the unit. */
+        fun typedCount(e: SessionExercise?, text: String, time: Boolean = e?.timed == true): String =
+            if (time) text.filter { it.isDigit() || it in ": s" }.take(8) else text.filter(Char::isDigit).take(4)
+
+        /** The number typed: the seconds of a time ("45", "1:30"), or the repetitions. */
+        fun countOf(e: SessionExercise, text: String, time: Boolean = e.timed): Int? = if (time) SetTimers.parse(text) else text.toIntOrNull()
 
         /** What the service takes in a set (FinishWorkoutSession): outside it, saving would refuse the whole workout. */
-        fun accepted(e: SessionExercise, load: String, reps: String): Boolean {
-            val count = reps.toIntOrNull()
+        fun accepted(e: SessionExercise, load: String, reps: String, time: Boolean = e.timed): Boolean {
+            val count = countOf(e, reps, time)
             val kg = if (e.weighted) parse(load) else null
-            return (count == null || count in (if (e.timed) 1..MAX_SET_SECONDS else 1..200)) && (kg == null || kg in 0.0..999.0)
+            return (count == null || time || count in 1..200) && (kg == null || kg in 0.0..999.0)
         }
 
         /** 14, 12.5, or 135 for 61,23 kg in lb (the field text; the screen shows it in the app locale). */

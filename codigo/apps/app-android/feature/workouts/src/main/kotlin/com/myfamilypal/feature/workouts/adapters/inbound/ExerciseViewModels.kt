@@ -18,6 +18,7 @@ import com.myfamilypal.feature.workouts.domain.ExerciseQuery
 import com.myfamilypal.feature.workouts.domain.ExerciseSearch
 import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.Muscles
+import com.myfamilypal.feature.workouts.domain.TimerMode
 import com.myfamilypal.feature.workouts.domain.Workout
 import com.myfamilypal.feature.workouts.domain.WorkoutExercise
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -307,6 +308,8 @@ data class ExerciseForm(
     val primaries: List<String> = emptyList(),
     val equipment: String = Equipment.OTHER,
     val logType: LogType = LogType.WeightReps,
+    /** How the time counts; only for [LogType.Duration]. */
+    val timerMode: TimerMode? = null,
     val secondary: List<String> = emptyList(),
     val allMuscles: Boolean = false,
     val editingId: String? = null,
@@ -354,11 +357,11 @@ class ExerciseCreateViewModel @Inject constructor(private val exercises: Exercis
                 source == null -> base.copy(suggested = frequent.take(SUGGESTED))
                 source.origin == ExerciseOrigin.Family -> base.copy(
                     name = source.name, primaries = source.primaryMuscles.take(ExerciseSearch.PRIMARY_MAX), secondary = source.secondaryMuscles, equipment = source.equipment,
-                    logType = source.logType, editingId = source.id, suggested = (source.primaryMuscles + frequent).distinct().take(SUGGESTED),
+                    logType = source.logType, timerMode = source.timer, editingId = source.id, suggested = (source.primaryMuscles + frequent).distinct().take(SUGGESTED),
                 )
                 else -> exercises.duplicateDraft(source).let { d ->
                     base.copy(name = d.name, primaries = d.primaryMuscles.take(ExerciseSearch.PRIMARY_MAX), secondary = d.primaryMuscles.drop(ExerciseSearch.PRIMARY_MAX) + d.secondaryMuscles, equipment = d.equipment,
-                        logType = d.logType, duplicatedFrom = source.id, suggested = (d.primaryMuscles + frequent).distinct().take(SUGGESTED))
+                        logType = d.logType, timerMode = TimerMode.of(d.logType, d.timerMode), duplicatedFrom = source.id, suggested = (d.primaryMuscles + frequent).distinct().take(SUGGESTED))
                 }
             }
         }
@@ -375,12 +378,13 @@ class ExerciseCreateViewModel @Inject constructor(private val exercises: Exercis
     }
     fun showAllMuscles() = _state.update { it.copy(allMuscles = true) }
     fun setEquipment(id: String) = _state.update { it.copy(equipment = id) }
-    fun setLogType(t: LogType) = _state.update { it.copy(logType = t) }
+    /** "Como registrar"; an exercise by time says how the clock counts (RF-SAU-EXERCICIO-003 C05). */
+    fun setLogType(t: LogType, mode: TimerMode? = null) = _state.update { it.copy(logType = t, timerMode = TimerMode.of(t, mode)) }
 
     /** "Salvar e adicionar": creates (or saves) the family exercise; the library that opened the form picks it. */
     fun save() {
         val f = _state.value
-        val draft = ExerciseDraft(f.name, f.primaries, f.secondary.filter { it !in f.primaries }, f.equipment, f.logType, f.duplicatedFrom)
+        val draft = ExerciseDraft(f.name, f.primaries, f.secondary.filter { it !in f.primaries }, f.equipment, f.logType, f.duplicatedFrom, f.timerMode)
         if (!ExerciseSearch.validate(draft)) { _state.update { it.copy(invalid = true) }; return }
         viewModelScope.launch {
             _state.update { it.copy(busy = true) }
