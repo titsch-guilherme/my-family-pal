@@ -78,7 +78,7 @@ function protoSetup(proto: string | null) {
 /** /measurements/assessment — a new body assessment. */
 export function AssessmentPage() {
   const household = useHousehold();
-  const [paramMember] = useMemberParam(household.data);
+  const [paramMember, familyRead] = useMemberParam(household);
   const proto = useProtoState();
   const member = proto === 'dependente' && household.data ? (household.data.members.find((m) => m.kind === 'dependent') ?? paramMember) : paramMember;
   const uc = useGoalsUseCases();
@@ -132,7 +132,7 @@ export function AssessmentPage() {
     setAllMeasures(kept.allMeasures);
   });
 
-  if (!household.data || !member) return <LoadState of={[household]} />;
+  if (!household.data || !member) return <LoadState of={[familyRead]} />;
   const hh: Household = household.data;
   const forMember = memberQuery(hh, member);
   const dependent = member.kind === 'dependent';
@@ -385,7 +385,7 @@ export function AssessmentResultPage() {
   useUnitsChoice();
   const { assessmentId } = useParams();
   const household = useHousehold();
-  const [member] = useMemberParam(household.data);
+  const [member, familyRead] = useMemberParam(household);
   const proto = useProtoState();
   const history = useHistory(member ? { memberId: member.memberId } : null);
   const goals = useGoals(member?.memberId, 'active');
@@ -394,7 +394,7 @@ export function AssessmentResultPage() {
   const remove = useCommand(uc.deleteBodyAssessment);
   const [deleting, setDeleting] = useState(proto === 'excluir');
   const hh = household.data;
-  if (!hh || !member || !history.data) return <LoadState of={[household, history]} />;
+  if (!hh || !member || !history.data) return <LoadState of={[familyRead, history]} />;
   const entries = history.data.items.filter((e) => e.assessmentId === assessmentId);
   const forMember = memberQuery(hh, member);
   const measuresHref = `${routes.measurements.root()}${forMember}`;
