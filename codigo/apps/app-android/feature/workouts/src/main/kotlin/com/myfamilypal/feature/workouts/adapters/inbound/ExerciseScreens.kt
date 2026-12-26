@@ -161,7 +161,6 @@ fun ExerciseLibraryRoute(route: MfpRoute.ExerciseLibrary, viewModel: ExerciseLib
     val swap = ui?.mode == LibraryMode.Swap
     val title = stringResource(if (swap) R.string.exercises_swap_title else R.string.exercises_title)
     val overline = if (swap && ui?.swapping != null && ui.workout != null) stringResource(R.string.health_join_dot, ui.swapping.name, ui.workout.name) else ui?.newName ?: stringResource(R.string.health_overline_workouts)
-    val snackbar = remember { SnackbarHostState() }
     val failure = ui?.failure?.let { stringResource(if (it == SaveFailure.Place) R.string.workouts_place_refused else R.string.workouts_save_failed) }
     LaunchedEffect(failure) { if (failure != null) snackbar.showSnackbar(MfpSnackbarVisuals(failure)) }
     HealthFrame(
