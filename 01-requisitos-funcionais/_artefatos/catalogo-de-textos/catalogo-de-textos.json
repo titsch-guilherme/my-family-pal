@@ -367,7 +367,7 @@
       ]
     },
     "shopping": {
-      "descricao": "Lista de compras da família: itens a comprar, comprados, adicionar, editar, mover e limpar. Só no web por enquanto: Android e iPhone entram no PR de cada plataforma.",
+      "descricao": "Lista de compras da família: itens a comprar, comprados, adicionar, editar, mover e limpar.",
       "capacidades": [
         "CAP-ALI-COMPRAS"
       ],
@@ -608,6 +608,13 @@
         "backoffice/FichaFamilia"
       ]
     },
+    "opsTimeline": {
+      "descricao": "Backoffice: linha do tempo da conta e da família.",
+      "telas": [
+        "backoffice/FichaUsuario",
+        "backoffice/FichaFamilia"
+      ]
+    },
     "opsCatalog": {
       "descricao": "Backoffice: catálogo base e sugestões.",
       "telas": [
@@ -636,6 +643,12 @@
       "descricao": "Backoffice: operadores e clientes.",
       "telas": [
         "backoffice/Operadores"
+      ]
+    },
+    "opsAccount": {
+      "descricao": "Backoffice: conta do próprio operador e clientes conectados.",
+      "telas": [
+        "backoffice/MinhaConta"
       ]
     },
     "onboarding": {
@@ -826,6 +839,7 @@
         "web:goals",
         "ios:foods",
         "ios:menu",
+        "web:assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -1342,9 +1356,15 @@
       ],
       "destinos": [
         "web:shell",
+        "android:foods",
+        "android:menu",
+        "android:recipes",
         "web:foods",
         "web:menu",
-        "web:recipes"
+        "web:recipes",
+        "ios:foods",
+        "ios:menu",
+        "ios:recipes"
       ],
       "nota": "module é o nome do módulo (nav.*)."
     },
@@ -2587,10 +2607,12 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ],
       "chaves": {
-        "web:family": "share.title"
+        "web:family": "share.title",
+        "web:assistant": "share.title"
       }
     },
     "share.message": {
@@ -2612,7 +2634,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "share.body": {
@@ -2623,28 +2646,32 @@
         "days:number"
       ],
       "destinos": [
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "share.linkLabel": {
       "en-US": "Invite link",
       "pt-BR": "Link do convite",
       "destinos": [
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "share.copy": {
       "en-US": "Copy link",
       "pt-BR": "Copiar link",
       "destinos": [
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "share.copied": {
       "en-US": "Link copied",
       "pt-BR": "Link copiado",
       "destinos": [
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "share.copiedSnack": {
@@ -2654,21 +2681,24 @@
         "name"
       ],
       "destinos": [
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "share.copyFailed": {
       "en-US": "Couldn't copy. Select the link and copy it by hand.",
       "pt-BR": "Não foi possível copiar. Selecione o link e copie manualmente.",
       "destinos": [
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "share.linkTitle": {
       "en-US": "Share link invite",
       "pt-BR": "Compartilhar convite de vínculo",
       "destinos": [
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "share.previewTitle": {
@@ -4164,7 +4194,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:assistant"
       ]
     },
     "dependent.cancelLinkBody": {
@@ -6223,6 +6254,8 @@
         "meal"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -6749,6 +6782,26 @@
         "web:foods"
       ]
     },
+    "foods.sourceOff": {
+      "en-US": "Source: Open Food Facts (ODbL).",
+      "pt-BR": "Fonte: Open Food Facts (ODbL).",
+      "nota": "O nome Open Food Facts não se traduz (RF-ALI-ALIMENTO-020).",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.sourceOffVerified": {
+      "en-US": "Source: Open Food Facts (ODbL), reviewed by our team.",
+      "pt-BR": "Fonte: Open Food Facts (ODbL), conferido pela equipe.",
+      "nota": "O nome Open Food Facts não se traduz (RF-ALI-ALIMENTO-020).",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
     "foods.sourceBase": {
       "en-US": "Source: USDA FoodData Central (public domain).",
       "pt-BR": "Fonte: USDA FoodData Central (domínio público).",
@@ -7179,17 +7232,21 @@
         "meal"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ],
-      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
     },
     "diary.logAll": {
       "en-US": "Log all",
       "pt-BR": "Registrar tudo",
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ],
-      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
     },
     "diary.fromMenuItem": {
       "en-US": "From the menu · {kcal} kcal",
@@ -7198,9 +7255,11 @@
         "kcal"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ],
-      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
     },
     "diary.insteadOf": {
       "en-US": "Instead of {name} · {kcal} kcal",
@@ -7210,25 +7269,31 @@
         "kcal"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ],
-      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
     },
     "diary.servingsInvalid": {
       "en-US": "Enter 0.25 to 3 servings, in steps of 0.25.",
       "pt-BR": "Informe de 0,25 a 3 porções, de 0,25 em 0,25.",
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ],
-      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
     },
     "diary.swap": {
       "en-US": "Swap",
       "pt-BR": "Trocar",
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ],
-      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
     },
     "diary.swapFor": {
       "en-US": "Swap {name}",
@@ -7237,17 +7302,21 @@
         "name"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ],
-      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
     },
     "diary.swapSuggested": {
       "en-US": "Suggested quantity to keep the calories. You can change it.",
       "pt-BR": "Quantidade sugerida para manter as calorias. Você pode mudar.",
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ],
-      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Folha \"Registrar <refeição>\" do Diário (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007 e -020; protótipo Diario, estados registrarPlanejado e trocarItem). O iPhone entra no PR dele."
     },
     "diary.atePlanned": {
       "en-US": "I ate what was planned",
@@ -7359,6 +7428,8 @@
         "count"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -7369,6 +7440,8 @@
         "nutrients"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -7380,6 +7453,8 @@
         "nutrients"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -7753,6 +7828,8 @@
         "goal"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ],
       "nota": "Calcular meta com o objetivo de peso ativo (RF-ALI-MACRO-010 C03, DIV-232): mostra o alvo que veio da saúde; goal como em goals.defaultNameReach."
@@ -7805,6 +7882,88 @@
         "ios:foods",
         "web:foods"
       ]
+    },
+    "targets.dailyFoods": {
+      "en-US": "Daily foods",
+      "pt-BR": "Alimentos do dia a dia",
+      "destinos": [
+        "android:foods",
+        "web:foods"
+      ],
+      "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "targets.dailyFoodsOne": {
+      "en-US": "1 food · {kcal} kcal per day",
+      "pt-BR": "1 alimento · {kcal} kcal por dia",
+      "parametros": [
+        "kcal"
+      ],
+      "destinos": [
+        "android:foods",
+        "web:foods"
+      ],
+      "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "targets.dailyFoodsCount": {
+      "en-US": "{count} foods · {kcal} kcal per day",
+      "pt-BR": "{count} alimentos · {kcal} kcal por dia",
+      "parametros": [
+        "count",
+        "kcal"
+      ],
+      "destinos": [
+        "android:foods",
+        "web:foods"
+      ],
+      "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "targets.dailyFoodsNote": {
+      "en-US": "What you eat every day outside the menu's meals. The menu takes these calories off your target.",
+      "pt-BR": "O que você come todo dia fora das refeições do cardápio. O cardápio desconta essas calorias da sua meta.",
+      "destinos": [
+        "android:foods",
+        "web:foods"
+      ],
+      "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "targets.dailyFoodsNoteOf": {
+      "en-US": "What {name} eats every day outside the menu's meals. The menu takes these calories off the target.",
+      "pt-BR": "O que {name} come todo dia fora das refeições do cardápio. O cardápio desconta essas calorias da meta.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:foods",
+        "web:foods"
+      ],
+      "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "targets.compositeFood": {
+      "en-US": "composite food",
+      "pt-BR": "alimento composto",
+      "destinos": [
+        "android:foods",
+        "web:foods"
+      ],
+      "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "targets.errorTooManyDailyFoods": {
+      "en-US": "The list takes up to 20 foods.",
+      "pt-BR": "A lista aceita até 20 alimentos.",
+      "destinos": [
+        "android:foods",
+        "web:foods"
+      ],
+      "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
+    },
+    "targets.errorTargetsRequired": {
+      "en-US": "Set the target before adding daily foods.",
+      "pt-BR": "Defina a meta antes de adicionar alimentos do dia a dia.",
+      "destinos": [
+        "android:foods",
+        "web:foods"
+      ],
+      "nota": "Alimentos do dia a dia (RF-ALI-MACRO-013, RN-ALI-MACRO-017; protótipo MetaNutricional, estados ver e diaADia). Android e iPhone entram no PR de cada plataforma."
     },
     "targets.history": {
       "en-US": "Change history",
@@ -8445,7 +8604,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ]
     },
     "recipes.instructions": {
@@ -8520,8 +8680,10 @@
       "en-US": "Makes (servings)",
       "pt-BR": "Rende (porções)",
       "destinos": [
+        "android:foods",
         "android:recipes",
         "ios:recipes",
+        "web:foods",
         "web:recipes"
       ]
     },
@@ -8541,7 +8703,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ]
     },
     "recipes.calculated": {
@@ -8578,7 +8741,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ]
     },
     "recipes.editTitle": {
@@ -8680,6 +8844,24 @@
         "ios:menu",
         "web:menu"
       ]
+    },
+    "menu.targetMet": {
+      "en-US": "Target met",
+      "pt-BR": "Meta atendida",
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ],
+      "nota": "RN-ALI-CARDAPIO-005 (rodada r28 do módulo 02, DEC-1954)."
+    },
+    "menu.macroMet": {
+      "en-US": "Met",
+      "pt-BR": "Atendido",
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ],
+      "nota": "RN-ALI-CARDAPIO-005 (rodada r28 do módulo 02, DEC-1954)."
     },
     "menu.memberCoverage": {
       "en-US": "{name}: {percent}% of target",
@@ -9130,9 +9312,14 @@
       "en-US": "oz",
       "pt-BR": "oz",
       "destinos": [
+        "android:foods",
+        "android:menu",
+        "android:recipes",
         "web:foods",
         "web:recipes",
-        "web:menu"
+        "web:menu",
+        "ios:foods",
+        "ios:menu"
       ],
       "nota": "Onças: quantidade de alimento sólido no sistema dos EUA (RN-ALI-ALIMENTO-011, RN-IDF-MEMBRO-019)."
     },
@@ -9140,9 +9327,14 @@
       "en-US": "fl oz",
       "pt-BR": "fl oz",
       "destinos": [
+        "android:foods",
+        "android:menu",
+        "android:recipes",
         "web:foods",
         "web:recipes",
-        "web:menu"
+        "web:menu",
+        "ios:foods",
+        "ios:menu"
       ],
       "nota": "Onças fluidas: quantidade de líquido no sistema dos EUA (RN-ALI-ALIMENTO-011, RN-IDF-MEMBRO-019)."
     },
@@ -9150,9 +9342,13 @@
       "en-US": "ounces",
       "pt-BR": "onças",
       "destinos": [
+        "android:foods",
+        "android:menu",
+        "android:recipes",
         "web:foods",
         "web:recipes",
-        "web:menu"
+        "web:menu",
+        "ios:foods"
       ],
       "nota": "Nome da medida universal de massa no sistema dos EUA, na lista de medidas (no métrico, gramas)."
     },
@@ -9160,9 +9356,13 @@
       "en-US": "fluid ounces",
       "pt-BR": "onças fluidas",
       "destinos": [
+        "android:foods",
+        "android:menu",
+        "android:recipes",
         "web:foods",
         "web:recipes",
-        "web:menu"
+        "web:menu",
+        "ios:foods"
       ],
       "nota": "Nome da medida universal de volume no sistema dos EUA, na lista de medidas (no métrico, mililitros)."
     },
@@ -9411,6 +9611,7 @@
       "en-US": "By ingredients",
       "pt-BR": "Pelos ingredientes",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9422,9 +9623,24 @@
         "amount"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
+    },
+    "foods.compositeServingsHelp": {
+      "en-US": "Each serving is the sum of the ingredients ({total}) divided by {count}: {amount}.",
+      "pt-BR": "Cada porção é a soma dos ingredientes ({total}) dividida por {count}: {amount}.",
+      "parametros": [
+        "total",
+        "count",
+        "amount"
+      ],
+      "destinos": [
+        "android:foods",
+        "web:foods"
+      ],
+      "nota": "Porções do alimento composto (RF-ALI-ALIMENTO-021, RN-ALI-ALIMENTO-023; protótipo Alimentos, estados criarCompostoPorcoes e criarCompostoErro, rodada r30). Android e iPhone entram no PR de cada plataforma."
     },
     "foods.compositeServing": {
       "en-US": "{serving} ({amount})",
@@ -9434,6 +9650,7 @@
         "amount"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9447,6 +9664,7 @@
         "fat"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9458,6 +9676,7 @@
         "name"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9466,6 +9685,7 @@
       "en-US": "This food is already one of the ingredients.",
       "pt-BR": "Este alimento já está nos ingredientes.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9474,6 +9694,7 @@
       "en-US": "Enter the serving name.",
       "pt-BR": "Informe o nome da porção.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9482,6 +9703,7 @@
       "en-US": "The ingredients can add up to at most 5 kg.",
       "pt-BR": "Os ingredientes podem somar no máximo 5 kg.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9490,6 +9712,7 @@
       "en-US": "A food cannot be made of itself.",
       "pt-BR": "Um alimento não pode ser feito dele mesmo.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9498,6 +9721,7 @@
       "en-US": "The values and allergens of this food come from its ingredients.",
       "pt-BR": "Os valores e os alérgenos deste alimento vêm dos ingredientes dele.",
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9509,6 +9733,7 @@
         "names"
       ],
       "destinos": [
+        "android:foods",
         "web:foods"
       ],
       "nota": "Alimento composto (RF-ALI-ALIMENTO-018, RN-ALI-ALIMENTO-020; protótipo Alimentos, estado criarComposto). Android e iPhone entram no PR de cada plataforma."
@@ -9602,6 +9827,7 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
+        "web:admin-users-families",
         "web:tasks"
       ],
       "nota": "Catálogo de alimentos (módulo 02), mensagens de erro e paginação da lista (code review do PR 67, DEC-071)."
@@ -10237,8 +10463,10 @@
       "en-US": "Enter 1 to 50 servings.",
       "pt-BR": "Informe de 1 a 50 porções.",
       "destinos": [
+        "android:foods",
         "android:recipes",
         "ios:recipes",
+        "web:foods",
         "web:recipes"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
@@ -10284,7 +10512,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -10310,7 +10539,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -10321,7 +10551,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -10365,7 +10596,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -14462,6 +14694,29 @@
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
+    "menu.targetChangedTitle": {
+      "en-US": "{name}'s target changed",
+      "pt-BR": "A meta de {name} mudou",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "RF-ALI-MACRO-004 C02 (rodada r27 do módulo 02)."
+    },
+    "menu.targetChangedBody": {
+      "en-US": "The servings in this draft use the previous target. Generate the menu again to use the new one.",
+      "pt-BR": "As porções deste rascunho usam a meta anterior. Gere o cardápio de novo para usar a nova.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "RF-ALI-MACRO-004 C02 (rodada r27 do módulo 02)."
+    },
     "menu.targetNotMetTitle": {
       "en-US": "{name}'s {macro} target not met",
       "pt-BR": "Meta de {macro} de {name} não atendida",
@@ -15169,9 +15424,11 @@
       "en-US": "Close warning",
       "pt-BR": "Fechar aviso",
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). O iPhone entra no PR dele."
     },
     "menu.moreWarnings": {
       "en-US": "{count} more warnings",
@@ -15180,25 +15437,31 @@
         "count"
       ],
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). O iPhone entra no PR dele."
     },
     "menu.oneMoreWarning": {
       "en-US": "1 more warning",
       "pt-BR": "Mais 1 aviso",
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). O iPhone entra no PR dele."
     },
     "menu.fewerWarnings": {
       "en-US": "Show less",
       "pt-BR": "Mostrar menos",
       "destinos": [
+        "android:menu",
+        "ios:menu",
         "web:menu"
       ],
-      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). Android e iPhone entram no PR de cada plataforma."
+      "nota": "Avisos do cardápio que se fecham e se empilham (RF-ALI-CARDAPIO-009, RN-ALI-CARDAPIO-015, componente BannerStack). O iPhone entra no PR dele."
     },
     "menu.servingChip": {
       "en-US": "{name}, {count} {unit}",
@@ -15228,46 +15491,151 @@
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
+    "menu.flexibleIngredients": {
+      "en-US": "Flexible ingredients",
+      "pt-BR": "Ingredientes flexíveis",
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.flexibleHint": {
+      "en-US": "In {unit}, adjusted to each person's target. Changing them here recalculates the day's coverage.",
+      "pt-BR": "Em {unit}, ajustados à meta de cada um. Mudar aqui recalcula a cobertura do dia.",
+      "parametros": [
+        "unit"
+      ],
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.flexibleInRecipe": {
+      "en-US": "In the recipe: {amount} per serving",
+      "pt-BR": "Na receita: {amount} por porção",
+      "parametros": [
+        "amount"
+      ],
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.flexibleTotal": {
+      "en-US": "Prepare {amount} in total",
+      "pt-BR": "Preparar {amount} no total",
+      "parametros": [
+        "amount"
+      ],
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.flexibleFor": {
+      "en-US": "{food} for {member}, in {unit}",
+      "pt-BR": "{food} para {member}, em {unit}",
+      "parametros": [
+        "food",
+        "member",
+        "unit"
+      ],
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.flexibleInvalid": {
+      "en-US": "Enter an amount, such as 60.",
+      "pt-BR": "Informe uma quantidade, como 60.",
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.ownAmounts": {
+      "en-US": "For you: {amounts}",
+      "pt-BR": "Para você: {amounts}",
+      "parametros": [
+        "amounts"
+      ],
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "menu.amountOfFood": {
+      "en-US": "{amount} of {food}",
+      "pt-BR": "{amount} de {food}",
+      "parametros": [
+        "amount",
+        "food"
+      ],
+      "destinos": [
+        "android:menu",
+        "web:menu"
+      ],
+      "nota": "Ingredientes flexíveis no cardápio (RF-ALI-CARDAPIO-014, RN-ALI-CARDAPIO-018; protótipo Cardapio, estados semanaFlexivel, refeicaoFlexivel e hojeFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
     "shopping.title": {
       "en-US": "Shopping list",
       "pt-BR": "Lista de compras",
       "destinos": [
-        "web:menu"
+        "android:menu",
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.viewList": {
       "en-US": "View list",
       "pt-BR": "Ver lista",
       "destinos": [
-        "web:menu"
+        "android:menu",
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.viewMenu": {
       "en-US": "View menu",
       "pt-BR": "Ver cardápio",
       "destinos": [
-        "web:menu"
+        "android:menu",
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.toBuy": {
       "en-US": "To buy",
       "pt-BR": "A comprar",
       "destinos": [
-        "web:menu"
+        "android:menu",
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.checked": {
       "en-US": "Bought",
       "pt-BR": "Comprados",
       "destinos": [
-        "web:menu"
+        "android:menu",
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.checkedOne": {
       "en-US": "1 bought",
       "pt-BR": "1 comprado",
       "destinos": [
-        "web:menu"
+        "android:menu",
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.checkedMany": {
@@ -15277,42 +15645,54 @@
         "count"
       ],
       "destinos": [
-        "web:menu"
+        "android:menu",
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.add": {
       "en-US": "Add item",
       "pt-BR": "Adicionar item",
       "destinos": [
-        "web:menu"
+        "android:menu",
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.newItem": {
       "en-US": "New item",
       "pt-BR": "Novo item",
       "destinos": [
-        "web:menu"
+        "android:menu",
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.newItemPlaceholder": {
       "en-US": "Write an item",
       "pt-BR": "Escreva um item",
       "destinos": [
-        "web:menu"
+        "android:menu",
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.item": {
       "en-US": "Item",
       "pt-BR": "Item",
       "destinos": [
-        "web:menu"
+        "android:menu",
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.remove": {
       "en-US": "Remove",
       "pt-BR": "Remover",
       "destinos": [
-        "web:menu"
+        "android:menu",
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.removed": {
@@ -15322,22 +15702,28 @@
         "name"
       ],
       "destinos": [
-        "web:menu"
+        "android:menu",
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.clear": {
       "en-US": "Clear bought",
       "pt-BR": "Limpar comprados",
       "destinos": [
+        "android:menu",
         "web:menu",
-        "web:assistant"
+        "web:assistant",
+        "ios:menu"
       ]
     },
     "shopping.clearedOne": {
       "en-US": "1 bought item deleted.",
       "pt-BR": "1 comprado apagado.",
       "destinos": [
-        "web:menu"
+        "android:menu",
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.clearedMany": {
@@ -15347,7 +15733,9 @@
         "count"
       ],
       "destinos": [
-        "web:menu"
+        "android:menu",
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.move": {
@@ -15357,42 +15745,54 @@
         "name"
       ],
       "destinos": [
-        "web:menu"
+        "android:menu",
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.moveUp": {
       "en-US": "Move up",
       "pt-BR": "Mover para cima",
       "destinos": [
-        "web:menu"
+        "android:menu",
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.moveDown": {
       "en-US": "Move down",
       "pt-BR": "Mover para baixo",
       "destinos": [
-        "web:menu"
+        "android:menu",
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.emptyTitle": {
       "en-US": "Nothing to buy",
       "pt-BR": "Nada para comprar",
       "destinos": [
-        "web:menu"
+        "android:menu",
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.emptyBody": {
       "en-US": "Approve the week's menu and the ingredients show up here, or write an item.",
       "pt-BR": "Aprove o cardápio da semana e os ingredientes aparecem aqui, ou escreva um item.",
       "destinos": [
-        "web:menu"
+        "android:menu",
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.full": {
       "en-US": "The list has reached 300 items. Check or remove one to add another.",
       "pt-BR": "A lista chegou a 300 itens. Marque ou remova algum para adicionar outro.",
       "destinos": [
-        "web:menu"
+        "android:menu",
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.offline": {
@@ -15402,21 +15802,27 @@
         "time"
       ],
       "destinos": [
-        "web:menu"
+        "android:menu",
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.loading": {
       "en-US": "Loading",
       "pt-BR": "Carregando",
       "destinos": [
-        "web:menu"
+        "android:menu",
+        "web:menu",
+        "ios:menu"
       ]
     },
     "shopping.gone": {
       "en-US": "This item is no longer on the list.",
       "pt-BR": "Este item já saiu da lista.",
       "destinos": [
-        "web:menu"
+        "android:menu",
+        "web:menu",
+        "ios:menu"
       ]
     },
     "recipes.inMenuEditNote": {
@@ -15431,6 +15837,126 @@
         "web:recipes"
       ],
       "nota": "Receitas da família (módulo 02), RF-ALI-RECEITA-004 C02 e RN-ALI-RECEITA-006 (DEC-105)."
+    },
+    "recipes.fromApp": {
+      "pt-BR": "Do app",
+      "en-US": "From the app",
+      "destinos": [
+        "android:recipes",
+        "web:recipes",
+        "ios:recipes"
+      ],
+      "nota": "RF-ALI-RECEITA-010, tela Receitas: filtro das receitas do app."
+    },
+    "recipes.fromAppNote": {
+      "pt-BR": "Receitas prontas do app. Adicione à família para usar no cardápio e editar.",
+      "en-US": "Ready-made recipes from the app. Add them to the family to use them in the menu and edit them.",
+      "destinos": [
+        "android:recipes",
+        "web:recipes",
+        "ios:recipes"
+      ],
+      "nota": "RF-ALI-RECEITA-010, tela Receitas: estado catalogoBase."
+    },
+    "recipes.fromAppRecipeNote": {
+      "pt-BR": "Receita do app. Adicione à família para usar no cardápio e mudar os ingredientes.",
+      "en-US": "A recipe from the app. Add it to the family to use it in the menu and change the ingredients.",
+      "destinos": [
+        "android:recipes",
+        "web:recipes",
+        "ios:recipes"
+      ],
+      "nota": "RF-ALI-RECEITA-010, tela Receitas: estado detalheBase."
+    },
+    "recipes.inFamily": {
+      "pt-BR": "Na família",
+      "en-US": "In the family",
+      "destinos": [
+        "android:recipes",
+        "web:recipes",
+        "ios:recipes"
+      ],
+      "nota": "RF-ALI-RECEITA-010, tela Receitas: selo da receita do app que a família já adicionou."
+    },
+    "recipes.addToFamily": {
+      "pt-BR": "Adicionar à família",
+      "en-US": "Add to family",
+      "destinos": [
+        "android:recipes",
+        "web:recipes",
+        "ios:recipes"
+      ],
+      "nota": "RF-ALI-RECEITA-010, tela Receitas: botão do estado detalheBase."
+    },
+    "recipes.viewInFamily": {
+      "pt-BR": "Ver na família",
+      "en-US": "View in family",
+      "destinos": [
+        "android:recipes",
+        "web:recipes",
+        "ios:recipes"
+      ],
+      "nota": "RF-ALI-RECEITA-010, tela Receitas: botão da receita do app que a família já adicionou (RN-ALI-RECEITA-012)."
+    },
+    "recipes.addedToFamily": {
+      "pt-BR": "Adicionada à família",
+      "en-US": "Added to the family",
+      "destinos": [
+        "android:recipes",
+        "web:recipes",
+        "ios:recipes"
+      ],
+      "nota": "RF-ALI-RECEITA-010, tela Receitas: aviso depois de adicionar."
+    },
+    "recipes.viewFromApp": {
+      "pt-BR": "Ver receitas do app",
+      "en-US": "See recipes from the app",
+      "destinos": [
+        "android:recipes",
+        "web:recipes",
+        "ios:recipes"
+      ],
+      "nota": "RF-ALI-RECEITA-010, tela Receitas: botão do estado vazio."
+    },
+    "recipes.flexibleQuantity": {
+      "en-US": "Flexible amount",
+      "pt-BR": "Quantidade flexível",
+      "destinos": [
+        "android:recipes",
+        "web:recipes",
+        "ios:recipes"
+      ],
+      "nota": "Ingrediente flexível (RF-ALI-RECEITA-012, RN-ALI-RECEITA-014; protótipo Receitas, estados ingrediente, ingredienteFlexivel e detalheFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "recipes.flexibleQuantityHint": {
+      "en-US": "The menu can increase or decrease this ingredient to reach each person's target. The others stay as in the recipe.",
+      "pt-BR": "O cardápio pode aumentar ou diminuir este ingrediente para chegar à meta de cada pessoa. Os outros ficam como na receita.",
+      "destinos": [
+        "android:recipes",
+        "web:recipes",
+        "ios:recipes"
+      ],
+      "nota": "Ingrediente flexível (RF-ALI-RECEITA-012, RN-ALI-RECEITA-014; protótipo Receitas, estados ingrediente, ingredienteFlexivel e detalheFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "recipes.flexible": {
+      "en-US": "Flexible",
+      "pt-BR": "Flexível",
+      "destinos": [
+        "android:recipes",
+        "web:recipes",
+        "ios:recipes"
+      ],
+      "nota": "Ingrediente flexível (RF-ALI-RECEITA-012, RN-ALI-RECEITA-014; protótipo Receitas, estados ingrediente, ingredienteFlexivel e detalheFlexivel). Android e iPhone entram no PR de cada plataforma."
+    },
+    "recipes.flexibleNote": {
+      "en-US": "The menu adjusts the flexible ones to each person's target. These are the recipe's amounts.",
+      "pt-BR": "O cardápio ajusta os flexíveis à meta de cada pessoa. Aqui estão as quantidades da receita.",
+      "destinos": [
+        "android:recipes",
+        "web:recipes",
+        "ios:recipes"
+      ],
+      "nota": "Ingrediente flexível (RF-ALI-RECEITA-012, RN-ALI-RECEITA-014; protótipo Receitas, estados ingrediente, ingredienteFlexivel e detalheFlexivel). Android e iPhone entram no PR de cada plataforma."
     },
     "common.delete": {
       "en-US": "Delete",
@@ -15539,6 +16065,7 @@
         "android:goals",
         "ios:goals",
         "web:goals",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ],
@@ -15851,20 +16378,7 @@
       "en-US": "kg",
       "pt-BR": "kg",
       "destinos": [
-        "android:workouts",
-        "ios:workouts",
-        "web:workouts",
-        "android:goals",
-        "ios:goals",
-        "web:goals",
-        "web:foods"
-      ],
-      "nota": "Unidade de massa no sistema métrico (ART-MEDIDAS)."
-    },
-    "health.unitLb": {
-      "en-US": "lb",
-      "pt-BR": "lb",
-      "destinos": [
+        "android:foods",
         "android:workouts",
         "ios:workouts",
         "web:workouts",
@@ -15872,6 +16386,23 @@
         "ios:goals",
         "web:goals",
         "web:foods",
+        "ios:foods"
+      ],
+      "nota": "Unidade de massa no sistema métrico (ART-MEDIDAS)."
+    },
+    "health.unitLb": {
+      "en-US": "lb",
+      "pt-BR": "lb",
+      "destinos": [
+        "android:foods",
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts",
+        "android:goals",
+        "ios:goals",
+        "web:goals",
+        "web:foods",
+        "ios:foods",
         "web:assistant"
       ],
       "nota": "Libras: carga e peso corporal em lb (RN-SAU-EXECUCAO-016, RN-SAU-PROGRESSO-012)."
@@ -18428,6 +18959,7 @@
       "en-US": "Log as done",
       "pt-BR": "Registrar como feito",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
@@ -18436,6 +18968,7 @@
       "en-US": "Without going through the session",
       "pt-BR": "Sem passar pela execução",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
@@ -18444,6 +18977,7 @@
       "en-US": "Log a finished workout",
       "pt-BR": "Registrar treino feito",
       "destinos": [
+        "android:workouts",
         "web:workouts",
         "web:assistant"
       ],
@@ -18456,6 +18990,7 @@
         "name"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
@@ -18469,6 +19004,7 @@
         "next"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`). done e next: workouts.dayN."
@@ -18477,6 +19013,7 @@
       "en-US": "Date",
       "pt-BR": "Data",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
@@ -18485,6 +19022,7 @@
       "en-US": "Time",
       "pt-BR": "Hora",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
@@ -18501,6 +19039,7 @@
       "en-US": "Enter a date from the last 30 days.",
       "pt-BR": "Informe uma data dos últimos 30 dias.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 C05: data digitada fora do limite."
@@ -18509,6 +19048,7 @@
       "en-US": "Enter a time up to now.",
       "pt-BR": "Informe uma hora até agora.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`). C05."
@@ -18517,6 +19057,7 @@
       "en-US": "The workout's estimate. Change it if it was different.",
       "pt-BR": "A estimada do treino. Ajuste se foi diferente.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
@@ -18528,6 +19069,7 @@
         "max:number"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
@@ -18536,6 +19078,7 @@
       "en-US": "Log",
       "pt-BR": "Registrar",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`)."
@@ -18544,6 +19087,7 @@
       "en-US": "Couldn't log the workout. Try again.",
       "pt-BR": "Não foi possível registrar o treino. Tente de novo.",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007: o serviço recusou ou não respondeu; a folha continua aberta."
@@ -18556,6 +19100,7 @@
         "when"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`). when: workouts.lastDoneToday, lastDoneYesterday ou lastDoneDaysAgo."
@@ -18569,6 +19114,7 @@
         "next"
       ],
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 (r31, TreinosPlano `registrarFeito`). next: workouts.dayN."
@@ -18577,6 +19123,7 @@
       "en-US": "Continue workout",
       "pt-BR": "Continuar treino",
       "destinos": [
+        "android:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-TREINO-007 C06: há uma sessão guiada aberta do treino."
@@ -20557,6 +21104,7 @@
       "en-US": "Today",
       "pt-BR": "Hoje",
       "destinos": [
+        "android:workouts",
         "android:goals",
         "ios:goals"
       ],
@@ -20566,6 +21114,7 @@
       "en-US": "Yesterday",
       "pt-BR": "Ontem",
       "destinos": [
+        "android:workouts",
         "android:goals",
         "ios:goals"
       ],
@@ -20622,10 +21171,12 @@
         "value"
       ],
       "destinos": [
+        "android:foods",
         "android:goals",
         "ios:goals",
         "web:foods",
-        "web:goals"
+        "web:goals",
+        "ios:foods"
       ],
       "nota": "Nome sugerido para objetivo de peso. Valor já formatado com a unidade de exibição (kg ou lb; cm ou in), a partir do valor em SI (ART-MEDIDAS, PQ-147)."
     },
@@ -21874,40 +22425,48 @@
       "en-US": "Sex for the formula",
       "pt-BR": "Sexo para a equação",
       "destinos": [
+        "android:foods",
         "android:goals",
         "ios:goals",
         "web:foods",
-        "web:goals"
+        "web:goals",
+        "ios:foods"
       ]
     },
     "assessment.male": {
       "en-US": "Male",
       "pt-BR": "Masculino",
       "destinos": [
+        "android:foods",
         "android:goals",
         "ios:goals",
         "web:foods",
-        "web:goals"
+        "web:goals",
+        "ios:foods"
       ]
     },
     "assessment.female": {
       "en-US": "Female",
       "pt-BR": "Feminino",
       "destinos": [
+        "android:foods",
         "android:goals",
         "ios:goals",
         "web:foods",
-        "web:goals"
+        "web:goals",
+        "ios:foods"
       ]
     },
     "assessment.birthDate": {
       "en-US": "Date of birth",
       "pt-BR": "Data de nascimento",
       "destinos": [
+        "android:foods",
         "android:goals",
         "ios:goals",
         "web:foods",
-        "web:goals"
+        "web:goals",
+        "ios:foods"
       ]
     },
     "assessment.errorUnder18": {
@@ -22141,6 +22700,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22151,6 +22711,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22161,6 +22722,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22171,6 +22733,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22184,6 +22747,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22197,6 +22761,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22207,6 +22772,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22217,6 +22783,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22227,6 +22794,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22237,6 +22805,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22247,6 +22816,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22257,6 +22827,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22267,6 +22838,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22277,6 +22849,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ],
@@ -22288,6 +22861,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22306,6 +22880,7 @@
       "pt-BR": "Só datas depois de hoje podem ser escolhidas.",
       "destinos": [
         "web:goals",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ]
@@ -22319,6 +22894,7 @@
       "destinos": [
         "web:goals",
         "web:workouts",
+        "web:admin-assistant",
         "web:tasks",
         "web:calendar"
       ],
@@ -22533,6 +23109,26 @@
         "ios:family",
         "web:family"
       ]
+    },
+    "about.offOpenCopyBody": {
+      "en-US": "The copy we use, with our adaptations, is open to download under the same license. It's a large file.",
+      "pt-BR": "A cópia que usamos, com as nossas adaptações, está aberta para baixar, sob a mesma licença. É um arquivo grande.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Segundo parágrafo do cartão do Open Food Facts (RN-IDF-SOBRE-009)."
+    },
+    "about.openDataLink": {
+      "en-US": "Download the data",
+      "pt-BR": "Baixar os dados",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Baixa o arquivo público da cópia aberta (RN-IDF-SOBRE-009)."
     },
     "about.offline": {
       "en-US": "No connection. This page opens when you're back online.",
@@ -23299,7 +23895,8 @@
       "en-US": "E-mail and password",
       "pt-BR": "E-mail e senha",
       "destinos": [
-        "android:account"
+        "android:account",
+        "web:admin-users-families"
       ],
       "nota": "Conta com senha no lugar de \"Conta Google\" (ADR-0071)."
     },
@@ -24104,6 +24701,8 @@
         "unit"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24111,6 +24710,8 @@
       "en-US": "Becomes a weight record in the health area.",
       "pt-BR": "Vira um registro de peso na área de saúde.",
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24121,6 +24722,8 @@
         "unit"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24128,6 +24731,8 @@
       "en-US": "Creates the weight goal in the health area.",
       "pt-BR": "Cria o objetivo de peso na área de saúde.",
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24140,6 +24745,8 @@
         "unit"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24147,6 +24754,8 @@
       "en-US": "Resting energy (kcal a day)",
       "pt-BR": "Gasto em repouso (kcal por dia)",
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24154,6 +24763,8 @@
       "en-US": "To calculate from the profile, the app needs height, sex and date of birth. What you enter here is kept in your health profile.",
       "pt-BR": "Para a conta pelo perfil, o app precisa de altura, sexo e data de nascimento. O que você informar aqui fica no seu perfil de saúde.",
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24161,6 +24772,8 @@
       "en-US": "Height (cm)",
       "pt-BR": "Altura (cm)",
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24168,6 +24781,8 @@
       "en-US": "Without this information, the calculation isn't done. You can still set the target by hand.",
       "pt-BR": "Sem esses dados, o cálculo não é feito. A meta manual continua disponível.",
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24181,6 +24796,8 @@
         "level"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24199,6 +24816,8 @@
         "unit"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24209,6 +24828,8 @@
         "floor"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24220,6 +24841,8 @@
         "unit"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24231,6 +24854,8 @@
         "unit"
       ],
       "destinos": [
+        "android:foods",
+        "ios:foods",
         "web:foods"
       ]
     },
@@ -24550,6 +25175,30 @@
         "web:admin-audit"
       ]
     },
+    "ops.openRecordTitle": {
+      "en-US": "Why open this record?",
+      "pt-BR": "Por que abrir esta ficha?",
+      "destinos": [
+        "web:admin-users-families"
+      ],
+      "nota": "Fichas do backoffice (RF-BKO-VISAO-002, -003): textos que o protótipo aprovado não tinha."
+    },
+    "ops.openRecordBody": {
+      "en-US": "The reason applies to this family for 30 minutes and is recorded in the audit trail.",
+      "pt-BR": "O motivo vale para esta família por 30 minutos e entra na trilha de auditoria.",
+      "destinos": [
+        "web:admin-users-families"
+      ],
+      "nota": "Fichas do backoffice (RF-BKO-VISAO-002, -003): textos que o protótipo aprovado não tinha."
+    },
+    "ops.openRecord": {
+      "en-US": "Open record",
+      "pt-BR": "Abrir ficha",
+      "destinos": [
+        "web:admin-users-families"
+      ],
+      "nota": "Fichas do backoffice (RF-BKO-VISAO-002, -003): textos que o protótipo aprovado não tinha."
+    },
     "ops.passkeyRequired": {
       "en-US": "You will be asked for your passkey",
       "pt-BR": "Será pedida a sua passkey",
@@ -24803,9 +25452,11 @@
       "en-US": "API",
       "pt-BR": "API",
       "destinos": [
+        "web:admin-shell",
         "web:admin-users-families",
         "web:admin-assistant",
         "web:admin-audit",
+        "web:admin-operators",
         "web:admin-catalog"
       ]
     },
@@ -24813,9 +25464,11 @@
       "en-US": "MCP",
       "pt-BR": "MCP",
       "destinos": [
+        "web:admin-shell",
         "web:admin-users-families",
         "web:admin-assistant",
         "web:admin-audit",
+        "web:admin-operators",
         "web:admin-catalog"
       ]
     },
@@ -25005,8 +25658,8 @@
       ]
     },
     "opsLogin.createPasskeyBody": {
-      "en-US": "Your invitation was accepted. The passkey stays on your device and counts as the second factor. Then set up an authenticator app as a backup.",
-      "pt-BR": "Seu convite foi aceito. A passkey fica no seu aparelho e conta como segundo fator. Depois, cadastre um aplicativo autenticador como reserva.",
+      "en-US": "Your backup is set up. The passkey is missing: it stays on your device and counts as the second factor.",
+      "pt-BR": "Sua reserva já está cadastrada. Falta a passkey, que fica no seu aparelho e conta como segundo fator.",
       "destinos": [
         "web:admin-shell"
       ]
@@ -25046,9 +25699,9 @@
         "web:admin-shell"
       ]
     },
-    "opsLogin.backupRequired": {
-      "en-US": "Access is not granted until the backup is set up.",
-      "pt-BR": "Sem a reserva cadastrada, o acesso não é liberado.",
+    "opsLogin.passkeyRequired": {
+      "en-US": "Access is not granted until the passkey is set up.",
+      "pt-BR": "Sem a passkey cadastrada, o acesso não é liberado.",
       "destinos": [
         "web:admin-shell"
       ]
@@ -25627,6 +26280,30 @@
         "web:admin-users-families"
       ]
     },
+    "opsUser.units": {
+      "en-US": "Units",
+      "pt-BR": "Unidades",
+      "destinos": [
+        "web:admin-users-families"
+      ],
+      "nota": "Fichas do backoffice (RF-BKO-VISAO-002, -003): textos que o protótipo aprovado não tinha."
+    },
+    "opsUser.unitsMetric": {
+      "en-US": "metric",
+      "pt-BR": "métricas",
+      "destinos": [
+        "web:admin-users-families"
+      ],
+      "nota": "Fichas do backoffice (RF-BKO-VISAO-002, -003): textos que o protótipo aprovado não tinha."
+    },
+    "opsUser.unitsImperial": {
+      "en-US": "imperial",
+      "pt-BR": "imperiais",
+      "destinos": [
+        "web:admin-users-families"
+      ],
+      "nota": "Fichas do backoffice (RF-BKO-VISAO-002, -003): textos que o protótipo aprovado não tinha."
+    },
     "opsUser.createdOn": {
       "en-US": "Created on",
       "pt-BR": "Criada em",
@@ -26155,6 +26832,14 @@
         "web:admin-users-families"
       ]
     },
+    "opsFamily.noAdmin": {
+      "en-US": "Family without an active administrator",
+      "pt-BR": "Família sem administrador ativo",
+      "destinos": [
+        "web:admin-users-families"
+      ],
+      "nota": "Fichas do backoffice (RF-BKO-VISAO-002, -003): textos que o protótipo aprovado não tinha."
+    },
     "opsFamily.members": {
       "en-US": "Members ({count})",
       "pt-BR": "Membros ({count})",
@@ -26231,6 +26916,17 @@
       "en-US": "no account · guardians: {names}",
       "pt-BR": "sem conta · responsáveis: {names}",
       "parametros": [
+        "names"
+      ],
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsFamily.guardiansLine": {
+      "en-US": "{email} · guardians: {names}",
+      "pt-BR": "{email} · responsáveis: {names}",
+      "parametros": [
+        "email",
         "names"
       ],
       "destinos": [
@@ -26444,6 +27140,34 @@
         "web:admin-users-families"
       ]
     },
+    "opsFamily.menuApproved": {
+      "en-US": "Approved",
+      "pt-BR": "Aprovado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsFamily.menuDraft": {
+      "en-US": "Draft",
+      "pt-BR": "Rascunho",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsFamily.menuNone": {
+      "en-US": "No menu this week",
+      "pt-BR": "Sem cardápio nesta semana",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsFamily.previousMenus": {
+      "en-US": "Previous menus",
+      "pt-BR": "Cardápios anteriores",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
     "opsFamily.recipes": {
       "en-US": "Family recipes",
       "pt-BR": "Receitas da família",
@@ -26461,6 +27185,20 @@
         "web:admin-users-families"
       ]
     },
+    "opsFamily.recipesOne": {
+      "en-US": "1 recipe",
+      "pt-BR": "1 receita",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsFamily.familyFoods": {
+      "en-US": "Own foods",
+      "pt-BR": "Alimentos próprios",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
     "opsFamily.proteinTarget": {
       "en-US": "Daily protein target",
       "pt-BR": "Meta diária de proteína",
@@ -26471,6 +27209,13 @@
     "opsFamily.energyTarget": {
       "en-US": "Daily energy target",
       "pt-BR": "Meta diária de energia",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsFamily.targetNone": {
+      "en-US": "No target",
+      "pt-BR": "Sem meta",
       "destinos": [
         "web:admin-users-families"
       ]
@@ -26507,6 +27252,16 @@
         "web:admin-users-families"
       ]
     },
+    "opsFamily.todayDiaryOne": {
+      "en-US": "1 entry · {kcal} kcal",
+      "pt-BR": "1 registro · {kcal} kcal",
+      "parametros": [
+        "kcal"
+      ],
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
     "opsFamily.workoutPlan": {
       "en-US": "Workout plan",
       "pt-BR": "Plano de treino",
@@ -26514,9 +27269,59 @@
         "web:admin-users-families"
       ]
     },
+    "opsFamily.planWeekly": {
+      "en-US": "{name} · {count} per week",
+      "pt-BR": "{name} · {count} por semana",
+      "parametros": [
+        "name",
+        "count"
+      ],
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsFamily.planCycle": {
+      "en-US": "{name} · cycle of {count}",
+      "pt-BR": "{name} · ciclo de {count}",
+      "parametros": [
+        "name",
+        "count"
+      ],
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsFamily.planNone": {
+      "en-US": "No active plan",
+      "pt-BR": "Sem plano ativo",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
     "opsFamily.workouts": {
       "en-US": "Workouts",
       "pt-BR": "Treinos",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsFamily.recentSessions": {
+      "en-US": "Workouts done in {days} days",
+      "pt-BR": "Treinos feitos em {days} dias",
+      "parametros": [
+        "days"
+      ],
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsFamily.countAndLast": {
+      "en-US": "{count} · latest on {date}",
+      "pt-BR": "{count} · mais recente em {date}",
+      "parametros": [
+        "count",
+        "date"
+      ],
       "destinos": [
         "web:admin-users-families"
       ]
@@ -26542,9 +27347,45 @@
         "web:admin-users-families"
       ]
     },
+    "opsFamily.measureOf": {
+      "en-US": "{measure}: {value}",
+      "pt-BR": "{measure}: {value}",
+      "parametros": [
+        "measure",
+        "value"
+      ],
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsFamily.measureOn": {
+      "en-US": "{measure} on {date}",
+      "pt-BR": "{measure} em {date}",
+      "parametros": [
+        "measure",
+        "date"
+      ],
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsFamily.assessments": {
+      "en-US": "Body assessments",
+      "pt-BR": "Avaliações corporais",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
     "opsFamily.hidden": {
-      "en-US": "Hidden",
-      "pt-BR": "Oculto",
+      "en-US": "Health data hidden",
+      "pt-BR": "Dado de saúde escondido",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsFamily.revealing": {
+      "en-US": "Getting the revealed data…",
+      "pt-BR": "Buscando os dados revelados…",
       "destinos": [
         "web:admin-users-families"
       ]
@@ -26643,14 +27484,14 @@
       "en-US": "Assistant this month",
       "pt-BR": "Assistente neste mês",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.usageBar": {
       "en-US": "Use of the monthly cap",
       "pt-BR": "Uso do teto do mês",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.usagePercent": {
@@ -26660,7 +27501,7 @@
         "percent"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.usageDefaultCap": {
@@ -26670,7 +27511,7 @@
         "value"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.usageException": {
@@ -26681,21 +27522,21 @@
         "date"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.resetsOn": {
       "en-US": "Resets on",
       "pt-BR": "Volta a zerar",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.limitedRequests": {
       "en-US": "Requests cut by a limit",
       "pt-BR": "Pedidos cortados por limite",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.limitedRequestsValue": {
@@ -26707,28 +27548,28 @@
         "time"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capSet": {
       "en-US": "Set a cap exception",
       "pt-BR": "Definir exceção de teto",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capChange": {
       "en-US": "Change exception",
       "pt-BR": "Alterar exceção",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capTitle": {
       "en-US": "Assistant cap exception",
       "pt-BR": "Exceção de teto do assistente",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capBody": {
@@ -26739,28 +27580,28 @@
         "value"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capField": {
       "en-US": "Monthly cap",
       "pt-BR": "Teto mensal",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capRange": {
       "en-US": "Between 0.50 and 20.00",
       "pt-BR": "Entre 0,50 e 20,00",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capSave": {
       "en-US": "Save exception",
       "pt-BR": "Salvar exceção",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.capSaved": {
@@ -26771,56 +27612,56 @@
         "date"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pause": {
       "en-US": "Pause",
       "pt-BR": "Pausar",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.resume": {
       "en-US": "Resume",
       "pt-BR": "Retomar",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.paused": {
       "en-US": "Paused",
       "pt-BR": "Pausado",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pauseTitle": {
       "en-US": "Pause the assistant?",
       "pt-BR": "Pausar o assistente?",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pauseBody": {
       "en-US": "Whoever is paused sees a notice in the app within 1 minute, without the reason. MCP access also stops. The rest of the app keeps working.",
       "pt-BR": "Quem for pausado vê um aviso no app em até 1 minuto, sem o motivo. O acesso ao MCP também para. O resto do app continua funcionando.",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pauseWho": {
       "en-US": "Who loses the assistant",
       "pt-BR": "Quem fica sem o assistente",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pauseFamily": {
       "en-US": "The whole family",
       "pt-BR": "Toda a família",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pausePerson": {
@@ -26830,7 +27671,7 @@
         "name"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.familyPausedUntil": {
@@ -26840,14 +27681,14 @@
         "date"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.familyPaused": {
       "en-US": "Assistant paused, no end date",
       "pt-BR": "Assistente pausado, sem data final",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.personPausedUntil": {
@@ -26858,7 +27699,7 @@
         "date"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.personPaused": {
@@ -26868,7 +27709,7 @@
         "name"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.pausedReason": {
@@ -26880,14 +27721,14 @@
         "when"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.resumeTitle": {
       "en-US": "Resume the assistant?",
       "pt-BR": "Retomar o assistente?",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.resumeBodyFamilyUntil": {
@@ -26897,14 +27738,14 @@
         "date"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.resumeBodyFamily": {
       "en-US": "The assistant comes back right away for the whole family.",
       "pt-BR": "O assistente volta na hora para toda a família.",
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
       ]
     },
     "opsFamily.resumeBodyPerson": {
@@ -26914,12 +27755,870 @@
         "name"
       ],
       "destinos": [
-        "web:admin-users-families"
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.usageExceptionOpen": {
+      "en-US": "cap USD {value} (exception with no end date)",
+      "pt-BR": "teto USD {value} (exceção sem data final)",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.limitedRequestsAll": {
+      "en-US": "{total} (tools: {tools}, time: {time}, other: {other})",
+      "pt-BR": "{total} (ferramentas: {tools}, tempo: {time}, outros: {other})",
+      "parametros": [
+        "total",
+        "tools",
+        "time",
+        "other"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.capSavedOpen": {
+      "en-US": "Exception saved: USD {value}, no end date.",
+      "pt-BR": "Exceção salva: USD {value}, sem data final.",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.capRemove": {
+      "en-US": "Remove exception",
+      "pt-BR": "Remover exceção",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.capRemoveTitle": {
+      "en-US": "Remove the cap exception?",
+      "pt-BR": "Remover a exceção de teto?",
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.capRemoveBody": {
+      "en-US": "The family goes back right away to the default cap of USD {value} a month.",
+      "pt-BR": "A família volta na hora ao teto padrão, de USD {value} por mês.",
+      "parametros": [
+        "value"
+      ],
+      "destinos": [
+        "web:admin-assistant"
+      ]
+    },
+    "opsFamily.capRemoved": {
+      "en-US": "Exception removed. The default cap applies.",
+      "pt-BR": "Exceção removida. Vale o teto padrão.",
+      "destinos": [
+        "web:admin-assistant"
       ]
     },
     "opsFamily.timeline": {
       "en-US": "Timeline",
       "pt-BR": "Linha do tempo",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.filter": {
+      "en-US": "Show",
+      "pt-BR": "Mostrar",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.all": {
+      "en-US": "Everything",
+      "pt-BR": "Tudo",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.typeAccount": {
+      "en-US": "Account and access",
+      "pt-BR": "Conta e acesso",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.typeFamily": {
+      "en-US": "Family",
+      "pt-BR": "Família",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.typeNutrition": {
+      "en-US": "Food",
+      "pt-BR": "Alimentação",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.typeHealth": {
+      "en-US": "Health",
+      "pt-BR": "Saúde",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.typeTeam": {
+      "en-US": "Team",
+      "pt-BR": "Equipe",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.team": {
+      "en-US": "My Family Pal team",
+      "pt-BR": "Equipe My Family Pal",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.system": {
+      "en-US": "System",
+      "pt-BR": "Sistema",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.unknown": {
+      "en-US": "Someone who left",
+      "pt-BR": "Alguém que saiu",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.empty": {
+      "en-US": "Nothing here in the last 12 months.",
+      "pt-BR": "Nada por aqui nos últimos 12 meses.",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.other": {
+      "en-US": "Other activity",
+      "pt-BR": "Outra atividade",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventUserAccountRegistered": {
+      "en-US": "Account created",
+      "pt-BR": "Conta criada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventUserTermsAccepted": {
+      "en-US": "Terms accepted",
+      "pt-BR": "Termos aceitos",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventUserPreferencesUpdated": {
+      "en-US": "Preferences changed",
+      "pt-BR": "Preferências alteradas",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventSignedIn": {
+      "en-US": "Signed in",
+      "pt-BR": "Entrou na conta",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventInviteCreated": {
+      "en-US": "Invite created",
+      "pt-BR": "Convite criado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventInviteAccepted": {
+      "en-US": "Invite accepted",
+      "pt-BR": "Convite aceito",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventInviteRevoked": {
+      "en-US": "Invite canceled",
+      "pt-BR": "Convite cancelado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventInviteExpired": {
+      "en-US": "Invite expired",
+      "pt-BR": "Convite expirado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAccountLinkedToMember": {
+      "en-US": "Account linked to the member",
+      "pt-BR": "Conta vinculada ao membro",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAccountUnlinkedFromMember": {
+      "en-US": "Account unlinked from the member",
+      "pt-BR": "Conta desvinculada do membro",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventMcpNoticeAccepted": {
+      "en-US": "MCP notice accepted",
+      "pt-BR": "Aviso do MCP aceito",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventMcpNoticeWithdrawn": {
+      "en-US": "MCP notice withdrawn",
+      "pt-BR": "Aceite do aviso do MCP retirado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventMcpClientDisconnected": {
+      "en-US": "AI client disconnected",
+      "pt-BR": "Cliente de IA desconectado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventFamilyCreated": {
+      "en-US": "Family created",
+      "pt-BR": "Família criada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventFamilyRenamed": {
+      "en-US": "Family renamed",
+      "pt-BR": "Nome da família alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventDependentAdded": {
+      "en-US": "Dependent added",
+      "pt-BR": "Dependente adicionado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventDependentConvertedToAdult": {
+      "en-US": "Dependent became an adult",
+      "pt-BR": "Dependente passou a adulto",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventMemberJoined": {
+      "en-US": "Member joined",
+      "pt-BR": "Membro entrou",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventMemberProfileUpdated": {
+      "en-US": "Member profile changed",
+      "pt-BR": "Perfil do membro alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventMemberRoleChanged": {
+      "en-US": "Member role changed",
+      "pt-BR": "Papel do membro alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventMemberRemoved": {
+      "en-US": "Member removed",
+      "pt-BR": "Membro removido",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventMemberLeft": {
+      "en-US": "Member left",
+      "pt-BR": "Membro saiu",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventDiaryEntriesLogged": {
+      "en-US": "Meal logged",
+      "pt-BR": "Refeição registrada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventDiaryEntryUpdated": {
+      "en-US": "Diary entry changed",
+      "pt-BR": "Registro do diário alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventDiaryEntryDeleted": {
+      "en-US": "Diary entry deleted",
+      "pt-BR": "Registro do diário excluído",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventDietaryRestrictionsSet": {
+      "en-US": "Dietary restrictions changed",
+      "pt-BR": "Restrições alimentares alteradas",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventMacroTargetsSet": {
+      "en-US": "Macro targets changed",
+      "pt-BR": "Meta de macros alterada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventMacroTargetsDeleted": {
+      "en-US": "Macro targets removed",
+      "pt-BR": "Meta de macros removida",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventFoodCreated": {
+      "en-US": "Food created",
+      "pt-BR": "Alimento criado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventFoodUpdated": {
+      "en-US": "Food changed",
+      "pt-BR": "Alimento alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventFoodDeleted": {
+      "en-US": "Food deleted",
+      "pt-BR": "Alimento excluído",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventRecipeCreated": {
+      "en-US": "Recipe created",
+      "pt-BR": "Receita criada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventRecipeUpdated": {
+      "en-US": "Recipe changed",
+      "pt-BR": "Receita alterada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventRecipeDeleted": {
+      "en-US": "Recipe deleted",
+      "pt-BR": "Receita excluída",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWeeklyMenuGenerated": {
+      "en-US": "Weekly menu generated",
+      "pt-BR": "Cardápio gerado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWeeklyMenuUpdated": {
+      "en-US": "Weekly menu changed",
+      "pt-BR": "Cardápio alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWeeklyMenuApproved": {
+      "en-US": "Weekly menu approved",
+      "pt-BR": "Cardápio aprovado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventHealthProfileUpdated": {
+      "en-US": "Health profile changed",
+      "pt-BR": "Perfil de saúde alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventBodyAssessmentRecorded": {
+      "en-US": "Body assessment recorded",
+      "pt-BR": "Avaliação corporal registrada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventBodyAssessmentDeleted": {
+      "en-US": "Body assessment deleted",
+      "pt-BR": "Avaliação corporal excluída",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventProgressRecorded": {
+      "en-US": "Measurement recorded",
+      "pt-BR": "Medida registrada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventProgressEntryUpdated": {
+      "en-US": "Measurement changed",
+      "pt-BR": "Medida alterada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventProgressEntryDeleted": {
+      "en-US": "Measurement deleted",
+      "pt-BR": "Medida excluída",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventGoalCreated": {
+      "en-US": "Goal created",
+      "pt-BR": "Objetivo criado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventGoalUpdated": {
+      "en-US": "Goal changed",
+      "pt-BR": "Objetivo alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventGoalDeleted": {
+      "en-US": "Goal deleted",
+      "pt-BR": "Objetivo excluído",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWorkoutPlanSet": {
+      "en-US": "Workout plan set",
+      "pt-BR": "Plano de treino definido",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWorkoutPlanArchived": {
+      "en-US": "Workout plan archived",
+      "pt-BR": "Plano de treino arquivado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWorkoutPlanDeleted": {
+      "en-US": "Workout plan deleted",
+      "pt-BR": "Plano de treino excluído",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWorkoutCreated": {
+      "en-US": "Workout created",
+      "pt-BR": "Treino criado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWorkoutUpdated": {
+      "en-US": "Workout changed",
+      "pt-BR": "Treino alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWorkoutDeleted": {
+      "en-US": "Workout deleted",
+      "pt-BR": "Treino excluído",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWorkoutCopied": {
+      "en-US": "Workout copied",
+      "pt-BR": "Treino copiado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWorkoutSessionStarted": {
+      "en-US": "Workout started",
+      "pt-BR": "Treino iniciado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWorkoutSessionCompleted": {
+      "en-US": "Workout completed",
+      "pt-BR": "Treino concluído",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWorkoutSessionUpdated": {
+      "en-US": "Workout record changed",
+      "pt-BR": "Registro de treino alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWorkoutSessionDiscarded": {
+      "en-US": "Workout discarded",
+      "pt-BR": "Treino descartado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventWorkoutSessionDeleted": {
+      "en-US": "Workout record deleted",
+      "pt-BR": "Registro de treino excluído",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventCustomExerciseCreated": {
+      "en-US": "Exercise created",
+      "pt-BR": "Exercício criado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventCustomExerciseUpdated": {
+      "en-US": "Exercise changed",
+      "pt-BR": "Exercício alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventCustomExerciseDeleted": {
+      "en-US": "Exercise deleted",
+      "pt-BR": "Exercício excluído",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventTrainingDefaultsSet": {
+      "en-US": "Workout defaults changed",
+      "pt-BR": "Padrões de treino alterados",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminBlockUser": {
+      "en-US": "Account blocked",
+      "pt-BR": "Conta bloqueada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminUnblockUser": {
+      "en-US": "Account unblocked",
+      "pt-BR": "Conta desbloqueada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminBlockFamily": {
+      "en-US": "Family blocked",
+      "pt-BR": "Família bloqueada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminUnblockFamily": {
+      "en-US": "Family unblocked",
+      "pt-BR": "Família desbloqueada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminEndUserSessions": {
+      "en-US": "Sessions ended",
+      "pt-BR": "Sessões encerradas",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminRevokeInvite": {
+      "en-US": "Invite canceled",
+      "pt-BR": "Convite cancelado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminPromoteMember": {
+      "en-US": "Member became an administrator",
+      "pt-BR": "Membro passou a administrador",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminDemoteMember": {
+      "en-US": "Administrator became a member",
+      "pt-BR": "Administrador passou a membro",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminRemoveMember": {
+      "en-US": "Member removed",
+      "pt-BR": "Membro removido",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminExportUserData": {
+      "en-US": "Account data exported",
+      "pt-BR": "Dados da conta exportados",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminDeleteUserAccount": {
+      "en-US": "Account deleted",
+      "pt-BR": "Conta excluída",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminRevealSensitiveData": {
+      "en-US": "Sensitive data revealed",
+      "pt-BR": "Dados sensíveis revelados",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminGrantMemberMcpAccess": {
+      "en-US": "MCP access granted",
+      "pt-BR": "Acesso ao MCP liberado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminRevokeMemberMcpAccess": {
+      "en-US": "MCP access removed",
+      "pt-BR": "Acesso ao MCP retirado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminCreateFood": {
+      "en-US": "Food created",
+      "pt-BR": "Alimento criado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminUpdateFood": {
+      "en-US": "Food changed",
+      "pt-BR": "Alimento alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminDeleteFood": {
+      "en-US": "Food deleted",
+      "pt-BR": "Alimento excluído",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminCreateRecipe": {
+      "en-US": "Recipe created",
+      "pt-BR": "Receita criada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminUpdateRecipe": {
+      "en-US": "Recipe changed",
+      "pt-BR": "Receita alterada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminDeleteRecipe": {
+      "en-US": "Recipe deleted",
+      "pt-BR": "Receita excluída",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminSetDietaryRestrictions": {
+      "en-US": "Dietary restrictions changed",
+      "pt-BR": "Restrições alimentares alteradas",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminSetMemberMacroTargets": {
+      "en-US": "Macro targets changed",
+      "pt-BR": "Meta de macros alterada",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminGenerateWeeklyMenu": {
+      "en-US": "Weekly menu generated",
+      "pt-BR": "Cardápio gerado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminUpdateMenuMeal": {
+      "en-US": "Weekly menu changed",
+      "pt-BR": "Cardápio alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminCreateGoal": {
+      "en-US": "Goal created",
+      "pt-BR": "Objetivo criado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminUpdateGoal": {
+      "en-US": "Goal changed",
+      "pt-BR": "Objetivo alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminDeleteGoal": {
+      "en-US": "Goal deleted",
+      "pt-BR": "Objetivo excluído",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminCreateWorkout": {
+      "en-US": "Workout created",
+      "pt-BR": "Treino criado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminUpdateWorkout": {
+      "en-US": "Workout changed",
+      "pt-BR": "Treino alterado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminDeleteWorkout": {
+      "en-US": "Workout deleted",
+      "pt-BR": "Treino excluído",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminSetWorkoutPlan": {
+      "en-US": "Workout plan set",
+      "pt-BR": "Plano de treino definido",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminSetFamilyAssistantCapException": {
+      "en-US": "Assistant cap exception set",
+      "pt-BR": "Exceção de teto do assistente definida",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminRemoveFamilyAssistantCapException": {
+      "en-US": "Assistant cap exception removed",
+      "pt-BR": "Exceção de teto do assistente removida",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminSuspendAssistant": {
+      "en-US": "Assistant paused",
+      "pt-BR": "Assistente pausado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.eventAdminResumeAssistant": {
+      "en-US": "Assistant resumed",
+      "pt-BR": "Assistente retomado",
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.about": {
+      "en-US": "{event}: {name}",
+      "pt-BR": "{event}: {name}",
+      "parametros": [
+        "event",
+        "name"
+      ],
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.reason": {
+      "en-US": "Reason: {reason}",
+      "pt-BR": "Motivo: {reason}",
+      "parametros": [
+        "reason"
+      ],
+      "destinos": [
+        "web:admin-users-families"
+      ]
+    },
+    "opsTimeline.byAssistant": {
+      "en-US": "{name}, through the assistant",
+      "pt-BR": "{name}, pelo assistente",
+      "parametros": [
+        "name"
+      ],
       "destinos": [
         "web:admin-users-families"
       ]
@@ -27382,6 +29081,13 @@
     "opsCatalog.invalidValues": {
       "en-US": "The values do not add up: check energy, protein, carbohydrate and fat.",
       "pt-BR": "Os valores não combinam: confira energia, proteína, carboidrato e gordura.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsCatalog.duplicateBarcode": {
+      "en-US": "There is already an item with this barcode. Nothing changed.",
+      "pt-BR": "Já existe um item com este código de barras. Nada mudou.",
       "destinos": [
         "web:admin-catalog"
       ]
@@ -27983,6 +29689,27 @@
         "done",
         "total"
       ],
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.stalledTitle": {
+      "en-US": "The batch stopped making progress",
+      "pt-BR": "A aplicação parou de avançar",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.stalledBody": {
+      "en-US": "What was already applied stays. When you continue, the batch goes on from where it stopped, without repeating anything.",
+      "pt-BR": "O que já foi aplicado continua valendo. Ao continuar, o lote segue de onde parou, sem repetir nada.",
+      "destinos": [
+        "web:admin-catalog"
+      ]
+    },
+    "opsBatch.resume": {
+      "en-US": "Continue applying",
+      "pt-BR": "Continuar a aplicação",
       "destinos": [
         "web:admin-catalog"
       ]
@@ -29795,6 +31522,552 @@
         "web:admin-audit"
       ]
     },
+    "opsAudit.opGetUser": {
+      "en-US": "Opened the user record",
+      "pt-BR": "Abriu a ficha do usuário",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetMemberData": {
+      "en-US": "Viewed the member's data",
+      "pt-BR": "Viu os dados do membro",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetFamilyTimeline": {
+      "en-US": "Viewed the timeline",
+      "pt-BR": "Viu a linha do tempo",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetUserDataExport": {
+      "en-US": "Checked the account export",
+      "pt-BR": "Consultou a exportação da conta",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opBlockUser": {
+      "en-US": "Blocked account",
+      "pt-BR": "Bloqueou conta",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opUnblockUser": {
+      "en-US": "Unblocked account",
+      "pt-BR": "Desbloqueou conta",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opUnblockFamily": {
+      "en-US": "Unblocked family",
+      "pt-BR": "Desbloqueou família",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opEndUserSessions": {
+      "en-US": "Ended the account's sessions",
+      "pt-BR": "Encerrou as sessões da conta",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opRevokeInvite": {
+      "en-US": "Canceled invite",
+      "pt-BR": "Cancelou convite",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opPromoteMember": {
+      "en-US": "Made the member an administrator",
+      "pt-BR": "Tornou o membro administrador",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opDemoteMember": {
+      "en-US": "Removed the administrator role",
+      "pt-BR": "Tirou o papel de administrador",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opDeleteUserAccount": {
+      "en-US": "Deleted account",
+      "pt-BR": "Excluiu conta",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opExportUserData": {
+      "en-US": "Exported the account data",
+      "pt-BR": "Exportou os dados da conta",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opListMemberMcpAccess": {
+      "en-US": "Viewed the MCP access",
+      "pt-BR": "Viu os acessos ao MCP",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGrantMemberMcpAccess": {
+      "en-US": "Granted MCP access",
+      "pt-BR": "Liberou o acesso ao MCP",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opRevokeMemberMcpAccess": {
+      "en-US": "Removed MCP access",
+      "pt-BR": "Retirou o acesso ao MCP",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opListConnectedClients": {
+      "en-US": "Viewed the connected clients",
+      "pt-BR": "Viu os clientes conectados",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opRevokeConnectedClient": {
+      "en-US": "Disconnected client",
+      "pt-BR": "Desconectou cliente",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetActionRequest": {
+      "en-US": "Opened an approval request",
+      "pt-BR": "Abriu um pedido de aprovação",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opApproveActionRequest": {
+      "en-US": "Approved an MCP request",
+      "pt-BR": "Aprovou um pedido do MCP",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSearchBaseFoods": {
+      "en-US": "Searched the base catalog",
+      "pt-BR": "Buscou no catálogo base",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetBaseFood": {
+      "en-US": "Opened a base catalog item",
+      "pt-BR": "Abriu item do catálogo base",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opUpdateBaseFood": {
+      "en-US": "Changed a base catalog item",
+      "pt-BR": "Alterou item do catálogo base",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opExportBaseFoods": {
+      "en-US": "Exported the base catalog",
+      "pt-BR": "Exportou o catálogo base",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opListCatalogBatches": {
+      "en-US": "Viewed the batches",
+      "pt-BR": "Viu os lotes",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetCatalogBatch": {
+      "en-US": "Opened batch",
+      "pt-BR": "Abriu lote",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opCreateCatalogBatchUpload": {
+      "en-US": "Prepared a batch upload",
+      "pt-BR": "Preparou o envio de lote",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSubmitCatalogBatch": {
+      "en-US": "Submitted batch",
+      "pt-BR": "Enviou lote",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opUndoCatalogBatch": {
+      "en-US": "Undid batch",
+      "pt-BR": "Desfez lote",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opListFoodSuggestions": {
+      "en-US": "Viewed the food suggestions",
+      "pt-BR": "Viu as sugestões de alimento",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opReviewFoodSuggestions": {
+      "en-US": "Reviewed food suggestions",
+      "pt-BR": "Revisou sugestões de alimento",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSearchFoods": {
+      "en-US": "Searched the family's foods",
+      "pt-BR": "Buscou alimentos da família",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetFood": {
+      "en-US": "Opened a family food",
+      "pt-BR": "Abriu alimento da família",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opCreateFood": {
+      "en-US": "Created a family food",
+      "pt-BR": "Criou alimento da família",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opUpdateFood": {
+      "en-US": "Changed a family food",
+      "pt-BR": "Alterou alimento da família",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opDeleteFood": {
+      "en-US": "Deleted a family food",
+      "pt-BR": "Excluiu alimento da família",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSearchRecipes": {
+      "en-US": "Searched the family's recipes",
+      "pt-BR": "Buscou receitas da família",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetRecipe": {
+      "en-US": "Opened a family recipe",
+      "pt-BR": "Abriu receita da família",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opCreateRecipe": {
+      "en-US": "Created a family recipe",
+      "pt-BR": "Criou receita da família",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opUpdateRecipe": {
+      "en-US": "Changed a family recipe",
+      "pt-BR": "Alterou receita da família",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opDeleteRecipe": {
+      "en-US": "Deleted a family recipe",
+      "pt-BR": "Excluiu receita da família",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetWeeklyMenu": {
+      "en-US": "Viewed the weekly menu",
+      "pt-BR": "Viu o cardápio",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGenerateWeeklyMenu": {
+      "en-US": "Generated a weekly menu",
+      "pt-BR": "Gerou cardápio",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opUpdateMenuMeal": {
+      "en-US": "Changed a menu meal",
+      "pt-BR": "Alterou refeição do cardápio",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetFoodDiary": {
+      "en-US": "Viewed the food diary",
+      "pt-BR": "Viu o diário alimentar",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetDietaryRestrictions": {
+      "en-US": "Viewed the dietary restrictions",
+      "pt-BR": "Viu as restrições alimentares",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSetDietaryRestrictions": {
+      "en-US": "Changed the dietary restrictions",
+      "pt-BR": "Alterou as restrições alimentares",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetMemberMacroTargets": {
+      "en-US": "Viewed the macro targets",
+      "pt-BR": "Viu a meta de macros",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSetMemberMacroTargets": {
+      "en-US": "Changed the macro targets",
+      "pt-BR": "Alterou a meta de macros",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opListGoals": {
+      "en-US": "Viewed the goals",
+      "pt-BR": "Viu os objetivos",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetGoal": {
+      "en-US": "Opened goal",
+      "pt-BR": "Abriu objetivo",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opCreateGoal": {
+      "en-US": "Created goal",
+      "pt-BR": "Criou objetivo",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opUpdateGoal": {
+      "en-US": "Changed goal",
+      "pt-BR": "Alterou objetivo",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opDeleteGoal": {
+      "en-US": "Deleted goal",
+      "pt-BR": "Excluiu objetivo",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetProgressHistory": {
+      "en-US": "Viewed the measurement history",
+      "pt-BR": "Viu o histórico de medidas",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opListBodyAssessments": {
+      "en-US": "Viewed the body assessments",
+      "pt-BR": "Viu as avaliações corporais",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opListWorkouts": {
+      "en-US": "Viewed the workouts",
+      "pt-BR": "Viu os treinos",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetWorkout": {
+      "en-US": "Opened workout",
+      "pt-BR": "Abriu treino",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opCreateWorkout": {
+      "en-US": "Created workout",
+      "pt-BR": "Criou treino",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opUpdateWorkout": {
+      "en-US": "Changed workout",
+      "pt-BR": "Alterou treino",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opDeleteWorkout": {
+      "en-US": "Deleted workout",
+      "pt-BR": "Excluiu treino",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetWorkoutPlan": {
+      "en-US": "Viewed the workout plan",
+      "pt-BR": "Viu o plano de treino",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSetWorkoutPlan": {
+      "en-US": "Set the workout plan",
+      "pt-BR": "Definiu o plano de treino",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetAssistantUsage": {
+      "en-US": "Viewed the assistant usage",
+      "pt-BR": "Viu o uso do assistente",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opGetAssistantUsageSettings": {
+      "en-US": "Viewed the assistant limits",
+      "pt-BR": "Viu os limites do assistente",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opListAssistantSettingChanges": {
+      "en-US": "Viewed the changes to the assistant limits",
+      "pt-BR": "Viu as mudanças nos limites do assistente",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opListAssistantControls": {
+      "en-US": "Viewed the assistant controls",
+      "pt-BR": "Viu os controles do assistente",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSetAssistantMonthlyCap": {
+      "en-US": "Changed the assistant monthly cap",
+      "pt-BR": "Alterou o teto mensal do assistente",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSetAssistantRequestLimits": {
+      "en-US": "Changed the assistant limits per request",
+      "pt-BR": "Alterou os limites por pedido do assistente",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSetFamilyAssistantCapException": {
+      "en-US": "Set an assistant cap exception",
+      "pt-BR": "Definiu exceção de teto do assistente",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opRemoveFamilyAssistantCapException": {
+      "en-US": "Removed an assistant cap exception",
+      "pt-BR": "Removeu exceção de teto do assistente",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSuspendAssistant": {
+      "en-US": "Paused the assistant",
+      "pt-BR": "Pausou o assistente",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opResumeAssistant": {
+      "en-US": "Resumed the assistant",
+      "pt-BR": "Retomou o assistente",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opSetToolConfirmationOverride": {
+      "en-US": "Required confirmation for an assistant tool",
+      "pt-BR": "Exigiu confirmação numa ferramenta do assistente",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opRemoveToolConfirmationOverride": {
+      "en-US": "Removed the confirmation from an assistant tool",
+      "pt-BR": "Retirou a confirmação de uma ferramenta do assistente",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opListMyPasskeys": {
+      "en-US": "Viewed their own passkeys",
+      "pt-BR": "Viu as próprias passkeys",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opAddMyPasskey": {
+      "en-US": "Registered a passkey",
+      "pt-BR": "Cadastrou uma passkey",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
+    "opsAudit.opRemoveMyPasskey": {
+      "en-US": "Removed a passkey",
+      "pt-BR": "Removeu uma passkey",
+      "destinos": [
+        "web:admin-audit"
+      ]
+    },
     "opsTeam.overline": {
       "en-US": "Team with access to the backoffice",
       "pt-BR": "Equipe com acesso ao backoffice",
@@ -29848,6 +32121,7 @@
       "en-US": "Actions",
       "pt-BR": "Ações",
       "destinos": [
+        "web:admin-shell",
         "web:admin-operators"
       ]
     },
@@ -30163,6 +32437,7 @@
       "en-US": "We could not confirm whether the change was made. Check the list before trying again.",
       "pt-BR": "Não deu para confirmar se a mudança foi feita. Confira a lista antes de tentar de novo.",
       "destinos": [
+        "web:admin-catalog",
         "web:admin-operators"
       ]
     },
@@ -30178,6 +32453,248 @@
       "pt-BR": "Autenticador",
       "destinos": [
         "web:admin-operators"
+      ]
+    },
+    "opsAccount.title": {
+      "en-US": "My account",
+      "pt-BR": "Minha conta",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.open": {
+      "en-US": "My account, {name}",
+      "pt-BR": "Minha conta, {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.clients": {
+      "en-US": "Connected clients",
+      "pt-BR": "Clientes conectados",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.clientsCaption": {
+      "en-US": "Where your sign-in is open now. Each connection ends by itself 8 hours after you sign in.",
+      "pt-BR": "Onde o seu login está aberto agora. Cada conexão termina sozinha 8 horas depois de entrar.",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.client": {
+      "en-US": "Client",
+      "pt-BR": "Cliente",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.type": {
+      "en-US": "Type",
+      "pt-BR": "Tipo",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.connectedAt": {
+      "en-US": "Connected at",
+      "pt-BR": "Conectado em",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.lastUse": {
+      "en-US": "Last use",
+      "pt-BR": "Último uso",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.now": {
+      "en-US": "now",
+      "pt-BR": "agora",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.dashboard": {
+      "en-US": "Dashboard",
+      "pt-BR": "Painel",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.browser": {
+      "en-US": "Browser",
+      "pt-BR": "Navegador",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.thisSession": {
+      "en-US": "This session",
+      "pt-BR": "Esta sessão",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.disconnect": {
+      "en-US": "Disconnect",
+      "pt-BR": "Desconectar",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.onlyThis": {
+      "en-US": "No other client is connected with your sign-in.",
+      "pt-BR": "Nenhum outro cliente está conectado com o seu login.",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.note": {
+      "en-US": "Each client always acts as you, with your role. What it changes goes into the audit trail under your name.",
+      "pt-BR": "Cada cliente age sempre como você, com o seu papel. O que ele muda entra na trilha com o seu nome.",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.disconnectTitle": {
+      "en-US": "Disconnect {client}?",
+      "pt-BR": "Desconectar {client}?",
+      "parametros": [
+        "client"
+      ],
+      "destinos": [
+        "web:admin-shell",
+        "web:admin-operators"
+      ]
+    },
+    "opsAccount.disconnectBody": {
+      "en-US": "Its access ends now. To use it again, sign in from the client.",
+      "pt-BR": "O acesso dele termina agora. Para usar de novo, entre outra vez pelo cliente.",
+      "destinos": [
+        "web:admin-shell",
+        "web:admin-operators"
+      ]
+    },
+    "opsAccount.disconnected": {
+      "en-US": "{client} was disconnected.",
+      "pt-BR": "{client} foi desconectado.",
+      "parametros": [
+        "client"
+      ],
+      "destinos": [
+        "web:admin-shell",
+        "web:admin-operators"
+      ]
+    },
+    "opsAccount.signOutTitle": {
+      "en-US": "Sign out of all devices and clients?",
+      "pt-BR": "Sair de todos os aparelhos e clientes?",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.signOutBody": {
+      "en-US": "The dashboard, the API and the MCP clients stop now, including this session. You need to sign in again on each one.",
+      "pt-BR": "O painel, a API e os clientes MCP param agora, inclusive esta sessão. Você precisa entrar de novo em cada um.",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.signOutConfirm": {
+      "en-US": "Sign out of all",
+      "pt-BR": "Sair de todos",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.passkeys": {
+      "en-US": "Passkeys",
+      "pt-BR": "Passkeys",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.passkeysCaption": {
+      "en-US": "The passkeys that open the back office with your sign-in.",
+      "pt-BR": "As passkeys que abrem o backoffice com o seu login.",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.passkeyName": {
+      "en-US": "Passkey",
+      "pt-BR": "Passkey",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.passkeyCreated": {
+      "en-US": "Registered on",
+      "pt-BR": "Cadastrada em",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.addPasskey": {
+      "en-US": "Register another passkey",
+      "pt-BR": "Cadastrar outra passkey",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.onlyPasskey": {
+      "en-US": "This is your only passkey. To replace it, register the new one first.",
+      "pt-BR": "Esta é a sua única passkey. Para trocar, cadastre a nova antes.",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.passkeyAdded": {
+      "en-US": "Passkey registered.",
+      "pt-BR": "Passkey cadastrada.",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.removePasskey": {
+      "en-US": "Remove",
+      "pt-BR": "Remover",
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.removePasskeyTitle": {
+      "en-US": "Remove the passkey {name}?",
+      "pt-BR": "Remover a passkey {name}?",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.removePasskeyBody": {
+      "en-US": "Registered on {date}. It stops opening the back office now, and this cannot be undone. If you lost the device, also sign out of all devices and clients.",
+      "pt-BR": "Cadastrada em {date}. Ela deixa de abrir o backoffice agora, e não dá para desfazer. Se você perdeu o aparelho, saia também de todos os aparelhos e clientes.",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "web:admin-shell"
+      ]
+    },
+    "opsAccount.passkeyRemoved": {
+      "en-US": "Passkey removed.",
+      "pt-BR": "Passkey removida.",
+      "destinos": [
+        "web:admin-shell"
       ]
     },
     "ops.checkingSession": {

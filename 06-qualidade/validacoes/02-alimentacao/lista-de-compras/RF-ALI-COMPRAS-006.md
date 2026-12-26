@@ -47,13 +47,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Arrastar um item | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-compras-006.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Arrastar um item | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C01 Arrastar um item | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C01 Arrastar um item | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-006.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Arrastar um item | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCompras006Tests.swift` | Local (swift test, macOS) | E7 | passou |
+| C01 Arrastar um item | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-006.test.tsx` | Local (Vitest) | E4 | passou |
 | C02 Mover sem arrastar | ali | N/A | N/A — a folha Mover é só da tela; o comando é o mesmo do C01 | — | — | — |
-| C02 Mover sem arrastar | and | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C02 Mover sem arrastar | ios | N/A | N/A — sem código ainda: o teste entra no PR da plataforma que implementar | — | — | — |
-| C02 Mover sem arrastar | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-006.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Mover sem arrastar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCompras006Tests.swift` | Local (swift test, macOS) | E7 | passou |
+| C02 Mover sem arrastar | web | mockado | `codigo/apps/web-app/modules/menu/tests/rf-ali-compras-006.test.tsx` | Local (Vitest) | E4 | passou |
+| C01 Arrastar um item | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras006Test.kt` | Local (JVM, Gradle) | E6 | passou |
+| C02 Mover sem arrastar | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCompras006Test.kt` | Local (JVM, Gradle) | E6 | passou |
 
 ## 2. Execuções
 
@@ -63,6 +63,11 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `0289b969` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475; `command-side` 214 de 214 e `query-side` 190 de 190 |
 | E2 | 2026-12-24 | `0793f8e7` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#475; módulo `menu` do web-app 84 de 84 |
+| E3 | 2026-12-24 | `40ab6e4d` | dev | passou | PR titsch-guilherme/my-family-pal#634; site e API de dev (entrega `a7b552f0`): jornada web `14-lista-de-compras` passou inteira, com os casos E2E deste RF no web |
+| E4 | 2026-12-24 | `40ab6e4d` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#634; módulo `menu` do web-app 97 de 97 |
+| E5 | 2026-12-25 | `b6611159` | dev | passou | PR titsch-guilherme/my-family-pal#634; suíte web do 02 no site de dev (entrega `d619c775`), 15 de 15, com a jornada `14-lista-de-compras` |
+| E6 | 2026-12-25 | `2ca8c40b6` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#702; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E7 | 2026-12-25 | `671c8f345` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#751; pacote `Menu` do app-ios 96 de 96 |
 
 ## 3. RNF verificados junto
 

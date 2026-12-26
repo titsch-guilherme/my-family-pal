@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-ACESSO-003
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores]
 afeta: [servico-backoffice, web-admin-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-ACESSO-003 — Um login para o frontend, a API e o MCP
@@ -32,4 +32,4 @@ Requisito: [RF-BKO-ACESSO-003](../../../../01-requisitos-funcionais/05-backoffic
 
 ## Design
 
-[Entrar](../../../../05-design/telas/3-aprovado/backoffice/Entrar/README.md) · componentes do design system: Badge, Banner, Button, Card, Field, Sheet
+[Entrar](../../../../05-design/telas/3-aprovado/backoffice/Entrar/README.md), [MinhaConta](../../../../05-design/telas/3-aprovado/backoffice/MinhaConta/README.md) · componentes do design system: Avatar, Badge, Banner, Button, Card, DataTable, Field, NavigationRail, Sheet, Snackbar

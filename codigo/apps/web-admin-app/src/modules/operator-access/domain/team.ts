@@ -1,4 +1,5 @@
 import type { OperatorRole } from './operator.ts';
+import type { SensitiveActions } from './sensitive-action.ts';
 
 export type MemberStatus = 'invited' | 'active' | 'deactivated';
 
@@ -51,42 +52,7 @@ export interface DeactivateAction extends OnMember {
 /** All of them ask for a recent sign-in: they give access or take it away (RN-BKO-ACESSO-005). */
 export type TeamAction = InviteAction | ChangeRolesAction | ResetFactorsAction | DeactivateAction;
 
-/** The API's answer to the preview of an action: what the second step needs (RN-BKO-MCP-004). */
-export interface Confirmation {
-  readonly id: string;
-  readonly expiresAt: Date;
-  readonly signInNeeded: boolean;
-}
-
-/** `outcome-unknown`: the API may have made the change, but its answer never came. */
-export type TeamRefusalReason = 'last-admin' | 'already-operator' | 'role-not-allowed' | 'sign-in-needed' | 'not-done' | 'outcome-unknown';
-
-export class TeamRefusal extends Error {
-  readonly reason: TeamRefusalReason;
-
-  constructor(reason: TeamRefusalReason, options?: { readonly cause?: unknown }) {
-    super(`team action refused: ${reason}`, options);
-    this.name = 'TeamRefusal';
-    this.reason = reason;
-  }
-}
-
-/** Port: the operators of the environment. Actions reject with `TeamRefusal`. */
-export interface OperatorTeam {
+/** Port: the operators of the environment. */
+export interface OperatorTeam extends SensitiveActions<TeamAction> {
   list(options?: { readonly signal?: AbortSignal }): Promise<readonly TeamMember[]>;
-  prepare(action: TeamAction): Promise<Confirmation>;
-  execute(action: TeamAction, confirmationId: string): Promise<void>;
-}
-
-export interface PendingAction {
-  readonly action: TeamAction;
-  readonly confirmationId: string;
-  readonly expiresAt: Date;
-}
-
-/** Port: the confirmed action, kept while the operator signs in again in the managed login, which leaves the page. */
-export interface PendingActionStore {
-  save(pending: PendingAction): void;
-  /** Reads and forgets it. */
-  take(): PendingAction | null;
 }

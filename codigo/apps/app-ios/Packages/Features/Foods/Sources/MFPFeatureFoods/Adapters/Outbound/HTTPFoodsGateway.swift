@@ -41,16 +41,21 @@ public actor HTTPFoodsGateway: FoodsGateway {
         }
     }
 
-    private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String]) async throws -> T {
+    /// A query waits for what this run wrote (ADR-0078): of `aggregateId`, when it has one; else, of the kinds of nutrition
+    /// document it reads.
+    private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String], of aggregateId: String? = nil) async throws -> T {
         try await mapped {
-            try await client.send(.query(path, queryItems: params.sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
+            guard let aggregateId else { return try await client.queryNutrition(path, params) }
+            return try await client.written.read(aggregateId) { [client] minVersion in
+                try await client.send(.query(path, queryItems: params.withMinVersion(minVersion).sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
+            }
         }
     }
 
     @discardableResult
     private func command<B: Encodable>(_ path: String, _ body: B) async throws -> Data {
         let data = try encoder.encode(body)
-        return try await mapped { try await client.sendRaw(.command(path, body: data, idempotencyKey: UUID().uuidString.lowercased())) }
+        return try await mapped { try await client.commandNutrition(path, body: data) }
     }
 
     private func command<B: Encodable, R: Decodable>(_ path: String, _ body: B, as: R.Type) async throws -> R {
@@ -70,7 +75,8 @@ public actor HTTPFoodsGateway: FoodsGateway {
         guard let family = me.family else { return nil }
         let dependent = family.kind == "dependent"
         // Names only decorate "cadastrado por" and the member chips; the screens work without them.
-        let members = ((try? await query(FamilyContracts.listFamilyMembersPath, ["familyId": family.familyId, "limit": "100"]) as ListFamilyMembersResponse)?.items) ?? []
+        let members = ((try? await query(FamilyContracts.listFamilyMembersPath, ["familyId": family.familyId, "limit": "100"],
+                                          of: family.familyId) as ListFamilyMembersResponse)?.items) ?? []
         let active = members.filter { $0.status == "active" && (!dependent || $0.memberId == family.memberId) }
         return FoodsContext(familyId: family.familyId, memberId: family.memberId, canEdit: !dependent && family.role != nil,
                             memberNames: Dictionary(members.map { ($0.memberId, $0.displayName) }, uniquingKeysWith: { a, _ in a }),
@@ -157,8 +163,15 @@ public actor HTTPFoodsGateway: FoodsGateway {
         try await command(NutritionContracts.deleteDiaryEntry, DiaryEntryRefBody(familyId: familyId, entryId: entryId))
     }
 
-    public func logPlannedMeal(familyId: String, memberId: String, date: DiaryDay, meal: Meal) async throws -> LogResult {
-        let r = try await command(NutritionContracts.logPlannedMeal, LogPlannedMealBody(familyId: familyId, memberId: memberId, date: date.iso, meal: meal.rawValue),
+    public func logPlannedMeal(familyId: String, memberId: String, date: DiaryDay, meal: Meal, servings: Double?, replacement: PlannedReplacement?) async throws -> LogResult {
+        let swap: PlannedReplacementDTO? = switch replacement {
+        case .food(let foodId, let measureId, let quantity): PlannedReplacementDTO(kind: "food", foodId: foodId, measureId: measureId, quantity: quantity)
+        case .recipe(let recipeId, let servings): PlannedReplacementDTO(kind: "recipe", recipeId: recipeId, quantity: servings)
+        case nil: nil
+        }
+        let r = try await command(NutritionContracts.logPlannedMeal,
+                                  LogPlannedMealBody(familyId: familyId, memberId: memberId, date: date.iso, meal: meal.rawValue,
+                                                     servings: swap == nil ? servings : nil, replacement: swap),
                                   as: EntryIdsResult.self)
         return LogResult(entryIds: r.entryIds ?? [])
     }
@@ -189,7 +202,48 @@ public actor HTTPFoodsGateway: FoodsGateway {
         if includeHistory { p["includeHistory"] = "true" }
         let r: MemberTargetsDTO = try await query(NutritionContracts.getMemberMacroTargets, p)
         return MemberTargets(targets: r.targets.map(Self.targets), staleSuggestion: r.staleSuggestion == true,
-                             history: (r.history ?? []).map { TargetsHistoryItem(targets: Self.targets($0.targets), changedBy: $0.changedBy ?? "", changedAt: $0.changedAt ?? "") })
+                             history: (r.history ?? []).map { TargetsHistoryItem(targets: Self.targets($0.targets), changedBy: $0.changedBy ?? "", changedAt: $0.changedAt ?? "") },
+                             suggestionWeightKg: r.suggestionWeightKg, currentWeightKg: r.currentWeightKg, weightGoalTargetKg: r.weightGoalTargetKg)
+    }
+
+    public func suggestTargets(familyId: String, memberId: String, params a: SuggestionParams) async throws -> Suggestion {
+        var p = ["familyId": familyId, "memberId": memberId]
+        func put(_ key: String, _ v: Double?) { if let v { p[key] = v == v.rounded() ? String(Int(v)) : String(v) } }
+        p["goal"] = a.goal?.rawValue; p["activityLevel"] = a.activityLevel?.rawValue
+        put("pacePercentPerWeek", a.pacePercentPerWeek); put("restingKcal", a.restingKcal); put("weightKg", a.weightKg)
+        put("targetWeightKg", a.targetWeightKg); put("heightCm", a.heightCm)
+        p["sex"] = a.sex; p["birthDate"] = a.birthDate
+        let r: SuggestionDTO = try await query(NutritionContracts.calculateSuggestedMacroTargets, p)
+        return Suggestion(
+            suggested: r.suggested.map(Self.targets),
+            explanation: r.explanation.map { SuggestionExplanation(bmrKcal: $0.bmrKcal, factor: $0.factor, adjustmentKcal: $0.adjustmentKcal,
+                                                                    floorApplied: $0.floorApplied == true, maintenanceKcal: $0.maintenanceKcal) },
+            missingProfile: (r.missingProfile ?? []).compactMap(ProfileField.init(rawValue:)),
+            prefill: r.prefill.map { SuggestionPrefill(goal: $0.goal.flatMap(WeightGoal.init(rawValue:)), currentWeightKg: $0.currentWeightKg,
+                                                        targetWeightKg: $0.targetWeightKg, hasWeightGoal: $0.hasWeightGoal == true,
+                                                        activityLevel: $0.activityLevel.flatMap(ActivityLevel.init(rawValue:)), restingKcal: $0.restingKcal) },
+            problem: r.problem.flatMap(Suggestion.Problem.init(rawValue:)))
+    }
+
+    // The goal's saved name is read where the health area keeps it, its goal query (review of PR 352, option B).
+    public func activeWeightGoalTitle(familyId: String, memberId: String) async throws -> String? {
+        let r: HealthGoalsDTO = try await query(NutritionContracts.healthListGoals, ["familyId": familyId, "memberId": memberId, "status": "active"])
+        return r.items.first { $0.type == "body_weight" }?.title
+    }
+
+    // The health area keeps the weight, the weight goal and the profile (RN-ALI-MACRO-014, -015): "Usar esta meta" writes
+    // there only what was missing, before the target, so the target's weight is the one in force (DEC-744).
+    public func writeSuggestionHealth(familyId: String, memberId: String, writes w: SuggestionHealthWrites, today: String) async throws {
+        if let pr = w.profile, !pr.isEmpty {
+            try await command(NutritionContracts.healthUpdateHealthProfile, HealthProfileBody(
+                familyId: familyId, memberId: memberId, heightCm: pr.heightCm, sex: pr.sex, birthDate: pr.birthDate,
+                activityLevel: pr.activityLevel?.catalogId, restingEnergyKcal: pr.restingEnergyKcal))
+        }
+        if let g = w.weightGoal {
+            try await command(NutritionContracts.healthCreateGoal, HealthWeightGoalBody(familyId: familyId, memberId: memberId, title: g.title, initialKg: g.initialKg, targetKg: g.targetKg))
+        } else if let kg = w.weightKg {
+            try await command(NutritionContracts.healthRecordProgress, HealthWeightRecordBody(familyId: familyId, memberId: memberId, kg: kg, date: today))
+        }
     }
 
     public func setTargets(familyId: String, memberId: String, targets t: TargetsInput) async throws {
@@ -248,7 +302,8 @@ public actor HTTPFoodsGateway: FoodsGateway {
     static func entry(_ d: DiaryEntryDTO) -> DiaryEntry {
         DiaryEntry(entryId: d.entryId, meal: Meal(rawValue: d.meal) ?? .breakfast, kind: EntryKind(rawValue: d.kind) ?? .food, name: d.name, values: macros(d.values),
                    recordedBy: d.recordedBy ?? "", recordedAt: d.recordedAt ?? "", sourceId: d.sourceId, quantity: d.quantity, measureName: d.measureName,
-                   measureId: d.measureId, nutrients: d.nutrients ?? [:], warnings: d.warnings ?? [], baseAmount: d.baseAmount, liquid: d.baseUnit == "mL")
+                   measureId: d.measureId, nutrients: d.nutrients ?? [:], warnings: d.warnings ?? [], baseAmount: d.baseAmount, liquid: d.baseUnit == "mL",
+                   fromMenu: d.fromMenu == true)
     }
 
     static func diary(_ d: FoodDiaryDTO) -> FoodDiary {

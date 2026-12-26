@@ -65,14 +65,15 @@ name: entrar com a conta de teste
     commands:
       - pressKey: Enter
 - tapOn: "Entrar com e-mail"
-# iOS: depois de um login aceito o sistema oferece guardar a senha; a oferta cobre a tela seguinte.
+# iOS: depois de um login aceito o sistema oferece guardar a senha; a oferta cobre a tela seguinte e,
+# com a máquina ocupada, demora mais de 10 s para aparecer.
 - runFlow:
     when:
       platform: iOS
     commands:
       - extendedWaitUntil:
           visible: "Agora Não"
-          timeout: 10000
+          timeout: 25000
           optional: true
       - tapOn:
           text: "Agora Não"

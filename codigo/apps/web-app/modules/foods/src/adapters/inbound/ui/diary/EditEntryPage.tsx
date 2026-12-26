@@ -3,7 +3,7 @@
 // its own, as in the prototype Diario `editar`.
 
 import { ActionDock, Banner, Button, EmptyState, Field, Screen, SelectField, useOnlineStatus, useSnackbar } from '@mfp/ui';
-import { routes } from '@mfp/web-navigation';
+import { routes, withoutThousands } from '@mfp/web-navigation';
 import { uiLocale } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
@@ -13,8 +13,8 @@ import type { FoodDetail, Macros, Measure } from '../../../../domain/food.ts';
 import { UNIVERSAL_MEASURES } from '../../../../domain/reference-names.generated.ts';
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
-import { amount, grams, num } from '../format.ts';
-import { plainMeasureBase, plainMeasureName, storedQuantity, typedQuantity, useFoodUnits } from '../food-units.ts';
+import { amount, grams, fieldQuantity, num } from '../format.ts';
+import { plainMeasureBase, plainMeasureName, storedQuantity, typedQuantity, useUnitsChange } from '../food-units.ts';
 import { t } from '../texts.ts';
 import { useFood, useFoodAction, useFoodsContext } from '../use-foods.ts';
 import { kcal, mealName, measureLabel, timeOf } from './diary-format.ts';
@@ -36,7 +36,7 @@ export function measureOption(m: Measure, unit: 'g' | 'mL'): string {
 }
 
 export const parseQuantity = (text: string): number | null => {
-  const n = Number(text.replace(',', '.'));
+  const n = Number(withoutThousands(text).replace(',', '.'));
   return text.trim() !== '' && Number.isFinite(n) && n > 0 && n <= 9999 ? Math.round(n * 100) / 100 : null;
 };
 
@@ -77,12 +77,16 @@ function EditEntryForm({ entry, familyId, topBar, meta, back }: { readonly entry
   const isFood = entry.kind === 'food' && !!entry.sourceId;
   const food = useFood(isFood ? context.data : null, entry.sourceId ?? '');
   const action = useFoodAction();
-  useFoodUnits();
   // Grams and millilitres are typed in oz and fl oz in US, and kept in g and mL (RN-ALI-ALIMENTO-011).
-  const initialText = num(typedQuantity(entry.quantity ?? 1, entry.measureId), 2);
+  const initialText = fieldQuantity(typedQuantity(entry.quantity ?? 1, entry.measureId));
   const [quantity, setQuantity] = useState(initialText);
   const [measureId, setMeasureId] = useState(entry.measureId ?? '');
   const [meal, setMeal] = useState<Meal>(entry.meal);
+  useUnitsChange(() => {
+    if (!plainMeasureBase(measureId || entry.measureId)) return;
+    setQuantity(initialText);
+    setMeasureId(entry.measureId ?? '');
+  });
   const typed = parseQuantity(quantity);
   // Untouched, the kept quantity stays exact: 80 g shown as 2,8 oz does not come back as 79,38 g.
   const untouched = quantity === initialText && (measureId || entry.measureId) === entry.measureId;

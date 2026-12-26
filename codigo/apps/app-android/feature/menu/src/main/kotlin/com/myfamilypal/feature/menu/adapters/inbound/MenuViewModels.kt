@@ -6,7 +6,13 @@ import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.code
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.navigation.UnitChoice
+import com.myfamilypal.core.navigation.UnitConversion
+import com.myfamilypal.core.navigation.UnitsInUse
 import com.myfamilypal.feature.menu.application.MenuUseCases
+import com.myfamilypal.feature.menu.domain.AmountChange
+import com.myfamilypal.feature.menu.domain.FlexibleAmount
+import com.myfamilypal.feature.menu.domain.FlexibleIngredient
 import com.myfamilypal.feature.menu.domain.Meal
 import com.myfamilypal.feature.menu.domain.MemberRestrictions
 import com.myfamilypal.feature.menu.domain.MenuContext
@@ -20,6 +26,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.channels.Channel
@@ -27,6 +34,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
@@ -72,6 +80,8 @@ class MenuChanges @Inject constructor() {
     fun take(): MenuNotice? = notice.also { notice = null }
 }
 
+private fun errorCode(error: MfpError) = if (error is MfpError.Network) "network" else error.code ?: "unknown"
+
 abstract class MenuBaseViewModel(protected val useCases: MenuUseCases, protected val changes: MenuChanges) : ViewModel() {
     private val _effects = Channel<MenuEffect>(Channel.BUFFERED)
     val effects = _effects.receiveAsFlow()
@@ -97,7 +107,7 @@ abstract class MenuBaseViewModel(protected val useCases: MenuUseCases, protected
             when (val r = block()) {
                 is MfpResult.Success -> onDone(r.value)
                 is MfpResult.Failure -> {
-                    val code = if (r.error is MfpError.Network) "network" else r.error.code ?: "unknown"
+                    val code = errorCode(r.error)
                     _error.value = code
                     onError(code)
                 }
@@ -108,10 +118,13 @@ abstract class MenuBaseViewModel(protected val useCases: MenuUseCases, protected
 
     protected fun reloadOnChanges(reload: () -> Unit) {
         viewModelScope.launch {
-            changes.version.drop(1).collect {
+            // The view lags behind the command, now and then by more than a second (DIV-1310).
+            changes.version.drop(1).collectLatest {
                 reload()
-                delay(1_000)
-                reload()
+                REREAD_DELAYS_MS.forEach {
+                    delay(it)
+                    reload()
+                }
             }
         }
     }
@@ -119,6 +132,9 @@ abstract class MenuBaseViewModel(protected val useCases: MenuUseCases, protected
 
 /** The 4 weeks before the one on screen that "Repetir uma semana" offers (RF-ALI-CARDAPIO-012). */
 private const val PAST_WEEKS = 4L
+
+/** Waits before each new read of the week after a command: 1.5 s and 4 s after it, as the web-app. */
+private val REREAD_DELAYS_MS = listOf(1_500L, 2_500L)
 
 /**
  * The family's weekly menu (prototype Cardapio): week navigation, day chips, coverage, meals, generate, approve and
@@ -135,6 +151,10 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         val generating: Boolean = false,
         /** The first-use guide, read when the week has no menu and the member can edit (RF-ALI-CARDAPIO-013). */
         val guide: MenuGuide? = null,
+        /** Warnings just closed, hidden while the service saves it (RF-ALI-CARDAPIO-009 C05). */
+        val closing: Set<String> = emptySet(),
+        /** Code of a refused "Fechar aviso": the warning is back on screen. */
+        val dismissError: String? = null,
     ) {
         val past get() = MenuRules.isPastWeek(weekStart, today)
         val canEdit get() = context.canEdit && !past
@@ -155,6 +175,7 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
 
     /** The source week waiting for "Substituir?" after `menu-exists` (DEC-104 item 1). */
     private val _replace = MutableStateFlow<LocalDate?>(null)
+    private var rereadJob: Job? = null
     val replace: StateFlow<LocalDate?> = _replace.asStateFlow()
 
     init {
@@ -180,6 +201,15 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
 
     private fun current() = (_state.value as? Load.Ready)?.value
 
+    /**
+     * The screen is back in front: the week is read again, because what it shows also changes outside the menu, as
+     * the steps of the guide (RF-ALI-CARDAPIO-013 C03), a member's target or restrictions. The week on screen stays meanwhile, and stays if it fails.
+     */
+    fun shown() {
+        val s = current()?.takeIf { it.menu is Load.Ready } ?: return
+        viewModelScope.launch { fetch(s.weekStart) }
+    }
+
     private suspend fun fetch(weekStart: LocalDate) {
         val s = current() ?: return
         val r = useCases.week(s.context, weekStart)
@@ -187,12 +217,24 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         val guide = if (r is MfpResult.Success && r.value == null && s.context.canEdit) (useCases.guide(s.context) as? MfpResult.Success)?.value else null
         val now = current() ?: return
         if (now.weekStart != weekStart) return
+        if (r is MfpResult.Failure && now.menu is Load.Ready) return // a failed second read keeps the week on screen
         _state.value = Load.Ready(now.copy(menu = when (r) { is MfpResult.Success -> Load.Ready(r.value); is MfpResult.Failure -> Load.Failed(r.error) }, guide = guide))
     }
 
     private fun reloadWeek() {
         val s = current() ?: return
         viewModelScope.launch { fetch(s.weekStart) }
+    }
+
+    /** The week is read from a view that lags a moment behind the command: read again after it, as the web-app (DIV-1176). */
+    private fun rereadSoon() {
+        rereadJob?.cancel()
+        rereadJob = viewModelScope.launch {
+            REREAD_DELAYS_MS.forEach {
+                delay(it)
+                current()?.let { s -> fetch(s.weekStart) }
+            }
+        }
     }
 
     fun retryWeek() {
@@ -205,7 +247,7 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         val s = current() ?: return
         val monday = MenuRules.mondayOf(weekStart)
         val d = day?.takeIf { MenuRules.mondayOf(it) == monday } ?: if (MenuRules.mondayOf(s.today) == monday) s.today else monday
-        _state.value = Load.Ready(s.copy(weekStart = monday, day = d, menu = if (monday == s.weekStart) s.menu else Load.Loading))
+        _state.value = Load.Ready(s.copy(weekStart = monday, day = d, menu = if (monday == s.weekStart) s.menu else Load.Loading, dismissError = if (monday == s.weekStart) s.dismissError else null))
         if (monday != s.weekStart) viewModelScope.launch { fetch(monday) }
     }
 
@@ -246,6 +288,7 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
                 fetch(s.weekStart)
                 current()?.let { _state.value = Load.Ready(it.copy(generating = false)) }
                 emit(MenuEffect.Snackbar(MenuNotice.Generated(s.weekStart)))
+                rereadSoon()
             }
         }
     }
@@ -258,12 +301,37 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         }
     }
 
+    /** "Fechar aviso" (RF-ALI-CARDAPIO-009 C05): it leaves at once and comes back if the service refuses. */
+    fun dismissWarnings(codes: List<String>) {
+        val s = current() ?: return
+        val menu = (s.menu as? Load.Ready)?.value ?: return
+        _state.value = Load.Ready(s.copy(closing = s.closing + codes, dismissError = null))
+        viewModelScope.launch {
+            val r = useCases.dismissWarnings(s.context, menu.menuId, codes)
+            if (r is MfpResult.Success) {
+                forget(menu.menuId, codes)
+                fetch(s.weekStart)
+            }
+            val now = current() ?: return@launch
+            val refused = (r as? MfpResult.Failure)?.takeIf { now.weekStart == s.weekStart }?.let { errorCode(it.error) }
+            _state.value = Load.Ready(now.copy(closing = now.closing - codes.toSet(), dismissError = refused ?: now.dismissError))
+        }
+    }
+
+    /** The service saved the dismissal: the warnings stay closed even if the week cannot be read again now. */
+    private fun forget(menuId: String, codes: List<String>) {
+        val s = current() ?: return
+        val menu = (s.menu as? Load.Ready)?.value?.takeIf { it.menuId == menuId } ?: return
+        _state.value = Load.Ready(s.copy(menu = Load.Ready(menu.copy(warnings = menu.warnings - codes.toSet()))))
+    }
+
     fun approve(onDone: () -> Unit) {
         val s = current() ?: return
         val menu = (s.menu as? Load.Ready)?.value ?: return
         run({ useCases.approve(s.context, menu.menuId) }, onError = { onDone() }) {
             onDone()
             reloadWeek()
+            rereadSoon()
             emit(MenuEffect.Snackbar(MenuNotice.Approved(s.weekStart)))
         }
     }
@@ -278,6 +346,7 @@ class MenuWeekViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
             _replace.value = null
             goWeek(target)
             reloadWeek()
+            rereadSoon()
             emit(MenuEffect.Snackbar(MenuNotice.WeekRepeated(target)))
         }
     }
@@ -309,11 +378,34 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         val texts: Map<String, String>,
         val info: RecipeInfo? = null,
         val restrictions: List<MemberRestrictions> = emptyList(),
+        /** What was typed for the flexible ingredients; the others show what the menu has. */
+        val amountTexts: Map<AmountKey, String> = emptyMap(),
     ) {
+        /** What the field of a member's amount shows. */
+        fun amountText(ingredient: FlexibleIngredient, member: FlexibleAmount, us: Boolean): String =
+            amountTexts[AmountKey(ingredient.foodId, member.memberId, us)] ?: MenuFormat.ingredientQuantity(member.amount, ingredient.liquid, us)
+
+        /** The amount in g or mL, `null` when invalid. What was not typed keeps its exact amount: 46.25 g shows as 46 and still adds up as 46.25. */
+        fun amountOf(ingredient: FlexibleIngredient, member: FlexibleAmount, us: Boolean): Double? {
+            val text = amountText(ingredient, member, us)
+            if (text == MenuFormat.ingredientQuantity(member.amount, ingredient.liquid, us)) return member.amount
+            // The limit is what the service stores, in g or mL: 400 oz fits the field and does not fit it.
+            return MenuRules.parseAmount(text)?.let { UnitConversion.toSi(it, MenuFormat.ingredientUnit(ingredient.liquid, us)) }?.takeIf { it <= MenuRules.AMOUNT_MAX }
+        }
+
+        private fun <T> amounts(block: (FlexibleIngredient, FlexibleAmount) -> T?): List<T> =
+            shown.flexibleIngredients.flatMap { i -> i.members.mapNotNull { block(i, it) } }
+
+        fun amountsInvalid(us: Boolean) = amounts { i, m -> m.takeIf { amountOf(i, m, us) == null } }.isNotEmpty()
+        fun changedAmounts(us: Boolean) = amounts { i, m -> amountOf(i, m, us)?.takeIf { it != m.amount }?.let { AmountChange(m.memberId, i.foodId, it) } }
+
         val parsed: Map<String, Double?> get() = texts.mapValues { MenuRules.parseServing(it.value) }
         val invalid get() = parsed.values.any { it == null }
         val changed get() = recipeId != meal.recipeId || context.members.any { m -> parsed[m.memberId]?.let { it != MenuRules.servingOf(meal, m.memberId) } == true }
     }
+
+    /** With the units, so what was typed in grams is never read as ounces when they change. */
+    data class AmountKey(val foodId: String, val memberId: String, val us: Boolean)
 
     /** A recipe that needs a confirmation before it goes into the meal (RF-ALI-CARDAPIO-004 C03, RF-ALI-RESTRICAO-004 C04). */
     data class Confirm(val recipe: RecipeOption, val otherMeals: List<Meal>?, val conflicts: List<MenuRules.Conflict>)
@@ -371,6 +463,11 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         _state.value = Load.Ready(s.copy(texts = s.texts + (memberId to text)))
     }
 
+    fun setAmount(foodId: String, memberId: String, us: Boolean, text: String) {
+        val s = current() ?: return
+        _state.value = Load.Ready(s.copy(amountTexts = s.amountTexts + (AmountKey(foodId, memberId, us) to text)))
+    }
+
     fun loadRecipes() {
         val s = current() ?: return
         if (_recipes.value is Load.Ready) return
@@ -409,19 +506,21 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
 
     private fun use(recipe: RecipeOption, info: RecipeInfo?) {
         val s = current() ?: return
-        val shown = if (recipe.recipeId == s.meal.recipeId) s.meal else s.meal.copy(recipeId = recipe.recipeId, recipeName = recipe.name, perServing = s.meal.perServing.copy(kcal = recipe.kcal), serving = null)
+        val shown = if (recipe.recipeId == s.meal.recipeId) s.meal else s.meal.copy(recipeId = recipe.recipeId, recipeName = recipe.name, perServing = s.meal.perServing.copy(kcal = recipe.kcal), serving = null, flexibleIngredients = emptyList())
         _state.value = Load.Ready(s.copy(recipeId = recipe.recipeId, shown = shown, info = info))
     }
 
     fun save() {
         val s = current() ?: return
-        if (s.invalid) return
+        val us = UnitsInUse.current.food == UnitChoice.Food.Us
+        if (s.invalid || s.amountsInvalid(us)) return
+        val amounts = s.changedAmounts(us)
         // Nothing changed: saving just goes back, as the web.
-        if (!s.changed) {
+        if (!s.changed && amounts.isEmpty()) {
             emit(MenuEffect.Back)
             return
         }
-        run({ useCases.saveMeal(s.context, s.menuId, s.meal, s.recipeId, s.parsed.mapValues { it.value!! }) }) {
+        run({ useCases.saveMeal(s.context, s.menuId, s.meal, s.recipeId, s.parsed.mapValues { it.value!! }, amounts) }) {
             changes.changed(MenuNotice.MealSaved)
             emit(MenuEffect.Back)
         }
@@ -435,9 +534,9 @@ class MenuMealViewModel @Inject constructor(useCases: MenuUseCases, changes: Men
         }
     }
 
-    fun repeat(dates: List<LocalDate>, onDone: () -> Unit) {
+    fun repeat(dates: List<LocalDate>, target: Meal, onDone: () -> Unit) {
         val s = current() ?: return
-        run({ useCases.repeatMeal(s.context, s.menuId, s.meal, dates) }) {
+        run({ useCases.repeatMeal(s.context, s.menuId, s.meal, dates, target) }) {
             onDone()
             changes.changed()
             emit(MenuEffect.Snackbar(MenuNotice.MealRepeated(dates.size)))
@@ -461,17 +560,25 @@ class MenuTodayViewModel @Inject constructor(useCases: MenuUseCases, changes: Me
 
     fun retry() = load()
 
-    private fun load() {
+    /** The screen is back in front: the day is read again, as in [MenuWeekViewModel.shown]. */
+    fun shown() {
+        if (_state.value is Load.Ready) load(keep = true)
+    }
+
+    private fun load(keep: Boolean = false) {
+        fun fail(error: MfpError) {
+            if (!keep) _state.value = Load.Failed(error)
+        }
         viewModelScope.launch {
             val ctx = when (val r = useCases.context()) {
-                is MfpResult.Success -> r.value ?: kotlin.run { _state.value = Load.Failed(MfpError.NotFound("family-not-found")); return@launch }
-                is MfpResult.Failure -> { _state.value = Load.Failed(r.error); return@launch }
+                is MfpResult.Success -> r.value ?: return@launch fail(MfpError.NotFound("family-not-found"))
+                is MfpResult.Failure -> return@launch fail(r.error)
             }
             val today = useCases.today()
             val tomorrow = today.plusDays(1)
             val thisWeek = when (val r = useCases.week(ctx, today)) {
                 is MfpResult.Success -> r.value
-                is MfpResult.Failure -> { _state.value = Load.Failed(r.error); return@launch }
+                is MfpResult.Failure -> return@launch fail(r.error)
             }
             // Tomorrow may be in the next week's menu.
             val tomorrowWeek = if (MenuRules.mondayOf(tomorrow) == MenuRules.mondayOf(today)) thisWeek else (useCases.week(ctx, tomorrow) as? MfpResult.Success)?.value

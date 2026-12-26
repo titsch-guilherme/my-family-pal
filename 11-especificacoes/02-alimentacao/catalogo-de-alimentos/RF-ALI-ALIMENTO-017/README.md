@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-ALIMENTO-017
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos]
 afeta: [servico-alimentacao]
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # RF-ALI-ALIMENTO-017 — Gerar o catálogo inicial de alimentos e aplicá-lo no deploy
@@ -17,7 +17,7 @@ Requisito: [RF-ALI-ALIMENTO-017](../../../../01-requisitos-funcionais/02-aliment
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | em implementação | pronta |
+| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)
 

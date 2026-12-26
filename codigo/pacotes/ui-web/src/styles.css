@@ -177,11 +177,17 @@ body,
 .mfp-nutri-big { margin: 0; font: 600 34px/1.1 var(--mfp-font-display); font-variant-numeric: tabular-nums; }
 .mfp-nutri-big small { font: 500 14px/1 var(--mfp-font-sans); color: var(--mfp-text-secondary); margin-left: 4px; }
 .mfp-nutri-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+/* An allergen name can be longer than the card ("cereais com glúten (centeio, cevada, aveia contaminada)"): the badge wraps its text instead of leaving the card (DIV-2040). */
+.mfp-nutri-chips .mfp-badge { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 /* The category filter marks the chosen chip by its fill only (prototype Alimentos, no check glyph). */
 .mfp-nutri-chips .mfp-chip .mfp-chip__check { display: none; }
 .mfp-nutri-group { margin: 6px 0 0; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
 .mfp-nutri-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .mfp-nutri-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-4); }
+/* One short field per member (prototype Cardapio, `refeicaoFlexivel`). */
+.mfp-nutri-members { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--mfp-space-3); }
+.mfp-nutri-members .mfp-field__input { width: 100%; }
+.mfp-meal-card__note { margin-top: var(--mfp-space-2); }
 .mfp-nutri-qty { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--mfp-space-3); }
 .mfp-nutri-segmented { width: 100%; }
 /* Two actions in the dock (prototype `sx-dock`): the primary fills the width in compact, from medium both go right. */
@@ -329,6 +335,7 @@ button.mfp-shopping__text:disabled { cursor: not-allowed; }
 /* The card keeps the reading width of the reference sheet from medium up. */
 @media (min-width: 600px) { .mfp-view-card { max-width: 520px; } }
 .mfp-composer__limit { margin: 0; padding-inline: var(--mfp-space-2); font: 500 12px/1.3 var(--mfp-font-sans); color: var(--mfp-danger-fg); font-variant-numeric: tabular-nums; }
+.mfp-composer__status { margin: 0; padding-inline: var(--mfp-space-2); font: 400 13px/1.45 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
 /* As tall as the chips it takes the place of. */
 .mfp-workout-coach__warning { flex: none; display: grid; place-items: center; min-height: 44px; text-align: center; }
 /* The bar already draws the focus ring of the field. */

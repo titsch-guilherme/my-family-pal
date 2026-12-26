@@ -32,20 +32,23 @@ async function renderApp(path: string, options: { anonymous?: boolean } = {}) {
 
 describe('app composition', () => {
   it('registers the modules with a sorted menu', () => {
-    expect(ADMIN_MODULES.map((m) => m.module.id)).toEqual(['users-families', 'catalog', 'assistant-monitoring', 'audit', 'operator-access']);
-    expect(adminNavEntries(ADMIN_MODULES, { roles: ['platform-admin'] }).map((e) => e.to)).toEqual(['/families', '/catalog', '/assistant-monitoring', '/audit', '/operators']);
+    expect(ADMIN_MODULES.map((m) => m.module.id)).toEqual(['users-families', 'catalog', 'catalog-batches', 'assistant-monitoring', 'audit', 'operator-access']);
+    expect(adminNavEntries(ADMIN_MODULES, { roles: ['platform-admin'] }).map((e) => e.to)).toEqual(['/families', '/catalog', '/batches', '/assistant-monitoring', '/audit', '/operators']);
   });
 
   it('root redirects to users and families, with side navigation', async () => {
     await renderApp('/');
-    expect(await screen.findByRole('heading', { name: 'Usuários e famílias' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Busca' })).toBeTruthy();
     const nav = screen.getByRole('navigation', { name: 'Navegação do backoffice' });
-    expect(nav.textContent).toBe('My Family PalBackoffice · localBuscaCatálogoUso do assistenteTrilhaOperadoresRRafaAdministrador da plataformaSair');
+    expect(nav.textContent).toBe('My Family PalBackoffice · localBuscaCatálogoLotesUso do assistenteTrilhaOperadoresRRafaAdministrador da plataformaSair');
   });
 
   it('mounts the placeholder modules', async () => {
     await renderApp('/catalog');
-    expect(await screen.findByText(/1200 alimentos/)).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Arroz branco cozido' })).toBeTruthy();
+    cleanup();
+    await renderApp('/batches');
+    expect(await screen.findByRole('link', { name: 'L-0044' })).toBeTruthy();
     cleanup();
     await renderApp('/assistant-monitoring');
     expect(await screen.findByText('USD 412,80')).toBeTruthy();

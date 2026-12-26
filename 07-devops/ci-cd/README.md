@@ -31,7 +31,7 @@ flowchart LR
 
 | Gatilho | Workflow | O que roda |
 |---|---|---|
-| Pull request para `main` | `ci-<componente>.yml` | Job `changes` decide o que mudou; jobs de verificação do componente; job `resultado` (check obrigatório) |
+| Pull request para `main` | `ci-<componente>.yml` | Um job só, `resultado` (check obrigatório), olha os caminhos que mudaram e roda as verificações do componente (`DEC-1691` e `DEC-1692`). `ci-infra` e `ci-app-android` mantêm os jobs `changes` e de verificação separados |
 | Push em `main` (merge) | `deploy-dev.yml` + os `ci-<componente>.yml` que ele não chama | Mesmas verificações; build único; deploy em `dev`; portão G2. `ci-servicos`, `ci-api-agente`, `ci-mcp-backoffice`, `ci-web-app`, `ci-web-admin-app` e `ci-landing-page` rodam só dentro do `deploy-dev`, para não ocupar a fila de runners duas vezes no mesmo SHA (`DEC-1650`); por isso o filtro de caminhos do `deploy-dev` cobre os delas e os arquivos de fora que o código, o build e os testes delas leem (catálogos de `_artefatos`, carga de alimentos, logotipo, CSS dos componentes) |
 | Manual, com o SHA aprovado em `dev` | `deploy-prod.yml` | Aprovação no Environment `prod`; deploy dos mesmos artefatos |
 | Agendado (`schedule` nos workflows existentes) | `ci-infra.yml`, `ci-api-agente.yml` | Drift e `cdk diff` de `prod` (semanal); avaliação do assistente em `dev` (semanal) |
@@ -39,7 +39,7 @@ flowchart LR
 
 ## 2. Estrutura de `.github/workflows`
 
-| Arquivo | Caminhos (job `changes`) | Runner | Resumo |
+| Arquivo | Caminhos | Runner | Resumo |
 |---|---|---|---|
 | `ci-web-app.yml` | `codigo/apps/web-app/**`, `codigo/pacotes/web-*/**`, `codigo/pacotes/ui-web/**`, `codigo/contratos/**`, base | Linux | Shell, todos os remotes e os pacotes web num **job só** (`DEC-1691`); seção 3.1 |
 | `ci-web-admin-app.yml` | `codigo/apps/web-admin-app/**` + pacotes web, contratos, base | Linux | Seção 3.1 |
@@ -49,15 +49,16 @@ flowchart LR
 | `ci-servicos.yml` | `codigo/servicos/servicos-cqrs/**`, `codigo/pacotes/service-kit/**`, `codigo/contratos/**`, base | Linux + DynamoDB Local | Todos os lados de todos os serviços num **job só** (`DEC-1691`); seção 3.2 |
 | `ci-api-agente.yml` | `codigo/servicos/api-agente/**`, `service-kit`, contratos, base | Linux | Seção 3.3 |
 | `ci-mcp-backoffice.yml` | `codigo/servicos/mcp-backoffice/**`, serviços, `service-kit`, contratos, base | Linux | Typecheck, test e pacote do Lambda |
-| `ci-contratos.yml` | `codigo/contratos/**` | Linux | Seção 3.6 |
-| `ci-infra.yml` | `codigo/infra/**` | Linux | Seção 3.5 |
-| `ci-docs.yml` | `**/*.md`, `.github/**` | Linux | Links relativos e front matter (templates de PR são exceção) |
+| `ci-contratos.yml` | `codigo/contratos/**` | Linux | Seção 3.6. Na `main`, só quando um caminho do filtro muda (`on.push.paths`); uma execução roda e só a mais nova espera (`DEC-1693`) |
+| `ci-infra.yml` | `codigo/infra/**` | Linux | Seção 3.5. Na `main`, só quando um caminho do filtro muda (`on.push.paths`); uma execução roda e só a mais nova espera (`DEC-1693`) |
+| `ci-docs.yml` | `**/*.md`, `.github/**` | Linux | Links relativos e front matter (templates de PR são exceção). Na `main`, uma execução roda e só a mais nova espera (`DEC-1693`) |
 | `deploy-dev.yml` | push em `main` | Linux | Seção 4 |
 | `deploy-prod.yml` | manual | Linux | Seção 4 |
 | `deploy-platform.yml` | manual | Linux | Apps `org` (conta de gerenciamento) e `platform` (`mfp-security`, `mfp-shared`): synth, diff no resumo e deploy com aprovação no Environment `org` ou `platform` (seção 3.5) |
+| `publicar-carga.yml` | manual | Linux | Gera e grava no bucket de cargas da `mfp-shared` os arquivos grandes dos catálogos base (ADR-0074), com aprovação no Environment `platform` |
 | `_node.yml`, `_cdk-deploy.yml`, `_frontend-deploy.yml` | reutilizáveis (`workflow_call`) | Linux | Setup Node/pnpm e tarefas; deploy CDK; deploy de frontend |
 
-"Base" = `codigo/package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `tsconfig.base.json`, `.nvmrc`, `.npmrc` (disparam todos os workflows JS/TS). Além da pasta do componente, o filtro de cada suíte cita os arquivos de fora que o código, o build e os testes dela leem (catálogos de `_artefatos`, carga de alimentos, tokens, CSS dos componentes, logotipo, versão dos termos dos apps), e o `ci-mcp-backoffice` cita as rotas do `api-agente`, de onde tira as operações já servidas; quem passa a ler um arquivo novo de fora o põe no filtro da suíte e no do `deploy-dev`. O filtro de caminho fica num job `changes` (não em `on.paths`) para que o job `resultado` sempre reporte; a proteção de `main` exige só os `resultado`. Regras comuns (permissões mínimas, ações fixadas por SHA, toolchain conferido no início, concorrência): [ADR-0036 §2](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md#2-regras-comuns-a-todos-os-workflows).
+"Base" = `codigo/package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `tsconfig.base.json`, `.nvmrc`, `.npmrc` (disparam todos os workflows JS/TS). Além da pasta do componente, o filtro de cada suíte cita os arquivos de fora que o código, o build e os testes dela leem (catálogos de `_artefatos`, carga de alimentos, tokens, CSS dos componentes, logotipo, versão dos termos dos apps), e o `ci-mcp-backoffice` cita as rotas do `api-agente`, de onde tira as operações já servidas; quem passa a ler um arquivo novo de fora o põe no filtro da suíte e no do `deploy-dev`. O filtro de caminho fica num passo do job `resultado` (num job `changes` no `ci-infra` e no `ci-app-android`), e não em `on.paths`, para que o `resultado` sempre reporte; a proteção de `main` exige só os `resultado`. Regras comuns (permissões mínimas, ações fixadas por SHA, toolchain conferido no início, concorrência): [ADR-0036 §2](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md#2-regras-comuns-a-todos-os-workflows).
 
 ## 3. Pipelines por tipo de artefato
 
@@ -127,7 +128,7 @@ Detalhes em [`infra-como-codigo`](../infra-como-codigo/README.md). Região únic
 - **`deploy-dev.yml`** (push em `main`, Environment `dev`): `changes` desde o último deploy bem-sucedido → **build único** dos artefatos do SHA (bundles de frontend, bundles das funções, imagem do agente, `cdk.out`), guardados por SHA → infra e pilhas de serviço (`_cdk-deploy.yml`) → frontends (`_frontend-deploy.yml`) → `api-agente` → **G2**: fumaça, integração e autorização, E2E web, segurança de borda, avaliação do assistente, sintéticos. Só implanta o que mudou.
 - **`deploy-prod.yml`** (manual, Environment `prod` com revisor obrigatório = responsável): recebe o SHA, confere que ele passou no G2, mostra os change sets do CloudFormation no resumo, implanta **os mesmos artefatos** (sem rebuild), deploy gradual com rollback por alarme e fumaça pós-deploy.
 - **Nenhum mock sai da máquina ([ADR-0067](../../03-arquitetura/01-sistema/02-decisoes-adr/0067-nenhum-codigo-simulado-em-artefatos-de-dev-e-prod.md)):** `codigo/infra/scripts/verificar-sem-mock.ts` inspeciona o artefato gerado (Lambdas, `dist/` web, `cdk.out`, APK, AAB, `.ipa`) e reprova fakes, adaptadores em memória, sementes, identidade local, Lambda em modo local e, em prod, os interruptores do login de teste do ADR-0066 ligados. Roda no synth (cada `dist/` antes de virar asset, aspecto `NoLocalModeGuard`), no `deploy-dev` (cada `cdk.out` antes de cifrar), no `_cdk-deploy` (antes do `cdk deploy`, também em prod) e no `android-release` (APK de dev e AAB de prod). Para checar à mão: `node codigo/infra/scripts/verificar-sem-mock.ts --env prod <caminho>`.
-- Proteções da branch `main`: PR obrigatório com template preenchido, checks `resultado` verdes, histórico linear.
+- Proteções da branch `main` (ruleset `main-branch-ruleset`, `DEC-2000`): só muda por PR; o PR pede 1 approve do code owner (`.github/CODEOWNERS`, o responsável), e commit novo derruba o approve; sem force-push nem exclusão. O responsável é a única exceção, e só para mergear PR. Ainda não exigidos pelo ruleset: checks `resultado` verdes e histórico linear.
 - Janela de deploy em prod e congelamentos: a definir em [`operacao`](../operacao/README.md) (PQ-089).
 
 ## 5. Segurança do pipeline

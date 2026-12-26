@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-RESTRICAO-005
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # RF-ALI-RESTRICAO-005 — Avisos de restrição no alimento, na receita e no diário
@@ -17,10 +17,10 @@ Requisito: [RF-ALI-RESTRICAO-005](../../../../01-requisitos-funcionais/02-alimen
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a fazer | pronta |
+| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | implementada | pronta |
 | `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
-| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
+| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)
 

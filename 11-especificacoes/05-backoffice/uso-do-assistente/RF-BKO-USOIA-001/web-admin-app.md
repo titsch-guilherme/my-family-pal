@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-BKO-USOIA-001-web-admin-app
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-BKO-USOIA-001
 componente: web-admin-app
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/uso-do-assistente/historias-de-usuario, 10-revisoes-de-requisitos/05-backoffice]
 afeta: [web-admin-app]
-base: a88d7bca3ac480bb
+base: 9e0ab1fbae064fb4
 atualizado: 2026-12-24
 ---
 
@@ -122,14 +122,19 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-1014** (2026-12-23): **A trilha do backoffice começa numa tabela da conta do ambiente** (`mfp-<env>-backoffice-audit`), em que as funções só podem acrescentar registros, com 2 anos de retenção. Quem administra a conta ainda consegue apagá-la, então ela não cumpre a imutabilidade do `RN-BKO-AUDIT-004`. O backoffice não vai a prod antes d…
 - **DEC-1018** (2026-12-24): **Convidar de novo o e-mail de um operador desativado o reativa.** A tabela de estados aprovada prevê a volta por "novo convite", e não havia operação para isso. O `AdminInviteOperator` serve aos dois casos, sem contrato novo: a conta volta com o mesmo `operatorId` e histórico, com o nome e o papel do convite, e cad…
 - **DEC-1200** (2026-12-24): (Faixa DEC-1200 a DEC-1219 da implementação do backoffice.) **O painel do backoffice em dev fica em `admin.dev.my-family-pal.com`, num app próprio do Amplify Hosting, até o CloudFront ser liberado.** É a mesma ponte da landing e do `web-app`, com a API de gestão na mesma origem (`/api`), CSP que só fala com o pool d…
+- **DEC-1212** (2026-12-24): **A cópia imutável da trilha do backoffice é um objeto por registro, num bucket da `mfp-security` com Object Lock.** Uma função do ambiente lê o Stream da tabela da trilha e só pode acrescentar objetos; a política do bucket recusa gravar por cima. Em prod o modo é `COMPLIANCE` por 731 dias: nem a raiz da conta nem a…
+- **DEC-1406** (2026-12-24): **As ações da equipe vêm da trilha, por um índice por família ou conta.** A função da identidade só consulta esse índice; a trilha inteira continua lida só pelo `servico-backoffice`. A linha do tempo mostra as ações concluídas, com o motivo e sem o nome do operador, e deixa as consultas na trilha. O filtro "Conta e…
 - **DEC-1410** (2026-12-24): **Cada módulo decide sozinho se o dado sensível está revelado.** Alimentação e saúde guardam uma cópia da revelação, por membro e operador, que expira junto com os 30 minutos; sem ela, a consulta nem lê o dado. A tela só consulta a saúde depois da revelação e tenta de novo por até 15 segundos enquanto a cópia chega.… _(vigente, a revisar pelo responsável)_
+- **DEC-1426** (2026-12-24): **Um nome novo no catálogo base tira a tradução automática do nome antigo.** O operador corrige o nome principal do item; os apps em pt-BR mostram a tradução feita pela carga, que descreve o nome que deixou de valer. Sem tirá-la, a correção não chegaria a essas famílias. O item renomeado passa a ter um nome só, o qu…
 - **DEC-1440** (2026-12-24): **A tela Uso do assistente mostra tudo o que os requisitos aprovados pedem.** (Faixa DEC-1440 a DEC-1459 da frente de uso do assistente.) (1) Salvar tem dois passos: "Salvar" traz a prévia (famílias que perdem ou recuperam o assistente e a estimativa do custo; para um limite, os pedidos que pararam nele em 7 dias) e… _(vigente (rodada 05 r40))_
 - **DEC-1442** (2026-12-24): **A aderência da tela Uso do assistente é medida sem as partes do protótipo que ainda não foram construídas.** Lotes, Trilha e as abas "Acesso ao MCP", "Pausas e alertas" e "Confirmações" ficam em `prototipo_ocultar` no roteiro de captura do módulo 05. Sem isso, 11 das 18 capturas ficam entre 89,4% e 94,8%. Cada sel…
 - **DEC-1461** (2026-12-24): **O `mcp-backoffice` não guarda estado: a prévia e a confirmação são as da API de gestão.** A API já cria, guarda e gasta o `confirmationId` em todos os canais (DEC-181), então a tabela `mcp-confirmations` do ADR-0062 §1 não é criada. O servidor decide só a etapa: sem `confirmationId`, a chamada vai sempre como prév…
-- **DEC-1462** (2026-12-24): **O primeiro PR do servidor MCP do backoffice entra com dois casos adiados.** `RF-BKO-MCP-004` C03 (irreversível pede a passkey) espera a página de aprovação por ação (DEC-1460), que é desta mesma frente; `RF-BKO-MCP-005` C03 (revelar dado sensível) espera o command da API em duas etapas (DIV-1460), da thread de bus…
 - **DEC-1463** (2026-12-24): **O escopo do token do MCP do backoffice é `<endereço do MCP>/use`, e não `admin-api/mcp`.** Precisa os itens 2 e 3 do ADR-0062 (a API de gestão passa a aceitar esse mesmo token), pelo mesmo motivo da DEC-947: os clientes do Claude mandam o endereço do MCP como destino, e o Cognito só grava o destino no token quando…
 - **DEC-1464** (2026-12-24): **A aprovação de uma ação do MCP fica na própria confirmação da API de gestão, e exige passkey usada depois do pedido.** A prévia de uma ação que pede passkey guarda, por 5 minutos, o cliente, o alvo, o efeito e o motivo; `AdminApproveActionRequest` marca essa confirmação, e só ela, como aprovada. Um login anterior…
+- **DEC-1465** (2026-12-24): **Desconectar um cliente é recusar, na API de gestão, todo token daquele login.** O Cognito só revoga uma renovação para quem tem o token dela, e o servidor não o tem. A API anota cada conexão pelo identificador do login que o Cognito põe em todo token (`origin_jti`), com o cliente, o início e o último uso, e recusa…
 - **DEC-1467** (2026-12-24): **O PR da página de aprovação entra com três casos do `RF-BKO-ACESSO-004` adiados, só no painel.** A página entrega o C04 (pelo MCP), e por isso o portão cobra o RF inteiro. C01 (excluir conta pede a passkey), C02 (passkey recente não pede de novo) e C03 (bloquear um usuário não pede), com as capturas `bko-entrar-re…
+- **DEC-1468** (2026-12-24): **O PR dos clientes conectados entra com dois casos do `RF-BKO-ACESSO-003` adiados.** "Sair de todos os aparelhos" entrega o C04, e por isso o portão cobra o RF inteiro. No painel, ficam adiados C01 (conectar o MCP com a sessão já aberta), C02 (login de um script) e a captura `bko-entrar-autorizar-cliente`: a autori…
+- **DEC-1469** (2026-12-24): **A lista de ferramentas do MCP do backoffice usa os papéis que a API de gestão devolve em `AdminGetMyOperator`, e não os do token.** Em `dev`, o primeiro cliente real conectou e recebeu zero ferramentas: a lista era filtrada pelo `cognito:groups` do token, que não trouxe nenhum papel. A API já lê os papéis do pool…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -171,7 +176,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Leitura não pode alterar` | `91ee0c224246488b` |
 | Cenário | `Tela de parâmetros` | `93989c26773a5c3c` |
 | RN | `RN-BKO-USOIA-001` | `b36b5a34cf4063fd` |
-| Contrato | `codigo/contratos/agent/admin/queries/AdminGetAssistantUsageSettings.v1.json` | `b0b803ca5d7ad8b6` |
+| Contrato | `codigo/contratos/agent/admin/queries/AdminGetAssistantUsageSettings.v1.json` | `dda13e7671eff2ba` |
 | Tela | `backoffice/UsoDoAssistente` | `278cf7be323029c7` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -203,4 +208,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-24 | status implementada → em implementação |  |
 | 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/agent/admin/queries/AdminGetAssistantUsageSettings.v1.json` (a8b3f039→b0b803ca); Fluxo `backoffice/03-calibrar-assistente` (63e21bbd→ae4d284c); Tela `backoffice/UsoDoAssistente` (d5494f47→f7a03c02) |
 | 2026-12-24 | base alterada | Tela `backoffice/UsoDoAssistente` (f7a03c02→278cf7be) |
+| 2026-12-24 | status a atualizar → em implementação |  |
+| 2026-12-24 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/agent/admin/queries/AdminGetAssistantUsageSettings.v1.json` (b0b803ca→dda13e76) |
 | 2026-12-24 | status a atualizar → em implementação |  |

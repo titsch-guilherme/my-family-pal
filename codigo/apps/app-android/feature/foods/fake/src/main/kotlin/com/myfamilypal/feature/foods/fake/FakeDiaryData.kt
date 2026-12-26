@@ -2,6 +2,7 @@
 
 package com.myfamilypal.feature.foods.fake
 
+import com.myfamilypal.feature.foods.domain.DailyFood
 import com.myfamilypal.feature.foods.domain.DiaryEntry
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
 import com.myfamilypal.feature.foods.domain.EntryKind
@@ -83,7 +84,8 @@ internal val DIARY_ENTRIES: List<FakeEntry> = listOf(
     FakeEntry("guilherme", LocalDate.parse("2026-12-11"), DiaryEntry(
         entryId = "registro-013", meal = Meal.AfternoonSnack, kind = EntryKind.Food, name = "Granola", values = Macros(130.0, 3.0, 20.0, 4.0),
         recordedBy = "guilherme", recordedAt = "2026-12-11T16:10:00-03:00", sourceId = "alimento-granola", quantity = 3.0, measureName = "colheres de sopa", measureId = "medida-colher-de-sopa",
-        nutrients = emptyMap(), baseAmount = 30.0, liquid = false,
+        // The fibre of the label, as the Recentes card of the prototype ("Fibras 2 g").
+        nutrients = mapOf("fiber" to 2.0), baseAmount = 30.0, liquid = false,
     )),
     FakeEntry("guilherme", LocalDate.parse("2026-12-11"), DiaryEntry(
         entryId = "registro-014", meal = Meal.Dinner, kind = EntryKind.Quick, name = "Jantar fora", values = Macros(584.0, 60.3, 60.0, 12.1),
@@ -179,6 +181,9 @@ internal val ABOVE_TARGET_ENTRIES: List<FakeEntry> = listOf(
 internal val PLANNED_TODAY: List<PlannedMeal> = listOf(
     PlannedMeal(Meal.Dinner, "receita-omelete-de-legumes", "Omelete de legumes", 1.25, 512.5),
 )
+internal val PLANNED_TODAY_MARINA: List<PlannedMeal> = listOf(
+    PlannedMeal(Meal.Lunch, "receita-frango-ao-curry-com-arroz", "Frango ao curry com arroz", 1.0, 620.0),
+)
 internal val PLANNED_TODAY_LIA: List<PlannedMeal> = listOf(
     PlannedMeal(Meal.Dinner, "receita-omelete-de-legumes", "Omelete de legumes", 1.0, 410.0),
 )
@@ -189,11 +194,22 @@ internal val PLANNED_TOMORROW: List<PlannedMeal> = listOf(
     PlannedMeal(Meal.Dinner, "receita-omelete-de-legumes", "Omelete de legumes", 1.5, 615.0),
 )
 
+/** Per-serving macros of the planned recipes (kcal, protein, carbs, fat), as the menu fake: a future day's totals are
+ * the estimate of following the menu, macros included (RN-ALI-DIARIO-005, as the service). */
+internal val PLANNED_RECIPE_MACROS: Map<String, Macros> = mapOf(
+    "receita-omelete-de-legumes" to Macros(410.0, 36.0, 15.0, 23.0),
+    "receita-pao-integral-com-ovos-mexidos" to Macros(410.0, 24.0, 42.0, 16.0),
+    "receita-arroz-com-frango-grelhado" to Macros(620.0, 39.0, 62.0, 24.0),
+    "receita-mamao-com-aveia" to Macros(210.0, 7.0, 38.0, 4.0),
+)
+
 internal val FAVORITES: Map<String, List<QuickItem>> = mapOf(
     "guilherme" to listOf(
         QuickItem(ItemKind.Food, "alimento-pao-italiano", "Pão italiano", Macros(228.0, 8.0, 46.0, 1.0), verified = true, lastQuantity = 2.0, lastMeasureId = null, measureName = "fatias", baseAmount = 100.0, liquid = false, nutrients = mapOf("fiber" to 2.0)),
         QuickItem(ItemKind.Food, "alimento-iogurte-natural-integral", "Iogurte natural integral", Macros(104.0, 6.0, 8.0, 5.0), verified = true, lastQuantity = 1.0, lastMeasureId = null, measureName = "pote", baseAmount = 170.0, liquid = false, nutrients = emptyMap()),
         QuickItem(ItemKind.Food, "alimento-granola", "Granola", Macros(130.0, 3.0, 20.0, 4.0), verified = false, lastQuantity = 3.0, lastMeasureId = null, measureName = "colheres de sopa", baseAmount = 30.0, liquid = false, nutrients = mapOf("fiber" to 2.0)),
+        // The family's Granola caseira carries the Favorito badge on the Alimentos list (prototype Alimentos `lista`).
+        QuickItem(ItemKind.Food, "alimento-granola-caseira", "Granola caseira", Macros(130.0, 3.0, 20.0, 4.0), verified = false, lastQuantity = 3.0, lastMeasureId = null, measureName = "colheres de sopa", baseAmount = 30.0, liquid = false, nutrients = mapOf("fiber" to 2.0)),
     ),
 )
 
@@ -223,6 +239,23 @@ internal val RESTRICTIONS: Map<String, DietaryRestrictions> = mapOf(
     "marina" to DietaryRestrictions("vegetarian", emptyList(), emptyList()),
     "lia" to DietaryRestrictions(null, listOf("allergy-peanut"), listOf("peanut")),
 )
+
+/** Prototype MetaNutricional, state `diaADia`: 191 kcal a day (ART-DADOS-EXEMPLO, "alimento composto"). */
+internal val DAILY_FOODS: Map<String, List<DailyFood>> = mapOf(
+    "guilherme" to listOf(
+        DailyFood("alimento-cafe-com-leite", "Café com leite", composite = true, "medida-xicara", "xícara", 1.0, 210.0, liquid = false, Macros(72.7, 1.8, 12.9, 1.7)),
+        DailyFood("alimento-whey-protein", "Whey protein", composite = false, "gram", "gram", 30.0, 30.0, liquid = false, Macros(117.9, 24.0, 2.4, 1.2)),
+    ),
+)
+
+/** What the health area keeps of each adult for the suggested target (DEC-744; MetaNutricional `ver` and `sugerida`). */
+internal val HEALTH: Map<String, FakeHealth> = mapOf(
+    "guilherme" to FakeHealth("male", LocalDate.parse("1983-05-10"), 178.0, "moderate", null, listOf(FakeWeight(LocalDate.parse("2026-11-20"), "2026-11-20T08:00:00-03:00", 80.0)), 78.0, null),
+    "marina" to FakeHealth("female", null, null, "light", null, listOf(FakeWeight(LocalDate.parse("2026-12-05"), "2026-12-05T08:00:00-03:00", 72.0)), null, null),
+)
+
+/** MetaNutricional `antiga`: the weight moved since the suggestion (RF-ALI-MACRO-012). */
+val STALE_WEIGHTS: List<FakeWeight> = listOf(FakeWeight(LocalDate.parse("2026-11-20"), "2026-11-20T08:00:00-03:00", 84.0), FakeWeight(LocalDate.parse("2026-12-12"), "2026-12-12T07:30:00-03:00", 81.4))
 
 /** Recipes the diary can record before the recipe catalog exists in the fake (servings only). */
 internal val FAKE_DIARY_RECIPES: List<FakeRecipe> = listOf(

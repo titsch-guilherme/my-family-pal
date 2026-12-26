@@ -260,6 +260,7 @@ internal object WorkoutGlyphs {
     val Trash: ImageVector by lazy { mfpStrokeIcon("Trash", "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3") }
     val Copy: ImageVector by lazy { mfpStrokeIcon("Copy", "M8 8h11v11H8zM5 16V5h11") }
     val Clock: ImageVector by lazy { mfpStrokeIcon("Clock", "M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0") }
+    val Done: ImageVector by lazy { mfpStrokeIcon("Done", "M8 12.5l3 3 5-6M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0") }
     val Info: ImageVector by lazy { mfpStrokeIcon("InfoCircle", "M12 11v5M12 8v.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0") }
 }
 

@@ -4,7 +4,7 @@ status: gerado
 rf: RF-BKO-CATBASE-005
 deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base]
 afeta: [servico-alimentacao, web-admin-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # RF-BKO-CATBASE-005 — Corrigir um item pela tela
@@ -18,7 +18,7 @@ Requisito: [RF-BKO-CATBASE-005](../../../../01-requisitos-funcionais/05-backoffi
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
 | `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | em implementação | pronta |
-| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | a fazer | pronta |
+| `web-admin-app` | [web-admin-app.md](web-admin-app.md) | em implementação | pronta |
 
 ## Contratos (costura entre componentes)
 

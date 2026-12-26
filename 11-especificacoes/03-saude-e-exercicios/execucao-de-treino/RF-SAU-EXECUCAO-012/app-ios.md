@@ -7,7 +7,7 @@ rf: RF-SAU-EXECUCAO-012
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: cc5141f6208e0a9e
+base: c46c4ebf2bd8c47e
 atualizado: 2026-12-24
 ---
 
@@ -236,7 +236,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Histórico insuficiente` | `73abb9408956f914` |
 | Cenário | `Manter` | `13b1306fbbc67cbb` |
 | RN | `RN-SAU-EXECUCAO-015` | `6dadf5a7a15fcc60` |
-| Contrato | `codigo/contratos/health/queries/GetExerciseHistory.v1.json` | `adb9ccccee6e38f6` |
+| Contrato | `codigo/contratos/health/queries/GetExerciseHistory.v1.json` | `71e2c4c878a7bb21` |
 | Tela | `saude-e-exercicios/ExecucaoTreino` | `ba7ab227d7143ba1` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -276,3 +276,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-20 | base alterada | Contrato `codigo/contratos/health/queries/GetExerciseHistory.v1.json` (d3b3e902→adb9cccc) |
 | 2026-12-24 | base alterada | Componente `SetTimer` (novo); Tela `saude-e-exercicios/ExecucaoTreino` (287139c1→ab4aadcd) |
 | 2026-12-24 | base alterada | Tela `saude-e-exercicios/ExecucaoTreino` (ab4aadcd→ba7ab227) |
+| 2026-12-24 | base alterada | Contrato `codigo/contratos/health/queries/GetExerciseHistory.v1.json` (adb9cccc→71e2c4c8) |

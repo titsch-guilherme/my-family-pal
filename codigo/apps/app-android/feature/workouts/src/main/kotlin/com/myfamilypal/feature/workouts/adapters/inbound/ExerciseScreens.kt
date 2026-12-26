@@ -90,6 +90,7 @@ import com.myfamilypal.core.designsystem.components.MfpMuscleMap
 import com.myfamilypal.core.designsystem.components.MfpRemovableChip
 import com.myfamilypal.core.designsystem.components.MfpSegmented
 import com.myfamilypal.core.designsystem.components.MfpSheet
+import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
@@ -375,6 +376,9 @@ fun ExerciseDetailRoute(route: MfpRoute.ExerciseDetail, viewModel: ExerciseDetai
     CollectHealthEffects(viewModel.effect)
     LaunchedEffect(viewModel, videoFailed) { viewModel.videoFailed.collect { snackbar.showSnackbar(MfpSnackbarVisuals(videoFailed, error = true)) } }
     LaunchedEffect(route) { viewModel.load(route.exerciseId, route.memberId) }
+    val snackbar = remember { SnackbarHostState() }
+    val countFailed = stringResource(R.string.workouts_error)
+    LaunchedEffect(viewModel, countFailed) { viewModel.countFailed.collect { snackbar.showSnackbar(MfpSnackbarVisuals(countFailed)) } }
     val ready = (state as? Load.Ready)?.value
     HealthFrame(
         title = ready?.exercise?.name.orEmpty(),

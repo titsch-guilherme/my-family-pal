@@ -42,3 +42,13 @@ describe('RF-ALI-ALIMENTO-018 Cadastrar alimento composto', () => {
     expect(await get(plain.foodId)).not.toHaveProperty('composition');
   });
 });
+
+describe('RF-ALI-ALIMENTO-021 Dividir o alimento composto em porções', () => {
+  it('[RF-ALI-ALIMENTO-021] C01 Panela dividida em porções; sem o número gravado, 1', async () => {
+    const pan: FamilyFoodView = { ...LATTE, foodId: 'F-PANELA', measures: [{ ...LATTE.measures[0]!, baseAmount: 42 }], composition: { ...LATTE.composition!, servings: 5 } };
+    const h = await makeHarness([LATTE, pan]);
+    const composition = async (foodId: string) => (await h.get<Record<string, any>>(PEOPLE.lia, 'GetFood', { foodId })).body.composition;
+    expect(await composition(pan.foodId)).toMatchObject({ servings: 5, servingAmount: 42 });
+    expect(await composition(LATTE.foodId)).toMatchObject({ servings: 1, servingAmount: 210 });
+  });
+});

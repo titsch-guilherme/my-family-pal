@@ -38,11 +38,16 @@ export interface BlockView {
   readonly reasonCategory: string;
 }
 
+/** How an account gets in: with Google, with e-mail and password, or with both once they are linked (ADR-0071). */
+export type LoginProvider = 'google' | 'password';
+
 /** Last time an app client of the user pool got a token for the account (at least once an hour while in use). */
 export interface AccessView {
   readonly userId: string;
   readonly clientId: string;
   readonly lastUsedAt: string;
+  /** Missing in what was kept before the record of a user needed it. */
+  readonly loginProviders?: ReadonlyArray<LoginProvider> | undefined;
 }
 
 export interface FamilyView {
@@ -55,6 +60,14 @@ export interface FamilyView {
   readonly version: number;
   readonly members: ReadonlyArray<MemberView>;
   readonly invites: ReadonlyArray<InviteView>;
+}
+
+export interface DataExportView {
+  readonly exportId: string;
+  readonly exportedAt: string;
+  readonly number: string;
+  readonly receivedAt: string;
+  readonly dueAt?: string | undefined;
 }
 
 export interface UserView {
@@ -76,6 +89,8 @@ export interface UserView {
   readonly preferences?: PreferencesView | undefined;
   /** An operator ended every session open until then (RF-BKO-ACAO-003). */
   readonly sessionsEndedAt?: string | undefined;
+  /** Copies of the data the holder asked for (RF-BKO-ACAO-007). */
+  readonly dataExports?: ReadonlyArray<DataExportView> | undefined;
   readonly version: number;
 }
 

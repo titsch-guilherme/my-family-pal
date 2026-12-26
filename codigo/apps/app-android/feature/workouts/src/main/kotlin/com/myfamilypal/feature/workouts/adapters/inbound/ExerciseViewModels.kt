@@ -236,6 +236,9 @@ class ExerciseDetailViewModel @Inject constructor(private val exercises: Exercis
     private val videoFailures = Channel<Unit>(Channel.BUFFERED)
     /** Taking the video away failed: with no sheet open, the screen says it in a snackbar. */
     val videoFailed = videoFailures.receiveAsFlow()
+    private val countFailures = Channel<Unit>(Channel.BUFFERED)
+    /** The workouts could not be counted: the dialog stays closed, since "em nenhum treino" would be a guess (DIV-2019). */
+    val countFailed = countFailures.receiveAsFlow()
     private var memberId: String? = null
 
     fun load(exerciseId: String, memberId: String?) {
@@ -257,7 +260,12 @@ class ExerciseDetailViewModel @Inject constructor(private val exercises: Exercis
 
     fun askDelete() {
         val id = ready?.exercise?.id ?: return
-        viewModelScope.launch { deleting.value = (exercises.workoutsUsing(id) as? MfpResult.Success)?.value ?: 0 }
+        viewModelScope.launch {
+            when (val using = exercises.workoutsUsing(id)) {
+                is MfpResult.Success -> deleting.value = using.value
+                is MfpResult.Failure -> countFailures.send(Unit)
+            }
+        }
     }
 
     fun dismissDelete() { deleting.value = null }

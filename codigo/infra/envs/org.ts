@@ -140,6 +140,7 @@ export const org: OrgConfig = {
     alertEmail: envVar('MFP_SECURITY_ALERT_EMAIL', 'security@example.com'),
     trailName: 'mfp-org-trail',
     auditLogRetentionDays: 365,
+    backofficeAudit: { dev: { mode: 'GOVERNANCE', retentionDays: 30 }, prod: { mode: 'COMPLIANCE', retentionDays: 731 } },
     guardDutyExtraProtections: false,
   },
   dns: {

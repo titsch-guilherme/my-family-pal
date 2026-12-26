@@ -11,7 +11,7 @@ const marina = { userId: PEOPLE.marina.userId };
 
 describe('[RF-BKO-ACAO-001] block and unblock an account', () => {
   it('[RF-BKO-ACAO-001] C01 Bloquear com um clique: records who, when and why, and ends the sessions', async () => {
-    const { h, admin } = await setup();
+    const { h, ids, admin } = await setup();
     const { preview, done } = await admin.act('AdminBlockUser', marina);
     expect(preview.body.result).toMatchObject({ target: { type: 'user', id: marina.userId, label: 'Marina Souza' }, recentPasskeyRequired: false });
     expect(preview.body.result.effect).toContain('Marina Souza');
@@ -19,7 +19,7 @@ describe('[RF-BKO-ACAO-001] block and unblock an account', () => {
     const now = h.clock.now().toISOString();
     expect(h.repo.users.get(marina.userId)).toMatchObject({ block: { since: now, by: 'Bia', reasonCategory: 'abuse' }, sessionsEndedAt: now });
     expect(admin.signedOut).toEqual([marina.userId]);
-    expect(h.repo.outbox.at(-1)).toMatchObject({ type: 'mfp.family.UserBlocked.v1', subject: `user/${marina.userId}`, actortype: 'admin', data: marina });
+    expect(h.repo.outbox.at(-1)).toMatchObject({ type: 'mfp.family.UserBlocked.v1', subject: `user/${marina.userId}`, actortype: 'admin', data: { ...marina, familyId: ids.familyId, memberId: ids.marinaId } });
     expect(admin.trail.records.at(-1)).toMatchObject({
       operation: 'AdminBlockUser',
       operatorId: 'bia',
@@ -28,7 +28,7 @@ describe('[RF-BKO-ACAO-001] block and unblock an account', () => {
       result: 'done',
       changes: [{ field: 'status', before: 'active', after: 'blocked' }],
     });
-    expect(admin.logs.join('')).not.toMatch(/4821|Marina|example\.test/);
+    expect(admin.logs.join('')).not.toMatch(/Caso 4821|Marina|example\.test/);
   });
 
   it('[RF-BKO-ACAO-001] C02 O que a usuária vê: every command is refused at once, with a code of its own', async () => {

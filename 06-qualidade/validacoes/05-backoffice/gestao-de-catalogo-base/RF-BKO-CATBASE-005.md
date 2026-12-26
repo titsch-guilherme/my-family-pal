@@ -50,11 +50,16 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Corrigir | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-005.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Corrigir | admin |  |  |  |  |  |
+| C01 Corrigir | admin | mockado | `codigo/apps/web-admin-app/tests/base-catalog.test.tsx` | Local (Vitest) | E3 | passou |
+| C01 Corrigir | admin | screenshot (Chromium, captura `bko-catalogo-editar`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
+| C01 Corrigir | admin | E2E (Playwright contra dev, conta de teste) | `codigo/e2e-web/journeys/05-backoffice/07-cuidar-do-catalogo-base.spec.mjs` | dev | E5 | passou |
 | C02 Alimento já copiado pela família | ali | — | N/A — a função dos operadores só alcança as partições do catálogo base, conferido em `codigo/infra/test/environment-stacks.test.ts` (RN-BKO-CATBASE-001); o caso é da tela e da jornada E2E | — | — | N/A |
-| C02 Alimento já copiado pela família | admin |  |  |  |  |  |
+| C02 Alimento já copiado pela família | admin | mockado | `codigo/apps/web-admin-app/tests/base-catalog.test.tsx` | Local (Vitest) | E3 | passou |
+| C02 Alimento já copiado pela família | admin | E2E (Playwright contra dev, conta de teste) | `codigo/e2e-web/journeys/05-backoffice/07-cuidar-do-catalogo-base.spec.mjs` | dev | E5 | passou |
 | C03 Selo cai ao editar valores | ali | unitário | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-bko-catbase-005.test.ts` | Local (Vitest) | E1 | passou |
-| C03 Selo cai ao editar valores | admin |  |  |  |  |  |
+| C03 Selo cai ao editar valores | admin | mockado | `codigo/apps/web-admin-app/tests/base-catalog.test.tsx` | Local (Vitest) | E3 | passou |
+| C03 Selo cai ao editar valores | admin | screenshot (Chromium, captura `bko-catalogo-salvo`) | `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
+| C03 Selo cai ao editar valores | admin | E2E (Playwright contra dev, conta de teste) | `codigo/e2e-web/journeys/05-backoffice/07-cuidar-do-catalogo-base.spec.mjs` | dev | E5 | passou |
 
 ## 2. Execuções
 
@@ -63,6 +68,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-24 | `e86b63d31` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#597; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E2 | 2026-12-24 | `faa59b036` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#639; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E3 | 2026-12-25 | `60572771a` | Local (Vitest e Chromium) | passou | PR titsch-guilherme/my-family-pal#678; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E4 | 2026-12-25 | `d70d5cc38` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#711; anexos em `06-qualidade/auditorias-de-desenvolvimento/05-backoffice/_local/` |
+| E5 | 2026-12-25 | `923949336` | dev (Playwright, Chromium) | passou | PR titsch-guilherme/my-family-pal#726: jornada `07-cuidar-do-catalogo-base`, com o PR 718 publicado; cobre C01, C02, C03 |
 
 ## 3. RNF verificados junto
 
@@ -85,4 +94,4 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-O serviço prova a correção e o selo com os adaptadores em memória e a transação com o cliente do DynamoDB simulado (linhas `ali`). O C02 é provado pela tela e pela jornada E2E: o serviço não toca nos alimentos das famílias, e a política de acesso da função só alcança as partições do catálogo base. O recálculo das receitas (RN-BKO-CATBASE-004) e as telas vêm nos próximos PRs.
+O serviço prova a correção e o selo com os adaptadores em memória e a transação com o cliente do DynamoDB simulado (linhas `ali`). O C02 é provado pela tela e pela jornada E2E: o serviço não toca nos alimentos das famílias, e a política de acesso da função só alcança as partições do catálogo base. O recálculo das receitas (RN-BKO-CATBASE-004) é provado em `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rn-bko-catbase-004.test.ts` (E2). As telas vêm nos próximos PRs.

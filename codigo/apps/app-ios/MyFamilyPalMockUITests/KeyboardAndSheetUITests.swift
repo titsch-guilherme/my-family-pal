@@ -47,12 +47,16 @@ import XCTest
     }
 
     func test_RF_APP_TELA_001_C04_nextFieldBehindTheKeyboard() {
+        // Calorias rápidas is a page (prototype AdicionarAlimento `caloriasRapidas`): calories first, then the description.
         openQuickCalories()
-        let first = field("Descrição")
-        first.tap()
-        // Letters: the return key goes to the next field; numbers: the bar does.
+        field("Calorias").tap()
+        // Numbers: the bar goes to the next field; letters: the return key does.
+        nextKey.tap()
+        let description = field("Descrição")
+        waitForFocus(description)
+        assertAboveKeyboard(description, label: "Descrição")
         app.keyboards.buttons.matching(NSPredicate(format: "identifier == 'Next' OR label IN {'seguinte', 'Seguinte', 'próximo', 'Próximo'}")).firstMatch.tap()
-        for label in ["Calorias", "Carboidrato", "Proteína", "Gordura"] {
+        for label in ["Carboidrato", "Proteína", "Gordura"] {
             let next = field(label)
             waitForFocus(next)
             assertAboveKeyboard(next, label: label)
@@ -67,15 +71,17 @@ import XCTest
         scroll(to: app.buttons["Adicionar membro"].firstMatch)
         tap("Adicionar membro")
         XCUIDevice.shared.orientation = .landscapeLeft
+        settle()  // the rotation and the new layout, in a full run the simulator is slower
         let name = field("Nome")
         scroll(to: name)
         name.tap()
         name.typeText("Bento")
-        XCTAssertTrue(name.isHittable)
+        settle()  // the keyboard's own animation
+        XCTAssertTrue(hittable(name))
         XCTAssertLessThanOrEqual(name.frame.maxY, keyboardTop() + 1)
         let action = app.buttons["Compartilhar convite"].firstMatch
         scroll(to: action)
-        XCTAssertTrue(action.isHittable)
+        XCTAssertTrue(hittable(action))
         XCTAssertLessThanOrEqual(action.frame.maxY, keyboardTop() + 1)
     }
 
@@ -119,7 +125,8 @@ import XCTest
     func test_RF_APP_TELA_002_C03_scrolledList() {
         openSets()
         for _ in 0..<8 { app.buttons["Adicionar série"].firstMatch.tap() }
-        let list = app.scrollViews.allElementsBoundByIndex.last!
+        // The list of the sets, and not one of the screen behind the sheet.
+        let list = app.scrollViews.containing(NSPredicate(format: "label == 'Remover série 2'")).firstMatch
         list.swipeUp(velocity: .slow)
         settle()
         let row = app.buttons["Remover série 7"].firstMatch
@@ -145,36 +152,42 @@ import XCTest
 
     func test_RF_APP_TELA_002_C05_sending() {
         // A slow answer, long enough for the gestures below even on a busy machine.
-        openQuickCalories(["-mfp.slow", "15"])
-        let calories = field("Calorias")
-        calories.tap()
-        calories.typeText("250")
-        app.buttons["Registrar"].firstMatch.tap()
+        openPlannedLog(["-mfp.slow", "15"])
+        tap("Registrar tudo")
         // While it sends: the drag, the touch outside and the close button do nothing, and nothing is asked.
-        drag(app.staticTexts["Calorias rápidas"].firstMatch, by: 600)
+        drag(plannedTitle, by: 600)
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.04)).tap()
         let close = app.buttons["Fechar"].firstMatch
         XCTAssertTrue(close.exists, "the sheet is still open while it sends")
         XCTAssertFalse(close.isEnabled)
-        XCTAssertTrue(calories.exists)
+        XCTAssertTrue(plannedQuantity.exists)
         XCTAssertFalse(question.exists)
         // The answer closes it.
-        XCTAssertTrue(calories.waitForNonExistence(timeout: 25))
+        XCTAssertTrue(plannedQuantity.waitForNonExistence(timeout: 25))
     }
 
     func test_RF_APP_TELA_002_C06_unsavedChange() {
-        openQuickCalories()
-        let description = field("Descrição")
-        description.tap()
-        description.typeText("Bolo")
-        drag(app.staticTexts["Calorias rápidas"].firstMatch, by: 600)
+        openPlannedLog()
+        let quantity = plannedQuantity
+        quantity.tap()
+        quantity.typeText("5")
+        let typed = quantity.value as? String
+        dragDown()
         XCTAssertTrue(question.waitForExistence(timeout: 3))
         tap("Continuar editando")
-        XCTAssertEqual(description.value as? String, "Bolo")
-        drag(app.staticTexts["Calorias rápidas"].firstMatch, by: 600)
+        XCTAssertEqual(quantity.value as? String, typed)
+        dragDown()
         XCTAssertTrue(question.waitForExistence(timeout: 3))
         tap("Descartar")
-        XCTAssertTrue(description.waitForNonExistence(timeout: 4))
+        XCTAssertTrue(quantity.waitForNonExistence(timeout: 4))
+    }
+
+    /// "Registrar <refeição>" has two heights: the first drag takes it from the whole screen to half, the next one asks to close.
+    private func dragDown() {
+        for _ in 0..<2 where !question.exists {
+            drag(plannedTitle, by: 600)
+            _ = question.waitForExistence(timeout: 1.5)
+        }
     }
 
     func test_RF_APP_TELA_002_C07_closeWithoutDragging() {
@@ -226,6 +239,21 @@ import XCTest
         tap("Calorias rápidas")
         XCTAssertTrue(field("Calorias").waitForExistence(timeout: 5))
     }
+
+    /// "Comi o planejado" in the diary: the sheet "Registrar <refeição>" with each item and its quantity (RF-ALI-DIARIO-006).
+    private func openPlannedLog(_ arguments: [String] = []) {
+        launch(arguments)
+        tab("Alimentação")
+        tap("Diário")
+        let ate = app.buttons["Comi o planejado"].firstMatch
+        scroll(to: ate)
+        ate.tap()
+        XCTAssertTrue(plannedQuantity.waitForExistence(timeout: 5))
+        settle()
+    }
+
+    private var plannedQuantity: XCUIElement { field("Quantidade") }
+    private var plannedTitle: XCUIElement { app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Registrar ' AND NOT label BEGINSWITH 'Registrar tudo'")).firstMatch }
 
     private func openRecipeActions() {
         launch()
@@ -321,6 +349,12 @@ import XCTest
         let from = element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
         from.press(forDuration: 0.05, thenDragTo: from.withOffset(CGVector(dx: 0, dy: distance)),
                    withVelocity: slowly ? 100 : .fast, thenHoldForDuration: slowly ? 0.4 : 0)
+    }
+
+    /// Hittable within a few seconds: a scroll or a rotation may still be settling.
+    private func hittable(_ e: XCUIElement) -> Bool {
+        let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: "hittable == true"), object: e)
+        return XCTWaiter().wait(for: [expectation], timeout: 5) == .completed
     }
 
     private func settle() { RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.7)) }

@@ -20,6 +20,7 @@ import type { Clock, ConversationRepository } from '../ports/conversation-reposi
 import type { DependentsReader, MemberContextReader } from '../ports/member-context.ts';
 import type { PhotoStore } from '../ports/photo-store.ts';
 import type { UsageRepository } from '../ports/usage-repository.ts';
+import type { TeamControlsReader } from '../ports/team-controls.ts';
 import type { UsageSettingsReader } from '../ports/usage-settings.ts';
 import type { Config } from './config.ts';
 
@@ -34,6 +35,7 @@ export interface Stores {
   readonly usage: UsageRepository;
   readonly actions: ActionLog;
   readonly settings: UsageSettingsReader;
+  readonly controls: TeamControlsReader;
 }
 
 export interface Overrides extends Partial<Stores> {
@@ -66,9 +68,10 @@ const dynamoStores = async (config: Config): Promise<Stores> => {
   const { DynamoActionLog } = await import('../adapters/outbound/dynamodb/dynamo-action-log.ts');
   const { DynamoConversationRepository } = await import('../adapters/outbound/dynamodb/dynamo-conversation-repository.ts');
   const { DynamoUsageRepository } = await import('../adapters/outbound/dynamodb/dynamo-usage-repository.ts');
+  const { DynamoControlsStore } = await import('../adapters/outbound/dynamodb/admin/dynamo-controls-store.ts');
   const { DynamoUsageSettingsReader } = await import('../adapters/outbound/dynamodb/admin/dynamo-settings-store.ts');
   const client = createDocumentClient();
-  return { conversations: new DynamoConversationRepository(client, config.tableName, config.sharedTableName), usage: new DynamoUsageRepository(client, config.tableName), actions: new DynamoActionLog(client, config.tableName), settings: new DynamoUsageSettingsReader(client, config.tableName) };
+  return { conversations: new DynamoConversationRepository(client, config.tableName, config.sharedTableName), usage: new DynamoUsageRepository(client, config.tableName), actions: new DynamoActionLog(client, config.tableName), settings: new DynamoUsageSettingsReader(client, config.tableName), controls: new DynamoControlsStore(client, config.tableName) };
 };
 
 const bedrockAssistant = async ({ model }: Config, services: ServiceClient, listMyActions: ListMyActions): Promise<Assistant | undefined> => {
@@ -86,9 +89,9 @@ const s3Photos = async ({ photoBucket }: Config): Promise<PhotoStore | undefined
 /** Composition root of the AWS artifact. `overrides` is for the tests and the local composition (`local.ts`). */
 export const createContainer = async (config: Config, overrides: Overrides = {}): Promise<Container> => {
   const authenticator = overrides.authenticator ?? (await cognitoAuthenticator(config));
-  const { conversations, usage, actions, settings }: Stores =
-    overrides.conversations && overrides.usage && overrides.actions && overrides.settings
-      ? { conversations: overrides.conversations, usage: overrides.usage, actions: overrides.actions, settings: overrides.settings }
+  const { conversations, usage, actions, settings, controls }: Stores =
+    overrides.conversations && overrides.usage && overrides.actions && overrides.settings && overrides.controls
+      ? { conversations: overrides.conversations, usage: overrides.usage, actions: overrides.actions, settings: overrides.settings, controls: overrides.controls }
       : { ...(await dynamoStores(config)), ...overrides };
   const services = overrides.services ?? new ServiceClient(config.apiBaseUrl, fetch, async () => (await settings.read()).requestLimits.transientRetries);
   const photos = overrides.photos ?? (await s3Photos(config));
@@ -99,17 +102,17 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
   const listMyActions = listMyActionsHandler({ members, dependents: overrides.dependents ?? family, actions, clock });
   const assistant = overrides.assistant ?? (await bedrockAssistant(config, services, listMyActions));
   const availability =
-    overrides.availability ?? createAvailabilityReader({ usage, clock, settings, hasModel: assistant !== undefined });
+    overrides.availability ?? createAvailabilityReader({ usage, clock, settings, controls, hasModel: assistant !== undefined });
   return {
     config,
     authenticator,
     handlers: {
       getAssistantStart: getAssistantStartHandler({ members, availability, hasPhotos: photos !== undefined }),
       createAttachmentUpload: createAttachmentUploadHandler({ members, clock, newId: ulid, photos }),
-      conversations: createConversationHandlers({ conversations, clock }),
+      conversations: createConversationHandlers({ members, conversations, clock }),
       listMyActions,
-      rateMessage: rateMessageHandler({ conversations, clock }),
-      resolvePendingAction: resolvePendingActionHandler({ members, conversations, clock, actions, commands }),
+      rateMessage: rateMessageHandler({ members, conversations, clock }),
+      resolvePendingAction: resolvePendingActionHandler({ members, conversations, clock, actions, commands, controls }),
       undoAction: undoActionHandler({ members, conversations, clock, actions, commands }),
       sendMessage: sendMessageHandler({
         members,
