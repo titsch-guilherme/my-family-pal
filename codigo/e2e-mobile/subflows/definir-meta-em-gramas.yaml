@@ -1,0 +1,46 @@
+appId: ${APP_ID}
+name: "definir a primeira meta em gramas"
+---
+# De uma tela com a barra de abas, sem meta ainda: define a própria meta pelo Diário e volta a ele.
+# env: CARBOIDRATO, PROTEINA e GORDURA (em gramas).
+- tapOn:
+    text: "Alimentação"
+    index: -1
+- scrollUntilVisible:
+    element: "Diário"
+    direction: UP
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Definir meta"
+    timeout: 30000
+- tapOn: "Definir meta"
+- extendedWaitUntil:
+    visible: "Você ainda não tem meta"
+    timeout: 20000
+- tapOn: "Definir em gramas"
+- extendedWaitUntil:
+    visible: "Alterar meta"
+    timeout: 15000
+- runFlow:
+    file: preencher-numero.yaml
+    env:
+      CAMPO: "Carboidrato, g"
+      VALOR: ${CARBOIDRATO}
+- runFlow:
+    file: preencher-numero.yaml
+    env:
+      CAMPO: "Proteína, g"
+      VALOR: ${PROTEINA}
+- runFlow:
+    file: preencher-numero.yaml
+    env:
+      CAMPO: "Gordura, g"
+      VALOR: ${GORDURA}
+- tapOn: "Salvar"
+- extendedWaitUntil:
+    visible: "Meta diária"
+    timeout: 20000
+- runFlow: voltar.yaml
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 15000

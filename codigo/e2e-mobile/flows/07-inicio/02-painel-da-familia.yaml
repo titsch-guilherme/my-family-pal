@@ -1,0 +1,412 @@
+appId: ${APP_ID}
+name: "[RF-INI-PAINEL-002][RF-INI-PAINEL-004][RF-INI-PAINEL-005][RF-INI-PAINEL-006][RF-INI-PAINEL-007][RF-INI-PAINEL-008][RF-INI-PAINEL-010][RF-INI-PAINEL-011][RF-INI-PAINEL-012][RF-INI-PASSOS-003][RF-INI-ATALHO-002] 02 painel da família"
+tags:
+  - 07-inicio
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 02 — O painel de uma família com o dia em andamento (módulo 07, Android). Caixa preta contra dev (ADR-0066):
+# duas contas de teste vazias num aparelho só, uma por vez. Marina e Rui, adultos, e a dependente Lia têm cardápio, meta,
+# plano de treino e registros do dia; cada widget conta isso, e o Rui completa o dia dele. Nada é simulado. Porte da
+# jornada web 07/02. O iPhone ainda não tem o painel de widgets, e entra nesta jornada quando tiver.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-INI-PAINEL-002 · C01 Um anel por membro; C03 Tocar no membro abre o diário dele
+#   RF-INI-PAINEL-004 · C01 Treino do dia por membro
+#   RF-INI-PAINEL-005 · C01 Pontos da semana
+#   RF-INI-PAINEL-006 · C01 Andamento do objetivo em anel
+#   RF-INI-PAINEL-007 · C01 Dia completo
+#   RF-INI-PAINEL-008 · C02 Sequência cresce no dia feito (de zero ao primeiro dia)
+#   RF-INI-PAINEL-010 · C01 Adultos e dependentes
+#   RF-INI-PAINEL-011 · C01 Resumo do dia no topo; C05 Tocar abre o diário
+#   RF-INI-PAINEL-012 · C01 Semana do cardápio
+#   RF-INI-PASSOS-003 · C02 Dispensar vale só para quem dispensou
+#   RF-INI-ATALHO-002 · C03 Atalhos valem em todos os aparelhos do membro (o segundo aparelho é o app sem dados)
+# Fora desta lista: a pilha de avisos (RESUMO-002 C02 a C04) pede um convite que falhou no envio, que dev não produz; a
+# entrada do assistente (RESUMO-005 C01) não está lançada no app de dev; e o Início guardado (RESUMO-007 C03).
+
+# Pré-voo: duas contas de teste vazias. Marina cria a família, com a dependente Lia e o convite do Rui.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Marina Teste"
+      CONTA: marina
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Rui Teste"
+      CONTA: rui
+- evalScript: ${var dias = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado']; output.hoje = dias[new Date().getDay()]; output.amanha = dias[(new Date().getDay() + 1) % 7]}
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.marina.email}
+      SENHA: ${output.marina.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- runFlow: ../../subflows/abrir-familia.yaml
+- runFlow:
+    file: ../../subflows/adicionar-dependente.yaml
+    env:
+      NOME: "Lia"
+- runFlow: ../../subflows/voltar-para-familia.yaml
+- runFlow:
+    file: ../../subflows/convidar-adulto.yaml
+    env:
+      NOME: "Rui"
+
+# O Rui aceita o convite, define a própria meta (100 g, 50 g e 30 g: 870 kcal) e monta o plano dele. Num plano por
+# estrutura, sem sessão, o primeiro treino é o de hoje.
+- runFlow:
+    file: ../../subflows/entrar-pelo-convite.yaml
+    env:
+      DE: "Marina Teste"
+      EMAIL: ${output.rui.email}
+      SENHA: ${output.rui.senha}
+      LINK: ${output.link}
+      BOTAO: "Aceitar convite"
+      AREA: "Alimentação"
+- runFlow:
+    file: ../../subflows/definir-meta-em-gramas.yaml
+    env:
+      CARBOIDRATO: "100"
+      PROTEINA: "50"
+      GORDURA: "30"
+- tapOn:
+    text: "Saúde"
+    index: -1
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000
+- runFlow:
+    file: ../../subflows/criar-plano-por-estrutura.yaml
+    env:
+      PLANO: "Plano do Rui"
+
+# Marina volta, torna o Rui administrador e dispensa os primeiros passos.
+- runFlow:
+    file: ../../subflows/trocar-de-conta.yaml
+    env:
+      DE: "Rui"
+      EMAIL: ${output.marina.email}
+      SENHA: ${output.marina.senha}
+- extendedWaitUntil:
+    visible: "Primeiros passos"
+    timeout: 30000
+- runFlow: ../../subflows/abrir-familia.yaml
+- tapOn: "Rui"
+- extendedWaitUntil:
+    visible: "Tornar administrador"
+    timeout: 15000
+- tapOn: "Tornar administrador"
+- extendedWaitUntil:
+    visible: "Tornar Rui administrador\\?"
+    timeout: 10000
+- tapOn:
+    text: "Tornar administrador"
+    below: "Rui poderá convidar e remover adultos, mudar papéis e renomear a família."
+- extendedWaitUntil:
+    visible: "Remover papel de administrador"
+    timeout: 30000
+- runFlow: ../../subflows/inicio-reabrir.yaml
+- extendedWaitUntil:
+    visible: "Primeiros passos"
+    timeout: 20000
+- tapOn:
+    text: "Dispensar"
+    index: 0
+- extendedWaitUntil:
+    notVisible: "Primeiros passos"
+    timeout: 10000
+
+# Marina escolhe o atalho Medidas; ele volta no fim, no app sem dados.
+- runFlow:
+    file: ../../subflows/abrir-proprio-perfil.yaml
+    env:
+      NOME: "Marina Teste"
+- runFlow: ../../subflows/abrir-personalizar-navegacao.yaml
+- scrollUntilVisible:
+    element: "Medidas.*"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Medidas.*"
+- tapOn: "Salvar"
+
+# O objetivo da Marina: de 90 para 80 kg, agora com 84. Antes dos planos, para Saúde estar nela e não na Lia.
+- tapOn:
+    text: "Saúde"
+    index: -1
+- extendedWaitUntil:
+    visible: "Objetivos"
+    timeout: 30000
+- tapOn: "Objetivos"
+- extendedWaitUntil:
+    visible: "Criar o primeiro objetivo"
+    timeout: 30000
+- tapOn: "Criar o primeiro objetivo"
+- extendedWaitUntil:
+    visible: "PASSO 1 DE 3.*"
+    timeout: 20000
+- tapOn: "Peso corporal"
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "PASSO 3 DE 3.*"
+    timeout: 5000
+- tapOn:
+    text: "kg"
+    index: 0
+- inputText: "90"
+- tapOn:
+    text: "kg"
+    index: 1
+- inputText: "80"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Chegar a 80 kg.*"
+    direction: DOWN
+- tapOn: "Criar objetivo"
+- extendedWaitUntil:
+    visible: "Peso · sem prazo"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/registrar-peso.yaml
+    env:
+      KG: "84"
+
+# Os planos por dia da semana: Marina treina hoje às 21:00; Lia só amanhã, e hoje folga.
+- scrollUntilVisible:
+    element: "Treinos"
+    direction: UP
+- tapOn: "Treinos"
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000
+- runFlow:
+    file: ../../subflows/plano-por-dia-da-semana.yaml
+    env:
+      PLANO: "Plano da Marina"
+      DIA: ${output.hoje}
+      HORARIO: "21:00"
+- scrollUntilVisible:
+    element: "Lia"
+    direction: UP
+- tapOn: "Lia"
+- extendedWaitUntil:
+    visible: "Treinos do Lia.*"
+    timeout: 30000
+- runFlow:
+    file: ../../subflows/plano-por-dia-da-semana.yaml
+    env:
+      PLANO: "Plano da Lia"
+      DIA: ${output.amanha}
+      HORARIO: ""
+
+# Uma receita, a meta da Marina (2.230 kcal), 1.240 kcal no almoço e o cardápio da semana, aprovado.
+- tapOn:
+    text: "Alimentação"
+    index: -1
+- extendedWaitUntil:
+    visible: "Receitas"
+    timeout: 20000
+- tapOn: "Receitas"
+- runFlow:
+    file: ../../subflows/nova-receita.yaml
+    env:
+      BOTAO: "Criar receita"
+      NOME: "Arroz branco"
+      CATEGORIA: "Almoço e jantar"
+      BUSCA: "arroz branco cozido"
+      ALIMENTO: "Arroz, branco, grão longo, comum, enriquecido, cozido"
+      GRAMAS: "300"
+- runFlow:
+    file: ../../subflows/definir-meta-em-gramas.yaml
+    env:
+      CARBOIDRATO: "250"
+      PROTEINA: "150"
+      GORDURA: "70"
+- runFlow:
+    file: ../../subflows/registrar-calorias-no-almoco.yaml
+    env:
+      DESCRICAO: "Refeição fora"
+      KCAL: "1240"
+- tapOn: "Cardápio"
+- runFlow: ../../subflows/gerar-o-cardapio.yaml
+- runFlow: ../../subflows/aprovar-o-cardapio.yaml
+
+# O resumo do dia fica no topo do Início da Marina, acima do Diário da família, e abre o diário de hoje (PAINEL-011 C01
+# e C05). O objetivo está em 60% (PAINEL-006 C01).
+- runFlow: ../../subflows/inicio-reabrir.yaml
+- extendedWaitUntil:
+    visible: "Seu resumo do dia: restam 990 kcal\\. Abrir o diário"
+    timeout: 30000
+- assertNotVisible: "Primeiros passos"
+- scrollUntilVisible:
+    element: "Marina Teste, 1\\.240 de 2\\.230 calorias"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Objetivos, Chegar a 80 kg, 60%"
+    direction: DOWN
+- takeScreenshot: ${PLAT}-e2e-07-02-objetivo
+- scrollUntilVisible:
+    element: "Seu resumo do dia: .*"
+    direction: UP
+- tapOn: "Seu resumo do dia: .*"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 20000
+- assertVisible: ".*Hoje.*"
+- assertVisible: ".*1\\.240.*"
+
+# O Rui, administrador, ainda vê o guia que a Marina dispensou (PASSOS-003 C02). Sem o primeiro dia completo, a sequência
+# está em zero.
+- runFlow:
+    file: ../../subflows/trocar-de-conta.yaml
+    env:
+      DE: "Marina Teste"
+      EMAIL: ${output.rui.email}
+      SENHA: ${output.rui.senha}
+- extendedWaitUntil:
+    visible: "Primeiros passos"
+    timeout: 30000
+- takeScreenshot: ${PLAT}-e2e-07-02-guia-do-outro-administrador
+- scrollUntilVisible:
+    element: "Sequência, 0 dias, Complete o primeiro dia.*"
+    direction: DOWN
+
+# Ele come o planejado no almoço e no jantar, passa da meta e fica faltando só o treino (PAINEL-007 C01).
+- tapOn:
+    text: "Alimentação"
+    index: -1
+- extendedWaitUntil:
+    visible: "Diário"
+    timeout: 20000
+- tapOn: "Diário"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Almoço"
+- runFlow:
+    file: ../../subflows/comi-o-planejado.yaml
+    env:
+      REFEICAO: "Almoço"
+- extendedWaitUntil:
+    visible: ".*registrad.*"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/ir-para-refeicao-do-diario.yaml
+    env:
+      REFEICAO: "Jantar"
+- runFlow:
+    file: ../../subflows/comi-o-planejado.yaml
+    env:
+      REFEICAO: "Jantar"
+- extendedWaitUntil:
+    visible: ".*registrad.*"
+    timeout: 20000
+- runFlow:
+    file: ../../subflows/registrar-calorias-no-almoco.yaml
+    env:
+      DESCRICAO: "Sobremesa"
+      KCAL: "900"
+- runFlow: ../../subflows/inicio-reabrir.yaml
+- scrollUntilVisible:
+    element: "Dia completo, 2 de 3, Falta o treino"
+    direction: DOWN
+
+# Feito o treino, o dia fica completo e a sequência chega a 1 dia (PAINEL-007 C01, PAINEL-008 C02).
+- tapOn:
+    text: "Saúde"
+    index: -1
+- extendedWaitUntil:
+    visible: "Dia 1 · .*"
+    timeout: 30000
+- tapOn: "Dia 1 · .*"
+- extendedWaitUntil:
+    visible: "Ações do treino"
+    timeout: 15000
+- tapOn: "Ações do treino"
+- tapOn: "Registrar como feito"
+- extendedWaitUntil:
+    visible: "Registrar treino feito"
+    timeout: 10000
+- tapOn: "Registrar"
+- extendedWaitUntil:
+    visible: ".* registrado hoje\\..*"
+    timeout: 20000
+- runFlow: ../../subflows/inicio-reabrir.yaml
+- scrollUntilVisible:
+    element: "Dia completo, 3 de 3, Completo"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Sequência, 1 dia, Hoje completo.*"
+    direction: DOWN
+- takeScreenshot: ${PLAT}-e2e-07-02-dia-completo
+
+# Marina entra no app sem dados, como num aparelho novo: o atalho dela está lá (ATALHO-002 C03).
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.marina.email}
+      SENHA: ${output.marina.senha}
+- extendedWaitUntil:
+    visible: "Seu resumo do dia: .*"
+    timeout: 30000
+
+# Os três no Diário da família: 56% da Marina, a meta atingida e o dia completo do Rui e a Lia sem registros
+# (PAINEL-002 C01, PAINEL-010 C01).
+- scrollUntilVisible:
+    element: "Rui, .* calorias, dia completo"
+    direction: DOWN
+    centerElement: true
+- assertVisible: "Marina Teste, 1\\.240 de 2\\.230 calorias"
+- assertVisible: "Lia, 0 de \\d refeições"
+- takeScreenshot: ${PLAT}-e2e-07-02-diario-da-familia
+
+# O treino de hoje de cada um e o treino do Rui na semana (PAINEL-004 C01, PAINEL-005 C01).
+- scrollUntilVisible:
+    element: "Treino de hoje, 1 de 2 feitos, .*"
+    direction: DOWN
+- assertVisible: "Treino de hoje, .*Marina Teste 21:00.*"
+- assertVisible: "Treino de hoje, .*Rui feito.*"
+- assertVisible: "Treino de hoje, .*Lia folga.*"
+- scrollUntilVisible:
+    element: "Semana de treinos, 1 treino nesta semana"
+    direction: DOWN
+
+# A semana do cardápio, com as datas e a refeição que a Marina registrou (PAINEL-012 C01).
+- scrollUntilVisible:
+    element: "Cardápio da semana, \\d+ (de \\S+ )?a \\d+ de .*, 1 de \\d+ refeições registradas.*"
+    direction: DOWN
+- takeScreenshot: ${PLAT}-e2e-07-02-semana
+- scrollUntilVisible:
+    element: "Atalhos"
+    direction: DOWN
+- scrollUntilVisible:
+    element: "Medidas"
+    direction: DOWN
+
+# O anel do Rui abre o diário dele, de hoje (PAINEL-002 C03).
+- scrollUntilVisible:
+    element: "Rui, .* calorias, dia completo"
+    direction: UP
+    centerElement: true
+- tapOn: "Rui, .* calorias, dia completo"
+- extendedWaitUntil:
+    visible: "Resumo do dia"
+    timeout: 20000
+- assertVisible: ".*Hoje.*"
+- scrollUntilVisible:
+    element: "Sobremesa.*"
+    direction: DOWN

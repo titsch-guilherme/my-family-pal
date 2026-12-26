@@ -1,0 +1,26 @@
+appId: ${APP_ID}
+name: "criar um plano por estrutura com um treino"
+---
+# De Treinos aberto no membro certo, sem treinos: cria o plano (o modelo padrão é por estrutura) com um treino de
+# "Barra fixa" e volta à visão geral.
+# env: PLANO (nome).
+- tapOn: "Criar plano"
+- extendedWaitUntil:
+    visible: "Modelo do plano|Por estrutura"
+    timeout: 10000
+- runFlow:
+    file: tocar-campo.yaml
+    env:
+      CAMPO: "Nome"
+- inputText: ${PLANO}
+- runFlow: fechar-teclado.yaml
+- tapOn: "Salvar"
+- runFlow:
+    file: escolher-exercicio.yaml
+    env:
+      BUSCA: "barra fixa"
+      EXERCICIO: "Barra fixa"
+- tapOn: "Adicionar 1.*"
+- extendedWaitUntil:
+    visible: "Ações do plano"
+    timeout: 30000
