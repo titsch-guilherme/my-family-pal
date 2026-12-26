@@ -60,6 +60,8 @@ final class AppDependencies {
     let workouts: WorkoutsModule
     let goals: GoalsModule
     let assistant: AssistantModule
+    /// The workout in progress, above the navigation of the main screens (RF-SAU-EXECUCAO-015).
+    let sessionBar: SessionBarModel
     /// The Home's state, kept while the app runs (the Home keeps its data between destinations).
     @ObservationIgnored private(set) lazy var homeModel: HomeModel = home.makeModel(preferences: router.preferences, connectivity: connectivity)
     /// Modules the Home reads and shows here: those of the destinations this variant has (ADR-0051, DEC-330).
@@ -119,6 +121,7 @@ final class AppDependencies {
         recipes = built.recipes
         menu = built.menu
         workouts = built.workouts
+        sessionBar = built.workouts.makeSessionBarModel()
         cleanup.workouts = built.workouts
         goals = built.goals
         assistant = built.assistant

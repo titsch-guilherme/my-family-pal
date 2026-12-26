@@ -80,6 +80,12 @@ public final class WorkoutsFlow {
     public func pop() { _ = stack.popLast() }
     public func reset(to s: WorkoutsScreen? = nil) { stack = s.map { [$0] } ?? [] }
 
+    /// Opens the execution of the session kept on the device. The one already open here is the same or newer: it stays.
+    func goOn(with s: WorkoutSession) {
+        if session?.id != s.id { session = s; sessionWorkout = nil }
+        reset(to: .session)
+    }
+
     func write(_ job: @escaping @Sendable () async -> Void) {
         let previous = writing
         writing = Task { await previous?.value; await job() }

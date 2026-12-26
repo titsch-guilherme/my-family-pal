@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-SessionBar-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: SessionBar
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/SessionBar]
 afeta: [app-ios]
 base: d3f4c87398d38043
-atualizado: 2026-12-19
+atualizado: 2026-12-26
 ---
 
 # SessionBar · app-ios
@@ -67,3 +67,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-19 | criada | gerada a partir do componente do design system |
+| 2026-12-26 | status a fazer → implementada |  |

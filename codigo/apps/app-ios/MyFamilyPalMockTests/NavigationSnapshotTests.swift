@@ -1,5 +1,6 @@
 import MFPDesignSystem
 import MFPFeatureFamily
+import MFPFeatureWorkouts
 import MFPNavigation
 import SwiftUI
 import Testing
@@ -48,8 +49,10 @@ import UIKit
         for style in [UIUserInterfaceStyle.light, .dark] { try await capture(id, size, style, screen, after: act, press: label) }
     }
 
+    /// Returns where the touched button was in the window.
+    @discardableResult
     private func capture<V: View>(_ id: String, _ size: Size, _ style: UIUserInterfaceStyle, _ screen: () -> V,
-                                  after act: @MainActor () -> Void, press label: (@MainActor (String) -> Bool)?) async throws {
+                                  after act: @MainActor () -> Void, press label: (@MainActor (String) -> Bool)?) async throws -> CGRect? {
         // The sheets and dialogs of the screen are drawn over it, as the prototype draws them.
         let host = MfpDialogHost()
         let root = screen()
@@ -77,10 +80,12 @@ import UIKit
         try await settle()
         act()
         try await settle()
+        var touched: CGRect?
         if let label {
             Self.readable()
             try await settle()
             let button = try #require(Self.element(in: window, label), "the button is on screen")
+            touched = window.convert(button.accessibilityFrame, from: scene.screen.coordinateSpace)
             #expect(button.accessibilityActivate())
             try await settle()
         }
@@ -95,6 +100,7 @@ import UIKit
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             try png.write(to: folder.appendingPathComponent("ios-\(id)-\(size.rawValue)\(style == .dark ? "-escuro" : "").png"))
         }
+        return touched
     }
 
     /// SwiftUI only builds its accessibility elements when something asks for them, as the interface tests do.
@@ -218,6 +224,27 @@ import UIKit
                           after: { d.router.select(.health) }, press: { $0 == "Objetivos" })
         #expect(d.router.selectedTab == .health)
         #expect(d.router.section(of: .health) == .goals)
+    }
+
+    /// A free workout of Guilherme under way, with Medidas open: the card is above the bar of the phone and, in a wide
+    /// window, in the middle of the content column, beside the drawer. Touching it opens the workout in Treinos.
+    @Test("[RF-SAU-EXECUCAO-015] C01 C05 the card in the app, on the phone and in a wide window")
+    func sessionBarInTheApp() async throws {
+        for size in [Size.compact, .large] {
+            let d = await app()
+            let uc = d.workouts.useCases
+            if let open = await uc.ongoingOnDevice() { await uc.discard(open) }
+            let data = try await uc.overview(memberId: nil)
+            let session = try await uc.start(workout: nil, member: data.member, viewer: data.viewer, freeName: "Treino livre")
+            let card = try await capture("nav-treino-em-andamento", size, .light, { RootView(dependencies: d, router: d.router) },
+                                         after: { d.router.go(to: .measurements) }, press: { $0.hasPrefix("Treino em andamento") })
+            let frame = try #require(card)
+            let side = size == .large ? MfpNavRail.width(expanded: true) : 0
+            #expect(frame.minX >= side && frame.maxX <= size.screen.width && frame.maxY <= size.screen.height, "\(frame)")
+            #expect(abs(frame.midX - (side + size.screen.width) / 2) < 1, "\(frame)")
+            #expect(d.router.section(of: .health) == .workouts && d.router.workoutsDeep, "the workout is open")
+            await uc.discard(session)
+        }
     }
 
     /// Without a connection, touching "Adicionar membro": the notice, and nothing kept to send later.
