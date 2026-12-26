@@ -221,7 +221,8 @@ struct FoodDetailView: View {
         let note = sourceLine(f) ?? (f.nutrientsPer100.isEmpty ? T.foodsOtherNutrientsMissing : nil)
         Panel {
             PanelHeading(T.nutritionFactsPer(Fmt.basis(Fmt.unit(f.liquid))))
-            MfpNutritionFacts(factsRows(f), note: note)
+            MfpNutritionFacts(factsRows(f))
+            if let note { Note(note) }
         }
     }
 }
@@ -238,11 +239,7 @@ struct CaloriePanel: View {
         let s = food.split
         Panel {
             HStack {
-                HStack(alignment: .lastTextBaseline, spacing: 4) {
-                    Text(Fmt.num(values.kcal, 0)).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                        .mfpLineHeight(1.1, size: 34, serif: true)
-                    Text("kcal").font(MfpFont.sans(14, .subheadline, .medium)).foregroundStyle(MfpColor.textSecondary)
-                }
+                BigCalories(value: Fmt.num(values.kcal, 0))
                 Spacer(minLength: MfpSpace.s2)
                 Text(line).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
             }

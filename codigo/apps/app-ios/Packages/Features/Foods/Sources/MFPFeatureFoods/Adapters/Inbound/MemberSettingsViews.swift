@@ -138,10 +138,7 @@ struct TargetsView: View {
         Panel {
             Note(T.targetsDaily)
             if let k = targets.effectiveKcal {
-                HStack(alignment: .lastTextBaseline, spacing: 4) {
-                    Text(DiaryFmt.kcal(k)).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                    Text("kcal").font(MfpFont.sans(14, .subheadline, .medium)).foregroundStyle(MfpColor.textSecondary)
-                }
+                BigCalories(value: DiaryFmt.kcal(k))
             }
             TargetsSplit(t: targets)
             let last = s.data.history.first
@@ -396,8 +393,7 @@ struct RestrictionsView: View {
             VStack(alignment: .leading, spacing: MfpSpace.s3) {
                 Panel {
                     PanelHeading(T.restrictionsDiet)
-                    // `sx-note` has a 19.5 pt line in the prototype: 2 pt more under the single line than `Note`.
-                    Note(r.diet.map(Fmt.dietName) ?? T.restrictionsNoDiet).padding(.bottom, 2)
+                    Note(r.diet.map(Fmt.dietName) ?? T.restrictionsNoDiet)
                     change(T.restrictionsDiet) { onNavigate(.restrictionsDiet) }
                 }
                 Panel {

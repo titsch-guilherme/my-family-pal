@@ -51,10 +51,7 @@ struct DailyFoodsView: View {
         let items = s.data.dailyFoods
         Panel {
             Note(s.isSelf ? T.targetsDailyFoodsNote : T.targetsDailyFoodsNoteOf(s.memberName))
-            HStack(alignment: .lastTextBaseline, spacing: 4) {
-                Text(DiaryFmt.kcal(items.kcal)).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                Text(T.targetsKcalPerDay).font(MfpFont.sans(14, .subheadline, .medium)).foregroundStyle(MfpColor.textSecondary)
-            }
+            BigCalories(value: DiaryFmt.kcal(items.kcal), unit: T.targetsKcalPerDay)
             .accessibilityElement(children: .combine)
         }
         if !items.isEmpty {

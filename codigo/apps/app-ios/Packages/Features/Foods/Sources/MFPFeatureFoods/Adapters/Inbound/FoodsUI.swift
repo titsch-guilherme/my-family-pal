@@ -184,7 +184,7 @@ struct Note: View {
     let text: String
     init(_ text: String) { self.text = text }
     var body: some View {
-        Text(text).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+        Text(text).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
             .frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true)
     }
 }
@@ -194,10 +194,23 @@ struct Panel<Content: View>: View {
     @ViewBuilder let content: () -> Content
     var body: some View {
         VStack(alignment: .leading, spacing: MfpSpace.s3) { content() }
-            .padding(MfpSpace.s4)
+            .padding(MfpSpace.s4 + 1)  // the padding and the border, which takes room in the CSS
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
             .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
+    }
+}
+
+/// The big number of a panel and its unit (`.sx-big`): Fraunces 34/1.1, the unit in 14 pt.
+struct BigCalories: View {
+    let value: String
+    var unit = "kcal"
+    var body: some View {
+        HStack(alignment: .lastTextBaseline, spacing: 4) {
+            Text(value).font(MfpFont.serif(34, .largeTitle)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+                .mfpLineHeight(1.1, size: 34, serif: true)
+            Text(unit).font(MfpFont.sans(14, .subheadline, .medium)).foregroundStyle(MfpColor.textSecondary)
+        }
     }
 }
 
