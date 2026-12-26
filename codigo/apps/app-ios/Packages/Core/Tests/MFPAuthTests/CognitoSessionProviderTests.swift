@@ -18,6 +18,16 @@ private final class FakeEndpoint: TokenEndpoint, @unchecked Sendable {
     func revoke(refreshToken: String) async { revoked.append(refreshToken) }
 }
 
+private struct NoNetwork: TokenEndpoint {
+    func token(_ form: [String: String]) async throws -> TokenResponse? { throw TokenEndpointUnavailable() }
+    func revoke(refreshToken: String) async {}
+}
+
+private actor Ended {
+    private(set) var count = 0
+    func add() { count += 1 }
+}
+
 /// Returns the callback URL built from the login URL (to copy the `state`).
 private struct FakeBrowser: WebAuthenticator {
     let reply: @Sendable (URLComponents) -> URL?
@@ -99,6 +109,44 @@ private let config = CognitoConfig(domain: URL(string: "https://auth.example.com
         let refused = CognitoSessionProvider(config: config, endpoint: FakeEndpoint(nil), store: refusedStore, authenticator: FakeBrowser { _ in nil })
         #expect(await refused.accessToken() == nil)
         #expect(refusedStore.value == nil)
+    }
+
+    /// Counts the notices of the app session over a real provider whose token has expired.
+    private func appSession(_ endpoint: any TokenEndpoint) -> (AppSession, Ended) {
+        let old = Tokens(accessToken: jwt(#"{"sub":"u-1","exp":1}"#), idToken: nil, refreshToken: "r-1", expiresAt: Date(timeIntervalSince1970: 1))
+        let provider = CognitoSessionProvider(config: config, endpoint: endpoint, store: MemoryStore(old), authenticator: FakeBrowser { _ in nil })
+        let ended = Ended()
+        return (AppSession(inner: provider) { await ended.add() }, ended)
+    }
+
+    @Test("[RF-IDF-AUTH-006] C02 (DIV-2100) a refused refresh tells the app that the session ended, once")
+    func refusedRefreshTellsTheApp() async {
+        let (session, ended) = appSession(FakeEndpoint(nil))
+        #expect(await session.accessToken() == nil)
+        #expect(await ended.count == 1)
+        #expect(await session.currentSession() == nil)
+        #expect(await session.accessToken() == nil)
+        #expect(await ended.count == 1)
+    }
+
+    @Test("[RF-IDF-AUTH-006] (DIV-2100) without network, or with the token renewed, the session goes on and the app is not told")
+    func sessionThatGoesOn() async {
+        let (offline, offlineEnded) = appSession(NoNetwork())
+        #expect(await offline.accessToken() == nil)
+        #expect(await offline.currentSession() != nil)
+        #expect(await offlineEnded.count == 0)
+        let fresh = jwt(#"{"sub":"u-1","exp":4102444800}"#)
+        let (renewed, renewedEnded) = appSession(FakeEndpoint(TokenResponse(accessToken: fresh, idToken: nil, refreshToken: nil, expiresIn: 3600)))
+        #expect(await renewed.accessToken() == fresh)
+        #expect(await renewedEnded.count == 0)
+    }
+
+    @Test("[RF-IDF-AUTH-008] leaving the account tells the app too")
+    func signOutTellsTheApp() async {
+        let (session, ended) = appSession(FakeEndpoint(nil))
+        await session.signOut()
+        #expect(await ended.count == 1)
+        #expect(await session.currentSession() == nil)
     }
 
     @Test func signOutRevokesTheRefreshToken() async {

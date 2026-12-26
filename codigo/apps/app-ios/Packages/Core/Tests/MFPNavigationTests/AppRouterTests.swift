@@ -161,6 +161,20 @@ import Testing
         #expect(r.navigationOrder == Tab.defaultOrder)
     }
 
+    @Test("(DIV-2101) Entrar em outra família por convite refaz a área principal e volta à própria pessoa")
+    func familyChanged() {
+        let r = router()
+        r.go(to: .familyMember(id: "m-old"))
+        r.workoutsDeep = true
+        DestinationMember.shared.memberId = "m-old"
+        r.familyChanged()
+        r.go(to: .home)
+        #expect(r.familyChanges == 1)
+        #expect(r.familyPath.isEmpty && !r.workoutsDeep)
+        #expect(DestinationMember.shared.memberId == nil)
+        #expect(r.entry == nil && r.selectedTab == .home)
+    }
+
     @Test("[RF-APP-NAV-010] C05 current destination inside More: More shows as current")
     func currentInsideMore() {
         let seven = ["home", "nutrition", "health", "assistant", "family", "calendar", "shopping"]

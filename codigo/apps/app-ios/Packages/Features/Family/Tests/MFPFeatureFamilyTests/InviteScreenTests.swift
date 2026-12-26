@@ -13,7 +13,9 @@ import MFPFeatureFamilyFakes
 
 @MainActor private final class RecordedNavigation: Navigator {
     private(set) var routes: [Route] = []
+    private(set) var familyChanges = 0
     func go(to route: Route) { routes.append(route) }
+    func familyChanged() { familyChanges += 1 }
 }
 
 @MainActor @Suite(.serialized) struct AccountLinkInviteScreenTests {
@@ -64,6 +66,7 @@ import MFPFeatureFamilyFakes
 
         try screen.inspect().find(button: T.acceptGoToApp).tap()
         #expect(navigation.routes == [.home])
+        #expect(navigation.familyChanges == 0)
         #expect(await w.gateway.member("m-lia1")?.userId == nil)
     }
 }
@@ -98,6 +101,7 @@ import MFPFeatureFamilyFakes
         #expect(await w.gateway.member("m-pedro2")?.status == .active)
         try view.inspect().find(where: { (try? $0.callOnChange(oldValue: false, newValue: model.accepted)) != nil })
         #expect(navigation.routes == [.home])
+        #expect(navigation.familyChanges == 1)
     }
 
     @Test("[RF-IDF-FAMILIA-001] C03 Desistir e usar um convite: na tela \"Criar sua família\", sem criar, o convite aberto é aceito sem conflito de família")
@@ -131,6 +135,7 @@ import MFPFeatureFamilyFakes
         #expect(await w.gateway.member("m-pedro2")?.status == .active)
         try view.inspect().find(where: { (try? $0.callOnChange(oldValue: false, newValue: model.accepted)) != nil })
         #expect(navigation.routes == [.home])
+        #expect(navigation.familyChanges == 1)
     }
 
     @Test("[RF-IDF-CONVITE-013] C01 a tela diz de qual família a conta participa e oferece trocar ou manter")
@@ -146,6 +151,7 @@ import MFPFeatureFamilyFakes
         _ = try view.inspect().find(button: T.acceptSwitch)
         try view.inspect().find(button: T.acceptKeep).tap()
         #expect(navigation.routes == [.home])
+        #expect(navigation.familyChanges == 0)
         #expect(await w.gateway.familyId(ofUser: "u-casey") == current)
     }
 
@@ -163,6 +169,7 @@ import MFPFeatureFamilyFakes
         #expect(await w.gateway.familyId(ofUser: "u-casey") == "f-1")
         try view.inspect().find(where: { (try? $0.callOnChange(oldValue: false, newValue: model.accepted)) != nil })
         #expect(navigation.routes == [.home])
+        #expect(navigation.familyChanges == 1)
     }
 
     @Test("[RF-IDF-CONVITE-013] C03 saída bloqueada: a tela explica, não oferece trocar e abre a lista de membros")
