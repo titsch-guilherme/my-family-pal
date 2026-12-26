@@ -385,7 +385,7 @@ object SessionRules {
         val new = fresh.copy(
             setsChanged = old.setsChanged, restChanged = old.restChanged, placeId = old.placeId, swappedFromId = workoutId,
         )
-        // With a stopwatch the exercise is one set (RF-SAU-TREINO-015).
+        // With a stopwatch the exercise is one set.
         fun count(sets: Int) = if (old.timed != fresh.timed && fresh.item.timer == TimerMode.Stopwatch) 1 else sets
         val running = s.withoutTimer(exercise)
         if (old.doneSets == 0) {

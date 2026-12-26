@@ -398,7 +398,7 @@ class HttpHealthStoreTest {
     }
 
     @Test
-    fun `(RF-SAU-EXECUCAO-006) the Finish says which exercise of the workout a swapped one replaces, and that an added one replaces none`() {
+    fun `(RF-SAU-EXECUCAO-005) C02 the Finish says which exercise of the workout a swapped one replaces, and that an added one replaces none`() {
         val e = fixtureSession.exercises.first()
         val session = fixtureSession.copy(
             exercises = listOf(e, e.copy(origin = SessionOrigin.Swapped, swappedFrom = "Prancha", swappedFromId = "plank"), e.copy(origin = SessionOrigin.Added)),
