@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/lista-de-compras
 afeta: []
 rf: RF-ALI-COMPRAS-002
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-25
+atualizado: 2026-12-26
 ---
 
 # Validação — RF-ALI-COMPRAS-002 Receber na lista os ingredientes do cardápio aprovado
@@ -35,8 +35,8 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Contrato | `codigo/contratos/nutrition/queries/GetShoppingList.v1.json` | `319a093f23fa5c47` | E1 |
 | Contrato | `codigo/contratos/nutrition/commands/PrepareShoppingList.v1.json` | `736ee1280774420a` | E1 |
 | Contrato | `codigo/contratos/nutrition/events/WeeklyMenuApproved.v1.json` | `7d87be2ae0a1240e` | E1 |
-| Tela | `alimentacao/Cardapio` | `e7483a7e2f2c5d33` | E6 |
-| Tela | `alimentacao/ListaDeCompras` | `4c24bbb93344952c` | E1 |
+| Tela | `alimentacao/Cardapio` | `9e32d06fb86a3b6a` | E7 |
+| Tela | `alimentacao/ListaDeCompras` | `1b6838ef344da547` | E7 |
 | Componente | `Accordion` | `ceea928c8d42482f` | E1 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
@@ -122,6 +122,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V2 | 2026-12-24 | Tela `alimentacao/Cardapio` 0b7b890f→c3860d37 | C01, C02, C03, C04, C05, C06 | — | E3 |
 | V3 | 2026-12-25 | só ios: Tela `alimentacao/Cardapio` c3860d37→e7483a7e | C01, C02, C03, C04, C05, C06 | — | E7 |
 | V4 | 2026-12-25 | só and, web: Tela `alimentacao/Cardapio` falta em and, web | — | C01: o protótipo Cardapio só ganhou o ✓ por macro e o selo Meta atendida no painel de cobertura (DEC-1954), e a entrada da lista e o aviso com Ver lista não mudaram; C02: o protótipo Cardapio só ganhou o ✓ por macro e o selo Meta atendida no painel de cobertura (DEC-1954), e a entrada da lista e o aviso com Ver lista não mudaram; C03: o protótipo Cardapio só ganhou o ✓ por macro e o selo Meta atendida no painel de cobertura (DEC-1954), e a entrada da lista e o aviso com Ver lista não mudaram; C04: o protótipo Cardapio só ganhou o ✓ por macro e o selo Meta atendida no painel de cobertura (DEC-1954), e a entrada da lista e o aviso com Ver lista não mudaram; C05: o protótipo Cardapio só ganhou o ✓ por macro e o selo Meta atendida no painel de cobertura (DEC-1954), e a entrada da lista e o aviso com Ver lista não mudaram; C06: o protótipo Cardapio só ganhou o ✓ por macro e o selo Meta atendida no painel de cobertura (DEC-1954), e a entrada da lista e o aviso com Ver lista não mudaram | E6 |
+| V5 | 2026-12-26 | Tela `alimentacao/Cardapio` e7483a7e→9e32d06f; Tela `alimentacao/ListaDeCompras` 4c24bbb9→1b6838ef | — | C01: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C02: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C03: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C04: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C05: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C06: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF | E7 |
 
 ## 5. Critérios retirados
 

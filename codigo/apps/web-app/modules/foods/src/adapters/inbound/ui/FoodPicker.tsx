@@ -1,19 +1,20 @@
 // Choosing a food and its amount in two steps, inside another screen: the ingredient of a composite food
 // (RF-ALI-ALIMENTO-018) and a daily food (RF-ALI-MACRO-013). The steps are the ones of a recipe (Receitas, `ingrediente`).
 
-import { ActionDock, Banner, Button, EmptyState, Field, FoodBadge, FoodItem, IconButton, Screen, SelectField, foodItemLinkStyle } from '@mfp/ui';
+import { ActionDock, Banner, Button, Chip, EmptyState, Field, FoodBadge, FoodItem, IconButton, Screen, SelectField, foodItemLinkStyle } from '@mfp/ui';
 import { useState, type ReactNode } from 'react';
 import { round2, scaleMacros, type FoodDetail, type FoodIngredient, type FoodSource, type FoodSummary, type FoodsContext, type Macros } from '../../../domain/food.ts';
 import { measureOption, parseQuantity, recordableMeasures } from './diary/EditEntryPage.tsx';
+import { BarcodeLookup } from './BarcodeLookup.tsx';
 import { FoodBar, Loading } from './FoodBar.tsx';
 import { plainMeasureBase, storedQuantity, useUnitsChange } from './food-units.ts';
 import { amount, basis, num, unitOf } from './format.ts';
-import { BackIcon, SearchIcon } from './icons.tsx';
+import { BackIcon, BarcodeIcon, SearchIcon } from './icons.tsx';
 import { t } from './texts.ts';
 import { searchText, useFood, useFoodSearch } from './use-foods.ts';
 
 /** The bar of a step inside a screen: "Voltar" goes to the step before, not to another address. */
-const StepBar = ({ title, onBack }: { readonly title: ReactNode; readonly onBack: () => void }) => (
+export const StepBar = ({ title, onBack }: { readonly title: ReactNode; readonly onBack: () => void }) => (
   <FoodBar
     title={title}
     navigation={
@@ -56,7 +57,7 @@ interface Titles {
   readonly quantity: string;
 }
 
-type Step = { readonly kind: 'search' } | { readonly kind: 'quantity'; readonly foodId: string };
+type Step = { readonly kind: 'search' } | { readonly kind: 'barcode' } | { readonly kind: 'register'; readonly code: string } | { readonly kind: 'quantity'; readonly foodId: string };
 
 export function FoodPicker(props: {
   readonly context: FoodsContext;
@@ -65,13 +66,43 @@ export function FoodPicker(props: {
   readonly exclude?: string | undefined;
   /** Refuses a food that cannot be picked again, with the reason; without it the new amount replaces the other. */
   readonly refuse?: (foodId: string) => string | undefined;
+  /**
+   * Offers "Código de barras" beside the search (RF-ALI-ALIMENTO-022): draws the registration of the product nobody has,
+   * with its code, and gives back the new food to measure (RN-ALI-ALIMENTO-024). Without it only the name finds a food.
+   */
+  readonly registerByCode?: ((form: { readonly code: string; readonly onBack: () => void; readonly onSaved: (foodId: string) => void }) => ReactNode) | undefined;
   readonly busy?: boolean;
   readonly error?: string | undefined;
   readonly onBack: () => void;
   readonly onDone: (picked: FoodIngredient) => void;
 }) {
   const [step, setStep] = useState<Step>({ kind: 'search' });
-  if (step.kind === 'search') return <FoodSearch {...props} title={props.titles.search} onChoose={(food) => setStep({ kind: 'quantity', foodId: food.foodId })} />;
+  const toSearch = () => setStep({ kind: 'search' });
+  const measure = (foodId: string) => setStep({ kind: 'quantity', foodId });
+  if (step.kind === 'barcode') {
+    return (
+      <BarcodeLookup
+        context={props.context}
+        topBar={(title) => <StepBar title={title} onBack={toSearch} />}
+        onFound={measure}
+        onCreate={(code) => setStep({ kind: 'register', code })}
+        onSearchByName={toSearch}
+      />
+    );
+  }
+  if (step.kind === 'register') return props.registerByCode?.({ code: step.code, onBack: toSearch, onSaved: measure });
+  if (step.kind === 'search') {
+    return (
+      <FoodSearch
+        context={props.context}
+        exclude={props.exclude}
+        title={props.titles.search}
+        onBack={props.onBack}
+        onChoose={(food) => measure(food.foodId)}
+        onBarcode={props.registerByCode ? () => setStep({ kind: 'barcode' }) : undefined}
+      />
+    );
+  }
   return (
     <FoodQuantity
       context={props.context}
@@ -80,19 +111,26 @@ export function FoodPicker(props: {
       refused={props.refuse?.(step.foodId)}
       busy={props.busy}
       error={props.error}
-      onBack={() => setStep({ kind: 'search' })}
+      onBack={toSearch}
       onDone={props.onDone}
     />
   );
 }
 
-function FoodSearch(props: { readonly context: FoodsContext; readonly title: string; readonly exclude?: string | undefined; readonly onBack: () => void; readonly onChoose: (food: FoodSummary) => void }) {
+function FoodSearch(props: { readonly context: FoodsContext; readonly title: string; readonly exclude?: string | undefined; readonly onBack: () => void; readonly onChoose: (food: FoodSummary) => void; readonly onBarcode: (() => void) | undefined }) {
   const [text, setText] = useState('');
   const search = useFoodSearch(props.context, text, '');
   const items = (search.data?.items ?? []).filter((f) => f.foodId !== props.exclude);
   return (
     <Screen centered gap={4} topBar={<StepBar title={props.title} onBack={props.onBack} />}>
       <Field type="search" label={t.foods.searchPlaceholder} hideLabel autoFocus placeholder={t.foods.searchPlaceholder} leading={<SearchIcon />} value={text} onChange={(e) => setText(e.target.value)} />
+      {props.onBarcode ? (
+        <div className="mfp-nutri-chips">
+          <Chip mode="action" icon={<BarcodeIcon />} onClick={props.onBarcode}>
+            {t.addFood.barcode}
+          </Chip>
+        </div>
+      ) : null}
       {!searchText(text) ? null : search.isPending ? (
         <Loading what={props.title} />
       ) : items.length === 0 ? (

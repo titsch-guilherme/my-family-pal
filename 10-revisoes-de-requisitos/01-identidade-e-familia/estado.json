@@ -4978,6 +4978,34 @@
           "feedback": "correção mecânica (DEC-054: valem os protótipos das telas de senha aprovados; junção com os textos que entraram na main); DIV-2193"
         },
         {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o texto é o da tela aprovada",
+          "divergencias": [
+            "DIV-2220"
+          ],
+          "hash": "e98c6b05f5ac0f48",
+          "hash_anterior": "5afaa83e7f9483a7",
+          "feedback": "correção mecânica (DEC-054: o texto é o da tela aprovada); DIV-2220"
+        },
+        {
+          "rodada": "2026-12-25-r35",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o texto é o da tela aprovada",
+          "divergencias": [
+            "DIV-2220"
+          ],
+          "hash": "b3872e12bcc614cc",
+          "hash_anterior": "3db67d58816ba50c",
+          "feedback": "correção mecânica (DEC-054: o texto é o da tela aprovada); DIV-2220"
+        },
+        {
           "rodada": "2026-12-26-r37",
           "data": "2026-12-26",
           "revisor": "Guilherme",
@@ -5026,6 +5054,20 @@
           "hash": "de772bc3d0b79586",
           "hash_anterior": "7c2b8e25fa9b21b5",
           "feedback": "correção mecânica (DEC-054: valem os textos aprovados na r37; o texto novo do FAQ fica só no web até o Android e o iPhone pedirem a senha (RN-IDF-SOBRE-007)); DIV-2194"
+        },
+        {
+          "rodada": "2026-12-26-r37",
+          "data": "2026-12-26",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: valem os textos aprovados na r37; junção com os textos que entraram na main",
+          "divergencias": [
+            "DIV-2194"
+          ],
+          "hash": "90024c7561fdb457",
+          "hash_anterior": "de772bc3d0b79586",
+          "feedback": "correção mecânica (DEC-054: valem os textos aprovados na r37; junção com os textos que entraram na main); DIV-2194"
         }
       ],
       "decisao": "aprovado",
@@ -5033,7 +5075,7 @@
       "data": "2026-12-26",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "de772bc3d0b79586"
+      "hash": "90024c7561fdb457"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",

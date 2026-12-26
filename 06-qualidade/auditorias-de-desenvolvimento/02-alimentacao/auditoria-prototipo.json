@@ -1,7 +1,7 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "24377bfa",
-  "gerado_em": "2026-12-24T01:32:52",
+  "sha": "a7383dd43",
+  "gerado_em": "2026-12-26T17:17:39",
   "tamanhos": [
     "compact",
     "medium",
@@ -12,7 +12,7 @@
     "AdicionarAlimento": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/AdicionarAlimento/AdicionarAlimento.dc.html",
       "etapa": "3-aprovado",
-      "hash": "4ce5f7249a118321",
+      "hash": "ebcc17faa91ec410",
       "estados": [
         "busca",
         "resultados",
@@ -23,6 +23,7 @@
         "cadastrar",
         "semResultado",
         "detalhe",
+        "detalheMarca",
         "liquido",
         "receita",
         "aviso",
@@ -32,13 +33,13 @@
         "naoEncontrado",
         "caloriasRapidas"
       ],
-      "renderizacoes": 68,
+      "renderizacoes": 72,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 145,
-        "dado": 12,
+        "catalogo": 154,
+        "dado": 11,
         "fora": 0
       },
       "bloqueios": 0
@@ -46,11 +47,12 @@
     "Alimentos": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Alimentos/Alimentos.dc.html",
       "etapa": "3-aprovado",
-      "hash": "cac2a6052f7035ce",
+      "hash": "b1a25b5eb2768f37",
       "estados": [
         "lista",
         "vazioFamilia",
         "detalheBase",
+        "detalheMarca",
         "adicionado",
         "detalheFamilia",
         "detalheSemAlergenos",
@@ -60,33 +62,49 @@
         "criarErro",
         "criarPorcao",
         "criarComposto",
+        "criarCompostoPorcoes",
+        "criarCompostoErro",
+        "escolherIngrediente",
+        "leitorIngrediente",
+        "digitarCodigoIngrediente",
+        "naoEncontradoIngrediente",
+        "ingrediente",
         "medidas",
         "alergenos",
         "refeicoes",
         "excluir"
       ],
-      "renderizacoes": 64,
+      "renderizacoes": 96,
       "achados": [],
       "aceitos": [],
       "textos_fora": [
         {
           "texto": "Açúcar",
           "estado": "criarComposto"
+        },
+        {
+          "texto": "Pimenta-do-reino",
+          "estado": "criarCompostoPorcoes"
+        },
+        {
+          "texto": "Páprica",
+          "estado": "criarCompostoPorcoes"
         }
       ],
       "textos": {
-        "catalogo": 134,
-        "dado": 20,
-        "fora": 1
+        "catalogo": 176,
+        "dado": 21,
+        "fora": 3
       },
       "bloqueios": 0
     },
     "Cardapio": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "etapa": "3-aprovado",
-      "hash": "98c94f9c2aca4eaf",
+      "hash": "9cd802da564338d8",
       "estados": [
         "semana",
+        "semanaAtendida",
         "semanaFlexivel",
         "guia",
         "vazio",
@@ -94,6 +112,7 @@
         "gerando",
         "rascunho",
         "avisos",
+        "doisAvisos",
         "aprovar",
         "aprovado",
         "refeicao",
@@ -105,12 +124,12 @@
         "hoje",
         "hojeFlexivel"
       ],
-      "renderizacoes": 72,
+      "renderizacoes": 80,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 198,
+        "catalogo": 207,
         "dado": 2,
         "fora": 0
       },
@@ -119,7 +138,7 @@
     "Diario": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
       "etapa": "3-aprovado",
-      "hash": "04b9e991ec94c159",
+      "hash": "586985585eccc725",
       "estados": [
         "hoje",
         "menuAdd",
@@ -148,8 +167,8 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 228,
-        "dado": 14,
+        "catalogo": 230,
+        "dado": 13,
         "fora": 0
       },
       "bloqueios": 0
@@ -157,7 +176,7 @@
     "ListaDeCompras": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/ListaDeCompras/ListaDeCompras.dc.html",
       "etapa": "3-aprovado",
-      "hash": "b64404393f5430c0",
+      "hash": "390266441cad9a22",
       "estados": [
         "lista",
         "adicionar",
@@ -185,7 +204,7 @@
     "MetaNutricional": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "etapa": "3-aprovado",
-      "hash": "439d4fec58239aa7",
+      "hash": "1ec1fd1f9300bb04",
       "estados": [
         "ver",
         "sem",
@@ -204,8 +223,8 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 96,
-        "dado": 3,
+        "catalogo": 97,
+        "dado": 2,
         "fora": 0
       },
       "bloqueios": 0
@@ -213,7 +232,7 @@
     "Receitas": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html",
       "etapa": "3-aprovado",
-      "hash": "41cb05fc534336ca",
+      "hash": "ddfe0cb13628b140",
       "estados": [
         "lista",
         "vazio",
@@ -223,25 +242,24 @@
         "detalheFlexivel",
         "acoes",
         "criar",
+        "escolherIngrediente",
+        "leitorIngrediente",
+        "digitarCodigoIngrediente",
+        "naoEncontradoIngrediente",
         "ingrediente",
         "ingredienteFlexivel",
         "editar",
         "excluir",
         "excluida"
       ],
-      "renderizacoes": 52,
+      "renderizacoes": 68,
       "achados": [],
       "aceitos": [],
-      "textos_fora": [
-        {
-          "texto": "Flexível",
-          "estado": "detalheFlexivel"
-        }
-      ],
+      "textos_fora": [],
       "textos": {
-        "catalogo": 141,
+        "catalogo": 153,
         "dado": 7,
-        "fora": 1
+        "fora": 0
       },
       "bloqueios": 0
     },
@@ -270,8 +288,8 @@
   },
   "resumo": {
     "telas": 8,
-    "estados": 112,
-    "renderizacoes": 448,
+    "estados": 127,
+    "renderizacoes": 508,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -282,9 +300,9 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 1027,
-      "dado": 78,
-      "fora": 2
+      "catalogo": 1102,
+      "dado": 76,
+      "fora": 3
     }
   }
 }

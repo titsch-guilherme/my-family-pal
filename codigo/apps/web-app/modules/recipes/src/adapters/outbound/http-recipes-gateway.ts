@@ -79,6 +79,7 @@ export function createHttpRecipesGateway(client: HttpClient): RecipesGateway {
     updateRecipe: async (familyId, recipeId, changes) => void (await send('UpdateRecipe', { familyId, recipeId, ...changes, locale: uiLocale() })),
     deleteRecipe: async (familyId, recipeId) => void (await send('DeleteRecipe', { familyId, recipeId })),
     searchFoods: (familyId, text, call) => get('nutrition', 'SearchFoods', { familyId, text, locale: uiLocale() }, call),
+    lookupFoodByBarcode: (familyId, barcode, call) => get<{ foodId: string | null; canCreate: boolean }>('nutrition', 'LookupFoodByBarcode', { familyId, barcode }, call),
     getFood: (familyId, foodId, call) => get<FoodDetail>('nutrition', 'GetFood', { familyId, foodId, locale: uiLocale() }, call),
     async listFavoriteRecipes(familyId, memberId, call) {
       const page = await get<{ favorites: Array<{ itemKind: string; itemId: string }> }>('nutrition', 'ListRecentAndFavoriteItems', { familyId, memberId }, call);
