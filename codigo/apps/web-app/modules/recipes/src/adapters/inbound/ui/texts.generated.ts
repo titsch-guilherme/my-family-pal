@@ -174,6 +174,9 @@ export const PT_BR = {
     rangeShortSameMonth: (start: string, end: string, month: string) => `${start} a ${end} ${month}`,
     rangeShortTwoMonths: (start: string, startMonth: string, end: string, endMonth: string) => `${start} ${startMonth} a ${end} ${endMonth}`,
   },
+  shopping: {
+    title: 'Lista de compras',
+  },
 };
 
 export type Texts = typeof PT_BR;
@@ -350,5 +353,8 @@ export const EN_US: Texts = {
     rangeTwoMonths: (start: string, startMonth: string, end: string, endMonth: string) => `${startMonth} ${start} to ${endMonth} ${end}`,
     rangeShortSameMonth: (start: string, end: string, month: string) => `${month} ${start} to ${end}`,
     rangeShortTwoMonths: (start: string, startMonth: string, end: string, endMonth: string) => `${startMonth} ${start} to ${endMonth} ${end}`,
+  },
+  shopping: {
+    title: 'Shopping list',
   },
 };

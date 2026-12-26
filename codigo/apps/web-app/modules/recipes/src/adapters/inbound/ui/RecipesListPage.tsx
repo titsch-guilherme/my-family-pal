@@ -3,16 +3,16 @@
 // user (RF-ALI-RESTRICAO-005 C02). "Do app" (RF-ALI-RECEITA-010, state "catalogoBase") shows the recipes of the app
 // instead, and the meal chips filter them.
 
-import { Badge, Button, Chip, ChipGroup, EmptyState, Fab, Field, Screen } from '@mfp/ui';
+import { Badge, Button, Chip, ChipGroup, EmptyState, Fab, Field, Screen, iconButtonClass } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
-import { DestinationSectionNav } from '@mfp/web-navigation/react';
+import { DestinationSectionNav, ShoppingListLink } from '@mfp/web-navigation/react';
 import { useState, type ReactNode } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { groupsOfMeals, type Meal, type MealGroup, type RecipeSummary } from '../../../domain/recipe.ts';
 import { appRecipePath } from './app-recipes.ts';
 import { Loading, RecipeBar } from './RecipeBar.tsx';
 import { groupName, mealsText, prepText } from './format.ts';
-import { LeafIcon, SearchIcon } from './icons.tsx';
+import { CartIcon, LeafIcon, SearchIcon } from './icons.tsx';
 import { AllergenBadges, macroLine, summaryNote } from './recipe-view.tsx';
 import { t } from './texts.ts';
 import { searchText, useAppRecipes, useFavoriteRecipes, useMyRestrictions, useRecipeSearch, useRecipesContext } from './use-recipes.ts';
@@ -59,7 +59,16 @@ export function RecipesListPage() {
   const app = useAppRecipes(context.data, text, fromApp);
   const favorites = useFavoriteRecipes(context.data);
   const restrictions = useMyRestrictions(context.data);
-  const topBar = <RecipeBar title={t.nav.recipes} />;
+  const topBar = (
+    <RecipeBar
+      title={t.nav.recipes}
+      actions={
+        <ShoppingListLink label={t.shopping.title} className={iconButtonClass()}>
+          <CartIcon />
+        </ShoppingListLink>
+      }
+    />
+  );
 
   // From the first load on, the search stays at hand: what is loading or failed shows in place of the list (DIV-326).
   if (context.isError || (!context.isPending && !context.data)) {

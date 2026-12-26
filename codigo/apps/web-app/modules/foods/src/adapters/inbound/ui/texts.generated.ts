@@ -423,6 +423,9 @@ export const PT_BR = {
     familyCatalog: 'Da família',
     chooseIngredient: 'Escolha o ingrediente',
   },
+  shopping: {
+    title: 'Lista de compras',
+  },
   health: {
     unitKg: 'kg',
     unitLb: 'lb',
@@ -861,6 +864,9 @@ export const EN_US: Texts = {
     foodLine: (source: string, amount: string, kcal: string) => `${source} · ${amount} · ${kcal} kcal`,
     familyCatalog: 'Family',
     chooseIngredient: 'Choose the ingredient',
+  },
+  shopping: {
+    title: 'Shopping list',
   },
   health: {
     unitKg: 'kg',

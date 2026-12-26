@@ -4,7 +4,7 @@
 
 import { Banner, BannerIcon, BannerStack, Button, Checkbox, Chip, ChipGroup, Dialog, EmptyState, IconButton, ListItem, ProgressBar, Screen, SetupGuide, Sheet, iconButtonClass, useSnackbar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
-import { DestinationSectionNav } from '@mfp/web-navigation/react';
+import { DestinationSectionNav, ShoppingListLink } from '@mfp/web-navigation/react';
 import { useQueries } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
@@ -49,15 +49,15 @@ export function WeekPage() {
   const [sheet, setSheet] = useState<Sheet>(null);
   const [approveOpen, setApproveOpen] = useState(false);
   const [replace, setReplace] = useState<{ readonly source: string } | null>(null);
-  // The shopping list opens from the menu for every member, whatever the week shows (RF-ALI-COMPRAS-001).
+  // The shopping list opens from the menu for every member, whatever the week shows (RF-ALI-COMPRAS-001, -008).
   const topBar = (actions?: React.ReactNode) => (
     <MenuBar
       title={t.nav.menuSection}
       actions={
         <>
-          <Link to={routes.menu.shopping()} className={iconButtonClass()} aria-label={t.shopping.title}>
+          <ShoppingListLink label={t.shopping.title} className={iconButtonClass()}>
             <CartIcon />
-          </Link>
+          </ShoppingListLink>
           {actions}
         </>
       }
