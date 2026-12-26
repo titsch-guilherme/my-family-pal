@@ -42,7 +42,7 @@ export function useDiaryParams(): DiaryParams & { readonly contextQuery: ReturnT
   // who has just joined the family may be missing: the screen waits for the new list instead of showing, or changing,
   // the viewer's own data in place of that person's (DIV-2123).
   const missing = !!asked && !!read.data && asked !== read.data.memberId && !read.data.members?.some((m) => m.memberId === asked);
-  const unknown = missing && (!read.data?.members || !!read.data.membersStale || read.isFetching || read.isError);
+  const unknown = missing && (!read.data?.members || !!read.data.membersStale || read.isFetching || read.isPaused || read.isError);
   const contextQuery = unknown ? ({ ...read, data: undefined, isPending: true } as unknown as typeof read) : read;
   const context = contextQuery.data;
   const members = context?.members ?? [];
