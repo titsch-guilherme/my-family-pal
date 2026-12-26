@@ -571,12 +571,16 @@ public struct TrainingView: View {
                 let icon = MfpStrokeIcon(HealthGlyph.handle, size: 20)
                     .foregroundStyle(lifted ? MfpColor.actionPrimaryBg : MfpColor.textDisabled)
                     .frame(width: 28, height: 44).contentShape(Rectangle())
-                if let drag {
-                    icon.dragHandle(order, index: drag.0, count: drag.1, onMove: drag.2)
-                        .accessibilityHidden(true)
-                } else {
-                    icon.accessibilityHidden(true)
+                // The handle takes the 20 pt column of the prototype; its touch area stays 28 pt wide.
+                Group {
+                    if let drag {
+                        icon.dragHandle(order, index: drag.0, count: drag.1, onMove: drag.2)
+                    } else {
+                        icon
+                    }
                 }
+                .accessibilityHidden(true)
+                .padding(.horizontal, -4)
             }
             art(item.exercise)
             VStack(alignment: .leading, spacing: 2) {
