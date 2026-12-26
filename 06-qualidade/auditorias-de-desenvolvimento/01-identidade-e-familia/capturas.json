@@ -1171,8 +1171,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "f8943b55ec",
-      "capturado_em": "2026-12-25T01:31:43",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
       "origem": "roborazzi"
     },
     {
@@ -1196,8 +1196,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "f8943b55ec",
-      "capturado_em": "2026-12-25T01:31:43",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
       "origem": "roborazzi"
     },
     {
@@ -1246,8 +1246,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "f8943b55ec",
-      "capturado_em": "2026-12-25T01:31:43",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
       "origem": "roborazzi"
     },
     {
@@ -1271,8 +1271,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "f8943b55ec",
-      "capturado_em": "2026-12-25T01:31:43",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
       "origem": "roborazzi"
     },
     {
@@ -1296,8 +1296,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "f8943b55ec",
-      "capturado_em": "2026-12-25T01:31:43",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
       "origem": "roborazzi"
     },
     {
@@ -1321,8 +1321,8 @@
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "roteiro": "criar-familia",
       "dados": "app com adaptadores simulados",
-      "sha": "f8943b55ec",
-      "capturado_em": "2026-12-25T01:31:43",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
       "origem": "roborazzi"
     },
     {
@@ -1947,8 +1947,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "cd8d0cea8",
-      "capturado_em": "2026-12-26T05:15:06",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
       "origem": "roborazzi"
     },
     {
@@ -1978,8 +1978,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "cd8d0cea8",
-      "capturado_em": "2026-12-26T05:15:06",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
       "origem": "roborazzi"
     },
     {
@@ -2038,8 +2038,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "cd8d0cea8",
-      "capturado_em": "2026-12-26T05:15:06",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
       "origem": "roborazzi"
     },
     {
@@ -2069,8 +2069,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "cd8d0cea8",
-      "capturado_em": "2026-12-26T05:15:06",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
       "origem": "roborazzi"
     },
     {
@@ -2100,8 +2100,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "cd8d0cea8",
-      "capturado_em": "2026-12-26T05:15:06",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
       "origem": "roborazzi"
     },
     {
@@ -2131,8 +2131,8 @@
       "descricao": "Introdução e Entrar com Google",
       "roteiro": "login",
       "dados": "app com adaptadores simulados",
-      "sha": "cd8d0cea8",
-      "capturado_em": "2026-12-26T05:15:06",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
       "origem": "roborazzi"
     },
     {
@@ -2670,8 +2670,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "2eb77830b",
-      "capturado_em": "2026-12-26T10:04:36",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
       "origem": "roborazzi"
     },
     {
@@ -2691,8 +2691,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "2eb77830b",
-      "capturado_em": "2026-12-26T10:04:36",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
       "origem": "roborazzi"
     },
     {
@@ -2733,8 +2733,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "2eb77830b",
-      "capturado_em": "2026-12-26T10:04:36",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
       "origem": "roborazzi"
     },
     {
@@ -2754,8 +2754,50 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "2eb77830b",
-      "capturado_em": "2026-12-26T10:04:36",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-excluir-conta-google-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticarGoogle",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Conta só com Google: entrar de novo",
+      "roteiro": "excluir-conta-google",
+      "dados": "app com adaptadores simulados",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-excluir-conta-google-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticarGoogle",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Conta só com Google: entrar de novo",
+      "roteiro": "excluir-conta-google",
+      "dados": "app com adaptadores simulados",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
       "origem": "roborazzi"
     },
     {
@@ -2775,8 +2817,8 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "2eb77830b",
-      "capturado_em": "2026-12-26T10:04:36",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
       "origem": "roborazzi"
     },
     {
@@ -2796,8 +2838,260 @@
       "descricao": "Confirmação de excluir conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes)",
       "roteiro": "excluir-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "2eb77830b",
-      "capturado_em": "2026-12-26T10:04:36",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-excluir-conta-recusada-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticacaoRecusada",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C08"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "De volta do Google com outra conta: nada foi excluído",
+      "roteiro": "excluir-conta-recusada",
+      "dados": "app com adaptadores simulados",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-excluir-conta-recusada-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticacaoRecusada",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C08"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "De volta do Google com outra conta: nada foi excluído",
+      "roteiro": "excluir-conta-recusada",
+      "dados": "app com adaptadores simulados",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-excluir-conta-senha-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticarSenha",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Senha atual pedida depois da confirmação reforçada",
+      "roteiro": "excluir-conta-senha",
+      "dados": "app com adaptadores simulados",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-excluir-conta-senha-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticarSenha",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Senha atual pedida depois da confirmação reforçada",
+      "roteiro": "excluir-conta-senha",
+      "dados": "app com adaptadores simulados",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-excluir-conta-senha-errada-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticarSenhaErrada",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Senha atual errada: a conta não é excluída",
+      "roteiro": "excluir-conta-senha-errada",
+      "dados": "app com adaptadores simulados",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-excluir-conta-senha-errada-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticarSenhaErrada",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Senha atual errada: a conta não é excluída",
+      "roteiro": "excluir-conta-senha-errada",
+      "dados": "app com adaptadores simulados",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-excluir-conta-senha-excluindo-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticarSenhaExcluindo",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Senha certa: excluindo, com o botão ocupado",
+      "roteiro": "excluir-conta-senha-excluindo",
+      "dados": "app com adaptadores simulados",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-excluir-conta-senha-excluindo-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticarSenhaExcluindo",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Senha certa: excluindo, com o botão ocupado",
+      "roteiro": "excluir-conta-senha-excluindo",
+      "dados": "app com adaptadores simulados",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-excluir-conta-senha-limite-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticarSenhaLimite",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Muitas tentativas com a senha errada",
+      "roteiro": "excluir-conta-senha-limite",
+      "dados": "app com adaptadores simulados",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-excluir-conta-senha-limite-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticarSenhaLimite",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Muitas tentativas com a senha errada",
+      "roteiro": "excluir-conta-senha-limite",
+      "dados": "app com adaptadores simulados",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-excluir-conta-senha-ou-google-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticarSenhaOuGoogle",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Conta com senha e Google: escolhe um dos dois",
+      "roteiro": "excluir-conta-senha-ou-google",
+      "dados": "app com adaptadores simulados",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-excluir-conta-senha-ou-google-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "PerfilAdulto",
+      "estado": "reautenticarSenhaOuGoogle",
+      "rfs": [
+        "RF-IDF-AUTH-010"
+      ],
+      "criterios": [
+        "RF-IDF-AUTH-010:C07"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Conta com senha e Google: escolhe um dos dois",
+      "roteiro": "excluir-conta-senha-ou-google",
+      "dados": "app com adaptadores simulados",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
       "origem": "roborazzi"
     },
     {
@@ -3110,8 +3404,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "2eb77830b",
-      "capturado_em": "2026-12-26T10:04:36",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
       "origem": "roborazzi"
     },
     {
@@ -3138,8 +3432,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "2eb77830b",
-      "capturado_em": "2026-12-26T10:04:36",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
       "origem": "roborazzi"
     },
     {
@@ -3191,8 +3485,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "2eb77830b",
-      "capturado_em": "2026-12-26T10:04:36",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
       "origem": "roborazzi"
     },
     {
@@ -3219,8 +3513,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "2eb77830b",
-      "capturado_em": "2026-12-26T10:04:36",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
       "origem": "roborazzi"
     },
     {
@@ -3247,8 +3541,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "2eb77830b",
-      "capturado_em": "2026-12-26T10:04:36",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
       "origem": "roborazzi"
     },
     {
@@ -3275,8 +3569,8 @@
       "descricao": "Seu perfil: Sair da conta e Excluir conta",
       "roteiro": "perfil-proprio",
       "dados": "app com adaptadores simulados",
-      "sha": "2eb77830b",
-      "capturado_em": "2026-12-26T10:04:36",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:04",
       "origem": "roborazzi"
     },
     {
@@ -3527,8 +3821,8 @@
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "roteiro": "sair-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "f8943b55ec",
-      "capturado_em": "2026-12-25T01:31:44",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:05",
       "origem": "roborazzi"
     },
     {
@@ -3548,8 +3842,8 @@
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "roteiro": "sair-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "f8943b55ec",
-      "capturado_em": "2026-12-25T01:31:44",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:05",
       "origem": "roborazzi"
     },
     {
@@ -3590,8 +3884,8 @@
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "roteiro": "sair-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "f8943b55ec",
-      "capturado_em": "2026-12-25T01:31:44",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:05",
       "origem": "roborazzi"
     },
     {
@@ -3611,8 +3905,8 @@
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "roteiro": "sair-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "f8943b55ec",
-      "capturado_em": "2026-12-25T01:31:44",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:05",
       "origem": "roborazzi"
     },
     {
@@ -3632,8 +3926,8 @@
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "roteiro": "sair-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "f8943b55ec",
-      "capturado_em": "2026-12-25T01:31:44",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:05",
       "origem": "roborazzi"
     },
     {
@@ -3653,8 +3947,8 @@
       "descricao": "Confirmação de sair da conta no próprio perfil, com outro administrador na família (base proprioAdmin do protótipo: Marina vira administradora antes); no Android e no iOS, o seed do app (Guilherme é o único administrador): estado confirmarSairContaUltimoAdmin",
       "roteiro": "sair-conta",
       "dados": "app com adaptadores simulados",
-      "sha": "f8943b55ec",
-      "capturado_em": "2026-12-25T01:31:44",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:05",
       "origem": "roborazzi"
     },
     {
@@ -4774,8 +5068,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "f8943b55ec",
-      "capturado_em": "2026-12-25T01:31:44",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:05",
       "origem": "roborazzi"
     },
     {
@@ -4795,8 +5089,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "f8943b55ec",
-      "capturado_em": "2026-12-25T01:31:44",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:05",
       "origem": "roborazzi"
     },
     {
@@ -4837,8 +5131,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "f8943b55ec",
-      "capturado_em": "2026-12-25T01:31:44",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:05",
       "origem": "roborazzi"
     },
     {
@@ -4858,8 +5152,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "f8943b55ec",
-      "capturado_em": "2026-12-25T01:31:44",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:05",
       "origem": "roborazzi"
     },
     {
@@ -4879,8 +5173,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "f8943b55ec",
-      "capturado_em": "2026-12-25T01:31:44",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:05",
       "origem": "roborazzi"
     },
     {
@@ -4900,8 +5194,8 @@
       "descricao": "Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso",
       "roteiro": "termos",
       "dados": "app com adaptadores simulados",
-      "sha": "f8943b55ec",
-      "capturado_em": "2026-12-25T01:31:44",
+      "sha": "4759bdf465",
+      "capturado_em": "2026-12-26T19:49:05",
       "origem": "roborazzi"
     },
     {
