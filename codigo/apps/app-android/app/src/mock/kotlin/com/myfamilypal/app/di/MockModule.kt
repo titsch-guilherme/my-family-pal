@@ -35,8 +35,10 @@ import com.myfamilypal.feature.goals.fake.FakeHealthGateway
 import com.myfamilypal.feature.workouts.domain.ExerciseRepository
 import com.myfamilypal.feature.workouts.domain.HealthMembers
 import com.myfamilypal.feature.workouts.domain.WorkoutRepository
+import com.myfamilypal.feature.workouts.domain.session.SavedSessions
 import com.myfamilypal.feature.workouts.domain.session.SessionArchive
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore
+import com.myfamilypal.feature.workouts.fake.FakeSavedSessions
 import com.myfamilypal.feature.workouts.fake.FakeSessionArchive
 import com.myfamilypal.feature.workouts.fake.SessionSeed
 import dagger.Module
@@ -162,6 +164,10 @@ object MockModule {
     @Provides
     @Singleton
     fun provideSessionArchive(store: FakeHealthStore): SessionArchive = FakeSessionArchive(SessionSeed.apply(store))
+
+    @Provides
+    @Singleton
+    fun provideSavedSessions(store: FakeHealthStore): SavedSessions = FakeSavedSessions(store)
 
     /** Todos os destinos, como nos protótipos aprovados. */
     /** Member preferences (ADR-0070). */

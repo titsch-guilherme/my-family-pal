@@ -1,0 +1,128 @@
+appId: ${APP_ID}
+name: "[RF-SAU-EXECUCAO-004] 39 som ao fim e ao pular o descanso"
+tags:
+  - 03-saude-e-exercicios
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 39 — O som no fim do descanso e ao pular (módulo 03, Android). Caixa preta contra dev (ADR-0066): um descanso
+# vai até o fim e o outro é pulado nos últimos 3 segundos. A tela não mostra o som: logo depois desta jornada, rode
+# `node scripts/som-no-aparelho.mjs <serial>`, que lê do Android o que o app tocou (README, "Som no Android").
+#
+# Cobre (requisito · caso):
+#   RF-SAU-EXECUCAO-004 · C02 Ajustar e pular
+# Fora desta lista: C07 (o som), que esta jornada só provoca; quem confere é o script acima.
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Nara Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Saúde"
+    timeout: 30000
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000
+
+# Treino com dois exercícios de catálogo; o descanso é o padrão, de 1:30.
+- tapOn: "Novo treino"
+- extendedWaitUntil:
+    visible: "Buscar por nome"
+    timeout: 30000
+- tapOn: "Buscar por nome"
+- inputText: "rosca direta"
+- hideKeyboard
+- tapOn: "Escolher Rosca direta"
+- tapOn: "rosca direta"
+- eraseText: 20
+- inputText: "barra fixa"
+- hideKeyboard
+- tapOn: "Escolher Barra fixa"
+- tapOn: "Adicionar 2"
+- extendedWaitUntil:
+    visible: ".*2 exercícios.*"
+    timeout: 30000
+# O toque com a lista ainda se acomodando pode se perder: toca de novo enquanto a lista estiver na tela.
+- waitForAnimationToEnd
+- repeat:
+    times: 3
+    while:
+      visible: "Adicionar treino"
+    commands:
+      - tapOn: ".*2 exercícios.*"
+      - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Iniciar este treino"
+    timeout: 30000
+- tapOn: "Iniciar este treino"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 2"
+    timeout: 30000
+- assertVisible: "Descanso 1:30"
+
+# Primeiro descanso, até o fim: em pausa, perde 1 minuto para a espera ser curta, e o som toca inteiro.
+- tapOn: "Carga da série 1"
+- inputText: "20"
+- tapOn: "Registrar série"
+- runFlow:
+    when:
+      visible: "Quer um aviso quando o descanso acabar?"
+    commands:
+      - tapOn: "Agora não"
+- extendedWaitUntil:
+    visible: "DESCANSO"
+    timeout: 10000
+- tapOn: "Pausar"
+- extendedWaitUntil:
+    visible: "DESCANSO EM PAUSA"
+    timeout: 5000
+- repeat:
+    times: 4
+    commands:
+      - tapOn: "Menos 15 segundos"
+- assertVisible: "00:[0-3][0-9]"
+- tapOn: "Retomar"
+- extendedWaitUntil:
+    visible: "Descanso acabou"
+    timeout: 45000
+
+# Segundo descanso, pulado com o som já tocando: ele para na hora.
+- tapOn: "Registrar série 2"
+- extendedWaitUntil:
+    visible: "DESCANSO"
+    timeout: 10000
+- tapOn: "Pausar"
+- extendedWaitUntil:
+    visible: "DESCANSO EM PAUSA"
+    timeout: 5000
+- repeat:
+    times: 4
+    commands:
+      - tapOn: "Menos 15 segundos"
+- assertVisible: "00:[0-3][0-9]"
+- tapOn: "Retomar"
+- extendedWaitUntil:
+    visible: "00:0[1-3]"
+    timeout: 45000
+- tapOn: "Pular descanso"
+- extendedWaitUntil:
+    notVisible: "DESCANSO( EM PAUSA)?"
+    timeout: 5000
+- assertNotVisible: "Descanso acabou"
