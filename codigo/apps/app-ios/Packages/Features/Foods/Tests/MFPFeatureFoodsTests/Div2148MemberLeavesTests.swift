@@ -87,7 +87,7 @@ import Testing
         #expect(m.picker == nil && m.current?.isSelf == true && w.changes.departures == 1)
     }
 
-    static let stacks: [([FoodsScreen], [FoodsScreen])] = [
+    nonisolated static let stacks: [([FoodsScreen], [FoodsScreen])] = [
         ([.targets, .targetsEdit], [.targets]), ([.targets, .targetsDaily], [.targets]), ([.targets], [.targets]),
         ([.restrictions, .restrictionsDiet], [.restrictions]), ([.add(meal: nil)], []), ([.meal(.lunch), .add(meal: .lunch)], []), ([.nutrients], []),
     ]
