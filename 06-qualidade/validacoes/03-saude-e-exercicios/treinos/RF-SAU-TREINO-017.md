@@ -2,7 +2,7 @@
 id: VAL-RF-SAU-TREINO-017
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario]
-afeta: [servico-saude, web-app]
+afeta: [servico-saude, app-ios, web-app]
 rf: RF-SAU-TREINO-017
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-25
@@ -62,6 +62,10 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Último treino do ciclo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-017.test.tsx` | Local (Vitest) | E3 | passou |
 | C04 O próximo continua certo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-017.test.tsx` | Local (Vitest) | E3 | passou |
 | C01 Tirar do plano por estrutura | web | screenshot (Chromium) | `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json` | Local (Chromium) | E3 | passou |
+| C01 Tirar do plano por estrutura | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E4 | passou |
+| C02 Tirar do plano semanal | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E4 | passou |
+| C03 Último treino do ciclo | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E4 | passou |
+| C04 O próximo continua certo | ios | mockado (SwiftUI + ViewInspector, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/PlansTests.swift` | Local (swift test, macOS) | E4 | passou |
 
 ## 2. Execuções
 
@@ -72,6 +76,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-19 | `957dba227` | Local (Vitest) | passou | [PR 386](https://github.com/titsch-guilherme/my-family-pal/pull/386); suítes do serviço: command-side 236 e query-side 93, todas passaram |
 | E2 | 2026-12-20 | `5fea750a2` | Local (Vitest; capturas no Chromium) | passou | [PR 386](https://github.com/titsch-guilherme/my-family-pal/pull/386); web-app: workouts 259 testes, capturas dos estados r31 da tela de planos |
 | E3 | 2026-12-25 | `d26d20c15` | Local (Vitest; capturas no Chromium) | passou | [PR 690](https://github.com/titsch-guilherme/my-family-pal/pull/690); web-app: workouts 403, goals 119, ui-web 135, 47 capturas |
+| E4 | 2026-12-26 | `59d4577ee` | Local (swift test, macOS; capturas no simulador iPhone 18 Pro Max) | passou | [PR 839
+839](https://github.com/titsch-guilherme/my-family-pal/pull/839
+839); app-ios workouts 318 testes e 240 capturas da tela de treinos |
 
 ## 3. RNF verificados junto
 
