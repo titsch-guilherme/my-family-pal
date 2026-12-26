@@ -10,6 +10,8 @@ public actor HTTPFoodsGateway: FoodsGateway {
     private let encoder = JSONEncoder()
     /// Language of the base items' names (ADR-0075 option D): the device language, as the nutrition catalogs.
     private let locale: String
+    /// The member list as last read, for the person in the family it was read for (DIV-2123).
+    private var lastList: (familyId: String, memberId: String, items: [FamilyMemberDTO])?
 
     public init(client: APIClient, locale: String = nutritionPortuguese() ? "pt-BR" : "en-US") {
         self.client = client
@@ -74,13 +76,20 @@ public actor HTTPFoodsGateway: FoodsGateway {
         do { me = try await query(FamilyContracts.getMyContextPath, [:]) } catch let e as FoodsError where e.kind == .notFound { return nil }
         guard let family = me.family else { return nil }
         let dependent = family.kind == "dependent"
-        // Names only decorate "cadastrado por" and the member chips; the screens work without them.
-        let members = ((try? await query(FamilyContracts.listFamilyMembersPath, ["familyId": family.familyId, "limit": "100"],
-                                          of: family.familyId) as ListFamilyMembersResponse)?.items) ?? []
+        // When the list cannot be read, the last one stands. Without one, the person's own screens still work, and the ones
+        // of another member say they could not load (`FoodsUseCases.member`, DIV-2123).
+        if let read = try? await query(FamilyContracts.listFamilyMembersPath, ["familyId": family.familyId, "limit": "100"],
+                                       of: family.familyId) as ListFamilyMembersResponse {
+            lastList = (family.familyId, family.memberId, read.items)
+        }
+        let list = lastList.flatMap { $0.familyId == family.familyId && $0.memberId == family.memberId ? $0.items : nil }
+        let members = list ?? []
         let active = members.filter { $0.status == "active" && (!dependent || $0.memberId == family.memberId) }
         return FoodsContext(familyId: family.familyId, memberId: family.memberId, canEdit: !dependent && family.role != nil,
                             memberNames: Dictionary(members.map { ($0.memberId, $0.displayName) }, uniquingKeysWith: { a, _ in a }),
-                            members: active.map { FamilyMember($0.memberId, $0.displayName, dependent: $0.kind == "dependent") })
+                            members: active.map { FamilyMember($0.memberId, $0.displayName, dependent: $0.kind == "dependent") },
+                            // A dependent opens only their own, with or without the list (DEC-101).
+                            membersKnown: dependent || list != nil)
     }
 
     // MARK: Catalog

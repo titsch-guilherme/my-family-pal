@@ -224,7 +224,7 @@ public final class AddFoodModel: FoodsCommandModel, BarcodeScanning {
         state = .loading
         do {
             let context = try await useCases.context()
-            let member = useCases.member(context, asked: memberId ?? changes.memberId)
+            let member = try useCases.member(context, asked: memberId ?? changes.memberId)
             let day = date ?? changes.date ?? useCases.today()
             let diary = try await useCases.day(context, member: member, date: day)
             state = .ready(State(context: context, memberId: member, date: day, meal: meal ?? Meal.ofHour(useCases.now(), date: day), diary: diary))

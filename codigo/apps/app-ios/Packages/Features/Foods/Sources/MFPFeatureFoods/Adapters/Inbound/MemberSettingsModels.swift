@@ -61,7 +61,7 @@ public class MemberDataModel<Value: Equatable & Sendable>: FoodsCommandModel {
     private func refresh(quiet: Bool = false) async {
         do {
             let context = try await useCases.context()
-            let member = useCases.member(context, asked: changes.memberId)
+            let member = try useCases.member(context, asked: changes.memberId)
             state = .ready(MemberData(context: context, memberId: member, data: try await fetch(useCases, context, member)))
         } catch {
             if !quiet || state.value == nil { state = .failed(asFoodsError(error)) }
@@ -181,7 +181,7 @@ public final class TargetsSuggestModel: FoodsCommandModel {
     public func load() async {
         do {
             let context = try await useCases.context()
-            let member = useCases.member(context, asked: changes.memberId)
+            let member = try useCases.member(context, asked: changes.memberId)
             if context.members.first(where: { $0.memberId == member })?.dependent == true {
                 state = .ready(Ready(context: context, memberId: member, prefill: SuggestionPrefill(goal: nil, currentWeightKg: nil, targetWeightKg: nil,
                     hasWeightGoal: false, activityLevel: nil, restingKcal: nil), goalTitle: nil))
