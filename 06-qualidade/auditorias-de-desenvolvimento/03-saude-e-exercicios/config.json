@@ -220,6 +220,160 @@
       "aderencia": 0.9487,
       "regioes": [],
       "regra": "métrica da fonte DM Sans no iOS: a linha \"Costas, bíceps · peso corporal · 1RM não se aplica\" quebra uma palavra antes do protótipo, sem correção local"
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-lista-compact-escuro-nativo.png",
+      "tela": "BibliotecaExercicios",
+      "estado": "lista",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "decisao": "DEC-2111",
+      "prototipo_hash": "58de67c3d1be6f39",
+      "aderencia": 0.7997,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-lista-compact-nativo.png",
+      "tela": "BibliotecaExercicios",
+      "estado": "lista",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-2111",
+      "prototipo_hash": "58de67c3d1be6f39",
+      "aderencia": 0.7992,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-lista-expanded-escuro-nativo.png",
+      "tela": "BibliotecaExercicios",
+      "estado": "lista",
+      "tamanho": "expanded",
+      "tema": "escuro",
+      "decisao": "DEC-2111",
+      "prototipo_hash": "58de67c3d1be6f39",
+      "aderencia": 0.7426,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0469,
+          "x": 0.359,
+          "y": 0.302,
+          "w": 0.547,
+          "h": 0.146
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-lista-expanded-nativo.png",
+      "tela": "BibliotecaExercicios",
+      "estado": "lista",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "decisao": "DEC-2111",
+      "prototipo_hash": "58de67c3d1be6f39",
+      "aderencia": 0.7265,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0315,
+          "x": 0.375,
+          "y": 0.313,
+          "w": 0.523,
+          "h": 0.094
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-lista-large-escuro-nativo.png",
+      "tela": "BibliotecaExercicios",
+      "estado": "lista",
+      "tamanho": "large",
+      "tema": "escuro",
+      "decisao": "DEC-2111",
+      "prototipo_hash": "58de67c3d1be6f39",
+      "aderencia": 0.7589,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0285,
+          "x": 0.483,
+          "y": 0.258,
+          "w": 0.389,
+          "h": 0.124
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-lista-large-nativo.png",
+      "tela": "BibliotecaExercicios",
+      "estado": "lista",
+      "tamanho": "large",
+      "tema": "claro",
+      "decisao": "DEC-2111",
+      "prototipo_hash": "58de67c3d1be6f39",
+      "aderencia": 0.7417,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0201,
+          "x": 0.494,
+          "y": 0.267,
+          "w": 0.372,
+          "h": 0.089
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-lista-medium-escuro-nativo.png",
+      "tela": "BibliotecaExercicios",
+      "estado": "lista",
+      "tamanho": "medium",
+      "tema": "escuro",
+      "decisao": "DEC-2111",
+      "prototipo_hash": "58de67c3d1be6f39",
+      "aderencia": 0.7319,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-biblioteca-exercicios-lista-medium-nativo.png",
+      "tela": "BibliotecaExercicios",
+      "estado": "lista",
+      "tamanho": "medium",
+      "tema": "claro",
+      "decisao": "DEC-2111",
+      "prototipo_hash": "58de67c3d1be6f39",
+      "aderencia": 0.7409,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0227,
+          "x": 0.439,
+          "y": 0.285,
+          "w": 0.534,
+          "h": 0.086
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-treinos-plano-novo-treino-semanal-medium-nativo.png",
+      "tela": "TreinosPlano",
+      "estado": "novoTreinoSemanal",
+      "tamanho": "medium",
+      "tema": "claro",
+      "decisao": "DEC-2111",
+      "prototipo_hash": "17e3ff6063a73260",
+      "aderencia": 0.9516,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.0255,
+          "x": 0.237,
+          "y": 0.494,
+          "w": 0.665,
+          "h": 0.048
+        }
+      ],
+      "regra": "borda de 1,5 do chip, que o Chromium desenha com 1 no protótipo"
     }
   ],
   "telas_por_plataforma": [],
