@@ -294,11 +294,13 @@ class WorkoutUseCases(
         if (planName != null) {
             val plan = if (placement is PlanPlacement.Weekday) WorkoutPlan(ids.newId(), memberId, planName, PlanModel.Weekly, weekly = mapOf(placement.day to saved.id))
             else WorkoutPlan(ids.newId(), memberId, planName, PlanModel.Cycle, cycle = listOf(saved.id))
-            workouts.savePlan(plan).orFail {
-                // Trying again makes the workout again: the one without its plan does not stay behind. When it cannot be
-                // taken away either, the next attempt uses it (DIV-2170).
-                leftWithoutPlan = if (workouts.delete(saved.id) is MfpResult.Failure) wish to saved else null
-                return it
+            val planned = workouts.savePlan(plan)
+            if (planned is MfpResult.Failure && !(planned.error.answerLost && inPlan(memberId, saved.id))) {
+                // The service may have made the plan although its answer was lost: without its only workout, that plan would
+                // stay with nothing but rests (DIV-2171). So the workout stays, and the next attempt uses it. A refused
+                // plan was not made: the workout goes away with it, or also waits when it cannot be deleted (DIV-2170).
+                leftWithoutPlan = if (planned.error.answerLost || workouts.delete(saved.id) is MfpResult.Failure) wish to saved else null
+                return planned
             }
             leftWithoutPlan = null
         }
@@ -363,10 +365,16 @@ class WorkoutUseCases(
         for (wait in listOf(0L) + LISTED_WAITS) {
             if (wait > 0) delay(wait)
             val listed = (workouts.list(memberId) as? MfpResult.Success)?.value?.any { it.id == workoutId } == true
-            val planned = !plan || (workouts.activePlan(memberId) as? MfpResult.Success)?.value?.let { p -> workoutId in p.cycle || workoutId in p.weekly.values } == true
+            val planned = !plan || inPlan(memberId, workoutId)
             if (listed && planned) return
         }
     }
+
+    private suspend fun inPlan(memberId: String, workoutId: String): Boolean =
+        (workouts.activePlan(memberId) as? MfpResult.Success)?.value?.let { p -> workoutId in p.cycle || workoutId in p.weekly.values } == true
+
+    /** Nobody knows if the service did what was asked: there was no answer, or not one that says so. */
+    private val MfpError.answerLost: Boolean get() = this is MfpError.Network || this is MfpError.Unknown || (this is MfpError.Server && status >= 500)
 
     companion object {
         const val INVALID = "WORKOUT_INVALID"

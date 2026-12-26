@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.workouts
 
+import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.testing.MainDispatcherRule
@@ -144,10 +145,10 @@ class LostAnswerTest {
     /** The plan was not saved, and the workout could not be taken away. */
     private suspend fun leaveOneBehind() {
         world.store.archive(GUILHERME)
-        world.answersLost = true
+        world.planFailure = MfpError.Server(429)
         world.deleteUnavailable = true
         assertIs<MfpResult.Failure>(firstOfPlan())
-        world.answersLost = false
+        world.planFailure = null
         world.deleteUnavailable = false
         assertEquals(1, made().size)
     }
@@ -168,6 +169,37 @@ class LostAnswerTest {
         assertIs<MfpResult.Success<*>>(firstOfPlan())
         assertNotEquals(left, made().single().id)
         assertEquals(listOf(made().single().id), cycle())
+    }
+
+    @Test
+    fun `DIV-2171 o plano novo que entrou sem a resposta chegar vale, com o seu treino`() = runTest(main.dispatcher) {
+        world.store.archive(GUILHERME)
+        world.answersLost = true
+        assertIs<MfpResult.Success<*>>(firstOfPlan())
+        assertEquals(listOf(made().single().id), cycle())
+    }
+
+    @Test
+    fun `DIV-2171 sem saber se o plano entrou, o treino fica, e a tentativa seguinte usa o mesmo`() = runTest(main.dispatcher) {
+        world.store.archive(GUILHERME)
+        world.answersLost = true
+        world.planUnread = true
+        assertIs<MfpResult.Failure>(firstOfPlan())
+        assertEquals(listOf(made().single().id), cycle(), "the plan that was made keeps its workout")
+        val left = made().single().id
+        world.answersLost = false
+        world.planUnread = false
+        assertIs<MfpResult.Success<*>>(firstOfPlan())
+        assertEquals(left, made().single().id)
+        assertEquals(listOf(left), cycle())
+    }
+
+    @Test
+    fun `DIV-2171 o plano recusado leva o treino junto`() = runTest(main.dispatcher) {
+        world.store.archive(GUILHERME)
+        world.planFailure = MfpError.Validation(code = "invalid-plan-name")
+        assertIs<MfpResult.Failure>(firstOfPlan())
+        assertEquals(0, made().size)
     }
 
     private fun kotlinx.coroutines.test.TestScope.plan() = WorkoutsPlanViewModel(world.workouts, world.exercises).also {

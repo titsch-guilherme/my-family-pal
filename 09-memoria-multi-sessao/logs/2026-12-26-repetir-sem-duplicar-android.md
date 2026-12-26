@@ -12,3 +12,4 @@ atualizado: 2026-12-26
 - Acrescentar exercícios a um treino ou um dia ao plano regrava a lista inteira, e a chave não resolve. O app confere antes se a tentativa anterior já entrou.
 - Continua aberto: criar com outro corpo depois de uma resposta perdida (a pessoa mudou o nome, por exemplo) cria outro item.
 - Primeiro treino de um plano novo (DIV-2170): se o plano falha e o treino não pode ser desfeito, a tentativa seguinte usa o treino que ficou, em vez de criar outro.
+- Resposta perdida do plano novo (DIV-2171): o app não exclui mais o treino. Confere se o plano entrou e, na dúvida, deixa o treino para a tentativa seguinte. Se a pessoa desistir, ele fica em Treinos livres.
