@@ -130,6 +130,15 @@ describe('RF-IDF-AUTH-011 Aceitar termos no primeiro acesso', () => {
     expect(session.getSnapshot().status).toBe('anonymous');
   });
 
+  it('[RF-IDF-AUTH-011] C02 "Voltar ao início" leva à entrada, onde quem usa senha também pode entrar', async () => {
+    const { session } = await renderAccount('/account/terms', createFakeAccountState(null));
+    const signIn = vi.spyOn(session, 'signIn');
+    fireEvent.click(await screen.findByRole('button', { name: 'Não aceito' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Voltar ao início' }));
+    expect(await where()).toBe('/auth/sign-in');
+    expect(signIn).not.toHaveBeenCalled();
+  });
+
   it('[RF-IDF-AUTH-011] C02 a marca da recusa fica na aba para a volta do logout do Cognito, e a tela a apaga', async () => {
     const { session } = await renderAccount('/account/terms', createFakeAccountState(null));
     let marked = false;
