@@ -7,7 +7,7 @@ import Testing
 // com até uma (RN-SAU-EXECUCAO-016, DEC-647). Cada cenário roda com lb na própria tarefa (as outras suítes, em paralelo,
 // ficam com a unidade do app).
 
-@Suite struct RfSauExecucao013Tests {
+@MainActor @Suite struct RfSauExecucao013Tests {
     private func inPounds(_ body: () async throws -> Void) async rethrows {
         try await UnitsInUse.$override.withValue(.imperial) { try await body() }
     }
@@ -68,7 +68,7 @@ import Testing
 }
 
 /// As cargas em lb na tela da execução e no resumo (mockado: SessionModel e SummaryModel sobre os repositórios em memória).
-@Suite struct RfSauExecucao013ScreenTests {
+@MainActor @Suite struct RfSauExecucao013ScreenTests {
     @MainActor private func inPounds(_ body: @MainActor () async throws -> Void) async rethrows {
         try await UnitsInUse.$override.withValue(.imperial) { try await body() }
     }

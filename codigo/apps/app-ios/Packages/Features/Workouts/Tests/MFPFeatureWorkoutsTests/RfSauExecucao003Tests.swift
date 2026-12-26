@@ -41,7 +41,7 @@ import Testing
 }
 
 /// Acrescentar e remover série na tela da execução (mockado: SessionModel sobre os repositórios em memória).
-@Suite struct RfSauExecucao003ScreenTests {
+@MainActor @Suite struct RfSauExecucao003ScreenTests {
     @MainActor func screen() async throws -> (World, SessionModel) {
         let w = await World()
         let f = WorkoutsFlow(memberId: World.g)

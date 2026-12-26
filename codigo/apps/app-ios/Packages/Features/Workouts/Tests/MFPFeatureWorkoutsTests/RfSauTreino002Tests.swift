@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import MFPFeatureWorkouts
 
-@Suite struct RfSauTreino002Tests {
+@MainActor @Suite struct RfSauTreino002Tests {
     @Test("[RF-SAU-TREINO-002] C01 Detalhe")
     func detail() async throws {
         let w = await World()
