@@ -206,12 +206,14 @@ export interface WarningView {
 
 /**
  * The banners in the order of RN-ALI-CARDAPIO-015: nobody has a target, target changed after the draft, empty meal, target not met (by day and member),
- * few recipes for the restrictions, few recipes to vary. Codes the app does not know are left out.
+ * few recipes for the restrictions, few recipes to vary. Codes the app does not know are left out, and so are the
+ * ones about someone who left the family (DIV-2121).
  */
 export function warningViews(codes: ReadonlyArray<string>, members: ReadonlyArray<Member>, me: string): WarningView[] {
   const all = codes.flatMap((code) => {
     const warning = parseWarning(code);
-    return warning ? [{ code, warning }] : [];
+    const known = warning && (!('memberId' in warning) || members.some((m) => m.memberId === warning.memberId));
+    return known ? [{ code, warning }] : [];
   });
   const of = <K extends MenuWarning['kind']>(kind: K) =>
     all.flatMap(({ code, warning }) => (warning.kind === kind ? [{ ...(warning as Extract<MenuWarning, { kind: K }>), code }] : []));
