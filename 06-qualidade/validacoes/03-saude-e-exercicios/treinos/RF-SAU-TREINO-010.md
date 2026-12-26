@@ -60,28 +60,28 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Plano por estrutura com folgas | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E12 | passou |
+| C01 Plano por estrutura com folgas | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E16 | passou |
 | C01 Plano por estrutura com folgas | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino010Test.kt` | Local (JVM, Gradle) | E14 | passou |
 | C01 Plano por estrutura com folgas | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-010.test.tsx` | Local (Vitest) | E13 | passou |
-| C02 Exemplos de estrutura | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E12 | passou |
+| C02 Exemplos de estrutura | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E16 | passou |
 | C02 Exemplos de estrutura | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino010Test.kt` | Local (JVM, Gradle) | E14 | passou |
 | C02 Exemplos de estrutura | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-010.test.tsx` | Local (Vitest) | E13 | passou |
-| C03 ciclo de <tamanho> dias | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E12 | passou |
+| C03 ciclo de <tamanho> dias | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E16 | passou |
 | C03 ciclo de <tamanho> dias | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino010Test.kt` | Local (JVM, Gradle) | E14 | passou |
 | C03 ciclo de <tamanho> dias | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-010.test.tsx` | Local (Vitest) | E13 | passou |
-| C04 Próximo treino pula a folga | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E12 | passou |
+| C04 Próximo treino pula a folga | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E16 | passou |
 | C04 Próximo treino pula a folga | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino010Test.kt` | Local (JVM, Gradle) | E14 | passou |
 | C04 Próximo treino pula a folga | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-010.test.tsx` | Local (Vitest) | E13 | passou |
-| C05 Dias livres | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E12 | passou |
+| C05 Dias livres | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E16 | passou |
 | C05 Dias livres | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino010Test.kt` | Local (JVM, Gradle) | E14 | passou |
 | C05 Dias livres | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-010.test.tsx` | Local (Vitest) | E13 | passou |
-| C06 Volta ao início | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E12 | passou |
+| C06 Volta ao início | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E16 | passou |
 | C06 Volta ao início | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino010Test.kt` | Local (JVM, Gradle) | E14 | passou |
 | C06 Volta ao início | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-010.test.tsx` | Local (Vitest) | E13 | passou |
-| C07 Reordenar o ciclo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E12 | passou |
+| C07 Reordenar o ciclo | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E16 | passou |
 | C07 Reordenar o ciclo | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino010Test.kt` | Local (JVM, Gradle) | E14 | passou |
 | C07 Reordenar o ciclo | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-010.test.tsx` | Local (Vitest) | E13 | passou |
-| C08 Trocar o modelo do plano | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E12 | passou |
+| C08 Trocar o modelo do plano | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treinos.test.ts` | Local (Vitest) | E16 | passou |
 | C08 Trocar o modelo do plano | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauTreino010Test.kt` | Local (JVM, Gradle) | E14 | passou |
 | C08 Trocar o modelo do plano | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-treino-010.test.tsx` | Local (Vitest) | E13 | passou |
 | C01 Plano por estrutura com folgas | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauTreino010Tests.swift` | Local (swift test, macOS) | E15 | passou |
@@ -127,6 +127,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E13 | 2026-12-26 | `6cd8bc65b7` | Local (Vitest, nuvem) | passou | [PR 855](https://github.com/titsch-guilherme/my-family-pal/pull/855): web-app: workouts 446, ui-web 135; o web não muda neste PR, e a captura de "Criar plano de treino" é a de `09665e56a0`, já na main |
 | E14 | 2026-12-26 | `83967a9d56` | CI (JVM, Gradle) | passou | [ci-app-android na main](https://github.com/titsch-guilherme/my-family-pal/actions/runs/51917678775), testes JVM de todos os módulos; o app, os contratos e as telas não mudam neste PR |
 | E15 | 2026-12-26 | `538b50a1d` | Local (swift test, macOS) | passou | [PR 797](https://github.com/titsch-guilherme/my-family-pal/pull/797): pacote Workouts, 267 testes; depois dela, nos contratos deste RF só entrou o campo opcional do autor do plano (PR 801), que o app ainda não lê; o pacote não mudou |
+| E16 | 2026-12-26 | `0e22830d11` | Local (Vitest, nuvem) | passou | [PR 855](https://github.com/titsch-guilherme/my-family-pal/pull/855): Vitest do servico-saude, 324 e 183 testes, na revisão; C07 com a correção do treino que se repete no ciclo |
 
 ## 3. RNF verificados junto
 
