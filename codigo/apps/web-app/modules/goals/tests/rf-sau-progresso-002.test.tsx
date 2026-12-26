@@ -3,6 +3,7 @@
 import { cleanup, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { MARINA } from '../src/adapters/outbound/fake-health-gateway.ts';
 import { renderGoals } from './harness.tsx';
 import { click } from './steps.ts';
 
@@ -28,6 +29,19 @@ describe('RF-SAU-PROGRESSO-002 Ver histórico e gráfico de progresso', () => {
     expect(within(list).getByText('17 nov · nota: depois do feriado')).toBeTruthy();
     expect(within(list).getByText('Hoje, 8 dez')).toBeTruthy();
     expect(within(list).getAllByRole('button')).toHaveLength(10);
+  });
+
+  it('[RF-SAU-PROGRESSO-002] C02 Lista: the team of the product as the author (RN-BKO-API-004)', async () => {
+    await renderGoals('/goals/g-weight', { edit: (s) => (s.entries = s.entries.map((e) => (e.createdBy === MARINA ? { ...e, createdBy: 'Equipe My Family Pal' } : e))) });
+    await click('Ver os 10 registros');
+    expect(await screen.findByText('1 dez · registrado por Equipe My Family Pal')).toBeTruthy();
+  });
+
+  it('[RF-SAU-PROGRESSO-002] C02 Lista: no author, and not his id, when who recorded is no longer in the family', async () => {
+    await renderGoals('/goals/g-weight', { edit: (s) => (s.entries = s.entries.map((e) => (e.createdBy === MARINA ? { ...e, createdBy: '01JEYQ8Z3N4T5V6W7X8Y9ZABCD' } : e))) });
+    await click('Ver os 10 registros');
+    expect(await screen.findByText('1 dez')).toBeTruthy();
+    expect(screen.queryByText(/registrado por/)).toBeNull();
   });
 
   it('[RF-SAU-PROGRESSO-002] C03 Poucos dados', async () => {
