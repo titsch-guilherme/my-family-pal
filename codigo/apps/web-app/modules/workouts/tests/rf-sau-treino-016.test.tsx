@@ -37,6 +37,24 @@ describe('RF-SAU-TREINO-016', () => {
     expect(copy.exercises.flatMap((e) => e.sets).every((s) => s.loadKg === undefined)).toBe(true);
   });
 
+  it('[RF-SAU-TREINO-016] C02 Copiar para um dependente sem treinos o plano dos adultos, também o de quem copia', async () => {
+    const fake = await renderWorkouts(`/workouts?member=${THEO}`, {
+      protoStates: false,
+      edit: (f) => {
+        f.state.library.plans = f.state.library.plans.filter((p) => p.memberId !== THEO).map((p) => ({ ...p, createdBy: GUILHERME }));
+        for (const w of ofMember(f, THEO)) f.state.library.workouts.delete(w.workoutId);
+      },
+    });
+    fireEvent.click(await button('Copiar de alguém da família'));
+    const sheet = within(await screen.findByRole('dialog', { name: 'Copiar de alguém da família' }));
+    const own = await sheet.findByRole('button', { name: /Empurrar, puxar e pernas/ });
+    // Both built by Guilherme, the one who copies: his own and the one he made for Marina.
+    expect(sheet.getAllByRole('listitem')).toHaveLength(2);
+    expect(sheet.getByText(/Marina/)).toBeTruthy();
+    fireEvent.click(own);
+    await waitFor(() => expect(fake.state.library.plans.find((p) => p.memberId === THEO && p.active)?.name).toBe('Empurrar, puxar e pernas'));
+  });
+
   it('[RF-SAU-TREINO-016] C03 Cópia independente', async () => {
     const fake = await renderWorkouts('/workouts');
     const [workoutId] = (await fake.library.copyWorkout('workout', 'w-legs-1', MARINA)).workoutIds;

@@ -47,15 +47,14 @@ public struct MfpSetupGuide<Footer: View>: View {
         MfpCard {
             VStack(alignment: .leading, spacing: MfpSpace.s3) {
                 HStack(alignment: .top, spacing: MfpSpace.s3) {
-                    MfpCardHeader(title, overline: overline).frame(maxWidth: .infinity, alignment: .leading)
+                    header.frame(maxWidth: .infinity, alignment: .leading)
                     if let dismissTitle, let onDismiss {
                         MfpButton(dismissTitle, variant: .text, size: .small, fullWidth: false, action: onDismiss)
                     }
                 }
-                if let body_ { Text(body_).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary) }
+                if let body_ { MfpParagraph(body_, size: 14, style: .subheadline, lineHeight: 1.45, color: MfpColor.textSecondary) }
                 // The approved prototypes keep the label's paragraph margin (13 pt) between the progress and the steps.
-                MfpProgressBar(progressText(done, steps.count), value: steps.isEmpty ? 0 : Double(done) / Double(steps.count))
-                    .padding(.bottom, 13)
+                progress(done).padding(.bottom, 13)
                 VStack(spacing: 0) {
                     ForEach(Array(ordered.enumerated()), id: \.element.id) { i, step in
                         if i > 0 { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
@@ -64,6 +63,25 @@ public struct MfpSetupGuide<Footer: View>: View {
                 }
                 footer
             }
+        }
+    }
+
+    /// `mfp-card__overline` (700 12/1.3, 0.06 em, text-secondary) and, 4 below, `mfp-card__title` (700 17/1.3).
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(overline.uppercased()).font(MfpFont.badge).tracking(0.72).foregroundStyle(MfpColor.textSecondary)
+                .mfpLineHeight(1.3, size: 12)
+            MfpParagraph(title, .sans(.bold), size: 17, style: .headline, lineHeight: 1.3).accessibilityAddTraits(.isHeader)
+        }
+    }
+
+    /// The bar says its label to VoiceOver; the visible text, 6 below (13/1.4), is only for the eyes.
+    private func progress(_ done: Int) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            MfpProgressBar(progressText(done, steps.count), value: steps.isEmpty ? 0 : Double(done) / Double(steps.count),
+                           showLabel: false)
+            Text(progressText(done, steps.count)).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary)
+                .mfpLineHeight(1.4, size: 13).accessibilityHidden(true)
         }
     }
 
@@ -80,9 +98,10 @@ public struct MfpSetupGuide<Footer: View>: View {
             .frame(width: 24, height: 24)
             .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text(step.title).font(MfpFont.sans(15, .subheadline, .medium))
-                    .foregroundStyle(step.done ? MfpColor.textSecondary : MfpColor.textPrimary)
+                MfpParagraph(step.title, .sans(.medium), size: 15, style: .subheadline, lineHeight: 1.35,
+                             color: step.done ? MfpColor.textSecondary : MfpColor.textPrimary)
                 Text(step.meta).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary)
+                    .mfpLineHeight(1.4, size: 13)
                     .accessibilityLabel(step.done ? doneText + step.meta : step.meta)
             }
             .frame(maxWidth: .infinity, alignment: .leading)

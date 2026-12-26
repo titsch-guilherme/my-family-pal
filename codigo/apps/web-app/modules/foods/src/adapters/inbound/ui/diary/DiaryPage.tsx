@@ -21,10 +21,11 @@ import {
 } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { DestinationSectionNav } from '@mfp/web-navigation/react';
-import { useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
 import { MEALS, addDays, type DiaryEntry, type FoodDiary, type LogItem, type Meal, type PlannedMeal } from '../../../../domain/diary.ts';
+import { authorName } from '../../../../domain/food.ts';
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
 import { BackIcon, MoreIcon } from '../icons.tsx';
@@ -145,6 +146,14 @@ export function DiaryPage() {
   const [itemOpen, setItemOpen] = useState<DiaryEntry | null>(null);
   const [copyTo, setCopyTo] = useState<Meal | null>(null);
   const [plannedOpen, setPlannedOpen] = useState<Meal | null>(null);
+  // Who left the family with a sheet open gave place to the user: it would change the wrong person's data (DIV-2148).
+  useEffect(() => {
+    setAddOpen(false);
+    setMoreOpen(false);
+    setItemOpen(null);
+    setCopyTo(null);
+    setPlannedOpen(null);
+  }, [params.gone]);
   const dateInput = useRef<HTMLInputElement>(null);
   // RN-ALI-DIARIO-019: offline the diary is read only, with the days already on this device; changing it says so and
   // nothing is queued.
@@ -263,7 +272,10 @@ export function DiaryPage() {
   const warnings = d.entries.flatMap((e) => (e.warnings ?? []).map((w) => ({ key: `${e.entryId}-${w}`, text: warningNote(e.name, w, memberLabel) })));
 
   // RF-ALI-DIARIO-011: in someone else's diary, what a third adult logged says who (prototype Diario `lia`, "Marina registrou").
-  const loggedBy = (e: DiaryEntry) => (e.recordedBy && e.recordedBy !== context.memberId && e.recordedBy !== memberId ? t.diary.memberLogged(context.memberNames[e.recordedBy] ?? e.recordedBy) : '');
+  const loggedBy = (e: DiaryEntry) => {
+    const author = e.recordedBy && e.recordedBy !== context.memberId && e.recordedBy !== memberId ? authorName(context, e.recordedBy) : undefined;
+    return author ? t.diary.memberLogged(author) : '';
+  };
   const meals = MEALS.map((meal) => {
     const summary = d.meals.find((m) => m.meal === meal);
     const entries = d.entries.filter((e) => e.meal === meal);

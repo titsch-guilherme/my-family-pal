@@ -99,6 +99,16 @@ describe('RF-SAU-TREINO-010 Plano por estrutura (leitura)', () => {
     );
   const cycle = ['WA', 'WB', 'WC', null, 'WA', 'WB', 'WC', null].map((workoutId) => ({ workoutId }));
 
+  it('[RF-SAU-TREINO-008][RF-SAU-TREINO-016] the active plan says who built it, and the team by its name', async () => {
+    const h = await makeHarness();
+    await h.save(workout('WA', 'marina', 'Treino A', [{ exerciseId: 'push-up' }]));
+    await h.save(plan('P1', 'marina', { cycle: [{ workoutId: 'WA' }], createdBy: 'guilherme' }));
+    const author = async () => (await h.ok<{ active: { createdBy: string } }>(PEOPLE.marina, 'GetWorkoutPlan', { memberId: 'marina' })).active.createdBy;
+    expect(await author()).toBe('guilherme');
+    await h.save(plan('P1', 'marina', { cycle: [{ workoutId: 'WA' }], createdBy: 'mfp-team' }));
+    expect(await author()).toBe('Equipe My Family Pal');
+  });
+
   it('[RF-SAU-TREINO-010] C01 Plano por estrutura com folgas', async () => {
     const h = await makeHarness();
     await abc(h);

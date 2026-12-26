@@ -19,6 +19,7 @@ import com.myfamilypal.feature.goals.domain.HealthSnapshot
 import com.myfamilypal.core.common.map
 import java.time.Instant
 import java.time.LocalDate
+import java.util.concurrent.ConcurrentHashMap
 
 /** One use case per intent; input is validated here before it reaches the service (the service validates again). */
 class HealthUseCases(
@@ -31,6 +32,11 @@ class HealthUseCases(
      * until it brings them itself, for at most [SAVED_GOAL_MS]. The list then shows the goal saved on the way back.
      */
     private val savedGoals = LinkedHashMap<String, Pair<Goal, Long>>()
+
+    /** Assessments saved here since the app opened, by member: tells a new assessment from the saved one (DIV-1974). */
+    private val savedAssessments = ConcurrentHashMap<String, Int>()
+
+    fun savedAssessments(memberId: String): Int = savedAssessments[memberId] ?: 0
 
     private fun invalid(code: String, field: String? = null): MfpResult.Failure =
         MfpResult.Failure(MfpError.Validation(code = code, fields = listOfNotNull(field?.let { com.myfamilypal.core.common.FieldError(it, code) })))
@@ -127,7 +133,7 @@ class HealthUseCases(
         if (errors.isNotEmpty()) return invalid(errors.values.first(), errors.keys.first())
         val inputs = if (command.sex != null && command.birthDate != null) command else command.copy(sex = null, birthDate = null)
         inputs.birthDate?.let { b -> BodyAssessmentRules.birthDateError(b, command.date, today())?.let { return invalid(it, "birthDate") } }
-        return gateway.recordAssessment(inputs)
+        return gateway.recordAssessment(inputs).also { if (it is MfpResult.Success) savedAssessments.merge(command.memberId, 1, Int::plus) }
     }
 
     /** RF-SAU-PROGRESSO-008: the profile shown before the calculation (RN-SAU-PROGRESSO-011). */

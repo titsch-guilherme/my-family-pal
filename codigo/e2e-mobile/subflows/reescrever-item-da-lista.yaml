@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "trocar o texto do item aberto na lista de compras"
+---
+# O campo abre com o cursor no começo: o toque no fim dele põe o cursor depois do texto. env: DE (regex) e PARA.
+- tapOn:
+    text: ${DE}
+    focused: true
+    point: "95%,50%"
+- eraseText: 80
+- inputText: ${PARA}
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "Mover ${PARA}"
+    timeout: 15000

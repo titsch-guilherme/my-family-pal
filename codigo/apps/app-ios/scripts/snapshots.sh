@@ -9,7 +9,8 @@
 # iPhone disponível. Use o simulador em português (Brasil). $MFP_SNAPSHOT_PACKAGES (ex.: "Workouts Goals") limita os
 # pacotes; $MFP_SNAPSHOT_ONLY (ex.: "WorkoutsSnapshotTests/plano") limita os testes de um pacote.
 # O pacote "App" roda as capturas da moldura do app (MyFamilyPalMockTests, hospedado pelo app Mock; módulo 00) e os testes
-# de interface com toque, teclado e folhas do sistema (MyFamilyPalMockUITests).
+# de interface com toque, teclado e folhas do sistema (MyFamilyPalMockUITests). O pacote "Core" roda no simulador os testes do
+# design system que precisam do UIKit (MFPDesignSystemTests), que o `swift test` no macOS pula.
 set -euo pipefail
 
 [ $# -eq 2 ] || { echo "uso: $0 <pasta_saida> <junit_saida>" >&2; exit 2; }
@@ -49,6 +50,18 @@ for PACOTE in ${MFP_SNAPSHOT_PACKAGES:-Family Account Workouts Goals}; do
       TEST_RUNNER_MFP_SNAPSHOTS_DIR="$SAIDA" xcodebuild test -quiet \
         -project MyFamilyPal.xcodeproj -scheme MyFamilyPal-Mock -configuration Mock -destination "$DEST" \
         -derivedDataPath "$TMP/dd-App" -resultBundlePath "$BUNDLE" CODE_SIGNING_ALLOWED=NO ) || STATUS=$?
+    [ -d "$BUNDLE" ] && RESULTADOS+=("$BUNDLE")
+    continue
+  fi
+  if [ "$PACOTE" = Core ]; then
+    # The design system tests that need UIKit (layout with Dynamic Type, `#if canImport(UIKit)`): `swift test` runs on
+    # macOS and skips them, so they run here on the simulator. MFP_SNAPSHOT_ONLY narrows them to one suite.
+    BUNDLE="$TMP/Core.xcresult"
+    echo "▶ Core-Package ($DEST)"
+    ( cd "$RAIZ/Packages/Core" && \
+      xcodebuild test -quiet -scheme Core-Package -destination "$DEST" \
+        -only-testing "MFPDesignSystemTests${MFP_SNAPSHOT_ONLY:+/$MFP_SNAPSHOT_ONLY}" \
+        -derivedDataPath "$TMP/dd-Core" -resultBundlePath "$BUNDLE" ) || STATUS=$?
     [ -d "$BUNDLE" ] && RESULTADOS+=("$BUNDLE")
     continue
   fi

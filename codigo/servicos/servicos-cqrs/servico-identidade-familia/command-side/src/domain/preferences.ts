@@ -1,6 +1,7 @@
 // Preferences of the account owner (ADR-0070, DEC-311): navigation order (RN-APP-NAV-013), Home shortcuts
 // (RN-INI-ATALHO-002), first steps dismissed (RN-INI-PASSOS-003), dismissed Home notices (RN-INI-RESUMO-010) and, since
-// ADR-0082, the app language (RN-IDF-MEMBRO-015) and the units of measure (RN-IDF-MEMBRO-017, -018).
+// ADR-0082, the app language (RN-IDF-MEMBRO-015) and the units of measure (RN-IDF-MEMBRO-017, -018), and the rest end
+// sound (RF-SAU-EXECUCAO-014, RN-SAU-EXECUCAO-013).
 // Since module 07 r11, also the best streak of the Home (RN-INI-PAINEL-009), the one field where the largest value stays.
 // They follow the ADR-0042 preference pattern: the device applies them at once and sends them later, so the latest
 // change wins, field by field, by the time the device recorded it.
@@ -31,12 +32,16 @@ export interface UnitChoice {
   readonly food: 'metric' | 'us';
 }
 
+/** Sound at the end of a rest (RN-SAU-EXECUCAO-013). `null`: the default, `classic`. */
+export type RestSound = 'classic' | 'low';
+
 export interface MemberPreferences {
   readonly navigationOrder?: Timed<ReadonlyArray<string> | null> | undefined;
   readonly homeShortcuts?: Timed<ReadonlyArray<string> | null> | undefined;
   readonly firstStepsDismissed?: Timed<boolean> | undefined;
   readonly language?: Timed<AppLanguage | null> | undefined;
   readonly units?: Timed<UnitChoice | null> | undefined;
+  readonly restSound?: Timed<RestSound | null> | undefined;
   readonly homeBestStreak?: Timed<number> | undefined;
   readonly notices?: ReadonlyArray<NoticeState> | undefined;
 }
@@ -47,12 +52,13 @@ export interface PreferencesUpdate {
   readonly firstStepsDismissed?: Timed<boolean> | undefined;
   readonly language?: Timed<AppLanguage | null> | undefined;
   readonly units?: Timed<UnitChoice | null> | undefined;
+  readonly restSound?: Timed<RestSound | null> | undefined;
   readonly homeBestStreak?: Timed<number> | undefined;
   readonly notices?: ReadonlyArray<NoticeState> | undefined;
 }
 
 /** The fields where the latest change wins (notices are kept per key, and the best streak by its value). */
-export const TIMED_FIELDS = ['navigationOrder', 'homeShortcuts', 'firstStepsDismissed', 'language', 'units'] as const;
+export const TIMED_FIELDS = ['navigationOrder', 'homeShortcuts', 'firstStepsDismissed', 'language', 'units', 'restSound'] as const;
 
 export type PreferenceField = (typeof TIMED_FIELDS)[number] | 'homeBestStreak' | 'dismissedNotices';
 
@@ -128,6 +134,7 @@ export const preferencesView = (preferences: MemberPreferences | undefined) => {
       : {}),
     ...(p.language ? { language: { value: p.language.value, updatedAt: p.language.updatedAt } } : {}),
     ...(p.units ? { units: { value: p.units.value, updatedAt: p.units.updatedAt } } : {}),
+    ...(p.restSound ? { restSound: { value: p.restSound.value, updatedAt: p.restSound.updatedAt } } : {}),
     ...(p.homeBestStreak ? { homeBestStreak: { value: p.homeBestStreak.value, updatedAt: p.homeBestStreak.updatedAt } } : {}),
     dismissedNotices: (p.notices ?? [])
       .filter((notice) => notice.dismissed)

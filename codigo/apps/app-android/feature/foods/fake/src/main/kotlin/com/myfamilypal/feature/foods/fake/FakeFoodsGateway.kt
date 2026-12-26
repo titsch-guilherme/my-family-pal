@@ -171,7 +171,7 @@ class FakeFoodsGateway(val state: FakeFoodsState = FakeFoodsState()) : FoodsGate
         val marked = state.menuMeals[foodId].orEmpty()
         familyFood(foodId)?.let { return MfpResult.Success(it.detail(FoodSource.Family).copy(menuMeals = marked)) }
         val b = (state.base + state.extra).firstOrNull { it.foodId == foodId } ?: return fail("food-not-found")
-        return MfpResult.Success(b.detail(FoodSource.Base).copy(menuMeals = marked))
+        return MfpResult.Success(b.detail(FoodSource.Base).copy(menuMeals = marked, inFamily = state.family.any { it.fromBaseFoodId == foodId }))
     }
 
     override suspend fun lookupFoodByBarcode(familyId: String, barcode: String): MfpResult<BarcodeLookup> {
