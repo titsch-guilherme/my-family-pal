@@ -249,13 +249,16 @@ struct PickerField: View {
     let options: [(id: String, name: String)]
     var chevron = true
     let open: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
     var body: some View {
         let shown = options.first { $0.id == value }?.name ?? ""
         Button(action: open) {
             VStack(alignment: .leading, spacing: 6) {
                 Text(label).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
                 HStack {
+                    // One line, as a `select`: a long name shrinks a little ("porção padrão" in 120 pt). Large text wraps.
                     Text(shown.isEmpty ? " " : shown).font(MfpFont.body).foregroundStyle(MfpColor.textPrimary)
+                        .lineLimit(typeSize.isAccessibilitySize ? nil : 1).minimumScaleFactor(0.8)
                     Spacer(minLength: 0)
                     if chevron { MfpChevron().foregroundStyle(MfpColor.textSecondary) }
                 }

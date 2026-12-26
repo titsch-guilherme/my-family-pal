@@ -51,6 +51,16 @@ describe('RF-IDF-CONVITE-009/-010 acceptance screen and accepting', () => {
     expect(member(state, 'm-pedro2')?.status).toBe('active');
   });
 
+  it('[RF-IDF-CONVITE-010] C02 while it is accepted the button stays in place, busy, and a second click does nothing', async () => {
+    let calls = 0;
+    await renderFamily(`/invite/${TOKEN}`, { as: 'u-pedro', gateway: { acceptInvite: () => { calls += 1; return new Promise(() => undefined); } } });
+    fireEvent.click(await button('Aceitar convite'));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Aceitar convite' }).getAttribute('aria-busy')).toBe('true'));
+    fireEvent.click(await button('Aceitar convite'));
+    expect(calls).toBe(1);
+    expect(((await button('Aceitar convite')) as HTMLButtonElement).disabled).toBe(false);
+  });
+
   it('[RF-IDF-AUTH-011] C01 a new person accepts the terms when accepting the invite (account created first)', async () => {
     const state = createFakeState(() => NOW);
     state.currentUserId = 'u-new';
@@ -143,6 +153,8 @@ describe('RF-IDF-CONVITE-013 already a member of another family', () => {
     await renderFamily(`/invite/${TOKEN}`, { state: withOtherFamily(), as: 'u-pedro' });
     expect(await screen.findByText('Antes de sair, escolha outro administrador')).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Abrir a lista de membros' })).toBeTruthy();
+    // Who is already signed in is not told to sign in.
+    expect(screen.queryByText(/Entre com sua conta Google/)).toBeNull();
   });
 
   it('[RF-IDF-CONVITE-013] C01/C02 leaves the current family and accepts after confirmation', async () => {
