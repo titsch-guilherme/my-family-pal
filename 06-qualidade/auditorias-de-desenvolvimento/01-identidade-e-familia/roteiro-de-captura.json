@@ -5073,7 +5073,9 @@
       "criterios": [],
       "descricao": "Quem já tem conta aceita a versão nova dos termos",
       "plataformas": [
-        "web"
+        "web",
+        "and",
+        "ios"
       ],
       "web": {
         "rota": "account/terms?terms=old",
@@ -5094,7 +5096,9 @@
       "criterios": [],
       "descricao": "Não aceitou: a conta não é criada",
       "plataformas": [
-        "web"
+        "web",
+        "and",
+        "ios"
       ],
       "web": {
         "rota": "account/terms",

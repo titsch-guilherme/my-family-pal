@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convite
 afeta: [servico-identidade-familia, app-android, app-ios, landing-page]
 rf: RF-IDF-CONVITE-004
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-16
+atualizado: 2026-12-26
 ---
 
 # Validação — RF-IDF-CONVITE-004 Abertura do link (app instalado ou não)
@@ -29,7 +29,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-IDF-CONVITE-006` | `731fdeb4cbf85be1` | E2 |
 | RN | `RN-IDF-CONVITE-018` | `4e2b9fc8e8eabb51` | E2 |
 | Contrato | `codigo/contratos/family/queries/GetInvitePreview.v1.json` | `80234b6d0ef06489` | E2 |
-| Tela | `identidade-e-familia/AceitarConvite` | `8e8304c384f8a8a0` | E5 |
+| Tela | `identidade-e-familia/AceitarConvite` | `37c68950fc9cd51e` | E7 |
 | Tela | `identidade-e-familia/ConviteWeb` | `7fa3b59ca508a76b` | E3 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
@@ -37,8 +37,8 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 |
 | Componente | `Sheet` | `3bc0c698c67722db` | E6 |
-| Fluxo | `identidade-e-familia/02-adicionar-membro-e-convidar` | `4c52b2b7b395e6e6` | E4 |
-| Fluxo | `identidade-e-familia/03-aceitar-convite` | `d0a130564255ab73` | E2 |
+| Fluxo | `identidade-e-familia/02-adicionar-membro-e-convidar` | `e301676c803ad211` | E7 |
+| Fluxo | `identidade-e-familia/03-aceitar-convite` | `458ca73cf75cdfd9` | E7 |
 
 ## 1. Critérios de aceite → testes
 
@@ -47,27 +47,27 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 App instalado | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-004.test.ts` | Local (Vitest) | E6 | passou |
-| C01 App instalado | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/app/src/test/kotlin/com/myfamilypal/app/InviteLinkTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C01 App instalado | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/app/src/test/kotlin/com/myfamilypal/app/InviteLinkTest.kt` | Local (JVM, Gradle) | E7 | passou |
 | C01 App instalado | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/InviteLinkTests.swift` | Local (swift test, macOS) | E6 | passou |
 | C01 App instalado | land | — | N/A — com o app instalado, o sistema abre o app pelo link e a página do convite não é carregada | — | E3 | passou |
 | C02 App não instalado em celular | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-004.test.ts` | Local (Vitest) | E6 | passou |
-| C02 App não instalado em celular | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C02 App não instalado em celular | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E7 | passou |
 | C02 App não instalado em celular | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E6 | passou |
 | C02 App não instalado em celular | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/invite-fallback.test.tsx` | Local (Vitest) | E6 | passou |
 | C03 Convite preservado após instalar (decidido em 2026-12-07, PQ-021) | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-004.test.ts` | Local (Vitest) | E6 | passou |
-| C03 Convite preservado após instalar (decidido em 2026-12-07, PQ-021) | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/app/src/test/kotlin/com/myfamilypal/app/InviteLinkTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C03 Convite preservado após instalar (decidido em 2026-12-07, PQ-021) | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/app/src/test/kotlin/com/myfamilypal/app/InviteLinkTest.kt` | Local (JVM, Gradle) | E7 | passou |
 | C03 Convite preservado após instalar (decidido em 2026-12-07, PQ-021) | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/IntroTests.swift` | Local (swift test, macOS) | E6 | passou |
 | C03 Convite preservado após instalar (decidido em 2026-12-07, PQ-021) | land | unidade (domínio) | `codigo/apps/landing-page/tests/invite-fallback.test.tsx` | Local (Vitest) | E6 | passou |
 | C04 O link funciona em qualquer ambiente | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-004.test.ts` | Local (Vitest) | E6 | passou |
-| C04 O link funciona em qualquer ambiente | and | unitário (JVM, manifesto e flavors) | `codigo/apps/app-android/app/src/test/kotlin/com/myfamilypal/app/InviteLinkTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C04 O link funciona em qualquer ambiente | and | unitário (JVM, manifesto e flavors) | `codigo/apps/app-android/app/src/test/kotlin/com/myfamilypal/app/InviteLinkTest.kt` | Local (JVM, Gradle) | E7 | passou |
 | C04 O link funciona em qualquer ambiente | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/InviteLinkTests.swift` | Local (swift test, macOS) | E6 | passou |
 | C04 O link funciona em qualquer ambiente | land | — | N/A — a página do convite é servida no domínio do próprio ambiente e consulta a API desse ambiente pela configuração de runtime; abrir o app certo é dos App Links e Universal Links de cada app, provados no Android e no iOS | — | E3 | passou |
 | C05 App de outro ambiente instalado | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-004.test.ts` | Local (Vitest) | E6 | passou |
-| C05 App de outro ambiente instalado | and | unitário (JVM, manifesto e flavors) | `codigo/apps/app-android/app/src/test/kotlin/com/myfamilypal/app/InviteLinkTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C05 App de outro ambiente instalado | and | unitário (JVM, manifesto e flavors) | `codigo/apps/app-android/app/src/test/kotlin/com/myfamilypal/app/InviteLinkTest.kt` | Local (JVM, Gradle) | E7 | passou |
 | C05 App de outro ambiente instalado | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/InviteLinkTests.swift` | Local (swift test, macOS) | E6 | passou |
 | C05 App de outro ambiente instalado | land | — | N/A — a página do convite é servida no domínio do próprio ambiente e consulta a API desse ambiente pela configuração de runtime; abrir o app certo é dos App Links e Universal Links de cada app, provados no Android e no iOS | — | E3 | passou |
 | C06 Continuar no navegador ou link aberto no computador | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-004.test.ts` | Local (Vitest) | E6 | passou |
-| C06 Continuar no navegador ou link aberto no computador | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E6 | passou |
+| C06 Continuar no navegador ou link aberto no computador | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E7 | passou |
 | C06 Continuar no navegador ou link aberto no computador | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E6 | passou |
 | C06 Continuar no navegador ou link aberto no computador | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/invite-fallback.test.tsx` | Local (Vitest) | E6 | passou |
 
@@ -83,6 +83,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E4 | 2026-12-13 | `94167b3e` | Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#73 (branch `claude/project-thread-llpxgm`, DIV-015, DEC-059); serviço 94 command-side + 42 query-side, web-app todos os módulos (family 87, goals 59), Android `testDebugUnitTest` de todos os módulos, iOS Family 87 e Goals 66; nenhum falhou. Maestro e snapshots não reexecutados nesta rodada (sem emulador ligado) |
 | E5 | 2026-12-17 | `a3072a99` | Local macOS: Vitest, Gradle JVM (Android) e swift test (iOS) | passou | main depois do PR titsch-guilherme/my-family-pal#260; serviço command-side 166 e query-side 89; web-app family 155 e account 19; landing-page 176; Android family 307, account 39 e app 20; iOS `Core` 88, Account 30 e Family 168; nenhuma falha |
 | E6 | 2026-12-17 | `f9d5452ae` | Local macOS: Vitest, swift test e JVM (Gradle) | passou | PR titsch-guilherme/my-family-pal#256; suítes inteiras de and, id-fam, ios, land, depois da mudança do Sheet e do ActionDock |
+| E7 | 2026-12-26 | `0c733a7ea` | Nuvem: JVM (Gradle), testes de unidade de todos os módulos do Android | passou | PR titsch-guilherme/my-family-pal#872 (DIV-1620: a tela recriada não abre de novo o link já aberto); 3.086 testes, nenhuma falha. Depois, neste SHA, a jornada 01/07 passou contra dev no Android e no iPhone |
 
 ## 3. RNF verificados junto
 
@@ -100,6 +101,8 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V3 | 2026-12-13 | Componente `Sheet` 893ee580→d93df143; Fluxo `identidade-e-familia/02-adicionar-membro-e-convidar` 85039378→4c52b2b7 | C01, C02, C03, C04, C05, C06 | — | E4 |
 | V4 | 2026-12-16 | Tela `identidade-e-familia/AceitarConvite` d67a1e89→8e8304c3 | C01, C02, C03, C04, C05, C06 | — | E5 |
 | V5 | 2026-12-16 | Componente `Sheet` d93df143→3bc0c698 | C01, C02, C03, C04, C05, C06 | — | E6 |
+| V6 | 2026-12-26 | só and: Tela `identidade-e-familia/AceitarConvite` 8e8304c3→37c68950; Fluxo `identidade-e-familia/02-adicionar-membro-e-convidar` 4c52b2b7→e301676c; Fluxo `identidade-e-familia/03-aceitar-convite` d0a13056→458ca73c | C01, C02, C03, C04, C05, C06 | — | E7 |
+| V7 | 2026-12-26 | só ios, land: Tela `identidade-e-familia/AceitarConvite` falta em ios, land; Fluxo `identidade-e-familia/02-adicionar-membro-e-convidar` falta em ios, land; Fluxo `identidade-e-familia/03-aceitar-convite` falta em ios, land | — | C01: os três artefatos mudaram fora da abertura do link: o diálogo de quem já está em outra família (RF-IDF-CONVITE-012), o botão do convite indisponível na página web e a permissão do dependente com conta; C02: os três artefatos mudaram fora da abertura do link: o diálogo de quem já está em outra família (RF-IDF-CONVITE-012), o botão do convite indisponível na página web e a permissão do dependente com conta; C03: os três artefatos mudaram fora da abertura do link: o diálogo de quem já está em outra família (RF-IDF-CONVITE-012), o botão do convite indisponível na página web e a permissão do dependente com conta; C04: os três artefatos mudaram fora da abertura do link: o diálogo de quem já está em outra família (RF-IDF-CONVITE-012), o botão do convite indisponível na página web e a permissão do dependente com conta; C05: os três artefatos mudaram fora da abertura do link: o diálogo de quem já está em outra família (RF-IDF-CONVITE-012), o botão do convite indisponível na página web e a permissão do dependente com conta; C06: os três artefatos mudaram fora da abertura do link: o diálogo de quem já está em outra família (RF-IDF-CONVITE-012), o botão do convite indisponível na página web e a permissão do dependente com conta | E7 |
 
 ## 5. Critérios retirados
 

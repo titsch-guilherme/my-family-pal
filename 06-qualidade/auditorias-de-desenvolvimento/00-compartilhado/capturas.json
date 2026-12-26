@@ -63,6 +63,27 @@
       "origem": "maestro"
     },
     {
+      "arquivo": "and-dados-atualizando-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "DadosEConexao",
+      "estado": "atualizando",
+      "rfs": [
+        "RF-APP-DADOS-003"
+      ],
+      "criterios": [
+        "C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Atualizando com conexão: só o indicador no topo, sem texto",
+      "roteiro": "dados-atualizando",
+      "dados": "app com adaptadores simulados",
+      "sha": "3aa36c8b1d",
+      "capturado_em": "2026-12-26T19:40:55",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-dados-atualizando-compact-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -79,8 +100,8 @@
       "descricao": "Atualizando com conexão: só o indicador no topo, sem texto",
       "roteiro": "dados-atualizando",
       "dados": "app com adaptadores simulados",
-      "sha": "783ffa472f",
-      "capturado_em": "2026-12-26T16:29:12",
+      "sha": "3aa36c8b1d",
+      "capturado_em": "2026-12-26T19:40:55",
       "origem": "roborazzi"
     },
     {
@@ -141,8 +162,8 @@
       "descricao": "Primeira vez no aparelho: o esqueleto da lista de membros; a captura sai com \"reduzir movimento\" ligado, para o brilho não mudar a imagem",
       "roteiro": "dados-primeira-vez",
       "dados": "app com adaptadores simulados",
-      "sha": "783ffa472f",
-      "capturado_em": "2026-12-26T16:29:12",
+      "sha": "3aa36c8b1d",
+      "capturado_em": "2026-12-26T19:40:55",
       "origem": "roborazzi"
     },
     {
@@ -163,8 +184,8 @@
       "descricao": "Primeira vez no aparelho: o esqueleto da lista de membros; a captura sai com \"reduzir movimento\" ligado, para o brilho não mudar a imagem",
       "roteiro": "dados-primeira-vez",
       "dados": "app com adaptadores simulados",
-      "sha": "783ffa472f",
-      "capturado_em": "2026-12-26T16:29:12",
+      "sha": "3aa36c8b1d",
+      "capturado_em": "2026-12-26T19:40:56",
       "origem": "roborazzi"
     },
     {
