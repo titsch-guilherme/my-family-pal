@@ -31,6 +31,7 @@ struct MenuMealView: View {
     @Bindable var model: MenuMealModel
     let snackbar: MfpSnackbarCenter
     let onBack: () -> Void
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
         let s = model.content
@@ -46,6 +47,7 @@ struct MenuMealView: View {
                 MfpActionDock {
                     MfpButton(T.menuSave, busy: model.busy, large: true) { Task { if await model.save() { onBack() } } }
                         .disabled(s.invalid)
+                        .frame(minWidth: sizeClass == .regular ? 280 : nil)
                 }
             }
         }
@@ -83,11 +85,16 @@ struct MenuMealView: View {
             Note(T.menuServingsHint)
         }
         if !s.shown.flexible.isEmpty { flexiblePanel(s) }
-        VStack(spacing: 0) {
-            SheetAction(glyph: MenuGlyph.swap, title: T.menuSwapRecipe) { Task { await model.openSwap() } }
-            SheetAction(glyph: MenuGlyph.copy, title: T.menuRepeatOtherDays) { model.openRepeat() }
-            SheetAction(glyph: MenuGlyph.clear, title: T.menuLeaveEmpty) { Task { if await model.clear() { onBack() } } }
+        // An `mfp-list` of the page, not a sheet's: bordered items without an icon, 8 apart (prototype Cardapio, `refeicao`).
+        VStack(spacing: MfpSpace.s2) {
+            action(T.menuSwapRecipe) { Task { await model.openSwap() } }
+            action(T.menuRepeatOtherDays) { model.openRepeat() }
+            action(T.menuLeaveEmpty) { Task { if await model.clear() { onBack() } } }
         }
+    }
+
+    private func action(_ title: String, _ run: @escaping () -> Void) -> some View {
+        Button(action: run) { MfpListItem(title) }.buttonStyle(.plain)
     }
 
     /// "Ingredientes flexíveis": the recipe's amount, each member's and how much to prepare (RN-ALI-CARDAPIO-018).

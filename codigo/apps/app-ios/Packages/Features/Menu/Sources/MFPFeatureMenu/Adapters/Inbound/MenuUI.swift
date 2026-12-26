@@ -10,7 +10,6 @@ enum MenuGlyph {
     static let more = "M5 12h.01M12 12h.01M19 12h.01"
     static let swap = "M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"
     static let copy = "M8 8h11v12H8zM5 16V4h11"
-    static let clear = "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"
     static let calendar = "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"
     static let chevronLeft = "m15 18-6-6 6-6"
     static let chevronRight = "m9 18 6-6-6-6"
