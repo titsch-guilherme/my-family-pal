@@ -62,6 +62,24 @@ import Testing
         #expect(saved[0].supersetId != nil && saved[0].supersetId == saved[1].supersetId)
     }
 
+    @Test("[RF-SAU-TREINO-012] C01 Duas mudanças seguidas valem as duas, na ordem em que foram feitas (DIV-2105)")
+    func quickChanges() async throws {
+        let w = await World()
+        let training = TrainingModel(useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        await training.refresh()
+        training.tab = .day(2)
+        let first = try #require(training.selectedDay?.workout?.items.first)
+        // As três saem antes de a primeira ser gravada, como em toques rápidos.
+        let sets = Task { await training.saveSets(itemId: first.id, sets: Array(first.sets.prefix(1)), rest: 45) }
+        let drag = Task { await training.moveBlock(from: 0, to: 2) }
+        let back = Task { await training.moveBlock(from: 0, to: 1) }
+        _ = await (sets.value, drag.value, back.value)
+        let saved = await w.workout("w-legs1").items
+        #expect(ids(saved).prefix(3) == ["leg-extension", "leg-press-45", "back-squat"])
+        #expect(saved.first { $0.id == first.id }?.restSeconds == 45 && saved.first { $0.id == first.id }?.sets.count == 1)
+        #expect(training.selectedDay?.workout?.items == saved && training.actionError == nil)
+    }
+
     @Test("[RF-SAU-TREINO-012] C01 Soltar no mesmo lugar não grava nada")
     func dropInPlace() {
         let order = DragOrder()
