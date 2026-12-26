@@ -463,7 +463,14 @@ public struct TrainingView: View {
                 let lifted = dayOrder.isDragging(i)
                 ZStack {
                     dayRow(d.days[i], d).opacity(lifted ? 0 : 1)
-                    if lifted { Color.clear.dropSlot().overlay { dayRow(d.days[i], d).liftedRow() }.allowsHitTesting(false) }
+                    if lifted {
+                        // The day is a card already: it only takes the green border and the shadow, over the dashed place.
+                        Color.clear.dropSlot().overlay {
+                            dayRow(d.days[i], d, lifted: true).compositingGroup()
+                                .shadow(color: .black.opacity(0.12), radius: 6, y: 4).offset(x: 6, y: 6)
+                        }
+                        .allowsHitTesting(false)
+                    }
                 }
                 .zIndex(lifted ? 1 : 0)
                 .modifier(DragItemModifier(order: dayOrder, index: i, count: count, enabled: movable, onMove: move))
@@ -481,7 +488,7 @@ public struct TrainingView: View {
         .animation(.easeOut(duration: 0.15), value: dayOrder.preview(count))
     }
 
-    private func dayRow(_ day: PlanDay, _ d: TrainingOverview) -> some View {
+    private func dayRow(_ day: PlanDay, _ d: TrainingOverview, lifted: Bool = false) -> some View {
         let selected = day.isNext
         return Button {
             if !day.isRest { model.tab = .day(day.position) }
@@ -506,11 +513,11 @@ public struct TrainingView: View {
             }
             // A borda de 1,5 do protótipo fica fora do padding (box-sizing content); o strokeBorder desenha por dentro.
             .padding(.vertical, 12 + 1.5).padding(.leading, 6 + 1.5).padding(.trailing, 12 + 1.5)
-            .background(day.isRest ? Color.clear : MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
+            .background(day.isRest && !lifted ? Color.clear : MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
             .overlay {
                 RoundedRectangle(cornerRadius: MfpRadius.lg)
-                    .strokeBorder(selected ? MfpColor.actionPrimaryBg : MfpColor.borderDefault,
-                                  style: StrokeStyle(lineWidth: selected ? 2.5 : 1.5, dash: day.isRest ? [6, 4] : []))
+                    .strokeBorder(selected || lifted ? MfpColor.actionPrimaryBg : MfpColor.borderDefault,
+                                  style: StrokeStyle(lineWidth: selected ? 2.5 : 1.5, dash: day.isRest && !lifted ? [6, 4] : []))
             }
             .contentShape(.rect)
         }
