@@ -1543,6 +1543,48 @@
       "origem": "roborazzi"
     },
     {
+      "arquivo": "and-dependente-padroes-treino-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Dependente",
+      "estado": "padroesTreino",
+      "rfs": [
+        "RF-SAU-TREINO-019"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-019:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Folha \"Padrões de treino\" do dependente, aberta pelo responsável",
+      "roteiro": "dependente-padroes-treino",
+      "dados": "app com adaptadores simulados",
+      "sha": "38d6599b7b",
+      "capturado_em": "2026-12-26T04:28:12",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-dependente-padroes-treino-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Dependente",
+      "estado": "padroesTreino",
+      "rfs": [
+        "RF-SAU-TREINO-019"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-019:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Folha \"Padrões de treino\" do dependente, aberta pelo responsável",
+      "roteiro": "dependente-padroes-treino",
+      "dados": "app com adaptadores simulados",
+      "sha": "38d6599b7b",
+      "capturado_em": "2026-12-26T04:28:12",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-familia-admin-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -3678,8 +3720,8 @@
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
       "dados": "app com adaptadores simulados",
-      "sha": "ee4d588f7",
-      "capturado_em": "2026-12-24T14:12:53",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
       "origem": "roborazzi"
     },
     {
@@ -3703,8 +3745,8 @@
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
       "dados": "app com adaptadores simulados",
-      "sha": "ee4d588f7",
-      "capturado_em": "2026-12-24T14:12:53",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
       "origem": "roborazzi"
     },
     {
@@ -3725,8 +3767,8 @@
       "descricao": "Preferências da dependente com conta vinculada: sem personalizar navegação de família, com o aviso de que mudam só o que ela vê",
       "roteiro": "preferencias-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "ee4d588f7",
-      "capturado_em": "2026-12-24T14:12:53",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
       "origem": "roborazzi"
     },
     {
@@ -3747,8 +3789,8 @@
       "descricao": "Preferências da dependente com conta vinculada: sem personalizar navegação de família, com o aviso de que mudam só o que ela vê",
       "roteiro": "preferencias-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "ee4d588f7",
-      "capturado_em": "2026-12-24T14:12:53",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
       "origem": "roborazzi"
     },
     {
@@ -3769,8 +3811,8 @@
       "descricao": "Preferências da dependente com conta vinculada: sem personalizar navegação de família, com o aviso de que mudam só o que ela vê",
       "roteiro": "preferencias-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "ee4d588f7",
-      "capturado_em": "2026-12-24T14:12:53",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
       "origem": "roborazzi"
     },
     {
@@ -3791,8 +3833,8 @@
       "descricao": "Preferências da dependente com conta vinculada: sem personalizar navegação de família, com o aviso de que mudam só o que ela vê",
       "roteiro": "preferencias-dependente",
       "dados": "app com adaptadores simulados",
-      "sha": "ee4d588f7",
-      "capturado_em": "2026-12-24T14:12:53",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
       "origem": "roborazzi"
     },
     {
@@ -3812,8 +3854,8 @@
       "descricao": "Folha de idioma: do sistema, English (US) ou Português (Brasil)",
       "roteiro": "preferencias-idioma",
       "dados": "app com adaptadores simulados",
-      "sha": "ee4d588f7",
-      "capturado_em": "2026-12-24T14:12:53",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
       "origem": "roborazzi"
     },
     {
@@ -3833,8 +3875,8 @@
       "descricao": "Folha de idioma: do sistema, English (US) ou Português (Brasil)",
       "roteiro": "preferencias-idioma",
       "dados": "app com adaptadores simulados",
-      "sha": "ee4d588f7",
-      "capturado_em": "2026-12-24T14:12:53",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
       "origem": "roborazzi"
     },
     {
@@ -3854,8 +3896,8 @@
       "descricao": "Folha de idioma: do sistema, English (US) ou Português (Brasil)",
       "roteiro": "preferencias-idioma",
       "dados": "app com adaptadores simulados",
-      "sha": "ee4d588f7",
-      "capturado_em": "2026-12-24T14:12:53",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
       "origem": "roborazzi"
     },
     {
@@ -3875,8 +3917,8 @@
       "descricao": "Folha de idioma: do sistema, English (US) ou Português (Brasil)",
       "roteiro": "preferencias-idioma",
       "dados": "app com adaptadores simulados",
-      "sha": "ee4d588f7",
-      "capturado_em": "2026-12-24T14:12:53",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
       "origem": "roborazzi"
     },
     {
@@ -3900,8 +3942,8 @@
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
       "dados": "app com adaptadores simulados",
-      "sha": "ee4d588f7",
-      "capturado_em": "2026-12-24T14:12:53",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
       "origem": "roborazzi"
     },
     {
@@ -3925,8 +3967,180 @@
       "descricao": "Preferências do adulto: idioma, unidades e personalizar navegação",
       "roteiro": "preferencias",
       "dados": "app com adaptadores simulados",
-      "sha": "ee4d588f7",
-      "capturado_em": "2026-12-24T14:12:53",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-preferencias-som-descanso-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Preferencias",
+      "estado": "somDescanso",
+      "rfs": [
+        "RF-SAU-EXECUCAO-014"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-014:C01",
+        "RF-SAU-EXECUCAO-014:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
+      "roteiro": "preferencias-som-descanso",
+      "dados": "app com adaptadores simulados",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-preferencias-som-descanso-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Preferencias",
+      "estado": "somDescanso",
+      "rfs": [
+        "RF-SAU-EXECUCAO-014"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-014:C01",
+        "RF-SAU-EXECUCAO-014:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
+      "roteiro": "preferencias-som-descanso",
+      "dados": "app com adaptadores simulados",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-preferencias-som-descanso-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Preferencias",
+      "estado": "somDescanso",
+      "rfs": [
+        "RF-SAU-EXECUCAO-014"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-014:C01",
+        "RF-SAU-EXECUCAO-014:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
+      "roteiro": "preferencias-som-descanso",
+      "dados": "app com adaptadores simulados",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-preferencias-som-descanso-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Preferencias",
+      "estado": "somDescanso",
+      "rfs": [
+        "RF-SAU-EXECUCAO-014"
+      ],
+      "criterios": [
+        "RF-SAU-EXECUCAO-014:C01",
+        "RF-SAU-EXECUCAO-014:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Folha do som do fim do descanso, com o Clássico escolhido",
+      "roteiro": "preferencias-som-descanso",
+      "dados": "app com adaptadores simulados",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-preferencias-treinos-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Preferencias",
+      "estado": "treinos",
+      "rfs": [
+        "RF-SAU-TREINO-019"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-019:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Folha \"Padrões de treino\" do adulto, com 4 séries, 10 repetições, 45 s e descanso de 2:00",
+      "roteiro": "preferencias-treinos",
+      "dados": "app com adaptadores simulados",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-preferencias-treinos-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Preferencias",
+      "estado": "treinos",
+      "rfs": [
+        "RF-SAU-TREINO-019"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-019:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Folha \"Padrões de treino\" do adulto, com 4 séries, 10 repetições, 45 s e descanso de 2:00",
+      "roteiro": "preferencias-treinos",
+      "dados": "app com adaptadores simulados",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-preferencias-treinos-erro-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Preferencias",
+      "estado": "treinosErro",
+      "rfs": [
+        "RF-SAU-TREINO-019"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-019:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Folha \"Padrões de treino\" com 25 séries: o campo diz o limite e nada é salvo",
+      "roteiro": "preferencias-treinos-erro",
+      "dados": "app com adaptadores simulados",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-preferencias-treinos-erro-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "Preferencias",
+      "estado": "treinosErro",
+      "rfs": [
+        "RF-SAU-TREINO-019"
+      ],
+      "criterios": [
+        "RF-SAU-TREINO-019:C06"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Folha \"Padrões de treino\" com 25 séries: o campo diz o limite e nada é salvo",
+      "roteiro": "preferencias-treinos-erro",
+      "dados": "app com adaptadores simulados",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
       "origem": "roborazzi"
     },
     {
@@ -3946,8 +4160,8 @@
       "descricao": "Folha de unidades no modo simples",
       "roteiro": "preferencias-unidades",
       "dados": "app com adaptadores simulados",
-      "sha": "ee4d588f7",
-      "capturado_em": "2026-12-24T14:12:53",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
       "origem": "roborazzi"
     },
     {
@@ -3967,8 +4181,8 @@
       "descricao": "Folha de unidades no modo simples",
       "roteiro": "preferencias-unidades",
       "dados": "app com adaptadores simulados",
-      "sha": "ee4d588f7",
-      "capturado_em": "2026-12-24T14:12:53",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
       "origem": "roborazzi"
     },
     {
@@ -3988,8 +4202,8 @@
       "descricao": "Folha de unidades no modo granular, com a carga dos treinos em lb",
       "roteiro": "preferencias-unidades-granular",
       "dados": "app com adaptadores simulados",
-      "sha": "ee4d588f7",
-      "capturado_em": "2026-12-24T14:12:53",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
       "origem": "roborazzi"
     },
     {
@@ -4009,8 +4223,8 @@
       "descricao": "Folha de unidades no modo granular, com a carga dos treinos em lb",
       "roteiro": "preferencias-unidades-granular",
       "dados": "app com adaptadores simulados",
-      "sha": "ee4d588f7",
-      "capturado_em": "2026-12-24T14:12:53",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
       "origem": "roborazzi"
     },
     {
@@ -4030,8 +4244,8 @@
       "descricao": "Folha de unidades no modo granular, com a carga dos treinos em lb",
       "roteiro": "preferencias-unidades-granular",
       "dados": "app com adaptadores simulados",
-      "sha": "ee4d588f7",
-      "capturado_em": "2026-12-24T14:12:53",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
       "origem": "roborazzi"
     },
     {
@@ -4051,8 +4265,8 @@
       "descricao": "Folha de unidades no modo granular, com a carga dos treinos em lb",
       "roteiro": "preferencias-unidades-granular",
       "dados": "app com adaptadores simulados",
-      "sha": "ee4d588f7",
-      "capturado_em": "2026-12-24T14:12:53",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
       "origem": "roborazzi"
     },
     {
@@ -4072,8 +4286,8 @@
       "descricao": "Folha de unidades no modo simples",
       "roteiro": "preferencias-unidades",
       "dados": "app com adaptadores simulados",
-      "sha": "ee4d588f7",
-      "capturado_em": "2026-12-24T14:12:53",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
       "origem": "roborazzi"
     },
     {
@@ -4093,8 +4307,8 @@
       "descricao": "Folha de unidades no modo simples",
       "roteiro": "preferencias-unidades",
       "dados": "app com adaptadores simulados",
-      "sha": "ee4d588f7",
-      "capturado_em": "2026-12-24T14:12:53",
+      "sha": "dacca72917",
+      "capturado_em": "2026-12-26T07:07:45",
       "origem": "roborazzi"
     },
     {

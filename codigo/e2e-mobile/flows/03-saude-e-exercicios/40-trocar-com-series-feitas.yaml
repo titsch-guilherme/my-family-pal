@@ -1,0 +1,176 @@
+appId: ${APP_ID}
+name: "[RF-SAU-EXECUCAO-005] 40 trocar com séries feitas"
+tags:
+  - 03-saude-e-exercicios
+  - and
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 40 — Trocar um exercício com séries já feitas (módulo 03, Android). Caixa preta contra dev (ADR-0066): uma conta
+# de teste vazia monta um treino, faz uma série, troca o exercício só hoje, volta ao antigo, troca de novo e salva com
+# "Atualizar o treino com essas mudanças", sem fazer o resto. O treino fica com o exercício novo no lugar do antigo e com as 3 séries.
+#
+# Cobre (requisito · caso):
+#   RF-SAU-EXECUCAO-005 · C09 Trocar com séries já feitas; C11 Voltar ao exercício trocado
+# Fora desta lista: C10 e C12, que ficam nos testes de unidade e de tela.
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Iris Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+- extendedWaitUntil:
+    visible: "Saúde"
+    timeout: 30000
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000
+
+# Treino com dois exercícios de catálogo, de 3 séries cada.
+- runFlow: ../../subflows/abrir-novo-treino.yaml
+- tapOn: "Buscar por nome"
+- inputText: "rosca direta"
+- hideKeyboard
+- tapOn: "Escolher Rosca direta"
+- tapOn: "rosca direta"
+- eraseText: 20
+- inputText: "barra fixa"
+- hideKeyboard
+- tapOn: "Escolher Barra fixa"
+- tapOn: "Adicionar 2"
+- extendedWaitUntil:
+    visible: ".*2 exercícios.*"
+    timeout: 30000
+# O toque com a lista ainda se acomodando pode se perder: toca de novo enquanto a lista estiver na tela.
+- waitForAnimationToEnd
+- repeat:
+    times: 3
+    while:
+      visible: "Adicionar treino|Criar plano de treino"
+    commands:
+      - tapOn: ".*2 exercícios.*"
+      - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Iniciar este treino"
+    timeout: 30000
+- tapOn: "Iniciar este treino"
+- extendedWaitUntil:
+    visible: "Exercício 1 de 2"
+    timeout: 30000
+
+# Uma série feita na Barra fixa.
+- tapOn: "Próximo exercício"
+- extendedWaitUntil:
+    visible: "Exercício 2 de 2"
+    timeout: 10000
+- tapOn: "Registrar série"
+- runFlow:
+    when:
+      visible: "Quer um aviso quando o descanso acabar?"
+    commands:
+      - tapOn: "Agora não"
+- extendedWaitUntil:
+    visible: "Pular descanso"
+    timeout: 10000
+- tapOn: "Pular descanso"
+
+# A Barra fixa fica com a série feita, e a Puxada entra logo depois com as 2 que faltam (C09).
+- tapOn: "Trocar"
+- extendedWaitUntil:
+    visible: "Trocar Barra fixa"
+    timeout: 5000
+- tapOn: "Puxada na polia"
+- extendedWaitUntil:
+    visible: "Exercício 3 de 3: Puxada na polia.*"
+    timeout: 10000
+- assertVisible: "Série 2"
+- assertNotVisible: "Série 3"
+- tapOn: "Exercício anterior"
+- extendedWaitUntil:
+    visible: "Exercício 2 de 3"
+    timeout: 5000
+- assertVisible: "Feita"
+- assertNotVisible: "Série 2"
+- assertNotVisible: "Adicionar série"
+- tapOn: "Próximo exercício"
+- extendedWaitUntil:
+    visible: "Exercício 3 de 3"
+    timeout: 5000
+
+# Sem série feita na Puxada, voltar à Barra fixa junta os dois (C11).
+- tapOn: "Trocar"
+- extendedWaitUntil:
+    visible: "Trocar Puxada na polia"
+    timeout: 5000
+- tapOn: "Buscar outro exercício"
+- tapOn: "Buscar por nome"
+# Sem a última letra, para o texto da busca não ser igual ao nome na lista.
+- inputText: "barra fix"
+- runFlow: ../../subflows/fechar-teclado-da-folha.yaml
+- tapOn: "Barra fixa"
+- extendedWaitUntil:
+    visible: "Exercício 2 de 2: Barra fixa.*"
+    timeout: 10000
+- assertVisible: "Feita"
+- assertVisible: "Série 3"
+
+# Trocada de novo, o treino atualizado tem a Puxada no lugar da Barra fixa, com 3 séries.
+- tapOn: "Trocar"
+- extendedWaitUntil:
+    visible: "Trocar Barra fixa"
+    timeout: 5000
+- tapOn: "Puxada na polia"
+- extendedWaitUntil:
+    visible: "Exercício 3 de 3: Puxada na polia.*"
+    timeout: 10000
+- swipe:
+    start: "85%,60%"
+    end: "15%,60%"
+- extendedWaitUntil:
+    visible: "Resumo do treino"
+    timeout: 5000
+- assertVisible: "1 de 6 séries feitas"
+- scrollUntilVisible:
+    element: "Atualizar o treino com essas mudanças"
+    direction: DOWN
+- tapOn: "Atualizar o treino com essas mudanças"
+- tapOn: "Salvar treino"
+- extendedWaitUntil:
+    visible: "Concluir com 1 de 6 séries?"
+    timeout: 5000
+- tapOn: "Salvar assim"
+- extendedWaitUntil:
+    visible: "Visão geral"
+    timeout: 20000
+- waitForAnimationToEnd
+- repeat:
+    times: 3
+    while:
+      visible: "Adicionar treino|Criar plano de treino"
+    commands:
+      - tapOn: ".*2 exercícios.*"
+      - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Iniciar este treino"
+    timeout: 20000
+- assertVisible: "Puxada na polia"
+- assertNotVisible: "Barra fixa"
+- assertVisible:
+    text: "3 × 12"
+    below: "Puxada na polia"
+- takeScreenshot: ${PLAT}-e2e-40-treino-com-a-troca

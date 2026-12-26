@@ -10,11 +10,14 @@ import com.myfamilypal.feature.workouts.domain.CopyScope
 import com.myfamilypal.feature.workouts.domain.Exercise
 import com.myfamilypal.feature.workouts.domain.ExerciseRepository
 import com.myfamilypal.feature.workouts.domain.ExerciseSearch
+import com.myfamilypal.feature.workouts.domain.FreeWorkout
 import com.myfamilypal.feature.workouts.domain.HealthAccess
 import com.myfamilypal.feature.workouts.domain.HealthMember
 import com.myfamilypal.feature.workouts.domain.HealthMembers
 import com.myfamilypal.feature.workouts.domain.HealthViewer
 import com.myfamilypal.feature.workouts.domain.PlanModel
+import com.myfamilypal.feature.workouts.domain.PlanPlacement
+import com.myfamilypal.feature.workouts.domain.PlanShelf
 import com.myfamilypal.feature.workouts.domain.Plans
 import com.myfamilypal.feature.workouts.domain.QuickLog
 import com.myfamilypal.feature.workouts.domain.QuickLogs
@@ -57,8 +60,8 @@ data class WorkoutsOverview(
 ) {
     val nextDay: PlanDay? get() = nextPosition?.let { days.getOrNull(it) }
     val empty: Boolean get() = workouts.isEmpty() && plan == null
-    /** Workouts outside the active plan (all of them without a plan): "Outros treinos" / "Treinos" (DEC-192). */
-    val others: List<Workout> get() = days.mapNotNull { it.workout?.id }.toSet().let { inPlan -> workouts.filter { it.id !in inPlan } }
+    /** "Treinos livres": the workouts outside the active plan (all of them without a plan), the last done first. */
+    val freeWorkouts: List<FreeWorkout> get() = days.mapNotNull { it.workout?.id }.toSet().let { inPlan -> FreeWorkout.recentFirst(workouts.filter { it.id !in inPlan }.map(FreeWorkout::of)) }
     /** The overview with the exercises of a workout in another order, before the service answers. */
     fun reordered(workoutId: String, exercises: List<WorkoutExercise>): WorkoutsOverview {
         fun Workout.changed() = if (id == workoutId) copy(exercises = exercises) else this
@@ -132,10 +135,14 @@ class WorkoutUseCases(
 
     /** Saves after checking the rules and who may change it (RN-SAU-TREINO-002/-004). */
     suspend fun save(workout: Workout): MfpResult<Workout> {
+        checkSave(workout)?.let { return it }
+        return workouts.save(workout)
+    }
+
+    private suspend fun checkSave(workout: Workout): MfpResult.Failure? {
         val viewer = members.viewer().orFail { return it }
         if (!HealthAccess.canManage(viewer, workout.memberId)) return MfpResult.Failure(MfpError.Forbidden(ExerciseUseCases.FORBIDDEN))
-        if (Workouts.validate(workout).isNotEmpty()) return MfpResult.Failure(MfpError.Validation(code = INVALID))
-        return workouts.save(workout)
+        return if (Workouts.validate(workout).isEmpty()) null else MfpResult.Failure(MfpError.Validation(code = INVALID))
     }
 
     suspend fun delete(workoutId: String): MfpResult<Unit> {
@@ -154,7 +161,11 @@ class WorkoutUseCases(
     suspend fun move(workoutId: String, exerciseId: String, up: Boolean) = edit(workoutId) { Workouts.move(it, exerciseId, up) }
 
     /** Dragging: the exercise, or its whole superset, goes to the place of another block (RF-SAU-TREINO-012 C01). */
-    suspend fun moveBlock(workoutId: String, from: Int, to: Int) = edit(workoutId) { Workouts.moveBlock(it, from, to) }
+    suspend fun moveBlock(workoutId: String, exerciseId: String, targetId: String) = edit(workoutId) { list ->
+        val from = list.indexOfFirst { it.id == exerciseId }
+        val to = list.indexOfFirst { it.id == targetId }
+        if (from < 0 || to < 0) null else Workouts.moveBlock(list, from, to)
+    }
 
     suspend fun superset(workoutId: String, exerciseId: String, withAbove: Boolean) = edit(workoutId) { Workouts.makeSuperset(it, exerciseId, withAbove) }
 
@@ -192,10 +203,19 @@ class WorkoutUseCases(
         return edit(workoutId) { list -> list.map { if (it.id == exerciseId) Workouts.swap(it, replacement) else it } }
     }
 
-    /** Adds the chosen library exercises at the end of the workout, with the defaults (RF-SAU-TREINO-003/-015). */
-    suspend fun addExercises(workoutId: String, exerciseIds: List<String>): MfpResult<Workout> {
+    /**
+     * Adds the chosen library exercises at the end of the workout, with the defaults (RF-SAU-TREINO-003/-015). [seen] is
+     * the workout the member is adding to: when it already ends with them, an attempt whose answer was lost did it and
+     * nothing is added twice (DIV-2099).
+     */
+    suspend fun addExercises(workoutId: String, exerciseIds: List<String>, seen: Workout? = null): MfpResult<Workout> {
         val chosen = exerciseIds.map { exercises.get(it).orFail { failure -> return failure } }
-        return edit(workoutId) { list -> list + chosen.map { Workouts.newExercise(ids.newId(), it) } }
+        // The owner's defaults, whoever builds the workout; without them nothing enters with another value (RF-SAU-TREINO-019 C04).
+        val current = workouts.get(workoutId).orFail { return it }
+        if (seen != null && current.exercises.map { it.exerciseId } == seen.exercises.map { it.exerciseId } + exerciseIds) return MfpResult.Success(current)
+        val owner = current.memberId
+        val defaults = workouts.trainingDefaults(owner).orFail { return it }
+        return edit(workoutId) { list -> list + chosen.map { Workouts.newExercise(ids.newId(), it, defaults) } }
     }
 
     suspend fun copy(scope: CopyScope, sourceId: String, targetMemberId: String): MfpResult<CopyResult> {
@@ -204,10 +224,14 @@ class WorkoutUseCases(
         return workouts.copy(scope, sourceId, targetMemberId)
     }
 
-    suspend fun addRest(memberId: String): MfpResult<WorkoutPlan> {
+    suspend fun addRest(memberId: String, seen: WorkoutPlan? = null): MfpResult<WorkoutPlan> = appendToCycle(memberId, null, seen)
+
+    /** [seen]: the plan before an attempt that failed. When the saved one already has the day, that attempt did it and only its answer was lost (DIV-2099). */
+    private suspend fun appendToCycle(memberId: String, workoutId: String?, seen: WorkoutPlan?): MfpResult<WorkoutPlan> {
         val plan = workouts.activePlan(memberId).orFail { return it } ?: return MfpResult.Failure(MfpError.NotFound())
+        if (seen != null && plan.id == seen.id && plan.cycle == seen.cycle + workoutId) return MfpResult.Success(plan)
         if (plan.cycle.size >= Plans.CYCLE_MAX) return MfpResult.Failure(MfpError.Validation(code = INVALID))
-        return workouts.savePlan(plan.copy(cycle = plan.cycle + null))
+        return workouts.savePlan(plan.copy(cycle = plan.cycle + workoutId))
     }
 
     suspend fun movePlanDay(memberId: String, from: Int, to: Int): MfpResult<WorkoutPlan> {
@@ -217,10 +241,11 @@ class WorkoutUseCases(
 
     /**
      * "Por dia da semana" (RF-SAU-TREINO-006 C01, -010 C08): each weekday gets a workout or a rest, and an optional time.
-     * The workouts stay as they are; a week without any workout is refused.
+     * The workouts stay as they are; a week without any workout is refused. With [newPlan], the name of a plan being created.
      */
-    suspend fun planByWeekday(memberId: String, weekly: Map<DayOfWeek, String?>, times: Map<DayOfWeek, LocalTime>): MfpResult<WorkoutPlan> {
-        val plan = workouts.activePlan(memberId).orFail { return it } ?: return MfpResult.Failure(MfpError.NotFound())
+    suspend fun planByWeekday(memberId: String, weekly: Map<DayOfWeek, String?>, times: Map<DayOfWeek, LocalTime>, newPlan: String? = null): MfpResult<WorkoutPlan> {
+        val plan = if (newPlan != null) WorkoutPlan(ids.newId(), memberId, newPlan.trim(), PlanModel.Weekly)
+        else workouts.activePlan(memberId).orFail { return it } ?: return MfpResult.Failure(MfpError.NotFound())
         val next = plan.copy(model = PlanModel.Weekly, weekly = weekly, times = times.filterKeys { weekly[it] != null }, cycle = emptyList(), lastDonePosition = null)
         if (!Plans.validate(next)) return MfpResult.Failure(MfpError.Validation(code = INVALID))
         return workouts.savePlan(next)
@@ -255,22 +280,82 @@ class WorkoutUseCases(
     suspend fun discardSession(sessionId: String): MfpResult<Unit> = sessions.discard(sessionId)
 
     /**
-     * New workout from the chosen library exercises (RF-SAU-TREINO-003); with [asPlan], it also becomes a structure
-     * plan of one position when the member has none (RF-SAU-TREINO-010, "Criar plano").
+     * New workout from the chosen library exercises (RF-SAU-TREINO-003), in its [placement] of the active plan. With
+     * [planName] it is the first workout of a new plan: a cycle of one day, or the week with that day (RF-SAU-TREINO-010).
      */
-    suspend fun create(memberId: String, name: String, exerciseIds: List<String>, asPlan: Boolean = false, planName: String = name, weekly: Boolean = false): MfpResult<Workout> {
+    suspend fun create(memberId: String, name: String, exerciseIds: List<String>, placement: PlanPlacement? = null, planName: String? = null): MfpResult<Workout> {
+        val wish = listOf(memberId, name.trim(), exerciseIds, placement, planName)
         val chosen = exerciseIds.map { exercises.get(it).orFail { failure -> return failure } }
-        val workout = Workout(ids.newId(), memberId, name, chosen.map { Workouts.newExercise(ids.newId(), it) })
-        val saved = save(workout).orFail { return it }
-        if (asPlan && workouts.activePlan(memberId).orFail { return it } == null) {
-            // "Criar plano": by structure, the first day; by weekday, today's weekday (the member moves it in the plan).
-            val plan = if (weekly) WorkoutPlan(ids.newId(), memberId, planName, PlanModel.Weekly, weekly = mapOf(today().dayOfWeek to saved.id))
+        val defaults = workouts.trainingDefaults(memberId).orFail { return it }
+        val workout = Workout(ids.newId(), memberId, name.trim(), chosen.map { Workouts.newExercise(ids.newId(), it, defaults) })
+        checkSave(workout)?.let { return it }
+        val left = withoutPlan(wish).orFail { return it }
+        val saved = left ?: workouts.create(workout, placement.takeIf { planName == null }).orFail { return it }
+        if (planName != null) {
+            val plan = if (placement is PlanPlacement.Weekday) WorkoutPlan(ids.newId(), memberId, planName, PlanModel.Weekly, weekly = mapOf(placement.day to saved.id))
             else WorkoutPlan(ids.newId(), memberId, planName, PlanModel.Cycle, cycle = listOf(saved.id))
-            workouts.savePlan(plan).orFail { return it }
+            val planned = workouts.savePlan(plan)
+            if (planned is MfpResult.Failure && !(planned.error.answerLost && inPlan(memberId, saved.id))) {
+                // The service may have made the plan although its answer was lost: without its only workout, that plan would
+                // stay with nothing but rests (DIV-2171). So the workout stays, and the next attempt uses it. A refused
+                // plan was not made: the workout goes away with it, or also waits when it cannot be deleted (DIV-2170).
+                // One left by an earlier attempt always stays: this refusal (429, for instance) says nothing about that plan.
+                leftWithoutPlan = if (planned.error.answerLost || left != null || workouts.delete(saved.id) is MfpResult.Failure) wish to saved else null
+                return planned
+            }
+            leftWithoutPlan = null
         }
-        awaitListed(memberId, saved.id, plan = asPlan)
+        awaitListed(memberId, saved.id, plan = placement != null || planName != null)
         return MfpResult.Success(saved)
     }
+
+    /** The first workout of a new plan that stayed without it, with what was asked for (DIV-2170). */
+    @Volatile private var leftWithoutPlan: Pair<List<Any?>, Workout>? = null
+
+    /** The workout a failed attempt at the same [wish] left behind; null when there is none, or it was deleted or changed since. */
+    private suspend fun withoutPlan(wish: List<Any?>): MfpResult<Workout?> {
+        val left = leftWithoutPlan?.takeIf { it.first == wish }?.second ?: return MfpResult.Success(null)
+        val now = when (val r = workouts.get(left.id)) {
+            is MfpResult.Success -> r.value
+            is MfpResult.Failure -> if (r.error is MfpError.NotFound) null else return r
+        }
+        return MfpResult.Success(now?.takeIf { it.name == left.name && it.exercises.map { e -> e.exerciseId } == left.exercises.map { e -> e.exerciseId } })
+    }
+
+    // -------------------------------------------------------------------------------------------- plans (RF-SAU-TREINO-017/-018)
+
+    /** "Criar plano de treino" by structure, for who already has workouts: all of them, up to the longest cycle. */
+    suspend fun planWithAll(memberId: String, name: String): MfpResult<WorkoutPlan> {
+        val all = workouts.list(memberId).orFail { return it }.take(Plans.CYCLE_MAX).map { it.id }
+        return saveNewPlan(WorkoutPlan(ids.newId(), memberId, name.trim(), PlanModel.Cycle, cycle = all))
+    }
+
+    private suspend fun saveNewPlan(plan: WorkoutPlan): MfpResult<WorkoutPlan> =
+        if (Plans.validate(plan)) workouts.savePlan(plan) else MfpResult.Failure(MfpError.Validation(code = INVALID))
+
+    /** "Usar um treino que já existe": one more day at the end of the cycle. */
+    suspend fun addToCycle(memberId: String, workoutId: String, seen: WorkoutPlan? = null): MfpResult<WorkoutPlan> = appendToCycle(memberId, workoutId, seen)
+
+    suspend fun removeFromPlan(memberId: String, position: Int): MfpResult<Unit> {
+        val plan = workouts.activePlan(memberId).orFail { return it } ?: return MfpResult.Failure(MfpError.NotFound())
+        if (Plans.removeDay(plan, position) == null) return MfpResult.Failure(MfpError.Validation(code = PLAN_NEEDS_A_WORKOUT))
+        return workouts.removeFromPlan(plan, position)
+    }
+
+    suspend fun shelf(memberId: String): MfpResult<PlanShelf> = workouts.shelf(memberId)
+
+    suspend fun archivePlan(planId: String): MfpResult<Unit> = workouts.archivePlan(planId)
+
+    suspend fun choosePlan(memberId: String, planId: String): MfpResult<Unit> = workouts.choosePlan(memberId, planId)
+
+    suspend fun deletePlan(planId: String): MfpResult<Unit> = workouts.deletePlan(planId)
+
+    suspend fun viewer(): MfpResult<HealthViewer> = members.viewer()
+
+    /** For Treinos, which opens again right after the plans screen (see [PlanReturn]). */
+    fun returnToPlan(value: PlanReturn) = PlanReturns.record(workouts, value)
+
+    fun takeReturnToPlan(memberId: String): PlanReturn? = PlanReturns.take(workouts, memberId)
 
     /**
      * The read side of the service lags the command (E2E backlog against dev, 2026-12-18: "Adicionar 2" in Novo treino
@@ -281,13 +366,23 @@ class WorkoutUseCases(
         for (wait in listOf(0L) + LISTED_WAITS) {
             if (wait > 0) delay(wait)
             val listed = (workouts.list(memberId) as? MfpResult.Success)?.value?.any { it.id == workoutId } == true
-            val planned = !plan || (workouts.activePlan(memberId) as? MfpResult.Success)?.value != null
+            val planned = !plan || inPlan(memberId, workoutId)
             if (listed && planned) return
         }
     }
 
+    private suspend fun inPlan(memberId: String, workoutId: String): Boolean =
+        (workouts.activePlan(memberId) as? MfpResult.Success)?.value?.let { p -> workoutId in p.cycle || workoutId in p.weekly.values } == true
+
+    /** Nobody knows if the service did what was asked: there was no answer, or not one that says so. */
+    private val MfpError.answerLost: Boolean get() = this is MfpError.Network || this is MfpError.Unknown || (this is MfpError.Server && status >= 500)
+
     companion object {
         const val INVALID = "WORKOUT_INVALID"
+
+        /** Refusals of the service that the screens answer (`codigo/contratos/health`). */
+        const val PLAN_NEEDS_A_WORKOUT = "plan-needs-a-workout"
+        val PLACE_REFUSED = setOf("plan-placement-invalid", "plan-cycle-full")
         private val LISTED_WAITS = listOf(300L, 700L, 1_000L, 2_000L, 3_000L, 3_000L)
     }
 }

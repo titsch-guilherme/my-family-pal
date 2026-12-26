@@ -13,6 +13,7 @@ import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.LEGS1
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.MARINA
 import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.THEO
 import com.myfamilypal.feature.workouts.domain.PlanModel
+import com.myfamilypal.feature.workouts.domain.PlanPlacement
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
@@ -129,12 +130,15 @@ class RfSauTreinoPlanStatesTest {
         vm.openCreatePlan()
         vm.setPlanName("Empurrar, puxar e pernas")
         vm.setPlanWeekly(true)
-        vm.savePlan()
+        vm.savePlan("Treino")
+        val sheet = assertIs<PlanOverlay.NewWorkout>(ui(vm).overlay)
+        assertEquals("Treino A" to DayOfWeek.TUESDAY, sheet.name to sheet.weekday)
+        vm.chooseExercises()
         assertEquals(
-            HealthEffect.Navigate(MfpRoute.ExerciseLibrary(mode = "plan", memberId = GUILHERME, planName = "Empurrar, puxar e pernas", planWeekly = true)),
+            HealthEffect.Navigate(MfpRoute.ExerciseLibrary(mode = "pick", memberId = GUILHERME, newName = "Treino A", placement = "tue", planName = "Empurrar, puxar e pernas")),
             vm.effect.first(),
         )
-        world.workouts.create(GUILHERME, "Treino A", listOf("barbell-bench-press"), asPlan = true, planName = "Empurrar, puxar e pernas", weekly = true).ok()
+        world.workouts.create(GUILHERME, "Treino A", listOf("barbell-bench-press"), PlanPlacement.of("tue"), planName = "Empurrar, puxar e pernas").ok()
         val plan = world.store.plans.getValue(GUILHERME)
         assertEquals("Empurrar, puxar e pernas", plan.name)
         assertEquals(PlanModel.Weekly, plan.model)
@@ -172,7 +176,8 @@ class RfSauTreinoPlanStatesTest {
         val o = ui(vm).overview
         assertNull(o.plan)
         assertFalse(o.empty, "workouts without a plan are not the empty state")
-        assertEquals(o.workouts.map { it.id }, o.others.map { it.id }, "every workout is listed under Treinos")
+        assertEquals(o.workouts.map { it.id }.toSet(), o.freeWorkouts.map { it.id }.toSet(), "every workout is under Treinos livres")
+        assertEquals(o.freeWorkouts.map { it.lastSessionOn }.sortedByDescending { it }, o.freeWorkouts.map { it.lastSessionOn }, "the last done first")
         assertNull(ui(vm).day, "nothing opened yet")
         vm.openWorkout(LEGS1)
         assertEquals(LEGS1, ui(vm).day?.id)

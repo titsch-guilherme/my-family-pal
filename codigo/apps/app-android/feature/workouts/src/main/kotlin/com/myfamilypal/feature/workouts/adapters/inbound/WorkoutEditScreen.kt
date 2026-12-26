@@ -76,6 +76,7 @@ class WorkoutEditViewModel @Inject constructor(private val workouts: WorkoutUseC
     private val ui get() = (_state.value as? Load.Ready)?.value
 
     fun load(workoutId: String) {
+        _state.leaveFailure()
         viewModelScope.launch {
             _state.value = when (val r = workouts.workout(workoutId)) {
                 // Back from the library ("Adicionar exercício"), the name being typed stays.
@@ -140,7 +141,7 @@ fun WorkoutEditRoute(route: MfpRoute.WorkoutEdit, viewModel: WorkoutEditViewMode
             MfpActionDock { MfpButton(stringResource(R.string.common_save), viewModel::save, large = true, enabled = ui.valid, busy = ui.busy) }
         }) else null,
     ) {
-        if (ui != null) EditBody(ui, viewModel)
+        LoadBody(state, { viewModel.load(route.workoutId) }) { EditBody(it, viewModel) }
     }
     if (ui != null) {
         ui.menuFor?.let { id -> ui.exercises.firstOrNull { it.id == id } }?.let { e ->
