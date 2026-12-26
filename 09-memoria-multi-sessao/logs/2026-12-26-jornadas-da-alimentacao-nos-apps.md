@@ -11,6 +11,7 @@ atualizado: 2026-12-26
 - No Android, a rodada usou três versões do app deste PR (`DEC-2041` e a sua extensão): 10 jornadas em `d098ea052`, 8 em `9220fe0d7` e 13 em `cd1f76e50`. No iPhone, as 16 usaram o app de `be7723e09`.
 - `DIV-1628`, achada pela 02/10: "Ver diário" de outro membro ou de outro dia abria o Diário do Android sem a barra de abas. Corrigida aqui, com teste em `core/navigation`.
 - `DEC-1991` encerrada: a 02/07 e a 02/09 passam no iPhone.
+- `DIV-1629`: o guia do primeiro cardápio no iPhone não usava a altura de linha do protótipo. Corrigido no `SetupGuide`: as 8 capturas ficam entre 95,6% e 97,4% (cinco estavam abaixo de 95%, a menor em 89,2%). Depois dele, só a 02/06 e a 02/12 se repetem no iPhone (`DEC-2041`).
 - `RF-ALI-MACRO-009` C02 só é conferido no Android: no iPhone, a soma no anel vem por outro PR.
 - Armadilhas das jornadas, para quem mexer nelas:
   - uma jornada que atravessa a meia-noite falha no Cardápio, porque a tela lê a data de hoje só ao abrir. O requisito do 02 não trata da virada do dia: fica como pergunta para a próxima rodada;
