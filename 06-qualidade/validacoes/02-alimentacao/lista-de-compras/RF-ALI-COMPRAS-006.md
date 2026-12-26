@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/lista-de-compras
 afeta: []
 rf: RF-ALI-COMPRAS-006
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-26
 ---
 
 # Validação — RF-ALI-COMPRAS-006 Mudar a ordem dos itens
@@ -25,7 +25,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-ALI-COMPRAS-011` | `7f50b730d4e42318` | E1 |
 | Contrato | `codigo/contratos/nutrition/events/ShoppingListUpdated.v1.json` | `f18338984d67ae87` | E1 |
 | Contrato | `codigo/contratos/nutrition/commands/UpdateShoppingItem.v1.json` | `37648dba0636948a` | E1 |
-| Tela | `alimentacao/ListaDeCompras` | `4c24bbb93344952c` | E1 |
+| Tela | `alimentacao/ListaDeCompras` | `1b6838ef344da547` | E7 |
 | Componente | `Accordion` | `ceea928c8d42482f` | E1 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E1 |
 | Componente | `Button` | `14619664fcc3d575` | E1 |
@@ -81,6 +81,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-24 | validação inicial | C01, C02 | — | E1 |
+| V2 | 2026-12-26 | Tela `alimentacao/ListaDeCompras` 4c24bbb9→1b6838ef | — | C01: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF; C02: o protótipo só ganhou o ícone que abre a lista de compras (e a volta à seção de origem), que é critério do RF-ALI-COMPRAS-008 (rodada r32, DEC-2230), sem mudar os cenários deste RF | E7 |
 
 ## 5. Critérios retirados
 

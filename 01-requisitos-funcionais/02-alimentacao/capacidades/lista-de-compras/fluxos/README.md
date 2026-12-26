@@ -3,7 +3,7 @@ id: FL-ALI-COMPRAS
 status: proposto
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/lista-de-compras]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-24
+atualizado: 2026-12-26
 ---
 
 # fluxos — lista-de-compras
@@ -30,10 +30,10 @@ atualizado: 2026-12-24
 ### FL-ALI-COMPRAS-02 — Anotar algo que falta
 
 - Ator principal: qualquer membro.
-- Requisitos: RF-ALI-COMPRAS-001, -004.
+- Requisitos: RF-ALI-COMPRAS-001, -004, -008.
 
 **Caminho feliz**
-1. Abre a lista pelo ícone no topo do Cardápio.
+1. Abre a lista pelo ícone no topo de qualquer seção da Alimentação.
 2. Toca em "Adicionar item", escreve e confirma; o campo continua aberto para o próximo.
 
 **Erros**
