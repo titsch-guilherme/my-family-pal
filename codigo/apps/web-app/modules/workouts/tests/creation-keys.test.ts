@@ -16,17 +16,19 @@ const exercise = { name: 'Remada no banco', primaryMuscles: ['back'], secondaryM
 /** The service does every command; the answers of the names in `lose` do not arrive. */
 function service() {
   const lose = new Set<string>();
+  const refuse = new Map<string, HttpError>();
   const calls: HttpRequest[] = [];
   const http: HttpClient = {
     async request<T>(request: HttpRequest) {
       const name = request.path.split('/').pop()!;
       if (name in context) return { status: 200, headers: new Headers(), data: context[name] as T, correlationId: 'c' };
       calls.push(request);
+      if (refuse.has(name)) throw refuse.get(name)!;
       if (lose.has(name)) throw new HttpError({ kind: 'network', correlationId: 'c' });
       return { status: 200, headers: new Headers(), data: { status: 'completed', aggregateId: 'x-1', result: { workoutIds: ['w-2'], planId: null } } as T, correlationId: 'c' };
     },
   };
-  return { gateway: createHttpLibraryGateway(http, createHttpHousehold(http)), lose, keysOf: (name: string) => calls.filter((c) => c.path.endsWith(`/${name}`)).map((c) => c.idempotencyKey) };
+  return { gateway: createHttpLibraryGateway(http, createHttpHousehold(http)), lose, refuse, keysOf: (name: string) => calls.filter((c) => c.path.endsWith(`/${name}`)).map((c) => c.idempotencyKey) };
 }
 
 describe('Creations sent again after a lost answer (DIV-2084)', () => {
@@ -34,6 +36,9 @@ describe('Creations sent again after a lost answer (DIV-2084)', () => {
     ['CreateWorkout', (g) => g.createWorkout('m-1', workout)],
     ['SetWorkoutPlan', (g) => g.setWorkoutPlan('m-1', plan)],
     ['CopyWorkout', (g) => g.copyWorkout('workout', 'w-9', 'm-2')],
+    ['ArchiveWorkoutPlan', (g) => g.archiveWorkoutPlan('p-1')],
+    ['ChooseWorkoutPlan', (g) => g.chooseWorkoutPlan('m-1', 'p-1')],
+    ['RemoveWorkoutFromPlan', (g) => g.removeWorkoutFromPlan('p-1', { position: 2 }, ['a', 'b', 'c', 'd'])],
     ['CreateCustomExercise', (g) => g.createCustomExercise(exercise)],
   ] as ReadonlyArray<readonly [string, (g: ReturnType<typeof service>['gateway']) => Promise<unknown>]>;
 
@@ -59,6 +64,30 @@ describe('Creations sent again after a lost answer (DIV-2084)', () => {
     await gateway.setWorkoutPlan('m-1', plan);
     const [lost, again] = keysOf('SetWorkoutPlan');
     expect(again).toBe(lost);
+  });
+
+  it('[RF-SAU-TREINO-017] C01 the same position is another day once the screen shows the plan without the first (DIV-2180)', async () => {
+    const { gateway, lose, keysOf } = service();
+    lose.add('RemoveWorkoutFromPlan');
+    await expect(gateway.removeWorkoutFromPlan('p-1', { position: 2 }, ['a', 'b', 'c', 'd'])).rejects.toThrow();
+    lose.clear();
+    await gateway.removeWorkoutFromPlan('p-1', { position: 2 }, ['a', 'b', 'd']);
+    expect(new Set(keysOf('RemoveWorkoutFromPlan')).size).toBe(2);
+  });
+
+  it.each([
+    ['DeleteWorkout', 'workout-not-found', (g) => g.deleteWorkout('w-9')],
+    ['DeleteCustomExercise', 'exercise-not-found', (g) => g.deleteCustomExercise('x-1')],
+    ['DeleteWorkoutPlan', 'plan-not-found', (g) => g.deleteWorkoutPlan('p-1')],
+  ] as ReadonlyArray<readonly [string, string, (g: ReturnType<typeof service>['gateway']) => Promise<unknown>]>)('%s of what the service no longer has is done; another refusal is not (DIV-2180)', async (name, code, erase) => {
+    const { gateway, refuse } = service();
+    const problem = (status: number, c: string) => new HttpError({ kind: 'http', correlationId: 'c', status, problem: { type: 'about:blank', title: 'x', status, code: c } });
+    refuse.set(name, problem(404, code));
+    await expect(erase(gateway)).resolves.toBeUndefined();
+    refuse.set(name, problem(409, 'exercise-is-only-exercise-of-workout'));
+    await expect(erase(gateway)).rejects.toThrow();
+    refuse.set(name, problem(404, 'family-not-found'));
+    await expect(erase(gateway)).rejects.toThrow();
   });
 
   it('another body is another creation', async () => {

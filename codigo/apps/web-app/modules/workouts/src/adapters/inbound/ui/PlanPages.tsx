@@ -292,7 +292,7 @@ export function PlanPage() {
       const taken = await inOrder(async () => {
         // The day goes by its position: after an order that was not saved, it would be another one.
         if (refused.current !== before) return false;
-        await takeOut.mutateAsync([plan.planId, inPlanAt]);
+        await takeOut.mutateAsync([plan.planId, inPlanAt, plan.cycle ?? plan.days ?? []]);
         return true;
       });
       if (!taken) return;

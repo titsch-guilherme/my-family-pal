@@ -61,4 +61,15 @@ describe('RF-SAU-TREINO-005', () => {
       expect(fake.state.library.workouts.has('w-pull-1')).toBe(true);
     });
   }
+
+  it('[RF-SAU-TREINO-005] C01 Exclusão: o segundo toque não pede de novo (DIV-2180)', async () => {
+    let calls = 0;
+    await renderWorkouts('/workouts?workout=w-pull-1', { edit: (f) => void Object.assign(f.library, { deleteWorkout: () => new Promise(() => (calls += 1)) }) });
+    fireEvent.click(await button('Ações do treino'));
+    fireEvent.click(await button('Excluir treino'));
+    const confirm = within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Excluir' });
+    fireEvent.click(confirm);
+    fireEvent.click(confirm);
+    await waitFor(() => expect(calls).toBe(1));
+  });
 });

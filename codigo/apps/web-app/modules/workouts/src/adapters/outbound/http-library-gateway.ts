@@ -4,7 +4,7 @@
 
 import { searchExercises } from '@mfp/contracts/health/exercise-search.ts';
 import { uiLocale } from '@mfp/web-navigation';
-import { createCreationKeys, type HttpClient } from '@mfp/web-networking';
+import { createCreationKeys, isHttpError, type HttpClient } from '@mfp/web-networking';
 import type { Call } from '../../domain/household-gateway.ts';
 import type { LibraryGateway } from '../../domain/library-gateway.ts';
 import { visibleMembers } from '../../domain/members.ts';
@@ -30,6 +30,11 @@ const UNDONE_BY = {
   CreateCustomExercise: ['UpdateCustomExercise', 'DeleteCustomExercise'],
   SetWorkoutPlan: ['SetWorkoutPlan', 'ChooseWorkoutPlan', 'ArchiveWorkoutPlan', 'DeleteWorkoutPlan', 'RemoveWorkoutFromPlan', 'DeleteWorkout', 'CopyWorkout'],
   CopyWorkout: ['UpdateWorkout', 'DeleteWorkout', 'SetWorkoutPlan', 'ChooseWorkoutPlan', 'ArchiveWorkoutPlan', 'DeleteWorkoutPlan', 'RemoveWorkoutFromPlan', 'CopyWorkout'],
+  // These create nothing (choosing the plan of someone else does), but done twice they take out the next day, copy the
+  // plan again or are refused for being already done.
+  RemoveWorkoutFromPlan: ['SetWorkoutPlan', 'ChooseWorkoutPlan', 'ArchiveWorkoutPlan', 'RemoveWorkoutFromPlan', 'DeleteWorkout', 'CopyWorkout'],
+  ArchiveWorkoutPlan: ['SetWorkoutPlan', 'ChooseWorkoutPlan', 'CopyWorkout'],
+  ChooseWorkoutPlan: ['SetWorkoutPlan', 'ChooseWorkoutPlan', 'ArchiveWorkoutPlan', 'DeleteWorkoutPlan', 'RemoveWorkoutFromPlan', 'CopyWorkout'],
 } as const;
 
 /** The gateway, plus `forget` to drop the cached list (a finished workout changes "last used"). */
@@ -45,7 +50,7 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
     return accepted;
   };
   /** A command that creates something: trying again after a lost answer does not make a second one (DIV-2084). */
-  const create = (name: keyof typeof UNDONE_BY, body: Record<string, unknown>) => keys.creating(name, body, (key) => calls.send(name, body, key));
+  const create = (name: keyof typeof UNDONE_BY, body: Record<string, unknown>, shown?: unknown) => keys.creating(name, body, (key) => calls.send(name, body, key), shown);
   /** Every page of a paged query. */
   const pages = async <T>(name: string, p: Record<string, unknown>, call?: Call): Promise<T[]> => {
     const items: T[] = [];
@@ -56,6 +61,15 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
       nextToken = page.nextToken ?? null;
     } while (nextToken);
     return items;
+  };
+  /** A deletion: what the service no longer has is done, as after a lost answer (DIV-2180). */
+  const erase = async (name: string, body: Record<string, unknown>, notFound: string) => {
+    try {
+      await send(name, body);
+    } catch (e) {
+      if (!isHttpError(e) || e.problem?.code !== notFound) throw e;
+      keys.answered(name);
+    }
   };
   const library = new Map<string, { at: number; items: ExerciseSummary[] }>();
   let changedAt = -Infinity;
@@ -97,7 +111,7 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
       libraryChanged();
     },
     deleteCustomExercise: async (exerciseId) => {
-      await send('DeleteCustomExercise', { exerciseId });
+      await erase('DeleteCustomExercise', { exerciseId }, 'exercise-not-found');
       libraryChanged();
     },
     // The list has no video, so the downloaded library stays.
@@ -129,7 +143,7 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
       await send('UpdateWorkout', { workoutId, ...workout });
     },
     deleteWorkout: async (workoutId) => {
-      await send('DeleteWorkout', { workoutId });
+      await erase('DeleteWorkout', { workoutId }, 'workout-not-found');
     },
     copyWorkout: async (scope, sourceId, targetMemberId) => {
       const r = await create('CopyWorkout', { scope, sourceId, targetMemberId });
@@ -150,19 +164,19 @@ export function createHttpLibraryGateway(client: HttpClient, household: HttpHous
       await (planId ? send('SetWorkoutPlan', body) : create('SetWorkoutPlan', body));
     },
     listWorkoutPlans: (memberId, call) => get<PlansView>('ListWorkoutPlans', { memberId }, call),
-    removeWorkoutFromPlan: async (planId, at) => {
-      await send('RemoveWorkoutFromPlan', { planId, ...at });
+    removeWorkoutFromPlan: async (planId, at, shown) => {
+      await create('RemoveWorkoutFromPlan', { planId, ...at }, shown);
     },
     archiveWorkoutPlan: async (planId) => {
-      await send('ArchiveWorkoutPlan', { planId });
+      await create('ArchiveWorkoutPlan', { planId });
     },
     chooseWorkoutPlan: async (memberId, planId) => {
-      const r = await send('ChooseWorkoutPlan', { memberId, planId });
+      const r = await create('ChooseWorkoutPlan', { memberId, planId });
       const result = (r.result ?? {}) as { planId?: string; copied?: boolean };
       return { planId: result.planId ?? planId, copied: result.copied ?? false };
     },
     deleteWorkoutPlan: async (planId) => {
-      await send('DeleteWorkoutPlan', { planId });
+      await erase('DeleteWorkoutPlan', { planId }, 'plan-not-found');
     },
   };
 }
