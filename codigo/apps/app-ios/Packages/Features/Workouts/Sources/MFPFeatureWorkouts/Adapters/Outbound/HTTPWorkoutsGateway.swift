@@ -62,14 +62,18 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     private func command<B: Encodable>(_ path: String, _ body: B, idempotencyKey: String? = nil) async throws -> Data {
         let data = try encoder.encode(body)
         let answer = try await mapped { try await client.sendRaw(.command(path, body: data, idempotencyKey: idempotencyKey)) }
-        creations.answered()
+        creations.answered(path)
         return answer
     }
 
     /// A command that creates something: sent again after a lost answer, it does not create twice.
     private func creating<B: Encodable>(_ path: String, _ body: B) async throws -> Data {
         let key = try creations.key(path, body)
-        do { return try await command(path, body, idempotencyKey: key) } catch {
+        do {
+            let answer = try await command(path, body, idempotencyKey: key)
+            try creations.made(path, body)
+            return answer
+        } catch {
             try creations.lost(path, body, key: key)
             throw error
         }

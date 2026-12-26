@@ -380,19 +380,13 @@ public final class TrainingModel {
 
     /// A command that changes the active plan: closes what is open and says when it was not saved.
     @discardableResult
-    /// `done`: the change is already in the plan, so there is nothing to send.
-    private func changePlan(done: (TrainingOverview) -> Bool = { _ in false }, _ block: (TrainingOverview) async throws -> Void) async -> Bool {
+    private func changePlan(_ block: (TrainingOverview) async throws -> Void) async -> Bool {
         guard let asked = data else { return false }
         sheet = nil
         await takeTurn()
         actionError = nil
         defer { endTurn() }
         let d = await latest(asked)
-        if done(d) {
-            openedDay = nil
-            tab = .overview
-            return true
-        }
         do { try await block(d) } catch {
             let e = asWorkoutsError(error)
             actionError = e
@@ -625,21 +619,12 @@ public final class TrainingModel {
 
     /// "Adicionar folga" no fim do ciclo.
     public func addRest() async { await append(.rest) }
-    /// The day whose adding had no answer, and the plan as it was: the service may have taken it, and it is not added twice (DIV-2155).
-    @ObservationIgnored private var unansweredDay: (slot: CycleSlot, plan: WorkoutPlan)?
-
+    /// Tried again after a lost answer, it sends the same list again, so the day enters once. Read again since, the person sees
+    /// that day, and one more is a new wish.
     private func append(_ slot: CycleSlot) async {
-        let before = unansweredDay
-        unansweredDay = nil
-        await changePlan(done: { d in
-            guard let before, before.slot == slot, let plan = d.plan, plan.id == before.plan.id else { return false }
-            return plan.cycle == before.plan.cycle + [slot]
-        }) { d in
+        await changePlan { d in
             guard let plan = d.plan else { return }
-            do { try await useCases.append(slot, to: plan, member: d.member, viewer: d.viewer) } catch {
-                if asWorkoutsError(error).kind == .network { unansweredDay = (slot, plan) }
-                throw error
-            }
+            try await useCases.append(slot, to: plan, member: d.member, viewer: d.viewer)
         }
     }
 
@@ -938,6 +923,7 @@ public final class LibraryModel {
             sentWorkout = sending
             let w = try await useCases.createWorkout(id: sending.id, name: draft.name, items: sending.items, for: d.member, viewer: d.viewer,
                                                      placement: place, newPlan: draft.newPlan) { sentWorkout = nil }
+            sentWorkout = nil
             selected = []
             let inPlan = place != nil || draft.newPlan != nil
             await training.settle { o in inPlan ? o.days.contains { $0.workout?.id == w.id } : o.workouts.contains { $0.id == w.id } }

@@ -46,6 +46,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     public private(set) var discarded: [String] = []
     var offline = false
     var losesWriteAnswer = false
+    var planRefusal: WorkoutsError?
     var createdWorkouts: [String: Workout] = [:]
     /// O próximo FinishWorkoutSession é recusado com este erro (o serviço recusou o corpo).
     var finishRefusal: WorkoutsError?
@@ -75,6 +76,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     public func setOffline(_ value: Bool) { offline = value }
     /// The next workout or plan is saved, but its answer does not arrive.
     public func loseNextWriteAnswer() { losesWriteAnswer = true }
+    public func refusePlans(_ error: WorkoutsError?) { planRefusal = error }
     public func refuseFinish(_ error: WorkoutsError?) { finishRefusal = error }
     public func addMember(_ m: HealthMember) { membersList.append(m) }
     public func setViewer(_ id: String) { viewerId = id }
@@ -291,6 +293,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     @discardableResult
     public func createPlan(_ p: WorkoutPlan) async throws -> String {
         try check()
+        if let planRefusal { throw planRefusal }
         archive(memberId: p.memberId)
         plans[p.memberId] = p
         return p.id

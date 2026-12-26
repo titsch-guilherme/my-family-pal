@@ -220,13 +220,36 @@ import ViewInspector
         await w.gateway.loseNextWriteAnswer()
         await m.addRest()
         #expect(m.flow.flash == .notSaved)
+        await m.addRest()
+        #expect(await w.gateway.planOf(World.g)?.cycle.count == days + 1)
+    }
+
+    @Test("[RF-SAU-TREINO-003] Com a folga da resposta perdida já na tela, mais uma folga é outro dia (DIV-2155)")
+    func restSeenAndAnother() async throws {
+        let w = await World()
+        let m = await training(w)
+        let days = try #require(m.data?.days.count)
+        await w.gateway.loseNextWriteAnswer()
+        await m.addRest()
         await m.refresh()
         #expect(m.data?.days.count == days + 1)
         await m.addRest()
-        #expect(await w.gateway.planOf(World.g)?.cycle.count == days + 1)
-        // Answered, another one is another day.
-        await m.addRest()
         #expect(await w.gateway.planOf(World.g)?.cycle.count == days + 2)
+    }
+
+    @Test("[RF-SAU-TREINO-010] C09 O primeiro treino de um plano que ficou sem resposta não é criado de novo (DIV-2155)",
+          arguments: [WorkoutsError(.network), WorkoutsError(.validation)])
+    func firstWorkoutOfAPlan(_ failure: WorkoutsError) async throws {
+        let w = await World()
+        let m = await training(w)
+        let l = library(w, m, NewWorkoutDraft(name: "Braços", placement: nil, newPlan: "Verão"))
+        await w.gateway.refusePlans(failure)
+        #expect(await !l.createWorkout(in: m))
+        await w.gateway.refusePlans(nil)
+        #expect(await l.createWorkout(in: m))
+        let made = try await w.gateway.workouts(memberId: World.g).filter { $0.name == "Braços" }
+        #expect(made.count == 1)
+        #expect(await w.gateway.planOf(World.g)?.cycle == [.workout(made[0].id)])
     }
 
     @Test("[RF-SAU-TREINO-003] Adicionar folga de novo depois de uma falha sem conexão adiciona o dia (DIV-2155)")

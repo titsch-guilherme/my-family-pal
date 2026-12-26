@@ -209,21 +209,24 @@ public struct WorkoutsUseCases: Sendable {
     /// its `placement` of the active plan; with `newPlan` (a name) it is the first workout of a new plan: a cycle of one day,
     /// or the week with that day (RF-SAU-TREINO-010).
     /// `id` is the idempotency key: sent again with the same one and the same content, the workout is created only once (DIV-2155).
-    /// `onCreated` runs when the service answers that it was created, before its new plan.
+    /// `onUndone` runs when its new plan was refused and the workout was taken away: that key is of a workout that is gone.
     public func createWorkout(id: String? = nil, name: String, items: [WorkoutItem], for member: HealthMember, viewer: Viewer, manualMinutes: Int? = nil,
-                              placement: PlanPlacement? = nil, newPlan: String? = nil, onCreated: @MainActor () -> Void = {}) async throws -> Workout {
+                              placement: PlanPlacement? = nil, newPlan: String? = nil, onUndone: @MainActor () -> Void = {}) async throws -> Workout {
         guard WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
         let errors = WorkoutRules.validate(name: name, items: items)
         guard errors.isEmpty else { throw WorkoutsError(.validation, "\(errors[0])") }
         var w = Workout(id: id ?? ids.uuid(), memberId: member.id, name: name.trimmingCharacters(in: .whitespacesAndNewlines), manualMinutes: manualMinutes,
                         items: items, createdBy: member.id == viewer.memberId ? nil : viewer.memberId)
         w.id = try await gateway.createWorkout(w, placement: newPlan == nil ? placement : nil)
-        await onCreated()
         if let newPlan {
             let model: PlanModel = if case .weekday(let day)? = placement { .weekly(PlanRules.weekly([day: w.id])) } else { .cycle([.workout(w.id)]) }
             do { try await createPlan(name: newPlan, model: model, member: member, viewer: viewer) } catch {
-                // Trying again makes the workout again: the one without its plan does not stay behind.
-                try? await gateway.deleteWorkout(id: w.id)
+                // Without an answer, the plan may be there with the workout: trying again sends both with the same keys. Refused,
+                // trying again makes the workout again: the one without its plan does not stay behind.
+                if (error as? WorkoutsError)?.kind != .network {
+                    try? await gateway.deleteWorkout(id: w.id)
+                    await onUndone()
+                }
                 throw error
             }
         }
