@@ -11,6 +11,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import org.junit.Rule
+import com.myfamilypal.feature.workouts.fake.SessionSeed
 import com.myfamilypal.feature.workouts.PortugueseRule
 
 /** RF-SAU-EXECUCAO-005: move around and change exercises on the spot (ExecucaoTreino · menu). */
@@ -93,7 +94,7 @@ class RfSauExecucao005Test {
     }
 
     @Test
-    fun `(RF-SAU-EXECUCAO-005) C09 o antigo não conta no superset nem recebe mais séries`() = runTest {
+    fun `(RF-SAU-EXECUCAO-005) C12 Exercício trocado que ficou na sessão`() = runTest {
         val w = SessionWorld()
         var s = w.sessions.log(w.sessions.toggleSuperset(w.start(PULL1), 1), 1, 0)
         val before = SessionRules.supersetRest(s, SessionRules.blockOf(s, 1))
@@ -102,6 +103,7 @@ class RfSauExecucao005Test {
         assertEquals(before, SessionRules.supersetRest(s, SessionRules.blockOf(s, 2)), "the rest of the round is still of two")
         assertEquals(s.exercises, w.sessions.addSet(s, 1).exercises)
         assertEquals(s.exercises, w.sessions.swap(s, 1, w.store.exercise("face-pull")!!).exercises)
+        assertEquals(s.exercises, w.sessions.skip(s, 1).exercises)
         assertFalse(SessionRules.canLinkSuperset(s, 1))
         // An exercise added after the one replaced enters after the one that took its place.
         val added = w.sessions.addAfter(s, 1, w.store.exercise("face-pull")!!)
@@ -109,11 +111,13 @@ class RfSauExecucao005Test {
     }
 
     @Test
-    fun `(RF-SAU-EXECUCAO-005) C09 trocar de volta sem série feita no novo junta os dois`() = runTest {
+    fun `(RF-SAU-EXECUCAO-005) C11 Voltar ao exercício trocado`() = runTest {
         val w = SessionWorld()
         val logged = w.sessions.log(w.start(PULL1), 1, 0)
         val row = w.store.exercise("barbell-bent-over-row")!!
         val swapped = w.sessions.swap(logged, 1, w.store.exercise("plank")!!)
+        assertFalse(row.id in SessionRules.notOffered(swapped, swap = true), "it can be chosen again")
+        assertTrue(row.id in SessionRules.notOffered(swapped, swap = false))
         val back = w.sessions.swap(swapped, 2, row)
         assertEquals(logged.exercises, back.exercises, "as if it had not been swapped")
         assertEquals(1, back.current)
@@ -124,11 +128,19 @@ class RfSauExecucao005Test {
         val three = w.sessions.swap(w.sessions.log(swapped, 2, 0), 2, row)
         assertEquals(listOf("barbell-bent-over-row", "plank", "barbell-bent-over-row"), three.exercises.slice(1..3).map { it.item.exerciseId })
 
-        // Every set done before the swap: the extra one leaves with the new exercise.
-        val all = w.logAll(logged, 1)
+        assertTrue(row.id in SessionRules.notOffered(w.sessions.log(swapped, 2, 0), swap = true))
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-005) C10 Trocar com todas as séries feitas`() = runTest {
+        val w = SessionWorld()
+        val all = w.logAll(w.start(PULL1), 1)
         val extra = w.sessions.swap(all, 1, w.store.exercise("plank")!!)
+        assertEquals(all.exercises[1].sets, extra.exercises[1].sets, "every set stays")
         assertEquals(1, extra.exercises[2].sets.size)
-        assertEquals(all.exercises, w.sessions.swap(extra, 2, row).exercises)
+        assertFalse(extra.exercises[2].sets.single().done)
+        // Swapped back, the extra one leaves with the new exercise.
+        assertEquals(all.exercises, w.sessions.swap(extra, 2, w.store.exercise("barbell-bent-over-row")!!).exercises)
     }
 
     @Test
@@ -165,7 +177,7 @@ class RfSauExecucao005Test {
     }
 
     @Test
-    fun `(RF-SAU-EXECUCAO-005) C11 trocar de volta antes da primeira série desfaz a troca`() = runTest {
+    fun `(RF-SAU-EXECUCAO-005) C02 trocar de volta antes da primeira série desfaz a troca`() = runTest {
         val w = SessionWorld()
         val s = w.start(PULL1)
         val swapped = w.sessions.swap(s, 1, w.store.exercise("plank")!!)

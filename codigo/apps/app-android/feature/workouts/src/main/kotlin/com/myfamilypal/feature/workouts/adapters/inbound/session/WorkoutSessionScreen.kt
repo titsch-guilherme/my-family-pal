@@ -356,7 +356,7 @@ private fun ExerciseBlock(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSe
         MfpChip(stringResource(R.string.session_rest_chip, clock(e.item.restSeconds)), icon = WorkoutGlyphs.Clock, enabled = started, onClick = vm::openRest)
         MfpChip(stringResource(R.string.session_history), icon = SessionGlyphs.Chart, onClick = vm::openHistory)
         MfpChip(stringResource(R.string.health_note), icon = SessionGlyphs.Note, enabled = started, onClick = vm::openNote)
-        if (started) MfpChip(stringResource(R.string.session_skip_exercise), icon = SessionGlyphs.Skip, onClick = vm::skipExercise)
+        if (started && !SessionRules.replaced(s.exercises, s.current)) MfpChip(stringResource(R.string.session_skip_exercise), icon = SessionGlyphs.Skip, onClick = vm::skipExercise)
     }
     ui.suggestion?.let { LoadTip(it, usable = e.sets.any { set -> set.loadKg != it.loadKg }, onUse = vm::useSuggestion) }
     if (e.lastNote != null && !ui.context.guardian) {
@@ -586,7 +586,7 @@ private fun Bottom(ui: SessionScreenUi, vm: WorkoutSessionViewModel, compact: Bo
             horizontalArrangement = Arrangement.spacedBy(10.dp, if (compact) Alignment.Start else Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            MfpIconButton(WorkoutGlyphs.Swap, stringResource(R.string.workouts_swap), { vm.openPicker(swap = true) }, style = MfpIconButtonStyle.Outline, large = true, enabled = s.currentExercise != null && !ui.preview)
+            MfpIconButton(WorkoutGlyphs.Swap, stringResource(R.string.workouts_swap), { vm.openPicker(swap = true) }, style = MfpIconButtonStyle.Outline, large = true, enabled = s.currentExercise != null && !ui.preview && !SessionRules.replaced(s.exercises, s.current))
             val main = Modifier.then(if (compact) Modifier.weight(1f) else Modifier.widthIn(min = 280.dp))
             when {
                 ui.preview -> MfpButton(stringResource(R.string.session_start_workout), vm::startWorkout, main, large = true)
@@ -712,10 +712,12 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
         SessionOverlay.Menu -> if (e != null) ContainedSheet(e.item.name, vm::close) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (!ui.preview) {
-                    if (!SessionRules.replaced(s.exercises, s.current)) SheetAction(WorkoutGlyphs.Swap, stringResource(R.string.session_swap_today), stringResource(R.string.session_swap_today_help)) { vm.openPicker(swap = true) }
+                    // One replaced today is over: it neither changes nor joins a superset (RF-SAU-EXECUCAO-005 C12).
+                    val replaced = SessionRules.replaced(s.exercises, s.current)
+                    if (!replaced) SheetAction(WorkoutGlyphs.Swap, stringResource(R.string.session_swap_today), stringResource(R.string.session_swap_today_help)) { vm.openPicker(swap = true) }
                     SheetAction(SessionGlyphs.Plus, stringResource(R.string.session_add_after)) { vm.openPicker(swap = false) }
                     val grouped = SessionRules.blockOf(s, s.current).size > 1
-                    if (grouped || SessionRules.canLinkSuperset(s, s.current)) {
+                    if (!replaced && (grouped || SessionRules.canLinkSuperset(s, s.current))) {
                         SheetAction(SessionGlyphs.Link, stringResource(if (grouped) R.string.workouts_undo_superset else R.string.session_superset_with_next), stringResource(R.string.session_superset_hint), onClick = vm::toggleSuperset)
                     }
                 }
@@ -806,7 +808,7 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
             val catalog = ui.catalog
             val v = catalog?.vocabulary
             val all = catalog?.exercises.orEmpty()
-            val inWorkout = s.exercises.map { it.item.exerciseId }.toSet()
+            val inWorkout = SessionRules.notOffered(s, o.swap)
             val current = e?.let { x -> all.firstOrNull { it.id == x.item.exerciseId } }
             val body = if (o.swap) stringResource(R.string.session_swap_sheet_help) else e?.let { stringResource(R.string.session_add_after_help, it.item.name) }
             if (body != null) Text(body, color = c.textSecondary, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.5.sp))

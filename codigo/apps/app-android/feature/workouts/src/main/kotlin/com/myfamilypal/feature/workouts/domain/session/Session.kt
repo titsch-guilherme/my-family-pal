@@ -431,6 +431,16 @@ object SessionRules {
     /** It gave its place to another today and stays only with its sets done (RN-SAU-EXECUCAO-006): nothing more is done in it. */
     fun replaced(exercises: List<SessionExercise>, exercise: Int): Boolean = exercises.drop(exercise + 1).any { it.place == exercises[exercise].place }
 
+    /**
+     * The exercises already in the session, which the picker leaves out. In a swap, the one that gave its place to the
+     * current one is offered again while nothing is logged in it: that undoes the swap (RF-SAU-EXECUCAO-005 C11).
+     */
+    fun notOffered(s: WorkoutSession, swap: Boolean): Set<String> {
+        val current = s.currentExercise
+        val back = if (swap && current?.doneSets == 0) s.exercises.take(s.current).lastOrNull { it.place == current.place } else null
+        return s.exercises.filter { it !== back }.map { it.item.exerciseId }.toSet()
+    }
+
     /** The rest over the same set, one place further when an exercise entered before it, at [at]. */
     private fun RestState.after(at: Int) = copy(exerciseIndex = if (exerciseIndex >= at) exerciseIndex + 1 else exerciseIndex, from = if (from >= at) from + 1 else from)
 
@@ -501,6 +511,7 @@ object SessionRules {
 
     /** "Pular exercício": the segment shows as skipped and the session goes to the next one (RN-SAU-EXECUCAO-005 C04). */
     fun skip(s: WorkoutSession, exercise: Int, now: Instant): WorkoutSession {
+        if (replaced(s.exercises, exercise)) return s
         val list = s.exercises.toMutableList().also { it[exercise] = it[exercise].copy(skipped = true) }
         val next = list.indices.firstOrNull { it > exercise && !list[it].finished } ?: list.indices.firstOrNull { !list[it].finished } ?: exercise
         return s.withoutTimer(exercise).copy(exercises = list, current = next, rest = null, restDone = null, lastActivityAt = now)

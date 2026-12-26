@@ -363,28 +363,6 @@
       "decisao": "DEC-656",
       "gatilho": "PR do som do fim do descanso (RF-SAU-EXECUCAO-014)",
       "motivo": "O menu do exercício no iPhone ainda não tem a linha \"Som do fim do descanso\", que entra com o PR do som (DEC-653); as capturas do menu voltam a ser cobradas nele."
-    },
-    {
-      "rf": "RF-SAU-EXECUCAO-005",
-      "telas": [
-        "ExecucaoTreino"
-      ],
-      "verificacoes": [
-        "casos",
-        "criterios"
-      ],
-      "casos": [
-        "C09",
-        "C10",
-        "C11",
-        "C12"
-      ],
-      "componentes": [
-        "app-android"
-      ],
-      "decisao": "DEC-2094",
-      "gatilho": "PR da troca com séries feitas no Android (DIV-1584)",
-      "motivo": "Os casos C09 a C12 (troca com séries já feitas) entraram na main com o PR 815, depois que o código dos PRs 680, 816 e 817 estava pronto. O código deles no Android está na branch claude/troca-com-series-feitas-android, e o PR abre quando o campo `replaced` estiver no serviço de dev. A dona é a thread \"Fechar a Saúde no Android\"."
     }
   ],
   "contrato": "health",
