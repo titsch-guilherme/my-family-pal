@@ -75,6 +75,12 @@ class SessionUseCases(
     /** Sessions saved or discarded here: nothing puts them back. */
     private val ended: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
+    /** The session ended or another account signed in: nothing read for the previous one stays in memory (DIV-2090). */
+    fun signedOut() {
+        histories.clear()
+        members.signedOut()
+    }
+
     private fun now() = clock.instant()
     private fun today() = LocalDate.now(clock)
 

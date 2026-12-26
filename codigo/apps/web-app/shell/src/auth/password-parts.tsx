@@ -18,6 +18,7 @@ export const submitProps = { type: 'submit', form: FORM_ID, size: 'lg', block: t
 /** Screen with the back button, title and introduction on top, the form below and the actions at the bottom. */
 export function PasswordFrame(props: {
   readonly back: string;
+  readonly backState?: unknown;
   readonly title: string;
   readonly intro: string;
   readonly onSubmit: () => void;
@@ -28,7 +29,7 @@ export function PasswordFrame(props: {
     <main className="mfp-app mfp-entry-host" id="conteudo">
       <EntryForm
         back={
-          <Link className={iconButtonClass('outline')} to={props.back} aria-label={t.common.back}>
+          <Link className={iconButtonClass('outline')} to={props.back} state={props.backState} aria-label={t.common.back}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M15 6l-6 6 6 6" />
             </svg>

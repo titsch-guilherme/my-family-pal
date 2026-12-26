@@ -57,6 +57,7 @@
     <string name="nutrition_yesterday">Yesterday</string>
     <string name="nutrition_tomorrow">Tomorrow</string>
 
+    <string name="add_food_barcode">Barcode</string>
     <string name="add_food_new_recipe">New recipe</string>
     <string name="add_food_nothing_found">Nothing found for “%1$s”</string>
     <string name="add_food_nothing_found_body">Create the food or the recipe so the family can always use it.</string>
