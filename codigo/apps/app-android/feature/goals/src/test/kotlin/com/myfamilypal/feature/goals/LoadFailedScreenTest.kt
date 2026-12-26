@@ -5,6 +5,8 @@ import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.goals.domain.HealthGateway
 import com.myfamilypal.feature.goals.domain.HealthSnapshot
+import kotlinx.coroutines.CompletableDeferred
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -20,10 +22,14 @@ class LoadFailedScreenTest {
     @get:Rule val compose = createComposeRule()
 
     private var offline = true
+    private var answer: CompletableDeferred<Unit>? = null
     private val app by lazy {
         HealthScreens(compose, World(service = { real ->
             object : HealthGateway by real {
-                override suspend fun snapshot(): MfpResult<HealthSnapshot> = if (offline) MfpResult.Failure(MfpError.Network()) else real.snapshot()
+                override suspend fun snapshot(): MfpResult<HealthSnapshot> {
+                    answer?.await()
+                    return if (offline) MfpResult.Failure(MfpError.Network()) else real.snapshot()
+                }
             }
         }))
     }
@@ -54,6 +60,21 @@ class LoadFailedScreenTest {
 
     @Test
     fun `(RN-APP-DADOS-007) Avaliacao corporal sem leitura, tentar de novo`() = triesAgain("Nova avaliação") { app.assessment() }
+
+    @Test
+    fun `(RN-APP-DADOS-007) Avaliacao corporal mostra o carregamento enquanto le de novo`() {
+        app.assessment()
+        offline = false
+        val reading = CompletableDeferred<Unit>().also { answer = it }
+        app.tap(RETRY)
+        compose.mainClock.advanceTimeBy(400)
+        app.doesNotSee(ERROR)
+        app.seesLabel("Carregando")
+        reading.complete(Unit)
+        compose.waitForIdle()
+        app.sees("Nova avaliação")
+        assertEquals(0, app.labels("Carregando"))
+    }
 
     private companion object {
         const val ERROR = "Não foi possível carregar. Tente de novo em instantes."
