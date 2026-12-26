@@ -1,0 +1,195 @@
+appId: ${APP_ID}
+name: "[RF-SAU-EXECUCAO-013] 13 carga em libras"
+tags:
+  - 03-saude-e-exercicios
+  - and
+  - ios
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 13 — Carga em libras (módulo 03, Android e iPhone). Caixa preta contra dev (ADR-0066): uma conta de teste
+# vazia passa as unidades para "Imperial (EUA)" em Preferências, registra uma série de 135 lb no supino, salva e acha
+# 135 lb na execução, no resumo e no histórico. De volta ao Internacional, a mesma série aparece com os 61,23 kg que o
+# serviço guardou. Nada é simulado.
+#
+# Cobre (requisito · caso), como registra a matriz de cobertura do módulo:
+#   RF-SAU-EXECUCAO-013 · C02 Registrar em libras
+
+# Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Lena Teste"
+- runFlow: ../../subflows/abrir-app.yaml
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 30000
+- tapOn: "Criar família"
+
+# Preferências: unidades em Imperial (EUA).
+- runFlow:
+    file: ../../subflows/abrir-proprio-perfil.yaml
+    env:
+      NOME: "Lena Teste"
+- scrollUntilVisible:
+    element: "Preferências"
+    direction: DOWN
+- tapOn: "Preferências"
+- extendedWaitUntil:
+    visible: "Unidades"
+    timeout: 15000
+- tapOn: "Unidades"
+- extendedWaitUntil:
+    visible: "Imperial \\(EUA\\).*"
+    timeout: 10000
+- tapOn: "Imperial \\(EUA\\).*"
+- tapOn: "Fechar"
+- extendedWaitUntil:
+    visible: ".*Imperial \\(EUA\\) \\(lb, in, oz\\)"
+    timeout: 15000
+
+# Um treino com o supino, sem alvo de carga e sem sessão anterior.
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible: "Nenhum treino ainda"
+    timeout: 30000
+- tapOn: "Novo treino"
+- extendedWaitUntil:
+    visible: "Buscar por nome"
+    timeout: 30000
+- tapOn: "Buscar por nome"
+- inputText: "supino reto com barra"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- tapOn: "Escolher Supino reto com barra"
+- tapOn: "Adicionar 1"
+- extendedWaitUntil:
+    visible: ".*1 exercício.*"
+    timeout: 30000
+- waitForAnimationToEnd
+- repeat:
+    times: 3
+    while:
+      visible: "Adicionar treino"
+    commands:
+      - tapOn: ".*1 exercício.*"
+      - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Iniciar este treino"
+    timeout: 30000
+- tapOn: "Iniciar este treino"
+- extendedWaitUntil:
+    visible: "Registrar série"
+    timeout: 30000
+
+# 135 lb na série 1: feita com 135, e a série 2 vem com a mesma carga.
+- assertVisible: "lb"
+- tapOn: "Carga da série 1"
+- inputText: "135"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Delete"
+          timeout: 5000
+      - waitForAnimationToEnd
+- tapOn: "Registrar série"
+- extendedWaitUntil:
+    visible: "Agora não"
+    timeout: 4000
+    optional: true
+- runFlow:
+    when:
+      visible: "Agora não"
+    commands:
+      - tapOn: "Agora não"
+- extendedWaitUntil:
+    visible: "Depois: série 2 · 135 lb × 12"
+    timeout: 10000
+- assertVisible:
+    text: "135"
+    above: "Registrar série 2"
+- tapOn: "Pular descanso"
+
+# O resumo mostra a série em libras; salvar com séries faltando pergunta antes.
+- swipe:
+    start: "85%,60%"
+    end: "15%,60%"
+- extendedWaitUntil:
+    visible: "Resumo do treino"
+    timeout: 10000
+- scrollUntilVisible:
+    element: "135 lb × 12"
+    direction: DOWN
+- takeScreenshot: ${PLAT}-e2e-13-resumo-em-libras
+- scrollUntilVisible:
+    element: "Salvar treino"
+    direction: DOWN
+- tapOn: "Salvar treino"
+- extendedWaitUntil:
+    visible: "Salvar assim"
+    timeout: 5000
+- tapOn: "Salvar assim"
+- extendedWaitUntil:
+    visible: "Biblioteca de exercícios"
+    timeout: 20000
+
+# O histórico do exercício mostra 135 lb.
+- tapOn: "Biblioteca de exercícios"
+- extendedWaitUntil:
+    visible: "Buscar por nome"
+    timeout: 30000
+- tapOn: "Buscar por nome"
+- inputText: "supino reto com barra"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- tapOn: "Supino reto com barra.*"
+- extendedWaitUntil:
+    visible: "Ver histórico"
+    timeout: 20000
+- tapOn: "Ver histórico"
+- extendedWaitUntil:
+    visible: ".*135 × 12.*"
+    timeout: 20000
+- takeScreenshot: ${PLAT}-e2e-13-historico-em-libras
+
+# De volta ao Internacional: a série aparece com os quilos guardados.
+- tapOn: "Família"
+- runFlow:
+    when:
+      notVisible: "Unidades"
+    file: ../../subflows/abrir-proprio-perfil.yaml
+    env:
+      NOME: "Lena Teste"
+- runFlow:
+    when:
+      notVisible: "Unidades"
+    commands:
+      - scrollUntilVisible:
+          element: "Preferências"
+          direction: DOWN
+      - tapOn: "Preferências"
+- extendedWaitUntil:
+    visible: "Unidades"
+    timeout: 15000
+- tapOn: "Unidades"
+- extendedWaitUntil:
+    visible: "Internacional.*"
+    timeout: 10000
+- tapOn: "Internacional.*"
+- tapOn: "Fechar"
+- extendedWaitUntil:
+    visible: ".*Internacional \\(kg, cm, g\\)"
+    timeout: 15000
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible: ".*61,2[0-9]? × 12.*"
+    timeout: 20000
