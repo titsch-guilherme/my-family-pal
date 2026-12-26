@@ -17,28 +17,28 @@ Formato e regras: [`06-qualidade/validacoes`](../../README.md).
 
 Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
 
-| Tipo | Artefato | Hash | Validado por | Falta revalidar |
-|---|---|---|---|---|
-| RF | `RF-IDF-AUTH-008` | `1978500b77ef85ac` | E2 | — |
-| Cenário | `Sair da conta` | `451a61638e1bc859` | E2 | — |
-| Cenário | `Sair da conta não é sair da família` | `00caf9c1dcba779a` | E2 | — |
-| RN | `RN-IDF-AUTH-007` | `a6a9c2d97d90e492` | E2 | — |
-| Tela | `identidade-e-familia/CriarFamilia` | `1cebb4dac0faaf0d` | E2 | — |
-| Tela | `identidade-e-familia/PerfilAdulto` | `9b3085dbc4bcba13` | E6 | and, ios |
-| Componente | `Avatar` | `6401c9f0d21fa338` | E2 | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | E2 | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | E2 | — |
-| Componente | `Button` | `14619664fcc3d575` | E2 | — |
-| Componente | `Card` | `45548f5420e11dbb` | E5 | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | E2 | — |
-| Componente | `IconButton` | `9f61e15a74322502` | E2 | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | E5 | — |
-| Componente | `NavigationRail` | `6018bfc482d1154d` | E5 | — |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 | — |
-| Componente | `Sheet` | `3bc0c698c67722db` | E5 | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 | — |
-| Fluxo | `identidade-e-familia/01-entrada` | `4ce184758e7f2cd7` | E6 | and, ios |
-| Fluxo | `identidade-e-familia/04-perfil-sair-e-excluir-conta` | `4bf12c461788c266` | E6 | and, ios |
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-IDF-AUTH-008` | `1978500b77ef85ac` | E2 |
+| Cenário | `Sair da conta` | `451a61638e1bc859` | E2 |
+| Cenário | `Sair da conta não é sair da família` | `00caf9c1dcba779a` | E2 |
+| RN | `RN-IDF-AUTH-007` | `a6a9c2d97d90e492` | E2 |
+| Tela | `identidade-e-familia/CriarFamilia` | `1cebb4dac0faaf0d` | E2 |
+| Tela | `identidade-e-familia/PerfilAdulto` | `9b3085dbc4bcba13` | E4 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Card` | `45548f5420e11dbb` | E5 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E5 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E5 |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E5 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
+| Fluxo | `identidade-e-familia/01-entrada` | `4ce184758e7f2cd7` | E4 |
+| Fluxo | `identidade-e-familia/04-perfil-sair-e-excluir-conta` | `4bf12c461788c266` | E4 |
 
 ## 1. Critérios de aceite → testes
 
@@ -46,7 +46,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Sair da conta | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx`; `codigo/apps/web-app/shell/tests/rf-idf-auth-008.test.tsx` | Local (Vitest) | E6 | passou |
+| C01 Sair da conta | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E6 | passou |
+| C01 Sair da conta | web | componente (o que fica no aparelho, DIV-2120) | `codigo/apps/web-app/shell/tests/rf-idf-auth-008.test.tsx` | Local (Vitest) | E6 | passou |
 | C01 Sair da conta | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E4 | passou |
 | C01 Sair da conta | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E4 | passou |
 | C02 Sair da conta não é sair da família | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E6 | passou |
@@ -82,6 +83,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V3 | 2026-12-24 | só and, ios: Tela `identidade-e-familia/PerfilAdulto` 2efc7bd7→b56b3a43; Componente `Card` b0220584→45548f54; Componente `ListItem` novo; Componente `NavigationRail` 4feab192→6018bfc4; Componente `Sheet` d93df143→3bc0c698 | C01, C02 | — | E4 |
 | V4 | 2026-12-24 | só web: Tela `identidade-e-familia/PerfilAdulto` falta em web; Componente `Card` falta em web; Componente `ListItem` falta em web; Componente `NavigationRail` falta em web; Componente `Sheet` falta em web | C01, C02 | — | E5 |
 | V5 | 2026-12-26 | só web: Tela `identidade-e-familia/PerfilAdulto` b56b3a43→9b3085db; Fluxo `identidade-e-familia/01-entrada` 478aeb6d→4ce18475; Fluxo `identidade-e-familia/04-perfil-sair-e-excluir-conta` 44ea7df8→4bf12c46 | C01, C02 | — | E6 |
+| V6 | 2026-12-26 | só and, ios: Tela `identidade-e-familia/PerfilAdulto` falta em and, ios; Fluxo `identidade-e-familia/01-entrada` falta em and, ios; Fluxo `identidade-e-familia/04-perfil-sair-e-excluir-conta` falta em and, ios | — | C01: só texto, a r34 do 01 (DEC-1662) completou a lista de telas, estados e requisitos nos README, e o protótipo e o gesto de sair da conta não mudaram; C02: só texto, a r34 do 01 (DEC-1662) completou a lista de telas, estados e requisitos nos README, e o protótipo e o gesto de sair da conta não mudaram | E4 |
 
 ## 5. Critérios retirados
 
