@@ -8,6 +8,9 @@ import Testing
 @testable import MFPFeatureAccount
 import MFPFeatureAccountFakes
 import MFPAuthFakes
+import ViewInspector
+
+private struct NoNavigator: Navigator { func go(to route: Route) {} }
 
 @MainActor @Suite struct AccountTests {
     let noFamily = AccountContext(userId: "u-1", displayName: "Casey Lima", familyName: nil)
@@ -133,6 +136,22 @@ import MFPAuthFakes
         let model = ProfileModel(useCases: AccountUseCases(gateway: FakeAccountGateway(context: noFamily)), session: session)
         await model.refresh()
         #expect(model.state == .ready(noFamily))
+        await model.signOut()
+        #expect(await session.signOuts == 1)
+        #expect(model.next == .intro)
+    }
+
+    @Test("[RF-IDF-AUTH-008] C01 sem conexão, o perfil que não abriu ainda deixa sair da conta (DIV-2165)")
+    func signsOutWithoutTheAccount() async throws {
+        let gateway = FakeAccountGateway(context: noFamily), session = FakeSessionProvider()
+        await gateway.setFailNext(AccountError())
+        let model = ProfileModel(useCases: AccountUseCases(gateway: gateway), session: session)
+        await model.refresh()
+        #expect(model.state == .failed)
+        let screen = try ProfileView(model: model, navigator: NoNavigator()).inspect()
+        #expect((try? screen.find(button: "Tentar de novo")) != nil)
+        #expect((try? screen.find(button: "Sair da conta")) != nil)
+        #expect((try? screen.find(button: "Excluir conta")) == nil)
         await model.signOut()
         #expect(await session.signOuts == 1)
         #expect(model.next == .intro)

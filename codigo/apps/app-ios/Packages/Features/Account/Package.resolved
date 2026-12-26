@@ -1,5 +1,5 @@
 {
-  "originHash" : "4a9b99c9097a99ffd892a6a11460edf969aa160cd4ca43f56faf3c0e182834da",
+  "originHash" : "abbfba6d3ff93942118808fb3cb4069135f17fc0664873cef064269b2e0f5f6e",
   "pins" : [
     {
       "identity" : "swift-custom-dump",
@@ -35,6 +35,15 @@
       "state" : {
         "revision" : "050f1a346fbbac0ca2cfb15a95274f7bd1cf0ccf",
         "version" : "604.0.0"
+      }
+    },
+    {
+      "identity" : "viewinspector",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/nalexn/ViewInspector",
+      "state" : {
+        "revision" : "2dacb6e514be19379c605a5a11564d0f3fea89d9",
+        "version" : "0.10.5"
       }
     }
   ],
