@@ -325,7 +325,8 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         if a.model == "weekly" {
             var days: [Weekday: WeeklySlot] = [:]
             for day in a.days ?? [] { if let wd = Weekday(rawValue: day.weekday) { days[wd] = WeeklySlot(workoutId: day.workoutId, time: day.time) } }
-            return WorkoutPlan(id: a.planId, memberId: memberId, name: a.name, model: .weekly(PlanRules.weekly([:]).merging(days) { $1 }))
+            return WorkoutPlan(id: a.planId, memberId: memberId, name: a.name, model: .weekly(PlanRules.weekly([:]).merging(days) { $1 }),
+                               createdBy: a.createdBy)
         }
         let cycle = (a.cycle ?? []).map { $0.workoutId.map(CycleSlot.workout) ?? .rest }
         var lastDone: Int?
@@ -333,7 +334,7 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
             let back = (d.next?.restSuggestedBefore ?? 0) + 1
             lastDone = d.next?.restSuggestedBefore == nil && p == 0 ? nil : ((p - back) % cycle.count + cycle.count) % cycle.count
         }
-        return WorkoutPlan(id: a.planId, memberId: memberId, name: a.name, model: .cycle(cycle), lastDonePosition: lastDone)
+        return WorkoutPlan(id: a.planId, memberId: memberId, name: a.name, model: .cycle(cycle), lastDonePosition: lastDone, createdBy: a.createdBy)
     }
 
     @discardableResult
