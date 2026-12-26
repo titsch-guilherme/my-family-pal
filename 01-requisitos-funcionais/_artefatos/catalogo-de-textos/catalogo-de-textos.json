@@ -980,6 +980,7 @@
         "ios:foods",
         "ios:menu",
         "android:workouts",
+        "android:goals",
         "web:tasks",
         "web:calendar",
         "ios:workouts"

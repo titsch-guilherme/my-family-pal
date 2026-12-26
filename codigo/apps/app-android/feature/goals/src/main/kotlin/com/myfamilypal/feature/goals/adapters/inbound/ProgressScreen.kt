@@ -401,6 +401,13 @@ private fun entryErrors(vm: ProgressViewModel, form: EntryForm): Pair<String?, S
     return value to date
 }
 
+/** The last command of the sheet failed (DIV-2178). */
+@Composable
+private fun ActionError(vm: ProgressViewModel) {
+    val error by vm.actionError.collectAsStateWithLifecycle()
+    if (error != null) MfpBanner(stringResource(R.string.common_network), tone = MfpTone.Danger)
+}
+
 @Composable
 private fun RecordSheet(vm: ProgressViewModel, sheet: ProgressSheet.Record, metric: Metric, goal: Goal?, busy: Boolean, today: java.time.LocalDate) {
     val (valueError, dateError) = entryErrors(vm, sheet.form)
@@ -409,6 +416,7 @@ private fun RecordSheet(vm: ProgressViewModel, sheet: ProgressSheet.Record, metr
         HealthDock(stringResource(R.string.progress_save_entry), vm::saveRecord, enabled = vm.canSave(sheet.form) && !busy, inSheet = true)
     }) {
         SheetForm {
+        ActionError(vm)
         MfpField(
             label = name.withoutUnitSuffix(),
             value = sheet.form.value,
@@ -464,6 +472,7 @@ private fun EntrySheet(vm: ProgressViewModel, s: HealthSnapshot, sheet: Progress
         }
     }) {
         SheetForm {
+        ActionError(vm)
         if (initial) {
             Text(stringResource(R.string.progress_start_entry_body, goal!!.title), style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp), color = MfpTheme.colors.textSecondary)
         } else {
