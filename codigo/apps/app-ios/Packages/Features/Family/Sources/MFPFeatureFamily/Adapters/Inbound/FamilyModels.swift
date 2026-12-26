@@ -595,7 +595,10 @@ public final class MemberModel: FamilyActionModel {
 
     public func reauthenticate() async {
         needsReauth = false
-        _ = await session.reauthenticate()
+        actionError = nil
+        // FL-IDF-AUTH-05 E1: also when the sign-in was with another account. Closing the browser changes nothing (A3).
+        let outcome = await session.reauthenticate()
+        if outcome == .failed || outcome == .restricted { actionError = FamilyError(.unauthorized) }
     }
 
     private func request(_ link: InviteLink) { share = ShareRequest(name: content?.member.displayName ?? "", url: link.url, inviter: inviter, family: familyName) }

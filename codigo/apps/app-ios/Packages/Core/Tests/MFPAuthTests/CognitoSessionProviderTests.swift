@@ -74,6 +74,47 @@ private let config = CognitoConfig(domain: URL(string: "https://auth.example.com
         #expect(seen.ephemeral == [false, true])
     }
 
+    /// Reauthenticates a session of `u-ana` and gets the tokens with these claims.
+    private func reauthenticated(_ claims: String) async -> (SignInOutcome, MemoryStore, FakeEndpoint, CognitoSessionProvider) {
+        let current = Tokens(accessToken: jwt(#"{"sub":"s-ana","mfp:uid":"u-ana","exp":4102444800}"#), idToken: nil, refreshToken: "r-ana", expiresAt: .distantFuture)
+        let store = MemoryStore(current)
+        let endpoint = FakeEndpoint(TokenResponse(accessToken: jwt(claims), idToken: nil, refreshToken: "r-new", expiresIn: 3600))
+        let browser = FakeBrowser { login in URL(string: "com.myfamilypal.app.dev:/oauth2redirect?code=abc&state=\(state(login))") }
+        let provider = CognitoSessionProvider(config: config, endpoint: endpoint, store: store, authenticator: browser)
+        return (await provider.reauthenticate(), store, endpoint, provider)
+    }
+
+    @Test("[RF-IDF-AUTH-010] C02 (DIV-2102) reautenticar com outra conta falha: a sessão continua a mesma e o token recebido é revogado")
+    func reauthenticationWithAnotherAccount() async {
+        let (outcome, store, endpoint, provider) = await reauthenticated(#"{"sub":"s-leo","mfp:uid":"u-leo","exp":4102444800}"#)
+        #expect(outcome == .failed)
+        #expect(await provider.currentSession()?.userId == "u-ana")
+        #expect(store.value?.refreshToken == "r-ana")
+        #expect(endpoint.revoked == ["r-new"])
+    }
+
+    @Test("[RF-IDF-AUTH-010] C02 (DIV-2102) reautenticação recusada pelo serviço de login, como a de uma conta bloqueada, falha e mantém a sessão atual")
+    func refusedReauthenticationKeepsTheSession() async {
+        let current = Tokens(accessToken: jwt(#"{"sub":"s-ana","mfp:uid":"u-ana","exp":4102444800}"#), idToken: nil, refreshToken: "r-ana", expiresAt: .distantFuture)
+        for query in ["code=abc", "error=invalid_request&error_description=PreAuthentication%20failed%20account-blocked"] {
+            let store = MemoryStore(current)
+            let browser = FakeBrowser { login in URL(string: "com.myfamilypal.app.dev:/oauth2redirect?\(query)&state=\(state(login))") }
+            let provider = CognitoSessionProvider(config: config, endpoint: FakeEndpoint(nil), store: store, authenticator: browser)
+            #expect(await provider.reauthenticate() == .failed)
+            #expect(await provider.currentSession()?.userId == "u-ana")
+            #expect(store.value?.refreshToken == "r-ana")
+        }
+    }
+
+    @Test("[RF-IDF-AUTH-010] C02 (DIV-2102) a mesma conta é aceita pelo `mfp:uid` ou, num token sem ele, pelo `sub`",
+          arguments: [#"{"sub":"s-other","mfp:uid":"u-ana","exp":4102444800}"#, #"{"sub":"s-ana","exp":4102444800}"#])
+    func reauthenticationWithTheSameAccount(claims: String) async {
+        let (outcome, store, endpoint, _) = await reauthenticated(claims)
+        #expect(outcome == .success)
+        #expect(store.value?.refreshToken == "r-new")
+        #expect(endpoint.revoked.isEmpty)
+    }
+
     @Test func cancelAndNotInvited() async {
         let cancelled = CognitoSessionProvider(config: config, endpoint: FakeEndpoint(nil), store: MemoryStore(), authenticator: FakeBrowser { _ in nil })
         #expect(await cancelled.signIn() == .cancelled)

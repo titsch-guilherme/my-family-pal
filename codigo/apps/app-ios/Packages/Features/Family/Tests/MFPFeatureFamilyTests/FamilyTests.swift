@@ -554,6 +554,18 @@ struct World {
         let model = MemberModel(memberId: "m-marina1", useCases: w.useCases, flash: w.flash, session: session)
         await model.reauthenticate()
         #expect(await session.calls == ["reauthenticate"])
+        #expect(model.actionError == nil)
+    }
+
+    @Test("[RF-IDF-AUTH-010] C02 (DIV-2102) reautenticação que falha, como a de outra conta, mostra o aviso; fechar o navegador não muda nada")
+    func failedReauthenticationTellsThePerson() async {
+        let w = World("u-marina")
+        let failed = MemberModel(memberId: "m-marina1", useCases: w.useCases, flash: w.flash, session: SignInRecorder(.failed))
+        await failed.reauthenticate()
+        #expect(errorText(failed.actionError) == T.commonNetwork)
+        let cancelled = MemberModel(memberId: "m-marina1", useCases: w.useCases, flash: w.flash, session: SignInRecorder(.cancelled))
+        await cancelled.reauthenticate()
+        #expect(cancelled.actionError == nil)
     }
 }
 
@@ -813,9 +825,11 @@ struct World {
 /// Session that records which sign-in was asked for.
 private actor SignInRecorder: SessionProvider {
     private(set) var calls: [String] = []
+    private let outcome: SignInOutcome
+    init(_ outcome: SignInOutcome = .success) { self.outcome = outcome }
     func accessToken() async -> String? { nil }
     func signIn() async -> SignInOutcome { calls.append("signIn"); return .success }
-    func reauthenticate() async -> SignInOutcome { calls.append("reauthenticate"); return .success }
+    func reauthenticate() async -> SignInOutcome { calls.append("reauthenticate"); return outcome }
     func signOut() async {}
 }
 

@@ -177,6 +177,9 @@ public final class ProfileModel {
 
     public func reauthenticate() async {
         needsReauth = false
-        _ = await session.reauthenticate()
+        error = false
+        // FL-IDF-AUTH-05 E1: also when the sign-in was with another account. Closing the browser changes nothing (A3).
+        let outcome = await session.reauthenticate()
+        error = outcome == .failed || outcome == .restricted
     }
 }

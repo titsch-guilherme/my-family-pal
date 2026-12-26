@@ -123,6 +123,17 @@ enum Claims {
         )
     }
 
+    /// The reauthentication proves who is signed in (RN-IDF-AUTH-010): taking the tokens of another account would switch the
+    /// session under the open screen, and "Excluir conta" would delete the other account. `sub` also counts: an old token
+    /// may not carry `mfp:uid` yet.
+    static func sameAccount(_ one: String, _ other: String) -> Bool {
+        let (a, b) = (of(one), of(other))
+        return ["mfp:uid", "sub"].contains { key in
+            guard let id = a[key] as? String, !id.isEmpty else { return false }
+            return id == b[key] as? String
+        }
+    }
+
     static func expiry(_ jwt: String) -> Date? { (of(jwt)["exp"] as? NSNumber).map { Date(timeIntervalSince1970: $0.doubleValue) } }
 }
 
@@ -173,6 +184,7 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
     public func reauthenticate() async -> SignInOutcome { await authorize(reauthenticate: true) }
 
     private func authorize(reauthenticate: Bool) async -> SignInOutcome {
+        let current = tokens?.accessToken
         let verifier = PKCE.random(32)
         let state = PKCE.random(16)
         let url = authorizeURL(challenge: PKCE.challenge(verifier), state: state, reauthenticate: reauthenticate)
@@ -191,6 +203,10 @@ public actor CognitoSessionProvider: SessionProvider, PasswordSignIn {
               let response = try? await endpoint.token([
                   "grant_type": "authorization_code", "code": code, "redirect_uri": config.redirectURI, "code_verifier": verifier,
               ]) else { return .failed }
+        if reauthenticate, let current, !Claims.sameAccount(current, response.accessToken) {
+            if let refresh = response.refreshToken { await endpoint.revoke(refreshToken: refresh) }
+            return .failed
+        }
         apply(response, previousRefresh: nil)
         return .success
     }

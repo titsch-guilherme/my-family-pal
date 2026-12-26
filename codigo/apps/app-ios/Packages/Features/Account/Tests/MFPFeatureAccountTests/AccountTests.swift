@@ -148,6 +148,22 @@ import MFPAuthFakes
         #expect(await session.signOuts == 1)
     }
 
+    private struct Reauthentication: SessionProvider {
+        let outcome: SignInOutcome
+        func accessToken() async -> String? { nil }
+        func signIn() async -> SignInOutcome { .success }
+        func reauthenticate() async -> SignInOutcome { outcome }
+        func signOut() async {}
+    }
+
+    @Test("[RF-IDF-AUTH-010] C02 (DIV-2102) reautenticação que falha, como a de outra conta, mostra o aviso; fechar o navegador não muda nada",
+          arguments: [(SignInOutcome.failed, true), (.restricted, true), (.cancelled, false), (.success, false)])
+    func reauthenticationOutcome(outcome: SignInOutcome, warned: Bool) async {
+        let model = ProfileModel(useCases: AccountUseCases(gateway: FakeAccountGateway()), session: Reauthentication(outcome: outcome))
+        await model.reauthenticate()
+        #expect(model.error == warned)
+    }
+
     @Test("[RF-IDF-AUTH-010] C04 login antigo pede para entrar de novo")
     func reauth() async {
         let gateway = FakeAccountGateway(context: noFamily, recentSignIn: false)
