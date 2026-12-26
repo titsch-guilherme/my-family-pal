@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.family
 
+import com.myfamilypal.core.auth.SignInOutcome
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.MfpRoute
@@ -652,6 +653,21 @@ class FamilyAndMembersTest {
         vm.reauthenticate()
         advanceUntilIdle()
         assertFalse(vm.needsReauth.value)
+        assertEquals(1, w.session.reauthentications)
+        assertNull(vm.actionError.value)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-010) C02 reautenticação que falha mostra o aviso e não encerra a sessão (DIV-2140)`() = runTest(main.dispatcher) {
+        val w = World("u-marina")
+        w.session.nextSignIn = SignInOutcome.Failed
+        val vm = MemberViewModel(w.useCases, w.session, w.data)
+        vm.load("m-marina1")
+        advanceUntilIdle()
+        vm.reauthenticate()
+        advanceUntilIdle()
+        assertIs<MfpError.Unknown>(vm.actionError.value)
+        assertEquals(0, w.session.signOuts)
     }
 
     @Test

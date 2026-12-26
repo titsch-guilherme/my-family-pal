@@ -23,6 +23,8 @@ export interface DiaryParams {
   readonly memberId: string;
   readonly member: FamilyMember | undefined;
   readonly self: boolean;
+  /** The address asks for someone who cannot be opened (left the family, for one): what shows is the user's own data. */
+  readonly gone: boolean;
   readonly date: string;
   readonly today: string;
   readonly meal: Meal;
@@ -38,9 +40,11 @@ export function useDiaryParams(): DiaryParams & { readonly contextQuery: ReturnT
   const now = useNow()();
   const today = localDate(now);
   const asked = params.get('member');
-  // Without the member list, or with an old one that does not have `asked`, nobody knows if `asked` can be opened: the screen waits for the list instead of showing, or
-  // changing, the viewer's own data in place of that person's (DIV-2123).
-  const unknown = !!asked && !!read.data && asked !== read.data.memberId && (!read.data.members || (!!read.data.membersStale && !read.data.members.some((m) => m.memberId === asked)));
+  // Only the list just read says that `asked` cannot be opened. Without a list, or with one kept from an earlier read,
+  // who has just joined the family may be missing: the screen waits for the new list instead of showing, or changing,
+  // the viewer's own data in place of that person's (DIV-2123).
+  const missing = !!asked && !!read.data && asked !== read.data.memberId && !read.data.members?.some((m) => m.memberId === asked);
+  const unknown = missing && (!read.data?.members || !!read.data.membersStale || read.isFetching || read.isPaused || read.isError);
   const contextQuery = unknown ? ({ ...read, data: undefined, isPending: true } as unknown as typeof read) : read;
   const context = contextQuery.data;
   const members = context?.members ?? [];
@@ -48,6 +52,7 @@ export function useDiaryParams(): DiaryParams & { readonly contextQuery: ReturnT
   // While the context is being read, whoever the address asks for stays: the back links and the day arrows on screen
   // would otherwise drop them and open the viewer's own data.
   const waiting = !!asked && context === undefined;
+  const gone = !!asked && !allowed && !waiting;
   const memberId = allowed || waiting ? asked : (context?.memberId ?? '');
   const rawDate = params.get('date');
   const date = isDate(rawDate) ? rawDate : today;
@@ -59,6 +64,7 @@ export function useDiaryParams(): DiaryParams & { readonly contextQuery: ReturnT
       memberId,
       member: members.find((m) => m.memberId === memberId),
       self: memberId === context?.memberId,
+      gone,
       date,
       today,
       meal,
