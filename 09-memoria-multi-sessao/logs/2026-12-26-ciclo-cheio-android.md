@@ -9,4 +9,4 @@ atualizado: 2026-12-26
 
 - Achado 5 da revisão do PR 810: com 28 dias, pôr um treino que já existe ou uma folga dava "Verifique a conexão".
 - "Usar um treino que já existe" e "Adicionar folga" só aparecem quando cabem. No plano semanal, "Adicionar folga" saiu, como no web, porque não fazia nada.
-- Falta o web com o ciclo cheio e conferir o iPhone.
+- O iPhone e o web são corrigidos em branches próprias (ver a DIV-2176).
