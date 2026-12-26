@@ -5,6 +5,7 @@ import { parseRuntimeConfig } from '@mfp/web-config';
 import type { ModuleId } from '@mfp/web-navigation';
 import type { FeatureModule } from '@mfp/web-navigation/react';
 import { createWebRuntime } from '@mfp/web-runtime';
+import { forgetFamilyStorage, termsRefused } from '@mfp/web-runtime/device-storage';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Navigate, useLocation, useParams } from 'react-router';
@@ -14,7 +15,10 @@ import { AppRoutes } from '../src/app/App.tsx';
 import { RemoteRegistryProvider } from '../src/remotes/remote-context.tsx';
 import { createRemoteRegistry, type RemoteLoader } from '../src/remotes/remote-registry.ts';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  sessionStorage.clear();
+});
 // Scenarios below are written against pt-BR; the en-US block at the end covers the primary language.
 beforeEach(() => {
   document.documentElement.lang = 'pt-BR';
@@ -137,6 +141,22 @@ describe('shell', () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(screen.getByRole('button', { name: 'Sair' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Continuar com Google' })).toBeNull();
+  });
+
+  it('[RF-IDF-AUTH-011] C02 com o Cognito, que recarrega a página ao sair, o app aberto de novo leva à tela da recusa', async () => {
+    // What refusing leaves in the tab; signing out also erases the family's data.
+    termsRefused.mark();
+    forgetFamilyStorage();
+    await renderShell('/', { anonymous: true });
+    expect(await screen.findByRole('button', { name: 'Sair' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Continuar com Google' })).toBeNull();
+  });
+
+  it('[RF-IDF-AUTH-011] C02 um login novo apaga a marca da recusa', async () => {
+    termsRefused.mark();
+    await renderShell('/');
+    expect(await screen.findByRole('heading', { name: 'Hoje' })).toBeTruthy();
+    expect(termsRefused.marked()).toBe(false);
   });
 
   it('[RF-IDF-AUTH-009] C03 Mesma regra de destino: o login com Google no web-app passa pelo destino de entrada (RF-IDF-AUTH-005)', async () => {

@@ -5,6 +5,7 @@ import { Banner, BrandLogo, Button, EntryScreen, ListItem, ListItemIcon, Progres
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { legalHref, routes, uiLocale } from '@mfp/web-navigation';
 import { retryThrottled } from '@mfp/web-networking';
+import { termsRefused } from '@mfp/web-runtime/device-storage';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
@@ -29,8 +30,14 @@ export function TermsPage() {
   const [refusing, setRefusing] = useState(false);
   // The router commits the new entry in a transition: signing out before it lands would send the person to the login.
   useEffect(() => {
-    if (refusing && signedOutHere) void session.signOut();
+    if (!refusing || !signedOutHere) return;
+    termsRefused.mark();
+    void session.signOut();
   }, [refusing, signedOutHere, session]);
+  // Opened again after the logout: said once. The page that signs out keeps the mark, because it is about to leave.
+  useEffect(() => {
+    if (refused && !refusing) termsRefused.clear();
+  }, [refused, refusing]);
   const name = firstName(current?.user.name ?? '');
   // Signed out, there is no account to read: "Conta não criada" is on the screen.
   const context = useQuery({ queryKey: ['account', 'context'], queryFn: ({ signal }) => useCases.myContext({ signal }), retry: retryThrottled, enabled: !!current });
