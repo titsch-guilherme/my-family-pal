@@ -140,6 +140,8 @@ const wireExercises = (s: ActiveSession) =>
     supersetGroup: e.supersetGroup ?? null,
     ...(e.note ? { note: e.note } : {}),
     ...(e.skipped ? { skipped: true } : {}),
+    // What the service cannot tell from the order when a swap is next to an addition (DIV-166).
+    ...(e.swappedFrom?.exerciseId ? { replacesExerciseId: e.swappedFrom.exerciseId } : e.added ? { replacesExerciseId: null } : {}),
   }));
 
 const isStale = (e: unknown): boolean =>

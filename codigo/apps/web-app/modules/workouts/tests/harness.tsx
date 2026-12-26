@@ -7,6 +7,7 @@ import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
 import { act, configure, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useNavigate } from 'react-router';
+import { forgetNewExerciseDraft } from '../src/adapters/inbound/ui/new-exercise-draft.ts';
 import { forgetNewWorkoutDraft } from '../src/adapters/inbound/ui/PlanPages.tsx';
 import { WorkoutsDependenciesProvider } from '../src/di/workouts-dependencies.tsx';
 import { createFakeWorkouts, type FakeWorkouts } from '../src/di/local-adapters.local.ts';
@@ -29,10 +30,13 @@ export const goBack = (): void => act(() => void navigate?.(-1));
 
 export async function renderWorkouts(
   path: string,
-  options: { readonly variant?: string | null; readonly fake?: FakeWorkouts; readonly protoStates?: boolean; readonly edit?: (fake: FakeWorkouts) => void } = {},
+  options: { readonly variant?: string | null; readonly fake?: FakeWorkouts; readonly protoStates?: boolean; readonly keepDrafts?: boolean; readonly edit?: (fake: FakeWorkouts) => void } = {},
 ): Promise<FakeWorkouts> {
   forgetEndedSessions();
-  forgetNewWorkoutDraft();
+  if (!options.keepDrafts) {
+    forgetNewWorkoutDraft();
+    forgetNewExerciseDraft();
+  }
   const fake = options.fake ?? createFakeWorkouts(options.variant ?? new URL(path, 'http://x').searchParams.get('state'));
   options.edit?.(fake);
   const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} });
