@@ -125,7 +125,8 @@ enum Captura {
     private static func campos(_ v: UIView) -> [UITextField] { (v as? UITextField).map { [$0] } ?? v.subviews.flatMap(campos) }
 
     private static func rolar(_ raiz: UIView, ate escolhe: (UITextField) -> Bool) throws {
-        let campo = try #require(campos(raiz).first(where: escolhe))
+        let achado = campos(raiz).first(where: escolhe)
+        let campo = try #require(achado)
         var pai = campo.superview
         while let v = pai, !(v is UIScrollView) { pai = v.superview }
         let rolagem = try #require(pai as? UIScrollView)
