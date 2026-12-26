@@ -21,8 +21,8 @@ interface Pair {
 }
 
 /**
- * Exercise of the workout behind each exercise of the session. The session does not say what was swapped, so it follows
- * from the order: between two exercises that are in both, the missing ones were swapped by the new ones (DEC-566, the
+ * Exercise of the workout behind each exercise of the session: `replacesExerciseId` says it (DIV-166); without it, it
+ * follows from the order: between two exercises that are in both, the missing ones were swapped by the new ones (DEC-566, the
  * same reading of `keptBySkipped` in the command side).
  */
 const pairsOf = (session: Session, workout: Workout): { pairs: Pair[]; removed: boolean } => {
@@ -31,13 +31,14 @@ const pairsOf = (session: Session, workout: Workout): { pairs: Pair[]; removed: 
   const fresh = new Map<WorkoutExercise | null, SessionExercise[]>([[null, []]]);
   let anchor: WorkoutExercise | null = null;
   for (const e of session.exercises) {
-    const same = [...missing].find((w) => w.exerciseId === e.exerciseId);
+    const said = e.replacesExerciseId;
+    const same = [...missing].find((w) => w.exerciseId === (said === undefined ? e.exerciseId : said));
     if (same) {
       missing.delete(same);
       own.set(e, same);
       fresh.set(same, []);
       anchor = same;
-    } else fresh.get(anchor)!.push(e);
+    } else if (said !== null) fresh.get(anchor)!.push(e);
   }
   for (const [from, added] of fresh) {
     const gap: WorkoutExercise[] = [];

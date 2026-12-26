@@ -238,6 +238,18 @@ describe('RF-SAU-EXERCICIO-006 Recordes pessoais', () => {
     expect(byKind.max_session_volume).toMatchObject({ value: 1080, sessionId: 'M3' });
   });
 
+  it('[RF-SAU-EXERCICIO-006] C02 Lista de recordes: a marca da primeira sessão que ninguém passou (DIV-220)', async () => {
+    const h = await makeHarness();
+    await h.save(
+      session('M1', 'marina', '2026-12-01T10:00:00.000Z', [sessionExercise('back-squat', sets('2026-12-01T10:00:00.000Z', [60, 12]))]),
+      session('M2', 'marina', '2026-12-08T10:00:00.000Z', [sessionExercise('back-squat', sets('2026-12-08T10:00:00.000Z', [62.5, 12]))]),
+    );
+    const { items } = await h.ok<{ items: Array<{ kind: string; value: number; sessionId: string }> }>(PEOPLE.marina, 'ListPersonalRecords', { memberId: 'marina', exerciseId: 'back-squat' });
+    const byKind = Object.fromEntries(items.map((r) => [r.kind, r]));
+    expect(byKind.max_reps).toMatchObject({ value: 12, sessionId: 'M1' });
+    expect(byKind.max_load).toMatchObject({ value: 62.5, sessionId: 'M2' });
+  });
+
   it('[RF-SAU-EXERCICIO-006] C03 Primeira vez não é recorde', async () => {
     const h = await makeHarness();
     await h.save(session('M1', 'marina', '2026-12-01T10:00:00.000Z', [sessionExercise('back-squat', sets('2026-12-01T10:00:00.000Z', [100, 5]))]));
