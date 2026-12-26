@@ -66,7 +66,7 @@ struct HealthEmptyState<Actions: View>: View {
     }
     var body: some View {
         VStack(spacing: MfpSpace.s3) {
-            MfpStrokeIcon(glyph, size: 40).foregroundStyle(MfpColor.moduleSaudeFg)
+            MfpStrokeIcon(glyph, size: 40, lineWidth: 40 / 12).foregroundStyle(MfpColor.moduleSaudeFg)
                 .frame(width: 96, height: 96).background(MfpColor.moduleSaudeBg, in: .circle)
             MfpParagraph(title, .serif, size: 20, style: .title3, lineHeight: 1.25, alignment: .center)
                 .padding(.top, MfpSpace.s2)
