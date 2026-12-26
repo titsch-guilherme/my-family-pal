@@ -58,5 +58,6 @@ class RfAliCompras002Test : MenuScreenTest() {
         assertEquals("2 caixinhas", measure(1.2, "caixinha"))
         // An abbreviation stays as written (DIV-2035).
         assertEquals("2 un", measure(2.0, "un"))
+        assertEquals("2 ovos", measure(2.0, "ovo"))
     }
 }

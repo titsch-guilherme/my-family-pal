@@ -28,7 +28,7 @@ internal object MeasurePlural {
             low == "goose" -> english(name)
             low == "pão" -> name.dropLast(2) + "ães"
             low.endsWith("ão") && low != "grão" && low != "mão" -> name.dropLast(2) + "ões"
-            low.endsWith("r") || esInBoth.matches(name) -> "${name}es"
+            low.endsWith("r") || low.endsWith("z") || esInBoth.matches(name) -> "${name}es"
             else -> "${name}s"
         }
     }
@@ -49,11 +49,15 @@ internal object MeasurePlural {
 
     /**
      * Whether a free name, made up by the family or from the base catalog, is a whole word whose plural is safe to write:
-     * "3 escumadeiras" (RF-ALI-DIARIO-006 C05), "2 sandwiches". An abbreviation ("un", "tbsp") or a phrase ("pote da vó")
-     * stays as written, and so does, in Portuguese, a word that does not end in a vowel: most are English ("2 roll").
+     * "3 escumadeiras" (RF-ALI-DIARIO-006 C05), "2 ovos", "2 jars". An abbreviation ("un", "cda", "tbsp") or a phrase ("pote
+     * da vó") stays as written, and so does, in Portuguese, a word that does not end in a vowel: most are English ("2 roll").
+     * A name of three letters is a word when it reads as one: a vowel in the first two letters in Portuguese, any in English.
      */
     fun applies(name: String, pt: Boolean): Boolean {
         val low = name.lowercase()
-        return if (pt) Regex("\\p{L}{3,}[aeiouáéíóúâêôã]|pão|mão|colher").matches(low) else Regex("[a-z]{4,}").matches(low) && low.any { it in "aeiou" }
+        return if (pt) portugueseWord.matches(low) else Regex("[a-z]{3,}").matches(low) && low.any { it in "aeiou" }
     }
+
+    private const val VOWEL = "[aeiouáéíóúâêôã]"
+    private val portugueseWord = Regex("\\p{L}{3,}$VOWEL|(\\p{L}$VOWEL|$VOWEL\\p{L})$VOWEL|pé|pá|noz|colher")
 }

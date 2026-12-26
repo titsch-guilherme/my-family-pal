@@ -15,6 +15,7 @@ class MeasurePluralTest {
         true,
         "escumadeira" to "escumadeiras", "caixinha" to "caixinhas", "sachê" to "sachês", "bisnagão" to "bisnagões", "porção" to "porções",
         "grão" to "grãos", "mão" to "mãos", "pão" to "pães", "colher" to "colheres",
+        "ovo" to "ovos", "uva" to "uvas", "pé" to "pés", "noz" to "nozes", "cda" to "cda", "lt" to "lt", "kg" to "kg", "jar" to "jar", "pie" to "pies",
         "un" to "un", "pct" to "pct", "pote da vó" to "pote da vó", "barril" to "barril",
         "roll" to "roll", "container" to "container", "cracker" to "cracker", "tbsp" to "tbsp", "cookie" to "cookies", "potato" to "potatoes", "jumbo" to "jumbo",
     )
@@ -25,6 +26,7 @@ class MeasurePluralTest {
         "sandwich" to "sandwiches", "pouch" to "pouches", "dash" to "dashes", "patty" to "patties", "kidney" to "kidneys",
         "leaf" to "leaves", "loaf" to "loaves", "half" to "halves", "goose" to "geese", "tomato" to "tomatoes", "roll" to "rolls",
         "goldfish" to "goldfish", "shrimp" to "shrimp", "each" to "each", "chips" to "chips", "tbsp" to "tbsp", "un" to "un",
+        "jar" to "jars", "bar" to "bars", "can" to "cans", "pie" to "pies", "box" to "boxes", "egg" to "eggs", "tsp" to "tsp", "oz" to "oz",
     )
 
     @Test
