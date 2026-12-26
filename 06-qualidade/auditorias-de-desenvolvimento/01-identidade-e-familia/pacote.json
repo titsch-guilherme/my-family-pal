@@ -20,7 +20,7 @@
     "TELA:LoginComSenha": "5b0af13c7987fa19",
     "TELA:MembroPendente": "3cb4674d6ec93e78",
     "TELA:PerfilAdulto": "5f1c77950dd9f3fb",
-    "TELA:Preferencias": "418663da94a411b4",
+    "TELA:Preferencias": "aba89e33aac1370d",
     "TELA:SobreApp": "7309cbfb41878db8",
     "TELA:Termos": "d2379822873cecfa",
     "TELA:TrocarSenha": "9e3cb2a8bf8cd659",
@@ -554,6 +554,15 @@
       "sha": "9ff8eae78e",
       "de": "9b3b96825d457ab2",
       "para": "a0a3af6f5369e27d"
+    },
+    {
+      "item": "TELA:Preferencias",
+      "classe": "decisao",
+      "ref": "DEC-1021",
+      "em": "2026-12-26T03:18:13",
+      "sha": "a7fc5fe9c7",
+      "de": "418663da94a411b4",
+      "para": "aba89e33aac1370d"
     },
     {
       "item": "TEXTO:common.nameInvalid",
