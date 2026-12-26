@@ -28,6 +28,8 @@ class RfAliAlimento010Test : FoodsScreenTest() {
         s.click("Medida")
         s.clickLast("colher de sopa (15 mL)", substring = true)
         s.type("Quanto?", "2")
+        // The line reads the measure in the language of the app, in the plural (DIV-2033).
+        s.exists("2 colheres de sopa · 30 mL", substring = true)
         s.clickLast("Registrar")
         val entry = s.logged().last()
         assertEquals("tablespoon", entry.measureName)

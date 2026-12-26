@@ -48,4 +48,19 @@ class Div215PorcaoTest {
         // A name the family made up stays as written.
         assertEquals("pote da vó", DiaryFormat.measureLabel(r, "pote da vó", 2.0))
     }
+
+    @Test @Config(qualifiers = "pt-rBR")
+    fun `(RF-ALI-ALIMENTO-010) DIV-2033 a onca fluida vai para o plural`() {
+        val r = res("pt-BR")
+        assertEquals("onça fluida", DiaryFormat.measureLabel(r, "fluid-ounce", 1.5))
+        assertEquals("onças fluidas", DiaryFormat.measureLabel(r, "fluid-ounce", 2.0))
+        assertEquals("grandes", DiaryFormat.measureLabel(r, "large", 2.0))
+    }
+
+    @Test @Config(qualifiers = "en-rUS")
+    fun `(RF-ALI-ALIMENTO-010) DIV-2033 fluid ounces and sizes in en-US`() {
+        val r = res("en-US")
+        assertEquals("fluid ounces", DiaryFormat.measureLabel(r, "fluid-ounce", 2.0))
+        assertEquals("large", DiaryFormat.measureLabel(r, "large", 2.0))
+    }
 }

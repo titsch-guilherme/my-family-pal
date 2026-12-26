@@ -77,8 +77,12 @@ internal object DiaryFormat {
     private fun plural(name: String): String = when {
         // "colher de sopa" → "colheres de sopa" (prototype AdicionarAlimento: "3 colheres de sopa · 30 g").
         name.contains(" de ") && pt() -> plural(name.substringBefore(' ')) + " " + name.substringAfter(' ')
+        // The fluid ounce is the compound measure of the catalog without "de": "2 onças fluidas", "2 fluid ounces" (DIV-2033).
+        name.endsWith(" fluida") -> plural(name.substringBefore(' ')) + " fluidas"
+        name.endsWith(" ounce") -> "${name}s"
         name.contains(' ') -> name
-        !pt() -> if (name.endsWith("s")) name else "${name}s"
+        // A size is an adjective in English: "2 large", as in the shopping list.
+        !pt() -> if (name.endsWith("s") || name in setOf("small", "medium", "large", "custom")) name else "${name}s"
         name.endsWith("ão") -> name.removeSuffix("ão") + "ões"
         name.endsWith("s") -> name
         name.endsWith("r") || name.endsWith("z") -> "${name}es"
