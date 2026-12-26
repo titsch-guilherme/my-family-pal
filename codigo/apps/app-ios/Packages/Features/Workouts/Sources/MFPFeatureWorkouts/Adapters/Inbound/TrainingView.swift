@@ -612,6 +612,7 @@ public struct TrainingView: View {
                 let icon = MfpStrokeIcon(HealthGlyph.handle, size: 20)
                     .foregroundStyle(lifted ? MfpColor.actionPrimaryBg : MfpColor.textDisabled)
                     .frame(width: 28, height: 44).contentShape(Rectangle())
+                    .padding(.horizontal, -4)  // .tp-ex__item: a 20 pt column; the touch area keeps the 28
                 if let drag {
                     icon.dragHandle(order, index: drag.0, count: drag.1, onMove: drag.2)
                         .accessibilityHidden(true)
