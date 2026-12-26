@@ -56,22 +56,22 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Editar | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E17 | passou |
-| C01 Editar | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio004Test.kt` | Local (JVM, Gradle) | E16 | passou |
+| C01 Editar | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio004Test.kt` | Local (JVM, Gradle) | E18 | passou |
 | C01 Editar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-004.test.tsx` | Local (Vitest) | E15 | passou |
 | C02 Excluir em uso | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E17 | passou |
-| C02 Excluir em uso | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio004Test.kt` | Local (JVM, Gradle) | E16 | passou |
+| C02 Excluir em uso | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio004Test.kt` | Local (JVM, Gradle) | E18 | passou |
 | C02 Excluir em uso | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-004.test.tsx` | Local (Vitest) | E15 | passou |
 | C03 Exercício base não é editável | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E17 | passou |
-| C03 Exercício base não é editável | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio004Test.kt` | Local (JVM, Gradle) | E16 | passou |
+| C03 Exercício base não é editável | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/RfSauExercicio004Test.kt` | Local (JVM, Gradle) | E18 | passou |
 | C03 Exercício base não é editável | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-exercicio-004.test.tsx` | Local (Vitest) | E15 | passou |
 | C01 Editar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio004Tests.swift` | Local (swift test, macOS) | E14 | passou |
 | C02 Excluir em uso | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio004Tests.swift` | Local (swift test, macOS) | E14 | passou |
 | C03 Exercício base não é editável | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExercicio004Tests.swift` | Local (swift test, macOS) | E14 | passou |
-| C01 Editar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E16 | passou |
-| C02 Excluir em uso | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E16 | passou |
-| C03 Exercício base não é editável | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E16 | passou |
+| C01 Editar | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E18 | passou |
+| C02 Excluir em uso | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E18 | passou |
+| C03 Exercício base não é editável | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/ExerciseScreenTest.kt` | Local (JVM, Gradle) | E18 | passou |
 | C04 Excluir o único exercício de um treino | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-exercicios.test.ts` | Local (Vitest) | E17 | passou |
-| C04 Excluir o único exercício de um treino | and | mockado | N/A — cenário novo da r40, o app ainda não usa o texto (DIV-2159); pendente | — | — | pendente |
+| C04 Excluir o único exercício de um treino | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/NotDoneScreenTest.kt` | Local (JVM, Gradle) | E18 | passou |
 | C04 Excluir o único exercício de um treino | ios | mockado | N/A — cenário novo da r40, o app ainda não usa o texto (DIV-2159); pendente | — | — | pendente |
 | C04 Excluir o único exercício de um treino | web | mockado | N/A — cenário novo da r40, o app ainda não usa o texto (DIV-2159); pendente | — | — | pendente |
 
@@ -98,6 +98,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E15 | 2026-12-25 | `325a22391` | Local (Vitest e captura do web, nuvem) | passou | PR titsch-guilherme/my-family-pal#774; sem a contagem de treinos, "Excluir" avisa do erro em vez de dizer que o exercício não está em nenhum treino (DIV-2018): workouts 409, ui-web 135, teclado 16 |
 | E16 | 2026-12-25 | `347e081e3` | Local Linux (nuvem): JVM, Gradle, com capturas Roborazzi | passou | PR titsch-guilherme/my-family-pal#776; sem a contagem de treinos, "Excluir" avisa do erro em vez de dizer que o exercício não está em nenhum treino (DIV-2019): treinos, metas e design system 821 |
 | E17 | 2026-12-26 | `66b043a24` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#868; o serviço recusa excluir o único exercício de um treino (C04, rodada r40): command-side 324 |
+| E18 | 2026-12-26 | `8b537d1c1` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | PR titsch-guilherme/my-family-pal#874; o app diz que o exercício é o único de um treino (C04, rodada r40): suíte do 03, 1120 |
 
 ## 3. RNF verificados junto
 
