@@ -156,16 +156,22 @@ public struct SessionView: View {
         .accessibilityValue(text)
     }
 
-    private func progress(_ s: WorkoutSession) -> some View {
+    /// Um segmento por exercício da sessão; `page` é o exercício na tela, ou nil no resumo.
+    static func steps(_ s: WorkoutSession, page: Int?) -> [(MfpStepProgress.Step, String)] {
         let total = s.exercises.count
-        let steps: [(MfpStepProgress.Step, String)] = s.exercises.enumerated().map { i, e in
+        return s.exercises.enumerated().map { i, e in
             let name = e.exercise.name(Fmt.language)
-            if i == s.currentIndex { return (.current, T.sessionStepItemCurrent(i + 1, total, name)) }
+            if i == page { return (.current, T.sessionStepItemCurrent(i + 1, total, name)) }
             if e.skipped { return (.skipped, T.sessionStepItemSkipped(i + 1, total, name)) }
             if e.isComplete { return (.done, T.sessionStepItemDone(i + 1, total, name)) }
             if e.isPartial { return (.partial, "\(T.sessionStepItem(i + 1, total, name)) (\(T.sessionStepPartial(e.doneCount, e.sets.count)))") }
             return (.pending, T.sessionStepItem(i + 1, total, name))
         }
+    }
+
+    private func progress(_ s: WorkoutSession) -> some View {
+        let total = s.exercises.count
+        let steps = Self.steps(s, page: s.currentIndex)
         var label = T.sessionStep(s.currentIndex + 1, total)
         if s.currentIndex == 0, let e = s.current { label = T.healthJoinDot(label, e.exercise.name(Fmt.language)) }
         if let skipped = s.exercises.prefix(s.currentIndex).last(where: \.skipped) {
@@ -187,11 +193,14 @@ public struct SessionView: View {
         VStack(alignment: .leading, spacing: 0) {
             if let e = s.current {
                 let group = SessionRules.group(of: s.currentIndex, in: s)
-                if group.count > 1, let pos = group.firstIndex(of: s.currentIndex) {
-                    let next = s.exercises[group[(pos + 1) % group.count]].exercise.name(Fmt.language)
+                // Com todas as séries do grupo feitas, não há mais o que alternar.
+                if group.count > 1, let pos = group.firstIndex(of: s.currentIndex), group.contains(where: { !s.exercises[$0].isComplete }) {
+                    // No último do grupo, o anterior vem primeiro: o descanso começa sempre depois do último.
+                    let names = group.map { s.exercises[$0].exercise.name(Fmt.language) }
+                    let before = names[min(pos, names.count - 2)]
                     let rest = group.map { s.exercises[$0].restSeconds }.reduce(0, +)
-                    Text(Self.boldFirst(T.sessionSupersetBanner(pos + 1, group.count, e.exercise.name(Fmt.language), next, Fmt.clock(rest)),
-                                        e.exercise.name(Fmt.language)))
+                    Text(Self.boldFirst(T.sessionSupersetBanner(pos + 1, group.count, before, names[names.count - 1], Fmt.clock(rest)),
+                                        before))
                         .font(MfpFont.sans(13, .footnote, .medium)).foregroundStyle(MfpColor.textPrimary)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.vertical, 10).padding(.horizontal, 12)
@@ -382,7 +391,6 @@ public struct SessionView: View {
     }
 
     @ViewBuilder private func bottom(_ s: WorkoutSession, regular: Bool) -> some View {
-        let resting = s.rest.map { $0.remaining(at: model.now) > 0 } ?? false
         VStack(spacing: 0) {
             if let r = s.rest, let e = s.current, let i = e.currentSetIndex {
                 let target = setTarget(e.sets[i].value, e)
@@ -404,15 +412,16 @@ public struct SessionView: View {
             HStack(spacing: 10) {
                 if regular { Spacer(minLength: 0) }
                 Button { if s.current != nil { Task { await model.openSwap() } } } label: { MfpStrokeIcon(HealthGlyph.swap) }
-                    .buttonStyle(.mfpIcon(.outline))
+                    .buttonStyle(.mfpIcon(.outline, large: true))
                     .frame(width: 56, height: 56)
                     .accessibilityLabel(T.exercisesSwapTitle)
                 Group {
-                    if resting {
-                        MfpButton(T.sessionSkipRest, variant: .secondary, large: true) { model.skipRest() }
-                    } else if s.current == nil {
-                        MfpButton(T.workoutsAddExercise, large: true) { onLibrary(.addToSession) }
-                    } else {
+                    switch model.mainAction {
+                    case .skipRest: MfpButton(T.sessionSkipRest, variant: .secondary, large: true) { model.skipRest() }
+                    case .addExercise: MfpButton(T.workoutsAddExercise, large: true) { onLibrary(.addToSession) }
+                    case .finish: MfpButton(T.sessionFinish, large: true) { model.finish() }
+                    case .nextExercise: MfpButton(T.sessionNextExercise, large: true) { model.goToPending() }
+                    case .logSet:
                         MfpButton(T.sessionLogSet, large: true) {
                             if s.current?.exercise.logType.hasDuration == true {
                                 model.logCurrentSet()

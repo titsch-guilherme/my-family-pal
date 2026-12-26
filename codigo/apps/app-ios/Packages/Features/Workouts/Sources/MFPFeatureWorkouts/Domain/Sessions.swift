@@ -471,7 +471,8 @@ public enum SessionRules {
 
 /// Resumo do treino concluído (RN-SAU-EXECUCAO-007/-008).
 public struct SessionSummary: Sendable, Equatable {
-    public struct Row: Sendable, Equatable { public let set: SessionSet; public let oneRepMax: Double? }
+    /// `index`: lugar da série no exercício, que não é o da lista quando uma série do meio ficou por fazer.
+    public struct Row: Sendable, Equatable { public let index: Int; public let set: SessionSet; public let oneRepMax: Double? }
     public struct ExerciseRow: Sendable, Equatable { public let exercise: SessionExercise; public let rows: [Row] }
     public let durationMinutes: Int
     public let volumeKg: Double
@@ -492,8 +493,8 @@ public struct SessionSummary: Sendable, Equatable {
         primary = p
         secondary = Set(worked.flatMap(\.exercise.secondary)).subtracting(p)
         exercises = worked.map { ex in
-            ExerciseRow(exercise: ex, rows: ex.sets.filter(\.done).map {
-                Row(set: $0, oneRepMax: ex.exercise.logType.hasLoad ? OneRepMax.estimate(loadKg: $0.value.loadKg, reps: $0.value.reps) : nil)
+            ExerciseRow(exercise: ex, rows: ex.sets.enumerated().filter(\.element.done).map { i, set in
+                Row(index: i, set: set, oneRepMax: ex.exercise.logType.hasLoad ? OneRepMax.estimate(loadKg: set.value.loadKg, reps: set.value.reps) : nil)
             })
         }
     }
