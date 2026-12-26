@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "07-inicio",
+  "rodada": "2026-12-26-r13",
+  "gerado_em": "2026-12-26T14:40:48",
+  "exportado_em": "2026-12-26T14:46:06Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado por mensagem na thread 'Preparar a rodada das duas decisões recusadas' em 2026-12-26 14:46 UTC ('aprovado').",
+  "itens": {
+    "CAP:atalhos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "45d8ec9674c5ed75",
+      "tipo": "CAP",
+      "id": "CAP-INI-ATALHO",
+      "titulo": "atalhos"
+    }
+  }
+}

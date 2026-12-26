@@ -82,6 +82,14 @@ object AppModule {
             com.myfamilypal.feature.workouts.adapters.outbound.session.AndroidRestAlerts.ongoing.value = null
         }
 
+    /** The Home shows the workout open on this device, which only the workout module knows (RN-INI-PAINEL-005, ADR-0038). */
+    @Provides
+    fun provideDeviceWorkout(
+        sessions: com.myfamilypal.feature.workouts.domain.ActiveSessionProbe,
+    ): com.myfamilypal.feature.home.domain.DeviceWorkout = com.myfamilypal.feature.home.domain.DeviceWorkout { memberId ->
+        sessions.active(memberId)?.let { com.myfamilypal.feature.home.domain.OpenWorkout(it.sessionId, it.workoutId) }
+    }
+
     /** Finished workouts saved offline go when the app comes back or the network returns (cr01 SAU-003). */
     @Provides
     @Singleton

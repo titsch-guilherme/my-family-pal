@@ -38,7 +38,9 @@ onFlowComplete:
 - extendedWaitUntil:
     visible: "Saúde"
     timeout: 30000
-- tapOn: "Saúde"
+- tapOn:
+    text: "Saúde"
+    index: -1
 - extendedWaitUntil:
     visible: "Nenhum treino ainda"
     timeout: 30000
@@ -154,7 +156,9 @@ onFlowComplete:
 - runFlow: ../../subflows/voltar-para-familia.yaml
 
 # No mesmo treino, os novos entram com os padrões, a corrida com 1 × 20:00 (C08), e os que já estavam não mudam (C01).
-- tapOn: "Saúde"
+- tapOn:
+    text: "Saúde"
+    index: -1
 - extendedWaitUntil:
     visible: ".*2 exercícios.*"
     timeout: 30000
@@ -278,7 +282,9 @@ onFlowComplete:
     notVisible: "Repetições"
     timeout: 20000
 - runFlow: ../../subflows/voltar-para-familia.yaml
-- tapOn: "Saúde"
+- tapOn:
+    text: "Saúde"
+    index: -1
 - extendedWaitUntil:
     visible: "Theo"
     timeout: 30000
