@@ -25,6 +25,8 @@ class HealthWorld(val store: FakeHealthStore = FakeHealthStore.prototype()) {
     var createUnavailable = false
     /** Nothing can be read, as when the gateway refuses the reads (429). */
     var readsFail = false
+    /** Workouts cannot be deleted, as without a connection. */
+    var deleteUnavailable = false
     /** The service saves the workout or the plan, but its answer never arrives. */
     var answersLost = false
     private fun <T> MfpResult<T>.orLost(): MfpResult<T> = if (answersLost) MfpResult.Failure(MfpError.Network()) else this
@@ -45,6 +47,8 @@ class HealthWorld(val store: FakeHealthStore = FakeHealthStore.prototype()) {
             override suspend fun get(workoutId: String): MfpResult<Workout> =
                 if (readsFail) MfpResult.Failure(MfpError.Network()) else store.workoutRepository.get(workoutId)
             override suspend fun save(workout: Workout): MfpResult<Workout> = store.workoutRepository.save(workout).orLost()
+            override suspend fun delete(workoutId: String): MfpResult<Unit> =
+                if (deleteUnavailable) MfpResult.Failure(MfpError.Network()) else store.workoutRepository.delete(workoutId)
             override suspend fun savePlan(plan: WorkoutPlan): MfpResult<WorkoutPlan> = store.workoutRepository.savePlan(plan).orLost()
         },
         store.exercises, members, store.sessionProbe, store.clock,

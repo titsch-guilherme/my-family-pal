@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.workouts
 
+import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.testing.MainDispatcherRule
 import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseDetailViewModel
@@ -13,6 +14,8 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertIs
+import kotlin.test.assertNotEquals
 
 /** DIV-2099: the service did it but the answer was lost, so the member touches again: nothing is added twice. */
 class LostAnswerTest {
@@ -133,6 +136,38 @@ class LostAnswerTest {
         vm.addRest()
         advanceUntilIdle()
         assertEquals(before + null, world.store.plans.getValue(theo).cycle)
+    }
+
+    private suspend fun firstOfPlan() = world.workouts.create(GUILHERME, "Treino A", listOf("plank", "push-up"), planName = "Meu plano")
+    private fun made() = world.store.workouts.values.filter { it.name == "Treino A" }
+
+    /** The plan was not saved, and the workout could not be taken away. */
+    private suspend fun leaveOneBehind() {
+        world.store.archive(GUILHERME)
+        world.answersLost = true
+        world.deleteUnavailable = true
+        assertIs<MfpResult.Failure>(firstOfPlan())
+        world.answersLost = false
+        world.deleteUnavailable = false
+        assertEquals(1, made().size)
+    }
+
+    @Test
+    fun `DIV-2170 o primeiro treino de um plano novo que ficou sem o plano e usado na tentativa seguinte`() = runTest(main.dispatcher) {
+        leaveOneBehind()
+        assertIs<MfpResult.Success<*>>(firstOfPlan())
+        assertEquals(listOf(made().single().id), cycle())
+        assertEquals("Meu plano", world.store.plans.getValue(GUILHERME).name)
+    }
+
+    @Test
+    fun `DIV-2170 se o treino que ficou foi excluido, a tentativa seguinte cria outro`() = runTest(main.dispatcher) {
+        leaveOneBehind()
+        val left = made().single().id
+        world.workouts.delete(left)
+        assertIs<MfpResult.Success<*>>(firstOfPlan())
+        assertNotEquals(left, made().single().id)
+        assertEquals(listOf(made().single().id), cycle())
     }
 
     private fun kotlinx.coroutines.test.TestScope.plan() = WorkoutsPlanViewModel(world.workouts, world.exercises).also {

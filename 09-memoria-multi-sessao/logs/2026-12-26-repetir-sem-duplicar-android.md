@@ -11,3 +11,4 @@ atualizado: 2026-12-26
 - `CreationKeys` (`core/networking`) guarda a chave do pedido sem resposta. O mesmo comando com o mesmo corpo vai de novo com ela, até ter resposta ou até um comando que possa desfazer ou mudar o que foi criado (excluir ou editar, por exemplo). Vale para treino, exercício da família, cópia, plano novo, objetivo, registro e avaliação corporal.
 - Acrescentar exercícios a um treino ou um dia ao plano regrava a lista inteira, e a chave não resolve. O app confere antes se a tentativa anterior já entrou.
 - Continua aberto: criar com outro corpo depois de uma resposta perdida (a pessoa mudou o nome, por exemplo) cria outro item.
+- Primeiro treino de um plano novo (DIV-2170): se o plano falha e o treino não pode ser desfeito, a tentativa seguinte usa o treino que ficou, em vez de criar outro.

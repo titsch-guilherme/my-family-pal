@@ -284,22 +284,39 @@ class WorkoutUseCases(
      * [planName] it is the first workout of a new plan: a cycle of one day, or the week with that day (RF-SAU-TREINO-010).
      */
     suspend fun create(memberId: String, name: String, exerciseIds: List<String>, placement: PlanPlacement? = null, planName: String? = null): MfpResult<Workout> {
+        val wish = listOf(memberId, name.trim(), exerciseIds, placement, planName)
         val chosen = exerciseIds.map { exercises.get(it).orFail { failure -> return failure } }
         val defaults = workouts.trainingDefaults(memberId).orFail { return it }
         val workout = Workout(ids.newId(), memberId, name.trim(), chosen.map { Workouts.newExercise(ids.newId(), it, defaults) })
         checkSave(workout)?.let { return it }
-        val saved = workouts.create(workout, placement.takeIf { planName == null }).orFail { return it }
+        val saved = withoutPlan(wish).orFail { return it }
+            ?: workouts.create(workout, placement.takeIf { planName == null }).orFail { return it }
         if (planName != null) {
             val plan = if (placement is PlanPlacement.Weekday) WorkoutPlan(ids.newId(), memberId, planName, PlanModel.Weekly, weekly = mapOf(placement.day to saved.id))
             else WorkoutPlan(ids.newId(), memberId, planName, PlanModel.Cycle, cycle = listOf(saved.id))
             workouts.savePlan(plan).orFail {
-                // Trying again makes the workout again: the one without its plan does not stay behind.
-                workouts.delete(saved.id)
+                // Trying again makes the workout again: the one without its plan does not stay behind. When it cannot be
+                // taken away either, the next attempt uses it (DIV-2170).
+                leftWithoutPlan = if (workouts.delete(saved.id) is MfpResult.Failure) wish to saved else null
                 return it
             }
+            leftWithoutPlan = null
         }
         awaitListed(memberId, saved.id, plan = placement != null || planName != null)
         return MfpResult.Success(saved)
+    }
+
+    /** The first workout of a new plan that stayed without it, with what was asked for (DIV-2170). */
+    @Volatile private var leftWithoutPlan: Pair<List<Any?>, Workout>? = null
+
+    /** The workout a failed attempt at the same [wish] left behind; null when there is none, or it was deleted or changed since. */
+    private suspend fun withoutPlan(wish: List<Any?>): MfpResult<Workout?> {
+        val left = leftWithoutPlan?.takeIf { it.first == wish }?.second ?: return MfpResult.Success(null)
+        val now = when (val r = workouts.get(left.id)) {
+            is MfpResult.Success -> r.value
+            is MfpResult.Failure -> if (r.error is MfpError.NotFound) null else return r
+        }
+        return MfpResult.Success(now?.takeIf { it.name == left.name && it.exercises.map { e -> e.exerciseId } == left.exercises.map { e -> e.exerciseId } })
     }
 
     // -------------------------------------------------------------------------------------------- plans (RF-SAU-TREINO-017/-018)
