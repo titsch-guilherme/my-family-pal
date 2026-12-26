@@ -13,7 +13,9 @@ name: "criar a família da conta nova e abrir Treinos"
 - extendedWaitUntil:
     visible: "Saúde"
     timeout: 30000
-- tapOn: "Saúde"
+- tapOn:
+    text: "Saúde"
+    index: -1
 - extendedWaitUntil:
     visible: "Nenhum treino ainda"
     timeout: 30000
