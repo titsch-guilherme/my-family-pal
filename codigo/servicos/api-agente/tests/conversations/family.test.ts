@@ -330,6 +330,28 @@ describe('preferences by the conversation, with the real services', () => {
     expect((await guilhermeHas(world)).shortcuts).toEqual(['nutrition/recipes', 'health/goals']);
   });
 
+  it('a later call of the same answer undoes the one before it', async () => {
+    const update = (args: Record<string, unknown>) => ({ calls: [['update_my_preferences', args]] as const });
+    const world = await makeWorld(
+      new ScriptedModel(
+        update({ addShortcuts: ['nutrition/recipes', 'health/goals'] }),
+        update({ removeShortcuts: ['nutrition/recipes'] }),
+        say('Certo.'),
+        update({ addShortcuts: ['nutrition/recipes'] }),
+        update({ restoreDefault: ['homeShortcuts'] }),
+        update({ addShortcuts: ['family'] }),
+        say('Certo.'),
+      ),
+    );
+    // The time passes between the calls: the most recent change is the one that stays.
+    const { clock } = world.identity.commands;
+    clock.now = () => (clock.current = new Date(clock.current.getTime() + 1_000));
+    await world.send('põe receitas e objetivos nos atalhos; receitas não', guilherme);
+    expect((await guilhermeHas(world)).shortcuts).toEqual(['health/goals']);
+    await world.send('põe receitas, volta ao padrão e põe só família', guilherme);
+    expect((await guilhermeHas(world)).shortcuts).toEqual(['family']);
+  });
+
   it('nothing to change, the record of the streak and the whole list of the contract are not accepted', async () => {
     const world = await makeWorld(new ScriptedModel());
     expect(await change(world, {})).toEqual([]);

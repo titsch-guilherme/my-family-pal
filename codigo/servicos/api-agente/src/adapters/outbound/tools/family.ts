@@ -107,11 +107,14 @@ type Asked = { readonly units: Partial<UnitChoice>; readonly shortcuts: Readonly
  */
 const askedSoFar = new WeakMap<ToolContext, Asked>();
 
-const withAsked = (context: ToolContext, units: Partial<UnitChoice>, { add = [], remove = [], first = [] }: ShortcutChange): void => {
+/** Of two calls that disagree, the last one is what the person wants: a shortcut added and then taken out stays out. */
+const withAsked = (context: ToolContext, units: Partial<UnitChoice>, { add = [], remove = [], first = [] }: ShortcutChange, restoresShortcuts: boolean): void => {
   const before = askedSoFar.get(context);
+  const shortcuts = restoresShortcuts ? undefined : before?.shortcuts;
+  const without = (ids: readonly ShortcutId[] = [], undone: readonly ShortcutId[]) => ids.filter((id) => !undone.includes(id));
   askedSoFar.set(context, {
     units: { ...before?.units, ...units },
-    shortcuts: { add: [...(before?.shortcuts.add ?? []), ...add], remove: [...(before?.shortcuts.remove ?? []), ...remove], first: [...(before?.shortcuts.first ?? []), ...first] },
+    shortcuts: { add: [...without(shortcuts?.add, remove), ...add], remove: [...without(shortcuts?.remove, add), ...remove], first: [...without(shortcuts?.first, remove), ...first] },
   });
 };
 
@@ -146,7 +149,7 @@ const updatePreferences: DescribeDirect = async (args, context, read) => {
   if ((order && restoresOrder) || (editsShortcuts && restoresShortcuts)) return invalid('Either change it or restore its default, not both.');
   if ((editsShortcuts || restoresShortcuts) && member.role === 'dependent') return invalid('The Home of this person has no shortcuts. Nothing was changed: offer to change the order of the navigation.');
 
-  withAsked(context, units, shortcuts);
+  withAsked(context, units, shortcuts, restoresShortcuts);
   const updatedAt = new Date().toISOString();
   const readsFirst = changesUnits || order !== undefined || editsShortcuts || restoresShortcuts;
   const current = readsFirst ? await read<Preferences>('family', 'GetMyPreferences') : {};
