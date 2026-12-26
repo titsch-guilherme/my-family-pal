@@ -19,7 +19,8 @@ export function CreateFamilyPage() {
   const session = useSessionProvider();
   const navigate = useNavigate();
   const left = leftFamilyName(useQueryClient(), context.data);
-  // Whoever left the family, or was removed from it, always lands here: nothing of it stays in this browser (ADR-0038).
+  // Whoever left the family, or was removed from it, lands here: nothing of it stays in this browser (ADR-0038).
+  // Going straight to another family by an invite is in AcceptInvitePage.
   useEffect(() => {
     if (left) forgetFamilyStorage();
   }, [left]);
