@@ -9,7 +9,7 @@ import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
 import { MEALS, type DiaryEntry, type Meal } from '../../../../domain/diary.ts';
-import type { FoodDetail, Macros, Measure } from '../../../../domain/food.ts';
+import { authorName, type FoodDetail, type Macros, type Measure } from '../../../../domain/food.ts';
 import { UNIVERSAL_MEASURES } from '../../../../domain/reference-names.generated.ts';
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
@@ -64,8 +64,10 @@ export function EditEntryPage() {
       </Screen>
     );
   }
-  const nameOf = (id: string) => (id === context.memberId ? t.diary.youLower : (context.memberNames[id] ?? id));
-  return <EditEntryForm key={entry.entryId} entry={entry} familyId={context.familyId} topBar={topBar} meta={t.diary.entryLoggedBy(mealName(entry.meal), nameOf(entry.recordedBy), timeOf(entry.recordedAt))} back={diaryLink} />;
+  const author = entry.recordedBy === context.memberId ? t.diary.youLower : authorName(context, entry.recordedBy);
+  const time = timeOf(entry.recordedAt);
+  const meta = author ? t.diary.entryLoggedBy(mealName(entry.meal), author, time) : `${mealName(entry.meal)} · ${time}`;
+  return <EditEntryForm key={entry.entryId} entry={entry} familyId={context.familyId} topBar={topBar} meta={meta} back={diaryLink} />;
 }
 
 function EditEntryForm({ entry, familyId, topBar, meta, back }: { readonly entry: DiaryEntry; readonly familyId: string; readonly topBar: React.ReactNode; readonly meta: string; readonly back: string }) {

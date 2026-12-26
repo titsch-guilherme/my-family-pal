@@ -7,8 +7,8 @@ rf: RF-ALI-MACRO-004
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 4fb250aa3c946456
-atualizado: 2026-12-24
+base: e57c98aadbb50192
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-MACRO-004 · app-ios — Alterar meta de macros
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-25-r27 (2026-12-25) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | MetaNutricional |
 | Componentes do design system em `3-aprovado` | ✅ | 15 componentes |
@@ -167,7 +167,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 | Regra | Texto |
 |---|---|
-| `RN-ALI-MACRO-009` | Alterar a meta não modifica cardápios aprovados (guardam a cobertura da aprovação). O cardápio em rascunho recalcula a cobertura com a meta vigente e avisa que o planejamento pode ser refeito. |
+| `RN-ALI-MACRO-009` | Alterar a meta não modifica cardápios aprovados (guardam a cobertura da aprovação). O cardápio em rascunho recalcula a cobertura com a meta vigente e avisa que o planejamento pode ser refeito: um aviso por membro que teve a meta definida, alterada ou removida depois que o rascunho foi gerado, com o botão "Gerar cardápio". O aviso sai quando o adulto o fecha, quando o cardápio é gerado de novo ou quando é aprovado. O dependente com conta só vê o aviso da própria meta. |
 | `RN-ALI-MACRO-010` | Cada alteração gera uma **versão** com data, valores, autor e **origem** (manual ou calculada; a calculada guarda os dados usados na conta). O histórico é visível ao dono da meta, aos demais adultos e ao responsável (no caso do dependente). Retenção: privacidade. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/regras-de-negocio/README.md).
@@ -182,6 +182,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | Critério | Sugestão | Camada (casos de teste do RF) | Teste esperado |
 |---|---|---|---|
 | C01 Alteração | cobre | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro004Tests.swift` |
+| C02 Rascunho avisa que a meta mudou | cobre | Mockado | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro004Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-MACRO-004] <título do cenário>`, para `grep -r RF-ALI-MACRO-004 codigo/` achar todos.
 
@@ -199,7 +200,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | RF | `RF-ALI-MACRO-004` | `8fb55a8574987423` |
 | Cenário | `Alteração` | `80145cedf0134ca1` |
-| RN | `RN-ALI-MACRO-009` | `aa0c6ed7b4799084` |
+| Cenário | `Rascunho avisa que a meta mudou` | `1f1bbf6c9b12c847` |
+| RN | `RN-ALI-MACRO-009` | `9c55d144fccc9f9b` |
 | RN | `RN-ALI-MACRO-010` | `5be9b09ff5e38516` |
 | Contrato | `codigo/contratos/nutrition/commands/SetMemberMacroTargets.v1.json` | `b1c6ed0f0d3cc5ba` |
 | Contrato | `codigo/contratos/nutrition/events/MacroTargetsSet.v1.json` | `8e40950a16d0fe7f` |
@@ -245,3 +247,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-18 | base alterada | Tela `alimentacao/MetaNutricional` (1011dd1d→38dbbf3a) |
 | 2026-12-22 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Tela `alimentacao/MetaNutricional` (38dbbf3a→f803fac3) |
 | 2026-12-24 | base alterada | Tela `alimentacao/MetaNutricional` (f803fac3→8159be00) |
+| 2026-12-26 | base alterada | Cenário `Rascunho avisa que a meta mudou` (novo); RN `RN-ALI-MACRO-009` (aa0c6ed7→9c55d144) |

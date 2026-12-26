@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-COMPRAS-007
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/lista-de-compras]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-25
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-COMPRAS-007 — Limpar os comprados
@@ -19,7 +19,7 @@ Requisito: [RF-ALI-COMPRAS-007](../../../../01-requisitos-funcionais/02-alimenta
 |---|---|---|---|
 | `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | implementada | pronta |
 | `app-android` | [app-android.md](app-android.md) | em implementação | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | em implementação | pronta |
 | `web-app` | [web-app.md](web-app.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)

@@ -104,7 +104,7 @@ Termos já definidos em `00-visao/glossario` (seção 4): "meta" é reservado pa
 
 ## Perguntas em aberto
 
-Todas estão decididas; `SAU-P-32` a `SAU-P-36`, na revisão r35 (2026-12-24), `SAU-P-30` e `SAU-P-31`, na revisão r34 (2026-12-23), e `SAU-P-26` a `SAU-P-29`, na revisão r23 (2026-12-16). As anteriores: as de 2026-12-07 na revisão da iteração 07 e as demais na revisão r01 do módulo, em 2026-12-09 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-09-r01`). Os requisitos citam a decisão como "(decidido em 2026-12-09, SAU-P-NN)".
+Todas estão decididas; `SAU-P-37`, na revisão r38 (2026-12-26), `SAU-P-32` a `SAU-P-36`, na revisão r35 (2026-12-24), `SAU-P-30` e `SAU-P-31`, na revisão r34 (2026-12-23), e `SAU-P-26` a `SAU-P-29`, na revisão r23 (2026-12-16). As anteriores: as de 2026-12-07 na revisão da iteração 07 e as demais na revisão r01 do módulo, em 2026-12-09 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-09-r01`). Os requisitos citam a decisão como "(decidido em 2026-12-09, SAU-P-NN)".
 
 | # | Pergunta | Decisão | Afeta |
 |---|---|---|---|
@@ -144,3 +144,4 @@ Todas estão decididas; `SAU-P-32` a `SAU-P-36`, na revisão r35 (2026-12-24), `
 | SAU-P-34 | Com que alvo entra um exercício de cronômetro, e o que acontece ao chegar nele? | **Decidido em 2026-12-24 (revisão r35; DEC-1322):** entra com 1 série de 20 min; no alvo, só avisa e continua contando. Descartado: entrar sem alvo | `RN-SAU-EXECUCAO-017`, `RN-SAU-TREINO-015`, `-019`; C05, C06 |
 | SAU-P-35 | A série por tempo também registra **distância** (corrida, bicicleta) e **carga** (caminhada do fazendeiro, cadeirinha na parede com anilha)? Hoje nenhum app pede esses dois valores | **Decidido em 2026-12-24 (revisão r35; DEC-1323):** fica para uma entrega seguinte, com requisito próprio, porque muda a tabela de séries, o histórico e os recordes | `RN-SAU-EXERCICIO-002`; futuro |
 | SAU-P-36 | Nos 96 exercícios de contagem regressiva feitos um lado de cada vez (prancha lateral, alongamentos), o app conta os dois lados? | **Decidido em 2026-12-24 (revisão r35; DEC-1324):** sim: conta um lado, dá 5 s para trocar, conta o outro e registra uma série. Descartado: uma contagem por série | `RN-SAU-EXECUCAO-017`; C04 |
+| SAU-P-37 | No meio do treino, a pessoa fez séries de um exercício e troca, só hoje, por outro. O que acontece com as séries feitas? | **Decidido em 2026-12-26 (revisão r38; DEC-2070):** o exercício antigo fica na sessão com as séries feitas, e o novo entra logo depois com as que faltam. Vale para toda troca, para o histórico e os recordes ficarem no exercício certo. Descartados: só entre repetições e tempo; e passar as séries ao novo, ou apagá-las quando a medida muda | `RN-SAU-EXECUCAO-006`; `RF-SAU-EXECUCAO-005` C09 |

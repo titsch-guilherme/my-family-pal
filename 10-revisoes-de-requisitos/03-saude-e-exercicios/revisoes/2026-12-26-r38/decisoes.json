@@ -1,0 +1,51 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-26-r38",
+  "gerado_em": "2026-12-26T02:20:59",
+  "exportado_em": "2026-12-26T02:32:45Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread \"Finalizar os RFs da Saúde com o gate passando\" em 2026-12-26: cartão às 02:32:25 UTC (\"Ficam no exercício antigo, sempre\", que aprova a rodada inteira) e mensagem às 02:32:45 UTC (\"aprovado\").",
+  "itens": {
+    "PQ:SAU-P-37": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1b43bd154ce52292",
+      "tipo": "PQ",
+      "id": "SAU-P-37",
+      "titulo": "No meio do treino, a pessoa fez séries de um exercício e troca, só hoje, por outro. O que acontece com as séries feitas?"
+    },
+    "RF:RF-SAU-EXECUCAO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "902334a24b6b22d3",
+      "tipo": "RF",
+      "id": "RF-SAU-EXECUCAO-005",
+      "titulo": "Navegar, trocar, adicionar e pular exercícios durante a sessão"
+    },
+    "CAP:execucao-de-treino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7faded819dd74436",
+      "tipo": "CAP",
+      "id": "CAP-SAU-EXECUCAO",
+      "titulo": "execucao-de-treino"
+    },
+    "CT:RF-SAU-EXECUCAO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e52bb0259f76288e",
+      "tipo": "CT",
+      "id": "RF-SAU-EXECUCAO-005 · casos de teste",
+      "titulo": "Navegar, trocar, adicionar e pular exercícios durante a sessão"
+    },
+    "TELA:saude-e-exercicios/ExecucaoTreino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bf699a3a9f545954",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ExecucaoTreino",
+      "titulo": "Execução guiada do treino"
+    }
+  }
+}

@@ -7,8 +7,8 @@ rf: RF-ALI-DIARIO-015
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: be6b2481a4e061d4
-atualizado: 2026-12-24
+base: 1f233326644a7575
+atualizado: 2026-12-26
 ---
 
 # RF-ALI-DIARIO-015 · app-ios — Adicionar pelo botão principal, escolhendo a refeição
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-25-r27 (2026-12-25) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | Diario |
 | Componentes do design system em `3-aprovado` | ✅ | 21 componentes |
@@ -175,7 +175,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 | Regra | Texto |
 |---|---|
-| `RN-ALI-DIARIO-016` | **Botão "Adicionar":** abre a escolha entre as cinco refeições do diário (`RN-ALI-DIARIO-002`) e "Exercício"; a refeição da janela atual (`RN-INI-RESUMO-003`) vem em destaque quando o dia aberto é hoje. "Exercício" leva ao registro rápido de treino do módulo 03 (`RF-SAU-TREINO-007`), que continua dono desse dado. |
+| `RN-ALI-DIARIO-016` | **Botão "Adicionar":** abre a escolha entre as cinco refeições do diário (`RN-ALI-DIARIO-002`) e "Exercício"; a refeição da janela atual (`RN-INI-RESUMO-003`) vem em destaque quando o dia aberto é hoje. "Exercício" abre Treinos, do módulo 03, que continua dono desse dado. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/regras-de-negocio/README.md).
 
@@ -190,7 +190,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 |---|---|---|---|
 | C01 Escolher a refeição | cobre | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario015Tests.swift` |
 | C02 Lanche da noite desligado | provável N/A | Screenshot, E2E | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario015Tests.swift` |
-| C03 Exercício | cobre | E2E | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario015Tests.swift` |
+| C03 Exercício | cobre | Unitário, E2E | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario015Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-DIARIO-015] <título do cenário>`, para `grep -r RF-ALI-DIARIO-015 codigo/` achar todos.
 
@@ -208,9 +208,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | RF | `RF-ALI-DIARIO-015` | `8cf5aef2acb5da9e` |
 | Cenário | `Escolher a refeição` | `d766b9df1a76f7e1` |
-| Cenário | `Exercício` | `6fb10218391a1336` |
+| Cenário | `Exercício` | `7447a29be7a45e50` |
 | Cenário | `Lanche da noite desligado` | `a177652126b20882` |
-| RN | `RN-ALI-DIARIO-016` | `09a27efe5f8c2500` |
+| RN | `RN-ALI-DIARIO-016` | `dc058cebdc49b8ea` |
 | Contrato | `codigo/contratos/nutrition/commands/LogFood.v1.json` | `3cbc3a0d4493ae13` |
 | Tela | `alimentacao/Diario` | `430e9b6386d6096d` |
 | Componente | `ActionDock` | `d67f7589857e9fd0` |
@@ -260,3 +260,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-22 | base alterada | Componente `Chip` (e8dd6477→7b4bc821); Fluxo `alimentacao/01-registrar-no-diario` (13ded205→c4a3e8c3); Tela `alimentacao/Diario` (4f03bd4a→430e9b63) |
 | 2026-12-23 | base alterada | Contrato `codigo/contratos/nutrition/commands/LogFood.v1.json` (f8bab0cf→3cbc3a0d) |
 | 2026-12-24 | base alterada | Componente `Snackbar` (40edabe7→4043294f) |
+| 2026-12-26 | base alterada | Cenário `Exercício` (6fb10218→7447a29b); RN `RN-ALI-DIARIO-016` (09a27efe→dc058ceb) |

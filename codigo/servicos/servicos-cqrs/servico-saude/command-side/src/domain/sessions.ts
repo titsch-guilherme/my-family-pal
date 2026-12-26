@@ -39,6 +39,8 @@ export interface SessionExerciseInput {
   readonly supersetGroup?: number | null;
   readonly note?: string;
   readonly skipped?: boolean;
+  readonly replacesExerciseId?: string | null;
+  readonly replaced?: boolean;
 }
 
 /** The values of a set follow the exercise's log type (RN-SAU-EXECUCAO-003, RN-SAU-EXERCICIO-002). */
@@ -98,6 +100,8 @@ export const sessionExercises = (
       return done;
     });
     const note = noteOf(e.note, `/exercises/${i}/note`);
+    // A client that does not say it (another browser, the phones) does not take away what the session already knew.
+    const replaces = e.replacesExerciseId !== undefined ? e.replacesExerciseId : before?.replacesExerciseId;
     return {
       ...snapshot(info, before),
       sets: [...sets].sort((a, b) => a.setIndex - b.setIndex),
@@ -106,6 +110,8 @@ export const sessionExercises = (
       supersetGroup: e.supersetGroup ?? null,
       ...(note ? { note } : {}),
       ...(e.skipped ? { skipped: true } : {}),
+      ...(replaces !== undefined ? { replacesExerciseId: replaces } : {}),
+      ...(e.replaced ? { replaced: true } : {}),
     };
   });
   return normalizeSupersets(exercises);
@@ -271,7 +277,7 @@ export const restAfter = (exercises: ReadonlyArray<SessionExercise>, exerciseInd
   const exercise = exercises[exerciseIndex];
   if (!exercise) return 0;
   if (exercise.supersetGroup === null) return exercise.restSeconds;
-  const group = exercises.filter((e) => e.supersetGroup === exercise.supersetGroup);
+  const group = exercises.filter((e) => e.supersetGroup === exercise.supersetGroup && !e.replaced);
   const last = exercises[exerciseIndex + 1]?.supersetGroup !== exercise.supersetGroup;
   return last ? group.reduce((sum, e) => sum + e.restSeconds, 0) : 0;
 };
@@ -425,26 +431,47 @@ const targetsFrom = (exercise: SessionExercise, original: WorkoutExercise | unde
     };
   });
 
+/** Exercise of the workout an exercise of the session stands for: itself, the one it replaced, or null when added today. */
+const placeOf = (e: SessionExercise): string | null => (e.replacesExerciseId === undefined ? e.exerciseId : e.replacesExerciseId);
+
+/**
+ * Exercises swapped after some of their sets (`replaced`), by the one that took their place: the next with the same
+ * place in the workout, or the next one at all when both were added today. One that nobody took is not here, so the
+ * workout does not lose it.
+ */
+const replacedBy = (exercises: ReadonlyArray<SessionExercise>): ReadonlyMap<SessionExercise, SessionExercise[]> => {
+  const byTaker = new Map<SessionExercise, SessionExercise[]>();
+  exercises.forEach((e, i) => {
+    if (!e.replaced) return;
+    const later = exercises.slice(i + 1).filter((x) => !x.replaced);
+    const taker = placeOf(e) === null ? later.slice(0, 1).find((x) => placeOf(x) === null) : later.find((x) => placeOf(x) === placeOf(e));
+    if (taker) byTaker.set(taker, [...(byTaker.get(taker) ?? []), e]);
+  });
+  return byTaker;
+};
+
 /**
  * What a skipped exercise leaves in the workout: skipping is only for today (DEC-566), so the workout keeps its own
  * exercise. One of the workout stays; one swapped today gives the place back to the exercise it took; one added today
- * does not enter (null). The command says neither "swapped" nor "added", so it follows from the order: between two
- * exercises that are in both, the ones missing in the session were swapped. When that gap has fewer missing than new
- * ones, a missing one goes back to a skipped one first: the workout never loses an exercise to a skip.
+ * does not enter (null). `replacesExerciseId` says which is which (DIV-166). Without it, it follows from the order:
+ * between two exercises that are in both, the ones missing in the session were swapped. When that gap has fewer missing
+ * than new ones, a missing one goes back to a skipped one first: the workout never loses an exercise to a skip.
  */
-const keptBySkipped = (session: Session, workout: Workout): ReadonlyMap<SessionExercise, WorkoutExercise | null> => {
+const keptBySkipped = (session: Pick<Session, 'exercises'>, workout: Workout): ReadonlyMap<SessionExercise, WorkoutExercise | null> => {
   const kept = new Map<SessionExercise, WorkoutExercise | null>();
   const missing = new Set(workout.exercises);
   const before = new Map<WorkoutExercise | null, SessionExercise[]>([[null, []]]);
   let last: WorkoutExercise | null = null;
   for (const e of session.exercises) {
-    const own = [...missing].find((w) => w.exerciseId === e.exerciseId);
+    const said = e.replacesExerciseId;
+    const own = [...missing].find((w) => w.exerciseId === (said === undefined ? e.exerciseId : said));
     if (own) {
       missing.delete(own);
       before.set(own, []);
       if (e.skipped) kept.set(e, own);
       last = own;
-    } else before.get(last)!.push(e);
+    } else if (said !== null) before.get(last)!.push(e);
+    else if (e.skipped) kept.set(e, null);
   }
   for (const [anchor, fresh] of before) {
     const gap: WorkoutExercise[] = [];
@@ -474,17 +501,34 @@ const skippedTargets = (exercise: SessionExercise, original: WorkoutExercise, to
 };
 
 /**
+ * Targets of the exercise that took the place of another halfway: today it only did the sets that were left, and the
+ * workout keeps the number it had (RN-SAU-EXECUCAO-006). One added today has no such number: the sets of both count.
+ */
+const takerTargets = (exercise: SessionExercise, replaced: ReadonlyArray<SessionExercise>, workout: Workout | undefined, todayLoads: boolean): TargetSet[] => {
+  const original = workout?.exercises.find((w) => w.exerciseId === placeOf(exercise));
+  const own = original?.exerciseId === exercise.exerciseId ? original : undefined;
+  const targets = targetsFrom(exercise, own, todayLoads);
+  const last = targets.at(-1) ?? (exercise.logType === 'duration' || exercise.logType === 'distance_duration' ? { durationSeconds: 60 } : { reps: 12 });
+  const count = original?.sets.length ?? targets.length + replaced.reduce((sum, e) => sum + e.sets.length, 0);
+  return Array.from({ length: count }, (_, i) => targets[i] ?? own?.sets[i] ?? last);
+};
+
+/**
  * Workout exercises from the session. A free workout saved as a new one has no workout to keep, so it takes only what was
  * not skipped.
  */
 const workoutExercisesFrom = (session: Session, workout: Workout | undefined, todayLoads: boolean): WorkoutExercise[] => {
-  const kept = workout ? keptBySkipped(session, workout) : new Map<SessionExercise, WorkoutExercise | null>();
-  const exercises = session.exercises.flatMap((e): WorkoutExercise[] => {
+  const replaced = replacedBy(session.exercises);
+  const left = new Set([...replaced.values()].flat());
+  const entering = session.exercises.filter((e) => !left.has(e));
+  const kept = workout ? keptBySkipped({ exercises: entering }, workout) : new Map<SessionExercise, WorkoutExercise | null>();
+  const exercises = entering.flatMap((e): WorkoutExercise[] => {
     const original = e.skipped ? (kept.get(e) ?? undefined) : workout?.exercises.find((w) => w.exerciseId === e.exerciseId);
     if (e.skipped && !original) return [];
     // Swapped today and skipped: the exercise of the workout as it was, in the place it had.
     if (original && original.exerciseId !== e.exerciseId) return [{ ...original, supersetGroup: e.supersetGroup }];
-    const sets = e.skipped && original ? skippedTargets(e, original, todayLoads) : targetsFrom(e, original, todayLoads);
+    const before = replaced.get(e);
+    const sets = e.skipped && original ? skippedTargets(e, original, todayLoads) : before ? takerTargets(e, before, workout, todayLoads) : targetsFrom(e, original, todayLoads);
     if (sets.length === 0) return [];
     return [
       {

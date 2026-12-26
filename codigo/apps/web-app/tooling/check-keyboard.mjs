@@ -176,6 +176,29 @@ for (const [width, height, keyboard] of [[360, 640, 300], [320, 568, 260], [375,
   await picture(page, 'tab-bar-200');
 }
 
+// --- Design system in narrow columns (DIV-2124)
+for (const [route, width] of [['diary/targets', 1280], ['diary/targets', 360], ['diary/targets', 320], ['diary/meal/lunch', 840]]) {
+  const page = await open(route, { width, height: 720 });
+  const legend = page.locator('.mfp-macro-split__legend').first();
+  await legend.waitFor();
+  const ran = await legend.evaluate((el) =>
+    [...el.children].flatMap(({ children: [name, percent] }) => {
+      const text = document.createRange();
+      text.selectNodeContents(name);
+      const over = text.getBoundingClientRect().right - percent.getBoundingClientRect().left;
+      return over > 0 ? [`${name.textContent} +${Math.round(over)}px`] : [];
+    }),
+  );
+  check(`MacroSplit at ${width}px (${route}): no name runs over its percentage`, ran.length === 0, ran);
+  if (width === 360) {
+    // The legend shrinks before it goes under the donut.
+    const donut = await box(page.locator('.mfp-macro-split__donut').first());
+    const beside = await box(legend);
+    check('MacroSplit at 360px (diary/targets): the legend stays beside the donut', beside.top < donut.bottom, { donut, legend: beside });
+  }
+  await page.context().close();
+}
+
 await browser.close();
 const failures = results.filter((r) => !r.ok);
 if (junit) {
