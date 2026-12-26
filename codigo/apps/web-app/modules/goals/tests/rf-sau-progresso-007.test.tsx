@@ -27,6 +27,29 @@ describe('RF-SAU-PROGRESSO-007 Registrar uma avaliação corporal', () => {
     await waitFor(() => expect(state.entries.filter((e) => e.date === state.today && e.measureId?.startsWith('skinfold') && e.assessmentId && e.assessmentId !== 'a-1')).toHaveLength(3));
   });
 
+  it('[RF-SAU-PROGRESSO-007] C01 salvar de novo sem resposta é a mesma avaliação; com outro valor, é outra (DIV-2084)', async () => {
+    const sent: Array<{ readonly assessmentId: string }> = [];
+    await renderGoals('/measurements/assessment', { gateway: () => ({ recordBodyAssessment: async (a) => (sent.push(a), Promise.reject(new Error('no answer'))) }) });
+    const confirm = async () => fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Salvar' }));
+    await click(/^Circunferências completas/, 'radio');
+    await click('Continuar');
+    fill({ Cintura: '90,0' });
+    await click('Salvar avaliação');
+    await click('Salvar como avaliação livre');
+    await confirm();
+    expect(await screen.findByText('Não foi possível carregar')).toBeTruthy();
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Salvar' }));
+    await waitFor(() => expect(sent).toHaveLength(2));
+    expect(sent[1]!.assessmentId).toBe(sent[0]!.assessmentId);
+    // For a known id the service answers with what it had saved: the correction needs an id of its own.
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Revisar' }));
+    fill({ Cintura: '91,0' });
+    await click('Salvar avaliação');
+    await confirm();
+    await waitFor(() => expect(sent).toHaveLength(3));
+    expect(sent[2]!.assessmentId).not.toBe(sent[0]!.assessmentId);
+  });
+
   it('[RF-SAU-PROGRESSO-007] C02 Avaliação de 7 dobras', async () => {
     await renderGoals('/measurements/assessment');
     await click(/^7 dobras/, 'radio');

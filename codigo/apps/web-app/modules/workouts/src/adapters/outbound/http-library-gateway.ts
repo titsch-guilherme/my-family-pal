@@ -4,13 +4,12 @@
 
 import { searchExercises } from '@mfp/contracts/health/exercise-search.ts';
 import { uiLocale } from '@mfp/web-navigation';
-import type { HttpClient } from '@mfp/web-networking';
+import { createCreationKeys, type HttpClient } from '@mfp/web-networking';
 import type { Call } from '../../domain/household-gateway.ts';
 import type { LibraryGateway } from '../../domain/library-gateway.ts';
 import { visibleMembers } from '../../domain/members.ts';
 import type { Exercise, ExerciseHistoryItem, ExerciseSummary, PersonalRecord, PlanView, PlansView, Workout, WorkoutSummary } from '../../domain/workouts.ts';
 import type { TrainingDefaults } from '../../domain/training-defaults.ts';
-import { createCreationKeys, type Creation } from './creation-keys.ts';
 import { createHealthCalls } from './health-calls.ts';
 import type { HttpHousehold } from './http-household.ts';
 
@@ -25,20 +24,28 @@ const LIBRARY_TTL_MS = 60_000;
 const LIBRARY_SETTLE_MS = 20_000;
 const LIBRARY_SETTLING_TTL_MS = 900;
 
+/** `UpdateWorkout` leaves the key of a new plan: saving a new workout again sends it before the plan that got no answer. */
+const UNDONE_BY = {
+  CreateWorkout: ['UpdateWorkout', 'DeleteWorkout'],
+  CreateCustomExercise: ['UpdateCustomExercise', 'DeleteCustomExercise'],
+  SetWorkoutPlan: ['SetWorkoutPlan', 'ChooseWorkoutPlan', 'ArchiveWorkoutPlan', 'DeleteWorkoutPlan', 'RemoveWorkoutFromPlan', 'DeleteWorkout', 'CopyWorkout'],
+  CopyWorkout: ['UpdateWorkout', 'DeleteWorkout', 'SetWorkoutPlan', 'ChooseWorkoutPlan', 'ArchiveWorkoutPlan', 'DeleteWorkoutPlan', 'RemoveWorkoutFromPlan', 'CopyWorkout'],
+} as const;
+
 /** The gateway, plus `forget` to drop the cached list (a finished workout changes "last used"). */
 export function createHttpLibraryGateway(client: HttpClient, household: HttpHousehold): LibraryGateway & { readonly forget: () => void } {
   // X-Time-Zone on every health call (DEC-120): "today", the weekday and the plan's local time are the device's. Each read
   // waits for the versions this page wrote of what it reads (ADR-0078, DEC-900).
   const calls = createHealthCalls(client, household);
   const get = <T>(name: string, p: Record<string, unknown>, call?: Call) => calls.get<T>(name, params(p), call);
-  const keys = createCreationKeys();
+  const keys = createCreationKeys<keyof typeof UNDONE_BY>(UNDONE_BY);
   const send = async (name: string, body: Record<string, unknown>) => {
     const accepted = await calls.send(name, body);
     keys.answered(name);
     return accepted;
   };
   /** A command that creates something: trying again after a lost answer does not make a second one (DIV-2084). */
-  const create = (name: Creation, body: Record<string, unknown>) => keys.creating(name, body, (key) => calls.send(name, body, key));
+  const create = (name: keyof typeof UNDONE_BY, body: Record<string, unknown>) => keys.creating(name, body, (key) => calls.send(name, body, key));
   /** Every page of a paged query. */
   const pages = async <T>(name: string, p: Record<string, unknown>, call?: Call): Promise<T[]> => {
     const items: T[] = [];
