@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenti
 afeta: [servico-identidade-familia, web-app, app-android, app-ios]
 rf: RF-IDF-AUTH-010
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-23
+atualizado: 2026-12-26
 ---
 
 # Validação — RF-IDF-AUTH-010 Excluir conta (item "Excluir conta" no perfil)
@@ -48,24 +48,27 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Itens no perfil | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E3 | passou |
-| C01 Itens no perfil | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E6 | passou |
+| C01 Itens no perfil | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E10 | passou |
+| C01 Itens no perfil | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E10 | passou |
 | C01 Itens no perfil | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E7 | passou |
 | C01 Itens no perfil | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E7 | passou |
-| C02 Excluir conta | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E3 | passou |
-| C02 Excluir conta | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E6 | passou |
-| C02 Excluir conta | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E6 | passou |
+| C02 Excluir conta | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E10 | passou |
+| C02 Excluir conta | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E10 | passou |
+| C02 Excluir conta | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E10 | passou |
+| C02 Excluir conta | web | unidade (Vitest, adaptador Cognito com o token handler) | `codigo/pacotes/web-auth/tests/auth.test.ts` | Local (Vitest) | E10 | passou |
+| C02 Excluir conta | id-fam | unidade (Vitest, token handler) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-auth-006.test.ts` | Local (Vitest) | E10 | passou |
 | C02 Excluir conta | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyAndMembersTest.kt` | Local (JVM, Gradle) | E8 | passou |
+| E10 | 2026-12-26 | `eb9d6d1cc` | Local Linux (nuvem): Vitest (serviço, web), suíte de teclado e capturas do web | passou | PR titsch-guilherme/my-family-pal#830 (branch `claude/reautenticar-a-mesma-conta`), DIV-2141; serviço 242 command-side e 161 query-side, web-auth 34, família 203, conta 24, shell 160 e teclado 16; os testes novos foram vistos falhar sem a correção |
 | C02 Excluir conta | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E8 | passou |
 | C02 Excluir conta | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E8 | passou |
 | C02 Excluir conta | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E8 | passou |
 | C02 Excluir conta | ios | mockado (tela com ViewInspector) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyCaseFlowTests.swift` | Local (swift test, macOS) | E8 | passou |
-| C03 Único administrador ou único adulto ativo | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E3 | passou |
-| C03 Único administrador ou único adulto ativo | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E6 | passou |
+| C03 Único administrador ou único adulto ativo | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E10 | passou |
+| C03 Único administrador ou único adulto ativo | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E10 | passou |
 | C03 Único administrador ou único adulto ativo | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E7 | passou |
 | C03 Único administrador ou único adulto ativo | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E7 | passou |
-| C04 Dependente com conta vinculada | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E3 | passou |
-| C04 Dependente com conta vinculada | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E6 | passou |
+| C04 Dependente com conta vinculada | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-auth-010.test.ts` | Local (Vitest) | E10 | passou |
+| C04 Dependente com conta vinculada | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/account/tests/rf-idf-auth.test.tsx` | Local (Vitest) | E10 | passou |
 | C04 Dependente com conta vinculada | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/account/src/test/kotlin/com/myfamilypal/feature/account/AccountTest.kt` | Local (JVM, Gradle) | E7 | passou |
 | C04 Dependente com conta vinculada | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/AccountTests.swift` | Local (swift test, macOS) | E7 | passou |
 
