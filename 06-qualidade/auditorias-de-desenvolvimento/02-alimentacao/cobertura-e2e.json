@@ -3997,7 +3997,7 @@
       "cenario": "C01",
       "titulo": "Refeição abaixo da faixa",
       "plataforma": "ios",
-      "situacao": "coberto",
+      "situacao": "a-cobrir",
       "jornada": "07-receita-no-diario-e-dependente"
     },
     {
@@ -4021,7 +4021,7 @@
       "cenario": "C02",
       "titulo": "Ajustar a refeição",
       "plataforma": "ios",
-      "situacao": "coberto",
+      "situacao": "a-cobrir",
       "jornada": "07-receita-no-diario-e-dependente"
     },
     {
@@ -4045,7 +4045,7 @@
       "cenario": "C03",
       "titulo": "Sem meta de calorias",
       "plataforma": "ios",
-      "situacao": "coberto",
+      "situacao": "a-cobrir",
       "jornada": "07-receita-no-diario-e-dependente"
     },
     {
@@ -4061,7 +4061,7 @@
       "cenario": "C01",
       "titulo": "Juntar e registrar",
       "plataforma": "and",
-      "situacao": "coberto",
+      "situacao": "a-cobrir",
       "jornada": "03-diario-alimentar"
     },
     {
@@ -4069,7 +4069,7 @@
       "cenario": "C01",
       "titulo": "Juntar e registrar",
       "plataforma": "ios",
-      "situacao": "coberto",
+      "situacao": "a-cobrir",
       "jornada": "03-diario-alimentar"
     },
     {
@@ -4085,7 +4085,7 @@
       "cenario": "C02",
       "titulo": "Desistir",
       "plataforma": "and",
-      "situacao": "coberto",
+      "situacao": "a-cobrir",
       "jornada": "03-diario-alimentar"
     },
     {
@@ -4093,7 +4093,7 @@
       "cenario": "C02",
       "titulo": "Desistir",
       "plataforma": "ios",
-      "situacao": "coberto",
+      "situacao": "a-cobrir",
       "jornada": "03-diario-alimentar"
     },
     {
