@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -259,6 +260,16 @@ fun MfpWidget(
             }
         }
     }
+}
+
+/**
+ * Space of a widget still loading, in the size of its [format]; without one, the day summary that takes the whole row
+ * (72 dp). As approved in `InicioPainel?state=carregando`, a circle also waits as a square.
+ */
+@Composable
+fun MfpWidgetSkeleton(format: MfpWidgetFormat?, still: Boolean, modifier: Modifier = Modifier) {
+    val height = if (format == null) Modifier.height(72.dp) else Modifier
+    Box(modifier.mfpWidgetSlot(format).then(height).clip(RoundedCornerShape(28.dp)).skeletonShine(still))
 }
 
 /** Track, arc from the top and the disc that leaves only the ring, as the `conic-gradient` of the prototype. */

@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.home.capturas
 
+import android.provider.Settings
 import com.myfamilypal.core.auth.Session
 import com.myfamilypal.core.testing.FakeSessionProvider
 import androidx.compose.foundation.layout.fillMaxSize
@@ -103,6 +104,8 @@ class HomeScreenshotTest(private val v: Variante) {
     @Test
     fun captura() {
         val estado = v.caso.estado
+        // The prototype draws the skeleton still, as it is with "Remover animações" (RN-APP-DADOS-007).
+        if (estado == "carregando") Settings.Global.putFloat(RuntimeEnvironment.getApplication().contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
         val connectivity = FixedConnectivity(true)
         val preferences = MemberPreferencesStore { Instant.parse("2026-12-08T22:30:00Z") }
         FakeHomeGateway.BEST_STREAK[estado]?.let { runBlocking { preferences.update(homeBestStreak = it) } }

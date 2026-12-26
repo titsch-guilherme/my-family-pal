@@ -60,6 +60,23 @@ class MfpWidgetTest {
         compose.onNodeWithTag("square").assertLeftPositionInRootIsEqualTo(528.dp).assertTopPositionInRootIsEqualTo(0.dp)
     }
 
+    @Test fun `RF-INI-RESUMO-007 C05 o espaço reservado tem o tamanho do widget que vai chegar`() {
+        compose.setContent {
+            MfpTheme {
+                Box(Modifier.requiredWidth(358.dp)) {
+                    MfpWidgetGrid {
+                        MfpWidgetSkeleton(null, still = true, Modifier.testTag("energy"))
+                        MfpWidgetSkeleton(MfpWidgetFormat.Rect, still = true, Modifier.testTag("rect"))
+                        MfpWidgetSkeleton(MfpWidgetFormat.Circle, still = true, Modifier.testTag("circle"))
+                    }
+                }
+            }
+        }
+        compose.onNodeWithTag("energy").assertWidthIsEqualTo(358.dp).assertHeightIsEqualTo(72.dp)
+        compose.onNodeWithTag("rect").assertWidthIsEqualTo(358.dp).assertHeightIsEqualTo(168.dp)
+        compose.onNodeWithTag("circle").assertWidthIsEqualTo(173.dp).assertHeightIsEqualTo(173.dp)
+    }
+
     @Test fun `o widget inteiro é um alvo e diz título e estado numa frase`() {
         var taps = 0
         compose.setContent {

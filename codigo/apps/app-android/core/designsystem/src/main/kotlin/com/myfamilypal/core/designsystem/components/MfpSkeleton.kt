@@ -82,7 +82,7 @@ fun rememberDelayedFlag(active: Boolean, delayMs: Long = SKELETON_DELAY_MS): Boo
 /** `Box`: the checkbox of a row (24 dp, corners 7). */
 enum class MfpSkeletonShape { Text, TextSmall, Title, Circle, Block, Chip, Box }
 
-private fun Modifier.skeletonShine(still: Boolean): Modifier = composed {
+internal fun Modifier.skeletonShine(still: Boolean): Modifier = composed {
     val c = MfpTheme.colors
     if (still) return@composed background(c.bgSubtle)
     val shift by rememberInfiniteTransition(label = "skeleton").animateFloat(

@@ -1,24 +1,17 @@
 package com.myfamilypal.feature.home.adapters.inbound
 
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.unit.dp
 import com.myfamilypal.core.designsystem.components.MfpFirstLoad
 import com.myfamilypal.core.designsystem.components.MfpSkeleton
-import com.myfamilypal.core.designsystem.components.MfpSkeletonShape
-import com.myfamilypal.core.designsystem.components.MfpWidget
 import com.myfamilypal.core.designsystem.components.MfpWidgetFormat
 import com.myfamilypal.core.designsystem.components.MfpWidgetGrid
-import com.myfamilypal.core.designsystem.components.mfpWidgetSlot
+import com.myfamilypal.core.designsystem.components.MfpWidgetSkeleton
 import com.myfamilypal.core.designsystem.components.rememberDelayedFlag
 import com.myfamilypal.core.designsystem.components.rememberReducedMotion
 import com.myfamilypal.core.navigation.MfpRoute
@@ -112,7 +105,7 @@ data class PanelUiState(
 fun PanelEnergy(state: PanelUiState, navigate: (MfpRoute) -> Unit) {
     when (val energy = state.energy) {
         null, Load.Failed -> Unit
-        Load.Loading -> LateSkeleton { still, modifier -> EnergySkeleton(still, modifier) }
+        Load.Loading -> LateSkeleton { still, modifier -> MfpWidgetSkeleton(null, still, modifier) }
         is Load.Ready -> EnergyWidget(state.me, energy.value, navigate)
     }
 }
@@ -127,7 +120,7 @@ fun HomePanel(state: PanelUiState, navigate: (MfpRoute) -> Unit, onGenerate: () 
         key(slot) {
             when (state.load(slot)) {
                 Load.Failed -> PanelError(slot, retry)
-                Load.Loading -> if (slot != PanelSlot.Celebration) LateSkeleton { still, modifier -> WidgetSkeleton(formatOf(slot), still, modifier) }
+                Load.Loading -> if (slot != PanelSlot.Celebration) LateSkeleton { still, modifier -> MfpWidgetSkeleton(formatOf(slot), still, modifier) }
                 is Load.Ready -> PanelWidget(slot, state, navigate, onGenerate)
             }
         }
@@ -140,17 +133,20 @@ private fun formatOf(slot: PanelSlot) = when (slot) {
     else -> MfpWidgetFormat.Rect
 }
 
+/** How many widgets the first load draws below the day summary: the ones of today and the streak, as approved. */
+private const val FIRST_LOAD_WIDGETS = 5
+
 /**
- * The first load of the whole panel (RF-APP-DADOS-001, RN-APP-DADOS-007): nothing for 300 ms, then the widgets of [order]
- * in their real sizes, announced once.
+ * The first load of the whole panel (RF-APP-DADOS-001, RN-APP-DADOS-007): nothing for 300 ms, then the first widgets of
+ * [order] in their real sizes, announced once.
  */
 @Composable
 fun PanelFirstLoad(order: List<PanelSlot>, modifier: Modifier = Modifier) {
     MfpFirstLoad(loading = true) {
         MfpSkeleton(stringResource(R.string.home_loading), modifier.testTag(HomeTags.LOADING)) { still ->
             MfpWidgetGrid {
-                if (PanelSlot.Diary in order) EnergySkeleton(still)
-                order.filter { it != PanelSlot.Celebration }.forEach { WidgetSkeleton(formatOf(it), still) }
+                if (PanelSlot.Diary in order) MfpWidgetSkeleton(null, still)
+                order.filter { it != PanelSlot.Celebration }.take(FIRST_LOAD_WIDGETS).forEach { MfpWidgetSkeleton(formatOf(it), still) }
             }
         }
     }
@@ -161,27 +157,6 @@ fun PanelFirstLoad(order: List<PanelSlot>, modifier: Modifier = Modifier) {
 private fun LateSkeleton(skeleton: @Composable (still: Boolean, modifier: Modifier) -> Unit) {
     val shown = rememberDelayedFlag(active = true)
     skeleton(rememberReducedMotion(), Modifier.alpha(if (shown) 1f else 0f).clearAndSetSemantics {})
-}
-
-@Composable
-private fun WidgetSkeleton(format: MfpWidgetFormat, still: Boolean, modifier: Modifier = Modifier) {
-    MfpWidget(format, modifier) {
-        if (format == MfpWidgetFormat.Circle) {
-            MfpSkeletonShape(MfpSkeletonShape.TextSmall, still)
-            MfpSkeletonShape(MfpSkeletonShape.Title, still, Modifier.padding(vertical = 4.dp))
-            MfpSkeletonShape(MfpSkeletonShape.TextSmall, still)
-        } else {
-            MfpSkeletonShape(MfpSkeletonShape.TextSmall, still, Modifier.padding(vertical = 9.dp))
-            MfpSkeletonShape(MfpSkeletonShape.Title, still)
-            MfpSkeletonShape(MfpSkeletonShape.Text, still)
-        }
-    }
-}
-
-@Composable
-private fun EnergySkeleton(still: Boolean, modifier: Modifier = Modifier) {
-    // As tall as the day summary (72 dp), not the 96 dp of the block.
-    MfpSkeletonShape(MfpSkeletonShape.Block, still, modifier.mfpWidgetSlot().height(72.dp).clip(RoundedCornerShape(28.dp)))
 }
 
 @Composable
