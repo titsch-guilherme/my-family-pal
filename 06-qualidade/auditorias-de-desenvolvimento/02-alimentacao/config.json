@@ -2459,38 +2459,5 @@
     }
   ],
   "telas_por_plataforma": [],
-  "adiamentos": [
-    {
-      "rf": "RF-ALI-ALIMENTO-020",
-      "telas": [
-        "Alimentos",
-        "AdicionarAlimento"
-      ],
-      "verificacoes": [
-        "visual",
-        "design",
-        "casos",
-        "criterios"
-      ],
-      "decisao": "DEC-1712",
-      "gatilho": "RF-ALI-ALIMENTO-020 no iPhone",
-      "motivo": "O produto de marca já está no serviço, no web e no Android; no iPhone vem em PR próprio, feito no Mac.",
-      "componentes": [
-        "app-ios"
-      ]
-    },
-    {
-      "rf": "RF-ALI-ALIMENTO-020",
-      "telas": [
-        "Alimentos",
-        "AdicionarAlimento"
-      ],
-      "verificacoes": [
-        "execucao"
-      ],
-      "decisao": "DEC-1712",
-      "gatilho": "RF-ALI-ALIMENTO-020 no iPhone",
-      "motivo": "A execução é verificada por RF, sem limite por componente: no iPhone ainda não há teste do produto de marca. Os testes do serviço, do web e do Android que citam o RF continuam rodando."
-    }
-  ]
+  "adiamentos": []
 }
