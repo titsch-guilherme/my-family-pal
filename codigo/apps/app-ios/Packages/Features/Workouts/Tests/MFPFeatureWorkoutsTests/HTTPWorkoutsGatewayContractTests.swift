@@ -169,6 +169,22 @@ import Testing
         #expect(!lastBody(t).contains("timerMode"))
     }
 
+    @Test("[RF-SAU-EXERCICIO-003] C05 a family exercise by time with a stopwatch, read from the service, enters with 1 × 20 min and not 3 × 60 s",
+          arguments: [("stopwatch", [1_200]), ("countdown", [60, 60, 60])])
+    func timerModeSetsTheTarget(mode: String, seconds: [Int]) async throws {
+        var routes = Self.routes(existingWorkout: "w-1")
+        routes["/SearchExercises"] = #"{"items":[{"exerciseId":"fam-9","origin":"family","name":"Corrida na areia","primaryMuscles":[],"equipment":"other","logType":"duration","timerMode":"\#(mode)","lastUsedAt":null}],"nextToken":null}"#
+        // A second one that the library no longer lists: only the workout says how its time is counted.
+        routes["/GetWorkout"] = #"{"workoutId":"w-1","memberId":"m-guilherme","name":"A","estimatedMinutes":10,"estimatedMinutesSource":"calculated","exercises":[{"exerciseId":"fam-8","sets":[{"reps":null,"durationSeconds":60,"loadKg":null}],"restSeconds":90,"supersetGroup":null,"note":null,"exerciseName":"Pular corda","logType":"duration","equipment":"other","timerMode":"\#(mode)"}],"copiedFrom":null,"updatedAt":"2026-12-08T10:00:00Z"}"#
+        let (gw, _) = gateway(routes)
+        let listed = try #require(try await gw.exercises().first { $0.id == "fam-9" })
+        let inWorkout = try #require(try await gw.workouts(memberId: "m-guilherme").first?.items.first?.exercise)
+        for e in [listed, inWorkout] {
+            #expect(WorkoutRules.newItem(id: "a", exercise: e).sets.map(\.durationSeconds) == seconds)
+            #expect(WorkoutRules.newSessionItem(id: "a", exercise: e).sets.map(\.durationSeconds) == seconds)
+        }
+    }
+
     @Test("B4 by default the header is TimeZone.current")
     func timeZoneDefault() async throws {
         let t = RoutedTransport(Self.routes())
