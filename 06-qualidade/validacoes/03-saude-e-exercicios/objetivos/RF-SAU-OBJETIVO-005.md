@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-OBJETIVO-005
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-25
 ---
 
 # Validação — RF-SAU-OBJETIVO-005 Concluir e arquivar objetivo
@@ -26,7 +26,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-SAU-OBJETIVO-005` | `5252d5f82d0a21e6` | E2 |
 | Contrato | `codigo/contratos/health/events/GoalUpdated.v1.json` | `d702f34616478f4c` | E18 |
 | Contrato | `codigo/contratos/health/commands/UpdateGoal.v1.json` | `a708c794582bf815` | E2 |
-| Tela | `saude-e-exercicios/Objetivos` | `ef6feba960dd9924` | E18 |
+| Tela | `saude-e-exercicios/Objetivos` | `d41b5bf0cb2d1786` | E21 |
 | Componente | `ActionDock` | `d67f7589857e9fd0` | E3 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
@@ -54,23 +54,26 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Alvo atingido | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E18 | passou |
-| C01 Alvo atingido | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo005Test.kt` | Local (JVM, Gradle) | E14 | passou |
-| C01 Alvo atingido | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-005.test.tsx` | Local (Vitest) | E17 | passou |
+| C01 Alvo atingido | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo005Test.kt` | Local (JVM, Gradle) | E21 | passou |
+| C01 Alvo atingido | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-005.test.tsx` | Local (Vitest) | E20 | passou |
 | C02 Arquivar | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E18 | passou |
-| C02 Arquivar | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo005Test.kt` | Local (JVM, Gradle) | E14 | passou |
-| C02 Arquivar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-005.test.tsx` | Local (Vitest) | E17 | passou |
+| C02 Arquivar | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo005Test.kt` | Local (JVM, Gradle) | E21 | passou |
+| C02 Arquivar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-005.test.tsx` | Local (Vitest) | E20 | passou |
 | C03 Reativar | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E18 | passou |
-| C03 Reativar | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo005Test.kt` | Local (JVM, Gradle) | E14 | passou |
-| C01 Alvo atingido | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo005ScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
-| C02 Arquivar | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo005ScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
-| C03 Reativar | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo005ScreenTest.kt` | Local (JVM, Gradle) | E14 | passou |
-| C03 Reativar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-005.test.tsx` | Local (Vitest) | E17 | passou |
-| C01 Alvo atingido | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo005Tests.swift` | Local (swift test, macOS) | E16 | passou |
-| C02 Arquivar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo005Tests.swift` | Local (swift test, macOS) | E16 | passou |
-| C03 Reativar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo005Tests.swift` | Local (swift test, macOS) | E16 | passou |
-| C01 Alvo atingido | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsModelsTests.swift` | Local (xcodebuild, simulador) | E16 | passou |
-| C02 Arquivar | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsModelsTests.swift` | Local (xcodebuild, simulador) | E16 | passou |
-| C03 Reativar | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsModelsTests.swift` | Local (xcodebuild, simulador) | E16 | passou |
+| C03 Reativar | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo005Test.kt` | Local (JVM, Gradle) | E21 | passou |
+| C01 Alvo atingido | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo005ScreenTest.kt` | Local (JVM, Gradle) | E21 | passou |
+| C02 Arquivar | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo005ScreenTest.kt` | Local (JVM, Gradle) | E21 | passou |
+| C03 Reativar | and | mockado (Compose + gateway em memória) | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauObjetivo005ScreenTest.kt` | Local (JVM, Gradle) | E21 | passou |
+| C03 Reativar | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/goals/tests/rf-sau-objetivo-005.test.tsx` | Local (Vitest) | E20 | passou |
+| C01 Alvo atingido | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo005Tests.swift` | Local (swift test, macOS) | E19 | passou |
+| C02 Arquivar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo005Tests.swift` | Local (swift test, macOS) | E19 | passou |
+| C03 Reativar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauObjetivo005Tests.swift` | Local (swift test, macOS) | E19 | passou |
+| C01 Alvo atingido | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsModelsTests.swift` | Local (swift test, macOS) | E19 | passou |
+| C02 Arquivar | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsModelsTests.swift` | Local (swift test, macOS) | E19 | passou |
+| C03 Reativar | ios | mockado (modelo de tela, gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/GoalsModelsTests.swift` | Local (swift test, macOS) | E19 | passou |
+| C01 Alvo atingido | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E19 | passou |
+| C02 Arquivar | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E19 | passou |
+| C03 Reativar | ios | mockado (ViewInspector + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/ObjetivosScreenTests.swift` | Local (swift test, macOS) | E19 | passou |
 
 ## 2. Execuções
 
@@ -96,6 +99,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E16 | 2026-12-18 | `da9ac7a82` | Local macOS: xcodebuild e swift test (simulador), Maestro contra dev, Vitest | passou | PR titsch-guilherme/my-family-pal#322: depois da main com o `GoalUpdated` novo; app-ios goals 99, snapshots 86, maestro 3, e2e 3 contra dev (C01 com "Agora não", C03 de volta a Ativos); web-app goals 105, ui-web 90 |
 | E17 | 2026-12-24 | `da4070798` | Nuvem (Linux): Vitest e Chromium | passou | DIV-1630: web-app goals 118, workouts 317, ui-web 117, teclado 16; capturas web da tela refeitas, ≥ 99,7% |
 | E18 | 2026-12-24 | `da4070798` | Nuvem (Linux): Vitest | passou | `servico-saude`: suíte inteira (comandos e consultas), com o `GoalUpdated` atual |
+| E19 | 2026-12-26 | `e51367787` | Local macOS: swift test e xcodebuild (simulador) | passou | PR titsch-guilherme/my-family-pal#821: app-ios goals 165, core 134, snapshots 94; 328 capturas da tela refeitas e comparadas com o protótipo |
+| E20 | 2026-12-26 | `e51367787` | Local macOS: Vitest e Chromium | passou | PR titsch-guilherme/my-family-pal#821: web-app goals 128, ui-web 135; capturas web claras da tela refeitas e comparadas com o protótipo; o web não muda no PR |
+| E21 | 2026-12-26 | `e51367787` | Local macOS: JVM (Gradle) | passou | PR titsch-guilherme/my-family-pal#821: app-android unit-jvm 825, com as capturas Roborazzi da tela; o Android não muda no PR |
 
 ## 3. RNF verificados junto
 
@@ -118,6 +124,9 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V8 | 2026-12-24 | só web: Contrato `codigo/contratos/health/events/GoalUpdated.v1.json` falta em and, sau; Tela `saude-e-exercicios/Objetivos` 3f3266cf→ef6feba9; Componente `Chip` e8dd6477→7b4bc821; Componente `SessionBar` novo; Componente `Snackbar` 40edabe7→4043294f | C01, C02, C03 | — | E17 |
 | V9 | 2026-12-24 | só sau: Contrato `codigo/contratos/health/events/GoalUpdated.v1.json` falta em and, sau; Tela `saude-e-exercicios/Objetivos` falta em and, ios; Componente `Chip` falta em and, ios; Componente `SessionBar` falta em and, ios; Componente `Snackbar` falta em and, ios | C01, C02, C03 | — | E18 |
 | V10 | 2026-12-24 | só and, ios: Contrato `codigo/contratos/health/events/GoalUpdated.v1.json` falta em and; Tela `saude-e-exercicios/Objetivos` falta em and, ios; Componente `Chip` falta em and, ios; Componente `SessionBar` falta em and, ios; Componente `Snackbar` falta em and, ios | — | C01: a mudança não toca o que o critério confere (a tela ganhou só os estados do cartão do treino em andamento, do RF-SAU-EXECUCAO-015, o Chip uma variante que Objetivos não usa, o Snackbar só a posição, da DEC-1050, e o app não lê o evento GoalUpdated), por isso não foi reexecutado neste app; C02: a mudança não toca o que o critério confere (a tela ganhou só os estados do cartão do treino em andamento, do RF-SAU-EXECUCAO-015, o Chip uma variante que Objetivos não usa, o Snackbar só a posição, da DEC-1050, e o app não lê o evento GoalUpdated), por isso não foi reexecutado neste app; C03: a mudança não toca o que o critério confere (a tela ganhou só os estados do cartão do treino em andamento, do RF-SAU-EXECUCAO-015, o Chip uma variante que Objetivos não usa, o Snackbar só a posição, da DEC-1050, e o app não lê o evento GoalUpdated), por isso não foi reexecutado neste app | E18 |
+| V11 | 2026-12-25 | só ios: Tela `saude-e-exercicios/Objetivos` ef6feba9→d41b5bf0 | C01, C02, C03 | — | E19 |
+| V12 | 2026-12-25 | só web: Tela `saude-e-exercicios/Objetivos` falta em and, web | C01, C02, C03 | — | E20 |
+| V13 | 2026-12-25 | só and: Tela `saude-e-exercicios/Objetivos` falta em and | C01, C02, C03 | — | E21 |
 
 ## 5. Critérios retirados
 

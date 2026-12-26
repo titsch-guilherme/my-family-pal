@@ -64,7 +64,7 @@ public struct GoalsListView: View {
         .onChange(of: model.session.flash) { _, f in show(f) }
         .onAppear { show(model.session.flash) }
         .mfpDialog(item: $model.reachedPrompt) { g in reachedDialog(g) }
-        .mfpDialog(item: $model.deleting) { g in deleteDialog(g) }
+        .mfpDialog(item: $model.deleting) { g in goalDeleteDialog(g, model: model) }
         .mfpDialog(isPresented: $model.healthNotice) { healthNoticeDialog }
     }
 
@@ -85,7 +85,10 @@ public struct GoalsListView: View {
                 MfpEmptyState(T.goalsEmptyTitle, message: T.goalsEmptyBody, glyph: "M4 20V10M10 20V4M16 20v-7M22 20H2", tone: .neutral)
                     .frame(maxWidth: .infinity)
             } else {
-                if !dependentOther {
+                // The status tabs appear when the member has closed goals to browse, whoever the member is (DIV-2114).
+                let hasClosed = d.goals.contains { $0.status != .active }
+                let status: GoalStatus = hasClosed ? model.status : .active
+                if hasClosed {
                     MfpSectionNav(label: T.goalsStatusLabel, sections: [
                         (T.goalsTabActive, model.status == .active),
                         (T.goalsTabCompleted, model.status == .completed),
@@ -93,11 +96,11 @@ public struct GoalsListView: View {
                     ]) { i in model.status = [GoalStatus.active, .completed, .archived][i] }
                 }
                 GoalsGrid {
-                    ForEach(dependentOther ? d.goals(.active) : model.goals) { g in
+                    ForEach(d.goals(status)) { g in
                         GoalCard(goal: g) { onOpen(g) }
                     }
                 }
-                if model.status == .archived && !dependentOther {
+                if status == .archived {
                     Text(T.goalsArchivedHint).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
                 }
             }
@@ -122,7 +125,7 @@ public struct GoalsListView: View {
         }
     }
 
-    private func reachedDialog(_ g: Goal) -> some View {
+    func reachedDialog(_ g: Goal) -> some View {
         MfpDialog(T.goalsReachedTitle(GFmt.plain(g.targetValue, g.unit, g.measure)), actions: [
             MfpDialogAction(T.commonNotNow) { model.skipReachedPrompt() },
             MfpDialogAction(T.goalsCompleteGoal, variant: .primary) { Task { _ = await model.complete(g) } },
@@ -131,31 +134,33 @@ public struct GoalsListView: View {
         }
     }
 
-    @ViewBuilder private func deleteDialog(_ g: Goal) -> some View {
-        if GoalRules.needsReinforcedDeleteConfirmation(g) {
-            MfpDialog(T.goalsDeleteTitle(g.title), actions: [
-                MfpDialogAction(T.goalsArchive) { model.deleting = nil; Task { _ = await model.archive(g) } },
-                MfpDialogAction(T.commonDelete, variant: .danger, disabled: !model.deleteAck) { model.deleting = nil; Task { _ = await model.delete(g) } },
-            ], onDismiss: nil) {
-                MfpDialogBody(T.goalsDeleteBody(g.entryCount, GFmt.typeLabel(g).lowercased(with: GFmt.locale)))
-                MfpCheckbox(T.goalsDeleteConfirm(g.entryCount), isOn: $model.deleteAck)
-            }
-        } else {
-            MfpDialog(T.goalsDeleteTitle(g.title), actions: [
-                MfpDialogAction(T.commonCancel) { model.deleting = nil },
-                MfpDialogAction(T.commonDelete, variant: .danger) { model.deleting = nil; Task { _ = await model.delete(g) } },
-            ], onDismiss: { model.deleting = nil }) {
-                MfpDialogBody(T.goalsDeleteSimpleBody)
-            }
-        }
-    }
-
-    private var healthNoticeDialog: some View {
+    var healthNoticeDialog: some View {
         MfpDialog(T.goalsDependentWarningTitle(data?.member.displayName ?? ""), actions: [
             MfpDialogAction(T.commonCancel) { model.healthNotice = false },
             MfpDialogAction(T.commonGotIt, variant: .primary) { model.healthNotice = false; onCreate() },
         ], onDismiss: { model.healthNotice = false }) {
             MfpDialogBody(T.goalsDependentWarningBody)
+        }
+    }
+}
+
+/// "Excluir objetivo?": over Objetivos and over a goal opened from Medidas. `onDone` runs after the goal is deleted or
+/// archived, for the screen underneath to read again.
+@MainActor @ViewBuilder func goalDeleteDialog(_ g: Goal, model: GoalsListModel, onDone: @escaping () -> Void = {}) -> some View {
+    if GoalRules.needsReinforcedDeleteConfirmation(g) {
+        MfpDialog(T.goalsDeleteTitle(g.title), actions: [
+            MfpDialogAction(T.goalsArchive) { model.deleting = nil; Task { if await model.archive(g) { onDone() } } },
+            MfpDialogAction(T.commonDelete, variant: .danger, disabled: !model.deleteAck) { model.deleting = nil; Task { if await model.delete(g) { onDone() } } },
+        ], onDismiss: nil) {
+            MfpDialogBody(T.goalsDeleteBody(g.entryCount, GFmt.typeLabel(g).lowercased(with: GFmt.locale)))
+            MfpCheckbox(T.goalsDeleteConfirm(g.entryCount), isOn: Bindable(model).deleteAck)
+        }
+    } else {
+        MfpDialog(T.goalsDeleteTitle(g.title), actions: [
+            MfpDialogAction(T.commonCancel) { model.deleting = nil },
+            MfpDialogAction(T.commonDelete, variant: .danger) { model.deleting = nil; Task { if await model.delete(g) { onDone() } } },
+        ], onDismiss: { model.deleting = nil }) {
+            MfpDialogBody(T.goalsDeleteSimpleBody)
         }
     }
 }

@@ -21,8 +21,7 @@ onFlowComplete:
 # com "Voltar".
 #
 # No iPhone a avaliação entra por "Nova avaliação" no cartão de Medidas, o sexo e a data de
-# nascimento vêm antes da confirmação e "Calcular e salvar" salva direto. Ficam só no Android e na web
-# PROGRESSO-007 C04 (DIV-252) e PROGRESSO-008 C04 (DIV-254); a data de nascimento é tocada pela posição (DIV-253).
+# nascimento vêm antes da confirmação e "Calcular e salvar" salva direto.
 
 # Pré-voo: conta de teste vazia; entra, aceita os termos e cria a família.
 - runScript:
@@ -200,26 +199,12 @@ onFlowComplete:
 - inputText: "22,5"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Salvar avaliação"
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - extendedWaitUntil:
-          visible: "Obrigatória no protocolo."
-          timeout: 5000
-      - assertVisible: "Salvar como avaliação livre"
-# No iPhone a coxa em branco não é indicada: a confirmação já oferece salvar como avaliação livre (DIV-252). "Revisar"
-# volta ao formulário.
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      - extendedWaitUntil:
-          visible: "Salvar a avaliação de .*"
-          timeout: 10000
-      - assertVisible: ".*Avaliação livre: peitoral 12,0 mm e abdominal 22,5 mm\\..*"
-      - tapOn: "Revisar"
-      - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Obrigatória no protocolo."
+    timeout: 5000
+- scrollUntilVisible:
+    element: "Salvar como avaliação livre"
+    direction: DOWN
 
 # Sem sexo e data de nascimento no perfil, o app pergunta os dois e explica; respondidos, a estimativa sai como
 # "estimado", com as três dobras registradas hoje (PROGRESSO-007 C01, PROGRESSO-008 C01, C02 e C05).
@@ -264,9 +249,9 @@ onFlowComplete:
       - assertVisible: "Para estimar a gordura, a conta usa o sexo e a data de nascimento do seu perfil de saúde. Confira ou altere; o que você informar fica guardado para as próximas contas."
       - assertVisible: "Sexo para a equação"
       - tapOn: "Masculino"
-      # O campo da data de nascimento não aparece para a acessibilidade (DIV-253): o toque é pela posição.
       - tapOn:
-          point: "50%,43%"
+          text: "Data de nascimento"
+          index: 1
       - runFlow:
           file: ../../subflows/escolher-data-ios.yaml
           env:
@@ -352,7 +337,8 @@ onFlowComplete:
           selected: true
       - assertVisible: ".*14 mar 1996.*"
       - tapOn:
-          point: "50%,43%"
+          text: "Data de nascimento"
+          index: 1
       - runFlow:
           file: ../../subflows/escolher-data-ios.yaml
           env:
@@ -499,18 +485,13 @@ onFlowComplete:
 - inputText: "92"
 - runFlow: ../../subflows/fechar-teclado.yaml
 - tapOn: "Salvar avaliação"
-# No iPhone as outras 15 não são indicadas: a confirmação já vem como avaliação livre (DIV-252).
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - extendedWaitUntil:
-          visible: "Obrigatória no protocolo."
-          timeout: 5000
-      - scrollUntilVisible:
-          element: "Salvar como avaliação livre"
-          direction: DOWN
-      - tapOn: "Salvar como avaliação livre"
+- extendedWaitUntil:
+    visible: "Obrigatória no protocolo."
+    timeout: 5000
+- scrollUntilVisible:
+    element: "Salvar como avaliação livre"
+    direction: DOWN
+- tapOn: "Salvar como avaliação livre"
 - extendedWaitUntil:
     visible: "Salvar a avaliação de .*"
     timeout: 10000
@@ -565,55 +546,45 @@ onFlowComplete:
 - tapOn: "Theo"
 - waitForAnimationToEnd
 - runFlow: ../../subflows/abrir-nova-avaliacao.yaml
-# No iPhone a avaliação do dependente não oferece os protocolos de dobras (DIV-254): o caso fica só no Android.
-- runFlow:
-    when:
-      platform: iOS
-    commands:
-      - assertVisible: "Circunferências completas.*"
-      - assertNotVisible: "3 dobras.*"
-      - takeScreenshot: ios-e2e-03-08-dependente-sem-dobras
-- runFlow:
-    when:
-      platform: Android
-    commands:
-      - tapOn: "3 dobras.*"
-      - tapOn: "Continuar"
-      - extendedWaitUntil:
-          visible: "Avaliação do Theo\\..*"
-          timeout: 10000
-      - assertVisible: ".*a gordura estimada não é calculada para menores de 18 anos.*"
-      - tapOn: "Peitoral, mm"
-      - inputText: "8"
-      - tapOn: "Abdominal, mm"
-      - inputText: "8"
-      - scrollUntilVisible:
-          element: "Coxa, mm"
-          direction: DOWN
-      - tapOn: "Coxa, mm"
-      - inputText: "8"
-      - runFlow: ../../subflows/fechar-teclado.yaml
-      - tapOn: "Salvar avaliação"
-      - extendedWaitUntil:
-          visible: "Salvar a avaliação de .*"
-          timeout: 10000
-      - assertVisible: "3 dobras: peitoral 8,0 mm, abdominal 8,0 mm e coxa 8,0 mm\\. Cada medida vira um registro no histórico\\."
-      - tapOn: "^Salvar$"
-      - extendedWaitUntil:
-          visible: "Avaliação de ${output.hoje}"
-          timeout: 20000
-      - assertNotVisible: "Antes de calcular"
-      - assertNotVisible: "Gordura corporal.*"
-      # As medidas do Theo: as três dobras de hoje e nenhuma gordura estimada (a lista, por causa da DIV-237).
-      - tapOn: "Voltar"
-      - extendedWaitUntil:
-          visible: "Registrar medida"
-          timeout: 20000
-      - assertVisible:
-          text: "${output.hoje}.· 3 dobras"
-          index: 2
-      - assertVisible:
-          text: "8,0 mm"
-          index: 2
-      - assertNotVisible: "Gordura corporal.*"
-      - assertNotVisible: ".*estimado.*"
+- tapOn: "3 dobras.*"
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "Avaliação do Theo\\..*"
+    timeout: 10000
+- assertVisible: ".*a gordura estimada não é calculada para menores de 18 anos.*"
+- tapOn: "Peitoral, mm"
+- inputText: "8"
+- tapOn: "Abdominal, mm"
+- inputText: "8"
+# No iPhone a Coxa fica atrás do teclado: fecha antes de tocar nela.
+- runFlow: ../../subflows/fechar-teclado.yaml
+- scrollUntilVisible:
+    element: "Coxa, mm"
+    direction: DOWN
+- tapOn: "Coxa, mm"
+- inputText: "8"
+- runFlow: ../../subflows/fechar-teclado.yaml
+- tapOn: "Salvar avaliação"
+- extendedWaitUntil:
+    visible: "Salvar a avaliação de .*"
+    timeout: 10000
+- assertVisible: "3 dobras: peitoral 8,0 mm, abdominal 8,0 mm e coxa 8,0 mm\\. Cada medida vira um registro no histórico\\."
+- tapOn: "^Salvar$"
+- extendedWaitUntil:
+    visible: "Avaliação de ${output.hoje}"
+    timeout: 20000
+- assertNotVisible: "Antes de calcular"
+- assertNotVisible: "Gordura corporal.*"
+# As medidas do Theo: as três dobras de hoje e nenhuma gordura estimada (a lista, por causa da DIV-237).
+- tapOn: "Voltar"
+- extendedWaitUntil:
+    visible: "Registrar medida"
+    timeout: 20000
+- assertVisible:
+    text: "${output.hoje}.· 3 dobras"
+    index: 2
+- assertVisible:
+    text: "8,0 mm"
+    index: 2
+- assertNotVisible: "Gordura corporal.*"
+- assertNotVisible: ".*estimado.*"

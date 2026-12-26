@@ -139,12 +139,14 @@ public struct GoalFormView: View {
     }
 
     private var targetField: some View {
-        MfpField(T.goalsTarget, text: $model.targetText, help: editing ? nil : targetHelp, kind: .decimal, unit: GFmt.unit(model.unit, model.measure))
+        MfpField(T.goalsTarget, text: $model.targetText, help: editing ? nil : targetHelp,
+                 error: model.targetRefused ? T.goalsErrorTargetEqualsStart : nil, kind: .decimal, unit: GFmt.unit(model.unit, model.measure))
             .onChange(of: model.targetText) { _, _ in if !model.titleEdited { model.title = suggestedTitle } }
     }
 
     private var deadlineField: some View {
-        DateFieldRow(label: T.goalsDeadline, optional: true, day: $model.deadline, today: model.data?.today)
+        DateFieldRow(label: T.goalsDeadline, optional: true, day: $model.deadline, today: model.data?.today,
+                     error: model.deadlinePast ? T.goalsErrorDeadlinePast : nil)
     }
 
     private var nameField: some View {

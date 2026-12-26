@@ -271,4 +271,22 @@ private let g = FakeGoalsGateway.self
         #expect(m.saved?.estimatedBodyFat == nil)
         #expect(m.savedEntries.count == 2)
     }
+
+    @Test("[RF-SAU-OBJETIVO-005][RF-SAU-OBJETIVO-006] Objetivo aberto a partir de Medidas: concluir, reativar e excluir valem sem a lista carregada (DIV-2110)")
+    func goalActionsFromMeasures() async throws {
+        let w = World()
+        let session = GoalsSession()
+        let progress = ProgressModel(useCases: w.useCases, session: session, subject: .goal(FakeGoalsGateway.waistGoal))
+        await progress.refresh()
+        let list = GoalsListModel(useCases: w.useCases, session: session)
+        let goal = try await w.goal(FakeGoalsGateway.waistGoal)
+        #expect(await list.complete(goal) == false)  // nothing read yet: this was the defect
+        list.act(on: try #require(progress.data))
+        #expect(await list.complete(goal))
+        #expect(try await w.goal(goal.goalId).status == .completed)
+        #expect(await list.reactivate(try await w.goal(goal.goalId)))
+        #expect(await list.delete(try await w.goal(goal.goalId)))
+        #expect(try await w.load().goal(goal.goalId) == nil)
+        #expect(list.reachedPrompt == nil && session.promptedGoals.isEmpty)
+    }
 }
