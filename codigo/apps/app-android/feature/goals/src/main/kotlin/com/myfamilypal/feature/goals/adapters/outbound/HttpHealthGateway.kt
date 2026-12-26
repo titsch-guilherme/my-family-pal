@@ -376,6 +376,7 @@ class HttpHealthGateway(
             statusChangedAt = if (goalStatus == GoalStatus.Active) null else statusChangedAt?.let(Instant::parse),
             closedValue = if (goalStatus == GoalStatus.Active) null else currentValue,
             createdAt = created,
+            entryCount = entryCount,
         )
     }
 
@@ -476,6 +477,7 @@ internal data class GoalDto(
     val status: String,
     val createdAt: String? = null,
     val statusChangedAt: String? = null,
+    val entryCount: Int = 1,
 )
 
 @Serializable

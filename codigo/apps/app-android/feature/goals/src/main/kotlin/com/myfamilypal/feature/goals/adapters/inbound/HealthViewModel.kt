@@ -293,12 +293,11 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
         _dialog.update { (it as? GoalDialog.Delete)?.copy(understood = value) ?: it }
     }
 
-    fun deleteCount(goal: Goal): Int = ready()?.history(goal.memberId, goal.metric)?.size ?: 1
 
     fun confirmDelete() {
         val d = _dialog.value as? GoalDialog.Delete ?: return
         val goal = ready()?.goal(d.goalId) ?: return
-        if (GoalRules.deleteConfirmation(deleteCount(goal)) == GoalRules.DeleteConfirmation.Reinforced && !d.understood) return
+        if (GoalRules.deleteConfirmation(goal.entryCount) == GoalRules.DeleteConfirmation.Reinforced && !d.understood) return
         _dialog.value = null
         act({ useCases.deleteGoal(d.goalId) }, settled = { after, _ -> after.goal(d.goalId) == null }, onSuccess = { onGoalDeleted(goal) })
     }

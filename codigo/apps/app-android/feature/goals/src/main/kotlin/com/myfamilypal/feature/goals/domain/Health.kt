@@ -78,6 +78,8 @@ data class Goal(
     val closedValue: Double? = null,
     /** When the goal was created, UTC (DEC-050). */
     val createdAt: Instant? = null,
+    /** Entries that belong to the goal and go with it when it is deleted (RN-SAU-OBJETIVO-007), counted by the service. */
+    val entryCount: Int = 1,
 )
 
 enum class EntrySource { Manual, EstimatedFromSkinfolds }
