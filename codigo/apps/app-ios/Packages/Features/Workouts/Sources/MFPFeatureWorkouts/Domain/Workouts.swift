@@ -191,16 +191,11 @@ public enum WorkoutRules {
     }
 
     /// Trocar por equivalente (RN-SAU-TREINO-014): herda séries e alvos de repetição/duração; a carga fica só se o
-    /// equipamento é o mesmo. Entre repetição e tempo o alvo de antes não serve: fica o número de séries, com o alvo padrão
-    /// do novo (12 repetições ou 60 s, DIV-1584).
+    /// equipamento é o mesmo.
     public static func swap(_ item: WorkoutItem, to exercise: Exercise) -> WorkoutItem {
         var out = item
         let keepLoad = exercise.equipment == item.exercise.equipment && exercise.logType.hasLoad
         out.exercise = exercise
-        if exercise.logType.hasDuration != item.exercise.logType.hasDuration, let target = newSessionItem(id: item.id, exercise: exercise).sets.first {
-            out.sets = Array(repeating: target, count: item.sets.count)
-            return out
-        }
         out.sets = item.sets.map { SetTarget(reps: $0.reps, durationSeconds: $0.durationSeconds, loadKg: keepLoad ? $0.loadKg : nil) }
         return out
     }
