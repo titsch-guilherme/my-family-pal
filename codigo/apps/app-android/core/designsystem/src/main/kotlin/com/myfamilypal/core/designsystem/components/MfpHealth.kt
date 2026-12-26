@@ -643,8 +643,8 @@ fun MfpRestTimer(
             if (done) Spacer(Modifier.width(64.dp)) else RestAdjust(minusText, minusLabel, fg, onMinus)
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(label.uppercase(), color = fg.copy(alpha = 0.85f), textAlign = TextAlign.Center, style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.96.sp))
-                Text(time, color = if (paused) fg.copy(alpha = 0.7f) else fg, textAlign = TextAlign.Center, style = MaterialTheme.typography.displayLarge.copy(fontSize = 48.sp, lineHeight = if (done) 50.4.sp else 45.sp, fontFeatureSettings = "tnum"))
-                if (next != null) Text(next, color = fg.copy(alpha = 0.9f), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 16.9.sp, fontWeight = FontWeight.Normal), modifier = Modifier.padding(top = if (done) 2.dp else 0.dp))
+                Text(time, color = if (paused) fg.copy(alpha = 0.7f) else fg, textAlign = TextAlign.Center, modifier = if (done) Modifier else Modifier.lineBox(50.4.sp), style = MaterialTheme.typography.displayLarge.copy(fontSize = 48.sp, lineHeight = 50.4.sp, fontFeatureSettings = "tnum"))
+                if (next != null) Text(next, color = fg.copy(alpha = 0.9f), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 16.9.sp, fontWeight = FontWeight.Normal), modifier = Modifier.padding(top = 2.dp))
             }
             if (done) Spacer(Modifier.width(64.dp)) else RestAdjust(plusText, plusLabel, fg, onPlus)
         }
