@@ -58,24 +58,24 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Descanso automático | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E23 | passou |
-| C01 Descanso automático | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E24 | passou |
+| C01 Descanso automático | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E25 | passou |
 | C01 Descanso automático | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E23 | passou |
-| C02 Ajustar e pular | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E24 | passou |
+| C02 Ajustar e pular | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E25 | passou |
 | C02 Ajustar e pular | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E23 | passou |
-| C03 Fim do descanso com o app em segundo plano | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E24 | passou |
+| C03 Fim do descanso com o app em segundo plano | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E25 | passou |
 | C03 Fim do descanso com o app em segundo plano | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E23 | passou |
 | C04 Treino visível fora do app (apps mobile) | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E23 | passou |
-| C04 Treino visível fora do app (apps mobile) | and | mockado (Robolectric: a notificação do Android) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E24 | passou |
+| C04 Treino visível fora do app (apps mobile) | and | mockado (Robolectric: a notificação do Android) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E25 | passou |
 | C04 Treino visível fora do app (apps mobile) | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E23 | passou |
 | C05 Web sem segundo plano | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E23 | passou |
-| C05 Web sem segundo plano | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E24 | passou |
+| C05 Web sem segundo plano | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E25 | passou |
 | C05 Web sem segundo plano | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E23 | passou |
 | C06 Superset | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E23 | passou |
-| C06 Superset | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/sessao/SessionScreenshotTest.kt` | Local (JVM, Gradle) | E24 | passou |
+| C06 Superset | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/sessao/SessionScreenshotTest.kt` | Local (JVM, Gradle) | E25 | passou |
 | C06 Superset | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E23 | passou |
-| C07 Som nos últimos 3 segundos | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E24 | passou |
+| C07 Som nos últimos 3 segundos | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E25 | passou |
 | C07 Som nos últimos 3 segundos | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E23 | passou |
-| C08 Movimento reduzido | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E24 | passou |
+| C08 Movimento reduzido | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E25 | passou |
 | C08 Movimento reduzido | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E23 | passou |
 | C02 Ajustar e pular | sau | — | N/A — timer de descanso roda no aparelho, sem command nem contrato no serviço (ADR-0039; spec servico-saude §3) | — | — | — |
 | C03 Fim do descanso com o app em segundo plano | sau | — | N/A — aviso em segundo plano é local do aparelho, sem command nem contrato no serviço (ADR-0039; spec servico-saude §3) | — | — | — |
@@ -99,8 +99,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C07 Som nos últimos 3 segundos | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E22 | passou |
 | C08 Movimento reduzido | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E22 | passou |
 | C08 Movimento reduzido | ios | mockado (SessionModel + repositórios em memória) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E22 | passou |
-| C01 Descanso automático | and | unitário (view model + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionWithoutNetworkTest.kt` | Local (JVM, Gradle) | E24 | passou |
-| C06 Superset | and | unitário (view model + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionWithoutNetworkTest.kt` | Local (JVM, Gradle) | E24 | passou |
+| C01 Descanso automático | and | unitário (view model + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionWithoutNetworkTest.kt` | Local (JVM, Gradle) | E25 | passou |
+| C06 Superset | and | unitário (view model + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionWithoutNetworkTest.kt` | Local (JVM, Gradle) | E25 | passou |
 | C09 Pausar o descanso | sau | — | N/A — acontece no aparelho; a tabela de casos de teste não pede o serviço | — | — | — |
 | C09 Pausar o descanso | web | mockado (Testing Library + jsdom, serviço em memória) | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-004.test.tsx` | Local (Vitest) | E23 | passou |
 | C09 Pausar o descanso | ios | unitário (regras da sessão, sem tela) | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao004Tests.swift` | Local (swift test, macOS) | E22 | passou |
@@ -117,25 +117,25 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C10 Guardar o novo descanso | web | unitário (domínio, sem tela) | `codigo/apps/web-app/modules/workouts/tests/session-rules.test.ts` | Local (Vitest) | E23 | passou |
 | C11 Som com o aparelho no silencioso | web | — | N/A — só nos apps, como na tabela de casos de teste; no web a opção de desligar o som é provada no C07 | — | — | — |
 | C12 Som desligado | web | — | N/A — só nos apps, como na tabela de casos de teste; no web a opção de desligar o som é provada no C07 | — | — | — |
-| C06 Superset | and | screenshot (Roborazzi, comparado ao protótipo) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/sessao/SessionScreenshotTest.kt` | Local (JVM, Gradle) | E24 | passou |
-| C01 Descanso automático | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E24 | passou |
-| C01 Descanso automático | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E24 | passou |
-| C02 Ajustar e pular | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E24 | passou |
-| C03 Fim do descanso com o app em segundo plano | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RestAlertsTest.kt` | Local (JVM, Gradle) | E24 | passou |
-| C06 Superset | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E24 | passou |
-| C06 Superset | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E24 | passou |
-| C07 Som nos últimos 3 segundos | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E24 | passou |
-| C07 Som nos últimos 3 segundos | and | mockado (Robolectric: sinal final do som, r29) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RestAlertsTest.kt` | Local (JVM, Gradle) | E24 | passou |
+| C06 Superset | and | screenshot (Roborazzi, comparado ao protótipo) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/capturas/sessao/SessionScreenshotTest.kt` | Local (JVM, Gradle) | E25 | passou |
+| C01 Descanso automático | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E25 | passou |
+| C01 Descanso automático | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E25 | passou |
+| C02 Ajustar e pular | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E25 | passou |
+| C03 Fim do descanso com o app em segundo plano | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RestAlertsTest.kt` | Local (JVM, Gradle) | E25 | passou |
+| C06 Superset | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao004Test.kt` | Local (JVM, Gradle) | E25 | passou |
+| C06 Superset | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E25 | passou |
+| C07 Som nos últimos 3 segundos | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E25 | passou |
+| C07 Som nos últimos 3 segundos | and | mockado (Robolectric: sinal final do som, r29) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RestAlertsTest.kt` | Local (JVM, Gradle) | E25 | passou |
 | C07 Som nos últimos 3 segundos | web | mockado | N/A — sinal final do som (r29), que chega com o código do som do descanso (PR 618); pendente | — | — | pendente |
 | C07 Som nos últimos 3 segundos | ios | mockado | N/A — sinal final do som (r29), que chega com o código do som do descanso (PR 618); pendente | — | — | pendente |
-| C08 Movimento reduzido | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E24 | passou |
-| C09 Pausar o descanso | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E24 | passou |
-| C09 Pausar o descanso | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E24 | passou |
-| C10 Guardar o novo descanso | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E24 | passou |
-| C10 Guardar o novo descanso | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E24 | passou |
-| C11 Som com o aparelho no silencioso | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RestAlertsTest.kt` | Local (JVM, Gradle) | E24 | passou |
-| C12 Som desligado | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RestAlertsTest.kt` | Local (JVM, Gradle) | E24 | passou |
-| C12 Som desligado | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E24 | passou |
+| C08 Movimento reduzido | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E25 | passou |
+| C09 Pausar o descanso | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E25 | passou |
+| C09 Pausar o descanso | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E25 | passou |
+| C10 Guardar o novo descanso | and | unitário (JUnit) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionRulesUnitTest.kt` | Local (JVM, Gradle) | E25 | passou |
+| C10 Guardar o novo descanso | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E25 | passou |
+| C11 Som com o aparelho no silencioso | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RestAlertsTest.kt` | Local (JVM, Gradle) | E25 | passou |
+| C12 Som desligado | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RestAlertsTest.kt` | Local (JVM, Gradle) | E25 | passou |
+| C12 Som desligado | and | mockado (Compose/Robolectric + repositórios em memória) | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/SessionScreenTest.kt` | Local (JVM, Gradle) | E25 | passou |
 
 ## 2. Execuções
 
@@ -167,6 +167,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E22 | 2026-12-23 | `51b781613` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#384 |
 | E23 | 2026-12-26 | `e2c1df03e2` | Local (Vitest) | passou | código da `main`, que este PR de documentos não muda: servico-saude 302 e 179, web-app workouts 411 |
 | E24 | 2026-12-26 | `23d6be6926` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | [PR 836](https://github.com/titsch-guilherme/my-family-pal/pull/836): app-android unit-jvm 923 no 03, 1455 no 00 e 3034 no 01; o som para quando o descanso é pulado, ajustado ou pausado, e vai até o sinal final quando ele acaba (DIV-2097) |
+| E25 | 2026-12-26 | `ee61f12e74` | Local Linux (nuvem): JVM (Gradle, Roborazzi) | passou | app-android unit-jvm 1048 (03); o descanso guardado vai com o treino salvo (DIV-230) |
 
 ## 3. RNF verificados junto
 
