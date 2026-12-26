@@ -3,7 +3,7 @@ id: HU-ALI-RECEITA
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas]
 afeta: [app-android, app-ios, web-app, servico-alimentacao]
-atualizado: 2026-12-22
+atualizado: 2026-12-26
 ---
 
 # historias-de-usuario — catalogo-de-receitas
@@ -367,3 +367,51 @@ Cenário: Receita trazida do app
 | C04 Ingrediente sem calorias | ali | — | — | and, ios, web |
 | C05 Cardápio que já existe | ali | — | — | and, ios, web |
 | C06 Receita trazida do app | ali | — | — | — |
+
+### RF-ALI-RECEITA-013 — Escolher o ingrediente pelo código de barras
+
+**Como** membro adulto, **quero** achar o ingrediente pelo código de barras da embalagem, **para** montar a receita com o produto que tenho em mãos, sem digitar o nome dele.
+
+- Origem: pedido do responsável em 2026-12-26, com a tela do Android: "Tanto na receita quanto no criar alimento por ingredientes adicione a busca por código de barras para buscar o ingrediente". Completa o `RF-ALI-RECEITA-003` e o fluxo `FL-ALI-RECEITA-02`, que já previa a busca "nome ou código de barras". Regras: `RN-ALI-ALIMENTO-024`, `RN-ALI-ALIMENTO-006`, `RN-ALI-ALIMENTO-008`. Tela: `Receitas` (estados `escolherIngrediente`, `leitorIngrediente`, `digitarCodigoIngrediente`, `naoEncontradoIngrediente` e `ingrediente`).
+
+```gherkin
+Cenário: Produto encontrado pela câmera
+  Dado que "Marina" está montando uma receita nova e tocou em "Adicionar ingrediente"
+  Quando toca em "Código de barras" e aponta a câmera para o código de "Leite de coco"
+  Então o app abre a quantidade do ingrediente, com "Leite de coco" escolhido
+  E, ao tocar em "Adicionar", ele entra nos ingredientes com a quantidade informada
+
+Cenário: Código digitado
+  Dado que "Marina" está em "Escolha o ingrediente"
+  Quando informa o número do código em "Digitar o código" e toca em "Buscar"
+  Então o resultado é o mesmo da leitura pela câmera
+
+Cenário: Código não encontrado
+  Dado que o código 7891000100103 não existe nos catálogos
+  Quando "Marina" o lê ou digita em "Escolha o ingrediente"
+  Então o app mostra "Não encontramos o código 7891000100103" e oferece "Cadastrar com este código" e "Buscar pelo nome"
+  E, depois de cadastrar o produto, ela volta à quantidade do ingrediente, com o produto novo escolhido
+  E o que já tinha preenchido continua lá
+
+Cenário: Produto que já está na receita
+  Dado que a receita já tem "Leite de coco"
+  Quando "Marina" lê o código do "Leite de coco"
+  Então o app avisa que o ingrediente já está na receita, como na busca pelo nome
+  E o ingrediente não entra duas vezes (RN-ALI-RECEITA-003)
+
+Cenário: Desistir do código
+  Dado que "Marina" abriu o leitor ou "Digitar o código" a partir de "Escolha o ingrediente"
+  Quando toca em "Voltar" ou em "Buscar pelo nome"
+  Então volta a "Escolha o ingrediente"
+  E nada do que já tinha preenchido se perde
+```
+
+**Casos de teste**
+
+| Caso de teste | Unitário | Mockado | Screenshot | E2E | Observação |
+|---|---|---|---|---|---|
+| C01 Produto encontrado pela câmera | — | — | and, ios | — | câmera fora do E2E; o código digitado (C02) cobre a busca |
+| C02 Código digitado | — | web | and, ios, web | and, ios, web | no web só se digita o código (ADR-0048, DEC-741) |
+| C03 Código não encontrado | — | web | and, ios, web | and, ios, web | — |
+| C04 Produto que já está na receita | — | and, ios, web | — | — | — |
+| C05 Desistir do código | — | and, ios, web | — | and, ios, web | — |

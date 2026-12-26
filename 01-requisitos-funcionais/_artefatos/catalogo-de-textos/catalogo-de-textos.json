@@ -1483,8 +1483,7 @@
       "pt-BR": "E-mail",
       "destinos": [
         "android:account",
-        "ios:account",
-        "web:shell"
+        "ios:account"
       ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
     },
@@ -1493,8 +1492,7 @@
       "pt-BR": "Senha",
       "destinos": [
         "android:account",
-        "ios:account",
-        "web:shell"
+        "ios:account"
       ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
     },
@@ -1503,8 +1501,7 @@
       "pt-BR": "Entrar com e-mail",
       "destinos": [
         "android:account",
-        "ios:account",
-        "web:shell"
+        "ios:account"
       ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
     },
@@ -1513,8 +1510,7 @@
       "pt-BR": "E-mail ou senha incorretos.",
       "destinos": [
         "android:account",
-        "ios:account",
-        "web:shell"
+        "ios:account"
       ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
     },
@@ -1523,8 +1519,7 @@
       "pt-BR": "Só para contas de teste neste ambiente.",
       "destinos": [
         "android:account",
-        "ios:account",
-        "web:shell"
+        "ios:account"
       ],
       "nota": "Formulário de teste da tela de entrada: só na build de dev, com o toggle ligado (RF-IDF-TESTE-002, ADR-0066)."
     },
@@ -1762,6 +1757,52 @@
       "destinos": [
         "android:account",
         "ios:account",
+        "web:account"
+      ]
+    },
+    "terms.newHello": {
+      "en-US": "Hi again, {name}",
+      "pt-BR": "Olá de novo, {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "web:account"
+      ]
+    },
+    "terms.newTitle": {
+      "en-US": "The terms have changed",
+      "pt-BR": "Os termos mudaram",
+      "destinos": [
+        "web:account"
+      ]
+    },
+    "terms.newLead": {
+      "en-US": "We updated the Terms of Use and the Privacy Policy. To keep using the app, accept the new version.",
+      "pt-BR": "Atualizamos os Termos de Uso e a Política de Privacidade. Para continuar usando o app, aceite a nova versão.",
+      "destinos": [
+        "web:account"
+      ]
+    },
+    "terms.newVersion": {
+      "en-US": "Version 2 · what changed is at the top",
+      "pt-BR": "Versão 2 · o que mudou está no início",
+      "destinos": [
+        "web:account"
+      ],
+      "nota": "Muda junto com terms.version a cada versão nova publicada dos documentos."
+    },
+    "terms.newAccept": {
+      "en-US": "Accept and continue",
+      "pt-BR": "Aceitar e continuar",
+      "destinos": [
+        "web:account"
+      ]
+    },
+    "terms.newRefuse": {
+      "en-US": "Not now (sign out)",
+      "pt-BR": "Agora não (sair da conta)",
+      "destinos": [
         "web:account"
       ]
     },
@@ -6151,7 +6192,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.quickCalories": {
@@ -6478,7 +6520,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.scanHint": {
@@ -6505,7 +6548,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.scannerLabel": {
@@ -6523,7 +6567,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.search": {
@@ -6533,6 +6578,7 @@
         "android:foods",
         "ios:foods",
         "web:foods",
+        "web:recipes",
         "web:tasks",
         "web:calendar"
       ]
@@ -6546,7 +6592,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.codeNotFoundBody": {
@@ -6555,7 +6602,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.createWithCode": {
@@ -6564,7 +6612,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.searchByName": {
@@ -6573,7 +6622,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ]
     },
     "addFood.productFound": {
@@ -9558,7 +9608,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:recipes"
       ],
       "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
     },
@@ -23955,7 +24006,8 @@
       "destinos": [
         "android:account",
         "ios:account",
-        "web:account"
+        "web:account",
+        "web:shell"
       ]
     },
     "password.changed": {
@@ -23964,7 +24016,8 @@
       "destinos": [
         "android:account",
         "ios:account",
-        "web:account"
+        "web:account",
+        "web:family"
       ]
     },
     "password.profileItem": {
@@ -23973,7 +24026,8 @@
       "destinos": [
         "android:account",
         "ios:account",
-        "web:account"
+        "web:account",
+        "web:family"
       ]
     },
     "password.nameRequired": {
@@ -24008,6 +24062,7 @@
       "pt-BR": "E-mail e senha",
       "destinos": [
         "android:account",
+        "web:account",
         "web:admin-users-families"
       ],
       "nota": "Conta com senha no lugar de \"Conta Google\" (ADR-0071)."
@@ -24053,6 +24108,7 @@
       "destinos": [
         "android:account",
         "ios:account",
+        "web:account",
         "web:shell"
       ]
     },
@@ -24065,6 +24121,7 @@
       "destinos": [
         "android:account",
         "ios:account",
+        "web:account",
         "web:shell"
       ]
     },

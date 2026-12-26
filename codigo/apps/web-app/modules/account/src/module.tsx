@@ -3,6 +3,7 @@
 import { routes } from '@mfp/web-navigation';
 import type { FeatureModule } from '@mfp/web-navigation/react';
 import { Navigate, Outlet } from 'react-router';
+import { ChangePasswordPage } from './adapters/inbound/ui/ChangePasswordPage.tsx';
 import { ProfilePage } from './adapters/inbound/ui/ProfilePage.tsx';
 import { StartPage } from './adapters/inbound/ui/StartPage.tsx';
 import { TermsPage } from './adapters/inbound/ui/TermsPage.tsx';
@@ -27,6 +28,7 @@ const accountModule: FeatureModule<'account'> = {
         { path: 'start', element: <StartPage /> },
         { path: 'terms', element: <TermsPage /> },
         { path: 'profile', element: <ProfilePage /> },
+        { path: 'change-password', element: <ChangePasswordPage /> },
       ],
     },
   ],

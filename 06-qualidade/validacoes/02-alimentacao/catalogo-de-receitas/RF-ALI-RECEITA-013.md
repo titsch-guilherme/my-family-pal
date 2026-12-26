@@ -1,0 +1,95 @@
+---
+id: VAL-RF-ALI-RECEITA-013
+status: rascunho
+deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario]
+afeta: [codigo/apps/web-app]
+rf: RF-ALI-RECEITA-013
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-26
+---
+
+# Validação — RF-ALI-RECEITA-013 Escolher o ingrediente pelo código de barras
+
+Requisito: [RF-ALI-RECEITA-013](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario/README.md#rf-ali-receita-013--escolher-o-ingrediente-pelo-código-de-barras) · capacidade `catalogo-de-receitas` · matriz: [RF-ALI-RECEITA-013](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-ALI-RECEITA-013` | `e712f9d5dad80912` | E1 |
+| Cenário | `Produto encontrado pela câmera` | `05c0f7759d7107e3` | E1 |
+| Cenário | `Código digitado` | `98188a8bafa3b748` | E1 |
+| Cenário | `Código não encontrado` | `18f8ae37c74ab255` | E1 |
+| Cenário | `Produto que já está na receita` | `2e6c509aa057ebbb` | E1 |
+| Cenário | `Desistir do código` | `baef6af74f3d6f6a` | E1 |
+| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `26b293bf63b451fd` | E1 |
+| Contrato | `codigo/contratos/nutrition/queries/LookupFoodByBarcode.v1.json` | `986eab8274f2b607` | E1 |
+| Tela | `alimentacao/Receitas` | `4c4ede84a65059aa` | E1 |
+| Componente | `ActionDock` | `d67f7589857e9fd0` | E1 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `Card` | `45548f5420e11dbb` | E1 |
+| Componente | `Checkbox` | `ea5728feccf3b51b` | E1 |
+| Componente | `Chip` | `7b4bc821aeb40fc0` | E1 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E1 |
+| Componente | `Fab` | `721c3d9673ee8979` | E1 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E1 |
+| Componente | `FoodItem` | `5f00a26c7b5ea326` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `MacroSplit` | `86205948271f3231` | E1 |
+| Componente | `NavigationRail` | `6018bfc482d1154d` | E1 |
+| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` | E1 |
+| Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` | E1 |
+| Componente | `Sheet` | `3bc0c698c67722db` | E1 |
+| Componente | `Snackbar` | `4043294fb5739ed8` | E1 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-ALI-RECEITA-013` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Produto encontrado pela câmera | web | N/A | N/A — o web não tem câmera: o código é digitado (ADR-0048, DEC-741), provado no C02 | — | — | — |
+| C02 Código digitado | web | mockado | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-013.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Código não encontrado | web | mockado | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-013.test.tsx` | Local (Vitest) | E1 | passou |
+| C04 Produto que já está na receita | web | mockado | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-013.test.tsx` | Local (Vitest) | E1 | passou |
+| C05 Desistir do código | web | mockado | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-013.test.tsx` | Local (Vitest) | E1 | passou |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+| E1 | 2026-12-26 | `0a44956de` | Local (Vitest) | passou | PR do web do RF-ALI-RECEITA-013 e do RF-ALI-ALIMENTO-022 (branch `claude/project-thread-hh46n3`); módulos `foods` (296 testes) e `recipes` (77) do web-app; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+| V1 | 2026-12-26 | validação inicial | C01, C02, C03, C04, C05 | — | E1 |
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Nenhum.

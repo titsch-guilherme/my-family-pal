@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenti
 afeta: [app-android, app-ios, web-app, servico-identidade-familia, infra]
 rf: RF-IDF-SENHA-002
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-25
+atualizado: 2026-12-26
 ---
 
 # Validação — RF-IDF-SENHA-002 Confirmar o e-mail com código
@@ -43,23 +43,24 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Confirmar com o código | id-fam | unitário (Vitest, gatilhos do Cognito) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/cognito-triggers.test.ts` | Local (Vitest, Linux) | E1 | passou |
-| C01 Confirmar com o código | web |  |  |  |  |  |
+| C01 Confirmar com o código | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest, Linux) | E2 | passou |
 | C01 Confirmar com o código | and |  |  |  |  |  |
 | C01 Confirmar com o código | ios |  |  |  |  |  |
-| C02 Código errado | web |  |  |  |  |  |
+| C02 Código errado | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest, Linux) | E2 | passou |
 | C02 Código errado | and |  |  |  |  |  |
 | C02 Código errado | ios |  |  |  |  |  |
-| C03 Código vencido | web |  |  |  |  |  |
+| C03 Código vencido | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest, Linux) | E2 | passou |
 | C03 Código vencido | and |  |  |  |  |  |
 | C03 Código vencido | ios |  |  |  |  |  |
-| C04 Reenviar o código | web |  |  |  |  |  |
+| C04 Reenviar o código | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest, Linux) | E2 | passou |
 | C04 Reenviar o código | and |  |  |  |  |  |
 | C04 Reenviar o código | ios |  |  |  |  |  |
-| C05 Conta não confirmada tenta entrar | web |  |  |  |  |  |
+| C05 Conta não confirmada tenta entrar | web | mockado (Vitest, tela com a rede simulada) | `codigo/apps/web-app/shell/tests/rf-idf-senha.test.tsx` | Local (Vitest, Linux) | E2 | passou |
 | C05 Conta não confirmada tenta entrar | and |  |  |  |  |  |
 | C05 Conta não confirmada tenta entrar | ios |  |  |  |  |  |
 | C06 Conta nunca confirmada | id-fam | unitário (Vitest, comandos do serviço com pool em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-senha.test.ts` | Local (Vitest, Linux) | E1 | passou |
 | C06 Conta nunca confirmada | infra | unitário (Vitest, síntese do CDK, dev e prod) | `codigo/infra/test/test-accounts.test.ts` | Local (Vitest, Linux) | E1 | passou |
+| C06 Conta nunca confirmada | web | — | N/A — quem decide é o servidor (gatilhos do Cognito e serviço), e a tabela de casos não pede prova no web | — | — | — |
 
 ## 2. Execuções
 
@@ -68,6 +69,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-25 | `2e4647b14e` | Local (Linux, nuvem): Vitest do serviço (command-side 232, query-side 152) e `test-accounts` da infra (28) | passou | PR titsch-guilherme/my-family-pal#696 |
+| E2 | 2026-12-26 | `ee67a33826` | Local (Linux, nuvem): Vitest do web-app e do `web-auth`, e capturas das telas no Chromium | passou | PR titsch-guilherme/my-family-pal#879 |
 
 ## 3. RNF verificados junto
 
@@ -90,5 +92,6 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-- **Apps:** as telas novas do login com e-mail e senha ainda não existem no Android, no iPhone nem no web. As linhas dos apps ficam vazias até a implementação.
+- **Apps:** as telas do login com e-mail e senha existem no web desde 2026-12-26. No Android e no iPhone ainda não: as linhas deles ficam vazias até a implementação.
+- As provas novas do web são de tela, com a rede simulada. Falta a jornada E2E em dev, que só pode rodar depois do merge.
 - O código errado e o vencido são do Cognito; os apps só traduzem o erro.

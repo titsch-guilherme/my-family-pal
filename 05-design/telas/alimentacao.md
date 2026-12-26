@@ -91,6 +91,7 @@ Regras aplicadas: as cores dos macros são só os tokens `--mfp-macro-proteina` 
 | RF-ALI-ALIMENTO-001 a -016 | Alimentos (todos os estados); AdicionarAlimento `resultados`, `detalhe`, `liquido`, `naoEncontrado` |
 | RF-ALI-RECEITA-001 a -009 | Receitas (todos os estados) |
 | RF-ALI-RECEITA-012 Ingrediente flexível | Receitas `ingrediente`, `ingredienteFlexivel`, `detalheFlexivel` |
+| RF-ALI-RECEITA-013 e RF-ALI-ALIMENTO-022 Ingrediente pelo código de barras | Receitas e Alimentos `escolherIngrediente`, `leitorIngrediente`, `digitarCodigoIngrediente`, `naoEncontradoIngrediente`, `ingrediente` |
 | RF-ALI-CARDAPIO-001 a -012 | Cardapio (todos os estados) |
 | RF-ALI-CARDAPIO-014 Ajuste dos ingredientes flexíveis | Cardapio `semanaFlexivel`, `refeicaoFlexivel`, `hojeFlexivel` |
 | RF-ALI-COMPRAS-001 a -007 | ListaDeCompras (todos os estados); Cardapio `semana`, `aprovado` (`-001`, `-002`) |

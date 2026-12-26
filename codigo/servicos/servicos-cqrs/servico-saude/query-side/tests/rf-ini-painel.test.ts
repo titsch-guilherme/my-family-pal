@@ -62,7 +62,8 @@ describe('[RF-INI-PAINEL-004] treino de hoje', () => {
   it('[RF-INI-PAINEL-004] plan by structure: rest while the rest days last, then the workout stays the one of the day until done (INI-P-18)', async () => {
     const h = await makeHarness();
     await h.save(WA, WB, structured({ lastPosition: 0 }), inCycle('S1', '2026-12-06', 'WA', 0));
-    expect((await me(h)).today.state).toBe('rest');
+    // The next workout goes along, for the phone where it is started ahead of time (RN-INI-PAINEL-005).
+    expect((await me(h)).today).toEqual({ state: 'rest', workoutId: 'WB', workoutName: 'Treino B', time: null, sessionId: null });
     h.clock.current = new Date('2026-12-09T12:00:00Z');
     expect((await me(h, '2026-12-09', '2026-12-09')).today).toMatchObject({ state: 'scheduled', workoutId: 'WB' });
     h.clock.current = new Date('2026-12-12T12:00:00Z');

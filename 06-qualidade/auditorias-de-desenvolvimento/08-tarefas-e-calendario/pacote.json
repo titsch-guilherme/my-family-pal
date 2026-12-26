@@ -14,7 +14,7 @@
     "TELA:Lembretes": "4665b9e03f5c1f21",
     "TELA:QuadroTarefas": "97ae5a33d5fdb76e",
     "TELA:Recompensas": "9cc12bc7f6f3f6ca",
-    "TEXTO:addFood.search": "c9f23b52bee1a59b",
+    "TEXTO:addFood.search": "07fa7160ccc9f1c3",
     "TEXTO:agendas.accessRemoved": "e283bcc5c6600864",
     "TEXTO:agendas.askChoose": "a008a07d3659992f",
     "TEXTO:agendas.askChooseHint": "5320c2e5b78bbc84",
@@ -2151,6 +2151,15 @@
       "sha": "cabee45d91",
       "de": "d025101e9a5c78a6",
       "para": "5ab68657e3c8c832"
+    },
+    {
+      "item": "TEXTO:addFood.search",
+      "classe": "mecanica",
+      "ref": "DIV-2220",
+      "em": "2026-12-26T17:25:59",
+      "sha": "9b516d6b4",
+      "de": "c9f23b52bee1a59b",
+      "para": "07fa7160ccc9f1c3"
     }
   ]
 }

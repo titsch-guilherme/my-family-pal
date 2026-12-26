@@ -15,6 +15,7 @@ const FAMILY = 'familia-guilherme';
 export interface FakeFood extends FoodDetail {
   /** Nutrients per 100 the food informs (absent ones make the recipe's sum partial). */
   readonly nutrientsPer100: Readonly<Record<string, number>>;
+  readonly barcode?: string;
 }
 
 const food = (foodId: string, name: string, per100: Macros, extra: Partial<FakeFood> = {}): FakeFood => ({
@@ -34,7 +35,7 @@ const food = (foodId: string, name: string, per100: Macros, extra: Partial<FakeF
 export const FAKE_FOODS: FakeFood[] = [
   food('alimento-peito-de-frango', 'Peito de frango', { kcal: 165, proteinG: 31, carbsG: 0, fatG: 3.8 }, { nutrientsPer100: { fiber: 0, 'saturated-fat': 1, sodium: 74 } }),
   food('alimento-arroz-branco-cru', 'Arroz branco cru', { kcal: 362, proteinG: 7, carbsG: 80, fatG: 0.5 }, { nutrientsPer100: { fiber: 1.6, 'saturated-fat': 0.2, sodium: 5 }, measures: [{ measureId: 'medida-xicara-arroz', kind: 'custom', name: 'xícara', baseAmount: 185 }], defaultMeasureId: 'medida-xicara-arroz' }),
-  food('alimento-leite-de-coco', 'Leite de coco', { kcal: 190, proteinG: 2, carbsG: 3, fatG: 19 }, { state: 'liquid', nutrientsPer100: { fiber: 0.5, 'saturated-fat': 9, sodium: 15 }, measures: [{ measureId: 'medida-garrafa', kind: 'custom', name: 'garrafa', baseAmount: 200 }] }),
+  food('alimento-leite-de-coco', 'Leite de coco', { kcal: 190, proteinG: 2, carbsG: 3, fatG: 19 }, { barcode: '7891234500014', state: 'liquid', nutrientsPer100: { fiber: 0.5, 'saturated-fat': 9, sodium: 15 }, measures: [{ measureId: 'medida-garrafa', kind: 'custom', name: 'garrafa', baseAmount: 200 }] }),
   food('alimento-creme-de-leite', 'Creme de leite', { kcal: 200, proteinG: 1, carbsG: 4, fatG: 12 }, { source: 'family', verified: false, allergens: ['milk'], nutrientsPer100: { fiber: 0, 'saturated-fat': 7.5, sodium: 40 }, measures: [{ measureId: 'medida-caixinha', kind: 'custom', name: 'caixinha', baseAmount: 200 }] }),
   food('alimento-cebola', 'Cebola', { kcal: 40, proteinG: 1.1, carbsG: 9, fatG: 0.1 }, { nutrientsPer100: { fiber: 1.7, 'saturated-fat': 0, sodium: 4 }, measures: [{ measureId: 'medida-cebola-grande', kind: 'large', baseAmount: 175 }] }),
   food('alimento-curry-em-po', 'Curry em pó', { kcal: 333, proteinG: 13, carbsG: 50, fatG: 14 }, { measures: [{ measureId: 'medida-colher-curry', kind: 'custom', name: 'colher de sopa', baseAmount: 6 }] }),
@@ -367,6 +368,11 @@ export function createFakeRecipesGateway(state: FakeRecipesState, delayMs = 0): 
           .sort((a, b) => (a.source === b.source ? a.name.localeCompare(b.name, 'pt-BR') : a.source === 'family' ? -1 : 1))
           .map((f) => ({ foodId: f.foodId, source: f.source, name: f.name, verified: f.verified, perDefault: f.per100, baseAmount: 100, baseUnit: f.state === 'liquid' ? 'mL' : 'g' }));
         return { items };
+      }),
+    lookupFoodByBarcode: (_familyId, barcode) =>
+      wait(() => {
+        const found = state.foods.find((f) => f.barcode === barcode);
+        return { foodId: found?.foodId ?? null, canCreate: !found };
       }),
     getFood: (_familyId, foodId) =>
       wait(() => {
