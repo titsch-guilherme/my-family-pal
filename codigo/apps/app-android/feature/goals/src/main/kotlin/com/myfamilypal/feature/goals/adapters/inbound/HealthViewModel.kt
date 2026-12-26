@@ -125,7 +125,8 @@ abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewMod
     /** The screen has the member selector: when who was chosen is no longer in the family, it goes back to "Você" there. */
     protected open val hasSelector: Boolean get() = false
 
-    private fun has(s: HealthSnapshot): Boolean = asked.let { it == null || s.member(it) != null }
+    /** The family read has the member asked for. */
+    protected fun has(s: HealthSnapshot): Boolean = asked.let { it == null || s.member(it) != null }
 
     /** Never the data of whoever uses the app in place of the member asked for, nor a record in their name (DIV-2095). */
     private fun shown(s: HealthSnapshot): Load<HealthSnapshot> = if (hasSelector || has(s)) Load.Ready(s) else Load.Failed(MfpError.NotFound())
