@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-INI-PASSOS-003-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Implementar o Início no Android
 rf: RF-INI-PASSOS-003
 componente: app-android
 deriva_de: [01-requisitos-funcionais/07-inicio/capacidades/primeiros-passos/historias-de-usuario, 10-revisoes-de-requisitos/07-inicio]
 afeta: [app-android]
 base: ea9b103295d66fff
-atualizado: 2026-12-22
+atualizado: 2026-12-26
 ---
 
 # RF-INI-PASSOS-003 · app-android — Dispensar os primeiros passos
@@ -211,3 +211,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-17 | base alterada | Componente `NavigationRail` (4feab192→6018bfc4) |
 | 2026-12-22 | base alterada | Componente `Card` (b0220584→45548f54); Contrato `codigo/contratos/family/commands/UpdateMyPreferences.v1.json` (90f17324→0064ea24); Contrato `codigo/contratos/family/queries/GetMyPreferences.v1.json` (8326bd9e→63000250) |
 | 2026-12-22 | base alterada | Tela `inicio/Inicio` (86b205ed→73ea735f) |
+| 2026-12-26 | status a fazer → em implementação | Implementar o Início no Android |
