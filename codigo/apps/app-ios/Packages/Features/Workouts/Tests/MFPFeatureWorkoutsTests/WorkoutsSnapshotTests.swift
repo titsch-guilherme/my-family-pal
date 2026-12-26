@@ -308,18 +308,24 @@ import UIKit
     @Test("[RF-SAU-EXERCICIO-003] biblioteca-exercicios-criar")
     func bibliotecaCriar() async throws {
         let w = await World()
-        let (m, t) = await biblioteca(w, .addToDay(position: 2), query: "Subida no caixote com mochila") { $0.creating = true }
+        let (m, t) = await biblioteca(w, .addToDay(position: 2), query: "Subida no caixote com mochila") {
+            $0.creating = true
+            $0.draft = .init(name: "Subida no caixote com mochila", primary: [.glutes, .quadriceps], log: .weightReps)
+        }
         try await Captura.gravar("biblioteca-exercicios-criar") {
-            LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {}, draftName: "Subida no caixote com mochila")
+            LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {})
         }
     }
 
     @Test("[RF-SAU-EXERCICIO-003] biblioteca-exercicios-criar-tempo")
     func bibliotecaCriarTempo() async throws {
         let w = await World()
-        let (m, t) = await biblioteca(w, .addToDay(position: 2), query: "Cadeirinha na parede") { $0.creating = true }
+        let (m, t) = await biblioteca(w, .addToDay(position: 2), query: "Cadeirinha na parede") {
+            $0.creating = true
+            $0.draft = .init(name: "Cadeirinha na parede", primary: [.glutes, .quadriceps], log: .countdown)
+        }
         try await Captura.gravar("biblioteca-exercicios-criar-tempo") {
-            LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {}, draftName: "Cadeirinha na parede", draftLog: .countdown)
+            LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {})
         }
     }
 

@@ -582,6 +582,39 @@ public final class LibraryModel {
         } catch { actionError = asWorkoutsError(error); return false }
     }
 
+    /// The family exercise being created (RF-SAU-EXERCICIO-003): up to 3 main muscles. Nothing comes chosen, as on the web:
+    /// what the prototype shows filled in is its example.
+    struct Draft {
+        var name = ""
+        var primary: [MuscleGroup] = []
+        var equipment: Equipment = .other
+        var log: LogChoice?
+        /// "Mais…" was tapped: every muscle instead of the first four.
+        var allMuscles = false
+        /// "Salvar" was tapped with something missing: the fields say what (C02).
+        var checked = false
+
+        var nameError: String? { checked && !(1...ExerciseRules.nameMax).contains(trimmed.count) ? T.exercisesNameInvalid : nil }
+        var logError: String? { checked && log == nil ? T.exercisesLogTypeRequired : nil }
+        private var trimmed: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
+    }
+
+    var draft = Draft()
+    private var saving = false
+    enum SaveResult: Equatable { case saved, incomplete, busy, failed }
+
+    /// "Salvar e adicionar": with something missing the fields say so (C02), and a failure keeps what was typed.
+    func saveDraft() async -> SaveResult {
+        draft.checked = true
+        guard draft.nameError == nil, let log = draft.log else { return .incomplete }
+        guard !saving else { return .busy }
+        saving = true
+        defer { saving = false }
+        let created = await create(name: draft.name, primary: draft.primary, equipment: draft.equipment,
+                                   logType: log.logType, stopwatch: log.usesStopwatch)
+        return created == nil ? .failed : .saved
+    }
+
     public func create(name: String, primary: [MuscleGroup], equipment: Equipment, logType: LogType?, stopwatch: Bool? = nil) async -> Exercise? {
         do {
             let viewer = try await useCases.gateway.viewer()

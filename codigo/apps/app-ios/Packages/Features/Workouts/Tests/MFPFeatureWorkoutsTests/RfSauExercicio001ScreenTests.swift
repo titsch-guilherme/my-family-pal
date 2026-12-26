@@ -177,23 +177,74 @@ import ViewInspector
         #expect(try view.inspect().findAll(ViewType.TextField.self).compactMap { try? $0.input() }.contains("remada"))
     }
 
+    private func createForm(_ w: World, _ name: String) -> (LibraryModel, LibraryView) {
+        let model = LibraryModel(purpose: .browse, useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
+        model.creating = true
+        model.draft = .init(name: name)
+        return (model, LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {}))
+    }
+
+    @Test("[RF-SAU-EXERCICIO-003] C01 Criar na tela")
+    func createOnScreen() async throws {
+        let w = await World()
+        let (model, view) = createForm(w, "Subida no caixote com mochila")
+        // "Mais…" shows the other muscles.
+        #expect(try !texts(view).contains("Peito"))
+        try tap(view, "Mais…")
+        #expect(try texts(view).contains("Peito") && !texts(view).contains("Mais…"))
+        try tap(view, "Quadríceps")
+        try tap(view, "Carga e repetições")
+        try tap(view, "Salvar e adicionar")
+        await until { !model.creating && !model.picked.isEmpty }
+        let created = try #require(try await w.gateway.exercises().first { $0.names.pt == "Subida no caixote com mochila" })
+        #expect(created.isFamily && created.primary == [.quadriceps] && created.equipment == .other && created.logType == .weightReps)
+        #expect(model.selected == [created.id])
+        #expect(try texts(view).contains("Da família"))
+    }
+
+    @Test("[RF-SAU-EXERCICIO-003] C02 Campos mínimos na tela")
+    func missingFieldsOnScreen() async throws {
+        let w = await World()
+        let before = try await w.gateway.exercises().count
+        let (model, view) = createForm(w, "  ")
+        #expect(try !texts(view).contains("Escolha como registrar."))
+        try tap(view, "Salvar e adicionar")
+        await until { model.draft.checked }
+        #expect(try texts(view).contains("Digite um nome de 1 a 80 caracteres."))
+        #expect(try texts(view).contains("Escolha como registrar."))
+        #expect(model.creating)
+        #expect(try await w.gateway.exercises().count == before)
+        // Fixing a field takes its message away.
+        model.draft.name = "Subida"
+        try tap(view, "Só repetições")
+        #expect(try !texts(view).contains("Digite um nome de 1 a 80 caracteres.") && !texts(view).contains("Escolha como registrar."))
+    }
+
+    @Test("[RF-SAU-EXERCICIO-003] C03 Sem grupo muscular na tela")
+    func withoutMusclesOnScreen() async throws {
+        let w = await World()
+        let (model, view) = createForm(w, "Corrida na areia")
+        try tap(view, "Tempo com cronômetro")
+        try tap(view, "Salvar e adicionar")
+        await until { !model.creating }
+        let created = try #require(try await w.gateway.exercises().first { $0.names.pt == "Corrida na areia" })
+        #expect(!created.hasMuscles)
+    }
+
     @Test("[RF-SAU-EXERCICIO-003] C05 Exercício por tempo na tela: as cinco formas de registrar e o que cada uma quer dizer")
     func timedChoices() async throws {
         let w = await World()
-        func form(_ log: LogChoice) async -> (LibraryModel, LibraryView) {
-            let model = LibraryModel(purpose: .browse, useCases: w.uc, flow: WorkoutsFlow(memberId: World.g))
-            model.creating = true
-            return (model, LibraryView(model: model, training: nil, onBack: {}, onOpen: { _ in }, onDone: {},
-                                       draftName: "Cadeirinha na parede", draftLog: log))
-        }
-        let (model, view) = await form(.countdown)
+        let (model, view) = createForm(w, "Cadeirinha na parede")
+        #expect(try !texts(view).contains { $0.hasPrefix("O tempo é") })
+        try tap(view, "Tempo com contagem regressiva")
         let shown = try texts(view)
         for name in ["Carga e repetições", "Só repetições", "Tempo com contagem regressiva", "Tempo com cronômetro", "Distância e tempo (cronômetro)"] {
             #expect(shown.contains(name))
         }
         #expect(shown.contains("O tempo é a meta: conta para baixo e avisa no fim, como a prancha."))
-        #expect(try texts(await form(.stopwatch).1).contains("O tempo é o resultado: conta para cima até você parar, como a corrida."))
-        #expect(try !texts(await form(.reps).1).contains { $0.hasPrefix("O tempo é") })
+        try tap(view, "Tempo com cronômetro")
+        #expect(try texts(view).contains("O tempo é o resultado: conta para cima até você parar, como a corrida."))
+        try tap(view, "Tempo com contagem regressiva")
         try tap(view, "Salvar e adicionar")
         await until { !model.creating }
         let created = try #require(try await w.gateway.exercises().first { $0.names.pt == "Cadeirinha na parede" })

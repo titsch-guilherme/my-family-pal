@@ -17466,6 +17466,7 @@
       "en-US": "Enter a name with 1 to 80 characters.",
       "pt-BR": "Digite um nome de 1 a 80 caracteres.",
       "destinos": [
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "RN-SAU-EXERCICIO-002."
@@ -17474,6 +17475,7 @@
       "en-US": "Choose how to log it.",
       "pt-BR": "Escolha como registrar.",
       "destinos": [
+        "ios:workouts",
         "web:workouts"
       ],
       "nota": "RF-SAU-EXERCICIO-003, C02."

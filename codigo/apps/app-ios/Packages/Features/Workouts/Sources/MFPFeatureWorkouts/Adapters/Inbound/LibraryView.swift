@@ -9,7 +9,6 @@ public struct LibraryView: View {
     let onBack: () -> Void
     let onOpen: (String) -> Void
     let onDone: () -> Void
-    @State private var draft = Draft()
     /// Na troca (r09): a escolha marcada no rádio; sem toque, a primeira sugestão. "Trocar" no dock confirma.
     @State private var swapChoice: String?
     @State private var snackbar = MfpSnackbarCenter()
@@ -17,14 +16,9 @@ public struct LibraryView: View {
     @AccessibilityFocusState private var onFilters: Bool
     @Environment(\.horizontalSizeClass) private var sizeClass
 
-    /// Rascunho do personalizado: até 3 músculos principais (RF-SAU-EXERCICIO-003); começa com Glúteos e Quadríceps, como
-    /// o protótipo (r11), e com Carga e repetições.
-    struct Draft { var name = ""; var primary: [MuscleGroup] = [.glutes, .quadriceps]; var equipment: Equipment = .other; var log: LogChoice = .weightReps }
-
     public init(model: LibraryModel, training: TrainingModel?, onBack: @escaping () -> Void, onOpen: @escaping (String) -> Void,
-                onDone: @escaping () -> Void, draftName: String? = nil, draftLog: LogChoice = .weightReps, swapChoice: String? = nil) {
+                onDone: @escaping () -> Void, swapChoice: String? = nil) {
         self.model = model; self.training = training; self.onBack = onBack; self.onOpen = onOpen; self.onDone = onDone
-        _draft = State(initialValue: Draft(name: draftName ?? model.query, log: draftLog))
         _swapChoice = State(initialValue: swapChoice)
     }
 
@@ -98,7 +92,7 @@ public struct LibraryView: View {
         }
     }
 
-    private func create() { draft = Draft(name: model.query); model.creating = true }
+    private func create() { model.draft = .init(name: model.query); model.creating = true }
 
     // MARK: Filtros
 
@@ -307,7 +301,7 @@ public struct LibraryView: View {
 
     private var createForm: some View {
         VStack(alignment: .leading, spacing: MfpSpace.s4) {
-            MfpField(T.commonName, text: $draft.name)
+            MfpField(T.commonName, text: $model.draft.name, error: model.draft.nameError)
             VStack(alignment: .leading, spacing: MfpSpace.s2) {
                 Text(T.exercisesPrimaryMuscle).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
                 // .bl-chips: rolam na horizontal no celular e quebram linha a partir de 600 pt.
@@ -320,15 +314,15 @@ public struct LibraryView: View {
                     .scrollClipDisabled(false)
                 }
             }
-            selectField(T.exercisesEquipment, value: MuscleNames.name(draft.equipment)) {
-                ForEach([Equipment.other, .dumbbellPair, .dumbbellSingle, .barbell, .machine, .bodyweight], id: \.self) { e in
-                    Button(MuscleNames.name(e)) { draft.equipment = e }
+            selectField(T.exercisesEquipment, value: MuscleNames.name(model.draft.equipment)) {
+                ForEach([Equipment.other, .dumbbellPair, .dumbbellSingle, .barbell, .machine, .bodyweight, .cable, .kettlebell, .band], id: \.self) { e in
+                    Button(MuscleNames.name(e)) { model.draft.equipment = e }
                 }
             }
             // "Como registrar" é um campo de escolha, como o Equipamento (r11).
-            selectField(T.exercisesHowToLog, value: draft.log.name, help: draft.log.hint) {
+            selectField(T.exercisesHowToLog, value: model.draft.log?.name ?? "", help: model.draft.log?.hint, error: model.draft.logError) {
                 ForEach(LogChoice.allCases, id: \.self) { c in
-                    Button(c.name) { draft.log = c }
+                    Button(c.name) { model.draft.log = c }
                 }
             }
             MfpParagraph(T.exercisesCreateHelp, size: 14, style: .subheadline, lineHeight: 1.45, color: MfpColor.textSecondary)
@@ -339,17 +333,17 @@ public struct LibraryView: View {
     }
 
     @ViewBuilder private var muscleChips: some View {
-        ForEach([MuscleGroup.glutes, .quadriceps, .hamstrings, .calves], id: \.self) { g in
-            let on = draft.primary.contains(g)
+        ForEach(model.draft.allMuscles ? MuscleGroup.allCases.filter { $0 != .fullBody } : [.glutes, .quadriceps, .hamstrings, .calves], id: \.self) { g in
+            let on = model.draft.primary.contains(g)
             MfpChip(MuscleNames.name(g), selected: on) {
-                if on { draft.primary.removeAll { $0 == g } } else if draft.primary.count < 3 { draft.primary.append(g) }
+                if on { model.draft.primary.removeAll { $0 == g } } else if model.draft.primary.count < 3 { model.draft.primary.append(g) }
             } leading: { EmptyView().frame(width: 0) }
         }
-        MfpChip(T.exercisesMoreMuscles) {}
+        if !model.draft.allMuscles { MfpChip(T.exercisesMoreMuscles) { model.draft.allMuscles = true } }
     }
 
     /// Campo de escolha (`select.mfp-field__input`): rótulo em cima e o valor no campo; o menu lista as opções.
-    private func selectField<Options: View>(_ label: String, value: String, help: String? = nil,
+    private func selectField<Options: View>(_ label: String, value: String, help: String? = nil, error: String? = nil,
                                             @ViewBuilder options: () -> Options) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(label).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
@@ -361,12 +355,12 @@ public struct LibraryView: View {
                 .padding(.horizontal, 14)
                 .frame(minHeight: 48)
                 .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
-                .overlay(RoundedRectangle(cornerRadius: MfpRadius.md).strokeBorder(MfpColor.borderControl, lineWidth: 1))
+                .overlay(RoundedRectangle(cornerRadius: MfpRadius.md).strokeBorder(error == nil ? MfpColor.borderControl : MfpColor.dangerFg, lineWidth: 1))
             }
             .accessibilityLabel(label)
             .accessibilityValue(value)
-            .accessibilityHint(help ?? "")
-            if let help { MfpFieldMessage(help) }
+            .accessibilityHint(error ?? help ?? "")
+            if let error { MfpFieldMessage(error, error: true) } else if let help { MfpFieldMessage(help) }
         }
     }
 
@@ -378,15 +372,14 @@ public struct LibraryView: View {
         Task { if await add(training) { onDone() } else { snackbar.show(MfpSnackbarMessage(T.commonNetwork, error: true)) } }
     }
 
+    private func save() {
+        Task { if await model.saveDraft() == .failed { snackbar.show(MfpSnackbarMessage(T.commonNetwork, error: true)) } }
+    }
+
     @ViewBuilder private var dock: some View {
         if model.creating {
             MfpActionDock {
-                MfpButton(T.exercisesSaveAndAdd, large: true) {
-                    Task {
-                        _ = await model.create(name: draft.name, primary: draft.primary, equipment: draft.equipment,
-                                               logType: draft.log.logType, stopwatch: draft.log.usesStopwatch)
-                    }
-                }
+                MfpButton(T.exercisesSaveAndAdd, large: true) { save() }
             }
         } else if case .addToDay(let position) = model.purpose, !model.selected.isEmpty {
             MfpActionDock {
