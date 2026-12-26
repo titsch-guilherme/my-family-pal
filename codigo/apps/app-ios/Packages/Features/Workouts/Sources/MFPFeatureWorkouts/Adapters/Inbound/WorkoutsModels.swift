@@ -899,7 +899,7 @@ public final class LibraryModel {
         let name: String, memberId: String, exercises: [Exercise], defaults: TrainingDefaults, placement: PlanPlacement?, newPlan: String?
     }
     /// The new workout sent without an answer yet: its key and its items, whose ids are part of what is sent.
-    private var sentWorkout: (content: NewWorkoutContent, id: String, items: [WorkoutItem])?
+    private var sentWorkout: (content: NewWorkoutContent, id: String, items: [WorkoutItem], planMayExist: Bool)?
 
     /// "Adicionar N" de Novo treino: os escolhidos viram o treino do membro, com o nome e o lugar escolhidos antes
     /// (RF-SAU-TREINO-003, DIV-211). O lado de leitura do serviço atrasa o comando: relê os treinos por alguns segundos até o novo aparecer, para os
@@ -918,11 +918,17 @@ public final class LibraryModel {
             // service refuses a key that comes back with other content (DIV-2155).
             let content = NewWorkoutContent(name: draft.name, memberId: d.member.id, exercises: picked, defaults: defaults, placement: place, newPlan: draft.newPlan)
             let sending = if let sentWorkout, sentWorkout.content == content { sentWorkout } else {
-                (content: content, id: ids.uuid(), items: WorkoutRules.append(picked, to: [], defaults: defaults) { _ in ids.uuid() })
+                (content: content, id: ids.uuid(), items: WorkoutRules.append(picked, to: [], defaults: defaults) { _ in ids.uuid() },
+                 planMayExist: false)
             }
             sentWorkout = sending
             let w = try await useCases.createWorkout(id: sending.id, name: draft.name, items: sending.items, for: d.member, viewer: d.viewer,
-                                                     placement: place, newPlan: draft.newPlan) { sentWorkout = nil }
+                                                     placement: place, newPlan: draft.newPlan, planMayExist: sending.planMayExist) {
+                switch $0 {
+                case .undone: sentWorkout = nil
+                case .unanswered: sentWorkout?.planMayExist = true
+                }
+            }
             sentWorkout = nil
             selected = []
             let inPlan = place != nil || draft.newPlan != nil

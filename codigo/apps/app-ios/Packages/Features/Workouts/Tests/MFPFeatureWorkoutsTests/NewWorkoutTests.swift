@@ -237,19 +237,37 @@ import ViewInspector
         #expect(await w.gateway.planOf(World.g)?.cycle.count == days + 2)
     }
 
-    @Test("[RF-SAU-TREINO-010] C09 O primeiro treino de um plano que ficou sem resposta não é criado de novo (DIV-2155)",
-          arguments: [WorkoutsError(.network), WorkoutsError(.validation)])
-    func firstWorkoutOfAPlan(_ failure: WorkoutsError) async throws {
+    private func firstWorkouts(_ w: World) async throws -> [Workout] {
+        try await w.gateway.workouts(memberId: World.g).filter { $0.name == "Braços" }
+    }
+
+    @Test("[RF-SAU-TREINO-010] C09 Plano novo que falha, com ou sem o treino desfeito: tentar de novo deixa um treino só (DIV-2155)",
+          arguments: [WorkoutsError(.network), WorkoutsError(.validation)], [true, false])
+    func firstWorkoutOfAPlan(_ failure: WorkoutsError, _ deletionToo: Bool) async throws {
         let w = await World()
         let m = await training(w)
         let l = library(w, m, NewWorkoutDraft(name: "Braços", placement: nil, newPlan: "Verão"))
-        await w.gateway.refusePlans(failure)
+        await w.gateway.refusePlans(failure, deletionToo: deletionToo)
         #expect(await !l.createWorkout(in: m))
         await w.gateway.refusePlans(nil)
         #expect(await l.createWorkout(in: m))
-        let made = try await w.gateway.workouts(memberId: World.g).filter { $0.name == "Braços" }
+        let made = try await firstWorkouts(w)
         #expect(made.count == 1)
         #expect(await w.gateway.planOf(World.g)?.cycle == [.workout(made[0].id)])
+    }
+
+    @Test("[RF-SAU-TREINO-010] C09 Plano novo salvo sem resposta: a recusa da segunda tentativa não tira o treino do plano (DIV-2155)")
+    func refusedAfterALostPlan() async throws {
+        let w = await World()
+        let m = await training(w)
+        let l = library(w, m, NewWorkoutDraft(name: "Braços", placement: nil, newPlan: "Verão"))
+        await w.gateway.loseNextPlanAnswer()
+        #expect(await !l.createWorkout(in: m))
+        await w.gateway.refusePlans(WorkoutsError(.conflict))
+        #expect(await !l.createWorkout(in: m))
+        let made = try await firstWorkouts(w)
+        #expect(made.count == 1)
+        #expect(await w.gateway.planOf(World.g)?.cycle == made.map { .workout($0.id) })
     }
 
     @Test("[RF-SAU-TREINO-003] Adicionar folga de novo depois de uma falha sem conexão adiciona o dia (DIV-2155)")

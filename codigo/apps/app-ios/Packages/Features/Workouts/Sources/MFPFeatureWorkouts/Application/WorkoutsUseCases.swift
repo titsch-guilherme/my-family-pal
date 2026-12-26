@@ -209,9 +209,11 @@ public struct WorkoutsUseCases: Sendable {
     /// its `placement` of the active plan; with `newPlan` (a name) it is the first workout of a new plan: a cycle of one day,
     /// or the week with that day (RF-SAU-TREINO-010).
     /// `id` is the idempotency key: sent again with the same one and the same content, the workout is created only once (DIV-2155).
-    /// `onUndone` runs when its new plan was refused and the workout was taken away: that key is of a workout that is gone.
+    /// `planMayExist`: an earlier attempt sent the new plan and had no answer, so the workout may be in it and is not taken away.
+    /// `onPlanFailure` says what became of the workout when its new plan failed.
     public func createWorkout(id: String? = nil, name: String, items: [WorkoutItem], for member: HealthMember, viewer: Viewer, manualMinutes: Int? = nil,
-                              placement: PlanPlacement? = nil, newPlan: String? = nil, onUndone: @MainActor () -> Void = {}) async throws -> Workout {
+                              placement: PlanPlacement? = nil, newPlan: String? = nil, planMayExist: Bool = false,
+                              onPlanFailure: @MainActor (NewPlanFailure) -> Void = { _ in }) async throws -> Workout {
         guard WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
         let errors = WorkoutRules.validate(name: name, items: items)
         guard errors.isEmpty else { throw WorkoutsError(.validation, "\(errors[0])") }
@@ -223,14 +225,29 @@ public struct WorkoutsUseCases: Sendable {
             do { try await createPlan(name: newPlan, model: model, member: member, viewer: viewer) } catch {
                 // Without an answer, the plan may be there with the workout: trying again sends both with the same keys. Refused,
                 // trying again makes the workout again: the one without its plan does not stay behind.
-                if (error as? WorkoutsError)?.kind != .network {
-                    try? await gateway.deleteWorkout(id: w.id)
-                    await onUndone()
+                if (error as? WorkoutsError)?.kind == .network {
+                    await onPlanFailure(.unanswered)
+                } else if !planMayExist, await isGone(w.id) {
+                    await onPlanFailure(.undone)
                 }
                 throw error
             }
         }
         return w
+    }
+
+    /// Takes away the workout whose new plan was refused. When that fails too, the workout stays, to be used by the next attempt.
+    private func isGone(_ workoutId: String) async -> Bool {
+        do { try await gateway.deleteWorkout(id: workoutId) } catch { return (error as? WorkoutsError)?.kind == .notFound }
+        return true
+    }
+
+    /// What became of a new workout whose new plan failed.
+    public enum NewPlanFailure: Sendable {
+        /// The plan was refused and the workout was taken away: its key is of a workout that is gone.
+        case undone
+        /// The plan had no answer: it may exist, with the workout in it.
+        case unanswered
     }
 
     /// Salva alterações do treino (RF-SAU-TREINO-004, -011 a -015); sessões registradas não mudam.

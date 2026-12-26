@@ -47,6 +47,10 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     var offline = false
     var losesWriteAnswer = false
     var planRefusal: WorkoutsError?
+    var deletionFails = false
+    var losesPlanAnswer = false
+    /// The next new plan is saved, but its answer does not arrive.
+    public func loseNextPlanAnswer() { losesPlanAnswer = true }
     var createdWorkouts: [String: Workout] = [:]
     /// O próximo FinishWorkoutSession é recusado com este erro (o serviço recusou o corpo).
     var finishRefusal: WorkoutsError?
@@ -76,7 +80,8 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
     public func setOffline(_ value: Bool) { offline = value }
     /// The next workout or plan is saved, but its answer does not arrive.
     public func loseNextWriteAnswer() { losesWriteAnswer = true }
-    public func refusePlans(_ error: WorkoutsError?) { planRefusal = error }
+    /// New plans fail with `error`; with `deletionToo`, so does taking away the workout made for them.
+    public func refusePlans(_ error: WorkoutsError?, deletionToo: Bool = false) { planRefusal = error; deletionFails = deletionToo }
     public func refuseFinish(_ error: WorkoutsError?) { finishRefusal = error }
     public func addMember(_ m: HealthMember) { membersList.append(m) }
     public func setViewer(_ id: String) { viewerId = id }
@@ -250,6 +255,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
 
     public func deleteWorkout(id: String) async throws {
         try check()
+        if deletionFails { throw WorkoutsError(.network) }
         guard let w = workoutsById.removeValue(forKey: id) else { throw WorkoutsError(.notFound) }
         workoutOrder.removeAll { $0 == id }
         if var p = plans[w.memberId], p.isCycle {
@@ -296,6 +302,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         if let planRefusal { throw planRefusal }
         archive(memberId: p.memberId)
         plans[p.memberId] = p
+        if losesPlanAnswer { losesPlanAnswer = false; throw WorkoutsError(.network) }
         return p.id
     }
 
