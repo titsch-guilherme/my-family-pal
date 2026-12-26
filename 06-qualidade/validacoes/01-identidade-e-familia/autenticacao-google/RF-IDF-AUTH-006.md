@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenti
 afeta: [app-android, app-ios, web-app, servico-identidade-familia]
 rf: RF-IDF-AUTH-006
 status_teste: verificado em dev   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-24
+atualizado: 2026-12-26
 ---
 
 # Validação — RF-IDF-AUTH-006 Sessão mantida entre aberturas
@@ -24,10 +24,10 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Sessão expirada ou revogada` | `011ccef8da137a05` | E2 |
 | Cenário | `Abrir um endereço do web-app com sessão válida` | `3e96c4a7c49d0749` | E3 |
 | RN | `RN-IDF-AUTH-006` | `1fd1206297267fc0` | E2 |
-| Tela | `identidade-e-familia/Login` | `c782f7686ef2edcc` | E3 |
+| Tela | `identidade-e-familia/Login` | `fd5a2eef860b04b9` | E7 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
 | Componente | `Button` | `14619664fcc3d575` | E2 |
-| Fluxo | `identidade-e-familia/01-entrada` | `478aeb6db7a07c68` | E2 |
+| Fluxo | `identidade-e-familia/01-entrada` | `4ce184758e7f2cd7` | E7 |
 
 ## 1. Critérios de aceite → testes
 
@@ -81,6 +81,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V1 | 2026-12-11 | validação inicial | C01, C02 | — | E2 |
 | V2 | 2026-12-13 | RF `RF-IDF-AUTH-006` 44970350→b5012c28; Cenário `Abrir um endereço do web-app com sessão válida` novo | C01, C02, C03 | — | E3 |
 | V3 | 2026-12-24 | Tela `identidade-e-familia/Login` 56718548→c782f768 | — | C01: só saiu da Login o estado bloqueada (r33, DIV-1660), que nenhum app desenhava, e o estado sessao, que este critério usa, não mudou; C02: só saiu da Login o estado bloqueada (r33, DIV-1660), que nenhum app desenhava, e o estado sessao, que este critério usa, não mudou; C03: só saiu da Login o estado bloqueada (r33, DIV-1660), que nenhum app desenhava, e o estado sessao, que este critério usa, não mudou | E3 |
+| V4 | 2026-12-26 | Tela `identidade-e-familia/Login` c782f768→fd5a2eef; Fluxo `identidade-e-familia/01-entrada` 478aeb6d→4ce18475 | — | C01: só mudaram o README da Login e o do fluxo 01-entrada (r34, DEC-1662, lista de telas e requisitos), e o desenho da tela é o mesmo; C02: só mudaram o README da Login e o do fluxo 01-entrada (r34, DEC-1662, lista de telas e requisitos), e o desenho da tela é o mesmo; C03: só mudaram o README da Login e o do fluxo 01-entrada (r34, DEC-1662, lista de telas e requisitos), e o desenho da tela é o mesmo | E7 |
 
 ## 5. Critérios retirados
 
