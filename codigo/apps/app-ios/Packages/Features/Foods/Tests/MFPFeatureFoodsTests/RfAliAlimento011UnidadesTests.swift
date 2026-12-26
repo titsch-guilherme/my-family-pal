@@ -53,4 +53,12 @@ import Testing
         #expect(options.contains("escumadeira (3,2 oz)"))
         #expect(quantity == 141.75)
     }
+
+    @Test("[RF-ALI-ALIMENTO-011] C02 em onças, a quantidade acima de 10.000 g não é aceita") func c02Limit() async {
+        await imperial {
+            #expect(FoodUnits.storedQuantity(352, "gram") != nil)
+            #expect(FoodUnits.storedQuantity(400, "gram") == nil)
+        }
+        #expect(FoodUnits.storedQuantity(9999, "gram") == 9999)
+    }
 }

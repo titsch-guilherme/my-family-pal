@@ -1,4 +1,5 @@
 import Foundation
+import MFPCommon
 
 // Food catalog (capability catalogo-de-alimentos, RF-ALI-ALIMENTO-*): pure rules and the shapes of the nutrition
 // contracts (QRY-SearchFoods, QRY-GetFood, CMD-CreateFood...), the same as the web-app's `domain/food.ts` and the
@@ -148,9 +149,9 @@ public enum FoodRules {
     /// RN-ALI-ALIMENTO-018: values of a label serving become values per 100.
     public static func servingToPer100(_ values: Macros, serving: Double) -> Macros { scale(values, 100 * 100 / serving) }
 
-    /// "4,2" and "4.2" are both 4.2; blank is nil; anything else is NaN.
-    public static func parseDecimal(_ text: String) -> Double? {
-        let t = text.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: ".")
+    /// "4,2" and "4.2" are both 4.2, and the thousands separator of the language is read as one (DEC-2011); blank is nil; anything else is NaN.
+    public static func parseDecimal(_ text: String, portuguese: Bool = false) -> Double? {
+        let t = TypedNumber.normalized(text, portuguese: portuguese)
         if t.isEmpty { return nil }
         return t.wholeMatch(of: /\d+(\.\d+)?/) != nil ? Double(t) : .nan
     }
@@ -177,7 +178,11 @@ public struct FoodForm: Equatable, Sendable {
 
     /// Form filled from a family food (edit, RF-ALI-ALIMENTO-006): always per 100.
     public static func from(_ food: FoodDetail) -> FoodForm {
-        func text(_ n: Double) -> String { (n == n.rounded(.down) ? String(Int(n)) : String(n)).replacingOccurrences(of: ".", with: ",") }
+        // Two decimals at most, as the form saves: three after a comma would be read as thousands in English (DEC-2011).
+        func text(_ value: Double) -> String {
+            let n = FoodRules.round2(value)
+            return (n == n.rounded(.down) ? String(Int(n)) : String(n)).replacingOccurrences(of: ".", with: ",")
+        }
         var f = FoodForm(name: food.name, barcode: food.barcode ?? "")
         f.category = food.category ?? ""
         f.liquid = food.liquid
@@ -193,21 +198,21 @@ public struct FoodForm: Equatable, Sendable {
 
     /// Validates the form (RF-ALI-ALIMENTO-005 C02/C03, -016) and builds the CMD-CreateFood body when valid. `stored`
     /// turns the serving typed on the screen into g or mL (oz and fl oz in US, RN-ALI-ALIMENTO-011).
-    public func validate(stored: (Double) -> Double = { $0 }) -> Validation {
+    public func validate(portuguese: Bool = false, stored: (Double) -> Double = { $0 }) -> Validation {
         var errors: [FormField: FieldError] = [:]
         let cleanName = name.split(whereSeparator: \.isWhitespace).joined(separator: " ")
         if cleanName.isEmpty || cleanName.count > 80 { errors[.name] = .name }
         func macro(_ field: FormField, _ text: String) -> Double {
-            let v = FoodRules.parseDecimal(text)
+            let v = FoodRules.parseDecimal(text, portuguese: portuguese)
             if v == nil || v!.isNaN { errors[field] = .required }
             return v.flatMap { $0.isNaN ? nil : $0 } ?? 0
         }
-        let kcalTyped = FoodRules.parseDecimal(kcal)
+        let kcalTyped = FoodRules.parseDecimal(kcal, portuguese: portuguese)
         if let k = kcalTyped, k.isNaN { errors[.kcal] = .required }
         let carbs = macro(.carbsG, carbsG), protein = macro(.proteinG, proteinG), fat = macro(.fatG, fatG)
         var serving: Double?
         if perServing {
-            serving = FoodRules.parseDecimal(servingAmount).map { $0.isNaN ? $0 : stored($0) }
+            serving = FoodRules.parseDecimal(servingAmount, portuguese: portuguese).map { $0.isNaN ? $0 : stored($0) }
             if serving == nil || serving!.isNaN || serving! <= 0 { errors[.servingAmount] = .positive }
         }
         let amount = perServing ? FoodRules.round2(serving.flatMap { $0.isNaN ? nil : $0 } ?? 0) : 100
@@ -221,7 +226,7 @@ public struct FoodForm: Equatable, Sendable {
         let values = Macros(FoodRules.round1(kcalTyped ?? FoodRules.kcalFromMacros(protein: protein, carbs: carbs, fat: fat)),
                             FoodRules.round1(protein), FoodRules.round1(carbs), FoodRules.round1(fat))
         var extra: [String: Double] = [:]
-        for (id, text) in nutrients { if let v = FoodRules.parseDecimal(text), !v.isNaN { extra[id] = FoodRules.round2(v) } }
+        for (id, text) in nutrients { if let v = FoodRules.parseDecimal(text, portuguese: portuguese), !v.isNaN { extra[id] = FoodRules.round2(v) } }
         let servingClean = servingName.trimmingCharacters(in: .whitespaces)
         let servingValue = serving.map(FoodRules.round2)
         return Validation(errors: errors, input: FoodInput(
